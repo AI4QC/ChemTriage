@@ -31,8 +31,9 @@ ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneo
 - **7 LLM Providers** — OpenAI, Anthropic, DeepSeek, Zhipu, Ollama, HuggingFace, and any OpenAI-compatible endpoint (aihubmix, OpenRouter, vLLM)
 - **Model Context Protocol (MCP)** — Exposes ChemConsensus as a local fast-mcp safety plugin engine for tools like Claude Desktop
 - **PubChem Augmentation** — real-time toxicity and safety data from PubChem PUG REST API
+- **Equipment Manual RAG** — Ingest local PDF/TXT equipment manuals into a ChromaDB vector store for precise safety enforcement
 - **Virtual LIMS Inventory** — local real-time inventory checking before external cost searches
-- **High Concurrency** — robust `ReagentCache` thread-safe rate handling enabling parallel committee reviews
+- **High Concurrency** — robust `ReagentCache` thread-safe rate handling and **PubChem LRU caching** enabling lightning-fast parallel committee reviews
 - **Environment-Aware** — considers lab conditions (humidity, fume hood, glovebox, budget)
 - **ChemHazard-50 Benchmark** — 50-entry dataset with expert-labeled safety ground truth
 - **Ablation Study** — built-in fair baseline comparison for academic evaluation
@@ -119,6 +120,10 @@ uv run chemconsensus "Synthesize CsPbI3 perovskite thin film"
 # With environment context
 uv run chemconsensus "Synthesize CsPbI3 in open air" --humidity 65 --fume-hood broken
 
+# Build/Rebuild the Equipment Knowledge Base (RAG)
+# Place PDF/TXT manuals in data/manuals/
+uv run chemconsensus-rag build
+
 # Start the Model Context Protocol (MCP) Server
 uv run chemconsensus --mcp
 # Save result to file
@@ -163,9 +168,10 @@ ChemConsensus/
 │   │   └── arbiter.py         # Arbiter Agent
 │   ├── tools/
 │   │   ├── pubchem.py         # PubChem PUG REST API
+│   │   ├── rag.py             # ChromaDB + HF RAG pipeline for manuals
 │   │   ├── literature.py      # Arxiv/Chemrxiv RAG grounding
 │   │   ├── inventory.py       # Virtual LIMS stock checker
-│   │   ├── reaction.py        # Safety cross-step sandbox predictor
+│   │   ├── reaction.py        # Safety cross-step sandbox predictor (w/ caching)
 │   │   └── reagent_cache.py   # Thread-safe pubchem state lock
 │   ├── consensus/
 │   │   └── protocol.py        # Consensus protocol orchestration
@@ -212,7 +218,8 @@ ChemConsensus 采用 **提案-批评-修正（Propose-Critique-Refine）** 共�
 - **多智能体共识** — 5 个专业智能体，不同视角和采样温度
 - **7 个 LLM 提供商** — OpenAI、Anthropic、DeepSeek、智谱、Ollama、HuggingFace，及任何 OpenAI 兼容端点（aihubmix、OpenRouter、vLLM）
 - **模型上下文协议 (MCP)** — 通过 FastMCP 将其封装为标准的底层安全插件，可直连 Claude Desktop
-- **极速并发** — `ReagentCache` 本地线程级缓存锁支撑三大审查委员会多线程全速出击
+- **极速并发** — `ReagentCache` 线程级缓存锁配合 **PubChem LRU 缓存**，支撑委员会多线程全速出击
+- **装备知识库 (RAG)** — 支持将 PDF/TXT 格式的装备说明书自动摄取至 ChromaDB 向量库，实现精准安全校验
 - **LIMS 实库打通** — 介入本地虚拟实验试剂存库查验
 - **PubChem 数据增强** — 通过 PubChem PUG REST API 获取实时毒性和安全数据
 - **环境感知** — 考虑实验室条件（湿度、通风柜、手套箱、预算）
@@ -300,7 +307,11 @@ uv run chemconsensus "合成 CsPbI3 钙钛矿薄膜"
 
 # 指定实验室环境
 uv run chemconsensus "在开放空气中合成 CsPbI3" --humidity 65 --fume-hood broken
-回
+
+# 构建/刷新装备安全知识库 (RAG)
+# 将 PDF/TXT 说明书放入 data/manuals/ 文件夹
+uv run chemconsensus-rag build
+
 # 启动 Model Context Protocol (MCP) 服务
 uv run chemconsensus --mcp
 
