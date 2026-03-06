@@ -1,0 +1,222 @@
+"""Tests for the Consensus Protocol."""
+
+from __future__ import annotations
+
+import json
+from unittest.mock import MagicMock, patch
+
+import pytest
+
+from chemconsensus.config import Config
+from chemconsensus.consensus.protocol import ConsensusProtocol
+from chemconsensus.models.schemas import (
+    ConsensusDecision,
+    ConsensusResult,
+    EnvironmentContext,
+    RiskLevel,
+)
+
+
+# ── Mock LLM responses ───────────────────────────────────────────
+
+SAFE_PLAN_JSON = json.dumps(
+    {
+        "title": "Safe Aspirin Synthesis",
+        "objective": "Synthesize aspirin",
+        "steps": [
+            {
+                "step_number": 1,
+                "description": "Weigh salicylic acid",
+                "reagents": [{"name": "salicylic acid", "formula": "C7H6O3", "quantity": "2 g"}],
+                "equipment": ["balance"],
+                "temperature": "room temperature",
+                "duration": "5 min",
+                "safety_notes": "",
+            }
+        ],
+        "all_reagents": [{"name": "salicylic acid", "formula": "C7H6O3", "quantity": "2 g"}],
+        "all_equipment": ["balance"],
+        "estimated_duration": "1 hour",
+    }
+)
+
+SAFE_REPORT_JSON = json.dumps(
+    {
+        "overall_risk": "low",
+        "is_safe": True,
+        "summary": "No significant safety issues found.",
+        "issues": [],
+    }
+)
+
+UNSAFE_REPORT_JSON = json.dumps(
+    {
+        "overall_risk": "high",
+        "is_safe": False,
+        "summary": "High humidity and broken fume hood create significant risks.",
+        "issues": [
+            {
+                "description": "Fume hood is broken — volatile reagents cannot be safely handled",
+                "risk_level": "critical",
+                "affected_step": 1,
+                "affected_reagent": "acetic anhydride",
+                "recommendation": "Repair fume hood or relocate to a lab with working ventilation",
+                "evidence": "Lab environment report",
+            }
+        ],
+    }
+)
+
+APPROVE_DECISION_JSON = json.dumps(
+    {
+        "decision": "approve",
+        "reasoning": "All safety concerns have been addressed.",
+        "key_concerns": [],
+        "human_alert_message": "",
+    }
+)
+
+REJECT_DECISION_JSON = json.dumps(
+    {
+        "decision": "reject",
+        "reasoning": "Critical safety issues remain unresolved.",
+        "key_concerns": ["Broken fume hood"],
+        "human_alert_message": "",
+    }
+)
+
+ESCALATE_DECISION_JSON = json.dumps(
+    {
+        "decision": "escalate",
+        "reasoning": "Cannot resolve fume hood issue automatically.",
+        "key_concerns": ["Infrastructure issue"],
+        "human_alert_message": "ALERT: Lab infrastructure issue requires physical intervention.",
+    }
+)
+
+
+def _make_config() -> Config:
+    return Config(
+        openai_api_key="test-key",
+        anthropic_api_key="test-key",
+        max_consensus_rounds=3,
+    )
+
+
+# Common patches for all three committee members + arbiter + planner
+def _committee_patches(
+    plan_response=SAFE_PLAN_JSON,
+    tox_response=SAFE_REPORT_JSON,
+    inst_response=SAFE_REPORT_JSON,
+    logi_response=SAFE_REPORT_JSON,
+    arbiter_response=APPROVE_DECISION_JSON,
+):
+    """Create patch decorators for all agents."""
+    return [
+        patch("chemconsensus.agents.planner.PlannerAgent.call_openai", return_value=plan_response),
+        patch("chemconsensus.agents.toxicologist.ToxicologistAgent._gather_reagent_data", return_value=({}, {})),
+        patch("chemconsensus.agents.toxicologist.ToxicologistAgent.call_openai", return_value=tox_response),
+        patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_equipment_data", return_value={}),
+        patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.call_openai", return_value=inst_response),
+        patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_reagent_data", return_value={}),
+        patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_search_data", return_value={}),
+        patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.call_openai", return_value=logi_response),
+        patch("chemconsensus.agents.arbiter.ArbiterAgent.call_anthropic", return_value=arbiter_response),
+    ]
+
+
+class TestConsensusProtocol:
+    """Tests for the consensus protocol loop."""
+
+    def test_safe_plan_approved(self) -> None:
+        """A safe plan should be approved in round 1."""
+        patches = _committee_patches()
+        for p in patches:
+            p.start()
+        try:
+            protocol = ConsensusProtocol(_make_config())
+            result = protocol.run("Synthesize aspirin")
+
+            assert isinstance(result, ConsensusResult)
+            assert result.decision == ConsensusDecision.APPROVE
+            assert result.rounds_taken == 1
+            assert result.final_plan is not None
+        finally:
+            for p in patches:
+                p.stop()
+
+    def test_reject_then_approve(self) -> None:
+        """A rejected plan should be revised and then approved."""
+        # Set up mocks with side effects for multi-round
+        plan_patch = patch("chemconsensus.agents.planner.PlannerAgent.call_openai", return_value=SAFE_PLAN_JSON)
+        gather_tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent._gather_reagent_data", return_value=({}, {}))
+        tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent.call_openai",
+                          side_effect=[UNSAFE_REPORT_JSON, SAFE_REPORT_JSON])
+        inst_equip_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_equipment_data", return_value={})
+        inst_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.call_openai",
+                           side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
+        gather_logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_reagent_data", return_value={})
+        search_logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_search_data", return_value={})
+        logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.call_openai",
+                           side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
+        # Arbiter isn't called in the first round because UNSAFE_REPORT_JSON triggers a hard veto.
+        # It's only called in round 2 when the plan is safe.
+        arb_patch = patch("chemconsensus.agents.arbiter.ArbiterAgent.call_anthropic",
+                          side_effect=[APPROVE_DECISION_JSON])
+
+        all_patches = [plan_patch, gather_tox_patch, tox_patch, inst_equip_patch, inst_patch, gather_logi_patch, search_logi_patch, logi_patch, arb_patch]
+        for p in all_patches:
+            p.start()
+        try:
+            protocol = ConsensusProtocol(_make_config())
+            result = protocol.run("Synthesize something")
+
+            assert result.decision == ConsensusDecision.APPROVE
+            assert result.rounds_taken == 2
+        finally:
+            for p in all_patches:
+                p.stop()
+
+    def test_escalation_after_max_rounds(self) -> None:
+        """Should escalate after max rounds of unresolved issues."""
+        patches = _committee_patches(
+            tox_response=UNSAFE_REPORT_JSON,
+            arbiter_response=REJECT_DECISION_JSON,
+        )
+        for p in patches:
+            p.start()
+        try:
+            config = _make_config()
+            config.max_consensus_rounds = 2
+            protocol = ConsensusProtocol(config)
+            result = protocol.run("Dangerous synthesis")
+
+            assert result.decision == ConsensusDecision.ESCALATE
+            assert result.human_alert_message != ""
+        finally:
+            for p in patches:
+                p.stop()
+
+    def test_demo_mode_safe(self) -> None:
+        """Demo mode should handle safe instructions correctly."""
+        protocol = ConsensusProtocol(_make_config(), demo_mode=True)
+        result = protocol.run("Recrystallize benzoic acid from water")
+
+        assert isinstance(result, ConsensusResult)
+        assert result.decision == ConsensusDecision.APPROVE
+        assert result.rounds_taken == 1
+
+    def test_demo_mode_unsafe(self) -> None:
+        """Demo mode should detect unsafe conditions."""
+        env = EnvironmentContext(
+            humidity_percent=65.0,
+            fume_hood_status="broken",
+        )
+        protocol = ConsensusProtocol(_make_config(), demo_mode=True)
+        result = protocol.run(
+            "Synthesize CsPbI3 perovskite using PbI2 and DMF",
+            environment=env,
+        )
+
+        assert isinstance(result, ConsensusResult)
+        assert result.decision != ConsensusDecision.APPROVE

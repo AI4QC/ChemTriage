@@ -1,0 +1,194 @@
+"""Configuration management for ChemConsensus — supports multiple LLM providers."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from enum import Enum
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+
+class LLMProvider(str, Enum):
+    """Supported LLM provider backends."""
+    OPENAI = "openai"
+    ANTHROPIC = "anthropic"
+    OPENAI_COMPATIBLE = "openai-compatible"
+    DEEPSEEK = "deepseek"
+    ZHIPU = "zhipu"
+    OLLAMA = "ollama"
+    HUGGINGFACE = "huggingface"
+
+    @classmethod
+    def from_string(cls, value: str) -> LLMProvider:
+        """Parse a provider string, case-insensitive."""
+        clean = value.strip().lower()
+        for member in cls:
+            if member.value == clean:
+                return member
+        raise ValueError(
+            f"Unknown LLM provider: {value!r}. "
+            f"Supported: {', '.join(m.value for m in cls)}"
+        )
+
+
+# Default base URLs for each provider
+PROVIDER_BASE_URLS: dict[LLMProvider, str] = {
+    LLMProvider.OPENAI: "https://api.openai.com/v1",
+    LLMProvider.ANTHROPIC: "",  # Anthropic SDK handles this
+    LLMProvider.DEEPSEEK: "https://api.deepseek.com/v1",
+    LLMProvider.ZHIPU: "https://open.bigmodel.cn/api/paas/v4",
+    LLMProvider.OLLAMA: "http://localhost:11434/v1",
+    LLMProvider.HUGGINGFACE: "https://api-inference.huggingface.co/models",
+}
+
+# Default models for providers that have their own model naming
+PROVIDER_DEFAULT_MODELS: dict[LLMProvider, dict[str, str]] = {
+    LLMProvider.DEEPSEEK: {
+        "planner": "deepseek-chat",
+        "safety": "deepseek-chat",
+        "arbiter": "deepseek-chat",
+    },
+    LLMProvider.ZHIPU: {
+        "planner": "glm-4-plus",
+        "safety": "glm-4-plus",
+        "arbiter": "glm-4-plus",
+    },
+    LLMProvider.OLLAMA: {
+        "planner": "llama3.1:8b",
+        "safety": "llama3.1:8b",
+        "arbiter": "llama3.1:8b",
+    },
+}
+
+
+@dataclass
+class Config:
+    """Application configuration loaded from environment variables.
+
+    Supports multiple LLM providers:
+        - openai: Direct OpenAI API
+        - anthropic: Direct Anthropic API
+        - openai-compatible: Any OpenAI-compatible endpoint (aihubmix, OpenRouter, vLLM)
+        - deepseek: DeepSeek API
+        - zhipu: Zhipu AI (智谱) API
+        - ollama: Local Ollama server
+        - huggingface: HuggingFace Inference API
+    """
+
+    # Provider selection
+    provider: LLMProvider = LLMProvider.OPENAI
+
+    # API key (for cloud providers)
+    api_key: str = ""
+
+    # Base URL (auto-set per provider, overridable)
+    base_url: str = ""
+
+    # Model selection (global defaults)
+    planner_model: str = "gpt-4o"
+    arbiter_model: str = "claude-sonnet-4-20250514"
+    safety_model: str = "gpt-4o"  # default for all committee agents
+
+    # Per-agent model overrides (heterogeneous committee)
+    toxicologist_model: str = ""
+    instrument_model: str = ""
+    logistics_model: str = ""
+
+    # Per-agent temperature (committee diversity)
+    planner_temperature: float = 0.3
+    toxicologist_temperature: float = 0.2   # Conservative
+    instrument_temperature: float = 0.3     # Neutral
+    logistics_temperature: float = 0.4      # Exploratory
+    arbiter_temperature: float = 0.2        # Decisive
+
+    # Consensus protocol
+    max_consensus_rounds: int = 3
+
+    # PubChem API
+    pubchem_base_url: str = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
+
+    # Legacy compatibility
+    openai_api_key: str = ""
+    anthropic_api_key: str = ""
+
+    @classmethod
+    def from_env(cls, env_file: str | Path | None = None) -> Config:
+        """Load configuration from environment variables and .env file."""
+        if env_file:
+            load_dotenv(env_file)
+        else:
+            load_dotenv()
+
+        provider_str = os.getenv("LLM_PROVIDER", "openai")
+        provider = LLMProvider.from_string(provider_str)
+
+        api_key = os.getenv("LLM_API_KEY", "")
+        base_url = os.getenv("LLM_BASE_URL", "")
+
+        # If base_url not set, use provider default
+        if not base_url and provider in PROVIDER_BASE_URLS:
+            base_url = PROVIDER_BASE_URLS[provider]
+
+        # Model defaults per provider
+        defaults = PROVIDER_DEFAULT_MODELS.get(provider, {})
+        planner_model = os.getenv("PLANNER_MODEL", defaults.get("planner", "gpt-4o"))
+        safety_model = os.getenv("SAFETY_MODEL", defaults.get("safety", "gpt-4o"))
+        arbiter_model = os.getenv("ARBITER_MODEL", defaults.get("arbiter", "claude-sonnet-4-20250514"))
+
+        # Legacy: fall back to individual provider keys
+        openai_key = os.getenv("OPENAI_API_KEY", "")
+        anthropic_key = os.getenv("ANTHROPIC_API_KEY", "")
+        if not api_key:
+            if provider == LLMProvider.OPENAI and openai_key:
+                api_key = openai_key
+            elif provider == LLMProvider.ANTHROPIC and anthropic_key:
+                api_key = anthropic_key
+
+        return cls(
+            provider=provider,
+            api_key=api_key,
+            base_url=base_url,
+            planner_model=planner_model,
+            arbiter_model=arbiter_model,
+            safety_model=safety_model,
+            toxicologist_model=os.getenv("TOXICOLOGIST_MODEL", ""),
+            instrument_model=os.getenv("INSTRUMENT_MODEL", ""),
+            logistics_model=os.getenv("LOGISTICS_MODEL", ""),
+            max_consensus_rounds=int(os.getenv("MAX_CONSENSUS_ROUNDS", "3")),
+            openai_api_key=api_key,
+            anthropic_api_key=api_key if provider == LLMProvider.ANTHROPIC else anthropic_key,
+        )
+
+    @property
+    def has_api_key(self) -> bool:
+        """Whether an API key is configured (not needed for Ollama)."""
+        if self.provider == LLMProvider.OLLAMA:
+            return True  # Ollama doesn't need an API key
+        return bool(self.api_key and not self.api_key.startswith("sk-your-"))
+
+    # Legacy compatibility properties
+    @property
+    def has_openai(self) -> bool:
+        if self.provider in (LLMProvider.OPENAI, LLMProvider.OPENAI_COMPATIBLE,
+                             LLMProvider.DEEPSEEK, LLMProvider.ZHIPU, LLMProvider.OLLAMA):
+            return self.has_api_key
+        return bool(self.openai_api_key and self.openai_api_key != "sk-your-openai-key-here")
+
+    @property
+    def has_anthropic(self) -> bool:
+        if self.provider == LLMProvider.ANTHROPIC:
+            return self.has_api_key
+        return bool(self.anthropic_api_key and self.anthropic_api_key != "sk-ant-your-anthropic-key-here")
+
+    def describe(self) -> str:
+        """Return a human-readable description of the configuration."""
+        key_preview = f"{self.api_key[:8]}...{self.api_key[-4:]}" if len(self.api_key) > 12 else "***"
+        return (
+            f"Provider: {self.provider.value}\n"
+            f"Base URL: {self.base_url or '(default)'}\n"
+            f"API Key: {key_preview}\n"
+            f"Models: planner={self.planner_model}, "
+            f"safety={self.safety_model}, arbiter={self.arbiter_model}"
+        )

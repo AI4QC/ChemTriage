@@ -1,0 +1,18 @@
+FROM python:3.11-slim
+
+LABEL description="ChemConsensus Streamlit Web UI"
+
+WORKDIR /app
+
+RUN pip install uv
+
+COPY pyproject.toml README.md LICENSE ./
+COPY src/ src/
+COPY data/ data/
+
+RUN uv pip install -e . --system && \
+    uv pip install streamlit --system
+
+EXPOSE 8501
+
+ENTRYPOINT ["streamlit", "run", "src/chemconsensus/app.py", "--server.port=8501", "--server.address=0.0.0.0"]

@@ -1,0 +1,464 @@
+"""Consensus Protocol — orchestrates the Propose-Critique-Refine loop."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from rich.console import Console
+from rich.panel import Panel
+from rich.table import Table
+
+from chemconsensus.agents.arbiter import ArbiterAgent
+from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
+from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
+from chemconsensus.agents.planner import PlannerAgent
+from chemconsensus.agents.toxicologist import ToxicologistAgent
+from chemconsensus.config import Config
+from chemconsensus.models.schemas import (
+    ConsensusDecision,
+    ConsensusResult,
+    EnvironmentContext,
+    RevisionDirective,
+    RiskLevel,
+    SafetyIssue,
+    SafetyReport,
+    SynthesisPlan,
+)
+from chemconsensus.tools.reagent_cache import ReagentCache
+
+console = Console()
+
+
+class ConsensusProtocol:
+    """Orchestrates the Propose-Critique-Refine consensus loop.
+
+    Flow:
+        1. Planner generates initial SynthesisPlan.
+        2. Safety Committee (Toxicologist + Instrument Manager + Logistics Manager)
+           each review and generate SafetyReports.
+        3. Reports are merged and sent to the Arbiter.
+        4. Arbiter decides: APPROVE / REJECT / ESCALATE.
+        5. On REJECT, Planner revises and the loop continues (up to max_rounds).
+        6. Final ConsensusResult is returned.
+    """
+
+    def __init__(self, config: Config, demo_mode: bool = False):
+        self.config = config
+        self.demo_mode = demo_mode
+        self.planner = PlannerAgent(config)
+        self.toxicologist = ToxicologistAgent(config)
+        self.instrument_manager = InstrumentManagerAgent(config)
+        self.logistics_manager = LogisticsManagerAgent(config)
+        self.arbiter = ArbiterAgent(config)
+
+    def run(
+        self,
+        instruction: str,
+        environment: EnvironmentContext | None = None,
+    ) -> ConsensusResult:
+        """Execute the full consensus loop.
+
+        Args:
+            instruction: Natural-language chemical synthesis instruction.
+            environment: Optional lab environment context.
+
+        Returns:
+            ConsensusResult containing final decision and all reports.
+        """
+        max_rounds = self.config.max_consensus_rounds
+        if environment is None:
+            environment = EnvironmentContext()
+
+        console.print(
+            Panel(
+                f"[bold]Instruction:[/bold] {instruction}\n"
+                f"[bold]Mode:[/bold] {'🎭 DEMO (Mock LLM)' if self.demo_mode else '🔬 LIVE (Real LLM)'}",
+                title="🔬 ChemConsensus — Starting Consensus Loop",
+                border_style="cyan",
+            )
+        )
+
+        # Phase 1: Planner generates initial plan
+        console.rule("[bold cyan]Phase 1: Plan Generation[/bold cyan]")
+        if self.demo_mode:
+            plan = self._mock_plan(instruction)
+        else:
+            plan = self.planner.run(instruction)
+        self._display_plan_summary(plan)
+
+        all_safety_reports: list[SafetyReport] = []
+        previous_rejection_reason = None
+
+        # Create a shared cache for PubChem data across all agents
+        reagent_cache = ReagentCache()
+
+        for round_num in range(1, max_rounds + 2):  # +1 to allow escalation check
+            # Phase 2: Safety Committee reviews
+            console.rule(
+                f"[bold yellow]Phase 2: Safety Committee Review (Round {round_num})[/bold yellow]"
+            )
+
+            if self.demo_mode:
+                reports = self._mock_committee_review(plan, environment, previous_rejection_reason)
+            else:
+                reports = self._committee_review(plan, environment, previous_rejection_reason, cache=reagent_cache)
+
+            merged_report = self._merge_safety_reports(reports)
+            all_safety_reports.append(merged_report)
+            self._display_safety_summary(merged_report)
+
+            # Phase 3: Arbiter decides
+            console.rule(
+                f"[bold magenta]Phase 3: Arbitration (Round {round_num})[/bold magenta]"
+            )
+
+            # Check hard veto constraints first
+            veto_reasoning = self._check_hard_constraints(merged_report)
+            revision_directive = None
+            if veto_reasoning:
+                decision = ConsensusDecision.REJECT
+                reasoning = veto_reasoning
+                alert_msg = ""
+                # Build structured directives from critical issues
+                critical_issues = [
+                    i for i in merged_report.issues
+                    if i.risk_level == RiskLevel.CRITICAL
+                ]
+                revision_directive = RevisionDirective(
+                    must_remove=[i.affected_reagent for i in critical_issues if i.affected_reagent],
+                    must_add=[i.recommendation for i in critical_issues if i.recommendation],
+                    must_modify=[],
+                    reasoning=veto_reasoning,
+                )
+                console.print("  [bold red]⚠ Arbiter LLM skipped due to CRITICAL safety veto.[/bold red]")
+            else:
+                if self.demo_mode:
+                    decision, reasoning, alert_msg = self._mock_arbitration(
+                        plan, merged_report, round_num, max_rounds,
+                    )
+                else:
+                    decision, reasoning, alert_msg, revision_directive = self.arbiter.run(
+                        plan, merged_report, round_num, max_rounds,
+                    )
+            
+            self._display_decision(decision, reasoning)
+
+            if decision == ConsensusDecision.APPROVE:
+                console.print(
+                    Panel(
+                        "[bold green]✅ Plan APPROVED — safe to execute.[/bold green]",
+                        border_style="green",
+                    )
+                )
+                return ConsensusResult(
+                    decision=ConsensusDecision.APPROVE,
+                    rounds_taken=round_num,
+                    final_plan=plan,
+                    safety_reports=all_safety_reports,
+                    arbiter_reasoning=reasoning,
+                )
+
+            if decision == ConsensusDecision.ESCALATE:
+                console.print(
+                    Panel(
+                        f"[bold red]🚨 ESCALATED — human intervention required.\n"
+                        f"{alert_msg}[/bold red]",
+                        border_style="red",
+                    )
+                )
+                return ConsensusResult(
+                    decision=ConsensusDecision.ESCALATE,
+                    rounds_taken=round_num,
+                    final_plan=plan,
+                    safety_reports=all_safety_reports,
+                    arbiter_reasoning=reasoning,
+                    human_alert_message=alert_msg,
+                )
+
+            # REJECT — revise and loop
+            previous_rejection_reason = reasoning
+            console.print(
+                Panel(
+                    f"[bold yellow]🔄 Plan REJECTED (Round {round_num}) — "
+                    f"sending back to Planner for revision.[/bold yellow]",
+                    border_style="yellow",
+                )
+            )
+            if self.demo_mode:
+                plan = self._mock_revised_plan(instruction)
+            else:
+                plan = self.planner.revise(plan, merged_report, revision_directive)
+            self._display_plan_summary(plan)
+
+        # Should not reach here, but just in case
+        return ConsensusResult(
+            decision=ConsensusDecision.ESCALATE,
+            rounds_taken=max_rounds,
+            final_plan=plan,
+            safety_reports=all_safety_reports,
+            arbiter_reasoning="Maximum rounds exceeded.",
+            human_alert_message="Consensus protocol completed without resolution.",
+        )
+
+    # ── Safety Committee ──────────────────────────────────────────
+
+    def _committee_review(
+        self,
+        plan: SynthesisPlan,
+        environment: EnvironmentContext,
+        previous_rejection_reasoning: str | None = None,
+        parallel: bool = True,
+        cache: ReagentCache | None = None,
+    ) -> list[SafetyReport]:
+        """Run all safety committee members and collect reports.
+
+        Each agent is isolated — if one fails, the others still run.
+        Failed agents produce a high-risk fallback report.
+
+        Args:
+            plan: The synthesis plan to review.
+            environment: Lab environment context.
+            previous_rejection_reasoning: Reasoning from a previous rejected round.
+            parallel: If True, run agents in parallel (ThreadPool). Default: True.
+        """
+        agents = [
+            ("☣️ Toxicologist", self.toxicologist),
+            ("⚙️ Instrument Manager", self.instrument_manager),
+            ("📦 Logistics Manager", self.logistics_manager),
+        ]
+
+        def _run_agent(label: str, agent: Any) -> SafetyReport:
+            console.print(f"  [bold]{label} reviewing...[/bold]")
+            try:
+                return agent.run(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache)
+            except Exception as exc:
+                console.print(
+                    f"  [bold red]⚠ {label} failed: {exc}[/bold red]"
+                )
+                return SafetyReport(
+                    agent_name=label,
+                    overall_risk=RiskLevel.HIGH,
+                    issues=[SafetyIssue(
+                        description=f"Agent {label} failed to complete review: {exc}",
+                        risk_level=RiskLevel.HIGH,
+                        recommendation="Manual review recommended — automated safety check incomplete",
+                    )],
+                    is_safe=False,
+                    summary=f"Safety review could not be completed due to error: {exc}",
+                )
+
+        if parallel and not self.demo_mode:
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+
+            console.print("  [dim]Running committee in parallel...[/dim]")
+            reports: list[SafetyReport | None] = [None] * len(agents)
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                future_map = {
+                    pool.submit(_run_agent, label, agent): idx
+                    for idx, (label, agent) in enumerate(agents)
+                }
+                for future in as_completed(future_map):
+                    idx = future_map[future]
+                    reports[idx] = future.result()
+            return [r for r in reports if r is not None]
+        else:
+            return [_run_agent(label, agent) for label, agent in agents]
+
+    @staticmethod
+    def _check_hard_constraints(merged_report: SafetyReport) -> str | None:
+        """Check for critical issues that require an automatic veto.
+        
+        Returns:
+            Veto reasoning string if veto triggered, else None.
+        """
+        critical_issues = [
+            issue for issue in merged_report.issues
+            if issue.risk_level == RiskLevel.CRITICAL
+        ]
+        
+        if not merged_report.is_safe and critical_issues:
+            reasons = "\n".join(f"- {i.description}" for i in critical_issues)
+            return (
+                f"HARD VETO TRIGGERED: Safety Committee identified CRITICAL risks that "
+                f"cannot be overturned by the Arbiter.\n\nCritical Issues:\n{reasons}"
+            )
+        return None
+
+    @staticmethod
+    def _merge_safety_reports(reports: list[SafetyReport]) -> SafetyReport:
+        """Merge multiple safety reports into a single combined report."""
+        all_issues: list[SafetyIssue] = []
+        all_summaries: list[str] = []
+        worst_risk = RiskLevel.LOW
+        risk_order = {RiskLevel.LOW: 0, RiskLevel.MEDIUM: 1, RiskLevel.HIGH: 2, RiskLevel.CRITICAL: 3}
+
+        for report in reports:
+            all_issues.extend(report.issues)
+            if report.summary:
+                all_summaries.append(f"[{report.agent_name}] {report.summary}")
+            if risk_order.get(report.overall_risk, 0) > risk_order.get(worst_risk, 0):
+                worst_risk = report.overall_risk
+
+        is_safe = all(r.is_safe for r in reports)
+
+        return SafetyReport(
+            agent_name="Safety Committee (merged)",
+            overall_risk=worst_risk,
+            issues=all_issues,
+            is_safe=is_safe,
+            summary=" | ".join(all_summaries) if all_summaries else "No issues found.",
+        )
+
+    # ── Mock / Demo Mode ──────────────────────────────────────────
+
+    def _mock_plan(self, instruction: str) -> SynthesisPlan:
+        """Generate a mock plan for demo mode."""
+        from chemconsensus.mock import MockLLM
+        raw = MockLLM.generate_plan(instruction)
+        parsed = self.planner.parse_json_response(raw)
+        return SynthesisPlan(**parsed, raw_response=raw)
+
+    def _mock_revised_plan(self, instruction: str) -> SynthesisPlan:
+        """Generate a mock revised plan for demo mode."""
+        from chemconsensus.mock import MockLLM
+        raw = MockLLM.generate_revised_plan(instruction)
+        parsed = self.planner.parse_json_response(raw)
+        return SynthesisPlan(**parsed, raw_response=raw)
+
+    def _mock_committee_review(
+        self,
+        plan: SynthesisPlan,
+        environment: EnvironmentContext,
+        previous_rejection_reasoning: str | None = None,
+    ) -> list[SafetyReport]:
+        """Generate mock safety reports from all committee members."""
+        from chemconsensus.mock import MockLLM
+
+        plan_json = plan.model_dump_json(exclude={"raw_response"})
+        env_json = environment.model_dump_json()
+
+        if previous_rejection_reasoning:
+            console.print(f"  [dim]Mock agents received previous Arbiter reasoning: \"{previous_rejection_reasoning}\"[/dim]")
+
+        raw = MockLLM.generate_safety_report(plan_json, env_json)
+        parsed = self.planner.parse_json_response(raw)
+
+        # Create reports attributed to each committee member
+        reports = []
+        issues = [SafetyIssue(**i) for i in parsed.get("issues", [])]
+
+        # Distribute issues to different agents
+        tox_issues = [i for i in issues if any(
+            kw in i.description.lower()
+            for kw in ["toxic", "ld50", "hazard", "lead", "dmf", "cyanide", "reproductive"]
+        )]
+        equip_issues = [i for i in issues if any(
+            kw in i.description.lower()
+            for kw in ["fume hood", "glovebox", "equipment", "ventilation", "spin"]
+        )]
+        other_issues = [i for i in issues if i not in tox_issues and i not in equip_issues]
+
+        # Some issues may belong to both — that's fine
+        tox_risk = max((i.risk_level for i in tox_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+        equip_risk = max((i.risk_level for i in equip_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+        other_risk = max((i.risk_level for i in other_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+
+        console.print("  [bold]☣️ Toxicologist reviewing...[/bold]")
+        reports.append(SafetyReport(
+            agent_name="Toxicologist",
+            overall_risk=tox_risk,
+            issues=tox_issues,
+            is_safe=len(tox_issues) == 0,
+            summary=f"Found {len(tox_issues)} toxicology issue(s)." if tox_issues else "No toxicology issues.",
+        ))
+
+        console.print("  [bold]⚙️ Instrument Manager reviewing...[/bold]")
+        reports.append(SafetyReport(
+            agent_name="Instrument Manager",
+            overall_risk=equip_risk,
+            issues=equip_issues,
+            is_safe=len(equip_issues) == 0,
+            summary=f"Found {len(equip_issues)} equipment issue(s)." if equip_issues else "Equipment checks passed.",
+        ))
+
+        console.print("  [bold]📦 Logistics Manager reviewing...[/bold]")
+        reports.append(SafetyReport(
+            agent_name="Logistics Manager",
+            overall_risk=other_risk,
+            issues=other_issues,
+            is_safe=len(other_issues) == 0,
+            summary=f"Found {len(other_issues)} logistics issue(s)." if other_issues else "Logistics feasible.",
+        ))
+
+        return reports
+
+    def _mock_arbitration(
+        self,
+        plan: SynthesisPlan,
+        report: SafetyReport,
+        round_number: int,
+        max_rounds: int,
+    ) -> tuple[ConsensusDecision, str, str]:
+        """Generate mock arbiter decision for demo mode."""
+        from chemconsensus.mock import MockLLM
+
+        if round_number > max_rounds:
+            return (
+                ConsensusDecision.ESCALATE,
+                f"Consensus not reached after {max_rounds} rounds.",
+                f"ALERT: Automated consensus failed after {max_rounds} rounds. Human review required.",
+            )
+
+        plan_json = plan.model_dump_json(exclude={"raw_response"})
+        report_json = report.model_dump_json(exclude={"raw_response"})
+        raw = MockLLM.generate_arbiter_decision(plan_json, report_json, round_number)
+        parsed = self.planner.parse_json_response(raw)
+
+        decision = ConsensusDecision(parsed.get("decision", "reject"))
+        reasoning = parsed.get("reasoning", "")
+        alert = parsed.get("human_alert_message", "")
+        return decision, reasoning, alert
+
+    # ── Display helpers ───────────────────────────────────────────
+
+    @staticmethod
+    def _display_plan_summary(plan: SynthesisPlan) -> None:
+        table = Table(title=f"📋 {plan.title}", show_lines=True)
+        table.add_column("Step", style="bold cyan", width=5)
+        table.add_column("Description", style="white")
+        table.add_column("Reagents", style="green")
+        table.add_column("Equipment", style="yellow")
+
+        for step in plan.steps:
+            reagents = ", ".join(r.name for r in step.reagents)
+            equipment = ", ".join(step.equipment)
+            table.add_row(
+                str(step.step_number),
+                step.description[:80],
+                reagents[:60],
+                equipment[:60],
+            )
+        console.print(table)
+
+    @staticmethod
+    def _display_safety_summary(report: SafetyReport) -> None:
+        risk_colors = {"low": "green", "medium": "yellow", "high": "red", "critical": "bold red"}
+        color = risk_colors.get(report.overall_risk.value, "white")
+        console.print(f"\n  Overall Risk: [{color}]{report.overall_risk.value.upper()}[/{color}]")
+        console.print(f"  Safe: {'✅' if report.is_safe else '❌'}")
+        console.print(f"  Summary: {report.summary[:200]}")
+        if report.issues:
+            console.print(f"  Issues ({len(report.issues)}):")
+            for issue in report.issues:
+                ic = risk_colors.get(issue.risk_level.value, "white")
+                console.print(
+                    f"    [{ic}]• [{issue.risk_level.value.upper()}] "
+                    f"{issue.description[:100]}[/{ic}]"
+                )
+
+    @staticmethod
+    def _display_decision(decision: ConsensusDecision, reasoning: str) -> None:
+        icons = {"approve": "✅", "reject": "🔄", "escalate": "🚨"}
+        icon = icons.get(decision.value, "❓")
+        console.print(f"\n  {icon} Decision: [bold]{decision.value.upper()}[/bold]")
+        console.print(f"  Reasoning: {reasoning[:300]}")

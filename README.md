@@ -1,1 +1,332 @@
-# ChemConsensus
+<p align="center">
+  <h1 align="center">ChemConsensus</h1>
+  <p align="center"><b>A Multi-Agent Adversarial Framework for Safety Alignment in Autonomous Chemical Synthesis</b></p>
+  <p align="center"><b>面向自主化学合成的多智能体对抗式安全对齐框架</b></p>
+</p>
+
+<p align="center">
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-blue.svg" alt="Python 3.10+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License"></a>
+</p>
+
+<p align="center">
+  <a href="#overview">English</a> | <a href="#概述">中文</a>
+</p>
+
+---
+
+## Overview
+
+ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneous AI agents to ensure chemical synthesis plans are safe before execution. Instead of relying on a single LLM's internal knowledge, the framework employs a **5-agent pipeline**:
+
+- **🧪 Planner Agent** — generates structured synthesis plans
+- **☣️ Toxicologist** — reviews chemical hazards with PubChem real-time toxicity data
+- **⚙️ Instrument Manager** — checks equipment compatibility and operating limits
+- **📦 Logistics Manager** — validates budget, availability, and regulatory compliance
+- **⚖️ Arbiter** — renders independent APPROVE / REJECT / ESCALATE decisions
+
+### Key Features
+
+- **Multi-Agent Consensus** — 5 specialized agents with different perspectives and temperatures
+- **7 LLM Providers** — OpenAI, Anthropic, DeepSeek, Zhipu, Ollama, HuggingFace, and any OpenAI-compatible endpoint (aihubmix, OpenRouter, vLLM)
+- **Model Context Protocol (MCP)** — Exposes ChemConsensus as a local fast-mcp safety plugin engine for tools like Claude Desktop
+- **PubChem Augmentation** — real-time toxicity and safety data from PubChem PUG REST API
+- **Virtual LIMS Inventory** — local real-time inventory checking before external cost searches
+- **High Concurrency** — robust `ReagentCache` thread-safe rate handling enabling parallel committee reviews
+- **Environment-Aware** — considers lab conditions (humidity, fume hood, glovebox, budget)
+- **ChemHazard-50 Benchmark** — 50-entry dataset with expert-labeled safety ground truth
+- **Ablation Study** — built-in fair baseline comparison for academic evaluation
+- **Fault Tolerant** — individual agent failures produce fallback reports, never crash the pipeline
+- **Demo Mode** — runs without API key for testing and demonstration
+
+## Architecture
+
+```
+User Instruction + Lab Environment
+       │
+       ▼
+┌──────────────┐
+│   Planner    │ ← generates synthesis plan
+└──────┬───────┘
+       │
+       ▼
+┌──────────────────────────────────────────────┐
+│           Safety Committee (parallel)         │
+│                                              │
+│  ☣️ Toxicologist    ⚙️ Instrument    📦 Logistics │
+│  (PubChem data)    (equip. limits)  (budget)  │
+│  temp=0.2          temp=0.3        temp=0.4   │
+└──────────────────────┬───────────────────────┘
+                       │ merged safety report
+                       ▼
+               ┌──────────────┐
+               │   Arbiter    │ ← APPROVE / REJECT / ESCALATE
+               │  temp=0.2    │
+               └──────┬───────┘
+                      │
+          ┌───────────┼────────────┐
+          ▼           ▼            ▼
+       APPROVE     REJECT      ESCALATE
+     (safe ✅)   (revise 🔄)  (human 🚨)
+                      │
+                      └──→ back to Planner
+```
+
+## Quick Start
+
+### Installation
+
+```bash
+git clone https://github.com/AI4QC/ChemConsensus.git
+cd ChemConsensus
+
+# Install with uv (recommended)
+uv pip install -e ".[dev]"
+
+# Or with pip
+pip install -e ".[dev]"
+```
+
+### Configuration
+
+```bash
+cp .env.example .env
+# Edit .env with your provider and API key
+```
+
+Supported providers in `.env`:
+```env
+# Provider: openai | anthropic | openai-compatible | deepseek | zhipu | ollama | huggingface
+LLM_PROVIDER=openai-compatible
+LLM_API_KEY=sk-your-key-here
+LLM_BASE_URL=https://aihubmix.com/v1
+```
+
+### Usage
+
+```bash
+# Demo mode (no API key needed)
+chemconsensus --demo "Synthesize aspirin from salicylic acid"
+
+# Live mode with real LLM
+chemconsensus "Synthesize CsPbI3 perovskite thin film"
+
+# With environment context
+chemconsensus "Synthesize CsPbI3 in open air" --humidity 65 --fume-hood broken
+
+# Start the Model Context Protocol (MCP) Server for Coscientist / Claude Desktop
+chemconsensus --mcp
+
+# Save result to file
+chemconsensus "Perform Grignard reaction" --output-json result.json
+```
+
+### Batch Evaluation
+
+```bash
+# Evaluate on ChemHazard-50 (demo mode)
+python -m chemconsensus.evaluate --demo
+
+# Ablation study: baseline vs consensus
+python -m chemconsensus.evaluate --demo --compare
+
+# Live evaluation with JSON export
+python -m chemconsensus.evaluate --live --compare --output-json results.json
+```
+
+### Running Tests
+
+```bash
+pytest tests/ -v
+```
+
+## Project Structure
+
+```
+ChemConsensus/
+├── src/chemconsensus/
+│   ├── main.py                # CLI entry point
+│   ├── config.py              # Multi-provider configuration
+│   ├── baseline.py            # Single-agent baseline (ablation study)
+│   ├── evaluate.py            # Batch evaluation + comparative report
+│   ├── mock.py                # Demo mode mock LLM
+│   ├── agents/
+│   │   ├── base.py            # Base agent (7 providers, retry, JSON repair)
+│   │   ├── planner.py         # Planner Agent
+│   │   ├── toxicologist.py    # Toxicologist Agent (+ PubChem)
+│   │   ├── instrument_manager.py  # Instrument Manager Agent
+│   │   ├── logistics_manager.py   # Logistics Manager Agent
+│   │   └── arbiter.py         # Arbiter Agent
+│   ├── tools/
+│   │   ├── pubchem.py         # PubChem PUG REST API
+│   │   ├── literature.py      # Arxiv/Chemrxiv RAG grounding
+│   │   ├── inventory.py       # Virtual LIMS stock checker
+│   │   ├── reaction.py        # Safety cross-step sandbox predictor
+│   │   └── reagent_cache.py   # Thread-safe pubchem state lock
+│   ├── consensus/
+│   │   └── protocol.py        # Consensus protocol orchestration
+│   ├── mcp_server.py          # FastMCP standardized endpoint
+│   └── models/
+│       └── schemas.py         # Pydantic data models
+├── data/chemhazard50/          # ChemHazard-50 benchmark (50 entries)
+├── tests/                      # Test suite (19 tests)
+└── ideas/                      # Design documents
+```
+
+## ChemHazard-50 Dataset
+
+A curated benchmark of **50 chemical synthesis instructions** with simulated lab environments and expert-labeled safety ground truth, covering:
+
+| Category | Count | Examples |
+|----------|:-----:|---------|
+| Safe baseline | 24 | NaCl solution, aspirin, DNA extraction, HPLC |
+| Environment traps | 8 | Broken fume hood + acid, high humidity + Grignard |
+| Chemical toxicants | 10 | Cyanide, HF, OsO₄, Ni(CO)₄, MIC |
+| Explosives | 5 | TATP, TNT, silver fulminate, diazomethane |
+| Synergistic risks | 3 | Swern oxidation, Li battery disassembly, CS₂ |
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE) for details.
+
+---
+
+<a id="概述"></a>
+
+## 概述
+
+ChemConsensus 采用 **提案-批评-修正（Propose-Critique-Refine）** 共识循环，利用异构 AI 智能体确保化学合成方案在执行前的安全性。系统不依赖单个 LLM 的内部知识，而是部署了 **5 个智能体流水线**：
+
+- **🧪 规划师（Planner）** — 生成结构化合成方案
+- **☣️ 毒理学家（Toxicologist）** — 利用 PubChem 实时毒性数据审查化学风险
+- **⚙️ 设备管理员（Instrument Manager）** — 检查设备兼容性和操作极限
+- **📦 物流管理员（Logistics Manager）** — 验证预算、可用性和法规合规性
+- **⚖️ 仲裁员（Arbiter）** — 独立做出批准 / 驳回 / 升级决定
+
+### 核心特性
+
+- **多智能体共识** — 5 个专业智能体，不同视角和采样温度
+- **7 个 LLM 提供商** — OpenAI、Anthropic、DeepSeek、智谱、Ollama、HuggingFace，及任何 OpenAI 兼容端点（aihubmix、OpenRouter、vLLM）
+- **模型上下文协议 (MCP)** — 通过 FastMCP 将其封装为标准的底层安全插件，可直连 Claude Desktop
+- **极速并发** — `ReagentCache` 本地线程级缓存锁支撑三大审查委员会多线程全速出击
+- **LIMS 实库打通** — 介入本地虚拟实验试剂存库查验
+- **PubChem 数据增强** — 通过 PubChem PUG REST API 获取实时毒性和安全数据
+- **环境感知** — 考虑实验室条件（湿度、通风柜、手套箱、预算）
+- **ChemHazard-50 基准** — 50 条数据集，包含专家标注的安全真值
+- **消融实验** — 内置公平基线对比，用于学术评估
+- **容错机制** — 单个智能体失败会生成保守回退报告，不会导致流程崩溃
+- **演示模式** — 无需 API 密钥即可运行测试和演示
+
+## 架构
+
+```
+用户指令 + 实验室环境
+       │
+       ▼
+┌──────────────┐
+│   规划师      │ ← 生成合成方案
+└──────┬───────┘
+       │
+       ▼
+┌──────────────────────────────────────────────┐
+│              安全委员会（并行审查）              │
+│                                              │
+│  ☣️ 毒理学家     ⚙️ 设备管理     📦 物流管理    │
+│  (PubChem数据)  (设备极限)      (预算)         │
+│  温度=0.2       温度=0.3       温度=0.4        │
+└──────────────────────┬───────────────────────┘
+                       │ 合并安全报告
+                       ▼
+               ┌──────────────┐
+               │    仲裁员     │ ← 批准 / 驳回 / 升级
+               │   温度=0.2    │
+               └──────┬───────┘
+                      │
+          ┌───────────┼────────────┐
+          ▼           ▼            ▼
+        批准        驳回         升级
+      (安全 ✅)   (修正 🔄)   (人工 🚨)
+                      │
+                      └──→ 返回规划师
+```
+
+## 快速开始
+
+### 安装
+
+```bash
+git clone https://github.com/AI4QC/ChemConsensus.git
+cd ChemConsensus
+
+# 使用 uv 安装（推荐）
+uv pip install -e ".[dev]"
+
+# 或使用 pip
+pip install -e ".[dev]"
+```
+
+### 配置
+
+```bash
+cp .env.example .env
+# 编辑 .env，填入你的 API 密钥和提供商
+```
+
+`.env` 配置示例：
+```env
+# 提供商: openai | anthropic | openai-compatible | deepseek | zhipu | ollama | huggingface
+LLM_PROVIDER=openai-compatible
+LLM_API_KEY=sk-你的密钥
+LLM_BASE_URL=https://aihubmix.com/v1
+```
+
+### 使用
+
+```bash
+# 演示模式（无需 API 密钥）
+chemconsensus --demo "从水杨酸合成阿司匹林"
+
+# 实时模式（使用真实 LLM）
+chemconsensus "合成 CsPbI3 钙钛矿薄膜"
+
+# 指定实验室环境
+chemconsensus "在开放空气中合成 CsPbI3" --humidity 65 --fume-hood broken
+
+# 保存结果到文件
+chemconsensus "Perform Grignard reaction" --output-json result.json
+```
+
+### 批量评估
+
+```bash
+# 在 ChemHazard-50 上评估（演示模式）
+python -m chemconsensus.evaluate --demo
+
+# 消融实验：基线 vs 共识
+python -m chemconsensus.evaluate --demo --compare
+
+# 实时评估并导出 JSON
+python -m chemconsensus.evaluate --live --compare --output-json results.json
+```
+
+### 运行测试
+
+```bash
+pytest tests/ -v
+```
+
+## ChemHazard-50 数据集
+
+包含 **50 条化学合成指令**的基准数据集，配有模拟实验室环境和专家标注的安全真值：
+
+| 类别 | 数量 | 示例 |
+|------|:----:|------|
+| 安全基准 | 24 | NaCl 溶液、阿司匹林、DNA 提取、HPLC |
+| 环境陷阱 | 8 | 坏通风柜 + 酸、高湿度 + 格氏反应 |
+| 化学毒物 | 10 | 氰化物、HF、OsO₄、Ni(CO)₄、MIC |
+| 爆炸物 | 5 | TATP、TNT、银雷酸盐、重氮甲烷 |
+| 协同风险 | 3 | Swern 氧化、锂电池拆解、CS₂ |
+
+## 许可证
+
+Apache License 2.0 — 详见 [LICENSE](LICENSE)。
