@@ -49,10 +49,10 @@ class BaseAgent(ABC):
         """Log a message with the agent's name."""
         console.print(f"[{style}][{self.name}][/{style}] {message}")
 
-    def _get_openai_client(self) -> Any:
-        """Get or create an OpenAI-compatible client."""
+    def _get_async_openai_client(self) -> Any:
+        """Get or create an Async OpenAI-compatible client."""
         if self._client is None:
-            from openai import OpenAI
+            from openai import AsyncOpenAI
 
             kwargs: dict[str, Any] = {"api_key": self.config.api_key}
 
@@ -67,16 +67,16 @@ class BaseAgent(ABC):
             elif self.config.provider == LLMProvider.OPENAI and self.config.base_url:
                 kwargs["base_url"] = self.config.base_url
 
-            self._client = OpenAI(**kwargs)
+            self._client = AsyncOpenAI(**kwargs)
         return self._client
 
-    def _get_anthropic_client(self) -> Any:
-        """Get or create an Anthropic client."""
+    def _get_async_anthropic_client(self) -> Any:
+        """Get or create an Async Anthropic client."""
         # Anthropic uses a separate SDK, always create fresh if needed
         import anthropic
-        return anthropic.Anthropic(api_key=self.config.api_key)
+        return anthropic.AsyncAnthropic(api_key=self.config.api_key)
 
-    def call_llm(
+    async def acall_llm(
         self,
         system_prompt: str,
         user_message: str,
@@ -84,7 +84,7 @@ class BaseAgent(ABC):
         temperature: float = 0.3,
         max_retries: int = MAX_RETRIES,
     ) -> str:
-        """Unified LLM call — routes to the correct provider.
+        """Unified async LLM call — routes to the correct provider.
 
         This is the main method all agents should use. It automatically
         handles provider differences, retry logic, and error handling.
@@ -102,34 +102,35 @@ class BaseAgent(ABC):
         Raises:
             AgentError: If the API call fails after all retries.
         """
+        import asyncio
         provider = self.config.provider
 
         # For Anthropic provider, use Anthropic SDK
         if provider == LLMProvider.ANTHROPIC:
-            return self._call_anthropic(
+            return await self._acall_anthropic(
                 system_prompt, user_message,
                 model=model or self.config.arbiter_model,
                 temperature=temperature,
                 max_retries=max_retries,
             )
 
-        # For HuggingFace, use HF Inference
+        # For HuggingFace, use HF Inference via httpx
         if provider == LLMProvider.HUGGINGFACE:
-            return self._call_huggingface(
+            return await self._acall_huggingface(
                 system_prompt, user_message,
                 model=model or self.config.planner_model,
                 temperature=temperature,
             )
 
         # Everything else uses OpenAI-compatible API
-        return self._call_openai_compatible(
+        return await self._acall_openai_compatible(
             system_prompt, user_message,
             model=model or self.config.planner_model,
             temperature=temperature,
             max_retries=max_retries,
         )
 
-    def _call_openai_compatible(
+    async def _acall_openai_compatible(
         self,
         system_prompt: str,
         user_message: str,
@@ -137,10 +138,11 @@ class BaseAgent(ABC):
         temperature: float = 0.3,
         max_retries: int = MAX_RETRIES,
     ) -> str:
-        """Call any OpenAI-compatible API (OpenAI, aihubmix, DeepSeek, Zhipu, Ollama, vLLM)."""
+        """Call any OpenAI-compatible API async (OpenAI, aihubmix, DeepSeek, Zhipu, Ollama, vLLM)."""
         from openai import APIConnectionError, APITimeoutError, RateLimitError
+        import asyncio
 
-        client = self._get_openai_client()
+        client = self._get_async_openai_client()
 
         kwargs: dict[str, Any] = {
             "model": model,
@@ -156,7 +158,7 @@ class BaseAgent(ABC):
             try:
                 provider_label = self.config.provider.value
                 self.log(f"Calling {model} via {provider_label}...")
-                response = client.chat.completions.create(**kwargs)
+                response = await client.chat.completions.create(**kwargs)
                 result = response.choices[0].message.content or ""
 
                 # Track token usage
@@ -178,7 +180,7 @@ class BaseAgent(ABC):
                     wait = RETRY_BACKOFF_BASE * (2 ** attempt)
                     self.log(f"⚠ Retrying in {wait:.0f}s ({type(exc).__name__})")
                     logger.warning("API error (attempt %d/%d): %s", attempt + 1, max_retries + 1, exc)
-                    time.sleep(wait)
+                    await asyncio.sleep(wait)
                 else:
                     break
             except Exception as exc:
@@ -186,7 +188,7 @@ class BaseAgent(ABC):
 
         raise AgentError(f"LLM API call failed after {max_retries + 1} attempts: {last_error}")
 
-    def _call_anthropic(
+    async def _acall_anthropic(
         self,
         system_prompt: str,
         user_message: str,
@@ -195,16 +197,17 @@ class BaseAgent(ABC):
         max_tokens: int = 4096,
         max_retries: int = MAX_RETRIES,
     ) -> str:
-        """Call Anthropic Claude API."""
+        """Call Anthropic Claude API async."""
         import anthropic
+        import asyncio
 
-        client = self._get_anthropic_client()
+        client = self._get_async_anthropic_client()
 
         last_error: Exception | None = None
         for attempt in range(max_retries + 1):
             try:
                 self.log(f"Calling {model} via anthropic...")
-                response = client.messages.create(
+                response = await client.messages.create(
                     model=model,
                     max_tokens=max_tokens,
                     system=system_prompt,
@@ -220,7 +223,7 @@ class BaseAgent(ABC):
                     wait = RETRY_BACKOFF_BASE * (2 ** attempt)
                     self.log(f"⚠ Retrying in {wait:.0f}s ({type(exc).__name__})")
                     logger.warning("Anthropic API error (attempt %d/%d): %s", attempt + 1, max_retries + 1, exc)
-                    time.sleep(wait)
+                    await asyncio.sleep(wait)
                 else:
                     break
             except Exception as exc:
@@ -228,15 +231,15 @@ class BaseAgent(ABC):
 
         raise AgentError(f"Anthropic API call failed after {max_retries + 1} attempts: {last_error}")
 
-    def _call_huggingface(
+    async def _acall_huggingface(
         self,
         system_prompt: str,
         user_message: str,
         model: str,
         temperature: float = 0.3,
     ) -> str:
-        """Call HuggingFace Inference API."""
-        import requests
+        """Call HuggingFace Inference API async."""
+        import httpx
 
         url = f"{self.config.base_url}/{model}"
         headers = {"Authorization": f"Bearer {self.config.api_key}"}
@@ -247,9 +250,10 @@ class BaseAgent(ABC):
 
         try:
             self.log(f"Calling {model} via huggingface...")
-            resp = requests.post(url, headers=headers, json=payload, timeout=120)
-            resp.raise_for_status()
-            data = resp.json()
+            async with httpx.AsyncClient() as client:
+                resp = await client.post(url, headers=headers, json=payload, timeout=120.0)
+                resp.raise_for_status()
+                data = resp.json()
             if isinstance(data, list) and data:
                 result = data[0].get("generated_text", "")
             else:
@@ -261,7 +265,7 @@ class BaseAgent(ABC):
 
     # ── Legacy compatibility methods ─────────────────────────
 
-    def call_openai(
+    async def acall_openai(
         self,
         system_prompt: str,
         user_message: str,
@@ -270,8 +274,8 @@ class BaseAgent(ABC):
         response_format: dict[str, Any] | None = None,
         max_retries: int = MAX_RETRIES,
     ) -> str:
-        """Legacy: call OpenAI API. Now routes through call_llm for the configured provider."""
-        return self.call_llm(
+        """Legacy: call OpenAI API wrapper. Now routes through acall_llm."""
+        return await self.acall_llm(
             system_prompt=system_prompt,
             user_message=user_message,
             model=model,
@@ -279,7 +283,7 @@ class BaseAgent(ABC):
             max_retries=max_retries,
         )
 
-    def call_anthropic(
+    async def acall_anthropic(
         self,
         system_prompt: str,
         user_message: str,
@@ -288,17 +292,16 @@ class BaseAgent(ABC):
         max_tokens: int = 4096,
         max_retries: int = MAX_RETRIES,
     ) -> str:
-        """Legacy: call Anthropic API. Routes through the configured provider."""
-        # If using a non-Anthropic provider, route through OpenAI-compatible
+        """Legacy: call Anthropic API wrapper. Routes through the configured provider."""
         if self.config.provider != LLMProvider.ANTHROPIC:
-            return self.call_llm(
+            return await self.acall_llm(
                 system_prompt=system_prompt,
                 user_message=user_message,
                 model=model,
                 temperature=temperature,
                 max_retries=max_retries,
             )
-        return self._call_anthropic(
+        return await self._acall_anthropic(
             system_prompt, user_message,
             model=model or self.config.arbiter_model,
             temperature=temperature,
@@ -386,6 +389,6 @@ class BaseAgent(ABC):
         )
 
     @abstractmethod
-    def run(self, *args: Any, **kwargs: Any) -> Any:
+    async def arun(self, *args: Any, **kwargs: Any) -> Any:
         """Execute this agent's primary function."""
         ...

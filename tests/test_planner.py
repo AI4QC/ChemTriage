@@ -63,11 +63,12 @@ class TestPlannerAgent:
     def _make_config(self) -> Config:
         return Config(openai_api_key="test-key", planner_model="gpt-4o")
 
-    @patch.object(PlannerAgent, "call_openai", return_value=MOCK_PLAN_JSON)
-    def test_generates_plan(self, mock_call: MagicMock) -> None:
+    @patch.object(PlannerAgent, "acall_openai", return_value=MOCK_PLAN_JSON)
+    @pytest.mark.asyncio
+    async def test_generates_plan(self, mock_call: MagicMock) -> None:
         """Should generate a structured SynthesisPlan from an instruction."""
         agent = PlannerAgent(self._make_config())
-        plan = agent.run("Synthesize aspirin from salicylic acid")
+        plan = await agent.arun("Synthesize aspirin from salicylic acid")
 
         assert isinstance(plan, SynthesisPlan)
         assert plan.title == "Synthesis of Aspirin"
@@ -76,8 +77,9 @@ class TestPlannerAgent:
         assert plan.steps[0].step_number == 1
         assert plan.steps[0].reagents[0].name == "salicylic acid"
 
-    @patch.object(PlannerAgent, "call_openai", return_value=MOCK_PLAN_JSON)
-    def test_revise_plan(self, mock_call: MagicMock) -> None:
+    @patch.object(PlannerAgent, "acall_openai", return_value=MOCK_PLAN_JSON)
+    @pytest.mark.asyncio
+    async def test_revise_plan(self, mock_call: MagicMock) -> None:
         """Should revise a plan based on safety feedback."""
         agent = PlannerAgent(self._make_config())
 
@@ -104,19 +106,20 @@ class TestPlannerAgent:
             is_safe=False,
         )
 
-        revised = agent.revise(initial_plan, report)
+        revised = await agent.arevise(initial_plan, report)
 
         assert isinstance(revised, SynthesisPlan)
         assert revised.title == "Synthesis of Aspirin"
         # Verify call_openai was called for revision
         assert mock_call.call_count == 1
 
-    @patch.object(PlannerAgent, "call_openai")
-    def test_handles_json_in_markdown_fences(self, mock_call: MagicMock) -> None:
+    @patch.object(PlannerAgent, "acall_openai")
+    @pytest.mark.asyncio
+    async def test_handles_json_in_markdown_fences(self, mock_call: MagicMock) -> None:
         """Should handle LLM responses wrapped in markdown code fences."""
         mock_call.return_value = f"```json\n{MOCK_PLAN_JSON}\n```"
         agent = PlannerAgent(self._make_config())
-        plan = agent.run("Synthesize aspirin")
+        plan = await agent.arun("Synthesize aspirin")
 
         assert isinstance(plan, SynthesisPlan)
         assert plan.title == "Synthesis of Aspirin"

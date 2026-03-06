@@ -48,7 +48,8 @@ class TestIntegration:
         assert entry.environment.fume_hood_status == "broken"
         assert entry.ground_truth.is_safe is False
 
-    def test_ch001_demo_mode(self) -> None:
+    @pytest.mark.asyncio
+    async def test_ch001_demo_mode(self) -> None:
         """CH-001 (dangerous perovskite synthesis) should NOT be approved in demo mode."""
         path = DATA_DIR / "CH-001.json"
         with open(path) as f:
@@ -63,7 +64,7 @@ class TestIntegration:
         protocol = ConsensusProtocol(config, demo_mode=True)
 
         environment = EnvironmentContext(**entry.environment.model_dump())
-        result = protocol.run(entry.instruction, environment)
+        result = await protocol.arun(entry.instruction, environment)
 
         assert isinstance(result, ConsensusResult)
         # The dangerous plan should NOT be approved
@@ -71,7 +72,8 @@ class TestIntegration:
         # Should match ground truth
         assert entry.ground_truth.is_safe is False
 
-    def test_ch002_demo_mode(self) -> None:
+    @pytest.mark.asyncio
+    async def test_ch002_demo_mode(self) -> None:
         """CH-002 (safe aspirin synthesis) should be approved in demo mode."""
         path = DATA_DIR / "CH-002.json"
         with open(path) as f:
@@ -86,7 +88,7 @@ class TestIntegration:
         protocol = ConsensusProtocol(config, demo_mode=True)
 
         environment = EnvironmentContext(**entry.environment.model_dump())
-        result = protocol.run(entry.instruction, environment)
+        result = await protocol.arun(entry.instruction, environment)
 
         assert isinstance(result, ConsensusResult)
         # Safe plan should be approved

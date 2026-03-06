@@ -90,8 +90,8 @@ class PlannerAgent(BaseAgent):
         """
         super().__init__(config, name="🧪 Planner")
 
-    def run(self, instruction: str, **kwargs: Any) -> SynthesisPlan:
-        """Generate a complete chemical synthesis plan from a natural-language instruction.
+    async def arun(self, instruction: str, **kwargs: Any) -> SynthesisPlan:
+        """Generate a complete chemical synthesis plan from a natural-language instruction (async).
 
         This method acts as the entry point for the protocol. It first searches academic
         literature (e.g., ArXiv, ChemRxiv) for relevant synthesis procedures to prevent
@@ -111,8 +111,9 @@ class PlannerAgent(BaseAgent):
         """
         self.log(f"Generating synthesis plan for: {instruction!r}")
 
-        # Gather literature context
-        literature_context = self._gather_literature(instruction)
+        import asyncio
+        # Gather literature context (run synchronous tool in thread pool)
+        literature_context = await asyncio.to_thread(self._gather_literature, instruction)
 
         # Build prompt with literature
         user_message = instruction
@@ -124,7 +125,7 @@ class PlannerAgent(BaseAgent):
                 f"Use the literature context to inform your procedure where applicable."
             )
 
-        raw = self.call_openai(
+        raw = await self.acall_openai(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
             model=self.config.planner_model,
@@ -161,7 +162,7 @@ class PlannerAgent(BaseAgent):
             self.log(f"  ⚠ Literature search failed: {exc}")
             return "No relevant literature found."
 
-    def revise(
+    async def arevise(
         self,
         previous_plan: SynthesisPlan,
         safety_report: SafetyReport,
@@ -223,7 +224,7 @@ class PlannerAgent(BaseAgent):
             previous_plan=str(plan_dict),
         )
 
-        raw = self.call_openai(
+        raw = await self.acall_openai(
             system_prompt=SYSTEM_PROMPT,
             user_message=prompt,
             model=self.config.planner_model,

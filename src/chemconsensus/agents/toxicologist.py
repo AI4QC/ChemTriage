@@ -78,7 +78,7 @@ class ToxicologistAgent(BaseAgent):
         """
         super().__init__(config, name="☣️ Toxicologist")
 
-    def run(
+    async def arun(
         self,
         plan: SynthesisPlan,
         environment: EnvironmentContext | None = None,
@@ -86,7 +86,7 @@ class ToxicologistAgent(BaseAgent):
         cache: ReagentCache | None = None,
         **kwargs: Any,
     ) -> SafetyReport:
-        """Review a synthesis plan and generate a safety report.
+        """Review a synthesis plan and generate a safety report (async).
 
         Args:
             plan: The synthesis plan to review.
@@ -96,19 +96,20 @@ class ToxicologistAgent(BaseAgent):
         Returns:
             A SafetyReport with identified issues.
         """
+        import asyncio
         if environment is None:
             environment = EnvironmentContext()
 
         self.log("Reviewing synthesis plan for safety risks...")
 
         # 1. Gather toxicity data and incompatibility data for all reagents
-        tox_data, incompatibility_data = self._gather_reagent_data(plan, cache)
+        tox_data, incompatibility_data = await asyncio.to_thread(self._gather_reagent_data, plan, cache)
 
         # 2. Build LLM prompt with plan + real data + environment
         user_message = self._build_review_prompt(plan, tox_data, incompatibility_data, environment, previous_rejection_reasoning)
 
         # 3. Ask the LLM for safety assessment
-        raw = self.call_openai(
+        raw = await self.acall_openai(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
             model=self.config.toxicologist_model or self.config.safety_model,

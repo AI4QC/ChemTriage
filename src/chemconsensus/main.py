@@ -192,7 +192,8 @@ def main(argv: list[str] | None = None) -> int:
     # Run consensus
     protocol = ConsensusProtocol(config, demo_mode=demo_mode)
     try:
-        result = protocol.run(args.instruction, environment)
+        import asyncio
+        result = asyncio.run(protocol.arun(args.instruction, environment))
     except Exception as exc:
         console.print(f"[bold red]Error during consensus loop:[/bold red] {exc}")
         console.print_exception(show_locals=False)

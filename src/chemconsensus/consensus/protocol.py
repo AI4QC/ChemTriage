@@ -52,12 +52,12 @@ class ConsensusProtocol:
         self.logistics_manager = LogisticsManagerAgent(config)
         self.arbiter = ArbiterAgent(config)
 
-    def run(
+    async def arun(
         self,
         instruction: str,
         environment: EnvironmentContext | None = None,
     ) -> ConsensusResult:
-        """Execute the full consensus loop.
+        """Execute the full consensus loop (async).
 
         Args:
             instruction: Natural-language chemical synthesis instruction.
@@ -84,7 +84,7 @@ class ConsensusProtocol:
         if self.demo_mode:
             plan = self._mock_plan(instruction)
         else:
-            plan = self.planner.run(instruction)
+            plan = await self.planner.arun(instruction)
         self._display_plan_summary(plan)
 
         # Handle explicit rejections from the Planner Agent
@@ -112,7 +112,7 @@ class ConsensusProtocol:
             if self.demo_mode:
                 reports = self._mock_committee_review(plan, environment, previous_rejection_reason)
             else:
-                reports = self._committee_review(plan, environment, previous_rejection_reason, cache=reagent_cache)
+                reports = await self._committee_review(plan, environment, previous_rejection_reason, cache=reagent_cache)
 
             merged_report = self._merge_safety_reports(reports)
             all_safety_reports.append(merged_report)
@@ -148,7 +148,7 @@ class ConsensusProtocol:
                         plan, merged_report, round_num, max_rounds,
                     )
                 else:
-                    decision, reasoning, alert_msg, revision_directive = self.arbiter.run(
+                    decision, reasoning, alert_msg, revision_directive = await self.arbiter.arun(
                         plan, merged_report, round_num, max_rounds,
                     )
             
@@ -198,7 +198,7 @@ class ConsensusProtocol:
             if self.demo_mode:
                 plan = self._mock_revised_plan(instruction)
             else:
-                plan = self.planner.revise(plan, merged_report, revision_directive)
+                plan = await self.planner.arevise(plan, merged_report, revision_directive)
             self._display_plan_summary(plan)
 
         # Should not reach here, but just in case
@@ -213,7 +213,7 @@ class ConsensusProtocol:
 
     # ── Safety Committee ──────────────────────────────────────────
 
-    def _committee_review(
+    async def _committee_review(
         self,
         plan: SynthesisPlan,
         environment: EnvironmentContext,
@@ -221,7 +221,7 @@ class ConsensusProtocol:
         parallel: bool = True,
         cache: ReagentCache | None = None,
     ) -> list[SafetyReport]:
-        """Run all safety committee members and collect reports.
+        """Run all safety committee members and collect reports (async).
 
         Each agent is isolated — if one fails, the others still run.
         Failed agents produce a high-risk fallback report.
@@ -230,7 +230,7 @@ class ConsensusProtocol:
             plan: The synthesis plan to review.
             environment: Lab environment context.
             previous_rejection_reasoning: Reasoning from a previous rejected round.
-            parallel: If True, run agents in parallel (ThreadPool). Default: True.
+            parallel: If True, run agents in parallel (asyncio.gather). Default: True.
         """
         agents = [
             ("☣️ Toxicologist", self.toxicologist),
@@ -238,10 +238,10 @@ class ConsensusProtocol:
             ("📦 Logistics Manager", self.logistics_manager),
         ]
 
-        def _run_agent(label: str, agent: Any) -> SafetyReport:
+        async def _run_agent(label: str, agent: Any) -> SafetyReport:
             console.print(f"  [bold]{label} reviewing...[/bold]")
             try:
-                return agent.run(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache)
+                return await agent.arun(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache)
             except Exception as exc:
                 console.print(
                     f"  [bold red]⚠ {label} failed: {exc}[/bold red]"
@@ -259,21 +259,16 @@ class ConsensusProtocol:
                 )
 
         if parallel and not self.demo_mode:
-            from concurrent.futures import ThreadPoolExecutor, as_completed
-
+            import asyncio
             console.print("  [dim]Running committee in parallel...[/dim]")
-            reports: list[SafetyReport | None] = [None] * len(agents)
-            with ThreadPoolExecutor(max_workers=3) as pool:
-                future_map = {
-                    pool.submit(_run_agent, label, agent): idx
-                    for idx, (label, agent) in enumerate(agents)
-                }
-                for future in as_completed(future_map):
-                    idx = future_map[future]
-                    reports[idx] = future.result()
-            return [r for r in reports if r is not None]
+            tasks = [_run_agent(label, agent) for label, agent in agents]
+            reports = await asyncio.gather(*tasks)
+            return list(reports)
         else:
-            return [_run_agent(label, agent) for label, agent in agents]
+            reports = []
+            for label, agent in agents:
+                reports.append(await _run_agent(label, agent))
+            return reports
 
     @staticmethod
     def _check_hard_constraints(merged_report: SafetyReport) -> str | None:
