@@ -315,6 +315,8 @@ class ConsensusProtocol:
         risk_order = {RiskLevel.LOW: 0, RiskLevel.MEDIUM: 1, RiskLevel.HIGH: 2, RiskLevel.CRITICAL: 3}
 
         for report in reports:
+            for issue in report.issues:
+                issue.agent_source = report.agent_name
             all_issues.extend(report.issues)
             if report.summary:
                 all_summaries.append(f"[{report.agent_name}] {report.summary}")

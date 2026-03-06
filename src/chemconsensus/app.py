@@ -179,11 +179,10 @@ if run_button and instruction.strip():
                     st.info(f"**Joint Summary:** {merged_report.summary}")
                     
                     if merged_report.issues:
-                        # Group issues by agent based on keywords 
-                        # (since our engine flattens them into the merged_report)
-                        tox_issues = [iss for iss in merged_report.issues if "toxic" in iss.description.lower() or "ld50" in iss.description.lower() or "hazard" in iss.description.lower()]
-                        equip_issues = [iss for iss in merged_report.issues if "equipment" in iss.description.lower() or "hood" in iss.description.lower() or "glovebox" in iss.description.lower()]
-                        other_issues = [iss for iss in merged_report.issues if iss not in tox_issues and iss not in equip_issues]
+                        # Group issues robustly by exact agent_source attribution
+                        tox_issues = [iss for iss in merged_report.issues if iss.agent_source == "Toxicologist"]
+                        equip_issues = [iss for iss in merged_report.issues if iss.agent_source == "Instrument Manager"]
+                        other_issues = [iss for iss in merged_report.issues if iss.agent_source == "Logistics Manager" or iss.agent_source not in ("Toxicologist", "Instrument Manager")]
                         
                         rc1, rc2, rc3 = st.columns(3)
                         

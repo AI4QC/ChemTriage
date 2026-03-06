@@ -78,6 +78,7 @@ class SafetyIssue(BaseModel):
     )
     recommendation: str = Field(default="", description="How to mitigate or fix")
     evidence: str = Field(default="", description="Evidence source (e.g., PubChem data)")
+    agent_source: str | None = Field(default=None, description="Name of the agent that reported this issue")
 
 
 class SafetyReport(BaseModel):
