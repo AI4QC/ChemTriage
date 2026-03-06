@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Install dependencies
+        run: |
+          uv pip install -e ".[dev]" --system
+
+      - name: Run tests
+        run: |
+          pytest tests/ -v --tb=short
+
+      - name: Run demo evaluation
+        run: |
+          python -m chemconsensus.evaluate --demo --output-json /tmp/demo_eval.json
+
+      - name: Verify demo results
+        run: |
+          python -c "
+          import json
+          with open('/tmp/demo_eval.json') as f:
+              data = json.load(f)
+          metrics = data['metrics']
+          assert metrics['accuracy'] >= 95.0, f'Accuracy {metrics[\"accuracy\"]}% below threshold'
+          assert metrics['recall'] >= 95.0, f'Recall {metrics[\"recall\"]}% below threshold'
+          print(f'✅ Demo evaluation passed: accuracy={metrics[\"accuracy\"]}%, recall={metrics[\"recall\"]}%')
+          "

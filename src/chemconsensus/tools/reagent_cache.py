@@ -1,0 +1,96 @@
+"""Shared PubChem data cache for cross-agent data sharing.
+
+Provides a thread-safe, per-run cache that stores PubChem query results
+so that multiple agents (Toxicologist, Logistics Manager, etc.) don't
+make duplicate API calls for the same reagents.
+"""
+
+from __future__ import annotations
+
+import logging
+import threading
+from dataclasses import dataclass, field
+from typing import Any
+
+from chemconsensus.tools.pubchem import (
+    CompoundInfo,
+    PhysicalProperties,
+    PubChemError,
+    ToxicityData,
+    get_compound_by_name,
+    get_physical_properties,
+    get_toxicity,
+)
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class ReagentEntry:
+    """Cached data for a single reagent."""
+
+    compound: CompoundInfo | None = None
+    toxicity: ToxicityData | None = None
+    physical: PhysicalProperties | None = None
+    error: str | None = None
+
+
+class ReagentCache:
+    """Thread-safe per-run cache for PubChem reagent data.
+
+    Usage:
+        cache = ReagentCache()
+        entry = cache.get_or_fetch("ethanol")
+        # entry.compound, entry.toxicity, entry.physical are populated
+    """
+
+    def __init__(self) -> None:
+        self._data: dict[str, ReagentEntry] = {}
+        self._lock = threading.Lock()
+
+    def get_or_fetch(self, reagent_name: str) -> ReagentEntry:
+        """Get cached data or fetch from PubChem.
+
+        Thread-safe: only the first caller for a given reagent will
+        make the API call; subsequent callers get the cached result.
+        """
+        # Fast path: already cached
+        with self._lock:
+            if reagent_name in self._data:
+                return self._data[reagent_name]
+
+        # Slow path: fetch from PubChem (outside lock to avoid blocking)
+        entry = ReagentEntry()
+        try:
+            compound = get_compound_by_name(reagent_name)
+            entry.compound = compound
+
+            try:
+                entry.toxicity = get_toxicity(compound.cid)
+            except PubChemError as exc:
+                logger.warning("Toxicity lookup failed for '%s': %s", reagent_name, exc)
+
+            try:
+                entry.physical = get_physical_properties(compound.cid)
+            except PubChemError as exc:
+                logger.warning("Physical properties lookup failed for '%s': %s", reagent_name, exc)
+
+        except PubChemError as exc:
+            logger.warning("Compound lookup failed for '%s': %s", reagent_name, exc)
+            entry.error = str(exc)
+
+        # Store result (if another thread already stored it, use theirs)
+        with self._lock:
+            if reagent_name not in self._data:
+                self._data[reagent_name] = entry
+            return self._data[reagent_name]
+
+    def get_all_names(self) -> list[str]:
+        """Return all cached reagent names."""
+        with self._lock:
+            return list(self._data.keys())
+
+    def prefetch(self, names: list[str]) -> None:
+        """Prefetch data for a list of reagent names."""
+        for name in names:
+            self.get_or_fetch(name)

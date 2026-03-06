@@ -1,0 +1,40 @@
+services:
+  chemconsensus:
+    build: .
+    env_file: .env
+    volumes:
+      - ./results:/app/results
+      - ./data:/app/data
+    entrypoint: ["python", "-m", "chemconsensus.main"]
+    command: ["--help"]
+
+  evaluate-demo:
+    build: .
+    volumes:
+      - ./results:/app/results
+    entrypoint: ["python", "-m", "chemconsensus.evaluate"]
+    command: ["--demo", "--compare", "--output-json", "/app/results/demo_eval.json"]
+
+  evaluate-live:
+    build: .
+    env_file: .env
+    volumes:
+      - ./results:/app/results
+    entrypoint: ["python", "-m", "chemconsensus.evaluate"]
+    command: ["--live", "--compare", "--output-json", "/app/results/live_eval.json"]
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    env_file: .env
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+
+  test:
+    build: .
+    entrypoint: ["pytest"]
+    command: ["tests/", "-v"]

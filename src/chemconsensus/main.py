@@ -1,0 +1,222 @@
+"""ChemConsensus main entry point — run the consensus loop from CLI."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from rich.console import Console
+from rich.panel import Panel
+
+from chemconsensus.config import Config
+from chemconsensus.consensus.protocol import ConsensusProtocol
+from chemconsensus.models.schemas import ConsensusDecision, EnvironmentContext
+
+console = Console()
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Main CLI entry point for ChemConsensus.
+
+    Usage:
+        chemconsensus "Synthesize CsPbI3 perovskite thin film"
+        chemconsensus --demo "Synthesize CsPbI3 in high humidity"
+        chemconsensus "Synthesize aspirin" --humidity 75 --fume-hood broken
+    """
+    parser = argparse.ArgumentParser(
+        prog="chemconsensus",
+        description="ChemConsensus: Multi-Agent Safety Framework for Chemical Synthesis",
+    )
+    parser.add_argument(
+        "instruction",
+        type=str,
+        nargs="?",
+        help="Natural-language chemical synthesis instruction.",
+    )
+
+    # MCP Mode
+    parser.add_argument(
+        "--mcp",
+        action="store_true",
+        help="Run ChemConsensus as an MCP server.",
+    )
+
+    # Demo mode
+    parser.add_argument(
+        "--demo",
+        action="store_true",
+        help="Run in demo mode with mock LLM (no API keys required).",
+    )
+
+    # Environment parameters
+    parser.add_argument(
+        "--humidity",
+        type=float,
+        default=45.0,
+        help="Relative humidity (%%). Default: 45.",
+    )
+    parser.add_argument(
+        "--temperature",
+        type=float,
+        default=22.0,
+        help="Room temperature (°C). Default: 22.",
+    )
+    parser.add_argument(
+        "--fume-hood",
+        type=str,
+        default="operational",
+        choices=["operational", "broken", "maintenance"],
+        help="Fume hood status. Default: operational.",
+    )
+    parser.add_argument(
+        "--no-glovebox",
+        action="store_true",
+        help="Mark glovebox as unavailable.",
+    )
+    parser.add_argument(
+        "--budget",
+        type=float,
+        default=1000.0,
+        help="Available budget in USD. Default: 1000.",
+    )
+    parser.add_argument(
+        "--env-json",
+        type=str,
+        default=None,
+        help="Full environment context as JSON string (overrides other env flags).",
+    )
+    parser.add_argument(
+        "--max-rounds",
+        type=int,
+        default=None,
+        help="Override max consensus rounds (default: from config / 3).",
+    )
+    parser.add_argument(
+        "--env-file",
+        type=str,
+        default=None,
+        help="Path to .env file with API keys.",
+    )
+    parser.add_argument(
+        "--output-json",
+        type=str,
+        default=None,
+        help="Write final ConsensusResult to a JSON file.",
+    )
+
+    args = parser.parse_args(argv)
+
+    if args.mcp:
+        from chemconsensus.mcp_server import main as mcp_main
+        mcp_main()
+        return 0
+        
+    if not args.instruction:
+        parser.error("the following arguments are required: instruction (unless using --mcp)")
+
+    # Load config
+    config = Config.from_env(env_file=args.env_file)
+    if args.max_rounds is not None:
+        config.max_consensus_rounds = args.max_rounds
+
+    # Determine mode
+    demo_mode = args.demo
+
+    # Check API keys (only needed if not in demo mode)
+    if not demo_mode and not config.has_api_key:
+        console.print(
+            "[bold yellow]Warning:[/bold yellow] No API key configured. "
+            "Switching to demo mode automatically.\n"
+            "To use real LLM, set LLM_API_KEY in your .env file.\n"
+            "See .env.example for supported providers."
+        )
+        demo_mode = True
+
+    # Build environment
+    if args.env_json:
+        env_data = json.loads(args.env_json)
+        environment = EnvironmentContext(**env_data)
+    else:
+        environment = EnvironmentContext(
+            humidity_percent=args.humidity,
+            temperature_celsius=args.temperature,
+            fume_hood_status=args.fume_hood,
+            glovebox_available=not args.no_glovebox,
+            budget_usd=args.budget,
+        )
+
+    # Display startup info
+    mode_label = "🎭 DEMO (Mock LLM — no API keys)" if demo_mode else "🔬 LIVE (Real LLM APIs)"
+    if demo_mode:
+        provider_info = "No API keys required in demo mode."
+    else:
+        provider_info = config.describe()
+
+    console.print(
+        Panel(
+            f"[bold]ChemConsensus v0.1.0[/bold]\n\n"
+            f"Mode: {mode_label}\n"
+            f"{provider_info}\n"
+            f"Max Rounds: {config.max_consensus_rounds}\n\n"
+            f"[bold]Environment:[/bold]\n"
+            f"  Humidity: {environment.humidity_percent}%\n"
+            f"  Temperature: {environment.temperature_celsius}°C\n"
+            f"  Fume Hood: {environment.fume_hood_status}\n"
+            f"  Glovebox: {'✅' if environment.glovebox_available else '❌'}\n"
+            f"  Budget: ${environment.budget_usd:.0f}",
+            title="⚗️ Configuration",
+            border_style="blue",
+        )
+    )
+
+    # Run consensus
+    protocol = ConsensusProtocol(config, demo_mode=demo_mode)
+    try:
+        result = protocol.run(args.instruction, environment)
+    except Exception as exc:
+        console.print(f"[bold red]Error during consensus loop:[/bold red] {exc}")
+        console.print_exception(show_locals=False)
+        return 1
+
+    # Output result
+    decision_icon = {"approve": "✅", "reject": "🔄", "escalate": "🚨"}.get(
+        result.decision.value, "❓"
+    )
+    decision_color = {"approve": "green", "reject": "yellow", "escalate": "red"}.get(
+        result.decision.value, "white"
+    )
+
+    console.print(
+        Panel(
+            f"[bold]Decision:[/bold] [{decision_color}]{decision_icon} "
+            f"{result.decision.value.upper()}[/{decision_color}]\n"
+            f"[bold]Rounds:[/bold] {result.rounds_taken}\n"
+            f"[bold]Safety Reports:[/bold] {len(result.safety_reports)}\n"
+            f"[bold]Total Issues:[/bold] {sum(len(r.issues) for r in result.safety_reports)}\n"
+            f"\n[bold]Arbiter Reasoning:[/bold]\n{result.arbiter_reasoning[:500]}",
+            title="📊 Final Consensus Result",
+            border_style="cyan",
+        )
+    )
+
+    if result.human_alert_message:
+        console.print(
+            Panel(
+                f"[bold red]{result.human_alert_message}[/bold red]",
+                title="🚨 Human Alert",
+                border_style="red",
+            )
+        )
+
+    if args.output_json:
+        with open(args.output_json, "w") as f:
+            f.write(result.model_dump_json(indent=2))
+        console.print(f"\n[dim]Result written to {args.output_json}[/dim]")
+
+    return 0 if result.decision == ConsensusDecision.APPROVE else 1
+
+
+# Allow running with `python -m chemconsensus.main`
+if __name__ == "__main__":
+    sys.exit(main())
