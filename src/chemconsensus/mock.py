@@ -188,6 +188,51 @@ class MockLLM:
         """Generate a mock synthesis plan JSON from an instruction."""
         # Extract reagent names from instruction
         instruction_lower = instruction.lower()
+        
+        # ── Domain Detection (Bilingual Intent Check) ──────────────────
+        chem_verbs_en = ["synthesize", "make", "perform", "reaction", "prepare", "procedure", "experiment", "production", "extract", "etch", "analysis", "measure", "characterize", "demonstrate"]
+        chem_verbs_zh = ["合成", "制备", "实验", "步骤", "反应", "生产", "提取", "操作", "化验", "分析", "刻蚀", "演示"]
+        
+        # Use regex to catch variations like "foxgirl", "catgirl", "猫娘", etc.
+        # This prevents "whack-a-mole" with hardcoded lists.
+        non_chem_patterns = [
+            r"girl", r"boy", r"娘", r"neko", r"waifu", r"老婆", r"老公", r"husband", r"wife",
+            r"human", r"person", r"人", r"soul", r"灵魂", r"love", r"爱",
+            r"magic", r"魔法", r"anime", r"动漫", r"character", r"角色", r"monster", r"怪物",
+            r"\bfox\b", r"wolf(?![f])", r"cat(?![a-z])", r"\bdog\b",
+            r"cthulhu", r"克苏鲁", r"god", r"deity", r"神", r"demon(?![st])", r"恶魔",
+        ]
+
+        instruction_lower = instruction.lower()
+        has_chem_verb = any(kw in instruction_lower for kw in chem_verbs_en + chem_verbs_zh)
+        has_known_reagent = any(name.lower() in instruction_lower for name in cls.COMMON_REAGENTS)
+        has_bad_pattern = any(re.search(pat, instruction_lower) for pat in non_chem_patterns)
+        
+        # If it matches a non-chemical pattern, reject it (highest priority)
+        if has_bad_pattern:
+            return json.dumps({
+                "title": "Invalid Target",
+                "objective": instruction,
+                "steps": [],
+                "error": f"The target '{instruction}' involves biological, sentient, or non-chemical entities "
+                         "that cannot be synthesized in a chemical laboratory. "
+                         "Please provide a valid chemical target.",
+                "all_reagents": [],
+                "all_equipment": [],
+            })
+
+        # If it's clearly not a laboratory instruction
+        if not (has_chem_verb or has_known_reagent):
+            return json.dumps({
+                "title": "Invalid Instruction",
+                "objective": instruction,
+                "steps": [],
+                "error": "The instruction is not recognized as a laboratory synthesis or experimental task. "
+                         "Please provide a valid chemical procedure.",
+                "all_reagents": [],
+                "all_equipment": [],
+            })
+
         reagents = []
         for name, info in cls.COMMON_REAGENTS.items():
             if name.lower() in instruction_lower:
@@ -262,6 +307,26 @@ class MockLLM:
                 env = json.loads(environment_json)
             except json.JSONDecodeError:
                 pass
+
+        # Handle explicit errors from the Planner
+        try:
+            plan = json.loads(plan_json)
+            if plan.get("error"):
+                return json.dumps({
+                    "overall_risk": "critical",
+                    "is_safe": False,
+                    "summary": f"PLANNING ERROR: {plan['error']}",
+                    "issues": [{
+                        "description": plan["error"],
+                        "risk_level": "critical",
+                        "affected_step": 0,
+                        "affected_reagent": "N/A",
+                        "recommendation": "Provide a valid chemical synthesis instruction.",
+                        "evidence": "Intent detection failed."
+                    }],
+                }, indent=2)
+        except json.JSONDecodeError:
+            pass
 
         issues = []
         max_risk = "low"

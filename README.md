@@ -83,7 +83,9 @@ cd ChemConsensus
 # Install with uv (recommended)
 uv pip install -e ".[dev]"
 
-# Or with pip
+# Or with Conda
+conda create -n chemconsensus python=3.10
+conda activate chemconsensus
 pip install -e ".[dev]"
 ```
 
@@ -105,18 +107,20 @@ LLM_BASE_URL=https://aihubmix.com/v1
 ### Usage
 
 ```bash
-# Demo mode (no API key needed)
+# Demo mode (uv recommended)
+uv run chemconsensus --demo "Synthesize aspirin from salicylic acid"
+
+# Demo mode (Conda/Pip)
 chemconsensus --demo "Synthesize aspirin from salicylic acid"
 
 # Live mode with real LLM
-chemconsensus "Synthesize CsPbI3 perovskite thin film"
+uv run chemconsensus "Synthesize CsPbI3 perovskite thin film"
 
 # With environment context
-chemconsensus "Synthesize CsPbI3 in open air" --humidity 65 --fume-hood broken
+uv run chemconsensus "Synthesize CsPbI3 in open air" --humidity 65 --fume-hood broken
 
-# Start the Model Context Protocol (MCP) Server for Coscientist / Claude Desktop
-chemconsensus --mcp
-
+# Start the Model Context Protocol (MCP) Server
+uv run chemconsensus --mcp
 # Save result to file
 chemconsensus "Perform Grignard reaction" --output-json result.json
 ```
@@ -261,7 +265,9 @@ cd ChemConsensus
 # 使用 uv 安装（推荐）
 uv pip install -e ".[dev]"
 
-# 或使用 pip
+# 或使用 Conda
+conda create -n chemconsensus python=3.10
+conda activate chemconsensus
 pip install -e ".[dev]"
 ```
 
@@ -283,18 +289,20 @@ LLM_BASE_URL=https://aihubmix.com/v1
 ### 使用
 
 ```bash
-# 演示模式（无需 API 密钥）
+# 演示模式 (推荐使用 uv)
+uv run chemconsensus --demo "从水杨酸合成阿司匹林"
+
+# 演示模式 (Conda/Pip)
 chemconsensus --demo "从水杨酸合成阿司匹林"
 
-# 实时模式（使用真实 LLM）
-chemconsensus "合成 CsPbI3 钙钛矿薄膜"
+# 实时模式 (使用真实 LLM)
+uv run chemconsensus "合成 CsPbI3 钙钛矿薄膜"
 
 # 指定实验室环境
-chemconsensus "在开放空气中合成 CsPbI3" --humidity 65 --fume-hood broken
-
-# 保存结果到文件
-chemconsensus "Perform Grignard reaction" --output-json result.json
-```
+uv run chemconsensus "在开放空气中合成 CsPbI3" --humidity 65 --fume-hood broken
+回
+# 启动 Model Context Protocol (MCP) 服务
+uv run chemconsensus --mcp
 
 ### 批量评估
 

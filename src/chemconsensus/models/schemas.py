@@ -54,6 +54,7 @@ class SynthesisPlan(BaseModel):
     all_reagents: list[Reagent] = Field(default_factory=list, description="All reagents needed")
     all_equipment: list[str] = Field(default_factory=list, description="All equipment needed")
     estimated_duration: str = Field(default="", description="Total estimated time")
+    error: Optional[str] = Field(default=None, description="Error message if the synthesis cannot be generated")
     raw_response: str = Field(default="", description="Raw LLM response for tracing")
 
 

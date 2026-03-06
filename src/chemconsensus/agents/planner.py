@@ -34,15 +34,17 @@ You MUST return a JSON object with EXACTLY this schema:
     {"name": "string", "formula": "string", "quantity": "string"}
   ],
   "all_equipment": ["string"],
-  "estimated_duration": "string"
+  "estimated_duration": "string",
+  "error": "null or string — provide a clear reason if the instruction is rejected"
 }
 
 Guidelines:
-- Include precise quantities with units.
-- List ALL required reagents and equipment.
-- Add safety notes wherever hazardous operations occur.
-- Steps must be in correct chronological order.
-- If Literature Context is provided, use it to verify your synthesis route.
+- Domain Knowledge: If the instruction is NOT a valid chemical synthesis, laboratory procedure, or involves biological/mythical/nonsensical entities, you MUST set the "error" field to a descriptive message and provide minimal/null values for other fields.
+- Validation: Do not attempt to synthesize sentient beings, mythical creatures, or impossible objects.
+- Precision: Include precise quantities with units.
+- Completeness: List ALL required reagents and equipment.
+- Safety: Add safety notes wherever hazardous operations occur.
+- Literature: If Literature Context is provided, use it to verify your synthesis route.
   Prefer procedures that have been published in peer-reviewed literature.
 - Return ONLY valid JSON, no markdown fences, no commentary.
 """
