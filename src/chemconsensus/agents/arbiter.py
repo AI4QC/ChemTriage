@@ -72,7 +72,7 @@ class ArbiterAgent(BaseAgent):
         """
         super().__init__(config, name="⚖️ Arbiter")
 
-    def run(
+    async def arun(
         self,
         plan: SynthesisPlan,
         safety_report: SafetyReport,
@@ -80,7 +80,7 @@ class ArbiterAgent(BaseAgent):
         max_rounds: int = 3,
         **kwargs: Any,
     ) -> tuple[ConsensusDecision, str, str, RevisionDirective | None]:
-        """Evaluate a synthesis plan against its safety report and render a decision.
+        """Evaluate a synthesis plan against its safety report and render a decision (async).
 
         Acts as the final judge in the ChemConsensus protocol. It reviews the
         Planner's proposal alongside the Safety Committee's critiques. It can
@@ -121,7 +121,7 @@ class ArbiterAgent(BaseAgent):
 
         # Use Anthropic Claude for independent judgment
         if self.config.has_anthropic:
-            raw = self.call_anthropic(
+            raw = await self.acall_anthropic(
                 system_prompt=SYSTEM_PROMPT,
                 user_message=user_message,
                 model=self.config.arbiter_model,
@@ -130,7 +130,7 @@ class ArbiterAgent(BaseAgent):
         else:
             # Fallback to OpenAI if no Anthropic key
             self.log("No Anthropic API key — falling back to OpenAI for arbitration.")
-            raw = self.call_openai(
+            raw = await self.acall_openai(
                 system_prompt=SYSTEM_PROMPT,
                 user_message=user_message,
                 temperature=self.config.arbiter_temperature,

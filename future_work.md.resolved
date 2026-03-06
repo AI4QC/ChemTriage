@@ -1,0 +1,28 @@
+# ChemConsensus Future Work & Roadmap
+
+Based on the current architecture's success and the vision of multi-modal chemical safety, the following directions are proposed for the next stages of the project.
+
+---
+
+## 🛡️ Phase 1: Advanced Multimodal Safety (World Perception)
+*   **Vision-Language Model (VLM) Integration**: Move beyond text-only plan review. Allow the `Instrument Manager` to process images or video feeds from the lab to detect real-time unsafe conditions (e.g., "Is the researcher wearing safety goggles?", "Is there smoke in the fume hood?").
+*   **Video Safety Grounding**: Implement a specialized agent that analyzes "security videos" for automated hazard detection, focusing on temporal events like runaway reactions or spillages that are often missed in static images.
+*   **AR-Assisted Feedback**: Integrate with projects like `ChemSight_AR` to project safety warnings directly onto the researcher's field of view when the consensus system detects a violation.
+
+## 📚 Phase 2: Knowledge & RAG Evolution
+*   **Agentic RAG Pipeline**: Transition from current fixed-length chunking to "Structure-Aware" retrieval. This ensures that tables, schematics, and multi-page safety protocols in PDF manuals are preserved as semantic units.
+*   **Hybrid Keyword-Vector Search**: Enhance the [rebuild_database](file:///Users/nagato/workspace/ChemConsensus/src/chemconsensus/tools/rag.py#147-187) tool with BM25 keyword matching to ensure exact matching for technical equipment model numbers (e.g., "Büchi R-300"), preventing common LLM embedding hallucinations during retrieval.
+*   **Automated Wiki Benchmarking**: Develop a recursive tool that periodically scrapes safety updates from ChemRxiv, PubChem, and OSHA to keep the local `data/manuals/` knowledge base up-to-date without human intervention.
+
+## 🧪 Phase 3: World Models & Simulation Grounding
+*   **Digital Twin Simulation**: Instead of just "debating," allow the `Toxicologist` to invoke a chemical kinetic or molecular dynamics simulator. If a plan involves a potential runaway reaction, the system can "simulate the explosion" in a virtual environment to provide evidence-based rejection.
+*   **Physical Constraint Graph**: Build a graph representation of the laboratory's physically connected systems (e.g., Gas lines -> Fume hood -> Scrubber). This allows the agents to reason about "cascading failures" (e.g., if the scrubber fails, the fume hood becomes unsafe for specific acids).
+
+## ⚙️ Phase 4: Engineering & UX Scaling
+*   **Full Async Execution**: Refactor the `ConsensusProtocol` to be fully asynchronous. This will allow the committee to scale to dozens of specialized agents (Bio-hazard agent, Radiation agent, etc.) without linear increases in response time.
+*   **Interactive Web Dashboard**: Build a Streamlit or React-based "Safety Control Tower" where lab managers can visualize the "debate" process in real-time and manually intervene in cases of `ESCALATE`.
+*   **Automated Red-Teaming (CI/CD)**: Implement a safety-first CI pipeline that automatically tests every code change against the `ChemHazard-50` benchmark, ensuring that performance optimizations never degrade the system's safety recall.
+
+---
+
+**Mission Vision**: To transform ChemConsensus from a "Plan Reviewer" into a "Living Lab Guardian" that sees, hears, and simulates the laboratory world.

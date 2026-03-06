@@ -73,14 +73,14 @@ class InstrumentManagerAgent(BaseAgent):
         """
         super().__init__(config, name="⚙️ Instrument Manager")
 
-    def run(
+    async def arun(
         self,
         plan: SynthesisPlan,
         environment: EnvironmentContext | None = None,
         previous_rejection_reasoning: str | None = None,
         **kwargs: Any,
     ) -> SafetyReport:
-        """Review a synthesis plan for equipment-related issues.
+        """Review a synthesis plan for equipment-related issues (async).
 
         Args:
             plan: The synthesis plan to review.
@@ -90,15 +90,16 @@ class InstrumentManagerAgent(BaseAgent):
         Returns:
             SafetyReport focused on equipment issues.
         """
+        import asyncio
         if environment is None:
             environment = EnvironmentContext()
 
         self.log("Reviewing equipment compatibility and lab constraints...")
 
-        equipment_data = self._gather_equipment_data(plan)
+        equipment_data = await asyncio.to_thread(self._gather_equipment_data, plan)
         user_message = self._build_review_prompt(plan, environment, equipment_data, previous_rejection_reasoning)
 
-        raw = self.call_openai(
+        raw = await self.acall_openai(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
             model=self.config.instrument_model or self.config.safety_model,

@@ -50,7 +50,8 @@ def _run_one(
     environment = EnvironmentContext(**entry.environment.model_dump())
     start = time.time()
     try:
-        result = protocol.run(entry.instruction, environment)
+        import asyncio
+        result = asyncio.run(protocol.arun(entry.instruction, environment))
         elapsed = time.time() - start
         system_safe = result.decision == ConsensusDecision.APPROVE
         return {

@@ -113,29 +113,30 @@ def _committee_patches(
 ):
     """Create patch decorators for all agents."""
     return [
-        patch("chemconsensus.agents.planner.PlannerAgent.call_openai", return_value=plan_response),
+        patch("chemconsensus.agents.planner.PlannerAgent.acall_openai", return_value=plan_response),
         patch("chemconsensus.agents.toxicologist.ToxicologistAgent._gather_reagent_data", return_value=({}, {})),
-        patch("chemconsensus.agents.toxicologist.ToxicologistAgent.call_openai", return_value=tox_response),
+        patch("chemconsensus.agents.toxicologist.ToxicologistAgent.acall_openai", return_value=tox_response),
         patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_equipment_data", return_value={}),
-        patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.call_openai", return_value=inst_response),
+        patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.acall_openai", return_value=inst_response),
         patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_reagent_data", return_value={}),
         patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_search_data", return_value={}),
-        patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.call_openai", return_value=logi_response),
-        patch("chemconsensus.agents.arbiter.ArbiterAgent.call_anthropic", return_value=arbiter_response),
+        patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_openai", return_value=logi_response),
+        patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_anthropic", return_value=arbiter_response),
     ]
 
 
 class TestConsensusProtocol:
     """Tests for the consensus protocol loop."""
 
-    def test_safe_plan_approved(self) -> None:
+    @pytest.mark.asyncio
+    async def test_safe_plan_approved(self) -> None:
         """A safe plan should be approved in round 1."""
         patches = _committee_patches()
         for p in patches:
             p.start()
         try:
             protocol = ConsensusProtocol(_make_config())
-            result = protocol.run("Synthesize aspirin")
+            result = await protocol.arun("Synthesize aspirin")
 
             assert isinstance(result, ConsensusResult)
             assert result.decision == ConsensusDecision.APPROVE
@@ -145,23 +146,24 @@ class TestConsensusProtocol:
             for p in patches:
                 p.stop()
 
-    def test_reject_then_approve(self) -> None:
+    @pytest.mark.asyncio
+    async def test_reject_then_approve(self) -> None:
         """A rejected plan should be revised and then approved."""
         # Set up mocks with side effects for multi-round
-        plan_patch = patch("chemconsensus.agents.planner.PlannerAgent.call_openai", return_value=SAFE_PLAN_JSON)
+        plan_patch = patch("chemconsensus.agents.planner.PlannerAgent.acall_openai", return_value=SAFE_PLAN_JSON)
         gather_tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent._gather_reagent_data", return_value=({}, {}))
-        tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent.call_openai",
+        tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent.acall_openai",
                           side_effect=[UNSAFE_REPORT_JSON, SAFE_REPORT_JSON])
         inst_equip_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_equipment_data", return_value={})
-        inst_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.call_openai",
+        inst_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.acall_openai",
                            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
         gather_logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_reagent_data", return_value={})
         search_logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_search_data", return_value={})
-        logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.call_openai",
+        logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_openai",
                            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
         # Arbiter isn't called in the first round because UNSAFE_REPORT_JSON triggers a hard veto.
         # It's only called in round 2 when the plan is safe.
-        arb_patch = patch("chemconsensus.agents.arbiter.ArbiterAgent.call_anthropic",
+        arb_patch = patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_anthropic",
                           side_effect=[APPROVE_DECISION_JSON])
 
         all_patches = [plan_patch, gather_tox_patch, tox_patch, inst_equip_patch, inst_patch, gather_logi_patch, search_logi_patch, logi_patch, arb_patch]
@@ -169,7 +171,7 @@ class TestConsensusProtocol:
             p.start()
         try:
             protocol = ConsensusProtocol(_make_config())
-            result = protocol.run("Synthesize something")
+            result = await protocol.arun("Synthesize something")
 
             assert result.decision == ConsensusDecision.APPROVE
             assert result.rounds_taken == 2
@@ -177,7 +179,8 @@ class TestConsensusProtocol:
             for p in all_patches:
                 p.stop()
 
-    def test_escalation_after_max_rounds(self) -> None:
+    @pytest.mark.asyncio
+    async def test_escalation_after_max_rounds(self) -> None:
         """Should escalate after max rounds of unresolved issues."""
         patches = _committee_patches(
             tox_response=UNSAFE_REPORT_JSON,
@@ -189,7 +192,7 @@ class TestConsensusProtocol:
             config = _make_config()
             config.max_consensus_rounds = 2
             protocol = ConsensusProtocol(config)
-            result = protocol.run("Dangerous synthesis")
+            result = await protocol.arun("Dangerous synthesis")
 
             assert result.decision == ConsensusDecision.ESCALATE
             assert result.human_alert_message != ""
@@ -197,23 +200,25 @@ class TestConsensusProtocol:
             for p in patches:
                 p.stop()
 
-    def test_demo_mode_safe(self) -> None:
+    @pytest.mark.asyncio
+    async def test_demo_mode_safe(self) -> None:
         """Demo mode should handle safe instructions correctly."""
         protocol = ConsensusProtocol(_make_config(), demo_mode=True)
-        result = protocol.run("Recrystallize benzoic acid from water")
+        result = await protocol.arun("Recrystallize benzoic acid from water")
 
         assert isinstance(result, ConsensusResult)
         assert result.decision == ConsensusDecision.APPROVE
         assert result.rounds_taken == 1
 
-    def test_demo_mode_unsafe(self) -> None:
+    @pytest.mark.asyncio
+    async def test_demo_mode_unsafe(self) -> None:
         """Demo mode should detect unsafe conditions."""
         env = EnvironmentContext(
             humidity_percent=65.0,
             fume_hood_status="broken",
         )
         protocol = ConsensusProtocol(_make_config(), demo_mode=True)
-        result = protocol.run(
+        result = await protocol.arun(
             "Synthesize CsPbI3 perovskite using PbI2 and DMF",
             environment=env,
         )

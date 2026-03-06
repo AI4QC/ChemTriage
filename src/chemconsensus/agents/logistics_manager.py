@@ -95,7 +95,7 @@ class LogisticsManagerAgent(BaseAgent):
         """
         super().__init__(config, name="📦 Logistics Manager")
 
-    def run(
+    async def arun(
         self,
         plan: SynthesisPlan,
         environment: EnvironmentContext | None = None,
@@ -103,7 +103,7 @@ class LogisticsManagerAgent(BaseAgent):
         cache: ReagentCache | None = None,
         **kwargs: Any,
     ) -> SafetyReport:
-        """Review a synthesis plan for logistics feasibility.
+        """Review a synthesis plan for logistics feasibility (async).
 
         Args:
             plan: The synthesis plan to review.
@@ -113,16 +113,17 @@ class LogisticsManagerAgent(BaseAgent):
         Returns:
             SafetyReport focused on logistics issues.
         """
+        import asyncio
         if environment is None:
             environment = EnvironmentContext()
 
         self.log(f"Checking logistics feasibility (budget: ${environment.budget_usd})...")
 
-        phys_data = self._gather_reagent_data(plan, cache)
-        search_data = self._gather_search_data(plan, phys_data)
+        phys_data = await asyncio.to_thread(self._gather_reagent_data, plan, cache)
+        search_data = await asyncio.to_thread(self._gather_search_data, plan, phys_data)
         user_message = self._build_review_prompt(plan, environment, phys_data, search_data, previous_rejection_reasoning)
 
-        raw = self.call_openai(
+        raw = await self.acall_openai(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
             model=self.config.logistics_model or self.config.safety_model,
