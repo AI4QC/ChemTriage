@@ -24,6 +24,7 @@ dependencies = [
     "pubchempy>=1.0.4",
     "chromadb>=0.5.0",
     "sentence-transformers>=3.0.0",
+    "pymupdf>=1.23.0",
     "mcp>=1.0.0",
     "streamlit>=1.30.0",
 ]
@@ -38,6 +39,7 @@ dev = [
 [project.scripts]
 chemconsensus = "chemconsensus.main:main"
 chemconsensus-eval = "chemconsensus.evaluate:main"
+chemconsensus-rag = "chemconsensus.rag_cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/chemconsensus"]

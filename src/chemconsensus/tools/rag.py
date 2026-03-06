@@ -144,8 +144,13 @@ def _load_documents(manuals_dir: Path) -> list[dict[str, Any]]:
     return documents
 
 
-def _build_database() -> chromadb.Collection:
-    """Build the Chroma vector database from source manuals."""
+def rebuild_database() -> chromadb.Collection:
+    """Force rebuild the Chroma vector database from source manuals.
+    
+    This function deletes the existing database and re-ingests all PDF and TXT
+    files found in the data/manuals directory. It is intended to be called 
+    manually via the CLI when new manuals are added.
+    """
     _DB_DIR.mkdir(parents=True, exist_ok=True)
 
     client = _get_client()
@@ -174,6 +179,10 @@ def _build_database() -> chromadb.Collection:
         metadatas=[d["metadata"] for d in documents],
     )
     logger.info("Built vector database with %d chunks at %s", len(documents), _DB_DIR)
+    
+    # Update the global cache so the new database is used immediately
+    global _cached_collection
+    _cached_collection = collection
     return collection
 
 
@@ -198,7 +207,7 @@ def _get_collection() -> chromadb.Collection:
         pass
 
     logger.info("Vector database not found or empty, building from manuals...")
-    _cached_collection = _build_database()
+    _cached_collection = rebuild_database()
     return _cached_collection
 
 
