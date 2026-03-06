@@ -9,6 +9,7 @@ from rich.panel import Panel
 from rich.table import Table
 
 from chemconsensus.agents.arbiter import ArbiterAgent
+from chemconsensus.agents.base import AgentError
 from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
 from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
 from chemconsensus.agents.planner import PlannerAgent
@@ -85,6 +86,16 @@ class ConsensusProtocol:
         else:
             plan = self.planner.run(instruction)
         self._display_plan_summary(plan)
+
+        # Handle explicit rejections from the Planner Agent
+        if plan.error:
+            console.print(f"\n[bold red]Plan rejected by Planner:[/bold red] {plan.error}")
+            return ConsensusResult(
+                decision=ConsensusDecision.REJECT,
+                rounds_taken=0,
+                final_plan=plan,
+                arbiter_reasoning=f"The Planner Agent rejected the instruction: {plan.error}",
+            )
 
         all_safety_reports: list[SafetyReport] = []
         previous_rejection_reason = None
@@ -316,6 +327,11 @@ class ConsensusProtocol:
         from chemconsensus.mock import MockLLM
         raw = MockLLM.generate_plan(instruction)
         parsed = self.planner.parse_json_response(raw)
+        
+        # Check for intent detection errors in mock mode
+        if "error" in parsed:
+            raise AgentError(parsed["error"])
+            
         return SynthesisPlan(**parsed, raw_response=raw)
 
     def _mock_revised_plan(self, instruction: str) -> SynthesisPlan:
