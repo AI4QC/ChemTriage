@@ -139,11 +139,14 @@ def check_incompatibilities(reagents: list[str]) -> list[str]:
         """Remove common adjectives that break PubChem searches."""
         name = re.sub(r'\s*\([sSlLgG]|aq\)', '', name)
         adjectives = [
-            r'\bconcentrated\b', r'\bdilute\b', r'\bcold\b', r'\bhot\b', 
-            r'\bglacial\b', r'\banhydrous\b', r'\baqueous\b', r'\bice-cold\b'
+            r'\bice-cold\b', r'\bconcentrated\b', r'\banhydrous\b', 
+            r'\bglacial\b', r'\baqueous\b', r'\bdilute\b', 
+            r'\bcold\b', r'\bhot\b', r'\bice\b'
         ]
         for adj in adjectives:
             name = re.sub(adj, '', name, flags=re.IGNORECASE)
+        # Clean up stray hyphens and spaces
+        name = re.sub(r'^[-\s]+', '', name)
         return name.strip()
 
     for r in reagents:

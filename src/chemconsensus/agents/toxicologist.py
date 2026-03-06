@@ -177,11 +177,14 @@ class ToxicologistAgent(BaseAgent):
             name = re.sub(r'\s*\([sSlLgG]|aq\)', '', name)
             # Remove common adjectives
             adjectives = [
-                r'\bconcentrated\b', r'\bdilute\b', r'\bcold\b', r'\bhot\b', 
-                r'\bglacial\b', r'\banhydrous\b', r'\baqueous\b', r'\bice-cold\b'
+                r'\bice-cold\b', r'\bconcentrated\b', r'\banhydrous\b', 
+                r'\bglacial\b', r'\baqueous\b', r'\bdilute\b', 
+                r'\bcold\b', r'\bhot\b', r'\bice\b'
             ]
             for adj in adjectives:
                 name = re.sub(adj, '', name, flags=re.IGNORECASE)
+            # Clean up stray hyphens and spaces
+            name = re.sub(r'^[-\s]+', '', name)
             return name.strip()
 
         for name in reagent_names:
