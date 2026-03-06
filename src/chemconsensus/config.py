@@ -113,6 +113,13 @@ class Config:
     openai_api_key: str = ""
     anthropic_api_key: str = ""
 
+    # Laboratory Environment (Default for testing)
+    lab_humidity: float = 45.0
+    lab_temperature: float = 22.0
+    fume_hood_operational: bool = True
+    glovebox_operational: bool = True
+    lab_budget: float = 1000.0
+
     @classmethod
     def from_env(cls, env_file: str | Path | None = None) -> Config:
         """Load configuration from environment variables and .env file."""
@@ -159,6 +166,11 @@ class Config:
             max_consensus_rounds=int(os.getenv("MAX_CONSENSUS_ROUNDS", "3")),
             openai_api_key=api_key,
             anthropic_api_key=api_key if provider == LLMProvider.ANTHROPIC else anthropic_key,
+            lab_humidity=float(os.getenv("LAB_HUMIDITY", "45.0")),
+            lab_temperature=float(os.getenv("LAB_TEMPERATURE", "22.0")),
+            fume_hood_operational=os.getenv("FUME_HOOD_OPERATIONAL", "true").lower() == "true",
+            glovebox_operational=os.getenv("GLOVEBOX_OPERATIONAL", "true").lower() == "true",
+            lab_budget=float(os.getenv("LAB_BUDGET", "1000.0")),
         )
 
     @property

@@ -73,7 +73,9 @@ class SafetyIssue(BaseModel):
     description: str = Field(description="What the safety issue is")
     risk_level: RiskLevel = Field(description="Severity of the risk")
     affected_step: int | None = Field(default=None, description="Which step is affected")
-    affected_reagent: str = Field(default="", description="Which reagent is involved")
+    affected_reagent: Optional[Union[str, list[str]]] = Field(
+        None, description="The specific chemical or equipment involved, if applicable."
+    )
     recommendation: str = Field(default="", description="How to mitigate or fix")
     evidence: str = Field(default="", description="Evidence source (e.g., PubChem data)")
 

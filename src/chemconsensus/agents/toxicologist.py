@@ -170,11 +170,26 @@ class ToxicologistAgent(BaseAgent):
             for reagent in step.reagents:
                 reagent_names.add(reagent.name)
 
+        import re
+        def _clean_reagent_name(name: str) -> str:
+            """Remove common adjectives that break PubChem searches."""
+            # Remove (aq), (s), (l), (g) state markers
+            name = re.sub(r'\s*\([sSlLgG]|aq\)', '', name)
+            # Remove common adjectives
+            adjectives = [
+                r'\bconcentrated\b', r'\bdilute\b', r'\bcold\b', r'\bhot\b', 
+                r'\bglacial\b', r'\banhydrous\b', r'\baqueous\b', r'\bice-cold\b'
+            ]
+            for adj in adjectives:
+                name = re.sub(adj, '', name, flags=re.IGNORECASE)
+            return name.strip()
+
         for name in reagent_names:
-            self.log(f"  Querying PubChem for: {name}")
+            search_name = _clean_reagent_name(name)
+            self.log(f"  Querying PubChem for: {search_name}")
             try:
                 if cache:
-                    entry = cache.get_or_fetch(name)
+                    entry = cache.get_or_fetch(search_name)
                     if entry.error:
                         raise PubChemError(entry.error)
                     compound = entry.compound

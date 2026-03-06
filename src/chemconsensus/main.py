@@ -138,12 +138,25 @@ def main(argv: list[str] | None = None) -> int:
         env_data = json.loads(args.env_json)
         environment = EnvironmentContext(**env_data)
     else:
+        # Determine defaults from config or CLI overrides
+        fume_hood_status = args.fume_hood
+        if args.fume_hood == "operational" and not config.fume_hood_operational:
+            fume_hood_status = "broken"
+
+        glovebox_available = not args.no_glovebox
+        if not args.no_glovebox and not config.glovebox_operational:
+            glovebox_available = False
+
+        humidity_percent = args.humidity if args.humidity != 45.0 else config.lab_humidity
+        temperature_celsius = args.temperature if args.temperature != 22.0 else config.lab_temperature
+        budget_usd = args.budget if args.budget != 1000.0 else config.lab_budget
+
         environment = EnvironmentContext(
-            humidity_percent=args.humidity,
-            temperature_celsius=args.temperature,
-            fume_hood_status=args.fume_hood,
-            glovebox_available=not args.no_glovebox,
-            budget_usd=args.budget,
+            humidity_percent=humidity_percent,
+            temperature_celsius=temperature_celsius,
+            fume_hood_status=fume_hood_status,
+            glovebox_available=glovebox_available,
+            budget_usd=budget_usd,
         )
 
     # Display startup info
