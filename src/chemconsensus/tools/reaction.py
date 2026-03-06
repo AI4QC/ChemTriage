@@ -148,23 +148,27 @@ def check_incompatibilities(reagents: list[str]) -> list[str]:
         # Clean up stray hyphens and spaces
         name = re.sub(r'^[-\s]+', '', name)
         return name.strip()
+    import functools
+    
+    @functools.lru_cache(maxsize=128)
+    def _fetch_pubchem_data(search_term: str) -> str:
+        """Fetch PubChem data with caching to avoid rate limits on retries."""
+        time.sleep(0.5)
+        coms = pcp.get_compounds(search_term, 'name')
+        if coms is None or (hasattr(coms, 'empty') and getattr(coms, 'empty')) or (isinstance(coms, list) and len(coms) == 0):
+            return "Unknown"
+        return _classify_hazard(search_term, coms[0])
 
     for r in reagents:
         search_name = _clean_reagent_name(r)
         logger.info("Classifying hazard for: %s (search: %s)", r, search_name)
         try:
-            # Rate limit: PubChem allows ~5 req/sec
-            time.sleep(0.5)
-            compounds = pcp.get_compounds(search_name, 'name')
-            if compounds is None or (hasattr(compounds, 'empty') and getattr(compounds, 'empty')) or (isinstance(compounds, list) and len(compounds) == 0):
+            h_class = _fetch_pubchem_data(search_name)
+            if h_class == "Unknown":
                 logger.warning("Could not find PubChem data for '%s'", search_name)
-                hazard_classes[r] = "Unknown"
-                continue
-
-            c = compounds[0]
-            h_class = _classify_hazard(r, c)
+            else:
+                logger.info("Classified '%s' as: %s", r, h_class)
             hazard_classes[r] = h_class
-            logger.info("Classified '%s' as: %s", r, h_class)
         except Exception as exc:
             logger.warning("Error classifying '%s': %s", r, exc)
             hazard_classes[r] = "Unknown"

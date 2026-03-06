@@ -61,8 +61,16 @@ Your previous plan was:
 {previous_plan}
 
 Please revise the plan to address ALL safety concerns. You MUST follow every
-revision directive listed above. Return the revised plan as a JSON object
-with the same schema as before. ONLY return valid JSON, no commentary.
+revision directive listed above. 
+
+CRITICAL RULE: The laboratory environment (e.g. broken fume hoods, temperatures) 
+is a strict physical constraint that CANNOT be changed or "repaired" in your plan.
+If the requested synthesis is fundamentally impossible to perform safely given the 
+safety concerns and environmental constraints, you MUST gracefully abort by providing 
+an empty plan with the `error` field populated explaining why it cannot be done.
+
+Return the revised plan as a JSON object with the same schema as before. 
+ONLY return valid JSON, no commentary.
 """
 
 
