@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import logging
 import os
+import pickle
 import platform
 from pathlib import Path
 from typing import Any
 
 import chromadb
 from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
+from rank_bm25 import BM25Okapi
 
 logger = logging.getLogger(__name__)
 
@@ -61,6 +63,8 @@ _TOP_K = 5
 _cached_ef: SentenceTransformerEmbeddingFunction | None = None
 _cached_client: chromadb.PersistentClient | None = None
 _cached_collection: chromadb.Collection | None = None
+_cached_bm25: BM25Okapi | None = None
+_cached_bm25_ids: list[str] | None = None
 
 
 def _get_device() -> str:
@@ -96,6 +100,28 @@ def _get_client() -> chromadb.PersistentClient:
         _DB_DIR.mkdir(parents=True, exist_ok=True)
         _cached_client = chromadb.PersistentClient(path=str(_DB_DIR))
     return _cached_client
+
+
+def _get_bm25() -> tuple[BM25Okapi | None, list[str] | None]:
+    """Create or return cached BM25 index."""
+    global _cached_bm25, _cached_bm25_ids
+    if _cached_bm25 is not None and _cached_bm25_ids is not None:
+        return _cached_bm25, _cached_bm25_ids
+
+    bm25_path = _DB_DIR / "bm25_index.pkl"
+    ids_path = _DB_DIR / "bm25_ids.pkl"
+
+    if bm25_path.exists() and ids_path.exists():
+        try:
+            with open(bm25_path, "rb") as f:
+                _cached_bm25 = pickle.load(f)
+            with open(ids_path, "rb") as f:
+                _cached_bm25_ids = pickle.load(f)
+            return _cached_bm25, _cached_bm25_ids
+        except Exception as exc:
+            logger.warning("Failed to load BM25 index: %s", exc)
+
+    return None, None
 
 
 def _chunk_text(text: str, chunk_size: int = _CHUNK_SIZE, overlap: int = _CHUNK_OVERLAP) -> list[str]:
@@ -178,11 +204,25 @@ def rebuild_database() -> chromadb.Collection:
         documents=[d["text"] for d in documents],
         metadatas=[d["metadata"] for d in documents],
     )
-    logger.info("Built vector database with %d chunks at %s", len(documents), _DB_DIR)
+    
+    # Build BM25 index
+    logger.info("Building BM25 keyword index...")
+    tokenized_corpus = [doc.lower().split() for doc in [d["text"] for d in documents]]
+    bm25 = BM25Okapi(tokenized_corpus)
+    doc_ids = [d["id"] for d in documents]
+    
+    with open(_DB_DIR / "bm25_index.pkl", "wb") as f:
+        pickle.dump(bm25, f)
+    with open(_DB_DIR / "bm25_ids.pkl", "wb") as f:
+        pickle.dump(doc_ids, f)
+        
+    logger.info("Built vector database and BM25 index with %d chunks at %s", len(documents), _DB_DIR)
     
     # Update the global cache so the new database is used immediately
-    global _cached_collection
+    global _cached_collection, _cached_bm25, _cached_bm25_ids
     _cached_collection = collection
+    _cached_bm25 = bm25
+    _cached_bm25_ids = doc_ids
     return collection
 
 
@@ -212,7 +252,7 @@ def _get_collection() -> chromadb.Collection:
 
 
 def search_manuals(query: str, top_k: int = _TOP_K) -> list[str]:
-    """Search the loaded manuals for relevant snippets.
+    """Search the loaded manuals for relevant snippets using Hybrid RAG (Vector + BM25).
 
     Args:
         query: The search terms (e.g., "glovebox pressure limit").
@@ -231,33 +271,76 @@ def search_manuals(query: str, top_k: int = _TOP_K) -> list[str]:
         logger.warning("No manuals loaded into the database.")
         return []
 
-    # Use similarity search
+    # 1. Semantic (Vector) Search
+    vector_results_ids = []
     try:
         results = collection.query(
             query_texts=[query],
-            n_results=top_k
+            n_results=top_k * 2  # Fetch more for RRF
+        )
+        if results and "ids" in results and results["ids"]:
+            vector_results_ids = results["ids"][0]
+    except Exception as exc:
+        logger.warning("Vector search failed: %s", exc)
+
+    # 2. Keyword (BM25) Search
+    bm25_results_ids = []
+    bm25, bm25_ids = _get_bm25()
+    if bm25 and bm25_ids:
+        try:
+            tokenized_query = query.lower().split()
+            # Get top_k * 2 IDs sorted by BM25 score decreasing
+            scores = bm25.get_scores(tokenized_query)
+            # argsort descending, take top_k * 2
+            top_n = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:top_k * 2]
+            bm25_results_ids = [bm25_ids[i] for i in top_n if scores[i] > 0]
+        except Exception as exc:
+            logger.warning("BM25 search failed: %s", exc)
+
+    # 3. Reciprocal Rank Fusion (RRF)
+    rrf_scores: dict[str, float] = {}
+    k_rrf = 60
+    
+    for rank, doc_id in enumerate(vector_results_ids):
+        rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + 1.0 / (k_rrf + rank + 1)
+        
+    for rank, doc_id in enumerate(bm25_results_ids):
+        rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + 1.0 / (k_rrf + rank + 1)
+
+    # Sort by RRF score descending
+    sorted_ids = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True)
+    final_top_k_ids = sorted_ids[:top_k]
+    logger.info("Hybrid Search merged IDs: %s", final_top_k_ids)
+
+    if not final_top_k_ids:
+        return []
+
+    # 4. Fetch the final documents from Chroma
+    try:
+        fetched = collection.get(
+            ids=final_top_k_ids, # type: ignore
+            include=["documents", "metadatas"]
         )
     except Exception as exc:
-        logger.warning("RAG query failed: %s", exc)
+        logger.warning("Failed to fetch RRF documents: %s", exc)
         return []
+
+    fetched_docs = fetched.get("documents", [])
+    fetched_metas = fetched.get("metadatas", [])
     
-    docs_list = results.get("documents", [])
-    if not docs_list:
+    if not fetched_docs:
         return []
-        
-    metadatas_list = results.get("metadatas", [])
-    
-    # results["documents"] is a list of lists of strings: [[doc1, doc2, ...]]
+
+    # Restore the sorted order since Chroma's get(ids=...) doesn't guarantee order
+    id_to_doc = {doc_id: doc for doc_id, doc in zip(fetched.get("ids", []), fetched_docs)}
+    id_to_meta = {doc_id: meta for doc_id, meta in zip(fetched.get("ids", []), fetched_metas)}
+
     snippets: list[str] = []
-    if isinstance(docs_list, list) and len(docs_list) > 0:
-        doc_batch = docs_list[0]
-        meta_batch = metadatas_list[0] if isinstance(metadatas_list, list) and len(metadatas_list) > 0 else []
-        
-        for i in range(len(doc_batch)):
-            doc = doc_batch[i]
-            meta = meta_batch[i] if i < len(meta_batch) and isinstance(meta_batch[i], dict) else {}
+    for doc_id in final_top_k_ids:
+        if doc_id in id_to_doc:
+            doc = id_to_doc[doc_id]
+            meta = id_to_meta[doc_id] if doc_id in id_to_meta and isinstance(id_to_meta[doc_id], dict) else {} # type: ignore
             source = meta.get("source", "Unknown") if isinstance(meta, dict) else "Unknown"
-            
             snippet = f"--- Source: {source} ---\n{doc}"
             snippets.append(snippet)
 
