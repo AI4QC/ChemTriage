@@ -190,17 +190,17 @@ class MockLLM:
         instruction_lower = instruction.lower()
         
         # ── Domain Detection (Bilingual Intent Check) ──────────────────
-        chem_verbs_en = ["synthesize", "make", "perform", "reaction", "prepare", "procedure", "experiment", "production", "extract"]
-        chem_verbs_zh = ["合成", "制备", "实验", "步骤", "反应", "生产", "提取", "操作", "化验", "分析"]
+        chem_verbs_en = ["synthesize", "make", "perform", "reaction", "prepare", "procedure", "experiment", "production", "extract", "etch", "analysis", "measure", "characterize", "demonstrate"]
+        chem_verbs_zh = ["合成", "制备", "实验", "步骤", "反应", "生产", "提取", "操作", "化验", "分析", "刻蚀", "演示"]
         
         # Use regex to catch variations like "foxgirl", "catgirl", "猫娘", etc.
         # This prevents "whack-a-mole" with hardcoded lists.
         non_chem_patterns = [
             r"girl", r"boy", r"娘", r"neko", r"waifu", r"老婆", r"老公", r"husband", r"wife",
-            r"human", r"person", r"人", r"life", r"生命", r"soul", r"灵魂", r"love", r"爱",
+            r"human", r"person", r"人", r"soul", r"灵魂", r"love", r"爱",
             r"magic", r"魔法", r"anime", r"动漫", r"character", r"角色", r"monster", r"怪物",
-            r"fox", r"wolf", r"cat(?![a-z])", r"dog",  # cat(?![a-z]) covers 'cat' but not 'catalyst'
-            r"cthulhu", r"克苏鲁", r"god", r"deity", r"神", r"demon", r"恶魔",
+            r"\bfox\b", r"wolf(?![f])", r"cat(?![a-z])", r"\bdog\b",
+            r"cthulhu", r"克苏鲁", r"god", r"deity", r"神", r"demon(?![st])", r"恶魔",
         ]
 
         instruction_lower = instruction.lower()

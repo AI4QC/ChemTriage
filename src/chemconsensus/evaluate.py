@@ -396,12 +396,13 @@ def main(argv: list[str] | None = None) -> int:
             "consensus": consensus_results,
             "baseline_metrics": baseline_m,
             "consensus_metrics": consensus_m,
+            "metrics": consensus_m,
         }
     else:
         results = evaluate(entries, config, demo_mode=demo_mode)
         console.print("\n")
-        display_report(results)
-        all_results = {"consensus": results}
+        metrics = display_report(results)
+        all_results = {"consensus": results, "metrics": metrics}
 
     if args.output_json:
         with open(args.output_json, "w") as f:
