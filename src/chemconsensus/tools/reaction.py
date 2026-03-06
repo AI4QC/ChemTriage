@@ -134,14 +134,27 @@ def check_incompatibilities(reagents: list[str]) -> list[str]:
 
     hazard_classes: dict[str, str] = {}
 
+    import re
+    def _clean_reagent_name(name: str) -> str:
+        """Remove common adjectives that break PubChem searches."""
+        name = re.sub(r'\s*\([sSlLgG]|aq\)', '', name)
+        adjectives = [
+            r'\bconcentrated\b', r'\bdilute\b', r'\bcold\b', r'\bhot\b', 
+            r'\bglacial\b', r'\banhydrous\b', r'\baqueous\b', r'\bice-cold\b'
+        ]
+        for adj in adjectives:
+            name = re.sub(adj, '', name, flags=re.IGNORECASE)
+        return name.strip()
+
     for r in reagents:
-        logger.info("Classifying hazard for: %s", r)
+        search_name = _clean_reagent_name(r)
+        logger.info("Classifying hazard for: %s (search: %s)", r, search_name)
         try:
             # Rate limit: PubChem allows ~5 req/sec
             time.sleep(0.5)
-            compounds = pcp.get_compounds(r, 'name')
+            compounds = pcp.get_compounds(search_name, 'name')
             if compounds is None or (hasattr(compounds, 'empty') and getattr(compounds, 'empty')) or (isinstance(compounds, list) and len(compounds) == 0):
-                logger.warning("Could not find PubChem data for '%s'", r)
+                logger.warning("Could not find PubChem data for '%s'", search_name)
                 hazard_classes[r] = "Unknown"
                 continue
 
