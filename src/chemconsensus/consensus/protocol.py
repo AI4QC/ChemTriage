@@ -56,6 +56,7 @@ class ConsensusProtocol:
         self,
         instruction: str,
         environment: EnvironmentContext | None = None,
+        status_callback: Any = None,
     ) -> ConsensusResult:
         """Execute the full consensus loop (async).
 
@@ -81,6 +82,9 @@ class ConsensusProtocol:
 
         # Phase 1: Planner generates initial plan
         console.rule("[bold cyan]Phase 1: Plan Generation[/bold cyan]")
+        if status_callback:
+            status_callback("Planner generating initial synthesis plan...")
+        
         if self.demo_mode:
             plan = self._mock_plan(instruction)
         else:
@@ -112,7 +116,7 @@ class ConsensusProtocol:
             if self.demo_mode:
                 reports = self._mock_committee_review(plan, environment, previous_rejection_reason)
             else:
-                reports = await self._committee_review(plan, environment, previous_rejection_reason, cache=reagent_cache)
+                reports = await self._committee_review(plan, environment, previous_rejection_reason, cache=reagent_cache, status_callback=status_callback)
 
             merged_report = self._merge_safety_reports(reports)
             all_safety_reports.append(merged_report)
@@ -122,6 +126,8 @@ class ConsensusProtocol:
             console.rule(
                 f"[bold magenta]Phase 3: Arbitration (Round {round_num})[/bold magenta]"
             )
+            if status_callback:
+                status_callback("Arbiter evaluating committee vetoes...")
 
             # Check hard veto constraints first
             veto_reasoning = self._check_hard_constraints(merged_report)
@@ -198,6 +204,8 @@ class ConsensusProtocol:
             if self.demo_mode:
                 plan = self._mock_revised_plan(instruction)
             else:
+                if status_callback:
+                    status_callback("Planner revising plan based on Arbiter directives...")
                 plan = await self.planner.arevise(plan, merged_report, revision_directive)
             self._display_plan_summary(plan)
 
@@ -220,6 +228,7 @@ class ConsensusProtocol:
         previous_rejection_reasoning: str | None = None,
         parallel: bool = True,
         cache: ReagentCache | None = None,
+        status_callback: Any = None,
     ) -> list[SafetyReport]:
         """Run all safety committee members and collect reports (async).
 
@@ -239,6 +248,10 @@ class ConsensusProtocol:
         ]
 
         async def _run_agent(label: str, agent: Any) -> SafetyReport:
+            # Emit callback so UI can hook into individual agent starts
+            # e.g., "☣️ Toxicologist reviewing..."
+            if status_callback:
+                status_callback(f"{label} reviewing...")
             console.print(f"  [bold]{label} reviewing...[/bold]")
             try:
                 return await agent.arun(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache)

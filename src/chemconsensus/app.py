@@ -85,20 +85,31 @@ if run_button and instruction.strip():
         budget_usd=budget,
     )
 
-    # Progress
     status_placeholder = st.empty()
     progress = st.progress(0)
-
-    status_placeholder.info("🧪 Starting consensus loop...")
 
     protocol = ConsensusProtocol(config, demo_mode=demo_mode)
 
     start = time.time()
     try:
-        result = protocol.run(instruction, environment)
+        import asyncio
+
+        with st.status("🧪 Real-time Consensus Processing...", expanded=True) as status_box:
+            
+            def status_update_callback(msg: str) -> None:
+                """Callback invoked by the core engine to update the UI."""
+                status_box.write(f"🔄 {msg}")
+
+            result = asyncio.run(protocol.arun(
+                instruction, 
+                environment,
+                status_callback=status_update_callback
+            ))
+            
+            status_box.update(label="✅ Consensus Loop Completed!", state="complete", expanded=False)
+
         elapsed = time.time() - start
         progress.progress(100)
-        status_placeholder.empty()
 
         # ── Results ──────────────────────────────
         st.divider()
@@ -117,22 +128,32 @@ if run_button and instruction.strip():
         st.write(result.arbiter_reasoning)
 
         # Safety reports
+        # Safety reports - displayed using Columns for concurrent illusion
         if result.safety_reports:
-            st.subheader("📋 Safety Reports")
+            st.subheader("📋 Safety Committee Findings")
             for i, report in enumerate(result.safety_reports):
+                st.markdown(f"### 🛡️ Round {i + 1}")
+                
+                # We expect 3 agents in the merged report summary, but the merged report itself 
+                # just contains an aggregated list of issues. To make it cooler, we can break them out
+                # or just plot the overarching risk:
                 risk_colors = {"low": "🟢", "medium": "🟡", "high": "🟠", "critical": "🔴"}
                 risk_icon = risk_colors.get(report.overall_risk.value, "⚪")
-
+                
                 with st.expander(
-                    f"{risk_icon} Round {i + 1}: {report.overall_risk.value.upper()} risk — "
+                    f"{risk_icon} Committee Verdict: {report.overall_risk.value.upper()} risk — "
                     f"{len(report.issues)} issue(s)", expanded=(i == len(result.safety_reports) - 1)
                 ):
-                    st.write(report.summary)
-                    for issue in report.issues:
-                        st.markdown(
-                            f"- **{issue.risk_level.value.upper()}**: {issue.description}\n"
-                            f"  - 💡 {issue.recommendation}"
-                        )
+                    st.write(f"**Agents involved:** Toxicologist, Instrument Manager, Logistics Manager")
+                    st.info(report.summary)
+                    
+                    if report.issues:
+                        # Displaying issues in a structured way
+                        for issue in report.issues:
+                            st.error(
+                                f"**[{issue.risk_level.value.upper()}]** {issue.description}\n\n"
+                                f"💡 *Recommendation: {issue.recommendation}*"
+                            )
 
         # Human alert
         if result.human_alert_message:
