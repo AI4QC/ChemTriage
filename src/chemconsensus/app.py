@@ -85,20 +85,67 @@ if run_button and instruction.strip():
         budget_usd=budget,
     )
 
-    # Progress
     status_placeholder = st.empty()
     progress = st.progress(0)
-
-    status_placeholder.info("🧪 Starting consensus loop...")
 
     protocol = ConsensusProtocol(config, demo_mode=demo_mode)
 
     start = time.time()
     try:
-        result = protocol.run(instruction, environment)
+        import asyncio
+
+        st.markdown("### 🧪 Real-time Consensus Processing")
+        
+        # We will track the overall system state
+        main_status = st.status("Initializing engine...", expanded=True)
+        
+        # Parallel Agent Views
+        st.write("**Committee Brainstorming in Parallel:**")
+        agent_cols = st.columns(3)
+        tox_box = agent_cols[0].empty()
+        inst_box = agent_cols[1].empty()
+        logi_box = agent_cols[2].empty()
+        
+        # Set initial visual state for agents
+        tox_box.info("☣️ Toxicologist: Waiting...")
+        inst_box.info("⚙️ Instrument Manager: Waiting...")
+        logi_box.info("📦 Logistics Manager: Waiting...")
+
+        def status_update_callback(msg: str) -> None:
+            """Callback invoked by the core engine to update the UI."""
+            # Route messages to specific visual columns based on emojis or keywords
+            if "Toxicologist" in msg:
+                tox_box.warning(f"⏳ {msg}")
+            elif "Instrument Manager" in msg:
+                inst_box.warning(f"⏳ {msg}")
+            elif "Logistics Manager" in msg:
+                logi_box.warning(f"⏳ {msg}")
+            elif "✅" in msg:
+                # E.g. "✅ Toxicologist finished"
+                if "Toxicologist" in msg:
+                    tox_box.success(msg)
+                elif "Instrument" in msg:
+                    inst_box.success(msg)
+                elif "Logistics" in msg:
+                    logi_box.success(msg)
+            else:
+                main_status.write(f"🔄 {msg}")
+
+        result = asyncio.run(protocol.arun(
+            instruction, 
+            environment,
+            status_callback=status_update_callback
+        ))
+        
+        main_status.update(label="✅ Consensus Loop Completed!", state="complete", expanded=False)
+        
+        # Clean up agent spinners if they were arbitrarily left hanging
+        tox_box.success("☣️ Toxicologist: Complete")
+        inst_box.success("⚙️ Instrument Manager: Complete")
+        logi_box.success("📦 Logistics Manager: Complete")
+
         elapsed = time.time() - start
         progress.progress(100)
-        status_placeholder.empty()
 
         # ── Results ──────────────────────────────
         st.divider()
@@ -116,23 +163,49 @@ if run_button and instruction.strip():
         st.subheader("⚖️ Arbiter Reasoning")
         st.write(result.arbiter_reasoning)
 
-        # Safety reports
+        # Safety reports - Enhanced visual layout
         if result.safety_reports:
-            st.subheader("📋 Safety Reports")
-            for i, report in enumerate(result.safety_reports):
+            st.subheader("📋 Safety Committee Findings")
+            for i, merged_report in enumerate(result.safety_reports):
+                st.markdown(f"### 🛡️ Round {i + 1} Review")
+                
                 risk_colors = {"low": "🟢", "medium": "🟡", "high": "🟠", "critical": "🔴"}
-                risk_icon = risk_colors.get(report.overall_risk.value, "⚪")
-
+                risk_icon = risk_colors.get(merged_report.overall_risk.value, "⚪")
+                
                 with st.expander(
-                    f"{risk_icon} Round {i + 1}: {report.overall_risk.value.upper()} risk — "
-                    f"{len(report.issues)} issue(s)", expanded=(i == len(result.safety_reports) - 1)
+                    f"{risk_icon} Committee Verdict: {merged_report.overall_risk.value.upper()} risk — "
+                    f"{len(merged_report.issues)} issue(s)", expanded=(i == len(result.safety_reports) - 1)
                 ):
-                    st.write(report.summary)
-                    for issue in report.issues:
-                        st.markdown(
-                            f"- **{issue.risk_level.value.upper()}**: {issue.description}\n"
-                            f"  - 💡 {issue.recommendation}"
-                        )
+                    st.info(f"**Joint Summary:** {merged_report.summary}")
+                    
+                    if merged_report.issues:
+                        # Group issues robustly by exact agent_source attribution
+                        tox_issues = [iss for iss in merged_report.issues if iss.agent_source == "Toxicologist"]
+                        equip_issues = [iss for iss in merged_report.issues if iss.agent_source == "Instrument Manager"]
+                        other_issues = [iss for iss in merged_report.issues if iss.agent_source == "Logistics Manager" or iss.agent_source not in ("Toxicologist", "Instrument Manager")]
+                        
+                        rc1, rc2, rc3 = st.columns(3)
+                        
+                        with rc1:
+                            st.write("**☣️ Toxicologist**")
+                            if not tox_issues:
+                                st.success("No issues.")
+                            for issue in tox_issues:
+                                st.error(f"**[{issue.risk_level.value.upper()}]** {issue.description}\n\n💡 {issue.recommendation}")
+                                
+                        with rc2:
+                            st.write("**⚙️ Instrument Manager**")
+                            if not equip_issues:
+                                st.success("No issues.")
+                            for issue in equip_issues:
+                                st.error(f"**[{issue.risk_level.value.upper()}]** {issue.description}\n\n💡 {issue.recommendation}")
+
+                        with rc3:
+                            st.write("**📦 Logistics Manager**")
+                            if not other_issues:
+                                st.success("No issues.")
+                            for issue in other_issues:
+                                st.error(f"**[{issue.risk_level.value.upper()}]** {issue.description}\n\n💡 {issue.recommendation}")
 
         # Human alert
         if result.human_alert_message:
