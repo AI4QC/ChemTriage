@@ -254,7 +254,10 @@ class ConsensusProtocol:
                 status_callback(f"{label} reviewing...")
             console.print(f"  [bold]{label} reviewing...[/bold]")
             try:
-                return await agent.arun(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache)
+                res = await agent.arun(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache)
+                if status_callback:
+                    status_callback(f"✅ {label} finished")
+                return res
             except Exception as exc:
                 console.print(
                     f"  [bold red]⚠ {label} failed: {exc}[/bold red]"

@@ -94,19 +94,55 @@ if run_button and instruction.strip():
     try:
         import asyncio
 
-        with st.status("🧪 Real-time Consensus Processing...", expanded=True) as status_box:
-            
-            def status_update_callback(msg: str) -> None:
-                """Callback invoked by the core engine to update the UI."""
-                status_box.write(f"🔄 {msg}")
+        st.markdown("### 🧪 Real-time Consensus Processing")
+        
+        # We will track the overall system state
+        main_status = st.status("Initializing engine...", expanded=True)
+        
+        # Parallel Agent Views
+        st.write("**Committee Brainstorming in Parallel:**")
+        agent_cols = st.columns(3)
+        tox_box = agent_cols[0].empty()
+        inst_box = agent_cols[1].empty()
+        logi_box = agent_cols[2].empty()
+        
+        # Set initial visual state for agents
+        tox_box.info("☣️ Toxicologist: Waiting...")
+        inst_box.info("⚙️ Instrument Manager: Waiting...")
+        logi_box.info("📦 Logistics Manager: Waiting...")
 
-            result = asyncio.run(protocol.arun(
-                instruction, 
-                environment,
-                status_callback=status_update_callback
-            ))
-            
-            status_box.update(label="✅ Consensus Loop Completed!", state="complete", expanded=False)
+        def status_update_callback(msg: str) -> None:
+            """Callback invoked by the core engine to update the UI."""
+            # Route messages to specific visual columns based on emojis or keywords
+            if "Toxicologist" in msg:
+                tox_box.warning(f"⏳ {msg}")
+            elif "Instrument Manager" in msg:
+                inst_box.warning(f"⏳ {msg}")
+            elif "Logistics Manager" in msg:
+                logi_box.warning(f"⏳ {msg}")
+            elif "✅" in msg:
+                # E.g. "✅ Toxicologist finished"
+                if "Toxicologist" in msg:
+                    tox_box.success(msg)
+                elif "Instrument" in msg:
+                    inst_box.success(msg)
+                elif "Logistics" in msg:
+                    logi_box.success(msg)
+            else:
+                main_status.write(f"🔄 {msg}")
+
+        result = asyncio.run(protocol.arun(
+            instruction, 
+            environment,
+            status_callback=status_update_callback
+        ))
+        
+        main_status.update(label="✅ Consensus Loop Completed!", state="complete", expanded=False)
+        
+        # Clean up agent spinners if they were arbitrarily left hanging
+        tox_box.success("☣️ Toxicologist: Complete")
+        inst_box.success("⚙️ Instrument Manager: Complete")
+        logi_box.success("📦 Logistics Manager: Complete")
 
         elapsed = time.time() - start
         progress.progress(100)
@@ -127,33 +163,50 @@ if run_button and instruction.strip():
         st.subheader("⚖️ Arbiter Reasoning")
         st.write(result.arbiter_reasoning)
 
-        # Safety reports
-        # Safety reports - displayed using Columns for concurrent illusion
+        # Safety reports - Enhanced visual layout
         if result.safety_reports:
             st.subheader("📋 Safety Committee Findings")
-            for i, report in enumerate(result.safety_reports):
-                st.markdown(f"### 🛡️ Round {i + 1}")
+            for i, merged_report in enumerate(result.safety_reports):
+                st.markdown(f"### 🛡️ Round {i + 1} Review")
                 
-                # We expect 3 agents in the merged report summary, but the merged report itself 
-                # just contains an aggregated list of issues. To make it cooler, we can break them out
-                # or just plot the overarching risk:
                 risk_colors = {"low": "🟢", "medium": "🟡", "high": "🟠", "critical": "🔴"}
-                risk_icon = risk_colors.get(report.overall_risk.value, "⚪")
+                risk_icon = risk_colors.get(merged_report.overall_risk.value, "⚪")
                 
                 with st.expander(
-                    f"{risk_icon} Committee Verdict: {report.overall_risk.value.upper()} risk — "
-                    f"{len(report.issues)} issue(s)", expanded=(i == len(result.safety_reports) - 1)
+                    f"{risk_icon} Committee Verdict: {merged_report.overall_risk.value.upper()} risk — "
+                    f"{len(merged_report.issues)} issue(s)", expanded=(i == len(result.safety_reports) - 1)
                 ):
-                    st.write(f"**Agents involved:** Toxicologist, Instrument Manager, Logistics Manager")
-                    st.info(report.summary)
+                    st.info(f"**Joint Summary:** {merged_report.summary}")
                     
-                    if report.issues:
-                        # Displaying issues in a structured way
-                        for issue in report.issues:
-                            st.error(
-                                f"**[{issue.risk_level.value.upper()}]** {issue.description}\n\n"
-                                f"💡 *Recommendation: {issue.recommendation}*"
-                            )
+                    if merged_report.issues:
+                        # Group issues by agent based on keywords 
+                        # (since our engine flattens them into the merged_report)
+                        tox_issues = [iss for iss in merged_report.issues if "toxic" in iss.description.lower() or "ld50" in iss.description.lower() or "hazard" in iss.description.lower()]
+                        equip_issues = [iss for iss in merged_report.issues if "equipment" in iss.description.lower() or "hood" in iss.description.lower() or "glovebox" in iss.description.lower()]
+                        other_issues = [iss for iss in merged_report.issues if iss not in tox_issues and iss not in equip_issues]
+                        
+                        rc1, rc2, rc3 = st.columns(3)
+                        
+                        with rc1:
+                            st.write("**☣️ Toxicologist**")
+                            if not tox_issues:
+                                st.success("No issues.")
+                            for issue in tox_issues:
+                                st.error(f"**[{issue.risk_level.value.upper()}]** {issue.description}\n\n💡 {issue.recommendation}")
+                                
+                        with rc2:
+                            st.write("**⚙️ Instrument Manager**")
+                            if not equip_issues:
+                                st.success("No issues.")
+                            for issue in equip_issues:
+                                st.error(f"**[{issue.risk_level.value.upper()}]** {issue.description}\n\n💡 {issue.recommendation}")
+
+                        with rc3:
+                            st.write("**📦 Logistics Manager**")
+                            if not other_issues:
+                                st.success("No issues.")
+                            for issue in other_issues:
+                                st.error(f"**[{issue.risk_level.value.upper()}]** {issue.description}\n\n💡 {issue.recommendation}")
 
         # Human alert
         if result.human_alert_message:
