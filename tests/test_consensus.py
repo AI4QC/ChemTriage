@@ -122,6 +122,7 @@ def _committee_patches(
         patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_search_data", return_value={}),
         patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_openai", return_value=logi_response),
         patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_anthropic", return_value=arbiter_response),
+        patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
     ]
 
 
@@ -165,8 +166,9 @@ class TestConsensusProtocol:
         # It's only called in round 2 when the plan is safe.
         arb_patch = patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_anthropic",
                           side_effect=[APPROVE_DECISION_JSON])
+        cache_patch = patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None)
 
-        all_patches = [plan_patch, gather_tox_patch, tox_patch, inst_equip_patch, inst_patch, gather_logi_patch, search_logi_patch, logi_patch, arb_patch]
+        all_patches = [plan_patch, gather_tox_patch, tox_patch, inst_equip_patch, inst_patch, gather_logi_patch, search_logi_patch, logi_patch, arb_patch, cache_patch]
         for p in all_patches:
             p.start()
         try:

@@ -9,7 +9,7 @@ from rich.panel import Panel
 from rich.table import Table
 
 from chemconsensus.agents.arbiter import ArbiterAgent
-from chemconsensus.agents.base import AgentError
+from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
 from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
 from chemconsensus.agents.planner import PlannerAgent
@@ -43,14 +43,20 @@ class ConsensusProtocol:
         6. Final ConsensusResult is returned.
     """
 
-    def __init__(self, config: Config, demo_mode: bool = False):
+    def __init__(self, config: Config, demo_mode: bool = False, safety_committee: list[BaseAgent] | None = None):
         self.config = config
         self.demo_mode = demo_mode
         self.planner = PlannerAgent(config)
-        self.toxicologist = ToxicologistAgent(config)
-        self.instrument_manager = InstrumentManagerAgent(config)
-        self.logistics_manager = LogisticsManagerAgent(config)
         self.arbiter = ArbiterAgent(config)
+        
+        if safety_committee is None:
+            self.safety_committee = [
+                ToxicologistAgent(config),
+                InstrumentManagerAgent(config),
+                LogisticsManagerAgent(config),
+            ]
+        else:
+            self.safety_committee = safety_committee
 
     async def arun(
         self,
@@ -241,11 +247,18 @@ class ConsensusProtocol:
             previous_rejection_reasoning: Reasoning from a previous rejected round.
             parallel: If True, run agents in parallel (asyncio.gather). Default: True.
         """
-        agents = [
-            ("☣️ Toxicologist", self.toxicologist),
-            ("⚙️ Instrument Manager", self.instrument_manager),
-            ("📦 Logistics Manager", self.logistics_manager),
-        ]
+        import asyncio
+
+        # Defend against Cache Stampede Rate Limits
+        if cache and plan.all_reagents:
+            if status_callback:
+                status_callback("Prefetching PubChem data to prevent cache stampede...")
+            console.print("  [dim]Prefetching ReagentCache to prevent concurrent API stampede...[/dim]")
+            reagent_names = [r.name for r in plan.all_reagents]
+            # Since prefetch is synchronous and does network IO, run in a thread
+            await asyncio.to_thread(cache.prefetch, reagent_names)
+
+        agents = [(agent.name, agent) for agent in self.safety_committee]
 
         async def _run_agent(label: str, agent: Any) -> SafetyReport:
             # Emit callback so UI can hook into individual agent starts
