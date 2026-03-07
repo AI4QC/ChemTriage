@@ -132,11 +132,26 @@ class LogisticsManagerAgent(BaseAgent):
 
         try:
             parsed = self.parse_json_response(raw)
+
+            try:
+                overall_risk = RiskLevel(parsed.get("overall_risk", "high").lower())
+            except ValueError:
+                overall_risk = RiskLevel.HIGH
+
+            issues = []
+            for issue_dict in parsed.get("issues", []):
+                try:
+                    risk = RiskLevel(issue_dict.get("risk_level", "high").lower())
+                except ValueError:
+                    risk = RiskLevel.HIGH
+                issue_dict["risk_level"] = risk
+                issues.append(SafetyIssue(**issue_dict))
+
             report = SafetyReport(
                 agent_name="Logistics Manager",
-                overall_risk=RiskLevel(parsed.get("overall_risk", "low")),
-                issues=[SafetyIssue(**issue) for issue in parsed.get("issues", [])],
-                is_safe=parsed.get("is_safe", True),
+                overall_risk=overall_risk,
+                issues=issues,
+                is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
                 raw_response=raw,
             )

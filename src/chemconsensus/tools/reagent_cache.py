@@ -57,16 +57,19 @@ class ReagentCache:
         make the API call; subsequent callers blocking on the same pending request
         or immediately get the cached result.
         """
+        # Normalize the name to prevent duplicate API calls for "Ethanol" vs "ethanol"
+        cache_key = reagent_name.strip().lower()
+
         # Fast path: already cached or already in-flight
         with self._lock:
-            if reagent_name in self._data:
-                return self._data[reagent_name]
+            if cache_key in self._data:
+                return self._data[cache_key]
             
-            if reagent_name in self._futures:
-                future = self._futures[reagent_name]
+            if cache_key in self._futures:
+                future = self._futures[cache_key]
             else:
                 future = Future()
-                self._futures[reagent_name] = future
+                self._futures[cache_key] = future
                 # This thread is the "winner" and must perform the fetch.
                 # All other threads will block on this future.
                 do_fetch = True
@@ -98,9 +101,9 @@ class ReagentCache:
         finally:
             # Guarantee resolution to prevent waiting threads from deadlocking
             with self._lock:
-                self._data[reagent_name] = entry
-                if reagent_name in self._futures:
-                    del self._futures[reagent_name]
+                self._data[cache_key] = entry
+                if cache_key in self._futures:
+                    del self._futures[cache_key]
                 
             if not future.done():
                 future.set_result(entry)
