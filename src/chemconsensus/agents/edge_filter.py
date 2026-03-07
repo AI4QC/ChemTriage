@@ -1,3 +1,5 @@
+"""Simulated edge computing layer for processing continuous laboratory vision feeds."""
+
 import logging
 import os
 import shutil
@@ -8,23 +10,39 @@ from typing import Optional
 logger = logging.getLogger(__name__)
 
 class ActivityDetector:
-    """
-    Simulates a lightweight local Edge compute model (e.g. running on AR Goggles or a Raspberry Pi).
-    In a real deployment, this would use OpenCV or a tiny YOLO model to monitor
-    continuous live feed, ignoring empty/unchanging frames, and clipping a short .mp4 
-    only when a physical operation (like pouring or spilling) occurs.
+    """Mock local edge compute model for processing live video streams.
+
+    Simulates a lightweight local edge compute model (e.g. running on AR Goggles 
+    or a Raspberry Pi). In a real deployment, this would use OpenCV or a tiny YOLO 
+    model to monitor a continuous live feed, ignore empty/unchanging frames, and 
+    clip a short .mp4 only when a physical operation (like pouring or spilling) occurs.
+
+    Attributes:
+        sensitivity (float): Threshold for activity detection.
+        logger (logging.Logger): Class-specific logger instance.
     """
     
     def __init__(self, sensitivity: float = 0.5):
+        """Initialize the ActivityDetector with given sensitivity.
+
+        Args:
+            sensitivity: Detection threshold for simulated activity triggers.
+        """
         self.sensitivity = sensitivity
         self.logger = logging.getLogger(self.__class__.__name__)
         
     def filter_video_to_clip(self, raw_long_video_path: str, output_dir: Optional[str] = None) -> str | None:
-        """
-        Mock implementation of an Edge filter.
-        In reality, this would ingest a continuous WebRTC stream. 
-        Here, we pretend it takes a massive recording, detects 'activity', 
-        and extracts exactly the 10-second clip containing the safety incident.
+        """Filter a long continuous video into a short activity clip.
+
+        Mock implementation of an Edge filter. Extracts a simulated 
+        clip containing an anomaly to conserve bandwidth and API costs.
+
+        Args:
+            raw_long_video_path: The absolute path to the long continuous raw footage.
+            output_dir: Optional directory to save the extracted clip. Uses a temp dir if None.
+
+        Returns:
+            The file path to the extracted compressed .mp4 clip, or None if the raw video isn't found.
         """
         
         if not os.path.exists(raw_long_video_path):

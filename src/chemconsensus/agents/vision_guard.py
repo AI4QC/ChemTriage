@@ -32,9 +32,23 @@ Respond strictly in JSON format matching this schema:
 """
 
 class VisionGuardAgent(BaseAgent):
-    """Multi-modal agent that reviews laboratory camera feeds for safety SOP compliance over time."""
+    """Multi-modal agent that reviews laboratory camera feeds for safety SOP compliance over time.
+
+    Executes a continuous visual inspection (Embodied Vision) of the chemical
+    synthesis environment. Serves as a temporal World Model to detect sequence
+    anomalies (like removing PPE or unsafe fume hood operations) that text models alone cannot see.
+
+    Attributes:
+        config (Any): System configuration.
+        name (str): Agent identifier (👁️ VisionGuard).
+    """
 
     def __init__(self, config: Any):
+        """Initialize the VisionGuardAgent.
+
+        Args:
+            config: System configuration instance containing API keys and provider settings.
+        """
         super().__init__(config, name="👁️ VisionGuard")
 
     async def arun(
@@ -45,7 +59,19 @@ class VisionGuardAgent(BaseAgent):
         cache: Any | None = None,
         **kwargs: Any,
     ) -> SafetyReport:
-        """Execute continuous visual inspection."""
+        """Execute continuous visual inspection of the laboratory environment over time.
+
+        Args:
+            plan: The chemical synthesis plan to be executed.
+            environment: The simulated lab environment, which may contain a video file path 
+                or a list of base64 encoded frames representing the live operations.
+            previous_rejection_reasoning: Unused by this agent currently.
+            cache: Unused by this agent currently.
+            **kwargs: Additional arbitrary keyword arguments.
+
+        Returns:
+            A `SafetyReport` detailing any visual/temporal SOP violations found.
+        """
         
         if environment is None:
             environment = EnvironmentContext()
