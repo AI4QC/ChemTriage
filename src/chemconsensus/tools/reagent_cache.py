@@ -91,16 +91,20 @@ class ReagentCache:
             except PubChemError as exc:
                 logger.warning("Physical properties lookup failed for '%s': %s", reagent_name, exc)
 
-        except PubChemError as exc:
+        except Exception as exc:
             logger.warning("Compound lookup failed for '%s': %s", reagent_name, exc)
             entry.error = str(exc)
-
-        # Store result and resolve future
-        with self._lock:
-            self._data[reagent_name] = entry
-            del self._futures[reagent_name]
             
-        future.set_result(entry)
+        finally:
+            # Guarantee resolution to prevent waiting threads from deadlocking
+            with self._lock:
+                self._data[reagent_name] = entry
+                if reagent_name in self._futures:
+                    del self._futures[reagent_name]
+                
+            if not future.done():
+                future.set_result(entry)
+                
         return entry
 
     def get_all_names(self) -> list[str]:
