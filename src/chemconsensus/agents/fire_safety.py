@@ -38,6 +38,12 @@ You must strictly output a valid JSON response containing your safety assessment
 2. Identify exothermic reactions that could lead to thermal runaway.
 3. Check if the lab environment (e.g., humidity, temperature) exacerbates fire risks (e.g., pyrophoric materials in humid air).
 
+### 🚨 MANDATORY EVIDENCE RULES 🚨
+- You MUST heavily weigh the provided GHS Hazard Statements and RAG Context.
+- If the GHS data indicates an "H2xx" flammability or explosive risk (e.g., H220, H225), you CANNOT ignore it.
+- If the Reference Safety Manuals (RAG Context) outline specific temperature limits or incompatible equipment for these reagents, you MUST enforce them.
+- Your final assessment MUST be logically grounded in these provided facts.
+
 ### Required Output Format (JSON ONLY):
 {{
     "overall_risk": "low|medium|high|critical",
@@ -67,12 +73,25 @@ You must strictly output a valid JSON response containing your safety assessment
         if environment is None:
             environment = EnvironmentContext()
 
-        # Step 1: Extract keywords to query the fire safety database
-        reagents_str = " ".join([r.name for r in plan.all_reagents])
-        equipment_str = " ".join(plan.all_equipment)
-        rag_query = f"{reagents_str} {equipment_str} flash point flammability explosion autoignition extinguisher"
+        # Step 1: Query PubChem ReagentCache for GHS Hazard Statements
+        ghs_hazards: dict[str, list[str]] = {}
+        if cache:
+            self.log("Querying ReagentCache for GHS Hazard Statements...")
+            for reagent in plan.all_reagents:
+                data = cache.get_reagent_data(reagent.name)
+                hazards = data.get("hazard_statements", [])
+                # Filter for Fire/Explosion hazards (typically H2xx codes)
+                fire_hazards = [h for h in hazards if h.startswith("H2")]
+                if fire_hazards:
+                    ghs_hazards[reagent.name] = fire_hazards
+
+        # Step 2: Extract keywords to query the fire safety database
+        reagents_str = ", ".join([r.name for r in plan.all_reagents])
+        equipment_str = ", ".join(plan.all_equipment)
+        # Construct a natural language query for the Semantic Vector Search
+        rag_query = f"What are the fire, heating, flammability, and explosion hazards when handling {reagents_str} using {equipment_str}?"
         
-        self.log(f"Querying Fire & Safety Manuals with RAG...")
+        self.log("Querying Fire & Safety Manuals with RAG...")
         import asyncio
         rag_results = await asyncio.to_thread(search_manuals, rag_query, top_k=3)
 
@@ -80,6 +99,11 @@ You must strictly output a valid JSON response containing your safety assessment
         
         user_msg = f"Synthesis Plan:\n{plan.model_dump_json(indent=2, exclude={'raw_response'})}"
         
+        if ghs_hazards:
+            user_msg += "\n\n### GHS Hazard Statements (Absolute Truth)\n"
+            for reagent_name, h_statements in ghs_hazards.items():
+                user_msg += f"- **{reagent_name}**: {'; '.join(h_statements)}\n"
+
         if rag_results:
             user_msg += "\n\n### Reference Safety Manuals (RAG Context)\n"
             for snippet in rag_results:
