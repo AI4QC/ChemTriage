@@ -243,9 +243,11 @@ class TestConsensusProtocol:
         ]
 
         patches = _committee_patches()
-        # Add patch for the new FireSafetyAgent which uses acall_llm
-        fire_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm", return_value=SAFE_REPORT_JSON)
-        patches.append(fire_patch)
+        # Add patch for the new FireSafetyAgent
+        fire_patch_llm = patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm", return_value=SAFE_REPORT_JSON)
+        fire_patch_ghs = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_ghs_data", return_value={})
+        fire_patch_rag = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_rag_data", return_value=[])
+        patches.extend([fire_patch_llm, fire_patch_ghs, fire_patch_rag])
 
         for p in patches:
             p.start()

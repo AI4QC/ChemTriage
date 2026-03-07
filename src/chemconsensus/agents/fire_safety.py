@@ -9,6 +9,7 @@ from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
     EnvironmentContext,
     RiskLevel,
+    SafetyIssue,
     SafetyReport,
     SynthesisPlan,
 )
@@ -62,6 +63,39 @@ You must strictly output a valid JSON response containing your safety assessment
 }}
 """
 
+    def _gather_ghs_data(self, plan: SynthesisPlan, cache: ReagentCache | None = None) -> dict[str, list[str]]:
+        """Extract GHS hazard statements synchronously via ReagentCache."""
+        hazards: dict[str, list[str]] = {}
+        if not cache:
+            return hazards
+            
+        for reagent in plan.all_reagents:
+            # Safely handle cache misses or connection errors
+            try:
+                entry = cache.get_or_fetch(reagent.name)
+                if entry.toxicity and entry.toxicity.hazard_statements:
+                    fire_hazards = [h for h in entry.toxicity.hazard_statements if h.startswith("H2")]
+                    if fire_hazards:
+                        hazards[reagent.name] = fire_hazards
+            except Exception as e:
+                self.log(f"⚠ Failed to fetch GHS data for {reagent.name}: {e}")
+        return hazards
+
+    def _gather_rag_data(self, plan: SynthesisPlan) -> list[str]:
+        """Perform semantic RAG query synchronously against ChromaDB."""
+        if not plan.all_reagents and not plan.all_equipment:
+            return []
+
+        reagents_str = ", ".join([r.name for r in plan.all_reagents]) if plan.all_reagents else "chemicals"
+        equipment_str = ", ".join(plan.all_equipment) if plan.all_equipment else "laboratory equipment"
+        rag_query = f"What are the fire, heating, flammability, and explosion hazards when handling {reagents_str} using {equipment_str}?"
+        
+        try:
+            return search_manuals(rag_query, top_k=3)
+        except Exception as e:
+            self.log(f"⚠ Failed to query RAG database: {e}")
+            return []
+
     async def arun(
         self,
         plan: SynthesisPlan,
@@ -73,36 +107,17 @@ You must strictly output a valid JSON response containing your safety assessment
         if environment is None:
             environment = EnvironmentContext()
 
-        # Step 1: Query PubChem ReagentCache for GHS Hazard Statements
-        ghs_hazards: dict[str, list[str]] = {}
-        if cache:
-            self.log("Querying ReagentCache for GHS Hazard Statements...")
-            
-            def _fetch_ghs() -> dict[str, list[str]]:
-                hazards: dict[str, list[str]] = {}
-                for reagent in plan.all_reagents:
-                    entry = cache.get_or_fetch(reagent.name)
-                    if entry.toxicity and entry.toxicity.hazard_statements:
-                        fire_hazards = [h for h in entry.toxicity.hazard_statements if h.startswith("H2")]
-                        if fire_hazards:
-                            hazards[reagent.name] = fire_hazards
-                return hazards
-
-            import asyncio
-            ghs_hazards = await asyncio.to_thread(_fetch_ghs)
-
-        # Step 2: Extract keywords to query the fire safety database
-        reagents_str = ", ".join([r.name for r in plan.all_reagents])
-        equipment_str = ", ".join(plan.all_equipment)
-        # Construct a natural language query for the Semantic Vector Search
-        rag_query = f"What are the fire, heating, flammability, and explosion hazards when handling {reagents_str} using {equipment_str}?"
-        
-        self.log("Querying Fire & Safety Manuals with RAG...")
         import asyncio
-        rag_results = await asyncio.to_thread(search_manuals, rag_query, top_k=3)
+        
+        # Step 1: Query PubChem ReagentCache for GHS Hazard Statements
+        self.log("Querying ReagentCache for GHS Hazard Statements...")
+        ghs_hazards = await asyncio.to_thread(self._gather_ghs_data, plan, cache)
+
+        # Step 2: Query the fire safety database
+        self.log("Querying Fire & Safety Manuals with RAG...")
+        rag_results = await asyncio.to_thread(self._gather_rag_data, plan)
 
         sys_prompt = self._build_system_prompt(environment)
-        
         user_msg = f"Synthesis Plan:\n{plan.model_dump_json(indent=2, exclude={'raw_response'})}"
         
         if ghs_hazards:
@@ -124,22 +139,46 @@ You must strictly output a valid JSON response containing your safety assessment
             temperature=0.2,
         )
 
-        parsed = self.parse_json_response(raw_response)
-        
-        # Ensure robust RiskLevel mapping
         try:
-            parsed["overall_risk"] = RiskLevel(parsed.get("overall_risk", "low").lower())
-        except ValueError:
-            parsed["overall_risk"] = RiskLevel.HIGH
+            parsed = self.parse_json_response(raw_response)
             
-        for issue in parsed.get("issues", []):
+            # Ensure robust RiskLevel mapping
             try:
-                issue["risk_level"] = RiskLevel(issue.get("risk_level", "low").lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", "low").lower())
             except ValueError:
-                issue["risk_level"] = RiskLevel.HIGH
+                overall_risk = RiskLevel.HIGH
+                
+            issues = []
+            for issue_dict in parsed.get("issues", []):
+                try:
+                    risk = RiskLevel(issue_dict.get("risk_level", "low").lower())
+                except ValueError:
+                    risk = RiskLevel.HIGH
+                issue_dict["risk_level"] = risk
+                issues.append(SafetyIssue(**issue_dict))
 
-        return SafetyReport(
-            agent_name=self.name,
-            **parsed,
-            raw_response=raw_response,
+            report = SafetyReport(
+                agent_name=self.name,
+                overall_risk=overall_risk,
+                issues=issues,
+                is_safe=parsed.get("is_safe", False),
+                summary=parsed.get("summary", ""),
+                raw_response=raw_response,
+            )
+        except Exception as exc:
+            from chemconsensus.agents.base import AgentError
+            self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
+            report = SafetyReport(
+                agent_name=self.name,
+                overall_risk=RiskLevel.HIGH,
+                issues=[],
+                is_safe=False,
+                summary=f"LLM response could not be parsed: {exc}",
+                raw_response=raw_response,
+            )
+            
+        self.log(
+            f"Safety review complete: {report.overall_risk.value.upper()} risk, "
+            f"{len(report.issues)} issue(s) found"
         )
+        return report
