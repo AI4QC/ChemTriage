@@ -25,6 +25,26 @@ from chemconsensus.tools.pubchem import (
 
 logger = logging.getLogger(__name__)
 
+def clean_reagent_name(name: str) -> str:
+    """Normalize reagent names to improve PubChem hit rates and cache deduplication.
+    
+    Removes state markers (e.g., (aq), (s)) and common adjectives (e.g., anhydrous, ice-cold).
+    """
+    import re
+    # Remove (aq), (s), (l), (g) state markers
+    name = re.sub(r'\s*\([sSlLgG]|aq\)', '', name)
+    # Remove common adjectives
+    adjectives = [
+        r'\bice-cold\b', r'\bconcentrated\b', r'\banhydrous\b', 
+        r'\bglacial\b', r'\baqueous\b', r'\bdilute\b', 
+        r'\bcold\b', r'\bhot\b', r'\bice\b'
+    ]
+    for adj in adjectives:
+        name = re.sub(adj, '', name, flags=re.IGNORECASE)
+    # Clean up stray hyphens and spaces
+    name = re.sub(r'^[-\s]+', '', name)
+    return name.strip().lower()
+
 
 @dataclass
 class ReagentEntry:
@@ -58,7 +78,8 @@ class ReagentCache:
         or immediately get the cached result.
         """
         # Normalize the name to prevent duplicate API calls for "Ethanol" vs "ethanol"
-        cache_key = reagent_name.strip().lower()
+        # and remove fragmenting prefixes like "ice-cold" to ensure a single cache entry.
+        cache_key = clean_reagent_name(reagent_name)
 
         # Fast path: already cached or already in-flight
         with self._lock:

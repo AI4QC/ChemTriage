@@ -67,6 +67,7 @@ class BaseAgent(ABC):
             elif self.config.provider == LLMProvider.OPENAI and self.config.base_url:
                 kwargs["base_url"] = self.config.base_url
 
+            kwargs["timeout"] = 60.0
             self._client = AsyncOpenAI(**kwargs)
         return self._client
 
@@ -74,7 +75,7 @@ class BaseAgent(ABC):
         """Get or create an Async Anthropic client."""
         # Anthropic uses a separate SDK, always create fresh if needed
         import anthropic
-        return anthropic.AsyncAnthropic(api_key=self.config.api_key)
+        return anthropic.AsyncAnthropic(api_key=self.config.api_key, timeout=60.0)
 
     async def acall_llm(
         self,
