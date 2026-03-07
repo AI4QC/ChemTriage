@@ -81,7 +81,7 @@ class ChemicalEngineerAgent(BaseAgent):
             for s in plan.steps
         ]
         
-        sim_results = run_simulation(steps_data)
+        sim_results = await run_simulation(steps_data)
         
         if sim_results:
             self.log(f"  Simulation detected {len(sim_results)} step(s) with physical hazards.")
