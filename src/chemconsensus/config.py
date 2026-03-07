@@ -59,6 +59,7 @@ PROVIDER_DEFAULT_MODELS: dict[LLMProvider, dict[str, str]] = {
         "planner": "llama3.1:8b",
         "safety": "llama3.1:8b",
         "arbiter": "llama3.1:8b",
+        "vision": "llava:latest",
     },
 }
 
@@ -90,6 +91,7 @@ class Config:
     planner_model: str = "gpt-4o"
     arbiter_model: str = "claude-sonnet-4-20250514"
     safety_model: str = "gpt-4o"  # default for all committee agents
+    vision_model: str = "gpt-4o"  # default for multi-modal vision guard
 
     # Per-agent model overrides (heterogeneous committee)
     toxicologist_model: str = ""
@@ -143,6 +145,7 @@ class Config:
         planner_model = os.getenv("PLANNER_MODEL", defaults.get("planner", "gpt-4o"))
         safety_model = os.getenv("SAFETY_MODEL", defaults.get("safety", "gpt-4o"))
         arbiter_model = os.getenv("ARBITER_MODEL", defaults.get("arbiter", "claude-sonnet-4-20250514"))
+        vision_model = os.getenv("VISION_MODEL", defaults.get("vision", arbiter_model)) # fallback to arbiter if none provided
 
         # Legacy: fall back to individual provider keys
         openai_key = os.getenv("OPENAI_API_KEY", "")
@@ -160,6 +163,7 @@ class Config:
             planner_model=planner_model,
             arbiter_model=arbiter_model,
             safety_model=safety_model,
+            vision_model=vision_model,
             toxicologist_model=os.getenv("TOXICOLOGIST_MODEL", ""),
             instrument_model=os.getenv("INSTRUMENT_MODEL", ""),
             logistics_model=os.getenv("LOGISTICS_MODEL", ""),
@@ -202,5 +206,5 @@ class Config:
             f"Base URL: {self.base_url or '(default)'}\n"
             f"API Key: {key_preview}\n"
             f"Models: planner={self.planner_model}, "
-            f"safety={self.safety_model}, arbiter={self.arbiter_model}"
+            f"safety={self.safety_model}, arbiter={self.arbiter_model}, vision={self.vision_model}"
         )

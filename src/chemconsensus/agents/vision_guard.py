@@ -35,11 +35,8 @@ class VisionGuardAgent(BaseAgent):
         # For simplicity in this mock, we force the OpenAI vision format. 
         # DeepSeek currently doesn't support vision in the same endpoint officially in the exact same format,
         # but GPT-4o and Claude (via proxy) typically accept this standard OpenAI vision payload.
-        # We will default to config.arbiter_model as it is usually the more capable one.
         
-        provider_model = self.config.arbiter_model
-        # If the user is running a specialized model for vision, they might configure it differently,
-        # but for this demo, we assume the Arbiter model (e.g., gpt-4o) handles vision.
+        provider_model = getattr(self.config, "vision_model", self.config.arbiter_model)
 
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
