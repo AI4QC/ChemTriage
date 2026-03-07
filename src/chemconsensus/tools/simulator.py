@@ -14,7 +14,7 @@ import re
 from typing import Any
 
 from chemconsensus.config import Config
-from chemconsensus.tools.thermo_db import lookup_thermo
+from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
 
 try:
     from rdkit import Chem
@@ -45,6 +45,7 @@ If there is no obvious reaction, return empty products.
 Respond strictly with a JSON object matching this schema, nothing else:
 {
   "reaction_occurs": true | false,
+  "arrhenius_rate": "fast" | "medium" | "slow",
   "equation": "e.g., 1 HCl + 1 NaOH -> 1 NaCl + 1 H2O",
   "reactants": [{"name": "HCl", "coefficient": 1.0}],
   "products": [{"name": "NaCl", "coefficient": 1.0}, {"name": "H2O", "coefficient": 1.0}]
@@ -142,34 +143,35 @@ class ChemicalSimulator:
         return None
 
     async def calculate_adiabatic_temp_rise(self, step_reagents: list[str], t_initial: float) -> dict[str, Any] | None:
-        """Deep thermodynamics calculation using the solver and local db."""
+        """Deep thermodynamics & kinetics calculation using the solver and remote fetcher."""
         
         rxn_data = await self.solver.solve(step_reagents)
         if not rxn_data.get("reaction_occurs"):
             return None
             
-        total_dH_reactants = 0.0
-        total_dH_products = 0.0
+        rate_str = rxn_data.get("arrhenius_rate", "medium")
         
-        # We assume 1 Liter (approx 1000g) of aqueous solution for bulk thermal mass
-        # Real industrial sim would parse volumes from the prompt
-        m_total_g = 2000.0  # e.g., mixing two 1L parts
-        Cp_avg = 4.18       # J/(g K)
+        # Gathering thermodynamic data in parallel via the fetcher
+        async def fetch_for_species(name_and_coeff: dict[str, Any]) -> tuple[float, float]:
+            smi = self.parse_smiles(name_and_coeff["name"]) or name_and_coeff["name"]
+            props = await default_thermo_fetcher.fetch_props(smi, is_aqueous=True)
+            if props:
+                return props.dH_f_298, name_and_coeff["coefficient"]
+            return 0.0, 0.0
+
+        reactants = rxn_data.get("reactants", [])
+        products = rxn_data.get("products", [])
         
-        for r in rxn_data.get("reactants", []):
-            smiles = self.parse_smiles(r["name"])
-            if smiles:
-                props = lookup_thermo(smiles, is_aqueous=True)
-                if props:
-                    # dH_f in kJ/mol. Multiplying by roughly 10 moles (e.g. 1L of 10M)
-                    total_dH_reactants += props.dH_f_298 * r["coefficient"] * 10.0
-                
-        for p in rxn_data.get("products", []):
-            smiles = self.parse_smiles(p["name"])
-            if smiles:
-                props = lookup_thermo(smiles, is_aqueous=True)
-                if props:
-                    total_dH_products += props.dH_f_298 * p["coefficient"] * 10.0
+        r_tasks = [fetch_for_species(r) for r in reactants]
+        p_tasks = [fetch_for_species(p) for p in products]
+        
+        all_res = await asyncio.gather(*r_tasks, *p_tasks)
+        r_res = all_res[:len(reactants)]
+        p_res = all_res[len(reactants):]
+        
+        # dH_f in kJ/mol. Multiplying by roughly 10 moles for large scale sim
+        total_dH_reactants = sum(dh * cf * 10.0 for dh, cf in r_res)
+        total_dH_products = sum(dh * cf * 10.0 for dh, cf in p_res)
                 
         dH_rxn = total_dH_products - total_dH_reactants # kJ
         
@@ -179,14 +181,32 @@ class ChemicalSimulator:
         # Convert kJ to J
         q_released_J = abs(dH_rxn) * 1000.0
         
+        # Thermal mass assumptions
+        m_total_g = 2000.0  # e.g., mixing two 1L parts
+        Cp_avg = 4.18       # J/(g K)
+        
         dT_ad = q_released_J / (m_total_g * Cp_avg)
         t_final = t_initial + dT_ad
         
+        # Kinetics Power density (W = J/s)
+        # Assuming completely arbitrary but illustrative time constants for the reaction
+        if rate_str == "fast":
+            duration_s = 5.0    # explosive/instant 
+        elif rate_str == "slow":
+            duration_s = 3600.0 # 1 hour
+        else:
+            duration_s = 600.0  # 10 mins 
+            
+        q_gen_W = q_released_J / duration_s
+        
         return {
             "equation": rxn_data.get("equation", ""),
+            "arrhenius_rate": rate_str,
+            "duration_s": duration_s,
             "dH_rxn_kJ": round(dH_rxn, 1),
             "dT_ad_C": round(dT_ad, 1),
-            "t_final_C": round(t_final, 1)
+            "t_final_C": round(t_final, 1),
+            "q_gen_W": round(q_gen_W, 1)
         }
 
     async def simulate_step(self, step_reagents: list[str], temperature_celsius: float = 25.0) -> list[dict[str, Any]]:
@@ -221,18 +241,31 @@ class ChemicalSimulator:
             t_fin = thermo_res['t_final_C']
             eq = thermo_res['equation']
             dh = thermo_res['dH_rxn_kJ']
-            if t_fin > 100.0:
+            q_gen = thermo_res['q_gen_W']
+            rate = thermo_res['arrhenius_rate']
+            
+            # Baseline cooling capacity of a standard glass beaker in air is roughly 50-100 Watts
+            cooling_capacity_W = 100.0  
+            
+            if t_fin > 100.0 and q_gen > cooling_capacity_W:
+                hazards.append({
+                    "type": "THERMODYNAMIC_KINETIC",
+                    "severity": "CRITICAL",
+                    "description": f"QUANTITATIVE ALERT: Reaction [{eq}] is highly exothermic ({dh} kJ) and kinetically {rate}. It generates {q_gen} W of heating power, vastly exceeding baseline cooling ({cooling_capacity_W} W). Adiabatic T_final expands to {t_fin}°C (> boiling), triggering uncontrollable boil-over.",
+                    "recommendation": "MUST use massive active cooling (ice bath/jacket) AND drastically throttle addition rate (dropwise over several hours)."
+                })
+            elif t_fin > 100.0 and rate == "slow":
                 hazards.append({
                     "type": "THERMODYNAMIC",
-                    "severity": "CRITICAL",
-                    "description": f"QUANTITATIVE ALERT: Reaction [{eq}] releases {dh} kJ heat. Adiabatic T_final is {t_fin}°C. This exceeds boiling point of water, resulting in violent boiling and caustic splashing.",
-                    "recommendation": "MUST use active cooling (ice bath) AND drastically lower mixing rates (dropwise)."
+                    "severity": "MEDIUM",
+                    "description": f"Reaction [{eq}] has a high absolute $\\Delta H$ (T_final {t_fin}°C) but is kinetically {rate} ({q_gen} W). Heat will likely dissipate safely into atmosphere.",
+                    "recommendation": "Maintain stir rate. Prolonged reaction time is safe."
                 })
             elif t_fin > temperature_celsius + 10.0:
                 hazards.append({
                     "type": "THERMODYNAMIC",
                     "severity": "HIGH",
-                    "description": f"Significant exotherm predicted. Reaction [{eq}] causes T rise to {t_fin}°C.",
+                    "description": f"Significant exotherm predicted. Reaction [{eq}] causes T rise to {t_fin}°C at {q_gen} Watts.",
                     "recommendation": "Monitor temperature closely. Consider cooling."
                 })
         elif has_acid and has_base:
