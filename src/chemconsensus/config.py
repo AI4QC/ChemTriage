@@ -19,6 +19,7 @@ class LLMProvider(str, Enum):
     ZHIPU = "zhipu"
     OLLAMA = "ollama"
     HUGGINGFACE = "huggingface"
+    GOOGLE = "google"
 
     @classmethod
     def from_string(cls, value: str) -> LLMProvider:
@@ -92,6 +93,7 @@ class Config:
     arbiter_model: str = "claude-sonnet-4-20250514"
     safety_model: str = "gpt-4o"  # default for all committee agents
     vision_model: str = "gpt-4o"  # default for multi-modal vision guard
+    vision_provider: LLMProvider | None = None # Explicit provider for Vision (e.g., Google for Gemini Video)
 
     # Per-agent model overrides (heterogeneous committee)
     toxicologist_model: str = ""
@@ -114,6 +116,7 @@ class Config:
     # Legacy compatibility
     openai_api_key: str = ""
     anthropic_api_key: str = ""
+    google_api_key: str = ""
 
     # Laboratory Environment (Default for testing)
     lab_humidity: float = 45.0
@@ -150,11 +153,18 @@ class Config:
         # Legacy: fall back to individual provider keys
         openai_key = os.getenv("OPENAI_API_KEY", "")
         anthropic_key = os.getenv("ANTHROPIC_API_KEY", "")
+        google_key = os.getenv("GOOGLE_API_KEY", "")
+        
+        vision_provider_str = os.getenv("VISION_PROVIDER", "")
+        vision_provider = LLMProvider.from_string(vision_provider_str) if vision_provider_str else None
+
         if not api_key:
             if provider == LLMProvider.OPENAI and openai_key:
                 api_key = openai_key
             elif provider == LLMProvider.ANTHROPIC and anthropic_key:
                 api_key = anthropic_key
+            elif provider == LLMProvider.GOOGLE and google_key:
+                api_key = google_key
 
         return cls(
             provider=provider,
@@ -164,12 +174,14 @@ class Config:
             arbiter_model=arbiter_model,
             safety_model=safety_model,
             vision_model=vision_model,
+            vision_provider=vision_provider,
             toxicologist_model=os.getenv("TOXICOLOGIST_MODEL", ""),
             instrument_model=os.getenv("INSTRUMENT_MODEL", ""),
             logistics_model=os.getenv("LOGISTICS_MODEL", ""),
             max_consensus_rounds=int(os.getenv("MAX_CONSENSUS_ROUNDS", "3")),
-            openai_api_key=api_key,
+            openai_api_key=api_key if provider == LLMProvider.OPENAI else openai_key,
             anthropic_api_key=api_key if provider == LLMProvider.ANTHROPIC else anthropic_key,
+            google_api_key=api_key if provider == LLMProvider.GOOGLE else google_key,
             lab_humidity=float(os.getenv("LAB_HUMIDITY", "45.0")),
             lab_temperature=float(os.getenv("LAB_TEMPERATURE", "22.0")),
             fume_hood_operational=os.getenv("FUME_HOOD_OPERATIONAL", "true").lower() == "true",
