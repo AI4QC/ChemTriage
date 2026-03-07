@@ -10,6 +10,7 @@ from rich.table import Table
 
 from chemconsensus.agents.arbiter import ArbiterAgent
 from chemconsensus.agents.base import AgentError, BaseAgent
+from chemconsensus.agents.fire_safety import FireSafetyAgent
 from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
 from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
 from chemconsensus.agents.planner import PlannerAgent
@@ -54,6 +55,7 @@ class ConsensusProtocol:
                 ToxicologistAgent(config),
                 InstrumentManagerAgent(config),
                 LogisticsManagerAgent(config),
+                FireSafetyAgent(config),
             ]
         else:
             self.safety_committee = safety_committee

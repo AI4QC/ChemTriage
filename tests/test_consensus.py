@@ -109,6 +109,7 @@ def _committee_patches(
     tox_response=SAFE_REPORT_JSON,
     inst_response=SAFE_REPORT_JSON,
     logi_response=SAFE_REPORT_JSON,
+    fire_response=SAFE_REPORT_JSON,
     arbiter_response=APPROVE_DECISION_JSON,
 ):
     """Create patch decorators for all agents."""
@@ -121,6 +122,10 @@ def _committee_patches(
         patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_reagent_data", return_value={}),
         patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_search_data", return_value={}),
         patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_openai", return_value=logi_response),
+        patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_ghs_data", return_value={}),
+        patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_rag_data", return_value=[]),
+        patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_physical_data", return_value={}),
+        patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm", return_value=fire_response),
         patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_anthropic", return_value=arbiter_response),
         patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
     ]
@@ -162,13 +167,25 @@ class TestConsensusProtocol:
         search_logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_search_data", return_value={})
         logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_openai",
                            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
+                           
+        gather_fire_ghs_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_ghs_data", return_value={})
+        gather_fire_rag_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_rag_data", return_value=[])
+        gather_fire_phys_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_physical_data", return_value={})
+        fire_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm",
+                           side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
+
         # Arbiter isn't called in the first round because UNSAFE_REPORT_JSON triggers a hard veto.
         # It's only called in round 2 when the plan is safe.
         arb_patch = patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_anthropic",
                           side_effect=[APPROVE_DECISION_JSON])
         cache_patch = patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None)
 
-        all_patches = [plan_patch, gather_tox_patch, tox_patch, inst_equip_patch, inst_patch, gather_logi_patch, search_logi_patch, logi_patch, arb_patch, cache_patch]
+        all_patches = [
+            plan_patch, gather_tox_patch, tox_patch, inst_equip_patch, inst_patch, 
+            gather_logi_patch, search_logi_patch, logi_patch, 
+            gather_fire_ghs_patch, gather_fire_rag_patch, gather_fire_phys_patch, fire_patch,
+            arb_patch, cache_patch
+        ]
         for p in all_patches:
             p.start()
         try:
@@ -246,11 +263,8 @@ class TestConsensusProtocol:
 
         patches = _committee_patches()
         # Add patch for the new FireSafetyAgent
-        fire_patch_llm = patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm", return_value=SAFE_REPORT_JSON)
-        fire_patch_ghs = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_ghs_data", return_value={})
-        fire_patch_rag = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_rag_data", return_value=[])
-        fire_patch_phys = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_physical_data", return_value={})
-        patches.extend([fire_patch_llm, fire_patch_ghs, fire_patch_rag, fire_patch_phys])
+        # The FireSafetyAgent mocks are already included in _committee_patches.
+        # No additional patches are needed here.
 
         for p in patches:
             p.start()
