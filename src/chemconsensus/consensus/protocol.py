@@ -10,6 +10,7 @@ from rich.table import Table
 
 from chemconsensus.agents.arbiter import ArbiterAgent
 from chemconsensus.agents.base import AgentError, BaseAgent
+from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
 from chemconsensus.agents.fire_safety import FireSafetyAgent
 from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
 from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
@@ -53,6 +54,7 @@ class ConsensusProtocol:
         if safety_committee is None:
             self.safety_committee = [
                 ToxicologistAgent(config),
+                ChemicalEngineerAgent(config),
                 InstrumentManagerAgent(config),
                 LogisticsManagerAgent(config),
                 FireSafetyAgent(config),
@@ -119,7 +121,8 @@ class ConsensusProtocol:
         self._display_plan_summary(plan)
 
         # Handle explicit rejections from the Planner Agent
-        if getattr(plan, "error", None):
+        plan_error = getattr(plan, "error", None)
+        if plan_error and str(plan_error).strip().lower() != "null":
             console.print(f"\n[bold red]Plan rejected by Planner:[/bold red] {plan.error}")
             return ConsensusResult(
                 decision=ConsensusDecision.REJECT,
@@ -419,11 +422,16 @@ class ConsensusProtocol:
             kw in i.description.lower()
             for kw in ["fume hood", "glovebox", "equipment", "ventilation", "spin"]
         )]
-        other_issues = [i for i in issues if i not in tox_issues and i not in equip_issues]
-
-        # Some issues may belong to both — that's fine
+        chem_eng_issues = [i for i in issues if any(
+            kw in i.description.lower()
+            for kw in ["exothermic", "temperature", "pressure", "gas", "runaway", "boil"]
+        )]
+        other_issues = [i for i in issues if i not in tox_issues and i not in equip_issues and i not in chem_eng_issues]
+        
+        # Risk evaluations
         tox_risk = max((i.risk_level for i in tox_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
         equip_risk = max((i.risk_level for i in equip_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+        chem_eng_risk = max((i.risk_level for i in chem_eng_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
         other_risk = max((i.risk_level for i in other_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
 
         console.print("  [bold]☣️ Toxicologist reviewing...[/bold]")
@@ -433,6 +441,15 @@ class ConsensusProtocol:
             issues=tox_issues,
             is_safe=len(tox_issues) == 0,
             summary=f"Found {len(tox_issues)} toxicology issue(s)." if tox_issues else "No toxicology issues.",
+        ))
+        
+        console.print("  [bold]⚗️ Chemical Engineer reviewing...[/bold]")
+        reports.append(SafetyReport(
+            agent_name="Chemical Engineer",
+            overall_risk=chem_eng_risk,
+            issues=chem_eng_issues,
+            is_safe=len(chem_eng_issues) == 0,
+            summary=f"Found {len(chem_eng_issues)} thermodynamic issue(s)." if chem_eng_issues else "Thermodynamics stable.",
         ))
 
         console.print("  [bold]⚙️ Instrument Manager reviewing...[/bold]")

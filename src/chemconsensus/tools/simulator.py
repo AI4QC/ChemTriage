@@ -1,0 +1,351 @@
+"""Digital Twin Simulator for Chemical Syntheses.
+
+This module provides heuristics-based physical and thermodynamic simulation
+using RDKit and custom rules to predict exothermic reactions, gas evolution,
+and potential runaway conditions.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import re
+from typing import Any
+
+from chemconsensus.config import Config
+from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
+
+try:
+    from rdkit import Chem
+    from rdkit.Chem import Descriptors
+    from rdkit import rdBase
+    rdBase.DisableLog('rdApp.error')
+    rdBase.DisableLog('rdApp.warning')
+except ImportError:
+    Chem = None
+    Descriptors = None
+    rdBase = None
+
+logger = logging.getLogger(__name__)
+
+class SimulatorError(Exception):
+    """Raised when the simulation cannot proceed."""
+
+
+class StoichiometrySolver:
+    """Uses the LLM to predict products and balance simple equations."""
+    
+    SYSTEM_PROMPT = """
+You are a master chemical thermodynamicist.
+Given a list of REACTANTS in an aqueous or standard mixture, predict the major PRODUCTS and their stoichiometric coefficients.
+Focus ONLY on highly exothermic, violent, or gas-evolving main reactions (like strong acid-base neutralizations or redox).
+If there is no obvious reaction, return empty products.
+
+Respond strictly with a JSON object matching this schema, nothing else:
+{
+  "reaction_occurs": true | false,
+  "arrhenius_rate": "fast" | "medium" | "slow",
+  "equation": "e.g., 1 HCl + 1 NaOH -> 1 NaCl + 1 H2O",
+  "reactants": [{"name": "HCl", "coefficient": 1.0}],
+  "products": [{"name": "NaCl", "coefficient": 1.0}, {"name": "H2O", "coefficient": 1.0}]
+}
+"""
+    def __init__(self, config: Config):
+        self.config = config
+        self._init_client()
+        
+    def _init_client(self):
+        from openai import AsyncOpenAI
+        self.client = AsyncOpenAI(
+            api_key=self.config.api_key,
+            base_url=self.config.base_url if self.config.base_url else None
+        )
+
+    async def solve(self, reactants: list[str]) -> dict[str, Any]:
+        """Ask LLM to predict balanced products."""
+        if len(reactants) < 2:
+            return {"reaction_occurs": False, "reactants": [], "products": []}
+            
+        prompt = f"Reactants mixed: {', '.join(reactants)}\nCompute the balanced reaction."
+        try:
+            resp = await self.client.chat.completions.create(
+                model=self.config.planner_model,
+                messages=[
+                    {"role": "system", "content": self.SYSTEM_PROMPT},
+                    {"role": "user", "content": prompt}
+                ],
+                temperature=0.0
+            )
+            content = resp.choices[0].message.content or ""
+            
+            # Extract JSON block
+            if "```json" in content:
+                content = content.split("```json")[1].split("```")[0].strip()
+            elif "```" in content:
+                content = content.split("```")[1].split("```")[0].strip()
+                
+            return json.loads(content)
+        except Exception as e:
+            logger.warning(f"Stoichiometry solver failed: {e}")
+            return {"reaction_occurs": False, "reactants": [], "products": []}
+
+
+class ChemicalSimulator:
+    """Simulates physical and thermodynamic properties of a reaction step."""
+
+    SMARTS_STRONG_ACID = "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"
+    SMARTS_STRONG_BASE = "[OH-]"
+    SMARTS_CYANIDE = "[$([C-]#N),$([C]#N)]"
+    SMARTS_SULFIDE = "[S-2]"
+    
+    COMMON_REAGENTS_SMILES = {
+        "water": "O",
+        "h2o": "O",
+        "hydrochloric acid": "Cl",
+        "sulfuric acid": "OS(=O)(=O)O",
+        "nitric acid": "O[N+](=O)[O-]",
+        "sodium hydroxide": "[OH-].[Na+]",
+        "potassium hydroxide": "[OH-].[K+]",
+        "sodium cyanide": "[C-]#N.[Na+]",
+        "potassium cyanide": "[C-]#N.[K+]",
+        "hydrogen sulfide": "S",
+        "potassium permanganate": "[O-][Mn](=O)(=O)=O.[K+]",
+        "lithium aluminum hydride": "[Al-]([H])([H])([H])[H].[Li+]",
+        "sodium borohydride": "[BH4-].[Na+]"
+    }
+
+    def __init__(self, config: Config | None = None):
+        if config is None:
+            config = Config.from_env()
+        self.config = config
+        self.solver = StoichiometrySolver(config)
+        
+        if Chem is None:
+            logger.warning("RDKit is not installed. Simulation will fallback to basic rules.")
+            self._patterns = {}
+        else:
+            self._patterns = {
+                "STRONG_ACID": Chem.MolFromSmarts(self.SMARTS_STRONG_ACID),
+                "STRONG_BASE": Chem.MolFromSmarts(self.SMARTS_STRONG_BASE),
+                "CYANIDE": Chem.MolFromSmarts(self.SMARTS_CYANIDE),
+                "SULFIDE": Chem.MolFromSmarts(self.SMARTS_SULFIDE),
+            }
+        self._parsed_cache: dict[str, Any] = {}
+
+    def parse_smiles(self, smiles_or_name: str) -> str | None:
+        name_lower = smiles_or_name.strip().lower()
+        if name_lower in self.COMMON_REAGENTS_SMILES:
+            return self.COMMON_REAGENTS_SMILES[name_lower]
+        # Check if it looks like a crude SMILES (no spaces, contains standard atoms)
+        if " " not in smiles_or_name and any(c in smiles_or_name for c in "CONSHFcBrClI=-#+()[]"):
+             return smiles_or_name
+        return None
+
+    async def calculate_adiabatic_temp_rise(self, step_reagents: list[str], t_initial: float) -> dict[str, Any] | None:
+        """Deep thermodynamics & kinetics calculation using the solver and remote fetcher."""
+        
+        rxn_data = await self.solver.solve(step_reagents)
+        if not rxn_data.get("reaction_occurs"):
+            return None
+            
+        rate_str = rxn_data.get("arrhenius_rate", "medium")
+        
+        # Gathering thermodynamic data in parallel via the fetcher
+        async def fetch_for_species(name_and_coeff: dict[str, Any]) -> tuple[float, float]:
+            smi = self.parse_smiles(name_and_coeff["name"]) or name_and_coeff["name"]
+            props = await default_thermo_fetcher.fetch_props(smi, is_aqueous=True)
+            if props:
+                return props.dH_f_298, name_and_coeff["coefficient"]
+            return 0.0, 0.0
+
+        reactants = rxn_data.get("reactants", [])
+        products = rxn_data.get("products", [])
+        
+        r_tasks = [fetch_for_species(r) for r in reactants]
+        p_tasks = [fetch_for_species(p) for p in products]
+        
+        all_res = await asyncio.gather(*r_tasks, *p_tasks)
+        r_res = all_res[:len(reactants)]
+        p_res = all_res[len(reactants):]
+        
+        # dH_f in kJ/mol. Multiplying by roughly 10 moles for large scale sim
+        total_dH_reactants = sum(dh * cf * 10.0 for dh, cf in r_res)
+        total_dH_products = sum(dh * cf * 10.0 for dh, cf in p_res)
+                
+        dH_rxn = total_dH_products - total_dH_reactants # kJ
+        
+        if dH_rxn >= 0 or dH_rxn == 0.0:
+            return None # Endothermic or no data
+            
+        # Convert kJ to J
+        q_released_J = abs(dH_rxn) * 1000.0
+        
+        # Thermal mass assumptions
+        m_total_g = 2000.0  # e.g., mixing two 1L parts
+        Cp_avg = 4.18       # J/(g K)
+        
+        dT_ad = q_released_J / (m_total_g * Cp_avg)
+        t_final = t_initial + dT_ad
+        
+        # Kinetics Power density (W = J/s)
+        # Assuming completely arbitrary but illustrative time constants for the reaction
+        if rate_str == "fast":
+            duration_s = 5.0    # explosive/instant 
+        elif rate_str == "slow":
+            duration_s = 3600.0 # 1 hour
+        else:
+            duration_s = 600.0  # 10 mins 
+            
+        q_gen_W = q_released_J / duration_s
+        
+        return {
+            "equation": rxn_data.get("equation", ""),
+            "arrhenius_rate": rate_str,
+            "duration_s": duration_s,
+            "dH_rxn_kJ": round(dH_rxn, 1),
+            "dT_ad_C": round(dT_ad, 1),
+            "t_final_C": round(t_final, 1),
+            "q_gen_W": round(q_gen_W, 1)
+        }
+
+    async def simulate_step(self, step_reagents: list[str], temperature_celsius: float = 25.0) -> list[dict[str, Any]]:
+        hazards = []
+        
+        mols = []
+        unparsed_reagents = []
+        
+        if Chem:
+            for r in step_reagents:
+                smiles = self.parse_smiles(r)
+                if smiles:
+                    mol = Chem.MolFromSmiles(smiles)
+                    if mol:
+                        mols.append(mol)
+                    else:
+                        unparsed_reagents.append(r.upper())
+                else:
+                    unparsed_reagents.append(r.upper())
+        else:
+            unparsed_reagents = [r.upper() for r in step_reagents]
+                
+        # 1. Acid-Base / Thermodynamic Exotherm via Quantitative engine
+        thermo_res = await self.calculate_adiabatic_temp_rise(step_reagents, temperature_celsius)
+        
+        has_acid = any(m.HasSubstructMatch(self._patterns.get("STRONG_ACID")) for m in mols if self._patterns.get("STRONG_ACID"))
+        has_base = any(m.HasSubstructMatch(self._patterns.get("STRONG_BASE")) for m in mols if self._patterns.get("STRONG_BASE"))
+        has_acid = has_acid or any("ACID" in r for r in unparsed_reagents)
+        has_base = has_base or any("BASE" in r or "HYDROXIDE" in r for r in unparsed_reagents)
+
+        if thermo_res:
+            t_fin = thermo_res['t_final_C']
+            eq = thermo_res['equation']
+            dh = thermo_res['dH_rxn_kJ']
+            q_gen = thermo_res['q_gen_W']
+            rate = thermo_res['arrhenius_rate']
+            
+            # Baseline cooling capacity of a standard glass beaker in air is roughly 50-100 Watts
+            cooling_capacity_W = 100.0  
+            
+            if t_fin > 100.0 and q_gen > cooling_capacity_W:
+                hazards.append({
+                    "type": "THERMODYNAMIC_KINETIC",
+                    "severity": "CRITICAL",
+                    "description": f"QUANTITATIVE ALERT: Reaction [{eq}] is highly exothermic ({dh} kJ) and kinetically {rate}. It generates {q_gen} W of heating power, vastly exceeding baseline cooling ({cooling_capacity_W} W). Adiabatic T_final expands to {t_fin}°C (> boiling), triggering uncontrollable boil-over.",
+                    "recommendation": "MUST use massive active cooling (ice bath/jacket) AND drastically throttle addition rate (dropwise over several hours)."
+                })
+            elif t_fin > 100.0 and rate == "slow":
+                hazards.append({
+                    "type": "THERMODYNAMIC",
+                    "severity": "MEDIUM",
+                    "description": f"Reaction [{eq}] has a high absolute $\\Delta H$ (T_final {t_fin}°C) but is kinetically {rate} ({q_gen} W). Heat will likely dissipate safely into atmosphere.",
+                    "recommendation": "Maintain stir rate. Prolonged reaction time is safe."
+                })
+            elif t_fin > temperature_celsius + 10.0:
+                hazards.append({
+                    "type": "THERMODYNAMIC",
+                    "severity": "HIGH",
+                    "description": f"Significant exotherm predicted. Reaction [{eq}] causes T rise to {t_fin}°C at {q_gen} Watts.",
+                    "recommendation": "Monitor temperature closely. Consider cooling."
+                })
+        elif has_acid and has_base:
+            # Fallback qualitative baseline
+            if temperature_celsius > 10.0:
+                hazards.append({
+                    "type": "THERMODYNAMIC",
+                    "severity": "HIGH",
+                    "description": "Detected mixing of structurally confirmed strong acid and base. High exothermic heat release ($\\Delta H_{neut} \\approx -57.5$ kJ/mol) may cause violent boiling.",
+                    "recommendation": "Perform reaction in an ice bath (< 5°C)."
+                })
+
+        # 2. Toxic Gas Evolution
+        has_cyanide = any(m.HasSubstructMatch(self._patterns.get("CYANIDE")) for m in mols if self._patterns.get("CYANIDE"))
+        has_cyanide = has_cyanide or any("CYANIDE" in r for r in unparsed_reagents)
+        has_sulfide = any(m.HasSubstructMatch(self._patterns.get("SULFIDE")) for m in mols if self._patterns.get("SULFIDE"))
+        has_sulfide = has_sulfide or any("SULFIDE" in r for r in unparsed_reagents)
+
+        if has_acid and has_cyanide:
+            hazards.append({
+                "type": "GAS_EVOLUTION",
+                "severity": "CRITICAL",
+                "description": "Structural analysis: Acidification of cyanides releases lethal Hydrogen Cyanide (HCN) gas.",
+                "recommendation": "Use strong alkaline conditions. Use specialized scrubbing systems."
+            })
+            
+        if has_acid and has_sulfide:
+            hazards.append({
+                "type": "GAS_EVOLUTION",
+                "severity": "CRITICAL",
+                "description": "Structural analysis: Acidification of sulfides releases lethal Hydrogen Sulfide (H2S) gas.",
+                "recommendation": "Use strong alkaline conditions."
+            })
+
+        # 3. Redox Runaway
+        joined_unparsed = " + ".join(unparsed_reagents)
+        has_oxidizer = any(ox in joined_unparsed for ox in ["PEROXIDE", "PERMANGANATE", "NITRIC", "CHLORATE"])
+        has_reducer = any(red in joined_unparsed for red in ["LITHIUM ALUMINUM", "BOROHYDRIDE", "SODIUM METAL", "HYDRIDE"])
+        if has_oxidizer and has_reducer:
+            hazards.append({
+                "type": "REDOX_RUNAWAY",
+                "severity": "CRITICAL",
+                "description": "Mixing strong oxidizers and strong reducers creates an explosive risk.",
+                "recommendation": "Separate these reagents absolutely. Do not proceed."
+            })
+
+        # 4. Thermal Runaway Risk
+        if temperature_celsius > 150.0 and len(step_reagents) > 1:
+            hazards.append({
+                "type": "KINETIC",
+                "severity": "MEDIUM",
+                "description": f"High planned temperature ({temperature_celsius}°C) approaches decomposition points.",
+                "recommendation": "Verify thermal stability (DSC data)."
+            })
+            
+        return hazards
+
+    async def simulate_plan(self, steps_data: list[dict[str, Any]]) -> dict[str, Any]:
+        results = {}
+        for idx, step in enumerate(steps_data):
+            reagents = [r.get("name", "") for r in step.get("reagents", [])]
+            temp = float(step.get("temperature", 25.0))
+            
+            desc = step.get("description", "").lower()
+            if "reflux" in desc and "water" in map(str.lower, reagents):
+                temp = 100.0
+            elif "ice bath" in desc or "0 °c" in desc or "0 c" in desc or "0°c" in desc:
+                temp = 0.0
+            elif "heat to" in desc:
+                match = re.search(r"heat to (\d+) ?°?c", desc)
+                if match:
+                    temp = float(match.group(1))
+            
+            step_hazards = await self.simulate_step(reagents, temp)
+            if step_hazards:
+                results[idx + 1] = step_hazards
+                
+        return results
+
+# Expose an async helper for protocol compatibility
+async def run_simulation(steps_data: list[dict[str, Any]]) -> dict[str, Any]:
+    sim = ChemicalSimulator()
+    return await sim.simulate_plan(steps_data)
