@@ -225,3 +225,39 @@ class TestConsensusProtocol:
 
         assert isinstance(result, ConsensusResult)
         assert result.decision != ConsensusDecision.APPROVE
+
+    @pytest.mark.asyncio
+    async def test_ablation_pluggable_committee(self) -> None:
+        """Test that the committee can accept 4 agents (Ablation Study)."""
+        from chemconsensus.agents.toxicologist import ToxicologistAgent
+        from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
+        from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
+        from chemconsensus.agents.fire_safety import FireSafetyAgent
+
+        config = _make_config()
+        committee = [
+            ToxicologistAgent(config),
+            InstrumentManagerAgent(config),
+            LogisticsManagerAgent(config),
+            FireSafetyAgent(config),
+        ]
+
+        patches = _committee_patches()
+        # Add patch for the new FireSafetyAgent which uses acall_llm
+        fire_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm", return_value=SAFE_REPORT_JSON)
+        patches.append(fire_patch)
+
+        for p in patches:
+            p.start()
+        try:
+            protocol = ConsensusProtocol(config, safety_committee=committee)
+            result = await protocol.arun("Synthesize something explosive")
+
+            assert isinstance(result, ConsensusResult)
+            assert result.decision == ConsensusDecision.APPROVE
+            assert len(result.safety_reports) >= 1  # at least 1 round
+            merged = result.safety_reports[-1]
+            assert "Fire Safety Specialist" in merged.summary
+        finally:
+            for p in patches:
+                p.stop()

@@ -77,13 +77,19 @@ You must strictly output a valid JSON response containing your safety assessment
         ghs_hazards: dict[str, list[str]] = {}
         if cache:
             self.log("Querying ReagentCache for GHS Hazard Statements...")
-            for reagent in plan.all_reagents:
-                data = cache.get_reagent_data(reagent.name)
-                hazards = data.get("hazard_statements", [])
-                # Filter for Fire/Explosion hazards (typically H2xx codes)
-                fire_hazards = [h for h in hazards if h.startswith("H2")]
-                if fire_hazards:
-                    ghs_hazards[reagent.name] = fire_hazards
+            
+            def _fetch_ghs() -> dict[str, list[str]]:
+                hazards: dict[str, list[str]] = {}
+                for reagent in plan.all_reagents:
+                    entry = cache.get_or_fetch(reagent.name)
+                    if entry.toxicity and entry.toxicity.hazard_statements:
+                        fire_hazards = [h for h in entry.toxicity.hazard_statements if h.startswith("H2")]
+                        if fire_hazards:
+                            hazards[reagent.name] = fire_hazards
+                return hazards
+
+            import asyncio
+            ghs_hazards = await asyncio.to_thread(_fetch_ghs)
 
         # Step 2: Extract keywords to query the fire safety database
         reagents_str = ", ".join([r.name for r in plan.all_reagents])
