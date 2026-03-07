@@ -247,7 +247,8 @@ class TestConsensusProtocol:
         fire_patch_llm = patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm", return_value=SAFE_REPORT_JSON)
         fire_patch_ghs = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_ghs_data", return_value={})
         fire_patch_rag = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_rag_data", return_value=[])
-        patches.extend([fire_patch_llm, fire_patch_ghs, fire_patch_rag])
+        fire_patch_phys = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_physical_data", return_value={})
+        patches.extend([fire_patch_llm, fire_patch_ghs, fire_patch_rag, fire_patch_phys])
 
         for p in patches:
             p.start()

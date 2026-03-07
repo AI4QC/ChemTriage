@@ -83,6 +83,8 @@ class PhysicalProperties:
     melting_point: list[str] = field(default_factory=list)
     density: list[str] = field(default_factory=list)
     solubility: list[str] = field(default_factory=list)
+    autoignition_temperature: list[str] = field(default_factory=list)
+    flammability_limits: list[str] = field(default_factory=list)
 
 
 class PubChemError(Exception):
@@ -360,3 +362,7 @@ def _parse_experimental_properties(data: dict[str, Any], props: PhysicalProperti
                 props.density.extend(limited)
             elif "solubility" in heading:
                 props.solubility.extend(limited)
+            elif "autoignition" in heading or "auto-ignition" in heading:
+                props.autoignition_temperature.extend(limited)
+            elif "explosive" in heading or "flammability" in heading or "flammable" in heading:
+                props.flammability_limits.extend(limited)

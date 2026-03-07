@@ -81,6 +81,32 @@ You must strictly output a valid JSON response containing your safety assessment
                 self.log(f"⚠ Failed to fetch GHS data for {reagent.name}: {e}")
         return hazards
 
+    def _gather_physical_data(self, plan: SynthesisPlan, cache: ReagentCache | None = None) -> dict[str, dict[str, str]]:
+        """Extract exact physical properties (Flash Point, Autoignition, Flammability) from PubChem."""
+        physical_data: dict[str, dict[str, str]] = {}
+        if not cache:
+            return physical_data
+            
+        for reagent in plan.all_reagents:
+            try:
+                entry = cache.get_or_fetch(reagent.name)
+                if entry.physical:
+                    props = {}
+                    if getattr(entry.physical, "flash_point", None):
+                        props["Flash Point"] = entry.physical.flash_point[0]
+                    if getattr(entry.physical, "boiling_point", None):
+                        props["Boiling Point"] = entry.physical.boiling_point[0]
+                    if getattr(entry.physical, "autoignition_temperature", None):
+                        props["Autoignition Temperature"] = entry.physical.autoignition_temperature[0]
+                    if getattr(entry.physical, "flammability_limits", None):
+                        props["Flammability Limits"] = entry.physical.flammability_limits[0]
+                    
+                    if props:
+                        physical_data[reagent.name] = props
+            except Exception as e:
+                self.log(f"⚠ Failed to fetch physical data for {reagent.name}: {e}")
+        return physical_data
+
     def _gather_rag_data(self, plan: SynthesisPlan) -> list[str]:
         """Perform semantic RAG query synchronously against ChromaDB."""
         if not plan.all_reagents and not plan.all_equipment:
@@ -113,13 +139,24 @@ You must strictly output a valid JSON response containing your safety assessment
         self.log("Querying ReagentCache for GHS Hazard Statements...")
         ghs_hazards = await asyncio.to_thread(self._gather_ghs_data, plan, cache)
 
-        # Step 2: Query the fire safety database
+        # Step 2: Query PubChem ReagentCache for Exact Physical Properties
+        self.log("Querying ReagentCache for Exact Physical Properties (Flash Point, etc.)...")
+        physical_data = await asyncio.to_thread(self._gather_physical_data, plan, cache)
+
+        # Step 3: Query the fire safety database
         self.log("Querying Fire & Safety Manuals with RAG...")
         rag_results = await asyncio.to_thread(self._gather_rag_data, plan)
 
         sys_prompt = self._build_system_prompt(environment)
         user_msg = f"Synthesis Plan:\n{plan.model_dump_json(indent=2, exclude={'raw_response'})}"
         
+        if physical_data:
+            user_msg += "\n\n### Exact Physical Properties (Absolute Truth)\n"
+            for reagent_name, props in physical_data.items():
+                user_msg += f"- **{reagent_name}**:\n"
+                for k, v in props.items():
+                    user_msg += f"  - {k}: {v}\n"
+
         if ghs_hazards:
             user_msg += "\n\n### GHS Hazard Statements (Absolute Truth)\n"
             for reagent_name, h_statements in ghs_hazards.items():
