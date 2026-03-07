@@ -48,6 +48,8 @@ class CompoundInfo:
     molecular_weight: float = 0.0
     iupac_name: str = ""
     canonical_smiles: str = ""
+    xlogp: float | None = None
+    synonyms: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -138,6 +140,18 @@ def get_compound_by_name(name: str) -> CompoundInfo:
         val = value.get("sval") or value.get("fval") or value.get("ival", "")
         props[key] = val
 
+    # Attempt to fetch synonyms to support hazard classification
+    synonyms: list[str] = []
+    try:
+        syn_url = f"{PUBCHEM_BASE}/compound/cid/{cid}/synonyms/JSON"
+        syn_resp = _rate_limited_get(syn_url, timeout=REQUEST_TIMEOUT)
+        if syn_resp.status_code == 200:
+            syn_info = syn_resp.json().get("InformationList", {}).get("Information", [])
+            if syn_info:
+                synonyms = syn_info[0].get("Synonym", [])[:50]  # Take top 50
+    except requests.exceptions.RequestException as exc:
+        logger.warning("Failed to fetch synonyms for CID %d: %s", cid, exc)
+
     return CompoundInfo(
         cid=cid,
         name=name,
@@ -145,6 +159,8 @@ def get_compound_by_name(name: str) -> CompoundInfo:
         molecular_weight=float(props.get("Molecular Weight", 0) or 0),
         iupac_name=str(props.get("IUPAC Name|Preferred", props.get("IUPAC Name", ""))),
         canonical_smiles=str(props.get("SMILES|Canonical", "")),
+        xlogp=float(props.get("XLogP3", props.get("XLogP3-AA"))) if "XLogP3" in props or "XLogP3-AA" in props else None,
+        synonyms=synonyms,
     )
 
 

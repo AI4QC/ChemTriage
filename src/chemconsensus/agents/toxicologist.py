@@ -230,7 +230,7 @@ class ToxicologistAgent(BaseAgent):
         for i, step in enumerate(plan.steps):
             step_reagents = [r.name for r in step.reagents]
             if len(step_reagents) >= 2:
-                issues = check_incompatibilities(step_reagents)
+                issues = check_incompatibilities(step_reagents, cache)
                 if issues:
                     incompatibility_results[i + 1] = issues
                     for issue in issues:
@@ -247,7 +247,7 @@ class ToxicologistAgent(BaseAgent):
                 }
                 for s in plan.steps
             ]
-            cross_issues = check_cross_step_hazards(steps_data)
+            cross_issues = check_cross_step_hazards(steps_data, cache)
             if cross_issues:
                 incompatibility_results[-1] = cross_issues
                 for issue in cross_issues:

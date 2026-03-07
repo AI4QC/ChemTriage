@@ -10,8 +10,6 @@ import logging
 import time
 from typing import Any
 
-import pubchempy as pcp
-
 logger = logging.getLogger(__name__)
 
 
@@ -118,11 +116,12 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any) -> str:
     return "Unknown"
 
 
-def check_incompatibilities(reagents: list[str]) -> list[str]:
+def check_incompatibilities(reagents: list[str], cache: Any = None) -> list[str]:
     """Check a list of reagents for dangerous incompatibilities.
 
     Args:
         reagents: A list of reagent names present in the same reaction step.
+        cache: Optional ReagentCache to avoid duplicate networking.
 
     Returns:
         A list of warning strings describing potential incompatibilities.
@@ -135,24 +134,24 @@ def check_incompatibilities(reagents: list[str]) -> list[str]:
     hazard_classes: dict[str, str] = {}
 
     from chemconsensus.tools.reagent_cache import clean_reagent_name
-    import functools
-    
-    @functools.lru_cache(maxsize=128)
-    def _fetch_pubchem_data(search_term: str) -> str:
-        """Fetch PubChem data with caching to avoid rate limits on retries."""
-        time.sleep(0.5)
-        coms = pcp.get_compounds(search_term, 'name')
-        if coms is None or (hasattr(coms, 'empty') and getattr(coms, 'empty')) or (isinstance(coms, list) and len(coms) == 0):
-            return "Unknown"
-        return _classify_hazard(search_term, coms[0])
+    from chemconsensus.tools.pubchem import get_compound_by_name
 
     for r in reagents:
         search_name = clean_reagent_name(r)
         logger.info("Classifying hazard for: %s (search: %s)", r, search_name)
         try:
-            h_class = _fetch_pubchem_data(search_name)
+            if cache:
+                entry = cache.get_or_fetch(search_name)
+                if getattr(entry, "error", None) and not getattr(entry, "compound", None):
+                    h_class = "Unknown"
+                else:
+                    h_class = _classify_hazard(search_name, entry.compound) if getattr(entry, "compound", None) else "Unknown"
+            else:
+                coms = get_compound_by_name(search_name)
+                h_class = _classify_hazard(search_name, coms)
+            
             if h_class == "Unknown":
-                logger.warning("Could not find PubChem data for '%s'", search_name)
+                logger.warning("Could not classify PubChem data for '%s'", search_name)
             else:
                 logger.info("Classified '%s' as: %s", r, h_class)
             hazard_classes[r] = h_class
@@ -223,7 +222,7 @@ def check_incompatibilities(reagents: list[str]) -> list[str]:
     return issues
 
 
-def check_cross_step_hazards(steps: list[dict]) -> list[str]:
+def check_cross_step_hazards(steps: list[dict], cache: Any = None) -> list[str]:
     """Check for hazards caused by intermediates from previous steps.
 
     Accumulates reagents across sequential synthesis steps under the assumption
@@ -234,6 +233,7 @@ def check_cross_step_hazards(steps: list[dict]) -> list[str]:
         steps: List of dictionaries representing synthesis steps. Each dict must
             contain a 'step_number' (int), 'reagents' (list of dicts with 'name'),
             and a 'description' (str) detailing the procedure.
+        cache: Optional ReagentCache to avoid duplicate network calls.
 
     Returns:
         A list of warning strings describing potential incompatibilities caused
@@ -268,7 +268,7 @@ def check_cross_step_hazards(steps: list[dict]) -> list[str]:
         if len(combined) >= 2 and len(combined) > len(reagents):
             # There are carryover reagents — check for cross-step hazards
             try:
-                issues = check_incompatibilities(combined)
+                issues = check_incompatibilities(combined, cache=cache)
                 for issue in issues:
                     all_issues.append(
                         f"[Cross-Step: Step {step_num}] {issue} "
