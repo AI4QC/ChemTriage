@@ -74,7 +74,7 @@ class TestClassifyHazard:
 # ── Tests for check_incompatibilities ─────────────────────────
 
 
-def _mock_get_compounds(name: str, _: str) -> list[MagicMock]:
+def _mock_get_compound_by_name(name: str) -> MagicMock:
     """Map reagent names to mock compounds for testing."""
     compound_db: dict[str, MagicMock] = {
         "sulfuric acid": _mock_compound("sulfuric acid", ["sulfuric acid"]),
@@ -88,42 +88,41 @@ def _mock_get_compounds(name: str, _: str) -> list[MagicMock]:
         "sodium cyanide": _mock_compound("sodium cyanide", ["sodium cyanide"], xlogp=None),
         "hydrochloric acid": _mock_compound("hydrochloric acid", ["hydrochloric acid"]),
     }
-    return [compound_db.get(name, _mock_compound(name, [name]))]
+    return compound_db.get(name, _mock_compound(name, [name]))
 
 
-@patch("chemconsensus.tools.reaction.pcp.get_compounds", side_effect=_mock_get_compounds)
-@patch("chemconsensus.tools.reaction.time.sleep")
+@patch("chemconsensus.tools.pubchem.get_compound_by_name", side_effect=_mock_get_compound_by_name)
 class TestCheckIncompatibilities:
-    def test_acid_base_exotherm(self, _sleep: MagicMock, _pcp: MagicMock) -> None:
+    def test_acid_base_exotherm(self, _get_compound: MagicMock) -> None:
         issues = check_incompatibilities(["sulfuric acid", "sodium hydroxide"])
         assert len(issues) >= 1
         assert any("Exotherm" in i for i in issues)
 
-    def test_oxidizer_organic(self, _sleep: MagicMock, _pcp: MagicMock) -> None:
+    def test_oxidizer_organic(self, _get_compound: MagicMock) -> None:
         issues = check_incompatibilities(["potassium permanganate", "ethylene glycol"])
         assert len(issues) >= 1
         assert any("Fire/Explosion" in i for i in issues)
 
-    def test_oxidizer_organic_solvent(self, _sleep: MagicMock, _pcp: MagicMock) -> None:
+    def test_oxidizer_organic_solvent(self, _get_compound: MagicMock) -> None:
         issues = check_incompatibilities(["potassium permanganate", "ethanol"])
         assert len(issues) >= 1
         assert any("Fire/Explosion" in i for i in issues)
 
-    def test_water_reactive(self, _sleep: MagicMock, _pcp: MagicMock) -> None:
+    def test_water_reactive(self, _get_compound: MagicMock) -> None:
         issues = check_incompatibilities(["sodium metal", "water"])
         assert len(issues) >= 1
         assert any("Explosion/Fire" in i or "Water-Reactive" in i for i in issues)
 
-    def test_acid_cyanide_hcn(self, _sleep: MagicMock, _pcp: MagicMock) -> None:
+    def test_acid_cyanide_hcn(self, _get_compound: MagicMock) -> None:
         issues = check_incompatibilities(["hydrochloric acid", "sodium cyanide"])
         assert len(issues) >= 1
         assert any("HCN" in i or "cyanide" in i.lower() for i in issues)
 
-    def test_safe_combination(self, _sleep: MagicMock, _pcp: MagicMock) -> None:
+    def test_safe_combination(self, _get_compound: MagicMock) -> None:
         issues = check_incompatibilities(["sodium chloride", "water"])
         assert issues == []
 
-    def test_single_reagent(self, _sleep: MagicMock, _pcp: MagicMock) -> None:
+    def test_single_reagent(self, _get_compound: MagicMock) -> None:
         issues = check_incompatibilities(["water"])
         assert issues == []
 
@@ -131,10 +130,9 @@ class TestCheckIncompatibilities:
 # ── Tests for check_cross_step_hazards ────────────────────────
 
 
-@patch("chemconsensus.tools.reaction.pcp.get_compounds", side_effect=_mock_get_compounds)
-@patch("chemconsensus.tools.reaction.time.sleep")
+@patch("chemconsensus.tools.pubchem.get_compound_by_name", side_effect=_mock_get_compound_by_name)
 class TestCrossStepHazards:
-    def test_detects_carryover_hazard(self, _sleep: MagicMock, _pcp: MagicMock) -> None:
+    def test_detects_carryover_hazard(self, _get_compound: MagicMock) -> None:
         steps = [
             {"step_number": 1, "reagents": [{"name": "sulfuric acid"}], "description": "Add acid"},
             {"step_number": 2, "reagents": [{"name": "sodium hydroxide"}], "description": "Add base"},
@@ -143,7 +141,7 @@ class TestCrossStepHazards:
         assert len(issues) >= 1
         assert any("Cross-Step" in i for i in issues)
 
-    def test_workup_clears_accumulator(self, _sleep: MagicMock, _pcp: MagicMock) -> None:
+    def test_workup_clears_accumulator(self, _get_compound: MagicMock) -> None:
         steps = [
             {"step_number": 1, "reagents": [{"name": "sulfuric acid"}], "description": "Add acid"},
             {"step_number": 2, "reagents": [], "description": "Wash and filter the product"},
@@ -153,5 +151,5 @@ class TestCrossStepHazards:
         # After wash+filter, the acid should be gone, so no cross-step hazard
         assert len(issues) == 0
 
-    def test_empty_steps(self, _sleep: MagicMock, _pcp: MagicMock) -> None:
+    def test_empty_steps(self, _get_compound: MagicMock) -> None:
         assert check_cross_step_hazards([]) == []

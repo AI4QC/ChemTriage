@@ -9,7 +9,8 @@ from rich.panel import Panel
 from rich.table import Table
 
 from chemconsensus.agents.arbiter import ArbiterAgent
-from chemconsensus.agents.base import AgentError
+from chemconsensus.agents.base import AgentError, BaseAgent
+from chemconsensus.agents.fire_safety import FireSafetyAgent
 from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
 from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
 from chemconsensus.agents.planner import PlannerAgent
@@ -43,14 +44,21 @@ class ConsensusProtocol:
         6. Final ConsensusResult is returned.
     """
 
-    def __init__(self, config: Config, demo_mode: bool = False):
+    def __init__(self, config: Config, demo_mode: bool = False, safety_committee: list[BaseAgent] | None = None):
         self.config = config
         self.demo_mode = demo_mode
         self.planner = PlannerAgent(config)
-        self.toxicologist = ToxicologistAgent(config)
-        self.instrument_manager = InstrumentManagerAgent(config)
-        self.logistics_manager = LogisticsManagerAgent(config)
         self.arbiter = ArbiterAgent(config)
+        
+        if safety_committee is None:
+            self.safety_committee = [
+                ToxicologistAgent(config),
+                InstrumentManagerAgent(config),
+                LogisticsManagerAgent(config),
+                FireSafetyAgent(config),
+            ]
+        else:
+            self.safety_committee = safety_committee
 
     async def arun(
         self,
@@ -88,11 +96,30 @@ class ConsensusProtocol:
         if self.demo_mode:
             plan = self._mock_plan(instruction)
         else:
-            plan = await self.planner.arun(instruction)
+            try:
+                plan = await self.planner.arun(instruction)
+            except Exception as exc:
+                console.print(f"\n[bold red]Planner Agent failed (fatal error):[/bold red] {exc}")
+                from chemconsensus.models.schemas import SynthesisPlan
+                error_plan = SynthesisPlan(
+                    title="Planning Failed",
+                    objective="System Exception",
+                    steps=[],
+                    all_reagents=[],
+                    all_equipment=[],
+                    error=str(exc)
+                )
+                return ConsensusResult(
+                    decision=ConsensusDecision.ESCALATE,
+                    rounds_taken=0,
+                    final_plan=error_plan,
+                    arbiter_reasoning=f"Escalated immediately: The Planner Agent crashed or returned invalid data: {exc}",
+                )
+                
         self._display_plan_summary(plan)
 
         # Handle explicit rejections from the Planner Agent
-        if plan.error:
+        if getattr(plan, "error", None):
             console.print(f"\n[bold red]Plan rejected by Planner:[/bold red] {plan.error}")
             return ConsensusResult(
                 decision=ConsensusDecision.REJECT,
@@ -241,11 +268,18 @@ class ConsensusProtocol:
             previous_rejection_reasoning: Reasoning from a previous rejected round.
             parallel: If True, run agents in parallel (asyncio.gather). Default: True.
         """
-        agents = [
-            ("☣️ Toxicologist", self.toxicologist),
-            ("⚙️ Instrument Manager", self.instrument_manager),
-            ("📦 Logistics Manager", self.logistics_manager),
-        ]
+        import asyncio
+
+        # Defend against Cache Stampede Rate Limits
+        if cache and plan.all_reagents:
+            if status_callback:
+                status_callback("Prefetching PubChem data to prevent cache stampede...")
+            console.print("  [dim]Prefetching ReagentCache to prevent concurrent API stampede...[/dim]")
+            reagent_names = [r.name for r in plan.all_reagents]
+            # Since prefetch is synchronous and does network IO, run in a thread
+            await asyncio.to_thread(cache.prefetch, reagent_names)
+
+        agents = [(agent.name, agent) for agent in self.safety_committee]
 
         async def _run_agent(label: str, agent: Any) -> SafetyReport:
             # Emit callback so UI can hook into individual agent starts

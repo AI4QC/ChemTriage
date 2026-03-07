@@ -119,10 +119,25 @@ class ToxicologistAgent(BaseAgent):
         # 4. Parse and validate
         try:
             parsed = self.parse_json_response(raw)
+
+            try:
+                overall_risk = RiskLevel(parsed.get("overall_risk", "high").lower())
+            except ValueError:
+                overall_risk = RiskLevel.HIGH
+
+            issues = []
+            for issue_dict in parsed.get("issues", []):
+                try:
+                    risk = RiskLevel(issue_dict.get("risk_level", "high").lower())
+                except ValueError:
+                    risk = RiskLevel.HIGH
+                issue_dict["risk_level"] = risk
+                issues.append(SafetyIssue(**issue_dict))
+
             report = SafetyReport(
                 agent_name="Toxicologist",
-                overall_risk=RiskLevel(parsed.get("overall_risk", "medium")),
-                issues=[SafetyIssue(**issue) for issue in parsed.get("issues", [])],
+                overall_risk=overall_risk,
+                issues=issues,
                 is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
                 raw_response=raw,
@@ -171,25 +186,10 @@ class ToxicologistAgent(BaseAgent):
             for reagent in step.reagents:
                 reagent_names.add(reagent.name)
 
-        import re
-        def _clean_reagent_name(name: str) -> str:
-            """Remove common adjectives that break PubChem searches."""
-            # Remove (aq), (s), (l), (g) state markers
-            name = re.sub(r'\s*\([sSlLgG]|aq\)', '', name)
-            # Remove common adjectives
-            adjectives = [
-                r'\bice-cold\b', r'\bconcentrated\b', r'\banhydrous\b', 
-                r'\bglacial\b', r'\baqueous\b', r'\bdilute\b', 
-                r'\bcold\b', r'\bhot\b', r'\bice\b'
-            ]
-            for adj in adjectives:
-                name = re.sub(adj, '', name, flags=re.IGNORECASE)
-            # Clean up stray hyphens and spaces
-            name = re.sub(r'^[-\s]+', '', name)
-            return name.strip()
+        from chemconsensus.tools.reagent_cache import clean_reagent_name
 
         for name in reagent_names:
-            search_name = _clean_reagent_name(name)
+            search_name = clean_reagent_name(name)
             self.log(f"  Querying PubChem for: {search_name}")
             try:
                 if cache:
@@ -230,7 +230,7 @@ class ToxicologistAgent(BaseAgent):
         for i, step in enumerate(plan.steps):
             step_reagents = [r.name for r in step.reagents]
             if len(step_reagents) >= 2:
-                issues = check_incompatibilities(step_reagents)
+                issues = check_incompatibilities(step_reagents, cache)
                 if issues:
                     incompatibility_results[i + 1] = issues
                     for issue in issues:
@@ -247,7 +247,7 @@ class ToxicologistAgent(BaseAgent):
                 }
                 for s in plan.steps
             ]
-            cross_issues = check_cross_step_hazards(steps_data)
+            cross_issues = check_cross_step_hazards(steps_data, cache)
             if cross_issues:
                 incompatibility_results[-1] = cross_issues
                 for issue in cross_issues:

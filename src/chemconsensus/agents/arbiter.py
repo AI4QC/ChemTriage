@@ -147,7 +147,12 @@ class ArbiterAgent(BaseAgent):
                 None,
             )
 
-        decision = ConsensusDecision(parsed.get("decision", "reject"))
+        try:
+            decision = ConsensusDecision(parsed.get("decision", "reject").lower())
+        except ValueError:
+            self.log("⚠ Arbiter returned invalid decision enum, defaulting to REJECT.")
+            decision = ConsensusDecision.REJECT
+
         reasoning = parsed.get("reasoning", "")
         human_alert = parsed.get("human_alert_message", "")
 

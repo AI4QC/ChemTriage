@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import threading
+from concurrent.futures import Future
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -23,6 +24,26 @@ from chemconsensus.tools.pubchem import (
 )
 
 logger = logging.getLogger(__name__)
+
+def clean_reagent_name(name: str) -> str:
+    """Normalize reagent names to improve PubChem hit rates and cache deduplication.
+    
+    Removes state markers (e.g., (aq), (s)) and common adjectives (e.g., anhydrous, ice-cold).
+    """
+    import re
+    # Remove (aq), (s), (l), (g) state markers
+    name = re.sub(r'\s*\([sSlLgG]|aq\)', '', name)
+    # Remove common adjectives
+    adjectives = [
+        r'\bice-cold\b', r'\bconcentrated\b', r'\banhydrous\b', 
+        r'\bglacial\b', r'\baqueous\b', r'\bdilute\b', 
+        r'\bcold\b', r'\bhot\b', r'\bice\b'
+    ]
+    for adj in adjectives:
+        name = re.sub(adj, '', name, flags=re.IGNORECASE)
+    # Clean up stray hyphens and spaces
+    name = re.sub(r'^[-\s]+', '', name)
+    return name.strip().lower()
 
 
 @dataclass
@@ -46,23 +67,42 @@ class ReagentCache:
 
     def __init__(self) -> None:
         self._data: dict[str, ReagentEntry] = {}
+        self._futures: dict[str, Future[ReagentEntry]] = {}
         self._lock = threading.Lock()
 
     def get_or_fetch(self, reagent_name: str) -> ReagentEntry:
         """Get cached data or fetch from PubChem.
 
         Thread-safe: only the first caller for a given reagent will
-        make the API call; subsequent callers get the cached result.
+        make the API call; subsequent callers blocking on the same pending request
+        or immediately get the cached result.
         """
-        # Fast path: already cached
-        with self._lock:
-            if reagent_name in self._data:
-                return self._data[reagent_name]
+        # Normalize the name to prevent duplicate API calls for "Ethanol" vs "ethanol"
+        # and remove fragmenting prefixes like "ice-cold" to ensure a single cache entry.
+        cache_key = clean_reagent_name(reagent_name)
 
-        # Slow path: fetch from PubChem (outside lock to avoid blocking)
+        # Fast path: already cached or already in-flight
+        with self._lock:
+            if cache_key in self._data:
+                return self._data[cache_key]
+            
+            if cache_key in self._futures:
+                future = self._futures[cache_key]
+            else:
+                future = Future()
+                self._futures[cache_key] = future
+                # This thread is the "winner" and must perform the fetch.
+                # All other threads will block on this future.
+                do_fetch = True
+        
+        # If we didn't create the future, block and wait for the winner to finish
+        if 'do_fetch' not in locals():
+            return future.result()
+
+        # Slow path: fetch from PubChem (outside lock to avoid blocking other reagents)
         entry = ReagentEntry()
         try:
-            compound = get_compound_by_name(reagent_name)
+            compound = get_compound_by_name(cache_key)
             entry.compound = compound
 
             try:
@@ -73,17 +113,23 @@ class ReagentCache:
             try:
                 entry.physical = get_physical_properties(compound.cid)
             except PubChemError as exc:
-                logger.warning("Physical properties lookup failed for '%s': %s", reagent_name, exc)
+                logger.warning("Physical properties lookup failed for '%s': %s", cache_key, exc)
 
-        except PubChemError as exc:
-            logger.warning("Compound lookup failed for '%s': %s", reagent_name, exc)
+        except Exception as exc:
+            logger.warning("Compound lookup failed for cleaned name '%s' (raw: '%s'): %s", cache_key, reagent_name, exc)
             entry.error = str(exc)
-
-        # Store result (if another thread already stored it, use theirs)
-        with self._lock:
-            if reagent_name not in self._data:
-                self._data[reagent_name] = entry
-            return self._data[reagent_name]
+            
+        finally:
+            # Guarantee resolution to prevent waiting threads from deadlocking
+            with self._lock:
+                self._data[cache_key] = entry
+                if cache_key in self._futures:
+                    del self._futures[cache_key]
+                
+            if not future.done():
+                future.set_result(entry)
+                
+        return entry
 
     def get_all_names(self) -> list[str]:
         """Return all cached reagent names."""

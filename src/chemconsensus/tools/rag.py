@@ -12,6 +12,7 @@ import logging
 import os
 import pickle
 import platform
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -65,6 +66,7 @@ _cached_client: chromadb.PersistentClient | None = None
 _cached_collection: chromadb.Collection | None = None
 _cached_bm25: BM25Okapi | None = None
 _cached_bm25_ids: list[str] | None = None
+_init_lock = threading.Lock()
 
 
 def _get_device() -> str:
@@ -108,20 +110,25 @@ def _get_bm25() -> tuple[BM25Okapi | None, list[str] | None]:
     if _cached_bm25 is not None and _cached_bm25_ids is not None:
         return _cached_bm25, _cached_bm25_ids
 
-    bm25_path = _DB_DIR / "bm25_index.pkl"
-    ids_path = _DB_DIR / "bm25_ids.pkl"
-
-    if bm25_path.exists() and ids_path.exists():
-        try:
-            with open(bm25_path, "rb") as f:
-                _cached_bm25 = pickle.load(f)
-            with open(ids_path, "rb") as f:
-                _cached_bm25_ids = pickle.load(f)
+    with _init_lock:
+        # Double-check inside lock
+        if _cached_bm25 is not None and _cached_bm25_ids is not None:
             return _cached_bm25, _cached_bm25_ids
-        except Exception as exc:
-            logger.warning("Failed to load BM25 index: %s", exc)
+            
+        bm25_path = _DB_DIR / "bm25_index.pkl"
+        ids_path = _DB_DIR / "bm25_ids.pkl"
 
-    return None, None
+        if bm25_path.exists() and ids_path.exists():
+            try:
+                with open(bm25_path, "rb") as f:
+                    _cached_bm25 = pickle.load(f)
+                with open(ids_path, "rb") as f:
+                    _cached_bm25_ids = pickle.load(f)
+                return _cached_bm25, _cached_bm25_ids
+            except Exception as exc:
+                logger.warning("Failed to load BM25 index: %s", exc)
+
+        return None, None
 
 
 def _chunk_text(text: str, chunk_size: int = _CHUNK_SIZE, overlap: int = _CHUNK_OVERLAP) -> list[str]:
@@ -227,28 +234,33 @@ def rebuild_database() -> chromadb.Collection:
 
 
 def _get_collection() -> chromadb.Collection:
-    """Get or create the Chroma collection (lazy-init with caching)."""
+    """Get or create the Chroma collection (lazy-init with caching and thread-safety)."""
     global _cached_collection
     if _cached_collection is not None:
         return _cached_collection
 
-    client = _get_client()
-    ef = _get_embedding_function()
-
-    try:
-        collection = client.get_collection(
-            name=_COLLECTION_NAME,
-            embedding_function=ef,
-        )
-        if collection.count() > 0:
-            _cached_collection = collection
+    with _init_lock:
+        # Double-check inside lock
+        if _cached_collection is not None:
             return _cached_collection
-    except Exception:
-        pass
 
-    logger.info("Vector database not found or empty, building from manuals...")
-    _cached_collection = rebuild_database()
-    return _cached_collection
+        client = _get_client()
+        ef = _get_embedding_function()
+
+        try:
+            collection = client.get_collection(
+                name=_COLLECTION_NAME,
+                embedding_function=ef,
+            )
+            if collection.count() > 0:
+                _cached_collection = collection
+                return _cached_collection
+        except Exception:
+            pass
+
+        logger.info("Vector database not found or empty, building from manuals...")
+        _cached_collection = rebuild_database()
+        return _cached_collection
 
 
 def search_manuals(query: str, top_k: int = _TOP_K) -> list[str]:
