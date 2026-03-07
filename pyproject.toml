@@ -28,6 +28,7 @@ dependencies = [
     "streamlit>=1.30.0",
     "rank_bm25>=0.2.2",
     "httpx>=0.25.0",
+    "rdkit>=2025.9.6",
 ]
 
 [project.optional-dependencies]
