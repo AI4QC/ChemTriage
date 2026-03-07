@@ -35,7 +35,7 @@ async def test_native_edge_pipeline():
     # Configure config for Google Gemini
     config = Config()
     config.vision_provider = LLMProvider.GOOGLE
-    config.vision_model = "gemini-3.1-pro" # Testing hypothetical future routing
+    config.vision_model = "gemini-3.1-pro-preview" # Testing hypothetical future routing
     config.google_api_key = os.getenv("GOOGLE_API_KEY", "mock_key_for_testing")
     
     plan = SynthesisPlan(
