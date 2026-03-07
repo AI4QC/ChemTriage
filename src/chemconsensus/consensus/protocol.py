@@ -96,11 +96,30 @@ class ConsensusProtocol:
         if self.demo_mode:
             plan = self._mock_plan(instruction)
         else:
-            plan = await self.planner.arun(instruction)
+            try:
+                plan = await self.planner.arun(instruction)
+            except Exception as exc:
+                console.print(f"\n[bold red]Planner Agent failed (fatal error):[/bold red] {exc}")
+                from chemconsensus.models.schemas import SynthesisPlan
+                error_plan = SynthesisPlan(
+                    title="Planning Failed",
+                    objective="System Exception",
+                    steps=[],
+                    all_reagents=[],
+                    all_equipment=[],
+                    error=str(exc)
+                )
+                return ConsensusResult(
+                    decision=ConsensusDecision.ESCALATE,
+                    rounds_taken=0,
+                    final_plan=error_plan,
+                    arbiter_reasoning=f"Escalated immediately: The Planner Agent crashed or returned invalid data: {exc}",
+                )
+                
         self._display_plan_summary(plan)
 
         # Handle explicit rejections from the Planner Agent
-        if plan.error:
+        if getattr(plan, "error", None):
             console.print(f"\n[bold red]Plan rejected by Planner:[/bold red] {plan.error}")
             return ConsensusResult(
                 decision=ConsensusDecision.REJECT,
