@@ -102,7 +102,7 @@ class ReagentCache:
         # Slow path: fetch from PubChem (outside lock to avoid blocking other reagents)
         entry = ReagentEntry()
         try:
-            compound = get_compound_by_name(reagent_name)
+            compound = get_compound_by_name(cache_key)
             entry.compound = compound
 
             try:
@@ -113,10 +113,10 @@ class ReagentCache:
             try:
                 entry.physical = get_physical_properties(compound.cid)
             except PubChemError as exc:
-                logger.warning("Physical properties lookup failed for '%s': %s", reagent_name, exc)
+                logger.warning("Physical properties lookup failed for '%s': %s", cache_key, exc)
 
         except Exception as exc:
-            logger.warning("Compound lookup failed for '%s': %s", reagent_name, exc)
+            logger.warning("Compound lookup failed for cleaned name '%s' (raw: '%s'): %s", cache_key, reagent_name, exc)
             entry.error = str(exc)
             
         finally:
