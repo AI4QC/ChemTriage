@@ -23,12 +23,14 @@ ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneo
 - **☣️ Toxicologist** — reviews chemical hazards with PubChem real-time toxicity data
 - **⚙️ Instrument Manager** — checks equipment compatibility and operating limits
 - **📦 Logistics Manager** — validates budget, availability, and regulatory compliance
+- **👁️ VisionGuard** — continuous embodiment multi-modal video supervision (Edge-to-Cloud)
 - **⚖️ Arbiter** — renders independent APPROVE / REJECT / ESCALATE decisions
 
 ### Key Features
 
-- **Multi-Agent Consensus** — 5 specialized agents with different perspectives and temperatures
-- **7 LLM Providers** — OpenAI, Anthropic, DeepSeek, Zhipu, Ollama, HuggingFace, and any OpenAI-compatible endpoint (aihubmix, OpenRouter, vLLM)
+- **6-Agent Consensus** — 6 specialized agents covering theory, logistics, and visual embodiment
+- **7 LLM Providers** — OpenAI, Anthropic, Google Gemini (Native Video), DeepSeek, Zhipu, Ollama, HuggingFace
+- **Embodied Vision (Multi-Modal)** — Edge-filtered live video audits for temporal SOP violations via Gemini 3.1 Pro
 - **Model Context Protocol (MCP)** — Exposes ChemConsensus as a local fast-mcp safety plugin engine for tools like Claude Desktop
 - **PubChem Augmentation** — real-time toxicity and safety data from PubChem PUG REST API
 - **Equipment Manual RAG** — Ingest local PDF/TXT equipment manuals into a ChromaDB vector store for precise safety enforcement
@@ -51,13 +53,13 @@ User Instruction + Lab Environment
 └──────┬───────┘
        │
        ▼
-┌──────────────────────────────────────────────┐
-│           Safety Committee (parallel)         │
-│                                              │
-│  ☣️ Toxicologist    ⚙️ Instrument    📦 Logistics │
-│  (PubChem data)    (equip. limits)  (budget)  │
-│  temp=0.2          temp=0.3        temp=0.4   │
-└──────────────────────┬───────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│                 Safety Committee (parallel)                 │
+│                                                             │
+│ ☣️ Toxicologist   ⚙️ Instrument   📦 Logistics  👁️ VisionGuard │
+│ (PubChem data)   (equip. limits) (budget)     (Video/Edge)  │
+│ temp=0.2         temp=0.3        temp=0.4     temp=0.1      │
+└──────────────────────────────┬──────────────────────────────┘
                        │ merged safety report
                        ▼
                ┌──────────────┐
@@ -165,6 +167,8 @@ ChemConsensus/
 │   │   ├── toxicologist.py    # Toxicologist Agent (+ PubChem)
 │   │   ├── instrument_manager.py  # Instrument Manager Agent
 │   │   ├── logistics_manager.py   # Logistics Manager Agent
+│   │   ├── vision_guard.py    # Multi-modal Embodied Vision Agent
+│   │   ├── edge_filter.py     # Edge Compute Video Activity Filter
 │   │   └── arbiter.py         # Arbiter Agent
 │   ├── tools/
 │   │   ├── pubchem.py         # PubChem PUG REST API
@@ -211,12 +215,14 @@ ChemConsensus 采用 **提案-批评-修正（Propose-Critique-Refine）** 共�
 - **☣️ 毒理学家（Toxicologist）** — 利用 PubChem 实时毒性数据审查化学风险
 - **⚙️ 设备管理员（Instrument Manager）** — 检查设备兼容性和操作极限
 - **📦 物流管理员（Logistics Manager）** — 验证预算、可用性和法规合规性
+- **👁️ 视觉护卫（VisionGuard）** — 持续的多模态视频具身监控（端云协同）
 - **⚖️ 仲裁员（Arbiter）** — 独立做出批准 / 驳回 / 升级决定
 
 ### 核心特性
 
-- **多智能体共识** — 5 个专业智能体，不同视角和采样温度
-- **7 个 LLM 提供商** — OpenAI、Anthropic、DeepSeek、智谱、Ollama、HuggingFace，及任何 OpenAI 兼容端点（aihubmix、OpenRouter、vLLM）
+- **6 智能体共识** — 6 个专业智能体，覆盖理论、物流与视觉物理监控
+- **7 个 LLM 提供商** — OpenAI、Anthropic、Google Gemini（原生视频）、DeepSeek、智谱、Ollama、HuggingFace
+- **具身视觉多模态** — 边缘过滤实时视频流，通过 Gemini 3.1 Pro 执行时间轴维度的 SOP 违规审查
 - **模型上下文协议 (MCP)** — 通过 FastMCP 将其封装为标准的底层安全插件，可直连 Claude Desktop
 - **极速并发** — `ReagentCache` 线程级缓存锁配合 **PubChem LRU 缓存**，支撑委员会多线程全速出击
 - **装备知识库 (RAG)** — 支持将 PDF/TXT 格式的装备说明书自动摄取至 ChromaDB 向量库，实现精准安全校验
@@ -239,13 +245,13 @@ ChemConsensus 采用 **提案-批评-修正（Propose-Critique-Refine）** 共�
 └──────┬───────┘
        │
        ▼
-┌──────────────────────────────────────────────┐
-│              安全委员会（并行审查）              │
-│                                              │
-│  ☣️ 毒理学家     ⚙️ 设备管理     📦 物流管理    │
-│  (PubChem数据)  (设备极限)      (预算)         │
-│  温度=0.2       温度=0.3       温度=0.4        │
-└──────────────────────┬───────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│                 安全委员会（并行审查）                   │
+│                                                             │
+│ ☣️ 毒理学家    ⚙️ 设备管理    📦 物流管理     👁️ 视觉护卫   │
+│ (PubChem数据) (设备极限)     (预算)          (边缘视频流)  │
+│ 温度=0.2      温度=0.3      温度=0.4        温度=0.1      │
+└──────────────────────────────┬──────────────────────────────┘
                        │ 合并安全报告
                        ▼
                ┌──────────────┐

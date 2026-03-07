@@ -389,6 +389,172 @@ class BaseAgent(ABC):
             f"Response (first 500 chars): {text[:500]}"
         )
 
+    # ── Multimodal LLM Routing ───────────────────────────────
+
+    async def acall_multimodal_llm(
+        self,
+        system_prompt: str,
+        user_message: str,
+        frames_b64: list[str] | None = None,
+        video_path: str | None = None,
+        model: str | None = None,
+        provider: LLMProvider | None = None,
+        temperature: float = 0.1,
+        max_retries: int = MAX_RETRIES,
+    ) -> str:
+        """Unified async multimodal LLM call supporting retry and exponential backoff."""
+        import asyncio
+        import os
+        
+        provider = provider or self.config.provider
+        model = model or self.config.arbiter_model
+
+        if provider == LLMProvider.GOOGLE and video_path:
+            return await self._acall_google_multimodal(
+                system_prompt, user_message, video_path, model, temperature, max_retries
+            )
+            
+        # For OpenAI or others using base64:
+        return await self._acall_openai_multimodal(
+            system_prompt, user_message, frames_b64 or [], model, temperature, max_retries
+        )
+
+    async def _acall_openai_multimodal(
+        self,
+        system_prompt: str,
+        user_message: str,
+        frames_b64: list[str],
+        model: str,
+        temperature: float,
+        max_retries: int,
+    ) -> str:
+        """Process multiple base64 images via OpenAI-compatible vision format."""
+        from openai import APIConnectionError, APITimeoutError, RateLimitError
+        import asyncio
+
+        client = self._get_async_openai_client()
+
+        content_array: list[Any] = [{"type": "text", "text": user_message}]
+        for idx, b64_img in enumerate(frames_b64, start=1):
+            content_array.append({"type": "text", "text": f"--- Frame {idx} ---"})
+            content_array.append({
+                "type": "image_url",
+                "image_url": {"url": f"data:image/png;base64,{b64_img}"}
+            })
+
+        kwargs: dict[str, Any] = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": content_array},
+            ],
+            "temperature": temperature,
+            "max_tokens": 800,
+        }
+
+        last_error: Exception | None = None
+        for attempt in range(max_retries + 1):
+            try:
+                self.log(f"Calling {model} via openai vision payload...")
+                response = await client.chat.completions.create(**kwargs)
+                result = response.choices[0].message.content or ""
+                
+                if hasattr(response, 'usage') and response.usage:
+                    pt = response.usage.prompt_tokens or 0
+                    ct = response.usage.completion_tokens or 0
+                    self.total_prompt_tokens += pt
+                    self.total_completion_tokens += ct
+                    self.total_tokens += pt + ct
+                    self.api_calls += 1
+                    self.log(f"Got multimodal response ({len(result)} chars, {pt}+{ct} tokens)")
+                else:
+                    self.api_calls += 1
+                    self.log(f"Got multimodal response ({len(result)} chars)")
+                return result
+            except (APIConnectionError, APITimeoutError, RateLimitError) as exc:
+                last_error = exc
+                if attempt < max_retries:
+                    wait = RETRY_BACKOFF_BASE * (2 ** attempt)
+                    self.log(f"⚠ Retrying Vision API in {wait:.0f}s ({type(exc).__name__})")
+                    await asyncio.sleep(wait)
+                else:
+                    break
+            except Exception as exc:
+                raise AgentError(f"OpenAI Multimodal call failed: {exc}") from exc
+
+        raise AgentError(f"Vision API call failed after {max_retries + 1} attempts: {last_error}")
+
+    async def _acall_google_multimodal(
+        self,
+        system_prompt: str,
+        user_message: str,
+        video_path: str,
+        model: str,
+        temperature: float,
+        max_retries: int,
+    ) -> str:
+        """Process native video file via Google GenAI SDK."""
+        import time
+        import asyncio
+        import os
+        try:
+            from google import genai
+            from google.genai import types
+            from google.genai.errors import APIError
+        except ImportError:
+            raise AgentError("google-genai SDK not installed. Please `pip install google-genai`.")
+
+        api_key = getattr(self.config, "google_api_key", self.config.api_key)
+        if not api_key:
+            raise AgentError("Missing Google API Key for Gemini video processing.")
+
+        client = genai.Client(api_key=api_key)
+
+        last_error: Exception | None = None
+        for attempt in range(max_retries + 1):
+            try:
+                self.log(f"Uploading native video to Google Cloud: {os.path.basename(video_path)}...")
+                uploaded_file = client.files.upload(file=video_path)
+                
+                while uploaded_file.state.name == "PROCESSING":
+                    self.log("Gemini is processing the video file...", style="dim")
+                    time.sleep(2)  # SDK upload often needs sync sleep
+                    uploaded_file = client.files.get(name=uploaded_file.name)
+                
+                if uploaded_file.state.name == "FAILED":
+                    raise AgentError("Gemini failed to process the video.")
+
+                self.log(f"Calling {model} via google native video...")
+                response = client.models.generate_content(
+                    model=model,
+                    contents=[
+                        uploaded_file,
+                        f"{system_prompt}\n\n{user_message}"
+                    ],
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        temperature=temperature
+                    )
+                )
+                
+                self.api_calls += 1
+                result = response.text or "{}"
+                self.log(f"Got multimodal response ({len(result)} chars)")
+                return result
+
+            except APIError as exc:
+                last_error = exc
+                if attempt < max_retries:
+                    wait = RETRY_BACKOFF_BASE * (2 ** attempt)
+                    self.log(f"⚠ Retrying Gemini API in {wait:.0f}s ({type(exc).__name__})")
+                    await asyncio.sleep(wait)
+                else:
+                    break
+            except Exception as exc:
+                raise AgentError(f"Gemini Multimodal call failed: {exc}") from exc
+
+        raise AgentError(f"Gemini API call failed after {max_retries + 1} attempts: {last_error}")
+
     @abstractmethod
     async def arun(self, *args: Any, **kwargs: Any) -> Any:
         """Execute this agent's primary function."""
