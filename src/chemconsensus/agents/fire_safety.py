@@ -108,19 +108,42 @@ You must strictly output a valid JSON response containing your safety assessment
         return physical_data
 
     def _gather_rag_data(self, plan: SynthesisPlan) -> list[str]:
-        """Perform semantic RAG query synchronously against ChromaDB."""
-        if not plan.all_reagents and not plan.all_equipment:
-            return []
-
-        reagents_str = ", ".join([r.name for r in plan.all_reagents]) if plan.all_reagents else "chemicals"
-        equipment_str = ", ".join(plan.all_equipment) if plan.all_equipment else "laboratory equipment"
-        rag_query = f"What are the fire, heating, flammability, and explosion hazards when handling {reagents_str} using {equipment_str}?"
+        """Perform semantic RAG query synchronously against ChromaDB.
         
-        try:
-            return search_manuals(rag_query, top_k=3)
-        except Exception as e:
-            self.log(f"⚠ Failed to query RAG database: {e}")
-            return []
+        To prevent semantic dilution (where a combined query averages out vector meanings 
+        and misses specific hazards), we query the vector database for each entity individually.
+        """
+        all_results = []
+        
+        # Query for specific reagent hazards
+        for reagent in plan.all_reagents:
+            query = f"fire, explosion, and flammability hazards of {reagent.name}"
+            try:
+                # Use top_k=2 per reagent to keep the total context size manageable
+                chunks = search_manuals(query, top_k=2)
+                all_results.extend(chunks)
+            except Exception as e:
+                self.log(f"⚠ Failed to query RAG for {reagent.name}: {e}")
+                
+        # Query for specific equipment hazards
+        for equip in plan.all_equipment:
+            query = f"heating, fire, and explosion risks when using {equip}"
+            try:
+                chunks = search_manuals(query, top_k=2)
+                all_results.extend(chunks)
+            except Exception as e:
+                self.log(f"⚠ Failed to query RAG for {equip}: {e}")
+                
+        # Deduplicate while preserving RRF rank order
+        seen = set()
+        unique_results = []
+        for res in all_results:
+            if res not in seen:
+                seen.add(res)
+                unique_results.append(res)
+                
+        # Cap the max number of chunks injected into the prompt to 10
+        return unique_results[:10]
 
     async def arun(
         self,
