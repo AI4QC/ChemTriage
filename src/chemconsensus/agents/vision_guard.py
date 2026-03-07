@@ -37,98 +37,6 @@ class VisionGuardAgent(BaseAgent):
     def __init__(self, config: Any):
         super().__init__(config, name="👁️ VisionGuard")
 
-    async def acall_gemini_video(self, video_path: str, user_text: str) -> str:
-        """Call Gemini-3.1-Pro (or similar) with a native compressed video file."""
-        import time
-        try:
-            from google import genai
-            from google.genai import types
-        except ImportError:
-            logger.error("google-genai SDK not installed. Please `pip install google-genai`.")
-            return '{"compliant": false, "violations": [{"description": "Missing google-genai dependency", "affected_timecode": "00:00"}], "reasoning": "Server misconfigured."}'
-
-        api_key = self.config.google_api_key
-        if not api_key:
-            return '{"compliant": false, "violations": [{"description": "Missing Google API Key", "affected_timecode": "00:00"}], "reasoning": "Server misconfigured."}'
-
-        # Ensure we default to a standard multimodal gemini model
-        provider_model = getattr(self.config, "vision_model", "gemini-2.5-pro") 
-
-        client = genai.Client(api_key=api_key)
-        
-        self.log(f"Uploading native video to Google Cloud: {os.path.basename(video_path)}...")
-        
-        try:
-            # For purely async environments, google-genai has an async client via client.aio
-            # For simulation, we block lightly here or push to a thread:
-            uploaded_file = client.files.upload(file=video_path)
-            
-            # Wait for video processing
-            while uploaded_file.state.name == "PROCESSING":
-                self.log("Gemini is processing the video file...", style="dim")
-                time.sleep(2)
-                uploaded_file = client.files.get(name=uploaded_file.name)
-            
-            if uploaded_file.state.name == "FAILED":
-                self.log("Gemini failed to process the video.", style="red")
-                return '{"compliant": false, "violations": [{"description": "Video Processing Failed", "affected_timecode": "00:00"}], "reasoning": "API failure."}'
-
-            self.log(f"Native Video processed. Invoking {provider_model} with World Model tracking...")
-            
-            response = client.models.generate_content(
-                model=provider_model,
-                contents=[
-                    uploaded_file,
-                    f"{SYSTEM_PROMPT}\n\n{user_text}"
-                ],
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=0.1
-                )
-            )
-            
-            return response.text or "{}"
-            
-        except Exception as e:
-            logger.error(f"Gemini Native Video call failed: {e}")
-            return f"{{\"compliant\": false, \"violations\": [{{\"description\": \"Gemini API Error: {str(e)[:50]}\", \"affected_timecode\": \"00:00\"}}], \"reasoning\": \"API call failed.\"}}"
-
-    async def acall_vlm(self, frames_b64: list[str], user_text: str) -> str:
-        """Call VLM with multiple base64 images representing a temporal sequence."""
-        client = self._get_async_openai_client()
-        provider_model = getattr(self.config, "vision_model", self.config.arbiter_model)
-
-        content_array = [{"type": "text", "text": user_text}]
-        
-        # Append each frame sequentially to build the temporal context
-        for idx, b64_img in enumerate(frames_b64, start=1):
-            content_array.append({"type": "text", "text": f"--- Frame {idx} ---"})
-            content_array.append({
-                "type": "image_url",
-                "image_url": {"url": f"data:image/png;base64,{b64_img}"}
-            })
-
-        messages = [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {
-                "role": "user",
-                "content": content_array
-            }
-        ]
-
-        try:
-            self.log(f"Calling {provider_model} with {len(frames_b64)}-frame Vision payload...")
-            response = await client.chat.completions.create(
-                model=provider_model,
-                messages=messages,
-                temperature=0.1,
-                max_tokens=800
-            )
-            return response.choices[0].message.content or "{}"
-        except Exception as e:
-            logger.error(f"VLM call failed: {e}")
-            return "{\"compliant\": false, \"violations\": [{\"description\": \"VLM API Failure\", \"affected_frame\": 1}], \"reasoning\": \"Could not verify visual safety feed.\"}"
-
     async def arun(
         self,
         plan: SynthesisPlan,
@@ -161,23 +69,22 @@ class VisionGuardAgent(BaseAgent):
 
         user_text = f"Synthesis Plan: {plan.title} - {plan.objective}\nPlease verify the sequence of events shown in the visual stream is safe for this procedure."
         
-        # Route to Native Video if path provided + provider is Google
-        from chemconsensus.config import LLMProvider
-        is_google = getattr(self.config, "vision_provider", None) == LLMProvider.GOOGLE
-        
-        if video_path and is_google:
-            self.log(f"Native Video provided. Routing World Model logic to Gemini API...")
-            response_text = await self.acall_gemini_video(video_path, user_text)
-        elif frames_b64:
-            self.log(f"Received {len(frames_b64)} visual frames. Routing to proxy array vision API...")
-            response_text = await self.acall_vlm(frames_b64, user_text)
-        else:
-            # Fallback for mismatched configs
-            self.log("Video path provided but Vision Provider is not Google. Cannot process native mp4.", style="red")
+        try:
+            response_text = await self.acall_multimodal_llm(
+                system_prompt=SYSTEM_PROMPT,
+                user_message=user_text,
+                frames_b64=frames_b64,
+                video_path=video_path,
+                model=getattr(self.config, "vision_model", None),
+                provider=getattr(self.config, "vision_provider", None),
+                temperature=0.1,
+            )
+        except Exception as e:
+            self.log(f"Unified Multimodal API Call Fatal Error: {e}", style="red")
             return SafetyReport(
                 agent_name="VisionGuard", overall_risk=RiskLevel.CRITICAL, is_safe=False,
-                issues=[SafetyIssue(description="Unsupported Video API", risk_level=RiskLevel.CRITICAL)],
-                summary="System misconfiguration."
+                issues=[SafetyIssue(description=f"API Fatal Error: {str(e)[:50]}", risk_level=RiskLevel.CRITICAL)],
+                summary="Visual backend failed completely."
             )
         
         try:
