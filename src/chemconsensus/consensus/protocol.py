@@ -16,6 +16,7 @@ from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
 from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
 from chemconsensus.agents.planner import PlannerAgent
 from chemconsensus.agents.toxicologist import ToxicologistAgent
+from chemconsensus.agents.vision_guard import VisionGuardAgent
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
     ConsensusDecision,
@@ -58,6 +59,7 @@ class ConsensusProtocol:
                 InstrumentManagerAgent(config),
                 LogisticsManagerAgent(config),
                 FireSafetyAgent(config),
+                VisionGuardAgent(config),
             ]
         else:
             self.safety_committee = safety_committee

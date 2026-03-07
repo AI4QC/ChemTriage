@@ -65,6 +65,7 @@ class EnvironmentContext(BaseModel):
     fume_hood_status: str = Field(default="operational", description="Fume hood status")
     glovebox_available: bool = Field(default=True, description="Whether glovebox is available")
     budget_usd: float = Field(default=1000.0, description="Available budget in USD")
+    vision_frame_b64: str | None = Field(default=None, description="Base64 encoded image frame from laboratory camera")
     additional_constraints: list[str] = Field(default_factory=list, description="Other constraints")
 
 
