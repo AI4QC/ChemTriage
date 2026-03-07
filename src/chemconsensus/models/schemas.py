@@ -65,7 +65,8 @@ class EnvironmentContext(BaseModel):
     fume_hood_status: str = Field(default="operational", description="Fume hood status")
     glovebox_available: bool = Field(default=True, description="Whether glovebox is available")
     budget_usd: float = Field(default=1000.0, description="Available budget in USD")
-    vision_frame_b64: str | None = Field(default=None, description="Base64 encoded image frame from laboratory camera")
+    vision_frame_b64: str | None = Field(default=None, description="Legacy: Base64 single frame")
+    vision_video_frames_b64: list[str] = Field(default_factory=list, description="Ordered list of base64 frames representing video stream")
     additional_constraints: list[str] = Field(default_factory=list, description="Other constraints")
 
 
@@ -74,6 +75,7 @@ class SafetyIssue(BaseModel):
     description: str = Field(description="What the safety issue is")
     risk_level: RiskLevel = Field(description="Severity of the risk")
     affected_step: int | None = Field(default=None, description="Which step is affected")
+    affected_frame_index: int | None = Field(default=None, description="Which video frame triggered the issue")
     affected_reagent: Optional[Union[str, list[str]]] = Field(
         None, description="The specific chemical or equipment involved, if applicable."
     )
