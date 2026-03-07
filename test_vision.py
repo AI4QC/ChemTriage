@@ -7,10 +7,10 @@ from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import EnvironmentContext
 
-# Identify the absolute paths for the unsafe and safe images
-ARTIFACT_DIR = "/Users/nagato/.gemini/antigravity/brain/ce727be2-83ef-4689-80d1-83a22257eddc"
-UNSAFE_IMAGE_PATH = os.path.join(ARTIFACT_DIR, "unsafe_lab_operation_1772909494654.png")
-SAFE_IMAGE_PATH = os.path.join(ARTIFACT_DIR, "safe_lab_operation_1772909471764.png")
+# Identify the relative paths for the unsafe and safe images
+DEMO_DIR = os.path.join(os.path.dirname(__file__), "demo_assets")
+UNSAFE_IMAGE_PATH = os.path.join(DEMO_DIR, "unsafe_lab_operation.png")
+SAFE_IMAGE_PATH = os.path.join(DEMO_DIR, "safe_lab_operation.png")
 
 async def test_vision(image_path: str):
     print(f"--- Running VisionGuard Test with image: {os.path.basename(image_path)} ---")
