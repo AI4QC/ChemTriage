@@ -600,6 +600,7 @@ class ConsensusProtocol:
             issues=all_issues,
             is_safe=is_safe,
             summary=" | ".join(all_summaries) if all_summaries else "No issues found.",
+            sub_reports=reports,
         )
 
     # ── Mock / Demo Mode ──────────────────────────────────────────

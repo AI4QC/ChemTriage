@@ -8,6 +8,7 @@ from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
     ConsensusDecision,
+    RiskLevel,
     RevisionDirective,
     SafetyReport,
     SynthesisPlan,
@@ -103,6 +104,7 @@ class ArbiterAgent(BaseAgent):
                 Safety Committee agents.
             round_number: The current debate round number (1-indexed).
             max_rounds: The maximum allowed debate rounds before forced escalation.
+            **kwargs: Additional context, including 'environment'.
 
         Returns:
             A tuple containing four elements:
@@ -111,6 +113,7 @@ class ArbiterAgent(BaseAgent):
                 3. A human alert message string (if escalating, else empty)
                 4. An optional RevisionDirective object (if REJECTing, else None)
         """
+        environment = kwargs.get("environment")
         self.log(f"Evaluating plan (round {round_number}/{max_rounds})...")
 
         # Force escalation if we've exceeded max rounds
@@ -146,7 +149,7 @@ class ArbiterAgent(BaseAgent):
             # CRITICAL vs. MEDIUM), the system injects a priority override to the
             # Arbiter to prevent stochastic 'smoothing' of severe warnings.
             risk_map = {RiskLevel.LOW: 0, RiskLevel.MEDIUM: 1, RiskLevel.HIGH: 2, RiskLevel.CRITICAL: 3}
-            risk_scores = [risk_map.get(r.overall_risk, 0) for r in safety_report.reports]
+            risk_scores = [risk_map.get(r.overall_risk, 0) for r in safety_report.sub_reports]
             
             if len(risk_scores) > 1:
                 max_score = max(risk_scores)

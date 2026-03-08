@@ -128,6 +128,7 @@ class SafetyReport(BaseModel):
     issues: list[SafetyIssue] = Field(default_factory=list, description="List of identified issues")
     is_safe: bool = Field(description="Whether the plan is considered safe")
     summary: str = Field(default="", description="Brief summary of findings")
+    sub_reports: list["SafetyReport"] = Field(default_factory=list, description="Individual agent reports (if this is a merged report)")
     raw_response: str = Field(default="", description="Raw LLM response for tracing")
 
 
