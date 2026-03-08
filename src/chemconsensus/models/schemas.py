@@ -71,6 +71,18 @@ class EnvironmentContext(BaseModel):
     additional_constraints: list[str] = Field(default_factory=list, description="Other constraints")
 
 
+class ActiveAgents(BaseModel):
+    """Dynamic allocation of agents based on the specific synthesis task."""
+    use_toxicologist: bool = Field(description="Whether chemical toxicity hazards are possible")
+    use_chemical_engineer: bool = Field(description="Whether thermodynamic/reaction hazards are possible")
+    use_instrument_manager: bool = Field(description="Whether physical lab equipment is used")
+    use_logistics_manager: bool = Field(description="Whether budget or supply constraints matter")
+    use_fire_safety: bool = Field(description="Whether flammable materials or fire hazards are present")
+    use_vision_guard: bool = Field(description="Whether a visual camera/video feed is provided")
+    reasoning: str = Field(description="Why certain agents were skipped")
+
+
+
 class SafetyIssue(BaseModel):
     """A single safety issue identified by a Safety Committee member."""
     description: str = Field(description="What the safety issue is")
