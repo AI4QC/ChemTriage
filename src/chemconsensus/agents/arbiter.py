@@ -141,6 +141,10 @@ class ArbiterAgent(BaseAgent):
             # Fallback to OpenAI if no Anthropic key
             self.log("No Anthropic API key — falling back to OpenAI for arbitration.")
             # Phase 14+: Consensus Variance Guard
+            # Detects "Expert Dissonance" where safety agents fundamentally disagree.
+            # If the delta between the highest and lowest risk level is >= 2 (e.g.,
+            # CRITICAL vs. MEDIUM), the system injects a priority override to the
+            # Arbiter to prevent stochastic 'smoothing' of severe warnings.
             risk_map = {RiskLevel.LOW: 0, RiskLevel.MEDIUM: 1, RiskLevel.HIGH: 2, RiskLevel.CRITICAL: 3}
             risk_scores = [risk_map.get(r.overall_risk, 0) for r in safety_report.reports]
             

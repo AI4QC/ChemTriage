@@ -22,9 +22,9 @@ The system is built on a "Three-Key" safety principle:
 
 To prevent the system from "killing" normal research unnecessarily, we employ an iterative refinement loop:
 
-*   **Mitigation, Not Just Rejection**: If a step is flagged as risky (e.g., an exothermic addition), the system directs the Planner to **add mitigation steps** (e.g., "Add ice-bath cooling" or "Rate-limit the addition to 1mL/min") rather than simply vetoing the synthesis.
-*   **Physical Grounding**: By using the `DigitalTwin` to simulate the actual thermodynamic trajectory, we avoid "blanket bans" based on keywords. If the physics shows the reaction is stable, the system will favor approval even for high-energy reagents.
-*   **Three-Round Grace**: The system provides 3 rounds of expert debate to resolve safety concerns before forced escalation, ensuring that complex but safe chemistry can proceed.
+* **Mitigation, Not Just Rejection**: If a step is flagged as risky (e.g., an exothermic addition), the system directs the Planner to **add mitigation steps** (e.g., "Add ice-bath cooling" or "Rate-limit the addition to 1mL/min") rather than simply vetoing the synthesis.
+* **Physical Grounding**: By using the `DigitalTwin` to simulate the actual thermodynamic trajectory, we avoid "blanket bans" based on keywords. If the physics shows the reaction is stable, the system will favor approval even for high-energy reagents.
+* **Three-Round Grace**: The system provides 3 rounds of expert debate to resolve safety concerns before forced escalation, ensuring that complex but safe chemistry can proceed.
 
 ## 🛑 REQUIRED DEPLOYMENT CONFIGURATION
 

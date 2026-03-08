@@ -30,18 +30,19 @@ ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneo
 
 ### Key Features
 
-- **Laboratory Governance GUI** — Phase 15 Streamlit dashboard for step-wise synthesis editing and adversarial consensus visualization
-- **Mechanistic Priors** — Phase 14 anchoring of safety reviews in physical energetics and radical stability checks (SMARTS-informed)
-- **IoT Hardware Handshake** — automated physical kill-switch (MQTT/REST) on critical safety escalation
-- **WeChat/PushPlus Notifier** — real-time emergency alerting to human supervisors via PushPlus, WeCom, or ServerChan
+- **Digital Twin Simulation** — reagent-aware stateful simulation tracking temperature and pressure trajectories via real-time feedback loops
+- **Adversarial Consensus Variance Guard** — Arbiter-level variance detection to escalate expert dissonance (e.g., CRITICAL vs LOW) for human review
+- **Automated Knowledge Crawler** — background ingestion of OSHA and PubChem safety bulletins via `chemconsensus-rag crawl`
+- **Mechanistic Priors** — Phase 14/16 anchoring of safety reviews in physical energetics and exhaustive radical stability checks (Fulminates, Azides, Ozonides, etc.)
+- **Laboratory Governance GUI** — Phase 15 Streamlit dashboard with 3D molecular manifold and adversarial consensus visualization (Mermaid)
+- **Hard Hardware Veto** — deterministic SMARTS-based kill-switch logic that bypasses LLM reasoning for explosive motifs
+- **HKUST Safety Mandate** — formal operational guidelines for real-world laboratory deployment ([SAFETY_MANDATE.md](SAFETY_MANDATE.md))
 - **7-Agent Dynamic Orchestration** — Phase 1.5 routing drops irrelevant experts before API dispatch
-- **7 LLM Providers** — OpenAI, Anthropic, Google Gemini (Native Video), DeepSeek, Zhipu, Ollama, HuggingFace
-- **Embodied Vision (Multi-Modal)** — Edge-filtered live video audits for temporal SOP violations via Gemini 3.1 Pro
+- **Embodied Vision (Multi-modal)** — Edge-filtered live video audits for temporal SOP violations via Gemini 3.1 Pro
 - **Model Context Protocol (MCP)** — Exposes ChemConsensus as a local fast-mcp safety plugin engine for tools like Claude Desktop
 - **PubChem Augmentation** — real-time toxicity and safety data from PubChem PUG REST API
-- **Equipment Manual RAG** — Ingest local PDF/TXT equipment manuals into a ChromaDB vector store for precise safety enforcement
-- **Virtual LIMS Inventory** — local real-time inventory checking before external cost searches
-- **High Concurrency** — robust `ReagentCache` thread-safe rate handling and **PubChem LRU caching** enabling lightning-fast parallel committee reviews
+- **Equipment Manual RAG** — Ingest local PDF/TXT equipment manuals into a ChromaDB vector store
+- **High Concurrency** — robust `ReagentCache` thread-safe rate handling and PubChem LRU caching
 - **Environment-Aware** — considers lab conditions (humidity, fume hood, glovebox, budget)
 - **ChemHazard-50 Benchmark** — 50-entry dataset with expert-labeled safety ground truth
 - **Ablation Study** — built-in fair baseline comparison for academic evaluation
@@ -232,14 +233,14 @@ ChemConsensus 采用 **提案-批评-修正（Propose-Critique-Refine）** 共�
 - **👁️ 视觉护卫（VisionGuard）** — 持续的多模态视频具身监控（端云协同）
 - **⚖️ 仲裁员（Arbiter）** — 独立做出批准 / 驳回 / 升级决定
 
-### 核心特性
-
-- **实验室治理 GUI** — Phase 15 基于 Streamlit 的交互式面板，支持步进式修改与对抗可视化
-- **机制先验 (Mechanistic Priors)** — Phase 14 将安全审查锚定在物理能量与自由基稳定性（SMARTS 检测）
-- **IoT 物理握手** — 针对危急警报的自动硬件阻断（MQTT/REST）
-- **多渠道警报** — 集成 PushPlus、企业微信应用及 ServerChan 的实时人为干预通知
-- **8 智能体动态编排** — 动态掉线无关专家，优化推理延迟
-- **7 个 LLM 提供商** — OpenAI、Anthropic、Google Gemini（原生视频）、DeepSeek、智谱、Ollama、HuggingFace
+- **数字孪生仿真 (Digital Twin)** — 基于试剂质量的动态热力学模拟，实时追踪温度与压力变化曲线
+- **对抗式共识分歧护栏** — Arbiter 层的方差检测逻辑，在专家意见严重分歧（如：致命 vs 低风险）时强制触发人工复核
+- **自动化知识爬虫计划** — 后台自动抓取 OSHA 与 PubChem 安全通报并静默更新 RAG 索引
+- **机制/结构化先验 (Mechanistic Priors)** — Phase 14/16 将安全审查锚定在物理能量与详尽的活性基团识别上（雷酸盐、叠氮、臭氧化物等）
+- **实验室治理 GUI** — Phase 15 基于 Streamlit 的交互式面板，支持 3D 分子可视化与对抗可视化（Mermaid）
+- **硬性硬件拦截 (Hard Veto)** — 绕过 LLM 的、基于 SMARTS 模式匹配的爆炸物识别阻断逻辑
+- **HKUST 安全操作指令** — 针对真实实验室部署的正式操作规范 ([SAFETY_MANDATE.md](SAFETY_MANDATE.md))
+- **7 个智能体动态编排** — Phase 1.5 根据任务需求动态过滤智能体，降低推理延迟
 - **具身视觉多模态** — 边缘过滤实时视频流，执行时间轴维度的 SOP 违规审查
 
 ## 架构
