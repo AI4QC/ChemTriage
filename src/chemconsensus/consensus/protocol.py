@@ -31,6 +31,8 @@ from chemconsensus.models.schemas import (
     SynthesisPlan,
 )
 from chemconsensus.tools.reagent_cache import ReagentCache
+from chemconsensus.iot.gateway import BaseIoTGateway
+from chemconsensus.iot.notifier import WeChatNotifier
 
 console = Console()
 
@@ -48,12 +50,21 @@ class ConsensusProtocol:
         6. Final ConsensusResult is returned.
     """
 
-    def __init__(self, config: Config, demo_mode: bool = False, safety_committee: list[BaseAgent] | None = None):
+    def __init__(
+        self,
+        config: Config,
+        demo_mode: bool = False,
+        safety_committee: list[BaseAgent] | None = None,
+        iot_gateway: BaseIoTGateway | None = None,
+        notifier: WeChatNotifier | None = None,
+    ):
         self.config = config
         self.demo_mode = demo_mode
         self.planner = PlannerAgent(config)
         self.arbiter = ArbiterAgent(config)
         self.router = RouterAgent(config)
+        self.iot_gateway = iot_gateway
+        self.notifier = notifier
         
         if safety_committee is None:
             self.safety_committee = [
@@ -194,9 +205,12 @@ class ConsensusProtocol:
             veto_reasoning = self._check_hard_constraints(merged_report)
             revision_directive = None
             if veto_reasoning:
-                decision = ConsensusDecision.REJECT
+                # A hard constraint veto forces an immediate ESCALATE (loop termination) 
+                # instead of just a REJECT (retrying the planner) to ensure physical safety.
+                decision = ConsensusDecision.ESCALATE
                 reasoning = veto_reasoning
-                alert_msg = ""
+                alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
+                
                 # Build structured directives from critical issues
                 critical_issues = [
                     i for i in merged_report.issues
@@ -208,7 +222,7 @@ class ConsensusProtocol:
                     must_modify=[],
                     reasoning=veto_reasoning,
                 )
-                console.print("  [bold red]⚠ Arbiter LLM skipped due to CRITICAL safety veto.[/bold red]")
+                console.print(f"  [bold red]⚠ Arbiter bypass: {alert_msg}[/bold red]")
             else:
                 if self.demo_mode:
                     decision, reasoning, alert_msg = self._mock_arbitration(
@@ -244,7 +258,8 @@ class ConsensusProtocol:
                         border_style="red",
                     )
                 )
-                return ConsensusResult(
+                
+                result = ConsensusResult(
                     decision=ConsensusDecision.ESCALATE,
                     rounds_taken=round_num,
                     final_plan=plan,
@@ -252,6 +267,17 @@ class ConsensusProtocol:
                     arbiter_reasoning=reasoning,
                     human_alert_message=alert_msg,
                 )
+                
+                # Phase 13: IoT Physical Handshake & Notification
+                if self.iot_gateway:
+                    console.print("[dim]Sending physical emergency shutdown signal to IoT Gateway...[/dim]")
+                    self.iot_gateway.emergency_shutdown(location_id="all")
+                
+                if self.notifier:
+                    console.print("[dim]Dispatching real-time WeChat alert to Supervisor...[/dim]")
+                    self.notifier.dispatch_alert(result.format_markdown())
+                    
+                return result
 
             # REJECT — revise and loop
             previous_rejection_reason = reasoning
