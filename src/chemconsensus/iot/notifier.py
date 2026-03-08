@@ -6,53 +6,112 @@ logger = logging.getLogger(__name__)
 class WeChatNotifier:
     """Dispatches safety escalations directly to WeChat or similar Webhooks."""
     
-    def __init__(self, webhook_url: str | None = None):
-        """Initialize the webhook dispatcher.
+    def __init__(
+        self, 
+        webhook_url: str | None = None,
+        corpid: str | None = None,
+        corpsecret: str | None = None,
+        agentid: str | None = None,
+        pushplus_token: str | None = None
+    ):
+        """Initialize the dispatcher.
         
         Args:
-            webhook_url: Optional URL (e.g., ServerChan SendKey, WeCom Bot URL).
+            webhook_url: Optional URL (ServerChan SendKey or WeCom Bot URL).
+            corpid: Enterprise WeChat ID.
+            corpsecret: Enterprise WeChat App Secret.
+            agentid: Enterprise WeChat App ID.
+            pushplus_token: PushPlus individual token.
         """
         self.webhook_url = webhook_url
-        
+        self.corpid = corpid
+        self.corpsecret = corpsecret
+        self.agentid = agentid
+        self.pushplus_token = pushplus_token
+
+    def _get_wecom_access_token(self) -> str | None:
+        """Fetch a fresh access token using corpid and corpsecret."""
+        if not self.corpid or not self.corpsecret:
+            return None
+        try:
+            url = f"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid={self.corpid}&corpsecret={self.corpsecret}"
+            response = requests.get(url, timeout=5.0)
+            response.raise_for_status()
+            data = response.json()
+            return data.get("access_token")
+        except Exception as e:
+            logger.error(f"Failed to get WeCom access token: {e}")
+            return None
+
     def dispatch_alert(self, markdown_report: str) -> bool:
-        """Send the formatted report via HTTP POST.
+        """Send the formatted report.
         
-        If webhook_url is None, it falls back to gracefully printing to console
-        without crashing the system.
-        
-        Args:
-            markdown_report: Detailed safety escalation string.
-            
-        Returns:
-            bool: True if dispatch succeeded.
+        Tries PushPlus first (Free individual), 
+        then Enterprise WeChat App, 
+        then falls back to Webhook URL.
         """
+        # 1. Try PushPlus (Simplest for individual users without Enterprise WeChat)
+        if self.pushplus_token:
+            try:
+                url = "http://www.pushplus.plus/send"
+                payload = {
+                    "token": self.pushplus_token,
+                    "title": "🚨 ChemConsensus 危急阻断警报",
+                    "content": markdown_report,
+                    "template": "markdown"
+                }
+                response = requests.post(url, json=payload, timeout=5.0)
+                response.raise_for_status()
+                logger.info("Successfully dispatched alert via PushPlus.")
+                return True
+            except Exception as e:
+                logger.error(f"PushPlus dispatch failed: {e}")
+
+        # 2. Try Enterprise App API (Wecomchan style)
+        access_token = self._get_wecom_access_token()
+        if access_token and self.agentid:
+            try:
+                url = f"https://qyapi.weixin.qq.com/cgi-bin/message/send?access_token={access_token}"
+                payload = {
+                    "touser": "@all",
+                    "agentid": self.agentid,
+                    "msgtype": "markdown",
+                    "markdown": {"content": markdown_report},
+                    "duplicate_check_interval": 600
+                }
+                response = requests.post(url, json=payload, timeout=5.0)
+                response.raise_for_status()
+                logger.info("Successfully dispatched alert via WeCom App API.")
+                return True
+            except Exception as e:
+                logger.error(f"WeCom App dispatch failed: {e}")
+
+        # 3. Fallback to Webhook URL (ServerChan / WeCom Bot)
         if not self.webhook_url:
             from rich.console import Console
             console = Console()
-            console.print("[dim yaml]No Webhook URL configured. Suppressing WeChat notification...[/dim yaml]")
+            console.print("[dim yaml]No valid notification channel configured. Suppressing alert...[/dim yaml]")
             return False
             
         try:
             if "sctapi.ftqq.com" in self.webhook_url:
-                # ServerChan payload format requires form data (title and desp)
+                # ServerChan format
                 payload = {
                     "title": "🚨 ChemConsensus 危急阻断警报",
                     "desp": markdown_report
                 }
-                # Add timeout to ensure it doesn't block the main thread indefinitely
                 response = requests.post(self.webhook_url, data=payload, timeout=5.0)
             else:
-                # Standard WeCom / Enterprise WeChat JSON payload format
+                # Standard Group Bot Webhook format
                 payload = {
                     "msgtype": "markdown",
-                    "markdown": {
-                        "content": markdown_report
-                    }
+                    "markdown": {"content": markdown_report}
                 }
                 response = requests.post(self.webhook_url, json=payload, timeout=5.0)
+            
             response.raise_for_status()
-            logger.info("Successfully dispatched WeChat alert.")
+            logger.info("Successfully dispatched alert via Webhook URL.")
             return True
         except requests.exceptions.RequestException as e:
-            logger.error(f"Failed to dispatch WeChat alert: {e}")
+            logger.error(f"Failed to dispatch alert via Webhook: {e}")
             return False

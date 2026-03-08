@@ -65,11 +65,17 @@ class ConsensusProtocol:
         self.router = RouterAgent(config)
         self.iot_gateway = iot_gateway
         
-        # Automatically initialize WeChat notifier if URL is provided in config
+        # Automatically initialize WeChat notifier if URL or App credentials provided in config
         if notifier:
             self.notifier = notifier
-        elif config.wechat_webhook_url:
-            self.notifier = WeChatNotifier(webhook_url=config.wechat_webhook_url)
+        elif config.wechat_webhook_url or (config.wecom_corpid and config.wecom_corpsecret and config.wecom_agentid) or config.pushplus_token:
+            self.notifier = WeChatNotifier(
+                webhook_url=config.wechat_webhook_url,
+                corpid=config.wecom_corpid,
+                corpsecret=config.wecom_corpsecret,
+                agentid=config.wecom_agentid,
+                pushplus_token=config.pushplus_token
+            )
         else:
             self.notifier = None
         
