@@ -1,3 +1,9 @@
+"""Multi-Channel Escalation Notifier - Pushing alerts to mobile devices.
+
+This module handles the dispatch of critical safety escalations to various
+channels including PushPlus, Enterprise WeChat (WeCom), and Generic Webhooks.
+"""
+
 import logging
 import requests
 

@@ -1,3 +1,9 @@
+"""IoT Safety Handshake - Hardware-level killswitch and status gateway.
+
+This module defines the interfaces for communicating with physical laboratory 
+equipment to enforce safety decisions through hard-wired or wireless protocols.
+"""
+
 from abc import ABC, abstractmethod
 import logging
 

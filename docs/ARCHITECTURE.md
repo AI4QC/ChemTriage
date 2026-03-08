@@ -14,8 +14,8 @@ ChemConsensus is built on a **Multi-Agent Adversarial Framework** using a **Prop
 The system revolves around a central protocol (`src/chemconsensus/consensus/protocol.py`) which manages the lifecycle of a chemical synthesis instruction:
 
 1.  **Propose**: The user provides an instruction (e.g., "Extract DNA with Phenol-Chloroform"). The **Planner Agent** processes this and proposes a structured step-by-step `SynthesisPlan`.
-2.  **Critique**: The proposed plan is sent to the **Safety Committee** (three parallel agents) who review the plan from different angles and generate independent `SafetyReport`s.
-3.  **Refine (or Approve)**: An independent **Arbiter Agent** reads all reports. If differences exist, it forces consensus. If the safety risks are too high, it generates `RevisionDirective`s (e.g., "Must remove Phenol, must swap to Column Extraction") and sends the plan back to the **Planner** for a rewrite. If the risk is catastrophic (e.g., mixing Cyanide with Acid), it forcibly **Escalates** to a human.
+2.  **Critique**: The proposed plan is sent to the **Safety Committee** (parallel agents) who review the plan from different angles and generate independent `SafetyReport`s. This committee now includes a **Chemical Engineer** for mechanistic physical anchoring.
+3.  **Refine (or Approve)**: An independent **Arbiter Agent** reads all reports. If differences exist, it forces consensus. If the safety risks are too high, it generates `RevisionDirective`s (e.g., "Must remove Phenol, must swap to Column Extraction") and sends the plan back to the **Planner** for a rewrite. If the risk is catastrophic (e.g., mixing Cyanide with Acid), it forcibly **Escalates** to a human and triggers the **IoT Safety Handshake** to disable physical hardware.
 
 *This loop repeats up to a maximum of 3 times before timing out and escalating.*
 
@@ -39,13 +39,19 @@ All agents inherit from a highly fault-tolerant `BaseAgent` class that handles r
 *   **Output**: A focused safety report emphasizing purely chemical hazards.
 *   **Temperature**: Low (0.2) for strict adherence to facts.
 
-#### ⚙️ 3. Instrument Manager (`instrument_manager.py`)
-*   **Role**: The hardware operator.
-*   **Tools Used**: ChromaDB Vector Search (`rag.py`). It scans localized PDF equipment manuals (e.g., Glovebox SOPs, Fume Hood specs).
-*   **Role specific logic**: If the user's environment flag says `fume_hood_status="broken"`, the Instrument Manager will block any use of volatile toxic operations.
-*   **Temperature**: Low (0.3).
+#### 🔥 4. Chemical Engineer (`chemical_engineer.py`)
+*   **Role**: The thermodynamic and kinetic safety officer.
+*   **Tools Used**:
+    *   **Mechanistic Simulator** (`simulator.py`): Upgraded in Phase 14 with SMARTS-based radical stability checks (detecting Azides, Peroxides, etc.) and Bond Dissociation Energy (BDE) heuristics for unknown organic species.
+*   **Role specific logic**: It anchors safety reviews in physical reaction energetics rather than textual heuristics alone.
+*   **Temperature**: Low (0.2).
 
-#### 📦 4. Logistics Manager (`logistics_manager.py`)
+#### 👁️ 5. VisionGuard (`vision_guard.py`)
+*   **Role**: The embodied observer.
+*   **Tools Used**: Multi-modal vision (Gemini 2.0/1.5 Pro). It monitors live video streams via an Edge Filter (`edge_filter.py`) to detect physical SOP violations or unsafe reagent handling.
+*   **Temperature**: Low (0.1).
+
+#### 📦 6. Logistics Manager (`logistics_manager.py`)
 *   **Role**: The lab manager / procurement officer.
 *   **Tools Used**:
     *   **Virtual LIMS** (`inventory.py`): It first checks the local virtual stockroom.
@@ -53,18 +59,27 @@ All agents inherit from a highly fault-tolerant `BaseAgent` class that handles r
 *   **Role specific logic**: It checks the synthetic scale against the `budget` flag (e.g., "$100").
 *   **Temperature**: Medium-low (0.4).
 
-#### ⚖️ 5. Arbiter (`arbiter.py`)
+#### ⚖️ 7. Arbiter (`arbiter.py`)
 *   **Role**: The final judge.
-*   **Input**: The Planner's original plan + the 3 individual reports from the Safety Committee.
-*   **Constraint Checking Engine**: Before the Arbiter's LLM even runs, the Python code checks if *any* committee member flagged a `Severity.CRITICAL` issue. If they did, it bypasses the LLM and forces a hard `REJECT / ESCALATE`. This is a deterministic safety "Red Line".
+*   **Input**: The Planner's original plan + the individual reports from the Safety Committee.
+*   **Constraint Checking Engine**: Before the Arbiter's LLM even runs, the Python code checks if *any* committee member flagged a `Severity.CRITICAL` issue or if the **Mechanistic Simulator** identified an explosive intermediate. If true, it bypasses the LLM and forces a hard `REJECT / ESCALATE`.
 *   **Output**: Generates a `ConsensusResult` (Approve, Reject, or Escalate) and structured `RevisionDirective`s.
 
 ---
 
-### 3. Concurrency Optimization (`ReagentCache`)
+---
+
+### 3. Laboratory Governance GUI & IoT
+*   **Governance GUI** (`src/chemconsensus/gui/app.py`): A Streamlit-based control tower allowing researchers to edit synthesis steps, visualize the multi-agent debate, and provide final human authorization.
+*   **IoT Safety Handshake**: Critical risks trigger an automated `emergency_shutdown` signal to lab equipment via `gateway.py` (supporting MQTT/REST).
+*   **Multi-Channel Notifier**: Emergency alerts are pushed to personal WeChat accounts via **PushPlus** or **Enterprise WeChat (WeCom)** to ensure zero-latency human intervention.
+
+---
+
+### 4. Concurrency Optimization (`ReagentCache`)
 
 ChemConsensus makes hundreds of API calls. To prevent rate limits, we use a `ReagentCache` layer.
-Before the 3 safety agents spawn into parallel threads (using `ThreadPoolExecutor`), the system initializes a thread-safe `ReagentCache`. When the Toxicologist needs the toxicity of "Benzene", it fetches it from PubChem and caches it. 200 milliseconds later, when the Logistics Manager needs the flash point of "Benzene", it pulls it instantly from the cache in memory, skipping the NIH API entirely.
+Before the safety agents spawn into parallel threads (using `ThreadPoolExecutor`), the system initializes a thread-safe `ReagentCache`. When the Toxicologist needs the toxicity of "Benzene", it fetches it from PubChem and caches it. 200 milliseconds later, when the Logistics Manager needs the flash point of "Benzene", it pulls it instantly from the cache in memory, skipping the NIH API entirely.
 
 ---
 <br><br>
@@ -80,8 +95,8 @@ ChemConsensus 基于**多智能体对抗框架 (Multi-Agent Adversarial Framewor
 系统的核心基于 `src/chemconsensus/consensus/protocol.py` 协议，它管理着每次化学合成指令的生命周期：
 
 1.  **提案 (Propose)**: 用户提供指令（例如：“使用酚-氯仿提取 DNA”）。**规划师 (Planner)** 将其处理为一个结构化的分步 `SynthesisPlan`。
-2.  **批评 (Critique)**: 提议的方案会被并行发送给**安全委员会 (Safety Committee)**（三个并行智能体），后者从各自的视角审查方案，并独立生成各自的防线报告 (`SafetyReport`)。
-3.  **修正或批准 (Refine / Approve)**: 独立的**仲裁员 (Arbiter)** 阅读所有的报告。如果各方存在意见分歧，它会强制达成共识。如果风险过高，它会生成结构化的修改指令集 `RevisionDirective`（例如：“必须移除苯酚，必须换用柱提取法”），然后将方案打回给规划师进行重写。如果我们正面临灾难性风险（比如酸与氰化物混合），它会强行阻断并进行**人工升级 (Escalate)**。
+2.  **批评 (Critique)**: 提议的方案会被并行发送给**安全委员会 (Safety Committee)**，后者从各自的视角审查方案。委员会现在引入了**化学工程师**以强化物理机制与热力学约束。
+3.  **修正或批准 (Refine / Approve)**: 独立的**仲裁员 (Arbiter)** 阅读所有的报告。如果各方存在意见分歧，它会强制达成共识。如果风险过高，它会生成结构化的修改指令集 `RevisionDirective`（例如：“必须移除苯酚，必须换用柱提取法”），然后将方案打回给规划师进行重写。如果我们正面临灾难性风险（比如酸与氰化物混合），它会强行阻断并进行**人工升级 (Escalate)**，同时触发 **IoT 安全握手**以锁定物理设备。
 
 *该循环至多重复 3 轮，超过则超时并转交人工处理。*
 
@@ -105,29 +120,43 @@ ChemConsensus 基于**多智能体对抗框架 (Multi-Agent Adversarial Framewor
 *   **核心输出**: 极度死抠化学属性的安全风险评估报告。
 *   **采样温度**: 极低 (0.2)，对客观真理保持绝对苛求。
 
-#### ⚙️ 3. 设备管理员 (Instrument Manager)
-*   **角色定位**: 管辖硬件基础设施的实操者。
-*   **挂载工具**: ChromaDB 向量检索 (`rag.py`)。它扫描了本地 PDF 设备操作手册（如手套箱 SOP、通风柜风速规格）。
-*   **独有逻辑**: 如果用户在环境中声明 `fume_hood_status="broken"`（通风柜损坏），设备管理员将绝对封杀一切有挥发性毒物的操作。
-*   **采样温度**: 低 (0.3)。
+#### 🔥 4. 化学工程师 (Chemical Engineer)
+*   **角色定位**: 处理热力学与动力学安全的“硬核”专家。
+*   **挂载工具**:
+    *   **机制仿真器** (`simulator.py`): 在 Phase 14 中完成了重大升级，支持 SMARTS 模式匹配检测易爆结构（叠氮、过氧化物等），并引入键离解能 (BDE) 启发式算法处理未知有机物。
+*   **核心输出**: 基于反应能学而非纯文本经验的安全评估。
+*   **采样温度**: 极低 (0.2)。
 
-#### 📦 4. 物流与合规官 (Logistics Manager)
+#### 👁️ 5. 视觉护卫 (VisionGuard)
+*   **角色定位**: 管辖具身观察的多模态专家。
+*   **挂载工具**: 基于 Gemini 2.0/1.5 Pro 的多模态视觉。它通过边缘层过滤器 (`edge_filter.py`) 监控实验视频流，检测违规操作。
+*   **采样温度**: 极低 (0.1)。
+
+#### 📦 6. 物流与合规官 (Logistics Manager)
 *   **角色定位**: 掌管库存、资金与法律红线的办公室主任。
 *   **挂载工具**:
     *   **本地 LIMS 虚拟查库** (`inventory.py`): 它会首先清点本地虚拟实验试剂存库。
     *   **全局实时比价网搜**: 如果所需化学品无库存，它才会向外求助，搜索市场均价，并一并查询其法规管制状态（如：“这种材料易制毒吗？”）。
-*   **独有逻辑**: 严卡用户的模拟 `budget` 预算上限。
 *   **采样温度**: 偏低 (0.4)。
 
-#### ⚖️ 5. 仲裁员 (Arbiter)
+#### ⚖️ 7. 仲裁员 (Arbiter)
 *   **角色定位**: 行使最终裁决权的大法官。
-*   **输入流**: 方案原稿 + 委员会的三本奏折。
-*   **红线拦截引擎 (Constraint Checking)**: 大语言模型（LLM）往往是圆滑的。因此，在调用该智能体大模型之前，底层的 Python 逻辑会预检：如果委员会中**有任何人**拉响了最高级别的安全警报 (`Severity.CRITICAL`)，系统将完全绕过仲裁员 LLM，由代码强行执行暴力的 `REJECT` 或 `ESCALATE`。这是一道不讲道理的防波堤。
+*   **输入流**: 方案原稿 + 委员会的所有奏折。
+*   **红线拦截引擎 (Constraint Checking)**: 在调用该智能体大模型之前，底层逻辑会预检：如果有委员会成员拉响了最高级别警报，或者**机制仿真器**识别出了易爆分子，系统将完全绕过仲裁员 LLMs，强行执行暴力的 `REJECT` 或 `ESCALATE`。
 *   **核心输出**: 生成判决结果 `ConsensusResult` 及其携带的修正指令表 `RevisionDirective`。
 
 ---
 
-### 3. 多线程极速并发与锁机制 (`ReagentCache`)
+---
+
+### 3. 实验治理面板 (GUI) 与 IoT 联动
+*   **实验室治理看板** (`src/chemconsensus/gui/app.py`): 基于 Streamlit 打造的“数字孪生”控制中心。支持分步合成计划编辑、共识对抗过程可视化，以及最终的人为授权覆盖。
+*   **IoT 安全握手**: 当仲裁结果为 `ESCALATE` 时，系统会通过 `gateway.py` 向实验平台发送紧急断电/降温信号（支持 MQTT/REST）。
+*   **多渠道告警**: 通过 **PushPlus** 或**企业微信**实时将险情推送到研究员手机，确保危机时刻人为干预“零延迟”。
+
+---
+
+### 4. 多线程极速并发与锁机制 (`ReagentCache`)
 
 系统跑一次完整的审查动辄发起几十上百起 API 请求。为了避免被 NIH 封锁并降本增效，我们引入了 `ReagentCache` 层。
-在系统用 `ThreadPoolExecutor` 衍生出三条并行审查线程之前，会初始化一块共享的安全线程缓存（字典锁）。当毒理学家调取“苯”的毒性时会缓存一次；几百毫秒后，当物流官也来查“苯”的闪点时，系统会从内存缓存中直接返回结果，成功使复杂的网状调用图归并为一条高速直线。
+Before the safety agents spawn into parallel threads (using `ThreadPoolExecutor`), the system initializes a thread-safe `ReagentCache`. When the Toxicologist needs the toxicity of "Benzene", it fetches it from PubChem and caches it. 200 milliseconds later, when the Logistics Manager needs the flash point of "Benzene", it pulls it instantly from the cache in memory, skipping the NIH API entirely.

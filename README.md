@@ -24,12 +24,16 @@ ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneo
 - **☣️ Toxicologist** — reviews chemical hazards with PubChem real-time toxicity data
 - **⚙️ Instrument Manager** — checks equipment compatibility and operating limits
 - **📦 Logistics Manager** — validates budget, availability, and regulatory compliance
-- **🔥 Fire Safety Specialist** — evaluates thermodynamic, kinetic, and runaway reaction risks
+- **🔥 Chemical Engineer** — evaluates thermodynamic, kinetic, and **Mechanistic Radical** risks
 - **👁️ VisionGuard** — continuous embodiment multi-modal video supervision (Edge-to-Cloud)
 - **⚖️ Arbiter** — renders independent APPROVE / REJECT / ESCALATE decisions
 
 ### Key Features
 
+- **Laboratory Governance GUI** — Phase 15 Streamlit dashboard for step-wise synthesis editing and adversarial consensus visualization
+- **Mechanistic Priors** — Phase 14 anchoring of safety reviews in physical energetics and radical stability checks (SMARTS-informed)
+- **IoT Hardware Handshake** — automated physical kill-switch (MQTT/REST) on critical safety escalation
+- **WeChat/PushPlus Notifier** — real-time emergency alerting to human supervisors via PushPlus, WeCom, or ServerChan
 - **7-Agent Dynamic Orchestration** — Phase 1.5 routing drops irrelevant experts before API dispatch
 - **7 LLM Providers** — OpenAI, Anthropic, Google Gemini (Native Video), DeepSeek, Zhipu, Ollama, HuggingFace
 - **Embodied Vision (Multi-Modal)** — Edge-filtered live video audits for temporal SOP violations via Gemini 3.1 Pro
@@ -63,9 +67,9 @@ User Instruction + Lab Environment
 ┌────────────────────────────────────────────────────────────────────────┐
 │                      Safety Committee (parallel)                       │
 │                                                                        │
-│ ☣️ Toxicologist  ⚙️ Instrument  📦 Logistics  🔥 Fire Safety  👁️ VisionGuard │
-│ (PubChem data)  (equip limits) (budget)    (thermodynamic)(Video/Edge) │
-│ temp=0.2        temp=0.3       temp=0.4    temp=0.3       temp=0.1     │
+│ ☣️ Toxicologist  ⚙️ Instrument  📦 Logistics  🔥 ChemEngineer  👁️ VisionGuard │
+│ (PubChem data)  (equip limits) (budget)    (mechanistic)   (Video/Edge) │
+│ temp=0.2        temp=0.3       temp=0.4    temp=0.2        temp=0.1     │
 └────────────────────────────────────┬───────────────────────────────────┘
                        │ merged safety report
                        ▼
@@ -123,6 +127,9 @@ uv run chemconsensus --demo "Synthesize aspirin from salicylic acid"
 # Demo mode (Conda/Pip)
 chemconsensus --demo "Synthesize aspirin from salicylic acid"
 
+# Start the Laboratory Governance Dashboard (GUI)
+uv run streamlit run src/chemconsensus/gui/app.py
+
 # Live mode with real LLM
 uv run chemconsensus "Synthesize CsPbI3 perovskite thin film"
 
@@ -165,28 +172,26 @@ ChemConsensus/
 ├── src/chemconsensus/
 │   ├── main.py                # CLI entry point
 │   ├── config.py              # Multi-provider configuration
-│   ├── baseline.py            # Single-agent baseline (ablation study)
-│   ├── evaluate.py            # Batch evaluation + comparative report
-│   ├── mock.py                # Demo mode mock LLM
 │   ├── agents/
-│   │   ├── base.py            # Base agent (7 providers, retry, JSON repair)
+│   │   ├── base.py            # Base agent
 │   │   ├── planner.py         # Planner Agent
 │   │   ├── toxicologist.py    # Toxicologist Agent (+ PubChem)
+│   │   ├── chemical_engineer.py # Chemical Engineer (+ Mech Priors)
 │   │   ├── instrument_manager.py  # Instrument Manager Agent
 │   │   ├── logistics_manager.py   # Logistics Manager Agent
 │   │   ├── vision_guard.py    # Multi-modal Embodied Vision Agent
-│   │   ├── edge_filter.py     # Edge Compute Video Activity Filter
 │   │   └── arbiter.py         # Arbiter Agent
+│   ├── iot/
+│   │   ├── gateway.py         # Physical kill-switch (MQTT/Mock)
+│   │   └── notifier.py        # WeChat/PushPlus alerting
+│   ├── gui/
+│   │   └── app.py             # Streamlit Governance Dashboard
 │   ├── tools/
-│   │   ├── pubchem.py         # PubChem PUG REST API
-│   │   ├── rag.py             # ChromaDB + HF RAG pipeline for manuals
-│   │   ├── literature.py      # Arxiv/Chemrxiv RAG grounding
-│   │   ├── inventory.py       # Virtual LIMS stock checker
-│   │   ├── reaction.py        # Safety cross-step sandbox predictor (w/ caching)
+│   │   ├── simulator.py       # Thermodynamic/Mechanistic Simulator
+│   │   ├── reaction.py        # Chemical class predictor
 │   │   └── reagent_cache.py   # Thread-safe pubchem state lock
 │   ├── consensus/
 │   │   └── protocol.py        # Consensus protocol orchestration
-│   ├── mcp_server.py          # FastMCP standardized endpoint
 │   └── models/
 │       └── schemas.py         # Pydantic data models
 ├── data/chemhazard50/          # ChemHazard-50 benchmark (50 entries)
@@ -219,27 +224,23 @@ Apache License 2.0 — see [LICENSE](LICENSE) for details.
 ChemConsensus 采用 **提案-批评-修正（Propose-Critique-Refine）** 共识循环，利用异构 AI 智能体确保化学合成方案在执行前的安全性。系统不依赖单个 LLM 的内部知识，而是部署了 **5 个智能体流水线**：
 
 - **🧪 规划师（Planner）** — 生成结构化合成方案
+- **🚦 路由管理器 (Meta-Agent)** — 动态解析任务，过滤无关专家以节省成本
 - **☣️ 毒理学家（Toxicologist）** — 利用 PubChem 实时毒性数据审查化学风险
 - **⚙️ 设备管理员（Instrument Manager）** — 检查设备兼容性和操作极限
 - **📦 物流管理员（Logistics Manager）** — 验证预算、可用性和法规合规性
+- **🔥 化学工程师（Chemical Engineer）** — 评估热力学、动力学以及**机制/自由基稳定性**风险
 - **👁️ 视觉护卫（VisionGuard）** — 持续的多模态视频具身监控（端云协同）
 - **⚖️ 仲裁员（Arbiter）** — 独立做出批准 / 驳回 / 升级决定
 
 ### 核心特性
 
-- **6 智能体共识** — 6 个专业智能体，覆盖理论、物流与视觉物理监控
+- **实验室治理 GUI** — Phase 15 基于 Streamlit 的交互式面板，支持步进式修改与对抗可视化
+- **机制先验 (Mechanistic Priors)** — Phase 14 将安全审查锚定在物理能量与自由基稳定性（SMARTS 检测）
+- **IoT 物理握手** — 针对危急警报的自动硬件阻断（MQTT/REST）
+- **多渠道警报** — 集成 PushPlus、企业微信应用及 ServerChan 的实时人为干预通知
+- **8 智能体动态编排** — 动态掉线无关专家，优化推理延迟
 - **7 个 LLM 提供商** — OpenAI、Anthropic、Google Gemini（原生视频）、DeepSeek、智谱、Ollama、HuggingFace
-- **具身视觉多模态** — 边缘过滤实时视频流，通过 Gemini 3.1 Pro 执行时间轴维度的 SOP 违规审查
-- **模型上下文协议 (MCP)** — 通过 FastMCP 将其封装为标准的底层安全插件，可直连 Claude Desktop
-- **极速并发** — `ReagentCache` 线程级缓存锁配合 **PubChem LRU 缓存**，支撑委员会多线程全速出击
-- **装备知识库 (RAG)** — 支持将 PDF/TXT 格式的装备说明书自动摄取至 ChromaDB 向量库，实现精准安全校验
-- **LIMS 实库打通** — 介入本地虚拟实验试剂存库查验
-- **PubChem 数据增强** — 通过 PubChem PUG REST API 获取实时毒性和安全数据
-- **环境感知** — 考虑实验室条件（湿度、通风柜、手套箱、预算）
-- **ChemHazard-50 基准** — 50 条数据集，包含专家标注的安全真值
-- **消融实验** — 内置公平基线对比，用于学术评估
-- **容错机制** — 单个智能体失败会生成保守回退报告，不会导致流程崩溃
-- **演示模式** — 无需 API 密钥即可运行测试和演示
+- **具身视觉多模态** — 边缘过滤实时视频流，执行时间轴维度的 SOP 违规审查
 
 ## 架构
 
@@ -255,9 +256,9 @@ ChemConsensus 采用 **提案-批评-修正（Propose-Critique-Refine）** 共�
 ┌─────────────────────────────────────────────────────────────┐
 │                 安全委员会（并行审查）                   │
 │                                                             │
-│ ☣️ 毒理学家    ⚙️ 设备管理    📦 物流管理     👁️ 视觉护卫   │
-│ (PubChem数据) (设备极限)     (预算)          (边缘视频流)  │
-│ 温度=0.2      温度=0.3      温度=0.4        温度=0.1      │
+│ ☣️ 毒理学家    ⚙️ 设备管理    📦 物流管理     🔥 化学工程   👁️ 视觉护卫   │
+│ (PubChem数据) (设备极限)     (预算)          (物理能量)    (边缘视频流)  │
+│ 温度=0.2      温度=0.3      温度=0.4        温度=0.2      温度=0.1      │
 └──────────────────────────────┬──────────────────────────────┘
                        │ 合并安全报告
                        ▼
@@ -314,6 +315,9 @@ uv run chemconsensus --demo "从水杨酸合成阿司匹林"
 
 # 演示模式 (Conda/Pip)
 chemconsensus --demo "从水杨酸合成阿司匹林"
+
+# 启动实验室治理 GUI 面板
+uv run streamlit run src/chemconsensus/gui/app.py
 
 # 实时模式 (使用真实 LLM)
 uv run chemconsensus "合成 CsPbI3 钙钛矿薄膜"

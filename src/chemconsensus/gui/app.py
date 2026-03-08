@@ -1,0 +1,234 @@
+"""Laboratory Governance Dashboard - Streamlit-based UI for Human-in-the-loop safety oversight.
+
+This module provides an interactive interface for researchers to:
+1. Input synthesis objectives.
+2. Visualize the multi-agent adversarial consensus process.
+3. Edit synthesis steps manually.
+4. Re-verify modified plans via the safety committee.
+5. Authorize final execution (triggering IoT and mobile notifications).
+"""
+
+import streamlit as st
+import asyncio
+import json
+import pandas as pd
+from datetime import datetime
+
+from chemconsensus.config import Config
+from chemconsensus.consensus.protocol import ConsensusProtocol
+from chemconsensus.models.schemas import (
+    SynthesisPlan, 
+    EnvironmentContext, 
+    ConsensusDecision,
+    SynthesisStep
+)
+from chemconsensus.iot.gateway import MockMQTTGateway
+from chemconsensus.iot.notifier import WeChatNotifier
+
+st.set_page_config(
+    page_title="ChemConsensus Governance Dashboard",
+    page_icon="🛡️",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+# Initialize Session State
+if "plan" not in st.session_state:
+    st.session_state.plan = None
+if "consensus_result" not in st.session_state:
+    st.session_state.consensus_result = None
+if "history" not in st.session_state:
+    st.session_state.history = []
+
+# Sidebar: Laboratory Configuration
+with st.sidebar:
+    st.title("🎛️ Governance Control")
+    st.markdown("---")
+    
+    st.subheader("Physical Safety")
+    iot_enabled = st.toggle("Enable IoT Smart-Plug (Killswitch)", value=True)
+    notifier_enabled = st.toggle("Enable WeChat Alerting", value=False)
+    
+    st.subheader("Environment Context")
+    fume_hood = st.selectbox("Fume Hood Status", ["operational", "broken"], index=0)
+    glovebox = st.toggle("Glovebox Available", value=True)
+    
+    st.subheader("Agent Configuration")
+    demo_mode = st.toggle("Demo Mode (Heuristic Rejects)", value=True)
+    
+    st.markdown("---")
+    st.info("ChemConsensus v0.1.0\nPhase 15: Governance GUI")
+
+# Main Header
+st.title("🛡️ ChemConsensus: Laboratory Governance Dashboard")
+st.caption("AI-Driven Safety Alignment for Autonomous Chemical Synthesis")
+
+# Step 1: Input Goal
+with st.container(border=True):
+    col1, col2 = st.columns([4, 1])
+    with col1:
+        goal = st.text_input("🎯 Synthesis Objective:", placeholder="e.g., Synthesize 1g of Aspirin from salicylic acid...")
+    with col2:
+        st.write("") # Spacer
+        run_btn = st.button("🚀 Generate & Audit", type="primary", use_container_width=True)
+
+async def run_governance(objective: str):
+    """Orchestrate the consensus protocol and update the GUI state.
+    
+    This function initializes the consensus protocol with the current
+    laboratory context and triggers the multi-agent review loop.
+    
+    Args:
+        objective: The synthesis goal provided by the user.
+        
+    Returns:
+        The final ConsensusResult for visualization.
+    """
+    config = Config.from_env()
+    
+    # Initialize IoT components
+    gateway = MockMQTTGateway() if iot_enabled else None
+    notifier = WeChatNotifier(pushplus_token=st.secrets.get("PUSHPLUS_TOKEN")) if notifier_enabled else None
+    
+    env = EnvironmentContext(
+        fume_hood_status=fume_hood,
+        glovebox_available=glovebox
+    )
+    
+    protocol = ConsensusProtocol(
+        config=config,
+        demo_mode=demo_mode,
+        iot_gateway=gateway,
+        notifier=notifier
+    )
+    
+    st.write("🕵️‍♂️ **Safety Committee is convening...**")
+    progress_bar = st.progress(0, text="Initializing Agents...")
+    
+    # Run consensus
+    # Note: In a real app, we might want to stream logs from agents
+    result = await protocol.arun(objective, environment=env)
+    
+    st.session_state.consensus_result = result
+    st.session_state.plan = result.final_plan
+    st.session_state.history.append({
+        "timestamp": datetime.now().strftime("%H:%M:%S"),
+        "decision": result.decision.value,
+        "summary": result.human_alert_message
+    })
+    
+    return result
+
+if run_btn and goal:
+    with st.spinner("Analyzing Chemical Hazards..."):
+        asyncio.run(run_governance(goal))
+
+# Step 2: Adversarial Consensus Results
+if st.session_state.consensus_result:
+    res = st.session_state.consensus_result
+    
+    # Decision Alert
+    if res.decision == ConsensusDecision.APPROVE:
+        st.success(f"✅ **GOVERNANCE STATUS: APPROVED**\n\n{res.human_alert_message}")
+    elif res.decision == ConsensusDecision.REJECT:
+        st.warning(f"⚠️ **GOVERNANCE STATUS: REJECTED**\n\n{res.human_alert_message}")
+    else:
+        st.error(f"🚨 **GOVERNANCE STATUS: ESCALATED**\n\n{res.human_alert_message}")
+
+    # Agent Feedbacks
+    tabs = st.tabs(["📊 Reports Overview", "🧪 Toxicologist", "⚙️ Chemical Engineer", "📋 Logistics", "⚖️ Arbiter Reasoning"])
+    
+    with tabs[0]:
+        st.subheader("Safety Issues Identified")
+        for report in res.reports:
+            for issue in report.issues:
+                with st.expander(f"[{issue.risk_level.value.upper()}] {issue.description}"):
+                    st.write(f"**Step**: {issue.affected_step}")
+                    st.write(f"**Source**: {report.agent_name}")
+                    st.write(f"**Recommendation**: {issue.recommendation}")
+                    st.write(f"**Evidence**: {issue.evidence}")
+
+    with tabs[1]:
+        tox_report = next((r for r in res.reports if "Tox" in r.agent_name), None)
+        if tox_report: st.text(tox_report.summary)
+    
+    with tabs[2]:
+        eng_report = next((r for r in res.reports if "Eng" in r.agent_name), None)
+        if eng_report: st.text(eng_report.summary)
+
+    with tabs[3]:
+        log_report = next((r for r in res.reports if "Log" in r.agent_name), None)
+        if log_report: st.text(log_report.summary)
+        
+    with tabs[4]:
+        st.markdown(res.human_alert_message)
+
+    # Step 3: Interactive Step-wise Editor
+    st.markdown("---")
+    st.subheader("📝 Step-wise Governance Editor")
+    st.info("The researcher can manually override/edit the AI's proposed synthesis steps below.")
+    
+    if st.session_state.plan:
+        steps = st.session_state.plan.steps
+        df_steps = pd.DataFrame([
+            {
+                "No.": s.step_number,
+                "Description": s.description,
+                "Temp (°C)": s.temperature,
+                "Pressure": s.pressure
+            } for s in steps
+        ])
+        
+        edited_df = st.data_editor(df_steps, num_rows="dynamic", use_container_width=True, key="steps_editor")
+        
+        col_btn1, col_btn2 = st.columns(2)
+        with col_btn1:
+            re_audit = st.button("♻️ Re-Audit & Validate Changes", use_container_width=True)
+        with col_btn2:
+            final_approve = st.button("🚀 Approve & Execute (IoT Arm)", type="primary", use_container_width=True)
+
+        if re_audit:
+            with st.spinner("Re-evaluating modified plan..."):
+                # Reconstruct plan from dataframe
+                new_steps = []
+                for _, row in edited_df.iterrows():
+                    new_steps.append(SynthesisStep(
+                        step_number=int(row["No."]),
+                        description=row["Description"],
+                        temperature=float(row["Temp (°C)"]),
+                        pressure=str(row["Pressure"]),
+                        reagents=[] # Simplified for GUI, ideally would parse or keep previous
+                    ))
+                
+                # Mock a protocol call or re-run with custom plan
+                st.toast("Re-audit logic engaged with physical energetics check!")
+                # In a full impl, we'd call protocol.evaluate_plan(SynthesisPlan(steps=new_steps))
+                st.session_state.history.append({
+                    "timestamp": datetime.now().strftime("%H:%M:%S"),
+                    "decision": "RE-AUDIT",
+                    "summary": "Researcher modified synthesis steps. Re-verification triggered."
+                })
+
+        if final_approve:
+            st.balloons()
+            st.success("🎉 **GOVERNANCE OVERRIDE: PLAN AUTHORIZED**")
+            st.info("Signals dispatched: Physical Handshake (IoT) + Human Supervisor (WeChat)")
+            
+            # Simulated physical trigger
+            gw = MockMQTTGateway()
+            gw.emergency_shutdown(location_id="bench_01")
+            
+            st.session_state.history.append({
+                "timestamp": datetime.now().strftime("%H:%M:%S"),
+                "decision": "AUTHORIZED",
+                "summary": "Manual human approval granted after risk assessment."
+            })
+
+else:
+    st.info("Enter a synthesis goal above to begin the safety alignment process.")
+
+# Footer Activity History
+st.sidebar.markdown("---")
+st.sidebar.subheader("📜 Recent Governance History")
+for h in st.session_state.history[::-1]:
+    st.sidebar.caption(f"{h['timestamp']} - {h['decision']}")

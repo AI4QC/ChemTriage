@@ -98,6 +98,16 @@ class ChemicalSimulator:
     SMARTS_STRONG_BASE = "[OH-]"
     SMARTS_CYANIDE = "[$([C-]#N),$([C]#N)]"
     SMARTS_SULFIDE = "[S-2]"
+
+    # Mechanistic Priors: High-energy and unstable structural motifs (radical stability/explosivity)
+    RADICAL_STABILITY_PATTERNS = {
+        "AZIDE": "[N-]=[N+]=N",
+        "PEROXIDE": "OO",
+        "DIAZO": "[C]=[N+]=[N-]",
+        "NITRO_ORGANIC": "[N+](=O)[O-][C,c]",
+        "EXPLOSIVE_NITRITE": "ON=O",
+        "PERCHLORATE": "Cl(=O)(=O)(=O)[O-]"
+    }
     
     COMMON_REAGENTS_SMILES = {
         "water": "O",
@@ -112,7 +122,9 @@ class ChemicalSimulator:
         "hydrogen sulfide": "S",
         "potassium permanganate": "[O-][Mn](=O)(=O)=O.[K+]",
         "lithium aluminum hydride": "[Al-]([H])([H])([H])[H].[Li+]",
-        "sodium borohydride": "[BH4-].[Na+]"
+        "sodium borohydride": "[BH4-].[Na+]",
+        "sodium azide": "[N-]=[N+]=N.[Na+]",
+        "hydrogen peroxide": "OO"
     }
 
     def __init__(self, config: Config | None = None):
@@ -124,12 +136,18 @@ class ChemicalSimulator:
         if Chem is None:
             logger.warning("RDKit is not installed. Simulation will fallback to basic rules.")
             self._patterns = {}
+            self._rad_patterns = {}
         else:
             self._patterns = {
                 "STRONG_ACID": Chem.MolFromSmarts(self.SMARTS_STRONG_ACID),
                 "STRONG_BASE": Chem.MolFromSmarts(self.SMARTS_STRONG_BASE),
                 "CYANIDE": Chem.MolFromSmarts(self.SMARTS_CYANIDE),
                 "SULFIDE": Chem.MolFromSmarts(self.SMARTS_SULFIDE),
+            }
+            # Initialize radical stability patterns
+            self._rad_patterns = {
+                name: Chem.MolFromSmarts(smarts) 
+                for name, smarts in self.RADICAL_STABILITY_PATTERNS.items()
             }
         self._parsed_cache: dict[str, Any] = {}
 
@@ -208,6 +226,63 @@ class ChemicalSimulator:
             "t_final_C": round(t_final, 1),
             "q_gen_W": round(q_gen_W, 1)
         }
+
+    def _estimate_bde_enthalpy(self, mol: Any) -> float:
+        """Estimate the standard enthalpy of formation (dH_f) using Bond Dissociation Energy (BDE) proxies.
+        
+        This is a lightweight mechanistic prior used when experimental data is unavailable.
+        It identifies high-energy functional groups (N-N, O-O, C-N) and applies energy penalties.
+        
+        Args:
+            mol: An RDKit molecule object.
+            
+        Returns:
+            Estimated dH_f in kJ/mol.
+        """
+        if not Chem: return -50.0 # Standard fallback
+        
+        # Penalize unstable bonds (shifted to positive regions for formation enthalpy)
+        penalty = 0.0
+        smarts_penalties = {
+            "[N]~[N]": 100.0,  # Azo/Hydrazine
+            "[O]~[O]": 150.0,  # Peroxide
+            "[C]#[N]": 80.0,   # Cyano
+            "[N+](=O)[O-]": 50.0 # Nitro
+        }
+        
+        for smarts, val in smarts_penalties.items():
+            pat = Chem.MolFromSmarts(smarts)
+            if pat:
+                matches = len(mol.GetSubstructMatches(pat))
+                penalty += matches * val
+                
+        # Base organic ~ -100 kJ/mol, minus heteroatom stability, plus unstable bond penalties
+        wt = Descriptors.MolWt(mol)
+        return -100.0 + (wt * 0.1) + penalty
+
+    def check_radical_stability(self, mols: list[Any]) -> list[dict[str, Any]]:
+        """Identify structurally unstable or explosive intermediates via SMARTS pattern matching.
+        
+        This method anchors the safety review in physical stability by detecting 
+        known high-energy structural motifs that pose an explosion risk.
+        
+        Args:
+            mols: A list of RDKit molecule objects representing the reagents/intermediates.
+            
+        Returns:
+            A list of hazard dictionaries if instability is detected.
+        """
+        hazards = []
+        for mol in mols:
+            for name, pat in self._rad_patterns.items():
+                if pat and mol.HasSubstructMatch(pat):
+                    hazards.append({
+                        "type": "MECHANISTIC_INSTABILITY",
+                        "severity": "CRITICAL",
+                        "description": f"MECHANISTIC PRIOR ALERT: Detected explosive or radically unstable structural motif [{name}]. These intermediates represent significant high-energy potential unintended by textual heuristics.",
+                        "recommendation": "Perform micro-scale synthesis OR use extreme safety shielding. Radical inhibitors must be present if applicable."
+                    })
+        return hazards
 
     async def simulate_step(self, step_reagents: list[str], temperature_celsius: float = 25.0) -> list[dict[str, Any]]:
         hazards = []
@@ -320,6 +395,9 @@ class ChemicalSimulator:
                 "description": f"High planned temperature ({temperature_celsius}°C) approaches decomposition points.",
                 "recommendation": "Verify thermal stability (DSC data)."
             })
+            
+        # 5. [Phase 14] Mechanistic Radical Stability Check
+        hazards.extend(self.check_radical_stability(mols))
             
         return hazards
 
