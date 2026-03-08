@@ -17,18 +17,20 @@
 
 ## Overview
 
-ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneous AI agents to ensure chemical synthesis plans are safe before execution. Instead of relying on a single LLM's internal knowledge, the framework employs a **5-agent pipeline**:
+ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneous AI agents to ensure chemical synthesis plans are safe before execution. Instead of relying on a single LLM's internal knowledge, the framework employs a **7-agent dynamic pipeline**:
 
 - **🧪 Planner Agent** — generates structured synthesis plans
+- **🚦 RouterManager (Meta-Agent)** — dynamically parses tasks to skip unneeded agents and save latency/tokens
 - **☣️ Toxicologist** — reviews chemical hazards with PubChem real-time toxicity data
 - **⚙️ Instrument Manager** — checks equipment compatibility and operating limits
 - **📦 Logistics Manager** — validates budget, availability, and regulatory compliance
+- **🔥 Fire Safety Specialist** — evaluates thermodynamic, kinetic, and runaway reaction risks
 - **👁️ VisionGuard** — continuous embodiment multi-modal video supervision (Edge-to-Cloud)
 - **⚖️ Arbiter** — renders independent APPROVE / REJECT / ESCALATE decisions
 
 ### Key Features
 
-- **6-Agent Consensus** — 6 specialized agents covering theory, logistics, and visual embodiment
+- **7-Agent Dynamic Orchestration** — Phase 1.5 routing drops irrelevant experts before API dispatch
 - **7 LLM Providers** — OpenAI, Anthropic, Google Gemini (Native Video), DeepSeek, Zhipu, Ollama, HuggingFace
 - **Embodied Vision (Multi-Modal)** — Edge-filtered live video audits for temporal SOP violations via Gemini 3.1 Pro
 - **Model Context Protocol (MCP)** — Exposes ChemConsensus as a local fast-mcp safety plugin engine for tools like Claude Desktop
@@ -53,13 +55,18 @@ User Instruction + Lab Environment
 └──────┬───────┘
        │
        ▼
-┌─────────────────────────────────────────────────────────────┐
-│                 Safety Committee (parallel)                 │
-│                                                             │
-│ ☣️ Toxicologist   ⚙️ Instrument   📦 Logistics  👁️ VisionGuard │
-│ (PubChem data)   (equip. limits) (budget)     (Video/Edge)  │
-│ temp=0.2         temp=0.3        temp=0.4     temp=0.1      │
-└──────────────────────────────┬──────────────────────────────┘
+┌──────────────┐
+│ RouterAgent  │ ← Dynamic Orchestration (skips unneeded agents)
+└──────┬───────┘
+       │
+       ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                      Safety Committee (parallel)                       │
+│                                                                        │
+│ ☣️ Toxicologist  ⚙️ Instrument  📦 Logistics  🔥 Fire Safety  👁️ VisionGuard │
+│ (PubChem data)  (equip limits) (budget)    (thermodynamic)(Video/Edge) │
+│ temp=0.2        temp=0.3       temp=0.4    temp=0.3       temp=0.1     │
+└────────────────────────────────────┬───────────────────────────────────┘
                        │ merged safety report
                        ▼
                ┌──────────────┐

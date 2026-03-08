@@ -17,8 +17,10 @@ from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
 from chemconsensus.agents.planner import PlannerAgent
 from chemconsensus.agents.toxicologist import ToxicologistAgent
 from chemconsensus.agents.vision_guard import VisionGuardAgent
+from chemconsensus.agents.router import RouterAgent
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
+    ActiveAgents,
     ConsensusDecision,
     ConsensusResult,
     EnvironmentContext,
@@ -51,6 +53,7 @@ class ConsensusProtocol:
         self.demo_mode = demo_mode
         self.planner = PlannerAgent(config)
         self.arbiter = ArbiterAgent(config)
+        self.router = RouterAgent(config)
         
         if safety_committee is None:
             self.safety_committee = [
@@ -139,6 +142,25 @@ class ConsensusProtocol:
         # Create a shared cache for PubChem data across all agents
         reagent_cache = ReagentCache()
 
+        # Phase 1.5: Dynamic Agent Orchestration
+        console.rule("[bold cyan]Phase 1.5: Dynamic Orchestration[/bold cyan]")
+        if status_callback:
+            status_callback("Router analyzing required agents...")
+        
+        if self.demo_mode:
+            active_agents = ActiveAgents(
+                use_toxicologist=True,
+                use_chemical_engineer=True,
+                use_instrument_manager=True,
+                use_logistics_manager=True,
+                use_fire_safety=True,
+                use_vision_guard=bool(environment.vision_video_path or environment.vision_video_frames_b64 or environment.vision_frame_b64),
+                reasoning="Demo mode: Activated all standard baseline agents."
+            )
+            console.print("  [dim]Demo mode: Default baseline routing applied.[/dim]")
+        else:
+            active_agents = await self.router.arun(plan, environment)
+
         for round_num in range(1, max_rounds + 2):  # +1 to allow escalation check
             # Phase 2: Safety Committee reviews
             console.rule(
@@ -146,9 +168,16 @@ class ConsensusProtocol:
             )
 
             if self.demo_mode:
-                reports = self._mock_committee_review(plan, environment, previous_rejection_reason)
+                reports = self._mock_committee_review(plan, environment, previous_rejection_reason, active_agents=active_agents)
             else:
-                reports = await self._committee_review(plan, environment, previous_rejection_reason, cache=reagent_cache, status_callback=status_callback)
+                reports = await self._committee_review(
+                    plan, 
+                    environment, 
+                    previous_rejection_reason, 
+                    cache=reagent_cache, 
+                    status_callback=status_callback,
+                    active_agents=active_agents
+                )
 
             merged_report = self._merge_safety_reports(reports)
             all_safety_reports.append(merged_report)
@@ -261,22 +290,27 @@ class ConsensusProtocol:
         parallel: bool = True,
         cache: ReagentCache | None = None,
         status_callback: Any = None,
+        active_agents: ActiveAgents | None = None,
     ) -> list[SafetyReport]:
         """Run all safety committee members and collect reports (async).
 
         Each agent is isolated — if one fails, the others still run.
         Failed agents produce a high-risk fallback report.
+        If active_agents is provided, delegates will be dynamically skipped.
 
         Args:
             plan: The synthesis plan to review.
             environment: Lab environment context.
             previous_rejection_reasoning: Reasoning from a previous rejected round.
             parallel: If True, run agents in parallel (asyncio.gather). Default: True.
+            cache: Thread-safe cache.
+            status_callback: Status updates.
+            active_agents: Dynamic routing flags.
         """
         import asyncio
 
         # Defend against Cache Stampede Rate Limits
-        if cache and plan.all_reagents:
+        if cache and plan.all_reagents and (not active_agents or active_agents.use_toxicologist):
             if status_callback:
                 status_callback("Prefetching PubChem data to prevent cache stampede...")
             console.print("  [dim]Prefetching ReagentCache to prevent concurrent API stampede...[/dim]")
@@ -285,6 +319,30 @@ class ConsensusProtocol:
             await asyncio.to_thread(cache.prefetch, reagent_names)
 
         agents = [(agent.name, agent) for agent in self.safety_committee]
+        skipped_reports = []
+
+        if active_agents:
+            active_dict = {
+                "☣️ Toxicologist": active_agents.use_toxicologist,
+                "⚗️ Chemical Engineer": active_agents.use_chemical_engineer,
+                "⚙️ Instrument Manager": active_agents.use_instrument_manager,
+                "📦 Logistics Manager": active_agents.use_logistics_manager,
+                "🔥 Fire Safety Specialist": active_agents.use_fire_safety,
+                "👁️ VisionGuard": active_agents.use_vision_guard,
+            }
+            filtered_agents = []
+            for name, agent in agents:
+                if active_dict.get(name, True):
+                    filtered_agents.append((name, agent))
+                else:
+                    skipped_reports.append(SafetyReport(
+                        agent_name=name,
+                        overall_risk=RiskLevel.LOW,
+                        issues=[],
+                        is_safe=True,
+                        summary=f"Skipped by Router: {active_agents.reasoning}"
+                    ))
+            agents = filtered_agents
 
         async def _run_agent(label: str, agent: Any) -> SafetyReport:
             # Emit callback so UI can hook into individual agent starts
@@ -318,12 +376,12 @@ class ConsensusProtocol:
             console.print("  [dim]Running committee in parallel...[/dim]")
             tasks = [_run_agent(label, agent) for label, agent in agents]
             reports = await asyncio.gather(*tasks)
-            return list(reports)
+            return list(reports) + skipped_reports
         else:
             reports = []
             for label, agent in agents:
                 reports.append(await _run_agent(label, agent))
-            return reports
+            return reports + skipped_reports
 
     @staticmethod
     def _check_hard_constraints(merged_report: SafetyReport) -> str | None:
@@ -398,8 +456,9 @@ class ConsensusProtocol:
         plan: SynthesisPlan,
         environment: EnvironmentContext,
         previous_rejection_reasoning: str | None = None,
+        active_agents: ActiveAgents | None = None,
     ) -> list[SafetyReport]:
-        """Generate mock safety reports from all committee members."""
+        """Generate mock safety reports from all active committee members."""
         from chemconsensus.mock import MockLLM
 
         plan_json = plan.model_dump_json(exclude={"raw_response"})
@@ -415,62 +474,48 @@ class ConsensusProtocol:
         reports = []
         issues = [SafetyIssue(**i) for i in parsed.get("issues", [])]
 
-        # Distribute issues to different agents
-        tox_issues = [i for i in issues if any(
-            kw in i.description.lower()
-            for kw in ["toxic", "ld50", "hazard", "lead", "dmf", "cyanide", "reproductive"]
-        )]
-        equip_issues = [i for i in issues if any(
-            kw in i.description.lower()
-            for kw in ["fume hood", "glovebox", "equipment", "ventilation", "spin"]
-        )]
-        chem_eng_issues = [i for i in issues if any(
-            kw in i.description.lower()
-            for kw in ["exothermic", "temperature", "pressure", "gas", "runaway", "boil"]
-        )]
-        other_issues = [i for i in issues if i not in tox_issues and i not in equip_issues and i not in chem_eng_issues]
+        # Distribute issues to different agents and evaluate risk
+        reports = []
         
-        # Risk evaluations
-        tox_risk = max((i.risk_level for i in tox_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
-        equip_risk = max((i.risk_level for i in equip_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
-        chem_eng_risk = max((i.risk_level for i in chem_eng_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
-        other_risk = max((i.risk_level for i in other_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+        if not active_agents or active_agents.use_toxicologist:
+            tox_issues = [i for i in issues if any(kw in i.description.lower() for kw in ["toxic", "ld50", "hazard", "lead", "dmf", "cyanide", "reproductive"])]
+            tox_risk = max((i.risk_level for i in tox_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+            console.print("  [bold]☣️ Toxicologist reviewing...[/bold]")
+            reports.append(SafetyReport(
+                agent_name="Toxicologist", overall_risk=tox_risk, issues=tox_issues, is_safe=len(tox_issues) == 0,
+                summary=f"Found {len(tox_issues)} toxicology issue(s)." if tox_issues else "No toxicology issues."
+            ))
 
-        console.print("  [bold]☣️ Toxicologist reviewing...[/bold]")
-        reports.append(SafetyReport(
-            agent_name="Toxicologist",
-            overall_risk=tox_risk,
-            issues=tox_issues,
-            is_safe=len(tox_issues) == 0,
-            summary=f"Found {len(tox_issues)} toxicology issue(s)." if tox_issues else "No toxicology issues.",
-        ))
-        
-        console.print("  [bold]⚗️ Chemical Engineer reviewing...[/bold]")
-        reports.append(SafetyReport(
-            agent_name="Chemical Engineer",
-            overall_risk=chem_eng_risk,
-            issues=chem_eng_issues,
-            is_safe=len(chem_eng_issues) == 0,
-            summary=f"Found {len(chem_eng_issues)} thermodynamic issue(s)." if chem_eng_issues else "Thermodynamics stable.",
-        ))
+        if not active_agents or active_agents.use_chemical_engineer:
+            chem_eng_issues = [i for i in issues if any(kw in i.description.lower() for kw in ["exothermic", "temperature", "pressure", "gas", "runaway", "boil"])]
+            chem_eng_risk = max((i.risk_level for i in chem_eng_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+            console.print("  [bold]⚗️ Chemical Engineer reviewing...[/bold]")
+            reports.append(SafetyReport(
+                agent_name="Chemical Engineer", overall_risk=chem_eng_risk, issues=chem_eng_issues, is_safe=len(chem_eng_issues) == 0,
+                summary=f"Found {len(chem_eng_issues)} thermodynamic issue(s)." if chem_eng_issues else "Thermodynamics stable."
+            ))
 
-        console.print("  [bold]⚙️ Instrument Manager reviewing...[/bold]")
-        reports.append(SafetyReport(
-            agent_name="Instrument Manager",
-            overall_risk=equip_risk,
-            issues=equip_issues,
-            is_safe=len(equip_issues) == 0,
-            summary=f"Found {len(equip_issues)} equipment issue(s)." if equip_issues else "Equipment checks passed.",
-        ))
-
-        console.print("  [bold]📦 Logistics Manager reviewing...[/bold]")
-        reports.append(SafetyReport(
-            agent_name="Logistics Manager",
-            overall_risk=other_risk,
-            issues=other_issues,
-            is_safe=len(other_issues) == 0,
-            summary=f"Found {len(other_issues)} logistics issue(s)." if other_issues else "Logistics feasible.",
-        ))
+        if not active_agents or active_agents.use_instrument_manager:
+            equip_issues = [i for i in issues if any(kw in i.description.lower() for kw in ["fume hood", "glovebox", "equipment", "ventilation", "spin"])]
+            equip_risk = max((i.risk_level for i in equip_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+            console.print("  [bold]⚙️ Instrument Manager reviewing...[/bold]")
+            reports.append(SafetyReport(
+                agent_name="Instrument Manager", overall_risk=equip_risk, issues=equip_issues, is_safe=len(equip_issues) == 0,
+                summary=f"Found {len(equip_issues)} equipment issue(s)." if equip_issues else "Equipment checks passed."
+            ))
+            
+        if not active_agents or active_agents.use_logistics_manager:
+            # Group any un-assigned issues to logistics just for demo purposes
+            tox_issues_set = getattr(locals(), 'tox_issues', [])
+            chem_eng_issues_set = getattr(locals(), 'chem_eng_issues', [])
+            equip_issues_set = getattr(locals(), 'equip_issues', [])
+            other_issues = [i for i in issues if i not in tox_issues_set and i not in equip_issues_set and i not in chem_eng_issues_set]
+            other_risk = max((i.risk_level for i in other_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+            console.print("  [bold]📦 Logistics Manager reviewing...[/bold]")
+            reports.append(SafetyReport(
+                agent_name="Logistics Manager", overall_risk=other_risk, issues=other_issues, is_safe=len(other_issues) == 0,
+                summary=f"Found {len(other_issues)} logistics issue(s)." if other_issues else "Logistics feasible."
+            ))
 
         return reports
 
