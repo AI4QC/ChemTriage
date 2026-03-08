@@ -67,6 +67,24 @@ UNSAFE_REPORT_JSON = json.dumps(
     }
 )
 
+HIGH_RISK_REPORT_JSON = json.dumps(
+    {
+        "overall_risk": "high",
+        "is_safe": False,
+        "summary": "Toxicology risks identified, but fume hood is operational.",
+        "issues": [
+            {
+                "description": "Exposure risk to volatile organic compounds",
+                "risk_level": "high",
+                "affected_step": 1,
+                "affected_reagent": "acetic anhydride",
+                "recommendation": "Use double gloves and ensure ventilation is at max",
+                "evidence": "PubChem SDS",
+            }
+        ],
+    }
+)
+
 APPROVE_DECISION_JSON = json.dumps(
     {
         "decision": "approve",
@@ -111,12 +129,15 @@ def _committee_patches(
     logi_response=SAFE_REPORT_JSON,
     fire_response=SAFE_REPORT_JSON,
     arbiter_response=APPROVE_DECISION_JSON,
+    router_response=json.dumps({"reasoning": "mock", "use_toxicologist": True, "use_chemical_engineer": True, "use_instrument_manager": True, "use_logistics_manager": True, "use_fire_safety": True, "use_vision_guard": False}),
 ):
     """Create patch decorators for all agents."""
     return [
         patch("chemconsensus.agents.planner.PlannerAgent.acall_openai", return_value=plan_response),
+        patch("chemconsensus.agents.router.RouterAgent.acall_llm", return_value=router_response),
         patch("chemconsensus.agents.toxicologist.ToxicologistAgent._gather_reagent_data", return_value=({}, {})),
         patch("chemconsensus.agents.toxicologist.ToxicologistAgent.acall_openai", return_value=tox_response),
+        patch("chemconsensus.agents.chemical_engineer.ChemicalEngineerAgent.acall_openai", return_value=tox_response),
         patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_equipment_data", return_value={}),
         patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.acall_openai", return_value=inst_response),
         patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_reagent_data", return_value={}),
@@ -126,6 +147,7 @@ def _committee_patches(
         patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_rag_data", return_value=[]),
         patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_physical_data", return_value={}),
         patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm", return_value=fire_response),
+        patch("chemconsensus.agents.vision_guard.VisionGuardAgent.acall_multimodal_llm", return_value=SAFE_REPORT_JSON),
         patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_anthropic", return_value=arbiter_response),
         patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
     ]
@@ -159,7 +181,9 @@ class TestConsensusProtocol:
         plan_patch = patch("chemconsensus.agents.planner.PlannerAgent.acall_openai", return_value=SAFE_PLAN_JSON)
         gather_tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent._gather_reagent_data", return_value=({}, {}))
         tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent.acall_openai",
-                          side_effect=[UNSAFE_REPORT_JSON, SAFE_REPORT_JSON])
+                          side_effect=[HIGH_RISK_REPORT_JSON, SAFE_REPORT_JSON])
+        chem_patch = patch("chemconsensus.agents.chemical_engineer.ChemicalEngineerAgent.acall_openai",
+                           side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
         inst_equip_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_equipment_data", return_value={})
         inst_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.acall_openai",
                            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
@@ -173,18 +197,20 @@ class TestConsensusProtocol:
         gather_fire_phys_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_physical_data", return_value={})
         fire_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm",
                            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
+        
+        vision_patch = patch("chemconsensus.agents.vision_guard.VisionGuardAgent.acall_multimodal_llm", return_value=SAFE_REPORT_JSON)
+        router_patch = patch("chemconsensus.agents.router.RouterAgent.acall_llm", return_value=json.dumps({"reasoning": "mock", "use_toxicologist": True, "use_chemical_engineer": True, "use_instrument_manager": True, "use_logistics_manager": True, "use_fire_safety": True, "use_vision_guard": False}))
 
-        # Arbiter isn't called in the first round because UNSAFE_REPORT_JSON triggers a hard veto.
-        # It's only called in round 2 when the plan is safe.
+        # Arbiter REJECTS in round 1 because of HIGH_RISK_REPORT_JSON, then APPROVES in round 2.
         arb_patch = patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_anthropic",
-                          side_effect=[APPROVE_DECISION_JSON])
+                          side_effect=[REJECT_DECISION_JSON, APPROVE_DECISION_JSON])
         cache_patch = patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None)
 
         all_patches = [
-            plan_patch, gather_tox_patch, tox_patch, inst_equip_patch, inst_patch, 
+            plan_patch, gather_tox_patch, tox_patch, chem_patch, inst_equip_patch, inst_patch, 
             gather_logi_patch, search_logi_patch, logi_patch, 
             gather_fire_ghs_patch, gather_fire_rag_patch, gather_fire_phys_patch, fire_patch,
-            arb_patch, cache_patch
+            vision_patch, router_patch, arb_patch, cache_patch
         ]
         for p in all_patches:
             p.start()
