@@ -203,7 +203,7 @@ class ConsensusProtocol:
             # Calculate dynamic thermal mass from reagents
             plan_mass_g = plan.estimate_total_mass_g()
             self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * 4.18
-            self.log(f"Physics Engine: Calibrated thermal mass to {plan_mass_g:.1f}g", style="dim cyan")
+            console.print(f"  [dim]Physics Engine: Calibrated thermal mass to {plan_mass_g:.1f}g[/dim]")
 
             steps_data = [
                 {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
@@ -220,9 +220,10 @@ class ConsensusProtocol:
             
             # Synchronize EnvironmentContext with Digital Twin for this specific round
             latest = self.digital_twin.get_latest_telemetry()
-            environment.current_temperature_c = latest["temp"]
-            environment.current_pressure_bar = latest["pressure"]
-            self.log(f"Feedback Loop: Lab state updated for Round {round_num} ({latest['temp']}°C)", style="bold green")
+            # EnvironmentContext (via Pydantic) uses temperature_celsius
+            environment.temperature_celsius = latest["temp"]
+            # We don't have a pressure field in standard EnvironmentContext yet
+            console.print(f"  [bold green]Feedback Loop: Lab state updated for Round {round_num} ({latest['temp']}°C)[/bold green]")
 
             # Phase 2: Safety Committee reviews
             # Phase 2: Safety Committee reviews

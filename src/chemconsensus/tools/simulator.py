@@ -347,7 +347,7 @@ class ChemicalSimulator:
 
         return hazards
 
-    async def simulate_step(self, step_reagents: list[str], temperature_celsius: float = 25.0) -> list[dict[str, Any]]:
+    async def simulate_step(self, step_reagents: list[str], temperature_celsius: float = 25.0, **kwargs: Any) -> list[dict[str, Any]]:
         hazards = []
 
         mols = []
