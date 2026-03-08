@@ -54,22 +54,47 @@ class DigitalTwin:
     async def update_simulation(self, q_gen_w: float, cooling_w: float, duration_s: float):
         """Simulate temperature change over a period of time.
         
+        Models heat generation, active cooling, and passive heat exchange
+        with the laboratory environment (Newton's Law of Cooling).
+        
         Args:
             q_gen_w: Heat generation power from the reaction (Watts).
             cooling_w: Active cooling power applied to the vessel (Watts).
             duration_s: Simulation time step in seconds.
         """
         async with self._lock:
-            # delta_T = (Q_gen - Q_cool) * time / (mass * Cp)
-            thermal_mass = self.current_state.thermal_mass_j_k
-            net_q = q_gen_w - cooling_w
+            # Physical Constants
+            AMBIENT_TEMP = 25.0
+            U_VAL = 5.0  # Heat transfer coefficient (W/K) for glass-to-air
             
-            delta_t = (net_q * duration_s) / thermal_mass
+            thermal_mass = self.current_state.thermal_mass_j_k
+            
+            # 1. Internal Heat Sources/Sinks
+            net_q_internal = q_gen_w - cooling_w
+            
+            # 2. Environmental Heat Exchange (Passive cooling/warming to 25C)
+            # Q_env = U * (T_ambient - T_current)
+            q_env = U_VAL * (AMBIENT_TEMP - self.current_state.temperature_c)
+            
+            # Total energy change
+            total_net_q = net_q_internal + q_env
+            
+            delta_t = (total_net_q * duration_s) / thermal_mass
             
             new_temp = self.current_state.temperature_c + delta_t
             
+            # Ensure we don't drop below active cooling limit or ambient if no excessive cooling
+            # (Safety clamp to prevent numerical instability or 'cryogenic' bugs)
+            if cooling_w == 0 and q_gen_w == 0:
+                # If no active forces, exponentially decay towards ambient
+                if abs(new_temp - AMBIENT_TEMP) < 0.1:
+                    new_temp = AMBIENT_TEMP
+
             # Pressure proxy: simple ideal gas approximation for closed systems
-            new_pressure = self.current_state.pressure_bar * (new_temp + 273.15) / (self.current_state.temperature_c + 273.15)
+            # Handle T=0K edge case
+            t_curr_k = max(self.current_state.temperature_c + 273.15, 1.0)
+            t_new_k = max(new_temp + 273.15, 1.0)
+            new_pressure = self.current_state.pressure_bar * (t_new_k / t_curr_k)
             
             self.current_state = LabState(
                 timestamp=datetime.now(),
