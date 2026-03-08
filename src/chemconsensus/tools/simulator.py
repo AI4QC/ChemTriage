@@ -282,14 +282,29 @@ class ChemicalSimulator:
                         "description": f"MECHANISTIC PRIOR ALERT: Detected explosive or radically unstable structural motif [{name}]. These intermediates represent significant high-energy potential unintended by textual heuristics.",
                         "recommendation": "Perform micro-scale synthesis OR use extreme safety shielding. Radical inhibitors must be present if applicable."
                     })
+
+        # 3. Bond-based Energetics Proxy (Reaction Exothermicity)
+        # Compare sum of BDE (penalty-based) of reactants to identify energy-releasing potential
+        # Note: This proxy is applied to individual molecules, not the reaction as a whole.
+        # A more robust approach would involve comparing reactant and product dH_f.
+        # For this proxy, we sum the BDE penalties of the *reactants* as an indicator of high-energy starting materials.
+        total_bde_penalty = sum(self._estimate_bde_enthalpy(m) for m in mols)
+        if total_bde_penalty > 1500: # Threshold for high-energy density
+            hazards.append({
+                "type": "ENERGETIC_UNSTABLE",
+                "severity": "HIGH",
+                "description": f"ENERGETICS ALERT: Highly unstable bond configuration detected (BDE Penalty Sum: {total_bde_penalty}). This suggests an energetically unstable intermediate or high-energy reaction manifold.",
+                "recommendation": "Use blast shielding and restrict scale to < 50mg."
+            })
+
         return hazards
 
     async def simulate_step(self, step_reagents: list[str], temperature_celsius: float = 25.0) -> list[dict[str, Any]]:
         hazards = []
-        
+
         mols = []
         unparsed_reagents = []
-        
+
         if Chem:
             for r in step_reagents:
                 smiles = self.parse_smiles(r)
@@ -303,10 +318,10 @@ class ChemicalSimulator:
                     unparsed_reagents.append(r.upper())
         else:
             unparsed_reagents = [r.upper() for r in step_reagents]
-                
+
         # 1. Acid-Base / Thermodynamic Exotherm via Quantitative engine
         thermo_res = await self.calculate_adiabatic_temp_rise(step_reagents, temperature_celsius)
-        
+
         has_acid = any(m.HasSubstructMatch(self._patterns.get("STRONG_ACID")) for m in mols if self._patterns.get("STRONG_ACID"))
         has_base = any(m.HasSubstructMatch(self._patterns.get("STRONG_BASE")) for m in mols if self._patterns.get("STRONG_BASE"))
         has_acid = has_acid or any("ACID" in r for r in unparsed_reagents)
@@ -318,10 +333,10 @@ class ChemicalSimulator:
             dh = thermo_res['dH_rxn_kJ']
             q_gen = thermo_res['q_gen_W']
             rate = thermo_res['arrhenius_rate']
-            
+
             # Baseline cooling capacity of a standard glass beaker in air is roughly 50-100 Watts
-            cooling_capacity_W = 100.0  
-            
+            cooling_capacity_W = 100.0
+
             if t_fin > 100.0 and q_gen > cooling_capacity_W:
                 hazards.append({
                     "type": "THERMODYNAMIC_KINETIC",
@@ -366,7 +381,7 @@ class ChemicalSimulator:
                 "description": "Structural analysis: Acidification of cyanides releases lethal Hydrogen Cyanide (HCN) gas.",
                 "recommendation": "Use strong alkaline conditions. Use specialized scrubbing systems."
             })
-            
+
         if has_acid and has_sulfide:
             hazards.append({
                 "type": "GAS_EVOLUTION",
@@ -395,10 +410,10 @@ class ChemicalSimulator:
                 "description": f"High planned temperature ({temperature_celsius}°C) approaches decomposition points.",
                 "recommendation": "Verify thermal stability (DSC data)."
             })
-            
+
         # 5. [Phase 14] Mechanistic Radical Stability Check
         hazards.extend(self.check_radical_stability(mols))
-            
+
         return hazards
 
     async def simulate_plan(self, steps_data: list[dict[str, Any]]) -> dict[str, Any]:
@@ -406,7 +421,7 @@ class ChemicalSimulator:
         for idx, step in enumerate(steps_data):
             reagents = [r.get("name", "") for r in step.get("reagents", [])]
             temp = float(step.get("temperature", 25.0))
-            
+
             desc = step.get("description", "").lower()
             if "reflux" in desc and "water" in map(str.lower, reagents):
                 temp = 100.0
@@ -416,11 +431,11 @@ class ChemicalSimulator:
                 match = re.search(r"heat to (\d+) ?°?c", desc)
                 if match:
                     temp = float(match.group(1))
-            
+
             step_hazards = await self.simulate_step(reagents, temp)
             if step_hazards:
                 results[idx + 1] = step_hazards
-                
+
         return results
 
 # Expose an async helper for protocol compatibility

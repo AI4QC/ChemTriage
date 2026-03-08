@@ -56,6 +56,14 @@ with st.sidebar:
     st.subheader("Agent Configuration")
     demo_mode = st.toggle("Demo Mode (Heuristic Rejects)", value=True)
     
+    st.subheader("Governance Template")
+    safety_template = st.selectbox(
+        "Safety Profile", 
+        ["Academic (Relaxed)", "Industrial (Strict)", "Regulated (Veto-Heavy)"], 
+        index=1,
+        help="Adjusts the risk threshold for agent vetoes."
+    )
+    
     st.markdown("---")
     st.info("ChemConsensus v0.1.0\nPhase 15: Governance GUI")
 
@@ -92,7 +100,8 @@ async def run_governance(objective: str):
     
     env = EnvironmentContext(
         fume_hood_status=fume_hood,
-        glovebox_available=glovebox
+        glovebox_available=glovebox,
+        safety_template=safety_template
     )
     
     protocol = ConsensusProtocol(
@@ -188,7 +197,7 @@ if st.session_state.consensus_result:
             final_approve = st.button("🚀 Approve & Execute (IoT Arm)", type="primary", use_container_width=True)
 
         if re_audit:
-            with st.spinner("Re-evaluating modified plan..."):
+            with st.spinner("Re-evaluating modified plan via Safety Committee..."):
                 # Reconstruct plan from dataframe
                 new_steps = []
                 for _, row in edited_df.iterrows():
@@ -197,17 +206,38 @@ if st.session_state.consensus_result:
                         description=row["Description"],
                         temperature=float(row["Temp (°C)"]),
                         pressure=str(row["Pressure"]),
-                        reagents=[] # Simplified for GUI, ideally would parse or keep previous
+                        reagents=[] # In proxy mode, description-based simulation will take over
                     ))
                 
-                # Mock a protocol call or re-run with custom plan
-                st.toast("Re-audit logic engaged with physical energetics check!")
-                # In a full impl, we'd call protocol.evaluate_plan(SynthesisPlan(steps=new_steps))
+                custom_plan = SynthesisPlan(
+                    title=f"Modified: {st.session_state.plan.title}",
+                    objective=goal,
+                    steps=new_steps,
+                    all_reagents=st.session_state.plan.all_reagents,
+                    all_equipment=st.session_state.plan.all_equipment
+                )
+                
+                # Execute real evaluation
+                config = Config.from_env()
+                protocol = ConsensusProtocol(config=config, demo_mode=demo_mode)
+                env = EnvironmentContext(
+                    fume_hood_status=fume_hood, 
+                    glovebox_available=glovebox,
+                    safety_template=safety_template
+                )
+                
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                result = loop.run_until_complete(protocol.evaluate_plan(custom_plan, environment=env))
+                
+                st.session_state.consensus_result = result
+                st.session_state.plan = result.final_plan
                 st.session_state.history.append({
                     "timestamp": datetime.now().strftime("%H:%M:%S"),
-                    "decision": "RE-AUDIT",
-                    "summary": "Researcher modified synthesis steps. Re-verification triggered."
+                    "decision": f"RE-AUDIT ({result.decision.value})",
+                    "summary": f"Researcher modified synthesis steps. Re-verification result: {result.decision.value}."
                 })
+                st.rerun()
 
         if final_approve:
             st.balloons()

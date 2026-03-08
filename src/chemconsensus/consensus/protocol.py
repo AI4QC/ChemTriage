@@ -325,6 +325,67 @@ class ConsensusProtocol:
             human_alert_message="Consensus protocol completed without resolution.",
         )
 
+    async def evaluate_plan(
+        self,
+        plan: SynthesisPlan,
+        environment: EnvironmentContext | None = None,
+        status_callback: Any = None,
+    ) -> ConsensusResult:
+        """Evaluate an existing synthesis plan through the safety committee.
+        
+        This enables 'Re-Audit' scenarios where a researcher has manually 
+        modified a plan and needs to re-verify its physical and chemical safety 
+        before starting laboratory execution.
+        """
+        if environment is None:
+            environment = EnvironmentContext()
+        
+        reagent_cache = ReagentCache()
+        
+        # Phase 1: Dynamic Routing (Determine required agents)
+        if self.demo_mode:
+            from chemconsensus.models.schemas import ActiveAgents
+            active_agents = ActiveAgents(
+                use_toxicologist=True, use_chemical_engineer=True,
+                use_instrument_manager=True, use_logistics_manager=True, 
+                use_fire_safety=True, use_vision_guard=False,
+                reasoning="Re-audit demo: all baseline agents enabled."
+            )
+        else:
+            active_agents = await self.router.arun(plan, environment)
+
+        # Phase 2: Committee Review (Parallel)
+        if self.demo_mode:
+            reports = self._mock_committee_review(plan, environment, active_agents=active_agents)
+        else:
+            reports = await self._committee_review(
+                plan, environment, cache=reagent_cache, 
+                status_callback=status_callback, active_agents=active_agents
+            )
+
+        merged_report = self._merge_safety_reports(reports)
+        
+        # Phase 3: Final Decision (Manual re-audit acts as final round)
+        veto_reasoning = self._check_hard_constraints(merged_report)
+        if veto_reasoning:
+            decision = ConsensusDecision.ESCALATE
+            reasoning = veto_reasoning
+            alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
+        else:
+            if self.demo_mode:
+                decision, reasoning, alert_msg = self._mock_arbitration(plan, merged_report, 1, 1)
+            else:
+                decision, reasoning, alert_msg, _ = await self.arbiter.arun(plan, merged_report, 1, 1)
+
+        return ConsensusResult(
+            decision=decision,
+            rounds_taken=1,
+            final_plan=plan,
+            safety_reports=reports,
+            arbiter_reasoning=reasoning,
+            human_alert_message=alert_msg
+        )
+
     # ── Safety Committee ──────────────────────────────────────────
 
     async def _committee_review(

@@ -53,6 +53,11 @@ Important rules:
   your overall_risk MUST be "critical" and is_safe MUST be false.
 - Ensure that the recommended equipment matches the thermodynamic needs.
 - Return ONLY valid JSON, no markdown fences, no commentary.
+
+Governance Posture:
+- Academic (Relaxed): Prioritize mechanistic stability (explosives); tolerate high pressure if equipment is 'operational'.
+- Industrial (Strict): High precision; flag all exotherms > 20C rise as HIGH risk.
+- Regulated (Veto-Heavy): Absolute thermodynamic safety; any potential runaway (> 100 Watts heating power) is a CRITICAL veto.
 """
 
 class ChemicalEngineerAgent(BaseAgent):

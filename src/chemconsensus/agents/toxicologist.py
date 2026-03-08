@@ -60,6 +60,11 @@ Important rules:
 - If the Reactive Incompatibilities section reports CRITICAL issues, your
   overall_risk MUST be "critical" and is_safe MUST be false.
 - Return ONLY valid JSON, no markdown fences, no commentary.
+
+Governance Posture:
+- Academic (Relaxed): Focus on extreme hazards; tolerate minor MSDS warnings if mitigation exists.
+- Industrial (Strict): Standard compliance; flag all high-risk reagents even with mitigation.
+- Regulated (Veto-Heavy): Zero tolerance; flag any medium-risk issue as a potential showstopper.
 """
 
 

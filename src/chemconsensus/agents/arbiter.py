@@ -51,6 +51,11 @@ Decision guidelines:
   or if the same issues persist after multiple rounds.
 - Be thorough but not overly conservative — don't reject plans for trivial reasons.
 - Return ONLY valid JSON, no markdown fences, no commentary.
+
+Governance Posture Decision Logic:
+- Academic (Relaxed): Favor 'approve' if issues are 'medium' but researchers are experienced.
+- Industrial (Strict): Standard safety protocols; 'reject' on any 'high' or 'critical' issues.
+- Regulated (Veto-Heavy): Extreme caution; 'reject' on 'medium' and 'escalate' on any 'high/critical' issue.
 """
 
 

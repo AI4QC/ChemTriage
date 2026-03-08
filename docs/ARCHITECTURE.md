@@ -14,8 +14,13 @@ ChemConsensus is built on a **Multi-Agent Adversarial Framework** using a **Prop
 The system revolves around a central protocol (`src/chemconsensus/consensus/protocol.py`) which manages the lifecycle of a chemical synthesis instruction:
 
 1.  **Propose**: The user provides an instruction (e.g., "Extract DNA with Phenol-Chloroform"). The **Planner Agent** processes this and proposes a structured step-by-step `SynthesisPlan`.
-2.  **Critique**: The proposed plan is sent to the **Safety Committee** (parallel agents) who review the plan from different angles and generate independent `SafetyReport`s. This committee now includes a **Chemical Engineer** for mechanistic physical anchoring.
-3.  **Refine (or Approve)**: An independent **Arbiter Agent** reads all reports. If differences exist, it forces consensus. If the safety risks are too high, it generates `RevisionDirective`s (e.g., "Must remove Phenol, must swap to Column Extraction") and sends the plan back to the **Planner** for a rewrite. If the risk is catastrophic (e.g., mixing Cyanide with Acid), it forcibly **Escalates** to a human and triggers the **IoT Safety Handshake** to disable physical hardware.
+### 🛡️ Safety Committee (Agents B, D, E, F, G, H)
+The committee performs a parallel, adversarial multi-agent review:
+
+- **Toxicologist**: Uses PubChem LD50 and GHS data.
+- **Chemical Engineer**: Serves as a **Digital Twin**, anchoring reviews in physical energetics (SMARTS matching for explosives, BDE-based exothermicity proxies, and radical stability checks).
+- **Arbiter**: Governs the final posture based on selectable **Governance Templates** (Academic, Industrial, Regulated).
+ If the risk is catastrophic (e.g., mixing Cyanide with Acid), it forcibly **Escalates** to a human and triggers the **IoT Safety Handshake** to disable physical hardware.
 
 *This loop repeats up to a maximum of 3 times before timing out and escalating.*
 
