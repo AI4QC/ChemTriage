@@ -271,11 +271,17 @@ class ConsensusProtocol:
                 # Phase 13: IoT Physical Handshake & Notification
                 if self.iot_gateway:
                     console.print("[dim]Sending physical emergency shutdown signal to IoT Gateway...[/dim]")
-                    self.iot_gateway.emergency_shutdown(location_id="all")
+                    try:
+                        self.iot_gateway.emergency_shutdown(location_id="all")
+                    except Exception as e:
+                        console.print(f"[bold red]❌ IoT Gateway Communication Error:[/bold red] {e}")
                 
                 if self.notifier:
                     console.print("[dim]Dispatching real-time WeChat alert to Supervisor...[/dim]")
-                    self.notifier.dispatch_alert(result.format_markdown())
+                    try:
+                        self.notifier.dispatch_alert(result.format_markdown())
+                    except Exception as e:
+                        console.print(f"[bold red]❌ WeChat Webhook Delivery Failed:[/bold red] {e}")
                     
                 return result
 
