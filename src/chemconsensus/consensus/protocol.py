@@ -33,6 +33,7 @@ from chemconsensus.models.schemas import (
 from chemconsensus.tools.reagent_cache import ReagentCache
 from chemconsensus.iot.gateway import BaseIoTGateway
 from chemconsensus.iot.notifier import WeChatNotifier
+from chemconsensus.iot.digital_twin import DigitalTwin
 
 console = Console()
 
@@ -64,6 +65,7 @@ class ConsensusProtocol:
         self.arbiter = ArbiterAgent(config)
         self.router = RouterAgent(config)
         self.iot_gateway = iot_gateway
+        self.digital_twin = DigitalTwin()
         
         # Automatically initialize WeChat notifier if URL or App credentials provided in config
         if notifier:
@@ -109,6 +111,9 @@ class ConsensusProtocol:
         max_rounds = self.config.max_consensus_rounds
         if environment is None:
             environment = EnvironmentContext()
+        
+        # Reset Digital Twin history for the new run
+        self.digital_twin.reset()
 
         console.print(
             Panel(
@@ -186,6 +191,40 @@ class ConsensusProtocol:
             active_agents = await self.router.arun(plan, environment)
 
         for round_num in range(1, max_rounds + 2):  # +1 to allow escalation check
+            # Phase 1.7: Physical Simulation/Digital Twin Feedback for CURRENT plan
+            # IMPORTANT: We reset the simulation state at the start of each round 
+            # to evaluate the CURRENT plan from the baseline environment state.
+            self.digital_twin.reset()
+            self.digital_twin.current_state.temperature_c = environment.temperature_celsius
+            self.digital_twin.current_state.pressure_bar = 1.0 # Baseline
+            
+            console.print(f"  [dim]Simulating trajectory for {'modified ' if round_num > 1 else ''}plan...[/dim]")
+            
+            # Calculate dynamic thermal mass from reagents
+            plan_mass_g = plan.estimate_total_mass_g()
+            self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * 4.18
+            self.log(f"Physics Engine: Calibrated thermal mass to {plan_mass_g:.1f}g", style="dim cyan")
+
+            steps_data = [
+                {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
+                for s in plan.steps
+            ]
+            from chemconsensus.tools.simulator import run_simulation
+            _, trajectory = await run_simulation(steps_data, m_total_g=plan_mass_g)
+            for t_step in trajectory:
+                await self.digital_twin.update_simulation(
+                    q_gen_w=t_step.get("q_gen_W", 0.0),
+                    cooling_w=100.0, # Baseline lab cooling
+                    duration_s=t_step.get("duration_s", 300.0)
+                )
+            
+            # Synchronize EnvironmentContext with Digital Twin for this specific round
+            latest = self.digital_twin.get_latest_telemetry()
+            environment.current_temperature_c = latest["temp"]
+            environment.current_pressure_bar = latest["pressure"]
+            self.log(f"Feedback Loop: Lab state updated for Round {round_num} ({latest['temp']}°C)", style="bold green")
+
+            # Phase 2: Safety Committee reviews
             # Phase 2: Safety Committee reviews
             console.rule(
                 f"[bold yellow]Phase 2: Safety Committee Review (Round {round_num})[/bold yellow]"
@@ -261,6 +300,7 @@ class ConsensusProtocol:
                     final_plan=plan,
                     safety_reports=all_safety_reports,
                     arbiter_reasoning=reasoning,
+                    telemetry_history=[vars(h) for h in self.digital_twin.history]
                 )
 
             if decision == ConsensusDecision.ESCALATE:
@@ -279,6 +319,7 @@ class ConsensusProtocol:
                     safety_reports=all_safety_reports,
                     arbiter_reasoning=reasoning,
                     human_alert_message=alert_msg,
+                    telemetry_history=[vars(h) for h in self.digital_twin.history]
                 )
                 
                 # Phase 13: IoT Physical Handshake & Notification
@@ -292,7 +333,8 @@ class ConsensusProtocol:
                 if self.notifier:
                     console.print("[dim]Dispatching real-time WeChat alert to Supervisor...[/dim]")
                     try:
-                        self.notifier.dispatch_alert(result.format_markdown())
+                        import asyncio
+                        await asyncio.to_thread(self.notifier.dispatch_alert, result.format_markdown())
                     except Exception as e:
                         console.print(f"[bold red]❌ WeChat Webhook Delivery Failed:[/bold red] {e}")
                     
@@ -353,6 +395,29 @@ class ConsensusProtocol:
             )
         else:
             active_agents = await self.router.arun(plan, environment)
+
+        # Phase 1.7: Re-Audit Simulation
+        self.digital_twin.reset()
+        self.digital_twin.current_state.temperature_c = environment.temperature_celsius
+        
+        plan_mass_g = plan.estimate_total_mass_g()
+        self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * 4.18
+
+        steps_data = [
+            {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
+            for s in plan.steps
+        ]
+        from chemconsensus.tools.simulator import run_simulation
+        _, trajectory = await run_simulation(steps_data, m_total_g=plan_mass_g)
+        for t_step in trajectory:
+            await self.digital_twin.update_simulation(
+                q_gen_w=t_step.get("q_gen_W", 0.0),
+                cooling_w=100.0,
+                duration_s=t_step.get("duration_s", 300.0)
+            )
+        latest = self.digital_twin.get_latest_telemetry()
+        environment.current_temperature_c = latest["temp"]
+        environment.current_pressure_bar = latest["pressure"]
 
         # Phase 2: Committee Review (Parallel)
         if self.demo_mode:
@@ -501,7 +566,7 @@ class ConsensusProtocol:
             if issue.risk_level == RiskLevel.CRITICAL
         ]
         
-        if not merged_report.is_safe and critical_issues:
+        if critical_issues:
             reasons = "\n".join(f"- {i.description}" for i in critical_issues)
             return (
                 f"HARD VETO TRIGGERED: Safety Committee identified CRITICAL risks that "
