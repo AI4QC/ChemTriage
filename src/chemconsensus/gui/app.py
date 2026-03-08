@@ -24,6 +24,8 @@ from chemconsensus.models.schemas import (
 )
 from chemconsensus.iot.gateway import MockMQTTGateway
 from chemconsensus.iot.notifier import WeChatNotifier
+import py3Dmol
+from stmol import showmol
 
 st.set_page_config(
     page_title="ChemConsensus Governance Dashboard",
@@ -144,6 +146,32 @@ if st.session_state.consensus_result:
     else:
         st.error(f"🚨 **GOVERNANCE STATUS: ESCALATED**\n\n{res.human_alert_message}")
 
+    # Step 2.5: Visual Insights (Top-Tier Grade)
+    v_col1, v_col2 = st.columns(2)
+    with v_col1:
+        st.subheader("🧬 3D Molecular Insight")
+        # Show first reagent in 3D as a demonstration
+        if res.final_plan.all_reagents:
+            reagent = res.final_plan.all_reagents[0].name
+            st.caption(f"Visualizing structural manifold for: {reagent}")
+            xyzview = py3Dmol.view(query=f'compound:{reagent}')
+            xyzview.setStyle({'stick': {}})
+            xyzview.setBackgroundColor('#1e1e1e')
+            showmol(xyzview, height=300, width=400)
+            
+    with v_col2:
+        st.subheader("🕸️ Consensus Debate Graph")
+        mermaid_code = f"""
+        graph TD
+            A[Planner] -->|Proposal| B(Safety Committee)
+            B -->|Tox Report| C[Arbiter]
+            B -->|Eng Report| C
+            B -->|Log Report| C
+            C -->|{res.decision.value.upper()}| D[Consensus]
+            style C fill:#f96,stroke:#333,stroke-width:4px
+        """
+        st.markdown(f"```mermaid\n{mermaid_code}\n```")
+
     # Agent Feedbacks
     tabs = st.tabs(["📊 Reports Overview", "🧪 Toxicologist", "⚙️ Chemical Engineer", "📋 Logistics", "⚖️ Arbiter Reasoning"])
     
@@ -171,6 +199,22 @@ if st.session_state.consensus_result:
         
     with tabs[4]:
         st.markdown(res.human_alert_message)
+        
+    with st.expander("📡 Real-time Lab Telemetry (Digital Twin)"):
+        if res.telemetry_history:
+            latest = res.telemetry_history[-1]
+            t_col1, t_col2, t_col3 = st.columns(3)
+            
+            # Use real data from Digital Twin
+            t_col1.metric("Reactor Temp", f"{latest['temperature_c']} °C")
+            t_col2.metric("System Pressure", f"{latest['pressure_bar']} bar")
+            t_col3.metric("Status", "RUNNING" if latest['is_active'] else "HALTED")
+            
+            # Plot actual sensor history
+            history_df = pd.DataFrame(res.telemetry_history)
+            st.line_chart(history_df, y="temperature_c", x="timestamp")
+        else:
+            st.info("No telemetry data available for this plan.")
 
     # Step 3: Interactive Step-wise Editor
     st.markdown("---")
