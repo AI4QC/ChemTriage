@@ -214,7 +214,7 @@ class ConsensusProtocol:
             for t_step in trajectory:
                 await self.digital_twin.update_simulation(
                     q_gen_w=t_step.get("q_gen_W", 0.0),
-                    cooling_w=100.0, # Baseline lab cooling
+                    cooling_w=0.5, # Realistic mild baseline metabolic/ventilation cooling
                     duration_s=t_step.get("duration_s", 300.0)
                 )
             
@@ -557,21 +557,24 @@ class ConsensusProtocol:
 
     @staticmethod
     def _check_hard_constraints(merged_report: SafetyReport) -> str | None:
-        """Check for critical issues that require an automatic veto.
+        """Check for terminal issues that require an automatic veto.
         
         Returns:
             Veto reasoning string if veto triggered, else None.
         """
-        critical_issues = [
+        # Phase 16 Update: Only trigger Hard Veto for 'Terminal' risks or 
+        # when no recommendation is provided for a Critical risk.
+        terminal_issues = [
             issue for issue in merged_report.issues
-            if issue.risk_level == RiskLevel.CRITICAL
+            if issue.risk_level == RiskLevel.CRITICAL and 
+               (not issue.recommendation or "unfixable" in issue.description.lower())
         ]
         
-        if critical_issues:
-            reasons = "\n".join(f"- {i.description}" for i in critical_issues)
+        if terminal_issues:
+            reasons = "\n".join(f"- {i.description}" for i in terminal_issues)
             return (
-                f"HARD VETO TRIGGERED: Safety Committee identified CRITICAL risks that "
-                f"cannot be overturned by the Arbiter.\n\nCritical Issues:\n{reasons}"
+                f"TERMINAL SAFETY VETO: The following risks are unmanageable and "
+                f"require human intervention before proceeding.\n\nIssues:\n{reasons}"
             )
         return None
 

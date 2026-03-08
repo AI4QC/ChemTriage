@@ -35,7 +35,7 @@ def clean_reagent_name(name: str) -> str:
     adjectives = [
         r'\bice-cold\b', r'\bconcentrated\b', r'\banhydrous\b', 
         r'\bglacial\b', r'\baqueous\b', r'\bdilute\b', 
-        r'\bcold\b', r'\bhot\b', r'\bice\b'
+        r'\bcold\b', r'\bhot\b', r'\bice\b', r'\bsolution\b'
     ]
     for adj in adjectives:
         name = re.sub(adj, '', name, flags=re.IGNORECASE)

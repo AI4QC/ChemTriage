@@ -208,3 +208,6 @@ __marimo__/
 
 # macOS
 .DS_Store
+
+# ChemConsensus Audit Reports
+audit_report_*.json

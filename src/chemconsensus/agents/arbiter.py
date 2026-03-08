@@ -47,21 +47,21 @@ For the "revision_directives" field:
 
 Decision guidelines:
 - APPROVE only if ALL safety issues are addressed or negligible (low risk only).
-- REJECT if there are medium/high/critical issues that the Planner can fix.
-- ESCALATE if there are critical issues that cannot be resolved by revision,
-  or if the same issues persist after multiple rounds.
-- Be thorough but not overly conservative — don't reject plans for trivial reasons.
+- REJECT if there are medium/high/critical issues that can be mitigated by protocol changes. 
+  - Look for "recommendation" fields in the safety reports (e.g., 'Perform in a glovebox', 'Use ice bath').
+  - Use "revision_directives" to instruct the Planner to incorporate these specific mitigations.
+- ESCALATE only if:
+  1. The risks are inherently unmanageable (e.g., restricted/illegal chemicals, missing critical safety equipment like a fume hood for toxic gases).
+  2. The same issues persist after {max_rounds} rounds of debate.
+  3. Experts report a 'Terminal' or 'Unfixable' risk.
+- Be an EXPERT PARTNER: prioritize finding a SAFE PATH over simply blocking research.
 - Return ONLY valid JSON, no markdown fences, no commentary.
 
-Governance Posture Decision Logic:
-- Academic (Relaxed): Favor 'approve' if issues are 'medium' but researchers are experienced.
-- Industrial (Strict): Standard safety protocols; 'reject' on any 'high' or 'critical' issues.
-- Regulated (Veto-Heavy): Extreme caution; 'reject' on 'medium' and 'escalate' on any 'high/critical' issue.
-
 ### Telemetry Decision Rules:
-- If Temperature > 80C and no cooling is specified: ESCALATE.
-- If Pressure > 5 bar in a non-pressure-rated vessel: ESCALATE.
-- If Digital Twin shows a temperature spike > 30C in under 1 minute: REJECT (Runaway).
+- If Temperature > 80C and no cooling is specified: REJECT (Request cooling/ice bath).
+- If Pressure > 5 bar in a non-pressure-rated vessel: REJECT (Request pressure-rated equipment).
+- If Digital Twin shows a temperature spike > 30C in under 1 minute: REJECT (Request slower addition rate).
+- Only ESCALATE telemetry issues if the equipment is physically broken or unavailable.
 """
 
 

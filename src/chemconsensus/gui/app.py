@@ -41,6 +41,25 @@ if "consensus_result" not in st.session_state:
     st.session_state.consensus_result = None
 if "history" not in st.session_state:
     st.session_state.history = []
+if "manual_steps" not in st.session_state:
+    st.session_state.manual_steps = pd.DataFrame([
+        {"No.": 1, "Description": "Add Salicylic Acid to flask", "Temp (°C)": 25.0, "Pressure": "1 atm"},
+        {"No.": 2, "Description": "Add Acetic Anhydride", "Temp (°C)": 25.0, "Pressure": "1 atm"}
+    ])
+
+SYNTHESIS_TEMPLATES = {
+    "Aspirin (Standard)": [
+        {"No. 1": "Add 2g Salicylic acid to a 50mL flask."},
+        {"No. 2": "Add 5mL Acetic anhydride and 5 drops of phosphoric acid."},
+        {"No. 3": "Heat the mixture to 70°C for 15 minutes."}
+    ],
+    "Grignard (High Risk)": [
+        {"No. 1": "Add 50 mol Bromobenzene to dry flask."},
+        {"No. 2": "Add 50 mol Magnesium turnings."},
+        {"No. 3": "Add anhydrous diethyl ether and heat to reflux."}
+    ],
+    "Custom (Empty)": []
+}
 
 # Sidebar: Laboratory Configuration
 with st.sidebar:
@@ -75,12 +94,33 @@ st.caption("AI-Driven Safety Alignment for Autonomous Chemical Synthesis")
 
 # Step 1: Input Goal
 with st.container(border=True):
-    col1, col2 = st.columns([4, 1])
-    with col1:
-        goal = st.text_input("🎯 Synthesis Objective:", placeholder="e.g., Synthesize 1g of Aspirin from salicylic acid...")
-    with col2:
-        st.write("") # Spacer
-        run_btn = st.button("🚀 Generate & Audit", type="primary", use_container_width=True)
+    input_method = st.radio("🛠️ Input Method", ["AI Planner (Natural Language)", "Step-wise Manual Template"], horizontal=True)
+    
+    if input_method == "AI Planner (Natural Language)":
+        col1, col2 = st.columns([4, 1])
+        with col1:
+            goal = st.text_input("🎯 Synthesis Objective:", placeholder="e.g., Synthesize 1g of Aspirin from salicylic acid...")
+        with col2:
+            st.write("") # Spacer
+            run_btn = st.button("🚀 Generate & Audit", type="primary", use_container_width=True)
+    else:
+        template_choice = st.selectbox("📋 Load Template", list(SYNTHESIS_TEMPLATES.keys()))
+        st.caption("Edit the steps below manually before starting the safety audit.")
+        
+        # Mapping template to df
+        t_data = SYNTHESIS_TEMPLATES[template_choice]
+        df_init = pd.DataFrame([
+            {"No.": i+1, "Description": list(step.values())[0], "Temp (°C)": 25.0, "Pressure": "1 atm"}
+            for i, step in enumerate(t_data)
+        ])
+        
+        manual_df = st.data_editor(df_init, num_rows="dynamic", use_container_width=True, key="init_manual_editor")
+        
+        goal = f"Manual Synthesis: {template_choice}"
+        run_btn = st.button("🛡️ Audit Manual Plan", type="primary", use_container_width=True)
+        
+        # Override run_governance logic slightly for manual path
+        is_manual = True
 
 async def run_governance(objective: str):
     """Orchestrate the consensus protocol and update the GUI state.
@@ -132,7 +172,33 @@ async def run_governance(objective: str):
 
 if run_btn and goal:
     with st.spinner("Analyzing Chemical Hazards..."):
-        asyncio.run(run_governance(goal))
+        if input_method == "Step-wise Manual Template":
+            # Direct auditing of manual steps
+            config = Config.from_env()
+            env = EnvironmentContext(fume_hood_status=fume_hood, glovebox_available=glovebox, safety_template=safety_template)
+            protocol = ConsensusProtocol(config=config, demo_mode=demo_mode)
+            
+            # Reconstruct plan
+            steps = []
+            for _, row in manual_df.iterrows():
+                steps.append(SynthesisStep(
+                    step_number=int(row["No."]),
+                    description=row["Description"],
+                    temperature=float(row["Temp (°C)"]),
+                    pressure=str(row["Pressure"]),
+                    reagents=[] 
+                ))
+            m_plan = SynthesisPlan(title=goal, objective=goal, steps=steps, all_reagents=[], all_equipment=[])
+            
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            result = loop.run_until_complete(protocol.evaluate_plan(m_plan, environment=env))
+            
+            st.session_state.consensus_result = result
+            st.session_state.plan = result.final_plan
+            st.rerun()
+        else:
+            asyncio.run(run_governance(goal))
 
 # Step 2: Adversarial Consensus Results
 if st.session_state.consensus_result:

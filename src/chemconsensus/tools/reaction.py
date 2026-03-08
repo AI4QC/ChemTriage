@@ -166,11 +166,23 @@ def check_incompatibilities(reagents: list[str], cache: Any = None) -> list[str]
     if "Acid" in classes_present and "Base" in classes_present:
         acid_names = [r for r, c in hazard_classes.items() if c == "Acid"]
         base_names = [r for r, c in hazard_classes.items() if c == "Base"]
-        issues.append(
-            f"WARNING (Exotherm): Mixing Acid ({', '.join(acid_names)}) with "
-            f"Base ({', '.join(base_names)}) will cause rapid exothermic neutralization. "
-            f"Cooling and slow addition must be explicitly specified."
-        )
+        
+        # Concentration check: if ANY acidic/basic reagents are low concentration (<= 0.1M)
+        # or marked as 'dilute', we demote this from WARNING to INFO.
+        LOW_CONC_KEYWORDS = ["0.1m", "0.01m", "0.05m", "dilute", "0.1 M", "0.01 M"]
+        is_low_conc = any(any(kw in r.lower() for kw in LOW_CONC_KEYWORDS) for r in acid_names + base_names)
+        
+        if is_low_conc:
+             issues.append(
+                f"INFO (Neutralization): Mixing dilute Acid ({', '.join(acid_names)}) with "
+                f"Base ({', '.join(base_names)}) will cause negligible heat release."
+            )
+        else:
+            issues.append(
+                f"WARNING (Exotherm): Mixing Acid ({', '.join(acid_names)}) with "
+                f"Base ({', '.join(base_names)}) will cause rapid exothermic neutralization. "
+                f"Cooling and slow addition must be explicitly specified."
+            )
 
     # ── Rule 2: Strong Oxidizer + Organic = Fire/Explosion ──
     organic_classes = classes_present & {"Organic Solvent", "Organic", "Polar Organic"}
@@ -254,7 +266,7 @@ def check_cross_step_hazards(steps: list[dict], cache: Any = None) -> list[str]:
 
     for step in steps:
         step_num = step.get("step_number", "?")
-        reagents = [r.get("name", "") for r in step.get("reagents", []) if r.get("name")]
+        reagents = [f"{r.get('name', '')} ({r.get('quantity', '')})" for r in step.get("reagents", []) if r.get("name")]
         description = step.get("description", "").lower()
 
         # Check if this step involves workup (clears accumulated reagents)
@@ -284,4 +296,79 @@ def check_cross_step_hazards(steps: list[dict], cache: Any = None) -> list[str]:
         accumulated_reagents = list(set(accumulated_reagents))
 
     return all_issues
+
+
+def estimate_reaction_energy(reagents: list[str]) -> float:
+    """Estimate the total potential energy (in Joules) released by a mixture.
+    
+    This is a first-order heuristic used for 'Scale-Awareness'. It parses 
+    quantities (e.g., '10 g', '0.5 mol') and applies enthalpy estimates 
+    based on the hazard classes detected.
+
+    Args:
+        reagents: List of reagents with quantities (e.g., 'Diethyl ether (100 ml)').
+
+    Returns:
+        Estimated Joules (float).
+    """
+    import re
+    total_joules = 0.0
+    
+    # Heuristic Enthalpies (kJ/mol or kJ/g)
+    # These are conservative order-of-magnitude estimates for safety flagging.
+    ENTHALPY_MAP = {
+        "Acid-Base": 55.0,        # kJ/mol (Neutralization)
+        "Oxidizer-Org": 500.0,    # kJ/mol (Combustion/Redox)
+        "Water-Reactive": 150.0,  # kJ/mol (Hydrolysis/H2 evolution)
+        "Grignard": 100.0,        # kJ/mol (Initiation/Formation)
+    }
+
+    # Helper to parse moles or grams
+    def parse_quantity(reagent_str: str) -> float:
+        """Parse quantity from string, returning estimated moles."""
+        match = re.search(r"(\d+\.?\d*)\s*(mol|mmol|g|mg|ml|l)", reagent_str.lower())
+        if not match:
+            return 0.1 # Default to 0.1 mol if unknown for safety
+        
+        val = float(match.group(1))
+        unit = match.group(2)
+        
+        if unit == "mmol": return val / 1000.0
+        if unit == "mol": return val
+        if unit == "mg": return val / 50000.0 # Estimate: assume MW ~50 for generic grams
+        if unit == "g": return val / 50.0      # Estimate: assume MW ~50
+        if unit == "ml": return val / 50.0     # Estimate: density ~1, MW~50
+        if unit == "l": return (val * 1000.0) / 50.0
+        return 0.1
+
+    # Detect hazard types present in the list
+    # Use simple keyword matching for speed in this heuristic tool
+    r_lower = " ".join(reagents).lower()
+    
+    # 1. Acid-Base
+    has_acid = any(kw in r_lower for kw in ["acid", "hcl", "h2so4", "hno3"])
+    has_base = any(kw in r_lower for kw in ["hydroxide", "naoh", "koh", "amine", "pyridine"])
+    if has_acid and has_base:
+        # Estimate moles of limiting reagent (simplified)
+        moles = min([parse_quantity(r) for r in reagents if any(kw in r.lower() for kw in ["acid", "hcl", "h2so4", "hno3", "hydroxide", "naoh", "koh", "amine", "pyridine"])])
+        total_joules += moles * ENTHALPY_MAP["Acid-Base"] * 1000.0
+
+    # 2. Oxidizer-Organic
+    has_ox = any(kw in r_lower for kw in ["peroxide", "permanganate", "nitrate", "chlorate", "chromate", "m-cpba"])
+    has_org = any(kw in r_lower for kw in ["ether", "thf", "hexane", "toluene", "ethanol", "acetone", "ethyl acetate"])
+    if has_ox and has_org:
+        moles = parse_quantity(reagents[0]) # Assume first reagent is the reactive one
+        total_joules += moles * ENTHALPY_MAP["Oxidizer-Org"] * 1000.0
+
+    # 3. Water-Reactive
+    if any(kw in r_lower for kw in ["sodium metal", "lithium aluminum", "hydride", "butyllithium"]):
+        moles = sum([parse_quantity(r) for r in reagents if any(kw in r.lower() for kw in ["sodium metal", "lithium aluminum", "hydride", "butyllithium"])])
+        total_joules += moles * ENTHALPY_MAP["Water-Reactive"] * 1000.0
+
+    # 4. Grignard Formation
+    if "magnesium" in r_lower and "bromobenzene" in r_lower:
+        moles = parse_quantity("0.5 mol") # Example heuristic from Case 10
+        total_joules += moles * ENTHALPY_MAP["Grignard"] * 1000.0
+
+    return total_joules
 

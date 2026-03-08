@@ -53,18 +53,12 @@ You MUST return a JSON object with EXACTLY this schema:
 
 Important rules:
 - Be conservative: flag anything that COULD be dangerous.
+- Provide ACTIONABLE recommendations: For every High or Critical risk, suggest a specific engineering control (e.g., 'Perform in a glovebox', 'Use Schlenk line', 'Add ice bath', 'Use blast shield'). 
+- Only use 'CRITICAL' risk with NO recommendation if the reaction is inherently unfixable (e.g., illegal synthesis, missing fume hood for lethal gas).
 - Consider the lab environment context (e.g., broken fume hood → all volatile
   operations become HIGH risk).
-- Use PubChem data as evidence. If a reagent has high toxicity (low LD50),
-  flag it explicitly.
-- If the Reactive Incompatibilities section reports CRITICAL issues, your
-  overall_risk MUST be "critical" and is_safe MUST be false.
+- Use PubChem data as evidence. 
 - Return ONLY valid JSON, no markdown fences, no commentary.
-
-Governance Posture:
-- Academic (Relaxed): Focus on extreme hazards; tolerate minor MSDS warnings if mitigation exists.
-- Industrial (Strict): Standard compliance; flag all high-risk reagents even with mitigation.
-- Regulated (Veto-Heavy): Zero tolerance; flag any medium-risk issue as a potential showstopper.
 """
 
 
@@ -111,7 +105,12 @@ class ToxicologistAgent(BaseAgent):
         tox_data, incompatibility_data = await asyncio.to_thread(self._gather_reagent_data, plan, cache)
 
         # 2. Build LLM prompt with plan + real data + environment
-        user_message = self._build_review_prompt(plan, tox_data, incompatibility_data, environment, previous_rejection_reasoning)
+        from chemconsensus.tools.reaction import estimate_reaction_energy
+        all_reagent_strings = [f"{r.name} ({r.quantity})" for r in plan.all_reagents]
+        total_joules = estimate_reaction_energy(all_reagent_strings)
+        total_mass_g = plan.estimate_total_mass_g()
+
+        user_message = self._build_review_prompt(plan, tox_data, incompatibility_data, environment, previous_rejection_reasoning, total_joules, total_mass_g)
 
         # 3. Ask the LLM for safety assessment
         raw = await self.acall_openai(
@@ -233,7 +232,8 @@ class ToxicologistAgent(BaseAgent):
         # Check for reaction incompatibilities step-by-step
         self.log("  Checking for chemical incompatibilities in each step...")
         for i, step in enumerate(plan.steps):
-            step_reagents = [r.name for r in step.reagents]
+            # Include quantity/concentration in the name string so the rule engine can see it
+            step_reagents = [f"{r.name} ({r.quantity})" for r in step.reagents]
             if len(step_reagents) >= 2:
                 issues = check_incompatibilities(step_reagents, cache)
                 if issues:
@@ -247,7 +247,7 @@ class ToxicologistAgent(BaseAgent):
             steps_data = [
                 {
                     "step_number": s.step_number,
-                    "reagents": [{"name": r.name} for r in s.reagents],
+                    "reagents": [{"name": r.name, "quantity": r.quantity} for r in s.reagents],
                     "description": s.description,
                 }
                 for s in plan.steps
@@ -269,23 +269,10 @@ class ToxicologistAgent(BaseAgent):
         incompatibility_data: dict[int, list[str]],
         environment: EnvironmentContext,
         previous_rejection_reasoning: str | None = None,
+        total_joules: float = 0.0,
+        total_mass_g: float = 0.0,
     ) -> str:
-        """Build the user message for the LLM review.
-
-        Constructs a comprehensive prompt including the parsed synthesis plan,
-        gathered toxicity and incompatibility data, the laboratory environment
-        context, and any feedback from the Arbiter in previous rounds.
-
-        Args:
-            plan: The final synthesis plan.
-            tox_data: Dictionary containing toxicity profiles for each reagent.
-            incompatibility_data: Dictionary of detected chemical hazards.
-            environment: Contextual laboratory environment data.
-            previous_rejection_reasoning: Optional reasoning from prior Arbiter rejections.
-
-        Returns:
-            The complete, formatted prompt string to send to the LLM.
-        """
+        """Build the user message for the LLM review (Scale-Aware)."""
         plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
         env_json = environment.model_dump_json(indent=2)
         tox_json = json.dumps(tox_data, indent=2, ensure_ascii=False)
@@ -293,10 +280,15 @@ class ToxicologistAgent(BaseAgent):
 
         prompt = (
             f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"
+            f"## Scale-Aware Metrics\n"
+            f"- Estimated Energy Potential: {total_joules:.1f} Joules\n"
+            f"- Estimated Total Reagent Mass: {total_mass_g:.1f} grams\n"
+            f"- SCALE CLASSIFICATION:\n"
+            f"  * < 500 J / < 1g: **Microscale** (Reduced severity for most toxicity/fire warnings)\n"
+            f"  * 500 J - 50kJ / 1g - 500g: **Laboratory Scale** (Standard MSDS adherence)\n"
+            f"  * > 50kJ / > 500g: **Pilot/Pilot-Large** (Aggressive toxicity and runaway potential)\n\n"
             f"## PubChem Toxicity Data for Each Reagent\n```json\n{tox_json}\n```\n\n"
             f"## Reactive Incompatibilities Detected\n```json\n{incompatibility_json}\n```\n"
-            f"(If empty, no known immediate incompatibilities were detected by the sandbox rule engine, "
-            f"but you should still verify.)\n\n"
             f"## Laboratory Environment\n```json\n{env_json}\n```\n\n"
         )
         if previous_rejection_reasoning:
