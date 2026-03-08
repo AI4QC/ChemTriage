@@ -33,15 +33,23 @@ class WeChatNotifier:
             return False
             
         try:
-            # Most webhooks (e.g., WeCom) accept JSON payloads
-            payload = {
-                "msgtype": "markdown",
-                "markdown": {
-                    "content": markdown_report
+            if "sctapi.ftqq.com" in self.webhook_url:
+                # ServerChan payload format requires form data (title and desp)
+                payload = {
+                    "title": "🚨 ChemConsensus 危急阻断警报",
+                    "desp": markdown_report
                 }
-            }
-            # Add timeout to ensure it doesn't block the main thread indefinitely
-            response = requests.post(self.webhook_url, json=payload, timeout=5.0)
+                # Add timeout to ensure it doesn't block the main thread indefinitely
+                response = requests.post(self.webhook_url, data=payload, timeout=5.0)
+            else:
+                # Standard WeCom / Enterprise WeChat JSON payload format
+                payload = {
+                    "msgtype": "markdown",
+                    "markdown": {
+                        "content": markdown_report
+                    }
+                }
+                response = requests.post(self.webhook_url, json=payload, timeout=5.0)
             response.raise_for_status()
             logger.info("Successfully dispatched WeChat alert.")
             return True

@@ -125,6 +125,9 @@ class Config:
     glovebox_operational: bool = True
     lab_budget: float = 1000.0
 
+    # WeChat Notification
+    wechat_webhook_url: str = ""
+
     @classmethod
     def from_env(cls, env_file: str | Path | None = None) -> Config:
         """Load configuration from environment variables and .env file."""
@@ -187,6 +190,7 @@ class Config:
             fume_hood_operational=os.getenv("FUME_HOOD_OPERATIONAL", "true").lower() == "true",
             glovebox_operational=os.getenv("GLOVEBOX_OPERATIONAL", "true").lower() == "true",
             lab_budget=float(os.getenv("LAB_BUDGET", "1000.0")),
+            wechat_webhook_url=os.getenv("WECHAT_WEBHOOK_URL", ""),
         )
 
     @property

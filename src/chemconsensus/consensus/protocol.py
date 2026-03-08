@@ -64,7 +64,14 @@ class ConsensusProtocol:
         self.arbiter = ArbiterAgent(config)
         self.router = RouterAgent(config)
         self.iot_gateway = iot_gateway
-        self.notifier = notifier
+        
+        # Automatically initialize WeChat notifier if URL is provided in config
+        if notifier:
+            self.notifier = notifier
+        elif config.wechat_webhook_url:
+            self.notifier = WeChatNotifier(webhook_url=config.wechat_webhook_url)
+        else:
+            self.notifier = None
         
         if safety_committee is None:
             self.safety_committee = [
