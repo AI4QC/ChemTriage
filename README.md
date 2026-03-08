@@ -17,7 +17,7 @@
 
 ## Overview
 
-ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneous AI agents to ensure chemical synthesis plans are safe before execution. Instead of relying on a single LLM's internal knowledge, the framework employs a **7-agent dynamic pipeline**:
+ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneous AI agents to ensure chemical synthesis plans are safe before execution. Instead of relying on a single LLM's internal knowledge, the framework employs an **8-agent dynamic orchestration pipeline**:
 
 - **🧪 Planner Agent** — generates structured synthesis plans
 - **🚦 RouterManager (Meta-Agent)** — dynamically parses tasks to skip unneeded agents and save latency/tokens
@@ -222,10 +222,10 @@ Apache License 2.0 — see [LICENSE](LICENSE) for details.
 
 ## 概述
 
-ChemConsensus 采用 **提案-批评-修正（Propose-Critique-Refine）** 共识循环，利用异构 AI 智能体确保化学合成方案在执行前的安全性。系统不依赖单个 LLM 的内部知识，而是部署了 **5 个智能体流水线**：
+ChemConsensus 采用 **提案-批评-修正（Propose-Critique-Refine）** 共识循环，利用异构 AI 智能体确保化学合成方案在执行前的安全性。系统不依赖单个 LLM 的内部知识，而是部署了 **8 个智能体全功能流水线**：
 
 - **🧪 规划师（Planner）** — 生成结构化合成方案
-- **🚦 路由管理器 (Meta-Agent)** — 动态解析任务，过滤无关专家以节省成本
+- **🚦 路由管理器 (RouterManager)** — 动态解析任务，过滤无关专家以节省成本
 - **☣️ 毒理学家（Toxicologist）** — 利用 PubChem 实时毒性数据审查化学风险
 - **⚙️ 设备管理员（Instrument Manager）** — 检查设备兼容性和操作极限
 - **📦 物流管理员（Logistics Manager）** — 验证预算、可用性和法规合规性

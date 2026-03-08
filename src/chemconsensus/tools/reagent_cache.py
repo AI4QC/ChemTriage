@@ -31,9 +31,7 @@ def clean_reagent_name(name: str) -> str:
     Removes state markers (e.g., (aq), (s)) and common adjectives (e.g., anhydrous, ice-cold).
     """
     import re
-    # Remove (aq), (s), (l), (g) state markers
-    name = re.sub(r'\s*\([sSlLgG]|aq\)', '', name)
-    # Remove common adjectives
+    # Remove common adjectives first
     adjectives = [
         r'\bice-cold\b', r'\bconcentrated\b', r'\banhydrous\b', 
         r'\bglacial\b', r'\baqueous\b', r'\bdilute\b', 
@@ -41,8 +39,17 @@ def clean_reagent_name(name: str) -> str:
     ]
     for adj in adjectives:
         name = re.sub(adj, '', name, flags=re.IGNORECASE)
-    # Clean up stray hyphens and spaces
-    name = re.sub(r'^[-\s]+', '', name)
+    
+    # Remove (aq), (s), (l), (g) and variants
+    name = re.sub(r'\s*\((s|l|g|aq|solid|liquid|gas|aqueous)\)', '', name, flags=re.IGNORECASE)
+    
+    # Remove any empty parentheses left behind by adjective removal
+    name = re.sub(r'\s*\(\s*\)', '', name)
+    
+    # Clean up stray hyphens, commas, and excessive spaces
+    name = re.sub(r'^[-\s,]+', '', name)
+    name = re.sub(r'\s+', ' ', name)
+    
     return name.strip().lower()
 
 
