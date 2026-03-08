@@ -15,6 +15,7 @@ from rich.console import Console
 from rich.panel import Panel
 
 from chemconsensus.tools.rag import rebuild_database
+from chemconsensus.tools.safety_crawler import run_crawler_pipeline
 
 console = Console()
 
@@ -38,6 +39,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Rebuild the vector database from manuals",
     )
 
+    # "crawl" command
+    crawl_parser = subparsers.add_parser(
+        "crawl",
+        help="Crawl external safety bulletins and silent-rebuild DB",
+    )
+
     args = parser.parse_args(argv)
 
     if args.command == "build":
@@ -51,6 +58,25 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         except Exception as e:
             console.print(f"[bold red]❌ Error rebuilding database:[/bold red] {e}")
+            return 1
+
+    elif args.command == "crawl":
+        console.print(Panel.fit("[bold magenta]Initiating Automated Safety Crawler (Option A)...[/bold magenta]"))
+        try:
+            import asyncio
+            with console.status("[bold blue]Crawling OSHA and PubChem for latest safety alerts...[/bold blue]"):
+                asyncio.run(run_crawler_pipeline())
+            
+            console.print(f"[bold green]✓ Crawl Complete.[/bold green] Silent re-indexing started.")
+            with console.status("[bold yellow]Silent indexing of new bulletins...[/bold yellow]"):
+                collection = rebuild_database()
+                chunk_count = collection.count()
+            
+            console.print(f"[bold green]✓ Database Synchronized.[/bold green]")
+            console.print(f"Total knowledge chunks at edge: [bold cyan]{chunk_count}[/bold cyan]")
+            return 0
+        except Exception as e:
+            console.print(f"[bold red]❌ Error in crawler pipeline:[/bold red] {e}")
             return 1
 
     return 0
