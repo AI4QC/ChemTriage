@@ -83,8 +83,13 @@ class DigitalTwin:
             
             new_temp = self.current_state.temperature_c + delta_t
             
+            # Physical Clamps: prevent numerical divergence and 'cryogenic' bugs
+            # Floor at -50C (unrealistic for lab but prevents catastrophic underflow)
+            TEMP_FLOOR = -50.0 
+            if new_temp < TEMP_FLOOR:
+                new_temp = TEMP_FLOOR
+            
             # Ensure we don't drop below active cooling limit or ambient if no excessive cooling
-            # (Safety clamp to prevent numerical instability or 'cryogenic' bugs)
             if cooling_w == 0 and q_gen_w == 0:
                 # If no active forces, exponentially decay towards ambient
                 if abs(new_temp - AMBIENT_TEMP) < 0.1:
@@ -101,7 +106,7 @@ class DigitalTwin:
                 temperature_c=round(new_temp, 2),
                 pressure_bar=round(new_pressure, 2),
                 stir_rate_rpm=self.current_state.stir_rate_rpm,
-                is_active=new_temp < 150.0 # Shutdown simulation if > 150C
+                is_active=new_temp < 150.0 and new_temp > TEMP_FLOOR # Shutdown if extreme
             )
             self.history.append(self.current_state)
             logger.info(f"Digital Twin Updated: {new_temp:.1f} °C, {new_pressure:.2f} bar")
