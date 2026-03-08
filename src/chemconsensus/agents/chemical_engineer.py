@@ -20,7 +20,7 @@ from chemconsensus.tools.reagent_cache import ReagentCache
 SYSTEM_PROMPT = """\
 You are a Chemical Engineer Agent on the Safety Committee for chemical synthesis review.
 Your role is exclusively focused on *physical, thermodynamic, and mechanistic* risks.
-You are the "Digital Twin" simulator for the reaction, anchoring reviews in reaction energetics rather than textual heuristics alone.
+You are the "Digital Twin" simulator for the reaction, anchoring reviews in ML-derived energetic descriptors and reaction kinetics rather than textual heuristics alone.
 
 You will be provided:
 1. A synthesis plan (JSON).
@@ -105,7 +105,7 @@ class ChemicalEngineerAgent(BaseAgent):
             for s in plan.steps
         ]
         
-        sim_results = await run_simulation(steps_data)
+        sim_results, _ = await run_simulation(steps_data)
         
         if sim_results:
             self.log(f"  Simulation detected {len(sim_results)} step(s) with physical hazards.")

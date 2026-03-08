@@ -4,6 +4,7 @@ import os
 from typing import Any
 
 from chemconsensus.agents.base import BaseAgent
+from chemconsensus.agents.edge_filter import ActivityDetector
 from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext, SafetyReport, SafetyIssue, RiskLevel
 
 logger = logging.getLogger(__name__)
@@ -80,9 +81,23 @@ class VisionGuardAgent(BaseAgent):
         frames_b64 = environment.vision_video_frames_b64
         
         # Fallback to single frame if legacy format is used
-        if not frames_b64 and environment.vision_frame_b64:
-            frames_b64 = [environment.vision_frame_b64]
-            
+        # Edge Computing: If a raw laboratory feed is provided, run the local detector
+        if environment.raw_video_path and not video_path:
+            self.log("Raw laboratory feed detected. Initializing Edge Filter...", style="dim")
+            detector = ActivityDetector(sensitivity=0.6)
+            video_path = detector.filter_video_to_clip(environment.raw_video_path)
+            if video_path:
+                self.log(f"  Edge Filter successfully compressed raw feed into activity clip: {os.path.basename(video_path)}", style="green")
+            else:
+                self.log("  Edge Filter found no significant activity in raw feed. Skipping VLM analysis.", style="yellow")
+                return SafetyReport(
+                    agent_name="VisionGuard",
+                    overall_risk=RiskLevel.LOW,
+                    issues=[],
+                    is_safe=True,
+                    summary="Edge detector found no safety-relevant motion in raw feed."
+                )
+
         if not frames_b64 and not video_path:
             self.log("No vision frames or video provided. Skipping visual inspection (assuming blind-pass).", style="yellow")
             return SafetyReport(

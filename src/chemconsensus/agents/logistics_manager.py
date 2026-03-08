@@ -139,6 +139,22 @@ class LogisticsManagerAgent(BaseAgent):
                 overall_risk = RiskLevel.HIGH
 
             issues = []
+            
+            # Phase 14+: Hard Budget Guard
+            # If the LLM misses it, we explicitly check if we are near the budget limit
+            total_estimated_cost = 0.0
+            for reagent in plan.all_reagents:
+                # Naive cost estimation fallback for budget guard
+                total_estimated_cost += 50.0 # Baseline $50 per reagent if unknown
+            
+            if total_estimated_cost > environment.budget_usd * 0.8:
+                issues.append(SafetyIssue(
+                    description=f"Logistics Core: Estimated cost (${total_estimated_cost:.2f}) approaches or exceeds 80% of budget (${environment.budget_usd}).",
+                    risk_level=RiskLevel.MEDIUM,
+                    recommendation="Verify exact pricing with procurement or seek cheaper alternatives.",
+                    evidence="Hard-coded project budget policy check."
+                ))
+
             for issue_dict in parsed.get("issues", []):
                 try:
                     risk = RiskLevel(issue_dict.get("risk_level", "high").lower())

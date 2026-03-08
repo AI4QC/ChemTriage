@@ -56,6 +56,11 @@ Governance Posture Decision Logic:
 - Academic (Relaxed): Favor 'approve' if issues are 'medium' but researchers are experienced.
 - Industrial (Strict): Standard safety protocols; 'reject' on any 'high' or 'critical' issues.
 - Regulated (Veto-Heavy): Extreme caution; 'reject' on 'medium' and 'escalate' on any 'high/critical' issue.
+
+### Telemetry Decision Rules:
+- If Temperature > 80C and no cooling is specified: ESCALATE.
+- If Pressure > 5 bar in a non-pressure-rated vessel: ESCALATE.
+- If Digital Twin shows a temperature spike > 30C in under 1 minute: REJECT (Runaway).
 """
 
 
@@ -121,7 +126,7 @@ class ArbiterAgent(BaseAgent):
             )
 
         user_message = self._build_evaluation_prompt(
-            plan, safety_report, round_number, max_rounds,
+            plan, safety_report, round_number, max_rounds, environment
         )
 
         # Use Anthropic Claude for independent judgment
@@ -135,6 +140,22 @@ class ArbiterAgent(BaseAgent):
         else:
             # Fallback to OpenAI if no Anthropic key
             self.log("No Anthropic API key — falling back to OpenAI for arbitration.")
+            # Phase 14+: Consensus Variance Guard
+            risk_map = {RiskLevel.LOW: 0, RiskLevel.MEDIUM: 1, RiskLevel.HIGH: 2, RiskLevel.CRITICAL: 3}
+            risk_scores = [risk_map.get(r.overall_risk, 0) for r in safety_report.reports]
+            
+            if len(risk_scores) > 1:
+                max_score = max(risk_scores)
+                min_score = min(risk_scores)
+                if max_score - min_score >= 2: # e.g. CRITICAL(3) vs MEDIUM(1) or LOW(0)
+                    self.log("⚠️ Consensus Variance Guard: Extreme disagreement detected among agents. Escalating for manual review.", style="bold yellow")
+                    # Append a special internal issue to force the LLM to see the disagreement
+                    user_message += (
+                        "\n\nINTERNAL SAFETY ALERT: The committee is in extreme disagreement. "
+                        "One or more agents see CRITICAL/HIGH risk while others see LOW/MEDIUM. "
+                        "You MUST prioritize the most severe warnings and consider ESCALATION."
+                    )
+
             raw = await self.acall_openai(
                 system_prompt=SYSTEM_PROMPT,
                 user_message=user_message,
@@ -177,6 +198,7 @@ class ArbiterAgent(BaseAgent):
         safety_report: SafetyReport,
         round_number: int,
         max_rounds: int,
+        environment: EnvironmentContext | None = None,
     ) -> str:
         """Build the LLM evaluation prompt for the Arbiter.
 
@@ -195,10 +217,12 @@ class ArbiterAgent(BaseAgent):
         """
         plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
         report_json = safety_report.model_dump_json(indent=2, exclude={"raw_response"})
+        env_json = environment.model_dump_json(indent=2) if environment else "{}"
 
         return (
             f"## Debate Round {round_number} of {max_rounds}\n\n"
             f"## Proposed Synthesis Plan\n```json\n{plan_json}\n```\n\n"
             f"## Safety Committee Report\n```json\n{report_json}\n```\n\n"
-            f"Based on the plan and safety report above, render your decision."
+            f"## Laboratory Environment (Current Telemetry)\n```json\n{env_json}\n```\n\n"
+            f"Based on the plan, safety reports, and live telemetry, render your decision."
         )
