@@ -99,7 +99,7 @@ class EnvironmentContext(BaseModel):
     raw_video_path: str | None = Field(default=None, description="Full raw laboratory feed to be processed by the Edge Filter")
     safety_template: str = Field(default="Industrial (Strict)", description="Governing safety posture (Academic/Industrial/Regulated)")
     safety_tier: SafetyTier = Field(default=SafetyTier.INDUSTRIAL, description="Sensitivity level for risk reporting")
-    is_master_researcher: bool = Field(default=False, description="Whether the operator has 'Master' privileges to bypass certain escalations")
+    is_master_researcher: bool = Field(default=False, description="Whether the operator has 'Master' privileges to bypass conservative escalations for non-critical risks")
     additional_constraints: list[str] = Field(default_factory=list, description="Other constraints")
 
 
@@ -146,8 +146,8 @@ class ConsensusResult(BaseModel):
     decision: ConsensusDecision = Field(description="Final decision")
     rounds_taken: int = Field(description="Number of debate rounds")
     final_plan: SynthesisPlan | None = Field(default=None, description="Approved/revised plan")
-    safety_scorecard: dict[str, float] = Field(default_factory=dict, description="Normalized risk scores")
-    risk_entropy_score: float = Field(default=0.0, description="Weighted aggregate risk metric [0-100]")
+    safety_scorecard: dict[str, float] = Field(default_factory=dict, description="Normalized risk scores (0-100) across Physical, Tox, Reg, and Sim dimensions")
+    risk_entropy_score: float = Field(default=0.0, description="Weighted aggregate risk metric [0-100] factoring in simulation confidence")
     safety_reports: list[SafetyReport] = Field(default_factory=list, description="All agent reports")
     arbiter_reasoning: str = Field(default="", description="Arbiter's reasoning for the decision")
     human_alert_message: str = Field(default="", description="Message for human if escalated")

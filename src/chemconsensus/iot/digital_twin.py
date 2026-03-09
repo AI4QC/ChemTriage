@@ -38,30 +38,38 @@ class DigitalTwin:
     """
     
     def __init__(self):
-        """Initialize the DigitalTwin with baseline conditions."""
-        self.u_val = 5.0 # Default heat transfer coefficient
+        """Initialize the DigitalTwin with baseline conditions and physical constants."""
+        self.u_val = 5.0 # Global heat transfer coefficient (W/K)
         self.reset()
         self._lock = asyncio.Lock()
 
     def reset(self):
-        """Reset the lab state to baseline conditions.
+        """Reset the laboratory state and history to baseline conditions.
         
-        Mandatory call at the start of each consensus round to ensure 
-        state isolation and prevent cross-contamination of simulation data.
+        This must be called at the start of every consensus round to ensure
+        simulation isolation and prevent cross-contamination of states.
         """
         self.current_state = LabState()
         self.history: list[LabState] = [self.current_state]
 
     def get_full_history(self) -> list[dict]:
-        """Return the complete simulation history for audit logging."""
+        """Return the complete simulation history as a list of dictionaries.
+        
+        Returns:
+            list[dict]: A dump of all recorded LabState telemetry points.
+        """
         return [vars(s) for s in self.history]
 
     async def calibrate(self, actual_temp: float, dt_seconds: float = 60.0):
-        """Perform adaptive bias correction based on real-world feedback.
+        """Perform adaptive online calibration of physical constants.
         
-        Calculates the discrepancy between predicted and actual temperature
-        to adjust the heat transfer coefficient (U_VAL). This closes
-        the 'simulation-to-reality' gap via online learning.
+        Adjusts the Heat Transfer Coefficient (U_VAL) based on the discrepancy
+        between predicted and actual reactor temperature. This effectively
+        closes the 'simulation-to-reality' gap via proportional feedback.
+        
+        Args:
+            actual_temp (float): The actual temperature reading from the real-world sensor.
+            dt_seconds (float): Observation window. Default: 60s.
         """
         async with self._lock:
             predicted_temp = self.current_state.temperature_c

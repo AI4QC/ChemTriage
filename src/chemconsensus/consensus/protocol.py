@@ -93,20 +93,27 @@ class ConsensusProtocol:
         else:
             self.safety_committee = safety_committee
 
-    async def arun(
+    async def evaluate_plan(
         self,
-        instruction: str,
+        plan: SynthesisPlan,
         environment: EnvironmentContext | None = None,
         status_callback: Any = None,
     ) -> ConsensusResult:
-        """Execute the full consensus loop (async).
-
+        """Execute the multi-round safety consensus protocol.
+        
+        This is the core orchestration loop that manages:
+        1. Dynamic Routing (skipping unneeded experts).
+        2. High-fidelity Simulation via Digital Twin with Adaptive Calibration.
+        3. Parallel Safety Committee Review.
+        4. Multi-round Arbitration with Mitigation Verification and Risk Entropy.
+        
         Args:
-            instruction: Natural-language chemical synthesis instruction.
-            environment: Optional lab environment context.
-
+            plan (SynthesisPlan): The initial chemical synthesis plan.
+            environment (EnvironmentContext): Lab context (Tier, Master Mode, Sensors).
+            status_callback (callable): Optional UI hook for live progress updates.
+            
         Returns:
-            ConsensusResult containing final decision and all reports.
+            ConsensusResult: The final outcome with scorecard, entropy, and history.
         """
         max_rounds = self.config.max_consensus_rounds
         if environment is None:

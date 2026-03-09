@@ -33,6 +33,10 @@ ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneo
 - **Digital Twin Simulation** — reagent-aware stateful simulation tracking temperature and pressure trajectories via real-time feedback loops
 - **Adversarial Consensus Variance Guard** — Arbiter-level variance detection to escalate expert dissonance (e.g., CRITICAL vs LOW) for human review
 - **Automated Knowledge Crawler** — background ingestion of OSHA and PubChem safety bulletins via `chemconsensus-rag crawl`
+- **Active Mitigation Verification** — Arbiter-level "closing the loop" to verify that Planner explicitly implemented previous safety directives
+- **Adaptive Bias Correction** — Digital Twin automatically adjusts its heat transfer coefficient (`u_val`) based on real-world sensor discrepancies
+- **Numeric Risk Entropy** — Quantified 0-100 aggregate safety metric balancing physical, toxic, and regulatory risks against simulation confidence
+- **Posture Control (Master Mode)** — Privilege escalation for trusted researchers to bypass conservative thresholds for non-critical risks
 - **Mechanistic Priors** — Phase 14/16 anchoring of safety reviews in physical energetics and exhaustive radical stability checks (Fulminates, Azides, Ozonides, etc.)
 - **Laboratory Governance GUI** — Phase 15 Streamlit dashboard with 3D molecular manifold and adversarial consensus visualization (Mermaid)
 - **Hard Hardware Veto** — deterministic SMARTS-based kill-switch logic that bypasses LLM reasoning for explosive motifs
