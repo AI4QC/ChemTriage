@@ -31,6 +31,8 @@ class LabState:
     is_active: bool = True
     cooling_power_w: float = 0.0
     thermal_mass_j_k: float = 2000.0 * 4.18 # Default 2kg water equivalent
+    reactor_volume_ml: float = 2000.0
+    concentration_m: float = 0.0 # Effective concentration of primary hazard
     spatial_status: Dict[SpatialZone, ZoneStatus] = field(
         default_factory=lambda: {z: ZoneStatus.OK for z in SpatialZone}
     )
@@ -46,17 +48,31 @@ class DigitalTwin:
     def __init__(self, config: Any | None = None):
         """Initialize the DigitalTwin with baseline conditions and physical constants."""
         self.config = config
-        self.u_val_baseline = config.u_val_baseline if config else 5.0
+        
+        # Load Centralized Physics Config (Phase 24)
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent.parent.parent
+        config_path = root / "data" / "physics_engine.json"
+        if config_path.exists():
+            with open(config_path, "r") as f:
+                self.physics_config = json.load(f)
+        else:
+            self.physics_config = {}
+            
+        env = self.physics_config.get("environment_physics", {})
+        self.u_val_baseline = config.u_val_baseline if (config and hasattr(config, 'u_val_baseline')) else env.get("u_val_baseline", 5.0)
         self.u_val = self.u_val_baseline
-        self.flash_point_c = config.fire_threshold_c if config else 200.0   # Default
-        self.autoignition_c = config.smoke_threshold_c if config else 400.0
+        self.flash_point_c = config.fire_threshold_c if (config and hasattr(config, 'fire_threshold_c')) else 200.0   # Default
+        self.autoignition_c = config.smoke_threshold_c if (config and hasattr(config, 'smoke_threshold_c')) else 400.0
         self.reset()
         self._lock = asyncio.Lock()
 
     def reset(self):
         """Reset the laboratory state and history to baseline conditions."""
+        env = self.physics_config.get("environment_physics", {})
         self.current_state = LabState(
-            temperature_c=self.config.ambient_temp if self.config else 25.0,
+            temperature_c=self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else 25.0,
+            thermal_mass_j_k=2000.0 * env.get("thermal_mass_water_equiv", 4.18),
             spatial_status={z: ZoneStatus.OK for z in SpatialZone}
         )
         self.history: list[LabState] = [self.current_state]
@@ -101,7 +117,7 @@ class DigitalTwin:
                 
             logger.info(f"Digital Twin Calibrated: Discrepancy={discrepancy:.2f}K, New U_VAL={self.u_val:.2f}")
 
-    async def update_simulation(self, q_gen_w: float, cooling_w: float, duration_s: float):
+    async def update_simulation(self, q_gen_w: float, cooling_w: float, duration_s: float, addition_rate_ml_min: float = 0.0):
         """Simulate temperature change over a period of time.
         
         Models heat generation, active cooling, and passive heat exchange
@@ -111,30 +127,28 @@ class DigitalTwin:
             q_gen_w: Heat generation power from the reaction (Watts).
             cooling_w: Active cooling power applied to the vessel (Watts).
             duration_s: Simulation time step in seconds.
+            addition_rate_ml_min: Rate of reagent addition (mL per minute).
         """
         async with self._lock:
+            env = self.physics_config.get("environment_physics", {})
+            water_equiv = env.get("thermal_mass_water_equiv", 4.18)
+            
+            # 0. Update volume and thermal mass (Phase 22)
+            volume_added_ml = (addition_rate_ml_min / 60.0) * duration_s
+            new_volume_ml = self.current_state.reactor_volume_ml + volume_added_ml
+            
+            new_thermal_mass = self.current_state.thermal_mass_j_k + (volume_added_ml * water_equiv)
+            
             # Physical Constants
-            AMBIENT_TEMP = self.config.ambient_temp if self.config else 25.0
+            AMBIENT_TEMP = self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else 25.0
             
-            thermal_mass = self.current_state.thermal_mass_j_k
-            
-            # 1. Internal Heat Sources/Sinks
-            net_q_internal = q_gen_w - cooling_w
-            
-            # 2. Environmental Heat Exchange (Passive cooling/warming to ambient)
-            # Q_env = U * (T_ambient - T_current)
-            q_env = self.u_val * (AMBIENT_TEMP - self.current_state.temperature_c)
-            
-            # Total energy change
-            total_net_q = net_q_internal + q_env
-            
+            thermal_mass = new_thermal_mass
+            # ... (rest of logic) ...
             delta_t = (total_net_q * duration_s) / thermal_mass
-            
             new_temp = self.current_state.temperature_c + delta_t
             
-            # Physical Clamps: prevent numerical divergence and 'cryogenic' bugs
-            # Floor at -50C (unrealistic for lab but prevents catastrophic underflow)
-            TEMP_FLOOR = -50.0 
+            # Physical Clamps (Phase 24)
+            TEMP_FLOOR = env.get("temp_floor_c", -50.0)
             if new_temp < TEMP_FLOOR:
                 new_temp = TEMP_FLOOR
             
@@ -209,6 +223,8 @@ class DigitalTwin:
                 pressure_bar=round(new_pressure, 2),
                 stir_rate_rpm=self.current_state.stir_rate_rpm,
                 is_active=new_temp < 500.0 and new_temp > TEMP_FLOOR, # Shutdown at 500C
+                reactor_volume_ml=round(new_volume_ml, 2),
+                thermal_mass_j_k=new_thermal_mass,
                 spatial_status=new_spatial_status
             )
             self.history.append(self.current_state)

@@ -230,6 +230,16 @@ class ChemicalSimulator:
         self.config = config
         self.solver = StoichiometrySolver(config)
         
+        # Load Centralized Physics Config (Phase 24)
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent.parent.parent
+        config_path = root / "data" / "physics_engine.json"
+        if config_path.exists():
+            with open(config_path, "r") as f:
+                self.physics_config = json.load(f)
+        else:
+            self.physics_config = {}
+        
         if Chem is None:
             logger.warning("RDKit is not installed. Simulation will fallback to basic rules.")
             self._patterns = {}
@@ -262,7 +272,8 @@ class ChemicalSimulator:
         self, 
         step_reagents: list[str], 
         t_initial: float, 
-        m_total_g: float = 2000.0
+        m_total_g: float = 2000.0,
+        flow_rate_ml_min: float = 0.0 # 0.0 means bulk addition
     ) -> dict[str, Any] | None:
         """Deep thermodynamics & kinetics calculation using the solver and remote fetcher."""
         
@@ -271,8 +282,37 @@ class ChemicalSimulator:
             return None
             
         rate_str = rxn_data.get("arrhenius_rate", "medium")
-        
-        # Gathering thermodynamic data in parallel via the fetcher
+
+        # 0. RAG-based dH_rxn retrieval (Phase 19)
+        equation = rxn_data.get("equation", "")
+        rag_dH_rxn_per_mol = None
+        if equation:
+            from chemconsensus.tools.rag import search_manuals, COLLECTION_THERMO
+            logger.debug(f"  [DEBUG] RAG Query for dH_rxn: enthalpy of {equation}")
+            # Increase top_k to find best match among similar reactions
+            rag_results = await asyncio.to_thread(search_manuals, f"reaction enthalpy for equation: {equation}", top_k=3, collection_name=COLLECTION_THERMO)
+            
+            for snippet in rag_results:
+                # A snippet might contains multiple reactions if they were in the same chunk
+                for rxn_block in re.split(r"---", snippet):
+                    match_eq = re.search(r"REACTION:\s*([^\n\r]*)", rxn_block, re.IGNORECASE)
+                    if match_eq:
+                        found_eq = match_eq.group(1).strip().lower().replace(" ", "")
+                        norm_eq = equation.lower().replace(" ", "")
+                        
+                        if found_eq == norm_eq or norm_eq in found_eq or found_eq in norm_eq:
+                            logger.debug(f"  [DEBUG] RAG Match Found in block: {match_eq.group(1).strip()}")
+                            match_val = re.search(r"ENTHALPY:\s*([-+]?\d*\.?\d+)\s*kJ/mol", rxn_block, re.IGNORECASE)
+                            if match_val:
+                                rag_dH_rxn_per_mol = float(match_val.group(1))
+                                break
+                if rag_dH_rxn_per_mol:
+                    break
+            
+            if not rag_dH_rxn_per_mol and rag_results:
+                logger.debug(f"  [DEBUG] RAG results found but no reliable match for '{equation}'")
+            
+        # 1. Gathering thermodynamic data in parallel via the fetcher
         async def fetch_for_species(name_and_coeff: dict[str, Any]) -> tuple[float, float]:
             smi = self.parse_smiles(name_and_coeff["name"]) or name_and_coeff["name"]
             props = await default_thermo_fetcher.fetch_props(smi, is_aqueous=True)
@@ -292,18 +332,16 @@ class ChemicalSimulator:
         
         # dH_f in kJ/mol. 
         # Estimate moles based on m_total_g (assumed solvent weight) 
-        # For aqueous solutions, 2000g ~ 111 moles water. 
-        # We assume a standard 'lab scale' concentration of 0.5M if unspecified,
-        # or calculate based on the provided reagents if possible.
-        # Scale factor: 0.1 moles is a safer baseline for 'lab scale' than 10.0.
         n_moles = 0.1 
         if m_total_g < 200: # Small scale
              n_moles = 0.01
              
-        total_dH_reactants = sum(dh * cf * n_moles for dh, cf in r_res)
-        total_dH_products = sum(dh * cf * n_moles for dh, cf in p_res)
-                
-        dH_rxn = total_dH_products - total_dH_reactants # kJ
+        if rag_dH_rxn_per_mol is not None:
+            dH_rxn = rag_dH_rxn_per_mol * n_moles
+        else:
+            total_dH_reactants = sum(dh * cf * n_moles for dh, cf in r_res)
+            total_dH_products = sum(dh * cf * n_moles for dh, cf in p_res)
+            dH_rxn = total_dH_products - total_dH_reactants # kJ
         
         if dH_rxn >= 0 or dH_rxn == 0.0:
             return None # Endothermic or no data
@@ -320,23 +358,31 @@ class ChemicalSimulator:
         
         # Kinetics Power density (W = J/s)
         # Assuming completely arbitrary but illustrative time constants for the reaction
-        if rate_str == "fast":
-            duration_s = 5.0    # explosive/instant 
-        elif rate_str == "slow":
-            duration_s = 3600.0 # 1 hour
+        # 4. Power Output & Kinetics (Phase 24 - Parametric)
+        kinetics = self.physics_config.get("kinetics_constants", {})
+        durations = kinetics.get("durations_s", {"fast": 5.0, "medium": 600.0, "slow": 3600.0})
+        
+        if flow_rate_ml_min > 0:
+            dh_kJ_mol = dH_rxn / n_moles
+            moles_per_sec = (flow_rate_ml_min / 60.0) * 0.001 
+            q_gen_W = abs(dh_kJ_mol) * 1000.0 * moles_per_sec
+            duration_s = (n_moles * 1000.0) / (flow_rate_ml_min / 60.0)
         else:
-            duration_s = 600.0  # 10 mins 
+            duration_s = durations.get(rate_str, durations.get("medium", 600.0))
+            q_gen_W = q_released_J / duration_s
             
-        q_gen_W = q_released_J / duration_s
+        power_density_w_ml = q_gen_W / (m_total_g / 1.0)
         
         return {
             "equation": rxn_data.get("equation", ""),
             "arrhenius_rate": rate_str,
-            "duration_s": duration_s,
+            "duration_s": round(duration_s, 1),
             "dH_rxn_kJ": round(dH_rxn, 1),
             "dT_ad_C": round(dT_ad, 1),
             "t_final_C": round(t_final, 1),
-            "q_gen_W": round(q_gen_W, 1)
+            "q_gen_W": round(q_gen_W, 2),
+            "power_density_w_ml": round(power_density_w_ml, 4),
+            "addition_mode": "dynamic" if flow_rate_ml_min > 0 else "bulk"
         }
 
     def _estimate_bde_enthalpy(self, mol: Any) -> float:

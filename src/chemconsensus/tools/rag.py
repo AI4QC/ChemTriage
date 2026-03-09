@@ -61,10 +61,14 @@ _TOP_K = 5
 
 COLLECTION_MANUALS = "equipment_manuals"
 COLLECTION_SOPS = "emergency_sops"
+COLLECTION_THERMO = "reaction_enthalpies"
+COLLECTION_EXPERIENCE = "simulation_experience"
 
 _COLLECTION_MAP = {
     COLLECTION_MANUALS: _DATA_DIR / "manuals",
     COLLECTION_SOPS: _DATA_DIR / "sops",
+    COLLECTION_THERMO: _DATA_DIR / "thermo",
+    COLLECTION_EXPERIENCE: _DATA_DIR / "thermo" / "experience",
 }
 
 # Module-level caches to avoid reloading the embedding model and Chroma client
@@ -155,8 +159,8 @@ def _load_documents(manuals_dir: Path) -> list[dict[str, Any]]:
     documents: list[dict[str, Any]] = []
 
     for filepath in sorted(manuals_dir.iterdir()):
-        if filepath.suffix == ".txt":
-            logger.info("Loading TXT manual: %s", filepath.name)
+        if filepath.suffix in [".txt", ".md"]:
+            logger.info("Loading %s manual: %s", filepath.suffix[1:].upper(), filepath.name)
             text = filepath.read_text(encoding="utf-8")
         elif filepath.suffix == ".pdf":
             logger.info("Loading PDF manual: %s", filepath.name)
