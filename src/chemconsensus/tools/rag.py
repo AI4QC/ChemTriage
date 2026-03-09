@@ -52,20 +52,26 @@ def _find_project_root() -> Path:
 
 
 _ROOT_DIR = _find_project_root()
-_MANUALS_DIR = _ROOT_DIR / "data" / "manuals"
+_DATA_DIR = _ROOT_DIR / "data"
 _DB_DIR = _ROOT_DIR / "data" / "db"
-_COLLECTION_NAME = "equipment_manuals"
 _EMBEDDING_MODEL = "Qwen/Qwen3-Embedding-0.6B"
 _CHUNK_SIZE = 800
 _CHUNK_OVERLAP = 150
 _TOP_K = 5
 
+COLLECTION_MANUALS = "equipment_manuals"
+COLLECTION_SOPS = "emergency_sops"
+
+_COLLECTION_MAP = {
+    COLLECTION_MANUALS: _DATA_DIR / "manuals",
+    COLLECTION_SOPS: _DATA_DIR / "sops",
+}
+
 # Module-level caches to avoid reloading the embedding model and Chroma client
 _cached_ef: SentenceTransformerEmbeddingFunction | None = None
 _cached_client: chromadb.PersistentClient | None = None
-_cached_collection: chromadb.Collection | None = None
-_cached_bm25: BM25Okapi | None = None
-_cached_bm25_ids: list[str] | None = None
+_cached_collections: dict[str, chromadb.Collection] = {}
+_cached_bm25_data: dict[str, tuple[BM25Okapi, list[str]]] = {}
 _init_lock = threading.Lock()
 
 
@@ -104,29 +110,29 @@ def _get_client() -> chromadb.PersistentClient:
     return _cached_client
 
 
-def _get_bm25() -> tuple[BM25Okapi | None, list[str] | None]:
-    """Create or return cached BM25 index."""
-    global _cached_bm25, _cached_bm25_ids
-    if _cached_bm25 is not None and _cached_bm25_ids is not None:
-        return _cached_bm25, _cached_bm25_ids
+def _get_bm25(collection_name: str) -> tuple[BM25Okapi | None, list[str] | None]:
+    """Create or return cached BM25 index for a specific collection."""
+    global _cached_bm25_data
+    if collection_name in _cached_bm25_data:
+        return _cached_bm25_data[collection_name]
 
     with _init_lock:
-        # Double-check inside lock
-        if _cached_bm25 is not None and _cached_bm25_ids is not None:
-            return _cached_bm25, _cached_bm25_ids
+        if collection_name in _cached_bm25_data:
+            return _cached_bm25_data[collection_name]
             
-        bm25_path = _DB_DIR / "bm25_index.pkl"
-        ids_path = _DB_DIR / "bm25_ids.pkl"
+        bm25_path = _DB_DIR / f"bm25_{collection_name}_index.pkl"
+        ids_path = _DB_DIR / f"bm25_{collection_name}_ids.pkl"
 
         if bm25_path.exists() and ids_path.exists():
             try:
                 with open(bm25_path, "rb") as f:
-                    _cached_bm25 = pickle.load(f)
+                    bm25 = pickle.load(f)
                 with open(ids_path, "rb") as f:
-                    _cached_bm25_ids = pickle.load(f)
-                return _cached_bm25, _cached_bm25_ids
+                    bm25_ids = pickle.load(f)
+                _cached_bm25_data[collection_name] = (bm25, bm25_ids)
+                return bm25, bm25_ids
             except Exception as exc:
-                logger.warning("Failed to load BM25 index: %s", exc)
+                logger.warning("Failed to load BM25 index for %s: %s", collection_name, exc)
 
         return None, None
 
@@ -177,110 +183,91 @@ def _load_documents(manuals_dir: Path) -> list[dict[str, Any]]:
     return documents
 
 
-def rebuild_database() -> chromadb.Collection:
-    """Force rebuild the Chroma vector database from source manuals.
-    
-    This function deletes the existing database and re-ingests all PDF and TXT
-    files found in the data/manuals directory. It is intended to be called 
-    manually via the CLI when new manuals are added.
-    """
+def rebuild_database(collection_name: str = COLLECTION_MANUALS) -> chromadb.Collection:
+    """Force rebuild a specific Chroma vector database from source documents."""
     _DB_DIR.mkdir(parents=True, exist_ok=True)
+    source_dir = _COLLECTION_MAP.get(collection_name)
+    if not source_dir:
+        raise ValueError(f"Unknown collection: {collection_name}")
 
     client = _get_client()
     ef = _get_embedding_function()
 
-    # Delete existing collection if it exists (force rebuild)
     try:
-        client.delete_collection(_COLLECTION_NAME)
+        client.delete_collection(collection_name)
     except Exception:
         pass
 
     collection = client.get_or_create_collection(
-        name=_COLLECTION_NAME,
+        name=collection_name,
         embedding_function=ef,
     )
 
-    documents = _load_documents(_MANUALS_DIR)
+    documents = _load_documents(source_dir)
     if not documents:
-        logger.warning("No manual documents found in %s", _MANUALS_DIR)
+        logger.warning("No documents found in %s", source_dir)
         return collection
 
-    # Chroma batch add
     collection.add(
         ids=[d["id"] for d in documents],
         documents=[d["text"] for d in documents],
         metadatas=[d["metadata"] for d in documents],
     )
     
-    # Build BM25 index
-    logger.info("Building BM25 keyword index...")
+    logger.info("Building BM25 keyword index for %s...", collection_name)
     tokenized_corpus = [doc.lower().split() for doc in [d["text"] for d in documents]]
     bm25 = BM25Okapi(tokenized_corpus)
     doc_ids = [d["id"] for d in documents]
     
-    with open(_DB_DIR / "bm25_index.pkl", "wb") as f:
+    with open(_DB_DIR / f"bm25_{collection_name}_index.pkl", "wb") as f:
         pickle.dump(bm25, f)
-    with open(_DB_DIR / "bm25_ids.pkl", "wb") as f:
+    with open(_DB_DIR / f"bm25_{collection_name}_ids.pkl", "wb") as f:
         pickle.dump(doc_ids, f)
         
-    logger.info("Built vector database and BM25 index with %d chunks at %s", len(documents), _DB_DIR)
-    
-    # Update the global cache so the new database is used immediately
-    global _cached_collection, _cached_bm25, _cached_bm25_ids
-    _cached_collection = collection
-    _cached_bm25 = bm25
-    _cached_bm25_ids = doc_ids
+    global _cached_collections, _cached_bm25_data
+    _cached_collections[collection_name] = collection
+    _cached_bm25_data[collection_name] = (bm25, doc_ids)
     return collection
 
 
-def _get_collection() -> chromadb.Collection:
-    """Get or create the Chroma collection (lazy-init with caching and thread-safety)."""
-    global _cached_collection
-    if _cached_collection is not None:
-        return _cached_collection
+def _get_collection(collection_name: str) -> chromadb.Collection:
+    """Get or create a Chroma collection (lazy-init with caching)."""
+    global _cached_collections
+    if collection_name in _cached_collections:
+        return _cached_collections[collection_name]
 
     with _init_lock:
-        # Double-check inside lock
-        if _cached_collection is not None:
-            return _cached_collection
+        if collection_name in _cached_collections:
+            return _cached_collections[collection_name]
 
         client = _get_client()
         ef = _get_embedding_function()
 
         try:
             collection = client.get_collection(
-                name=_COLLECTION_NAME,
+                name=collection_name,
                 embedding_function=ef,
             )
             if collection.count() > 0:
-                _cached_collection = collection
-                return _cached_collection
+                _cached_collections[collection_name] = collection
+                return collection
         except Exception:
             pass
 
-        logger.info("Vector database not found or empty, building from manuals...")
-        _cached_collection = rebuild_database()
-        return _cached_collection
+        logger.info("Collection %s not found or empty, building...", collection_name)
+        return rebuild_database(collection_name)
 
 
-def search_manuals(query: str, top_k: int = _TOP_K) -> list[str]:
-    """Search the loaded manuals for relevant snippets using Hybrid RAG (Vector + BM25).
-
-    Args:
-        query: The search terms (e.g., "glovebox pressure limit").
-        top_k: Number of chunks to return.
-
-    Returns:
-        A list of strings, each containing a text snippet and its source filename.
-    """
+def search_manuals(query: str, top_k: int = _TOP_K, collection_name: str = COLLECTION_MANUALS) -> list[str]:
+    """Search a collection for relevant snippets using Hybrid RAG (Vector + BM25)."""
     try:
-        collection = _get_collection()
+        collection = _get_collection(collection_name)
     except Exception as exc:
-        logger.warning("Failed to get Chroma collection: %s", exc)
+        logger.warning("Failed to get Chroma collection %s: %s", collection_name, exc)
         return []
 
     if collection.count() == 0:
-        logger.warning("No manuals loaded into the database.")
+        logger.warning("No documents loaded into %s.", collection_name)
         return []
 
     # 1. Semantic (Vector) Search
@@ -288,62 +275,51 @@ def search_manuals(query: str, top_k: int = _TOP_K) -> list[str]:
     try:
         results = collection.query(
             query_texts=[query],
-            n_results=top_k * 2  # Fetch more for RRF
+            n_results=top_k * 2
         )
         if results and "ids" in results and results["ids"]:
             vector_results_ids = results["ids"][0]
     except Exception as exc:
-        logger.warning("Vector search failed: %s", exc)
+        logger.warning("Vector search failed for %s: %s", collection_name, exc)
 
     # 2. Keyword (BM25) Search
     bm25_results_ids = []
-    bm25, bm25_ids = _get_bm25()
+    bm25, bm25_ids = _get_bm25(collection_name)
     if bm25 and bm25_ids:
         try:
             tokenized_query = query.lower().split()
-            # Get top_k * 2 IDs sorted by BM25 score decreasing
             scores = bm25.get_scores(tokenized_query)
-            # argsort descending, take top_k * 2
             top_n = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:top_k * 2]
             bm25_results_ids = [bm25_ids[i] for i in top_n if scores[i] > 0]
         except Exception as exc:
-            logger.warning("BM25 search failed: %s", exc)
+            logger.warning("BM25 search failed for %s: %s", collection_name, exc)
 
     # 3. Reciprocal Rank Fusion (RRF)
     rrf_scores: dict[str, float] = {}
     k_rrf = 60
-    
     for rank, doc_id in enumerate(vector_results_ids):
         rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + 1.0 / (k_rrf + rank + 1)
-        
     for rank, doc_id in enumerate(bm25_results_ids):
         rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + 1.0 / (k_rrf + rank + 1)
 
-    # Sort by RRF score descending
     sorted_ids = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True)
     final_top_k_ids = sorted_ids[:top_k]
-    logger.info("Hybrid Search merged IDs: %s", final_top_k_ids)
 
     if not final_top_k_ids:
         return []
 
-    # 4. Fetch the final documents from Chroma
+    # 4. Fetch documents
     try:
-        fetched = collection.get(
-            ids=final_top_k_ids, # type: ignore
-            include=["documents", "metadatas"]
-        )
+        fetched = collection.get(ids=final_top_k_ids, include=["documents", "metadatas"])
     except Exception as exc:
-        logger.warning("Failed to fetch RRF documents: %s", exc)
+        logger.warning("Failed to fetch documents for %s: %s", collection_name, exc)
         return []
 
     fetched_docs = fetched.get("documents", [])
     fetched_metas = fetched.get("metadatas", [])
-    
     if not fetched_docs:
         return []
 
-    # Restore the sorted order since Chroma's get(ids=...) doesn't guarantee order
     id_to_doc = {doc_id: doc for doc_id, doc in zip(fetched.get("ids", []), fetched_docs)}
     id_to_meta = {doc_id: meta for doc_id, meta in zip(fetched.get("ids", []), fetched_metas)}
 
@@ -351,9 +327,8 @@ def search_manuals(query: str, top_k: int = _TOP_K) -> list[str]:
     for doc_id in final_top_k_ids:
         if doc_id in id_to_doc:
             doc = id_to_doc[doc_id]
-            meta = id_to_meta[doc_id] if doc_id in id_to_meta and isinstance(id_to_meta[doc_id], dict) else {} # type: ignore
-            source = meta.get("source", "Unknown") if isinstance(meta, dict) else "Unknown"
-            snippet = f"--- Source: {source} ---\n{doc}"
-            snippets.append(snippet)
+            meta = id_to_meta[doc_id] if doc_id in id_to_meta and isinstance(id_to_meta[doc_id], dict) else {}
+            source = meta.get("source", "Unknown")
+            snippets.append(f"--- Source: {source} ---\n{doc}")
 
     return snippets

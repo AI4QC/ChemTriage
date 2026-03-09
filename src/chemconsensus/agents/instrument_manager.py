@@ -13,8 +13,10 @@ from chemconsensus.models.schemas import (
     SafetyIssue,
     SafetyReport,
     SynthesisPlan,
+    ZoneStatus,
+    SpatialZone,
 )
-from chemconsensus.tools.rag import search_manuals
+from chemconsensus.tools.rag import search_manuals, COLLECTION_MANUALS, COLLECTION_SOPS
 
 SYSTEM_PROMPT = """\
 You are an Instrument Manager Agent on the Safety Committee for chemical synthesis review.
@@ -30,7 +32,8 @@ You will be provided:
 1. A synthesis plan (JSON) — with steps, equipment, and conditions.
 2. The laboratory environment context (humidity, fume hood status, glovebox, etc.).
 3. Relevant excerpts from the laboratory equipment safety manuals retrieved via RAG.
-4. (Optional) Reasoning from the Arbiter if this is a subsequent review round.
+4. Relevant Emergency Standard Operating Procedures (SOPs) if existing hazards are detected.
+5. (Optional) Reasoning from the Arbiter if this is a subsequent review round.
 
 You MUST return a JSON object with EXACTLY this schema:
 {
@@ -90,7 +93,8 @@ class InstrumentManagerAgent(BaseAgent):
 
         self.log("Reviewing equipment compatibility and lab constraints...")
 
-        equipment_data = await asyncio.to_thread(self._gather_equipment_data, plan)
+        # Gather both equipment manuals and emergency SOPs
+        equipment_data = await asyncio.to_thread(self._gather_rag_context, plan, environment)
         user_message = self._build_review_prompt(plan, environment, equipment_data, previous_rejection_reasoning)
 
         raw = await self.acall_openai(
@@ -141,20 +145,8 @@ class InstrumentManagerAgent(BaseAgent):
         )
         return report
 
-    def _gather_equipment_data(self, plan: SynthesisPlan) -> dict[str, str]:
-        """Query the RAG vector database for each piece of equipment in the plan.
-
-        This method extracts all unique equipment names from the synthesis plan
-        (both global equipment and step-specific equipment) and performs a semantic
-        search against the embedded laboratory safety manuals.
-
-        Args:
-            plan: The complete synthesis plan to analyze.
-
-        Returns:
-            A dictionary mapping equipment names to retrieved manual excerpts
-            as formatted strings.
-        """
+    def _gather_rag_context(self, plan: SynthesisPlan, environment: EnvironmentContext) -> dict[str, str]:
+        """Query the RAG vector database for manuals and SOPs."""
         results: dict[str, str] = {}
         equipment_names: set[str] = set()
 
@@ -164,19 +156,33 @@ class InstrumentManagerAgent(BaseAgent):
             for equip in step.equipment:
                 equipment_names.add(equip)
 
-        # Build a context string from reagents for better RAG queries
-        reagent_context = ", ".join(
-            r.name for r in plan.all_reagents
-        ) if plan.all_reagents else ""
-
+        # 1. Search Manuals
         for name in equipment_names:
             self.log(f"  Querying equipment manual RAG for: {name}")
             try:
-                manual_excerpt_list = search_manuals(name)
-                results[name] = "\n\n---\n\n".join(manual_excerpt_list) if manual_excerpt_list else f"No manual entries found for '{name}'."
+                manual_excerpt_list = search_manuals(name, collection_name=COLLECTION_MANUALS)
+                results[f"Equipment: {name}"] = "\n\n---\n\n".join(manual_excerpt_list) if manual_excerpt_list else f"No manual entries found for '{name}'."
             except Exception as exc:
-                self.log(f"  ⚠ RAG query failed for {name!r}: {exc}")
-                results[name] = f"Manual query failed: {exc}"
+                self.log(f"  ⚠ Manual query failed for {name!r}: {exc}")
+                results[f"Equipment: {name}"] = f"Manual query failed: {exc}"
+
+        # 2. Search Emergency SOPs if environment is NOT OK
+        # Check if any zone has a status other than OK
+        hazard_zones = [
+            zone.value for zone, status in environment.spatial_status.items() 
+            if str(status).lower() not in ["ok", "zonestatus.ok"]
+        ]
+        is_fume_hood_ok = str(environment.fume_hood_status).lower() in ["ok", "operational"]
+        
+        if hazard_zones or not is_fume_hood_ok:
+            query_terms = " ".join(hazard_zones) + " emergency recovery procedures"
+            self.log(f"  Hazard detected! Querying Emergency SOPs for: {query_terms}")
+            try:
+                sop_excerpts = search_manuals(query_terms, collection_name=COLLECTION_SOPS)
+                if sop_excerpts:
+                    results["EMERGENCY_SOP"] = "\n\n---\n\n".join(sop_excerpts)
+            except Exception as exc:
+                self.log(f"  ⚠ SOP query failed: {exc}")
 
         return results
 
@@ -213,7 +219,7 @@ class InstrumentManagerAgent(BaseAgent):
 
         prompt = (
             f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"
-            f"## Equipment Manual Excerpts (from RAG)\n{manual_text}\n\n"
+            f"## Retrieved RAG Context (Manuals & SOPs)\n{manual_text}\n\n"
             f"## Laboratory Environment\n```json\n{env_json}\n```\n\n"
         )
         if previous_rejection_reasoning:
