@@ -212,6 +212,11 @@ if st.session_state.consensus_result:
     else:
         st.error(f"🚨 **GOVERNANCE STATUS: ESCALATED**\n\n{res.human_alert_message}")
 
+    # Phase 8: Emergency Interrupt Alert
+    if any(getattr(r, "emergency_shutdown_triggered", False) for r in res.safety_reports):
+        st.toast("🚨 EMERGENCY INTERRUPT DETECTED", icon="🛑")
+        st.error("!!! PHYSICAL EMERGENCY SHUTDOWN TRIGGERED BY VISION/SENSOR INTERRUPT !!!", icon="🔥")
+
     # Step 2.5: Visual Insights (Top-Tier Grade)
     v_col1, v_col2 = st.columns(2)
     with v_col1:
@@ -239,11 +244,11 @@ if st.session_state.consensus_result:
         st.markdown(f"```mermaid\n{mermaid_code}\n```")
 
     # Agent Feedbacks
-    tabs = st.tabs(["📊 Reports Overview", "🧪 Toxicologist", "⚙️ Chemical Engineer", "📋 Logistics", "⚖️ Arbiter Reasoning"])
+    tabs = st.tabs(["📊 Reports Overview", "⚡ Active Control", "🧪 Toxicologist", "⚙️ Chemical Engineer", "📋 Logistics", "⚖️ Arbiter Reasoning"])
     
     with tabs[0]:
         st.subheader("Safety Issues Identified")
-        for report in res.reports:
+        for report in res.safety_reports:
             for issue in report.issues:
                 with st.expander(f"[{issue.risk_level.value.upper()}] {issue.description}"):
                     st.write(f"**Step**: {issue.affected_step}")
@@ -252,19 +257,37 @@ if st.session_state.consensus_result:
                     st.write(f"**Evidence**: {issue.evidence}")
 
     with tabs[1]:
-        tox_report = next((r for r in res.reports if "Tox" in r.agent_name), None)
+        st.subheader("Physical Execution Directives")
+        if hasattr(res, "recommended_actions") and res.recommended_actions:
+            for action in res.recommended_actions:
+                color = "red" if action.tag.value == "abort" else "orange"
+                st.markdown(f"""
+                <div style="padding:15px; border-left: 5px solid {color}; background-color: rgba(255,255,255,0.05); border-radius: 5px; margin-bottom: 10px;">
+                    <h4 style="margin:0; color:{color};">⚡ {action.tag.value.upper()}</h4>
+                    <p style="margin:5px 0;"><b>Target:</b> {action.target} | <b>Intensity:</b> {action.intensity}</p>
+                    <p style="margin:0; font-size:0.9em; opacity:0.8;"><i>"{action.reasoning}"</i></p>
+                </div>
+                """, unsafe_allow_html=True)
+        else:
+            st.info("No physical actions recommended for this plan.")
+        
+        st.markdown("---")
+        st.caption("Active Embodiment via IoTKillSwitchHub (Phase 8)")
+
+    with tabs[2]:
+        tox_report = next((r for r in res.safety_reports if "Tox" in r.agent_name), None)
         if tox_report: st.text(tox_report.summary)
     
-    with tabs[2]:
-        eng_report = next((r for r in res.reports if "Eng" in r.agent_name), None)
+    with tabs[3]:
+        eng_report = next((r for r in res.safety_reports if "Eng" in r.agent_name), None)
         if eng_report: st.text(eng_report.summary)
 
-    with tabs[3]:
-        log_report = next((r for r in res.reports if "Log" in r.agent_name), None)
+    with tabs[4]:
+        log_report = next((r for r in res.safety_reports if "Log" in r.agent_name), None)
         if log_report: st.text(log_report.summary)
         
-    with tabs[4]:
-        st.markdown(res.human_alert_message)
+    with tabs[5]:
+        st.markdown(res.arbiter_reasoning)
         
     with st.expander("📡 Real-time Lab Telemetry (Digital Twin)"):
         if res.telemetry_history:
@@ -355,8 +378,16 @@ if st.session_state.consensus_result:
             st.info("Signals dispatched: Physical Handshake (IoT) + Human Supervisor (WeChat)")
             
             # Simulated physical trigger
-            gw = MockMQTTGateway()
-            gw.emergency_shutdown(location_id="bench_01")
+            from chemconsensus.iot.kill_switch import IoTKillSwitchHub
+            from chemconsensus.models.schemas import ActionDirective, ActionTag
+            
+            # Using current protocol's hub if available, otherwise mock
+            hub = IoTKillSwitchHub(gw)
+            asyncio.run(hub.execute(ActionDirective(
+                tag=ActionTag.NOTIFY, 
+                target="supervisor", 
+                reasoning="Manual human approval granted after risk assessment."
+            )))
             
             st.session_state.history.append({
                 "timestamp": datetime.now().strftime("%H:%M:%S"),

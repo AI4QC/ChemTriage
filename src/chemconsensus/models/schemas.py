@@ -31,6 +31,23 @@ class SafetyTier(str, Enum):
     INDUSTRIAL = "industrial"  # Standard strict adherence to industrial safety
     RESEARCH = "research"      # Highly specialized, allows controlled high-risk if protocols are expert
 
+
+class ActionTag(str, Enum):
+    """Physical actions dispatched to the laboratory hardware."""
+    ABORT = "abort"            # Immediate power cut / stop
+    COOL_DOWN = "cool_down"    # Increase cooling / decrease heat
+    VENT = "vent"              # Open fume hood to max / activate purge
+    SEAL = "seal"              # Close valves / isolation
+    NOTIFY = "notify"          # External alarm / digital alert
+
+
+class ActionDirective(BaseModel):
+    """A specific physical instruction for laboratory equipment."""
+    tag: ActionTag = Field(description="The action type")
+    target: str = Field(default="all", description="Target equipment or zone (e.g., 'hotplate_1')")
+    intensity: float = Field(default=1.0, description="Strength of action [0.0 - 1.0]")
+    reasoning: str = Field(default="", description="Why this action was triggered")
+
 # === Core Models ===
 
 class Reagent(BaseModel):
@@ -138,6 +155,7 @@ class SafetyReport(BaseModel):
     issues: list[SafetyIssue] = Field(default_factory=list, description="List of identified issues")
     is_safe: bool = Field(description="Whether the plan is considered safe")
     summary: str = Field(default="", description="Brief summary of findings")
+    emergency_shutdown_triggered: bool = Field(default=False, description="True if this report should trigger an immediate committee-wide ABORT")
     sub_reports: list["SafetyReport"] = Field(default_factory=list, description="Individual agent reports (if this is a merged report)")
     raw_response: str = Field(default="", description="Raw LLM response for tracing")
 
@@ -151,6 +169,7 @@ class ConsensusResult(BaseModel):
     risk_entropy_score: float = Field(default=0.0, description="Weighted aggregate risk metric [0-100] factoring in simulation confidence")
     safety_reports: list[SafetyReport] = Field(default_factory=list, description="All agent reports")
     arbiter_reasoning: str = Field(default="", description="Arbiter's reasoning for the decision")
+    recommended_actions: list[ActionDirective] = Field(default_factory=list, description="Physical actions to be executed via IoT")
     human_alert_message: str = Field(default="", description="Message for human if escalated")
     telemetry_history: list[dict] = Field(default_factory=list, description="Digital Twin sensor history")
 

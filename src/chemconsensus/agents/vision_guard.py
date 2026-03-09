@@ -45,12 +45,7 @@ class VisionGuardAgent(BaseAgent):
     """
 
     def __init__(self, config: Any):
-        """Initialize the VisionGuardAgent.
-
-        Args:
-            config: System configuration instance containing API keys and provider settings.
-        """
-        super().__init__(config, name="👁️ VisionGuard")
+        super().__init__(config, name="👁️ VisionGuard", agent_key="vision_guard")
 
     async def arun(
         self,
@@ -165,12 +160,18 @@ class VisionGuardAgent(BaseAgent):
                     )
                 )
             
+            is_emergency = any("fire" in result.get("reasoning", "").lower() or 
+                               "spill" in result.get("reasoning", "").lower() or 
+                               "explosion" in result.get("reasoning", "").lower() 
+                               for _ in [1]) # placeholder for complex logic check
+
             return SafetyReport(
                 agent_name="VisionGuard",
                 overall_risk=RiskLevel.CRITICAL,
                 issues=issues,
                 is_safe=False,
-                summary=result.get("reasoning", "Critical temporal safety violations detected.")
+                summary=result.get("reasoning", "Critical temporal safety violations detected."),
+                emergency_shutdown_triggered=is_emergency or len(issues) > 0
             )
             
         self.log("Temporal Visual Inspection Passed. Operator sequence is compliant.", style="green bold")

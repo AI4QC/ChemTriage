@@ -65,13 +65,7 @@ class InstrumentManagerAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        """Initialize the InstrumentManagerAgent.
-
-        Args:
-            config: The global configuration object containing LLM settings
-                and API keys.
-        """
-        super().__init__(config, name="⚙️ Instrument Manager")
+        super().__init__(config, name="⚙️ Instrument Manager", agent_key="instrument_manager")
 
     async def arun(
         self,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
@@ -69,13 +70,7 @@ class ToxicologistAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        """Initialize the ToxicologistAgent.
-
-        Args:
-            config: The global configuration object containing LLM settings
-                and API keys.
-        """
-        super().__init__(config, name="☣️ Toxicologist")
+        super().__init__(config, name="☣️ Toxicologist", agent_key="toxicologist")
 
     async def arun(
         self,

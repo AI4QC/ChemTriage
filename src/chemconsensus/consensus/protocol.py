@@ -19,6 +19,7 @@ from chemconsensus.agents.toxicologist import ToxicologistAgent
 from chemconsensus.agents.vision_guard import VisionGuardAgent
 from chemconsensus.agents.router import RouterAgent
 from chemconsensus.config import Config
+from chemconsensus.iot.kill_switch import IoTKillSwitchHub
 from chemconsensus.models.schemas import (
     ActiveAgents,
     ConsensusDecision,
@@ -65,6 +66,7 @@ class ConsensusProtocol:
         self.arbiter = ArbiterAgent(config)
         self.router = RouterAgent(config)
         self.iot_gateway = iot_gateway
+        self.kill_switch_hub = IoTKillSwitchHub(iot_gateway)
         self.digital_twin = DigitalTwin(config)
         
         # Automatically initialize WeChat notifier if URL or App credentials provided in config
@@ -82,16 +84,39 @@ class ConsensusProtocol:
             self.notifier = None
         
         if safety_committee is None:
-            self.safety_committee = [
-                ToxicologistAgent(config),
-                ChemicalEngineerAgent(config),
-                InstrumentManagerAgent(config),
-                LogisticsManagerAgent(config),
-                FireSafetyAgent(config),
-                VisionGuardAgent(config),
-            ]
+            # Phase 7: Dynamic "Plug-and-Play" Committee Registration
+            # This allows adding new expert types via config/registry without modifying arun()
+            self.safety_committee = self._initialize_committee()
         else:
             self.safety_committee = safety_committee
+
+    def log(self, message: str, style: str = "dim") -> None:
+        """Utility for protocol-level logging with rich formatting."""
+        console.print(f"[{style}]{message}[/]")
+
+    def _initialize_committee(self) -> list[BaseAgent]:
+        """Dynamically instantiate the safety committee members.
+        
+        Uses a registry of agent classes to support 'Plug-and-Play' expert 
+        registration. Each agent is initialized with the global config, 
+        which it then uses to resolve its specific LLM overrides.
+        """
+        committee_classes = {
+            "toxicologist": ToxicologistAgent,
+            "chemical_engineer": ChemicalEngineerAgent,
+            "instrument_manager": InstrumentManagerAgent,
+            "logistics_manager": LogisticsManagerAgent,
+            "fire_safety": FireSafetyAgent,
+            "vision_guard": VisionGuardAgent,
+        }
+        
+        agents = []
+        # Support both standard agents and any new "plugged" agents from config
+        # Currently, we instantiate all registered ones, but only use them if Router activates them.
+        for key, agent_cls in committee_classes.items():
+            agents.append(agent_cls(self.config))
+            
+        return agents
 
     async def arun(
         self,
@@ -176,6 +201,12 @@ class ConsensusProtocol:
 
         all_safety_reports: list[SafetyReport] = []
         previous_rejection_reason = None
+        previous_directives = None
+        
+        # Phase 8: Action and Scorecard Initialization
+        actions = []
+        scorecard = {}
+        entropy = 0.0
 
         # Create a shared cache for PubChem data across all agents
         reagent_cache = ReagentCache()
@@ -262,7 +293,7 @@ class ConsensusProtocol:
                     entropy = 0.0
                     console.print("  [bold green]⚡ Fast-Path Arbitration: Automated approval for benign task.[/bold green]")
                 else:
-                    decision, reasoning, alert_msg, revision_directive, scorecard, entropy = await self.arbiter.arun(
+                    decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self.arbiter.arun(
                         plan, combined_report, round_number=round_num, max_rounds=max_rounds,
                         environment=environment, previous_directives=previous_directives
                     )
@@ -278,7 +309,11 @@ class ConsensusProtocol:
             # Track directives for the next round's verification
             previous_directives = revision_directive
             
-            self._display_decision(decision, reasoning)
+            # Phase 8: Execute Physical Actions Recommended by the Arbiter
+            if actions:
+                self.log(f"Arbiter recommended {len(actions)} physical actions.", style="yellow")
+                for action in actions:
+                    await self.kill_switch_hub.execute(action)
 
             if decision == ConsensusDecision.APPROVE:
                 console.print(
@@ -295,10 +330,20 @@ class ConsensusProtocol:
                     risk_entropy_score=entropy,
                     safety_reports=all_safety_reports,
                     arbiter_reasoning=reasoning,
+                    recommended_actions=actions,
                     telemetry_history=[vars(h) for h in self.digital_twin.history]
                 )
 
             if decision == ConsensusDecision.ESCALATE:
+                # Phase 8: Ensure ABORT is in recommendations for escalated plans
+                from chemconsensus.models.schemas import ActionDirective, ActionTag
+                if not any(a.tag == ActionTag.ABORT for a in actions):
+                    actions.append(ActionDirective(
+                        tag=ActionTag.ABORT,
+                        target="all",
+                        reasoning=f"Automatic safety escalation: {alert_msg}"
+                    ))
+
                 console.print(
                     Panel(
                         f"[bold red]🚨 ESCALATED — human intervention required.\n"
@@ -315,6 +360,7 @@ class ConsensusProtocol:
                     risk_entropy_score=entropy,
                     safety_reports=all_safety_reports,
                     arbiter_reasoning=reasoning,
+                    recommended_actions=actions,
                     human_alert_message=alert_msg,
                     telemetry_history=[vars(h) for h in self.digital_twin.history]
                 )
@@ -502,17 +548,17 @@ class ConsensusProtocol:
         skipped_reports = []
 
         if active_agents:
-            active_dict = {
-                "☣️ Toxicologist": active_agents.use_toxicologist,
-                "⚗️ Chemical Engineer": active_agents.use_chemical_engineer,
-                "⚙️ Instrument Manager": active_agents.use_instrument_manager,
-                "📦 Logistics Manager": active_agents.use_logistics_manager,
-                "🔥 Fire Safety Specialist": active_agents.use_fire_safety,
-                "👁️ VisionGuard": active_agents.use_vision_guard,
-            }
             filtered_agents = []
             for name, agent in agents:
-                if active_dict.get(name, True):
+                # Dynamically check if the agent should be active based on its key
+                field_name = f"use_{agent.agent_key}"
+                is_active = True
+                
+                # Check if the field exists in ActiveAgents (dynamic lookup)
+                if hasattr(active_agents, field_name):
+                    is_active = getattr(active_agents, field_name)
+                
+                if is_active:
                     filtered_agents.append((name, agent))
                 else:
                     skipped_reports.append(SafetyReport(
@@ -553,14 +599,39 @@ class ConsensusProtocol:
 
         if parallel and not self.demo_mode:
             import asyncio
-            console.print("  [dim]Running committee in parallel...[/dim]")
+            console.print("  [dim]Running committee in parallel (Interrupt-aware)...[/dim]")
             tasks = [_run_agent(label, agent) for label, agent in agents]
-            reports = await asyncio.gather(*tasks)
-            return list(reports) + skipped_reports
+            
+            reports = []
+            # Phase 8: Real-time Emergency Interrupt using as_completed
+            # This allows VisionGuard to kill the reactor before the Toxicologist finishes reading PubChem.
+            for completed_task in asyncio.as_completed(tasks):
+                report = await completed_task
+                reports.append(report)
+                
+                if getattr(report, "emergency_shutdown_triggered", False):
+                    self.log(f"🚨 REAL-TIME INTERRUPT BY {report.agent_name.upper()}! 🚨", style="red bold blink")
+                    # Immediate physical dispatch
+                    # We don't await here to avoid blocking other potential emergency cleanups? 
+                    # Actually, we should execute immediately.
+                    from chemconsensus.models.schemas import ActionDirective, ActionTag
+                    await self.kill_switch_hub.execute(ActionDirective(
+                        tag=ActionTag.ABORT,
+                        reasoning=f"Emergency shutdown triggered by {report.agent_name}: {report.summary}"
+                    ))
+                    # Note: We continue to collect other reports if they finish nearly simultaneously, 
+                    # but the main arun() will see the first emergency and stop.
+            
+            return reports + skipped_reports
         else:
             reports = []
             for label, agent in agents:
-                reports.append(await _run_agent(label, agent))
+                report = await _run_agent(label, agent)
+                reports.append(report)
+                if getattr(report, "emergency_shutdown_triggered", False):
+                    from chemconsensus.models.schemas import ActionDirective, ActionTag
+                    await self.kill_switch_hub.execute(ActionDirective(tag=ActionTag.ABORT, reasoning=report.summary))
+                    break # In serial mode, stop further reviews
             return reports + skipped_reports
 
     @staticmethod
@@ -726,7 +797,7 @@ class ConsensusProtocol:
         round_number: int,
         max_rounds: int,
         previous_directives: RevisionDirective | None = None,
-    ) -> tuple[ConsensusDecision, str, str, RevisionDirective | None, dict[str, float], float]:
+    ) -> tuple[ConsensusDecision, str, str, RevisionDirective | None, dict[str, float], float, list[ActionDirective]]:
         """Generate mock arbiter decision for demo mode."""
         from chemconsensus.mock import MockLLM
 
@@ -738,7 +809,8 @@ class ConsensusProtocol:
                 f"ALERT: Automated consensus failed after {max_rounds} rounds. Human review required.",
                 None,
                 scorecard,
-                100.0
+                100.0,
+                []
             )
 
         plan_json = plan.model_dump_json(exclude={"raw_response"})
@@ -757,7 +829,7 @@ class ConsensusProtocol:
         })
         # Mock entropy calculation
         entropy = (scorecard["physical_risk"] + scorecard["toxicological_risk"]) / 2.0
-        return decision, reasoning, alert, None, scorecard, entropy
+        return decision, reasoning, alert, None, scorecard, entropy, []
 
     # ── Display helpers ───────────────────────────────────────────
 

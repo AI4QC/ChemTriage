@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
 
@@ -66,6 +66,19 @@ PROVIDER_DEFAULT_MODELS: dict[LLMProvider, dict[str, str]] = {
 
 
 @dataclass
+class AgentConfig:
+    """Configuration for a specific expert agent's LLM connection.
+    
+    This allows for heterogeneous model providers within the same committee.
+    If a field is None, the system falls back to global Config defaults.
+    """
+    provider: LLMProvider | None = None
+    model: str | None = None
+    base_url: str | None = None
+    api_key: str | None = None
+    temperature: float | None = None
+
+@dataclass
 class Config:
     """Application configuration loaded from environment variables.
 
@@ -95,10 +108,17 @@ class Config:
     vision_model: str = "gpt-4o"  # default for multi-modal vision guard
     vision_provider: LLMProvider | None = None # Explicit provider for Vision (e.g., Google for Gemini Video)
 
-    # Per-agent model overrides (heterogeneous committee)
+    # Per-agent model overrides (legacy & heterogeneous committee)
     toxicologist_model: str = ""
     instrument_model: str = ""
     logistics_model: str = ""
+    
+    # Phase 7: Granular agent overrides (provider, url, key, model)
+    # Keys should be slugified agent names (e.g., "toxicologist", "chemical_engineer")
+    agent_overrides: dict[str, AgentConfig] = field(
+        default_factory=dict,
+        metadata={"description": "Per-agent LLM overrides mapped by agent_key (e.g., 'toxicologist')."}
+    )
 
     # Per-agent temperature (committee diversity)
     planner_temperature: float = 0.3
@@ -143,6 +163,10 @@ class Config:
     wecom_agentid: str = ""
     pushplus_token: str = ""
 
+    def __post_init__(self):
+        if self.agent_overrides is None:
+            self.agent_overrides = {}
+
     @classmethod
     def from_env(cls, env_file: str | Path | None = None) -> Config:
         """Load configuration from environment variables and .env file."""
@@ -184,6 +208,35 @@ class Config:
             elif provider == LLMProvider.GOOGLE and google_key:
                 api_key = google_key
 
+        # Phase 7: Load Agent Overrides (Truly Generic)
+        agent_overrides: dict[str, AgentConfig] = {}
+        # Parse all environment variables that match {NAME}_{PROVIDER/MODEL/etc.}
+        # This allows users to add brand new agents (e.g., REGULATORY_ADVISOR_...) 
+        # without modifying Config.py code.
+        valid_props = {"PROVIDER", "MODEL", "BASE_URL", "API_KEY", "TEMPERATURE"}
+        
+        # We also keep the list for explicit typing if needed, but the loop is dynamic
+        for key, value in os.environ.items():
+            for prop in valid_props:
+                if key.endswith(f"_{prop}"):
+                    # Agent name is the part before the last underscore
+                    name_part = key[:-(len(prop)+1)].lower()
+                    
+                    # Skip common global ones like LLM_ or SAFETY_
+                    if name_part in ["llm", "safety", "planner", "arbiter", "vision", "router"]:
+                        continue # These are handled separately or as defaults
+                    
+                    if name_part not in agent_overrides:
+                        agent_overrides[name_part] = AgentConfig()
+                    
+                    # Set the property
+                    cv = agent_overrides[name_part]
+                    if prop == "PROVIDER": cv.provider = LLMProvider.from_string(value)
+                    elif prop == "MODEL": cv.model = value
+                    elif prop == "BASE_URL": cv.base_url = value
+                    elif prop == "API_KEY": cv.api_key = value
+                    elif prop == "TEMPERATURE": cv.temperature = float(value)
+
         return cls(
             provider=provider,
             api_key=api_key,
@@ -196,6 +249,7 @@ class Config:
             toxicologist_model=os.getenv("TOXICOLOGIST_MODEL", ""),
             instrument_model=os.getenv("INSTRUMENT_MODEL", ""),
             logistics_model=os.getenv("LOGISTICS_MODEL", ""),
+            agent_overrides=agent_overrides,
             max_consensus_rounds=int(os.getenv("MAX_CONSENSUS_ROUNDS", "3")),
             monte_carlo_iterations=int(os.getenv("MONTE_CARLO_ITERATIONS", "10")),
             sensor_max_temp=float(os.getenv("SENSOR_MAX_TEMP", "500.0")),

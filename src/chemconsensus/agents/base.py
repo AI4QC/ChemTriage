@@ -33,11 +33,19 @@ class BaseAgent(ABC):
         - JSON response parsing with markdown fence handling + json-repair fallback
         - Token usage tracking
         - Logging via rich console
+        - Per-agent configuration resolution based on an `agent_key`
+
+    Attributes:
+        config (Config): Global system configuration.
+        name (str): Human-readable name (e.g., 'Toxicologist').
+        agent_key (str): Unique identifier used for looking up per-agent LLM 
+            overrides in the environment (e.g., 'toxicologist').
     """
 
-    def __init__(self, config: Config, name: str = "Agent"):
+    def __init__(self, config: Config, name: str = "Agent", agent_key: str | None = None):
         self.config = config
         self.name = name
+        self.agent_key = agent_key or name.lower().replace(" ", "_").replace("️", "").replace("🧪", "").replace("🚦", "").replace("☣️", "").replace("⚙️", "").replace("📦", "").replace("🔥", "").replace("👁️", "").replace("⚗️", "")
         self._client: Any = None
         # Token tracking
         self.total_prompt_tokens: int = 0
@@ -49,101 +57,110 @@ class BaseAgent(ABC):
         """Log a message with the agent's name."""
         console.print(f"[{style}][{self.name}][/{style}] {message}")
 
-    def _get_async_openai_client(self) -> Any:
+    def _get_agent_config(self) -> Any:
+        """Resolve specific config for this agent instance."""
+        from chemconsensus.config import AgentConfig
+        return self.config.agent_overrides.get(self.agent_key, AgentConfig())
+
+    def _get_async_openai_client(self, base_url: str | None = None, api_key: str | None = None) -> Any:
         """Get or create an Async OpenAI-compatible client."""
-        if self._client is None:
-            from openai import AsyncOpenAI
+        # Note: If per-agent credentials vary, we might need multiple clients.
+        # For simplicity, if base_url or api_key is provided, we create a one-off client or cache by (url, key)
+        from openai import AsyncOpenAI
+        
+        target_url = base_url or self.config.base_url
+        target_key = api_key or self.config.api_key
 
-            kwargs: dict[str, Any] = {"api_key": self.config.api_key}
+        # Set base URL for non-default providers
+        # (This logic is slightly updated to be more flexible)
+        kwargs: dict[str, Any] = {"api_key": target_key, "timeout": 60.0}
+        if target_url:
+            kwargs["base_url"] = target_url
 
-            # Set base URL for non-default providers
-            if self.config.provider in (
-                LLMProvider.OPENAI_COMPATIBLE,
-                LLMProvider.DEEPSEEK,
-                LLMProvider.ZHIPU,
-                LLMProvider.OLLAMA,
-            ):
-                kwargs["base_url"] = self.config.base_url
-            elif self.config.provider == LLMProvider.OPENAI and self.config.base_url:
-                kwargs["base_url"] = self.config.base_url
+        return AsyncOpenAI(**kwargs)
 
-            kwargs["timeout"] = 60.0
-            self._client = AsyncOpenAI(**kwargs)
-        return self._client
-
-    def _get_async_anthropic_client(self) -> Any:
+    def _get_async_anthropic_client(self, api_key: str | None = None) -> Any:
         """Get or create an Async Anthropic client."""
-        # Anthropic uses a separate SDK, always create fresh if needed
         import anthropic
-        return anthropic.AsyncAnthropic(api_key=self.config.api_key, timeout=60.0)
+        return anthropic.AsyncAnthropic(api_key=api_key or self.config.api_key, timeout=60.0)
 
     async def acall_llm(
         self,
         system_prompt: str,
         user_message: str,
         model: str | None = None,
-        temperature: float = 0.3,
+        temperature: float | None = None,
         max_retries: int = MAX_RETRIES,
     ) -> str:
-        """Unified async LLM call — routes to the correct provider.
+        """Unified async LLM call — routes to the correct provider with agent overrides.
 
         This is the main method all agents should use. It automatically
         handles provider differences, retry logic, and error handling.
-
-        Args:
-            system_prompt: System prompt for the model.
-            user_message: User message content.
-            model: Model name override. Defaults to config.planner_model.
-            temperature: Sampling temperature.
-            max_retries: Number of retries on transient errors.
-
-        Returns:
-            Response text from the model.
-
-        Raises:
-            AgentError: If the API call fails after all retries.
         """
         import asyncio
-        provider = self.config.provider
+        override = self._get_agent_config()
+        
+        provider = override.provider or self.config.provider
+        target_model = model or override.model
+        
+        # Resolve model if still None
+        if not target_model:
+            if provider == LLMProvider.ANTHROPIC:
+                target_model = self.config.arbiter_model
+            else:
+                target_model = self.config.planner_model
+
+        target_temp = temperature if temperature is not None else (override.temperature or 0.3)
+        target_url = override.base_url or self.config.base_url
+        target_key = override.api_key or self.config.api_key
 
         # For Anthropic provider, use Anthropic SDK
         if provider == LLMProvider.ANTHROPIC:
-            return await self._acall_anthropic(
+            return await self._acall_anthropic_instance(
                 system_prompt, user_message,
-                model=model or self.config.arbiter_model,
-                temperature=temperature,
+                model=target_model,
+                temperature=target_temp,
+                api_key=target_key,
                 max_retries=max_retries,
             )
 
         # For HuggingFace, use HF Inference via httpx
         if provider == LLMProvider.HUGGINGFACE:
-            return await self._acall_huggingface(
+            return await self._acall_huggingface_instance(
                 system_prompt, user_message,
-                model=model or self.config.planner_model,
-                temperature=temperature,
+                model=target_model,
+                temperature=target_temp,
+                base_url=target_url,
+                api_key=target_key,
             )
 
         # Everything else uses OpenAI-compatible API
-        return await self._acall_openai_compatible(
+        return await self._acall_openai_instance(
             system_prompt, user_message,
-            model=model or self.config.planner_model,
-            temperature=temperature,
+            model=target_model,
+            temperature=target_temp,
+            provider=provider,
+            base_url=target_url,
+            api_key=target_key,
             max_retries=max_retries,
         )
 
-    async def _acall_openai_compatible(
+    async def _acall_openai_instance(
         self,
         system_prompt: str,
         user_message: str,
         model: str,
-        temperature: float = 0.3,
+        temperature: float,
+        provider: LLMProvider,
+        base_url: str,
+        api_key: str,
         max_retries: int = MAX_RETRIES,
     ) -> str:
-        """Call any OpenAI-compatible API async (OpenAI, aihubmix, DeepSeek, Zhipu, Ollama, vLLM)."""
+        """Call any OpenAI-compatible API async with specific instance settings."""
         from openai import APIConnectionError, APITimeoutError, RateLimitError
         import asyncio
 
-        client = self._get_async_openai_client()
+        client = self._get_async_openai_client(base_url=base_url, api_key=api_key)
 
         kwargs: dict[str, Any] = {
             "model": model,
@@ -157,8 +174,7 @@ class BaseAgent(ABC):
         last_error: Exception | None = None
         for attempt in range(max_retries + 1):
             try:
-                provider_label = self.config.provider.value
-                self.log(f"Calling {model} via {provider_label}...")
+                self.log(f"Calling {model} via {provider.value}...")
                 response = await client.chat.completions.create(**kwargs)
                 result = response.choices[0].message.content or ""
 
@@ -180,29 +196,29 @@ class BaseAgent(ABC):
                 if attempt < max_retries:
                     wait = RETRY_BACKOFF_BASE * (2 ** attempt)
                     self.log(f"⚠ Retrying in {wait:.0f}s ({type(exc).__name__})")
-                    logger.warning("API error (attempt %d/%d): %s", attempt + 1, max_retries + 1, exc)
                     await asyncio.sleep(wait)
                 else:
                     break
             except Exception as exc:
-                raise AgentError(f"LLM API call failed ({self.config.provider.value}): {exc}") from exc
+                raise AgentError(f"LLM API call failed ({provider.value}): {exc}") from exc
 
         raise AgentError(f"LLM API call failed after {max_retries + 1} attempts: {last_error}")
 
-    async def _acall_anthropic(
+    async def _acall_anthropic_instance(
         self,
         system_prompt: str,
         user_message: str,
         model: str,
-        temperature: float = 0.3,
+        temperature: float,
+        api_key: str,
         max_tokens: int = 4096,
         max_retries: int = MAX_RETRIES,
     ) -> str:
-        """Call Anthropic Claude API async."""
+        """Call Anthropic Claude API async with specific instance settings."""
         import anthropic
         import asyncio
 
-        client = self._get_async_anthropic_client()
+        client = self._get_async_anthropic_client(api_key=api_key)
 
         last_error: Exception | None = None
         for attempt in range(max_retries + 1):
@@ -223,7 +239,6 @@ class BaseAgent(ABC):
                 if attempt < max_retries:
                     wait = RETRY_BACKOFF_BASE * (2 ** attempt)
                     self.log(f"⚠ Retrying in {wait:.0f}s ({type(exc).__name__})")
-                    logger.warning("Anthropic API error (attempt %d/%d): %s", attempt + 1, max_retries + 1, exc)
                     await asyncio.sleep(wait)
                 else:
                     break
@@ -232,18 +247,20 @@ class BaseAgent(ABC):
 
         raise AgentError(f"Anthropic API call failed after {max_retries + 1} attempts: {last_error}")
 
-    async def _acall_huggingface(
+    async def _acall_huggingface_instance(
         self,
         system_prompt: str,
         user_message: str,
         model: str,
-        temperature: float = 0.3,
+        temperature: float,
+        base_url: str,
+        api_key: str,
     ) -> str:
-        """Call HuggingFace Inference API async."""
+        """Call HuggingFace Inference API async with specific instance settings."""
         import httpx
 
-        url = f"{self.config.base_url}/{model}"
-        headers = {"Authorization": f"Bearer {self.config.api_key}"}
+        url = f"{base_url}/{model}"
+        headers = {"Authorization": f"Bearer {api_key}"}
         payload = {
             "inputs": f"[INST] <<SYS>>\n{system_prompt}\n<</SYS>>\n\n{user_message} [/INST]",
             "parameters": {"temperature": temperature, "max_new_tokens": 4096},
@@ -294,7 +311,9 @@ class BaseAgent(ABC):
         max_retries: int = MAX_RETRIES,
     ) -> str:
         """Legacy: call Anthropic API wrapper. Routes through the configured provider."""
-        if self.config.provider != LLMProvider.ANTHROPIC:
+        override = self._get_agent_config()
+        # If the model or provider is overridden to something else, use acall_llm
+        if override.provider and override.provider != LLMProvider.ANTHROPIC:
             return await self.acall_llm(
                 system_prompt=system_prompt,
                 user_message=user_message,
@@ -302,10 +321,12 @@ class BaseAgent(ABC):
                 temperature=temperature,
                 max_retries=max_retries,
             )
-        return await self._acall_anthropic(
+            
+        return await self._acall_anthropic_instance(
             system_prompt, user_message,
-            model=model or self.config.arbiter_model,
+            model=model or override.model or self.config.arbiter_model,
             temperature=temperature,
+            api_key=override.api_key or self.config.api_key,
             max_tokens=max_tokens,
             max_retries=max_retries,
         )

@@ -87,13 +87,7 @@ class LogisticsManagerAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        """Initialize the LogisticsManagerAgent.
-
-        Args:
-            config: The global configuration object containing LLM settings
-                and API keys.
-        """
-        super().__init__(config, name="📦 Logistics Manager")
+        super().__init__(config, name="📦 Logistics Manager", agent_key="logistics_manager")
 
     async def arun(
         self,

@@ -61,7 +61,7 @@ class ChemicalEngineerAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="⚗️ Chemical Engineer")
+        super().__init__(config, name="⚗️ Chemical Engineer", agent_key="chemical_engineer")
 
     async def arun(
         self,

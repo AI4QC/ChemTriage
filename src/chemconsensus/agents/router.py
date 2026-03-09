@@ -50,8 +50,7 @@ class RouterAgent(BaseAgent):
     """
 
     def __init__(self, config: Any):
-        """Initialize the RouterAgent."""
-        super().__init__(config, name="🚦 RouterManager")
+        super().__init__(config, name="🚦 RouterManager", agent_key="router")
 
     async def arun(
         self,
