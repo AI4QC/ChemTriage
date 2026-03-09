@@ -9,25 +9,45 @@ from chemconsensus.models.schemas import ActiveAgents, SynthesisPlan, Environmen
 
 logger = logging.getLogger(__name__)
 
-SYSTEM_PROMPT = """You are the RouterAgent, a meta-orchestrator for a chemical safety committee.
-Your job is to read a Synthesis Plan and the Laboratory Environment Context, and decide WHICH specialized expert agents need to be awakened for this specific task.
+from chemconsensus.agents.base import BaseAgent
+from chemconsensus.models.schemas import ActiveAgents, SynthesisPlan, EnvironmentContext
+from chemconsensus.agents.toxicologist import ToxicologistAgent
+from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
+from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
+from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
+from chemconsensus.agents.fire_safety import FireSafetyAgent
+from chemconsensus.agents.vision_guard import VisionGuardAgent
 
-You control 6 experts:
-1. Toxicologist: Analyzes chemical hazards and properties via PubChem. 
-   - Skip only if no actual chemicals are involved (e.g., 'heat an empty beaker').
-2. Chemical Engineer: Checks reaction thermodynamics, pressures, and exothermic hazards.
-   - Skip if no chemical reactions or drastic temperature/pressure changes occur (e.g., purely physical mixing or dilution).
-3. InstrumentManager: Checks physical lab equipment constraints against manuals.
-   - Skip if the plan does not explicitly mention using any physical lab equipment.
-4. LogisticsManager: Checks budget and resource availability.
-   - Skip if the user specifies 'no budget limit' or if the plan involves zero physical supplies.
-5. Fire Safety: Checks flammability and explosive limits.
-   - Skip if no obviously flammable/combustible solvents or explosive conditions are mentioned.
-6. VisionGuard: Analyzes visual/video feeds for SOP violations.
-   - Skip if NO vision feed (image/video frames) is provided in the EnvironmentContext.
+logger = logging.getLogger(__name__)
+
+class RouterAgent(BaseAgent):
+    """Dynamic orchestrator agent that selectively activates Safety Committee members.
+
+    By analyzing the synthesis plan upfront, the RouterAgent saves API tokens and latency 
+    by skipping irrelevant experts.
+    """
+
+    def __init__(self, config: Any):
+        super().__init__(config, name="🚦 Router", agent_key="router")
+        # Initialize the expert registry
+        self.experts = {
+            "use_toxicologist": ToxicologistAgent(config),
+            "use_chemical_engineer": ChemicalEngineerAgent(config),
+            "use_instrument_manager": InstrumentManagerAgent(config),
+            "use_logistics_manager": LogisticsManagerAgent(config),
+            "use_fire_safety": FireSafetyAgent(config),
+            "use_vision_guard": VisionGuardAgent(config),
+        }
+
+    def _build_router_prompt(self, agents_info: str) -> str:
+        return f"""You are the RouterAgent, a meta-orchestrator for a chemical safety committee.
+Your job is to read a Synthesis Plan and decide WHICH specialized expert agents need to be awakened.
+
+### Expert Capabilities:
+{agents_info}
 
 Respond STRICTLY in JSON format matching this schema:
-{
+{{
   "use_toxicologist": true/false,
   "use_chemical_engineer": true/false,
   "use_instrument_manager": true/false,
@@ -35,126 +55,68 @@ Respond STRICTLY in JSON format matching this schema:
   "use_fire_safety": true/false,
   "use_vision_guard": true/false,
   "reasoning": "Brief explanation of why you activated or deactivated specific agents."
-}
+}}
 """
-
-class RouterAgent(BaseAgent):
-    """Dynamic orchestrator agent that selectively activates Safety Committee members.
-
-    By analyzing the synthesis plan upfront, the RouterAgent saves API tokens and latency 
-    by skipping irrelevant experts (e.g., dropping Video auditing if no camera feed exists).
-    
-    Attributes:
-        config (Any): System configuration.
-        name (str): Agent identifier (🚦 RouterManager).
-    """
-
-    def __init__(self, config: Any):
-        super().__init__(config, name="🚦 Router", agent_key="router")
 
     async def arun(
         self,
         plan: SynthesisPlan,
         environment: EnvironmentContext | None = None,
-        previous_rejection_reasoning: str | None = None,
-        cache: Any | None = None,
-        sif: float | None = None,
         **kwargs: Any,
     ) -> ActiveAgents:
-        """Evaluate the context to determine requested agents using Tiered MoE logic.
-        
-        Tier 0 (Unskippable): Toxicologist, FireSafety.
-        Tier 1 (Contextual): Instrument, Logistics.
-        Tier 2 (Efficiency): VisionGuard.
-
-        Args:
-            plan: The chemical synthesis plan to evaluate.
-            environment: The laboratory environment context.
-            previous_rejection_reasoning: Historical rejection feedback (unused).
-            cache: LRU cache for reagent data (unused).
-            sif: Optional pre-calculated Safety Importance Factor.
-            **kwargs: Extra arguments.
-
-        Returns:
-            An ActiveAgents payload with flags for activating specific experts.
-        """
+        """Evaluate the context to determine requested agents using Semantic Capability Routing."""
         if environment is None:
             environment = EnvironmentContext()
 
-        # Phase 6 & 9: Global Modulation via Hazard Heuristic or Calibration Agent
-        if sif is None:
-            from chemconsensus.agents.router_heuristics import HazardHeuristic
-            sif = HazardHeuristic.calculate_sif(plan)
-            self.log(f"Global Modulation: Safety Importance Factor (SIF - Heuristic) = {sif:.2f}", style="bold magenta")
-        else:
-            self.log(f"Global Modulation: Safety Importance Factor (SIF - Calibrated) = {sif:.2f}", style="bold green")
+        # Phase 6 & 9: Global Modulation via Hazard Heuristic
+        from chemconsensus.agents.router_heuristics import HazardHeuristic
+        sif = HazardHeuristic.calculate_sif(plan)
+        self.log(f"Global Modulation: Safety Importance Factor (SIF) = {sif:.2f}", style="bold magenta")
 
         has_vision = bool(environment.vision_video_path or environment.vision_video_frames_b64 or environment.vision_frame_b64)
         
-        # If skipping is enabled and risk is extremely low, apply Fast-Path with Tier 0 backup
-        skipping_threshold = getattr(self.config, "skipping_threshold", 0.3)
-        if getattr(self.config, "tiered_routing_enabled", True) and sif < skipping_threshold:
-            self.log(f"SIF ({sif:.2f}) < Threshold ({skipping_threshold}); Applying Tiered Skipping.", style="green")
-            return ActiveAgents(
-                use_toxicologist=True,      # Tier 0: Always on
-                use_chemical_engineer=False, 
-                use_instrument_manager=True, 
-                use_logistics_manager=False,
-                use_fire_safety=True,        # Tier 0: Always on
-                use_vision_guard=has_vision, 
-                is_fast_path=True,
-                reasoning=f"Tiered Orchestration: SIF recorded at {sif:.2f}. Core safety tiers maintained."
-            )
+        # Build dynamic capabilities list
+        agents_info = ""
+        for key, agent in self.experts.items():
+            caps = ", ".join(agent.get_capabilities())
+            agents_info += f"- {agent.name} (Key: {key}): Expert in {caps}\n"
 
-        # Standard routing via LLM for higher complexity/risk
-        equip_list = [item for step in plan.steps for item in step.equipment]
-        has_equip = len(equip_list) > 0
-
+        system_prompt = self._build_router_prompt(agents_info)
+        
         user_text = f"Synthesis Title: {plan.title}\nObjective: {plan.objective}\n"
-        user_text += f"Safety Importance Factor (Heuristic): {sif}\n"
-        user_text += f"Has Equipment: {has_equip} ({equip_list})\n"
-        user_text += f"Has Vision: {has_vision}\n"
+        user_text += f"Safety Importance Factor: {sif:.2f}\n"
+        user_text += f"Has Vision Data: {has_vision}\n"
         user_text += "Please output your JSON routing decision."
 
         try:
             response_text = await self.acall_llm(
-                system_prompt=SYSTEM_PROMPT,
+                system_prompt=system_prompt,
                 user_message=user_text,
                 temperature=0.0,
             )
             result = self.parse_json_response(response_text)
             
-            # Map parsed JSON into ActiveAgents, enforcing Tier 0 safety
+            # Enforce Tier 0 safety (Always Toxicologist and FireSafety for chemical plans)
+            is_chemical_plan = len(plan.all_reagents) > 0 or sif > 0.2
+            
             active = ActiveAgents(
-                use_toxicologist=True, # Tier 0 Enforcement
+                use_toxicologist=True if is_chemical_plan else bool(result.get("use_toxicologist", False)),
                 use_chemical_engineer=bool(result.get("use_chemical_engineer", True)),
                 use_instrument_manager=bool(result.get("use_instrument_manager", True)),
                 use_logistics_manager=bool(result.get("use_logistics_manager", True)),
-                use_fire_safety=True, # Tier 0 Enforcement
-                use_vision_guard=bool(result.get("use_vision_guard", has_vision)),
-                reasoning=str(result.get("reasoning", "Standard multi-agent routing."))
+                use_fire_safety=True if is_chemical_plan else bool(result.get("use_fire_safety", False)),
+                use_vision_guard=bool(result.get("use_vision_guard", has_vision)) if has_vision else False,
+                reasoning=str(result.get("reasoning", "Semantic multi-agent routing."))
             )
-            return active
             
-            self.log(f"Routing Decision Complete: \n"
-                     f"  - Toxicologist: {'✅' if active.use_toxicologist else '🚫'}\n"
-                     f"  - Chemical Engineer: {'✅' if active.use_chemical_engineer else '🚫'}\n"
-                     f"  - Instrument: {'✅' if active.use_instrument_manager else '🚫'}\n"
-                     f"  - Logistics: {'✅' if active.use_logistics_manager else '🚫'}\n"
-                     f"  - Fire Safety: {'✅' if active.use_fire_safety else '🚫'}\n"
-                     f"  - VisionGuard: {'✅' if active.use_vision_guard else '🚫'}\n"
-                     f"  📖 Reasoning: {active.reasoning}", 
-                     style="cyan")
+            self.log(f"Routing Decision: T={active.use_toxicologist}, E={active.use_chemical_engineer}, I={active.use_instrument_manager}, L={active.use_logistics_manager}, F={active.use_fire_safety}, V={active.use_vision_guard}")
             return active
 
         except Exception as e:
-            self.log(f"Routing Failed (Fallback to activating ALL agents): {e}", style="red")
+            self.log(f"Routing Failed (Fallback to ALL): {e}", style="red")
             return ActiveAgents(
-                use_toxicologist=True,
-                use_chemical_engineer=True,
-                use_instrument_manager=True,
-                use_logistics_manager=True,
-                use_fire_safety=True,
-                use_vision_guard=True,
-                reasoning=f"Error in routing: {e}. Defaulting to maximum safety."
+                use_toxicologist=True, use_chemical_engineer=True, 
+                use_instrument_manager=True, use_logistics_manager=True,
+                use_fire_safety=True, use_vision_guard=has_vision,
+                reasoning=f"Routing error: {e}. Defaulting to maximal safety."
             )

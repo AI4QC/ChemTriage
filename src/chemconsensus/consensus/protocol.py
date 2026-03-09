@@ -286,6 +286,23 @@ class ConsensusProtocol:
             all_safety_reports.append(combined_report)
             self._display_safety_summary(combined_report)
 
+            # ── Phase 17: Physical Recovery Trigger ──
+            # If blindness was detected, initiate SOP-based physical recovery
+            blind_issue = next((i for i in combined_report.issues if "sensor blindness" in i.description.lower()), None)
+            if blind_issue and blind_issue.location:
+                from chemconsensus.tools.redundancy import SensorRedundancyManager
+                rm = SensorRedundancyManager()
+                # Feed history
+                hood_status = environment.spatial_status.get(SpatialZone.FUME_HOOD, ZoneStatus.OK)
+                rm.report_health(blind_issue.location, hood_status)
+                
+                recovery_suggestion = rm.suggest_recovery_action(blind_issue.location)
+                if recovery_suggestion:
+                    self.log(f"🛠️ AUTONOMOUS RECOVERY SOP (SOP-02): {recovery_suggestion}", style="yellow italic")
+                    # In a real system, this would be a physical IoT command
+                    # For now we log it as an automated intervention attempt
+                    console.print(f"  [Robot Dispatch] Signaling localized intervention in {blind_issue.location.value}...")
+
             # Phase 13: Plan-vs-Reality Consistency Check
             # If VisionGuard detects non-compliance, we MUST treat this as a high-risk divergence.
             vg_report = next((r for r in committee_reports if r.agent_name == "VisionGuard"), None)
@@ -492,7 +509,7 @@ class ConsensusProtocol:
 
         # Phase 2: Committee Review (Parallel)
         if self.demo_mode:
-            reports = self._mock_committee_review(plan, environment, active_agents=active_agents)
+            reports = await self._mock_committee_review(plan, environment, active_agents=active_agents)
         else:
             reports = await self._committee_review(
                 plan, environment, cache=reagent_cache, 
@@ -505,15 +522,16 @@ class ConsensusProtocol:
         veto_reasoning = self._check_hard_constraints(merged_report)
         revision_directive = None
         scorecard = {}
+        actions = []
         if veto_reasoning:
             decision = ConsensusDecision.ESCALATE
             reasoning = veto_reasoning
             alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
         else:
             if self.demo_mode:
-                decision, reasoning, alert_msg, revision_directive, scorecard, entropy = await self._mock_arbiter_review(plan, merged_report, 1, 1)
+                decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self._mock_arbiter_review(plan, merged_report, 1, 1)
             else:
-                decision, reasoning, alert_msg, revision_directive, scorecard, entropy = await self.arbiter.arun(plan, merged_report, 1, 1, environment=environment)
+                decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self.arbiter.arun(plan, merged_report, 1, 1, environment=environment)
 
         # Phase 5 Optimization: Deterministic Guardrail for Re-Audit
         if decision == ConsensusDecision.APPROVE and merged_report.overall_risk == RiskLevel.CRITICAL:
@@ -544,6 +562,7 @@ class ConsensusProtocol:
         active_agents: ActiveAgents | None = None,
         status_callback: Any | None = None,
         cache: Any | None = None,
+        parallel: bool = True,
     ) -> list[SafetyReport]:
         """Orchestrate parallel review by all active safety agents."""
         if self.demo_mode:

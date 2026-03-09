@@ -576,6 +576,14 @@ class BaseAgent(ABC):
 
         raise AgentError(f"Gemini API call failed after {max_retries + 1} attempts: {last_error}")
 
+    def get_capabilities(self) -> list[str]:
+        """Return a list of safety topics this agent is an expert in.
+        
+        Used by the SemanticRouter to decide if this agent should be 
+        consulted for a given synthesis plan.
+        """
+        return []
+
     @abstractmethod
     async def arun(self, *args: Any, **kwargs: Any) -> Any:
         """Execute this agent's primary function."""
