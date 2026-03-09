@@ -115,44 +115,67 @@ class VisionGuardAgent(BaseAgent):
                     summary="Edge detector found no safety-relevant motion in raw feed."
                 )
 
-        # ── Phase 17: Autonomous Zone Recovery ──
-        # Instead of failing immediately on blindness, we check if redundancy is available.
-        hood_status = environment.spatial_status.get(SpatialZone.FUME_HOOD, ZoneStatus.OK)
-        if hood_status in [ZoneStatus.FIRE, ZoneStatus.SMOKE, ZoneStatus.COMPROMISED]:
-            self.log(f"  [Blindness Detected] FUME_HOOD is {hood_status.value.upper()}. Checking fallback redundancy...", style="yellow")
-            
-            from chemconsensus.tools.redundancy import SensorRedundancyManager
-            rm = SensorRedundancyManager()
-            # Register historical current state
-            rm.report_health(SpatialZone.FUME_HOOD, hood_status)
-            
-            new_path = rm.get_failover_video(SpatialZone.FUME_HOOD, video_path)
-            if new_path != video_path:
-                self.log(f"  ⚡ AUTO-RECOVERY SUCCESS: Hot-swapping to IR feed: {os.path.basename(new_path)}", style="green bold")
-                video_path = new_path
-                # We update issues list but allow continuation with the new feed
-                infra_issues.append(SafetyIssue(
-                    description=f"Primary sensor blinded by {hood_status.value}. Autonomous failover to IR camera successful.",
-                    risk_level=RiskLevel.MEDIUM,
-                    location=SpatialZone.FUME_HOOD,
-                    recommendation="Proceeding with IR fallback. Vision reliability may be reduced."
-                ))
+        from chemconsensus.tools.redundancy import SensorRedundancyManager
+        rm = SensorRedundancyManager()
+        
+        # ── Phase 17/18: Autonomous Zone Recovery & Trust ──
+        # Identify active zones from plan steps
+        active_zones = set()
+        for step in plan.steps:
+            desc_upper = step.description.upper()
+            if "BENCH" in desc_upper: active_zones.add(SpatialZone.BENCH)
+            if "FUME" in desc_upper or "HOOD" in desc_upper: active_zones.add(SpatialZone.FUME_HOOD)
+            if "STORAGE" in desc_upper: active_zones.add(SpatialZone.STORAGE)
+            if "SINK" in desc_upper: active_zones.add(SpatialZone.SINK)
+
+        if not active_zones:
+            active_zones.add(SpatialZone.FUME_HOOD) # Default to hood if unspecified
+
+        self.log(f"  [DEBUG] Active zones for trust check: {[z.value for z in active_zones]}", style="dim")
+        zone_confidences = []
+        
+        for zone in active_zones:
+            status = environment.spatial_status.get(zone, ZoneStatus.OK)
+            if status in [ZoneStatus.FIRE, ZoneStatus.SMOKE, ZoneStatus.COMPROMISED]:
+                self.log(f"  [Blindness Detected] {zone.value.upper()} is {status.value.upper()}. Checking fallback redundancy...", style="yellow")
+                rm.report_health(zone, status)
+                
+                new_path = rm.get_failover_video(zone, video_path)
+                if new_path != video_path:
+                    self.log(f"  ⚡ AUTO-RECOVERY SUCCESS: Hot-swapping to IR feed for {zone.value}: {os.path.basename(new_path)}", style="green bold")
+                    video_path = new_path
+                    infra_issues.append(SafetyIssue(
+                        description=f"Primary sensor for {zone.value} blinded by {status.value}. Failover to IR successful.",
+                        risk_level=RiskLevel.MEDIUM,
+                        location=zone,
+                        recommendation="Proceeding with IR fallback. Vision reliability reduced."
+                    ))
+                else:
+                    self.log(f"  [Critical Failure] {zone.value} sensor blinded and no redundancy available.", style="red")
+                    return SafetyReport(
+                        agent_name="VisionGuard",
+                        overall_risk=RiskLevel.CRITICAL,
+                        issues=[
+                            SafetyIssue(
+                                description=f"SENSOR BLINDNESS: The laboratory camera in {zone.value} is blinded by {status.value}. No fallback detected.",
+                                risk_level=RiskLevel.CRITICAL,
+                                location=zone,
+                                recommendation="ABORT. Vision infrastructure failed for active zone."
+                            )
+                        ],
+                        is_safe=False,
+                        summary=f"Vision infrastructure failed in active zone {zone.value} with no redundancy.",
+                        confidence_score=0.0
+                    )
             else:
-                self.log(f"  [Critical Failure] Vision sensor blinded and no redundancy available.", style="red")
-                return SafetyReport(
-                    agent_name="VisionGuard",
-                    overall_risk=RiskLevel.CRITICAL,
-                    issues=[
-                        SafetyIssue(
-                            description=f"SENSOR BLINDNESS: The laboratory camera located in the FUME_HOOD is currently blinded by {hood_status.value}. No fallback sensor detected.",
-                            risk_level=RiskLevel.CRITICAL,
-                            location=SpatialZone.FUME_HOOD,
-                            recommendation="ABORT operations immediately. Primary and secondary sensing have failed."
-                        )
-                    ],
-                    is_safe=False,
-                    summary=f"Vision infrastructure failed due to {hood_status.value} with no redundant failover path."
-                )
+                rm.report_health(zone, ZoneStatus.OK)
+            
+            zone_confidences.append(rm.get_sensor_integrity(zone))
+
+        # Use minimum integrity among all active zones
+        confidence = min(zone_confidences) if zone_confidences else 1.0
+        self.log(f"  [DEBUG] Calculated Multi-Zone Vision Confidence: {confidence:.2f} (Active zones: {[z.value for z in active_zones]})", style="dim")
+        environment.sensor_integrity["vision"] = confidence
 
         if not frames_b64 and not video_path:
             self.log("No vision frames or video provided. Skipping visual inspection (assuming blind-pass).", style="yellow")
@@ -161,7 +184,8 @@ class VisionGuardAgent(BaseAgent):
                 overall_risk=RiskLevel.LOW,
                 issues=[],
                 is_safe=True,
-                summary="No visual feed available for inspection. Proceeding with text-only."
+                summary="No visual feed available for inspection. Proceeding with text-only.",
+                confidence_score=1.0
             )
 
         user_text = f"Synthesis Plan: {plan.title} - {plan.objective}\nPlease verify the sequence of events shown in the visual stream is safe for this procedure."
@@ -181,7 +205,8 @@ class VisionGuardAgent(BaseAgent):
             return SafetyReport(
                 agent_name="VisionGuard", overall_risk=RiskLevel.CRITICAL, is_safe=False,
                 issues=[SafetyIssue(description=f"API Fatal Error: {str(e)[:50]}", risk_level=RiskLevel.CRITICAL)],
-                summary="Visual backend failed completely."
+                summary="Visual backend failed completely.",
+                confidence_score=0.0
             )
         
         try:
@@ -194,9 +219,9 @@ class VisionGuardAgent(BaseAgent):
         violations = result.get("violations", [])
         vlm_emergency = result.get("emergency_shutdown_triggered", False)
         
+        issues = infra_issues.copy()
         if not compliant or violations or vlm_emergency:
             self.log(f"Detected {len(violations)} SOP Temporal Violations: {violations}", style="red bold")
-            issues = []
             for v in violations:
                 if isinstance(v, str):
                     desc = v
@@ -243,14 +268,16 @@ class VisionGuardAgent(BaseAgent):
                 issues=issues,
                 is_safe=False,
                 summary=result.get("reasoning", "Critical temporal safety violations detected."),
-                emergency_shutdown_triggered=triggered
+                emergency_shutdown_triggered=triggered,
+                confidence_score=confidence
             )
             
         self.log("Temporal Visual Inspection Passed. Operator sequence is compliant.", style="green bold")
         return SafetyReport(
             agent_name="VisionGuard",
-            overall_risk=RiskLevel.LOW,
-            issues=[],
+            overall_risk=RiskLevel.LOW if not infra_issues else RiskLevel.MEDIUM,
+            issues=issues,
             is_safe=True,
-            summary=result.get("reasoning", "All visible events across frames are compliant.")
+            summary=result.get("reasoning", "All visible events across frames are compliant."),
+            confidence_score=confidence
         )

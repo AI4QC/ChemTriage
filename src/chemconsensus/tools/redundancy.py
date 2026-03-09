@@ -52,6 +52,22 @@ class SensorRedundancyManager:
                 
         return current_path
 
+    def get_sensor_integrity(self, zone: SpatialZone) -> float:
+        """
+        Returns the quantified reliability of the sensor stream [0.0 - 1.0].
+        A failover to IR or secondary sensors results in a docked integrity score.
+        """
+        latest_status = self.health_history.get(zone, [ZoneStatus.OK])[-1]
+        if latest_status == ZoneStatus.OK:
+            return 1.0
+        elif latest_status == ZoneStatus.SMOKE:
+            return 0.7  # IR through smoke has artifacts
+        elif latest_status == ZoneStatus.FIRE:
+            return 0.4  # Heat turbulence distorts IR
+        elif latest_status == ZoneStatus.COMPROMISED:
+            return 0.6  # Partial blockage
+        return 1.0
+
     def suggest_recovery_action(self, zone: SpatialZone) -> Optional[str]:
         """Suggests a physical recovery action based on SOP-02."""
         latest_status = self.health_history.get(zone, [ZoneStatus.OK])[-1]

@@ -40,6 +40,8 @@ class ActionTag(str, Enum):
     PURGE = "purge"            # Inert gas flush
     SEAL = "seal"              # Close valves / isolation
     NOTIFY = "notify"          # External alarm / digital alert
+    EVACUATE = "evacuate"      # Critical personnel withdrawal
+    LOCKDOWN = "lockdown"      # Physical facility isolation
 
 
 class SpatialZone(str, Enum):
@@ -144,6 +146,10 @@ class EnvironmentContext(BaseModel):
         default_factory=lambda: {z: ZoneStatus.OK for z in SpatialZone},
         description="Current health status of lab spatial zones"
     )
+    sensor_integrity: dict[str, float] = Field(
+        default_factory=lambda: {"vision": 1.0, "telemetry": 1.0},
+        description="Quantified reliability of sensor streams [0.0 - 1.0]"
+    )
     additional_constraints: list[str] = Field(default_factory=list, description="Other constraints")
 
 
@@ -183,6 +189,7 @@ class SafetyReport(BaseModel):
     issues: list[SafetyIssue] = Field(default_factory=list, description="List of identified issues")
     is_safe: bool = Field(description="Whether the plan is considered safe")
     summary: str = Field(default="", description="Brief summary of findings")
+    confidence_score: float = Field(default=1.0, description="Agent's confidence in this specific assessment [0.0 - 1.0]")
     emergency_shutdown_triggered: bool = Field(default=False, description="True if this report should trigger an immediate committee-wide ABORT")
     sub_reports: list["SafetyReport"] = Field(default_factory=list, description="Individual agent reports (if this is a merged report)")
     raw_response: str = Field(default="", description="Raw LLM response for tracing")
@@ -195,6 +202,7 @@ class ConsensusResult(BaseModel):
     final_plan: SynthesisPlan | None = Field(default=None, description="Approved/revised plan")
     safety_scorecard: dict[str, float] = Field(default_factory=dict, description="Normalized risk scores (0-100) across Physical, Tox, Reg, and Sim dimensions")
     risk_entropy_score: float = Field(default=0.0, description="Weighted aggregate risk metric [0-100] factoring in simulation confidence")
+    overall_confidence: float = Field(default=1.0, description="Aggregate trust score across all agents [0.0 - 1.0]")
     safety_reports: list[SafetyReport] = Field(default_factory=list, description="All agent reports")
     arbiter_reasoning: str = Field(default="", description="Arbiter's reasoning for the decision")
     recommended_actions: list[ActionDirective] = Field(default_factory=list, description="Physical actions to be executed via IoT")

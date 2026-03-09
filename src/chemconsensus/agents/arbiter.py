@@ -214,7 +214,7 @@ You MUST respond with a JSON object containing:
                         reasoning=a.get("reasoning", "")
                     ))
                 except Exception as e:
-                    logger.warning(f"Failed to parse ActionDirective: {e}")
+                    self.log(f"Failed to parse ActionDirective: {e}", style="red")
 
             return decision, reasoning, human_alert, revision_directive, scorecard, round(entropy, 2), actions
         except Exception as exc:

@@ -343,6 +343,11 @@ class ConsensusProtocol:
                         environment=environment, previous_directives=previous_directives
                     )
                 
+            # Phase 18: Apply Trust-Weighted Arbitration (TWA)
+            decision, reasoning, alert_msg = self._apply_trust_weighted_arbitration(
+                decision, reasoning, alert_msg, combined_report
+            )
+                
             # Phase 4.1: Deterministic Safety Guardrail (Post-Arbitration)
             # If any expert flagged CRITICAL, but Arbiter says APPROVE, override to ESCALATE.
             if decision == ConsensusDecision.APPROVE and combined_report.overall_risk == RiskLevel.CRITICAL:
@@ -373,6 +378,7 @@ class ConsensusProtocol:
                     final_plan=plan,
                     safety_scorecard=scorecard,
                     risk_entropy_score=entropy,
+                    overall_confidence=combined_report.confidence_score,
                     safety_reports=all_safety_reports,
                     arbiter_reasoning=reasoning,
                     recommended_actions=actions,
@@ -403,6 +409,7 @@ class ConsensusProtocol:
                     final_plan=plan,
                     safety_scorecard=scorecard,
                     risk_entropy_score=entropy,
+                    overall_confidence=combined_report.confidence_score,
                     safety_reports=all_safety_reports,
                     arbiter_reasoning=reasoning,
                     recommended_actions=actions,
@@ -533,6 +540,11 @@ class ConsensusProtocol:
             else:
                 decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self.arbiter.arun(plan, merged_report, 1, 1, environment=environment)
 
+        # Phase 18: Apply Trust-Weighted Arbitration (TWA)
+        decision, reasoning, alert_msg = self._apply_trust_weighted_arbitration(
+            decision, reasoning, alert_msg, merged_report
+        )
+
         # Phase 5 Optimization: Deterministic Guardrail for Re-Audit
         if decision == ConsensusDecision.APPROVE and merged_report.overall_risk == RiskLevel.CRITICAL:
             console.print("  [bold red]⚠ DETERMINISTIC GUARDRAIL TRIGGERED: Expert CRITICAL risk found in re-audit.[/bold red]")
@@ -546,6 +558,7 @@ class ConsensusProtocol:
             final_plan=plan,
             safety_scorecard=scorecard,
             risk_entropy_score=entropy,
+            overall_confidence=merged_report.confidence_score,
             safety_reports=reports,
             arbiter_reasoning=reasoning,
             human_alert_message=alert_msg,
@@ -635,7 +648,11 @@ class ConsensusProtocol:
                 # Update environment with latest digital twin telemetry for agent context
                 if environment:
                     telemetry = self.digital_twin.get_latest_telemetry()
-                    environment.spatial_status = telemetry.get("spatial_status", environment.spatial_status)
+                    # Merge telemetry into environment, preserving existing non-OK statuses
+                    t_status = telemetry.get("spatial_status", {})
+                    for zone, status in t_status.items():
+                        if environment.spatial_status.get(zone, ZoneStatus.OK) == ZoneStatus.OK:
+                            environment.spatial_status[zone] = status
                 
                 res = await agent.arun(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache, sif=dynamic_sif)
                 if status_callback:
@@ -724,6 +741,7 @@ class ConsensusProtocol:
         all_summaries: list[str] = []
         worst_risk = RiskLevel.LOW
         risk_order = {RiskLevel.LOW: 0, RiskLevel.MEDIUM: 1, RiskLevel.HIGH: 2, RiskLevel.CRITICAL: 3}
+        total_confidence = 0.0
 
         for report in reports:
             for issue in report.issues:
@@ -733,8 +751,29 @@ class ConsensusProtocol:
                 all_summaries.append(f"[{report.agent_name}] {report.summary}")
             if risk_order.get(report.overall_risk, 0) > risk_order.get(worst_risk, 0):
                 worst_risk = report.overall_risk
+            total_confidence += report.confidence_score
 
         is_safe = all(r.is_safe for r in reports)
+        
+        # Weighted Confidence Logic
+        # Toxicologist/FireSafety (1.2), ChemEngineer (1.1), Instrument (0.9), Logistics (0.7)
+        weights = {
+            "☣️ Toxicologist": 1.2,
+            "🔥 Fire Safety": 1.2,
+            "⚙️ ChemEngineer": 1.1,
+            "⚗️ Instrument": 0.9,
+            "📦 Logistics": 0.7,
+            "👁️ VisionGuard": 1.1
+        }
+        
+        penalized_scores = []
+        for r in reports:
+            w = weights.get(r.agent_name, 1.0)
+            # If weight > 1.0, low confidence is amplified (penalized harder)
+            # If weight < 1.0, low confidence is mitigated
+            penalized_scores.append(min(1.0, r.confidence_score / w))
+            
+        min_confidence = min(penalized_scores, default=1.0)
 
         return SafetyReport(
             agent_name="Safety Committee (merged)",
@@ -742,8 +781,39 @@ class ConsensusProtocol:
             issues=all_issues,
             is_safe=is_safe,
             summary=" | ".join(all_summaries) if all_summaries else "No issues found.",
+            confidence_score=min_confidence,
             sub_reports=reports,
         )
+
+    def _apply_trust_weighted_arbitration(
+        self, 
+        decision: ConsensusDecision, 
+        reasoning: str, 
+        alert_msg: str, 
+        merged_report: SafetyReport
+    ) -> tuple[ConsensusDecision, str, str]:
+        """Modulate the arbiter's decision based on sensor confidence and risk (Phase 18)."""
+        confidence = merged_report.confidence_score
+        risk = merged_report.overall_risk
+        
+        # Hard floor: If confidence is extremely low, we cannot approve regardless of reported risk
+        if confidence < 0.3:
+            return (
+                ConsensusDecision.ESCALATE,
+                f"[TRUST FAILURE] {reasoning}",
+                f"🚨 SENSOR INTEGRITY CRITICAL: Mean confidence ({confidence:.2f}) is below operational floor. Human intervention required."
+            )
+        
+        # Threshold modulation: If confidence is low, increase skepticism for approvals
+        if decision == ConsensusDecision.APPROVE:
+            if confidence < 0.8 and risk in [RiskLevel.MEDIUM, RiskLevel.HIGH, RiskLevel.CRITICAL]:
+                 return (
+                    ConsensusDecision.ESCALATE,
+                    f"[LOW TRUST OVERRIDE] {reasoning}",
+                    f"⚠ TRUST DEGRADATION: Decision downgraded from APPROVE to ESCALATE due to reduced sensor trust ({confidence:.2f}) for a non-low risk Synthesis."
+                )
+        
+        return decision, reasoning, alert_msg
 
     # ── Mock / Demo Mode ──────────────────────────────────────────
 
