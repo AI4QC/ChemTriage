@@ -46,8 +46,10 @@ class DigitalTwin:
     def __init__(self, config: Any | None = None):
         """Initialize the DigitalTwin with baseline conditions and physical constants."""
         self.config = config
-        self.u_val = 5.0 # Global heat transfer coefficient (W/K)
-        self.fire_threshold_modifier = 1.0 # Phase 10.5: Structural calibration
+        self.u_val_baseline = 5.0 # Global heat transfer coefficient (W/K)
+        self.u_val = self.u_val_baseline
+        self.flash_point_c = 200.0   # Phase 10.6: Data-driven thresholds
+        self.autoignition_c = 400.0
         self.reset()
         self._lock = asyncio.Lock()
 
@@ -164,14 +166,19 @@ class DigitalTwin:
             t_new_k = max(new_temp + 273.15, 1.0)
             new_pressure = self.current_state.pressure_bar * (t_new_k / t_curr_k)
             
-            # ── Phase 10.5: Generalized Cascading Hazard Simulation ──
-            # Use thresholds from config if available, fallback to defaults
-            # Apply dynamic modifier from structural calibration
-            f_mod = self.fire_threshold_modifier
-            fire_thresh = (self.config.fire_threshold_c if self.config else 120.0) * f_mod
-            smoke_thresh = (self.config.smoke_threshold_c if self.config else 80.0) * f_mod
-            recovery_drop = self.config.zone_recovery_temp_drop if self.config else 5.0
+            # ── Phase 10.6: Data-Driven Physical Calibration ──
+            # Use real physical properties if provided
+            fire_thresh = self.autoignition_c
+            smoke_thresh = self.flash_point_c
+            recovery_drop = self.config.zone_recovery_temp_drop if self.config else 10.0
             prop_chance = self.config.zone_propagation_chance if self.config else 0.5
+            
+            # Feedback Loop: If FUME_HOOD is not OK, ventilation is compromised
+            # This reduces heat transfer (U_VAL), causing faster heat buildup
+            if self.current_state.spatial_status.get(SpatialZone.FUME_HOOD) != ZoneStatus.OK:
+                self.u_val = self.u_val_baseline * 0.3 # 70% efficiency loss
+            else:
+                self.u_val = self.u_val_baseline
             
             new_spatial_status = {k: v for k, v in self.current_state.spatial_status.items()}
             
@@ -182,13 +189,13 @@ class DigitalTwin:
                 if new_spatial_status[SpatialZone.FUME_HOOD] == ZoneStatus.OK:
                     new_spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.SMOKE
             
-            # 2. Recovery Logic: If temp significantly drops, zones can recover
-            if new_temp < (fire_thresh - recovery_drop):
-                if new_spatial_status[SpatialZone.FUME_HOOD] == ZoneStatus.FIRE:
-                    new_spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.SMOKE
+            # 2. Recovery Logic (Phase 10.6 Refined: SMOKE recovers, FIRE/COMPROMISED persist)
             if new_temp < (smoke_thresh - recovery_drop):
                  if new_spatial_status[SpatialZone.FUME_HOOD] == ZoneStatus.SMOKE:
                     new_spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.OK
+
+            # NOTE: FIRE (burn damage) and COMPROMISED (physical ruin) 
+            # are PERSISTENT in Phase 10.6. They require manual maintenance.
 
             # 3. Probabilistic Propagation Matrix
             # Default matrix: [("fume_hood", "bench"), ("bench", "fume_hood")]

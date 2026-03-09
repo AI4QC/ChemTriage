@@ -249,12 +249,12 @@ class ConsensusProtocol:
             
             plan_mass_g = plan.estimate_total_mass_g()
             
-            # Phase 10.5: Deep Calibration - Link chemical properties to physical limits
+            # Phase 10.6: Deep Data Calibration - Use real physical constants
             calibration = await self.calibrator.arun(plan)
-            fire_mod = calibration.get("fire_threshold_modifier", 1.0)
-            if fire_mod != 1.0:
-                 console.print(f"  [dim]Applying structural fire threshold modifier: x{fire_mod}[/dim]")
-            self.digital_twin.fire_threshold_modifier = fire_mod
+            self.digital_twin.flash_point_c = calibration.get("flash_point_c", 100.0)
+            self.digital_twin.autoignition_c = calibration.get("autoignition_temp_c", 200.0)
+            
+            console.print(f"  [dim]Calibrated Simulation: Flash {self.digital_twin.flash_point_c}°C, Autoignition {self.digital_twin.autoignition_c}°C[/dim]")
 
             self.digital_twin.current_state.temperature_c = environment.temperature_celsius
             self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * 4.18

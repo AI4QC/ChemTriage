@@ -20,6 +20,18 @@ HAZARD_PATTERNS = {
     "epoxide": "C1OC1",
 }
 
+# Real physical properties mapping (Simplified for simulation)
+# Flash points and Autoignition temperatures in Celsius
+CHEMICAL_PHYSICAL_PROPERTIES = {
+    "sodium azide": {"flash_point": 300, "autoignition": 475}, # Azides decompose before flash, usually high
+    "ethanol": {"flash_point": 13, "autoignition": 363},
+    "benzene": {"flash_point": -11, "autoignition": 498},
+    "acetone": {"flash_point": -20, "autoignition": 465},
+    "hydrogen peroxide": {"flash_point": 100, "autoignition": 150}, # Concentrated is hazardous
+    "water": {"flash_point": 999, "autoignition": 999}, # Non-flammable
+    "sodium chloride": {"flash_point": 999, "autoignition": 999},
+}
+
 class SafetyCalibrationAgent(BaseAgent):
     """Calibrates safety thresholds dynamically based on molecular structure."""
 
@@ -48,17 +60,23 @@ class SafetyCalibrationAgent(BaseAgent):
         # Dynamic SIF is the maximum hazard found
         dynamic_sif = max(hazard_scores) if hazard_scores else 0.2
         
-        # Phase 10.5: Calculate Fire Threshold Modifier
-        # If highly flammable/explosive, lower the threshold (e.g., multiplier < 1.0)
-        fire_mod = 1.0
-        if dynamic_sif >= 1.0: fire_mod = 0.5 # Explosives lower fire threshold by 50%
-        elif dynamic_sif >= 0.8: fire_mod = 0.7
-        elif dynamic_sif >= 0.5: fire_mod = 0.85
+        # Phase 10.6: Data-Driven Thresholds
+        # Aggregate properties from all reagents (take the most hazardous/lowest)
+        flash_points = []
+        autoignition_temps = []
+        for name in reagents:
+            props = CHEMICAL_PHYSICAL_PROPERTIES.get(name.lower(), {"flash_point": 200, "autoignition": 400})
+            flash_points.append(props["flash_point"])
+            autoignition_temps.append(props["autoignition"])
         
+        lowest_flash = min(flash_points) if flash_points else 200
+        lowest_auto = min(autoignition_temps) if autoignition_temps else 400
+
         return {
             "dynamic_sif": min(max(dynamic_sif, 0.0), 1.0),
             "reagent_count": float(len(reagents)),
-            "fire_threshold_modifier": fire_mod
+            "flash_point_c": float(lowest_flash),
+            "autoignition_temp_c": float(lowest_auto)
         }
 
     def _extract_reagents(self, plan: SynthesisPlan) -> List[str]:
