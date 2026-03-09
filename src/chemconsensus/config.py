@@ -111,10 +111,11 @@ class Config:
     max_consensus_rounds: int = 3
     monte_carlo_iterations: int = 10 # Default for safety simulation
     
-    # Phase 5: Sensor Sanity & Safety Thresholds
-    sensor_max_temp: float = 500.0  # Celsius
-    sensor_min_temp: float = -50.0  # Celsius 
-    sensor_max_jump: float = 50.0   # Degrees per minute/reading
+    # Phase 5: Steel-Core Sensor Sanity & Safety Thresholds
+    # Detects impossible physical values or rate-of-change glitches.
+    sensor_max_temp: float = 500.0  # Max realistic reactor T (Celsius)
+    sensor_min_temp: float = -50.0  # Min reactor T (Celsius)
+    sensor_max_jump: float = 50.0   # Max allowed T change per reading (C/min)
 
     # PubChem API
     pubchem_base_url: str = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"

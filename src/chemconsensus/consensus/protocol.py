@@ -107,6 +107,7 @@ class ConsensusProtocol:
         3. High-fidelity Simulation via Digital Twin with Adaptive Calibration.
         4. Parallel Safety Committee Review.
         5. Multi-round Arbitration with Mitigation Verification and Risk Entropy.
+        6. Deterministic Safety Guardrail (Steel-Core) to prevent AI hallucinations.
         
         Args:
             instruction (str): Natural-language chemical synthesis instruction.

@@ -37,6 +37,9 @@ ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneo
 - **Adaptive Bias Correction** — Digital Twin automatically adjusts its heat transfer coefficient (`u_val`) based on real-world sensor discrepancies
 - **Numeric Risk Entropy** — Quantified 0-100 aggregate safety metric balancing physical, toxic, and regulatory risks against simulation confidence
 - **Posture Control (Master Mode)** — Privilege escalation for trusted researchers to bypass conservative thresholds for non-critical risks
+- **Steel-Core Guardrail (Phase 5)** — Deterministic safety kernel that overrides LLM 'hallucinations' if critical expert risks are detected
+- **Sensor Sanity Protection** — Telemetry validation layer that prevents simulation calibration to faulty or impossible sensor data
+- **Fast-Path Optimization** — Low-latency/token-saving route for benign routine tasks (Water, Salt, etc.)
 - **Mechanistic Priors** — Phase 14/16 anchoring of safety reviews in physical energetics and exhaustive radical stability checks (Fulminates, Azides, Ozonides, etc.)
 - **Laboratory Governance GUI** — Phase 15 Streamlit dashboard with 3D molecular manifold and adversarial consensus visualization (Mermaid)
 - **Hard Hardware Veto** — deterministic SMARTS-based kill-switch logic that bypasses LLM reasoning for explosive motifs
