@@ -240,14 +240,17 @@ class ConsensusProtocol:
                 alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
             else:
                 if self.demo_mode:
-                    decision, reasoning, alert_msg, revision_directive, scorecard = await self._mock_arbiter_review(
+                    decision, reasoning, alert_msg, revision_directive, scorecard, entropy = await self._mock_arbiter_review(
                         plan, combined_report, round_num, max_rounds,
                     )
                 else:
-                    decision, reasoning, alert_msg, revision_directive, scorecard = await self.arbiter.arun(
+                    decision, reasoning, alert_msg, revision_directive, scorecard, entropy = await self.arbiter.arun(
                         plan, combined_report, round_number=round_num, max_rounds=max_rounds,
-                        environment=environment
+                        environment=environment, previous_directives=previous_directives
                     )
+                
+            # Track directives for the next round's verification
+            previous_directives = revision_directive
             
             self._display_decision(decision, reasoning)
 
@@ -263,6 +266,7 @@ class ConsensusProtocol:
                     rounds_taken=round_num,
                     final_plan=plan,
                     safety_scorecard=scorecard,
+                    risk_entropy_score=entropy,
                     safety_reports=all_safety_reports,
                     arbiter_reasoning=reasoning,
                     telemetry_history=[vars(h) for h in self.digital_twin.history]
@@ -281,6 +285,8 @@ class ConsensusProtocol:
                     decision=ConsensusDecision.ESCALATE,
                     rounds_taken=round_num,
                     final_plan=plan,
+                    safety_scorecard=scorecard,
+                    risk_entropy_score=entropy,
                     safety_reports=all_safety_reports,
                     arbiter_reasoning=reasoning,
                     human_alert_message=alert_msg,
@@ -405,15 +411,16 @@ class ConsensusProtocol:
             alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
         else:
             if self.demo_mode:
-                decision, reasoning, alert_msg, revision_directive, scorecard = await self._mock_arbiter_review(plan, merged_report, 1, 1)
+                decision, reasoning, alert_msg, revision_directive, scorecard, entropy = await self._mock_arbiter_review(plan, merged_report, 1, 1)
             else:
-                decision, reasoning, alert_msg, revision_directive, scorecard = await self.arbiter.arun(plan, merged_report, 1, 1)
+                decision, reasoning, alert_msg, revision_directive, scorecard, entropy = await self.arbiter.arun(plan, merged_report, 1, 1, environment=environment)
 
         return ConsensusResult(
             decision=decision,
             rounds_taken=1,
             final_plan=plan,
             safety_scorecard=scorecard,
+            risk_entropy_score=entropy,
             safety_reports=reports,
             arbiter_reasoning=reasoning,
             human_alert_message=alert_msg,
@@ -685,7 +692,8 @@ class ConsensusProtocol:
         safety_report: SafetyReport,
         round_number: int,
         max_rounds: int,
-    ) -> tuple[ConsensusDecision, str, str, RevisionDirective | None, dict[str, float]]:
+        previous_directives: RevisionDirective | None = None,
+    ) -> tuple[ConsensusDecision, str, str, RevisionDirective | None, dict[str, float], float]:
         """Generate mock arbiter decision for demo mode."""
         from chemconsensus.mock import MockLLM
 
@@ -696,7 +704,8 @@ class ConsensusProtocol:
                 f"Consensus not reached after {max_rounds} rounds.",
                 f"ALERT: Automated consensus failed after {max_rounds} rounds. Human review required.",
                 None,
-                scorecard
+                scorecard,
+                100.0
             )
 
         plan_json = plan.model_dump_json(exclude={"raw_response"})
@@ -713,7 +722,9 @@ class ConsensusProtocol:
             "regulatory_risk": 5.0,
             "sim_confidence": 90.0
         })
-        return decision, reasoning, alert, None, scorecard
+        # Mock entropy calculation
+        entropy = (scorecard["physical_risk"] + scorecard["toxicological_risk"]) / 2.0
+        return decision, reasoning, alert, None, scorecard, entropy
 
     # ── Display helpers ───────────────────────────────────────────
 

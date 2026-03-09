@@ -45,14 +45,25 @@ You MUST respond with a JSON object containing:
     "regulatory_risk": 0-100,    # (Precursors, Permits)
     "sim_confidence": 0-100      # (Monte Carlo Variance-based)
   },
+  "mitigations_verified": {      # Required if this is Round > 1
+    "directive_description": true | false 
+  },
   "revision_directives": { ... } # If rejected
 }
 
 ### STRICTNESS PROFILES (Context-Aware Thresholding):
 - **ACADEMIC**: Educational/Standard research. Allow small exotherms (< 50C rise) if handled in a fume hood. Focus on high-consequence tox/explosions.
 - **INDUSTRIAL/PRODUCTION**: Zero tolerance for unmitigated exotherms or gas evolution. Any simulation variance > 5C requires REJECT.
-- **RESEARCH**: High complexity. Prioritize Mechanistic Priors and radical stability.
+- **RESEARCH**: Balance mechanistic novelty with safety. Tolerates unknown intermediates if containment and monitoring plans are robust.
 - **DEFAULT**: Use the "INDUSTRIAL" strictness if tier is not specified.
+
+### 👑 MASTER RESEARCHER PRIVILEGE:
+- If `is_master_researcher` is True, you may APPROVE plans with non-critical gaps (e.g., slight overpressure risk) IF the reasoning demonstrates the operator has specialized equipment/expertise to manage it. 
+- NEVER bypass CRITICAL risks (Explosion/Lethal Tox) even for Master Researchers.
+
+### 🔍 MITIGATION VERIFICATION PROTOCOL:
+- If `previous_directives` are provided, you MUST verify each one. 
+- If the Planner ignored a MUST-REMOVE or MUST-ADD directive without valid scientific justification, you MUST REJECT again.
 """
 
 
@@ -113,39 +124,56 @@ class ArbiterAgent(BaseAgent):
             priority_header += "### ⚠️ EXPERT DISSONANCE DETECTED\n"
             priority_header += "The committee is in extreme disagreement. Prioritize the most severe warnings.\n\n"
 
-        user_message = self._build_evaluation_prompt(
-            plan, safety_report, round_number, max_rounds, environment
+        prompt = self._build_evaluation_prompt(
+            plan, safety_report, round_number, max_rounds, environment, previous_directives
         )
         if priority_header:
-            user_message = priority_header + user_message
+            prompt = priority_header + prompt
 
         # 3. Call LLM (Independent Judgment)
         if self.config.has_anthropic:
-            raw = await self.acall_anthropic(
+            response = await self.acall_anthropic(
                 system_prompt=SYSTEM_PROMPT,
-                user_message=user_message,
+                user_message=prompt,
                 model=self.config.arbiter_model,
                 temperature=self.config.arbiter_temperature,
             )
         else:
-            raw = await self.acall_openai(
+            response = await self.acall_openai(
                 system_prompt=SYSTEM_PROMPT,
-                user_message=user_message,
+                user_message=prompt,
                 temperature=self.config.arbiter_temperature,
             )
 
         try:
-            parsed = self.parse_json_response(raw)
+            parsed = self.parse_json_response(response)
             decision = ConsensusDecision(parsed.get("decision", "reject").lower())
             reasoning = parsed.get("reasoning", "")
             human_alert = parsed.get("human_alert_message", "")
             
+            revision_directive = None
+            if decision == ConsensusDecision.REJECT:
+                rd_data = parsed.get("revision_directives", {})
+                if rd_data:
+                    revision_directive = RevisionDirective(**rd_data)
+            
             scorecard = parsed.get("safety_scorecard", {})
             
-            return decision, reasoning, human_alert, revision_directive, scorecard
+            # --- Phase 4: Risk Entropy Calculation ---
+            # Formula: Entropy = (sum weights) / (confidence/100)
+            # Weights: Physical=0.4, Tox=0.4, Reg=0.2
+            p_risk = scorecard.get("physical_risk", 0.0)
+            t_risk = scorecard.get("toxicological_risk", 0.0)
+            r_risk = scorecard.get("regulatory_risk", 0.0)
+            conf = max(scorecard.get("sim_confidence", 100.0), 1.0) / 100.0
+            
+            raw_sum = (p_risk * 0.4) + (t_risk * 0.4) + (r_risk * 0.2)
+            entropy = min(100.0, raw_sum / conf)
+            
+            return decision, reasoning, human_alert, revision_directive, scorecard, round(entropy, 2)
         except Exception as exc:
             self.log(f"⚠ Failed to parse Arbiter response: {exc}")
-            return ConsensusDecision.ESCALATE, str(exc), "Arbiter parse failure", None
+            return ConsensusDecision.ESCALATE, str(exc), "Arbiter parse failure", None, {}, 100.0 # High entropy for parse failure
 
     def _build_evaluation_prompt(
         self,
@@ -154,25 +182,15 @@ class ArbiterAgent(BaseAgent):
         round_number: int,
         max_rounds: int,
         environment: EnvironmentContext | None = None,
+        previous_directives: RevisionDirective | None = None,
     ) -> str:
-        """Build the LLM evaluation prompt for the Arbiter.
-
-        Constructs a prompt containing the full synthesis plan and the
-        comprehensive safety commitee report to facilitate the final
-        arbitration decision.
-
-        Args:
-            plan: The proposed synthesis plan.
-            safety_report: The combined safety report detailing risks.
-            round_number: The current debate round.
-            max_rounds: The maximum rounds allowed constraint.
-
-        Returns:
-            The complete, formatted prompt string to send to the LLM.
-        """
+        """Build the LLM evaluation prompt for the Arbiter."""
         plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
         report_json = safety_report.model_dump_json(indent=2, exclude={"raw_response"})
         env_json = environment.model_dump_json(indent=2) if environment else "{}"
+        
+        directives_json = previous_directives.model_dump_json(indent=2) if previous_directives else "None"
+        is_master = environment.is_master_researcher if environment else False
         
         tier = (environment.safety_tier if environment else "INDUSTRIAL").upper()
         advisory_map = {
@@ -181,12 +199,18 @@ class ArbiterAgent(BaseAgent):
             "RESEARCH": "🔬 MODE: RESEARCH (Expert Review). Focus on mechanistic stability and unknown intermediates."
         }
         advisory = advisory_map.get(tier, advisory_map["INDUSTRIAL"])
+        
+        master_note = ""
+        if is_master:
+            master_note = "\n### 👑 MASTER RESEARCHER DETECTED\nThe operator is a highly experienced researcher. You may apply more nuanced thresholding for non-critical risks.\n"
 
         return (
             f"## Debate Round {round_number} of {max_rounds}\n\n"
-            f"### {advisory}\n\n"
+            f"### {advisory}\n"
+            f"{master_note}\n"
             f"## Proposed Synthesis Plan\n```json\n{plan_json}\n```\n\n"
             f"## Safety Committee Report\n```json\n{report_json}\n```\n\n"
+            f"## Previous Round Directives (To be verified)\n```json\n{directives_json}\n```\n\n"
             f"## Laboratory Environment (Current Telemetry)\n```json\n{env_json}\n```\n\n"
-            f"Based on the plan, safety reports, and live telemetry, render your decision. You MUST adhere to the {tier} strictness profile."
+            f"Based on the data above, render your decision. You MUST adhere to the {tier} strictness profile."
         )
