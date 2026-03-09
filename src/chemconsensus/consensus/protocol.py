@@ -18,10 +18,13 @@ from chemconsensus.agents.planner import PlannerAgent
 from chemconsensus.agents.toxicologist import ToxicologistAgent
 from chemconsensus.agents.vision_guard import VisionGuardAgent
 from chemconsensus.agents.router import RouterAgent
+from chemconsensus.agents.calibration import SafetyCalibrationAgent
 from chemconsensus.config import Config
 from chemconsensus.iot.kill_switch import IoTKillSwitchHub
 from chemconsensus.models.schemas import (
     ActiveAgents,
+    ActionDirective,
+    ActionTag,
     ConsensusDecision,
     ConsensusResult,
     EnvironmentContext,
@@ -30,8 +33,11 @@ from chemconsensus.models.schemas import (
     SafetyIssue,
     SafetyReport,
     SynthesisPlan,
+    SpatialZone,
+    ZoneStatus,
 )
 from chemconsensus.tools.reagent_cache import ReagentCache
+from chemconsensus.tools.simulator import run_simulation
 from chemconsensus.iot.gateway import BaseIoTGateway
 from chemconsensus.iot.notifier import WeChatNotifier
 from chemconsensus.iot.digital_twin import DigitalTwin
@@ -65,7 +71,6 @@ class ConsensusProtocol:
         self.planner = PlannerAgent(config)
         self.arbiter = ArbiterAgent(config)
         self.router = RouterAgent(config)
-        from chemconsensus.agents.calibration import SafetyCalibrationAgent
         self.calibrator = SafetyCalibrationAgent(config)
         self.iot_gateway = iot_gateway
         self.kill_switch_hub = IoTKillSwitchHub(iot_gateway)
@@ -153,7 +158,7 @@ class ConsensusProtocol:
 
         console.print(
             Panel(
-                f"[bold]Instruction:[/bold] {instruction}\n"
+                f"[bold]Instruction:[/bold] {instruction.title if isinstance(instruction, SynthesisPlan) else instruction}\n"
                 f"[bold]Mode:[/bold] {'🎭 DEMO (Mock LLM)' if self.demo_mode else '🔬 LIVE (Real LLM)'}",
                 title="🔬 ChemConsensus — Starting Consensus Loop",
                 border_style="cyan",
@@ -162,31 +167,35 @@ class ConsensusProtocol:
 
         # Phase 1: Planner generates initial plan
         console.rule("[bold cyan]Phase 1: Plan Generation[/bold cyan]")
-        if status_callback:
-            status_callback("Planner generating initial synthesis plan...")
         
-        if self.demo_mode:
-            plan = self._mock_plan(instruction)
+        if isinstance(instruction, SynthesisPlan):
+            plan = instruction
+            console.print("  [dim]Input is already a SynthesisPlan. Skipping generation.[/dim]")
         else:
-            try:
-                plan = await self.planner.arun(instruction)
-            except Exception as exc:
-                console.print(f"\n[bold red]Planner Agent failed (fatal error):[/bold red] {exc}")
-                from chemconsensus.models.schemas import SynthesisPlan
-                error_plan = SynthesisPlan(
-                    title="Planning Failed",
-                    objective="System Exception",
-                    steps=[],
-                    all_reagents=[],
-                    all_equipment=[],
-                    error=str(exc)
-                )
-                return ConsensusResult(
-                    decision=ConsensusDecision.ESCALATE,
-                    rounds_taken=0,
-                    final_plan=error_plan,
-                    arbiter_reasoning=f"Escalated immediately: The Planner Agent crashed or returned invalid data: {exc}",
-                )
+            if status_callback:
+                status_callback("Planner generating initial synthesis plan...")
+            
+            if self.demo_mode:
+                plan = self._mock_plan(instruction)
+            else:
+                try:
+                    plan = await self.planner.arun(instruction)
+                except Exception as exc:
+                    console.print(f"\n[bold red]Planner Agent failed (fatal error):[/bold red] {exc}")
+                    error_plan = SynthesisPlan(
+                        title="Planning Failed",
+                        objective="System Exception",
+                        steps=[],
+                        all_reagents=[],
+                        all_equipment=[],
+                        error=str(exc)
+                    )
+                    return ConsensusResult(
+                        decision=ConsensusDecision.ESCALATE,
+                        rounds_taken=0,
+                        final_plan=error_plan,
+                        human_alert_message=f"Planner agent crashed: {exc}"
+                    )
                 
         self._display_plan_summary(plan)
 
@@ -246,7 +255,6 @@ class ConsensusProtocol:
                 {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
                 for s in plan.steps
             ]
-            from chemconsensus.tools.simulator import run_simulation
             # [Refinement] Use configurable iterations for Monte Carlo uncertainty detection
             sim_results, trajectory = await run_simulation(steps_data, m_total_g=plan_mass_g, iterations=self.config.monte_carlo_iterations)
             
@@ -258,8 +266,11 @@ class ConsensusProtocol:
                 )
             
             latest = self.digital_twin.get_latest_telemetry()
-            environment.temperature_celsius = latest["temp"]
             console.print(f"  [bold green]Feedback Loop: Lab state updated (T={latest['temp']}°C, StdDev={trajectory[-1].get('temp_std_dev', 0)}°C)[/bold green]")
+            # Sync environment with digital twin for agents
+            environment.spatial_status = latest.get("spatial_status", environment.spatial_status)
+            environment.temperature_celsius = latest["temp"]
+            environment.pressure_bar = latest["pressure"]
 
             # Phase 2: Safety Committee reviews
             committee_reports = await self._committee_review(plan, environment, previous_rejection_reason, active_agents=active_agents)
@@ -585,6 +596,11 @@ class ConsensusProtocol:
             calibration = await self.calibrator.arun(plan)
             dynamic_sif = calibration.get("dynamic_sif", 0.2)
             try:
+                # Update environment with latest digital twin telemetry for agent context
+                if environment:
+                    telemetry = self.digital_twin.get_latest_telemetry()
+                    environment.spatial_status = telemetry.get("spatial_status", environment.spatial_status)
+                
                 res = await agent.arun(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache, sif=dynamic_sif)
                 if status_callback:
                     status_callback(f"✅ {label} finished")
@@ -695,10 +711,11 @@ class ConsensusProtocol:
 
     # ── Mock / Demo Mode ──────────────────────────────────────────
 
-    def _mock_plan(self, instruction: str) -> SynthesisPlan:
+    def _mock_plan(self, instruction: str | SynthesisPlan) -> SynthesisPlan:
         """Generate a mock plan for demo mode."""
         from chemconsensus.mock import MockLLM
-        raw = MockLLM.generate_plan(instruction)
+        instr_str = instruction.title if isinstance(instruction, SynthesisPlan) else instruction
+        raw = MockLLM.generate_plan(instr_str)
         parsed = self.planner.parse_json_response(raw)
         
         # Check for intent detection errors in mock mode
@@ -707,10 +724,11 @@ class ConsensusProtocol:
             
         return SynthesisPlan(**parsed, raw_response=raw)
 
-    def _mock_revised_plan(self, instruction: str) -> SynthesisPlan:
+    def _mock_revised_plan(self, instruction: str | SynthesisPlan) -> SynthesisPlan:
         """Generate a mock revised plan for demo mode."""
         from chemconsensus.mock import MockLLM
-        raw = MockLLM.generate_revised_plan(instruction)
+        instr_str = instruction.title if isinstance(instruction, SynthesisPlan) else instruction
+        raw = MockLLM.generate_revised_plan(instr_str)
         parsed = self.planner.parse_json_response(raw)
         return SynthesisPlan(**parsed, raw_response=raw)
 
@@ -725,6 +743,9 @@ class ConsensusProtocol:
         from chemconsensus.mock import MockLLM
 
         plan_json = plan.model_dump_json(exclude={"raw_response"})
+        # Sync environment with latest digital twin telemetry if possible
+        telemetry = self.digital_twin.get_latest_telemetry()
+        environment.spatial_status = telemetry.get("spatial_status", environment.spatial_status)
         env_json = environment.model_dump_json()
 
         # 0. Benign Whitelist Bypass (Mock)
@@ -743,7 +764,17 @@ class ConsensusProtocol:
                 agent_name="Toxicologist", overall_risk=RiskLevel.LOW, issues=[], is_safe=True,
                 summary="Expedited Review: All reagents verified against Centralized Safety Registry. No toxicological hazards detected."
             )
-            # For simplicity in mock mode, return this for all requested reports or just tox
+            # ── Phase 10: Even in Whistlestop, check for physical blindness ──
+            hood_status = environment.spatial_status.get(SpatialZone.FUME_HOOD, ZoneStatus.OK)
+            if hood_status in [ZoneStatus.FIRE, ZoneStatus.SMOKE, ZoneStatus.COMPROMISED]:
+                expedited.overall_risk = RiskLevel.CRITICAL
+                expedited.is_safe = False
+                expedited.issues.append(SafetyIssue(
+                    description=f"INFRASTRUCTURE BLINDNESS: {hood_status.value} in hood.",
+                    risk_level=RiskLevel.CRITICAL,
+                    location=SpatialZone.FUME_HOOD,
+                    recommendation="Abort."
+                ))
             return [expedited]
 
         raw = MockLLM.generate_safety_report(plan_json, env_json)
@@ -756,6 +787,16 @@ class ConsensusProtocol:
         # Distribute issues to different agents and evaluate risk
         reports = []
         
+        # ── Phase 10: Inject Spatial Hazards ──
+        for zone, status in environment.spatial_status.items():
+            if status != ZoneStatus.OK:
+                issues.append(SafetyIssue(
+                    description=f"INFRASTRUCTURE FAILURE: Zone {zone.value} status is {status.value}.",
+                    risk_level=RiskLevel.CRITICAL if status == ZoneStatus.FIRE else RiskLevel.HIGH,
+                    location=zone,
+                    recommendation="Evacuate zone or use remote suppression."
+                ))
+
         if not active_agents or active_agents.use_toxicologist:
             tox_issues = [i for i in issues if any(kw in i.description.lower() for kw in ["toxic", "ld50", "hazard", "lead", "dmf", "cyanide", "reproductive"])]
             tox_risk = max((i.risk_level for i in tox_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
@@ -810,11 +851,23 @@ class ConsensusProtocol:
             # Mock intentional vision interrupt for certain keywords
             is_emergency = any("emergency" in i.description.lower() for i in vision_issues)
             vision_risk = max((i.risk_level for i in vision_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+            
+            # Phase 10: Specific Blindness Check for VisionGuard
+            hood_status = environment.spatial_status.get(SpatialZone.FUME_HOOD, ZoneStatus.OK)
+            if hood_status in [ZoneStatus.FIRE, ZoneStatus.SMOKE, ZoneStatus.COMPROMISED]:
+                 vision_risk = RiskLevel.CRITICAL
+                 vision_issues.append(SafetyIssue(
+                     description=f"SENSOR BLINDNESS: Camera in FUME_HOOD is {hood_status.value}.",
+                     risk_level=RiskLevel.CRITICAL,
+                     location=SpatialZone.FUME_HOOD,
+                     recommendation="Manual inspection required."
+                 ))
+
             console.print("  [bold]👁️ VisionGuard reviewing...[/bold]")
             reports.append(SafetyReport(
                 agent_name="VisionGuard", overall_risk=vision_risk, issues=vision_issues, is_safe=len(vision_issues) == 0,
                 emergency_shutdown_triggered=is_emergency,
-                summary=f"Found {len(vision_issues)} vision issue(s)." if vision_issues else "Vision feed normal."
+                summary=f"Vision infrastructure failed due to {hood_status.value}." if hood_status != ZoneStatus.OK else (f"Found {len(vision_issues)} vision issue(s)." if vision_issues else "Vision feed normal.")
             ))
 
         return reports

@@ -5,7 +5,8 @@ from typing import Any
 
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.agents.edge_filter import ActivityDetector
-from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext, SafetyReport, SafetyIssue, RiskLevel
+from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext, SafetyReport, SafetyIssue, RiskLevel, SpatialZone, ZoneStatus
+from chemconsensus.tools.reagent_cache import ReagentCache
 
 logger = logging.getLogger(__name__)
 
@@ -52,25 +53,28 @@ class VisionGuardAgent(BaseAgent):
         plan: SynthesisPlan,
         environment: EnvironmentContext | None = None,
         previous_rejection_reasoning: str | None = None,
-        cache: Any | None = None,
+        cache: ReagentCache | None = None,
         **kwargs: Any,
     ) -> SafetyReport:
-        """Execute continuous visual inspection of the laboratory environment over time.
-
-        Args:
-            plan: The chemical synthesis plan to be executed.
-            environment: The simulated lab environment, which may contain a video file path 
-                or a list of base64 encoded frames representing the live operations.
-            previous_rejection_reasoning: Unused by this agent currently.
-            cache: Unused by this agent currently.
-            **kwargs: Additional arbitrary keyword arguments.
-
-        Returns:
-            A `SafetyReport` detailing any visual/temporal SOP violations found.
-        """
-        
+        """Review a synthesis plan and generate a safety report (async)."""
+        import asyncio
         if environment is None:
             environment = EnvironmentContext()
+
+        # ── Phase 10: Infrastructure Check ──
+        infra_issues = []
+        for zone, status in environment.spatial_status.items():
+            if status != ZoneStatus.OK:
+                infra_issues.append(
+                    SafetyIssue(
+                        description=f"INFRASTRUCTURE DEGRADATION: Laboratory zone {zone.value} is currently {status.value}.",
+                        risk_level=RiskLevel.HIGH if status != ZoneStatus.FIRE else RiskLevel.CRITICAL,
+                        location=zone,
+                        recommendation="Evacuate zone or use localized suppression before proceeding."
+                    )
+                )
+
+        self.log("Reviewing synthesis plan for safety risks...")
             
         video_path = environment.vision_video_path
         frames_b64 = environment.vision_video_frames_b64
@@ -92,6 +96,26 @@ class VisionGuardAgent(BaseAgent):
                     is_safe=True,
                     summary="Edge detector found no safety-relevant motion in raw feed."
                 )
+
+        # ── Phase 10: Zone Integrity Check ──
+        # Identify current zone status
+        hood_status = environment.spatial_status.get(SpatialZone.FUME_HOOD, ZoneStatus.OK)
+        if hood_status in [ZoneStatus.FIRE, ZoneStatus.SMOKE, ZoneStatus.COMPROMISED]:
+            self.log(f"  [Infrastructure Failure] Vision sensor in FUME_HOOD is {hood_status.value.upper()}. Blindness triggered.", style="red")
+            return SafetyReport(
+                agent_name="VisionGuard",
+                overall_risk=RiskLevel.CRITICAL,
+                issues=[
+                    SafetyIssue(
+                        description=f"SENSOR BLINDNESS: The laboratory camera located in the FUME_HOOD is currently blinded by {hood_status.value}. Visual safety monitoring is impossible.",
+                        risk_level=RiskLevel.CRITICAL,
+                        location=SpatialZone.FUME_HOOD,
+                        recommendation="ABORT operations immediately. Sensor infrastructure has failed due to environmental hazard."
+                    )
+                ],
+                is_safe=False,
+                summary=f"Vision infrastructure failed due to {hood_status.value} in the operational zone."
+            )
 
         if not frames_b64 and not video_path:
             self.log("No vision frames or video provided. Skipping visual inspection (assuming blind-pass).", style="yellow")

@@ -5,7 +5,8 @@ import asyncio
 import logging
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any, List
+from typing import Any, List, Dict
+from chemconsensus.models.schemas import SpatialZone, ZoneStatus
 
 logger = logging.getLogger(__name__)
 
@@ -29,6 +30,9 @@ class LabState:
     is_active: bool = True
     cooling_power_w: float = 0.0
     thermal_mass_j_k: float = 2000.0 * 4.18 # Default 2kg water equivalent
+    spatial_status: Dict[SpatialZone, ZoneStatus] = field(
+        default_factory=lambda: {z: ZoneStatus.OK for z in SpatialZone}
+    )
 
 class DigitalTwin:
     """Simulates physical state changes in the lab as reactions proceed.
@@ -158,15 +162,33 @@ class DigitalTwin:
             t_new_k = max(new_temp + 273.15, 1.0)
             new_pressure = self.current_state.pressure_bar * (t_new_k / t_curr_k)
             
+            # ── Phase 10: Cascading Hazard Simulation ──
+            # If temp exceeds critical thresholds, it might impact zones
+            new_spatial_status = {k: v for k, v in self.current_state.spatial_status.items()}
+            
+            # Simple heat-based cascade: 
+            # If reactor temp > 120C, the FUME_HOOD enters FIRE state
+            if new_temp > 120.0:
+                new_spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.FIRE
+            elif new_temp > 80.0 and new_spatial_status[SpatialZone.FUME_HOOD] == ZoneStatus.OK:
+                # Smoke at 80C+
+                new_spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.SMOKE
+
+            # Propagation logic: 
+            # If FUME_HOOD is on FIRE, BENCH eventually becomes COMPROMISED
+            if new_spatial_status[SpatialZone.FUME_HOOD] == ZoneStatus.FIRE:
+                new_spatial_status[SpatialZone.BENCH] = ZoneStatus.COMPROMISED
+
             self.current_state = LabState(
                 timestamp=datetime.now(),
                 temperature_c=round(new_temp, 2),
                 pressure_bar=round(new_pressure, 2),
                 stir_rate_rpm=self.current_state.stir_rate_rpm,
-                is_active=new_temp < 150.0 and new_temp > TEMP_FLOOR # Shutdown if extreme
+                is_active=new_temp < 500.0 and new_temp > TEMP_FLOOR, # Shutdown at 500C
+                spatial_status=new_spatial_status
             )
             self.history.append(self.current_state)
-            logger.info(f"Digital Twin Updated: {new_temp:.1f} °C, {new_pressure:.2f} bar")
+            logger.info(f"Digital Twin Updated: {new_temp:.1f} °C, {new_pressure:.2f} bar, Spatial: {new_spatial_status}")
 
     def get_latest_telemetry(self) -> dict:
         """Return the latest sensor readings for agent consumption.
@@ -177,5 +199,6 @@ class DigitalTwin:
         return {
             "temp": self.current_state.temperature_c,
             "pressure": self.current_state.pressure_bar,
-            "status": "RUNNING" if self.current_state.is_active else "EMERGENCY_SHUTDOWN"
+            "status": "RUNNING" if self.current_state.is_active else "EMERGENCY_SHUTDOWN",
+            "spatial_status": self.current_state.spatial_status
         }

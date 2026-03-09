@@ -41,6 +41,25 @@ class ActionTag(str, Enum):
     NOTIFY = "notify"          # External alarm / digital alert
 
 
+class SpatialZone(str, Enum):
+    """Laboratory spatial partitioning."""
+    FUME_HOOD = "fume_hood"
+    BENCH = "bench"
+    STORAGE = "storage"
+    SINK = "sink"
+    ALL = "all"
+
+
+class ZoneStatus(str, Enum):
+    """Operational status of a spatial zone."""
+    OK = "ok"
+    FIRE = "fire"
+    SMOKE = "smoke"
+    SPILL = "spill"
+    CONTAMINATED = "contaminated"
+    COMPROMISED = "compromised"
+
+
 class ActionDirective(BaseModel):
     """A specific physical instruction for laboratory equipment."""
     tag: ActionTag = Field(description="The action type")
@@ -107,6 +126,7 @@ class EnvironmentContext(BaseModel):
     """Simulated laboratory environment conditions."""
     humidity_percent: float = Field(default=45.0, description="Relative humidity (%)")
     temperature_celsius: float = Field(default=22.0, description="Room temperature (°C)")
+    pressure_bar: float = Field(default=1.0, description="Ambient pressure in bar")
     fume_hood_status: str = Field(default="operational", description="Fume hood status")
     glovebox_available: bool = Field(default=True, description="Whether glovebox is available")
     budget_usd: float = Field(default=1000.0, description="Available budget in USD")
@@ -117,6 +137,10 @@ class EnvironmentContext(BaseModel):
     safety_template: str = Field(default="Industrial (Strict)", description="Governing safety posture (Academic/Industrial/Regulated)")
     safety_tier: SafetyTier = Field(default=SafetyTier.INDUSTRIAL, description="Sensitivity level for risk reporting")
     is_master_researcher: bool = Field(default=False, description="Whether the operator has 'Master' privileges to bypass conservative escalations for non-critical risks")
+    spatial_status: dict[SpatialZone, ZoneStatus] = Field(
+        default_factory=lambda: {z: ZoneStatus.OK for z in SpatialZone},
+        description="Current health status of lab spatial zones"
+    )
     additional_constraints: list[str] = Field(default_factory=list, description="Other constraints")
 
 
@@ -143,6 +167,7 @@ class SafetyIssue(BaseModel):
     affected_reagent: Optional[Union[str, list[str]]] = Field(
         None, description="The specific chemical or equipment involved, if applicable."
     )
+    location: SpatialZone = Field(default=SpatialZone.ALL, description="Where the hazard is located")
     recommendation: str = Field(default="", description="How to mitigate or fix")
     evidence: str = Field(default="", description="Evidence source (e.g., PubChem data)")
     agent_source: str | None = Field(default=None, description="Name of the agent that reported this issue")

@@ -14,6 +14,8 @@ from chemconsensus.models.schemas import (
     SafetyIssue,
     SafetyReport,
     SynthesisPlan,
+    SpatialZone,
+    ZoneStatus,
 )
 from chemconsensus.tools.pubchem import (
     PubChemError,
@@ -84,6 +86,19 @@ class ToxicologistAgent(BaseAgent):
         import asyncio
         if environment is None:
             environment = EnvironmentContext()
+
+        # ── Phase 10: Infrastructure Check ──
+        infra_issues = []
+        for zone, status in environment.spatial_status.items():
+            if status != ZoneStatus.OK:
+                infra_issues.append(
+                    SafetyIssue(
+                        description=f"INFRASTRUCTURE DEGRADATION: Laboratory zone {zone.value} is currently {status.value}.",
+                        risk_level=RiskLevel.HIGH if status != ZoneStatus.FIRE else RiskLevel.CRITICAL,
+                        location=zone,
+                        recommendation="Evacuate zone or use localized suppression before proceeding."
+                    )
+                )
 
         self.log("Reviewing synthesis plan for safety risks...")
 
