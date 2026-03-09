@@ -48,9 +48,17 @@ class SafetyCalibrationAgent(BaseAgent):
         # Dynamic SIF is the maximum hazard found
         dynamic_sif = max(hazard_scores) if hazard_scores else 0.2
         
+        # Phase 10.5: Calculate Fire Threshold Modifier
+        # If highly flammable/explosive, lower the threshold (e.g., multiplier < 1.0)
+        fire_mod = 1.0
+        if dynamic_sif >= 1.0: fire_mod = 0.5 # Explosives lower fire threshold by 50%
+        elif dynamic_sif >= 0.8: fire_mod = 0.7
+        elif dynamic_sif >= 0.5: fire_mod = 0.85
+        
         return {
             "dynamic_sif": min(max(dynamic_sif, 0.0), 1.0),
-            "reagent_count": float(len(reagents))
+            "reagent_count": float(len(reagents)),
+            "fire_threshold_modifier": fire_mod
         }
 
     def _extract_reagents(self, plan: SynthesisPlan) -> List[str]:

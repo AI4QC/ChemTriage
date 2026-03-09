@@ -141,6 +141,20 @@ class Config:
     skipping_threshold: float = 0.3 # SIF below which Tier 1/2 experts are skipped
     tiered_routing_enabled: bool = True
 
+    # Phase 10.5: Spatial Hazard Parameters
+    # Decoupling physics from code logic
+    fire_threshold_c: float = 200.0
+    smoke_threshold_c: float = 100.0
+    zone_propagation_chance: float = 0.5   # Probability of cascade per update
+    zone_recovery_temp_drop: float = 5.0   # Degrees below threshold for recovery
+    
+    # Propagation Matrix: [Source Zone -> Target Zone]
+    # Represented as a list of tuples to keep it flat in the env vars if needed
+    # Default: Hood fires impact the nearby Bench.
+    zone_interaction_matrix: list[tuple[str, str]] = field(
+        default_factory=lambda: [("fume_hood", "bench"), ("bench", "fume_hood")]
+    )
+
     # PubChem API
     pubchem_base_url: str = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
 

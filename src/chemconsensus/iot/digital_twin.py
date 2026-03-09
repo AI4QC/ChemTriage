@@ -3,6 +3,7 @@
 import time
 import asyncio
 import logging
+import random
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, List, Dict
@@ -46,6 +47,7 @@ class DigitalTwin:
         """Initialize the DigitalTwin with baseline conditions and physical constants."""
         self.config = config
         self.u_val = 5.0 # Global heat transfer coefficient (W/K)
+        self.fire_threshold_modifier = 1.0 # Phase 10.5: Structural calibration
         self.reset()
         self._lock = asyncio.Lock()
 
@@ -162,22 +164,53 @@ class DigitalTwin:
             t_new_k = max(new_temp + 273.15, 1.0)
             new_pressure = self.current_state.pressure_bar * (t_new_k / t_curr_k)
             
-            # ── Phase 10: Cascading Hazard Simulation ──
-            # If temp exceeds critical thresholds, it might impact zones
+            # ── Phase 10.5: Generalized Cascading Hazard Simulation ──
+            # Use thresholds from config if available, fallback to defaults
+            # Apply dynamic modifier from structural calibration
+            f_mod = self.fire_threshold_modifier
+            fire_thresh = (self.config.fire_threshold_c if self.config else 120.0) * f_mod
+            smoke_thresh = (self.config.smoke_threshold_c if self.config else 80.0) * f_mod
+            recovery_drop = self.config.zone_recovery_temp_drop if self.config else 5.0
+            prop_chance = self.config.zone_propagation_chance if self.config else 0.5
+            
             new_spatial_status = {k: v for k, v in self.current_state.spatial_status.items()}
             
-            # Simple heat-based cascade: 
-            # If reactor temp > 120C, the FUME_HOOD enters FIRE state
-            if new_temp > 120.0:
+            # 1. Primary Trigger: Reactor-to-Hood
+            if new_temp > fire_thresh:
                 new_spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.FIRE
-            elif new_temp > 80.0 and new_spatial_status[SpatialZone.FUME_HOOD] == ZoneStatus.OK:
-                # Smoke at 80C+
-                new_spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.SMOKE
+            elif new_temp > smoke_thresh:
+                if new_spatial_status[SpatialZone.FUME_HOOD] == ZoneStatus.OK:
+                    new_spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.SMOKE
+            
+            # 2. Recovery Logic: If temp significantly drops, zones can recover
+            if new_temp < (fire_thresh - recovery_drop):
+                if new_spatial_status[SpatialZone.FUME_HOOD] == ZoneStatus.FIRE:
+                    new_spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.SMOKE
+            if new_temp < (smoke_thresh - recovery_drop):
+                 if new_spatial_status[SpatialZone.FUME_HOOD] == ZoneStatus.SMOKE:
+                    new_spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.OK
 
-            # Propagation logic: 
-            # If FUME_HOOD is on FIRE, BENCH eventually becomes COMPROMISED
-            if new_spatial_status[SpatialZone.FUME_HOOD] == ZoneStatus.FIRE:
-                new_spatial_status[SpatialZone.BENCH] = ZoneStatus.COMPROMISED
+            # 3. Probabilistic Propagation Matrix
+            # Default matrix: [("fume_hood", "bench"), ("bench", "fume_hood")]
+            matrix = getattr(self.config, "zone_interaction_matrix", []) if self.config else [("fume_hood", "bench")]
+            
+            for source_name, target_name in matrix:
+                try:
+                    source_zone = SpatialZone(source_name)
+                    target_zone = SpatialZone(target_name)
+                    
+                    # If source is in FIRE, target potentially becomes COMPROMISED
+                    if new_spatial_status.get(source_zone) == ZoneStatus.FIRE:
+                        if new_spatial_status.get(target_zone) == ZoneStatus.OK:
+                            if random.random() < prop_chance:
+                                new_spatial_status[target_zone] = ZoneStatus.COMPROMISED
+                    
+                    # If target's source recovers, target can potentially recover too (simple proxy)
+                    if new_spatial_status.get(source_zone) == ZoneStatus.OK:
+                        if new_spatial_status.get(target_zone) == ZoneStatus.COMPROMISED:
+                             new_spatial_status[target_zone] = ZoneStatus.OK
+                except ValueError:
+                    continue # Skip invalid zone names in config
 
             self.current_state = LabState(
                 timestamp=datetime.now(),

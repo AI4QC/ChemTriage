@@ -244,11 +244,19 @@ class ConsensusProtocol:
         for round_num in range(1, max_rounds + 2):  # +1 to allow escalation check
             # Phase 1.7: Physical Simulation/Digital Twin Feedback for CURRENT plan
             self.digital_twin.reset()
-            self.digital_twin.current_state.temperature_c = environment.temperature_celsius
             
             console.print(f"  [dim]Simulating trajectory for {'modified ' if round_num > 1 else ''}plan...[/dim]")
             
             plan_mass_g = plan.estimate_total_mass_g()
+            
+            # Phase 10.5: Deep Calibration - Link chemical properties to physical limits
+            calibration = await self.calibrator.arun(plan)
+            fire_mod = calibration.get("fire_threshold_modifier", 1.0)
+            if fire_mod != 1.0:
+                 console.print(f"  [dim]Applying structural fire threshold modifier: x{fire_mod}[/dim]")
+            self.digital_twin.fire_threshold_modifier = fire_mod
+
+            self.digital_twin.current_state.temperature_c = environment.temperature_celsius
             self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * 4.18
 
             steps_data = [
@@ -593,6 +601,8 @@ class ConsensusProtocol:
                 status_callback(f"{label} reviewing...")
             console.print(f"  [bold]{label} reviewing...[/bold]")
             # Phase 9: Dynamic Safety Calibration (Magic Number Elimination)
+            # Use cached or previously calculated calibration from the main loop if possible
+            # For now, keeping as-is but ensuring we pass it along if needed
             calibration = await self.calibrator.arun(plan)
             dynamic_sif = calibration.get("dynamic_sif", 0.2)
             try:
