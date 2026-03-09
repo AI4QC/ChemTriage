@@ -1,6 +1,6 @@
-"""IoT Kill-Switch Hub - Active safety enforcement for laboratory hardware."""
-
 import logging
+import asyncio
+import socket
 from typing import Any
 from rich.console import Console
 from rich.panel import Panel
@@ -10,6 +10,39 @@ from chemconsensus.iot.gateway import BaseIoTGateway
 
 logger = logging.getLogger(__name__)
 console = Console()
+
+class HeartbeatSender:
+    """Async background task that pings the external Watchdog service."""
+    
+    def __init__(self, host: str = "127.0.0.1", port: int = 9999, interval: float = 0.1):
+        self.host = host
+        self.port = port
+        self.interval = interval
+        self._running = False
+        self._task = None
+        self._sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+    async def start(self):
+        if self._running:
+            return
+        self._running = True
+        self._task = asyncio.create_task(self._loop())
+        logger.info(f"HeartbeatSender started: Pinging watchdog at {self.host}:{self.port}")
+
+    async def stop(self):
+        self._running = False
+        if self._task:
+            self._task.cancel()
+        logger.info("HeartbeatSender stopped.")
+
+    async def _loop(self):
+        while self._running:
+            try:
+                # Send raw PULSE packet
+                self._sock.sendto(b"PULSE", (self.host, self.port))
+            except Exception as e:
+                logger.error(f"Heartbeat failed: {e}")
+            await asyncio.sleep(self.interval)
 
 class IoTKillSwitchHub:
     """Manages active safety interventions by dispatching actions to IoT Gateways.

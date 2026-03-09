@@ -1,0 +1,89 @@
+"""Sentinel Layer - Sub-second reflexive safety intervention.
+
+Monitors Digital Twin telemetry and triggers immediate hardware aborts
+on threshold violations, bypassing the LLM consensus delay.
+"""
+
+import asyncio
+import logging
+from datetime import datetime
+from typing import Any
+
+from chemconsensus.models.schemas import ActionDirective, ActionTag, RiskLevel
+from chemconsensus.iot.kill_switch import IoTKillSwitchHub
+from chemconsensus.iot.digital_twin import DigitalTwin
+
+logger = logging.getLogger(__name__)
+
+class Sentinel:
+    """The Sentinel monitor: Real-time reflex circuit for laboratory safety."""
+
+    def __init__(
+        self, 
+        twin: DigitalTwin, 
+        hub: IoTKillSwitchHub,
+        temp_threshold_c: float = 150.0,
+        pressure_threshold_bar: float = 8.0,
+        check_interval_s: float = 0.1
+    ):
+        self.twin = twin
+        self.hub = hub
+        self.temp_threshold = temp_threshold_c
+        self.pressure_threshold = pressure_threshold_bar
+        self.interval = check_interval_s
+        self._running = False
+        self._task: asyncio.Task | None = None
+
+    async def start(self):
+        """Start the background monitoring loop."""
+        if self._running:
+            return
+        self._running = True
+        self._task = asyncio.create_task(self._monitor_loop())
+        logger.info(f"Sentinel started: Monitoring T > {self.temp_threshold}C, P > {self.pressure_threshold}bar")
+
+    async def stop(self):
+        """Stop the background monitoring loop."""
+        self._running = False
+        if self._task:
+            self._task.cancel()
+            try:
+                await self._task
+            except asyncio.CancelledError:
+                pass
+        logger.info("Sentinel stopped.")
+
+    async def _monitor_loop(self):
+        """Infinite loop checking telemetry at high frequency."""
+        while self._running:
+            telemetry = self.twin.get_latest_telemetry()
+            temp = telemetry.get("temp", 0.0)
+            pressure = telemetry.get("pressure", 1.0)
+
+            # --- SUB-SECOND REFLEXIVE LOGIC ---
+            violation = None
+            if temp > self.temp_threshold:
+                violation = f"Critical Temperature Overload: {temp}C > {self.temp_threshold}C"
+            elif pressure > self.pressure_threshold:
+                violation = f"Critical Pressure Overload: {pressure}bar > {self.pressure_threshold}bar"
+
+            if violation:
+                logger.error(f"🚨 SENTINEL BREACHED: {violation}. triggering EMERGENCY BYPASS ABORT.")
+                
+                # Create a direct Abort directive that bypasses LLM agents
+                directive = ActionDirective(
+                    tag=ActionTag.ABORT,
+                    target="ALL",
+                    intensity=1.0,
+                    reasoning=f"SENTINEL OVERRIDE: {violation}",
+                    protocol="mqtt"
+                )
+                
+                # Immediate execution
+                await self.hub.execute(directive)
+                
+                # Once triggered, we stop monitoring (or entering a cooldown) to prevent spam
+                self._running = False
+                break
+
+            await asyncio.sleep(self.interval)
