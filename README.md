@@ -20,7 +20,7 @@
 ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneous AI agents to ensure chemical synthesis plans are safe before execution. Instead of relying on a single LLM's internal knowledge, the framework employs an **8-agent dynamic orchestration pipeline**:
 
 - **🧪 Planner Agent** — generates structured synthesis plans
-- **🚦 RouterManager (Meta-Agent)** — dynamically parses tasks to skip unneeded agents and save latency/tokens
+- **🚦 RouterManager (Meta-Agent)** — uses a MoE-inspired **Tiered Orchestration** to skip redundant experts for low-risk tasks while anchoring core safety.
 - **☣️ Toxicologist** — reviews chemical hazards with PubChem real-time toxicity data
 - **⚙️ Instrument Manager** — checks equipment compatibility and operating limits
 - **📦 Logistics Manager** — validates budget, availability, and regulatory compliance
@@ -36,6 +36,8 @@ ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneo
 - **Active Mitigation Verification** — Arbiter-level "closing the loop" to verify that Planner explicitly implemented previous safety directives
 - **Adaptive Bias Correction** — Digital Twin automatically adjusts its heat transfer coefficient (`u_val`) based on real-world sensor discrepancies
 - **Numeric Risk Entropy** — Quantified 0-100 aggregate safety metric balancing physical, toxic, and regulatory risks against simulation confidence
+- **Dynamic Tiered Safety (Phase 6)** — MoE-inspired hierarchical orchestration (Tier 0/1/2) that optimizes for latency without compromising core safety anchors.
+- **Global-Modulated Gating** — Heuristic-based (SIF) pre-scoping of hazards to determine the depth of the safety committee audit.
 - **Posture Control (Master Mode)** — Privilege escalation for trusted researchers to bypass conservative thresholds for non-critical risks
 - **Steel-Core Guardrail (Phase 5)** — Deterministic safety kernel that overrides LLM 'hallucinations' if critical expert risks are detected
 - **Sensor Sanity Protection** — Telemetry validation layer that prevents simulation calibration to faulty or impossible sensor data
@@ -68,7 +70,7 @@ User Instruction + Lab Environment
        │
        ▼
 ┌──────────────┐
-│ RouterAgent  │ ← Dynamic Orchestration (skips unneeded agents)
+│ RouterAgent  │ ← Tiered Orchestration (SIF-based Global Modulation)
 └──────┬───────┘
        │
        ▼

@@ -66,6 +66,16 @@ class RouterAgent(BaseAgent):
         Tier 0 (Unskippable): Toxicologist, FireSafety.
         Tier 1 (Contextual): Instrument, Logistics.
         Tier 2 (Efficiency): VisionGuard.
+
+        Args:
+            plan: The chemical synthesis plan to evaluate.
+            environment: The laboratory environment context.
+            previous_rejection_reasoning: Historical rejection feedback (unused).
+            cache: LRU cache for reagent data (unused).
+            **kwargs: Extra arguments.
+
+        Returns:
+            An ActiveAgents payload with flags for activating specific experts.
         """
         if environment is None:
             environment = EnvironmentContext()

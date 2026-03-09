@@ -30,6 +30,18 @@ The system simulates your reaction in a "Virtual Reactor."
 
 ---
 
+## ⚡ Efficiency & Safety Tiers (MoE Orchestration)
+
+To avoid slowing down your routine work, ChemConsensus uses a **Tiered Safety System**:
+
+- **Tier 0 (Fixed Safety)**: Toxicologists and Fire Safety experts always review your plan if chemicals are involved. This is our non-negotiable floor.
+- **Tier 1 (Variable Ops)**: Engineering and Logistics experts may be "skipped" if the system determines the task is of very low complexity (e.g., mixing inert salts).
+- **Tier 2 (Vision)**: The video audit system automatically focuses only on active moments to save bandwidth and processing power.
+
+*If you notice some simple tasks are approved almost instantly while complex ones take minutes, the system is working as intended!*
+
+---
+
 ## 🖥️ Using the Laboratory Dashboard (GUI)
 
 Most chemists will interact with the system via the **Laboratory Governance GUI**.
