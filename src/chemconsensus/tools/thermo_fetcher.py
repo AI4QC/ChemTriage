@@ -1,13 +1,8 @@
-"""Dynamic Thermodynamic Property Fetcher via PubChem / NIST.
-
-This module provides a bridge to external APIs for retrieving thermodynamic
-properties (like enthalpy of formation) for species not in the local DB.
-It also provides a fallback ML/Descriptor estimation if APIs fail.
-"""
-from __future__ import annotations
-
 import asyncio
 import logging
+import json
+import os
+from pathlib import Path
 from typing import Any
 
 from chemconsensus.tools.pubchem import get_compound_by_name
@@ -22,12 +17,21 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
+def _get_physics_config() -> dict[str, Any]:
+    """Load centralized physics constants."""
+    root = Path(__file__).resolve().parent.parent.parent.parent
+    config_path = root / "data" / "physics_engine.json"
+    if config_path.exists():
+        with open(config_path, "r") as f:
+            return json.load(f)
+    return {}
 
 class ThermoFetcher:
     """Fetches and estimates thermodynamic properties dynamically."""
 
     def __init__(self):
         self._cache: dict[str, ThermoProps] = {}
+        self._physics_config = _get_physics_config()
         # Pre-seed with existing DB
         for smiles, props in THERMO_DB.items():
             self._cache[smiles] = props
@@ -42,9 +46,7 @@ class ThermoFetcher:
         if smiles_or_name in self._cache:
             return self._cache[smiles_or_name]
 
-        # 2. Try PubChem for exact matches and some basic properties
-        # (PubChem doesn't reliably expose dH_f in the main JSON, but we can try)
-        # For this prototype, we'll try to get synonyms and see if it maps back
+        # 2. Try PubChem for exact matches
         try:
             pubchem_data = await asyncio.to_thread(get_compound_by_name, smiles_or_name)
             if pubchem_data and pubchem_data.canonical_smiles:
@@ -57,7 +59,7 @@ class ThermoFetcher:
         except Exception as e:
             logger.debug(f"PubChem fetch failed for {smiles_or_name}: {e}")
 
-        # 3. Fallback: Structural Estimation (RDKit Descriptors rough proxy)
+        # 3. Fallback: Structural Estimation
         estimated = self._estimate_thermo(smiles_or_name, is_aqueous)
         if estimated:
             self._cache[smiles_key] = estimated
@@ -65,39 +67,70 @@ class ThermoFetcher:
         return estimated
 
     def _estimate_thermo(self, smiles_or_name: str, is_aqueous: bool) -> ThermoProps | None:
-        """Extremely rough structural estimator using RDKit."""
+        """Structural estimator using parametric bond-additivity constants."""
         if Chem is None:
             return None
             
         mol = Chem.MolFromSmiles(smiles_or_name)
         if not mol:
-            # If not a SMILES, maybe the name just wasn't in DB
             return None
             
-        # Very rough Benson Group Additivity approximation using descriptors
-        # This is exactly the kind of "computational fallback" needed for industrial pipelines
-        wt = Descriptors.MolWt(mol)
+        # Physical Constants from Config
+        bond_energies = self._physics_config.get("bond_contributions_kj_mol", {})
+        solv_params = self._physics_config.get("solvation_params", {})
+        fallback_e = bond_energies.get("unknown_fallback", -10.0)
+        
+        est_dh = 0.0
+        for bond in mol.GetBonds():
+            a1 = bond.GetBeginAtom()
+            a2 = bond.GetEndAtom()
+            bt = bond.GetBondTypeAsDouble()
+            
+            syms = sorted([a1.GetSymbol(), a2.GetSymbol()])
+            b_str = f"{syms[0]}-{syms[1]}"
+            if bt == 2.0: b_str = b_str.replace("-", "=")
+            
+            if b_str in bond_energies:
+                est_dh += bond_energies[b_str]
+            elif f"{syms[1]}-{syms[0]}" in bond_energies:
+                est_dh += bond_energies[f"{syms[1]}-{syms[0]}"]
+            else:
+                est_dh += fallback_e
+
+        # Add H-bond contributions
+        for atom in mol.GetAtoms():
+            num_h = atom.GetTotalNumHs()
+            sym = atom.GetSymbol()
+            h_key = f"{sym}-H"
+            if h_key in bond_energies:
+                est_dh += bond_energies[h_key] * num_h
+
+        # Solvation stabilization
+        if is_aqueous:
+            est_dh += solv_params.get("aqueous_stabilization_kj_mol", -50.0)
+
+        # Basic Cp estimation
         num_atoms = mol.GetNumAtoms()
+        est_cp = 2.0 * (num_atoms / 8.0) if num_atoms > 0 else 2.0
+        
+        # Boiling point estimation
+        wt = Descriptors.MolWt(mol)
         num_hetero = Descriptors.NumHeteroatoms(mol)
         
-        # Heuristic: More heteroatoms (especially O, N) usually mean more negative enthalpy of formation
-        # Base organic ~ -50 kJ/mol, minus ~150 per heteroatom
-        est_dh = -50.0 - (150.0 * num_hetero)
+        intercept = solv_params.get("boiling_point_intercept", 40.0)
+        slope = solv_params.get("boiling_point_mass_slope", 0.6)
+        h_bonus = solv_params.get("boiling_point_hetero_bonus", 25.0)
         
-        # Cp scales roughly with mass/atoms in liquids
-        est_cp = 2.0 * (num_atoms / 10.0) if num_atoms > 0 else 2.0
-        
-        # Boiling point rises with weight and heteroatoms (H-bonding)
-        est_tb = 50.0 + (wt * 0.5) + (num_hetero * 20.0)
+        est_tb = intercept + (wt * slope) + (num_hetero * h_bonus)
         
         return ThermoProps(
             name=f"Estimated [{smiles_or_name}]",
             smiles=smiles_or_name,
             phase="aq" if is_aqueous else "l",
-            dH_f_298=est_dh,
-            Cp=est_cp,
-            density=1.0,
-            T_boil=est_tb
+            dH_f_298=round(est_dh, 1),
+            Cp=round(est_cp, 2),
+            density=solv_params.get("baseline_density_g_ml", 1.0),
+            T_boil=round(est_tb, 1)
         )
 
 # Singleton fetcher

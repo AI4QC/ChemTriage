@@ -1,0 +1,37 @@
+{
+  "bond_contributions_kj_mol": {
+    "C-H": -15.0,
+    "C-C": -2.0,
+    "C=C": 25.0,
+    "C-O": -55.0,
+    "C=O": -140.0,
+    "O-H": -110.0,
+    "C-N": 5.0,
+    "N-H": -20.0,
+    "C-Cl": -95.0,
+    "unknown_fallback": -10.0
+  },
+  "solvation_params": {
+    "aqueous_stabilization_kj_mol": -50.0,
+    "baseline_density_g_ml": 1.0,
+    "boiling_point_intercept": 40.0,
+    "boiling_point_mass_slope": 0.6,
+    "boiling_point_hetero_bonus": 25.0
+  },
+  "kinetics_constants": {
+    "durations_s": {
+      "fast": 5.0,
+      "medium": 600.0,
+      "slow": 3600.0
+    },
+    "default_molarity": 1.0
+  },
+  "environment_physics": {
+    "u_val_baseline": 5.0,
+    "ventilation_loss_factor": 0.3,
+    "zone_recovery_temp_drop": 10.0,
+    "thermal_mass_water_equiv": 4.18,
+    "temp_floor_c": -50.0,
+    "emergency_shutdown_temp_c": 500.0
+  }
+}
