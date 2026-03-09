@@ -93,22 +93,23 @@ class ConsensusProtocol:
         else:
             self.safety_committee = safety_committee
 
-    async def evaluate_plan(
+    async def arun(
         self,
-        plan: SynthesisPlan,
+        instruction: str,
         environment: EnvironmentContext | None = None,
         status_callback: Any = None,
     ) -> ConsensusResult:
-        """Execute the multi-round safety consensus protocol.
+        """Execute the full consensus loop (async) from a natural language instruction.
         
-        This is the core orchestration loop that manages:
-        1. Dynamic Routing (skipping unneeded experts).
-        2. High-fidelity Simulation via Digital Twin with Adaptive Calibration.
-        3. Parallel Safety Committee Review.
-        4. Multi-round Arbitration with Mitigation Verification and Risk Entropy.
+        This method orchestrates:
+        1. Plan Generation from instruction.
+        2. Dynamic Routing (skipping unneeded experts).
+        3. High-fidelity Simulation via Digital Twin with Adaptive Calibration.
+        4. Parallel Safety Committee Review.
+        5. Multi-round Arbitration with Mitigation Verification and Risk Entropy.
         
         Args:
-            plan (SynthesisPlan): The initial chemical synthesis plan.
+            instruction (str): Natural-language chemical synthesis instruction.
             environment (EnvironmentContext): Lab context (Tier, Master Mode, Sensors).
             status_callback (callable): Optional UI hook for live progress updates.
             
@@ -250,12 +251,29 @@ class ConsensusProtocol:
                     decision, reasoning, alert_msg, revision_directive, scorecard, entropy = await self._mock_arbiter_review(
                         plan, combined_report, round_num, max_rounds,
                     )
+                elif active_agents.is_fast_path:
+                    # Fast-Path: Minimal arbitration
+                    decision = ConsensusDecision.APPROVE
+                    reasoning = "Fast-Path Approval: Plan verified to only involve benign reagents under routine conditions."
+                    alert_msg = ""
+                    revision_directive = None
+                    scorecard = {"Physical": 0, "Toxic": 0, "Regulatory": 0, "Confidence": 100}
+                    entropy = 0.0
+                    console.print("  [bold green]⚡ Fast-Path Arbitration: Automated approval for benign task.[/bold green]")
                 else:
                     decision, reasoning, alert_msg, revision_directive, scorecard, entropy = await self.arbiter.arun(
                         plan, combined_report, round_number=round_num, max_rounds=max_rounds,
                         environment=environment, previous_directives=previous_directives
                     )
                 
+            # Phase 4.1: Deterministic Safety Guardrail (Post-Arbitration)
+            # If any expert flagged CRITICAL, but Arbiter says APPROVE, override to ESCALATE.
+            if decision == ConsensusDecision.APPROVE and combined_report.overall_risk == RiskLevel.CRITICAL:
+                console.print("  [bold red]⚠ DETERMINISTIC GUARDRAIL TRIGGERED: Arbiter approved despite CRITICAL expert risk.[/bold red]")
+                decision = ConsensusDecision.ESCALATE
+                reasoning = "[GUARDRAIL OVERRIDE] " + reasoning
+                alert_msg = "TERMINAL SAFETY BREACH: Arbiter attempt to approve a CRITICAL risk plan was blocked by the deterministic safety kernel."
+
             # Track directives for the next round's verification
             previous_directives = revision_directive
             

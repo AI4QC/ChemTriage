@@ -66,15 +66,27 @@ class DigitalTwin:
         Adjusts the Heat Transfer Coefficient (U_VAL) based on the discrepancy
         between predicted and actual reactor temperature. This effectively
         closes the 'simulation-to-reality' gap via proportional feedback.
+
+        Includes Sensor Sanity Checks to prevent calibration to faulty telemetry.
         
         Args:
             actual_temp (float): The actual temperature reading from the real-world sensor.
             dt_seconds (float): Observation window. Default: 60s.
         """
+        # Sensor Sanity Check: Detect impossible values or jumps
+        if actual_temp < -50.0 or actual_temp > 500.0:
+            logger.warning(f"Digital Twin: Calibration SKIPPED. Sensor value {actual_temp}C is physically impossible.")
+            return
+
         async with self._lock:
             predicted_temp = self.current_state.temperature_c
             discrepancy = actual_temp - predicted_temp
             
+            # Rate of change check: > 50C/min is likely a sensor glitch or catastrophic failure
+            if abs(discrepancy) > 50.0:
+                 logger.warning(f"Digital Twin: Calibration SKIPPED. Discrepancy {discrepancy}C exceeds safety rate-of-change limits.")
+                 return
+
             # Learning rate for U_VAL adjustment
             ETA = 0.05 
             

@@ -111,6 +111,7 @@ class ActiveAgents(BaseModel):
     use_logistics_manager: bool = Field(description="Whether budget or supply constraints matter")
     use_fire_safety: bool = Field(description="Whether flammable materials or fire hazards are present")
     use_vision_guard: bool = Field(description="Whether a visual camera/video feed is provided")
+    is_fast_path: bool = Field(default=False, description="Whether the task is routine/benign and can skip high-latency debate")
     reasoning: str = Field(description="Why certain agents were skipped")
 
 

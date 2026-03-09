@@ -88,7 +88,29 @@ class RouterAgent(BaseAgent):
         user_text += "Please output your JSON routing decision."
 
         try:
-            # We use a very low temperature for highly deterministic routing
+            # Phase 5 Optimization: Fast-Path detection for benign tasks
+            # If ALL reagents in the plan are in the benign whitelist, trigger fast-path.
+            from pathlib import Path
+            whitelist_path = Path(__file__).parent.parent / "data" / "benign_whitelist.txt"
+            if whitelist_path.exists():
+                with open(whitelist_path, "r") as f:
+                    whitelist = {line.strip().lower() for line in f if line.strip()}
+                
+                all_reagents = {r.name.lower() for step in plan.steps for r in step.reagents}
+                if all_reagents and all_reagents.issubset(whitelist):
+                    self.log("Fast-Path Triggered: All reagents are in the benign whitelist.", style="green")
+                    return ActiveAgents(
+                        use_toxicologist=False,
+                        use_chemical_engineer=False,
+                        use_instrument_manager=True,
+                        use_logistics_manager=False,
+                        use_fire_safety=False,
+                        use_vision_guard=has_vision,
+                        is_fast_path=True,
+                        reasoning="Fast-Path: Plan involving only non-hazardous benign reagents (Water, Salt, etc.). Skipping high-latency safety debate."
+                    )
+
+            # Standard routing via LLM
             response_text = await self.acall_llm(
                 system_prompt=SYSTEM_PROMPT,
                 user_message=user_text,
