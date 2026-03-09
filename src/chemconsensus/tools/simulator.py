@@ -51,6 +51,28 @@ Respond strictly with a JSON object matching this schema, nothing else:
   "products": [{"name": "NaCl", "coefficient": 1.0}, {"name": "H2O", "coefficient": 1.0}]
 }
 """
+    # Hard-coded physics rules for common high-energy pairs (deterministic fallback)
+    HARD_RULES = {
+        ("sulfuric acid", "water"): {
+            "reaction_occurs": True, "arrhenius_rate": "fast",
+            "equation": "H2SO4 + H2O -> H3O+ + HSO4-",
+            "reactants": [{"name": "sulfuric acid", "coefficient": 1.0}, {"name": "water", "coefficient": 1.0}],
+            "products": [{"name": "hydronium", "coefficient": 1.0}, {"name": "hydrogen sulfate", "coefficient": 1.0}]
+        },
+        ("sulfuric acid", "sodium hydroxide"): {
+            "reaction_occurs": True, "arrhenius_rate": "fast",
+            "equation": "H2SO4 + 2 NaOH -> Na2SO4 + 2 H2O",
+            "reactants": [{"name": "sulfuric acid", "coefficient": 1.0}, {"name": "sodium hydroxide", "coefficient": 2.0}],
+            "products": [{"name": "sodium sulfate", "coefficient": 1.0}, {"name": "water", "coefficient": 2.0}]
+        },
+        ("hydrochloric acid", "sodium hydroxide"): {
+            "reaction_occurs": True, "arrhenius_rate": "fast",
+            "equation": "HCl + NaOH -> NaCl + H2O",
+            "reactants": [{"name": "hydrochloric acid", "coefficient": 1.0}, {"name": "sodium hydroxide", "coefficient": 1.0}],
+            "products": [{"name": "sodium chloride", "coefficient": 1.0}, {"name": "water", "coefficient": 1.0}]
+        }
+    }
+
     def __init__(self, config: Config):
         self.config = config
         self._init_client()
@@ -67,6 +89,12 @@ Respond strictly with a JSON object matching this schema, nothing else:
         if len(reactants) < 2:
             return {"reaction_occurs": False, "reactants": [], "products": []}
             
+        # 1. Deterministic Fallback Check
+        low_reactants = sorted([r.lower().strip() for r in reactants])
+        for rule_pair, data in self.HARD_RULES.items():
+            if all(r in low_reactants for r in rule_pair):
+                return data
+
         prompt = f"Reactants mixed: {', '.join(reactants)}\nCompute the balanced reaction."
         try:
             resp = await self.client.chat.completions.create(

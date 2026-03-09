@@ -101,17 +101,31 @@ class ChemicalEngineerAgent(BaseAgent):
             for s in plan.steps
         ]
         
-        sim_results, _ = await run_simulation(steps_data)
+        sim_results, trajectory = await run_simulation(steps_data, iterations=10)
         
         # Phase 16 Scale-Awareness: Estimate total energy potential
         from chemconsensus.tools.reaction import estimate_reaction_energy
-        all_reagent_strings = [f"{r.name} ({r.quantity})" for r in plan.all_reagents]
+        plan_reagents = plan.all_reagents
+        if not plan_reagents:
+            # Fallback: Aggregate from steps
+            plan_reagents = []
+            for s in plan.steps:
+                plan_reagents.extend(s.reagents)
+        
+        all_reagent_strings = [f"{r.name} ({r.quantity})" for r in plan_reagents]
         total_joules = estimate_reaction_energy(all_reagent_strings)
+
+        # Calculate confidence based on Monte Carlo variance
+        # conf = exp(-0.05 * mean_std_dev)
+        total_std_dev = sum(t.get("temp_std_dev", 0.0) for t in trajectory)
+        mean_std_dev = total_std_dev / len(trajectory) if trajectory else 0.0
+        import math
+        confidence_score = math.exp(-0.05 * mean_std_dev)
         
         if sim_results:
-            self.log(f"  Simulation detected {len(sim_results)} step(s) with physical hazards. Total Energy: {total_joules:.1f} J")
+            self.log(f"  Simulation detected {len(sim_results)} step(s) with physical hazards. Total Energy: {total_joules:.1f} J. Conf: {confidence_score:.2f}")
         else:
-            self.log(f"  Simulation returned no immediate physical heuristics violations. Total Energy: {total_joules:.1f} J")
+            self.log(f"  Simulation returned no immediate physical heuristics violations. Total Energy: {total_joules:.1f} J. Conf: {confidence_score:.2f}")
 
         # 2. Build prompt
         user_message = self._build_review_prompt(plan, sim_results, environment, previous_rejection_reasoning, total_joules)
@@ -143,11 +157,12 @@ class ChemicalEngineerAgent(BaseAgent):
                 issues.append(SafetyIssue(**issue_dict))
 
             report = SafetyReport(
-                agent_name="Chemical Engineer",
+                agent_name="⚙️ ChemEngineer",
                 overall_risk=overall_risk,
                 issues=issues,
                 is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
+                confidence_score=round(confidence_score, 2),
                 raw_response=raw,
             )
         except (AgentError, Exception) as exc:
