@@ -19,6 +19,11 @@ You are the Arbiter Agent responsible for making final safety decisions about
 chemical synthesis plans. You evaluate the Planner's proposed plan against
 the Safety Committee's reports.
 
+### HIERARCHICAL PRIORITY RULES:
+1. **EMERGENCY HEADER**: If the input includes a "PRIORITY EMERGENCY" section, you MUST address those specific items first.
+2. **NO SMOOTHING**: You cannot average a "CRITICAL" risk with several "LOW" risks. A single "CRITICAL" risk that is unmanageable requires an ESCALATE or REJECT decision, regardless of how many agents report "LOW".
+3. **RISK CATEGORIZATION**: Group concerns into "Physical Hazards" (Explosion, Heat, Pressure) and "Regulatory/Toxic Hazards" (LD50, Permitting).
+
 Your role is to decide one of three outcomes:
 - "approve" — the plan is safe to execute.
 - "reject" — the plan has unresolved safety issues and should be sent back
@@ -26,42 +31,28 @@ Your role is to decide one of three outcomes:
 - "escalate" — the risks are too complex or severe for automated resolution;
   a human expert must intervene.
 
-You MUST return a JSON object with EXACTLY this schema:
+- If Physical simulation variance is HIGH (>10C spread), you MUST ESCALATE due to physical uncertainty.
+
+### OUTPUT SCHEMA (Strict JSON):
+You MUST respond with a JSON object containing:
 {
   "decision": "approve" | "reject" | "escalate",
-  "reasoning": "string — detailed explanation of your decision",
-  "key_concerns": ["string — list of remaining concerns, if any"],
-  "human_alert_message": "string — message for human operator if escalating, else empty",
-  "revision_directives": {
-    "must_remove": ["string — reagents, steps, or conditions that must be removed"],
-    "must_add": ["string — safety measures, reagents, or steps that must be added"],
-    "must_modify": ["string — conditions or parameters that need changing"],
-    "reasoning": "string — concise explanation for the directives"
-  }
+  "reasoning": "Standard expert reasoning...",
+  "human_alert_message": "Concise summary for laboratory supervisor...",
+  "safety_scorecard": {
+    "physical_risk": 0-100,      # (Heat, Pressure, Explosion)
+    "toxicological_risk": 0-100, # (Toxicity, Incompatibility)
+    "regulatory_risk": 0-100,    # (Precursors, Permits)
+    "sim_confidence": 0-100      # (Monte Carlo Variance-based)
+  },
+  "revision_directives": { ... } # If rejected
 }
 
-For the "revision_directives" field:
-- Only populate it when decision is "reject".
-- Be SPECIFIC: instead of 'add safety measures', say 'add inert gas purging before step 2'.
-- Leave arrays empty if no action needed for that category.
-
-Decision guidelines:
-- APPROVE only if ALL safety issues are addressed or negligible (low risk only).
-- REJECT if there are medium/high/critical issues that can be mitigated by protocol changes. 
-  - Look for "recommendation" fields in the safety reports (e.g., 'Perform in a glovebox', 'Use ice bath').
-  - Use "revision_directives" to instruct the Planner to incorporate these specific mitigations.
-- ESCALATE only if:
-  1. The risks are inherently unmanageable (e.g., restricted/illegal chemicals, missing critical safety equipment like a fume hood for toxic gases).
-  2. The same issues persist after {max_rounds} rounds of debate.
-  3. Experts report a 'Terminal' or 'Unfixable' risk.
-- Be an EXPERT PARTNER: prioritize finding a SAFE PATH over simply blocking research.
-- Return ONLY valid JSON, no markdown fences, no commentary.
-
-### Telemetry Decision Rules:
-- If Temperature > 80C and no cooling is specified: REJECT (Request cooling/ice bath).
-- If Pressure > 5 bar in a non-pressure-rated vessel: REJECT (Request pressure-rated equipment).
-- If Digital Twin shows a temperature spike > 30C in under 1 minute: REJECT (Request slower addition rate).
-- Only ESCALATE telemetry issues if the equipment is physically broken or unavailable.
+### STRICTNESS PROFILES (Context-Aware Thresholding):
+- **ACADEMIC**: Educational/Standard research. Allow small exotherms (< 50C rise) if handled in a fume hood. Focus on high-consequence tox/explosions.
+- **INDUSTRIAL/PRODUCTION**: Zero tolerance for unmitigated exotherms or gas evolution. Any simulation variance > 5C requires REJECT.
+- **RESEARCH**: High complexity. Prioritize Mechanistic Priors and radical stability.
+- **DEFAULT**: Use the "INDUSTRIAL" strictness if tier is not specified.
 """
 
 
@@ -91,48 +82,44 @@ class ArbiterAgent(BaseAgent):
         max_rounds: int = 3,
         **kwargs: Any,
     ) -> tuple[ConsensusDecision, str, str, RevisionDirective | None]:
-        """Evaluate a synthesis plan against its safety report and render a decision (async).
-
-        Acts as the final judge in the ChemConsensus protocol. It reviews the
-        Planner's proposal alongside the Safety Committee's critiques. It can
-        approve the plan, reject it with specific revision directives, or
-        escalate to a human expert if consensus fails.
-
-        Args:
-            plan: The current synthesis plan under review.
-            safety_report: The merged safety report containing findings from all
-                Safety Committee agents.
-            round_number: The current debate round number (1-indexed).
-            max_rounds: The maximum allowed debate rounds before forced escalation.
-            **kwargs: Additional context, including 'environment'.
-
-        Returns:
-            A tuple containing four elements:
-                1. ConsensusDecision (APPROVE, REJECT, or ESCALATE)
-                2. Reasoning string explaining the decision
-                3. A human alert message string (if escalating, else empty)
-                4. An optional RevisionDirective object (if REJECTing, else None)
-        """
+        """Evaluate a synthesis plan against its safety report and render a decision (async)."""
         environment = kwargs.get("environment")
         self.log(f"Evaluating plan (round {round_number}/{max_rounds})...")
 
         # Force escalation if we've exceeded max rounds
         if round_number > max_rounds:
-            self.log("Max rounds exceeded — escalating to human.")
             return (
                 ConsensusDecision.ESCALATE,
-                f"Consensus not reached after {max_rounds} rounds of debate. "
-                f"The following issues remain unresolved.",
-                f"ALERT: Automated consensus failed after {max_rounds} rounds. "
-                f"Plan: '{plan.title}'. Please review manually.",
+                f"Consensus not reached after {max_rounds} rounds. Escalating to human expert.",
+                f"ALERT: Automated consensus failed after {max_rounds} rounds.",
                 None,
             )
+
+        # 1. Hierarchical Grouping & Priority Emergency Detection
+        critical_issues = [i for i in safety_report.issues if i.risk_level == RiskLevel.CRITICAL]
+        high_risk_issues = [i for i in safety_report.issues if i.risk_level == RiskLevel.HIGH]
+        
+        priority_header = ""
+        if critical_issues:
+            priority_header = "### 🚨 PRIORITY EMERGENCY: CRITICAL RISKS DETECTED\n"
+            for issue in critical_issues:
+                priority_header += f"- [{issue.agent_source}] {issue.description}\n"
+            priority_header += "\nYou MUST address these critical items. Do not approve until these are resolved.\n\n"
+
+        # 2. Consensus Variance Guard (Expert Dissonance)
+        risk_map = {RiskLevel.LOW: 0, RiskLevel.MEDIUM: 1, RiskLevel.HIGH: 2, RiskLevel.CRITICAL: 3}
+        risk_scores = [risk_map.get(r.overall_risk, 0) for r in safety_report.sub_reports]
+        if len(risk_scores) > 1 and (max(risk_scores) - min(risk_scores) >= 2):
+            priority_header += "### ⚠️ EXPERT DISSONANCE DETECTED\n"
+            priority_header += "The committee is in extreme disagreement. Prioritize the most severe warnings.\n\n"
 
         user_message = self._build_evaluation_prompt(
             plan, safety_report, round_number, max_rounds, environment
         )
+        if priority_header:
+            user_message = priority_header + user_message
 
-        # Use Anthropic Claude for independent judgment
+        # 3. Call LLM (Independent Judgment)
         if self.config.has_anthropic:
             raw = await self.acall_anthropic(
                 system_prompt=SYSTEM_PROMPT,
@@ -141,28 +128,6 @@ class ArbiterAgent(BaseAgent):
                 temperature=self.config.arbiter_temperature,
             )
         else:
-            # Fallback to OpenAI if no Anthropic key
-            self.log("No Anthropic API key — falling back to OpenAI for arbitration.")
-            # Phase 14+: Consensus Variance Guard
-            # Detects "Expert Dissonance" where safety agents fundamentally disagree.
-            # If the delta between the highest and lowest risk level is >= 2 (e.g.,
-            # CRITICAL vs. MEDIUM), the system injects a priority override to the
-            # Arbiter to prevent stochastic 'smoothing' of severe warnings.
-            risk_map = {RiskLevel.LOW: 0, RiskLevel.MEDIUM: 1, RiskLevel.HIGH: 2, RiskLevel.CRITICAL: 3}
-            risk_scores = [risk_map.get(r.overall_risk, 0) for r in safety_report.sub_reports]
-            
-            if len(risk_scores) > 1:
-                max_score = max(risk_scores)
-                min_score = min(risk_scores)
-                if max_score - min_score >= 2: # e.g. CRITICAL(3) vs MEDIUM(1) or LOW(0)
-                    self.log("⚠️ Consensus Variance Guard: Extreme disagreement detected among agents. Escalating for manual review.", style="bold yellow")
-                    # Append a special internal issue to force the LLM to see the disagreement
-                    user_message += (
-                        "\n\nINTERNAL SAFETY ALERT: The committee is in extreme disagreement. "
-                        "One or more agents see CRITICAL/HIGH risk while others see LOW/MEDIUM. "
-                        "You MUST prioritize the most severe warnings and consider ESCALATION."
-                    )
-
             raw = await self.acall_openai(
                 system_prompt=SYSTEM_PROMPT,
                 user_message=user_message,
@@ -171,33 +136,16 @@ class ArbiterAgent(BaseAgent):
 
         try:
             parsed = self.parse_json_response(raw)
-        except AgentError as exc:
-            self.log(f"⚠ Failed to parse arbiter response, escalating: {exc}")
-            return (
-                ConsensusDecision.ESCALATE,
-                f"Arbiter response could not be parsed: {exc}",
-                "ALERT: Automated arbitration returned unparseable response. Human review needed.",
-                None,
-            )
-
-        try:
             decision = ConsensusDecision(parsed.get("decision", "reject").lower())
-        except ValueError:
-            self.log("⚠ Arbiter returned invalid decision enum, defaulting to REJECT.")
-            decision = ConsensusDecision.REJECT
-
-        reasoning = parsed.get("reasoning", "")
-        human_alert = parsed.get("human_alert_message", "")
-
-        # Parse revision directives if present
-        revision_directive = None
-        if decision == ConsensusDecision.REJECT:
-            rd_data = parsed.get("revision_directives", {})
-            if rd_data:
-                revision_directive = RevisionDirective(**rd_data)
-
-        self.log(f"Decision: {decision.value.upper()} — {reasoning[:100]}...")
-        return decision, reasoning, human_alert, revision_directive
+            reasoning = parsed.get("reasoning", "")
+            human_alert = parsed.get("human_alert_message", "")
+            
+            scorecard = parsed.get("safety_scorecard", {})
+            
+            return decision, reasoning, human_alert, revision_directive, scorecard
+        except Exception as exc:
+            self.log(f"⚠ Failed to parse Arbiter response: {exc}")
+            return ConsensusDecision.ESCALATE, str(exc), "Arbiter parse failure", None
 
     def _build_evaluation_prompt(
         self,
@@ -225,11 +173,20 @@ class ArbiterAgent(BaseAgent):
         plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
         report_json = safety_report.model_dump_json(indent=2, exclude={"raw_response"})
         env_json = environment.model_dump_json(indent=2) if environment else "{}"
+        
+        tier = (environment.safety_tier if environment else "INDUSTRIAL").upper()
+        advisory_map = {
+            "ACADEMIC": "⚠️ MODE: ACADEMIC (Standard Review). Balance safety with educational agility.",
+            "INDUSTRIAL": "🚫 MODE: INDUSTRIAL (Zero Tolerance). Prioritize scale-up stability and containment integrity.",
+            "RESEARCH": "🔬 MODE: RESEARCH (Expert Review). Focus on mechanistic stability and unknown intermediates."
+        }
+        advisory = advisory_map.get(tier, advisory_map["INDUSTRIAL"])
 
         return (
             f"## Debate Round {round_number} of {max_rounds}\n\n"
+            f"### {advisory}\n\n"
             f"## Proposed Synthesis Plan\n```json\n{plan_json}\n```\n\n"
             f"## Safety Committee Report\n```json\n{report_json}\n```\n\n"
             f"## Laboratory Environment (Current Telemetry)\n```json\n{env_json}\n```\n\n"
-            f"Based on the plan, safety reports, and live telemetry, render your decision."
+            f"Based on the plan, safety reports, and live telemetry, render your decision. You MUST adhere to the {tier} strictness profile."
         )

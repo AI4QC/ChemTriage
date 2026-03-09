@@ -109,6 +109,7 @@ class Config:
 
     # Consensus protocol
     max_consensus_rounds: int = 3
+    monte_carlo_iterations: int = 10 # Default for safety simulation
 
     # PubChem API
     pubchem_base_url: str = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
@@ -186,6 +187,7 @@ class Config:
             instrument_model=os.getenv("INSTRUMENT_MODEL", ""),
             logistics_model=os.getenv("LOGISTICS_MODEL", ""),
             max_consensus_rounds=int(os.getenv("MAX_CONSENSUS_ROUNDS", "3")),
+            monte_carlo_iterations=int(os.getenv("MONTE_CARLO_ITERATIONS", "10")),
             openai_api_key=api_key if provider == LLMProvider.OPENAI else openai_key,
             anthropic_api_key=api_key if provider == LLMProvider.ANTHROPIC else anthropic_key,
             google_api_key=api_key if provider == LLMProvider.GOOGLE else google_key,

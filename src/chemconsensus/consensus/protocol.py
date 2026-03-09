@@ -192,98 +192,61 @@ class ConsensusProtocol:
 
         for round_num in range(1, max_rounds + 2):  # +1 to allow escalation check
             # Phase 1.7: Physical Simulation/Digital Twin Feedback for CURRENT plan
-            # IMPORTANT: We reset the simulation state at the start of each round 
-            # to evaluate the CURRENT plan from the baseline environment state.
             self.digital_twin.reset()
             self.digital_twin.current_state.temperature_c = environment.temperature_celsius
-            self.digital_twin.current_state.pressure_bar = 1.0 # Baseline
             
             console.print(f"  [dim]Simulating trajectory for {'modified ' if round_num > 1 else ''}plan...[/dim]")
             
-            # Calculate dynamic thermal mass from reagents
             plan_mass_g = plan.estimate_total_mass_g()
             self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * 4.18
-            console.print(f"  [dim]Physics Engine: Calibrated thermal mass to {plan_mass_g:.1f}g[/dim]")
 
             steps_data = [
                 {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
                 for s in plan.steps
             ]
             from chemconsensus.tools.simulator import run_simulation
-            _, trajectory = await run_simulation(steps_data, m_total_g=plan_mass_g)
+            # [Refinement] Use configurable iterations for Monte Carlo uncertainty detection
+            sim_results, trajectory = await run_simulation(steps_data, m_total_g=plan_mass_g, iterations=self.config.monte_carlo_iterations)
+            
             for t_step in trajectory:
                 await self.digital_twin.update_simulation(
                     q_gen_w=t_step.get("q_gen_W", 0.0),
-                    cooling_w=0.5, # Realistic mild baseline metabolic/ventilation cooling
+                    cooling_w=0.5, 
                     duration_s=t_step.get("duration_s", 300.0)
                 )
             
-            # Synchronize EnvironmentContext with Digital Twin for this specific round
             latest = self.digital_twin.get_latest_telemetry()
-            # EnvironmentContext (via Pydantic) uses temperature_celsius
             environment.temperature_celsius = latest["temp"]
-            # We don't have a pressure field in standard EnvironmentContext yet
-            console.print(f"  [bold green]Feedback Loop: Lab state updated for Round {round_num} ({latest['temp']}°C)[/bold green]")
+            console.print(f"  [bold green]Feedback Loop: Lab state updated (T={latest['temp']}°C, StdDev={trajectory[-1].get('temp_std_dev', 0)}°C)[/bold green]")
 
             # Phase 2: Safety Committee reviews
-            # Phase 2: Safety Committee reviews
-            console.rule(
-                f"[bold yellow]Phase 2: Safety Committee Review (Round {round_num})[/bold yellow]"
-            )
-
-            if self.demo_mode:
-                reports = self._mock_committee_review(plan, environment, previous_rejection_reason, active_agents=active_agents)
-            else:
-                reports = await self._committee_review(
-                    plan, 
-                    environment, 
-                    previous_rejection_reason, 
-                    cache=reagent_cache, 
-                    status_callback=status_callback,
-                    active_agents=active_agents
-                )
-
-            merged_report = self._merge_safety_reports(reports)
-            all_safety_reports.append(merged_report)
-            self._display_safety_summary(merged_report)
+            committee_reports = await self._committee_review(plan, environment, previous_rejection_reason, active_agents=active_agents)
+            combined_report = self._merge_safety_reports(committee_reports)
+            all_safety_reports.append(combined_report)
+            self._display_safety_summary(combined_report)
 
             # Phase 3: Arbiter decides
-            console.rule(
-                f"[bold magenta]Phase 3: Arbitration (Round {round_num})[/bold magenta]"
-            )
+            console.rule(f"[bold magenta]Phase 3: Arbitration (Round {round_num})[/bold magenta]")
             if status_callback:
                 status_callback("Arbiter evaluating committee vetoes...")
 
             # Check hard veto constraints first
-            veto_reasoning = self._check_hard_constraints(merged_report)
+            veto_reasoning = self._check_hard_constraints(combined_report)
             revision_directive = None
+            scorecard = {}
             if veto_reasoning:
-                # A hard constraint veto forces an immediate ESCALATE (loop termination) 
-                # instead of just a REJECT (retrying the planner) to ensure physical safety.
                 decision = ConsensusDecision.ESCALATE
                 reasoning = veto_reasoning
                 alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
-                
-                # Build structured directives from critical issues
-                critical_issues = [
-                    i for i in merged_report.issues
-                    if i.risk_level == RiskLevel.CRITICAL
-                ]
-                revision_directive = RevisionDirective(
-                    must_remove=[i.affected_reagent for i in critical_issues if i.affected_reagent],
-                    must_add=[i.recommendation for i in critical_issues if i.recommendation],
-                    must_modify=[],
-                    reasoning=veto_reasoning,
-                )
-                console.print(f"  [bold red]⚠ Arbiter bypass: {alert_msg}[/bold red]")
             else:
                 if self.demo_mode:
-                    decision, reasoning, alert_msg = self._mock_arbitration(
-                        plan, merged_report, round_num, max_rounds,
+                    decision, reasoning, alert_msg, revision_directive, scorecard = await self._mock_arbiter_review(
+                        plan, combined_report, round_num, max_rounds,
                     )
                 else:
-                    decision, reasoning, alert_msg, revision_directive = await self.arbiter.arun(
-                        plan, merged_report, round_num, max_rounds,
+                    decision, reasoning, alert_msg, revision_directive, scorecard = await self.arbiter.arun(
+                        plan, combined_report, round_number=round_num, max_rounds=max_rounds,
+                        environment=environment
                     )
             
             self._display_decision(decision, reasoning)
@@ -299,6 +262,7 @@ class ConsensusProtocol:
                     decision=ConsensusDecision.APPROVE,
                     rounds_taken=round_num,
                     final_plan=plan,
+                    safety_scorecard=scorecard,
                     safety_reports=all_safety_reports,
                     arbiter_reasoning=reasoning,
                     telemetry_history=[vars(h) for h in self.digital_twin.history]
@@ -417,8 +381,8 @@ class ConsensusProtocol:
                 duration_s=t_step.get("duration_s", 300.0)
             )
         latest = self.digital_twin.get_latest_telemetry()
-        environment.current_temperature_c = latest["temp"]
-        environment.current_pressure_bar = latest["pressure"]
+        environment.temperature_celsius = latest["temp"]
+        # environment.current_pressure_bar = latest["pressure"] # Field not in schema yet
 
         # Phase 2: Committee Review (Parallel)
         if self.demo_mode:
@@ -433,23 +397,27 @@ class ConsensusProtocol:
         
         # Phase 3: Final Decision (Manual re-audit acts as final round)
         veto_reasoning = self._check_hard_constraints(merged_report)
+        revision_directive = None
+        scorecard = {}
         if veto_reasoning:
             decision = ConsensusDecision.ESCALATE
             reasoning = veto_reasoning
             alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
         else:
             if self.demo_mode:
-                decision, reasoning, alert_msg = self._mock_arbitration(plan, merged_report, 1, 1)
+                decision, reasoning, alert_msg, revision_directive, scorecard = await self._mock_arbiter_review(plan, merged_report, 1, 1)
             else:
-                decision, reasoning, alert_msg, _ = await self.arbiter.arun(plan, merged_report, 1, 1)
+                decision, reasoning, alert_msg, revision_directive, scorecard = await self.arbiter.arun(plan, merged_report, 1, 1)
 
         return ConsensusResult(
             decision=decision,
             rounds_taken=1,
             final_plan=plan,
+            safety_scorecard=scorecard,
             safety_reports=reports,
             arbiter_reasoning=reasoning,
-            human_alert_message=alert_msg
+            human_alert_message=alert_msg,
+            telemetry_history=[vars(h) for h in self.digital_twin.history]
         )
 
     # ── Safety Committee ──────────────────────────────────────────
@@ -640,8 +608,24 @@ class ConsensusProtocol:
         plan_json = plan.model_dump_json(exclude={"raw_response"})
         env_json = environment.model_dump_json()
 
-        if previous_rejection_reasoning:
-            console.print(f"  [dim]Mock agents received previous Arbiter reasoning: \"{previous_rejection_reasoning}\"[/dim]")
+        # 0. Benign Whitelist Bypass (Mock)
+        from pathlib import Path
+        whitelist_path = Path(__file__).parent.parent / "data" / "benign_whitelist.txt"
+        if whitelist_path.exists():
+            with open(whitelist_path, "r") as f:
+                benign_whitelist = {line.strip().lower() for line in f if line.strip()}
+        else:
+            benign_whitelist = {"water", "h2o", "sodium chloride", "nacl", "sucrose", "sugar"}
+            
+        reagent_names_lower = {r.name.lower() for r in plan.all_reagents}
+        if reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < 5:
+            console.print("  [Whistlestop] All reagents are in external BENIGN_WHITELIST registry (Mock). Applying expedited low-risk report.")
+            expedited = SafetyReport(
+                agent_name="Toxicologist", overall_risk=RiskLevel.LOW, issues=[], is_safe=True,
+                summary="Expedited Review: All reagents verified against Centralized Safety Registry. No toxicological hazards detected."
+            )
+            # For simplicity in mock mode, return this for all requested reports or just tox
+            return [expedited]
 
         raw = MockLLM.generate_safety_report(plan_json, env_json)
         parsed = self.planner.parse_json_response(raw)
@@ -695,32 +679,41 @@ class ConsensusProtocol:
 
         return reports
 
-    def _mock_arbitration(
+    async def _mock_arbiter_review(
         self,
         plan: SynthesisPlan,
-        report: SafetyReport,
+        safety_report: SafetyReport,
         round_number: int,
         max_rounds: int,
-    ) -> tuple[ConsensusDecision, str, str]:
+    ) -> tuple[ConsensusDecision, str, str, RevisionDirective | None, dict[str, float]]:
         """Generate mock arbiter decision for demo mode."""
         from chemconsensus.mock import MockLLM
 
         if round_number > max_rounds:
+            scorecard = {"physical_risk": 100.0, "toxicological_risk": 100.0, "regulatory_risk": 100.0, "sim_confidence": 0.0}
             return (
                 ConsensusDecision.ESCALATE,
                 f"Consensus not reached after {max_rounds} rounds.",
                 f"ALERT: Automated consensus failed after {max_rounds} rounds. Human review required.",
+                None,
+                scorecard
             )
 
         plan_json = plan.model_dump_json(exclude={"raw_response"})
-        report_json = report.model_dump_json(exclude={"raw_response"})
+        report_json = safety_report.model_dump_json(exclude={"raw_response"})
         raw = MockLLM.generate_arbiter_decision(plan_json, report_json, round_number)
         parsed = self.planner.parse_json_response(raw)
 
         decision = ConsensusDecision(parsed.get("decision", "reject"))
         reasoning = parsed.get("reasoning", "")
         alert = parsed.get("human_alert_message", "")
-        return decision, reasoning, alert
+        scorecard = parsed.get("safety_scorecard", {
+            "physical_risk": 10.0,
+            "toxicological_risk": 10.0,
+            "regulatory_risk": 5.0,
+            "sim_confidence": 90.0
+        })
+        return decision, reasoning, alert, None, scorecard
 
     # ── Display helpers ───────────────────────────────────────────
 

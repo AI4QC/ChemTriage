@@ -39,6 +39,7 @@ class DigitalTwin:
     
     def __init__(self):
         """Initialize the DigitalTwin with baseline conditions."""
+        self.u_val = 5.0 # Default heat transfer coefficient
         self.reset()
         self._lock = asyncio.Lock()
 
@@ -50,6 +51,37 @@ class DigitalTwin:
         """
         self.current_state = LabState()
         self.history: list[LabState] = [self.current_state]
+
+    def get_full_history(self) -> list[dict]:
+        """Return the complete simulation history for audit logging."""
+        return [vars(s) for s in self.history]
+
+    async def calibrate(self, actual_temp: float, dt_seconds: float = 60.0):
+        """Perform adaptive bias correction based on real-world feedback.
+        
+        Calculates the discrepancy between predicted and actual temperature
+        to adjust the heat transfer coefficient (U_VAL). This closes
+        the 'simulation-to-reality' gap via online learning.
+        """
+        async with self._lock:
+            predicted_temp = self.current_state.temperature_c
+            discrepancy = actual_temp - predicted_temp
+            
+            # Learning rate for U_VAL adjustment
+            ETA = 0.05 
+            
+            # If the reactor is hotter than predicted, we likely overestimated cooling
+            # or underestimated heat transfer from ambient (if T_amb > T_curr).
+            # We adjust U_VAL as a proxy for all modeled/unmodeled heat loss.
+            # Simplified delta: shift U_VAL proportionally to discrepancy
+            drift = abs(discrepancy) * ETA
+            
+            if discrepancy > 0: # Underpredicted heat
+                self.u_val = max(0.1, self.u_val - drift)
+            else: # Overpredicted heat
+                self.u_val = min(50.0, self.u_val + drift)
+                
+            logger.info(f"Digital Twin Calibrated: Discrepancy={discrepancy:.2f}K, New U_VAL={self.u_val:.2f}")
 
     async def update_simulation(self, q_gen_w: float, cooling_w: float, duration_s: float):
         """Simulate temperature change over a period of time.
@@ -65,7 +97,6 @@ class DigitalTwin:
         async with self._lock:
             # Physical Constants
             AMBIENT_TEMP = 25.0
-            U_VAL = 5.0  # Heat transfer coefficient (W/K) for glass-to-air
             
             thermal_mass = self.current_state.thermal_mass_j_k
             
@@ -74,7 +105,7 @@ class DigitalTwin:
             
             # 2. Environmental Heat Exchange (Passive cooling/warming to 25C)
             # Q_env = U * (T_ambient - T_current)
-            q_env = U_VAL * (AMBIENT_TEMP - self.current_state.temperature_c)
+            q_env = self.u_val * (AMBIENT_TEMP - self.current_state.temperature_c)
             
             # Total energy change
             total_net_q = net_q_internal + q_env

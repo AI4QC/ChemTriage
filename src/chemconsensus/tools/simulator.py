@@ -517,10 +517,17 @@ class ChemicalSimulator:
     async def simulate_plan(
         self, 
         steps_data: list[dict[str, Any]], 
-        m_total_g: float = 2000.0
+        m_total_g: float = 2000.0,
+        uncertainty_factor: float = 0.0  # [0.0 - 1.0]
     ) -> tuple[dict[int, list[dict[str, Any]]], list[dict[str, Any]]]:
         results = {}
         trajectory = []
+        
+        # Apply stochastic perturbation to physical constants if uncertainty is requested
+        import random
+        Cp_noise = 1.0 + (random.uniform(-0.2, 0.2) * uncertainty_factor)
+        mass_noise = 1.0 + (random.uniform(-0.1, 0.1) * uncertainty_factor)
+        
         for idx, step in enumerate(steps_data):
             reagents = [r.get("name", "") for r in step.get("reagents", [])]
             temp = float(step.get("temperature", 25.0))
@@ -535,23 +542,76 @@ class ChemicalSimulator:
                 if match:
                     temp = float(match.group(1))
 
-            step_hazards = await self.simulate_step(reagents, temp, m_total_g=m_total_g)
+            # Simulate step with physical noise
+            step_hazards = await self.simulate_step(
+                reagents, temp, 
+                m_total_g=m_total_g * mass_noise
+            )
+            
             if step_hazards:
                 results[idx + 1] = step_hazards
             
             # Capture thermo metadata for Digital Twin
-            thermo_res = await self.calculate_adiabatic_temp_rise(reagents, temp, m_total_g=m_total_g)
+            thermo_res = await self.calculate_adiabatic_temp_rise(
+                reagents, temp, 
+                m_total_g=m_total_g * mass_noise
+            )
+            
             if thermo_res:
+                # Perturb the result slightly by noise factor
+                thermo_res["t_final_C"] *= Cp_noise
                 trajectory.append(thermo_res)
             else:
-                trajectory.append({"q_gen_W": 0.0, "dT_ad_C": 0.0, "duration_s": 300.0})
+                trajectory.append({"q_gen_W": 0.0, "dT_ad_C": 0.0, "duration_s": 300.0, "t_final_C": temp})
 
         return results, trajectory
 
 # Expose an async helper for protocol compatibility
 async def run_simulation(
     steps_data: list[dict[str, Any]], 
-    m_total_g: float = 2000.0
+    m_total_g: float = 2000.0,
+    iterations: int = 1 # Set > 1 for Monte Carlo
 ) -> tuple[dict[int, list[dict[str, Any]]], list[dict[str, Any]]]:
     sim = ChemicalSimulator()
-    return await sim.simulate_plan(steps_data, m_total_g=m_total_g)
+    
+    if iterations <= 1:
+        return await sim.simulate_plan(steps_data, m_total_g=m_total_g)
+    
+    # Monte Carlo Loop
+    all_trajectories = []
+    all_results = {}
+    
+    for i in range(iterations):
+        # Increased uncertainty for MC runs
+        res, traj = await sim.simulate_plan(steps_data, m_total_g=m_total_g, uncertainty_factor=0.2)
+        all_trajectories.append(traj)
+        # Merge results (union of hazards)
+        for k, v in res.items():
+            if k not in all_results: all_results[k] = []
+            # Crude de-duplication
+            existing_desc = {h["description"] for h in all_results[k]}
+            for h in v:
+                if h["description"] not in existing_desc:
+                    all_results[k].append(h)
+
+    # Calculate Variance and inject metadata into the first trajectory
+    # Focus on the most critical parameter: Final Temperature
+    final_traj = all_trajectories[0]
+    for step_idx in range(len(final_traj)):
+        temps = [t[step_idx].get("t_final_C", 0.0) for t in all_trajectories]
+        avg_temp = sum(temps) / len(temps)
+        variance = sum((x - avg_temp) ** 2 for x in temps) / len(temps)
+        std_dev = variance ** 0.5
+        
+        final_traj[step_idx]["temp_std_dev"] = round(std_dev, 2)
+        if std_dev > 10.0:
+            # Inject Uncertainty Hazard
+            if (step_idx + 1) not in all_results: all_results[step_idx + 1] = []
+            all_results[step_idx + 1].append({
+                "type": "PHYSICAL_UNCERTAINTY",
+                "severity": "HIGH",
+                "description": f"MONTE CARLO ALERT: High physical uncertainty detected (StdDev: {std_dev:.1f}°C). Simulation-to-reality gap is significant due to potential heat-mass transfer instability.",
+                "recommendation": "Perform pilot run at 1/10th scale or use advanced heat-flux monitoring."
+            })
+            
+    return all_results, final_traj
