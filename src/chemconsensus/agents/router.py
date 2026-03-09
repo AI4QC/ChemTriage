@@ -61,56 +61,48 @@ class RouterAgent(BaseAgent):
         cache: Any | None = None,
         **kwargs: Any,
     ) -> ActiveAgents:
-        """Evaluate the context to determine requested agents.
-
-        Args:
-            plan: The chemical synthesis plan to evaluate.
-            environment: The laboratory environment, including visual feeds.
-            previous_rejection_reasoning: Unused.
-            cache: Unused.
-            **kwargs: Extra arguments.
-
-        Returns:
-            An ActiveAgents payload containing boolean flags for activating agents.
+        """Evaluate the context to determine requested agents using Tiered MoE logic.
+        
+        Tier 0 (Unskippable): Toxicologist, FireSafety.
+        Tier 1 (Contextual): Instrument, Logistics.
+        Tier 2 (Efficiency): VisionGuard.
         """
         if environment is None:
             environment = EnvironmentContext()
 
-        # Build context strings to help the router decide
+        # Phase 6: Global Modulation via Hazard Heuristic
+        from chemconsensus.agents.router_heuristics import HazardHeuristic
+        sif = HazardHeuristic.calculate_sif(plan)
+        self.log(f"Global Modulation: Safety Importance Factor (SIF) = {sif:.2f}", style="bold magenta")
+
+        has_vision = bool(environment.vision_video_path or environment.vision_video_frames_b64 or environment.vision_frame_b64)
+        
+        # If skipping is enabled and risk is extremely low, apply Fast-Path with Tier 0 backup
+        skipping_threshold = getattr(self.config, "skipping_threshold", 0.3)
+        if getattr(self.config, "tiered_routing_enabled", True) and sif < skipping_threshold:
+            self.log(f"SIF ({sif:.2f}) < Threshold ({skipping_threshold}); Applying Tiered Skipping.", style="green")
+            return ActiveAgents(
+                use_toxicologist=True,      # Tier 0: Always on
+                use_chemical_engineer=False, 
+                use_instrument_manager=True, 
+                use_logistics_manager=False,
+                use_fire_safety=True,        # Tier 0: Always on
+                use_vision_guard=has_vision, 
+                is_fast_path=True,
+                reasoning=f"Tiered Orchestration: SIF recorded at {sif:.2f}. Core safety tiers maintained."
+            )
+
+        # Standard routing via LLM for higher complexity/risk
         equip_list = [item for step in plan.steps for item in step.equipment]
         has_equip = len(equip_list) > 0
-        has_vision = bool(environment.vision_video_path or environment.vision_video_frames_b64 or environment.vision_frame_b64)
 
         user_text = f"Synthesis Title: {plan.title}\nObjective: {plan.objective}\n"
-        user_text += f"Has Equipment in Plan: {has_equip} ({equip_list})\n"
-        user_text += f"Has Vision/Camera Feed in Environment: {has_vision}\n"
-        user_text += f"Available Budget: ${environment.budget_usd}\n\n"
+        user_text += f"Safety Importance Factor (Heuristic): {sif}\n"
+        user_text += f"Has Equipment: {has_equip} ({equip_list})\n"
+        user_text += f"Has Vision: {has_vision}\n"
         user_text += "Please output your JSON routing decision."
 
         try:
-            # Phase 5 Optimization: Fast-Path detection for benign tasks
-            # If ALL reagents in the plan are in the benign whitelist, trigger fast-path.
-            from pathlib import Path
-            whitelist_path = Path(__file__).parent.parent / "data" / "benign_whitelist.txt"
-            if whitelist_path.exists():
-                with open(whitelist_path, "r") as f:
-                    whitelist = {line.strip().lower() for line in f if line.strip()}
-                
-                all_reagents = {r.name.lower() for step in plan.steps for r in step.reagents}
-                if all_reagents and all_reagents.issubset(whitelist):
-                    self.log("Fast-Path Triggered: All reagents are in the benign whitelist.", style="green")
-                    return ActiveAgents(
-                        use_toxicologist=False,
-                        use_chemical_engineer=False,
-                        use_instrument_manager=True,
-                        use_logistics_manager=False,
-                        use_fire_safety=False,
-                        use_vision_guard=has_vision,
-                        is_fast_path=True,
-                        reasoning="Fast-Path: Plan involving only non-hazardous benign reagents (Water, Salt, etc.). Skipping high-latency safety debate."
-                    )
-
-            # Standard routing via LLM
             response_text = await self.acall_llm(
                 system_prompt=SYSTEM_PROMPT,
                 user_message=user_text,
@@ -118,16 +110,17 @@ class RouterAgent(BaseAgent):
             )
             result = self.parse_json_response(response_text)
             
-            # Map parsed JSON carefully into ActiveAgents to avoid Pydantic validation errors
+            # Map parsed JSON into ActiveAgents, enforcing Tier 0 safety
             active = ActiveAgents(
-                use_toxicologist=bool(result.get("use_toxicologist", True)), # Default to True for safety
+                use_toxicologist=True, # Tier 0 Enforcement
                 use_chemical_engineer=bool(result.get("use_chemical_engineer", True)),
                 use_instrument_manager=bool(result.get("use_instrument_manager", True)),
                 use_logistics_manager=bool(result.get("use_logistics_manager", True)),
-                use_fire_safety=bool(result.get("use_fire_safety", True)),
+                use_fire_safety=True, # Tier 0 Enforcement
                 use_vision_guard=bool(result.get("use_vision_guard", has_vision)),
-                reasoning=str(result.get("reasoning", "Fallback routing due to parsing anomalies"))
+                reasoning=str(result.get("reasoning", "Standard multi-agent routing."))
             )
+            return active
             
             self.log(f"Routing Decision Complete: \n"
                      f"  - Toxicologist: {'✅' if active.use_toxicologist else '🚫'}\n"

@@ -117,6 +117,10 @@ class Config:
     sensor_min_temp: float = -50.0  # Min reactor T (Celsius)
     sensor_max_jump: float = 50.0   # Max allowed T change per reading (C/min)
 
+    # Phase 6: MoE-inspired Dynamic Orchestration
+    skipping_threshold: float = 0.3 # SIF below which Tier 1/2 experts are skipped
+    tiered_routing_enabled: bool = True
+
     # PubChem API
     pubchem_base_url: str = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
 
@@ -197,6 +201,8 @@ class Config:
             sensor_max_temp=float(os.getenv("SENSOR_MAX_TEMP", "500.0")),
             sensor_min_temp=float(os.getenv("SENSOR_MIN_TEMP", "-50.0")),
             sensor_max_jump=float(os.getenv("SENSOR_MAX_JUMP", "50.0")),
+            skipping_threshold=float(os.getenv("SKIPPING_THRESHOLD", "0.3")),
+            tiered_routing_enabled=os.getenv("TIERED_ROUTING_ENABLED", "true").lower() == "true",
             openai_api_key=api_key if provider == LLMProvider.OPENAI else openai_key,
             anthropic_api_key=api_key if provider == LLMProvider.ANTHROPIC else anthropic_key,
             google_api_key=api_key if provider == LLMProvider.GOOGLE else google_key,
