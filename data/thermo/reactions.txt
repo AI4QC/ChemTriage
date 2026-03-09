@@ -1,0 +1,11 @@
+REACTION: H2SO4 + 2 NaOH -> Na2SO4 + 2 H2O
+ENTHALPY: -112.5 kJ/mol
+SOURCE: NIST Standard Reference Database
+---
+REACTION: HCl + NaOH -> NaCl + H2O
+ENTHALPY: -55.8 kJ/mol
+SOURCE: CRC Handbook of Chemistry and Physics
+---
+REACTION: CH4 + 2 O2 -> CO2 + 2 H2O
+ENTHALPY: -890.3 kJ/mol
+SOURCE: Industrial Combustion Data
