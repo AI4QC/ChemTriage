@@ -61,7 +61,11 @@ class ChemicalEngineerAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="⚗️ Chemical Engineer", agent_key="chemical_engineer")
+        super().__init__(config, name="⚙️ ChemEngineer", agent_key="chemical_engineer")
+
+    def get_capabilities(self) -> list[str]:
+        """Return semantic keywords for Chemical Engineer."""
+        return ["thermodynamics", "exotherm", "pressure", "runaway_reaction", "kinetics", "heat_of_reaction", "gas_evolution", "reactor_design"]
 
     async def arun(
         self,

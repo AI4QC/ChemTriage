@@ -87,7 +87,11 @@ class LogisticsManagerAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="📦 Logistics Manager", agent_key="logistics_manager")
+        super().__init__(config, name="📦 Logistics", agent_key="logistics_manager")
+
+    def get_capabilities(self) -> list[str]:
+        """Return semantic keywords for Logistics Manager."""
+        return ["budget", "inventory", "supply_chain", "cost", "reagent_availability", "resource_allocation", "procurement", "waste_disposal"]
 
     async def arun(
         self,

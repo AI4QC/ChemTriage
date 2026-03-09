@@ -74,6 +74,10 @@ class ToxicologistAgent(BaseAgent):
     def __init__(self, config: Config):
         super().__init__(config, name="☣️ Toxicologist", agent_key="toxicologist")
 
+    def get_capabilities(self) -> list[str]:
+        """Return semantic keywords for Toxicologist."""
+        return ["toxicity", "MSDS", "PubChem", "LD50", "GHS", "chemical_hazards", "lethal_dose", "poison", "carcinogen"]
+
     async def arun(
         self,
         plan: SynthesisPlan,

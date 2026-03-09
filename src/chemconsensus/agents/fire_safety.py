@@ -23,6 +23,10 @@ class FireSafetyAgent(BaseAgent):
     def __init__(self, config: Config):
         super().__init__(config, name="🔥 Fire Safety", agent_key="fire_safety")
 
+    def get_capabilities(self) -> list[str]:
+        """Return semantic keywords for Fire Safety."""
+        return ["flammability", "explosion", "flash_point", "autoignition", "combustion", "fire_suppression", "explosive_limits", "ignition_sources"]
+
     def _build_system_prompt(self, environment: EnvironmentContext) -> str:
         return f"""You are a Fire Safety Specialist evaluating chemical synthesis plans.
 Your ONLY concern is identifying fire, explosion, flammability, and runaway exothermic risks.
@@ -151,6 +155,7 @@ You must strictly output a valid JSON response containing your safety assessment
         environment: EnvironmentContext | None = None,
         previous_rejection_reasoning: str | None = None,
         cache: ReagentCache | None = None,
+        **kwargs: Any,
     ) -> SafetyReport:
         """Evaluate the synthesis plan for fire and explosion risks."""
         if environment is None:
