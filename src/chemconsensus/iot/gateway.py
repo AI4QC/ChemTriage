@@ -1,11 +1,6 @@
-"""IoT Safety Handshake - Hardware-level killswitch and status gateway.
-
-This module defines the interfaces for communicating with physical laboratory 
-equipment to enforce safety decisions through hard-wired or wireless protocols.
-"""
-
 from abc import ABC, abstractmethod
 import logging
+from chemconsensus.models.schemas import ActionDirective, ActionTag
 
 logger = logging.getLogger(__name__)
 
@@ -13,35 +8,43 @@ class BaseIoTGateway(ABC):
     """Abstract interface for communicating with physical lab equipment."""
     
     @abstractmethod
-    def emergency_shutdown(self, location_id: str = "all") -> bool:
-        """Issue an immediate hardware kill-switch command.
-        
-        Args:
-            location_id: Specific zone, bench, or 'all' to shut down everything.
-            
-        Returns:
-            bool: True if physical signal was successfully dispatched.
-        """
+    def emergency_shutdown(self, target: str = "all") -> bool:
+        """Issue an immediate hardware kill-switch command."""
+        pass
+
+    @abstractmethod
+    async def dispatch_action(self, directive: ActionDirective) -> bool:
+        """Dispatch a specific safety action (e.g., PURGE, COOL_DOWN) to hardware."""
         pass
 
 class MockMQTTGateway(BaseIoTGateway):
-    """Simulated IoT Gateway for test environments."""
+    """Simulated MQTT Gateway for high-bandwidth/mainland lab equipment."""
     
-    def emergency_shutdown(self, location_id: str = "all") -> bool:
-        """Simulates sending a kill signal to physical components."""
+    def emergency_shutdown(self, target: str = "all") -> bool:
         from rich.console import Console
         from rich.panel import Panel
-        
         console = Console()
-        console.print(
-            Panel(
-                f"[bold red blink]🚨 PHYSICAL KILL SWITCH ENGAGED 🚨[/bold red blink]\n\n"
-                f"Target Zone: {location_id}\n"
-                f"Protocol: Mock MQTT Protocol\n"
-                f"[bold yellow]Simulated Power Cut-off Successful.[/bold yellow]",
-                title="⚡ IoT Gateway Action ⚡",
-                border_style="red"
-            )
-        )
-        logger.warning(f"MockMQTTGateway engaged shutdown for {location_id}")
+        console.print(Panel(f"[bold red]🚨 MQTT ABORT: {target}[/]", title="MQTT-GW", border_style="red"))
+        return True
+
+    async def dispatch_action(self, directive: ActionDirective) -> bool:
+        from rich.console import Console
+        console = Console()
+        style = "bold yellow" if directive.tag != ActionTag.ABORT else "bold red"
+        console.print(f"[{style}][MQTT] Dispatching {directive.tag.value.upper()} to {directive.target}[/]")
+        return True
+
+class MockZigbeeGateway(BaseIoTGateway):
+    """Simulated Zigbee Gateway for low-power/peripheral devices (e.g., gas valves)."""
+    
+    def emergency_shutdown(self, target: str = "all") -> bool:
+        from rich.console import Console
+        console = Console()
+        console.print(f"[bold red][Zigbee] Emergency Cut-off: {target}[/]")
+        return True
+
+    async def dispatch_action(self, directive: ActionDirective) -> bool:
+        from rich.console import Console
+        console = Console()
+        console.print(f"[bold cyan][Zigbee] Low-power Command: {directive.tag.value.upper()} -> {directive.target}[/]")
         return True

@@ -18,38 +18,49 @@ class IoTKillSwitchHub:
     Arbiter or triggered by emergency interrupts.
     """
 
-    def __init__(self, gateway: BaseIoTGateway | None = None):
-        self.gateway = gateway
+    def __init__(self, default_gateway: BaseIoTGateway | None = None):
+        self.gateways: dict[str, BaseIoTGateway] = {}
+        if default_gateway:
+            self.gateways["mqtt"] = default_gateway # Default to MQTT
         self.history: list[ActionDirective] = []
 
+    def register_gateway(self, protocol: str, gateway: BaseIoTGateway):
+        """Register a specific hardware protocol gateway."""
+        self.gateways[protocol] = gateway
+
     async def execute(self, directive: ActionDirective) -> bool:
-        """Dispatch a physical action to the connected hardware.
+        """Dispatch a physical action to the correct hardware gateway.
         
         Args:
-            directive: The instruction (ABORT, COOL_DOWN, etc.) to execute.
+            directive: The instruction (ABORT, PURGE, etc.) to execute.
             
         Returns:
             bool: True if the action was successfully dispatched.
         """
         self.history.append(directive)
-        
         self.log_action(directive)
         
-        if not self.gateway:
-            logger.warning(f"No IoT Gateway connected. Action '{directive.tag}' skipped (Dry Run).")
+        protocol = directive.protocol.lower()
+        if protocol not in self.gateways:
+            # Fallback to MQTT if protocol specific gateway is missing
+            protocol = "mqtt"
+
+        gateway = self.gateways.get(protocol)
+        if not gateway:
+            logger.warning(f"No gateway found for protocol '{protocol}'. Action '{directive.tag}' skipped (Dry Run).")
             return False
 
         try:
             if directive.tag == ActionTag.ABORT:
-                return self.gateway.emergency_shutdown(target=directive.target)
+                # ABORT is broadcast to ALL registered gateways for maximum safety
+                success = True
+                for gw in self.gateways.values():
+                    if not gw.emergency_shutdown(target=directive.target):
+                        success = False
+                return success
             
-            # Additional tags (COOL_DOWN, SEAL, etc.) would be handled by specific gateway methods
-            # For now, we delegate fallback actions to a generic dispatch if supported
-            if hasattr(self.gateway, "dispatch_action"):
-                return await self.gateway.dispatch_action(directive)
-            
-            logger.info(f"Gateway {type(self.gateway).__name__} handled action: {directive.tag}")
-            return True
+            # Targeted actions (PURGE, COOL_DOWN) go to the specific protocol gateway
+            return await gateway.dispatch_action(directive)
             
         except Exception as e:
             logger.error(f"Failed to execute IoT action {directive.tag}: {e}")

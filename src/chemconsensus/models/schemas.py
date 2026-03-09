@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Optional, Union
+from typing import Any, Optional, Union
 
 from pydantic import BaseModel, Field
 
@@ -37,6 +37,7 @@ class ActionTag(str, Enum):
     ABORT = "abort"            # Immediate power cut / stop
     COOL_DOWN = "cool_down"    # Increase cooling / decrease heat
     VENT = "vent"              # Open fume hood to max / activate purge
+    PURGE = "purge"            # Inert gas flush
     SEAL = "seal"              # Close valves / isolation
     NOTIFY = "notify"          # External alarm / digital alert
 
@@ -65,6 +66,8 @@ class ActionDirective(BaseModel):
     tag: ActionTag = Field(description="The action type")
     target: str = Field(default="all", description="Target equipment or zone (e.g., 'hotplate_1')")
     intensity: float = Field(default=1.0, description="Strength of action [0.0 - 1.0]")
+    protocol: str = Field(default="mqtt", description="Hardware protocol (e.g., 'mqtt', 'zigbee')")
+    metadata: dict[str, Any] = Field(default_factory=dict, description="Action-specific parameters")
     reasoning: str = Field(default="", description="Why this action was triggered")
 
 # === Core Models ===

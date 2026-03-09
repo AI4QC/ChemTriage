@@ -44,7 +44,7 @@ You MUST respond with a JSON object containing:
   "reasoning": "Standard expert reasoning...",
   "recommended_actions": [
       {
-          "tag": "abort" | "cool_down" | "vent" | "seal" | "notify",
+          "tag": "abort" | "cool_down" | "vent" | "purge" | "seal" | "notify",
           "target": "all" | "hotplate_1" | etc.,
           "intensity": 0.0 - 1.0,
           "reasoning": "Why this action is needed"
