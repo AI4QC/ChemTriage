@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#overview">English</a> | <a href="#概述">中文</a>
+  <a href="#overview">English</a> | <a href="#概述">中文</a> | <a href="CHEMIST_GUIDE.md"><b>🧪 Chemist's Guide</b></a>
 </p>
 
 ---

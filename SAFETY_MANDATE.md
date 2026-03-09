@@ -8,13 +8,13 @@ This system is an **Autonomous Safety Alignment Tool**. While it employs a multi
 
 ---
 
-## 🛡️ Defense-in-Depth Architecture
+**🛡️ Safety Outcome: Defense-in-Depth**
 
-The system is built on a "Three-Key" safety principle:
+The system ensures your safety via three layers of protection:
 
-1. **MECHANISTIC VETO (Deterministic)**: If the `ChemicalSimulator` detects an explosive SMARTS motif (Azide, Peroxide, Diazo, Fulminate, etc.) or a thermodynamic runaway trajectory ($\Delta T_{ad} > 30^\circ C$), the system triggers an **Automatic Hard Veto**. This bypasses all LLM reasoning.
-2. **ADVERSARIAL CONSENSUS (Stochastic)**: The `Arbiter` (Agent C) is configured in **"Regulated (Veto-Heavy)"** mode. It mandates human escalation on any `MEDIUM` risk discord.
-3. **HARDWARE KILL-SWITCH (Physical)**: In the event of an `ESCALATE` decision or a telemetry breach (Temp > 80°C), the system dispatches a real-time signal to the `BaseIoTGateway`.
+1. **MECHANISTIC VETO (Physics First)**: If our physics engine detects an explosion-prone molecular motif (like Azides or Peroxides), it triggers a **Hard Veto**. This is fixed in science and cannot be argued away.
+2. **ADVERSARIAL CONSENSUS (Expert Debate)**: Your plan is reviewed by cross-disciplinary AI agents. If any expert feels there is a risk, the system favors caution.
+3. **HARDWARE KILL-SWITCH (Emergency Stop)**: If a real-world sensor breaches safety limits (Temp > 80°C), an emergency signal is sent to immediately stop the process.
 
 ---
 
