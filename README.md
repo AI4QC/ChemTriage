@@ -28,7 +28,7 @@ ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneo
 - **⚖️ Arbiter** — renders independent APPROVE / REJECT / ESCALATE decisions
 - **🛡️ Sentinel Layer** — sub-5ms reflexive LLM-bypass for physical limit breaches
 
-### Major Hardening Features (Phase 18-24)
+### Major Hardening Features
 
 - **Distributed Safety Watchdog (Watchdog 2.0)** — Independent UDP monitor process that triggers emergency stop on main process hangs.
 - **Parametric Physics Governance** — Zero "magic numbers" in code; all physical constants (bond energies, kinetics) centralized in `physics_engine.json`.
@@ -166,7 +166,7 @@ ChemConsensus 采用 **提案-批评-修正（Propose-Critique-Refine）** 共�
 - **⚖️ 仲裁员 (Arbiter)** — 独立做出 批准 / 驳回 / 升级 决定
 - **🛡️ 哨兵层 (Sentinel)** — 亚毫秒级 LLM 绕过逻辑，应对物理极限突破
 
-### 核心硬化特性 (Phase 18-24)
+### 核心硬化特性
 
 - **分布式安全看门狗 (Watchdog 2.0)** — 独立的 UDP 监控进程，在主进程 hang 时自动关停。
 - **参数化物理治理** — 代码中无“魔数”，所有物理常数（键能、动力学）统一在 `physics_engine.json` 中。

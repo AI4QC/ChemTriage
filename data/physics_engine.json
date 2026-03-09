@@ -32,6 +32,9 @@
     "zone_recovery_temp_drop": 10.0,
     "thermal_mass_water_equiv": 4.18,
     "temp_floor_c": -50.0,
-    "emergency_shutdown_temp_c": 500.0
+    "emergency_shutdown_temp_c": 500.0,
+    "molar_gas_constant_R": 0.08314,
+    "default_vessel_volume_L": 2.0,
+    "pressure_limit_bar": 2.5
   }
 }

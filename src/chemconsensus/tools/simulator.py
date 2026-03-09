@@ -48,7 +48,7 @@ Respond strictly with a JSON object matching this schema, nothing else:
   "arrhenius_rate": "fast" | "medium" | "slow",
   "equation": "e.g., 1 HCl + 1 NaOH -> 1 NaCl + 1 H2O",
   "reactants": [{"name": "HCl", "coefficient": 1.0}],
-  "products": [{"name": "NaCl", "coefficient": 1.0}, {"name": "H2O", "coefficient": 1.0}]
+  "products": [{"name": "NaCl", "coefficient": 1.0, "is_gas": false}, {"name": "CO2", "coefficient": 1.0, "is_gas": true}]
 }
 """
     # Hard-coded physics rules for common high-energy pairs (deterministic fallback)
@@ -373,6 +373,20 @@ class ChemicalSimulator:
             
         power_density_w_ml = q_gen_W / (m_total_g / 1.0)
         
+        # 5. Pressure Calculation (Phase 25)
+        gas_moles = 0.0
+        for p in products:
+            if p.get("is_gas"):
+                gas_moles += p.get("coefficient", 0.0) * n_moles
+        
+        R = self.physics_config.get("environment_physics", {}).get("molar_gas_constant_R", 0.08314)
+        V = self.physics_config.get("environment_physics", {}).get("default_vessel_volume_L", 2.0)
+        
+        # P = nRT/V (assuming P_initial = 1.0 bar, T in Kelvin)
+        t_kelvin = t_final + 273.15
+        delta_p = (gas_moles * R * t_kelvin) / V
+        p_final = 1.0 + delta_p
+        
         return {
             "equation": rxn_data.get("equation", ""),
             "arrhenius_rate": rate_str,
@@ -382,7 +396,9 @@ class ChemicalSimulator:
             "t_final_C": round(t_final, 1),
             "q_gen_W": round(q_gen_W, 2),
             "power_density_w_ml": round(power_density_w_ml, 4),
-            "addition_mode": "dynamic" if flow_rate_ml_min > 0 else "bulk"
+            "addition_mode": "dynamic" if flow_rate_ml_min > 0 else "bulk",
+            "gas_moles_evolved": round(gas_moles, 4),
+            "pressure_bar": round(p_final, 2)
         }
 
     def _estimate_bde_enthalpy(self, mol: Any) -> float:
@@ -584,7 +600,18 @@ class ChemicalSimulator:
                             "severity": "CRITICAL",
                             "description": f"ML PROXY ALERT (GNN Confidence: Low): Reagent '{r}' (SMILES: {smi}) has a stability score of {score:.2f}. Structural graph analysis indicates high unintended reactivity potential.",
                             "recommendation": "Substitution required or extreme blast containment."
-                        })
+                })
+
+        # 7. Pressure Hazard check (Phase 25)
+        if thermo_res and thermo_res.get("pressure_bar", 0.0) > self.physics_config.get("environment_physics", {}).get("pressure_limit_bar", 2.5):
+            p_limit = self.physics_config.get("environment_physics", {}).get("pressure_limit_bar", 2.5)
+            p_now = thermo_res["pressure_bar"]
+            hazards.append({
+                "type": "PRESSURE_VESSEL_RUPTURE",
+                "severity": "CRITICAL",
+                "description": f"MULTIPHASE ALERT: Reaction generates significant gas volume ({thermo_res['gas_moles_evolved']} moles). Predicted internal pressure is {p_now} bar, exceeding vessel safety limit ({p_limit} bar). High risk of physical explosion/shrapnel.",
+                "recommendation": "Use an open system or high-capacity pressure relief valve (PRV). Redesign step to allow continuous venting or reduce scale."
+            })
 
         return hazards
 

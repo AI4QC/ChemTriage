@@ -41,6 +41,7 @@ from chemconsensus.tools.simulator import run_simulation
 from chemconsensus.iot.gateway import BaseIoTGateway
 from chemconsensus.iot.notifier import WeChatNotifier
 from chemconsensus.iot.digital_twin import DigitalTwin
+from chemconsensus.tools.recalibrator import RealTimeRecalibrator
 
 console = Console()
 
@@ -75,6 +76,9 @@ class ConsensusProtocol:
         self.iot_gateway = iot_gateway
         self.kill_switch_hub = IoTKillSwitchHub(iot_gateway)
         self.digital_twin = DigitalTwin(config)
+        self.recalibrator = RealTimeRecalibrator(
+            u_baseline=config.physics_config.get("environment_physics", {}).get("u_val_baseline", 5.0)
+        )
         
         # Automatically initialize WeChat notifier if URL or App credentials provided in config
         if notifier:
@@ -279,6 +283,29 @@ class ConsensusProtocol:
             environment.spatial_status = latest.get("spatial_status", environment.spatial_status)
             environment.temperature_celsius = latest["temp"]
             environment.pressure_bar = latest["pressure"]
+
+            # Phase 26: Bayesian Real-time Recalibration
+            if round_num > 1 and trajectory:
+                # Use the last step of the previous round to calibrate for this round
+                last_step = trajectory[-1]
+                t_sim = last_step.get("t_final_C", environment.temperature_celsius)
+                # In a real system, environment.temperature_celsius would be updated by real sensors
+                # Here we simulate the sensor value or use the twin's latest
+                t_actual = environment.temperature_celsius 
+                q_gen = last_step.get("q_gen_W", 0.0)
+                
+                new_u = self.recalibrator.update(
+                    t_sim=t_sim, 
+                    t_actual=t_actual, 
+                    q_gen_w=q_gen, 
+                    mass_g=plan_mass_g
+                )
+                # Apply the new U to the simulator for the next re-audit/round
+                # (This would technically happen by passing it to run_simulation if it 
+                # supported a dynamic U, or by updating the global physics config proxy)
+                # For now, we log the status
+                if self.recalibrator.get_status() != "STABLE":
+                    self.log(f"⚠️ SENSOR DIVERGENCE: {self.recalibrator.get_status()}", style="bold orange1")
 
             # Phase 2: Safety Committee reviews
             committee_reports = await self._committee_review(plan, environment, previous_rejection_reason, active_agents=active_agents)
