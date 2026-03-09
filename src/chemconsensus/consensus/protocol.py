@@ -269,8 +269,8 @@ class ConsensusProtocol:
             for t_step in trajectory:
                 await self.digital_twin.update_simulation(
                     q_gen_w=t_step.get("q_gen_W", 0.0),
-                    cooling_w=0.5, 
-                    duration_s=t_step.get("duration_s", 300.0)
+                    cooling_w=self.config.default_cooling_w, 
+                    duration_s=t_step.get("simulation_dt", self.config.simulation_dt)
                 )
             
             latest = self.digital_twin.get_latest_telemetry()

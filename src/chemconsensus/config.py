@@ -141,6 +141,14 @@ class Config:
     skipping_threshold: float = 0.3 # SIF below which Tier 1/2 experts are skipped
     tiered_routing_enabled: bool = True
 
+    # Phase 15: Generality & Physics Constants
+    u_val_baseline: float = 5.0        # Global heat transfer coefficient (W/K)
+    ambient_temp: float = 25.0         # Default lab ambient temperature (Celsius)
+    simulation_dt: float = 300.0       # Simulation time step (seconds)
+    default_cooling_w: float = 0.5     # Default active cooling power (Watts)
+    calibration_learning_rate: float = 0.05
+    mc_variance_threshold: float = 10.0 # Spread in °C to trigger escalation
+
     # Phase 10.5: Spatial Hazard Parameters
     # Decoupling physics from code logic
     fire_threshold_c: float = 200.0
@@ -284,6 +292,12 @@ class Config:
             wecom_corpsecret=os.getenv("WECOM_CORPSECRET", ""),
             wecom_agentid=os.getenv("WECOM_AGENTID", ""),
             pushplus_token=os.getenv("PUSHPLUS_TOKEN", ""),
+            u_val_baseline=float(os.getenv("U_VAL_BASELINE", "5.0")),
+            ambient_temp=float(os.getenv("AMBIENT_TEMP", "25.0")),
+            simulation_dt=float(os.getenv("SIMULATION_DT", "300.0")),
+            default_cooling_w=float(os.getenv("DEFAULT_COOLING_W", "0.5")),
+            calibration_learning_rate=float(os.getenv("CALIBRATION_LEARNING_RATE", "0.05")),
+            mc_variance_threshold=float(os.getenv("MC_VARIANCE_THRESHOLD", "10.0")),
         )
 
     @property

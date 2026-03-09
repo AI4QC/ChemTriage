@@ -46,43 +46,27 @@ class DigitalTwin:
     def __init__(self, config: Any | None = None):
         """Initialize the DigitalTwin with baseline conditions and physical constants."""
         self.config = config
-        self.u_val_baseline = 5.0 # Global heat transfer coefficient (W/K)
+        self.u_val_baseline = config.u_val_baseline if config else 5.0
         self.u_val = self.u_val_baseline
-        self.flash_point_c = 200.0   # Phase 10.6: Data-driven thresholds
-        self.autoignition_c = 400.0
+        self.flash_point_c = config.fire_threshold_c if config else 200.0   # Default
+        self.autoignition_c = config.smoke_threshold_c if config else 400.0
         self.reset()
         self._lock = asyncio.Lock()
 
     def reset(self):
-        """Reset the laboratory state and history to baseline conditions.
-        
-        This must be called at the start of every consensus round to ensure
-        simulation isolation and prevent cross-contamination of states.
-        """
-        self.current_state = LabState()
+        """Reset the laboratory state and history to baseline conditions."""
+        self.current_state = LabState(
+            temperature_c=self.config.ambient_temp if self.config else 25.0,
+            spatial_status={z: ZoneStatus.OK for z in SpatialZone}
+        )
         self.history: list[LabState] = [self.current_state]
 
     def get_full_history(self) -> list[dict]:
-        """Return the complete simulation history as a list of dictionaries.
-        
-        Returns:
-            list[dict]: A dump of all recorded LabState telemetry points.
-        """
+        """Return the complete simulation history as a list of dictionaries."""
         return [vars(s) for s in self.history]
 
     async def calibrate(self, actual_temp: float, dt_seconds: float = 60.0):
-        """Perform adaptive online calibration of physical constants.
-        
-        Adjusts the Heat Transfer Coefficient (U_VAL) based on the discrepancy
-        between predicted and actual reactor temperature. This effectively
-        closes the 'simulation-to-reality' gap via proportional feedback.
-
-        Includes Sensor Sanity Checks to prevent calibration to faulty telemetry.
-        
-        Args:
-            actual_temp (float): The actual temperature reading from the real-world sensor.
-            dt_seconds (float): Observation window. Default: 60s.
-        """
+        """Perform adaptive online calibration of physical constants."""
         # Sensor Sanity Check: Detect impossible values or jumps
         max_t = self.config.sensor_max_temp if self.config else 500.0
         min_t = self.config.sensor_min_temp if self.config else -50.0
@@ -102,7 +86,7 @@ class DigitalTwin:
                  return
 
             # Learning rate for U_VAL adjustment
-            ETA = 0.05 
+            ETA = self.config.calibration_learning_rate if self.config else 0.05 
             
             # If the reactor is hotter than predicted, we likely overestimated cooling
             # or underestimated heat transfer from ambient (if T_amb > T_curr).
@@ -130,14 +114,14 @@ class DigitalTwin:
         """
         async with self._lock:
             # Physical Constants
-            AMBIENT_TEMP = 25.0
+            AMBIENT_TEMP = self.config.ambient_temp if self.config else 25.0
             
             thermal_mass = self.current_state.thermal_mass_j_k
             
             # 1. Internal Heat Sources/Sinks
             net_q_internal = q_gen_w - cooling_w
             
-            # 2. Environmental Heat Exchange (Passive cooling/warming to 25C)
+            # 2. Environmental Heat Exchange (Passive cooling/warming to ambient)
             # Q_env = U * (T_ambient - T_current)
             q_env = self.u_val * (AMBIENT_TEMP - self.current_state.temperature_c)
             

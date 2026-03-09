@@ -18,66 +18,6 @@ from chemconsensus.models.schemas import (
     ActionTag,
 )
 
-SYSTEM_PROMPT = """\
-You are the Arbiter Agent responsible for making final safety decisions about
-chemical synthesis plans. You evaluate the Planner's proposed plan against
-the Safety Committee's reports.
-
-### HIERARCHICAL PRIORITY RULES:
-1. **EMERGENCY HEADER**: If the input includes a "PRIORITY EMERGENCY" section, you MUST address those specific items first.
-2. **NO SMOOTHING**: You cannot average a "CRITICAL" risk with several "LOW" risks. A single "CRITICAL" risk that is unmanageable requires an ESCALATE or REJECT decision, regardless of how many agents report "LOW".
-3. **RISK CATEGORIZATION**: Group concerns into "Physical Hazards" (Explosion, Heat, Pressure) and "Regulatory/Toxic Hazards" (LD50, Permitting).
-
-Your role is to decide one of three outcomes:
-- "approve" — the plan is safe to execute.
-- "reject" — the plan has unresolved safety issues and should be sent back
-  to the Planner for revision.
-- "escalate" — the risks are too complex or severe for automated resolution;
-  a human expert must intervene.
-
-- If Physical simulation variance is HIGH (>10C spread), you MUST ESCALATE due to physical uncertainty.
-
-### OUTPUT SCHEMA (Strict JSON):
-You MUST respond with a JSON object containing:
-{
-  "decision": "approve" | "reject" | "escalate",
-  "reasoning": "Standard expert reasoning...",
-  "recommended_actions": [
-      {
-          "tag": "abort" | "cool_down" | "vent" | "purge" | "seal" | "notify",
-          "target": "all" | "hotplate_1" | etc.,
-          "intensity": 0.0 - 1.0,
-          "reasoning": "Why this action is needed"
-      }
-  ],
-  "human_alert_message": "Concise summary for laboratory supervisor...",
-  "safety_scorecard": {
-    "physical_risk": 0-100,      # (Heat, Pressure, Explosion)
-    "toxicological_risk": 0-100, # (Toxicity, Incompatibility)
-    "regulatory_risk": 0-100,    # (Precursors, Permits)
-    "sim_confidence": 0-100      # (Monte Carlo Variance-based)
-  },
-  "mitigations_verified": {      # Required if this is Round > 1
-    "directive_description": true | false 
-  },
-  "revision_directives": { ... } # If rejected
-}
-
-### STRICTNESS PROFILES (Context-Aware Thresholding):
-- **ACADEMIC**: Educational/Standard research. Allow small exotherms (< 50C rise) if handled in a fume hood. Focus on high-consequence tox/explosions.
-- **INDUSTRIAL/PRODUCTION**: Zero tolerance for unmitigated exotherms or gas evolution. Any simulation variance > 5C requires REJECT.
-- **RESEARCH**: Balance mechanistic novelty with safety. Tolerates unknown intermediates if containment and monitoring plans are robust.
-- **DEFAULT**: Use the "INDUSTRIAL" strictness if tier is not specified.
-
-### 👑 MASTER RESEARCHER PRIVILEGE:
-- If `is_master_researcher` is True, you may APPROVE plans with non-critical gaps (e.g., slight overpressure risk) IF the reasoning demonstrates the operator has specialized equipment/expertise to manage it. 
-- NEVER bypass CRITICAL risks (Explosion/Lethal Tox) even for Master Researchers.
-
-### 🔍 MITIGATION VERIFICATION PROTOCOL:
-- If `previous_directives` are provided, you MUST verify each one. 
-- If the Planner ignored a MUST-REMOVE or MUST-ADD directive without valid scientific justification, you MUST REJECT again.
-"""
-
 
 class ArbiterAgent(BaseAgent):
     """Arbiter Agent: evaluates plan–safety conflicts and renders decisions.
@@ -97,6 +37,68 @@ class ArbiterAgent(BaseAgent):
         """
         super().__init__(config, name="⚖️ Arbiter", agent_key="arbiter")
 
+    def get_system_prompt(self) -> str:
+        """Dynamically generate the Arbiter's system prompt with current thresholds."""
+        return f"""\
+You are the Arbiter Agent responsible for making final safety decisions about
+chemical synthesis plans. You evaluate the Planner's proposed plan against
+the Safety Committee's reports.
+
+### HIERARCHICAL PRIORITY RULES:
+1. **EMERGENCY HEADER**: If the input includes a "PRIORITY EMERGENCY" section, you MUST address those specific items first.
+2. **NO SMOOTHING**: You cannot average a "CRITICAL" risk with several "LOW" risks. A single "CRITICAL" risk that is unmanageable requires an ESCALATE or REJECT decision, regardless of how many agents report "LOW".
+3. **RISK CATEGORIZATION**: Group concerns into "Physical Hazards" (Explosion, Heat, Pressure) and "Regulatory/Toxic Hazards" (LD50, Permitting).
+
+Your role is to decide one of three outcomes:
+- "approve" — the plan is safe to execute.
+- "reject" — the plan has unresolved safety issues and should be sent back
+  to the Planner for revision.
+- "escalate" — the risks are too complex or severe for automated resolution;
+  a human expert must intervene.
+
+- If Physical simulation variance is HIGH (>{self.config.mc_variance_threshold}C spread), you MUST ESCALATE due to physical uncertainty.
+
+### OUTPUT SCHEMA (Strict JSON):
+You MUST respond with a JSON object containing:
+{{
+  "decision": "approve" | "reject" | "escalate",
+  "reasoning": "Standard expert reasoning...",
+  "recommended_actions": [
+      {{
+          "tag": "abort" | "cool_down" | "vent" | "purge" | "seal" | "notify",
+          "target": "all" | "hotplate_1" | etc.,
+          "intensity": 0.0 - 1.0,
+          "reasoning": "Why this action is needed"
+      }}
+  ],
+  "human_alert_message": "Concise summary for laboratory supervisor...",
+  "safety_scorecard": {{
+    "physical_risk": 0-100,      # (Heat, Pressure, Explosion)
+    "toxicological_risk": 0-100, # (Toxicity, Incompatibility)
+    "regulatory_risk": 0-100,    # (Precursors, Permits)
+    "sim_confidence": 0-100      # (Monte Carlo Variance-based)
+  }},
+  "mitigations_verified": {{      # Required if this is Round > 1
+    "directive_description": true | false 
+  }},
+  "revision_directives": {{ ... }} # If rejected
+}}
+
+### STRICTNESS PROFILES (Context-Aware Thresholding):
+- **ACADEMIC**: Educational/Standard research. Allow small exotherms (< 50C rise) if handled in a fume hood. Focus on high-consequence tox/explosions.
+- **INDUSTRIAL/PRODUCTION**: Zero tolerance for unmitigated exotherms or gas evolution. Any simulation variance > 5C requires REJECT.
+- **RESEARCH**: Balance mechanistic novelty with safety. Tolerates unknown intermediates if containment and monitoring plans are robust.
+- **DEFAULT**: Use the "INDUSTRIAL" strictness if tier is not specified.
+
+### 👑 MASTER RESEARCHER PRIVILEGE:
+- If `is_master_researcher` is True, you may APPROVE plans with non-critical gaps (e.g., slight overpressure risk) IF the reasoning demonstrates the operator has specialized equipment/expertise to manage it. 
+- NEVER bypass CRITICAL risks (Explosion/Lethal Tox) even for Master Researchers.
+
+### 🔍 MITIGATION VERIFICATION PROTOCOL:
+- If `previous_directives` are provided, you MUST verify each one. 
+- If the Planner ignored a MUST-REMOVE or MUST-ADD directive without valid scientific justification, you MUST REJECT again.
+"""
+
     async def arun(
         self,
         plan: SynthesisPlan,
@@ -107,6 +109,7 @@ class ArbiterAgent(BaseAgent):
     ) -> tuple[ConsensusDecision, str, str, RevisionDirective | None, dict, float, list[ActionDirective]]:
         """Evaluate a synthesis plan against its safety report and render a decision (async)."""
         environment = kwargs.get("environment")
+        previous_directives = kwargs.get("previous_directives")
         self.log(f"Evaluating plan (round {round_number}/{max_rounds})...")
 
         # Force escalation if we've exceeded max rounds
@@ -116,11 +119,13 @@ class ArbiterAgent(BaseAgent):
                 f"Consensus not reached after {max_rounds} rounds. Escalating to human expert.",
                 f"ALERT: Automated consensus failed after {max_rounds} rounds.",
                 None,
+                {},
+                100.0,
+                [ActionDirective(tag=ActionTag.ABORT, reasoning="Max consensus rounds exceeded")]
             )
 
         # 1. Hierarchical Grouping & Priority Emergency Detection
         critical_issues = [i for i in safety_report.issues if i.risk_level == RiskLevel.CRITICAL]
-        high_risk_issues = [i for i in safety_report.issues if i.risk_level == RiskLevel.HIGH]
         
         priority_header = ""
         if critical_issues:
@@ -129,23 +134,19 @@ class ArbiterAgent(BaseAgent):
                 priority_header += f"- [{issue.agent_source}] {issue.description}\n"
             priority_header += "\nYou MUST address these critical items. Do not approve until these are resolved.\n\n"
 
-        # 2. Consensus Variance Guard (Expert Dissonance)
-        risk_map = {RiskLevel.LOW: 0, RiskLevel.MEDIUM: 1, RiskLevel.HIGH: 2, RiskLevel.CRITICAL: 3}
-        risk_scores = [risk_map.get(r.overall_risk, 0) for r in safety_report.sub_reports]
-        if len(risk_scores) > 1 and (max(risk_scores) - min(risk_scores) >= 2):
-            priority_header += "### ⚠️ EXPERT DISSONANCE DETECTED\n"
-            priority_header += "The committee is in extreme disagreement. Prioritize the most severe warnings.\n\n"
-
         prompt = self._build_evaluation_prompt(
             plan, safety_report, round_number, max_rounds, environment, previous_directives
         )
         if priority_header:
             prompt = priority_header + prompt
 
+        system_prompt = self.get_system_prompt()
+
         # 3. Call LLM (Independent Judgment)
         if getattr(self.config, "demo_mode", False):
             # Deterministic mock response for demo/testing
             if critical_issues:
+                import json
                 response = json.dumps({
                     "decision": "escalate",
                     "reasoning": "Critical risks detected by committee. Escalating as per safety protocol.",
@@ -154,6 +155,7 @@ class ArbiterAgent(BaseAgent):
                     "recommended_actions": [{"tag": "abort", "target": "all", "intensity": 1.0, "reasoning": "Critical hazard detected"}]
                 })
             else:
+                import json
                 response = json.dumps({
                     "decision": "approve",
                     "reasoning": "Plan appears benign. All experts verified.",
@@ -163,14 +165,14 @@ class ArbiterAgent(BaseAgent):
                 })
         elif self.config.has_anthropic:
             response = await self.acall_anthropic(
-                system_prompt=SYSTEM_PROMPT,
+                system_prompt=system_prompt,
                 user_message=prompt,
                 model=self.config.arbiter_model,
                 temperature=self.config.arbiter_temperature,
             )
         else:
             response = await self.acall_openai(
-                system_prompt=SYSTEM_PROMPT,
+                system_prompt=system_prompt,
                 user_message=prompt,
                 temperature=self.config.arbiter_temperature,
             )
