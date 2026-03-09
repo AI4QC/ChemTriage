@@ -37,8 +37,9 @@ class DigitalTwin:
     autonomous agents for safety auditing against physical constraints.
     """
     
-    def __init__(self):
+    def __init__(self, config: Any | None = None):
         """Initialize the DigitalTwin with baseline conditions and physical constants."""
+        self.config = config
         self.u_val = 5.0 # Global heat transfer coefficient (W/K)
         self.reset()
         self._lock = asyncio.Lock()
@@ -74,7 +75,11 @@ class DigitalTwin:
             dt_seconds (float): Observation window. Default: 60s.
         """
         # Sensor Sanity Check: Detect impossible values or jumps
-        if actual_temp < -50.0 or actual_temp > 500.0:
+        max_t = self.config.sensor_max_temp if self.config else 500.0
+        min_t = self.config.sensor_min_temp if self.config else -50.0
+        max_jump = self.config.sensor_max_jump if self.config else 50.0
+
+        if actual_temp < min_t or actual_temp > max_t:
             logger.warning(f"Digital Twin: Calibration SKIPPED. Sensor value {actual_temp}C is physically impossible.")
             return
 
@@ -83,7 +88,7 @@ class DigitalTwin:
             discrepancy = actual_temp - predicted_temp
             
             # Rate of change check: > 50C/min is likely a sensor glitch or catastrophic failure
-            if abs(discrepancy) > 50.0:
+            if abs(discrepancy) > max_jump:
                  logger.warning(f"Digital Twin: Calibration SKIPPED. Discrepancy {discrepancy}C exceeds safety rate-of-change limits.")
                  return
 

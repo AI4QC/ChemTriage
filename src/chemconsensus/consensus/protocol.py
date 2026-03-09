@@ -65,7 +65,7 @@ class ConsensusProtocol:
         self.arbiter = ArbiterAgent(config)
         self.router = RouterAgent(config)
         self.iot_gateway = iot_gateway
-        self.digital_twin = DigitalTwin()
+        self.digital_twin = DigitalTwin(config)
         
         # Automatically initialize WeChat notifier if URL or App credentials provided in config
         if notifier:
@@ -439,6 +439,13 @@ class ConsensusProtocol:
                 decision, reasoning, alert_msg, revision_directive, scorecard, entropy = await self._mock_arbiter_review(plan, merged_report, 1, 1)
             else:
                 decision, reasoning, alert_msg, revision_directive, scorecard, entropy = await self.arbiter.arun(plan, merged_report, 1, 1, environment=environment)
+
+        # Phase 5 Optimization: Deterministic Guardrail for Re-Audit
+        if decision == ConsensusDecision.APPROVE and merged_report.overall_risk == RiskLevel.CRITICAL:
+            console.print("  [bold red]⚠ DETERMINISTIC GUARDRAIL TRIGGERED: Expert CRITICAL risk found in re-audit.[/bold red]")
+            decision = ConsensusDecision.ESCALATE
+            reasoning = "[GUARDRAIL OVERRIDE] " + reasoning
+            alert_msg = "TERMINAL SAFETY BREACH: Re-audit failed. Critical expert risk requires human override."
 
         return ConsensusResult(
             decision=decision,

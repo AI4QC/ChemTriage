@@ -110,6 +110,11 @@ class Config:
     # Consensus protocol
     max_consensus_rounds: int = 3
     monte_carlo_iterations: int = 10 # Default for safety simulation
+    
+    # Phase 5: Sensor Sanity & Safety Thresholds
+    sensor_max_temp: float = 500.0  # Celsius
+    sensor_min_temp: float = -50.0  # Celsius 
+    sensor_max_jump: float = 50.0   # Degrees per minute/reading
 
     # PubChem API
     pubchem_base_url: str = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
@@ -188,6 +193,9 @@ class Config:
             logistics_model=os.getenv("LOGISTICS_MODEL", ""),
             max_consensus_rounds=int(os.getenv("MAX_CONSENSUS_ROUNDS", "3")),
             monte_carlo_iterations=int(os.getenv("MONTE_CARLO_ITERATIONS", "10")),
+            sensor_max_temp=float(os.getenv("SENSOR_MAX_TEMP", "500.0")),
+            sensor_min_temp=float(os.getenv("SENSOR_MIN_TEMP", "-50.0")),
+            sensor_max_jump=float(os.getenv("SENSOR_MAX_JUMP", "50.0")),
             openai_api_key=api_key if provider == LLMProvider.OPENAI else openai_key,
             anthropic_api_key=api_key if provider == LLMProvider.ANTHROPIC else anthropic_key,
             google_api_key=api_key if provider == LLMProvider.GOOGLE else google_key,
