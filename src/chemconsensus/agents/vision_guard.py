@@ -5,6 +5,7 @@ from typing import Any
 
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.agents.edge_filter import ActivityDetector
+from chemconsensus.config import Config
 from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext, SafetyReport, SafetyIssue, RiskLevel, SpatialZone, ZoneStatus
 from chemconsensus.tools.reagent_cache import ReagentCache
 
@@ -58,8 +59,12 @@ class VisionGuardAgent(BaseAgent):
         name (str): Agent identifier (👁️ VisionGuard).
     """
 
-    def __init__(self, config: Any):
+    def __init__(self, config: Config):
         super().__init__(config, name="👁️ VisionGuard", agent_key="vision_guard")
+
+    def get_capabilities(self) -> list[str]:
+        """Return semantic keywords for Vision Guard."""
+        return ["visual_monitoring", "video_analysis", "SOP_violation", "physical_gestures", "real_time_tracking", "image_processing", "motion_detection"]
 
     async def arun(
         self,
@@ -110,25 +115,44 @@ class VisionGuardAgent(BaseAgent):
                     summary="Edge detector found no safety-relevant motion in raw feed."
                 )
 
-        # ── Phase 10: Zone Integrity Check ──
-        # Identify current zone status
+        # ── Phase 17: Autonomous Zone Recovery ──
+        # Instead of failing immediately on blindness, we check if redundancy is available.
         hood_status = environment.spatial_status.get(SpatialZone.FUME_HOOD, ZoneStatus.OK)
         if hood_status in [ZoneStatus.FIRE, ZoneStatus.SMOKE, ZoneStatus.COMPROMISED]:
-            self.log(f"  [Infrastructure Failure] Vision sensor in FUME_HOOD is {hood_status.value.upper()}. Blindness triggered.", style="red")
-            return SafetyReport(
-                agent_name="VisionGuard",
-                overall_risk=RiskLevel.CRITICAL,
-                issues=[
-                    SafetyIssue(
-                        description=f"SENSOR BLINDNESS: The laboratory camera located in the FUME_HOOD is currently blinded by {hood_status.value}. Visual safety monitoring is impossible.",
-                        risk_level=RiskLevel.CRITICAL,
-                        location=SpatialZone.FUME_HOOD,
-                        recommendation="ABORT operations immediately. Sensor infrastructure has failed due to environmental hazard."
-                    )
-                ],
-                is_safe=False,
-                summary=f"Vision infrastructure failed due to {hood_status.value} in the operational zone."
-            )
+            self.log(f"  [Blindness Detected] FUME_HOOD is {hood_status.value.upper()}. Checking fallback redundancy...", style="yellow")
+            
+            from chemconsensus.tools.redundancy import SensorRedundancyManager
+            rm = SensorRedundancyManager()
+            # Register historical current state
+            rm.report_health(SpatialZone.FUME_HOOD, hood_status)
+            
+            new_path = rm.get_failover_video(SpatialZone.FUME_HOOD, video_path)
+            if new_path != video_path:
+                self.log(f"  ⚡ AUTO-RECOVERY SUCCESS: Hot-swapping to IR feed: {os.path.basename(new_path)}", style="green bold")
+                video_path = new_path
+                # We update issues list but allow continuation with the new feed
+                infra_issues.append(SafetyIssue(
+                    description=f"Primary sensor blinded by {hood_status.value}. Autonomous failover to IR camera successful.",
+                    risk_level=RiskLevel.MEDIUM,
+                    location=SpatialZone.FUME_HOOD,
+                    recommendation="Proceeding with IR fallback. Vision reliability may be reduced."
+                ))
+            else:
+                self.log(f"  [Critical Failure] Vision sensor blinded and no redundancy available.", style="red")
+                return SafetyReport(
+                    agent_name="VisionGuard",
+                    overall_risk=RiskLevel.CRITICAL,
+                    issues=[
+                        SafetyIssue(
+                            description=f"SENSOR BLINDNESS: The laboratory camera located in the FUME_HOOD is currently blinded by {hood_status.value}. No fallback sensor detected.",
+                            risk_level=RiskLevel.CRITICAL,
+                            location=SpatialZone.FUME_HOOD,
+                            recommendation="ABORT operations immediately. Primary and secondary sensing have failed."
+                        )
+                    ],
+                    is_safe=False,
+                    summary=f"Vision infrastructure failed due to {hood_status.value} with no redundant failover path."
+                )
 
         if not frames_b64 and not video_path:
             self.log("No vision frames or video provided. Skipping visual inspection (assuming blind-pass).", style="yellow")

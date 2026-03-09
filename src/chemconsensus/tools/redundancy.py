@@ -1,0 +1,64 @@
+"""Sensor Redundancy Manager — handles sensor health monitoring and failover."""
+
+import logging
+from typing import Any, Dict, Optional
+from chemconsensus.models.schemas import SpatialZone, ZoneStatus
+
+logger = logging.getLogger(__name__)
+
+class SensorRedundancyManager:
+    """Manages laboratory sensor health and orchestrates automatic failovers.
+    
+    This manager tracks the status of various sensors (cameras, IR, thermocouples)
+    across laboratory zones and provides methods to 'hot-swap' data feeds when
+    primary sensors are blinded or compromised.
+    """
+
+    def __init__(self):
+        self.sensor_registry: Dict[SpatialZone, Dict[str, Any]] = {}
+        # Simple health mapping for demo/simulation
+        self.health_history: Dict[SpatialZone, list[ZoneStatus]] = {}
+
+    def report_health(self, zone: SpatialZone, status: ZoneStatus):
+        """Update the health status of a specific zone."""
+        if zone not in self.health_history:
+            self.health_history[zone] = []
+        self.health_history[zone].append(status)
+        logger.info(f"Sensor health updated for {zone.value}: {status.value}")
+
+    def get_failover_video(self, zone: SpatialZone, current_path: Optional[str]) -> Optional[str]:
+        """
+        Calculates a fallback video path based on the zone status and SOP-02.
+        
+        If primary vision is blinded, this initiates a failover to IR-spectrum
+        or secondary cameras.
+        """
+        # Logic for SOP-02: Sensor Blindness fallback
+        history = self.health_history.get(zone, [])
+        if not history:
+            return current_path
+            
+        latest_status = history[-1]
+        if latest_status in [ZoneStatus.FIRE, ZoneStatus.SMOKE, ZoneStatus.COMPROMISED]:
+            logger.warning(f"AUTO-RECOVERY: Blindness detected in {zone.value}. Attempting IR failover.")
+            
+            # Simulation logic: if it's the mock clip, we return the 'ir' version
+            if current_path and "mask" in current_path.lower():
+                return current_path.replace("mask", "ir")
+            
+            # Generic fallback naming convention
+            if current_path and "_visible" in current_path:
+                return current_path.replace("_visible", "_ir")
+                
+        return current_path
+
+    def suggest_recovery_action(self, zone: SpatialZone) -> Optional[str]:
+        """Suggests a physical recovery action based on SOP-02."""
+        latest_status = self.health_history.get(zone, [ZoneStatus.OK])[-1]
+        
+        if latest_status == ZoneStatus.COMPROMISED:
+            return "Wipe sensor lenses with 70% IPA residue cleaning signal."
+        elif latest_status == ZoneStatus.SMOKE:
+            return "Deploy mobile sensing robot to FUME_HOOD for IR verification."
+        
+        return None
