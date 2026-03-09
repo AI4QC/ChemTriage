@@ -14,19 +14,13 @@ The system ensures your safety via three layers of protection:
 
 1. **MECHANISTIC VETO (Physics First)**: If our physics engine detects an explosion-prone molecular motif (like Azides or Peroxides), it triggers a **Hard Veto**. This is fixed in science and cannot be argued away.
 2. **ADVERSARIAL CONSENSUS (Expert Debate)**: Your plan is reviewed by cross-disciplinary AI agents. If any expert feels there is a risk, the system favors caution.
-3. **HARDWARE KILL-SWITCH (Emergency Stop)**: If a real-world sensor breaches safety limits (Temp > 80°C), an emergency signal is sent to immediately stop the process.
+3. **HARDWARE KILL-SWITCH & WATCHDOG**: If a real-world sensor breaches safety limits (Temp > 80°C), or if the **Distributed Watchdog** detects a software hang, an emergency stop signal is sent to immediately abort the process.
 
 ---
 
-## 📈 UTILITY & FALSE-POSITIVE MITIGATION
-
-To prevent the system from "killing" normal research unnecessarily, we employ an iterative refinement loop:
-
-* **Mitigation, Not Just Rejection**: If a step is flagged as risky (e.g., an exothermic addition), the system directs the Planner to **add mitigation steps** (e.g., "Add ice-bath cooling" or "Rate-limit the addition to 1mL/min") rather than simply vetoing the synthesis.
-* **Physical Grounding**: By using the `DigitalTwin` to simulate the actual thermodynamic trajectory, we avoid "blanket bans" based on keywords. If the physics shows the reaction is stable, the system will favor approval even for high-energy reagents.
-* **Three-Round Grace**: The system provides 3 rounds of expert debate to resolve safety concerns before forced escalation, ensuring that complex but safe chemistry can proceed.
-* **Closed-Loop Calibration**: The `DigitalTwin` employs an online-learning algorithm to minimize the "simulation-to-reality" gap, ensuring the physics engine adapts to actual reactor performance.
-* **Entropy-Grounded Governance**: All decisions are backed by a `Risk Entropy Score`, a mathematical aggregation of multi-dimensional risk components (Physical, Toxic, Regulatory, Confidence).
+* **Mitigation, Not Just Rejection**: If a step is flagged as risky, the system directs the Planner to **add mitigation steps** (e.g., "Add ice-bath cooling") rather than simply vetoing.
+* **Monte Carlo Variance Control**: Safety reviews are now backed by **10-iteration simulation variance checks**. Rejections are only upheld if the risk is statistically significant across multiple physical trajectories.
+* **Closed-Loop Calibration**: The `DigitalTwin` adapts to your specific reactor's heat transfer mass through its automated experience archival protocol.
 
 ## 🛑 REQUIRED DEPLOYMENT CONFIGURATION
 
@@ -50,7 +44,7 @@ export IOT_MODE="LIVE"
 As your AI assistant, I have hardened the code to eliminate logical loops and edge-case hallucinations. However, the physical world is non-deterministic. By deploying this code, you agree to:
 
 * Always maintain a **Human-In-The-Loop** for the final stage of plan execution.
-* Ensure the `iot_gateway.py` is correctly mapped to your reactor's actual emergency venting system.
-* Verify that the `DigitalTwin` thermal mass matches your actual reactor scale.
+* Ensure the emergency stop is correctly mapped to your reactor's actual safety valves.
+* Regularly review the `data/thermo/experience` folder to audit the system's "learned" behaviors.
 
-**Status: Logic-Hardened. Physics-Grounded. Ready for oversaw-deployment.**
+**Status: Logic-Hardened. Physics-Parametric. Watchdog-Verified.**

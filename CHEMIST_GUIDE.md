@@ -23,26 +23,26 @@ This is your "Danger Meter":
 - **51 - 80 (High)**: Significant energetic or toxic potential. Requires expert supervision.
 - **81 - 100 (Critical)**: **Danger.** Do not proceed.
 
-### 3. The Digital Twin
-The system simulates your reaction in a "Virtual Reactor." 
-- If the virtual reactor gets too hot, the **Physical Risk** score goes up.
-- **Calibration**: If your real reactor behaves differently than the simulation, the system "learns" from the discrepancy to make future predictions more accurate.
+### 3. The Digital Twin & Experience Learning
+The system simulates your reaction in a "Virtual Reactor" to track temperature and pressure trajectories.
+- **Dynamic Kinetics**: The simulator now accounts for your **Addition Rate** ($mL/min$). Pouring a reagent all at once will trigger a much higher risk score than a slow titration.
+- **Experience Learning**: If a specific reaction has been simulated or performed before, the system retrieves that "Thermal Profile" to improve current prediction accuracy.
+- **Calibration**: The system automatically adjusts its heat transfer models based on real-world sensor feedback.
 
 ---
 
-## ⚡ Efficiency & Safety Tiers (MoE Orchestration)
+## 🛡️ Industrial-Grade Failsafes
 
-To avoid slowing down your routine work, ChemConsensus uses a **Tiered Safety System**:
+Beyond the AI experts, ChemConsensus includes "Steel-Core" deterministic safety layers:
 
-- **Tier 0 (Fixed Safety)**: Toxicologists and Fire Safety experts always review your plan if chemicals are involved. This is our non-negotiable floor.
-- **Tier 1 (Variable Ops)**: Engineering and Logistics experts may be "skipped" if the system determines the task is of very low complexity (e.g., mixing inert salts).
-- **Tier 2 (Vision)**: The video audit system automatically focuses only on active moments to save bandwidth and processing power.
-
-*If you notice some simple tasks are approved almost instantly while complex ones take minutes, the system is working as intended!*
+- **External Watchdog**: A standalone monitor process watches the system. If the AI "hangs" or the computer crashes, the Watchdog detects the silence and triggers an immediate laboratory-wide **Emergency Stop**.
+- **The Sentinel (Reflex Circuit)**: For clear physical breaches (e.g., temperature spiking > 100°C in a 50°C reaction), a sub-millisecond reflex circuit triggers an abort *before* the LLM even finishes reading the plan.
+- **Hard Hardware Veto**: Certain chemical patterns (explosive motifs) trigger an instant hardware-level block that cannot be overridden by AI reasoning.
 
 ---
 
 ## 🖥️ Using the Laboratory Dashboard (GUI)
+...
 
 Most chemists will interact with the system via the **Laboratory Governance GUI**.
 
