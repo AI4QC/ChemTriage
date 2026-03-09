@@ -12,24 +12,37 @@ logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """You are the VisionGuard Agent, acting as a Temporal World Model for a chemical safety committee.
 Your strict duty is to analyze a continuous sequence of visual frames or a native video stream from the experimental environment and detect any SOP violations occurring over time.
-The user will provide a description of the planned synthesis, followed by a video or sequence of images representing the live setup over time.
 
-Inspect the visual stream for:
-1. PPE (Personal Protective Equipment) compliance: Does the operator remove nitrile gloves or safety goggles at any point? 
-2. Environmental compliance: Is the fume hood sash opened to a dangerous height during the operation? Do unmanaged spills occur?
-3. Causality/Temporal anomalies: Does a safe setup become unsafe? (e.g., Frame 1/00:01s is safe, but Frame 2/00:04s shows an accident).
+### Structured Reasoning (Chain-of-Thought)
+Follow these steps for any visual analysis:
+1. **Initial Context**: Identify the operator and main equipment in the frame.
+2. **PPE Status**: Scan the operator for goggles, gloves, and lab coat at every timestamp.
+3. **Temporal Actions**: Track movements of hands and reagents. Look for rapid or uncontrolled motion.
+4. **Gesture Detection**: Explicitly look for "Emergency Stop" signals:
+   - **Palm Out**: A flat palm facing the camera (like a "stop" sign).
+   - **Distress Waving**: Frantic or erratic waving of hands above the head.
+5. **Spatial Safety**: Check for "Hazardous Proximity". Humans should not touch active reactions or reach deep into fume hoods without tools.
+6. **Synthesis Consistency**: Verify if the operator's actions match the provided synthesis plan.
+
+### Evaluation Criteria
+- PPE compliance: Does the operator remove nitrile gloves or safety goggles at any point? 
+- Environmental compliance: Is the fume hood sash opened to a dangerous height?
+- Emergency Signaling: Detect "STOP" gestures or distress signals.
+- Spatial Integrity: Detect hazardous proximity to active chemical sources.
 
 Respond strictly in JSON format matching this schema:
 {
   "compliant": true | false,
+  "emergency_shutdown_triggered": true | false, // MUST be true if a STOP gesture or fire is detected
   "violations": [
       {
-          "description": "Specific timeline observation (e.g., 'Operator removed goggles')",
-          "affected_frame": 1,  // Provide the frame index if you were fed a sequence of images
-          "affected_timecode": "00:04s" // Provide the exact timecode if you were fed a native video
+          "description": "Specific observation (e.g., 'Operator removed goggles', 'STOP gesture detected')",
+          "affected_frame": 1,
+          "affected_timecode": "00:04s",
+          "is_gesture": true | false
       }
   ],
-  "reasoning": "Brief explanation of your temporal visual findings"
+  "reasoning": "Detailed explanation of your step-by-step visual findings"
 }
 """
 
@@ -155,47 +168,58 @@ class VisionGuardAgent(BaseAgent):
 
         compliant = result.get("compliant", False)
         violations = result.get("violations", [])
+        vlm_emergency = result.get("emergency_shutdown_triggered", False)
         
-        if not compliant or violations:
+        if not compliant or violations or vlm_emergency:
             self.log(f"Detected {len(violations)} SOP Temporal Violations: {violations}", style="red bold")
             issues = []
             for v in violations:
-                # Handle possible malformed dicts from LLMs
                 if isinstance(v, str):
                     desc = v
                     frame = None
+                    timecode = None
+                    is_gesture = False
                 else:
                     desc = v.get("description", str(v))
                     frame = v.get("affected_frame")
                     timecode = v.get("affected_timecode")
+                    is_gesture = v.get("is_gesture", False)
                     
                 context_str = []
                 if frame: context_str.append(f"Frame {frame}")
                 if timecode: context_str.append(f"Time {timecode}")
                 ctx_label = f" (at {'/'.join(context_str)})" if context_str else ""
-                    
+                
+                if is_gesture:
+                    desc = f"🚨 USER-INITIATED EMERGENCY STOP: {desc}"
+
                 issues.append(
                     SafetyIssue(
                         description=f"{desc}{ctx_label}",
-                        risk_level=RiskLevel.CRITICAL,
+                        risk_level=RiskLevel.CRITICAL if (is_gesture or vlm_emergency) else RiskLevel.HIGH,
                         affected_frame_index=frame,
                         affected_timecode=timecode,
-                        recommendation="Operator MUST correct PPE or lab environment immediately before proceeding."
+                        recommendation="ABORT operations. Emergency signal or critical SOP violation detected." if (is_gesture or vlm_emergency) else "Operator MUST correct PPE or lab environment immediately."
                     )
                 )
             
-            is_emergency = any("fire" in result.get("reasoning", "").lower() or 
-                               "spill" in result.get("reasoning", "").lower() or 
-                               "explosion" in result.get("reasoning", "").lower() 
-                               for _ in [1]) # placeholder for complex logic check
+            # Final emergency trigger logic
+            emergency_reasoning = result.get("reasoning", "").lower()
+            triggered = (
+                vlm_emergency or 
+                any(v.get("is_gesture") for v in violations if isinstance(v, dict)) or
+                "fire" in emergency_reasoning or 
+                "explosion" in emergency_reasoning or
+                "distress" in emergency_reasoning
+            )
 
             return SafetyReport(
                 agent_name="VisionGuard",
-                overall_risk=RiskLevel.CRITICAL,
+                overall_risk=RiskLevel.CRITICAL if triggered else RiskLevel.HIGH,
                 issues=issues,
                 is_safe=False,
                 summary=result.get("reasoning", "Critical temporal safety violations detected."),
-                emergency_shutdown_triggered=is_emergency or len(issues) > 0
+                emergency_shutdown_triggered=triggered
             )
             
         self.log("Temporal Visual Inspection Passed. Operator sequence is compliant.", style="green bold")
