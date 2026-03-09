@@ -140,6 +140,33 @@ chemconsensus --demo "Synthesize aspirin from salicylic acid"
 # Start the Laboratory Governance Dashboard (GUI)
 uv run streamlit run src/chemconsensus/gui/app.py
 
+### Expert-Specific Configuration (Phase 7)
+
+ChemConsensus supports **heterogeneous model providers**. Each expert agent can be configured to use a different LLM or endpoint via agent-specific environment variables.
+
+**Pattern:** `{AGENT_KEY}_{PROPERTY}`
+
+- **Available Properties:** `PROVIDER`, `MODEL`, `BASE_URL`, `API_KEY`, `TEMPERATURE`
+- **Supported Keys:** `toxicologist`, `chemical_engineer`, `instrument_manager`, `logistics_manager`, `fire_safety`, `vision_guard`, `planner`, `arbiter`, `router` (plus any user-added agents).
+
+**Example:**
+```env
+# Toxicologist on local Ollama
+TOXICOLOGIST_PROVIDER=ollama
+TOXICOLOGIST_MODEL=llama3:8b
+
+# Chemical Engineer on DeepSeek
+CHEMICAL_ENGINEER_PROVIDER=deepseek
+CHEMICAL_ENGINEER_MODEL=deepseek-reasoner
+CHEMICAL_ENGINEER_API_KEY=sk-your-deepseek-key
+
+# Arbiter on GPT-4o
+ARBITER_PROVIDER=openai
+ARBITER_MODEL=gpt-4o
+```
+
+This allows mixing models based on cost, reasoning depth, or privacy requirements for each specific safety domain.
+
 # Live mode with real LLM
 uv run chemconsensus "Synthesize CsPbI3 perovskite thin film"
 

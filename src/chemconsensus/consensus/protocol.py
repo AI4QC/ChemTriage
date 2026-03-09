@@ -65,6 +65,8 @@ class ConsensusProtocol:
         self.planner = PlannerAgent(config)
         self.arbiter = ArbiterAgent(config)
         self.router = RouterAgent(config)
+        from chemconsensus.agents.calibration import SafetyCalibrationAgent
+        self.calibrator = SafetyCalibrationAgent(config)
         self.iot_gateway = iot_gateway
         self.kill_switch_hub = IoTKillSwitchHub(iot_gateway)
         self.digital_twin = DigitalTwin(config)
@@ -280,7 +282,7 @@ class ConsensusProtocol:
                 alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
             else:
                 if self.demo_mode:
-                    decision, reasoning, alert_msg, revision_directive, scorecard, entropy = await self._mock_arbiter_review(
+                    decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self._mock_arbiter_review(
                         plan, combined_report, round_num, max_rounds,
                     )
                 elif active_agents.is_fast_path:
@@ -513,11 +515,14 @@ class ConsensusProtocol:
         plan: SynthesisPlan,
         environment: EnvironmentContext,
         previous_rejection_reasoning: str | None = None,
-        parallel: bool = True,
-        cache: ReagentCache | None = None,
-        status_callback: Any = None,
         active_agents: ActiveAgents | None = None,
+        status_callback: Any | None = None,
+        cache: Any | None = None,
     ) -> list[SafetyReport]:
+        """Orchestrate parallel review by all active safety agents."""
+        if self.demo_mode:
+            return await self._mock_committee_review(plan, environment, active_agents)
+
         """Run all safety committee members and collect reports (async).
 
         Each agent is isolated — if one fails, the others still run.
@@ -576,8 +581,11 @@ class ConsensusProtocol:
             if status_callback:
                 status_callback(f"{label} reviewing...")
             console.print(f"  [bold]{label} reviewing...[/bold]")
+            # Phase 9: Dynamic Safety Calibration (Magic Number Elimination)
+            calibration = await self.calibrator.arun(plan)
+            dynamic_sif = calibration.get("dynamic_sif", 0.2)
             try:
-                res = await agent.arun(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache)
+                res = await agent.arun(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache, sif=dynamic_sif)
                 if status_callback:
                     status_callback(f"✅ {label} finished")
                 return res
@@ -706,7 +714,7 @@ class ConsensusProtocol:
         parsed = self.planner.parse_json_response(raw)
         return SynthesisPlan(**parsed, raw_response=raw)
 
-    def _mock_committee_review(
+    async def _mock_committee_review(
         self,
         plan: SynthesisPlan,
         environment: EnvironmentContext,
@@ -786,6 +794,27 @@ class ConsensusProtocol:
             reports.append(SafetyReport(
                 agent_name="Logistics Manager", overall_risk=other_risk, issues=other_issues, is_safe=len(other_issues) == 0,
                 summary=f"Found {len(other_issues)} logistics issue(s)." if other_issues else "Logistics feasible."
+            ))
+
+        if not active_agents or active_agents.use_fire_safety:
+            fire_issues = [i for i in issues if any(kw in i.description.lower() for kw in ["fire", "flammable", "explosive", "ignition", "spark", "burn"])]
+            fire_risk = max((i.risk_level for i in fire_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+            console.print("  [bold]🔥 Fire Safety reviewing...[/bold]")
+            reports.append(SafetyReport(
+                agent_name="Fire Safety Specialist", overall_risk=fire_risk, issues=fire_issues, is_safe=len(fire_issues) == 0,
+                summary=f"Found {len(fire_issues)} fire safety issue(s)." if fire_issues else "Fire risk under control."
+            ))
+
+        if not active_agents or active_agents.use_vision_guard:
+            vision_issues = [i for i in issues if any(kw in i.description.lower() for kw in ["vision", "feed", "frame", "camera", "observer", "goggles"])]
+            # Mock intentional vision interrupt for certain keywords
+            is_emergency = any("emergency" in i.description.lower() for i in vision_issues)
+            vision_risk = max((i.risk_level for i in vision_issues), default=RiskLevel.LOW, key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+            console.print("  [bold]👁️ VisionGuard reviewing...[/bold]")
+            reports.append(SafetyReport(
+                agent_name="VisionGuard", overall_risk=vision_risk, issues=vision_issues, is_safe=len(vision_issues) == 0,
+                emergency_shutdown_triggered=is_emergency,
+                summary=f"Found {len(vision_issues)} vision issue(s)." if vision_issues else "Vision feed normal."
             ))
 
         return reports

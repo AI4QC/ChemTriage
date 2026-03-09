@@ -181,6 +181,7 @@ class MockLLM:
         "diethyl ether": {"formula": "(C2H5)2O", "quantity": "20 mL"},
         "water": {"formula": "H2O", "quantity": "50 mL"},
         "acetone": {"formula": "(CH3)2CO", "quantity": "10 mL"},
+        "sodium azide": {"formula": "NaN3", "quantity": "1.0 g"},
     }
 
     @classmethod

@@ -58,6 +58,7 @@ class RouterAgent(BaseAgent):
         environment: EnvironmentContext | None = None,
         previous_rejection_reasoning: str | None = None,
         cache: Any | None = None,
+        sif: float | None = None,
         **kwargs: Any,
     ) -> ActiveAgents:
         """Evaluate the context to determine requested agents using Tiered MoE logic.
@@ -71,6 +72,7 @@ class RouterAgent(BaseAgent):
             environment: The laboratory environment context.
             previous_rejection_reasoning: Historical rejection feedback (unused).
             cache: LRU cache for reagent data (unused).
+            sif: Optional pre-calculated Safety Importance Factor.
             **kwargs: Extra arguments.
 
         Returns:
@@ -79,10 +81,13 @@ class RouterAgent(BaseAgent):
         if environment is None:
             environment = EnvironmentContext()
 
-        # Phase 6: Global Modulation via Hazard Heuristic
-        from chemconsensus.agents.router_heuristics import HazardHeuristic
-        sif = HazardHeuristic.calculate_sif(plan)
-        self.log(f"Global Modulation: Safety Importance Factor (SIF) = {sif:.2f}", style="bold magenta")
+        # Phase 6 & 9: Global Modulation via Hazard Heuristic or Calibration Agent
+        if sif is None:
+            from chemconsensus.agents.router_heuristics import HazardHeuristic
+            sif = HazardHeuristic.calculate_sif(plan)
+            self.log(f"Global Modulation: Safety Importance Factor (SIF - Heuristic) = {sif:.2f}", style="bold magenta")
+        else:
+            self.log(f"Global Modulation: Safety Importance Factor (SIF - Calibrated) = {sif:.2f}", style="bold green")
 
         has_vision = bool(environment.vision_video_path or environment.vision_video_frames_b64 or environment.vision_frame_b64)
         

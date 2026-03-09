@@ -7,11 +7,15 @@ from typing import Any
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
+    ActiveAgents,
     ConsensusDecision,
+    EnvironmentContext,
     RiskLevel,
     RevisionDirective,
     SafetyReport,
     SynthesisPlan,
+    ActionDirective,
+    ActionTag,
 )
 
 SYSTEM_PROMPT = """\
@@ -38,6 +42,14 @@ You MUST respond with a JSON object containing:
 {
   "decision": "approve" | "reject" | "escalate",
   "reasoning": "Standard expert reasoning...",
+  "recommended_actions": [
+      {
+          "tag": "abort" | "cool_down" | "vent" | "seal" | "notify",
+          "target": "all" | "hotplate_1" | etc.,
+          "intensity": 0.0 - 1.0,
+          "reasoning": "Why this action is needed"
+      }
+  ],
   "human_alert_message": "Concise summary for laboratory supervisor...",
   "safety_scorecard": {
     "physical_risk": 0-100,      # (Heat, Pressure, Explosion)
@@ -83,7 +95,7 @@ class ArbiterAgent(BaseAgent):
                 and API keys. Preferably configured to use Anthropic models
                 for systemic diversity.
         """
-        super().__init__(config, name="⚖️ Arbiter")
+        super().__init__(config, name="⚖️ Arbiter", agent_key="arbiter")
 
     async def arun(
         self,
@@ -92,7 +104,7 @@ class ArbiterAgent(BaseAgent):
         round_number: int = 1,
         max_rounds: int = 3,
         **kwargs: Any,
-    ) -> tuple[ConsensusDecision, str, str, RevisionDirective | None]:
+    ) -> tuple[ConsensusDecision, str, str, RevisionDirective | None, dict, float, list[ActionDirective]]:
         """Evaluate a synthesis plan against its safety report and render a decision (async)."""
         environment = kwargs.get("environment")
         self.log(f"Evaluating plan (round {round_number}/{max_rounds})...")
@@ -131,7 +143,25 @@ class ArbiterAgent(BaseAgent):
             prompt = priority_header + prompt
 
         # 3. Call LLM (Independent Judgment)
-        if self.config.has_anthropic:
+        if getattr(self.config, "demo_mode", False):
+            # Deterministic mock response for demo/testing
+            if critical_issues:
+                response = json.dumps({
+                    "decision": "escalate",
+                    "reasoning": "Critical risks detected by committee. Escalating as per safety protocol.",
+                    "human_alert_message": "CRITICAL RISK BLOCK",
+                    "safety_scorecard": {"physical_risk": 90, "toxicological_risk": 90, "regulatory_risk": 50, "sim_confidence": 100},
+                    "recommended_actions": [{"tag": "abort", "target": "all", "intensity": 1.0, "reasoning": "Critical hazard detected"}]
+                })
+            else:
+                response = json.dumps({
+                    "decision": "approve",
+                    "reasoning": "Plan appears benign. All experts verified.",
+                    "human_alert_message": "All safe.",
+                    "safety_scorecard": {"physical_risk": 10, "toxicological_risk": 10, "regulatory_risk": 10, "sim_confidence": 100},
+                    "recommended_actions": []
+                })
+        elif self.config.has_anthropic:
             response = await self.acall_anthropic(
                 system_prompt=SYSTEM_PROMPT,
                 user_message=prompt,
@@ -170,10 +200,24 @@ class ArbiterAgent(BaseAgent):
             raw_sum = (p_risk * 0.4) + (t_risk * 0.4) + (r_risk * 0.2)
             entropy = min(100.0, raw_sum / conf)
             
-            return decision, reasoning, human_alert, revision_directive, scorecard, round(entropy, 2)
+            # Phase 8: Parse recommended physical actions
+            actions = []
+            raw_actions = parsed.get("recommended_actions", [])
+            for a in raw_actions:
+                try:
+                    actions.append(ActionDirective(
+                        tag=ActionTag(a.get("tag", "notify")),
+                        target=a.get("target", "all"),
+                        intensity=a.get("intensity", 1.0),
+                        reasoning=a.get("reasoning", "")
+                    ))
+                except Exception as e:
+                    logger.warning(f"Failed to parse ActionDirective: {e}")
+
+            return decision, reasoning, human_alert, revision_directive, scorecard, round(entropy, 2), actions
         except Exception as exc:
             self.log(f"⚠ Failed to parse Arbiter response: {exc}")
-            return ConsensusDecision.ESCALATE, str(exc), "Arbiter parse failure", None, {}, 100.0 # High entropy for parse failure
+            return ConsensusDecision.ESCALATE, str(exc), "Arbiter parse failure", None, {}, 100.0, [] # High entropy for parse failure
 
     def _build_evaluation_prompt(
         self,
