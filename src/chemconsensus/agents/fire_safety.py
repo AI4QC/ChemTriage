@@ -21,7 +21,7 @@ class FireSafetyAgent(BaseAgent):
     """Safety Committee member specializing in fire and explosion hazards."""
 
     def __init__(self, config: Config):
-        super().__init__(config, name="🔥 Fire Safety Specialist", agent_key="fire_safety")
+        super().__init__(config, name="🔥 Fire Safety", agent_key="fire_safety")
 
     def _build_system_prompt(self, environment: EnvironmentContext) -> str:
         return f"""You are a Fire Safety Specialist evaluating chemical synthesis plans.

@@ -286,6 +286,13 @@ class ConsensusProtocol:
             all_safety_reports.append(combined_report)
             self._display_safety_summary(combined_report)
 
+            # Phase 13: Plan-vs-Reality Consistency Check
+            # If VisionGuard detects non-compliance, we MUST treat this as a high-risk divergence.
+            vg_report = next((r for r in committee_reports if r.agent_name == "VisionGuard"), None)
+            if vg_report and not vg_report.is_safe:
+                if any("match" in issue.description.lower() for issue in vg_report.issues):
+                    self.log("⚠️ OPERATIONAL DIVERGENCE DETECTED: Visual sequence does not match approved plan.", style="bold red")
+
             # Phase 3: Arbiter decides
             console.rule(f"[bold magenta]Phase 3: Arbitration (Round {round_num})[/bold magenta]")
             if status_callback:
@@ -418,7 +425,7 @@ class ConsensusProtocol:
             else:
                 if status_callback:
                     status_callback("Planner revising plan based on Arbiter directives...")
-                plan = await self.planner.arevise(plan, merged_report, revision_directive)
+                plan = await self.planner.arevise(plan, combined_report, revision_directive)
             self._display_plan_summary(plan)
 
         # Should not reach here, but just in case

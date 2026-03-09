@@ -68,7 +68,7 @@ class InstrumentManagerAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="⚙️ Instrument Manager", agent_key="instrument_manager")
+        super().__init__(config, name="🛠️ Instrument Manager", agent_key="instrument_manager")
 
     async def arun(
         self,
