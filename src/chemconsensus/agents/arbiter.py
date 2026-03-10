@@ -1,4 +1,3 @@
-```python
 """Arbiter Agent (Agent C) — evaluates conflicts between Planner and Safety Committee."""
 
 from __future__ import annotations
@@ -222,6 +221,21 @@ If "Historical Accident Reports" are provided in the context:
                     intensity=float(act.get("intensity", constants.DEFAULT_ACTION_INTENSITY)),
                     reasoning=act.get("reasoning", constants.DEFAULT_ACTION_REASONING),
                 ))
+
+            # [Phase 2] Cognitive Dissonance Detection: Sensor vs Agent Reasoning
+            dissonance = []
+            phys_risk = scorecard.get("physical_risk", 0)
+            
+            # Check if any agent (like Toxicologist) reported LOW risk while Simulator predicts HIGH/CRITICAL physical risk
+            if phys_risk > 70:
+                for rep in reports:
+                    if rep.agent_name == "Toxicologist" and rep.overall_risk == RiskLevel.LOW:
+                        dissonance.append(f"Cognitive Dissonance: Toxicologist claims LOW risk, but Physics Simulator predicts CRITICAL exotherm/pressure ({phys_risk}%).")
+            
+            if dissonance:
+                self.log("⚠️ COGNITIVE DISSONANCE DETECTED! FLAG: SENSOR_OVERRIDE_REASONING", style="bold red")
+                decision_val = "reject" if decision_val == "approve" else decision_val
+                parsed["reasoning"] = "[Dissonance Warning] " + parsed.get("reasoning", "") + "\n" + "\n".join(dissonance)
 
             decision = ConsensusDecision(
                 decision=decision_val,

@@ -85,6 +85,10 @@ class Config:
     fume_hood_operational: bool = True
     glovebox_operational: bool = True
 
+    # Mode Flags (Phase 1 & 2 Improvements)
+    lite_mode: bool = False
+    physics_fidelity: str = "heuristic" # or "xtb"
+
     def __post_init__(self):
         # Load Physics Engine
         root = Path(__file__).resolve().parent.parent.parent
@@ -105,7 +109,7 @@ class Config:
         env_phys = self.physics_engine.get("environment_physics", {})
         self.ambient_temp = env_phys.get("ambient_temp_c", constants.DEFAULT_ROOM_TEMP_C)
         self.u_val_baseline = env_phys.get("u_val_baseline", constants.DEFAULT_U_VALUE)
-        self.max_allowed_exotherm_c = env_phys.get("max_allowed_exotherm_c", constants.DEFAULT_EXOTHERM_THRESHOLD)
+        self.max_allowed_exotherm_c = env_phys.get("max_allowed_exotherm_c", constants.DEFAULT_MAX_EXOTHERM_C)
 
     @classmethod
     def from_env(cls, env_file: str | Path | None = None) -> Config:
@@ -131,6 +135,8 @@ class Config:
             wecom_token_url=os.getenv("WECOM_TOKEN_URL", constants.DEFAULT_WECOM_TOKEN_URL),
             wecom_push_url=os.getenv("WECOM_PUSH_URL", constants.DEFAULT_WECOM_PUSH_URL),
             pushplus_url=os.getenv("PUSHPLUS_URL", constants.DEFAULT_PUSHPLUS_URL),
+            lite_mode=os.getenv("LITE_MODE", "false").lower() == "true",
+            physics_fidelity=os.getenv("PHYSICS_FIDELITY", "heuristic")
         )
 
     @property

@@ -74,7 +74,7 @@ class Sentinel:
             if violation:
                 logger.error(f"🚨 SENTINEL BREACHED: {violation}. triggering EMERGENCY BYPASS ABORT.")
                 
-                # Create a direct Abort directive that bypasses LLM agents
+                # Create a direct Abort directive
                 directive = ActionDirective(
                     tag=ActionTag.ABORT,
                     target=constants.SENTINEL_DEFAULT_TARGET,
@@ -83,10 +83,25 @@ class Sentinel:
                     protocol=constants.DEFAULT_IOT_PROTOCOL
                 )
                 
-                # Immediate execution
-                await self.hub.execute(directive)
+                # 1. Dispatch Command
+                success = await self.hub.execute(directive)
                 
-                # Once triggered, we stop monitoring (or entering a cooldown) to prevent spam
+                # 2. Validation Loop (Phase 3 Improvement)
+                if success:
+                    logger.info("Command dispatched. Waiting for hardware ACK (Confirmation via Telemetry)...")
+                    validated = False
+                    for _ in range(5): # 500ms total (5 * 0.1s)
+                        await asyncio.sleep(0.1)
+                        latest = self.twin.get_latest_telemetry()
+                        if latest.get("status") == "EMERGENCY_SHUTDOWN":
+                            validated = True
+                            logger.info("✅ HARDWARE ACK RECEIVED: System is SHUTDOWN.")
+                            break
+                    
+                    if not validated:
+                        logger.critical("❌ HARDWARE ACK TIMEOUT: Physical intervention may have FAILED!")
+                
+                # Stop monitoring once triggered
                 self._running = False
                 break
 

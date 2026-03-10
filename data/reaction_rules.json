@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Acid-Base Neutralization (Strong)",
+    "smarts": "[#8;H1:1].[#1;+0:2]>>[#8:1].[#1:2]",
+    "description": "Standard H+ transfer. Very exothermic.",
+    "reactants_smarts": ["[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]", "[OH-]"],
+    "enthalpy_kj_mol": -57.5,
+    "arrhenius_rate": "fast"
+  },
+  {
+    "name": "Cyanide Acidification",
+    "smarts": "[C-]#N.[#1;+0:1]>>C#N.[#1:1]",
+    "description": "Release of lethal HCN gas.",
+    "reactants_smarts": ["[C-]#N", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "is_gas_evolution": true,
+    "enthalpy_kj_mol": -45.0,
+    "arrhenius_rate": "fast"
+  },
+  {
+    "name": "Sulfide Acidification",
+    "smarts": "[S-2].[#1;+0:1]>>S.[#1:1]",
+    "description": "Release of lethal H2S gas.",
+    "reactants_smarts": ["[S-2]", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "is_gas_evolution": true,
+    "enthalpy_kj_mol": -60.0,
+    "arrhenius_rate": "fast"
+  }
+]

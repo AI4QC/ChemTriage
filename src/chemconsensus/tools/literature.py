@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 
 from chemconsensus.tools.search import search_web
+from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
 

@@ -104,6 +104,18 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Write final ConsensusResult to a JSON file.",
     )
+    parser.add_argument(
+        "--lite",
+        action="store_true",
+        help="Run in LiteMode (no IoT/Watchdog/VisionGuard).",
+    )
+    parser.add_argument(
+        "--fidelity",
+        type=str,
+        choices=["heuristic", "xtb"],
+        default="heuristic",
+        help="Physics engine fidelity level.",
+    )
 
     args = parser.parse_args(argv)
 
@@ -119,6 +131,12 @@ def main(argv: list[str] | None = None) -> int:
     config = Config.from_env(env_file=args.env_file)
     if args.max_rounds is not None:
         config.max_consensus_rounds = args.max_rounds
+    
+    if args.lite:
+        config.lite_mode = True
+    
+    if args.fidelity:
+        config.physics_fidelity = args.fidelity
 
     # Determine mode
     demo_mode = args.demo
@@ -172,7 +190,10 @@ def main(argv: list[str] | None = None) -> int:
             f"  Temperature: {environment.temperature_celsius}°C\n"
             f"  Fume Hood: {environment.fume_hood_status}\n"
             f"  Glovebox: {'✅' if environment.glovebox_available else '❌'}\n"
-            f"  Budget: ${environment.budget_usd:.0f}",
+            f"  Budget: ${environment.budget_usd:.0f}\n\n"
+            f"[bold]Capabilities:[/bold]\n"
+            f"  IoT/Watchdog: {'❌ DISABLED' if config.lite_mode else '✅ ENABLED'}\n"
+            f"  Physics Fidelity: [yellow]{config.physics_fidelity}[/yellow]",
             title="⚗️ Configuration",
             border_style="blue",
         )

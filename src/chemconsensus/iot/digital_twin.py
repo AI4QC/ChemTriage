@@ -27,6 +27,7 @@ class LabState:
     viscosity_pa_s: float = constants.DEFAULT_VISCOSITY_PA_S
     reactor_volume_ml: float = constants.DEFAULT_VESSEL_VOLUME_ML
     concentration_m: float = 0.0 
+    sensor_variance: float = constants.DEFAULT_SENSOR_DRIFT_INIT
     spatial_status: Dict[SpatialZone, ZoneStatus] = field(
         default_factory=lambda: {z: ZoneStatus.OK for z in SpatialZone}
     )
@@ -96,6 +97,9 @@ class DigitalTwin:
 
             lr = getattr(self.config, 'calibration_learning_rate', iot.get("drift_compensation_factor", constants.DEFAULT_CALIBRATION_LR))
             drift = abs(discrepancy) * lr
+            
+            # Phase 3 Improvement: Dynamic Sensor Entropy
+            self.current_state.sensor_variance = (self.current_state.sensor_variance * 0.9) + (abs(discrepancy) * 0.1)
             
             if discrepancy > 0:
                 self.u_val = max(constants.PHYSICAL_U_FLOOR, self.u_val - drift) # Hard physical floor
@@ -169,11 +173,15 @@ class DigitalTwin:
             self.history.append(self.current_state)
 
     def get_latest_telemetry(self) -> dict:
-        # Phase 25: Absolute Zero Sensor Modeling
-        drift = self.fault_configs.get("sensor_drift", constants.DEFAULT_SENSOR_DRIFT_INIT) if self.fault_injection_enabled else 0.0
+        # Phase 25/3: Environmental Entropy Modeling
+        base_drift = self.fault_configs.get("sensor_drift", 0.0) if self.fault_injection_enabled else 0.0
+        # Add random noise based on current variance
+        noise = random.uniform(-self.current_state.sensor_variance, self.current_state.sensor_variance)
+        
         return {
-            "temp": round(self.current_state.temperature_c + drift, 2),
-            "pressure": self.current_state.pressure_bar,
+            "temp": round(self.current_state.temperature_c + base_drift + noise, 2),
+            "pressure": round(self.current_state.pressure_bar + (noise * 0.01), 2),
             "status": "RUNNING" if self.current_state.is_active else "EMERGENCY_SHUTDOWN",
-            "spatial_status": self.current_state.spatial_status
+            "spatial_status": self.current_state.spatial_status,
+            "sensor_entropy": round(self.current_state.sensor_variance, 3)
         }

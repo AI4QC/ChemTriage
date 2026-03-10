@@ -11,6 +11,7 @@ from typing import Any
 
 from urllib.parse import quote
 import requests
+from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
 

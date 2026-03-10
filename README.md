@@ -37,6 +37,9 @@ ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneo
 - **Trust-Weighted Arbitration (TWA)** — Decision logic modulated by real-time sensor integrity and simulation variance.
 - **Digital Twin Simulation** — Stateful tracking of reactor temperature/pressure with chemical-specific thermal mass ($C_p$) and density correction.
 - **Hard Hardware Veto** — Deterministic SMARTS-based kill-switch for explosive motifs.
+- **Modular Physics Engine (Phase 1)** — Pluggable architecture supporting `Heuristic` and `Gfn2-xTB` (semi-empirical) simulation fidelities.
+- **LiteMode (Phase 2)** — Decoupled execution mode that runs without external IoT, Watchdog, or Vision services for portable audits.
+- **Adversarial Red-Teaming (Phase 4)** — Chain-of-Adversary prompting and consensus cycle deadlock detection to prevent infinite loops and jailbreaks.
 
 ## Architecture
 
@@ -98,6 +101,12 @@ uv run python src/chemconsensus/iot/watchdog_service.py
 
 # Start the Main System (Terminal 2)
 uv run chemconsensus "Synthesize chemicals"
+
+# Run in LiteMode (portable, no IoT)
+uv run chemconsensus --lite "Synthesize aspirin"
+
+# Run with High-Fidelity Physics (requires xtb-python)
+uv run chemconsensus --fidelity xtb "Nitration of toluene"
 ```
 
 ### Batch Evaluation

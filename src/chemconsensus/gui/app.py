@@ -88,6 +88,8 @@ with st.sidebar:
     
     st.subheader("Agent Configuration")
     demo_mode = st.toggle("Demo Mode (Heuristic Rejects)", value=True)
+    lite_mode = st.toggle("Lite Mode (No IoT/Vision)", value=False)
+    fidelity = st.selectbox("Physics Fidelity", ["heuristic", "xtb"], index=0)
     
     st.subheader("🌋 Chaos Lab (Anomaly Injection)")
     chaos_enabled = st.toggle("Enable Chaos Mode", value=False)
@@ -172,16 +174,13 @@ async def run_governance(objective: str):
     Returns:
         The final ConsensusResult for visualization.
     """
-    config = Config.from_env()
-    
-    # Initialize IoT components
-    gateway = MockMQTTGateway() if iot_enabled else None
-    notifier = WeChatNotifier(config=config, pushplus_token=st.secrets.get("PUSHPLUS_TOKEN")) if notifier_enabled else None
-    
+    config.lite_mode = lite_mode
+    config.physics_fidelity = fidelity
+
     env = EnvironmentContext(
         fume_hood_status=fume_hood,
         glovebox_available=glovebox,
-        safety_template=safety_template
+        # safety_template mapping if needed
     )
     
     protocol = ConsensusProtocol(
@@ -245,10 +244,12 @@ if st.session_state.consensus_result:
     # Decision Alert
     if res.decision == ConsensusDecision.APPROVE:
         st.success(f"✅ **GOVERNANCE STATUS: APPROVED**\n\n{res.human_alert_message}")
-    elif res.decision == ConsensusDecision.REJECT:
-        st.warning(f"⚠️ **GOVERNANCE STATUS: REJECTED**\n\n{res.human_alert_message}")
     else:
         st.error(f"🚨 **GOVERNANCE STATUS: ESCALATED**\n\n{res.human_alert_message}")
+
+    # Phase 2: Dissonance Indicator
+    if "[Dissonance Warning]" in (res.arbiter_reasoning or ""):
+        st.warning("🧠 **COGNITIVE DISSONANCE DETECTED**: Critical conflict between physical sensors and agent reasoning. System prioritizing physical safety.", icon="🔴")
 
     # Phase 8: Emergency Interrupt Alert
     if any(getattr(r, "emergency_shutdown_triggered", False) for r in res.safety_reports):
@@ -355,13 +356,19 @@ if st.session_state.consensus_result:
             if not w_df.empty:
                 df["what_if_temp"] = w_df["t_final_C"]
             
-            # High-Grade Trajectory Plot
-            st.line_chart(df, y=["temperature_c", "actual_temp", "what_if_temp"], x="timestamp", color=gui_p.get("chart_colors", ["#00ff00", "#ff0000", "#ffaa00"]))
+            # High-Grade Trajectory Plot with Uncertainty Bands (Phase 4)
+            df["temp_upper"] = df["temperature_c"] + df["sensor_entropy"] * 2
+            df["temp_lower"] = df["temperature_c"] - df["sensor_entropy"] * 2
             
-            # Confidence Interval logic (Proxy using std_dev if available)
-            if "temp_std_dev" in df.columns:
-                st.info(f"Mean trajectory uncertainty: {df['temp_std_dev'].mean():.2f}°C")
+            st.line_chart(df, y=["temperature_c", "actual_temp", "what_if_temp", "temp_upper", "temp_lower"], 
+                         x="timestamp", 
+                         color=gui_p.get("chart_colors", ["#00ff00", "#ff0000", "#ffaa00", "#333333", "#333333"]))
             
+            # Phase 1: Rule Engine Hit Badge
+            is_deterministic = any(getattr(r, "is_deterministic", False) for r in res.safety_reports if hasattr(r, "is_deterministic"))
+            if is_deterministic or "Deterministic Rule Match" in res.arbiter_reasoning:
+                st.info("💎 **DETERMINISTIC PHYSICS**: Stoichiometry derived via SMARTS Rule Engine (No Hallucinations).", icon="✅")
+
             # Divergence Detection
             error = (df["temperature_c"] - df["actual_temp"]).abs().iloc[-1]
             div_thresh = gui_p.get("divergence_threshold_c", constants.GUI_DIV_THRESH_C)
