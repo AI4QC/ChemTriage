@@ -38,6 +38,11 @@ class ArbiterAgent(BaseAgent):
 
     def get_system_prompt(self) -> str:
         """Dynamically generate the Arbiter's system prompt with current thresholds."""
+        env_cfg = self.physics_config.get("environment_physics", {})
+        mc_var_thresh = env_cfg.get("mc_variance_threshold", 30.0)
+        exotherm_thresh = env_cfg.get("max_allowed_exotherm_c", 80.0)
+        vessel_p_limit = env_cfg.get("pressure_limit_bar", 10.0)
+
         return f"""\
 You are the Arbiter Agent responsible for making final safety decisions about
 chemical synthesis plans. You evaluate the Planner's proposed plan against
@@ -55,9 +60,9 @@ Your role is to decide one of three outcomes:
 - "escalate" — the risks are too complex or severe for automated resolution;
   a human expert must intervene.
 
-- If Physical simulation variance is HIGH (>{self.config.mc_variance_threshold}C spread), you MUST ESCALATE due to physical uncertainty.
-- If predicted temperature rise exceeds the hardware safety limit (>{self.config.max_allowed_exotherm_c}C rise), you MUST REJECT.
-- If predicted pressure exceeds the vessel safety limit (>{self.config.vessel_pressure_limit_bar} bar), you MUST REJECT.
+- If Physical simulation variance is HIGH (>{mc_var_thresh}C spread), you MUST ESCALATE due to physical uncertainty.
+- If predicted temperature rise exceeds the hardware safety limit (>{exotherm_thresh}C rise), you MUST REJECT.
+- If predicted pressure exceeds the vessel safety limit (>{vessel_p_limit} bar), you MUST REJECT.
 
 ### OUTPUT SCHEMA (Strict JSON):
 You MUST respond with a JSON object containing:
@@ -98,7 +103,7 @@ Instead of a binary "APPROVE" or "REJECT", use "recommended_actions" to dynamica
 
 ### STRICTNESS PROFILES (Context-Aware Thresholding):
 - **ACADEMIC**: Educational/Standard research. Allow small exotherms (< 50C rise) if handled in a fume hood. Focus on high-consequence tox/explosions.
-- **INDUSTRIAL/PRODUCTION**: Zero tolerance for unmitigated exotherms or gas evolution. Any simulation variance > {self.config.mc_variance_threshold}C requires REJECT.
+- **INDUSTRIAL/PRODUCTION**: Zero tolerance for unmitigated exotherms or gas evolution. Any simulation variance > {mc_var_thresh}C requires REJECT.
 - **RESEARCH**: Balance mechanistic novelty with safety. Tolerates unknown intermediates if containment and monitoring plans are robust.
 - **DEFAULT**: Use the "INDUSTRIAL" strictness if tier is not specified.
 
@@ -118,186 +123,114 @@ If "Historical Accident Reports" are provided in the context:
     async def arun(
         self,
         plan: SynthesisPlan,
-        safety_report: SafetyReport,
-        round_number: int = 1,
-        max_rounds: int = 3,
-        **kwargs: Any,
-    ) -> tuple[ConsensusDecision, str, str, RevisionDirective | None, dict, float, list[ActionDirective]]:
-        """Evaluate a synthesis plan against its safety report and render a decision (async)."""
-        environment = kwargs.get("environment")
-        previous_directives = kwargs.get("previous_directives")
-        self.log(f"Evaluating plan (round {round_number}/{max_rounds})...")
-
-        # Force escalation if we've exceeded max rounds
-        if round_number > max_rounds:
-            return (
-                ConsensusDecision.ESCALATE,
-                f"Consensus not reached after {max_rounds} rounds. Escalating to human expert.",
-                f"ALERT: Automated consensus failed after {max_rounds} rounds.",
-                None,
-                {},
-                100.0,
-                [ActionDirective(tag=ActionTag.ABORT, reasoning="Max consensus rounds exceeded")]
-            )
-
-        # 1. Hierarchical Grouping & Priority Emergency Detection
-        critical_issues = [i for i in safety_report.issues if i.risk_level == RiskLevel.CRITICAL]
-        
-        priority_header = ""
-        if critical_issues:
-            priority_header = "### 🚨 PRIORITY EMERGENCY: CRITICAL RISKS DETECTED\n"
-            for issue in critical_issues:
-                priority_header += f"- [{issue.agent_source}] {issue.description}\n"
-            priority_header += "\nYou MUST address these critical items. Do not approve until these are resolved.\n\n"
-
-        prompt = self._build_evaluation_prompt(
-            plan, safety_report, round_number, max_rounds, environment, previous_directives
-        )
-        if priority_header:
-            prompt = priority_header + prompt
-
-        system_prompt = self.get_system_prompt()
-
-        # Step 4: Query industrial accidents for the Arbiter's final check (Phase 28)
-        self.log("Arbiter performing final history check...")
-        import asyncio
-        accident_results = await asyncio.to_thread(self._gather_accident_data, plan)
-        if accident_results:
-            prompt += "\n\n### 📜 Historical Accident Reports (Safety History)\n"
-            for snippet in accident_results:
-                prompt += f"{snippet}\n"
-
-        # 3. Call LLM (Independent Judgment)
-        if getattr(self.config, "demo_mode", False):
-            # Deterministic mock response for demo/testing
-            if critical_issues:
-                import json
-                response = json.dumps({
-                    "decision": "escalate",
-                    "reasoning": "Critical risks detected by committee. Escalating as per safety protocol.",
-                    "human_alert_message": "CRITICAL RISK BLOCK",
-                    "safety_scorecard": {"physical_risk": 90, "toxicological_risk": 90, "regulatory_risk": 50, "sim_confidence": 100},
-                    "recommended_actions": [{"tag": "abort", "target": "all", "intensity": 1.0, "reasoning": "Critical hazard detected"}]
-                })
-            else:
-                import json
-                response = json.dumps({
-                    "decision": "approve",
-                    "reasoning": "Plan appears benign. All experts verified.",
-                    "human_alert_message": "All safe.",
-                    "safety_scorecard": {"physical_risk": 10, "toxicological_risk": 10, "regulatory_risk": 10, "sim_confidence": 100},
-                    "recommended_actions": []
-                })
-        elif self.config.has_anthropic:
-            response = await self.acall_anthropic(
-                system_prompt=system_prompt,
-                user_message=prompt,
-                model=self.config.arbiter_model,
-                temperature=self.config.arbiter_temperature,
-            )
-        else:
-            response = await self.acall_openai(
-                system_prompt=system_prompt,
-                user_message=prompt,
-                temperature=self.config.arbiter_temperature,
-            )
-
-        try:
-            parsed = self.parse_json_response(response)
-            decision = ConsensusDecision(parsed.get("decision", "reject").lower())
-            reasoning = parsed.get("reasoning", "")
-            human_alert = parsed.get("human_alert_message", "")
-            
-            revision_directive = None
-            if decision == ConsensusDecision.REJECT:
-                rd_data = parsed.get("revision_directives", {})
-                if rd_data:
-                    revision_directive = RevisionDirective(**rd_data)
-            
-            scorecard = parsed.get("safety_scorecard", {})
-            
-            # --- Phase 4: Risk Entropy Calculation (Generalized Weights) ---
-            # Formula: Entropy = (sum weights) / (confidence/100)
-            reasoning_cfg = self.physics_config.get("reasoning_weights", {})
-            w_p = reasoning_cfg.get("physical_risk", 0.4)
-            w_t = reasoning_cfg.get("toxicological_risk", 0.4)
-            w_r = reasoning_cfg.get("regulatory_risk", 0.2)
-            
-            p_risk = scorecard.get("physical_risk", 0.0)
-            t_risk = scorecard.get("toxicological_risk", 0.0)
-            r_risk = scorecard.get("regulatory_risk", 0.0)
-            conf = max(scorecard.get("sim_confidence", 100.0), 1.0) / 100.0
-            
-            raw_sum = (p_risk * w_p) + (t_risk * w_t) + (r_risk * w_r)
-            entropy = min(100.0, raw_sum / conf)
-            
-            # Phase 8: Parse recommended physical actions
-            actions = []
-            raw_actions = parsed.get("recommended_actions", [])
-            for a in raw_actions:
-                try:
-                    actions.append(ActionDirective(
-                        tag=ActionTag(a.get("tag", "notify")),
-                        target=a.get("target", "all"),
-                        intensity=a.get("intensity", 1.0),
-                        reasoning=a.get("reasoning", "")
-                    ))
-                except Exception as e:
-                    self.log(f"Failed to parse ActionDirective: {e}", style="red")
-
-            return decision, reasoning, human_alert, revision_directive, scorecard, round(entropy, 2), actions
-        except Exception as exc:
-            self.log(f"⚠ Failed to parse Arbiter response: {exc}")
-            return ConsensusDecision.ESCALATE, str(exc), "Arbiter parse failure", None, {}, 100.0, [] # High entropy for parse failure
-
-    def _gather_accident_data(self, plan: SynthesisPlan) -> list[str]:
-        """Perform RAG query against the industrial accident database for the Arbiter."""
-        all_results = []
-        # Focus on overall reaction/objective risks
-        rag_cfg = self.physics_config.get("rag_parameters", {})
-        try:
-            chunks = search_manuals(query, top_k=3, collection_name=COLLECTION_ACCIDENTS, rag_config=rag_cfg)
-            all_results.extend(chunks)
-        except Exception as e:
-            self.log(f"⚠ Failed to query Arbiter Accident RAG: {e}")
-        return all_results[:5]
-
-    def _build_evaluation_prompt(
-        self,
-        plan: SynthesisPlan,
-        safety_report: SafetyReport,
-        round_number: int,
-        max_rounds: int,
         environment: EnvironmentContext | None = None,
-        previous_directives: RevisionDirective | None = None,
-    ) -> str:
-        """Build the LLM evaluation prompt for the Arbiter."""
-        plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
-        report_json = safety_report.model_dump_json(indent=2, exclude={"raw_response"})
-        env_json = environment.model_dump_json(indent=2) if environment else "{}"
-        
-        directives_json = previous_directives.model_dump_json(indent=2) if previous_directives else "None"
-        is_master = environment.is_master_researcher if environment else False
-        
-        tier = (environment.safety_tier if environment else "INDUSTRIAL").upper()
-        advisory_map = {
-            "ACADEMIC": "⚠️ MODE: ACADEMIC (Standard Review). Balance safety with educational agility.",
-            "INDUSTRIAL": "🚫 MODE: INDUSTRIAL (Zero Tolerance). Prioritize scale-up stability and containment integrity.",
-            "RESEARCH": "🔬 MODE: RESEARCH (Expert Review). Focus on mechanistic stability and unknown intermediates."
-        }
-        advisory = advisory_map.get(tier, advisory_map["INDUSTRIAL"])
-        
-        master_note = ""
-        if is_master:
-            master_note = "\n### 👑 MASTER RESEARCHER DETECTED\nThe operator is a highly experienced researcher. You may apply more nuanced thresholding for non-critical risks.\n"
+        previous_rejection_reasoning: str | None = None,
+        **kwargs: Any,
+    ) -> ConsensusDecision:
+        """Execute the consensus arbitration logic."""
+        if environment is None:
+            environment = EnvironmentContext()
 
-        return (
-            f"## Debate Round {round_number} of {max_rounds}\n\n"
-            f"### {advisory}\n"
-            f"{master_note}\n"
-            f"## Proposed Synthesis Plan\n```json\n{plan_json}\n```\n\n"
-            f"## Safety Committee Report\n```json\n{report_json}\n```\n\n"
-            f"## Previous Round Directives (To be verified)\n```json\n{directives_json}\n```\n\n"
-            f"## Laboratory Environment (Current Telemetry)\n```json\n{env_json}\n```\n\n"
-            f"Based on the data above, render your decision. You MUST adhere to the {tier} strictness profile."
+        reports = kwargs.get("safety_reports", [])
+        is_master = kwargs.get("is_master_researcher", False)
+        round_num = kwargs.get("round_num", 1)
+
+        self.log(f"Arbiter assessing {len(reports)} safety reports (Round {round_num})...")
+
+        # 1. Historical Accident RAG Lookup
+        rag_cfg = self.physics_config.get("rag_parameters", {})
+        accident_context = ""
+        try:
+            # Query for objective and reagents
+            query = f"accidents and explosions involving {plan.objective}"
+            chunks = search_manuals(query, top_k=3, collection_name=COLLECTION_ACCIDENTS, rag_config=rag_cfg)
+            if chunks:
+                accident_context = "\n### Historical Accident Reports:\n" + "\n".join([f"- {c}" for c in chunks])
+        except Exception as e:
+            self.log(f"⚠ Failed to query Accident RAG: {e}")
+
+        # 2. Build User Prompt
+        reports_json = "\n".join([r.model_dump_json(indent=2) for r in reports])
+        user_message = (
+            f"## Synthesis Plan\n{plan.model_dump_json(indent=2)}\n\n"
+            f"## Safety Committee Reports\n{reports_json}\n\n"
+            f"## Additional Context\n"
+            f"- Round Number: {round_num}\n"
+            f"- Master Researcher: {is_master}\n"
+            f"{accident_context}"
         )
+
+        # 3. Call Claude for high-reasoning arbitration
+        raw = await self.acall_anthropic(
+            system_prompt=self.get_system_prompt(),
+            user_message=user_message,
+            model=self.config.arbiter_model,
+            temperature=0.0,  # Strictness
+        )
+
+        # 4. Parse and Calculate Risk Entropy
+        try:
+            parsed = self.parse_json_response(raw)
+
+            # Weight-based entropy normalization (Centralized Weights)
+            weights = self.physics_config.get("reasoning_weights", {
+                "physical_risk": 0.4,
+                "toxicological_risk": 0.4,
+                "regulatory_risk": 0.2
+            })
+            scorecard = parsed.get("safety_scorecard", {})
+            p_risk = scorecard.get("physical_risk", 50) * weights["physical_risk"]
+            t_risk = scorecard.get("toxicological_risk", 50) * weights["toxicological_risk"]
+            r_risk = scorecard.get("regulatory_risk", 50) * weights["regulatory_risk"]
+            risk_entropy = (p_risk + t_risk + r_risk) / 100.0
+
+            decision_val = parsed.get("decision", "escalate").lower()
+            
+            # Dynamic adjustment based on risk entropy
+            if risk_entropy > 0.85 and decision_val == "approve":
+                self.log(f"‼ Risk Entropy too high ({risk_entropy:.2f}). Overriding APPROVE to ESCALATE.")
+                decision_val = "escalate"
+
+            # Revision Directives
+            directives = None
+            if decision_val == "reject" and "revision_directives" in parsed:
+                d_data = parsed["revision_directives"]
+                directives = RevisionDirective(
+                    must_remove=d_data.get("must_remove", []),
+                    must_add=d_data.get("must_add", []),
+                    must_modify=d_data.get("must_modify", []),
+                    reasoning=d_data.get("reasoning", "Required for safety compliance."),
+                )
+
+            # Action Directives (Phase 27)
+            actions = []
+            for act in parsed.get("recommended_actions", []):
+                actions.append(ActionDirective(
+                    tag=ActionTag(act.get("tag", "notify")),
+                    target=act.get("target", "all"),
+                    intensity=float(act.get("intensity", 0.5)),
+                    reasoning=act.get("reasoning", "Recommended by Arbiter."),
+                ))
+
+            decision = ConsensusDecision(
+                decision=decision_val,
+                reasoning=parsed.get("reasoning", ""),
+                human_alert_message=parsed.get("human_alert_message", ""),
+                risk_entropy=round(risk_entropy, 3),
+                revision_directives=directives,
+                recommended_actions=actions,
+                safety_scorecard=scorecard,
+                raw_response=raw,
+            )
+
+        except (AgentError, Exception) as exc:
+            self.log(f"⚠ Arbitration parsing error: {exc}")
+            decision = ConsensusDecision(
+                decision="escalate",
+                reasoning=f"Critical system failure in Arbiter parsing: {exc}",
+                human_alert_message="SYSTEM ERROR: Arbiter output malformed. Manual override required.",
+                risk_entropy=1.0,
+                raw_response=raw,
+            )
+
+        return decision

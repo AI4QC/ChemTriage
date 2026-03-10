@@ -107,11 +107,9 @@ class ToxicologistAgent(BaseAgent):
         self.log("Reviewing synthesis plan for safety risks...")
 
         # 0. Benign Whitelist Bypass (Scaling/Externalization)
-        whitelist_path = Path(__file__).parent.parent / "data" / "benign_whitelist.txt"
-        if whitelist_path.exists():
-            with open(whitelist_path, "r") as f:
-                benign_whitelist = {line.strip().lower() for line in f if line.strip()}
-        else:
+        benign_whitelist = set(self.physics_config.get("benign_whitelist", []))
+        if not benign_whitelist:
+            # Absolute fallback if config is missing
             benign_whitelist = {"water", "h2o", "sodium chloride", "nacl", "sucrose", "sugar"}
             
         reagent_names_lower = {r.name.lower() for r in plan.all_reagents}

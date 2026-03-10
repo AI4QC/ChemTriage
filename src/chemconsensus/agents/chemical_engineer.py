@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
@@ -17,43 +18,6 @@ from chemconsensus.models.schemas import (
 from chemconsensus.tools.simulator import run_simulation
 from chemconsensus.tools.reagent_cache import ReagentCache
 
-SYSTEM_PROMPT = """\
-You are a Chemical Engineer Agent on the Safety Committee for chemical synthesis review.
-Your role is exclusively focused on *physical, thermodynamic, and mechanistic* risks.
-You are the "Scientific Kernel" of the system, anchoring reviews in reaction energetics, radical stability, and DFT-informed heuristics rather than textualheuristics alone.
-
-You will be provided:
-1. A synthesis plan (JSON).
-2. Physical simulation results from the "Digital Twin" engine (RDKit SMARTS + Mechanistic Priors).
-   Look for: MECHANISTIC_INSTABILITY (Azides, Peroxides, etc.), ENERGETIC_UNSTABLE (high BDE penalty sums), and ML_SCIENTIFIC_KERNEL_ALERT (stability scores < 0.3).
-3. Scale-Aware Energy Potential (Total Joules).
-4. Real-time Energy Balance (Energy Residue). If `energy_residue_w` in the EnvironmentContext is high, it implies an **UNKNOWN SIDE-REACTION** or unexpected exotherm that was not modeled in the original plan. This is a CRITICAL physical anomaly.
-5. Rheological/Viscosity Coupling. If `viscosity_pa_s` increases significantly (e.g., > 0.1 Pa·s), the heat transfer coefficient (U) drops significantly ($U \propto \eta^{-0.14}$), leading to dangerous heat accumulation even if the exotherm density is moderate.
-
-You MUST return a JSON object with EXACTLY this schema:
-{
-  "overall_risk": "low" | "medium" | "high" | "critical",
-  "is_safe": true | false,
-  "summary": "string - anchoring the critique in reaction energetics, radical manifolds, and physical containment limits",
-  "issues": [
-    {
-      "description": "string - mechanistic hazard (e.g., 'Unstable radical intermediate predicted by DFT-priors' or 'Thermal runaway potential > 50kJ')",
-      "risk_level": "low" | "medium" | "high" | "critical",
-      "affected_step": null | integer,
-      "affected_reagent": "string",
-      "recommendation": "string - BLAST SHIELDING, radical inhibitors, or micro-scale restriction",
-      "evidence": "string - specific SMARTS match or Joule potential calculation"
-    }
-  ]
-}
-
-Important rules:
-- Be the "Hard Science" anchor. If the simulator flags a mechanistic instability, it overrides common literature heuristics.
-- Advocate for BLAST SHIELDING or MICRO-SCALE (< 50mg) for any energetically unstable manifolds.
-- Ensure 'CRITICAL' risk is used for high-energy density materials (HEDM) that cannot be safely managed in standard glass.
-- Return ONLY valid JSON.
-"""
-
 class ChemicalEngineerAgent(BaseAgent):
     """Review synthesis plans for thermodynamic and kinetic feasibility.
     
@@ -64,6 +28,50 @@ class ChemicalEngineerAgent(BaseAgent):
 
     def __init__(self, config: Config):
         super().__init__(config, name="⚙️ ChemEngineer", agent_key="chemical_engineer")
+
+    def get_system_prompt(self) -> str:
+        """Dynamically generate the ChemEngineer's system prompt with current thresholds."""
+        agent_cfg = self.physics_config.get("agent_thresholds", {})
+        stability_thresh = agent_cfg.get("stability_detection_threshold", 0.3)
+        rheo_thresh = agent_cfg.get("rheo_risk_threshold_pa_s", 0.1)
+        anomaly_thresh = agent_cfg.get("anomaly_threshold_w", 5.0)
+        
+        return f"""\
+You are a Chemical Engineer Agent on the Safety Committee for chemical synthesis review.
+Your role is exclusively focused on *physical, thermodynamic, and mechanistic* risks.
+You are the "Scientific Kernel" of the system, anchoring reviews in reaction energetics, radical stability, and DFT-informed heuristics rather than textual heuristics alone.
+
+You will be provided:
+1. A synthesis plan (JSON).
+2. Physical simulation results from the "Digital Twin" engine (RDKit SMARTS + Mechanistic Priors).
+   Look for: MECHANISTIC_INSTABILITY (Azides, Peroxides, etc.), ENERGETIC_UNSTABLE (high BDE penalty sums), and ML_SCIENTIFIC_KERNEL_ALERT (stability scores < {stability_thresh}).
+3. Scale-Aware Energy Potential (Total Joules).
+4. Real-time Energy Balance (Energy Residue). If `energy_residue_w` in the EnvironmentContext is high (>{anomaly_thresh}W), it implies an **UNKNOWN SIDE-REACTION** or unexpected exotherm that was not modeled in the original plan. This is a CRITICAL physical anomaly.
+5. Rheological/Viscosity Coupling. If `viscosity_pa_s` increases significantly (e.g., > {rheo_thresh} Pa·s), the heat transfer coefficient (U) drops significantly ($U \\propto \\eta^{-0.14}$), leading to dangerous heat accumulation even if the exotherm density is moderate.
+
+You MUST return a JSON object with EXACTLY this schema:
+{{
+  "overall_risk": "low" | "medium" | "high" | "critical",
+  "is_safe": true | false,
+  "summary": "string - anchoring the critique in reaction energetics, radical manifolds, and physical containment limits",
+  "issues": [
+    {{
+      "description": "string - mechanistic hazard (e.g., 'Unstable radical intermediate predicted by DFT-priors' or 'Thermal runaway potential > 50kJ')",
+      "risk_level": "low" | "medium" | "high" | "critical",
+      "affected_step": null | integer,
+      "affected_reagent": "string",
+      "recommendation": "string - BLAST SHIELDING, radical inhibitors, or micro-scale restriction",
+      "evidence": "string - specific SMARTS match or Joule potential calculation"
+    }}
+  ]
+}}
+
+Important rules:
+- Be the "Hard Science" anchor. If the simulator flags a mechanistic instability, it overrides common literature heuristics.
+- Advocate for BLAST SHIELDING or MICRO-SCALE (< 50mg) for any energetically unstable manifolds.
+- Ensure 'CRITICAL' risk is used for high-energy density materials (HEDM) that cannot be safely managed in standard glass.
+- Return ONLY valid JSON.
+"""
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Chemical Engineer."""
@@ -77,21 +85,7 @@ class ChemicalEngineerAgent(BaseAgent):
         cache: ReagentCache | None = None,
         **kwargs: Any,
     ) -> SafetyReport:
-        """Execute the thermodynamic safety review for a given synthesis plan.
-        
-        This method triggers a physical simulation (RDKit SMARTS + Heuristics)
-        to identify exothermic runoff, gas evolution, or radical instability,
-        and uses the LLM to interpret these results in the lab context.
-        
-        Args:
-            plan: The proposed synthesis plan.
-            environment: Optional laboratory context (e.g., cooling capacity).
-            previous_rejection_reasoning: Feedback from previous consensus rounds.
-            cache: Thread-safe reagent property cache.
-            
-        Returns:
-            A detailed SafetyReport focused on physical/mechanistic risks.
-        """
+        """Execute the thermodynamic safety review for a given synthesis plan."""
         if environment is None:
             environment = EnvironmentContext()
 
@@ -105,11 +99,10 @@ class ChemicalEngineerAgent(BaseAgent):
         
         sim_results, trajectory = await run_simulation(steps_data, iterations=10)
         
-        # Phase 16 Scale-Awareness: Estimate total energy potential
+        # Scale-Awareness: Estimate total energy potential
         from chemconsensus.tools.reaction import estimate_reaction_energy
         plan_reagents = plan.all_reagents
         if not plan_reagents:
-            # Fallback: Aggregate from steps
             plan_reagents = []
             for s in plan.steps:
                 plan_reagents.extend(s.reagents)
@@ -118,10 +111,8 @@ class ChemicalEngineerAgent(BaseAgent):
         total_joules = estimate_reaction_energy(all_reagent_strings, self.physics_config)
 
         # Calculate confidence based on Monte Carlo variance
-        # conf = exp(-0.05 * mean_std_dev)
         total_std_dev = sum(t.get("temp_std_dev", 0.0) for t in trajectory)
         mean_std_dev = total_std_dev / len(trajectory) if trajectory else 0.0
-        import math
         confidence_score = math.exp(-0.05 * mean_std_dev)
         
         if sim_results:
@@ -134,10 +125,10 @@ class ChemicalEngineerAgent(BaseAgent):
 
         # 3. Call LLM
         raw = await self.acall_llm(
-            system_prompt=SYSTEM_PROMPT,
+            system_prompt=self.get_system_prompt(),
             user_message=user_message,
             model=self.config.toxicologist_model or self.config.arbiter_model,
-            temperature=0.2, # Low temp for physics enforcement
+            temperature=0.2,
         )
 
         # 4. Parse response
@@ -192,10 +183,13 @@ class ChemicalEngineerAgent(BaseAgent):
         env_json = environment.model_dump_json(indent=2)
         sim_json = json.dumps(sim_results, indent=2, ensure_ascii=False)
 
-        # Phase 38: Generalized Scale Thresholds
         scale_cfg = self.physics_config.get("scale_thresholds", {})
         m_j = scale_cfg.get("micro_joules", 500.0)
         l_j_max = scale_cfg.get("lab_joules_max", 50000.0)
+
+        agent_cfg = self.physics_config.get("agent_thresholds", {})
+        anomaly_thresh = agent_cfg.get("anomaly_threshold_w", 5.0)
+        rheo_thresh = agent_cfg.get("rheo_risk_threshold_pa_s", 0.1)
 
         prompt = (
             f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"
@@ -210,8 +204,8 @@ class ChemicalEngineerAgent(BaseAgent):
             f"## Energy Balance Analysis\n"
             f"- Real-time Energy Residue: {environment.energy_residue_w:.2f} Watts\n"
             f"- Current Viscosity: {environment.viscosity_pa_s:.4f} Pa·s\n"
-            f"- STATUS: {'⚠️ ANOMALY DETECTED: UNKNOWN SIDE-REACTION POSSIBLE' if environment.energy_residue_w > self.config.anomaly_threshold_w else 'ENERGY BALANCE NOMINAL'}\n"
-            f"- RHEOLOGICAL RISK: {'HIGH (Cooling efficiency significantly degraded by viscosity)' if environment.viscosity_pa_s > self.config.rheo_risk_threshold_pa_s else 'LOW (Newtonian-like flow)'}\n\n"
+            f"- STATUS: {'⚠️ ANOMALY DETECTED: UNKNOWN SIDE-REACTION POSSIBLE' if environment.energy_residue_w > anomaly_thresh else 'ENERGY BALANCE NOMINAL'}\n"
+            f"- RHEOLOGICAL RISK: {'HIGH (Cooling efficiency significantly degraded by viscosity)' if environment.viscosity_pa_s > rheo_thresh else 'LOW (Newtonian-like flow)'}\n\n"
         )
         
         if previous_rejection_reasoning:

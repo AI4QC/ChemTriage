@@ -16,61 +16,7 @@ logger = logging.getLogger(__name__)
 # ── Hazard classification keywords ──────────────────────────────
 # Each tuple is (category, keywords). Order matters — first match wins.
 # Keywords use WORD-BOUNDARY matching (see _matches_any).
-_HAZARD_RULES: list[tuple[str, list[str]]] = [
-    ("Acid", [
-        "sulfuric acid", "hydrochloric acid", "nitric acid", "phosphoric acid",
-        "acetic acid", "trifluoroacetic acid", "hydrofluoric acid",
-        "hydrobromic acid", "perchloric acid", "formic acid",
-        "hydrogen chloride", "hydrogen bromide", "hydrogen fluoride",
-        "p-toluenesulfonic", "tosic",
-    ]),
-    ("Base", [
-        "sodium hydroxide", "potassium hydroxide", "lithium hydroxide",
-        "calcium hydroxide", "barium hydroxide", "ammonium hydroxide",
-        "ammonia", "triethylamine", "diisopropylethylamine", "pyridine",
-        "n-butyllithium", "t-butyllithium", "sec-butyllithium",
-        "lithium diisopropylamide", "lda", "sodium hydride",
-    ]),
-    ("Strong Oxidizer", [
-        "potassium permanganate", "sodium permanganate",
-        "hydrogen peroxide", "potassium peroxide", "sodium peroxide",
-        "potassium nitrate", "sodium nitrate", "ammonium nitrate",
-        "potassium chlorate", "sodium chlorate",
-        "potassium perchlorate", "sodium perchlorate",
-        "potassium chromate", "potassium dichromate",
-        "chromium trioxide", "osmium tetroxide",
-        "m-cpba", "meta-chloroperoxybenzoic",
-        "potassium persulfate", "sodium persulfate",
-        "ceric ammonium nitrate",
-    ]),
-    ("Water Reactive", [
-        "sodium metal", "potassium metal", "lithium metal", "cesium metal",
-        "lithium aluminum hydride", "lithium aluminium hydride", "lialh4",
-        "sodium borohydride", "nabh4",
-        "calcium hydride", "potassium hydride",
-        "grignard", "magnesium turnings",
-        "butyllithium", "dibal-h", "diisobutylaluminium hydride",
-    ]),
-    ("Organic Solvent", [
-        "diethyl ether", "tetrahydrofuran", "thf", "1,4-dioxane", "dioxane",
-        "hexane", "hexanes", "pentane", "heptane", "petroleum ether",
-        "toluene", "benzene", "xylene",
-        "methanol", "ethanol", "isopropanol", "1-butanol", "2-propanol",
-        "acetone", "methyl ethyl ketone", "mek",
-        "ethyl acetate", "dichloromethane", "dcm", "chloroform",
-        "dimethylformamide", "dmf", "dimethyl sulfoxide", "dmso",
-        "acetonitrile", "1-methyl-2-pyrrolidinone", "nmp",
-    ]),
-    ("Polar Organic", [
-        "ethylene glycol", "glycerol", "propylene glycol",
-        "polyethylene glycol", "peg",
-        "diethylene glycol", "triethylene glycol",
-        "acetic anhydride", "propionic anhydride",
-    ]),
-    ("Water", [
-        "water", "deionized water", "distilled water", "aqueous", "brine",
-    ]),
-]
+# Note: _HAZARD_RULES moved to physics_engine.json for Phase 38+ generalization.
 
 
 def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: dict[str, Any] | None = None) -> str:
@@ -88,14 +34,14 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
     all_names = [r_lower] + synonyms
 
     # Check against curated rules using full-phrase matching
-    for category, keywords in _HAZARD_RULES:
+    hazard_rules = physics_config.get("hazard_rules", [])
+    for category, keywords in hazard_rules:
         for kw in keywords:
             for name in all_names:
                 # Exact match or the keyword appears as a distinct phrase
                 if name == kw or kw in name.split(";"):
                     return category
                 # Check if keyword is a complete word/phrase within the name
-                # e.g., "ethylene glycol" in "ethylene glycol solution"
                 idx = name.find(kw)
                 if idx != -1:
                     # Verify word boundaries

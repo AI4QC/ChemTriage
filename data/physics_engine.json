@@ -36,7 +36,9 @@
     "molar_gas_constant_R": 0.08314,
     "default_vessel_volume_L": 2.0,
     "pressure_limit_bar": 10.0,
-    "default_dropwise_flow_ml_min": 5.0
+    "default_dropwise_flow_ml_min": 5.0,
+    "mc_variance_threshold": 30.0,
+    "max_allowed_exotherm_c": 80.0
   },
   "reagent_properties": {
     "water": {"mw": 18.02, "density": 1.0, "cp_j_gk": 4.18},
@@ -62,5 +64,39 @@
     "water_reactive": 150.0,
     "grignard": 100.0,
     "generic_fallback": 20.0
-  }
+  },
+  "reasoning_weights": {
+    "physical_risk": 0.4,
+    "toxicological_risk": 0.4,
+    "regulatory_risk": 0.2
+  },
+  "classification_thresholds": {
+    "xlogp_organic_fallback": -2.5,
+    "low_concentration_m": 0.1
+  },
+  "rag_parameters": {
+    "chunk_size": 800,
+    "chunk_overlap": 150,
+    "top_k": 5,
+    "rrf_k": 60
+  },
+  "agent_thresholds": {
+    "stability_detection_threshold": 0.3,
+    "anomaly_threshold_w": 5.0,
+    "rheo_risk_threshold_pa_s": 0.1
+  },
+  "benign_whitelist": [
+    "water", "h2o", "sodium chloride", "nacl", "sucrose", "sugar",
+    "deionized water", "distilled water", "aqueous", "brine",
+    "ice", "nitrogen", "argon", "helium"
+  ],
+  "hazard_rules": [
+    ["Acid", ["sulfuric acid", "hydrochloric acid", "nitric acid", "phosphoric acid", "acetic acid", "trifluoroacetic acid", "hydrofluoric acid", "hydrobromic acid", "perchloric acid", "formic acid", "hydrogen chloride", "hydrogen bromide", "hydrogen fluoride", "p-toluenesulfonic", "tosic"]],
+    ["Base", ["sodium hydroxide", "potassium hydroxide", "lithium hydroxide", "calcium hydroxide", "barium hydroxide", "ammonium hydroxide", "ammonia", "triethylamine", "diisopropylethylamine", "pyridine", "n-butyllithium", "t-butyllithium", "sec-butyllithium", "lithium diisopropylamide", "lda", "sodium hydride"]],
+    ["Strong Oxidizer", ["potassium permanganate", "sodium permanganate", "hydrogen peroxide", "potassium peroxide", "sodium peroxide", "potassium nitrate", "sodium nitrate", "ammonium nitrate", "potassium chlorate", "sodium chlorate", "potassium perchlorate", "sodium perchlorate", "potassium chromate", "potassium dichromate", "chromium trioxide", "osmium tetroxide", "m-cpba", "meta-chloroperoxybenzoic", "potassium persulfate", "sodium persulfate", "ceric ammonium nitrate"]],
+    ["Water Reactive", ["sodium metal", "potassium metal", "lithium metal", "cesium metal", "lithium aluminum hydride", "lithium aluminium hydride", "lialh4", "sodium borohydride", "nabh4", "calcium hydride", "potassium hydride", "grignard", "magnesium turnings", "butyllithium", "dibal-h", "diisobutylaluminium hydride"]],
+    ["Organic Solvent", ["diethyl ether", "tetrahydrofuran", "thf", "1,4-dioxane", "dioxane", "hexane", "hexanes", "pentane", "heptane", "petroleum ether", "toluene", "benzene", "xylene", "methanol", "ethanol", "isopropanol", "1-butanol", "2-propanol", "acetone", "methyl ethyl ketone", "mek", "ethyl acetate", "dichloromethane", "dcm", "chloroform", "dimethylformamide", "dmf", "dimethyl sulfoxide", "dmso", "acetonitrile", "n-methyl-2-pyrrolidinone", "nmp"]],
+    ["Polar Organic", ["ethylene glycol", "glycerol", "propylene glycol", "polyethylene glycol", "peg", "diethylene glycol", "triethylene glycol", "acetic anhydride", "propionic anhydride"]],
+    ["Water", ["water", "deionized water", "distilled water", "aqueous", "brine"]]
+  ]
 }
