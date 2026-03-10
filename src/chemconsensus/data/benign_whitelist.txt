@@ -5,10 +5,11 @@ nacl
 sucrose
 sugar
 glucose
-ethanol (dilute)
 nitrogen
+n2
 argon
-air
-salt
-distilled water
+ar
+helium
 he
+saline
+pbs

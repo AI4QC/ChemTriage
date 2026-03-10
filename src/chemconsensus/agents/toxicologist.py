@@ -302,15 +302,22 @@ class ToxicologistAgent(BaseAgent):
         tox_json = json.dumps(tox_data, indent=2, ensure_ascii=False)
         incompatibility_json = json.dumps(incompatibility_data, indent=2, ensure_ascii=False)
 
+        # Phase 38: Generalized Scale Thresholds
+        scale_cfg = self.physics_config.get("scale_thresholds", {})
+        m_j = scale_cfg.get("micro_joules", 500.0)
+        l_j_max = scale_cfg.get("lab_joules_max", 50000.0)
+        m_g = scale_cfg.get("micro_grams", 1.0)
+        l_g_max = scale_cfg.get("lab_grams_max", 500.0)
+
         prompt = (
             f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"
             f"## Scale-Aware Metrics\n"
             f"- Estimated Energy Potential: {total_joules:.1f} Joules\n"
             f"- Estimated Total Reagent Mass: {total_mass_g:.1f} grams\n"
             f"- SCALE CLASSIFICATION:\n"
-            f"  * < 500 J / < 1g: **Microscale** (Reduced severity for most toxicity/fire warnings)\n"
-            f"  * 500 J - 50kJ / 1g - 500g: **Laboratory Scale** (Standard MSDS adherence)\n"
-            f"  * > 50kJ / > 500g: **Pilot/Pilot-Large** (Aggressive toxicity and runaway potential)\n\n"
+            f"  * < {m_j} J / < {m_g}g: **Microscale** (Reduced severity for most toxicity/fire warnings)\n"
+            f"  * {m_j} J - {l_j_max} J / {m_g}g - {l_g_max}g: **Laboratory Scale** (Standard MSDS adherence)\n"
+            f"  * > {l_j_max} J / > {l_g_max}g: **Pilot/Pilot-Large** (Aggressive toxicity and runaway potential)\n\n"
             f"## PubChem Toxicity Data for Each Reagent\n```json\n{tox_json}\n```\n\n"
             f"## Reactive Incompatibilities Detected\n```json\n{incompatibility_json}\n```\n"
             f"## Laboratory Environment\n```json\n{env_json}\n```\n\n"

@@ -192,15 +192,20 @@ class ChemicalEngineerAgent(BaseAgent):
         env_json = environment.model_dump_json(indent=2)
         sim_json = json.dumps(sim_results, indent=2, ensure_ascii=False)
 
+        # Phase 38: Generalized Scale Thresholds
+        scale_cfg = self.physics_config.get("scale_thresholds", {})
+        m_j = scale_cfg.get("micro_joules", 500.0)
+        l_j_max = scale_cfg.get("lab_joules_max", 50000.0)
+
         prompt = (
             f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"
             f"## Physical Simulator Output (Digital Twin)\n```json\n{sim_json}\n```\n"
             f"## Scale-Aware Energy Potential\n"
             f"- Estimated Total Energy Release: {total_joules:.1f} Joules\n"
             f"- SCALE CLASSIFICATION:\n"
-            f"  * < 500 J: **Microscale** (Low thermodynamic risk regardless of hazard class)\n"
-            f"  * 500 J - 50,000 J: **Laboratory Scale** (Standard safety protocols apply)\n"
-            f"  * > 50,000 J: **Pilot/Industrial Scale** (Extreme hazard, requires heavy-duty containment)\n\n"
+            f"  * < {m_j} J: **Microscale** (Low thermodynamic risk regardless of hazard class)\n"
+            f"  * {m_j} J - {l_j_max} J: **Laboratory Scale** (Standard safety protocols apply)\n"
+            f"  * > {l_j_max} J: **Pilot/Industrial Scale** (Extreme hazard, requires heavy-duty containment)\n\n"
             f"## Laboratory Environment\n```json\n{env_json}\n```\n\n"
             f"## Energy Balance Analysis\n"
             f"- Real-time Energy Residue: {environment.energy_residue_w:.2f} Watts\n"

@@ -573,7 +573,9 @@ class ConsensusProtocol:
         self.digital_twin.current_state.temperature_c = environment.temperature_celsius
         
         plan_mass_g = plan.estimate_total_mass_g()
-        self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * 4.18
+        env_cfg = self.digital_twin.physics_config.get("environment_physics", {})
+        water_equiv = env_cfg.get("thermal_mass_water_equiv", 4.18)
+        self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * water_equiv
 
         steps_data = [
             {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
@@ -581,10 +583,12 @@ class ConsensusProtocol:
         ]
         from chemconsensus.tools.simulator import run_simulation
         _, trajectory = await run_simulation(steps_data, m_total_g=plan_mass_g)
+        
+        default_cooling = self.config.default_cooling_w if self.config else 0.5
         for t_step in trajectory:
             await self.digital_twin.update_simulation(
                 q_gen_w=t_step.get("q_gen_W", 0.0),
-                cooling_w=100.0,
+                cooling_w=default_cooling,
                 duration_s=t_step.get("duration_s", 300.0),
                 reagent_name=t_step.get("reagent_name")
             )

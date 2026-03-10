@@ -49,5 +49,11 @@
   "machine_learning_priors": {
     "enthalpy_uncertainty_kj_mol": 15.5,
     "stability_detection_threshold": 0.3
+  },
+  "scale_thresholds": {
+    "micro_joules": 500.0,
+    "lab_joules_max": 50000.0,
+    "micro_grams": 1.0,
+    "lab_grams_max": 500.0
   }
 }

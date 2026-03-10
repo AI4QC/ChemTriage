@@ -10,6 +10,7 @@ from typing import Any
 
 from rich.console import Console
 
+from pathlib import Path
 from chemconsensus.config import Config, LLMProvider
 
 console = Console()
@@ -52,6 +53,20 @@ class BaseAgent(ABC):
         self.total_completion_tokens: int = 0
         self.total_tokens: int = 0
         self.api_calls: int = 0
+        
+        # Load physics engine configuration
+        self.physics_config: dict[str, Any] = {}
+        physics_path = Path(__file__).parent.parent / "data" / "physics_engine.json"
+        if not physics_path.exists():
+            # Fallback to absolute or sibling if nested differently
+            physics_path = Path(__file__).parent.parent.parent.parent / "data" / "physics_engine.json"
+            
+        if physics_path.exists():
+            try:
+                with open(physics_path, "r") as f:
+                    self.physics_config = json.load(f)
+            except Exception as e:
+                logger.error(f"Failed to load physics_config: {e}")
 
     def log(self, message: str, style: str = "bold") -> None:
         """Log a message with the agent's name."""
