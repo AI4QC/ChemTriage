@@ -160,10 +160,11 @@ class DigitalTwin:
             env = self.physics_config.get("environment_physics", {})
             water_equiv = env.get("thermal_mass_water_equiv", 4.18)
             
-            # 0. Update volume and thermal mass (Phase 22)
+            # 0. Update volume and thermal mass (Phase 22 / Phase 35 baseline)
             volume_added_ml = (addition_rate_ml_min / 60.0) * duration_s
             new_volume_ml = self.current_state.reactor_volume_ml + volume_added_ml
             
+            # Use configurable Cp (Phase 35 generalization)
             new_thermal_mass = self.current_state.thermal_mass_j_k + (volume_added_ml * water_equiv)
             
             # Physical Constants

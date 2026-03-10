@@ -353,8 +353,9 @@ class ChemicalSimulator:
         # Convert kJ to J
         q_released_J = abs(dH_rxn) * 1000.0
         
-        # Thermal mass assumptions
-        Cp_avg = 4.18       # J/(g K)
+        # Thermal mass properties (Phase 35: Generalization)
+        thermal_props = self.physics_config.get("thermal_properties", {})
+        Cp_avg = thermal_props.get("default_cp_j_gk", 4.18) # J/(g K)
         
         # --- Phase 31: Non-adiabatic Prediction ---
         u_baseline = self.physics_config.get("environment_physics", {}).get("default_u_val", 5.0)
@@ -372,8 +373,8 @@ class ChemicalSimulator:
         
         # Use k to determine how much of the reaction completes per second
         # For simplicity, treat as pseudo-first order for cooling estimation
-        # q_gen_W = dH * moles * k
-        q_gen_W = abs(dH_rxn) * 1000.0 * k_val 
+        # q_gen_W = dH * moles * k (Phase 35: fixed mole-scaling)
+        q_gen_W = abs(dH_rxn) * 1000.0 * n_moles * k_val 
         
         # Determine duration based on 99% conversion: t = -ln(0.01)/k
         duration_s = min(3600.0, max(1.0, -math.log(0.01) / max(k_val, 1e-9)))
@@ -460,6 +461,14 @@ class ChemicalSimulator:
         
         # Heuristic adjusters
         low_reagents = [r.lower() for r in reagents]
+        
+        # --- Phase 35: Catalyst Detection ---
+        # Catalysts lower Ea effectively
+        catalysts = ["palladium", "pd/c", "platinum", "nickel", "ruphos", "catalyst", "lewis acid", "alcl3"]
+        if any(c in r for r in low_reagents for c in catalysts):
+             ea -= 15.0 # Lower activation barrier
+             log_a += 0.5 # Concentration of catalyst sites
+             
         if any("acid" in r and "hydroxide" in r for r in low_reagents):
              ea = 30.0 # Fast neutralization
              log_a = 10.0

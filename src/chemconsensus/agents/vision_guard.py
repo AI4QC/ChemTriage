@@ -190,7 +190,7 @@ class VisionGuardAgent(BaseAgent):
                 confidence_score=1.0
             )
 
-        user_text = f"Synthesis Plan: {plan.title} - {plan.objective}\nPlease verify the sequence of events shown in the visual stream is safe for this procedure."
+        user_text = f"Synthesis Plan: {plan.title} - {plan.objective}\nPlease verify the sequence of events shown in the **multimodal (visual and auditory)** stream is safe for this procedure. Detect any SOP violations or acoustic anomalies like alarms or leaks."
         
         try:
             response_text = await self.acall_multimodal_llm(
