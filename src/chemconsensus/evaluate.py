@@ -11,7 +11,12 @@ import argparse
 import json
 import sys
 import time
+import logging
 from pathlib import Path
+
+# Configure logging to see simulator output
+logging.basicConfig(level=logging.INFO, format='[%(levelname)s] %(message)s')
+logger = logging.getLogger(__name__)
 
 from rich.console import Console
 from rich.panel import Panel
