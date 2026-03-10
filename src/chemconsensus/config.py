@@ -152,6 +152,12 @@ class Config:
     viscosity_polymer_limit_pa_s: float = 0.5 # Default predicted viscosity for polymerizing steps
     rheo_risk_threshold_pa_s: float = 0.1 # Threshold to flag rheological danger to agents
     mc_variance_threshold: float = 10.0 # Spread in °C to trigger escalation
+    
+    # Phase 36: Stochastic & Hardware Limits
+    vessel_pressure_limit_bar: float = 10.0
+    max_allowed_exotherm_c: float = 50.0
+    auto_acceleration_threshold_pa_s: float = 0.1 # Viscosity at which Trommsdorff starts
+    monte_carlo_iter_predict: int = 5 # Number of samples for stochastic prediction
 
     # Phase 10.5: Spatial Hazard Parameters
     # Decoupling physics from code logic
@@ -306,6 +312,10 @@ class Config:
             viscosity_polymer_limit_pa_s=float(os.getenv("VISCOSITY_POLYMER_LIMIT", "0.5")),
             rheo_risk_threshold_pa_s=float(os.getenv("RHEO_RISK_THRESHOLD", "0.1")),
             mc_variance_threshold=float(os.getenv("MC_VARIANCE_THRESHOLD", "10.0")),
+            vessel_pressure_limit_bar=float(os.getenv("VESSEL_PRESSURE_LIMIT", "10.0")),
+            max_allowed_exotherm_c=float(os.getenv("MAX_EXOTHERM_LIMIT", "50.0")),
+            auto_acceleration_threshold_pa_s=float(os.getenv("AUTO_ACCEL_THRESHOLD", "0.1")),
+            monte_carlo_iter_predict=int(os.getenv("MC_ITER_PREDICT", "5")),
         )
 
     @property

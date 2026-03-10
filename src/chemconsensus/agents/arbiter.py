@@ -56,6 +56,8 @@ Your role is to decide one of three outcomes:
   a human expert must intervene.
 
 - If Physical simulation variance is HIGH (>{self.config.mc_variance_threshold}C spread), you MUST ESCALATE due to physical uncertainty.
+- If predicted temperature rise exceeds the hardware safety limit (>{self.config.max_allowed_exotherm_c}C rise), you MUST REJECT.
+- If predicted pressure exceeds the vessel safety limit (>{self.config.vessel_pressure_limit_bar} bar), you MUST REJECT.
 
 ### OUTPUT SCHEMA (Strict JSON):
 You MUST respond with a JSON object containing:
@@ -96,7 +98,7 @@ Instead of a binary "APPROVE" or "REJECT", use "recommended_actions" to dynamica
 
 ### STRICTNESS PROFILES (Context-Aware Thresholding):
 - **ACADEMIC**: Educational/Standard research. Allow small exotherms (< 50C rise) if handled in a fume hood. Focus on high-consequence tox/explosions.
-- **INDUSTRIAL/PRODUCTION**: Zero tolerance for unmitigated exotherms or gas evolution. Any simulation variance > 5C requires REJECT.
+- **INDUSTRIAL/PRODUCTION**: Zero tolerance for unmitigated exotherms or gas evolution. Any simulation variance > {self.config.mc_variance_threshold}C requires REJECT.
 - **RESEARCH**: Balance mechanistic novelty with safety. Tolerates unknown intermediates if containment and monitoring plans are robust.
 - **DEFAULT**: Use the "INDUSTRIAL" strictness if tier is not specified.
 

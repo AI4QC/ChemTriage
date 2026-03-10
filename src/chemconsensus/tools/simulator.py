@@ -277,7 +277,8 @@ class ChemicalSimulator:
         flow_rate_ml_min: float = 0.0, # 0.0 means bulk addition
         active_interventions: list[ActionDirective] | None = None,
         ambient_temp_override: float | None = None,
-        u_multiplier: float = 1.0
+        u_multiplier: float = 1.0,
+        ea_uncertainty: float = 1.0 # Phase 36: Stochastic perturbation factor
     ) -> dict[str, Any] | None:
         """Deep thermodynamics & kinetics calculation using the solver and remote fetcher."""
         
@@ -369,7 +370,17 @@ class ChemicalSimulator:
         t_kelvin_initial = t_initial + 273.15
         
         # Rate constant k = A * exp(-Ea / RT)
-        k_val = a_factor * math.exp(-ea / (r_gas_kj * t_kelvin_initial))
+        # Phase 36: Apply stochastic uncertainty to Ea
+        k_val = a_factor * math.exp(-(ea * ea_uncertainty) / (r_gas_kj * t_kelvin_initial))
+        
+        # --- Phase 36: Trommsdorff Effect (Auto-acceleration) ---
+        # As viscosity increases, termination reactions slow down, accelerating the rate.
+        viscosity = self._predict_viscosity_increase(step_reagents)
+        visc_threshold = self.config.auto_acceleration_threshold_pa_s if self.config else 0.1
+        if viscosity >= visc_threshold:
+            # Simple exponential acceleration model
+            accel_factor = math.exp(2.0 * (viscosity / visc_threshold - 1.0))
+            k_val *= min(accel_factor, 10.0) # Cap at 10x for stability
         
         # Use k to determine how much of the reaction completes per second
         # For simplicity, treat as pseudo-first order for cooling estimation
@@ -763,6 +774,28 @@ class ChemicalSimulator:
                     if a.tag == ActionTag.MODULATE_FEED:
                         effective_flow = 5.0 # Fixed dropwise for modulation demo
                         
+            # --- Phase 36: Stochastic Monte Carlo Simulation ---
+            iterations = self.config.monte_carlo_iter_predict if self.config else 1
+            t_final_samples = []
+            
+            for _ in range(iterations):
+                # Sample Ea within +/- 10%
+                ea_p = 1.0 + ( (random.random() - 0.5) * 0.2 )
+                m_noise = 1.0 + ( (random.random() - 0.5) * 0.1 )
+                
+                s_thermo = await self.calculate_adiabatic_temp_rise(
+                    reagents, temp, 
+                    m_total_g=m_total_g * mass_noise * m_noise,
+                    flow_rate_ml_min=effective_flow,
+                    active_interventions=active_interventions,
+                    ambient_temp_override=ambient_temp_override,
+                    u_multiplier=u_multiplier,
+                    ea_uncertainty=ea_p
+                )
+                if s_thermo:
+                    t_final_samples.append(s_thermo["t_final_C"])
+
+            # Baseline calculation
             thermo_res = await self.calculate_adiabatic_temp_rise(
                 reagents, temp, 
                 m_total_g=m_total_g * mass_noise,
@@ -771,6 +804,12 @@ class ChemicalSimulator:
                 ambient_temp_override=ambient_temp_override,
                 u_multiplier=u_multiplier
             )
+            
+            if thermo_res and t_final_samples:
+                mean_t = sum(t_final_samples) / len(t_final_samples)
+                variance = sum((x - mean_t)**2 for x in t_final_samples) / len(t_final_samples)
+                thermo_res["t_std_dev"] = round(math.sqrt(variance), 2)
+                thermo_res["t_max_predicted"] = round(max(t_final_samples), 1)
             
             if thermo_res:
                 # Perturb the result slightly by noise factor
