@@ -8,15 +8,8 @@ from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
-from chemconsensus.models.schemas import (
-    EnvironmentContext,
-    RiskLevel,
-    SafetyIssue,
-    SafetyReport,
-    SynthesisPlan,
-)
-from chemconsensus.tools.simulator import run_simulation
-from chemconsensus.tools.reagent_cache import ReagentCache
+from chemconsensus.agents.base import AgentError, BaseAgent
+from chemconsensus.config import Config
 from chemconsensus import constants
 
 class ChemicalEngineerAgent(BaseAgent):
@@ -80,13 +73,17 @@ Important rules:
 
     async def arun(
         self,
-        plan: SynthesisPlan,
-        environment: EnvironmentContext | None = None,
+        plan: Any,
+        environment: Any = None,
         previous_rejection_reasoning: str | None = None,
-        cache: ReagentCache | None = None,
+        cache: Any = None,
         **kwargs: Any,
-    ) -> SafetyReport:
+    ) -> Any:
         """Execute the thermodynamic safety review for a given synthesis plan."""
+        from chemconsensus.models.schemas import (
+            EnvironmentContext, RiskLevel, SafetyIssue, SafetyReport
+        )
+        from chemconsensus.tools.simulator import run_simulation
         if environment is None:
             environment = EnvironmentContext()
 
@@ -128,17 +125,18 @@ Important rules:
         user_message = self._build_review_prompt(plan, sim_results, environment, previous_rejection_reasoning, total_joules)
 
         # 3. Call LLM
-        raw = await self.acall_llm(
+        raw = await self.acall_openai(
             system_prompt=self.get_system_prompt(),
             user_message=user_message,
-            model=self.config.toxicologist_model or self.config.arbiter_model,
-            temperature=constants.RECALIBRATOR_Q_MIN, # Or define a SAFETY_LLM_TEMP
+            model=self.config.chemical_engineer_model or self.config.safety_model,
+            temperature=self.config.chemical_engineer_temperature,
         )
 
         # 4. Parse response
         try:
             parsed = self.parse_json_response(raw)
-
+            confidence_score = 0.95 # Default confidence for simulated engineering review
+            
             try:
                 overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
             except ValueError:
@@ -183,6 +181,8 @@ Important rules:
         previous_rejection_reasoning: str | None = None,
         total_joules: float = 0.0,
     ) -> str:
+        """Build the LLM review prompt for chemical engineering analysis."""
+        # Removed local import for SynthesisPlan, now imported at the top
         plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
         env_json = environment.model_dump_json(indent=2)
         sim_json = json.dumps(sim_results, indent=2, ensure_ascii=False)

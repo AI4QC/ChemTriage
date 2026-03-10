@@ -43,6 +43,7 @@ from chemconsensus.iot.gateway import BaseIoTGateway
 from chemconsensus.iot.notifier import WeChatNotifier
 from chemconsensus.iot.digital_twin import DigitalTwin
 from chemconsensus.tools.recalibrator import RealTimeRecalibrator
+from chemconsensus.cost_estimator import estimate_consensus_cost, get_pricing
 
 console = Console()
 
@@ -90,9 +91,7 @@ class ConsensusProtocol:
             with open(p_path, "r") as f:
                 p_config = json.load(f)
                 
-        self.recalibrator = RealTimeRecalibrator(
-            u_baseline=p_config.get("environment_physics", {}).get("u_val_baseline", constants.DEFAULT_U_VALUE)
-        )
+        # Digital Twin handles its own recalibrator in Phase 6
         
         # Automatically initialize WeChat notifier if URL or App credentials provided in config
         if notifier:
@@ -143,6 +142,34 @@ class ConsensusProtocol:
             agents.append(agent_cls(self.config))
             
         return agents
+
+    def _calculate_actual_cost(self) -> float:
+        """Calculate total USD cost across all agents based on actual token usage."""
+        total_cost = 0.0
+        
+        # Collect all agents involved in the session
+        agents = [self.planner, self.arbiter] + self.safety_committee
+        
+        for agent in agents:
+            # We need the model for each agent to look up its pricing
+            # For now, we assume the model hasn't changed since initialization
+            # or we pull it from the config. 
+            # A more robust way would be to track pricing per call in BaseAgent.
+            model = getattr(agent._get_agent_config(), 'model', None)
+            if not model:
+                # Fallback to defaults
+                if agent.agent_key == "planner": model = self.config.planner_model
+                elif agent.agent_key == "arbiter": model = self.config.arbiter_model
+                else: model = self.config.safety_model
+            
+            pricing = get_pricing(model, self.planner.physics_config)
+            agent_cost = (
+                (agent.total_prompt_tokens / 1000.0 * pricing["input"]) +
+                (agent.total_completion_tokens / 1000.0 * pricing["output"])
+            )
+            total_cost += agent_cost
+            
+        return round(total_cost, constants.DEFAULT_COST_PRECISION)
 
     async def get_whatif_trajectory(
         self, 
@@ -207,6 +234,31 @@ class ConsensusProtocol:
                 border_style="cyan",
             )
         )
+
+        # Phase 0: Cost Estimation & Budget Check
+        console.rule("[bold cyan]Phase 0: Budget Governance[/bold cyan]")
+        estimate = estimate_consensus_cost(
+            n_entries=1,
+            planner_model=self.config.planner_model,
+            safety_model=self.config.safety_model,
+            arbiter_model=self.config.arbiter_model,
+            physics_config=self.planner.physics_config
+        )
+        
+        budget_limit = getattr(environment, "budget_usd", constants.DEFAULT_COST_THRESHOLD_USD)
+        
+        if estimate.estimated_cost_usd > budget_limit:
+             console.print(f"  [bold red]🚨 BUDGET EXCEEDED (Estimated: ${estimate.estimated_cost_usd:.4f}, Limit: ${budget_limit:.4f})[/bold red]")
+             return ConsensusResult(
+                 decision=ConsensusDecision.ESCALATE,
+                 rounds_taken=0,
+                 final_plan=None,
+                 arbiter_reasoning=f"Consensus aborted: Estimated API cost (${estimate.estimated_cost_usd:.4f}) exceeds budget limit (${budget_limit:.4f}).",
+                 human_alert_message="BUDGET LIMIT REACHED: Safety audit aborted to prevent excessive API charges.",
+                 estimated_cost_usd=estimate.estimated_cost_usd
+             )
+        
+        console.print(f"  [green]Budget Check Passed: Estimated cost ${estimate.estimated_cost_usd:.4f} (Limit: ${budget_limit:.4f})[/green]")
 
         # Phase 1: Planner generates initial plan
         console.rule("[bold cyan]Phase 1: Plan Generation[/bold cyan]")
@@ -318,6 +370,13 @@ class ConsensusProtocol:
                 {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
                 for s in plan.steps
             ]
+            
+            # Phase 7: Engine Override from additional_constraints
+            engine_override = None
+            for constraint in environment.additional_constraints:
+                if constraint.startswith("FORCE_ENGINE:"):
+                    engine_override = constraint.split(":")[1].lower()
+                    break
             # Phase 27: Persistent Interventions
             if round_num == 1:
                 active_interventions = []
@@ -327,7 +386,9 @@ class ConsensusProtocol:
                 steps_data, 
                 m_total_g=plan_mass_g, 
                 iterations=self.config.monte_carlo_iterations,
-                active_interventions=active_interventions
+                active_interventions=active_interventions,
+                u_multiplier=u_multiplier if 'u_multiplier' in locals() else 1.0,
+                engine=engine_override
             )
             
             for t_step in trajectory:
@@ -338,6 +399,16 @@ class ConsensusProtocol:
                 )
             
             latest = self.digital_twin.get_latest_telemetry()
+            
+            # Phase 26/6: Bayesian Feedback Loop Calibration
+            # If valid sensor data exists, perform calibration
+            await self.digital_twin.calibrate(
+                actual_temp=environment.temperature_celsius, # In live mode this comes from sensors
+                dt_seconds=self.config.simulation_dt
+            )
+            
+            u_multiplier = self.digital_twin.u_val / self.digital_twin.u_val_baseline
+            
             std_dev = trajectory[-1].get("temp_std_dev", constants.DEFAULT_RISK_VAL) if trajectory else constants.DEFAULT_ENERGY_W
             console.print(f"  [bold green]Feedback Loop: Lab state updated (T={latest['temp']}°C, StdDev={std_dev}°C)[/bold green]")
             # Sync environment with digital twin for agents
@@ -346,28 +417,7 @@ class ConsensusProtocol:
             environment.pressure_bar = latest["pressure"]
             environment.energy_residue_w = latest.get("energy_residue_w", constants.DEFAULT_ENERGY_W)
 
-            # Phase 26: Bayesian Real-time Recalibration
-            if round_num > 1 and trajectory:
-                # Use the last step of the previous round to calibrate for this round
-                last_step = trajectory[-1]
-                t_sim = last_step.get("t_final_C", environment.temperature_celsius)
-                # In a real system, environment.temperature_celsius would be updated by real sensors
-                # Here we simulate the sensor value or use the twin's latest
-                t_actual = environment.temperature_celsius 
-                q_gen = last_step.get("q_gen_W", constants.DEFAULT_ENERGY_W)
-                
-                new_u = self.recalibrator.update(
-                    t_sim=t_sim, 
-                    t_actual=t_actual, 
-                    q_gen_w=q_gen, 
-                    mass_g=plan_mass_g
-                )
-                # Apply the new U to the simulator for the next re-audit/round
-                # (This would technically happen by passing it to run_simulation if it 
-                # supported a dynamic U, or by updating the global physics config proxy)
-                # For now, we log the status
-                if self.recalibrator.get_status() != "STABLE":
-                    self.log(f"⚠️ SENSOR DIVERGENCE: {self.recalibrator.get_status()}", style="bold orange1")
+            # Bayesian recalibration now handled via self.digital_twin.calibrate above
 
             # Phase 2: Safety Committee reviews
             committee_reports = await self._committee_review(plan, environment, previous_rejection_reason, active_agents=active_agents)
@@ -475,6 +525,8 @@ class ConsensusProtocol:
                     safety_reports=all_safety_reports,
                     arbiter_reasoning=reasoning,
                     recommended_actions=actions,
+                    estimated_cost_usd=estimate.estimated_cost_usd,
+                    actual_cost_usd=self._calculate_actual_cost(),
                     telemetry_history=[vars(h) for h in self.digital_twin.history]
                 )
 
@@ -506,6 +558,8 @@ class ConsensusProtocol:
                     arbiter_reasoning=reasoning,
                     recommended_actions=actions,
                     human_alert_message=alert_msg,
+                    estimated_cost_usd=estimate.estimated_cost_usd,
+                    actual_cost_usd=self._calculate_actual_cost(),
                     telemetry_history=[vars(h) for h in self.digital_twin.history]
                 )
                 

@@ -213,6 +213,8 @@ class ConsensusResult(BaseModel):
     arbiter_reasoning: str = Field(default="", description="Arbiter's reasoning for the decision")
     recommended_actions: list[ActionDirective] = Field(default_factory=list, description="Physical actions to be executed via IoT")
     human_alert_message: str = Field(default="", description="Message for human if escalated")
+    estimated_cost_usd: float = Field(default=0.0, description="Estimated total API cost for this instruction based on initial orchestration")
+    actual_cost_usd: float = Field(default=0.0, description="Actual calculated cost based on true Token usage")
     telemetry_history: list[dict] = Field(default_factory=list, description="Digital Twin sensor history")
 
     def format_markdown(self) -> str:
@@ -241,6 +243,10 @@ class ConsensusResult(BaseModel):
                 if issue.recommendation:
                     md += f"  - *Recommendation:* {issue.recommendation}\n"
             md += "\n"
+        
+        md += f"## 💰 Cost Tracking\n"
+        md += f"- **Estimated Cost:** ${self.estimated_cost_usd:.4f}\n"
+        md += f"- **Actual Cost:** ${self.actual_cost_usd:.4f}\n\n"
             
         return md
 

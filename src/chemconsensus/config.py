@@ -74,6 +74,13 @@ class Config:
     wecom_token_url: str = constants.DEFAULT_WECOM_TOKEN_URL
     wecom_push_url: str = constants.DEFAULT_WECOM_PUSH_URL
     pushplus_url: str = constants.DEFAULT_PUSHPLUS_URL
+    
+    # WeChat/WeCom credentials
+    wechat_webhook_url: str = ""
+    wecom_corpid: str = ""
+    wecom_corpsecret: str = ""
+    wecom_agentid: str = ""
+    pushplus_token: str = ""
 
     # Performance
     max_consensus_rounds: int = int(constants.DEFAULT_AVG_ROUNDS)

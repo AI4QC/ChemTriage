@@ -4,10 +4,7 @@ import os
 from typing import Any
 
 from chemconsensus.agents.base import BaseAgent
-from chemconsensus.agents.edge_filter import ActivityDetector
 from chemconsensus.config import Config
-from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext, SafetyReport, SafetyIssue, RiskLevel, SpatialZone, ZoneStatus
-from chemconsensus.tools.reagent_cache import ReagentCache
 from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
@@ -71,13 +68,18 @@ class VisionGuardAgent(BaseAgent):
 
     async def arun(
         self,
-        plan: SynthesisPlan,
-        environment: EnvironmentContext | None = None,
+        plan: Any,
+        environment: Any = None,
         previous_rejection_reasoning: str | None = None,
-        cache: ReagentCache | None = None,
+        cache: Any = None,
         **kwargs: Any,
-    ) -> SafetyReport:
+    ) -> Any:
         """Review a synthesis plan and generate a safety report (async)."""
+        from chemconsensus.models.schemas import (
+            SynthesisPlan, EnvironmentContext, SafetyReport, SafetyIssue,
+            RiskLevel, SpatialZone, ZoneStatus
+        )
+        from chemconsensus.agents.edge_filter import ActivityDetector
         import asyncio
         if environment is None:
             environment = EnvironmentContext()

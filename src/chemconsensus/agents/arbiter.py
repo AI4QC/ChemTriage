@@ -9,16 +9,9 @@ from typing import Any
 from chemconsensus import constants
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
-from chemconsensus.models.schemas import (
-    ActiveAgents,
-    ConsensusDecision,
-    EnvironmentContext,
-    RiskLevel,
-    RevisionDirective,
-    ActionDirective,
-    ActionTag,
-)
-from chemconsensus.tools.rag import search_manuals, COLLECTION_ACCIDENTS
+from chemconsensus.agents.base import AgentError, BaseAgent
+from chemconsensus.config import Config
+from chemconsensus import constants
 
 
 class ArbiterAgent(BaseAgent):
@@ -129,12 +122,18 @@ If "Historical Accident Reports" are provided in the context:
 
     async def arun(
         self,
-        plan: SynthesisPlan,
-        environment: EnvironmentContext | None = None,
+        plan: Any,
+        environment: Any = None,
         previous_rejection_reasoning: str | None = None,
         **kwargs: Any,
-    ) -> ConsensusDecision:
+    ) -> Any: # Returns ConsensusDecision
         """Execute the consensus arbitration logic."""
+        from chemconsensus.models.schemas import (
+             ConsensusDecision, EnvironmentContext, RiskLevel,
+             RevisionDirective, ActionDirective, ActionTag
+        )
+        from chemconsensus.tools.rag import search_manuals, COLLECTION_ACCIDENTS
+        
         if environment is None:
             environment = EnvironmentContext()
 

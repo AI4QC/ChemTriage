@@ -97,7 +97,10 @@ class BaseAgent(ABC):
 
     def _get_async_anthropic_client(self, api_key: str | None = None) -> Any:
         """Get or create an Async Anthropic client."""
-        import anthropic
+        try:
+            import anthropic
+        except ImportError:
+            raise AgentError("anthropic SDK not installed. Please `pip install anthropic`.")
         return anthropic.AsyncAnthropic(api_key=api_key or self.config.api_key, timeout=constants.LLM_TIMEOUT)
 
     async def acall_llm(
@@ -541,7 +544,7 @@ class BaseAgent(ABC):
             from google.genai import types
             from google.genai.errors import APIError
         except ImportError:
-            raise AgentError("google-genai SDK not installed. Please `pip install google-genai`.")
+            raise AgentError("google-genai SDK not installed. Please `pip install google-genai` (google-genai, not google-generativeai).")
 
         api_key = getattr(self.config, "google_api_key", self.config.api_key)
         if not api_key:

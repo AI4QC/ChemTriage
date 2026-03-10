@@ -8,22 +8,8 @@ from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
-from chemconsensus.models.schemas import (
-    RiskLevel,
-    EnvironmentContext,
-    SafetyIssue,
-    SafetyReport,
-    SynthesisPlan,
-    SpatialZone,
-    ZoneStatus,
-)
-from chemconsensus.tools.pubchem import (
-    PubChemError,
-    get_compound_by_name,
-    get_toxicity,
-)
-from chemconsensus.tools.reaction import check_incompatibilities, check_cross_step_hazards
-from chemconsensus.tools.reagent_cache import ReagentCache
+from chemconsensus.agents.base import AgentError, BaseAgent
+from chemconsensus.config import Config
 from chemconsensus import constants
 
 SYSTEM_PROMPT = """\
@@ -81,13 +67,16 @@ class ToxicologistAgent(BaseAgent):
 
     async def arun(
         self,
-        plan: SynthesisPlan,
-        environment: EnvironmentContext | None = None,
+        plan: Any,
+        environment: Any = None,
         previous_rejection_reasoning: str | None = None,
-        cache: ReagentCache | None = None,
+        cache: Any = None,
         **kwargs: Any,
-    ) -> SafetyReport:
+    ) -> Any:
         """Review a synthesis plan and generate a safety report (async)."""
+        from chemconsensus.models.schemas import (
+            RiskLevel, EnvironmentContext, SafetyIssue, SafetyReport, ZoneStatus
+        )
         import asyncio
         if environment is None:
             environment = EnvironmentContext()
@@ -188,7 +177,7 @@ class ToxicologistAgent(BaseAgent):
         )
         return report
 
-    def _gather_reagent_data(self, plan: SynthesisPlan, cache: ReagentCache | None = None) -> tuple[dict[str, Any], dict[int, list[str]]]:
+    async def _gather_reagent_data(self, plan: Any, cache: Any = None) -> tuple[dict[str, Any], dict[int, list[str]]]:
         """Query PubChem for toxicity data and check for incompatibilities per step.
 
         This method extracts all unique reagents from the plan and fetches their
@@ -205,6 +194,8 @@ class ToxicologistAgent(BaseAgent):
                 2. A dictionary mapping step numbers (or -1 for cross-step) to
                    a list of detected incompatibility warnings.
         """
+        from chemconsensus.tools.pubchem import PubChemError, get_compound_by_name, get_toxicity
+        from chemconsensus.tools.reaction import check_incompatibilities, check_cross_step_hazards
         tox_results: dict[str, Any] = {}
         incompatibility_results: dict[int, list[str]] = {}
         reagent_names: set[str] = set()

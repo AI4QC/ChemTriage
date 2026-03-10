@@ -6,8 +6,6 @@ from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
-from chemconsensus.models.schemas import RevisionDirective, SafetyReport, SynthesisPlan
-from chemconsensus.tools.literature import search_synthesis_literature
 from chemconsensus import constants
 
 SYSTEM_PROMPT = """\
@@ -106,9 +104,16 @@ class PlannerAgent(BaseAgent):
         """
         self.log(f"Generating synthesis plan for: {instruction!r}")
 
+        from chemconsensus.models.schemas import SynthesisPlan
+        from chemconsensus.tools.literature import search_synthesis_literature
         import asyncio
         # Gather literature context (run synchronous tool in thread pool)
-        literature_context = await asyncio.to_thread(self._gather_literature, instruction)
+        self.log("  Searching academic literature...")
+        try:
+            literature_context = await asyncio.to_thread(search_synthesis_literature, instruction)
+        except Exception as exc:
+            self.log(f"  ⚠ Literature search failed: {exc}")
+            literature_context = "No relevant literature found."
 
         # Build prompt with literature
         user_message = instruction
@@ -159,10 +164,10 @@ class PlannerAgent(BaseAgent):
 
     async def arevise(
         self,
-        previous_plan: SynthesisPlan,
-        safety_report: SafetyReport,
-        revision_directive: RevisionDirective | None = None,
-    ) -> SynthesisPlan:
+        previous_plan: Any, 
+        safety_report: Any,
+        revision_directive: Any = None,
+    ) -> Any: 
         """Revise an existing synthesis plan based on a safety report and directives.
 
         Called when the Arbiter REJECTS a plan and sends it back. The LLM is provided
@@ -181,6 +186,7 @@ class PlannerAgent(BaseAgent):
         Raises:
             AgentError: If the revised plan JSON parsing fails.
         """
+        from chemconsensus.models.schemas import SynthesisPlan
         self.log("Revising plan based on safety feedback...")
 
         # Build a concise safety feedback string

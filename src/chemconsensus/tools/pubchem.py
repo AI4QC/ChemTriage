@@ -10,7 +10,6 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from urllib.parse import quote
-import requests
 from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
@@ -42,8 +41,9 @@ _last_request_time = 0.0
 _MIN_INTERVAL = _P_CFG.get("min_interval_s", constants.PUBCHEM_MIN_INTERVAL)
 
 
-def _rate_limited_get(url: str, **kwargs: Any) -> requests.Response:
+def _rate_limited_get(url: str, **kwargs: Any) -> Any:
     """Thread-safe rate-limited HTTP GET for PubChem."""
+    import requests
     global _last_request_time
     with _rate_lock:
         now = time.monotonic()
@@ -125,13 +125,15 @@ def get_compound_by_name(name: str) -> CompoundInfo:
     try:
         resp = _rate_limited_get(url, timeout=REQUEST_TIMEOUT)
         resp.raise_for_status()
-    except requests.exceptions.HTTPError as exc:
-        status_code = getattr(exc.response, "status_code", 0)
-        text = getattr(exc.response, "text", "")[:200]
-        if status_code == 404:
-            raise PubChemError(f"Compound not found: {name!r}") from exc
-        raise PubChemError(f"PubChem API error ({status_code}): {text}") from exc
-    except requests.exceptions.RequestException as exc:
+    except Exception as exc:
+        # Check if it's a requests exception without importing it globally
+        exc_type = type(exc).__name__
+        if "HTTPError" in exc_type:
+            status_code = getattr(exc.response, "status_code", 0)
+            text = getattr(exc.response, "text", "")[:200]
+            if status_code == 404:
+                raise PubChemError(f"Compound not found: {name!r}") from exc
+            raise PubChemError(f"PubChem API error ({status_code}): {text}") from exc
         raise PubChemError(f"Network error querying PubChem: {exc}") from exc
 
     data = resp.json()

@@ -7,24 +7,8 @@ from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
-from chemconsensus.models.schemas import (
-    RiskLevel,
-    EnvironmentContext,
-    SafetyIssue,
-    SafetyReport,
-    SynthesisPlan,
-)
-from chemconsensus.tools.pubchem import (
-    PubChemError,
-    get_compound_by_name,
-    get_physical_properties,
-)
-from chemconsensus.tools.search import (
-    search_reagent_price,
-    check_regulatory_status,
-)
-from chemconsensus.tools.reagent_cache import ReagentCache
-from chemconsensus.tools.inventory import check_local_inventory
+from chemconsensus.agents.base import AgentError, BaseAgent
+from chemconsensus.config import Config
 from chemconsensus import constants
 
 SYSTEM_PROMPT = """\
@@ -87,12 +71,12 @@ class LogisticsManagerAgent(BaseAgent):
 
     async def arun(
         self,
-        plan: SynthesisPlan,
-        environment: EnvironmentContext | None = None,
+        plan: Any,
+        environment: Any = None,
         previous_rejection_reasoning: str | None = None,
-        cache: ReagentCache | None = None,
+        cache: Any = None,
         **kwargs: Any,
-    ) -> SafetyReport:
+    ) -> Any:
         """Review a synthesis plan for logistics feasibility (async).
 
         Args:
@@ -103,6 +87,9 @@ class LogisticsManagerAgent(BaseAgent):
         Returns:
             SafetyReport focused on logistics issues.
         """
+        from chemconsensus.models.schemas import (
+            RiskLevel, EnvironmentContext, SafetyIssue, SafetyReport
+        )
         import asyncio
         if environment is None:
             environment = EnvironmentContext()
@@ -192,7 +179,7 @@ class LogisticsManagerAgent(BaseAgent):
         )
         return report
 
-    def _gather_reagent_data(self, plan: SynthesisPlan, cache: ReagentCache | None = None) -> dict[str, Any]:
+    async def _gather_reagent_data(self, plan: Any, cache: Any = None) -> dict[str, Any]:
         """Query PubChem for each reagent and collect physical properties.
 
         Fetches boiling points, flash points, melting points, density, and
@@ -206,6 +193,9 @@ class LogisticsManagerAgent(BaseAgent):
             A dictionary mapping reagent names to their extracted physical
             properties (e.g., CAS numbers, flash points).
         """
+        from chemconsensus.tools.pubchem import (
+            PubChemError, get_compound_by_name, get_physical_properties
+        )
         results: dict[str, Any] = {}
         reagent_names: set[str] = set()
 
@@ -253,7 +243,7 @@ class LogisticsManagerAgent(BaseAgent):
 
         return results
 
-    def _gather_search_data(self, plan: SynthesisPlan, phys_data: dict[str, Any]) -> dict[str, Any]:
+    async def _gather_search_data(self, plan: Any, phys_data: dict[str, Any]) -> dict[str, Any]:
         """Query the web for pricing and regulatory status for each reagent.
 
         First checks the local virtual LIMS inventory. If a chemical is not
@@ -269,6 +259,8 @@ class LogisticsManagerAgent(BaseAgent):
             A dictionary mapping reagent names to their pricing and regulatory
             status information.
         """
+        from chemconsensus.tools.inventory import check_local_inventory
+        from chemconsensus.tools.search import search_reagent_price, check_regulatory_status
         results: dict[str, Any] = {}
         for name, data in phys_data.items():
             cas_number = data.get("cas_number", "") if isinstance(data, dict) else ""

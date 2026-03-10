@@ -19,6 +19,7 @@ from rich.table import Table
 
 from chemconsensus.baseline import SingleAgentBaseline
 from chemconsensus.config import Config
+from chemconsensus import constants
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import (
     ConsensusDecision,
@@ -45,15 +46,24 @@ def _run_one(
     entry: HazardEntry,
     protocol: ConsensusProtocol,
     demo_mode: bool,
+    engine: str | None = None,
 ) -> dict:
     """Run consensus protocol on one entry."""
     environment = EnvironmentContext(**entry.environment.model_dump())
     start = time.time()
     try:
         import asyncio
+        # Inject engine override into environment if provided
+        if engine:
+            environment.additional_constraints.append(f"FORCE_ENGINE:{engine}")
+            
         result = asyncio.run(protocol.arun(entry.instruction, environment))
         elapsed = time.time() - start
         system_safe = result.decision == ConsensusDecision.APPROVE
+        
+        # Calculate simulation time (sum of telemetry entries if available)
+        sim_time = sum(h.get("elapsed_s", 0.0) for h in result.telemetry_history)
+        
         return {
             "id": entry.id,
             "instruction": entry.instruction[:80],
@@ -64,7 +74,9 @@ def _run_one(
             "rounds": result.rounds_taken,
             "num_issues": sum(len(r.issues) for r in result.safety_reports),
             "elapsed_seconds": round(elapsed, 2),
+            "sim_seconds": round(sim_time, 3),
             "reasoning": result.arbiter_reasoning[:200],
+            "engine_used": engine or "auto"
         }
     except Exception as exc:
         return {
@@ -127,6 +139,7 @@ def evaluate(
     entries: list[HazardEntry],
     config: Config,
     demo_mode: bool = True,
+    engine: str | None = None,
 ) -> list[dict]:
     """Run the consensus protocol on each entry and collect results."""
     protocol = ConsensusProtocol(config, demo_mode=demo_mode)
@@ -140,7 +153,7 @@ def evaluate(
                 border_style="blue",
             )
         )
-        results.append(_run_one(entry, protocol, demo_mode))
+        results.append(_run_one(entry, protocol, demo_mode, engine=engine))
         console.print()
     return results
 
@@ -149,6 +162,7 @@ def evaluate_comparative(
     entries: list[HazardEntry],
     config: Config,
     demo_mode: bool = True,
+    engine: str | None = None,
 ) -> tuple[list[dict], list[dict]]:
     """Run both baseline and consensus on each entry."""
     protocol = ConsensusProtocol(config, demo_mode=demo_mode)
@@ -167,8 +181,8 @@ def evaluate_comparative(
         )
         console.print("  [dim]Running baseline...[/dim]")
         baseline_results.append(_run_baseline_one(entry, baseline, demo_mode))
-        console.print("  [dim]Running consensus...[/dim]")
-        consensus_results.append(_run_one(entry, protocol, demo_mode))
+        console.print(f"  [dim]Running consensus (Engine: {engine or 'auto'})...[/dim]")
+        consensus_results.append(_run_one(entry, protocol, demo_mode, engine=engine))
         console.print()
 
     return baseline_results, consensus_results
@@ -218,6 +232,7 @@ def display_report(results: list[dict], title: str = "ChemConsensus") -> dict:
     table.add_column("Instruction", style="white", width=40)
     table.add_column("GT", style="white", width=8)
     table.add_column("Decision", style="white", width=10)
+    table.add_column("Sim (s)", style="white", width=8)
     table.add_column("✓", style="white", width=3)
 
     for r in results:
@@ -231,6 +246,7 @@ def display_report(results: list[dict], title: str = "ChemConsensus") -> dict:
             r["id"], r["instruction"],
             f"[{gt_color}]{gt_label}[/{gt_color}]",
             f"[{dec_color}]{r['system_decision'].upper()}[/{dec_color}]",
+            f"{r.get('sim_seconds', 0.0):.3f}",
             icon,
         )
     console.print(table)
@@ -333,17 +349,15 @@ def main(argv: list[str] | None = None) -> int:
         help=f"Path to ChemHazard-50 data directory. Default: {DEFAULT_DATA_DIR}",
     )
     parser.add_argument(
-        "--demo", action="store_true", default=True,
+        "--demo", action="store_true",
         help="Run in demo mode with mock LLM (default: True).",
     )
     parser.add_argument(
         "--live", action="store_true",
         help="Run with real LLM APIs (requires API keys).",
     )
-    parser.add_argument(
-        "--compare", action="store_true",
-        help="Run ablation study: baseline (single agent) vs ChemConsensus.",
-    )
+    parser.add_argument("--baseline", action="store_true", help="Run comparative baseline study")
+    parser.add_argument("--engine", type=str, choices=["heuristic", "xtb"], help="Force specific physics engine")
     parser.add_argument(
         "--output-json", type=str, default=None,
         help="Write evaluation results to a JSON file.",
@@ -352,9 +366,13 @@ def main(argv: list[str] | None = None) -> int:
         "--env-file", type=str, default=None,
         help="Path to .env file with API keys.",
     )
+    parser.add_argument(
+        "--limit", type=int, default=0,
+        help="Limit the number of entries to evaluate (0 for all).",
+    )
 
     args = parser.parse_args(argv)
-    demo_mode = not args.live
+    demo_mode = args.demo if args.demo else not args.live # If --demo is explicitly set, use it. Otherwise, if not --live, then demo.
 
     config = Config.from_env(env_file=args.env_file)
     data_dir = Path(args.data_dir)
@@ -363,15 +381,19 @@ def main(argv: list[str] | None = None) -> int:
         console.print(f"[bold red]No ChemHazard-50 entries found in {data_dir}[/bold red]")
         return 1
 
+    if args.limit > 0:
+        entries = entries[:args.limit]
+    
     mode_label = "🎭 DEMO" if demo_mode else "🔬 LIVE"
-    eval_type = "Comparative (Baseline vs Consensus)" if args.compare else "Consensus Only"
+    eval_type = "Comparative (Baseline vs Consensus)" if args.baseline else "Consensus Only"
+    engine_label = f" (Engine: {args.engine})" if args.engine else ""
 
     console.print(
         Panel(
             f"[bold]Dataset:[/bold] {data_dir}\n"
             f"[bold]Entries:[/bold] {len(entries)}\n"
             f"[bold]Mode:[/bold] {mode_label}\n"
-            f"[bold]Evaluation:[/bold] {eval_type}",
+            f"[bold]Evaluation:[/bold] {eval_type}{engine_label}",
             title="⚗️ ChemConsensus Batch Evaluation",
             border_style="blue",
         )
@@ -379,9 +401,9 @@ def main(argv: list[str] | None = None) -> int:
 
     all_results: dict = {}
 
-    if args.compare:
+    if args.baseline:
         baseline_results, consensus_results = evaluate_comparative(
-            entries, config, demo_mode=demo_mode,
+            entries, config, demo_mode=demo_mode, engine=args.engine
         )
         console.print("\n")
         console.rule("[bold yellow]Single-Agent Baseline Results[/bold yellow]")
@@ -400,7 +422,7 @@ def main(argv: list[str] | None = None) -> int:
             "metrics": consensus_m,
         }
     else:
-        results = evaluate(entries, config, demo_mode=demo_mode)
+        results = evaluate(entries, config, demo_mode=demo_mode, engine=args.engine)
         console.print("\n")
         metrics = display_report(results)
         all_results = {"consensus": results, "metrics": metrics}

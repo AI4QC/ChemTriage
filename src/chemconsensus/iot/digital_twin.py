@@ -60,6 +60,12 @@ class DigitalTwin:
         self.reset()
         self._lock = asyncio.Lock()
 
+        from chemconsensus.tools.recalibrator import RealTimeRecalibrator
+        self.recalibrator = RealTimeRecalibrator(
+            u_baseline=self.u_val_baseline,
+            physics_config=self.physics_config
+        )
+
     def reset(self):
         """Reset the laboratory state and history to baseline conditions."""
         env = self.physics_config.get("environment_physics", {})
@@ -96,19 +102,28 @@ class DigitalTwin:
                   return
 
             lr = getattr(self.config, 'calibration_learning_rate', iot.get("drift_compensation_factor", constants.DEFAULT_CALIBRATION_LR))
-            drift = abs(discrepancy) * lr
             
-            # Phase 3 Improvement: Dynamic Sensor Entropy
+            # Use the new Bayesian Recalibrator tool
+            new_u = self.recalibrator.update(
+                t_sim=self.current_state.temperature_c,
+                t_actual=actual_temp,
+                q_gen_w=self.last_q_predicted_w, # Assumes this was set during last update_simulation
+                mass_g=self.current_state.reactor_volume_ml * constants.WATER_DENSITY # Estimate
+            )
+            
+            self.u_val = new_u
+            
+            # Dynamic Sensor Entropy
             self.current_state.sensor_variance = (self.current_state.sensor_variance * 0.9) + (abs(discrepancy) * 0.1)
-            
-            if discrepancy > 0:
-                self.u_val = max(constants.PHYSICAL_U_FLOOR, self.u_val - drift) # Hard physical floor
-            else:
-                self.u_val = min(50.0, self.u_val + drift) # Hard physical ceiling (turbulent limit)
                 
             q_residue = (discrepancy * self.current_state.thermal_mass_j_k) / dt_seconds
             self.current_state.energy_residue_w = q_residue
-            logger.info(f"Digital Twin Calibrated: U={self.u_val:.2f}, Q_res={q_residue:.1f}W")
+            
+            status = self.recalibrator.get_status()
+            if status == "STABLE":
+                logger.info(f"Digital Twin Calibrated: U={self.u_val:.2f}, Q_res={q_residue:.1f}W")
+            else:
+                logger.warning(f"Digital Twin Calibrator Alert: {status} (U={self.u_val:.2f})")
 
     async def update_simulation(self, q_gen_w: float, cooling_w: float, duration_s: float, addition_rate_ml_min: float = 0.0, reagent_name: str | None = None):
         """Simulate temperature change using physics engine parameters."""
@@ -136,6 +151,9 @@ class DigitalTwin:
                 u_effective *= iot.get("efficiency_loss_factor", constants.EFFICIENCY_LOSS_FACTOR)
                 
             effective_cooling = 0.0 if (self.fault_injection_enabled and self.fault_configs.get("cooling_failure")) else cooling_w
+            self.last_q_predicted_w = q_gen_w # Store for calibration
+            self.last_cooling_w = effective_cooling
+            
             q_leak = u_effective * (self.current_state.temperature_c - self.ambient_temp)
             
             # Integration
