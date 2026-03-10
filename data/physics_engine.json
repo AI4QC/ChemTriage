@@ -46,7 +46,8 @@
     "default_dropwise_flow_ml_min": 5.0,
     "mc_variance_threshold": 30.0,
     "max_allowed_exotherm_c": 80.0,
-    "cooling_capacity_baseline_w": 100.0
+    "cooling_capacity_baseline_w": 100.0,
+    "academic_exotherm_limit_c": 50.0
   },
   "iot_parameters": {
     "ambient_temp_c": 25.0,
@@ -127,6 +128,7 @@
     "enthalpy_uncertainty_kj_mol": 15.5,
     "stability_detection_threshold": 0.3,
     "score_threshold_high": 0.8,
+    "score_threshold_intermediate": 0.8,
     "score_threshold_low": 0.4,
     "score_threshold_baseline": 0.2,
     "entropy_threshold": 0.85,
@@ -136,7 +138,8 @@
     "micro_joules": 500.0,
     "lab_joules_max": 50000.0,
     "micro_grams": 1.0,
-    "lab_grams_max": 500.0
+    "lab_grams_max": 500.0,
+    "master_researcher_micro_mg": 50.0
   },
   "heuristic_enthalpies_kj_mol": {
     "acid_base": 55.0,
@@ -170,7 +173,9 @@
     "rheo_risk_threshold_pa_s": 0.1,
     "confidence_variance_coefficient": 0.05,
     "logistics_baseline_cost_usd": 50.0,
-    "logistics_budget_safety_margin": 0.8
+    "logistics_budget_safety_margin": 0.8,
+    "expedited_review_max_steps": 5,
+    "vlm_temperature": 0.1
   },
   "benign_whitelist": [
     "water", "h2o", "sodium chloride", "nacl", "sucrose", "sugar",
@@ -189,11 +194,15 @@
     "sodium cyanide": "[C-]#N.[Na+]",
     "potassium cyanide": "[C-]#N.[K+]",
     "hydrogen sulfide": "S",
-    "potassium permanganate": "[O-][Mn](=O)(=O)=O.[K+]",
+    "potassium permanganate": "[O-][Mn](=O)(=O)O.[K+]",
     "lithium aluminum hydride": "[Al-]([H])([H])([H])[H].[Li+]",
     "sodium borohydride": "[BH4-].[Na+]",
     "sodium azide": "[N-]=[N+]=N.[Na+]",
-    "hydrogen peroxide": "OO"
+    "hydrogen peroxide": "OO",
+    "ethanol": "CCO",
+    "benzene": "c1ccccc1",
+    "nitroglycerin": "C(C(CO[N+](=O)[O-])O[N+](=O)[O-])O[N+](=O)[O-]",
+    "sodium chloride": "[Na+].[Cl-]"
   },
   "radical_stability_patterns": {
     "AZIDE": "[N-]=[N+]=N",

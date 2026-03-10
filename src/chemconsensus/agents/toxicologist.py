@@ -113,7 +113,10 @@ class ToxicologistAgent(BaseAgent):
             benign_whitelist = {"water", "h2o", "sodium chloride", "nacl", "sucrose", "sugar"}
             
         reagent_names_lower = {r.name.lower() for r in plan.all_reagents}
-        if reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < 5:
+        t_cfg = self.physics_config.get("agent_thresholds", {})
+        max_steps = t_cfg.get("expedited_review_max_steps", 5)
+        
+        if reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < max_steps:
             self.log(f"  [Whistlestop] Verified against external registry. Applying expedited review.")
             return SafetyReport(
                 agent_name="Toxicologist",

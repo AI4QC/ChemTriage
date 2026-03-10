@@ -143,24 +143,14 @@ class SafetyCalibrationAgent(BaseAgent):
                 if hazard in ["azide", "peroxide", "nitro_explosive", "perchlorate"]:
                     max_score = max(max_score, score_high)
                 elif hazard in ["cyanide", "diazo", "hydrazine"]:
-                    max_score = max(max_score, 0.8) # Semantic fallback
+                    score_int = m_cfg.get("score_threshold_intermediate", 0.8)
+                    max_score = max(max_score, score_int)
                 else:
                     max_score = max(max_score, score_mod)
         
         return max_score
 
-    def _guess_smiles(self, name: str) -> str:
-        """Extremely simple name-to-smiles for common test cases."""
-        mapping = {
-            "water": "O",
-            "sodium chloride": "[Na+].[Cl-]",
-            "ethanol": "CCO",
-            "benzene": "c1ccccc1",
-            "sodium azide": "[Na+].[N-]=[N+]=N",
-            "nitroglycerin": "C(C(CO[N+](=O)[O-])O[N+](=O)[O-])O[N+](=O)[O-]",
-            "hydrogen peroxide": "OO"
-        }
-        return mapping.get(name.lower(), "")
+        return self.physics_config.get("common_reagents_smiles", {}).get(name.lower(), "")
 
     def _keyword_fallback(self, name: str) -> float:
         r_cfg = self.physics_config.get("routing_parameters", {})

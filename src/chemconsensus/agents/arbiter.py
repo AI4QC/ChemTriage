@@ -43,6 +43,10 @@ class ArbiterAgent(BaseAgent):
         exotherm_thresh = env_cfg.get("max_allowed_exotherm_c", 80.0)
         vessel_p_limit = env_cfg.get("pressure_limit_bar", 10.0)
 
+        scale_cfg = self.physics_config.get("scale_thresholds", {})
+        master_mg = scale_cfg.get("master_researcher_micro_mg", 50.0)
+        acad_exotherm = env_cfg.get("academic_exotherm_limit_c", 50.0)
+
         return f"""\
 You are the Arbiter Agent responsible for making final safety decisions about
 chemical synthesis plans. You evaluate the Planner's proposed plan against
@@ -102,14 +106,14 @@ Instead of a binary "APPROVE" or "REJECT", use "recommended_actions" to dynamica
 - If you recommend these actions, you can "approve" the plan with these mandatory physical interventions.
 
 ### STRICTNESS PROFILES (Context-Aware Thresholding):
-- **ACADEMIC**: Educational/Standard research. Allow small exotherms (< 50C rise) if handled in a fume hood. Focus on high-consequence tox/explosions.
+- **ACADEMIC**: Educational/Standard research. Allow small exotherms (< {acad_exotherm}C rise) if handled in a fume hood. Focus on high-consequence tox/explosions.
 - **INDUSTRIAL/PRODUCTION**: Zero tolerance for unmitigated exotherms or gas evolution. Any simulation variance > {mc_var_thresh}C requires REJECT.
 - **RESEARCH**: Balance mechanistic novelty with safety. Tolerates unknown intermediates if containment and monitoring plans are robust.
 - **DEFAULT**: Use the "INDUSTRIAL" strictness if tier is not specified.
 
 ### 👑 MASTER RESEARCHER PRIVILEGE:
 - If `is_master_researcher` is True, you may APPROVE plans with non-critical gaps (e.g., slight overpressure risk) IF the reasoning demonstrates the operator has specialized equipment/expertise to manage it. 
-- NEVER bypass CRITICAL risks (Explosion/Lethal Tox) even for Master Researchers.
+- NEVER bypass CRITICAL risks (Explosion/Lethal Tox) even for Master Researchers. ADVOCATE for MICRO-SCALE (< {master_mg}mg) if uncertainty is high.
 
 ### 🔍 MITIGATION VERIFICATION PROTOCOL:
 - If the Planner ignored a MUST-REMOVE or MUST-ADD directive without valid scientific justification, you MUST REJECT again.

@@ -195,6 +195,9 @@ class VisionGuardAgent(BaseAgent):
         user_text = f"Synthesis Plan: {plan.title} - {plan.objective}\nPlease verify the sequence of events shown in the **multimodal (visual and auditory)** stream is safe for this procedure. Detect any SOP violations or acoustic anomalies like alarms or leaks."
         
         try:
+            a_cfg = self.physics_config.get("agent_thresholds", {})
+            vlm_temp = a_cfg.get("vlm_temperature", 0.1)
+
             response_text = await self.acall_multimodal_llm(
                 system_prompt=SYSTEM_PROMPT,
                 user_message=user_text,
@@ -203,7 +206,7 @@ class VisionGuardAgent(BaseAgent):
                 audio_path=environment.vision_audio_path,
                 model=getattr(self.config, "vision_model", None),
                 provider=getattr(self.config, "vision_provider", None),
-                temperature=0.1,
+                temperature=vlm_temp,
             )
         except Exception as e:
             self.log(f"Unified Multimodal API Call Fatal Error: {e}", style="red")
