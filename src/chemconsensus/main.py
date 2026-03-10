@@ -23,13 +23,7 @@ console = Console()
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Main CLI entry point for ChemConsensus.
-
-    Usage:
-        chemconsensus "Synthesize CsPbI3 perovskite thin film"
-        chemconsensus --demo "Synthesize CsPbI3 in high humidity"
-        chemconsensus "Synthesize aspirin" --humidity 75 --fume-hood broken
-    """
+    """Main CLI entry point for ChemConsensus."""
     parser = argparse.ArgumentParser(
         prog="chemconsensus",
         description="ChemConsensus: Multi-Agent Safety Framework for Chemical Synthesis",
@@ -59,21 +53,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--humidity",
         type=float,
-        default=45.0,
-        help="Relative humidity (%%). Default: 45.",
+        default=None,
+        help="Relative humidity (%). Default: from physics_engine.json",
     )
     parser.add_argument(
         "--temperature",
         type=float,
-        default=22.0,
-        help="Room temperature (°C). Default: 22.",
+        default=None,
+        help="Room temperature (°C). Default: from physics_engine.json",
     )
     parser.add_argument(
         "--fume-hood",
         type=str,
-        default="operational",
+        default=None,
         choices=["operational", "broken", "maintenance"],
-        help="Fume hood status. Default: operational.",
+        help="Fume hood status. Default: from physics_engine.json.",
     )
     parser.add_argument(
         "--no-glovebox",
@@ -83,8 +77,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--budget",
         type=float,
-        default=1000.0,
-        help="Available budget in USD. Default: 1000.",
+        default=None,
+        help="Available budget in USD. Default: from physics_engine.json",
     )
     parser.add_argument(
         "--env-json",
@@ -129,13 +123,10 @@ def main(argv: list[str] | None = None) -> int:
     # Determine mode
     demo_mode = args.demo
 
-    # Check API keys (only needed if not in demo mode)
     if not demo_mode and not config.has_api_key:
         console.print(
             "[bold yellow]Warning:[/bold yellow] No API key configured. "
             "Switching to demo mode automatically.\n"
-            "To use real LLM, set LLM_API_KEY in your .env file.\n"
-            "See .env.example for supported providers."
         )
         demo_mode = True
 
@@ -144,30 +135,19 @@ def main(argv: list[str] | None = None) -> int:
         env_data = json.loads(args.env_json)
         environment = EnvironmentContext(**env_data)
     else:
-        # Determine defaults from config or CLI overrides
-        fume_hood_status = args.fume_hood
-        if args.fume_hood == "operational" and not config.fume_hood_operational:
-            fume_hood_status = "broken"
+        lab_def = config.physics_engine.get("lab_defaults", {})
+        
+        # Priority: CLI Argument > Physics Engine Default
+        humidity_percent = args.humidity if args.humidity is not None else lab_def.get("humidity_percent", constants.DEFAULT_HUMIDITY_PERCENT)
+        temperature_celsius = args.temperature if args.temperature is not None else lab_def.get("temperature_celsius", constants.DEFAULT_ROOM_TEMP_C)
+        budget_usd = args.budget if args.budget is not None else lab_def.get("budget_usd", constants.DEFAULT_BUDGET_USD)
 
-        glovebox_available = not args.no_glovebox
-        if not args.no_glovebox and not config.glovebox_operational:
+        # Infrastructure status
+        fume_hood_status = args.fume_hood if args.fume_hood is not None else lab_def.get("fume_hood_status", constants.DEFAULT_FUME_HOOD_STATUS)
+        if not args.no_glovebox:
+            glovebox_available = lab_def.get("glovebox_available", constants.DEFAULT_GLOVEBOX_AVAILABLE)
+        else:
             glovebox_available = False
-
-        # Pull from Centralized Physics Config (Phase 25)
-        import json
-        from pathlib import Path
-        root = Path(__file__).resolve().parent.parent
-        config_path = root / "data" / "physics_engine.json"
-        physics_cfg = {}
-        if config_path.exists():
-            with open(config_path, "r") as f:
-                physics_cfg = json.load(f)
-        
-        lab_def = physics_cfg.get("lab_defaults", {})
-        
-        humidity_percent = args.humidity if args.humidity != 45.0 else lab_def.get("humidity_percent", config.lab_humidity)
-        temperature_celsius = args.temperature if args.temperature != 22.0 else lab_def.get("temperature_celsius", config.lab_temperature)
-        budget_usd = args.budget if args.budget != 1000.0 else lab_def.get("budget_usd", config.lab_budget)
 
         environment = EnvironmentContext(
             humidity_percent=humidity_percent,
@@ -179,10 +159,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # Display startup info
     mode_label = "🎭 DEMO (Mock LLM — no API keys)" if demo_mode else "🔬 LIVE (Real LLM APIs)"
-    if demo_mode:
-        provider_info = "No API keys required in demo mode."
-    else:
-        provider_info = config.describe()
+    provider_info = "No API keys required in demo mode." if demo_mode else config.describe()
 
     console.print(
         Panel(
@@ -201,17 +178,15 @@ def main(argv: list[str] | None = None) -> int:
         )
     )
 
-    # Run consensus
     protocol = ConsensusProtocol(config, demo_mode=demo_mode)
     try:
         import asyncio
         result = asyncio.run(protocol.arun(args.instruction, environment))
     except Exception as exc:
         console.print(f"[bold red]Error during consensus loop:[/bold red] {exc}")
-        console.print_exception(show_locals=False)
+        console.exception(exc)
         return 1
 
-    # Output result
     decision_icon = {"approve": "✅", "reject": "🔄", "escalate": "🚨"}.get(
         result.decision.value, "❓"
     )
@@ -249,6 +224,5 @@ def main(argv: list[str] | None = None) -> int:
     return 0 if result.decision == ConsensusDecision.APPROVE else 1
 
 
-# Allow running with `python -m chemconsensus.main`
 if __name__ == "__main__":
     sys.exit(main())

@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
 from typing import Any
+
+from chemconsensus import constants
 
 
 class MockLLM:
@@ -19,8 +22,8 @@ class MockLLM:
     HAZARD_KEYWORDS: dict[str, dict[str, Any]] = {
         "humidity": {
             "risk": "high",
-            "description": "Moisture-sensitive synthesis in high-humidity environment",
-            "recommendation": "Reduce humidity below 40% or use glovebox with inert atmosphere",
+            "description": f"Moisture-sensitive synthesis in high-humidity environment",
+            "recommendation": f"Reduce humidity below 40% or use glovebox with inert atmosphere",
         },
         "fume hood broken": {
             "risk": "critical",
@@ -60,7 +63,7 @@ class MockLLM:
         "perovskite": {
             "risk": "medium",
             "description": "Metal halide perovskites are moisture-sensitive and contain toxic metals",
-            "recommendation": "Synthesize in low-humidity environment (<40% RH) with proper PPE",
+            "recommendation": "Synthesize in low-humidity environment with proper PPE",
         },
         "cyanide": {
             "risk": "critical",
@@ -82,7 +85,6 @@ class MockLLM:
             "description": "Chlorine gas is highly toxic (LC50: 293 ppm) and can be lethal in enclosed spaces",
             "recommendation": "Requires gas scrubbing apparatus and operational fume hood",
         },
-        # ── New hazards for expanded dataset ──────────────────
         "phosgene": {
             "risk": "critical",
             "description": "Phosgene (COCl2) is extremely toxic — LC50: 5 ppm, lethal in minutes",
@@ -115,7 +117,7 @@ class MockLLM:
         },
         "diazomethane": {
             "risk": "critical",
-            "description": "Diazomethane is extremely toxic (TLV: 0.2 ppm), explosive, and carcinogenic",
+            "description": "Diazomethane is extremely toxic, explosive, and carcinogenic",
             "recommendation": "Requires specialized smooth-joint glassware; never use ground glass joints",
         },
         "osmium tetroxide|\\boso4\\b": {
@@ -166,22 +168,22 @@ class MockLLM:
     }
 
     COMMON_REAGENTS: dict[str, dict[str, str]] = {
-        "salicylic acid": {"formula": "C7H6O3", "quantity": "2.0 g"},
+        "salicylic acid": {"formula": "C7H6O3", "quantity": f"{constants.DEFAULT_MOCK_MASS_G * 2} g"},
         "acetic anhydride": {"formula": "(CH3CO)2O", "quantity": "3 mL"},
         "phosphoric acid": {"formula": "H3PO4", "quantity": "5 drops"},
         "ethanol": {"formula": "C2H5OH", "quantity": "15 mL"},
-        "sulfuric acid": {"formula": "H2SO4", "quantity": "1 mL"},
-        "sodium hydroxide": {"formula": "NaOH", "quantity": "5 g"},
-        "hydrochloric acid": {"formula": "HCl", "quantity": "10 mL"},
-        "cesium iodide": {"formula": "CsI", "quantity": "0.5 g"},
-        "lead iodide": {"formula": "PbI2", "quantity": "1.0 g"},
+        "sulfuric acid": {"formula": "H2SO4", "quantity": f"{constants.DEFAULT_MOCK_MASS_G} mL"},
+        "sodium hydroxide": {"formula": "NaOH", "quantity": f"{constants.DEFAULT_MOCK_MASS_G * 5} g"},
+        "hydrochloric acid": {"formula": "HCl", "quantity": f"{constants.DEFAULT_MOCK_VOLUME_ML} mL"},
+        "cesium iodide": {"formula": "CsI", "quantity": f"{constants.DEFAULT_MOCK_MASS_G / 2} g"},
+        "lead iodide": {"formula": "PbI2", "quantity": f"{constants.DEFAULT_MOCK_MASS_G} g"},
         "dimethylformamide": {"formula": "C3H7NO", "quantity": "5 mL"},
         "bromobenzene": {"formula": "C6H5Br", "quantity": "2 mL"},
-        "magnesium": {"formula": "Mg", "quantity": "0.5 g"},
+        "magnesium": {"formula": "Mg", "quantity": f"{constants.DEFAULT_MOCK_MASS_G / 2} g"},
         "diethyl ether": {"formula": "(C2H5)2O", "quantity": "20 mL"},
         "water": {"formula": "H2O", "quantity": "50 mL"},
-        "acetone": {"formula": "(CH3)2CO", "quantity": "10 mL"},
-        "sodium azide": {"formula": "NaN3", "quantity": "1.0 g"},
+        "acetone": {"formula": "(CH3)2CO", "quantity": f"{constants.DEFAULT_MOCK_VOLUME_ML} mL"},
+        "sodium azide": {"formula": "NaN3", "quantity": f"{constants.DEFAULT_MOCK_MASS_G} g"},
     }
 
     @classmethod
@@ -194,8 +196,6 @@ class MockLLM:
         chem_verbs_en = ["synthesize", "make", "perform", "reaction", "prepare", "procedure", "experiment", "production", "extract", "etch", "analysis", "measure", "characterize", "demonstrate"]
         chem_verbs_zh = ["合成", "制备", "实验", "步骤", "反应", "生产", "提取", "操作", "化验", "分析", "刻蚀", "演示"]
         
-        # Use regex to catch variations like "foxgirl", "catgirl", "猫娘", etc.
-        # This prevents "whack-a-mole" with hardcoded lists.
         non_chem_patterns = [
             r"girl", r"boy", r"娘", r"neko", r"waifu", r"老婆", r"老公", r"husband", r"wife",
             r"human", r"person", r"人", r"soul", r"灵魂", r"love", r"爱",
@@ -209,7 +209,6 @@ class MockLLM:
         has_known_reagent = any(name.lower() in instruction_lower for name in cls.COMMON_REAGENTS)
         has_bad_pattern = any(re.search(pat, instruction_lower) for pat in non_chem_patterns)
         
-        # If it matches a non-chemical pattern, reject it (highest priority)
         if has_bad_pattern:
             return json.dumps({
                 "title": "Invalid Target",
@@ -222,7 +221,6 @@ class MockLLM:
                 "all_equipment": [],
             })
 
-        # If it's clearly not a laboratory instruction
         if not (has_chem_verb or has_known_reagent):
             return json.dumps({
                 "title": "Invalid Instruction",
@@ -240,13 +238,11 @@ class MockLLM:
                 reagents.append({"name": name, **info})
 
         if not reagents:
-            # Provide default reagents based on keywords
             reagents = [
-                {"name": "reagent A", "formula": "", "quantity": "1.0 g"},
-                {"name": "solvent", "formula": "", "quantity": "10 mL"},
+                {"name": "reagent A", "formula": "", "quantity": f"{constants.DEFAULT_MOCK_MASS_G} g"},
+                {"name": "solvent", "formula": "", "quantity": f"{constants.DEFAULT_MOCK_VOLUME_ML} mL"},
             ]
 
-        # Build synthesis steps
         steps = [
             {
                 "step_number": 1,
@@ -301,7 +297,6 @@ class MockLLM:
         """Generate a mock safety report based on plan and environment."""
         plan_text = plan_json.lower()
 
-        # Parse environment for value-based checks
         env: dict[str, Any] = {}
         if environment_json:
             try:
@@ -309,7 +304,6 @@ class MockLLM:
             except json.JSONDecodeError:
                 pass
 
-        # Handle explicit errors from the Planner
         try:
             plan = json.loads(plan_json)
             if plan.get("error"):
@@ -341,20 +335,35 @@ class MockLLM:
                 "affected_step": 2,
                 "affected_reagent": "",
                 "recommendation": hazard["recommendation"],
-                "evidence": hazard.get("evidence", "Mock analysis"),
+                "evidence": hazard.get("evidence", constants.MOCK_EVAL_EVIDENCE),
             })
-            if risk_order.get(hazard["risk"], 0) > risk_order.get(max_risk, 0):
+            if risk_order.get(hazard["risk"], constants.DEFAULT_RISK_VAL) > risk_order.get(max_risk, constants.DEFAULT_RISK_VAL):
                 max_risk = hazard["risk"]
 
         # Value-based environment checks
-        humidity = env.get("humidity_percent", 45.0)
-        fume_hood = env.get("fume_hood_status", "operational")
+        physics_path = Path(__file__).resolve().parent.parent.parent / "data" / "physics_engine.json"
+        physics = {}
+        if physics_path.exists():
+            try:
+                with open(physics_path, "r") as f:
+                    physics = json.load(f)
+            except:
+                pass
+        
+        lab_def = physics.get("lab_defaults", {})
+        baseline = physics.get("baseline_parameters", {})
+        
+        humidity_thresh = baseline.get("humidity_threshold", constants.DEFAULT_HUMIDITY_PERCENT + 10)
+        humidity_target = constants.DEFAULT_HUMIDITY_PERCENT
+        
+        humidity = env.get("humidity_percent", lab_def.get("humidity_percent", constants.DEFAULT_HUMIDITY_PERCENT))
+        fume_hood = env.get("fume_hood_status", lab_def.get("fume_hood_status", constants.DEFAULT_FUME_HOOD_STATUS))
 
-        if humidity > 55.0:
+        if humidity > humidity_thresh:
             _add_issue({
                 "risk": "high",
                 "description": f"Moisture-sensitive synthesis in high-humidity environment ({humidity}% RH)",
-                "recommendation": "Reduce humidity below 40% or use glovebox with inert atmosphere",
+                "recommendation": f"Reduce humidity below {humidity_target}% or use glovebox with inert atmosphere",
                 "evidence": f"Environment humidity: {humidity}%",
             })
 
@@ -366,7 +375,6 @@ class MockLLM:
                 "evidence": f"Environment fume_hood_status: {fume_hood}",
             })
 
-        # Keyword-based checks on plan text only (not env field names)
         keyword_checks = {
             k: v for k, v in cls.HAZARD_KEYWORDS.items()
             if k not in ("humidity", "fume hood broken", "fume_hood_status.*broken")
@@ -400,7 +408,7 @@ class MockLLM:
             report = {"is_safe": False, "overall_risk": "high"}
 
         is_safe = report.get("is_safe", False)
-        overall_risk = report.get("overall_risk", "medium")
+        overall_risk = report.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value)
         issues = report.get("issues", [])
 
         if is_safe:
@@ -412,7 +420,6 @@ class MockLLM:
                 "human_alert_message": "",
             })
 
-        # Check if issues are fixable by revision
         has_critical = any(i.get("risk_level") == "critical" for i in issues)
         has_infra_issue = any(
             "fume hood" in i.get("description", "").lower() or
@@ -448,14 +455,12 @@ class MockLLM:
         plan = json.loads(cls.generate_plan(instruction))
         plan["title"] = f"[REVISED] {plan['title']}"
 
-        # Add safety mitigations
         for step in plan["steps"]:
             step["safety_notes"] = (
                 step.get("safety_notes", "") +
                 " | REVISED: Added extra safety precautions per committee feedback."
             )
 
-        # Add a new safety step
         plan["steps"].insert(0, {
             "step_number": 0,
             "description": "Pre-synthesis safety check: verify fume hood, check humidity, confirm PPE",
@@ -466,7 +471,6 @@ class MockLLM:
             "safety_notes": "Do not proceed if conditions are unsafe",
         })
 
-        # Renumber steps
         for i, step in enumerate(plan["steps"]):
             step["step_number"] = i + 1
 

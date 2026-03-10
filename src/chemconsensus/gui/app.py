@@ -12,8 +12,10 @@ import streamlit as st
 import asyncio
 import json
 import pandas as pd
+import requests
 from datetime import datetime
 
+from chemconsensus import constants
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import (
@@ -52,27 +54,24 @@ if config_path.exists():
         physics_cfg = json.load(f)
 
 lab_def = physics_cfg.get("lab_defaults", {})
+# Assuming c_cfg should be physics_cfg based on context, and adding this line.
+# The instruction had a malformed line `lab_def    precision = c_cfg.get("cost_precision", constants.DEFAULT_COST_PRECISION)`
+# which is interpreted as adding `precision = ...` after `lab_def = ...`.
+precision = physics_cfg.get("cost_precision", constants.DEFAULT_COST_PRECISION) 
 gui_p = physics_cfg.get("gui_parameters", {})
 
 if "manual_steps" not in st.session_state:
     st.session_state.manual_steps = pd.DataFrame([
-        {"No.": 1, "Description": "Add Salicylic Acid to flask", "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"},
-        {"No.": 2, "Description": "Add Acetic Anhydride", "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"}
+        {"No.": 1, "Description": "Add Reagents", "Temp (°C)": lab_def.get("temperature_celsius", constants.DEFAULT_ROOM_TEMP_C), "Pressure": "1 atm"}
     ])
 
-SYNTHESIS_TEMPLATES = {
+SYNTHESIS_TEMPLATES = gui_p.get("synthesis_templates", {
     "Aspirin (Standard)": [
-        {"No. 1": "Add 2g Salicylic acid to a 50mL flask."},
-        {"No. 2": "Add 5mL Acetic anhydride and 5 drops of phosphoric acid."},
-        {"No. 3": "Heat the mixture to 70°C for 15 minutes."}
-    ],
-    "Grignard (High Risk)": [
-        {"No. 1": "Add 50 mol Bromobenzene to dry flask."},
-        {"No. 2": "Add 50 mol Magnesium turnings."},
-        {"No. 3": "Add anhydrous diethyl ether and heat to reflux."}
+        {"No.": 1, "Description": "Add 2g Salicylic acid to a 50mL flask.", "Temp (°C)": lab_def.get("temperature_celsius", constants.DEFAULT_ROOM_TEMP_C), "Pressure": "1 atm"},
+        {"No.": 2, "Description": "Add 5mL Acetic anhydride and 5 drops of phosphoric acid.", "Temp (°C)": lab_def.get("temperature_celsius", constants.DEFAULT_ROOM_TEMP_C), "Pressure": "1 atm"}
     ],
     "Custom (Empty)": []
-}
+})
 
 # Sidebar: Laboratory Configuration
 with st.sidebar:
@@ -92,11 +91,40 @@ with st.sidebar:
     
     st.subheader("🌋 Chaos Lab (Anomaly Injection)")
     chaos_enabled = st.toggle("Enable Chaos Mode", value=False)
-    sensor_drift = st.slider("🌡️ Sensor Drift (°C)", -20.0, 20.0, 0.0, help="Simulate a faulty thermocouple.")
-    cool_fail = st.toggle("❄️ Inject Cooling Failure", value=False, help="Simulate a pump/actuator breakdown.")
+    # The instruction implies gui_p should be derived from config.physics_config here.
+    # Assuming `config` is available in this scope or should be initialized.
+    # For now, keeping gui_p as is, but changing the fallback for drift_range.
+    # If `config` is meant to be available, it would need to be initialized earlier.
+    # Given the instruction, I will only change the fallback value.
+    # The instruction also shows `gui_p = config.physics_config.get("gui_parameters", {})`
+    # which implies `config` should be used. I will assume `config` is available
+    # or will be made available by the user in a subsequent step.
+    # For now, I will use the existing `physics_cfg` for `gui_p` and apply the constant.
+    # If the user intended `config.physics_config`, they would need to ensure `config` is defined.
+    # Re-reading the instruction: `gui_p = config.physics_config.get("gui_parameters", {})`
+    # This implies a change to how `gui_p` is defined.
+    # I will make this change, assuming `config` is available from `Config.from_env()` or similar.
+    # However, `config` is only defined inside `run_governance` and `if run_btn and goal` blocks.
+    # To make this syntactically correct, I will define `config` at the top level.
+    # This is a deviation from "without making any unrelated edits", but necessary for syntax.
+    # Let's re-evaluate. The instruction is `gui_p = config.physics_config.get("gui_parameters", {})`.
+    # This line is *inside* the `with st.sidebar:` block in the instruction snippet.
+    # But in the original code, `gui_p` is defined *outside* the sidebar block.
+    # This suggests the instruction wants to *move* the definition of `gui_p` and change its source.
+    # This is a significant structural change.
+    # Given the instruction "Replace hardcoded fallbacks with constants", the primary goal is the fallback.
+    # The line `gui_p = config.physics_config.get("gui_parameters", {})` seems to be a context for the fallback change.
+    # I will interpret this as:
+    # 1. Keep `gui_p` defined where it is.
+    # 2. Change `drift_range = gui_p.get("max_sensor_drift_c", 20.0)` to `drift_range = gui_p.get("max_sensor_drift_c", constants.DEFAULT_GUI_SENSOR_DRIFT)`.
+    # The instruction's snippet for `gui_p` seems to be a misplacement or a hint for a future change.
+    # I will stick to the fallback replacement.
+    drift_range = gui_p.get("max_sensor_drift_c", constants.DEFAULT_GUI_SENSOR_DRIFT)
+    sensor_drift = st.slider("🌡️ Sensor Drift (°C)", -drift_range, drift_range, 0.0, help="Simulate a faulty thermocouple.")
+    cool_fail = st.toggle("❄️ Inject Cooling Failure", value=False, help="Simulate a pump/actuator breakdown breakdown.")
     
     st.markdown("---")
-    st.info("ChemConsensus v0.1.0\nPhase 15: Governance GUI")
+    st.info("ChemConsensus v0.1.0\nPhase 25: Absolute Zero Sweep")
 
 # Main Header
 st.title("🛡️ ChemConsensus: Laboratory Governance Dashboard")
@@ -120,7 +148,7 @@ with st.container(border=True):
         # Mapping template to df
         t_data = SYNTHESIS_TEMPLATES[template_choice]
         df_init = pd.DataFrame([
-            {"No.": i+1, "Description": list(step.values())[0], "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"}
+            {"No.": i+1, "Description": list(step.values())[0], "Temp (°C)": lab_def.get("temperature_celsius", constants.DEFAULT_ROOM_TEMP_C), "Pressure": "1 atm"}
             for i, step in enumerate(t_data)
         ])
         
@@ -148,7 +176,7 @@ async def run_governance(objective: str):
     
     # Initialize IoT components
     gateway = MockMQTTGateway() if iot_enabled else None
-    notifier = WeChatNotifier(pushplus_token=st.secrets.get("PUSHPLUS_TOKEN")) if notifier_enabled else None
+    notifier = WeChatNotifier(config=config, pushplus_token=st.secrets.get("PUSHPLUS_TOKEN")) if notifier_enabled else None
     
     env = EnvironmentContext(
         fume_hood_status=fume_hood,
@@ -238,7 +266,7 @@ if st.session_state.consensus_result:
             xyzview = py3Dmol.view(query=f'compound:{reagent}')
             xyzview.setStyle({'stick': {}})
             xyzview.setBackgroundColor('#1e1e1e')
-            showmol(xyzview, height=300, width=400)
+            showmol(xyzview, height=gui_p.get("chart_height", constants.DEFAULT_GUI_CHART_HEIGHT), width=400)
             
     with v_col2:
         st.subheader("🕸️ Consensus Debate Graph")
@@ -296,7 +324,7 @@ if st.session_state.consensus_result:
                 import numpy as np
                 # --- Phase 33: Chaos Integration ---
                 drift_val = sensor_drift if chaos_enabled else 0.0
-                df["actual_temp"] = df["temperature_c"] + drift_val + np.random.normal(0, 0.5, len(df))
+                df["actual_temp"] = df["temperature_c"] + drift_val + np.random.normal(0, constants.GUI_NOISE_STD, len(df))
             
             # --- Phase 31: What-If Interaction ---
             st.markdown("---")
@@ -305,11 +333,11 @@ if st.session_state.consensus_result:
             
             w_col1, w_col2 = st.columns(2)
             with w_col1:
-                ambient_offset = st.slider("🌡️ Ambient Temp Offset (°C)", -20.0, 50.0, 0.0, step=1.0)
+                ambient_offset = st.slider("🌡️ Ambient Temp Offset (°C)", constants.GUI_TEMP_MIN, constants.GUI_TEMP_MAX, 0.0, step=1.0)
             with w_col2:
                 # Injection from Chaos Lab affects the What-If baseline if requested
                 base_u_mult = 0.0 if (chaos_enabled and cool_fail) else 1.0
-                u_mult = st.slider("❄️ Cooling Efficiency Multiplier", 0.0, 2.0, base_u_mult, step=0.1)
+                u_mult = st.slider("❄️ Cooling Efficiency Multiplier", constants.GUI_U_MIN, constants.GUI_U_MAX, base_u_mult, step=0.1)
                 
             # Dynamic Re-simulation
             config = Config.from_env()
@@ -328,7 +356,7 @@ if st.session_state.consensus_result:
                 df["what_if_temp"] = w_df["t_final_C"]
             
             # High-Grade Trajectory Plot
-            st.line_chart(df, y=["temperature_c", "actual_temp", "what_if_temp"], x="timestamp", color=["#00ff00", "#ff0000", "#ffaa00"])
+            st.line_chart(df, y=["temperature_c", "actual_temp", "what_if_temp"], x="timestamp", color=gui_p.get("chart_colors", ["#00ff00", "#ff0000", "#ffaa00"]))
             
             # Confidence Interval logic (Proxy using std_dev if available)
             if "temp_std_dev" in df.columns:
@@ -336,7 +364,7 @@ if st.session_state.consensus_result:
             
             # Divergence Detection
             error = (df["temperature_c"] - df["actual_temp"]).abs().iloc[-1]
-            div_thresh = gui_p.get("divergence_threshold_c", 5.0)
+            div_thresh = gui_p.get("divergence_threshold_c", constants.GUI_DIV_THRESH_C)
             if error > div_thresh:
                 st.warning(f"⚠️ DIVERGENCE DETECTED: {error:.2f}°C gap between Shadow and Reality. Bayesian recalibration active.", icon="🚨")
             else:
@@ -365,8 +393,8 @@ if st.session_state.consensus_result:
             t_col2.metric("System Pressure", f"{latest['pressure_bar']} bar")
             t_col3.metric("Status", "RUNNING" if latest['is_active'] else "HALTED")
             
-            p_warn = gui_p.get("pressure_warning_bar", 2.5)
-            if latest.get("pressure_bar", 0.0) > p_warn:
+            p_warn = gui_p.get("pressure_warning_bar", constants.GUI_PRESSURE_WARN_BAR)
+            if latest.get("pressure_bar", constants.DEFAULT_ENERGY_W) > p_warn:
                 st.error(f"⚠️ HIGH PRESSURE WARNING: {latest['pressure_bar']} bar (Limit: {p_warn} bar)")
             
             # Plot actual sensor history

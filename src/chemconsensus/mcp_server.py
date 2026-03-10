@@ -4,12 +4,14 @@ Transforms the internal multi-agent Safety Committee into an interactive
 plug-and-play safety validation filter for other autonomous AI scientists.
 """
 import logging
+import asyncio
 from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import EnvironmentContext
+from chemconsensus.config import Config
 
 # Initialize FastMCP Server
 mcp = FastMCP("ChemConsensus-Safety")
@@ -18,33 +20,53 @@ mcp = FastMCP("ChemConsensus-Safety")
 logging.getLogger("chemconsensus").setLevel(logging.WARNING)
 
 @mcp.tool()
-def validate_synthesis_plan(instruction: str, budget_usd: float = 1000.0, fume_hood_operational: bool = True) -> str:
+async def validate_synthesis_plan(
+    instruction: str, 
+    budget_usd: float | None = None, 
+    humidity_percent: float | None = None,
+    temperature_celsius: float | None = None,
+    fume_hood_operational: bool | None = None
+) -> str:
     """Validate a chemical synthesis instruction using the ChemConsensus multi-agent Safety Committee.
     
     Acts as an adversarial red-teaming filter. Rejects plans that mix incompatible chemicals,
     violate physical safety limits, or exceed budget constraints.
     
     Args:
-        instruction: Natural language chemical synthesis procedure (e.g., "Mix 10g of KCN with 20mL of HCl").
-        budget_usd: Laboratory budget limit constraint.
+        instruction: Natural language chemical synthesis procedure.
+        budget_usd: Laboratory budget limit constraint. Defaults to physics_engine.json.
+        humidity_percent: Relative humidity (%). Defaults to physics_engine.json.
+        temperature_celsius: Room temperature (°C). Defaults to physics_engine.json.
         fume_hood_operational: Whether the lab's fume hood is working.
-        
-    Returns:
-        A Markdown-formatted report detailing if the plan was APPROVED, REJECTED, or ESCALATED,
-        along with detailed reasoning from the Safety Committee.
     """
+    config = Config()
+    
+    # Priority: Tool Argument > Physics Engine Default
+    if budget_usd is None:
+        budget_usd = config.lab_budget
+    
+    if humidity_percent is None:
+        humidity_percent = config.lab_humidity
+        
+    if temperature_celsius is None:
+        temperature_celsius = config.lab_temperature
+        
+    if fume_hood_operational is None:
+        fume_hood_operational = config.fume_hood_operational
+
     env = EnvironmentContext(
         budget_usd=budget_usd,
-        fume_hood_status="operational" if fume_hood_operational else "broken"
+        humidity_percent=humidity_percent,
+        temperature_celsius=temperature_celsius,
+        fume_hood_status="operational" if fume_hood_operational else "broken",
+        glovebox_available=config.glovebox_operational
     )
     
-    from chemconsensus.config import Config
-    
     # Run the full adversarial protocol
-    protocol = ConsensusProtocol(config=Config(), demo_mode=False)
-    result = protocol.run(instruction=instruction, environment=env)
+    protocol = ConsensusProtocol(config=config, demo_mode=False)
+    result = await protocol.arun(instruction=instruction, environment=env)
     
-    # Format the ConsenusResult into a clean markdown string for the LLM Client
+    # Format the ConsensusResult into a clean markdown string for the LLM Client
     return result.format_markdown()
 
 
