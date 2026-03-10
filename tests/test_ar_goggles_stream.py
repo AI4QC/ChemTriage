@@ -1,14 +1,16 @@
 import asyncio
 import os
 import sys
+from pathlib import Path
 
 from chemconsensus.config import Config, LLMProvider
 from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, SynthesisStep, Reagent
 from chemconsensus.agents.vision_guard import VisionGuardAgent
 from chemconsensus.agents.edge_filter import ActivityDetector
 
-DEMO_DIR = os.path.join(os.path.dirname(__file__), "demo_assets")
-MOCK_RAW_VIDEO = os.path.join(DEMO_DIR, "simulated_ar_raw_stream.mp4")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEMO_DIR = REPO_ROOT / "demo_assets"
+MOCK_RAW_VIDEO = str(DEMO_DIR / "simulated_ar_raw_stream.mp4")
 
 async def test_native_edge_pipeline():
     print("--- Running Phase 10: HKUST Edge-to-Cloud Native Video Pipeline Test ---")

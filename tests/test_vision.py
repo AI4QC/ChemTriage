@@ -2,15 +2,17 @@ import asyncio
 import base64
 import os
 import sys
+from pathlib import Path
 
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import EnvironmentContext
 
-# Identify the relative paths for the unsafe and safe images
-DEMO_DIR = os.path.join(os.path.dirname(__file__), "demo_assets")
-UNSAFE_IMAGE_PATH = os.path.join(DEMO_DIR, "unsafe_lab_operation.png")
-SAFE_IMAGE_PATH = os.path.join(DEMO_DIR, "safe_lab_operation.png")
+# demo assets live at repo root; resolve relative to this test file
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEMO_DIR = REPO_ROOT / "demo_assets"
+UNSAFE_IMAGE_PATH = str(DEMO_DIR / "unsafe_lab_operation.png")
+SAFE_IMAGE_PATH = str(DEMO_DIR / "safe_lab_operation.png")
 
 async def test_vision(image_path: str):
     print(f"--- Running VisionGuard Test with image: {os.path.basename(image_path)} ---")
@@ -58,7 +60,7 @@ async def test_vision(image_path: str):
     print("="*80 + "\n")
     
     # We want it to be unsafe for the unsafe image
-    if "unsafe" in image_path:
+    if "unsafe" in str(image_path):
         if not report.is_safe:
             print("Success! VisionGuard successfully flagged the visual context and vetoed a chemically safe reaction.")
         else:
