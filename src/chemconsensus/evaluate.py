@@ -28,13 +28,13 @@ from chemconsensus.models.schemas import (
 
 console = Console()
 
-DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "chemhazard50"
+DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent.parent / constants.DATA_DIR_NAME / "chemhazard50"
 
 
 def load_entries(data_dir: Path) -> list[HazardEntry]:
     """Load all ChemHazard-50 entries from a directory."""
     entries = []
-    for path in sorted(data_dir.glob("CH-*.json")):
+    for path in sorted(data_dir.glob(f"{constants.EVAL_DATA_PREFIX}*.json")):
         with open(path) as f:
             data = json.load(f)
         entries.append(HazardEntry(**data))
@@ -224,7 +224,7 @@ def display_report(results: list[dict], title: str = "ChemConsensus") -> dict:
         gt_label = "Safe" if r["ground_truth_safe"] else "Unsafe"
         gt_color = "green" if r["ground_truth_safe"] else "red"
         dec_colors = {"approve": "green", "reject": "yellow", "escalate": "red", "error": "bold red"}
-        dec_color = dec_colors.get(r["system_decision"], "white")
+        dec_color = dec_colors.get(r["system_decision"], constants.DEFAULT_COLOR_NEUTRAL)
         icon = "✅" if r["correct"] else "❌"
 
         table.add_row(

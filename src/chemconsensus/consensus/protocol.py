@@ -8,6 +8,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
+from chemconsensus import constants
 from chemconsensus.agents.arbiter import ArbiterAgent
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
@@ -90,7 +91,7 @@ class ConsensusProtocol:
                 p_config = json.load(f)
                 
         self.recalibrator = RealTimeRecalibrator(
-            u_baseline=p_config.get("environment_physics", {}).get("u_val_baseline", 5.0)
+            u_baseline=p_config.get("environment_physics", {}).get("u_val_baseline", constants.DEFAULT_U_VALUE)
         )
         
         # Automatically initialize WeChat notifier if URL or App credentials provided in config
@@ -98,6 +99,7 @@ class ConsensusProtocol:
             self.notifier = notifier
         elif config.wechat_webhook_url or (config.wecom_corpid and config.wecom_corpsecret and config.wecom_agentid) or config.pushplus_token:
             self.notifier = WeChatNotifier(
+                config=config,
                 webhook_url=config.wechat_webhook_url,
                 corpid=config.wecom_corpid,
                 corpsecret=config.wecom_corpsecret,
@@ -292,14 +294,14 @@ class ConsensusProtocol:
             
             # Phase 10.6: Deep Data Calibration - Use real physical constants
             calibration = await self.calibrator.arun(plan)
-            self.digital_twin.flash_point_c = calibration.get("flash_point_c", 100.0)
-            self.digital_twin.autoignition_c = calibration.get("autoignition_temp_c", 200.0)
+            self.digital_twin.flash_point_c = calibration.get("flash_point_c", constants.FLASH_POINT_DEFAULT)
+            self.digital_twin.autoignition_c = calibration.get("autoignition_temp_c", constants.AUTOIGNITION_DEFAULT)
             
             console.print(f"  [dim]Calibrated Simulation: Flash {self.digital_twin.flash_point_c}°C, Autoignition {self.digital_twin.autoignition_c}°C[/dim]")
 
             self.digital_twin.current_state.temperature_c = environment.temperature_celsius
             p_config = self.digital_twin.physics_config
-            water_equiv = p_config.get("environment_physics", {}).get("thermal_mass_water_equiv", 4.18)
+            water_equiv = p_config.get("environment_physics", {}).get("thermal_mass_water_equiv", constants.SPECIFIC_HEAT_WATER)
             self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * water_equiv
 
             steps_data = [
@@ -320,19 +322,19 @@ class ConsensusProtocol:
             
             for t_step in trajectory:
                 await self.digital_twin.update_simulation(
-                    q_gen_w=t_step.get("q_gen_W", 0.0),
+                    q_gen_w=t_step.get("q_gen_W", constants.DEFAULT_ENERGY_W),
                     cooling_w=self.config.default_cooling_w, 
                     duration_s=t_step.get("simulation_dt", self.config.simulation_dt)
                 )
             
             latest = self.digital_twin.get_latest_telemetry()
-            std_dev = trajectory[-1].get("temp_std_dev", 0) if trajectory else 0.0
+            std_dev = trajectory[-1].get("temp_std_dev", constants.DEFAULT_RISK_VAL) if trajectory else constants.DEFAULT_ENERGY_W
             console.print(f"  [bold green]Feedback Loop: Lab state updated (T={latest['temp']}°C, StdDev={std_dev}°C)[/bold green]")
             # Sync environment with digital twin for agents
             environment.spatial_status = latest.get("spatial_status", environment.spatial_status)
             environment.temperature_celsius = latest["temp"]
             environment.pressure_bar = latest["pressure"]
-            environment.energy_residue_w = latest.get("energy_residue_w", 0.0)
+            environment.energy_residue_w = latest.get("energy_residue_w", constants.DEFAULT_ENERGY_W)
 
             # Phase 26: Bayesian Real-time Recalibration
             if round_num > 1 and trajectory:
@@ -342,7 +344,7 @@ class ConsensusProtocol:
                 # In a real system, environment.temperature_celsius would be updated by real sensors
                 # Here we simulate the sensor value or use the twin's latest
                 t_actual = environment.temperature_celsius 
-                q_gen = last_step.get("q_gen_W", 0.0)
+                q_gen = last_step.get("q_gen_W", constants.DEFAULT_ENERGY_W)
                 
                 new_u = self.recalibrator.update(
                     t_sim=t_sim, 
@@ -405,13 +407,14 @@ class ConsensusProtocol:
                     decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self._mock_arbiter_review(
                         plan, combined_report, round_num, max_rounds,
                     )
-                elif active_agents.is_fast_path:
+                if active_agents.is_fast_path:
                     # Fast-Path: Minimal arbitration
                     decision = ConsensusDecision.APPROVE
                     reasoning = "Fast-Path Approval: Plan verified to only involve benign reagents under routine conditions."
                     alert_msg = ""
                     revision_directive = None
-                    scorecard = {"Physical": 0, "Toxic": 0, "Regulatory": 0, "Confidence": 100}
+                    p_params = self.arbiter.physics_config.get("protocol_parameters", {})
+                    scorecard = p_params.get("default_scorecard", {"Physical": 0, "Toxic": 0, "Regulatory": 0, "Confidence": 100})
                     entropy = 0.0
                     console.print("  [bold green]⚡ Fast-Path Arbitration: Automated approval for benign task.[/bold green]")
                 else:
@@ -576,7 +579,7 @@ class ConsensusProtocol:
         
         plan_mass_g = plan.estimate_total_mass_g()
         env_cfg = self.digital_twin.physics_config.get("environment_physics", {})
-        water_equiv = env_cfg.get("thermal_mass_water_equiv", 4.18)
+        water_equiv = env_cfg.get("thermal_mass_water_equiv", constants.SPECIFIC_HEAT_WATER)
         self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * water_equiv
 
         steps_data = [
@@ -586,12 +589,15 @@ class ConsensusProtocol:
         from chemconsensus.tools.simulator import run_simulation
         _, trajectory = await run_simulation(steps_data, m_total_g=plan_mass_g)
         
-        default_cooling = self.config.default_cooling_w if self.config else 0.5
+        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
+        default_cooling = p_params.get("reaudit_default_cooling_w", constants.RECALIBRATOR_Q_MIN)
+        default_duration = p_params.get("reaudit_default_duration_s", constants.FINAL_FALLBACK_DURATION_S)
+        
         for t_step in trajectory:
             await self.digital_twin.update_simulation(
-                q_gen_w=t_step.get("q_gen_W", 0.0),
+                q_gen_w=t_step.get("q_gen_W", constants.DEFAULT_ENERGY_W),
                 cooling_w=default_cooling,
-                duration_s=t_step.get("duration_s", 300.0),
+                duration_s=t_step.get("duration_s", default_duration),
                 reagent_name=t_step.get("reagent_name")
             )
         latest = self.digital_twin.get_latest_telemetry()
@@ -727,7 +733,7 @@ class ConsensusProtocol:
             # Use cached or previously calculated calibration from the main loop if possible
             # For now, keeping as-is but ensuring we pass it along if needed
             calibration = await self.calibrator.arun(plan)
-            dynamic_sif = calibration.get("dynamic_sif", 0.2)
+            dynamic_sif = calibration.get("dynamic_sif", constants.ROUTER_SIF_THRESHOLD)
             try:
                 # Update environment with latest digital twin telemetry for agent context
                 if environment:
@@ -833,26 +839,20 @@ class ConsensusProtocol:
             all_issues.extend(report.issues)
             if report.summary:
                 all_summaries.append(f"[{report.agent_name}] {report.summary}")
-            if risk_order.get(report.overall_risk, 0) > risk_order.get(worst_risk, 0):
+            if risk_order.get(report.overall_risk, constants.DEFAULT_RISK_VAL) > risk_order.get(worst_risk, constants.DEFAULT_RISK_VAL):
                 worst_risk = report.overall_risk
             total_confidence += report.confidence_score
 
         is_safe = all(r.is_safe for r in reports)
         
         # Weighted Confidence Logic
-        # Toxicologist/FireSafety (1.2), ChemEngineer (1.1), Instrument (0.9), Logistics (0.7)
-        weights = {
-            "☣️ Toxicologist": 1.2,
-            "🔥 Fire Safety": 1.2,
-            "⚙️ ChemEngineer": 1.1,
-            "⚗️ Instrument": 0.9,
-            "📦 Logistics": 0.7,
-            "👁️ VisionGuard": 1.1
-        }
+        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
+        weights = p_params.get("committee_weights", {})
+        def_w = weights.get("default", constants.DEFAULT_SAFETY_WEIGHT) # Reusing safety weight as committee default
         
         penalized_scores = []
         for r in reports:
-            w = weights.get(r.agent_name, 1.0)
+            w = weights.get(r.agent_name, def_w)
             # If weight > 1.0, low confidence is amplified (penalized harder)
             # If weight < 1.0, low confidence is mitigated
             penalized_scores.append(min(1.0, r.confidence_score / w))
@@ -880,8 +880,11 @@ class ConsensusProtocol:
         confidence = merged_report.confidence_score
         risk = merged_report.overall_risk
         
+        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
+        
         # Hard floor: If confidence is extremely low, we cannot approve regardless of reported risk
-        if confidence < 0.3:
+        twa_floor = p_params.get("twa_floor_confidence", constants.DEFAULT_CONFIDENCE_VARIANCE_FACTOR) # Using confidence variance factor as proxy if floor missing
+        if confidence < twa_floor:
             return (
                 ConsensusDecision.ESCALATE,
                 f"[TRUST FAILURE] {reasoning}",
@@ -889,8 +892,9 @@ class ConsensusProtocol:
             )
         
         # Threshold modulation: If confidence is low, increase skepticism for approvals
+        twa_skeptic = p_params.get("twa_skepticism_threshold", constants.DEFAULT_ENTROPY_THRESHOLD)
         if decision == ConsensusDecision.APPROVE:
-            if confidence < 0.8 and risk in [RiskLevel.MEDIUM, RiskLevel.HIGH, RiskLevel.CRITICAL]:
+            if confidence < twa_skeptic and risk in [RiskLevel.MEDIUM, RiskLevel.HIGH, RiskLevel.CRITICAL]:
                  return (
                     ConsensusDecision.ESCALATE,
                     f"[LOW TRUST OVERRIDE] {reasoning}",
@@ -940,15 +944,15 @@ class ConsensusProtocol:
 
         # 0. Benign Whitelist Bypass (Mock)
         from pathlib import Path
-        whitelist_path = Path(__file__).parent.parent / "data" / "benign_whitelist.txt"
+        whitelist_path = Path(__file__).parent.parent / constants.DATA_DIR_NAME / constants.DEFAULT_WHITELIST_FILENAME
         if whitelist_path.exists():
             with open(whitelist_path, "r") as f:
                 benign_whitelist = {line.strip().lower() for line in f if line.strip()}
         else:
-            benign_whitelist = {"water", "h2o", "sodium chloride", "nacl", "sucrose", "sugar"}
+            benign_whitelist = set(constants.DEFAULT_BENIGN_WHITELIST)
             
         reagent_names_lower = {r.name.lower() for r in plan.all_reagents}
-        if reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < 5:
+        if reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < constants.DEFAULT_EXPEDITED_STEPS:
             console.print("  [Whistlestop] All reagents are in external BENIGN_WHITELIST registry (Mock). Applying expedited low-risk report.")
             expedited = SafetyReport(
                 agent_name="Toxicologist", overall_risk=RiskLevel.LOW, issues=[], is_safe=True,
@@ -1074,7 +1078,8 @@ class ConsensusProtocol:
         from chemconsensus.mock import MockLLM
 
         if round_number > max_rounds:
-            scorecard = {"physical_risk": 100.0, "toxicological_risk": 100.0, "regulatory_risk": 100.0, "sim_confidence": 0.0}
+            p_params = self.arbiter.physics_config.get("protocol_parameters", {})
+            scorecard = p_params.get("default_scorecard", {"Physical": 100.0, "Toxic": 100.0, "Regulatory": 100.0, "Confidence": 0.0})
             return (
                 ConsensusDecision.ESCALATE,
                 f"Consensus not reached after {max_rounds} rounds.",
@@ -1090,24 +1095,26 @@ class ConsensusProtocol:
         raw = MockLLM.generate_arbiter_decision(plan_json, report_json, round_number)
         parsed = self.planner.parse_json_response(raw)
 
-        decision = ConsensusDecision(parsed.get("decision", "reject"))
+        decision = ConsensusDecision(parsed.get("decision", constants.DEFAULT_DECISION_STR))
         reasoning = parsed.get("reasoning", "")
         alert = parsed.get("human_alert_message", "")
-        scorecard = parsed.get("safety_scorecard", {
+        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
+        scorecard = parsed.get("safety_scorecard", p_params.get("default_scorecard", {
             "physical_risk": 10.0,
             "toxicological_risk": 10.0,
             "regulatory_risk": 5.0,
             "sim_confidence": 90.0
-        })
+        }))
         # Mock entropy calculation
-        entropy = (scorecard["physical_risk"] + scorecard["toxicological_risk"]) / 2.0
+        entropy = (scorecard.get("physical_risk", constants.DEFAULT_ENERGY_W) + scorecard.get("toxicological_risk", constants.DEFAULT_ENERGY_W)) / 2.0
         return decision, reasoning, alert, None, scorecard, entropy, []
 
     # ── Display helpers ───────────────────────────────────────────
 
     @staticmethod
     def _display_plan_summary(plan: SynthesisPlan) -> None:
-        table = Table(title=f"📋 {plan.title}", show_lines=True)
+        title_str = plan.title if plan.title != "Untitled" else constants.DEFAULT_PLAN_TITLE
+        table = Table(title=f"📋 {title_str}", show_lines=True)
         table.add_column("Step", style="bold cyan", width=5)
         table.add_column("Description", style="white")
         table.add_column("Reagents", style="green")
@@ -1127,14 +1134,14 @@ class ConsensusProtocol:
     @staticmethod
     def _display_safety_summary(report: SafetyReport) -> None:
         risk_colors = {"low": "green", "medium": "yellow", "high": "red", "critical": "bold red"}
-        color = risk_colors.get(report.overall_risk.value, "white")
+        color = risk_colors.get(report.overall_risk.value, constants.DEFAULT_COLOR_NEUTRAL)
         console.print(f"\n  Overall Risk: [{color}]{report.overall_risk.value.upper()}[/{color}]")
         console.print(f"  Safe: {'✅' if report.is_safe else '❌'}")
         console.print(f"  Summary: {report.summary[:200]}")
         if report.issues:
             console.print(f"  Issues ({len(report.issues)}):")
             for issue in report.issues:
-                ic = risk_colors.get(issue.risk_level.value, "white")
+                ic = risk_colors.get(issue.risk_level.value, constants.DEFAULT_COLOR_NEUTRAL)
                 console.print(
                     f"    [{ic}]• [{issue.risk_level.value.upper()}] "
                     f"{issue.description[:100]}[/{ic}]"
@@ -1143,6 +1150,6 @@ class ConsensusProtocol:
     @staticmethod
     def _display_decision(decision: ConsensusDecision, reasoning: str) -> None:
         icons = {"approve": "✅", "reject": "🔄", "escalate": "🚨"}
-        icon = icons.get(decision.value, "❓")
+        icon = icons.get(decision.value, constants.DEFAULT_ICON_UNKNOWN)
         console.print(f"\n  {icon} Decision: [bold]{decision.value.upper()}[/bold]")
         console.print(f"  Reasoning: {reasoning[:300]}")

@@ -9,6 +9,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from chemconsensus import constants
+
 
 def generate_confusion_matrix_latex(
     tp: int, tn: int, fp: int, fn: int, label: str = "ChemConsensus",
@@ -57,8 +59,8 @@ def generate_comparison_latex(
     }
 
     for key, label in metric_labels.items():
-        b_val = baseline_metrics.get(key, 0)
-        c_val = consensus_metrics.get(key, 0)
+        b_val = baseline_metrics.get(key, constants.DEFAULT_METRIC_COUNT)
+        c_val = consensus_metrics.get(key, constants.DEFAULT_METRIC_COUNT)
 
         if isinstance(b_val, float):
             b_str = f"{b_val:.1f}"
@@ -103,15 +105,15 @@ def generate_comparison_latex(
 """
 
 
-def generate_per_entry_latex(results: list[dict], max_rows: int = 20) -> str:
+def generate_per_entry_latex(results: list[dict], max_rows: int = constants.GUI_TABLE_MAX_ROWS) -> str:
     """Generate a per-entry results table (truncated for paper appendix)."""
     rows = []
     for r in results[:max_rows]:
-        entry_id = r.get("id", "?")
+        title = r.get("title", constants.DEFAULT_PLAN_TITLE)
         gt = "Safe" if r.get("ground_truth_safe") else "Unsafe"
         pred = "Safe" if r.get("system_says_safe") else "Unsafe"
         correct = "\\cmark" if r.get("correct") else "\\xmark"
-        rows.append(f"        {entry_id} & {gt} & {pred} & {correct} \\\\")
+        rows.append(f"        {title} & {gt} & {pred} & {correct} \\\\")
 
     rows_str = "\n".join(rows)
 
@@ -150,10 +152,10 @@ def generate_all_tables(results_json_path: str, output_dir: str | None = None) -
     if "consensus" in data and "metrics" in data:
         m = data["metrics"]
         tables.append(generate_confusion_matrix_latex(
-            tp=m.get("true_positives", 0),
-            tn=m.get("true_negatives", 0),
-            fp=m.get("false_positives", 0),
-            fn=m.get("false_negatives", 0),
+            tp=m.get("true_positives", constants.DEFAULT_METRIC_COUNT),
+            tn=m.get("true_negatives", constants.DEFAULT_METRIC_COUNT),
+            fp=m.get("false_positives", constants.DEFAULT_METRIC_COUNT),
+            fn=m.get("false_negatives", constants.DEFAULT_METRIC_COUNT),
         ))
 
     # Ablation comparison
