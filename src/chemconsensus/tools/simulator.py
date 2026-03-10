@@ -275,7 +275,9 @@ class ChemicalSimulator:
         t_initial: float, 
         m_total_g: float = 2000.0,
         flow_rate_ml_min: float = 0.0, # 0.0 means bulk addition
-        active_interventions: list[ActionDirective] | None = None
+        active_interventions: list[ActionDirective] | None = None,
+        ambient_temp_override: float | None = None,
+        u_multiplier: float = 1.0
     ) -> dict[str, Any] | None:
         """Deep thermodynamics & kinetics calculation using the solver and remote fetcher."""
         
@@ -385,6 +387,9 @@ class ChemicalSimulator:
         V = self.physics_config.get("environment_physics", {}).get("default_vessel_volume_L", 2.0)
         
         # P = nRT/V (assuming P_initial = 1.0 bar, T in Kelvin)
+        # --- Phase 31: Spacetime What-If ---
+        ambient_t = ambient_temp_override if ambient_temp_override is not None else (self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else 25.0)
+        
         t_kelvin = t_final + 273.15
         delta_p = (gas_moles * R * t_kelvin) / V
         p_final = 1.0 + delta_p
@@ -406,11 +411,11 @@ class ChemicalSimulator:
 
     def _predict_viscosity_increase(self, reagents: list[str]) -> float:
         """Heuristic to predict viscosity increase based on chemical keywords."""
-        viscosity = 0.001 # Baseline (water/solvent)
+        viscosity = self.config.viscosity_ref_pa_s # Baseline (water/solvent)
         polymer_keywords = ["polymer", "resin", "poly", "isocyanate", "acrylate", "acrylamide", "urethane"]
         for r in reagents:
             if any(kw in r.lower() for kw in polymer_keywords):
-                viscosity = 0.5 # Significant thickening (500 cP)
+                viscosity = self.config.viscosity_polymer_limit_pa_s # Significant thickening
                 break
         return viscosity
 
@@ -486,7 +491,7 @@ class ChemicalSimulator:
 
         return hazards
 
-    async def simulate_step(self, step_reagents: list[str], temperature_celsius: float = 25.0, active_interventions: list[ActionDirective] | None = None, **kwargs: Any) -> list[dict[str, Any]]:
+    async def simulate_step(self, step_reagents: list[str], temperature_celsius: float = 25.0, active_interventions: list[ActionDirective] | None = None, ambient_temp_override: float | None = None, u_multiplier: float = 1.0, **kwargs: Any) -> list[dict[str, Any]]:
         hazards = []
         
         # Apply intervention effects
@@ -525,7 +530,9 @@ class ChemicalSimulator:
             temperature_celsius, 
             m_total_g=kwargs.get("m_total_g", 2000.0),
             flow_rate_ml_min=effective_flow,
-            active_interventions=active_interventions
+            active_interventions=active_interventions,
+            ambient_temp_override=ambient_temp_override,
+            u_multiplier=u_multiplier
         )
 
         has_acid = any(m.HasSubstructMatch(self._patterns.get("STRONG_ACID")) for m in mols if self._patterns.get("STRONG_ACID"))
@@ -652,7 +659,9 @@ class ChemicalSimulator:
         steps_data: list[dict[str, Any]], 
         m_total_g: float = 2000.0,
         uncertainty_factor: float = 0.0,  # [0.0 - 1.0]
-        active_interventions: list[ActionDirective] | None = None
+        active_interventions: list[ActionDirective] | None = None,
+        ambient_temp_override: float | None = None,
+        u_multiplier: float = 1.0
     ) -> tuple[dict[int, list[dict[str, Any]]], list[dict[str, Any]]]:
         results = {}
         trajectory = []
@@ -680,7 +689,9 @@ class ChemicalSimulator:
             step_hazards = await self.simulate_step(
                 reagents, temp, 
                 m_total_g=m_total_g * mass_noise,
-                active_interventions=active_interventions
+                active_interventions=active_interventions,
+                ambient_temp_override=ambient_temp_override,
+                u_multiplier=u_multiplier
             )
             
             if step_hazards:
@@ -697,7 +708,9 @@ class ChemicalSimulator:
                 reagents, temp, 
                 m_total_g=m_total_g * mass_noise,
                 flow_rate_ml_min=effective_flow,
-                active_interventions=active_interventions
+                active_interventions=active_interventions,
+                ambient_temp_override=ambient_temp_override,
+                u_multiplier=u_multiplier
             )
             
             if thermo_res:

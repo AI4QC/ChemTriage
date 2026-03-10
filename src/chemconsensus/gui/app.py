@@ -282,13 +282,39 @@ if st.session_state.consensus_result:
             df = pd.DataFrame(res.telemetry_history)
             
             # Create a comparison dataframe
-            # In simulation mode, we mock the "Actual" data with some noise if it's not provided
             if "actual_temp" not in df.columns:
                 import numpy as np
                 df["actual_temp"] = df["temperature_c"] + np.random.normal(0, 2, len(df))
             
+            # --- Phase 31: What-If Interaction ---
+            st.markdown("---")
+            st.subheader("🛠️ Spacetime Stress Test (What-If)")
+            st.caption("Adjust parameters to see how the system would behave under stress.")
+            
+            w_col1, w_col2 = st.columns(2)
+            with w_col1:
+                ambient_offset = st.slider("🌡️ Ambient Temp Offset (°C)", -20.0, 50.0, 0.0, step=1.0)
+            with w_col2:
+                u_mult = st.slider("❄️ Cooling Efficiency Multiplier", 0.0, 2.0, 1.0, step=0.1)
+                
+            # Dynamic Re-simulation
+            config = Config.from_env()
+            protocol = ConsensusProtocol(config=config)
+            
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            whatif_traj = loop.run_until_complete(protocol.get_whatif_trajectory(
+                res.final_plan, 
+                ambient_temp_override=config.ambient_temp + ambient_offset,
+                u_multiplier=u_mult
+            ))
+            
+            w_df = pd.DataFrame(whatif_traj)
+            if not w_df.empty:
+                df["what_if_temp"] = w_df["t_final_C"]
+            
             # High-Grade Trajectory Plot
-            st.line_chart(df, y=["temperature_c", "actual_temp"], x="timestamp", color=["#00ff00", "#ff0000"])
+            st.line_chart(df, y=["temperature_c", "actual_temp", "what_if_temp"], x="timestamp", color=["#00ff00", "#ff0000", "#ffaa00"])
             
             # Confidence Interval logic (Proxy using std_dev if available)
             if "temp_std_dev" in df.columns:

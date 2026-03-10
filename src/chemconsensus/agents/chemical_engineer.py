@@ -206,7 +206,7 @@ class ChemicalEngineerAgent(BaseAgent):
             f"- Real-time Energy Residue: {environment.energy_residue_w:.2f} Watts\n"
             f"- Current Viscosity: {environment.viscosity_pa_s:.4f} Pa·s\n"
             f"- STATUS: {'⚠️ ANOMALY DETECTED: UNKNOWN SIDE-REACTION POSSIBLE' if environment.energy_residue_w > self.config.anomaly_threshold_w else 'ENERGY BALANCE NOMINAL'}\n"
-            f"- RHEOLOGICAL RISK: {'HIGH (Cooling efficiency significantly degraded by viscosity)' if environment.viscosity_pa_s > 0.1 else 'LOW (Newtonian-like flow)'}\n\n"
+            f"- RHEOLOGICAL RISK: {'HIGH (Cooling efficiency significantly degraded by viscosity)' if environment.viscosity_pa_s > self.config.rheo_risk_threshold_pa_s else 'LOW (Newtonian-like flow)'}\n\n"
         )
         
         if previous_rejection_reasoning:

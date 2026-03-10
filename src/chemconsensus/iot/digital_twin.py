@@ -167,7 +167,7 @@ class DigitalTwin:
             # Heat loss to ambient (Newton's Law of Cooling)
             # U is adjusted by viscosity (Sieder-Tate inspired heuristic)
             # U_eff = U_baseline * (eta_ref / eta_actual)^0.14
-            eta_ref = 0.001 # Water at 20C
+            eta_ref = self.config.viscosity_ref_pa_s if (self.config and hasattr(self.config, 'viscosity_ref_pa_s')) else 0.001
             eta_actual = max(1e-6, self.current_state.viscosity_pa_s)
             u_effective = self.u_val * ( (eta_ref / eta_actual) ** 0.14 )
             

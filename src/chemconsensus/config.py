@@ -148,6 +148,9 @@ class Config:
     default_cooling_w: float = 0.5     # Default active cooling power (Watts)
     calibration_learning_rate: float = 0.05
     anomaly_threshold_w: float = 5.0   # Heat flux discrepancy to trigger side-reaction alert (Watts)
+    viscosity_ref_pa_s: float = 0.001 # Reference viscosity (water) for U-scaling
+    viscosity_polymer_limit_pa_s: float = 0.5 # Default predicted viscosity for polymerizing steps
+    rheo_risk_threshold_pa_s: float = 0.1 # Threshold to flag rheological danger to agents
     mc_variance_threshold: float = 10.0 # Spread in °C to trigger escalation
 
     # Phase 10.5: Spatial Hazard Parameters
@@ -299,6 +302,9 @@ class Config:
             default_cooling_w=float(os.getenv("DEFAULT_COOLING_W", "0.5")),
             calibration_learning_rate=float(os.getenv("CALIBRATION_LEARNING_RATE", "0.05")),
             anomaly_threshold_w=float(os.getenv("ANOMALY_THRESHOLD_W", "5.0")),
+            viscosity_ref_pa_s=float(os.getenv("VISCOSITY_REF_PA_S", "0.001")),
+            viscosity_polymer_limit_pa_s=float(os.getenv("VISCOSITY_POLYMER_LIMIT", "0.5")),
+            rheo_risk_threshold_pa_s=float(os.getenv("RHEO_RISK_THRESHOLD", "0.1")),
             mc_variance_threshold=float(os.getenv("MC_VARIANCE_THRESHOLD", "10.0")),
         )
 
