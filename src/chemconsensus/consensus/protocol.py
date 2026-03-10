@@ -153,7 +153,7 @@ class ConsensusProtocol:
         simulator = ChemicalSimulator(self.config)
         steps_data = [
             {
-                "reagents": [{"name": r.name} for r in s.reagents], 
+                "reagents": [{"name": r.name, "quantity": r.quantity} for r in s.reagents], 
                 "description": s.description,
                 "temperature": s.temperature
             }

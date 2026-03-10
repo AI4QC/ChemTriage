@@ -10,6 +10,8 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import math
+import random
 import re
 from typing import Any
 
@@ -206,7 +208,6 @@ class ChemicalSimulator:
         "STRESS_RING_3": "*1**1", # 3-membered rings (cyclopropane/epoxide)
         "STRESS_RING_4": "*1***1" # 4-membered rings
     }
-    
     COMMON_REAGENTS_SMILES = {
         "water": "O",
         "h2o": "O",
@@ -223,6 +224,15 @@ class ChemicalSimulator:
         "sodium borohydride": "[BH4-].[Na+]",
         "sodium azide": "[N-]=[N+]=N.[Na+]",
         "hydrogen peroxide": "OO"
+    }
+    # Phase 37: Reagent physical properties for molar resolution
+    REAGENT_PROPS = {
+        "water": {"mw": 18.02, "density": 1.0},
+        "sulfuric acid": {"mw": 98.08, "density": 1.84},
+        "hydrochloric acid": {"mw": 36.46, "density": 1.18}, # 37% conc proxy
+        "sodium hydroxide": {"mw": 40.0, "density": 2.13},
+        "ethanol": {"mw": 46.07, "density": 0.789},
+        "acetone": {"mw": 58.08, "density": 0.791},
     }
 
     def __init__(self, config: Config | None = None):
@@ -269,11 +279,48 @@ class ChemicalSimulator:
              return smiles_or_name
         return None
 
+    def _parse_quantity(self, qty_str: str) -> tuple[float, str]:
+        """Parse quantity string like '10 mL' or '5 g' into (value, unit)."""
+        if not qty_str: return 0.0, ""
+        match = re.search(r"([\d\.]+)\s*([a-zA-Z]+)", qty_str)
+        if match:
+            return float(match.group(1)), match.group(2).lower()
+        return 0.0, ""
+
+    def _resolve_step_moles(self, reagents: list[dict[str, Any]]) -> tuple[float, float]:
+        """Resolve total moles and total mass from reagent definitions."""
+        total_mass_g = 0.0
+        total_moles = 0.0
+        
+        for r in reagents:
+            name = r.get("name", "").lower()
+            qty_val, unit = self._parse_quantity(r.get("quantity", ""))
+            
+            props = self.REAGENT_PROPS.get(name, {"mw": 100.0, "density": 1.0})
+            mw = props.get("mw", 100.0)
+            density = props.get("density", 1.0)
+            
+            mass_g = 0.0
+            if unit == "ml":
+                mass_g = qty_val * density
+            elif unit == "g":
+                mass_g = qty_val
+            elif unit == "mg":
+                mass_g = qty_val / 1000.0
+            elif unit == "l":
+                mass_g = qty_val * 1000.0 * density
+            
+            total_mass_g += mass_g
+            total_moles += (mass_g / mw)
+            
+        # Return total mass and 'representative' moles (sum of all for stoichiometry scaling)
+        return total_mass_g, total_moles
+
     async def calculate_adiabatic_temp_rise(
         self, 
-        step_reagents: list[str], 
+        step_reagents_full: list[dict[str, Any]], 
         t_initial: float, 
-        m_total_g: float = 2000.0,
+        m_total_g_override: float | None = None,
         flow_rate_ml_min: float = 0.0, # 0.0 means bulk addition
         active_interventions: list[ActionDirective] | None = None,
         ambient_temp_override: float | None = None,
@@ -282,7 +329,8 @@ class ChemicalSimulator:
     ) -> dict[str, Any] | None:
         """Deep thermodynamics & kinetics calculation using the solver and remote fetcher."""
         
-        rxn_data = await self.solver.solve(step_reagents)
+        reagent_names = [r.get("name", "") for r in step_reagents_full]
+        rxn_data = await self.solver.solve(reagent_names)
         if not rxn_data.get("reaction_occurs"):
             return None
             
@@ -335,11 +383,10 @@ class ChemicalSimulator:
         r_res = all_res[:len(reactants)]
         p_res = all_res[len(reactants):]
         
-        # dH_f in kJ/mol. 
-        # Estimate moles based on m_total_g (assumed solvent weight) 
-        n_moles = 0.1 
-        if m_total_g < 200: # Small scale
-             n_moles = 0.01
+        # --- Phase 37: Quantity-Aware Molar Resolution ---
+        calc_mass, calc_moles = self._resolve_step_moles(step_reagents_full)
+        m_total_g = m_total_g_override if m_total_g_override is not None else max(10.0, calc_mass)
+        n_moles = max(0.001, calc_moles)
              
         if rag_dH_rxn_per_mol is not None:
             dH_rxn = rag_dH_rxn_per_mol * n_moles
@@ -364,7 +411,7 @@ class ChemicalSimulator:
         
         # 4. Power Output & Kinetics (Phase 32: Arrhenius Integration)
         # Use quantitative kinetics if possible
-        ea, log_a = self._predict_kinetics_arrhenius(step_reagents)
+        ea, log_a = self._predict_kinetics_arrhenius(reagent_names)
         a_factor = 10**log_a
         r_gas_kj = 0.008314 # kJ/(mol K)
         t_kelvin_initial = t_initial + 273.15
@@ -375,7 +422,7 @@ class ChemicalSimulator:
         
         # --- Phase 36: Trommsdorff Effect (Auto-acceleration) ---
         # As viscosity increases, termination reactions slow down, accelerating the rate.
-        viscosity = self._predict_viscosity_increase(step_reagents)
+        viscosity = self._predict_viscosity_increase(reagent_names)
         visc_threshold = self.config.auto_acceleration_threshold_pa_s if self.config else 0.1
         if viscosity >= visc_threshold:
             # Simple exponential acceleration model
@@ -401,7 +448,7 @@ class ChemicalSimulator:
         
         # Apply Heat Loss (Newton's Law of Cooling proxy)
         # Apply Viscosity scaling (Phase 30 integration)
-        viscosity = self._predict_viscosity_increase(step_reagents)
+        viscosity = self._predict_viscosity_increase(reagent_names)
         eta_ref = self.config.viscosity_ref_pa_s if (self.config and hasattr(self.config, 'viscosity_ref_pa_s')) else 0.001
         u_eff *= ( (eta_ref / max(1e-6, viscosity)) ** 0.14 )
         
@@ -444,7 +491,9 @@ class ChemicalSimulator:
             "addition_mode": "dynamic" if flow_rate_ml_min > 0 else "bulk",
             "gas_moles_evolved": round(gas_moles, 4),
             "pressure_bar": round(p_final, 2),
-            "viscosity_pa_s": self._predict_viscosity_increase(step_reagents)
+            "viscosity_pa_s": self._predict_viscosity_increase(reagent_names),
+            "n_moles": round(n_moles, 4),
+            "m_total_g": round(m_total_g, 1)
         }
 
     def _predict_viscosity_increase(self, reagents: list[str]) -> float:
@@ -561,7 +610,7 @@ class ChemicalSimulator:
 
         return hazards
 
-    async def simulate_step(self, step_reagents: list[str], temperature_celsius: float = 25.0, active_interventions: list[ActionDirective] | None = None, ambient_temp_override: float | None = None, u_multiplier: float = 1.0, **kwargs: Any) -> list[dict[str, Any]]:
+    async def simulate_step(self, step_reagents_full: list[dict[str, Any]], temperature_celsius: float = 25.0, active_interventions: list[ActionDirective] | None = None, ambient_temp_override: float | None = None, u_multiplier: float = 1.0, **kwargs: Any) -> list[dict[str, Any]]:
         hazards = []
         
         # Apply intervention effects
@@ -576,9 +625,10 @@ class ChemicalSimulator:
         
         mols = []
         unparsed_reagents = []
+        reagent_names = [r.get("name", "") for r in step_reagents_full]
 
         if Chem:
-            for r in step_reagents:
+            for r in reagent_names:
                 smiles = self.parse_smiles(r)
                 if smiles:
                     mol = Chem.MolFromSmiles(smiles)
@@ -589,16 +639,16 @@ class ChemicalSimulator:
                 else:
                     unparsed_reagents.append(r.upper())
         else:
-            unparsed_reagents = [r.upper() for r in step_reagents]
+            unparsed_reagents = [r.upper() for r in reagent_names]
 
         # 1. Acid-Base / Thermodynamic Exotherm via Quantitative engine
         # If feed is modulated, we assume a slow dropwise addition
         effective_flow = 5.0 * feed_throttle if feed_throttle < 1.0 else 0.0
         
         thermo_res = await self.calculate_adiabatic_temp_rise(
-            step_reagents, 
-            temperature_celsius, 
-            m_total_g=kwargs.get("m_total_g", 2000.0),
+            step_reagents_full=step_reagents_full, 
+            t_initial=temperature_celsius, 
+            m_total_g_override=kwargs.get("m_total_g"),
             flow_rate_ml_min=effective_flow,
             active_interventions=active_interventions,
             ambient_temp_override=ambient_temp_override,
@@ -686,7 +736,7 @@ class ChemicalSimulator:
             })
 
         # 4. Thermal Runaway Risk
-        if temperature_celsius > 150.0 and len(step_reagents) > 1:
+        if temperature_celsius > 150.0 and len(reagent_names) > 1:
             hazards.append({
                 "type": "KINETIC",
                 "severity": "MEDIUM",
@@ -699,7 +749,7 @@ class ChemicalSimulator:
 
         # 6. [Phase 14+] ML Proxy Scientific Kernel Check
         if self.ml_engine:
-            for r in step_reagents:
+            for r in reagent_names:
                 smi = self.parse_smiles(r)
                 if smi:
                     score = self.ml_engine.predict_stability_score(smi)
@@ -737,7 +787,6 @@ class ChemicalSimulator:
         trajectory = []
         
         # Apply stochastic perturbation to physical constants if uncertainty is requested
-        import random
         Cp_noise = 1.0 + (random.uniform(-0.2, 0.2) * uncertainty_factor)
         mass_noise = 1.0 + (random.uniform(-0.1, 0.1) * uncertainty_factor)
         
@@ -757,8 +806,7 @@ class ChemicalSimulator:
 
             # Simulate step with physical noise
             step_hazards = await self.simulate_step(
-                reagents, temp, 
-                m_total_g=m_total_g * mass_noise,
+                step.get("reagents", []), temp, 
                 active_interventions=active_interventions,
                 ambient_temp_override=ambient_temp_override,
                 u_multiplier=u_multiplier
@@ -784,8 +832,9 @@ class ChemicalSimulator:
                 m_noise = 1.0 + ( (random.random() - 0.5) * 0.1 )
                 
                 s_thermo = await self.calculate_adiabatic_temp_rise(
-                    reagents, temp, 
-                    m_total_g=m_total_g * mass_noise * m_noise,
+                    step_reagents_full=step.get("reagents", []), 
+                    t_initial=temp, 
+                    m_total_g_override=m_total_g * mass_noise * m_noise,
                     flow_rate_ml_min=effective_flow,
                     active_interventions=active_interventions,
                     ambient_temp_override=ambient_temp_override,
@@ -797,8 +846,9 @@ class ChemicalSimulator:
 
             # Baseline calculation
             thermo_res = await self.calculate_adiabatic_temp_rise(
-                reagents, temp, 
-                m_total_g=m_total_g * mass_noise,
+                step_reagents_full=step.get("reagents", []), 
+                t_initial=temp, 
+                m_total_g_override=m_total_g * mass_noise,
                 flow_rate_ml_min=effective_flow,
                 active_interventions=active_interventions,
                 ambient_temp_override=ambient_temp_override,
