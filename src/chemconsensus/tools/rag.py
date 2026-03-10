@@ -63,12 +63,14 @@ COLLECTION_MANUALS = "equipment_manuals"
 COLLECTION_SOPS = "emergency_sops"
 COLLECTION_THERMO = "reaction_enthalpies"
 COLLECTION_EXPERIENCE = "simulation_experience"
+COLLECTION_ACCIDENTS = "accident_reports"
 
 _COLLECTION_MAP = {
     COLLECTION_MANUALS: _DATA_DIR / "manuals",
     COLLECTION_SOPS: _DATA_DIR / "sops",
     COLLECTION_THERMO: _DATA_DIR / "thermo",
     COLLECTION_EXPERIENCE: _DATA_DIR / "thermo" / "experience",
+    COLLECTION_ACCIDENTS: _DATA_DIR / "accidents",
 }
 
 # Module-level caches to avoid reloading the embedding model and Chroma client
@@ -154,11 +156,11 @@ def _chunk_text(text: str, chunk_size: int = _CHUNK_SIZE, overlap: int = _CHUNK_
     return chunks
 
 
-def _load_documents(manuals_dir: Path) -> list[dict[str, Any]]:
-    """Load and chunk all TXT and PDF files from the manuals directory."""
+def _load_documents(source_dir: Path) -> list[dict[str, Any]]:
+    """Load and chunk all TXT, MD, and PDF files from a source directory."""
     documents: list[dict[str, Any]] = []
 
-    for filepath in sorted(manuals_dir.iterdir()):
+    for filepath in sorted(source_dir.iterdir()):
         if filepath.suffix in [".txt", ".md"]:
             logger.info("Loading %s manual: %s", filepath.suffix[1:].upper(), filepath.name)
             text = filepath.read_text(encoding="utf-8")
@@ -183,7 +185,7 @@ def _load_documents(manuals_dir: Path) -> list[dict[str, Any]]:
                 "metadata": {"source": filepath.name, "chunk_index": i},
             })
 
-    logger.info("Loaded %d chunks from %s", len(documents), manuals_dir)
+    logger.info("Loaded %d chunks from %s", len(documents), source_dir)
     return documents
 
 

@@ -42,6 +42,7 @@ class ActionTag(str, Enum):
     NOTIFY = "notify"          # External alarm / digital alert
     EVACUATE = "evacuate"      # Critical personnel withdrawal
     LOCKDOWN = "lockdown"      # Physical facility isolation
+    MODULATE_FEED = "modulate_feed" # Adjust addition/pump rate
 
 
 class SpatialZone(str, Enum):
@@ -150,6 +151,7 @@ class EnvironmentContext(BaseModel):
         default_factory=lambda: {"vision": 1.0, "telemetry": 1.0},
         description="Quantified reliability of sensor streams [0.0 - 1.0]"
     )
+    energy_residue_w: float = Field(default=0.0, description="Real-time heat flux discrepancy (Observed - Predicted) in Watts")
     additional_constraints: list[str] = Field(default_factory=list, description="Other constraints")
 
 
@@ -179,6 +181,7 @@ class SafetyIssue(BaseModel):
     location: SpatialZone = Field(default=SpatialZone.ALL, description="Where the hazard is located")
     recommendation: str = Field(default="", description="How to mitigate or fix")
     evidence: str = Field(default="", description="Evidence source (e.g., PubChem data)")
+    history_lessons: list[str] = Field(default_factory=list, description="Historical accidents or cases relevant to this issue")
     agent_source: str | None = Field(default=None, description="Name of the agent that reported this issue")
 
 

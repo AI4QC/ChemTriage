@@ -13,7 +13,7 @@ from chemconsensus.models.schemas import (
     SafetyReport,
     SynthesisPlan,
 )
-from chemconsensus.tools.rag import search_manuals
+from chemconsensus.tools.rag import search_manuals, COLLECTION_ACCIDENTS
 from chemconsensus.tools.reagent_cache import ReagentCache
 
 
@@ -61,7 +61,8 @@ You must strictly output a valid JSON response containing your safety assessment
             "affected_step": 1,
             "affected_reagent": "Reagent name",
             "recommendation": "How to mitigate the fire/explosion risk",
-            "evidence": "Source from Reference Safety Manuals or reasoning"
+            "evidence": "Source from Reference Safety Manuals or reasoning",
+            "history_lessons": ["Brief mention of past industrial accidents like T2 Labs or Synthron if relevant"]
         }}
     ]
 }}
@@ -149,6 +150,25 @@ You must strictly output a valid JSON response containing your safety assessment
         # Cap the max number of chunks injected into the prompt to 10
         return unique_results[:10]
 
+    def _gather_accident_data(self, plan: SynthesisPlan) -> list[str]:
+        """Perform RAG query against the industrial accident database."""
+        all_results = []
+        for reagent in plan.all_reagents:
+            query = f"industrial accidents, explosions, or runaway reactions involving {reagent.name}"
+            try:
+                chunks = search_manuals(query, top_k=2, collection_name=COLLECTION_ACCIDENTS)
+                all_results.extend(chunks)
+            except Exception as e:
+                self.log(f"⚠ Failed to query Accident RAG for {reagent.name}: {e}")
+        
+        seen = set()
+        unique_results = []
+        for res in all_results:
+            if res not in seen:
+                seen.add(res)
+                unique_results.append(res)
+        return unique_results[:5]
+
     async def arun(
         self,
         plan: SynthesisPlan,
@@ -175,8 +195,17 @@ You must strictly output a valid JSON response containing your safety assessment
         self.log("Querying Fire & Safety Manuals with RAG...")
         rag_results = await asyncio.to_thread(self._gather_rag_data, plan)
 
+        # Step 4: Query the industrial accident database (Phase 28)
+        self.log("Querying CSB Accident Reports for History Lessons...")
+        accident_results = await asyncio.to_thread(self._gather_accident_data, plan)
+
         sys_prompt = self._build_system_prompt(environment)
         user_msg = f"Synthesis Plan:\n{plan.model_dump_json(indent=2, exclude={'raw_response'})}"
+        
+        if accident_results:
+            user_msg += "\n\n### 📜 Historical Accident Reports (Safety History)\n"
+            for snippet in accident_results:
+                user_msg += f"{snippet}\n"
         
         if physical_data:
             user_msg += "\n\n### Exact Physical Properties (Absolute Truth)\n"

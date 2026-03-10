@@ -12,11 +12,10 @@ from chemconsensus.models.schemas import (
     EnvironmentContext,
     RiskLevel,
     RevisionDirective,
-    SafetyReport,
-    SynthesisPlan,
     ActionDirective,
     ActionTag,
 )
+from chemconsensus.tools.rag import search_manuals, COLLECTION_ACCIDENTS
 
 
 class ArbiterAgent(BaseAgent):
@@ -65,8 +64,8 @@ You MUST respond with a JSON object containing:
   "reasoning": "Standard expert reasoning...",
   "recommended_actions": [
       {{
-          "tag": "abort" | "cool_down" | "vent" | "purge" | "seal" | "notify",
-          "target": "all" | "hotplate_1" | etc.,
+          "tag": "abort" | "cool_down" | "modulate_feed" | "vent" | "purge" | "seal" | "notify",
+          "target": "all" | "hotplate_1" | "pump_A" | etc.,
           "intensity": 0.0 - 1.0,
           "reasoning": "Why this action is needed"
       }}
@@ -81,8 +80,19 @@ You MUST respond with a JSON object containing:
   "mitigations_verified": {{      # Required if this is Round > 1
     "directive_description": true | false 
   }},
-  "revision_directives": {{ ... }} # If rejected
+  "revision_directives": {{        # REQUIRED if decision is "reject"
+    "must_remove": ["string"],
+    "must_add": ["string"],
+    "must_modify": ["string"],
+    "reasoning": "string"
+  }}
 }}
+
+### 🔄 LOOP-INTERVENTION (Phase 27):
+Instead of a binary "APPROVE" or "REJECT", use "recommended_actions" to dynamically manage risks.
+- If an exotherm is predicted but manageable, recommend "cool_down" (intensity 0.5-1.0).
+- If gas evolution or heat is slightly high, recommend "modulate_feed" (intensity 0.1-0.9) to throttle addition rates.
+- If you recommend these actions, you can "approve" the plan with these mandatory physical interventions.
 
 ### STRICTNESS PROFILES (Context-Aware Thresholding):
 - **ACADEMIC**: Educational/Standard research. Allow small exotherms (< 50C rise) if handled in a fume hood. Focus on high-consequence tox/explosions.
@@ -95,8 +105,12 @@ You MUST respond with a JSON object containing:
 - NEVER bypass CRITICAL risks (Explosion/Lethal Tox) even for Master Researchers.
 
 ### 🔍 MITIGATION VERIFICATION PROTOCOL:
-- If `previous_directives` are provided, you MUST verify each one. 
 - If the Planner ignored a MUST-REMOVE or MUST-ADD directive without valid scientific justification, you MUST REJECT again.
+
+### 📜 HISTORY LESSONS (Phase 28):
+If "Historical Accident Reports" are provided in the context:
+- You MUST mention them in your `reasoning` if they are relevant to the proposed plan.
+- Use them as a justification for `reject` or `escalate` decisions if the plan replicates known failure modes (e.g., inadequate cooling, excessive batch size).
 """
 
     async def arun(
@@ -141,6 +155,15 @@ You MUST respond with a JSON object containing:
             prompt = priority_header + prompt
 
         system_prompt = self.get_system_prompt()
+
+        # Step 4: Query industrial accidents for the Arbiter's final check (Phase 28)
+        self.log("Arbiter performing final history check...")
+        import asyncio
+        accident_results = await asyncio.to_thread(self._gather_accident_data, plan)
+        if accident_results:
+            prompt += "\n\n### 📜 Historical Accident Reports (Safety History)\n"
+            for snippet in accident_results:
+                prompt += f"{snippet}\n"
 
         # 3. Call LLM (Independent Judgment)
         if getattr(self.config, "demo_mode", False):
@@ -220,6 +243,18 @@ You MUST respond with a JSON object containing:
         except Exception as exc:
             self.log(f"⚠ Failed to parse Arbiter response: {exc}")
             return ConsensusDecision.ESCALATE, str(exc), "Arbiter parse failure", None, {}, 100.0, [] # High entropy for parse failure
+
+    def _gather_accident_data(self, plan: SynthesisPlan) -> list[str]:
+        """Perform RAG query against the industrial accident database for the Arbiter."""
+        all_results = []
+        # Focus on overall reaction/objective risks
+        query = f"accidents and explosions involving {plan.objective}"
+        try:
+            chunks = search_manuals(query, top_k=3, collection_name=COLLECTION_ACCIDENTS)
+            all_results.extend(chunks)
+        except Exception as e:
+            self.log(f"⚠ Failed to query Arbiter Accident RAG: {e}")
+        return all_results[:5]
 
     def _build_evaluation_prompt(
         self,
