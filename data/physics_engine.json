@@ -55,5 +55,12 @@
     "lab_joules_max": 50000.0,
     "micro_grams": 1.0,
     "lab_grams_max": 500.0
+  },
+  "heuristic_enthalpies_kj_mol": {
+    "acid_base": 55.0,
+    "oxidizer_organic": 500.0,
+    "water_reactive": 150.0,
+    "grignard": 100.0,
+    "generic_fallback": 20.0
   }
 }

@@ -115,7 +115,7 @@ class ChemicalEngineerAgent(BaseAgent):
                 plan_reagents.extend(s.reagents)
         
         all_reagent_strings = [f"{r.name} ({r.quantity})" for r in plan_reagents]
-        total_joules = estimate_reaction_energy(all_reagent_strings)
+        total_joules = estimate_reaction_energy(all_reagent_strings, self.physics_config)
 
         # Calculate confidence based on Monte Carlo variance
         # conf = exp(-0.05 * mean_std_dev)

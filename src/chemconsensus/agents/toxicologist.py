@@ -131,7 +131,7 @@ class ToxicologistAgent(BaseAgent):
         # 2. Build LLM prompt with plan + real data + environment
         from chemconsensus.tools.reaction import estimate_reaction_energy
         all_reagent_strings = [f"{r.name} ({r.quantity})" for r in plan.all_reagents]
-        total_joules = estimate_reaction_energy(all_reagent_strings)
+        total_joules = estimate_reaction_energy(all_reagent_strings, self.physics_config)
         total_mass_g = plan.estimate_total_mass_g()
 
         user_message = self._build_review_prompt(plan, tox_data, incompatibility_data, environment, previous_rejection_reasoning, total_joules, total_mass_g)

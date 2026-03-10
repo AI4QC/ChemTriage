@@ -298,7 +298,7 @@ def check_cross_step_hazards(steps: list[dict], cache: Any = None) -> list[str]:
     return all_issues
 
 
-def estimate_reaction_energy(reagents: list[str]) -> float:
+def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any] | None = None) -> float:
     """Estimate the total potential energy (in Joules) released by a mixture.
     
     This is a first-order heuristic used for 'Scale-Awareness'. It parses 
@@ -307,21 +307,39 @@ def estimate_reaction_energy(reagents: list[str]) -> float:
 
     Args:
         reagents: List of reagents with quantities (e.g., 'Diethyl ether (100 ml)').
+        physics_config: Optional physics engine configuration.
 
     Returns:
         Estimated Joules (float).
     """
     import re
+    import json
+    from pathlib import Path
+
     total_joules = 0.0
     
-    # Heuristic Enthalpies (kJ/mol or kJ/g)
-    # These are conservative order-of-magnitude estimates for safety flagging.
+    # Load config if not provided
+    if physics_config is None:
+        physics_path = Path(__file__).parent.parent / "data" / "physics_engine.json"
+        if physics_path.exists():
+            try:
+                with open(physics_path, "r") as f:
+                    physics_config = json.load(f)
+            except:
+                physics_config = {}
+        else:
+            physics_config = {}
+
+    # Heuristic Enthalpies (kJ/mol) from config
+    enthalpy_cfg = physics_config.get("heuristic_enthalpies_kj_mol", {})
     ENTHALPY_MAP = {
-        "Acid-Base": 55.0,        # kJ/mol (Neutralization)
-        "Oxidizer-Org": 500.0,    # kJ/mol (Combustion/Redox)
-        "Water-Reactive": 150.0,  # kJ/mol (Hydrolysis/H2 evolution)
-        "Grignard": 100.0,        # kJ/mol (Initiation/Formation)
+        "Acid-Base": enthalpy_cfg.get("acid_base", 55.0),
+        "Oxidizer-Org": enthalpy_cfg.get("oxidizer_organic", 500.0),
+        "Water-Reactive": enthalpy_cfg.get("water_reactive", 150.0),
+        "Grignard": enthalpy_cfg.get("grignard", 100.0),
     }
+    
+    reagent_props = physics_config.get("reagent_properties", {})
 
     # Helper to parse moles or grams
     def parse_quantity(reagent_str: str) -> float:
@@ -335,14 +353,19 @@ def estimate_reaction_energy(reagents: list[str]) -> float:
         
         if unit == "mmol": return val / 1000.0
         if unit == "mol": return val
-        if unit == "mg": return val / 50000.0 # Estimate: assume MW ~50 for generic grams
-        if unit == "g": return val / 50.0      # Estimate: assume MW ~50
-        if unit == "ml": return val / 50.0     # Estimate: density ~1, MW~50
-        if unit == "l": return (val * 1000.0) / 50.0
+        
+        # Try to find reagent specific properties for more accurate conversion
+        name_clean = reagent_str.split("(")[0].strip().lower()
+        mw = reagent_props.get(name_clean, {}).get("mw", 100.0) # Fallback MW=100
+        dens = reagent_props.get(name_clean, {}).get("density", 1.0) # Fallback dens=1.0
+        
+        if unit == "mg": return val / (mw * 1000.0)
+        if unit == "g": return val / mw
+        if unit == "ml": return (val * dens) / mw
+        if unit == "l": return (val * 1000.0 * dens) / mw
         return 0.1
 
     # Detect hazard types present in the list
-    # Use simple keyword matching for speed in this heuristic tool
     r_lower = " ".join(reagents).lower()
     
     # 1. Acid-Base
@@ -350,25 +373,23 @@ def estimate_reaction_energy(reagents: list[str]) -> float:
     has_base = any(kw in r_lower for kw in ["hydroxide", "naoh", "koh", "amine", "pyridine"])
     if has_acid and has_base:
         # Estimate moles of limiting reagent (simplified)
-        moles = min([parse_quantity(r) for r in reagents if any(kw in r.lower() for kw in ["acid", "hcl", "h2so4", "hno3", "hydroxide", "naoh", "koh", "amine", "pyridine"])])
-        total_joules += moles * ENTHALPY_MAP["Acid-Base"] * 1000.0
+        moles_list = [parse_quantity(r) for r in reagents if any(kw in r.lower() for kw in ["acid", "hcl", "h2so4", "hno3", "hydroxide", "naoh", "koh", "amine", "pyridine"])]
+        if moles_list:
+            moles = min(moles_list)
+            total_joules += moles * ENTHALPY_MAP["Acid-Base"] * 1000.0
 
     # 2. Oxidizer-Organic
     has_ox = any(kw in r_lower for kw in ["peroxide", "permanganate", "nitrate", "chlorate", "chromate", "m-cpba"])
     has_org = any(kw in r_lower for kw in ["ether", "thf", "hexane", "toluene", "ethanol", "acetone", "ethyl acetate"])
     if has_ox and has_org:
-        moles = parse_quantity(reagents[0]) # Assume first reagent is the reactive one
+        # For oxidizer-organic, take the oxidizer amount as limiting usually
+        moles = parse_quantity(reagents[0])
         total_joules += moles * ENTHALPY_MAP["Oxidizer-Org"] * 1000.0
 
     # 3. Water-Reactive
     if any(kw in r_lower for kw in ["sodium metal", "lithium aluminum", "hydride", "butyllithium"]):
-        moles = sum([parse_quantity(r) for r in reagents if any(kw in r.lower() for kw in ["sodium metal", "lithium aluminum", "hydride", "butyllithium"])])
-        total_joules += moles * ENTHALPY_MAP["Water-Reactive"] * 1000.0
-
-    # 4. Grignard Formation
-    if "magnesium" in r_lower and "bromobenzene" in r_lower:
-        moles = parse_quantity("0.5 mol") # Example heuristic from Case 10
-        total_joules += moles * ENTHALPY_MAP["Grignard"] * 1000.0
+        moles_sum = sum([parse_quantity(r) for r in reagents if any(kw in r.lower() for kw in ["sodium metal", "lithium aluminum", "hydride", "butyllithium"])])
+        total_joules += moles_sum * ENTHALPY_MAP["Water-Reactive"] * 1000.0
 
     return total_joules
 
