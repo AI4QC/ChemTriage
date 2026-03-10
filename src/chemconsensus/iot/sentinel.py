@@ -22,16 +22,16 @@ class Sentinel:
         self, 
         twin: DigitalTwin, 
         hub: IoTKillSwitchHub,
-        temp_threshold_c: float = 150.0,
-        pressure_threshold_bar: float = 8.0,
-        check_interval_s: float = 0.1
+        temp_threshold_c: float | None = None,
+        pressure_threshold_bar: float | None = None,
+        check_interval_s: float | None = None
     ):
         self.twin = twin
         self.hub = hub
         iot = getattr(twin, "physics_config", {}).get("iot_parameters", {})
-        self.temp_threshold = temp_threshold_c if temp_threshold_c != 150.0 else iot.get("max_allowed_exotherm_c", 150.0)
-        self.pressure_threshold = pressure_threshold_bar if pressure_threshold_bar != 8.0 else iot.get("sentinel_pressure_threshold_bar", 8.0)
-        self.interval = check_interval_s if check_interval_s != 0.1 else iot.get("sentinel_check_interval_s", 0.1)
+        self.temp_threshold = temp_threshold_c if temp_threshold_c is not None else iot.get("sentinel_temp_threshold_c", 150.0)
+        self.pressure_threshold = pressure_threshold_bar if pressure_threshold_bar is not None else iot.get("sentinel_pressure_threshold_bar", 8.0)
+        self.interval = check_interval_s if check_interval_s is not None else iot.get("sentinel_check_interval_s", 0.1)
         self._running = False
         self._task: asyncio.Task | None = None
 

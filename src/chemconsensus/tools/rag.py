@@ -54,11 +54,25 @@ def _find_project_root() -> Path:
 _ROOT_DIR = _find_project_root()
 _DATA_DIR = _ROOT_DIR / "data"
 _DB_DIR = _ROOT_DIR / "data" / "db"
-_EMBEDDING_MODEL = "Qwen/Qwen3-Embedding-0.6B"
-_CHUNK_SIZE = 800
-_CHUNK_OVERLAP = 150
-_TOP_K = 5
-_RRF_K = 60
+# Load Centralized Config (Phase 38+)
+import json
+def _get_rag_config():
+    p_path = _DATA_DIR / "physics_engine.json"
+    if p_path.exists():
+        try:
+            with open(p_path, "r") as f:
+                return json.load(f).get("rag_parameters", {})
+        except:
+            return {}
+    return {}
+
+_RAG_CFG = _get_rag_config()
+
+_EMBEDDING_MODEL = _RAG_CFG.get("embedding_model", "Qwen/Qwen3-Embedding-0.6B")
+_CHUNK_SIZE = _RAG_CFG.get("chunk_size", 800)
+_CHUNK_OVERLAP = _RAG_CFG.get("chunk_overlap", 150)
+_TOP_K = _RAG_CFG.get("top_k", 5)
+_RRF_K = _RAG_CFG.get("rrf_k", 60)
 
 COLLECTION_MANUALS = "equipment_manuals"
 COLLECTION_SOPS = "emergency_sops"

@@ -31,13 +31,26 @@ def clean_reagent_name(name: str) -> str:
     Removes state markers (e.g., (aq), (s)) and common adjectives (e.g., anhydrous, ice-cold).
     """
     import re
-    # Remove common adjectives first
-    adjectives = [
+    # Phase 38+: Load from Centralized Config
+    from pathlib import Path
+    import json
+    root = Path(__file__).resolve().parent.parent.parent.parent
+    p_path = root / "data" / "physics_engine.json"
+    adjective_list = [
         r'\bice-cold\b', r'\bconcentrated\b', r'\banhydrous\b', 
         r'\bglacial\b', r'\baqueous\b', r'\bdilute\b', 
         r'\bcold\b', r'\bhot\b', r'\bice\b', r'\bsolution\b'
     ]
-    for adj in adjectives:
+    if p_path.exists():
+        try:
+            with open(p_path, "r") as f:
+                cfg = json.load(f).get("reagent_cleaning_parameters", {})
+                if "adjectives" in cfg:
+                    adjective_list = [rf"\b{a}\b" for a in cfg["adjectives"]]
+        except:
+            pass
+            
+    for adj in adjective_list:
         name = re.sub(adj, '', name, flags=re.IGNORECASE)
     
     # Remove (aq), (s), (l), (g) and variants

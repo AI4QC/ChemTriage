@@ -298,7 +298,9 @@ class ConsensusProtocol:
             console.print(f"  [dim]Calibrated Simulation: Flash {self.digital_twin.flash_point_c}°C, Autoignition {self.digital_twin.autoignition_c}°C[/dim]")
 
             self.digital_twin.current_state.temperature_c = environment.temperature_celsius
-            self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * 4.18
+            p_config = self.digital_twin.physics_config
+            water_equiv = p_config.get("environment_physics", {}).get("thermal_mass_water_equiv", 4.18)
+            self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * water_equiv
 
             steps_data = [
                 {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}

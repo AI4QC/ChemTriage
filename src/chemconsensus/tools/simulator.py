@@ -94,9 +94,16 @@ Respond strictly with a JSON object matching this schema, nothing else:
             
         # 1. Deterministic Fallback Check
         low_reactants = sorted([r.lower().strip() for r in reactants])
-        for rule_pair, data in self.HARD_RULES.items():
-            if all(r in low_reactants for r in rule_pair):
-                return data
+        
+        # Phase 38+: Load from Centralized Config
+        hard_rules = []
+        if hasattr(self.config, "physics_config"):
+            hard_rules = self.config.physics_config.get("stoichiometry_hard_rules", [])
+        
+        for rule_entry in hard_rules:
+            rule_reactants = rule_entry.get("reactants", [])
+            if all(r in low_reactants for r in rule_reactants):
+                return rule_entry["rule"]
 
         prompt = f"Reactants mixed: {', '.join(reactants)}\nCompute the balanced reaction."
         try:
@@ -134,13 +141,10 @@ class MLProxyEngine:
     def __init__(self):
         self.model_loaded = True # Mocking model initialization
         
-    def predict_stability_score(self, smiles: str) -> float:
-        """Predict a normalized stability score [0-1] for a molecule.
-        
-        0.0 = Extremely Unstable (Explosive/Radical)
-        1.0 = Highly Stable
-        """
-        if smiles in self.BENIGN_SMILES:
+    def predict_stability_score(self, smiles: str, physics_config: dict[str, Any] | None = None) -> float:
+        """Predict a normalized stability score [0-1] for a molecule."""
+        benign_smiles = physics_config.get("benign_smiles", ["O", "CCO", "CC(=O)C"]) if physics_config else ["O", "CCO", "CC(=O)C"]
+        if smiles in benign_smiles:
             return 1.0
 
         # Simulated GNN logic: Penalize high-density heteroatom clusters
@@ -255,18 +259,20 @@ class ChemicalSimulator:
                 "CYANIDE": Chem.MolFromSmarts(self.SMARTS_CYANIDE),
                 "SULFIDE": Chem.MolFromSmarts(self.SMARTS_SULFIDE),
             }
-            # Initialize radical stability patterns
+            # Initialize radical stability patterns from Config (Phase 38+)
+            radical_patterns = self.physics_config.get("radical_stability_patterns", self.RADICAL_STABILITY_PATTERNS)
             self._rad_patterns = {
                 name: Chem.MolFromSmarts(smarts) 
-                for name, smarts in self.RADICAL_STABILITY_PATTERNS.items()
+                for name, smarts in radical_patterns.items()
             }
         self._parsed_cache: dict[str, Any] = {}
         self.ml_engine = MLProxyEngine()
 
     def parse_smiles(self, smiles_or_name: str) -> str | None:
         name_lower = smiles_or_name.strip().lower()
-        if name_lower in self.COMMON_REAGENTS_SMILES:
-            return self.COMMON_REAGENTS_SMILES[name_lower]
+        common_smiles = self.physics_config.get("common_reagents_smiles", self.COMMON_REAGENTS_SMILES)
+        if name_lower in common_smiles:
+            return common_smiles[name_lower]
         # Check if it looks like a crude SMILES (no spaces, contains standard atoms)
         if " " not in smiles_or_name and any(c in smiles_or_name for c in "CONSHFcBrClI=-#+()[]"):
              return smiles_or_name
@@ -510,33 +516,25 @@ class ChemicalSimulator:
         return viscosity
 
     def _predict_kinetics_arrhenius(self, reagents: list[str]) -> tuple[float, float]:
-        """Deep-Kinetics Proxy: Predict Activation Energy (Ea) and Pre-exponential factor (A).
-        
-        In a full implementation, this calls an ML model (e.g., GNN) trained on 
-        experimental kinetic data. Here we use a heuristic proxy based on bond dissociation.
-        
-        Returns:
-            Ea (kJ/mol), log10(A)
-        """
-        # Baseline: Medium reaction (~10 min at 25C)
-        ea = 60.0 
-        log_a = 8.0
+        """Deep-Kinetics Proxy: Predict Activation Energy (Ea) and Pre-exponential factor (A)."""
+        k_cfg = self.physics_config.get("kinetics_constants", {})
+        ea = k_cfg.get("ea_baseline_kj", 60.0)
+        log_a = k_cfg.get("log_a_baseline", 8.0)
         
         # Heuristic adjusters
         low_reagents = [r.lower() for r in reagents]
         
-        # --- Phase 35: Catalyst Detection ---
-        # Catalysts lower Ea effectively
+        # catalysts lower Ea effectively
         catalysts = ["palladium", "pd/c", "platinum", "nickel", "ruphos", "catalyst", "lewis acid", "alcl3"]
         if any(c in r for r in low_reagents for c in catalysts):
-             ea -= 15.0 # Lower activation barrier
-             log_a += 0.5 # Concentration of catalyst sites
+             ea -= k_cfg.get("catalyst_ea_drop", 15.0) 
+             log_a += 0.5 
              
         if any("acid" in r and "hydroxide" in r for r in low_reagents):
-             ea = 30.0 # Fast neutralization
+             ea = k_cfg.get("neutralization_ea", 30.0)
              log_a = 10.0
         if any("permanganate" in r or "peroxide" in r for r in low_reagents):
-             ea = 45.0 # High energy redox
+             ea = k_cfg.get("redox_ea", 45.0)
              log_a = 9.0
              
         return ea, log_a
@@ -671,8 +669,9 @@ class ChemicalSimulator:
             q_gen = thermo_res['q_gen_W']
             rate = thermo_res['arrhenius_rate']
 
-            # Baseline cooling capacity of a standard glass beaker in air is roughly 50-100 Watts
-            cooling_capacity_W = 100.0 + cooling_boost
+            # Baseline cooling capacity from config
+            env_p = self.physics_config.get("environment_physics", {})
+            cooling_capacity_W = env_p.get("cooling_capacity_baseline_w", 100.0) + cooling_boost
 
             if t_fin > 100.0 and q_gen > cooling_capacity_W:
                 hazards.append({
@@ -756,8 +755,10 @@ class ChemicalSimulator:
             for r in reagent_names:
                 smi = self.parse_smiles(r)
                 if smi:
-                    score = self.ml_engine.predict_stability_score(smi)
-                    if score < 0.3:
+                    score = self.ml_engine.predict_stability_score(smi, self.physics_config)
+                    m_priors = self.physics_config.get("machine_learning_priors", {})
+                    stab_thresh = m_priors.get("stability_detection_threshold", 0.3)
+                    if score < stab_thresh:
                         hazards.append({
                             "type": "ML_SCIENTIFIC_KERNEL_ALERT",
                             "severity": "CRITICAL",

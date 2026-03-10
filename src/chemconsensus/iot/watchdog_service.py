@@ -25,10 +25,24 @@ logger = logging.getLogger(__name__)
 class WatchdogService:
     """Independent monitoring service that triggers failsafe on heartbeat loss."""
 
-    def __init__(self, host: str = "127.0.0.1", port: int = 9999, timeout: float = 0.5):
+    def __init__(self, host: str = "127.0.0.1", port: int | None = None, timeout: float | None = None):
         self.host = host
-        self.port = port
-        self.timeout = timeout
+        # Phase 38+: Load from Physics Config
+        from pathlib import Path
+        import json
+        root = Path(__file__).resolve().parent.parent.parent.parent
+        p_path = root / "data" / "physics_engine.json"
+        w_cfg = {}
+        if p_path.exists():
+            try:
+                with open(p_path, "r") as f:
+                    w_cfg = json.load(f).get("watchdog_parameters", {})
+            except:
+                pass
+
+        self.port = port if port is not None else w_cfg.get("udp_port", 9999)
+        self.timeout = timeout if timeout is not None else w_cfg.get("heartbeat_timeout_s", 0.5)
+        self.check_freq = w_cfg.get("check_frequency_s", 0.05)
         self.running = False
         self._last_heartbeat = 0.0
 
@@ -55,7 +69,7 @@ class WatchdogService:
                     self.running = False
                     break
                 
-                time.sleep(0.05) # Check frequency
+                time.sleep(self.check_freq) # Check frequency
         except KeyboardInterrupt:
             logger.info("Watchdog shutting down manually.")
 

@@ -118,8 +118,9 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
         # Concentration check: if ANY acidic/basic reagents are low concentration (<= 0.1M)
         # or marked as 'dilute', we demote this from WARNING to INFO.
         cls_cfg = physics_config.get("classification_thresholds", {}) if physics_config else {}
+        cls_cfg = physics_config.get("classification_thresholds", {}) if physics_config else {}
         low_conc_m = cls_cfg.get("low_concentration_m", 0.1)
-        LOW_CONC_KEYWORDS = ["dilute", "dil."]
+        LOW_CONC_KEYWORDS = cls_cfg.get("low_concentration_keywords", ["dilute", "dil."])
         
         is_low_conc = any(any(kw in r.lower() for kw in LOW_CONC_KEYWORDS) for r in acid_names + base_names)
         # Also try to parse actual molarity if present in string (e.g. "0.05 M HCl")
@@ -314,8 +315,8 @@ def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any]
         
         # Try to find reagent specific properties for more accurate conversion
         name_clean = reagent_str.split("(")[0].strip().lower()
-        mw = reagent_props.get(name_clean, {}).get("mw", 100.0) # Fallback MW=100
-        dens = reagent_props.get(name_clean, {}).get("density", 1.0) # Fallback dens=1.0
+        mw = reagent_props.get(name_clean, {}).get("mw", 100.0) # Fallback MW
+        dens = reagent_props.get(name_clean, {}).get("density", 1.0) # Fallback density
         
         if unit == "mg": return val / (mw * 1000.0)
         if unit == "g": return val / mw

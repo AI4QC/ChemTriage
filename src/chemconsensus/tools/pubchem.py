@@ -14,16 +14,31 @@ import requests
 
 logger = logging.getLogger(__name__)
 
-PUBCHEM_BASE = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
-PUBCHEM_VIEW = "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view"
+# Load Centralized Config (Phase 38+)
+import json
+from pathlib import Path
+
+def _get_pubchem_config():
+    # Attempt to find physics_engine.json
+    root = Path(__file__).resolve().parent.parent.parent.parent
+    p_path = root / "data" / "physics_engine.json"
+    if p_path.exists():
+        try:
+            with open(p_path, "r") as f:
+                return json.load(f).get("pubchem_parameters", {})
+        except:
+            return {}
+    return {}
+
+_P_CFG = _get_pubchem_config()
 
 # Timeout for API requests (seconds)
-REQUEST_TIMEOUT = 15
+REQUEST_TIMEOUT = _P_CFG.get("request_timeout", 15)
 
-# Thread-safe rate limiter: max 4 requests/sec (PubChem allows ~5)
+# Thread-safe rate limiter
 _rate_lock = threading.Lock()
 _last_request_time = 0.0
-_MIN_INTERVAL = 0.25  # 250ms between requests
+_MIN_INTERVAL = _P_CFG.get("min_interval_s", 0.25)
 
 
 def _rate_limited_get(url: str, **kwargs: Any) -> requests.Response:

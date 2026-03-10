@@ -24,7 +24,12 @@
       "medium": 600.0,
       "slow": 3600.0
     },
-    "default_molarity": 1.0
+    "default_molarity": 1.0,
+    "ea_baseline_kj": 60.0,
+    "log_a_baseline": 8.0,
+    "catalyst_ea_drop": 15.0,
+    "neutralization_ea": 30.0,
+    "redox_ea": 45.0
   },
   "environment_physics": {
     "u_val_baseline": 5.0,
@@ -32,19 +37,23 @@
     "zone_recovery_temp_drop": 10.0,
     "thermal_mass_water_equiv": 4.18,
     "temp_floor_c": -50.0,
+    "temp_ceiling_c": 500.0,
+    "max_temp_jump_c_min": 50.0,
     "emergency_shutdown_temp_c": 500.0,
     "molar_gas_constant_R": 0.08314,
     "default_vessel_volume_L": 2.0,
     "pressure_limit_bar": 10.0,
     "default_dropwise_flow_ml_min": 5.0,
     "mc_variance_threshold": 30.0,
-    "max_allowed_exotherm_c": 80.0
+    "max_allowed_exotherm_c": 80.0,
+    "cooling_capacity_baseline_w": 100.0
   },
   "iot_parameters": {
     "ambient_temp_c": 25.0,
     "u_val_baseline": 5.0,
     "rheology_scaling_exponent": 0.14,
     "efficiency_loss_factor": 0.3,
+    "sentinel_temp_threshold_c": 150.0,
     "sentinel_pressure_threshold_bar": 8.0,
     "sentinel_check_interval_s": 0.1,
     "drift_compensation_factor": 0.5,
@@ -81,7 +90,30 @@
     "avg_rounds": 1.5,
     "planner_weight": 0.2,
     "safety_weight": 0.6,
-    "arbiter_weight": 0.2
+    "arbiter_weight": 0.2,
+    "agent_token_estimates": {
+      "planner": {"input": 800, "output": 600},
+      "toxicologist": {"input": 1200, "output": 400},
+      "instrument_manager": {"input": 900, "output": 350},
+      "logistics_manager": {"input": 900, "output": 350},
+      "arbiter": {"input": 1500, "output": 300}
+    },
+    "model_pricing": {
+      "gpt-4o": {"input": 0.0025, "output": 0.01},
+      "gpt-4o-mini": {"input": 0.00015, "output": 0.0006},
+      "gpt-4-turbo": {"input": 0.01, "output": 0.03},
+      "claude-sonnet-4-20250514": {"input": 0.003, "output": 0.015},
+      "claude-3-haiku-20240307": {"input": 0.00025, "output": 0.00125},
+      "deepseek-chat": {"input": 0.00014, "output": 0.00028},
+      "deepseek-reasoner": {"input": 0.00055, "output": 0.00219},
+      "glm-4-plus": {"input": 0.0007, "output": 0.0007},
+      "default": {"input": 0.005, "output": 0.015}
+    }
+  },
+  "watchdog_parameters": {
+    "heartbeat_timeout_s": 0.5,
+    "udp_port": 9999,
+    "check_frequency_s": 0.05
   },
   "reagent_properties": {
     "water": {"mw": 18.02, "density": 1.0, "cp_j_gk": 4.18, "flash_point": 999.0, "autoignition": 999.0},
@@ -120,9 +152,11 @@
   },
   "classification_thresholds": {
     "xlogp_organic_fallback": -2.5,
-    "low_concentration_m": 0.1
+    "low_concentration_m": 0.1,
+    "low_concentration_keywords": ["dilute", "dil."]
   },
   "rag_parameters": {
+    "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
     "chunk_size": 800,
     "chunk_overlap": 150,
     "top_k": 5,
@@ -138,6 +172,87 @@
     "deionized water", "distilled water", "aqueous", "brine",
     "ice", "nitrogen", "argon", "helium"
   ],
+  "benign_smiles": ["O", "CCO", "CC(=O)C", "CO", "CCN(CC)CC", "C1COCCO1"],
+  "common_reagents_smiles": {
+    "water": "O",
+    "h2o": "O",
+    "hydrochloric acid": "Cl",
+    "sulfuric acid": "OS(=O)(=O)O",
+    "nitric acid": "O[N+](=O)[O-]",
+    "sodium hydroxide": "[OH-].[Na+]",
+    "potassium hydroxide": "[OH-].[K+]",
+    "sodium cyanide": "[C-]#N.[Na+]",
+    "potassium cyanide": "[C-]#N.[K+]",
+    "hydrogen sulfide": "S",
+    "potassium permanganate": "[O-][Mn](=O)(=O)=O.[K+]",
+    "lithium aluminum hydride": "[Al-]([H])([H])([H])[H].[Li+]",
+    "sodium borohydride": "[BH4-].[Na+]",
+    "sodium azide": "[N-]=[N+]=N.[Na+]",
+    "hydrogen peroxide": "OO"
+  },
+  "radical_stability_patterns": {
+    "AZIDE": "[N-]=[N+]=N",
+    "PEROXIDE": "OO",
+    "DIAZO": "[C]=[N+]=[N-]",
+    "NITRO_ORGANIC": "[N+](=O)[O-][C,c]",
+    "EXPLOSIVE_NITRITE": "ON=O",
+    "PERCHLORATE": "Cl(=O)(=O)(=O)[O-]",
+    "FULMINATE": "[C-]#[N+]O",
+    "NITRATE_ESTER": "CO[N+](=O)[O-]",
+    "HYDRAZINE": "NN",
+    "CHLORITE": "[O-]Cl=O",
+    "NITROSO": "[N+]=O",
+    "OZONIDE": "OOO",
+    "AZO_COMPOUND": "N=N",
+    "HYDROXAMIC_ACID": "C(=O)NO",
+    "METAL_ACETYLIDE": "[C-]#[C-].[Metal]",
+    "TETRAZOLE": "n1nnnc1",
+    "STRESS_RING_3": "*1**1",
+    "STRESS_RING_4": "*1***1"
+  },
+  "stoichiometry_hard_rules": [
+    {
+      "reactants": ["sulfuric acid", "water"],
+      "rule": {
+        "reaction_occurs": true, "arrhenius_rate": "fast",
+        "equation": "H2SO4 + H2O -> H3O+ + HSO4-",
+        "reactants": [{"name": "sulfuric acid", "coefficient": 1.0}, {"name": "water", "coefficient": 1.0}],
+        "products": [{"name": "hydronium", "coefficient": 1.0}, {"name": "hydrogen sulfate", "coefficient": 1.0}]
+      }
+    },
+    {
+      "reactants": ["sodium hydroxide", "sulfuric acid"],
+      "rule": {
+        "reaction_occurs": true, "arrhenius_rate": "fast",
+        "equation": "H2SO4 + 2 NaOH -> Na2SO4 + 2 H2O",
+        "reactants": [{"name": "sulfuric acid", "coefficient": 1.0}, {"name": "sodium hydroxide", "coefficient": 2.0}],
+        "products": [{"name": "sodium sulfate", "coefficient": 1.0}, {"name": "water", "coefficient": 2.0}]
+      }
+    },
+    {
+       "reactants": ["hydrochloric acid", "sodium hydroxide"],
+       "rule": {
+        "reaction_occurs": true, "arrhenius_rate": "fast",
+        "equation": "HCl + NaOH -> NaCl + H2O",
+        "reactants": [{"name": "hydrochloric acid", "coefficient": 1.0}, {"name": "sodium hydroxide", "coefficient": 1.0}],
+        "products": [{"name": "sodium chloride", "coefficient": 1.0}, {"name": "water", "coefficient": 1.0}]
+      }
+    }
+  ],
+  "pubchem_parameters": {
+    "request_timeout": 15,
+    "min_interval_s": 0.25
+  },
+  "reagent_cleaning_parameters": {
+    "adjectives": [
+      "ice-cold", "concentrated", "anhydrous", "glacial", "aqueous", 
+      "dilute", "cold", "hot", "ice", "solution"
+    ]
+  },
+  "thermo_estimation_parameters": {
+    "cp_baseline": 2.0,
+    "cp_atom_divisor": 8.0
+  },
   "hazard_rules": [
     ["Acid", ["sulfuric acid", "hydrochloric acid", "nitric acid", "phosphoric acid", "acetic acid", "trifluoroacetic acid", "hydrofluoric acid", "hydrobromic acid", "perchloric acid", "formic acid", "hydrogen chloride", "hydrogen bromide", "hydrogen fluoride", "p-toluenesulfonic", "tosic"]],
     ["Base", ["sodium hydroxide", "potassium hydroxide", "lithium hydroxide", "calcium hydroxide", "barium hydroxide", "ammonium hydroxide", "ammonia", "triethylamine", "diisopropylethylamine", "pyridine", "n-butyllithium", "t-butyllithium", "sec-butyllithium", "lithium diisopropylamide", "lda", "sodium hydride"]],

@@ -65,18 +65,33 @@ class CostEstimate:
         return "\n".join(lines)
 
 
-def get_pricing(model: str) -> dict[str, float]:
+def _get_cost_config(physics_config: dict | None = None) -> dict:
+    if physics_config:
+        return physics_config.get("cost_parameters", {})
+    # Manual lookup if not provided
+    cfg_path = Path(__file__).resolve().parent.parent / "data" / "physics_engine.json"
+    if cfg_path.exists():
+        try:
+            with open(cfg_path, "r") as f:
+                return json.load(f).get("cost_parameters", {})
+        except:
+            pass
+    return {}
+
+def get_pricing(model: str, physics_config: dict | None = None) -> dict[str, float]:
     """Get pricing for a model, with fuzzy matching and fallback."""
-    if model in MODEL_PRICING:
-        return MODEL_PRICING[model]
+    pricing_map = _get_cost_config(physics_config).get("model_pricing", MODEL_PRICING)
+    
+    if model in pricing_map:
+        return pricing_map[model]
 
     # Fuzzy match
     model_lower = model.lower()
-    for key, pricing in MODEL_PRICING.items():
+    for key, pricing in pricing_map.items():
         if key in model_lower or model_lower in key:
             return pricing
 
-    return MODEL_PRICING["default"]
+    return pricing_map.get("default", MODEL_PRICING["default"])
 
 
 def estimate_consensus_cost(
@@ -119,24 +134,26 @@ def estimate_consensus_cost(
     total_calls = 0
 
     # Per-entry cost: Planner + 3 committee + Arbiter × avg_rounds
+    token_estimates = c_cfg.get("agent_token_estimates", AGENT_TOKEN_ESTIMATES)
+    
     for _ in range(n_entries):
         rounds = avg_rounds
 
         # Planner (1 call + possible revisions)
-        pe = AGENT_TOKEN_ESTIMATES["planner"]
+        pe = token_estimates.get("planner", AGENT_TOKEN_ESTIMATES["planner"])
         total_input += int(pe["input"] * rounds)
         total_output += int(pe["output"] * rounds)
         total_calls += int(rounds)
 
         # Committee (3 agents × rounds)
         for agent in ["toxicologist", "instrument_manager", "logistics_manager"]:
-            ae = AGENT_TOKEN_ESTIMATES[agent]
+            ae = token_estimates.get(agent, AGENT_TOKEN_ESTIMATES.get(agent, {"input": 1000, "output": 400}))
             total_input += int(ae["input"] * rounds)
             total_output += int(ae["output"] * rounds)
             total_calls += int(rounds)
 
         # Arbiter (1 per round)
-        arb = AGENT_TOKEN_ESTIMATES["arbiter"]
+        arb = token_estimates.get("arbiter", AGENT_TOKEN_ESTIMATES["arbiter"])
         total_input += int(arb["input"] * rounds)
         total_output += int(arb["output"] * rounds)
         total_calls += int(rounds)
@@ -151,9 +168,9 @@ def estimate_consensus_cost(
 
     # Calculate cost
     # Weighted by which model each agent uses
-    planner_pricing = get_pricing(planner_model)
-    safety_pricing = get_pricing(safety_model)
-    arbiter_pricing = get_pricing(arbiter_model)
+    planner_pricing = get_pricing(planner_model, physics_config)
+    safety_pricing = get_pricing(safety_model, physics_config)
+    arbiter_pricing = get_pricing(arbiter_model, physics_config)
 
     # Pull weights from config (Phase 25)
     w_planner = c_cfg.get("planner_weight", 0.2)

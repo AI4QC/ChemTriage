@@ -109,9 +109,13 @@ class ThermoFetcher:
         if is_aqueous:
             est_dh += solv_params.get("aqueous_stabilization_kj_mol", -50.0)
 
-        # Basic Cp estimation
+        # Phase 38+: Configurable Heuristics
+        t_params = self._physics_config.get("thermo_estimation_parameters", {})
+        cp_base = t_params.get("cp_baseline", 2.0)
+        cp_div = t_params.get("cp_atom_divisor", 8.0)
+        
         num_atoms = mol.GetNumAtoms()
-        est_cp = 2.0 * (num_atoms / 8.0) if num_atoms > 0 else 2.0
+        est_cp = cp_base * (num_atoms / cp_div) if num_atoms > 0 else cp_base
         
         # Boiling point estimation
         wt = Descriptors.MolWt(mol)
