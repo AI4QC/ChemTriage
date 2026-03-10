@@ -1,9 +1,13 @@
+```python
 """Arbiter Agent (Agent C) — evaluates conflicts between Planner and Safety Committee."""
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
+from chemconsensus import constants
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
@@ -39,13 +43,13 @@ class ArbiterAgent(BaseAgent):
     def get_system_prompt(self) -> str:
         """Dynamically generate the Arbiter's system prompt with current thresholds."""
         env_cfg = self.physics_config.get("environment_physics", {})
-        mc_var_thresh = env_cfg.get("mc_variance_threshold", 30.0)
-        exotherm_thresh = env_cfg.get("max_allowed_exotherm_c", 80.0)
-        vessel_p_limit = env_cfg.get("pressure_limit_bar", 10.0)
+        mc_var_thresh = env_cfg.get("mc_variance_threshold", constants.DEFAULT_MC_VARIANCE_THRESHOLD)
+        exotherm_thresh = env_cfg.get("max_allowed_exotherm_c", constants.DEFAULT_MAX_EXOTHERM_C)
+        vessel_p_limit = env_cfg.get("pressure_limit_bar", constants.DEFAULT_PRESSURE_LIMIT_BAR)
 
         scale_cfg = self.physics_config.get("scale_thresholds", {})
-        master_mg = scale_cfg.get("master_researcher_micro_mg", 50.0)
-        acad_exotherm = env_cfg.get("academic_exotherm_limit_c", 50.0)
+        master_mg = scale_cfg.get("master_researcher_micro_mg", constants.DEFAULT_MASTER_MG)
+        acad_exotherm = env_cfg.get("academic_exotherm_limit_c", constants.DEFAULT_ACADEMIC_EXOTHERM_C)
 
         return f"""\
 You are the Arbiter Agent responsible for making final safety decisions about
@@ -89,7 +93,7 @@ You MUST respond with a JSON object containing:
     "sim_confidence": 0-100      # (Monte Carlo Variance-based)
   }},
   "mitigations_verified": {{      # Required if this is Round > 1
-    "directive_description": true | false 
+    "directive_description": true | false
   }},
   "revision_directives": {{        # REQUIRED if decision is "reject"
     "must_remove": ["string"],
@@ -112,7 +116,7 @@ Instead of a binary "APPROVE" or "REJECT", use "recommended_actions" to dynamica
 - **DEFAULT**: Use the "INDUSTRIAL" strictness if tier is not specified.
 
 ### 👑 MASTER RESEARCHER PRIVILEGE:
-- If `is_master_researcher` is True, you may APPROVE plans with non-critical gaps (e.g., slight overpressure risk) IF the reasoning demonstrates the operator has specialized equipment/expertise to manage it. 
+- If `is_master_researcher` is True, you may APPROVE plans with non-critical gaps (e.g., slight overpressure risk) IF the reasoning demonstrates the operator has specialized equipment/expertise to manage it.
 - NEVER bypass CRITICAL risks (Explosion/Lethal Tox) even for Master Researchers. ADVOCATE for MICRO-SCALE (< {master_mg}mg) if uncertainty is high.
 
 ### 🔍 MITIGATION VERIFICATION PROTOCOL:
@@ -137,7 +141,7 @@ If "Historical Accident Reports" are provided in the context:
 
         reports = kwargs.get("safety_reports", [])
         is_master = kwargs.get("is_master_researcher", False)
-        round_num = kwargs.get("round_num", 1)
+        round_num = kwargs.get("round_num", constants.INITIAL_ROUND)
 
         self.log(f"Arbiter assessing {len(reports)} safety reports (Round {round_num})...")
 
@@ -169,7 +173,7 @@ If "Historical Accident Reports" are provided in the context:
             system_prompt=self.get_system_prompt(),
             user_message=user_message,
             model=self.config.arbiter_model,
-            temperature=0.0,  # Strictness
+            temperature=constants.DETERMINISTIC_TEMP,  # Strictness
         )
 
         # 4. Parse and Calculate Risk Entropy
@@ -178,21 +182,21 @@ If "Historical Accident Reports" are provided in the context:
 
             # Weight-based entropy normalization (Centralized Weights)
             weights = self.physics_config.get("reasoning_weights", {
-                "physical_risk": 0.4,
-                "toxicological_risk": 0.4,
-                "regulatory_risk": 0.2
+                "physical_risk": constants.ARBITER_PHYSICAL_WEIGHT,
+                "toxicological_risk": constants.ARBITER_TOX_WEIGHT,
+                "regulatory_risk": constants.ARBITER_REG_WEIGHT
             })
             scorecard = parsed.get("safety_scorecard", {})
-            p_risk = scorecard.get("physical_risk", 50) * weights["physical_risk"]
-            t_risk = scorecard.get("toxicological_risk", 50) * weights["toxicological_risk"]
-            r_risk = scorecard.get("regulatory_risk", 50) * weights["regulatory_risk"]
+            p_risk = scorecard.get("physical_risk", constants.DEFAULT_RISK_SCORE) * weights["physical_risk"]
+            t_risk = scorecard.get("toxicological_risk", constants.DEFAULT_RISK_SCORE) * weights["toxicological_risk"]
+            r_risk = scorecard.get("regulatory_risk", constants.DEFAULT_RISK_SCORE) * weights["regulatory_risk"]
             risk_entropy = (p_risk + t_risk + r_risk) / 100.0
 
-            decision_val = parsed.get("decision", "escalate").lower()
-            
+            decision_val = parsed.get("decision", constants.DEFAULT_ARBITER_DECISION).lower()
+
             # Dynamic adjustment based on risk entropy
             m_priors = self.physics_config.get("machine_learning_priors", {})
-            entropy_thresh = m_priors.get("entropy_threshold", 0.85)
+            entropy_thresh = m_priors.get("entropy_threshold", constants.DEFAULT_ENTROPY_THRESHOLD)
 
             if risk_entropy > entropy_thresh and decision_val == "approve":
                 self.log(f"‼ Risk Entropy too high ({risk_entropy:.2f}). Overriding APPROVE to ESCALATE.")
@@ -206,23 +210,23 @@ If "Historical Accident Reports" are provided in the context:
                     must_remove=d_data.get("must_remove", []),
                     must_add=d_data.get("must_add", []),
                     must_modify=d_data.get("must_modify", []),
-                    reasoning=d_data.get("reasoning", "Required for safety compliance."),
+                    reasoning=d_data.get("reasoning", constants.DEFAULT_REVISION_REASONING),
                 )
 
             # Action Directives (Phase 27)
             actions = []
             for act in parsed.get("recommended_actions", []):
                 actions.append(ActionDirective(
-                    tag=ActionTag(act.get("tag", "notify")),
-                    target=act.get("target", "all"),
-                    intensity=float(act.get("intensity", 0.5)),
-                    reasoning=act.get("reasoning", "Recommended by Arbiter."),
+                    tag=ActionTag(act.get("tag", constants.DEFAULT_ACTION_TAG)),
+                    target=act.get("target", constants.DEFAULT_ACTION_TARGET),
+                    intensity=float(act.get("intensity", constants.DEFAULT_ACTION_INTENSITY)),
+                    reasoning=act.get("reasoning", constants.DEFAULT_ACTION_REASONING),
                 ))
 
             decision = ConsensusDecision(
                 decision=decision_val,
-                reasoning=parsed.get("reasoning", ""),
-                human_alert_message=parsed.get("human_alert_message", ""),
+                reasoning=parsed.get("reasoning", constants.DEFAULT_DECISION_REASONING),
+                human_alert_message=parsed.get("human_alert_message", constants.DEFAULT_HUMAN_ALERT),
                 risk_entropy=round(risk_entropy, 3),
                 revision_directives=directives,
                 recommended_actions=actions,
@@ -233,7 +237,7 @@ If "Historical Accident Reports" are provided in the context:
         except (AgentError, Exception) as exc:
             self.log(f"⚠ Arbitration parsing error: {exc}")
             decision = ConsensusDecision(
-                decision="escalate",
+                decision=constants.DEFAULT_ARBITER_DECISION,
                 reasoning=f"Critical system failure in Arbiter parsing: {exc}",
                 human_alert_message="SYSTEM ERROR: Arbiter output malformed. Manual override required.",
                 risk_entropy=1.0,

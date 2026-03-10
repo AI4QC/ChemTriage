@@ -12,13 +12,14 @@ from rich.console import Console
 
 from pathlib import Path
 from chemconsensus.config import Config, LLMProvider
+from chemconsensus import constants
 
 console = Console()
 logger = logging.getLogger(__name__)
 
 # Retry configuration
 MAX_RETRIES = 3
-RETRY_BACKOFF_BASE = 2.0  # seconds
+RETRY_BACKOFF_BASE = constants.RETRY_BACKOFF_BASE  # seconds
 
 
 class AgentError(Exception):
@@ -88,7 +89,7 @@ class BaseAgent(ABC):
 
         # Set base URL for non-default providers
         # (This logic is slightly updated to be more flexible)
-        kwargs: dict[str, Any] = {"api_key": target_key, "timeout": 60.0}
+        kwargs: dict[str, Any] = {"api_key": target_key, "timeout": constants.LLM_TIMEOUT}
         if target_url:
             kwargs["base_url"] = target_url
 
@@ -97,7 +98,7 @@ class BaseAgent(ABC):
     def _get_async_anthropic_client(self, api_key: str | None = None) -> Any:
         """Get or create an Async Anthropic client."""
         import anthropic
-        return anthropic.AsyncAnthropic(api_key=api_key or self.config.api_key, timeout=60.0)
+        return anthropic.AsyncAnthropic(api_key=api_key or self.config.api_key, timeout=constants.LLM_TIMEOUT)
 
     async def acall_llm(
         self,
@@ -125,7 +126,7 @@ class BaseAgent(ABC):
             else:
                 target_model = self.config.planner_model
 
-        target_temp = temperature if temperature is not None else (override.temperature or 0.3)
+        target_temp = temperature if temperature is not None else (override.temperature or constants.DEFAULT_LLM_TEMP)
         target_url = override.base_url or self.config.base_url
         target_key = override.api_key or self.config.api_key
 
@@ -226,7 +227,7 @@ class BaseAgent(ABC):
         model: str,
         temperature: float,
         api_key: str,
-        max_tokens: int = 4096,
+        max_tokens: int = constants.ANTHROPIC_MAX_TOKENS,
         max_retries: int = MAX_RETRIES,
     ) -> str:
         """Call Anthropic Claude API async with specific instance settings."""
@@ -278,13 +279,13 @@ class BaseAgent(ABC):
         headers = {"Authorization": f"Bearer {api_key}"}
         payload = {
             "inputs": f"[INST] <<SYS>>\n{system_prompt}\n<</SYS>>\n\n{user_message} [/INST]",
-            "parameters": {"temperature": temperature, "max_new_tokens": 4096},
+            "parameters": {"temperature": temperature, "max_new_tokens": constants.HUGGINGFACE_MAX_TOKENS},
         }
 
         try:
             self.log(f"Calling {model} via huggingface...")
             async with httpx.AsyncClient() as client:
-                resp = await client.post(url, headers=headers, json=payload, timeout=120.0)
+                resp = await client.post(url, headers=headers, json=payload, timeout=constants.LLM_TIMEOUT)
                 resp.raise_for_status()
                 data = resp.json()
             if isinstance(data, list) and data:
@@ -303,7 +304,7 @@ class BaseAgent(ABC):
         system_prompt: str,
         user_message: str,
         model: str | None = None,
-        temperature: float = 0.3,
+        temperature: float = constants.DEFAULT_LLM_TEMP,
         response_format: dict[str, Any] | None = None,
         max_retries: int = MAX_RETRIES,
     ) -> str:
@@ -321,7 +322,7 @@ class BaseAgent(ABC):
         system_prompt: str,
         user_message: str,
         model: str | None = None,
-        temperature: float = 0.3,
+        temperature: float = constants.DEFAULT_LLM_TEMP,
         max_tokens: int = 4096,
         max_retries: int = MAX_RETRIES,
     ) -> str:
@@ -436,7 +437,7 @@ class BaseAgent(ABC):
         audio_path: str | None = None,
         model: str | None = None,
         provider: LLMProvider | None = None,
-        temperature: float = 0.1,
+        temperature: float = constants.RECALIBRATOR_Q_MIN, # Or a separate default for vision
         max_retries: int = MAX_RETRIES,
     ) -> str:
         """Unified async multimodal LLM call supporting retry and exponential backoff."""
