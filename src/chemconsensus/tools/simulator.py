@@ -14,6 +14,7 @@ import re
 from typing import Any
 
 from chemconsensus.config import Config
+from chemconsensus.models.schemas import ActionTag, ActionDirective
 from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
 
 try:
@@ -273,7 +274,8 @@ class ChemicalSimulator:
         step_reagents: list[str], 
         t_initial: float, 
         m_total_g: float = 2000.0,
-        flow_rate_ml_min: float = 0.0 # 0.0 means bulk addition
+        flow_rate_ml_min: float = 0.0, # 0.0 means bulk addition
+        active_interventions: list[ActionDirective] | None = None
     ) -> dict[str, Any] | None:
         """Deep thermodynamics & kinetics calculation using the solver and remote fetcher."""
         
@@ -398,8 +400,19 @@ class ChemicalSimulator:
             "power_density_w_ml": round(power_density_w_ml, 4),
             "addition_mode": "dynamic" if flow_rate_ml_min > 0 else "bulk",
             "gas_moles_evolved": round(gas_moles, 4),
-            "pressure_bar": round(p_final, 2)
+            "pressure_bar": round(p_final, 2),
+            "viscosity_pa_s": self._predict_viscosity_increase(step_reagents)
         }
+
+    def _predict_viscosity_increase(self, reagents: list[str]) -> float:
+        """Heuristic to predict viscosity increase based on chemical keywords."""
+        viscosity = 0.001 # Baseline (water/solvent)
+        polymer_keywords = ["polymer", "resin", "poly", "isocyanate", "acrylate", "acrylamide", "urethane"]
+        for r in reagents:
+            if any(kw in r.lower() for kw in polymer_keywords):
+                viscosity = 0.5 # Significant thickening (500 cP)
+                break
+        return viscosity
 
     def _estimate_bde_enthalpy(self, mol: Any) -> float:
         """Estimate the standard enthalpy of formation (dH_f) using Bond Dissociation Energy (BDE) proxies.
@@ -473,9 +486,19 @@ class ChemicalSimulator:
 
         return hazards
 
-    async def simulate_step(self, step_reagents: list[str], temperature_celsius: float = 25.0, **kwargs: Any) -> list[dict[str, Any]]:
+    async def simulate_step(self, step_reagents: list[str], temperature_celsius: float = 25.0, active_interventions: list[ActionDirective] | None = None, **kwargs: Any) -> list[dict[str, Any]]:
         hazards = []
-
+        
+        # Apply intervention effects
+        cooling_boost = 0.0
+        feed_throttle = 1.0
+        if active_interventions:
+            for action in active_interventions:
+                if action.tag == ActionTag.COOL_DOWN:
+                    cooling_boost += action.intensity * 500.0 # Up to 500W extra cooling
+                elif action.tag == ActionTag.MODULATE_FEED:
+                    feed_throttle = max(0.01, 1.0 - action.intensity) # Lower feed rate
+        
         mols = []
         unparsed_reagents = []
 
@@ -494,7 +517,16 @@ class ChemicalSimulator:
             unparsed_reagents = [r.upper() for r in step_reagents]
 
         # 1. Acid-Base / Thermodynamic Exotherm via Quantitative engine
-        thermo_res = await self.calculate_adiabatic_temp_rise(step_reagents, temperature_celsius, m_total_g=kwargs.get("m_total_g", 2000.0))
+        # If feed is modulated, we assume a slow dropwise addition
+        effective_flow = 5.0 * feed_throttle if feed_throttle < 1.0 else 0.0
+        
+        thermo_res = await self.calculate_adiabatic_temp_rise(
+            step_reagents, 
+            temperature_celsius, 
+            m_total_g=kwargs.get("m_total_g", 2000.0),
+            flow_rate_ml_min=effective_flow,
+            active_interventions=active_interventions
+        )
 
         has_acid = any(m.HasSubstructMatch(self._patterns.get("STRONG_ACID")) for m in mols if self._patterns.get("STRONG_ACID"))
         has_base = any(m.HasSubstructMatch(self._patterns.get("STRONG_BASE")) for m in mols if self._patterns.get("STRONG_BASE"))
@@ -509,7 +541,7 @@ class ChemicalSimulator:
             rate = thermo_res['arrhenius_rate']
 
             # Baseline cooling capacity of a standard glass beaker in air is roughly 50-100 Watts
-            cooling_capacity_W = 100.0
+            cooling_capacity_W = 100.0 + cooling_boost
 
             if t_fin > 100.0 and q_gen > cooling_capacity_W:
                 hazards.append({
@@ -619,7 +651,8 @@ class ChemicalSimulator:
         self, 
         steps_data: list[dict[str, Any]], 
         m_total_g: float = 2000.0,
-        uncertainty_factor: float = 0.0  # [0.0 - 1.0]
+        uncertainty_factor: float = 0.0,  # [0.0 - 1.0]
+        active_interventions: list[ActionDirective] | None = None
     ) -> tuple[dict[int, list[dict[str, Any]]], list[dict[str, Any]]]:
         results = {}
         trajectory = []
@@ -646,16 +679,25 @@ class ChemicalSimulator:
             # Simulate step with physical noise
             step_hazards = await self.simulate_step(
                 reagents, temp, 
-                m_total_g=m_total_g * mass_noise
+                m_total_g=m_total_g * mass_noise,
+                active_interventions=active_interventions
             )
             
             if step_hazards:
                 results[idx + 1] = step_hazards
             
             # Capture thermo metadata for Digital Twin
+            effective_flow = 0.0
+            if active_interventions:
+                for a in active_interventions:
+                    if a.tag == ActionTag.MODULATE_FEED:
+                        effective_flow = 5.0 # Fixed dropwise for modulation demo
+                        
             thermo_res = await self.calculate_adiabatic_temp_rise(
                 reagents, temp, 
-                m_total_g=m_total_g * mass_noise
+                m_total_g=m_total_g * mass_noise,
+                flow_rate_ml_min=effective_flow,
+                active_interventions=active_interventions
             )
             
             if thermo_res:
@@ -663,7 +705,13 @@ class ChemicalSimulator:
                 thermo_res["t_final_C"] *= Cp_noise
                 trajectory.append(thermo_res)
             else:
-                trajectory.append({"q_gen_W": 0.0, "dT_ad_C": 0.0, "duration_s": 300.0, "t_final_C": temp})
+                trajectory.append({
+                    "q_gen_W": 0.0, 
+                    "dT_ad_C": 0.0, 
+                    "duration_s": 300.0, 
+                    "t_final_C": temp,
+                    "viscosity_pa_s": self._predict_viscosity_increase(reagents)
+                })
 
         return results, trajectory
 
@@ -671,12 +719,13 @@ class ChemicalSimulator:
 async def run_simulation(
     steps_data: list[dict[str, Any]], 
     m_total_g: float = 2000.0,
-    iterations: int = 1 # Set > 1 for Monte Carlo
+    iterations: int = 1, # Set > 1 for Monte Carlo
+    active_interventions: list[ActionDirective] | None = None
 ) -> tuple[dict[int, list[dict[str, Any]]], list[dict[str, Any]]]:
     sim = ChemicalSimulator()
     
     if iterations <= 1:
-        return await sim.simulate_plan(steps_data, m_total_g=m_total_g)
+        return await sim.simulate_plan(steps_data, m_total_g=m_total_g, active_interventions=active_interventions)
     
     # Monte Carlo Loop
     all_trajectories = []
@@ -684,7 +733,7 @@ async def run_simulation(
     
     for i in range(iterations):
         # Increased uncertainty for MC runs
-        res, traj = await sim.simulate_plan(steps_data, m_total_g=m_total_g, uncertainty_factor=0.2)
+        res, traj = await sim.simulate_plan(steps_data, m_total_g=m_total_g, uncertainty_factor=0.2, active_interventions=active_interventions)
         all_trajectories.append(traj)
         # Merge results (union of hazards)
         for k, v in res.items():

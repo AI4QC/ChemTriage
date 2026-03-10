@@ -152,6 +152,7 @@ class EnvironmentContext(BaseModel):
         description="Quantified reliability of sensor streams [0.0 - 1.0]"
     )
     energy_residue_w: float = Field(default=0.0, description="Real-time heat flux discrepancy (Observed - Predicted) in Watts")
+    viscosity_pa_s: float = Field(default=0.001, description="Simulation-predicted or sensor-measured viscosity in Pascal-seconds (Pa·s)")
     additional_constraints: list[str] = Field(default_factory=list, description="Other constraints")
 
 

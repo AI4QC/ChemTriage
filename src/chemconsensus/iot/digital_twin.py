@@ -34,6 +34,7 @@ class LabState:
     cooling_power_w: float = 0.0
     thermal_mass_j_k: float = 2000.0 * 4.18 # Default 2kg water equivalent
     energy_residue_w: float = 0.0
+    viscosity_pa_s: float = 0.001 # Default water-like viscosity (Pa·s)
     reactor_volume_ml: float = 2000.0
     concentration_m: float = 0.0 # Effective concentration of primary hazard
     spatial_status: Dict[SpatialZone, ZoneStatus] = field(
@@ -162,8 +163,15 @@ class DigitalTwin:
             AMBIENT_TEMP = self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else 25.0
             
             thermal_mass = new_thermal_mass
+            # --- Phase 30: Rheological & Viscosity Modeling ---
             # Heat loss to ambient (Newton's Law of Cooling)
-            q_leak = self.u_val * (self.current_state.temperature_c - AMBIENT_TEMP)
+            # U is adjusted by viscosity (Sieder-Tate inspired heuristic)
+            # U_eff = U_baseline * (eta_ref / eta_actual)^0.14
+            eta_ref = 0.001 # Water at 20C
+            eta_actual = max(1e-6, self.current_state.viscosity_pa_s)
+            u_effective = self.u_val * ( (eta_ref / eta_actual) ** 0.14 )
+            
+            q_leak = u_effective * (self.current_state.temperature_c - AMBIENT_TEMP)
             total_net_q = q_gen_w - cooling_w - q_leak
             
             self.last_q_predicted_w = q_gen_w
@@ -266,5 +274,6 @@ class DigitalTwin:
             "pressure": self.current_state.pressure_bar,
             "status": "RUNNING" if self.current_state.is_active else "EMERGENCY_SHUTDOWN",
             "spatial_status": self.current_state.spatial_status,
-            "energy_residue_w": self.current_state.energy_residue_w
+            "energy_residue_w": self.current_state.energy_residue_w,
+            "viscosity_pa_s": self.current_state.viscosity_pa_s
         }

@@ -28,6 +28,7 @@ You will be provided:
    Look for: MECHANISTIC_INSTABILITY (Azides, Peroxides, etc.), ENERGETIC_UNSTABLE (high BDE penalty sums), and ML_SCIENTIFIC_KERNEL_ALERT (stability scores < 0.3).
 3. Scale-Aware Energy Potential (Total Joules).
 4. Real-time Energy Balance (Energy Residue). If `energy_residue_w` in the EnvironmentContext is high, it implies an **UNKNOWN SIDE-REACTION** or unexpected exotherm that was not modeled in the original plan. This is a CRITICAL physical anomaly.
+5. Rheological/Viscosity Coupling. If `viscosity_pa_s` increases significantly (e.g., > 0.1 Pa·s), the heat transfer coefficient (U) drops significantly ($U \propto \eta^{-0.14}$), leading to dangerous heat accumulation even if the exotherm density is moderate.
 
 You MUST return a JSON object with EXACTLY this schema:
 {
@@ -203,7 +204,9 @@ class ChemicalEngineerAgent(BaseAgent):
             f"## Laboratory Environment\n```json\n{env_json}\n```\n\n"
             f"## Energy Balance Analysis\n"
             f"- Real-time Energy Residue: {environment.energy_residue_w:.2f} Watts\n"
-            f"- STATUS: {'⚠️ ANOMALY DETECTED: UNKNOWN SIDE-REACTION POSSIBLE' if environment.energy_residue_w > self.config.anomaly_threshold_w else 'ENERGY BALANCE NOMINAL'}\n\n"
+            f"- Current Viscosity: {environment.viscosity_pa_s:.4f} Pa·s\n"
+            f"- STATUS: {'⚠️ ANOMALY DETECTED: UNKNOWN SIDE-REACTION POSSIBLE' if environment.energy_residue_w > self.config.anomaly_threshold_w else 'ENERGY BALANCE NOMINAL'}\n"
+            f"- RHEOLOGICAL RISK: {'HIGH (Cooling efficiency significantly degraded by viscosity)' if environment.viscosity_pa_s > 0.1 else 'LOW (Newtonian-like flow)'}\n\n"
         )
         
         if previous_rejection_reasoning:
