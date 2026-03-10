@@ -147,6 +147,7 @@ class Config:
     simulation_dt: float = 300.0       # Simulation time step (seconds)
     default_cooling_w: float = 0.5     # Default active cooling power (Watts)
     calibration_learning_rate: float = 0.05
+    anomaly_threshold_w: float = 5.0   # Heat flux discrepancy to trigger side-reaction alert (Watts)
     mc_variance_threshold: float = 10.0 # Spread in °C to trigger escalation
 
     # Phase 10.5: Spatial Hazard Parameters
@@ -297,6 +298,7 @@ class Config:
             simulation_dt=float(os.getenv("SIMULATION_DT", "300.0")),
             default_cooling_w=float(os.getenv("DEFAULT_COOLING_W", "0.5")),
             calibration_learning_rate=float(os.getenv("CALIBRATION_LEARNING_RATE", "0.05")),
+            anomaly_threshold_w=float(os.getenv("ANOMALY_THRESHOLD_W", "5.0")),
             mc_variance_threshold=float(os.getenv("MC_VARIANCE_THRESHOLD", "10.0")),
         )
 
