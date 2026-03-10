@@ -27,6 +27,7 @@ You will be provided:
 2. Physical simulation results from the "Digital Twin" engine (RDKit SMARTS + Mechanistic Priors).
    Look for: MECHANISTIC_INSTABILITY (Azides, Peroxides, etc.), ENERGETIC_UNSTABLE (high BDE penalty sums), and ML_SCIENTIFIC_KERNEL_ALERT (stability scores < 0.3).
 3. Scale-Aware Energy Potential (Total Joules).
+4. Real-time Energy Balance (Energy Residue). If `energy_residue_w` in the EnvironmentContext is high, it implies an **UNKNOWN SIDE-REACTION** or unexpected exotherm that was not modeled in the original plan. This is a CRITICAL physical anomaly.
 
 You MUST return a JSON object with EXACTLY this schema:
 {
@@ -200,6 +201,9 @@ class ChemicalEngineerAgent(BaseAgent):
             f"  * 500 J - 50,000 J: **Laboratory Scale** (Standard safety protocols apply)\n"
             f"  * > 50,000 J: **Pilot/Industrial Scale** (Extreme hazard, requires heavy-duty containment)\n\n"
             f"## Laboratory Environment\n```json\n{env_json}\n```\n\n"
+            f"## Energy Balance Analysis\n"
+            f"- Real-time Energy Residue: {environment.energy_residue_w:.2f} Watts\n"
+            f"- STATUS: {'⚠️ ANOMALY DETECTED: UNKNOWN SIDE-REACTION POSSIBLE' if environment.energy_residue_w > self.config.anomaly_threshold_w else 'ENERGY BALANCE NOMINAL'}\n\n"
         )
         
         if previous_rejection_reasoning:

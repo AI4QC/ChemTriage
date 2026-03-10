@@ -4,6 +4,7 @@ import time
 import asyncio
 import logging
 import random
+import json
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, List, Dict
@@ -23,6 +24,7 @@ class LabState:
         is_active (bool): Operational status (False during emergency shutdown).
         cooling_power_w (float): Active cooling capacity in Watts.
         thermal_mass_j_k (float): Calibrated thermal mass of the reactor system.
+        energy_residue_w (float): Discrepancy between observed and predicted heat flux (Watts).
     """
     timestamp: datetime = field(default_factory=datetime.now)
     temperature_c: float = 25.0
@@ -31,6 +33,7 @@ class LabState:
     is_active: bool = True
     cooling_power_w: float = 0.0
     thermal_mass_j_k: float = 2000.0 * 4.18 # Default 2kg water equivalent
+    energy_residue_w: float = 0.0
     reactor_volume_ml: float = 2000.0
     concentration_m: float = 0.0 # Effective concentration of primary hazard
     spatial_status: Dict[SpatialZone, ZoneStatus] = field(
@@ -64,6 +67,8 @@ class DigitalTwin:
         self.u_val = self.u_val_baseline
         self.flash_point_c = config.fire_threshold_c if (config and hasattr(config, 'fire_threshold_c')) else 200.0   # Default
         self.autoignition_c = config.smoke_threshold_c if (config and hasattr(config, 'smoke_threshold_c')) else 400.0
+        self.last_q_predicted_w = 0.0
+        self.last_cooling_w = 0.0
         self.reset()
         self._lock = asyncio.Lock()
 
@@ -115,7 +120,21 @@ class DigitalTwin:
             else: # Overpredicted heat
                 self.u_val = min(50.0, self.u_val + drift)
                 
-            logger.info(f"Digital Twin Calibrated: Discrepancy={discrepancy:.2f}K, New U_VAL={self.u_val:.2f}")
+            # --- Phase 29: Energy Balance Anomaly Detection ---
+            # Q_residue = Q_observed - Q_predicted
+            # Using discrepancy = T_actual - T_predicted:
+            # Q_residue = (m*Cp * discrepancy) / dt_seconds + U_loss_delta
+            
+            # Heat accumulation delta
+            q_acc_delta = (discrepancy * self.current_state.thermal_mass_j_k) / dt_seconds
+            
+            # Heat loss delta (using average temperature discrepancy)
+            # Delta_Q_loss = U * (T_actual_avg - T_sim_avg) = U * (discrepancy / 2)
+            q_loss_delta = self.u_val * (discrepancy / 2.0)
+            
+            self.current_state.energy_residue_w = q_acc_delta + q_loss_delta
+            
+            logger.info(f"Digital Twin Calibrated: Discrepancy={discrepancy:.2f}K, New U_VAL={self.u_val:.2f}, Q_residue={self.current_state.energy_residue_w:.1f}W")
 
     async def update_simulation(self, q_gen_w: float, cooling_w: float, duration_s: float, addition_rate_ml_min: float = 0.0):
         """Simulate temperature change over a period of time.
@@ -143,7 +162,13 @@ class DigitalTwin:
             AMBIENT_TEMP = self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else 25.0
             
             thermal_mass = new_thermal_mass
-            # ... (rest of logic) ...
+            # Heat loss to ambient (Newton's Law of Cooling)
+            q_leak = self.u_val * (self.current_state.temperature_c - AMBIENT_TEMP)
+            total_net_q = q_gen_w - cooling_w - q_leak
+            
+            self.last_q_predicted_w = q_gen_w
+            self.last_cooling_w = cooling_w
+            
             delta_t = (total_net_q * duration_s) / thermal_mass
             new_temp = self.current_state.temperature_c + delta_t
             
@@ -240,5 +265,6 @@ class DigitalTwin:
             "temp": self.current_state.temperature_c,
             "pressure": self.current_state.pressure_bar,
             "status": "RUNNING" if self.current_state.is_active else "EMERGENCY_SHUTDOWN",
-            "spatial_status": self.current_state.spatial_status
+            "spatial_status": self.current_state.spatial_status,
+            "energy_residue_w": self.current_state.energy_residue_w
         }

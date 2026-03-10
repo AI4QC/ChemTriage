@@ -76,8 +76,21 @@ class ConsensusProtocol:
         self.iot_gateway = iot_gateway
         self.kill_switch_hub = IoTKillSwitchHub(iot_gateway)
         self.digital_twin = DigitalTwin(config)
+        from pathlib import Path
+        import json
+        p_path = Path(self.config.config_dir if hasattr(self.config, 'config_dir') else "data") / "physics_engine.json"
+        
+        # Fallback to local data dir if not absolute
+        if not p_path.exists():
+             p_path = Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics_engine.json"
+             
+        p_config = {}
+        if p_path.exists():
+            with open(p_path, "r") as f:
+                p_config = json.load(f)
+                
         self.recalibrator = RealTimeRecalibrator(
-            u_baseline=config.physics_config.get("environment_physics", {}).get("u_val_baseline", 5.0)
+            u_baseline=p_config.get("environment_physics", {}).get("u_val_baseline", 5.0)
         )
         
         # Automatically initialize WeChat notifier if URL or App credentials provided in config
@@ -267,8 +280,17 @@ class ConsensusProtocol:
                 {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
                 for s in plan.steps
             ]
+            # Phase 27: Persistent Interventions
+            if round_num == 1:
+                active_interventions = []
+            
             # [Refinement] Use configurable iterations for Monte Carlo uncertainty detection
-            sim_results, trajectory = await run_simulation(steps_data, m_total_g=plan_mass_g, iterations=self.config.monte_carlo_iterations)
+            sim_results, trajectory = await run_simulation(
+                steps_data, 
+                m_total_g=plan_mass_g, 
+                iterations=self.config.monte_carlo_iterations,
+                active_interventions=active_interventions
+            )
             
             for t_step in trajectory:
                 await self.digital_twin.update_simulation(
@@ -278,11 +300,13 @@ class ConsensusProtocol:
                 )
             
             latest = self.digital_twin.get_latest_telemetry()
-            console.print(f"  [bold green]Feedback Loop: Lab state updated (T={latest['temp']}°C, StdDev={trajectory[-1].get('temp_std_dev', 0)}°C)[/bold green]")
+            std_dev = trajectory[-1].get("temp_std_dev", 0) if trajectory else 0.0
+            console.print(f"  [bold green]Feedback Loop: Lab state updated (T={latest['temp']}°C, StdDev={std_dev}°C)[/bold green]")
             # Sync environment with digital twin for agents
             environment.spatial_status = latest.get("spatial_status", environment.spatial_status)
             environment.temperature_celsius = latest["temp"]
             environment.pressure_bar = latest["pressure"]
+            environment.energy_residue_w = latest.get("energy_residue_w", 0.0)
 
             # Phase 26: Bayesian Real-time Recalibration
             if round_num > 1 and trajectory:
@@ -391,6 +415,9 @@ class ConsensusProtocol:
                 self.log(f"Arbiter recommended {len(actions)} physical actions.", style="yellow")
                 for action in actions:
                     await self.kill_switch_hub.execute(action)
+                    # Phase 27: Persist non-abort interventions for next round's simulation
+                    if action.tag != ActionTag.ABORT:
+                        active_interventions.append(action)
 
             if decision == ConsensusDecision.APPROVE:
                 console.print(
@@ -414,7 +441,6 @@ class ConsensusProtocol:
 
             if decision == ConsensusDecision.ESCALATE:
                 # Phase 8: Ensure ABORT is in recommendations for escalated plans
-                from chemconsensus.models.schemas import ActionDirective, ActionTag
                 if not any(a.tag == ActionTag.ABORT for a in actions):
                     actions.append(ActionDirective(
                         tag=ActionTag.ABORT,
