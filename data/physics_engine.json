@@ -35,6 +35,18 @@
     "emergency_shutdown_temp_c": 500.0,
     "molar_gas_constant_R": 0.08314,
     "default_vessel_volume_L": 2.0,
-    "pressure_limit_bar": 2.5
+    "pressure_limit_bar": 10.0
+  },
+  "reagent_properties": {
+    "water": {"mw": 18.02, "density": 1.0, "cp_j_gk": 4.18},
+    "sulfuric acid": {"mw": 98.08, "density": 1.84, "cp_j_gk": 1.4},
+    "hydrochloric acid": {"mw": 36.46, "density": 1.18, "cp_j_gk": 2.4},
+    "sodium hydroxide": {"mw": 40.0, "density": 2.13, "cp_j_gk": 3.2},
+    "ethanol": {"mw": 46.07, "density": 0.789, "cp_j_gk": 2.44},
+    "acetone": {"mw": 58.08, "density": 0.791, "cp_j_gk": 2.15}
+  },
+  "machine_learning_priors": {
+    "enthalpy_uncertainty_kj_mol": 15.5,
+    "stability_detection_threshold": 0.3
   }
 }

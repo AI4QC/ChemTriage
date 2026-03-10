@@ -585,7 +585,8 @@ class ConsensusProtocol:
             await self.digital_twin.update_simulation(
                 q_gen_w=t_step.get("q_gen_W", 0.0),
                 cooling_w=100.0,
-                duration_s=t_step.get("duration_s", 300.0)
+                duration_s=t_step.get("duration_s", 300.0),
+                reagent_name=t_step.get("reagent_name")
             )
         latest = self.digital_twin.get_latest_telemetry()
         environment.temperature_celsius = latest["temp"]

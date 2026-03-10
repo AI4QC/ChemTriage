@@ -144,7 +144,7 @@ class DigitalTwin:
             
             logger.info(f"Digital Twin Calibrated: Discrepancy={discrepancy:.2f}K, New U_VAL={self.u_val:.2f}, Q_residue={self.current_state.energy_residue_w:.1f}W")
 
-    async def update_simulation(self, q_gen_w: float, cooling_w: float, duration_s: float, addition_rate_ml_min: float = 0.0):
+    async def update_simulation(self, q_gen_w: float, cooling_w: float, duration_s: float, addition_rate_ml_min: float = 0.0, reagent_name: str | None = None):
         """Simulate temperature change over a period of time.
         
         Models heat generation, active cooling, and passive heat exchange
@@ -160,12 +160,17 @@ class DigitalTwin:
             env = self.physics_config.get("environment_physics", {})
             water_equiv = env.get("thermal_mass_water_equiv", 4.18)
             
-            # 0. Update volume and thermal mass (Phase 22 / Phase 35 baseline)
+            # 0. Update volume and thermal mass (Phase 38: Chemical-specific Cp/Density)
             volume_added_ml = (addition_rate_ml_min / 60.0) * duration_s
             new_volume_ml = self.current_state.reactor_volume_ml + volume_added_ml
             
-            # Use configurable Cp (Phase 35 generalization)
-            new_thermal_mass = self.current_state.thermal_mass_j_k + (volume_added_ml * water_equiv)
+            # Resolve properties from config
+            props = self.physics_config.get("reagent_properties", {}).get((reagent_name or "").lower(), {})
+            reagent_cp = props.get("cp_j_gk", water_equiv)
+            reagent_density = props.get("density", 1.0)
+            mass_added_g = volume_added_ml * reagent_density
+            
+            new_thermal_mass = self.current_state.thermal_mass_j_k + (mass_added_g * reagent_cp)
             
             # Physical Constants
             AMBIENT_TEMP = self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else 25.0

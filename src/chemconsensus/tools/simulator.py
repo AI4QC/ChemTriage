@@ -859,6 +859,9 @@ class ChemicalSimulator:
             if thermo_res:
                 # Perturb the result slightly by noise factor
                 thermo_res["t_final_C"] *= Cp_noise
+                # Phase 38: Pass reagent name for Digital Twin synchronization
+                if step.get("reagents"):
+                    thermo_res["reagent_name"] = step["reagents"][0].get("name")
                 trajectory.append(thermo_res)
             else:
                 trajectory.append({
