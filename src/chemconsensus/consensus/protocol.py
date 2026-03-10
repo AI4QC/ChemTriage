@@ -142,6 +142,30 @@ class ConsensusProtocol:
             
         return agents
 
+    async def get_whatif_trajectory(
+        self, 
+        plan: SynthesisPlan, 
+        ambient_temp_override: float | None = None,
+        u_multiplier: float = 1.0
+    ) -> list[dict[str, Any]]:
+        """Run a lightweight simulation for GUI What-If exploration."""
+        from chemconsensus.tools.simulator import ChemicalSimulator
+        simulator = ChemicalSimulator(self.config)
+        steps_data = [
+            {
+                "reagents": [{"name": r.name} for r in s.reagents], 
+                "description": s.description,
+                "temperature": s.temperature
+            }
+            for s in plan.steps
+        ]
+        _, trajectory = await simulator.simulate_plan(
+            steps_data,
+            ambient_temp_override=ambient_temp_override,
+            u_multiplier=u_multiplier
+        )
+        return trajectory
+
     async def arun(
         self,
         instruction: str,

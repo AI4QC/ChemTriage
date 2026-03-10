@@ -354,11 +354,11 @@ class ChemicalSimulator:
         q_released_J = abs(dH_rxn) * 1000.0
         
         # Thermal mass assumptions
-        # m_total_g is now passed from the containing plan estimation
         Cp_avg = 4.18       # J/(g K)
         
-        dT_ad = q_released_J / (m_total_g * Cp_avg)
-        t_final = t_initial + dT_ad
+        # --- Phase 31: Non-adiabatic Prediction ---
+        u_baseline = self.physics_config.get("environment_physics", {}).get("default_u_val", 5.0)
+        u_eff = u_baseline * u_multiplier
         
         # Kinetics Power density (W = J/s)
         # Assuming completely arbitrary but illustrative time constants for the reaction
@@ -377,6 +377,25 @@ class ChemicalSimulator:
             
         power_density_w_ml = q_gen_W / (m_total_g / 1.0)
         
+        # Apply Heat Loss (Newton's Law of Cooling proxy)
+        # Apply Viscosity scaling (Phase 30 integration)
+        viscosity = self._predict_viscosity_increase(step_reagents)
+        eta_ref = self.config.viscosity_ref_pa_s if (self.config and hasattr(self.config, 'viscosity_ref_pa_s')) else 0.001
+        u_eff *= ( (eta_ref / max(1e-6, viscosity)) ** 0.14 )
+        
+        ambient_t = ambient_temp_override if ambient_temp_override is not None else (self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else 25.0)
+        
+        # Use average temperature for cooling estimate
+        # T_avg approx T_initial + dT_ad/2
+        dT_ad_pure = q_released_J / (m_total_g * Cp_avg)
+        t_mid = t_initial + (dT_ad_pure / 2.0)
+        
+        q_leak_J = u_eff * (t_mid - ambient_t) * duration_s
+        q_net_J = max(0.0, q_released_J - q_leak_J) # Heat can't go negative from cooling in this simple model
+        
+        dT_actual = q_net_J / (m_total_g * Cp_avg)
+        t_final = t_initial + dT_actual
+        
         # 5. Pressure Calculation (Phase 25)
         gas_moles = 0.0
         for p in products:
@@ -387,9 +406,6 @@ class ChemicalSimulator:
         V = self.physics_config.get("environment_physics", {}).get("default_vessel_volume_L", 2.0)
         
         # P = nRT/V (assuming P_initial = 1.0 bar, T in Kelvin)
-        # --- Phase 31: Spacetime What-If ---
-        ambient_t = ambient_temp_override if ambient_temp_override is not None else (self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else 25.0)
-        
         t_kelvin = t_final + 273.15
         delta_p = (gas_moles * R * t_kelvin) / V
         p_final = 1.0 + delta_p
@@ -399,7 +415,7 @@ class ChemicalSimulator:
             "arrhenius_rate": rate_str,
             "duration_s": round(duration_s, 1),
             "dH_rxn_kJ": round(dH_rxn, 1),
-            "dT_ad_C": round(dT_ad, 1),
+            "dT_ad_C": round(dT_ad_pure, 1),
             "t_final_C": round(t_final, 1),
             "q_gen_W": round(q_gen_W, 2),
             "power_density_w_ml": round(power_density_w_ml, 4),
