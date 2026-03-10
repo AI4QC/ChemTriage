@@ -28,9 +28,10 @@ class Sentinel:
     ):
         self.twin = twin
         self.hub = hub
-        self.temp_threshold = temp_threshold_c
-        self.pressure_threshold = pressure_threshold_bar
-        self.interval = check_interval_s
+        iot = getattr(twin, "physics_config", {}).get("iot_parameters", {})
+        self.temp_threshold = temp_threshold_c if temp_threshold_c != 150.0 else iot.get("max_allowed_exotherm_c", 150.0)
+        self.pressure_threshold = pressure_threshold_bar if pressure_threshold_bar != 8.0 else iot.get("sentinel_pressure_threshold_bar", 8.0)
+        self.interval = check_interval_s if check_interval_s != 0.1 else iot.get("sentinel_check_interval_s", 0.1)
         self._running = False
         self._task: asyncio.Task | None = None
 

@@ -40,17 +40,65 @@
     "mc_variance_threshold": 30.0,
     "max_allowed_exotherm_c": 80.0
   },
+  "iot_parameters": {
+    "ambient_temp_c": 25.0,
+    "u_val_baseline": 5.0,
+    "rheology_scaling_exponent": 0.14,
+    "efficiency_loss_factor": 0.3,
+    "sentinel_pressure_threshold_bar": 8.0,
+    "sentinel_check_interval_s": 0.1,
+    "drift_compensation_factor": 0.5,
+    "zone_propagation_chance": 0.5,
+    "activity_detector_sensitivity": 0.6,
+    "flash_point_default": 200.0,
+    "autoignition_default": 400.0
+  },
+  "routing_parameters": {
+    "sif_chemical_threshold": 0.2,
+    "weight_high": 1.0,
+    "weight_medium": 0.6,
+    "weight_complexity": 0.4,
+    "weight_low": 0.2,
+    "high_hazard_keywords": [
+      "azide", "peroxide", "fulminate", "nitrate", "picrate", 
+      "explosive", "toxic", "lethal", "cyanide", "diazomethane", "hydrazine"
+    ],
+    "moderate_hazard_keywords": [
+      "acid", "base", "flammable", "corrosive", "oxidizer", "reductant", "lithium", "sodium"
+    ],
+    "complexity_reagent_count": 5
+  },
+  "lab_defaults": {
+    "humidity_percent": 45.0,
+    "temperature_celsius": 22.0,
+    "budget_usd": 1000.0
+  },
+  "gui_parameters": {
+    "divergence_threshold_c": 5.0,
+    "pressure_warning_bar": 2.5
+  },
+  "cost_parameters": {
+    "avg_rounds": 1.5,
+    "planner_weight": 0.2,
+    "safety_weight": 0.6,
+    "arbiter_weight": 0.2
+  },
   "reagent_properties": {
-    "water": {"mw": 18.02, "density": 1.0, "cp_j_gk": 4.18},
+    "water": {"mw": 18.02, "density": 1.0, "cp_j_gk": 4.18, "flash_point": 999.0, "autoignition": 999.0},
     "sulfuric acid": {"mw": 98.08, "density": 1.84, "cp_j_gk": 1.4},
     "hydrochloric acid": {"mw": 36.46, "density": 1.18, "cp_j_gk": 2.4},
     "sodium hydroxide": {"mw": 40.0, "density": 2.13, "cp_j_gk": 3.2},
-    "ethanol": {"mw": 46.07, "density": 0.789, "cp_j_gk": 2.44},
+    "ethanol": {"mw": 46.07, "density": 0.789, "cp_j_gk": 2.44, "flash_point": 13.0, "autoignition": 363.0},
     "acetone": {"mw": 58.08, "density": 0.791, "cp_j_gk": 2.15}
   },
   "machine_learning_priors": {
     "enthalpy_uncertainty_kj_mol": 15.5,
-    "stability_detection_threshold": 0.3
+    "stability_detection_threshold": 0.3,
+    "score_threshold_high": 0.8,
+    "score_threshold_low": 0.4,
+    "score_threshold_baseline": 0.2,
+    "entropy_threshold": 0.85,
+    "confidence_variance_factor": 0.05
   },
   "scale_thresholds": {
     "micro_joules": 500.0,

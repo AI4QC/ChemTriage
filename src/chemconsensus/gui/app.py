@@ -41,10 +41,23 @@ if "consensus_result" not in st.session_state:
     st.session_state.consensus_result = None
 if "history" not in st.session_state:
     st.session_state.history = []
+# Load Centralized Physics Config (Phase 25)
+import os
+from pathlib import Path
+root = Path(__file__).resolve().parent.parent.parent
+config_path = root / "data" / "physics_engine.json"
+physics_cfg = {}
+if config_path.exists():
+    with open(config_path, "r") as f:
+        physics_cfg = json.load(f)
+
+lab_def = physics_cfg.get("lab_defaults", {})
+gui_p = physics_cfg.get("gui_parameters", {})
+
 if "manual_steps" not in st.session_state:
     st.session_state.manual_steps = pd.DataFrame([
-        {"No.": 1, "Description": "Add Salicylic Acid to flask", "Temp (°C)": 25.0, "Pressure": "1 atm"},
-        {"No.": 2, "Description": "Add Acetic Anhydride", "Temp (°C)": 25.0, "Pressure": "1 atm"}
+        {"No.": 1, "Description": "Add Salicylic Acid to flask", "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"},
+        {"No.": 2, "Description": "Add Acetic Anhydride", "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"}
     ])
 
 SYNTHESIS_TEMPLATES = {
@@ -107,7 +120,7 @@ with st.container(border=True):
         # Mapping template to df
         t_data = SYNTHESIS_TEMPLATES[template_choice]
         df_init = pd.DataFrame([
-            {"No.": i+1, "Description": list(step.values())[0], "Temp (°C)": 25.0, "Pressure": "1 atm"}
+            {"No.": i+1, "Description": list(step.values())[0], "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"}
             for i, step in enumerate(t_data)
         ])
         
@@ -323,7 +336,8 @@ if st.session_state.consensus_result:
             
             # Divergence Detection
             error = (df["temperature_c"] - df["actual_temp"]).abs().iloc[-1]
-            if error > 5.0:
+            div_thresh = gui_p.get("divergence_threshold_c", 5.0)
+            if error > div_thresh:
                 st.warning(f"⚠️ DIVERGENCE DETECTED: {error:.2f}°C gap between Shadow and Reality. Bayesian recalibration active.", icon="🚨")
             else:
                 st.success("✨ Shadow trajectory is highly consistent with physical sensors.")
@@ -351,8 +365,9 @@ if st.session_state.consensus_result:
             t_col2.metric("System Pressure", f"{latest['pressure_bar']} bar")
             t_col3.metric("Status", "RUNNING" if latest['is_active'] else "HALTED")
             
-            if latest.get("pressure_bar", 0.0) > 2.0:
-                st.error(f"⚠️ HIGH PRESSURE WARNING: {latest['pressure_bar']} bar (Limit: 2.5 bar)")
+            p_warn = gui_p.get("pressure_warning_bar", 2.5)
+            if latest.get("pressure_bar", 0.0) > p_warn:
+                st.error(f"⚠️ HIGH PRESSURE WARNING: {latest['pressure_bar']} bar (Limit: {p_warn} bar)")
             
             # Plot actual sensor history
             history_df = pd.DataFrame(res.telemetry_history)

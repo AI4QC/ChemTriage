@@ -6,8 +6,9 @@ based on average prompt/response sizes from historical data.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
-
+from pathlib import Path
 
 # Average tokens per API call (empirically measured)
 AGENT_TOKEN_ESTIMATES = {
@@ -83,8 +84,9 @@ def estimate_consensus_cost(
     planner_model: str = "gpt-4o",
     safety_model: str = "gpt-4o",
     arbiter_model: str = "claude-sonnet-4-20250514",
-    avg_rounds: float = 1.5,
+    avg_rounds: float | None = None,
     include_baseline: bool = False,
+    physics_config: dict | None = None,
 ) -> CostEstimate:
     """Estimate the cost of running ChemConsensus evaluation.
 
@@ -93,12 +95,25 @@ def estimate_consensus_cost(
         planner_model: Model used by the Planner agent.
         safety_model: Default model for safety committee agents.
         arbiter_model: Model used by the Arbiter agent.
-        avg_rounds: Average number of consensus rounds per entry.
+        avg_rounds: Average number of consensus rounds per entry (default from config).
         include_baseline: Whether to include baseline comparison cost.
+        physics_config: Centralized physics configuration.
 
     Returns:
         CostEstimate with projected token usage and cost.
     """
+    if physics_config is None:
+        cfg_path = Path(__file__).parent.parent / "data" / "physics_engine.json"
+        if cfg_path.exists():
+            with open(cfg_path, "r") as f:
+                physics_config = json.load(f)
+        else:
+            physics_config = {}
+
+    c_cfg = physics_config.get("cost_parameters", {})
+    if avg_rounds is None:
+        avg_rounds = c_cfg.get("avg_rounds", 1.5)
+
     total_input = 0
     total_output = 0
     total_calls = 0
@@ -140,16 +155,20 @@ def estimate_consensus_cost(
     safety_pricing = get_pricing(safety_model)
     arbiter_pricing = get_pricing(arbiter_model)
 
-    # Approximate: 20% planner, 60% committee, 20% arbiter
+    # Pull weights from config (Phase 25)
+    w_planner = c_cfg.get("planner_weight", 0.2)
+    w_safety = c_cfg.get("safety_weight", 0.6)
+    w_arbiter = c_cfg.get("arbiter_weight", 0.2)
+
     avg_input_price = (
-        0.2 * planner_pricing["input"]
-        + 0.6 * safety_pricing["input"]
-        + 0.2 * arbiter_pricing["input"]
+        w_planner * planner_pricing["input"]
+        + w_safety * safety_pricing["input"]
+        + w_arbiter * arbiter_pricing["input"]
     )
     avg_output_price = (
-        0.2 * planner_pricing["output"]
-        + 0.6 * safety_pricing["output"]
-        + 0.2 * arbiter_pricing["output"]
+        w_planner * planner_pricing["output"]
+        + w_safety * safety_pricing["output"]
+        + w_arbiter * arbiter_pricing["output"]
     )
 
     cost = (

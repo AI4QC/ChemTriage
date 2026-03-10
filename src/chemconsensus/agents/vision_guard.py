@@ -103,7 +103,9 @@ class VisionGuardAgent(BaseAgent):
         # Edge Computing: If a raw laboratory feed is provided, run the local detector
         if environment.raw_video_path and not video_path:
             self.log("Raw laboratory feed detected. Initializing Edge Filter...", style="dim")
-            detector = ActivityDetector(sensitivity=0.6)
+            iot = self.physics_config.get("iot_parameters", {})
+            sensitivity = iot.get("activity_detector_sensitivity", 0.6)
+            detector = ActivityDetector(sensitivity=sensitivity)
             video_path = detector.filter_video_to_clip(environment.raw_video_path)
             if video_path:
                 self.log(f"  Edge Filter successfully compressed raw feed into activity clip: {os.path.basename(video_path)}", style="green")

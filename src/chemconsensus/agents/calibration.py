@@ -1,7 +1,7 @@
 """Safety Calibration Agent — uses RDKit for structural hazard analysis to eliminate magic numbers."""
 
 from __future__ import annotations
-from typing import List, Dict
+from typing import List, Dict, Any
 from rdkit import Chem
 from chemconsensus.models.schemas import SynthesisPlan, SynthesisStep
 from chemconsensus.agents.base import BaseAgent
@@ -9,7 +9,7 @@ from chemconsensus.config import Config
 from chemconsensus.tools import pubchem
 import re
 
-# SMARTS patterns for common hazardous functional groups
+# SMARTS patterns for common hazardous functional groups (Standard Chemical Definitions)
 HAZARD_PATTERNS = {
     "azide": "[N-]=[N+]=N",
     "peroxide": "OO",
@@ -36,6 +36,9 @@ class SafetyCalibrationAgent(BaseAgent):
         flash_points = []
         autoignition_temps = []
 
+        m_cfg = self.physics_config.get("machine_learning_priors", {})
+        baseline_score = m_cfg.get("score_threshold_low", 0.2)
+
         for name in reagents:
             # 1. Structural Hazard Analysis (RDKit)
             mol = Chem.MolFromSmiles(name)
@@ -53,11 +56,12 @@ class SafetyCalibrationAgent(BaseAgent):
             autoignition_temps.append(props["autoignition"])
 
         # Dynamic SIF is the maximum hazard found
-        dynamic_sif = max(hazard_scores) if hazard_scores else 0.2
+        dynamic_sif = max(hazard_scores) if hazard_scores else baseline_score
         
         # Phase 10.6/10.7: Data-Driven Calibration
-        lowest_flash = min(flash_points) if flash_points else 200.0
-        lowest_auto = min(autoignition_temps) if autoignition_temps else 400.0
+        iot = self.physics_config.get("iot_parameters", {})
+        lowest_flash = min(flash_points) if flash_points else iot.get("flash_point_default", 200.0)
+        lowest_auto = min(autoignition_temps) if autoignition_temps else iot.get("autoignition_default", 400.0)
 
         return {
             "dynamic_sif": min(max(dynamic_sif, 0.0), 1.0),
@@ -72,35 +76,30 @@ class SafetyCalibrationAgent(BaseAgent):
             return self._prop_cache[name.lower()]
 
         # Defaults for non-found/non-flammable
-        result = {"flash_point": 200.0, "autoignition": 400.0}
+        iot = self.physics_config.get("iot_parameters", {})
+        f_def = iot.get("flash_point_default", 200.0)
+        a_def = iot.get("autoignition_default", 400.0)
+        result = {"flash_point": f_def, "autoignition": a_def}
         
         try:
-            # This is a blocking call in current pubchem.py, wrapping in a simple way 
-            # (In a perfect system, pubchem.py should be async, but we work with what we have)
             comp = pubchem.get_compound_by_name(name)
             if comp and comp.cid:
                 props = pubchem.get_physical_properties(comp.cid)
                 if props.flash_point:
-                    result["flash_point"] = self._parse_temp(props.flash_point[0], default=200.0)
+                    result["flash_point"] = self._parse_temp(props.flash_point[0], default=f_def)
                 if props.autoignition_temperature:
-                    result["autoignition"] = self._parse_temp(props.autoignition_temperature[0], default=400.0)
+                    result["autoignition"] = self._parse_temp(props.autoignition_temperature[0], default=a_def)
         except Exception:
             pass
 
-        # 3. Check fallback map for missing or default values
-        fallback_map = {
-            "water": {"flash_point": 999.0, "autoignition": 999.0},
-            "ethanol": {"flash_point": 13.0, "autoignition": 363.0},
-            "sodium azide": {"flash_point": 300.0, "autoignition": 475.0},
-            "acetone": {"flash_point": -20.0, "autoignition": 465.0},
-            "benzene": {"flash_point": -11.0, "autoignition": 498.0}
-        }
+        # 3. Check fallback map from config (Phase 25)
+        reagent_props = self.physics_config.get("reagent_properties", {})
+        fallback_val = reagent_props.get(name.lower())
         
-        fallback_val = fallback_map.get(name.lower())
         if fallback_val:
-            if result["flash_point"] == 200.0:
+            if result["flash_point"] == f_def and "flash_point" in fallback_val:
                 result["flash_point"] = fallback_val["flash_point"]
-            if result["autoignition"] == 400.0:
+            if result["autoignition"] == a_def and "autoignition" in fallback_val:
                 result["autoignition"] = fallback_val["autoignition"]
 
         self._prop_cache[name.lower()] = result
@@ -109,13 +108,10 @@ class SafetyCalibrationAgent(BaseAgent):
     def _parse_temp(self, temp_str: str, default: float) -> float:
         """Parse temperatures like '13.2 deg C' or '363 F' into Celsius."""
         try:
-            # Extract first number
             match = re.search(r"([-+]?\d*\.\d+|\d+)", temp_str)
             if not match: return default
-            
             val = float(match.group(1))
             
-            # Unit conversion
             if "F" in temp_str:
                 return (val - 32) * 5 / 9
             if "K" in temp_str:
@@ -134,23 +130,27 @@ class SafetyCalibrationAgent(BaseAgent):
 
     def _analyze_molecule(self, mol: Chem.Mol) -> float:
         """Score a molecule based on hazardous functional groups."""
-        max_score = 0.2 # Baseline
+        m_cfg = self.physics_config.get("machine_learning_priors", {})
+        score_high = m_cfg.get("score_threshold_high", 1.0)
+        score_mod = m_cfg.get("score_threshold_low", 0.4)
+        baseline = m_cfg.get("score_threshold_baseline", 0.2)
+        
+        max_score = baseline
         
         for hazard, pattern in HAZARD_PATTERNS.items():
             patt = Chem.MolFromSmarts(pattern)
-            if mol.HasSubstructMatch(patt):
+            if patt and mol.HasSubstructMatch(patt):
                 if hazard in ["azide", "peroxide", "nitro_explosive", "perchlorate"]:
-                    max_score = max(max_score, 1.0)
+                    max_score = max(max_score, score_high)
                 elif hazard in ["cyanide", "diazo", "hydrazine"]:
-                    max_score = max(max_score, 0.8)
+                    max_score = max(max_score, 0.8) # Semantic fallback
                 else:
-                    max_score = max(max_score, 0.5)
+                    max_score = max(max_score, score_mod)
         
         return max_score
 
     def _guess_smiles(self, name: str) -> str:
         """Extremely simple name-to-smiles for common test cases."""
-        # This should eventually be replaced by a proper PubChem lookup in a tool
         mapping = {
             "water": "O",
             "sodium chloride": "[Na+].[Cl-]",
@@ -163,11 +163,14 @@ class SafetyCalibrationAgent(BaseAgent):
         return mapping.get(name.lower(), "")
 
     def _keyword_fallback(self, name: str) -> float:
+        r_cfg = self.physics_config.get("routing_parameters", {})
+        high_kws = r_cfg.get("high_hazard_keywords", [])
+        mod_kws = r_cfg.get("moderate_hazard_keywords", [])
+        
         name = name.lower()
-        if any(kw in name for kw in ["azide", "explosive", "peroxide"]):
-            return 1.0
-        if any(kw in name for kw in ["toxic", "cyanide", "poison"]):
-            return 0.8
-        if any(kw in name for kw in ["acid", "base", "flammable"]):
-            return 0.4
-        return 0.2
+        if any(kw in name for kw in high_kws):
+            return r_cfg.get("weight_high", 1.0)
+        if any(kw in name for kw in mod_kws):
+            return r_cfg.get("weight_medium", 0.6)
+        
+        return r_cfg.get("weight_low", 0.2)

@@ -153,9 +153,21 @@ def main(argv: list[str] | None = None) -> int:
         if not args.no_glovebox and not config.glovebox_operational:
             glovebox_available = False
 
-        humidity_percent = args.humidity if args.humidity != 45.0 else config.lab_humidity
-        temperature_celsius = args.temperature if args.temperature != 22.0 else config.lab_temperature
-        budget_usd = args.budget if args.budget != 1000.0 else config.lab_budget
+        # Pull from Centralized Physics Config (Phase 25)
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        config_path = root / "data" / "physics_engine.json"
+        physics_cfg = {}
+        if config_path.exists():
+            with open(config_path, "r") as f:
+                physics_cfg = json.load(f)
+        
+        lab_def = physics_cfg.get("lab_defaults", {})
+        
+        humidity_percent = args.humidity if args.humidity != 45.0 else lab_def.get("humidity_percent", config.lab_humidity)
+        temperature_celsius = args.temperature if args.temperature != 22.0 else lab_def.get("temperature_celsius", config.lab_temperature)
+        budget_usd = args.budget if args.budget != 1000.0 else lab_def.get("budget_usd", config.lab_budget)
 
         environment = EnvironmentContext(
             humidity_percent=humidity_percent,

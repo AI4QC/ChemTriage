@@ -64,10 +64,14 @@ class DigitalTwin:
             self.physics_config = {}
             
         env = self.physics_config.get("environment_physics", {})
-        self.u_val_baseline = config.u_val_baseline if (config and hasattr(config, 'u_val_baseline')) else env.get("u_val_baseline", 5.0)
+        iot = self.physics_config.get("iot_parameters", {})
+        
+        self.u_val_baseline = config.u_val_baseline if (config and hasattr(config, 'u_val_baseline')) else iot.get("u_val_baseline", 5.0)
         self.u_val = self.u_val_baseline
         self.flash_point_c = config.fire_threshold_c if (config and hasattr(config, 'fire_threshold_c')) else 200.0   # Default
         self.autoignition_c = config.smoke_threshold_c if (config and hasattr(config, 'smoke_threshold_c')) else 400.0
+        self.ambient_temp = config.ambient_temp if (config and hasattr(config, 'ambient_temp')) else iot.get("ambient_temp_c", 25.0)
+        
         self.last_q_predicted_w = 0.0
         self.last_cooling_w = 0.0
         
@@ -84,7 +88,7 @@ class DigitalTwin:
         """Reset the laboratory state and history to baseline conditions."""
         env = self.physics_config.get("environment_physics", {})
         self.current_state = LabState(
-            temperature_c=self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else 25.0,
+            temperature_c=self.ambient_temp,
             thermal_mass_j_k=2000.0 * env.get("thermal_mass_water_equiv", 4.18),
             spatial_status={z: ZoneStatus.OK for z in SpatialZone}
         )
@@ -114,13 +118,11 @@ class DigitalTwin:
                  logger.warning(f"Digital Twin: Calibration SKIPPED. Discrepancy {discrepancy}C exceeds safety rate-of-change limits.")
                  return
 
-            # Learning rate for U_VAL adjustment
-            ETA = self.config.calibration_learning_rate if self.config else 0.05 
+            # Learning rate (Phase 38: Parametric Drift Compensation)
+            iot = self.physics_config.get("iot_parameters", {})
+            ETA = self.config.calibration_learning_rate if self.config else iot.get("drift_compensation_factor", 0.5)
             
-            # If the reactor is hotter than predicted, we likely overestimated cooling
-            # or underestimated heat transfer from ambient (if T_amb > T_curr).
-            # We adjust U_VAL as a proxy for all modeled/unmodeled heat loss.
-            # Simplified delta: shift U_VAL proportionally to discrepancy
+            # Learning delta
             drift = abs(discrepancy) * ETA
             
             if discrepancy > 0: # Underpredicted heat
@@ -128,16 +130,10 @@ class DigitalTwin:
             else: # Overpredicted heat
                 self.u_val = min(50.0, self.u_val + drift)
                 
-            # --- Phase 29: Energy Balance Anomaly Detection ---
-            # Q_residue = Q_observed - Q_predicted
-            # Using discrepancy = T_actual - T_predicted:
-            # Q_residue = (m*Cp * discrepancy) / dt_seconds + U_loss_delta
-            
             # Heat accumulation delta
             q_acc_delta = (discrepancy * self.current_state.thermal_mass_j_k) / dt_seconds
             
             # Heat loss delta (using average temperature discrepancy)
-            # Delta_Q_loss = U * (T_actual_avg - T_sim_avg) = U * (discrepancy / 2)
             q_loss_delta = self.u_val * (discrepancy / 2.0)
             
             self.current_state.energy_residue_w = q_acc_delta + q_loss_delta
@@ -179,10 +175,12 @@ class DigitalTwin:
             # --- Phase 30: Rheological & Viscosity Modeling ---
             # Heat loss to ambient (Newton's Law of Cooling)
             # U is adjusted by viscosity (Sieder-Tate inspired heuristic)
-            # U_eff = U_baseline * (eta_ref / eta_actual)^0.14
-            eta_ref = self.config.viscosity_ref_pa_s if (self.config and hasattr(self.config, 'viscosity_ref_pa_s')) else 0.001
+            # U_eff = U_baseline * (eta_ref / eta_actual)^exponent
+            iot = self.physics_config.get("iot_parameters", {})
+            eta_ref = self.config.viscosity_ref_pa_s if (self.config and hasattr(self.config, 'eta_ref_pa_s')) else 0.001
             eta_actual = max(1e-6, self.current_state.viscosity_pa_s)
-            u_effective = self.u_val * ( (eta_ref / eta_actual) ** 0.14 )
+            u_exponent = iot.get("rheology_scaling_exponent", 0.14)
+            u_effective = self.u_val * ( (eta_ref / eta_actual) ** u_exponent )
             
             # --- Phase 33: Fault Injection ---
             effective_cooling = cooling_w
@@ -216,16 +214,18 @@ class DigitalTwin:
             new_pressure = self.current_state.pressure_bar * (t_new_k / t_curr_k)
             
             # ── Phase 10.6: Data-Driven Physical Calibration ──
-            # Use real physical properties if provided
+            iot = self.physics_config.get("iot_parameters", {})
+            env = self.physics_config.get("environment_physics", {})
             fire_thresh = self.autoignition_c
             smoke_thresh = self.flash_point_c
-            recovery_drop = self.config.zone_recovery_temp_drop if self.config else 10.0
-            prop_chance = self.config.zone_propagation_chance if self.config else 0.5
+            recovery_drop = env.get("zone_recovery_temp_drop", 10.0)
+            prop_chance = iot.get("zone_propagation_chance", 0.5)
             
             # Feedback Loop: If FUME_HOOD is not OK, ventilation is compromised
             # This reduces heat transfer (U_VAL), causing faster heat buildup
             if self.current_state.spatial_status.get(SpatialZone.FUME_HOOD) != ZoneStatus.OK:
-                self.u_val = self.u_val_baseline * 0.3 # 70% efficiency loss
+                loss_factor = iot.get("efficiency_loss_factor", 0.3)
+                self.u_val = self.u_val_baseline * loss_factor # Efficiency loss
             else:
                 self.u_val = self.u_val_baseline
             

@@ -70,7 +70,7 @@ Respond STRICTLY in JSON format matching this schema:
 
         # Phase 6 & 9: Global Modulation via Hazard Heuristic
         from chemconsensus.agents.router_heuristics import HazardHeuristic
-        sif = HazardHeuristic.calculate_sif(plan)
+        sif = HazardHeuristic.calculate_sif(plan, self.physics_config)
         self.log(f"Global Modulation: Safety Importance Factor (SIF) = {sif:.2f}", style="bold magenta")
 
         has_vision = bool(environment.vision_video_path or environment.vision_video_frames_b64 or environment.vision_frame_b64)
@@ -97,7 +97,9 @@ Respond STRICTLY in JSON format matching this schema:
             result = self.parse_json_response(response_text)
             
             # Enforce Tier 0 safety (Always Toxicologist and FireSafety for chemical plans)
-            is_chemical_plan = len(plan.all_reagents) > 0 or sif > 0.2
+            r_cfg = self.physics_config.get("routing_parameters", {})
+            sif_thresh = r_cfg.get("sif_chemical_threshold", 0.2)
+            is_chemical_plan = len(plan.all_reagents) > 0 or sif > sif_thresh
             
             active = ActiveAgents(
                 use_toxicologist=True if is_chemical_plan else bool(result.get("use_toxicologist", False)),

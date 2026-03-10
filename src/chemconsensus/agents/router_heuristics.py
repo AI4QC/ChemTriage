@@ -4,29 +4,30 @@ Calculates a 'Safety Importance Factor' (SIF) based on chemical properties
 without invoking heavy LLMs, allowing for 'Global Modulation' of expert routing.
 """
 
-from typing import List
+from typing import List, Dict, Any
 from chemconsensus.models.schemas import SynthesisPlan
-
-# Known hazardous functional groups or categories (simplified for heuristic)
-HIGH_HAZARD_KEYWORDS = {
-    "azide", "peroxide", "fulminate", "nitrate", "picrate", 
-    "explosive", "toxic", "lethal", "cyanide"
-}
-
-MODERATE_HAZARD_KEYWORDS = {
-    "acid", "base", "flammable", "corrosive", "oxidizer", "reductant"
-}
 
 class HazardHeuristic:
     """Calculates Safety Importance Factor (SIF) [0.0 - 1.0]."""
 
     @staticmethod
-    def calculate_sif(plan: SynthesisPlan) -> float:
+    def calculate_sif(plan: SynthesisPlan, physics_config: Dict[str, Any] | None = None) -> float:
         """Analyze reagent names and objective to determine safety priority.
         
         0.0 = Benign (e.g., Water, Salt)
         1.0 = Critical (e.g., Sodium Azide, Nitroglycerin)
         """
+        # Load from config if available
+        r_cfg = (physics_config or {}).get("routing_parameters", {})
+        high_kws = set(r_cfg.get("high_hazard_keywords", ["azide", "peroxide", "explosive", "toxic", "lethal", "cyanide"]))
+        mod_kws = set(r_cfg.get("moderate_hazard_keywords", ["acid", "base", "flammable", "corrosive", "oxidizer"]))
+        
+        w_high = r_cfg.get("weight_high", 1.0)
+        w_mod = r_cfg.get("weight_medium", 0.6)
+        w_complex = r_cfg.get("weight_complexity", 0.4)
+        w_low = r_cfg.get("weight_low", 0.2)
+        complex_count = r_cfg.get("complexity_reagent_count", 5)
+
         all_text = (plan.title + " " + plan.objective).lower()
         reagent_names = []
         for step in plan.steps:
@@ -35,16 +36,16 @@ class HazardHeuristic:
                 all_text += " " + r.name.lower()
         
         # Check for high-hazard keywords
-        if any(kw in all_text for kw in HIGH_HAZARD_KEYWORDS):
-            return 1.0
+        if any(kw in all_text for kw in high_kws):
+            return w_high
         
         # Check for moderate-hazard keywords
-        if any(kw in all_text for kw in MODERATE_HAZARD_KEYWORDS):
-            return 0.6
+        if any(kw in all_text for kw in mod_kws):
+            return w_mod
         
         # If none of the above, check reagent list length as a proxy for complexity
-        if len(reagent_names) > 5:
-            return 0.4
+        if len(reagent_names) > complex_count:
+            return w_complex
         
         # Default low-risk for simple, non-keyworded plans
-        return 0.2
+        return w_low

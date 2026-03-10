@@ -187,7 +187,10 @@ If "Historical Accident Reports" are provided in the context:
             decision_val = parsed.get("decision", "escalate").lower()
             
             # Dynamic adjustment based on risk entropy
-            if risk_entropy > 0.85 and decision_val == "approve":
+            m_priors = self.physics_config.get("machine_learning_priors", {})
+            entropy_thresh = m_priors.get("entropy_threshold", 0.85)
+
+            if risk_entropy > entropy_thresh and decision_val == "approve":
                 self.log(f"‼ Risk Entropy too high ({risk_entropy:.2f}). Overriding APPROVE to ESCALATE.")
                 decision_val = "escalate"
 
