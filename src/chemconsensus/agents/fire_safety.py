@@ -147,8 +147,10 @@ You must strictly output a valid JSON response containing your safety assessment
                 seen.add(res)
                 unique_results.append(res)
                 
-        # Cap the max number of chunks injected into the prompt to 10
-        return unique_results[:10]
+        # Cap the max number of chunks injected into the prompt
+        rag_cfg = self.physics_config.get("rag_parameters", {})
+        max_chunks = rag_cfg.get("max_chunks_fire_safety", 10)
+        return unique_results[:max_chunks]
 
     def _gather_accident_data(self, plan: SynthesisPlan) -> list[str]:
         """Perform RAG query against the industrial accident database."""
@@ -167,7 +169,9 @@ You must strictly output a valid JSON response containing your safety assessment
             if res not in seen:
                 seen.add(res)
                 unique_results.append(res)
-        return unique_results[:5]
+        rag_cfg = self.physics_config.get("rag_parameters", {})
+        max_acc_chunks = rag_cfg.get("max_chunks_accidents", 5)
+        return unique_results[:max_acc_chunks]
 
     async def arun(
         self,

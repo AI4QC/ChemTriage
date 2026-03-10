@@ -160,12 +160,17 @@
     "chunk_size": 800,
     "chunk_overlap": 150,
     "top_k": 5,
-    "rrf_k": 60
+    "rrf_k": 60,
+    "max_chunks_fire_safety": 10,
+    "max_chunks_accidents": 5
   },
   "agent_thresholds": {
     "stability_detection_threshold": 0.3,
     "anomaly_threshold_w": 5.0,
-    "rheo_risk_threshold_pa_s": 0.1
+    "rheo_risk_threshold_pa_s": 0.1,
+    "confidence_variance_coefficient": 0.05,
+    "logistics_baseline_cost_usd": 50.0,
+    "logistics_budget_safety_margin": 0.8
   },
   "benign_whitelist": [
     "water", "h2o", "sodium chloride", "nacl", "sucrose", "sugar",

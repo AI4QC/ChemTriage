@@ -140,17 +140,21 @@ class LogisticsManagerAgent(BaseAgent):
             
             # Phase 14+: Hard Budget Guard
             # If the LLM misses it, we explicitly check if we are near the budget limit
+            t_cfg = self.physics_config.get("agent_thresholds", {})
+            baseline_item_cost = t_cfg.get("logistics_baseline_cost_usd", 50.0)
+            safety_margin = t_cfg.get("logistics_budget_safety_margin", 0.8)
+
             total_estimated_cost = 0.0
             for reagent in plan.all_reagents:
                 # Naive cost estimation fallback for budget guard
-                total_estimated_cost += 50.0 # Baseline $50 per reagent if unknown
+                total_estimated_cost += baseline_item_cost
             
-            if total_estimated_cost > environment.budget_usd * 0.8:
+            if total_estimated_cost > environment.budget_usd * safety_margin:
                 issues.append(SafetyIssue(
-                    description=f"Logistics Core: Estimated cost (${total_estimated_cost:.2f}) approaches or exceeds 80% of budget (${environment.budget_usd}).",
+                    description=f"Logistics Core: Estimated cost (${total_estimated_cost:.2f}) approaches or exceeds {int(safety_margin*100)}% of budget (${environment.budget_usd}).",
                     risk_level=RiskLevel.MEDIUM,
                     recommendation="Verify exact pricing with procurement or seek cheaper alternatives.",
-                    evidence="Hard-coded project budget policy check."
+                    evidence="Multi-agent budget safety policy check."
                 ))
 
             for issue_dict in parsed.get("issues", []):

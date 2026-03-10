@@ -113,7 +113,10 @@ Important rules:
         # Calculate confidence based on Monte Carlo variance
         total_std_dev = sum(t.get("temp_std_dev", 0.0) for t in trajectory)
         mean_std_dev = total_std_dev / len(trajectory) if trajectory else 0.0
-        confidence_score = math.exp(-0.05 * mean_std_dev)
+        
+        t_cfg = self.physics_config.get("agent_thresholds", {})
+        coeff = t_cfg.get("confidence_variance_coefficient", 0.05)
+        confidence_score = math.exp(-coeff * mean_std_dev)
         
         if sim_results:
             self.log(f"  Simulation detected {len(sim_results)} step(s) with physical hazards. Total Energy: {total_joules:.1f} J. Conf: {confidence_score:.2f}")
