@@ -3,6 +3,7 @@
 import json
 import logging
 from typing import Any
+from chemconsensus import constants
 
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.models.schemas import ActiveAgents, SynthesisPlan, EnvironmentContext
@@ -92,13 +93,13 @@ Respond STRICTLY in JSON format matching this schema:
             response_text = await self.acall_llm(
                 system_prompt=system_prompt,
                 user_message=user_text,
-                temperature=0.0,
+                temperature=constants.DETERMINISTIC_TEMP,
             )
             result = self.parse_json_response(response_text)
             
             # Enforce Tier 0 safety (Always Toxicologist and FireSafety for chemical plans)
             r_cfg = self.physics_config.get("routing_parameters", {})
-            sif_thresh = r_cfg.get("sif_chemical_threshold", 0.2)
+            sif_thresh = r_cfg.get("sif_chemical_threshold", constants.ROUTER_SIF_THRESHOLD)
             is_chemical_plan = len(plan.all_reagents) > 0 or sif > sif_thresh
             
             active = ActiveAgents(

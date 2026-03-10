@@ -13,6 +13,7 @@ import time
 from pathlib import Path
 
 import streamlit as st
+from chemconsensus import constants
 
 st.set_page_config(
     page_title="ChemConsensus",
@@ -30,14 +31,14 @@ mode = st.sidebar.radio("Mode", ["🎭 Demo (Mock LLM)", "🔬 Live (Real LLM)"]
 demo_mode = mode.startswith("🎭")
 
 st.sidebar.subheader("Lab Environment")
-humidity = st.sidebar.slider("Humidity (%)", 20.0, 90.0, 45.0)
-temperature = st.sidebar.slider("Temperature (°C)", 10.0, 40.0, 22.0)
+humidity = st.sidebar.slider("Humidity (%)", constants.GUI_HUMIDITY_MIN, constants.GUI_HUMIDITY_MAX, constants.DEFAULT_HUMIDITY_PERCENT)
+temperature = st.sidebar.slider("Temperature (°C)", constants.GUI_TEMP_MIN, constants.GUI_TEMP_MAX, constants.DEFAULT_ROOM_TEMP_C)
 fume_hood = st.sidebar.selectbox("Fume Hood", ["operational", "broken", "maintenance"])
 glovebox = st.sidebar.checkbox("Glovebox Available", value=True)
-budget = st.sidebar.number_input("Budget (USD)", 100, 50000, 1000)
+budget = st.sidebar.number_input("Budget (USD)", 0, constants.GUI_BUDGET_MAX, int(constants.DEFAULT_BUDGET_USD))
 
 st.sidebar.divider()
-max_rounds = st.sidebar.slider("Max Consensus Rounds", 1, 5, 3)
+max_rounds = st.sidebar.slider("Max Consensus Rounds", 1, constants.GUI_MAX_ROUNDS, int(constants.DEFAULT_AVG_ROUNDS * 2))
 
 # ── Main content ────────────────────────────────────────
 st.title("⚗️ ChemConsensus")
@@ -170,7 +171,7 @@ if run_button and instruction.strip():
                 st.markdown(f"### 🛡️ Round {i + 1} Review")
                 
                 risk_colors = {"low": "🟢", "medium": "🟡", "high": "🟠", "critical": "🔴"}
-                risk_icon = risk_colors.get(merged_report.overall_risk.value, "⚪")
+                risk_icon = risk_colors.get(merged_report.overall_risk.value, constants.DEFAULT_ICON_EMPTY)
                 
                 with st.expander(
                     f"{risk_icon} Committee Verdict: {merged_report.overall_risk.value.upper()} risk — "

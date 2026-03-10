@@ -8,6 +8,7 @@ from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import RevisionDirective, SafetyReport, SynthesisPlan
 from chemconsensus.tools.literature import search_synthesis_literature
+from chemconsensus import constants
 
 SYSTEM_PROMPT = """\
 You are a Planner Agent specializing in chemical synthesis planning.
@@ -222,7 +223,7 @@ class PlannerAgent(BaseAgent):
             system_prompt=SYSTEM_PROMPT,
             user_message=prompt,
             model=self.config.planner_model,
-            temperature=0.3,
+            temperature=constants.DEFAULT_LLM_TEMP,
         )
         try:
             parsed = self.parse_json_response(raw)

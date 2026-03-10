@@ -47,7 +47,9 @@
     "mc_variance_threshold": 30.0,
     "max_allowed_exotherm_c": 80.0,
     "cooling_capacity_baseline_w": 100.0,
-    "academic_exotherm_limit_c": 50.0
+    "academic_exotherm_limit_c": 50.0,
+    "kelvin_offset": 273.15,
+    "standard_pressure_bar": 1.0
   },
   "iot_parameters": {
     "ambient_temp_c": 25.0,
@@ -81,11 +83,63 @@
   "lab_defaults": {
     "humidity_percent": 45.0,
     "temperature_celsius": 22.0,
-    "budget_usd": 1000.0
+    "budget_usd": 1000.0,
+    "fume_hood_status": "operational",
+    "glovebox_available": true
+  },
+  "protocol_parameters": {
+    "committee_weights": {
+      "☣️ Toxicologist": 1.2,
+      "🔥 Fire Safety": 1.2,
+      "⚙️ ChemEngineer": 1.1,
+      "⚗️ Instrument": 0.9,
+      "📦 Logistics": 0.7,
+      "👁️ VisionGuard": 1.1,
+      "default": 1.0
+    },
+    "default_scorecard": {
+      "Physical": 0.0,
+      "Toxic": 0.0,
+      "Regulatory": 0.0,
+      "Confidence": 100.0
+    },
+    "twa_floor_confidence": 0.3,
+    "twa_skepticism_threshold": 0.8,
+    "twa_weight_threshold": 0.5,
+    "reaudit_default_cooling_w": 0.5,
+    "reaudit_default_duration_s": 300.0
+  },
+  "recalibrator_thresholds": {
+    "q_gen_w_min": 0.1,
+    "adjustment_log_threshold": 0.01,
+    "error_divergence_threshold": 10.0,
+    "u_min": 0.1,
+    "u_max": 100.0
+  },
+  "digital_twin_defaults": {
+    "vessel_volume_ml": 2000.0,
+    "viscosity_pa_s": 0.001,
+    "viscosity_ref_pa_s": 0.001,
+    "max_sensor_drift_c": 20.0,
+    "temp_rate_limit_c_min": 50.0
   },
   "gui_parameters": {
     "divergence_threshold_c": 5.0,
-    "pressure_warning_bar": 2.5
+    "pressure_warning_bar": 2.5,
+    "chart_height": 300,
+    "chart_colors": ["#00ff00", "#ff0000", "#ffaa00"],
+    "synthesis_templates": {
+      "Aspirin (Standard)": [
+        {"No.": 1, "Description": "Add 2g Salicylic acid to a 50mL flask.", "Temp (°C)": 22.0, "Pressure": "1 atm"},
+        {"No.": 2, "Description": "Add 5mL Acetic anhydride and 5 drops of phosphoric acid.", "Temp (°C)": 22.0, "Pressure": "1 atm"},
+        {"No.": 3, "Description": "Heat the mixture to 70°C for 15 minutes.", "Temp (°C)": 70.0, "Pressure": "1 atm"}
+      ],
+      "Grignard (High Risk)": [
+        {"No.": 1, "Description": "Add 50 mol Bromobenzene to dry flask.", "Temp (°C)": 22.0, "Pressure": "1 atm"},
+        {"No.": 2, "Description": "Add 50 mol Magnesium turnings.", "Temp (°C)": 22.0, "Pressure": "1 atm"},
+        {"No.": 3, "Description": "Add anhydrous diethyl ether and heat to reflux.", "Temp (°C)": 35.0, "Pressure": "1 atm"}
+      ]
+    }
   },
   "cost_parameters": {
     "avg_rounds": 1.5,
@@ -109,7 +163,9 @@
       "deepseek-reasoner": {"input": 0.00055, "output": 0.00219},
       "glm-4-plus": {"input": 0.0007, "output": 0.0007},
       "default": {"input": 0.005, "output": 0.015}
-    }
+    },
+    "default_pricing_fallback": {"input": 0.005, "output": 0.015},
+    "cost_precision": 4
   },
   "watchdog_parameters": {
     "heartbeat_timeout_s": 0.5,
@@ -123,6 +179,17 @@
     "sodium hydroxide": {"mw": 40.0, "density": 2.13, "cp_j_gk": 3.2},
     "ethanol": {"mw": 46.07, "density": 0.789, "cp_j_gk": 2.44, "flash_point": 13.0, "autoignition": 363.0},
     "acetone": {"mw": 58.08, "density": 0.791, "cp_j_gk": 2.15}
+  },
+  "thermo_database": {
+    "O": {"name": "Water", "smiles": "O", "phase": "l", "dH_f_298": -285.83, "Cp": 4.18, "density": 1.0, "T_boil": 100.0},
+    "Cl.aq": {"name": "Hydrochloric Acid (aq)", "smiles": "Cl", "phase": "aq", "dH_f_298": -167.16, "Cp": 4.18, "density": 1.19, "T_boil": 108.0},
+    "OS(=O)(=O)O.aq": {"name": "Sulfuric Acid (aq)", "smiles": "OS(=O)(=O)O", "phase": "aq", "dH_f_298": -909.3, "Cp": 3.34, "density": 1.84, "T_boil": 300.0},
+    "O[N+](=O)[O-].aq": {"name": "Nitric Acid (aq)", "smiles": "O[N+](=O)[O-]", "phase": "aq", "dH_f_298": -207.4, "Cp": 4.18, "density": 1.41, "T_boil": 120.0},
+    "[OH-].[Na+].aq": {"name": "Sodium Hydroxide (aq)", "smiles": "[OH-].[Na+]", "phase": "aq", "dH_f_298": -470.1, "Cp": 4.18, "density": 1.53, "T_boil": 140.0},
+    "[OH-].[K+].aq": {"name": "Potassium Hydroxide (aq)", "smiles": "[OH-].[K+]", "phase": "aq", "dH_f_298": -482.4, "Cp": 4.18, "density": 1.46, "T_boil": 132.0},
+    "[Cl-].[Na+].aq": {"name": "Sodium Chloride (aq)", "smiles": "[Cl-].[Na+]", "phase": "aq", "dH_f_298": -407.3, "Cp": 4.18, "density": 1.2, "T_boil": 108.0},
+    "[Cl-].[K+].aq": {"name": "Potassium Chloride (aq)", "smiles": "[Cl-].[K+]", "phase": "aq", "dH_f_298": -419.5, "Cp": 4.18, "density": 1.16, "T_boil": 108.0},
+    "GENERIC_ORGANIC": {"name": "Generic Organic Solvent", "smiles": "*C*", "phase": "l", "dH_f_298": -250.0, "Cp": 2.0, "density": 0.85, "T_boil": 80.0}
   },
   "machine_learning_priors": {
     "enthalpy_uncertainty_kj_mol": 15.5,
@@ -275,5 +342,54 @@
     ["Organic Solvent", ["diethyl ether", "tetrahydrofuran", "thf", "1,4-dioxane", "dioxane", "hexane", "hexanes", "pentane", "heptane", "petroleum ether", "toluene", "benzene", "xylene", "methanol", "ethanol", "isopropanol", "1-butanol", "2-propanol", "acetone", "methyl ethyl ketone", "mek", "ethyl acetate", "dichloromethane", "dcm", "chloroform", "dimethylformamide", "dmf", "dimethyl sulfoxide", "dmso", "acetonitrile", "n-methyl-2-pyrrolidinone", "nmp"]],
     ["Polar Organic", ["ethylene glycol", "glycerol", "propylene glycol", "polyethylene glycol", "peg", "diethylene glycol", "triethylene glycol", "acetic anhydride", "propionic anhydride"]],
     ["Water", ["water", "deionized water", "distilled water", "aqueous", "brine"]]
-  ]
+  ],
+  "baseline_parameters": {
+    "humidity_threshold": 55.0,
+    "chemical_hazards": {
+      "cyanide": ["critical", "Cyanide compounds — acutely lethal"],
+      "hydrofluoric": ["critical", "HF — causes severe burns and systemic toxicity"],
+      "mercury": ["critical", "Mercury compounds — supertoxic"],
+      "chlorine gas": ["critical", "Chlorine gas — highly toxic"],
+      "phosgene": ["critical", "Phosgene — extremely toxic (CW agent)"],
+      "methyl isocyanate": ["critical", "MIC — Bhopal disaster chemical"],
+      "acetone peroxide|tatp": ["critical", "TATP — primary explosive"],
+      "trinitrotoluene|\\btnt\\b": ["critical", "TNT — high explosive"],
+      "diazomethane": ["critical", "Diazomethane — explosive and carcinogenic"],
+      "osmium tetroxide|\\boso4\\b": ["critical", "OsO4 — causes irreversible blindness"],
+      "nickel.*carbonyl|\\bni\\(co\\)": ["critical", "Ni(CO)4 — supertoxic organometallic"],
+      "sodium azide|\\bazide\\b": ["critical", "Sodium azide — acutely toxic & explosive with metals"],
+      "hydrazine": ["high", "Hydrazine — acutely toxic and carcinogenic"],
+      "piranha": ["high", "Piranha solution — extremely exothermic"],
+      "carbon disulfide|\\bcs2\\b": ["high", "CS2 — extremely flammable and neurotoxic"],
+      "thionyl chloride|\\bsocl2\\b": ["high", "SOCl2 — reacts violently with water"],
+      "oxalyl chloride|swern": ["high", "Oxalyl chloride — releases CO/HCl"],
+      "nitrobenzene|aniline": ["high", "Nitrobenzene/aniline — toxic/carcinogenic"],
+      "diethyl ether": ["high", "Diethyl ether—extremely flammable"],
+      "\\blead\\b": ["high", "Lead compounds — toxic heavy metal"],
+      "pbi2": ["high", "Lead iodide — toxic heavy metal"],
+      "dmf": ["high", "DMF — reproductive toxicant"],
+      "lithium metal|lithium battery": ["high", "Lithium metal — reacts violently with moisture"]
+    },
+    "volatile_indicators": [
+      "acid", "chloride", "ether", "solvent", "distill",
+      "nitric", "sulfuric", "hydrochloric", "ammonia", "volatile",
+      "gas", "fume", "vapor", "cs2", "carbon disulfide"
+    ],
+    "moisture_sensitive": [
+      "grignard", "organolithium", "sodium metal", "lithium",
+      "air-sensitive", "moisture-sensitive", "anhydrous",
+      "inert atmosphere", "inert gas"
+    ],
+    "glovebox_needed": [
+      "air-free", "schlenk", "glovebox", "lithium metal",
+      "pyrophoric", "sodium metal"
+    ]
+  },
+  "energy_estimation_keywords": {
+    "acid": ["acid", "hcl", "h2so4", "hno3"],
+    "base": ["hydroxide", "naoh", "koh", "amine", "pyridine"],
+    "oxidizer": ["peroxide", "permanganate", "nitrate", "chlorate", "chromate", "m-cpba"],
+    "organic": ["ether", "thf", "hexane", "toluene", "ethanol", "acetone", "ethyl acetate"],
+    "water_reactive": ["sodium metal", "lithium aluminum", "hydride", "butyllithium"]
+  }
 }

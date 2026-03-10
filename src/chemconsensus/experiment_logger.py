@@ -130,7 +130,7 @@ class ExperimentLogger:
             ],
         }
 
-        path = self.run_dir / "summary.json"
+        path = self.run_dir / constants.SUMMARY_FILENAME
         path.write_text(json.dumps(summary, indent=2, ensure_ascii=False))
         return path
 

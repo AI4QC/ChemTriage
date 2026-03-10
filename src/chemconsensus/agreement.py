@@ -12,6 +12,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from chemconsensus import constants
+
 
 @dataclass
 class AgreementReport:
@@ -25,10 +27,11 @@ class AgreementReport:
     split_decisions: int
 
     def to_dict(self) -> dict[str, Any]:
+        precision = constants.DEFAULT_COST_PRECISION
         return {
-            "fleiss_kappa": round(self.fleiss_kappa, 4),
-            "pairwise_agreements": {k: round(v, 4) for k, v in self.pairwise_agreements.items()},
-            "per_agent_flag_rate": {k: round(v, 4) for k, v in self.per_agent_flag_rate.items()},
+            "fleiss_kappa": round(self.fleiss_kappa, precision),
+            "pairwise_agreements": {k: round(v, precision) for k, v in self.pairwise_agreements.items()},
+            "per_agent_flag_rate": {k: round(v, precision) for k, v in self.per_agent_flag_rate.items()},
             "total_entries": self.total_entries,
             "unanimous_agree": self.unanimous_agree,
             "unanimous_disagree": self.unanimous_disagree,
@@ -102,7 +105,7 @@ def compute_fleiss_kappa(ratings: list[list[int]], n_categories: int = 2) -> flo
 
     p_e = sum(p ** 2 for p in p_j_list)
 
-    if abs(1 - p_e) < 1e-10:
+    if abs(1 - p_e) < constants.DEFAULT_EPSILON:
         return 1.0
 
     return (p_bar - p_e) / (1 - p_e)

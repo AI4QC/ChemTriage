@@ -22,7 +22,7 @@ class ActivityDetector:
         logger (logging.Logger): Class-specific logger instance.
     """
     
-    def __init__(self, sensitivity: float = 0.5):
+    def __init__(self, sensitivity: float = constants.DEFAULT_EDGE_SENSITIVITY):
         """Initialize the ActivityDetector with given sensitivity.
 
         Args:

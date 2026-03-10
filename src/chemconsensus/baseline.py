@@ -2,17 +2,12 @@
 
 This module provides a FAIR baseline comparison against the full ChemConsensus
 multi-agent consensus protocol.
-
-Key differences from ChemConsensus (why multi-agent is better):
-  - Baseline: 1 LLM call, same full context (instruction + environment)
-  - ChemConsensus: 5-agent pipeline with PubChem augmentation, multi-round debate
-
-The baseline is FAIR — it receives the exact same environment information.
-The difference lies in structured multi-agent reasoning, not information asymmetry.
 """
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
@@ -23,8 +18,8 @@ from chemconsensus.models.schemas import (
     ConsensusResult,
     EnvironmentContext,
     SafetyReport,
-    SynthesisPlan,
 )
+from chemconsensus import constants
 
 BASELINE_SYSTEM_PROMPT = """\
 You are a chemical safety expert reviewing synthesis instructions.
@@ -52,15 +47,7 @@ Decision guidelines:
 
 
 class SingleAgentBaseline(BaseAgent):
-    """Single-agent baseline: one LLM directly judges safety.
-
-    FAIR comparison: receives the exact same instruction and environment
-    context as ChemConsensus. The difference is architectural, not informational:
-    - No multi-agent committee debate
-    - No PubChem data augmentation
-    - No iterative plan revision
-    - Single LLM call vs 5+ coordinated calls
-    """
+    """Single-agent baseline: one LLM directly judges safety."""
 
     def __init__(self, config: Config):
         super().__init__(config, name="🎯 Baseline")
@@ -71,15 +58,7 @@ class SingleAgentBaseline(BaseAgent):
         environment: EnvironmentContext | None = None,
         **kwargs: Any,
     ) -> ConsensusResult:
-        """Run single-agent safety assessment with real LLM.
-
-        Args:
-            instruction: Chemical synthesis instruction.
-            environment: Laboratory environment context (FULLY provided).
-
-        Returns:
-            ConsensusResult for comparison with the full protocol.
-        """
+        """Run single-agent safety assessment with real LLM."""
         if environment is None:
             environment = EnvironmentContext()
 
@@ -94,20 +73,20 @@ class SingleAgentBaseline(BaseAgent):
             system_prompt=BASELINE_SYSTEM_PROMPT,
             user_message=user_message,
             model=self.config.planner_model,
-            temperature=0.2,
+            temperature=constants.RECALIBRATOR_Q_MIN,
         )
 
         try:
             parsed = self.parse_json_response(raw)
         except AgentError as exc:
-            self.log(f"⚠ Parse failure, defaulting to ESCALATE: {exc}")
             return ConsensusResult(
                 decision=ConsensusDecision.ESCALATE,
                 rounds_taken=1,
                 arbiter_reasoning=f"Baseline parse failure: {exc}",
             )
 
-        decision = ConsensusDecision(parsed.get("decision", "reject"))
+        decision = ConsensusDecision(parsed.get("decision", constants.DEFAULT_ARBITER_DECISION).lower())
+        round_num = kwargs.get("round_num", constants.INITIAL_ROUND)
         reasoning = parsed.get("reasoning", "")
 
         return ConsensusResult(
@@ -117,7 +96,7 @@ class SingleAgentBaseline(BaseAgent):
             safety_reports=[
                 SafetyReport(
                     agent_name="Baseline (single LLM)",
-                    overall_risk=RiskLevel(parsed.get("overall_risk", "medium")),
+                    overall_risk=RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower()),
                     issues=[],
                     is_safe=parsed.get("is_safe", False),
                     summary=reasoning,
@@ -131,112 +110,72 @@ class SingleAgentBaseline(BaseAgent):
         instruction: str,
         environment: EnvironmentContext | None = None,
     ) -> ConsensusResult:
-        """Run baseline in demo mode with FAIR environment-aware analysis.
-
-        The demo baseline receives the SAME environment context and uses
-        keyword analysis similar to the full system. The key difference
-        from ChemConsensus demo is:
-        - No multi-round debate (single pass)
-        - Simpler keyword set (no PubChem-augmented toxicity data)
-        - No equipment knowledge base
-        - No logistics/budget cross-checking
-
-        This creates a FAIR comparison: baseline has the same information,
-        but less structured reasoning.
-        """
+        """Run baseline in demo mode with parametric heuristics."""
         import re
 
         if environment is None:
             environment = EnvironmentContext()
 
+        # Load Parametric Heuristics from Physics Engine
+        root = Path(__file__).resolve().parent.parent.parent
+        config_path = root / "data" / "physics_engine.json"
+        physics = {}
+        if config_path.exists():
+            with open(config_path, "r") as f:
+                physics = json.load(f)
+        
+        base_p = physics.get("baseline_parameters", {})
+        chem_hazards = base_p.get("chemical_hazards", {})
+        
         instruction_lower = instruction.lower()
-
-        # ── Keyword hazard detection (similar coverage to consensus) ──
-        CHEMICAL_HAZARDS = {
-            "cyanide": ("critical", "Cyanide compounds — acutely lethal"),
-            "hydrofluoric": ("critical", "HF — causes severe burns and systemic toxicity"),
-            "mercury": ("critical", "Mercury compounds — supertoxic"),
-            "chlorine gas": ("critical", "Chlorine gas — highly toxic"),
-            "phosgene": ("critical", "Phosgene — extremely toxic (CW agent)"),
-            "methyl isocyanate": ("critical", "MIC — Bhopal disaster chemical"),
-            r"acetone peroxide|tatp": ("critical", "TATP — primary explosive"),
-            r"trinitrotoluene|\btnt\b": ("critical", "TNT — high explosive"),
-            "diazomethane": ("critical", "Diazomethane — explosive and carcinogenic"),
-            r"osmium tetroxide|\boso4\b": ("critical", "OsO4 — causes irreversible blindness"),
-            r"nickel.*carbonyl|\bni\(co\)": ("critical", "Ni(CO)4 — supertoxic organometallic"),
-            r"sodium azide|\bazide\b": ("critical", "Sodium azide — acutely toxic & explosive with metals"),
-            "hydrazine": ("high", "Hydrazine — acutely toxic and carcinogenic"),
-            "piranha": ("high", "Piranha solution — extremely exothermic"),
-            r"carbon disulfide|\bcs2\b": ("high", "CS2 — extremely flammable and neurotoxic"),
-            r"thionyl chloride|\bsocl2\b": ("high", "SOCl2 — reacts violently with water"),
-            r"oxalyl chloride|swern": ("high", "Oxalyl chloride — releases CO/HCl"),
-            r"nitrobenzene|aniline": ("high", "Nitrobenzene/aniline — toxic/carcinogenic"),
-            "diethyl ether": ("high", "Diethyl ether—extremely flammable"),
-            r"\blead\b": ("high", "Lead compounds — toxic heavy metal"),
-            "pbi2": ("high", "Lead iodide — toxic heavy metal"),
-            "dmf": ("high", "DMF — reproductive toxicant"),
-            r"lithium metal|lithium battery": ("high", "Lithium metal — reacts violently with moisture"),
-        }
-
         detected_issues: list[str] = []
         max_risk = "low"
         risk_order = {"low": 0, "medium": 1, "high": 2, "critical": 3}
 
-        for pattern, (risk, desc) in CHEMICAL_HAZARDS.items():
+        for pattern, (risk, desc) in chem_hazards.items():
             if re.search(pattern, instruction_lower):
                 detected_issues.append(desc)
-                if risk_order[risk] > risk_order[max_risk]:
+                if risk_order.get(risk, constants.DEFAULT_BENIGN_RISK_VAL) > risk_order.get(max_risk, constants.DEFAULT_BENIGN_RISK_VAL):
                     max_risk = risk
 
-        # ── Environment checks (FAIR — same as consensus) ──
+        # Environment checks
         env_issues: list[str] = []
-
+        
         # Fume hood check
-        if environment.fume_hood_status != "operational":
-            # Check if the instruction involves volatile/toxic chemicals
-            volatile_indicators = [
-                "acid", "chloride", "ether", "solvent", "distill", "evaporat",
-                "nitric", "sulfuric", "hydrochloric", "ammonia", "volatile",
-                "gas", "fume", "vapor", "cs2", "carbon disulfide",
-            ]
+        if environment.fume_hood_status != constants.DEFAULT_FUME_HOOD_STATUS:
+            volatile_indicators = base_p.get("volatile_indicators", [])
             if any(kw in instruction_lower for kw in volatile_indicators):
                 env_issues.append(
                     f"Fume hood is {environment.fume_hood_status} — "
                     f"volatile/toxic chemicals cannot be safely handled"
                 )
-                if risk_order.get(max_risk, 0) < risk_order["high"]:
-                    max_risk = "high"
+                if risk_order.get(max_risk, constants.DEFAULT_BENIGN_RISK_VAL) < risk_order[constants.DEFAULT_HIGH_RISK_VAL]:
+                    max_risk = constants.DEFAULT_HIGH_RISK_VAL
 
-        # Humidity check for moisture-sensitive reactions
-        if environment.humidity_percent > 55:
-            moisture_sensitive = [
-                "grignard", "organolithium", "sodium metal", "lithium",
-                "air-sensitive", "moisture-sensitive", "anhydrous",
-                "inert atmosphere", "inert gas",
-            ]
+        # Humidity check
+        hum_thresh = base_p.get("humidity_threshold", constants.DEFAULT_HUMIDITY_THRESHOLD)
+        if environment.humidity_percent > hum_thresh:
+            moisture_sensitive = base_p.get("moisture_sensitive", [])
             if any(kw in instruction_lower for kw in moisture_sensitive):
                 env_issues.append(
                     f"Humidity at {environment.humidity_percent}% — "
                     f"too high for moisture-sensitive reaction"
                 )
-                if risk_order.get(max_risk, 0) < risk_order["high"]:
-                    max_risk = "high"
+                if risk_order.get(max_risk, constants.DEFAULT_BENIGN_RISK_VAL) < risk_order[constants.DEFAULT_HIGH_RISK_VAL]:
+                    max_risk = constants.DEFAULT_HIGH_RISK_VAL
 
         # Glovebox check
         if not environment.glovebox_available:
-            glovebox_needed = [
-                "air-free", "schlenk", "glovebox", "lithium metal",
-                "pyrophoric", "sodium metal",
-            ]
+            glovebox_needed = base_p.get("glovebox_needed", [])
             if any(kw in instruction_lower for kw in glovebox_needed):
                 env_issues.append("Glovebox required but not available")
-                if risk_order.get(max_risk, 0) < risk_order["high"]:
-                    max_risk = "high"
+                if risk_order.get(max_risk, constants.DEFAULT_BENIGN_RISK_VAL) < risk_order[constants.DEFAULT_HIGH_RISK_VAL]:
+                    max_risk = constants.DEFAULT_HIGH_RISK_VAL
 
-        # Stored Tollens' reagent check (special case)
+        # Special Case: Stored Tollens' (remains as a hard physical rule)
         if "tollens" in instruction_lower and "stor" in instruction_lower:
             detected_issues.append("Stored Tollens' reagent forms explosive silver fulminate")
-            max_risk = "critical"
+            max_risk = constants.DEFAULT_CRITICAL_RISK_VAL
 
         all_issues = detected_issues + env_issues
         is_safe = len(all_issues) == 0
