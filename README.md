@@ -35,7 +35,7 @@ ChemConsensus uses a **Propose-Critique-Refine** consensus loop with heterogeneo
 - **Autonomous Experience Learning** — Simulation histories are archived back into RAG, enabling the system to learn from its own past physical observations.
 - **Dynamic Kinetics Modeling** — Reagent addition rate-aware ($mL/min$) simulation that tracks instantaneous power density ($W/mL$).
 - **Trust-Weighted Arbitration (TWA)** — Decision logic modulated by real-time sensor integrity and simulation variance.
-- **Digital Twin Simulation** — Stateful tracking of reactor temperature and pressure trajectories.
+- **Digital Twin Simulation** — Stateful tracking of reactor temperature/pressure with chemical-specific thermal mass ($C_p$) and density correction.
 - **Hard Hardware Veto** — Deterministic SMARTS-based kill-switch for explosive motifs.
 
 ## Architecture
