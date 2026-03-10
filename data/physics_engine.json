@@ -35,7 +35,8 @@
     "emergency_shutdown_temp_c": 500.0,
     "molar_gas_constant_R": 0.08314,
     "default_vessel_volume_L": 2.0,
-    "pressure_limit_bar": 10.0
+    "pressure_limit_bar": 10.0,
+    "default_dropwise_flow_ml_min": 5.0
   },
   "reagent_properties": {
     "water": {"mw": 18.02, "density": 1.0, "cp_j_gk": 4.18},

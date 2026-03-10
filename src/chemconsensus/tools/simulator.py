@@ -291,8 +291,16 @@ class ChemicalSimulator:
             name = r.get("name", "").lower()
             qty_val, unit = self._parse_quantity(r.get("quantity", ""))
             
-            props = reagent_data.get(name, {"mw": 100.0, "density": 1.0})
-            mw = props.get("mw", 100.0)
+            props = reagent_data.get(name, {})
+            mw = props.get("mw")
+            if mw is None and Chem: # Try RDKit if not in lookup
+                smi = self.parse_smiles(name)
+                if smi:
+                    m = Chem.MolFromSmiles(smi)
+                    if m:
+                        mw = Descriptors.MolWt(m)
+            
+            mw = mw or 100.0 # Extreme fallback
             density = props.get("density", 1.0)
             
             mass_g = 0.0
@@ -638,7 +646,8 @@ class ChemicalSimulator:
 
         # 1. Acid-Base / Thermodynamic Exotherm via Quantitative engine
         # If feed is modulated, we assume a slow dropwise addition
-        effective_flow = 5.0 * feed_throttle if feed_throttle < 1.0 else 0.0
+        def_flow = self.physics_config.get("environment_physics", {}).get("default_dropwise_flow_ml_min", 5.0)
+        effective_flow = def_flow * feed_throttle if feed_throttle < 1.0 else 0.0
         
         thermo_res = await self.calculate_adiabatic_temp_rise(
             step_reagents_full=step_reagents_full, 
@@ -815,7 +824,7 @@ class ChemicalSimulator:
             if active_interventions:
                 for a in active_interventions:
                     if a.tag == ActionTag.MODULATE_FEED:
-                        effective_flow = 5.0 # Fixed dropwise for modulation demo
+                        effective_flow = self.physics_config.get("environment_physics", {}).get("default_dropwise_flow_ml_min", 5.0)
                         
             # --- Phase 36: Stochastic Monte Carlo Simulation ---
             iterations = self.config.monte_carlo_iter_predict if self.config else 1

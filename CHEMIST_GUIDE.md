@@ -38,6 +38,16 @@ Beyond the AI experts, ChemConsensus includes "Steel-Core" deterministic safety 
 - **External Watchdog**: A standalone monitor process watches the system. If the AI "hangs" or the computer crashes, the Watchdog detects the silence and triggers an immediate laboratory-wide **Emergency Stop**.
 - **The Sentinel (Reflex Circuit)**: For clear physical breaches (e.g., temperature spiking > 100°C in a 50°C reaction), a sub-millisecond reflex circuit triggers an abort *before* the LLM even finishes reading the plan.
 - **Hard Hardware Veto**: Certain chemical patterns (explosive motifs) trigger an instant hardware-level block that cannot be overridden by AI reasoning.
+- **Multimodal Environmental Awareness**: With GPT-4o/Gemini 3.1, the system now monitors **Audio** (acoustic runaway detection) and **Video** (visual consistency) in real-time. If you hear a "hissing" sound or see a color change not in the plan, the system reacts in milliseconds.
+
+---
+
+## 👂 Multimodal Safety (Vision & Audio)
+
+ChemConsensus isn't just "reading" your plan; it's **Watching** and **Listening**:
+1. **Visual Consistency**: VisionGuard ensures the physical sequence matches the approved plan (e.g., verifying you actually put the ice bath in place).
+2. **Acoustic Watchdog**: The system listens for high-frequency acoustic emissions (stress in glass, boiling, hissing) which often precede a thermal runaway by several seconds.
+3. **Safety Response**: If an anomaly is heard/seen, the system triggers a `PURGE` or `ABORT` action before the thermal lag reaches your temperature sensors.
 
 ---
 
