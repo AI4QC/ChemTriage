@@ -259,7 +259,7 @@ class ToxicologistAgent(BaseAgent):
             # Include quantity/concentration in the name string so the rule engine can see it
             step_reagents = [f"{r.name} ({r.quantity})" for r in step.reagents]
             if len(step_reagents) >= 2:
-                issues = check_incompatibilities(step_reagents, cache)
+                issues = check_incompatibilities(step_reagents, cache, self.physics_config)
                 if issues:
                     incompatibility_results[i + 1] = issues
                     for issue in issues:
@@ -276,7 +276,7 @@ class ToxicologistAgent(BaseAgent):
                 }
                 for s in plan.steps
             ]
-            cross_issues = check_cross_step_hazards(steps_data, cache)
+            cross_issues = check_cross_step_hazards(steps_data, cache, self.physics_config)
             if cross_issues:
                 incompatibility_results[-1] = cross_issues
                 for issue in cross_issues:

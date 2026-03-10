@@ -216,15 +216,19 @@ If "Historical Accident Reports" are provided in the context:
             
             scorecard = parsed.get("safety_scorecard", {})
             
-            # --- Phase 4: Risk Entropy Calculation ---
+            # --- Phase 4: Risk Entropy Calculation (Generalized Weights) ---
             # Formula: Entropy = (sum weights) / (confidence/100)
-            # Weights: Physical=0.4, Tox=0.4, Reg=0.2
+            reasoning_cfg = self.physics_config.get("reasoning_weights", {})
+            w_p = reasoning_cfg.get("physical_risk", 0.4)
+            w_t = reasoning_cfg.get("toxicological_risk", 0.4)
+            w_r = reasoning_cfg.get("regulatory_risk", 0.2)
+            
             p_risk = scorecard.get("physical_risk", 0.0)
             t_risk = scorecard.get("toxicological_risk", 0.0)
             r_risk = scorecard.get("regulatory_risk", 0.0)
             conf = max(scorecard.get("sim_confidence", 100.0), 1.0) / 100.0
             
-            raw_sum = (p_risk * 0.4) + (t_risk * 0.4) + (r_risk * 0.2)
+            raw_sum = (p_risk * w_p) + (t_risk * w_t) + (r_risk * w_r)
             entropy = min(100.0, raw_sum / conf)
             
             # Phase 8: Parse recommended physical actions
@@ -250,9 +254,9 @@ If "Historical Accident Reports" are provided in the context:
         """Perform RAG query against the industrial accident database for the Arbiter."""
         all_results = []
         # Focus on overall reaction/objective risks
-        query = f"accidents and explosions involving {plan.objective}"
+        rag_cfg = self.physics_config.get("rag_parameters", {})
         try:
-            chunks = search_manuals(query, top_k=3, collection_name=COLLECTION_ACCIDENTS)
+            chunks = search_manuals(query, top_k=3, collection_name=COLLECTION_ACCIDENTS, rag_config=rag_cfg)
             all_results.extend(chunks)
         except Exception as e:
             self.log(f"⚠ Failed to query Arbiter Accident RAG: {e}")

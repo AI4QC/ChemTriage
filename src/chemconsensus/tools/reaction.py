@@ -73,7 +73,7 @@ _HAZARD_RULES: list[tuple[str, list[str]]] = [
 ]
 
 
-def _classify_hazard(reagent_name: str, pubchem_compound: Any) -> str:
+def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: dict[str, Any] | None = None) -> str:
     """Classify a reagent into a broad hazard category based on name and properties.
     
     Uses exact phrase matching (not substring) against a curated keyword list,
@@ -106,9 +106,11 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any) -> str:
                         return category
 
     # Fallback: use XLogP to detect organic compounds
-    # Threshold lowered to -2.5 to catch polar organics like glycerol (-1.76)
+    cls_cfg = physics_config.get("classification_thresholds", {}) if physics_config else {}
+    xlogp_thresh = cls_cfg.get("xlogp_organic_fallback", -2.5)
+    
     xlogp = getattr(pubchem_compound, "xlogp", None)
-    if xlogp is not None and xlogp > -2.5:
+    if xlogp is not None and xlogp > xlogp_thresh:
         # Make sure it's not water
         if not any("water" in n for n in all_names):
             return "Organic"
@@ -116,7 +118,7 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any) -> str:
     return "Unknown"
 
 
-def check_incompatibilities(reagents: list[str], cache: Any = None) -> list[str]:
+def check_incompatibilities(reagents: list[str], cache: Any = None, physics_config: dict[str, Any] | None = None) -> list[str]:
     """Check a list of reagents for dangerous incompatibilities.
 
     Args:
@@ -145,10 +147,10 @@ def check_incompatibilities(reagents: list[str], cache: Any = None) -> list[str]
                 if getattr(entry, "error", None) and not getattr(entry, "compound", None):
                     h_class = "Unknown"
                 else:
-                    h_class = _classify_hazard(search_name, entry.compound) if getattr(entry, "compound", None) else "Unknown"
+                    h_class = _classify_hazard(search_name, entry.compound, physics_config) if getattr(entry, "compound", None) else "Unknown"
             else:
                 coms = get_compound_by_name(search_name)
-                h_class = _classify_hazard(search_name, coms)
+                h_class = _classify_hazard(search_name, coms, physics_config)
             
             if h_class == "Unknown":
                 logger.warning("Could not classify PubChem data for '%s'", search_name)
@@ -169,8 +171,18 @@ def check_incompatibilities(reagents: list[str], cache: Any = None) -> list[str]
         
         # Concentration check: if ANY acidic/basic reagents are low concentration (<= 0.1M)
         # or marked as 'dilute', we demote this from WARNING to INFO.
-        LOW_CONC_KEYWORDS = ["0.1m", "0.01m", "0.05m", "dilute", "0.1 M", "0.01 M"]
+        cls_cfg = physics_config.get("classification_thresholds", {}) if physics_config else {}
+        low_conc_m = cls_cfg.get("low_concentration_m", 0.1)
+        LOW_CONC_KEYWORDS = ["dilute", "dil."]
+        
         is_low_conc = any(any(kw in r.lower() for kw in LOW_CONC_KEYWORDS) for r in acid_names + base_names)
+        # Also try to parse actual molarity if present in string (e.g. "0.05 M HCl")
+        import re
+        for r in acid_names + base_names:
+            m_match = re.search(r"(\d+\.?\d*)\s*m", r.lower())
+            if m_match and float(m_match.group(1)) <= low_conc_m:
+                is_low_conc = True
+                break
         
         if is_low_conc:
              issues.append(
@@ -234,7 +246,7 @@ def check_incompatibilities(reagents: list[str], cache: Any = None) -> list[str]
     return issues
 
 
-def check_cross_step_hazards(steps: list[dict], cache: Any = None) -> list[str]:
+def check_cross_step_hazards(steps: list[dict], cache: Any = None, physics_config: dict[str, Any] | None = None) -> list[str]:
     """Check for hazards caused by intermediates from previous steps.
 
     Accumulates reagents across sequential synthesis steps under the assumption
@@ -280,7 +292,7 @@ def check_cross_step_hazards(steps: list[dict], cache: Any = None) -> list[str]:
         if len(combined) >= 2 and len(combined) > len(reagents):
             # There are carryover reagents — check for cross-step hazards
             try:
-                issues = check_incompatibilities(combined, cache=cache)
+                issues = check_incompatibilities(combined, cache=cache, physics_config=physics_config)
                 for issue in issues:
                     all_issues.append(
                         f"[Cross-Step: Step {step_num}] {issue} "

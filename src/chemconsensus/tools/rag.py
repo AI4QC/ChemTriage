@@ -58,6 +58,7 @@ _EMBEDDING_MODEL = "Qwen/Qwen3-Embedding-0.6B"
 _CHUNK_SIZE = 800
 _CHUNK_OVERLAP = 150
 _TOP_K = 5
+_RRF_K = 60
 
 COLLECTION_MANUALS = "equipment_manuals"
 COLLECTION_SOPS = "emergency_sops"
@@ -264,8 +265,20 @@ def _get_collection(collection_name: str) -> chromadb.Collection:
         return rebuild_database(collection_name)
 
 
-def search_manuals(query: str, top_k: int = _TOP_K, collection_name: str = COLLECTION_MANUALS) -> list[str]:
+def search_manuals(
+    query: str, 
+    top_k: int | None = None, 
+    collection_name: str = COLLECTION_MANUALS,
+    rag_config: dict[str, Any] | None = None
+) -> list[str]:
     """Search a collection for relevant snippets using Hybrid RAG (Vector + BM25)."""
+    
+    # Phase 38: Generalized RAG parameters
+    if rag_config is None:
+        rag_config = {}
+    
+    t_k = top_k if top_k is not None else rag_config.get("top_k", _TOP_K)
+    k_rrf = rag_config.get("rrf_k", _RRF_K)
     try:
         collection = _get_collection(collection_name)
     except Exception as exc:
@@ -281,7 +294,7 @@ def search_manuals(query: str, top_k: int = _TOP_K, collection_name: str = COLLE
     try:
         results = collection.query(
             query_texts=[query],
-            n_results=top_k * 2
+            n_results=t_k * 2
         )
         if results and "ids" in results and results["ids"]:
             vector_results_ids = results["ids"][0]
@@ -295,21 +308,20 @@ def search_manuals(query: str, top_k: int = _TOP_K, collection_name: str = COLLE
         try:
             tokenized_query = query.lower().split()
             scores = bm25.get_scores(tokenized_query)
-            top_n = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:top_k * 2]
+            top_n = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:t_k * 2]
             bm25_results_ids = [bm25_ids[i] for i in top_n if scores[i] > 0]
         except Exception as exc:
             logger.warning("BM25 search failed for %s: %s", collection_name, exc)
 
     # 3. Reciprocal Rank Fusion (RRF)
     rrf_scores: dict[str, float] = {}
-    k_rrf = 60
     for rank, doc_id in enumerate(vector_results_ids):
         rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + 1.0 / (k_rrf + rank + 1)
     for rank, doc_id in enumerate(bm25_results_ids):
         rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + 1.0 / (k_rrf + rank + 1)
 
     sorted_ids = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True)
-    final_top_k_ids = sorted_ids[:top_k]
+    final_top_k_ids = sorted_ids[:t_k]
 
     if not final_top_k_ids:
         return []
