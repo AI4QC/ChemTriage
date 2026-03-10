@@ -11,11 +11,11 @@ import sys
 import logging
 import json
 from threading import Thread
+from pathlib import Path
 
-# Mock for standalone use (actual implementation would import from chemconsensus)
-# To avoid dependency issues in a standalone service, we use a simple UDP trigger 
-# that could be picked up by a local MQTT broker or hardware controller.
+from chemconsensus import constants
 
+# Setup logging
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] Watchdog: %(message)s"
@@ -27,9 +27,8 @@ class WatchdogService:
 
     def __init__(self, host: str = "127.0.0.1", port: int | None = None, timeout: float | None = None):
         self.host = host
-        # Phase 38+: Load from Physics Config
-        from pathlib import Path
-        import json
+        
+        # Load from Physics Config
         root = Path(__file__).resolve().parent.parent.parent.parent
         p_path = root / "data" / "physics_engine.json"
         w_cfg = {}
@@ -37,12 +36,12 @@ class WatchdogService:
             try:
                 with open(p_path, "r") as f:
                     w_cfg = json.load(f).get("watchdog_parameters", {})
-            except:
+            except Exception:
                 pass
 
-        self.port = port if port is not None else w_cfg.get("udp_port", 9999)
-        self.timeout = timeout if timeout is not None else w_cfg.get("heartbeat_timeout_s", 0.5)
-        self.check_freq = w_cfg.get("check_frequency_s", 0.05)
+        self.port = port if port is not None else w_cfg.get("udp_port", constants.DEFAULT_WATCHDOG_PORT)
+        self.timeout = timeout if timeout is not None else w_cfg.get("heartbeat_timeout_s", constants.DEFAULT_WATCHDOG_TIMEOUT)
+        self.check_freq = w_cfg.get("check_frequency_s", constants.DEFAULT_WATCHDOG_CHECK_FREQ)
         self.running = False
         self._last_heartbeat = 0.0
 
@@ -69,7 +68,7 @@ class WatchdogService:
                     self.running = False
                     break
                 
-                time.sleep(self.check_freq) # Check frequency
+                time.sleep(self.check_freq) 
         except KeyboardInterrupt:
             logger.info("Watchdog shutting down manually.")
 
@@ -81,10 +80,9 @@ class WatchdogService:
         
         while self.running:
             try:
-                data, addr = sock.recvfrom(1024)
+                data, addr = sock.recvfrom(constants.DEFAULT_UDP_BUFFER_SIZE)
                 if data == b"PULSE":
                     self._last_heartbeat = time.time()
-                    # logger.debug("Heartbeat received.")
             except socket.timeout:
                 continue
             except Exception as e:
@@ -93,27 +91,26 @@ class WatchdogService:
 
     def _trigger_failsafe(self, elapsed: float):
         """Execute the physical emergency stop."""
-        logger.critical(f"🚨 HEARTBEAT LOST! (Elapsed: {elapsed:.3f}s)")
-        logger.critical("SYSTEM HANG DETECTED. DISPATCHING RAW EMERGENCY ABORT.")
+        logger.critical("🚨" * 20)
+        logger.critical("!!! HEARTBEAT LOST - EMERGENCY ABORT !!!")
+        logger.critical(f"Elapsed since last pulse: {elapsed:.3f}s (Threshold: {self.timeout}s)")
+        logger.critical("SYSTEM HANG DETECTED. DISPATCHING HARDWARE KILL-SIGNAL.")
+        logger.critical("🚨" * 20)
         
-        # In a real system, this would send a direct command to the hardware
-        # or a top-priority MQTT message that bypasses all software layers.
-        # For simulation, we print a highlighted alert.
         alert = {
             "event": "WATCHDOG_ABORT",
             "reason": f"Heartbeat lost for {elapsed:.3f}s",
-            "timestamp": time.time()
+            "timestamp": time.time(),
+            "status": "HARDWARE_LOCKDOWN"
         }
-        print("\n" + "="*50)
-        print("!!! WATCHDOG PANIC: EMERGENCY HARDWARE ABORT !!!")
-        print(json.dumps(alert, indent=2))
-        print("="*50 + "\n")
         
-        # In this prototype, we exit to simulate a hard stop
+        # Log the JSON for audit trails
+        logger.critical(f"Failsafe Metadata: {json.dumps(alert)}")
+        
+        # Hard exit to simulate hardware interrupt
         sys.exit(1)
 
 if __name__ == "__main__":
-    # Allow port to be passed as arg
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 9999
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else constants.DEFAULT_WATCHDOG_PORT
     service = WatchdogService(port=port)
     service.start()

@@ -1,12 +1,14 @@
 import logging
 import asyncio
 import socket
-from typing import Any
+import json
+from typing import Any, Dict
 from rich.console import Console
 from rich.panel import Panel
 
 from chemconsensus.models.schemas import ActionDirective, ActionTag
 from chemconsensus.iot.gateway import BaseIoTGateway
+from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
 console = Console()
@@ -14,10 +16,22 @@ console = Console()
 class HeartbeatSender:
     """Async background task that pings the external Watchdog service."""
     
-    def __init__(self, host: str = "127.0.0.1", port: int = 9999, interval: float = 0.1):
+    def __init__(self, host: str = "127.0.0.1", port: int | None = None, interval: float | None = None):
+        # Load Centralized Physics Config
+        from pathlib import Path
+        import json
+        root = Path(__file__).resolve().parent.parent.parent.parent
+        config_path = root / "data" / "physics_engine.json"
+        config_data = {}
+        if config_path.exists():
+            with open(config_path, "r") as f:
+                config_data = json.load(f)
+        
+        watch_p = config_data.get("watchdog_parameters", {})
+        
         self.host = host
-        self.port = port
-        self.interval = interval
+        self.port = port or watch_p.get("udp_port", constants.DEFAULT_UDP_PORT)
+        self.interval = interval or watch_p.get("check_frequency_s", constants.SENTINEL_CHECK_INTERVAL_S)
         self._running = False
         self._task = None
         self._sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -76,7 +90,7 @@ class IoTKillSwitchHub:
         protocol = directive.protocol.lower()
         if protocol not in self.gateways:
             # Fallback to MQTT if protocol specific gateway is missing
-            protocol = "mqtt"
+            protocol = constants.DEFAULT_IOT_PROTOCOL
 
         gateway = self.gateways.get(protocol)
         if not gateway:

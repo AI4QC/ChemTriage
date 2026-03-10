@@ -6,6 +6,7 @@ channels including PushPlus, Enterprise WeChat (WeCom), and Generic Webhooks.
 
 import logging
 import requests
+from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
 
@@ -14,6 +15,7 @@ class WeChatNotifier:
     
     def __init__(
         self, 
+        config: Config,
         webhook_url: str | None = None,
         corpid: str | None = None,
         corpsecret: str | None = None,
@@ -34,14 +36,15 @@ class WeChatNotifier:
         self.corpsecret = corpsecret
         self.agentid = agentid
         self.pushplus_token = pushplus_token
+        self.config = config
 
     def _get_wecom_access_token(self) -> str | None:
         """Fetch a fresh access token using corpid and corpsecret."""
         if not self.corpid or not self.corpsecret:
             return None
         try:
-            url = f"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid={self.corpid}&corpsecret={self.corpsecret}"
-            response = requests.get(url, timeout=5.0)
+            url = f"{self.config.wecom_token_url}?corpid={self.corpid}&corpsecret={self.corpsecret}"
+            response = requests.get(url, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
             response.raise_for_status()
             data = response.json()
             return data.get("access_token")
@@ -59,14 +62,14 @@ class WeChatNotifier:
         # 1. Try PushPlus (Simplest for individual users without Enterprise WeChat)
         if self.pushplus_token:
             try:
-                url = "http://www.pushplus.plus/send"
+                url = self.config.pushplus_url
                 payload = {
                     "token": self.pushplus_token,
                     "title": "🚨 ChemConsensus 危急阻断警报",
                     "content": markdown_report,
                     "template": "markdown"
                 }
-                response = requests.post(url, json=payload, timeout=5.0)
+                response = requests.post(url, json=payload, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
                 response.raise_for_status()
                 logger.info("Successfully dispatched alert via PushPlus.")
                 return True
@@ -77,15 +80,15 @@ class WeChatNotifier:
         access_token = self._get_wecom_access_token()
         if access_token and self.agentid:
             try:
-                url = f"https://qyapi.weixin.qq.com/cgi-bin/message/send?access_token={access_token}"
+                url = f"{self.config.wecom_push_url}?access_token={access_token}"
                 payload = {
                     "touser": "@all",
                     "agentid": self.agentid,
                     "msgtype": "markdown",
                     "markdown": {"content": markdown_report},
-                    "duplicate_check_interval": 600
+                    "duplicate_check_interval": constants.WECOM_DUPLICATE_CHECK_INTERVAL_S
                 }
-                response = requests.post(url, json=payload, timeout=5.0)
+                response = requests.post(url, json=payload, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
                 response.raise_for_status()
                 logger.info("Successfully dispatched alert via WeCom App API.")
                 return True
@@ -106,14 +109,14 @@ class WeChatNotifier:
                     "title": "🚨 ChemConsensus 危急阻断警报",
                     "desp": markdown_report
                 }
-                response = requests.post(self.webhook_url, data=payload, timeout=5.0)
+                response = requests.post(self.webhook_url, data=payload, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
             else:
                 # Standard Group Bot Webhook format
                 payload = {
                     "msgtype": "markdown",
                     "markdown": {"content": markdown_report}
                 }
-                response = requests.post(self.webhook_url, json=payload, timeout=5.0)
+                response = requests.post(self.webhook_url, json=payload, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
             
             response.raise_for_status()
             logger.info("Successfully dispatched alert via Webhook URL.")

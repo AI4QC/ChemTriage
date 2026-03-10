@@ -6,12 +6,15 @@ on threshold violations, bypassing the LLM consensus delay.
 
 import asyncio
 import logging
-from datetime import datetime
+from dataclasses import dataclass
 from typing import Any
+
+from chemconsensus import constants
 
 from chemconsensus.models.schemas import ActionDirective, ActionTag, RiskLevel
 from chemconsensus.iot.kill_switch import IoTKillSwitchHub
 from chemconsensus.iot.digital_twin import DigitalTwin
+
 
 logger = logging.getLogger(__name__)
 
@@ -29,9 +32,9 @@ class Sentinel:
         self.twin = twin
         self.hub = hub
         iot = getattr(twin, "physics_config", {}).get("iot_parameters", {})
-        self.temp_threshold = temp_threshold_c if temp_threshold_c is not None else iot.get("sentinel_temp_threshold_c", 150.0)
-        self.pressure_threshold = pressure_threshold_bar if pressure_threshold_bar is not None else iot.get("sentinel_pressure_threshold_bar", 8.0)
-        self.interval = check_interval_s if check_interval_s is not None else iot.get("sentinel_check_interval_s", 0.1)
+        self.temp_threshold = temp_threshold_c if temp_threshold_c is not None else iot.get("sentinel_temp_threshold_c", constants.SENTINEL_TEMP_THRESHOLD)
+        self.pressure_threshold = pressure_threshold_bar if pressure_threshold_bar is not None else iot.get("sentinel_pressure_threshold_bar", constants.SENTINEL_PRESSURE_LIMIT_BAR)
+        self.interval = check_interval_s if check_interval_s is not None else iot.get("sentinel_check_interval_s", constants.SENTINEL_CHECK_INTERVAL_S)
         self._running = False
         self._task: asyncio.Task | None = None
 
@@ -58,8 +61,8 @@ class Sentinel:
         """Infinite loop checking telemetry at high frequency."""
         while self._running:
             telemetry = self.twin.get_latest_telemetry()
-            temp = telemetry.get("temp", 0.0)
-            pressure = telemetry.get("pressure", 1.0)
+            temp = telemetry.get("temp", constants.DEFAULT_ROOM_TEMP_C)
+            pressure = telemetry.get("pressure", constants.STANDARD_PRESSURE_BAR)
 
             # --- SUB-SECOND REFLEXIVE LOGIC ---
             violation = None
@@ -74,10 +77,10 @@ class Sentinel:
                 # Create a direct Abort directive that bypasses LLM agents
                 directive = ActionDirective(
                     tag=ActionTag.ABORT,
-                    target="ALL",
-                    intensity=1.0,
+                    target=constants.SENTINEL_DEFAULT_TARGET,
+                    intensity=constants.MAX_ACTION_INTENSITY,
                     reasoning=f"SENTINEL OVERRIDE: {violation}",
-                    protocol="mqtt"
+                    protocol=constants.DEFAULT_IOT_PROTOCOL
                 )
                 
                 # Immediate execution
