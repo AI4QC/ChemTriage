@@ -360,20 +360,30 @@ class ChemicalSimulator:
         u_baseline = self.physics_config.get("environment_physics", {}).get("default_u_val", 5.0)
         u_eff = u_baseline * u_multiplier
         
-        # Kinetics Power density (W = J/s)
-        # Assuming completely arbitrary but illustrative time constants for the reaction
-        # 4. Power Output & Kinetics (Phase 24 - Parametric)
-        kinetics = self.physics_config.get("kinetics_constants", {})
-        durations = kinetics.get("durations_s", {"fast": 5.0, "medium": 600.0, "slow": 3600.0})
+        # 4. Power Output & Kinetics (Phase 32: Arrhenius Integration)
+        # Use quantitative kinetics if possible
+        ea, log_a = self._predict_kinetics_arrhenius(step_reagents)
+        a_factor = 10**log_a
+        r_gas_kj = 0.008314 # kJ/(mol K)
+        t_kelvin_initial = t_initial + 273.15
         
+        # Rate constant k = A * exp(-Ea / RT)
+        k_val = a_factor * math.exp(-ea / (r_gas_kj * t_kelvin_initial))
+        
+        # Use k to determine how much of the reaction completes per second
+        # For simplicity, treat as pseudo-first order for cooling estimation
+        # q_gen_W = dH * moles * k
+        q_gen_W = abs(dH_rxn) * 1000.0 * k_val 
+        
+        # Determine duration based on 99% conversion: t = -ln(0.01)/k
+        duration_s = min(3600.0, max(1.0, -math.log(0.01) / max(k_val, 1e-9)))
+        
+        # Fallback to qualitative if flow rate is active (Phase 24 legacy)
         if flow_rate_ml_min > 0:
             dh_kJ_mol = dH_rxn / n_moles
             moles_per_sec = (flow_rate_ml_min / 60.0) * 0.001 
             q_gen_W = abs(dh_kJ_mol) * 1000.0 * moles_per_sec
             duration_s = (n_moles * 1000.0) / (flow_rate_ml_min / 60.0)
-        else:
-            duration_s = durations.get(rate_str, durations.get("medium", 600.0))
-            q_gen_W = q_released_J / duration_s
             
         power_density_w_ml = q_gen_W / (m_total_g / 1.0)
         
@@ -412,7 +422,7 @@ class ChemicalSimulator:
         
         return {
             "equation": rxn_data.get("equation", ""),
-            "arrhenius_rate": rate_str,
+            "arrhenius_rate": f"Ea={ea}kJ, logA={log_a}",
             "duration_s": round(duration_s, 1),
             "dH_rxn_kJ": round(dH_rxn, 1),
             "dT_ad_C": round(dT_ad_pure, 1),
@@ -434,6 +444,30 @@ class ChemicalSimulator:
                 viscosity = self.config.viscosity_polymer_limit_pa_s # Significant thickening
                 break
         return viscosity
+
+    def _predict_kinetics_arrhenius(self, reagents: list[str]) -> tuple[float, float]:
+        """Deep-Kinetics Proxy: Predict Activation Energy (Ea) and Pre-exponential factor (A).
+        
+        In a full implementation, this calls an ML model (e.g., GNN) trained on 
+        experimental kinetic data. Here we use a heuristic proxy based on bond dissociation.
+        
+        Returns:
+            Ea (kJ/mol), log10(A)
+        """
+        # Baseline: Medium reaction (~10 min at 25C)
+        ea = 60.0 
+        log_a = 8.0
+        
+        # Heuristic adjusters
+        low_reagents = [r.lower() for r in reagents]
+        if any("acid" in r and "hydroxide" in r for r in low_reagents):
+             ea = 30.0 # Fast neutralization
+             log_a = 10.0
+        if any("permanganate" in r or "peroxide" in r for r in low_reagents):
+             ea = 45.0 # High energy redox
+             log_a = 9.0
+             
+        return ea, log_a
 
     def _estimate_bde_enthalpy(self, mol: Any) -> float:
         """Estimate the standard enthalpy of formation (dH_f) using Bond Dissociation Energy (BDE) proxies.

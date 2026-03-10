@@ -77,13 +77,10 @@ with st.sidebar:
     st.subheader("Agent Configuration")
     demo_mode = st.toggle("Demo Mode (Heuristic Rejects)", value=True)
     
-    st.subheader("Governance Template")
-    safety_template = st.selectbox(
-        "Safety Profile", 
-        ["Academic (Relaxed)", "Industrial (Strict)", "Regulated (Veto-Heavy)"], 
-        index=1,
-        help="Adjusts the risk threshold for agent vetoes."
-    )
+    st.subheader("🌋 Chaos Lab (Anomaly Injection)")
+    chaos_enabled = st.toggle("Enable Chaos Mode", value=False)
+    sensor_drift = st.slider("🌡️ Sensor Drift (°C)", -20.0, 20.0, 0.0, help="Simulate a faulty thermocouple.")
+    cool_fail = st.toggle("❄️ Inject Cooling Failure", value=False, help="Simulate a pump/actuator breakdown.")
     
     st.markdown("---")
     st.info("ChemConsensus v0.1.0\nPhase 15: Governance GUI")
@@ -284,7 +281,9 @@ if st.session_state.consensus_result:
             # Create a comparison dataframe
             if "actual_temp" not in df.columns:
                 import numpy as np
-                df["actual_temp"] = df["temperature_c"] + np.random.normal(0, 2, len(df))
+                # --- Phase 33: Chaos Integration ---
+                drift_val = sensor_drift if chaos_enabled else 0.0
+                df["actual_temp"] = df["temperature_c"] + drift_val + np.random.normal(0, 0.5, len(df))
             
             # --- Phase 31: What-If Interaction ---
             st.markdown("---")
@@ -295,7 +294,9 @@ if st.session_state.consensus_result:
             with w_col1:
                 ambient_offset = st.slider("🌡️ Ambient Temp Offset (°C)", -20.0, 50.0, 0.0, step=1.0)
             with w_col2:
-                u_mult = st.slider("❄️ Cooling Efficiency Multiplier", 0.0, 2.0, 1.0, step=0.1)
+                # Injection from Chaos Lab affects the What-If baseline if requested
+                base_u_mult = 0.0 if (chaos_enabled and cool_fail) else 1.0
+                u_mult = st.slider("❄️ Cooling Efficiency Multiplier", 0.0, 2.0, base_u_mult, step=0.1)
                 
             # Dynamic Re-simulation
             config = Config.from_env()

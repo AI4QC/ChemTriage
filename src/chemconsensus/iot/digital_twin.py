@@ -70,6 +70,13 @@ class DigitalTwin:
         self.autoignition_c = config.smoke_threshold_c if (config and hasattr(config, 'smoke_threshold_c')) else 400.0
         self.last_q_predicted_w = 0.0
         self.last_cooling_w = 0.0
+        
+        # --- Phase 33: Chaos Engineering ---
+        self.fault_injection_enabled = False
+        self.fault_configs = {
+            "sensor_drift": 0.0, # Celsius offset
+            "cooling_failure": False # If True, cooling_w is forced to 0
+        }
         self.reset()
         self._lock = asyncio.Lock()
 
@@ -171,8 +178,13 @@ class DigitalTwin:
             eta_actual = max(1e-6, self.current_state.viscosity_pa_s)
             u_effective = self.u_val * ( (eta_ref / eta_actual) ** 0.14 )
             
+            # --- Phase 33: Fault Injection ---
+            effective_cooling = cooling_w
+            if self.fault_injection_enabled and self.fault_configs.get("cooling_failure"):
+                effective_cooling = 0.0
+                
             q_leak = u_effective * (self.current_state.temperature_c - AMBIENT_TEMP)
-            total_net_q = q_gen_w - cooling_w - q_leak
+            total_net_q = q_gen_w - effective_cooling - q_leak
             
             self.last_q_predicted_w = q_gen_w
             self.last_cooling_w = cooling_w
@@ -264,13 +276,11 @@ class DigitalTwin:
             logger.info(f"Digital Twin Updated: {new_temp:.1f} °C, {new_pressure:.2f} bar, Spatial: {new_spatial_status}")
 
     def get_latest_telemetry(self) -> dict:
-        """Return the latest sensor readings for agent consumption.
+        """Return the latest sensor readings with fault injection (Phase 33)."""
+        drift = self.fault_configs.get("sensor_drift", 0.0) if self.fault_injection_enabled else 0.0
         
-        Returns:
-            A dictionary containing 'temp', 'pressure', and 'status'.
-        """
         return {
-            "temp": self.current_state.temperature_c,
+            "temp": round(self.current_state.temperature_c + drift, 2),
             "pressure": self.current_state.pressure_bar,
             "status": "RUNNING" if self.current_state.is_active else "EMERGENCY_SHUTDOWN",
             "spatial_status": self.current_state.spatial_status,

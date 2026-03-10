@@ -30,6 +30,8 @@ Follow these steps for any visual analysis:
 - Environmental compliance: Is the fume hood sash opened to a dangerous height?
 - Emergency Signaling: Detect "STOP" gestures or distress signals.
 - Spatial Integrity: Detect hazardous proximity to active chemical sources.
+- **Auditory Anomaly Detection**: Listen for high-pitched whistling (pressure relief), glass shattering, liquid splashing, or vocal distress.
+- **Chemical Color Signatures**: Detect significant color changes (e.g., clear to dark red) indicative of rapid polymerization or side-reactions.
 
 Respond strictly in JSON format matching this schema:
 {
@@ -196,6 +198,7 @@ class VisionGuardAgent(BaseAgent):
                 user_message=user_text,
                 frames_b64=frames_b64,
                 video_path=video_path,
+                audio_path=environment.vision_audio_path,
                 model=getattr(self.config, "vision_model", None),
                 provider=getattr(self.config, "vision_provider", None),
                 temperature=0.1,

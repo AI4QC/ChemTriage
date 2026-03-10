@@ -418,6 +418,7 @@ class BaseAgent(ABC):
         user_message: str,
         frames_b64: list[str] | None = None,
         video_path: str | None = None,
+        audio_path: str | None = None,
         model: str | None = None,
         provider: LLMProvider | None = None,
         temperature: float = 0.1,
@@ -430,12 +431,12 @@ class BaseAgent(ABC):
         provider = provider or self.config.provider
         model = model or self.config.arbiter_model
 
-        if provider == LLMProvider.GOOGLE and video_path:
+        if provider == LLMProvider.GOOGLE and (video_path or audio_path):
             return await self._acall_google_multimodal(
-                system_prompt, user_message, video_path, model, temperature, max_retries
+                system_prompt, user_message, video_path, audio_path, model, temperature, max_retries
             )
             
-        # For OpenAI or others using base64:
+        # For OpenAI or others using base64 (Note: OpenAI vision doesn't natively support audio files in this way yet)
         return await self._acall_openai_multimodal(
             system_prompt, user_message, frames_b64 or [], model, temperature, max_retries
         )
@@ -509,12 +510,13 @@ class BaseAgent(ABC):
         self,
         system_prompt: str,
         user_message: str,
-        video_path: str,
+        video_path: str | None,
+        audio_path: str | None,
         model: str,
         temperature: float,
         max_retries: int,
     ) -> str:
-        """Process native video file via Google GenAI SDK."""
+        """Process native video/audio files via Google GenAI SDK."""
         import time
         import asyncio
         import os
@@ -534,24 +536,28 @@ class BaseAgent(ABC):
         last_error: Exception | None = None
         for attempt in range(max_retries + 1):
             try:
-                self.log(f"Uploading native video to Google Cloud: {os.path.basename(video_path)}...")
-                uploaded_file = client.files.upload(file=video_path)
-                
-                while uploaded_file.state.name == "PROCESSING":
-                    self.log("Gemini is processing the video file...", style="dim")
-                    time.sleep(2)  # SDK upload often needs sync sleep
-                    uploaded_file = client.files.get(name=uploaded_file.name)
-                
-                if uploaded_file.state.name == "FAILED":
-                    raise AgentError("Gemini failed to process the video.")
+                contents = []
+                # Upload and process files
+                for f_path in [video_path, audio_path]:
+                    if f_path and os.path.exists(f_path):
+                        self.log(f"Uploading file to Google Cloud: {os.path.basename(f_path)}...")
+                        uploaded_file = client.files.upload(file=f_path)
+                        
+                        while uploaded_file.state.name == "PROCESSING":
+                            self.log(f"Gemini is processing {os.path.basename(f_path)}...", style="dim")
+                            time.sleep(2)
+                            uploaded_file = client.files.get(name=uploaded_file.name)
+                        
+                        if uploaded_file.state.name == "FAILED":
+                            raise AgentError(f"Gemini failed to process {os.path.basename(f_path)}.")
+                        contents.append(uploaded_file)
 
-                self.log(f"Calling {model} via google native video...")
+                contents.append(f"{system_prompt}\n\n{user_message}")
+
+                self.log(f"Calling {model} via google multimodal payload...")
                 response = client.models.generate_content(
                     model=model,
-                    contents=[
-                        uploaded_file,
-                        f"{system_prompt}\n\n{user_message}"
-                    ],
+                    contents=contents,
                     config=types.GenerateContentConfig(
                         response_mime_type="application/json",
                         temperature=temperature
