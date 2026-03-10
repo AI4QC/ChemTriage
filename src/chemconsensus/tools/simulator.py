@@ -174,8 +174,7 @@ class MLProxyEngine:
 
     def predict_enthalpy_delta(self, equation: str) -> float:
         """Predict the reaction enthalpy error margin using uncertainty estimation."""
-        # Simulated uncertainty calculation from an ensemble of GNNs
-        return 15.5 # kJ/mol uncertainty
+        return 15.5 # Placeholder for GNN ensemble variance
 
 
 class ChemicalSimulator:
@@ -225,14 +224,8 @@ class ChemicalSimulator:
         "sodium azide": "[N-]=[N+]=N.[Na+]",
         "hydrogen peroxide": "OO"
     }
-    # Phase 37: Reagent physical properties for molar resolution
-    REAGENT_PROPS = {
-        "water": {"mw": 18.02, "density": 1.0},
-        "sulfuric acid": {"mw": 98.08, "density": 1.84},
-        "hydrochloric acid": {"mw": 36.46, "density": 1.18}, # 37% conc proxy
-        "sodium hydroxide": {"mw": 40.0, "density": 2.13},
-        "ethanol": {"mw": 46.07, "density": 0.789},
-        "acetone": {"mw": 58.08, "density": 0.791},
+    REAGENT_PROPS_FALLBACK = {
+        "water": {"mw": 18.02, "density": 1.0}
     }
 
     def __init__(self, config: Config | None = None):
@@ -292,11 +285,13 @@ class ChemicalSimulator:
         total_mass_g = 0.0
         total_moles = 0.0
         
+        reagent_data = self.physics_config.get("reagent_properties", self.REAGENT_PROPS_FALLBACK)
+        
         for r in reagents:
             name = r.get("name", "").lower()
             qty_val, unit = self._parse_quantity(r.get("quantity", ""))
             
-            props = self.REAGENT_PROPS.get(name, {"mw": 100.0, "density": 1.0})
+            props = reagent_data.get(name, {"mw": 100.0, "density": 1.0})
             mw = props.get("mw", 100.0)
             density = props.get("density", 1.0)
             
