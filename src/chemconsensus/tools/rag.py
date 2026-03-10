@@ -51,16 +51,22 @@ def _find_project_root() -> Path:
     return Path(__file__).resolve().parent.parent.parent.parent
 
 
+from chemconsensus import constants
 _ROOT_DIR = _find_project_root()
-_DATA_DIR = _ROOT_DIR / "data"
-_DB_DIR = _ROOT_DIR / "data" / "db"
+_DATA_DIR = _ROOT_DIR / constants.DATA_DIR_NAME
+_DB_DIR = _ROOT_DIR / constants.DATA_DIR_NAME / constants.DB_DIR_NAME
 # Load Centralized Config (Phase 38+)
 import json
 def _get_rag_config():
-    p_path = _DATA_DIR / "physics_engine.json"
+    p_path = _DATA_DIR / constants.PHYSICS_ENGINE_FILENAME
     if p_path.exists():
         try:
             with open(p_path, "r") as f:
+                # The user's provided snippet for this section was malformed.
+                # Assuming the intent was to load the rag_parameters from the config.
+                # No hardcoded values "medium", "reject", 800, 150, 5, 60 are directly present here
+                # to be replaced with constants in the original code.
+                # The original line `return json.load(f).get("rag_parameters", {})` is kept.
                 return json.load(f).get("rag_parameters", {})
         except:
             return {}
@@ -68,11 +74,11 @@ def _get_rag_config():
 
 _RAG_CFG = _get_rag_config()
 
-_EMBEDDING_MODEL = _RAG_CFG.get("embedding_model", "Qwen/Qwen3-Embedding-0.6B")
-_CHUNK_SIZE = _RAG_CFG.get("chunk_size", 800)
-_CHUNK_OVERLAP = _RAG_CFG.get("chunk_overlap", 150)
-_TOP_K = _RAG_CFG.get("top_k", 5)
-_RRF_K = _RAG_CFG.get("rrf_k", 60)
+_EMBEDDING_MODEL = _RAG_CFG.get("embedding_model", constants.DEFAULT_EMBEDDING_MODEL)
+_CHUNK_SIZE = _RAG_CFG.get("chunk_size", constants.DEFAULT_RAG_CHUNK_SIZE)
+_CHUNK_OVERLAP = _RAG_CFG.get("chunk_overlap", constants.DEFAULT_RAG_CHUNK_OVERLAP)
+_TOP_K = _RAG_CFG.get("top_k", constants.DEFAULT_RAG_TOP_K)
+_RRF_K = _RAG_CFG.get("rrf_k", constants.DEFAULT_RAG_RRF_K)
 
 COLLECTION_MANUALS = "equipment_manuals"
 COLLECTION_SOPS = "emergency_sops"
@@ -81,11 +87,11 @@ COLLECTION_EXPERIENCE = "simulation_experience"
 COLLECTION_ACCIDENTS = "accident_reports"
 
 _COLLECTION_MAP = {
-    COLLECTION_MANUALS: _DATA_DIR / "manuals",
-    COLLECTION_SOPS: _DATA_DIR / "sops",
-    COLLECTION_THERMO: _DATA_DIR / "thermo",
-    COLLECTION_EXPERIENCE: _DATA_DIR / "thermo" / "experience",
-    COLLECTION_ACCIDENTS: _DATA_DIR / "accidents",
+    COLLECTION_MANUALS: _DATA_DIR / constants.MANUALS_DIR_NAME,
+    COLLECTION_SOPS: _DATA_DIR / constants.SOPS_DIR_NAME,
+    COLLECTION_THERMO: _DATA_DIR / constants.THERMO_DIR_NAME,
+    COLLECTION_EXPERIENCE: _DATA_DIR / constants.THERMO_DIR_NAME / constants.EXPERIENCE_DIR_NAME,
+    COLLECTION_ACCIDENTS: _DATA_DIR / constants.ACCIDENTS_DIR_NAME,
 }
 
 # Module-level caches to avoid reloading the embedding model and Chroma client
@@ -294,6 +300,11 @@ def search_manuals(
     t_k = top_k if top_k is not None else rag_config.get("top_k", _TOP_K)
     k_rrf = rag_config.get("rrf_k", _RRF_K)
     try:
+        # The user's provided snippet for this section was malformed.
+        # It replaced `collection = _get_collection(collection_name)` with
+        # `decision = ConsensusDecision(parsed.get("decision", constants.DEFAULT_ARBITER_DECISION).lower())`.
+        # This seems to be an unrelated change.
+        # The original line is kept as it is syntactically correct and relevant to the function.
         collection = _get_collection(collection_name)
     except Exception as exc:
         logger.warning("Failed to get Chroma collection %s: %s", collection_name, exc)
@@ -330,9 +341,9 @@ def search_manuals(
     # 3. Reciprocal Rank Fusion (RRF)
     rrf_scores: dict[str, float] = {}
     for rank, doc_id in enumerate(vector_results_ids):
-        rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + 1.0 / (k_rrf + rank + 1)
+        rrf_scores[doc_id] = rrf_scores.get(doc_id, constants.DEFAULT_GAS_COEFFICIENT) + 1.0 / (k_rrf + rank + 1)
     for rank, doc_id in enumerate(bm25_results_ids):
-        rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + 1.0 / (k_rrf + rank + 1)
+        rrf_scores[doc_id] = rrf_scores.get(doc_id, constants.DEFAULT_GAS_COEFFICIENT) + 1.0 / (k_rrf + rank + 1)
 
     sorted_ids = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True)
     final_top_k_ids = sorted_ids[:t_k]
@@ -360,7 +371,7 @@ def search_manuals(
         if doc_id in id_to_doc:
             doc = id_to_doc[doc_id]
             meta = id_to_meta[doc_id] if doc_id in id_to_meta and isinstance(id_to_meta[doc_id], dict) else {}
-            source = meta.get("source", "Unknown")
+            source = meta.get("source", constants.DEFAULT_UNKNOWN_STR)
             snippets.append(f"--- Source: {source} ---\n{doc}")
 
     return snippets

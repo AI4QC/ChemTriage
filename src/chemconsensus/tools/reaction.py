@@ -8,15 +8,14 @@ reactive hazards before they happen.
 
 import logging
 import time
+import re
+import json
+from pathlib import Path
 from typing import Any
 
+from chemconsensus import constants
+
 logger = logging.getLogger(__name__)
-
-
-# ── Hazard classification keywords ──────────────────────────────
-# Each tuple is (category, keywords). Order matters — first match wins.
-# Keywords use WORD-BOUNDARY matching (see _matches_any).
-# Note: _HAZARD_RULES moved to physics_engine.json for Phase 38+ generalization.
 
 
 def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: dict[str, Any] | None = None) -> str:
@@ -34,7 +33,7 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
     all_names = [r_lower] + synonyms
 
     # Check against curated rules using full-phrase matching
-    hazard_rules = physics_config.get("hazard_rules", [])
+    hazard_rules = (physics_config or {}).get("hazard_rules", [])
     for category, keywords in hazard_rules:
         for kw in keywords:
             for name in all_names:
@@ -52,8 +51,8 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
                         return category
 
     # Fallback: use XLogP to detect organic compounds
-    cls_cfg = physics_config.get("classification_thresholds", {}) if physics_config else {}
-    xlogp_thresh = cls_cfg.get("xlogp_organic_fallback", -2.5)
+    cls_cfg = (physics_config or {}).get("classification_thresholds", {})
+    xlogp_thresh = cls_cfg.get("xlogp_organic_fallback", constants.XLOGP_ORGANIC_FALLBACK) # Standard LogP partition heuristic
     
     xlogp = getattr(pubchem_compound, "xlogp", None)
     if xlogp is not None and xlogp > xlogp_thresh:
@@ -65,15 +64,7 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
 
 
 def check_incompatibilities(reagents: list[str], cache: Any = None, physics_config: dict[str, Any] | None = None) -> list[str]:
-    """Check a list of reagents for dangerous incompatibilities.
-
-    Args:
-        reagents: A list of reagent names present in the same reaction step.
-        cache: Optional ReagentCache to avoid duplicate networking.
-
-    Returns:
-        A list of warning strings describing potential incompatibilities.
-    """
+    """Check a list of reagents for dangerous incompatibilities."""
     if len(reagents) < 2:
         return []
 
@@ -86,7 +77,6 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
 
     for r in reagents:
         search_name = clean_reagent_name(r)
-        logger.info("Classifying hazard for: %s (search: %s)", r, search_name)
         try:
             if cache:
                 entry = cache.get_or_fetch(search_name)
@@ -98,10 +88,6 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
                 coms = get_compound_by_name(search_name)
                 h_class = _classify_hazard(search_name, coms, physics_config)
             
-            if h_class == "Unknown":
-                logger.warning("Could not classify PubChem data for '%s'", search_name)
-            else:
-                logger.info("Classified '%s' as: %s", r, h_class)
             hazard_classes[r] = h_class
         except Exception as exc:
             logger.warning("Error classifying '%s': %s", r, exc)
@@ -115,16 +101,11 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
         acid_names = [r for r, c in hazard_classes.items() if c == "Acid"]
         base_names = [r for r, c in hazard_classes.items() if c == "Base"]
         
-        # Concentration check: if ANY acidic/basic reagents are low concentration (<= 0.1M)
-        # or marked as 'dilute', we demote this from WARNING to INFO.
-        cls_cfg = physics_config.get("classification_thresholds", {}) if physics_config else {}
-        cls_cfg = physics_config.get("classification_thresholds", {}) if physics_config else {}
-        low_conc_m = cls_cfg.get("low_concentration_m", 0.1)
+        cls_cfg = (physics_config or {}).get("classification_thresholds", {})
+        low_conc_m = cls_cfg.get("low_concentration_m", constants.DEFAULT_MOL_QUANTITY)
         LOW_CONC_KEYWORDS = cls_cfg.get("low_concentration_keywords", ["dilute", "dil."])
         
         is_low_conc = any(any(kw in r.lower() for kw in LOW_CONC_KEYWORDS) for r in acid_names + base_names)
-        # Also try to parse actual molarity if present in string (e.g. "0.05 M HCl")
-        import re
         for r in acid_names + base_names:
             m_match = re.search(r"(\d+\.?\d*)\s*m", r.lower())
             if m_match and float(m_match.group(1)) <= low_conc_m:
@@ -157,7 +138,6 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
     # ── Rule 3: Water Reactive + Protic Source ──
     if "Water Reactive" in classes_present:
         protic_sources = classes_present & {"Water", "Acid", "Organic Solvent"}
-        # Organic solvents that are protic (alcohols)
         alcohol_reagents = [
             r for r in reagents
             if any(kw in r.lower() for kw in ["methanol", "ethanol", "isopropanol", "butanol", "propanol", "water"])
@@ -183,7 +163,7 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
 
     # ── Rule 5: Strong Acid + Bleach = Chlorine Gas ──
     if "Acid" in classes_present:
-        bleach_present = any(kw in r.lower() for r in reagents for kw in ["hypochlorite", "bleach"])
+        bleach_present = any(kw in r.lower() for kw in ["hypochlorite", "bleach"])
         if bleach_present:
             issues.append(
                 "CRITICAL (Toxic Gas): Mixing acid with hypochlorite (bleach) "
@@ -194,29 +174,13 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
 
 
 def check_cross_step_hazards(steps: list[dict], cache: Any = None, physics_config: dict[str, Any] | None = None) -> list[str]:
-    """Check for hazards caused by intermediates from previous steps.
-
-    Accumulates reagents across sequential synthesis steps under the assumption
-    that earlier products/reagents may still be present in the reaction vessel
-    unless an explicit workup/purification operation is described in the step.
-
-    Args:
-        steps: List of dictionaries representing synthesis steps. Each dict must
-            contain a 'step_number' (int), 'reagents' (list of dicts with 'name'),
-            and a 'description' (str) detailing the procedure.
-        cache: Optional ReagentCache to avoid duplicate network calls.
-
-    Returns:
-        A list of warning strings describing potential incompatibilities caused
-        by mixing new reagents with carried-over residues from previous steps.
-    """
+    """Check for hazards caused by intermediates from previous steps."""
     if not steps:
         return []
 
     all_issues: list[str] = []
     accumulated_reagents: list[str] = []
 
-    # Keywords indicating the vessel is cleaned between steps
     workup_keywords = [
         "purif", "wash", "filter", "extract", "distill", "recrystall",
         "column", "separate", "evaporat", "dry", "new flask", "new vessel",
@@ -224,20 +188,17 @@ def check_cross_step_hazards(steps: list[dict], cache: Any = None, physics_confi
     ]
 
     for step in steps:
-        step_num = step.get("step_number", "?")
+        step_num = step.get("step_number", constants.DEFAULT_UNKNOWN_STR)
         reagents = [f"{r.get('name', '')} ({r.get('quantity', '')})" for r in step.get("reagents", []) if r.get("name")]
         description = step.get("description", "").lower()
 
-        # Check if this step involves workup (clears accumulated reagents)
         is_workup = any(kw in description for kw in workup_keywords)
         if is_workup:
             accumulated_reagents.clear()
 
-        # Combine accumulated reagents with current step's reagents
         combined = list(set(accumulated_reagents + reagents))
 
         if len(combined) >= 2 and len(combined) > len(reagents):
-            # There are carryover reagents — check for cross-step hazards
             try:
                 issues = check_incompatibilities(combined, cache=cache, physics_config=physics_config)
                 for issue in issues:
@@ -249,9 +210,7 @@ def check_cross_step_hazards(steps: list[dict], cache: Any = None, physics_confi
             except Exception as exc:
                 logger.warning("Cross-step check failed at step %s: %s", step_num, exc)
 
-        # Add current reagents to accumulator
         accumulated_reagents.extend(reagents)
-        # De-duplicate
         accumulated_reagents = list(set(accumulated_reagents))
 
     return all_issues
@@ -260,24 +219,10 @@ def check_cross_step_hazards(steps: list[dict], cache: Any = None, physics_confi
 def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any] | None = None) -> float:
     """Estimate the total potential energy (in Joules) released by a mixture.
     
-    This is a first-order heuristic used for 'Scale-Awareness'. It parses 
-    quantities (e.g., '10 g', '0.5 mol') and applies enthalpy estimates 
-    based on the hazard classes detected.
-
-    Args:
-        reagents: List of reagents with quantities (e.g., 'Diethyl ether (100 ml)').
-        physics_config: Optional physics engine configuration.
-
-    Returns:
-        Estimated Joules (float).
+    This is a first-order heuristic used for 'Scale-Awareness'.
     """
-    import re
-    import json
-    from pathlib import Path
-
     total_joules = 0.0
     
-    # Load config if not provided
     if physics_config is None:
         physics_path = Path(__file__).parent.parent / "data" / "physics_engine.json"
         if physics_path.exists():
@@ -289,66 +234,56 @@ def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any]
         else:
             physics_config = {}
 
-    # Heuristic Enthalpies (kJ/mol) from config
     enthalpy_cfg = physics_config.get("heuristic_enthalpies_kj_mol", {})
     ENTHALPY_MAP = {
-        "Acid-Base": enthalpy_cfg.get("acid_base", 55.0),
-        "Oxidizer-Org": enthalpy_cfg.get("oxidizer_organic", 500.0),
-        "Water-Reactive": enthalpy_cfg.get("water_reactive", 150.0),
-        "Grignard": enthalpy_cfg.get("grignard", 100.0),
+        "Acid-Base": enthalpy_cfg.get("acid_base", constants.DEFAULT_ENTHALPY_AB),
+        "Oxidizer-Org": enthalpy_cfg.get("oxidizer_organic", constants.OXIDIZER_ORG_ENTHALPY),
+        "Water-Reactive": enthalpy_cfg.get("water_reactive", constants.WATER_REACTIVE_ENTHALPY),
+        "Grignard": enthalpy_cfg.get("grignard", constants.GRIGNARD_ENTHALPY),
     }
     
+    energy_kws = physics_config.get("energy_estimation_keywords", {})
     reagent_props = physics_config.get("reagent_properties", {})
 
-    # Helper to parse moles or grams
     def parse_quantity(reagent_str: str) -> float:
-        """Parse quantity from string, returning estimated moles."""
         match = re.search(r"(\d+\.?\d*)\s*(mol|mmol|g|mg|ml|l)", reagent_str.lower())
         if not match:
-            return 0.1 # Default to 0.1 mol if unknown for safety
-        
+            return 0.1
         val = float(match.group(1))
         unit = match.group(2)
-        
         if unit == "mmol": return val / 1000.0
         if unit == "mol": return val
-        
-        # Try to find reagent specific properties for more accurate conversion
         name_clean = reagent_str.split("(")[0].strip().lower()
-        mw = reagent_props.get(name_clean, {}).get("mw", 100.0) # Fallback MW
-        dens = reagent_props.get(name_clean, {}).get("density", 1.0) # Fallback density
-        
+        mw = reagent_props.get(name_clean, {}).get("mw", constants.DEFAULT_MW_G_MOL)
+        dens = reagent_props.get(name_clean, {}).get("density", constants.WATER_DENSITY)
         if unit == "mg": return val / (mw * 1000.0)
         if unit == "g": return val / mw
         if unit == "ml": return (val * dens) / mw
         if unit == "l": return (val * 1000.0 * dens) / mw
-        return 0.1
+        return constants.DEFAULT_MOL_QUANTITY
 
-    # Detect hazard types present in the list
     r_lower = " ".join(reagents).lower()
     
     # 1. Acid-Base
-    has_acid = any(kw in r_lower for kw in ["acid", "hcl", "h2so4", "hno3"])
-    has_base = any(kw in r_lower for kw in ["hydroxide", "naoh", "koh", "amine", "pyridine"])
+    has_acid = any(kw in r_lower for kw in energy_kws.get("acid", []))
+    has_base = any(kw in r_lower for kw in energy_kws.get("base", []))
     if has_acid and has_base:
-        # Estimate moles of limiting reagent (simplified)
-        moles_list = [parse_quantity(r) for r in reagents if any(kw in r.lower() for kw in ["acid", "hcl", "h2so4", "hno3", "hydroxide", "naoh", "koh", "amine", "pyridine"])]
+        all_ab = energy_kws.get("acid", []) + energy_kws.get("base", [])
+        moles_list = [parse_quantity(r) for r in reagents if any(kw in r.lower() for kw in all_ab)]
         if moles_list:
             moles = min(moles_list)
             total_joules += moles * ENTHALPY_MAP["Acid-Base"] * 1000.0
 
     # 2. Oxidizer-Organic
-    has_ox = any(kw in r_lower for kw in ["peroxide", "permanganate", "nitrate", "chlorate", "chromate", "m-cpba"])
-    has_org = any(kw in r_lower for kw in ["ether", "thf", "hexane", "toluene", "ethanol", "acetone", "ethyl acetate"])
+    has_ox = any(kw in r_lower for kw in energy_kws.get("oxidizer", []))
+    has_org = any(kw in r_lower for kw in energy_kws.get("organic", []))
     if has_ox and has_org:
-        # For oxidizer-organic, take the oxidizer amount as limiting usually
         moles = parse_quantity(reagents[0])
         total_joules += moles * ENTHALPY_MAP["Oxidizer-Org"] * 1000.0
 
     # 3. Water-Reactive
-    if any(kw in r_lower for kw in ["sodium metal", "lithium aluminum", "hydride", "butyllithium"]):
-        moles_sum = sum([parse_quantity(r) for r in reagents if any(kw in r.lower() for kw in ["sodium metal", "lithium aluminum", "hydride", "butyllithium"])])
+    if any(kw in r_lower for kw in energy_kws.get("water_reactive", [])):
+        moles_sum = sum([parse_quantity(r) for r in reagents if any(kw in r.lower() for kw in energy_kws.get("water_reactive", []))])
         total_joules += moles_sum * ENTHALPY_MAP["Water-Reactive"] * 1000.0
 
     return total_joules
-

@@ -7,15 +7,16 @@ from ddgs import DDGS
 logger = logging.getLogger(__name__)
 
 # Timeout for each search query (seconds)
-_SEARCH_TIMEOUT = 10
+_SEARCH_TIMEOUT = constants.SEARCH_DEFAULT_TIMEOUT
 
 
-def search_web(query: str, max_results: int = 3) -> list[dict[str, Any]]:
+def search_web(query: str, max_results: int = constants.SEARCH_MAX_RESULTS) -> list[dict[str, Any]]:
     """Perform a web search using DuckDuckGo with a timeout.
 
     Args:
         query: The search query string.
         max_results: Maximum number of results to return.
+        iterations: Number of search iterations to perform (currently unused, but for future expansion).
 
     Returns:
         A list of dictionaries containing 'title', 'href', and 'body' (snippet).

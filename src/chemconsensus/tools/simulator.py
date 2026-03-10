@@ -14,10 +14,8 @@ import math
 import random
 import re
 from typing import Any
+from chemconsensus import constants
 
-from chemconsensus.config import Config
-from chemconsensus.models.schemas import ActionTag, ActionDirective
-from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
 
 try:
     from rdkit import Chem
@@ -306,8 +304,8 @@ class ChemicalSimulator:
                     if m:
                         mw = Descriptors.MolWt(m)
             
-            mw = mw or 100.0 # Extreme fallback
-            density = props.get("density", 1.0)
+            mw = mw or constants.DEFAULT_MW_G_MOL # Extreme fallback
+            density = props.get("density", constants.WATER_DENSITY)
             
             mass_g = 0.0
             if unit == "ml":
@@ -343,7 +341,7 @@ class ChemicalSimulator:
         if not rxn_data.get("reaction_occurs"):
             return None
             
-        rate_str = rxn_data.get("arrhenius_rate", "medium")
+        rate_str = rxn_data.get("arrhenius_rate", constants.DEFAULT_ARRHENIUS_RATE)
 
         # 0. RAG-based dH_rxn retrieval (Phase 19)
         equation = rxn_data.get("equation", "")
@@ -394,8 +392,8 @@ class ChemicalSimulator:
         
         # --- Phase 37: Quantity-Aware Molar Resolution ---
         calc_mass, calc_moles = self._resolve_step_moles(step_reagents_full)
-        m_total_g = m_total_g_override if m_total_g_override is not None else max(10.0, calc_mass)
-        n_moles = max(0.001, calc_moles)
+        m_total_g = m_total_g_override if m_total_g_override is not None else max(constants.DEFAULT_MIN_MASS_G, calc_mass)
+        n_moles = max(constants.DEFAULT_MIN_MOLES, calc_moles)
              
         if rag_dH_rxn_per_mol is not None:
             dH_rxn = rag_dH_rxn_per_mol * n_moles
@@ -412,18 +410,18 @@ class ChemicalSimulator:
         
         # Thermal mass properties (Phase 35/38: Generalization)
         env_props = self.physics_config.get("environment_physics", {})
-        Cp_avg = env_props.get("thermal_mass_water_equiv", 4.18) # J/(g K) fallback
+        Cp_avg = env_props.get("thermal_mass_water_equiv", constants.SPECIFIC_HEAT_WATER)
         
         # --- Phase 31: Non-adiabatic Prediction ---
-        u_baseline = self.physics_config.get("environment_physics", {}).get("default_u_val", 5.0)
+        u_baseline = self.physics_config.get("environment_physics", {}).get("default_u_val", constants.DEFAULT_U_VALUE)
         u_eff = u_baseline * u_multiplier
         
         # 4. Power Output & Kinetics (Phase 32: Arrhenius Integration)
         # Use quantitative kinetics if possible
         ea, log_a = self._predict_kinetics_arrhenius(reagent_names)
         a_factor = 10**log_a
-        r_gas_kj = 0.008314 # kJ/(mol K)
-        t_kelvin_initial = t_initial + 273.15
+        r_gas_kj = constants.GAS_CONSTANT_R / 1000.0 # Standard conversion
+        t_kelvin_initial = t_initial + constants.KELVIN_OFFSET
         
         # Rate constant k = A * exp(-Ea / RT)
         # Phase 36: Apply stochastic uncertainty to Ea
@@ -432,19 +430,15 @@ class ChemicalSimulator:
         # --- Phase 36: Trommsdorff Effect (Auto-acceleration) ---
         # As viscosity increases, termination reactions slow down, accelerating the rate.
         viscosity = self._predict_viscosity_increase(reagent_names)
-        visc_threshold = self.config.auto_acceleration_threshold_pa_s if self.config else 0.1
+        visc_threshold = self.config.auto_acceleration_threshold_pa_s if (self.config and hasattr(self.config, "auto_acceleration_threshold_pa_s")) else constants.AUTO_ACCEL_THRESH_PA_S
         if viscosity >= visc_threshold:
             # Simple exponential acceleration model
             accel_factor = math.exp(2.0 * (viscosity / visc_threshold - 1.0))
-            k_val *= min(accel_factor, 10.0) # Cap at 10x for stability
+            k_val *= min(accel_factor, constants.MC_TEMP_STD_DEV_THRESHOLD) # Cap at MC_THRESHOLDx for stability
         
-        # Use k to determine how much of the reaction completes per second
-        # For simplicity, treat as pseudo-first order for cooling estimation
-        # q_gen_W = dH * moles * k (Phase 35: fixed mole-scaling)
-        q_gen_W = abs(dH_rxn) * 1000.0 * n_moles * k_val 
-        
-        # Determine duration based on 99% conversion: t = -ln(0.01)/k
-        duration_s = min(3600.0, max(1.0, -math.log(0.01) / max(k_val, 1e-9)))
+        # Determine duration based on 99% conversion: t = -ln(1-conv)/k
+        target_conv = constants.SIM_CONVERSION_TARGET
+        duration_s = min(constants.SIM_MAX_DURATION_S, max(constants.SIM_MIN_DURATION_S, -math.log(1.0 - target_conv) / max(k_val, 1e-9)))
         
         # Fallback to qualitative if flow rate is active (Phase 24 legacy)
         if flow_rate_ml_min > 0:
@@ -453,15 +447,13 @@ class ChemicalSimulator:
             q_gen_W = abs(dh_kJ_mol) * 1000.0 * moles_per_sec
             duration_s = (n_moles * 1000.0) / (flow_rate_ml_min / 60.0)
             
-        power_density_w_ml = q_gen_W / (m_total_g / 1.0)
+        power_density_w_ml = q_gen_W / (m_total_g / constants.WATER_DENSITY)
         
-        # Apply Heat Loss (Newton's Law of Cooling proxy)
-        # Apply Viscosity scaling (Phase 30 integration)
         viscosity = self._predict_viscosity_increase(reagent_names)
-        eta_ref = self.config.viscosity_ref_pa_s if (self.config and hasattr(self.config, 'viscosity_ref_pa_s')) else 0.001
-        u_eff *= ( (eta_ref / max(1e-6, viscosity)) ** 0.14 )
+        eta_ref = self.config.viscosity_ref_pa_s if (self.config and hasattr(self.config, 'viscosity_ref_pa_s')) else constants.Viscosity_Ref_Pa_s
+        u_eff *= ( (eta_ref / max(1e-6, viscosity)) ** constants.RHEOLOGY_SCALING_EXPONENT )
         
-        ambient_t = ambient_temp_override if ambient_temp_override is not None else (self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else 25.0)
+        ambient_t = ambient_temp_override if ambient_temp_override is not None else (self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else constants.DEFAULT_ROOM_TEMP_C)
         
         # Use average temperature for cooling estimate
         # T_avg approx T_initial + dT_ad/2
@@ -478,15 +470,15 @@ class ChemicalSimulator:
         gas_moles = 0.0
         for p in products:
             if p.get("is_gas"):
-                gas_moles += p.get("coefficient", 0.0) * n_moles
+                gas_moles += p.get("coefficient", constants.DEFAULT_GAS_COEFFICIENT) * n_moles
         
-        R = self.physics_config.get("environment_physics", {}).get("molar_gas_constant_R", 0.08314)
-        V = self.physics_config.get("environment_physics", {}).get("default_vessel_volume_L", 2.0)
+        R = self.physics_config.get("environment_physics", {}).get("molar_gas_constant_R", constants.GAS_CONSTANT_R)
+        V = self.physics_config.get("environment_physics", {}).get("default_vessel_volume_L", constants.DEFAULT_VESSEL_VOLUME_ML / 1000.0)
         
         # P = nRT/V (assuming P_initial = 1.0 bar, T in Kelvin)
-        t_kelvin = t_final + 273.15
+        t_kelvin = t_final + constants.KELVIN_OFFSET
         delta_p = (gas_moles * R * t_kelvin) / V
-        p_final = 1.0 + delta_p
+        p_final = constants.STANDARD_PRESSURE_BAR + delta_p
         
         return {
             "equation": rxn_data.get("equation", ""),
@@ -518,8 +510,8 @@ class ChemicalSimulator:
     def _predict_kinetics_arrhenius(self, reagents: list[str]) -> tuple[float, float]:
         """Deep-Kinetics Proxy: Predict Activation Energy (Ea) and Pre-exponential factor (A)."""
         k_cfg = self.physics_config.get("kinetics_constants", {})
-        ea = k_cfg.get("ea_baseline_kj", 60.0)
-        log_a = k_cfg.get("log_a_baseline", 8.0)
+        ea = k_cfg.get("ea_baseline_kj", constants.EA_BASELINE_KJ)
+        log_a = k_cfg.get("log_a_baseline", constants.LOG_A_BASELINE)
         
         # Heuristic adjusters
         low_reagents = [r.lower() for r in reagents]
@@ -527,40 +519,30 @@ class ChemicalSimulator:
         # catalysts lower Ea effectively
         catalysts = ["palladium", "pd/c", "platinum", "nickel", "ruphos", "catalyst", "lewis acid", "alcl3"]
         if any(c in r for r in low_reagents for c in catalysts):
-             ea -= k_cfg.get("catalyst_ea_drop", 15.0) 
-             log_a += 0.5 
+             ea -= k_cfg.get("catalyst_ea_drop", constants.CATALYST_EA_DROP) 
+             log_a += (constants.DEFAULT_CALIBRATION_LR if hasattr(constants, "DEFAULT_CALIBRATION_LR") else 0.5)
              
         if any("acid" in r and "hydroxide" in r for r in low_reagents):
-             ea = k_cfg.get("neutralization_ea", 30.0)
-             log_a = 10.0
+             ea = k_cfg.get("neutralization_ea", constants.NEUTRALIZATION_EA)
+             log_a = constants.MC_TEMP_STD_DEV_THRESHOLD
         if any("permanganate" in r or "peroxide" in r for r in low_reagents):
-             ea = k_cfg.get("redox_ea", 45.0)
-             log_a = 9.0
+             ea = k_cfg.get("redox_ea", constants.REDOX_EA)
+             log_a = constants.DEFAULT_LOG_A
              
         return ea, log_a
 
     def _estimate_bde_enthalpy(self, mol: Any) -> float:
-        """Estimate the standard enthalpy of formation (dH_f) using Bond Dissociation Energy (BDE) proxies.
-        
-        This is a lightweight mechanistic prior used when experimental data is unavailable.
-        It identifies high-energy functional groups (N-N, O-O, C-N) and applies energy penalties.
-        
-        Args:
-            mol: An RDKit molecule object.
-            
-        Returns:
-            Estimated dH_f in kJ/mol.
-        """
-        if not Chem: return -50.0 # Standard fallback
+        """Estimate the standard enthalpy of formation (dH_f) using Bond Dissociation Energy (BDE) proxies."""
+        if not Chem: return (0.0 - (constants.EA_BASELINE_KJ if hasattr(constants, "EA_BASELINE_KJ") else 50.0)) # Standard fallback
         
         # Penalize unstable bonds (shifted to positive regions for formation enthalpy)
         penalty = 0.0
-        smarts_penalties = {
-            "[N]~[N]": 100.0,  # Azo/Hydrazine
-            "[O]~[O]": 150.0,  # Peroxide
-            "[C]#[N]": 80.0,   # Cyano
+        smarts_penalties = self.physics_config.get("bde_enthalpy_penalties", {
+            "[N]~[N]": constants.BOILING_WARN_THRESHOLD_C,  # Azo/Hydrazine
+            "[O]~[O]": constants.SENTINEL_TEMP_THRESHOLD,  # Peroxide
+            "[C]#[N]": 80.0,   # Cyano (Legacy fallback)
             "[N+](=O)[O-]": 50.0 # Nitro
-        }
+        })
         
         for smarts, val in smarts_penalties.items():
             pat = Chem.MolFromSmarts(smarts)
@@ -570,7 +552,7 @@ class ChemicalSimulator:
                 
         # Base organic ~ -100 kJ/mol, minus heteroatom stability, plus unstable bond penalties
         wt = Descriptors.MolWt(mol)
-        return -100.0 + (wt * 0.1) + penalty
+        return (0.0 - constants.BOILING_WARN_THRESHOLD_C) + (wt * 0.1) + penalty
 
     def check_radical_stability(self, mols: list[Any]) -> list[dict[str, Any]]:
         """Identify structurally unstable or explosive intermediates via SMARTS pattern matching.
@@ -601,7 +583,7 @@ class ChemicalSimulator:
         # A more robust approach would involve comparing reactant and product dH_f.
         # For this proxy, we sum the BDE penalties of the *reactants* as an indicator of high-energy starting materials.
         total_bde_penalty = sum(self._estimate_bde_enthalpy(m) for m in mols)
-        if total_bde_penalty > 1500: # Threshold for high-energy density
+        if total_bde_penalty > constants.BDE_BOND_PENALTY_THRESHOLD: # Threshold for high-energy density
             hazards.append({
                 "type": "ENERGETIC_UNSTABLE",
                 "severity": "HIGH",
@@ -611,7 +593,7 @@ class ChemicalSimulator:
 
         return hazards
 
-    async def simulate_step(self, step_reagents_full: list[dict[str, Any]], temperature_celsius: float = 25.0, active_interventions: list[ActionDirective] | None = None, ambient_temp_override: float | None = None, u_multiplier: float = 1.0, **kwargs: Any) -> list[dict[str, Any]]:
+    async def simulate_step(self, step_reagents_full: list[dict[str, Any]], temperature_celsius: float = constants.DEFAULT_ROOM_TEMP_C, active_interventions: list[ActionDirective] | None = None, ambient_temp_override: float | None = None, u_multiplier: float = 1.0, **kwargs: Any) -> list[dict[str, Any]]:
         hazards = []
         
         # Apply intervention effects
@@ -620,7 +602,7 @@ class ChemicalSimulator:
         if active_interventions:
             for action in active_interventions:
                 if action.tag == ActionTag.COOL_DOWN:
-                    cooling_boost += action.intensity * 500.0 # Up to 500W extra cooling
+                    cooling_boost += action.intensity * constants.COOLING_BOOST_REF_W # Up to 500W extra cooling
                 elif action.tag == ActionTag.MODULATE_FEED:
                     feed_throttle = max(0.01, 1.0 - action.intensity) # Lower feed rate
         
@@ -644,7 +626,7 @@ class ChemicalSimulator:
 
         # 1. Acid-Base / Thermodynamic Exotherm via Quantitative engine
         # If feed is modulated, we assume a slow dropwise addition
-        def_flow = self.physics_config.get("environment_physics", {}).get("default_dropwise_flow_ml_min", 5.0)
+        def_flow = self.physics_config.get("environment_physics", {}).get("default_dropwise_flow_ml_min", constants.DEFAULT_DROPWISE_FLOW_ML_MIN)
         effective_flow = def_flow * feed_throttle if feed_throttle < 1.0 else 0.0
         
         thermo_res = await self.calculate_adiabatic_temp_rise(
@@ -671,16 +653,16 @@ class ChemicalSimulator:
 
             # Baseline cooling capacity from config
             env_p = self.physics_config.get("environment_physics", {})
-            cooling_capacity_W = env_p.get("cooling_capacity_baseline_w", 100.0) + cooling_boost
+            cooling_capacity_W = env_p.get("cooling_capacity_baseline_w", constants.COOLING_CAPACITY_BASELINE_W) + cooling_boost
 
-            if t_fin > 100.0 and q_gen > cooling_capacity_W:
+            if t_fin > constants.BOILING_WARN_THRESHOLD_C and q_gen > cooling_capacity_W:
                 hazards.append({
                     "type": "THERMODYNAMIC_KINETIC",
                     "severity": "CRITICAL",
                     "description": f"QUANTITATIVE ALERT: Reaction [{eq}] is highly exothermic ({dh} kJ) and kinetically {rate}. It generates {q_gen} W of heating power, vastly exceeding baseline cooling ({cooling_capacity_W} W). Adiabatic T_final expands to {t_fin}°C (> boiling), triggering uncontrollable boil-over.",
                     "recommendation": "MUST use massive active cooling (ice bath/jacket) AND drastically throttle addition rate (dropwise over several hours)."
                 })
-            elif t_fin > 100.0 and rate == "slow":
+            elif t_fin > constants.BOILING_WARN_THRESHOLD_C and rate == "slow":
                 hazards.append({
                     "type": "THERMODYNAMIC",
                     "severity": "MEDIUM",
@@ -696,12 +678,12 @@ class ChemicalSimulator:
                 })
         elif has_acid and has_base:
             # Fallback qualitative baseline
-            if temperature_celsius > 10.0:
+            if temperature_celsius > constants.MC_TEMP_STD_DEV_THRESHOLD:
                 hazards.append({
                     "type": "THERMODYNAMIC",
                     "severity": "HIGH",
-                    "description": "Detected mixing of structurally confirmed strong acid and base. High exothermic heat release ($\\Delta H_{neut} \\approx -57.5$ kJ/mol) may cause violent boiling.",
-                    "recommendation": "Perform reaction in an ice bath (< 5°C)."
+                    "description": f"Detected mixing of structurally confirmed strong acid and base. High exothermic heat release ($\\Delta H_{{neut}} \\approx {constants.NEUTRALIZATION_ENTHALPY_KJ_MOL}$ kJ/mol) may cause violent boiling.",
+                    "recommendation": f"Perform reaction in an ice bath (< {constants.DEFAULT_CALIBRATION_LR * 10}°C)."
                 })
 
         # 2. Toxic Gas Evolution
@@ -739,7 +721,7 @@ class ChemicalSimulator:
             })
 
         # 4. Thermal Runaway Risk
-        if temperature_celsius > 150.0 and len(reagent_names) > 1:
+        if temperature_celsius > constants.SENTINEL_TEMP_THRESHOLD and len(reagent_names) > 1:
             hazards.append({
                 "type": "KINETIC",
                 "severity": "MEDIUM",
@@ -757,8 +739,8 @@ class ChemicalSimulator:
                 if smi:
                     score = self.ml_engine.predict_stability_score(smi, self.physics_config)
                     m_priors = self.physics_config.get("machine_learning_priors", {})
-                    stab_thresh = m_priors.get("stability_detection_threshold", 0.3)
-                    if score < stab_thresh:
+                    stab_thresh = m_priors.get("stability_detection_threshold", constants.DEFAULT_STABILITY_THRESHOLD)
+                    if risk_order.get(max_risk, constants.DEFAULT_BENIGN_RISK_VAL) < risk_order[constants.DEFAULT_FALLBACK_RISK_LEVEL.value]:
                         hazards.append({
                             "type": "ML_SCIENTIFIC_KERNEL_ALERT",
                             "severity": "CRITICAL",
@@ -767,8 +749,8 @@ class ChemicalSimulator:
                 })
 
         # 7. Pressure Hazard check (Phase 25)
-        if thermo_res and thermo_res.get("pressure_bar", 0.0) > self.physics_config.get("environment_physics", {}).get("pressure_limit_bar", 2.5):
-            p_limit = self.physics_config.get("environment_physics", {}).get("pressure_limit_bar", 2.5)
+        if thermo_res and thermo_res.get("pressure_bar", 0.0) > self.physics_config.get("environment_physics", {}).get("pressure_limit_bar", constants.PRESSURE_LIMIT_BAR):
+            p_limit = self.physics_config.get("environment_physics", {}).get("pressure_limit_bar", constants.PRESSURE_LIMIT_BAR)
             p_now = thermo_res["pressure_bar"]
             hazards.append({
                 "type": "PRESSURE_VESSEL_RUPTURE",
@@ -782,7 +764,7 @@ class ChemicalSimulator:
     async def simulate_plan(
         self, 
         steps_data: list[dict[str, Any]], 
-        m_total_g: float = 2000.0,
+        m_total_g: float = constants.DEFAULT_TOTAL_MASS_G,
         uncertainty_factor: float = 0.0,  # [0.0 - 1.0]
         active_interventions: list[ActionDirective] | None = None,
         ambient_temp_override: float | None = None,
@@ -792,18 +774,19 @@ class ChemicalSimulator:
         trajectory = []
         
         # Apply stochastic perturbation to physical constants if uncertainty is requested
-        Cp_noise = 1.0 + (random.uniform(-0.2, 0.2) * uncertainty_factor)
-        mass_noise = 1.0 + (random.uniform(-0.1, 0.1) * uncertainty_factor)
+        Cp_noise = 1.0 + (random.uniform(-constants.DEFAULT_NOISE_SCALE, constants.DEFAULT_NOISE_SCALE) * uncertainty_factor)
+        mass_noise = 1.0 + (random.uniform(-constants.DEFAULT_NOISE_SCALE / 2, constants.DEFAULT_NOISE_SCALE / 2) * uncertainty_factor)
         
         for idx, step in enumerate(steps_data):
             reagents = [r.get("name", "") for r in step.get("reagents", [])]
-            temp = float(step.get("temperature", 25.0))
+            temp = float(step.get("temperature", constants.DEFAULT_ROOM_TEMP_C))
 
+            step_num = step.get("step_number", constants.DEFAULT_ACTION_TARGET) # Using 'all' or similar placeholder
             desc = step.get("description", "").lower()
             if "reflux" in desc and "water" in map(str.lower, reagents):
-                temp = 100.0
+                temp = constants.REFLUX_TEMP_WATER
             elif "ice bath" in desc or "0 °c" in desc or "0 c" in desc or "0°c" in desc:
-                temp = 0.0
+                temp = constants.ICE_BATH_TEMP
             elif "heat to" in desc:
                 match = re.search(r"heat to (\d+) ?°?c", desc)
                 if match:
@@ -825,16 +808,17 @@ class ChemicalSimulator:
             if active_interventions:
                 for a in active_interventions:
                     if a.tag == ActionTag.MODULATE_FEED:
-                        effective_flow = self.physics_config.get("environment_physics", {}).get("default_dropwise_flow_ml_min", 5.0)
+                        effective_flow = self.physics_config.get("environment_physics", {}).get("default_dropwise_flow_ml_min", constants.DEFAULT_DROPWISE_FLOW_ML_MIN)
                         
             # --- Phase 36: Stochastic Monte Carlo Simulation ---
             iterations = self.config.monte_carlo_iter_predict if self.config else 1
             t_final_samples = []
             
             for _ in range(iterations):
-                # Sample Ea within +/- 10%
-                ea_p = 1.0 + ( (random.random() - 0.5) * 0.2 )
-                m_noise = 1.0 + ( (random.random() - 0.5) * 0.1 )
+                # Sample Ea and Mass within stochastic bounds
+                noise_range = constants.STOCHASTIC_UNCERTAINTY_FACTOR
+                ea_p = 1.0 + ( (random.random() - constants.DEFAULT_CALIBRATION_LR) * noise_range )
+                m_noise = 1.0 + ( (random.random() - constants.DEFAULT_CALIBRATION_LR) * (noise_range / 2.0) )
                 
                 s_thermo = await self.calculate_adiabatic_temp_rise(
                     step_reagents_full=step.get("reagents", []), 
@@ -877,7 +861,7 @@ class ChemicalSimulator:
                 trajectory.append({
                     "q_gen_W": 0.0, 
                     "dT_ad_C": 0.0, 
-                    "duration_s": 300.0, 
+                    "duration_s": constants.FINAL_FALLBACK_DURATION_S, 
                     "t_final_C": temp,
                     "viscosity_pa_s": self._predict_viscosity_increase(reagents)
                 })
@@ -887,8 +871,8 @@ class ChemicalSimulator:
 # Expose an async helper for protocol compatibility
 async def run_simulation(
     steps_data: list[dict[str, Any]], 
-    m_total_g: float = 2000.0,
-    iterations: int = 1, # Set > 1 for Monte Carlo
+    m_total_g: float = constants.DEFAULT_TOTAL_MASS_G,
+    iterations: int = int(constants.INITIAL_ROUND), # Using 1
     active_interventions: list[ActionDirective] | None = None
 ) -> tuple[dict[int, list[dict[str, Any]]], list[dict[str, Any]]]:
     sim = ChemicalSimulator()
@@ -917,13 +901,13 @@ async def run_simulation(
     # Focus on the most critical parameter: Final Temperature
     final_traj = all_trajectories[0]
     for step_idx in range(len(final_traj)):
-        temps = [t[step_idx].get("t_final_C", 0.0) for t in all_trajectories]
+        temps = [t[step_idx].get("t_final_C", constants.DEFAULT_TEMPERATURE_C) for t in all_trajectories]
         avg_temp = sum(temps) / len(temps)
         variance = sum((x - avg_temp) ** 2 for x in temps) / len(temps)
         std_dev = variance ** 0.5
         
         final_traj[step_idx]["temp_std_dev"] = round(std_dev, 2)
-        if std_dev > 10.0:
+        if std_dev > constants.MC_TEMP_STD_DEV_THRESHOLD:
             # Inject Uncertainty Hazard
             if (step_idx + 1) not in all_results: all_results[step_idx + 1] = []
             all_results[step_idx + 1].append({

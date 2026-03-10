@@ -33,12 +33,12 @@ def _get_pubchem_config():
 _P_CFG = _get_pubchem_config()
 
 # Timeout for API requests (seconds)
-REQUEST_TIMEOUT = _P_CFG.get("request_timeout", 15)
+REQUEST_TIMEOUT = _P_CFG.get("request_timeout", constants.PUBCHEM_REQUEST_TIMEOUT)
 
 # Thread-safe rate limiter
 _rate_lock = threading.Lock()
 _last_request_time = 0.0
-_MIN_INTERVAL = _P_CFG.get("min_interval_s", 0.25)
+_MIN_INTERVAL = _P_CFG.get("min_interval_s", constants.PUBCHEM_MIN_INTERVAL)
 
 
 def _rate_limited_get(url: str, **kwargs: Any) -> requests.Response:
@@ -139,7 +139,7 @@ def get_compound_by_name(name: str) -> CompoundInfo:
         raise PubChemError(f"No compound data returned for: {name!r}")
 
     compound = compounds[0]
-    cid = compound.get("id", {}).get("id", {}).get("cid", 0)
+    cid = compound.get("id", {}).get("id", {}).get("cid", constants.DEFAULT_CID)
 
     # Extract properties from the nested structure
     props: dict[str, Any] = {}
@@ -171,7 +171,7 @@ def get_compound_by_name(name: str) -> CompoundInfo:
         cid=cid,
         name=name,
         molecular_formula=str(props.get("Molecular Formula", "")),
-        molecular_weight=float(props.get("Molecular Weight", 0) or 0),
+        molecular_weight=float(props.get("Molecular Weight", constants.DEFAULT_MW_G_MOL) or constants.DEFAULT_MW_G_MOL),
         iupac_name=str(props.get("IUPAC Name|Preferred", props.get("IUPAC Name", ""))),
         canonical_smiles=str(props.get("SMILES|Canonical", "")),
         xlogp=float(props.get("XLogP3", props.get("XLogP3-AA"))) if "XLogP3" in props or "XLogP3-AA" in props else None,

@@ -7,6 +7,7 @@ from typing import Any
 
 from chemconsensus.tools.pubchem import get_compound_by_name
 from chemconsensus.tools.thermo_db import THERMO_DB, ThermoProps
+from chemconsensus import constants
 
 try:
     from rdkit import Chem
@@ -78,7 +79,7 @@ class ThermoFetcher:
         # Physical Constants from Config
         bond_energies = self._physics_config.get("bond_contributions_kj_mol", {})
         solv_params = self._physics_config.get("solvation_params", {})
-        fallback_e = bond_energies.get("unknown_fallback", -10.0)
+        fallback_e = bond_energies.get("unknown_fallback", constants.THERMO_FALLBACK_E)
         
         est_dh = 0.0
         for bond in mol.GetBonds():
@@ -107,12 +108,12 @@ class ThermoFetcher:
 
         # Solvation stabilization
         if is_aqueous:
-            est_dh += solv_params.get("aqueous_stabilization_kj_mol", -50.0)
+            est_dh += solv_params.get("aqueous_stabilization_kj_mol", constants.AQUEOUS_STABILIZATION_KJ_MOL)
 
         # Phase 38+: Configurable Heuristics
         t_params = self._physics_config.get("thermo_estimation_parameters", {})
-        cp_base = t_params.get("cp_baseline", 2.0)
-        cp_div = t_params.get("cp_atom_divisor", 8.0)
+        cp_base = t_params.get("cp_baseline", constants.CP_BASELINE)
+        cp_div = t_params.get("cp_atom_divisor", constants.CP_ATOM_DIVISOR)
         
         num_atoms = mol.GetNumAtoms()
         est_cp = cp_base * (num_atoms / cp_div) if num_atoms > 0 else cp_base
@@ -121,9 +122,9 @@ class ThermoFetcher:
         wt = Descriptors.MolWt(mol)
         num_hetero = Descriptors.NumHeteroatoms(mol)
         
-        intercept = solv_params.get("boiling_point_intercept", 40.0)
-        slope = solv_params.get("boiling_point_mass_slope", 0.6)
-        h_bonus = solv_params.get("boiling_point_hetero_bonus", 25.0)
+        intercept = solv_params.get("boiling_point_intercept", constants.BOILING_POINT_INTERCEPT)
+        slope = solv_params.get("boiling_point_mass_slope", constants.BOILING_POINT_MASS_SLOPE)
+        h_bonus = solv_params.get("boiling_point_hetero_bonus", constants.BOILING_POINT_HETERO_BONUS)
         
         est_tb = intercept + (wt * slope) + (num_hetero * h_bonus)
         
@@ -133,7 +134,7 @@ class ThermoFetcher:
             phase="aq" if is_aqueous else "l",
             dH_f_298=round(est_dh, 1),
             Cp=round(est_cp, 2),
-            density=solv_params.get("baseline_density_g_ml", 1.0),
+            density=solv_params.get("baseline_density_g_ml", constants.WATER_DENSITY),
             T_boil=round(est_tb, 1)
         )
 

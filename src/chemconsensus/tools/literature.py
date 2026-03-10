@@ -39,7 +39,7 @@ def search_synthesis_literature(query: str, max_results: int = 3) -> str:
     
     snippets = []
     for i, r in enumerate(results, 1):
-        title = r.get("title", "Untitled")
+        title = r.get("title", constants.DEFAULT_PLAN_TITLE)
         href = r.get("href", "")
         body = r.get("body", "")
         snippets.append(f"[{i}] {title}\n    URL: {href}\n    {body}")

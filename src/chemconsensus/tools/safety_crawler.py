@@ -16,7 +16,7 @@ class SafetyCrawler:
     
     def __init__(self):
         self.root_dir = _find_project_root()
-        self.manuals_dir = self.root_dir / "data" / "manuals"
+        self.manuals_dir = self.root_dir / constants.DATA_DIR_NAME / constants.MANUALS_DIR_NAME
         self.manuals_dir.mkdir(parents=True, exist_ok=True)
 
     async def crawl_pubchem_safety_data(self, common_chemicals: list[str]):
