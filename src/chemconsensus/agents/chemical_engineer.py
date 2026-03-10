@@ -17,6 +17,7 @@ from chemconsensus.models.schemas import (
 )
 from chemconsensus.tools.simulator import run_simulation
 from chemconsensus.tools.reagent_cache import ReagentCache
+from chemconsensus import constants
 
 class ChemicalEngineerAgent(BaseAgent):
     """Review synthesis plans for thermodynamic and kinetic feasibility.
@@ -32,9 +33,9 @@ class ChemicalEngineerAgent(BaseAgent):
     def get_system_prompt(self) -> str:
         """Dynamically generate the ChemEngineer's system prompt with current thresholds."""
         agent_cfg = self.physics_config.get("agent_thresholds", {})
-        stability_thresh = agent_cfg.get("stability_detection_threshold", 0.3)
-        rheo_thresh = agent_cfg.get("rheo_risk_threshold_pa_s", 0.1)
-        anomaly_thresh = agent_cfg.get("anomaly_threshold_w", 5.0)
+        stability_thresh = agent_cfg.get("stability_detection_threshold", constants.DEFAULT_STABILITY_THRESHOLD)
+        rheo_thresh = agent_cfg.get("rheo_risk_threshold_pa_s", constants.DEFAULT_RHEO_RISK_PA_S)
+        anomaly_thresh = agent_cfg.get("anomaly_threshold_w", constants.DEFAULT_ANOMALY_THRESHOLD_W)
         
         return f"""\
 You are a Chemical Engineer Agent on the Safety Committee for chemical synthesis review.
@@ -111,11 +112,11 @@ Important rules:
         total_joules = estimate_reaction_energy(all_reagent_strings, self.physics_config)
 
         # Calculate confidence based on Monte Carlo variance
-        total_std_dev = sum(t.get("temp_std_dev", 0.0) for t in trajectory)
-        mean_std_dev = total_std_dev / len(trajectory) if trajectory else 0.0
+        total_std_dev = sum(t.get("temp_std_dev", constants.DEFAULT_TEMP_STD_DEV) for t in trajectory)
+        mean_std_dev = total_std_dev / len(trajectory) if trajectory else constants.DEFAULT_MEAN_STD_DEV
         
         t_cfg = self.physics_config.get("agent_thresholds", {})
-        coeff = t_cfg.get("confidence_variance_coefficient", 0.05)
+        coeff = t_cfg.get("confidence_variance_coefficient", constants.DEFAULT_CONFIDENCE_VARIANCE_FACTOR)
         confidence_score = math.exp(-coeff * mean_std_dev)
         
         if sim_results:
@@ -131,7 +132,7 @@ Important rules:
             system_prompt=self.get_system_prompt(),
             user_message=user_message,
             model=self.config.toxicologist_model or self.config.arbiter_model,
-            temperature=0.2,
+            temperature=constants.RECALIBRATOR_Q_MIN, # Or define a SAFETY_LLM_TEMP
         )
 
         # 4. Parse response
@@ -139,16 +140,16 @@ Important rules:
             parsed = self.parse_json_response(raw)
 
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", "high").lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
             except ValueError:
-                overall_risk = RiskLevel.HIGH
+                overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
 
             issues = []
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", "high").lower())
+                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
                 except ValueError:
-                    risk = RiskLevel.HIGH
+                    risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 issue_dict["risk_level"] = risk
                 issues.append(SafetyIssue(**issue_dict))
 
@@ -165,7 +166,7 @@ Important rules:
             self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
             report = SafetyReport(
                 agent_name="Chemical Engineer",
-                overall_risk=RiskLevel("high"),
+                overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
                 issues=[],
                 is_safe=False,
                 summary=f"Simulation analysis could not be completed: {exc}",
@@ -187,12 +188,12 @@ Important rules:
         sim_json = json.dumps(sim_results, indent=2, ensure_ascii=False)
 
         scale_cfg = self.physics_config.get("scale_thresholds", {})
-        m_j = scale_cfg.get("micro_joules", 500.0)
-        l_j_max = scale_cfg.get("lab_joules_max", 50000.0)
+        m_j = scale_cfg.get("micro_joules", constants.DEFAULT_MICRO_JOULES)
+        l_j_max = scale_cfg.get("lab_joules_max", constants.DEFAULT_LAB_JOULES_MAX)
 
         agent_cfg = self.physics_config.get("agent_thresholds", {})
-        anomaly_thresh = agent_cfg.get("anomaly_threshold_w", 5.0)
-        rheo_thresh = agent_cfg.get("rheo_risk_threshold_pa_s", 0.1)
+        anomaly_thresh = agent_cfg.get("anomaly_threshold_w", constants.DEFAULT_ANOMALY_THRESHOLD_W)
+        rheo_thresh = agent_cfg.get("rheo_risk_threshold_pa_s", constants.RHEO_RISK_THRESHOLD_PA_S)
 
         prompt = (
             f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"

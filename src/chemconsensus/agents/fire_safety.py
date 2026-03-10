@@ -15,6 +15,7 @@ from chemconsensus.models.schemas import (
 )
 from chemconsensus.tools.rag import search_manuals, COLLECTION_ACCIDENTS
 from chemconsensus.tools.reagent_cache import ReagentCache
+from chemconsensus import constants
 
 
 class FireSafetyAgent(BaseAgent):
@@ -149,7 +150,7 @@ You must strictly output a valid JSON response containing your safety assessment
                 
         # Cap the max number of chunks injected into the prompt
         rag_cfg = self.physics_config.get("rag_parameters", {})
-        max_chunks = rag_cfg.get("max_chunks_fire_safety", 10)
+        max_chunks = rag_cfg.get("max_chunks_fire_safety", constants.DEFAULT_RAG_CHUNKS)
         return unique_results[:max_chunks]
 
     def _gather_accident_data(self, plan: SynthesisPlan) -> list[str]:
@@ -170,7 +171,7 @@ You must strictly output a valid JSON response containing your safety assessment
                 seen.add(res)
                 unique_results.append(res)
         rag_cfg = self.physics_config.get("rag_parameters", {})
-        max_acc_chunks = rag_cfg.get("max_chunks_accidents", 5)
+        max_acc_chunks = rag_cfg.get("max_chunks_accidents", constants.DEFAULT_ACCIDENT_CHUNKS)
         return unique_results[:max_acc_chunks]
 
     async def arun(
@@ -234,7 +235,7 @@ You must strictly output a valid JSON response containing your safety assessment
         raw_response = await self.acall_llm(
             system_prompt=sys_prompt,
             user_message=user_msg,
-            temperature=0.2,
+            temperature=constants.DETERMINISTIC_TEMP,
         )
 
         try:
@@ -242,16 +243,16 @@ You must strictly output a valid JSON response containing your safety assessment
             
             # Ensure robust RiskLevel mapping
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", "low").lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
             except ValueError:
-                overall_risk = RiskLevel.HIGH
+                overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 
             issues = []
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", "low").lower())
+                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_BENIGN_RISK_LEVEL).lower())
                 except ValueError:
-                    risk = RiskLevel.HIGH
+                    risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 issue_dict["risk_level"] = risk
                 issues.append(SafetyIssue(**issue_dict))
 
@@ -261,6 +262,7 @@ You must strictly output a valid JSON response containing your safety assessment
                 issues=issues,
                 is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
+                round_num = kwargs.get("round_num", constants.INITIAL_ROUND),
                 raw_response=raw_response,
             )
         except Exception as exc:
@@ -268,7 +270,7 @@ You must strictly output a valid JSON response containing your safety assessment
             self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
             report = SafetyReport(
                 agent_name=self.name,
-                overall_risk=RiskLevel.HIGH,
+                overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
                 issues=[],
                 is_safe=False,
                 summary=f"LLM response could not be parsed: {exc}",

@@ -112,16 +112,16 @@ class InstrumentManagerAgent(BaseAgent):
             parsed = self.parse_json_response(raw)
             
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", "high").lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
             except ValueError:
-                overall_risk = RiskLevel.HIGH
+                overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 
             issues = []
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", "high").lower())
+                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
                 except ValueError:
-                    risk = RiskLevel.HIGH
+                    risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 issue_dict["risk_level"] = risk
                 issues.append(SafetyIssue(**issue_dict))
                 
@@ -137,7 +137,7 @@ class InstrumentManagerAgent(BaseAgent):
             self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
             report = SafetyReport(
                 agent_name="Instrument Manager",
-                overall_risk=RiskLevel("high"),
+                overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
                 issues=[],
                 is_safe=False,
                 summary=f"LLM response could not be parsed: {exc}",

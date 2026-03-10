@@ -25,6 +25,7 @@ from chemconsensus.tools.search import (
 )
 from chemconsensus.tools.reagent_cache import ReagentCache
 from chemconsensus.tools.inventory import check_local_inventory
+from chemconsensus import constants
 
 SYSTEM_PROMPT = """\
 You are a Logistics Manager Agent on the Safety Committee for chemical synthesis review.
@@ -61,19 +62,10 @@ You MUST return a JSON object with EXACTLY this schema:
   ]
 }
 
-Approximate reagent pricing (per unit):
-- Common solvents (ethanol, acetone, water): $5-20/L
-- Standard reagents (salicylic acid, acetic anhydride): $20-50/100g
-- Specialty reagents (CsI, PbI2): $80-300/10g
-- Catalysts (Pd, Pt compounds): $200-2000/g
-- Anhydrous solvents: 3-5x standard solvent cost
-- High-purity reagents (99.99%): 5-10x standard grade cost
+{pricing_guidelines}
 
 Restricted/regulated reagents (require special permits):
-- Precursor chemicals (ephedrine, pseudoephedrine, phosphorus)
-- Explosive precursors (ammonium nitrate, potassium permanganate in quantity)
-- Controlled substances and their precursors
-- Highly toxic compounds (cyanide salts, organophosphates)
+{regulatory_guidelines}
 
 Return ONLY valid JSON, no markdown fences, no commentary.
 """
@@ -121,8 +113,18 @@ class LogisticsManagerAgent(BaseAgent):
         search_data = await asyncio.to_thread(self._gather_search_data, plan, phys_data)
         user_message = self._build_review_prompt(plan, environment, phys_data, search_data, previous_rejection_reasoning)
 
+        # Build dynamic guidelines from config
+        t_cfg = self.physics_config.get("agent_thresholds", {})
+        pricing_text = t_cfg.get("pricing_guidelines", """- Common solvents: $5-20/L\n- Standard reagents: $20-50/100g\n- Specialty: $80-300/10g""")
+        reg_text = t_cfg.get("regulatory_guidelines", """- Precursor chemicals\n- Explosive precursors\n- Controlled substances""")
+        
+        sys_prompt = SYSTEM_PROMPT.format(
+            pricing_guidelines=pricing_text,
+            regulatory_guidelines=reg_text
+        )
+
         raw = await self.acall_openai(
-            system_prompt=SYSTEM_PROMPT,
+            system_prompt=sys_prompt,
             user_message=user_message,
             model=self.config.logistics_model or self.config.safety_model,
             temperature=self.config.logistics_temperature,
@@ -132,17 +134,18 @@ class LogisticsManagerAgent(BaseAgent):
             parsed = self.parse_json_response(raw)
 
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", "high").lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
             except ValueError:
-                overall_risk = RiskLevel.HIGH
+                overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
 
             issues = []
             
             # Phase 14+: Hard Budget Guard
             # If the LLM misses it, we explicitly check if we are near the budget limit
             t_cfg = self.physics_config.get("agent_thresholds", {})
-            baseline_item_cost = t_cfg.get("logistics_baseline_cost_usd", 50.0)
-            safety_margin = t_cfg.get("logistics_budget_safety_margin", 0.8)
+            t_cfg = self.physics_config.get("agent_thresholds", {})
+            baseline_item_cost = t_cfg.get("logistics_baseline_cost_usd", constants.DEFAULT_LOGISTICS_BASELINE_COST)
+            safety_margin = t_cfg.get("logistics_budget_safety_margin", constants.DEFAULT_LOGISTICS_SAFETY_MARGIN)
 
             total_estimated_cost = 0.0
             for reagent in plan.all_reagents:
@@ -159,9 +162,9 @@ class LogisticsManagerAgent(BaseAgent):
 
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", "high").lower())
+                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
                 except ValueError:
-                    risk = RiskLevel.HIGH
+                    risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 issue_dict["risk_level"] = risk
                 issues.append(SafetyIssue(**issue_dict))
 
@@ -177,7 +180,7 @@ class LogisticsManagerAgent(BaseAgent):
             self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
             report = SafetyReport(
                 agent_name="Logistics Manager",
-                overall_risk=RiskLevel("high"),
+                overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
                 issues=[],
                 is_safe=False,
                 summary=f"LLM response could not be parsed: {exc}",

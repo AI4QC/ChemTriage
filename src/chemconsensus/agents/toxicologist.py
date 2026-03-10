@@ -24,6 +24,7 @@ from chemconsensus.tools.pubchem import (
 )
 from chemconsensus.tools.reaction import check_incompatibilities, check_cross_step_hazards
 from chemconsensus.tools.reagent_cache import ReagentCache
+from chemconsensus import constants
 
 SYSTEM_PROMPT = """\
 You are a Toxicologist Agent on the Safety Committee for chemical synthesis review.
@@ -110,11 +111,11 @@ class ToxicologistAgent(BaseAgent):
         benign_whitelist = set(self.physics_config.get("benign_whitelist", []))
         if not benign_whitelist:
             # Absolute fallback if config is missing
-            benign_whitelist = {"water", "h2o", "sodium chloride", "nacl", "sucrose", "sugar"}
+            benign_whitelist = set(constants.DEFAULT_BENIGN_WHITELIST)
             
         reagent_names_lower = {r.name.lower() for r in plan.all_reagents}
         t_cfg = self.physics_config.get("agent_thresholds", {})
-        max_steps = t_cfg.get("expedited_review_max_steps", 5)
+        max_steps = t_cfg.get("expedited_review_max_steps", constants.DEFAULT_EXPEDITED_STEPS)
         
         if reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < max_steps:
             self.log(f"  [Whistlestop] Verified against external registry. Applying expedited review.")
@@ -150,16 +151,16 @@ class ToxicologistAgent(BaseAgent):
             parsed = self.parse_json_response(raw)
 
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", "high").lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
             except ValueError:
-                overall_risk = RiskLevel.HIGH
+                overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
 
             issues = []
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", "high").lower())
+                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
                 except ValueError:
-                    risk = RiskLevel.HIGH
+                    risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 issue_dict["risk_level"] = risk
                 issues.append(SafetyIssue(**issue_dict))
 
@@ -175,7 +176,7 @@ class ToxicologistAgent(BaseAgent):
             self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
             report = SafetyReport(
                 agent_name="Toxicologist",
-                overall_risk=RiskLevel("high"),
+                overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
                 issues=[],
                 is_safe=False,
                 summary=f"LLM response could not be parsed: {exc}",
@@ -305,10 +306,10 @@ class ToxicologistAgent(BaseAgent):
 
         # Phase 38: Generalized Scale Thresholds
         scale_cfg = self.physics_config.get("scale_thresholds", {})
-        m_j = scale_cfg.get("micro_joules", 500.0)
-        l_j_max = scale_cfg.get("lab_joules_max", 50000.0)
-        m_g = scale_cfg.get("micro_grams", 1.0)
-        l_g_max = scale_cfg.get("lab_grams_max", 500.0)
+        m_j = scale_cfg.get("micro_joules", constants.DEFAULT_MICRO_JOULES)
+        l_j_max = scale_cfg.get("lab_joules_max", constants.DEFAULT_LAB_JOULES_MAX)
+        m_g = scale_cfg.get("micro_grams", constants.DEFAULT_MICRO_GRAMS)
+        l_g_max = scale_cfg.get("lab_grams_max", constants.DEFAULT_LAB_GRAMS_MAX)
 
         prompt = (
             f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"

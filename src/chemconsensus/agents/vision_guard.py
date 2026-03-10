@@ -8,6 +8,7 @@ from chemconsensus.agents.edge_filter import ActivityDetector
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext, SafetyReport, SafetyIssue, RiskLevel, SpatialZone, ZoneStatus
 from chemconsensus.tools.reagent_cache import ReagentCache
+from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
 
@@ -104,7 +105,7 @@ class VisionGuardAgent(BaseAgent):
         if environment.raw_video_path and not video_path:
             self.log("Raw laboratory feed detected. Initializing Edge Filter...", style="dim")
             iot = self.physics_config.get("iot_parameters", {})
-            sensitivity = iot.get("activity_detector_sensitivity", 0.6)
+            sensitivity = iot.get("activity_detector_sensitivity", constants.VISION_ACTIVITY_SENSITIVITY)
             detector = ActivityDetector(sensitivity=sensitivity)
             video_path = detector.filter_video_to_clip(environment.raw_video_path)
             if video_path:
@@ -196,7 +197,7 @@ class VisionGuardAgent(BaseAgent):
         
         try:
             a_cfg = self.physics_config.get("agent_thresholds", {})
-            vlm_temp = a_cfg.get("vlm_temperature", 0.1)
+            vlm_temp = a_cfg.get("vlm_temperature", constants.DETERMINISTIC_TEMP)
 
             response_text = await self.acall_multimodal_llm(
                 system_prompt=SYSTEM_PROMPT,
@@ -211,8 +212,8 @@ class VisionGuardAgent(BaseAgent):
         except Exception as e:
             self.log(f"Unified Multimodal API Call Fatal Error: {e}", style="red")
             return SafetyReport(
-                agent_name="VisionGuard", overall_risk=RiskLevel.CRITICAL, is_safe=False,
-                issues=[SafetyIssue(description=f"API Fatal Error: {str(e)[:50]}", risk_level=RiskLevel.CRITICAL)],
+                agent_name="VisionGuard", overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL, is_safe=False,
+                issues=[SafetyIssue(description=f"API Fatal Error: {str(e)[:50]}", risk_level=constants.DEFAULT_FALLBACK_RISK_LEVEL)],
                 summary="Visual backend failed completely.",
                 confidence_score=0.0
             )
