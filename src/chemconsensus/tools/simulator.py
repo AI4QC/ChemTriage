@@ -404,9 +404,9 @@ class ChemicalSimulator:
         # Convert kJ to J
         q_released_J = abs(dH_rxn) * 1000.0
         
-        # Thermal mass properties (Phase 35: Generalization)
-        thermal_props = self.physics_config.get("thermal_properties", {})
-        Cp_avg = thermal_props.get("default_cp_j_gk", 4.18) # J/(g K)
+        # Thermal mass properties (Phase 35/38: Generalization)
+        env_props = self.physics_config.get("environment_physics", {})
+        Cp_avg = env_props.get("thermal_mass_water_equiv", 4.18) # J/(g K) fallback
         
         # --- Phase 31: Non-adiabatic Prediction ---
         u_baseline = self.physics_config.get("environment_physics", {}).get("default_u_val", 5.0)
