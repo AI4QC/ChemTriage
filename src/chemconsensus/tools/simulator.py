@@ -21,6 +21,7 @@ from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, Acti
 from chemconsensus.config import Config
 from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
 from chemconsensus.tools.qspr_engine import QSPREngine
+from chemconsensus.tools.rag import search_manuals, COLLECTION_THERMO
 import chemconsensus.constants as constants
 
 
@@ -498,6 +499,13 @@ class ChemicalSimulator:
         self.engine_registry = EngineRegistry(config)
         self.physics_engine = self.engine_registry.get_engine(override=engine_override)
         
+        # Initialize LLM client for RAG-driven discovery (Phase 24)
+        from openai import AsyncOpenAI
+        self.client = AsyncOpenAI(
+            api_key=self.config.api_key,
+            base_url=self.config.base_url if self.config.base_url else None
+        )
+        
         # Load Centralized Physics Config (Phase 24)
         from pathlib import Path
         root = Path(__file__).resolve().parent.parent.parent.parent
@@ -532,9 +540,20 @@ class ChemicalSimulator:
         common_smiles = self.physics_config.get("common_reagents_smiles", self.COMMON_REAGENTS_SMILES)
         if name_lower in common_smiles:
             return common_smiles[name_lower]
+        
         # Check if it looks like a crude SMILES (no spaces, contains standard atoms)
-        if " " not in smiles_or_name and any(c in smiles_or_name for c in "CONSHFcBrClI=-#+()[]"):
-             return smiles_or_name
+        # We avoid returning lowercase names like 'salt' by ensuring some SMILES-specific criteria
+        has_atoms = any(c in smiles_or_name for c in "CONSHPFcBrClI")
+        has_struct = any(c in smiles_or_name for c in "=-#+()[]123456789")
+        
+        if " " not in smiles_or_name:
+            # If it has structural chars (brackets, bonds, rings), it's likely SMILES
+            if has_struct:
+                return smiles_or_name
+            # If it only has atoms, require at least one Uppercase char (SMILES atoms are usually Uppercase)
+            if has_atoms and any(c.isupper() for c in smiles_or_name):
+                return smiles_or_name
+                
         return None
 
     def _parse_quantity(self, qty_str: str) -> tuple[float, str]:
@@ -965,8 +984,51 @@ class ChemicalSimulator:
 
         return hazards
 
-    async def simulate_step(self, step_reagents_full: list[dict[str, Any]], temperature_celsius: float = constants.DEFAULT_ROOM_TEMP_C, active_interventions: list[ActionDirective] | None = None, ambient_temp_override: float | None = None, u_multiplier: float = 1.0, **kwargs: Any) -> list[dict[str, Any]]:
+    async def _resolve_unknown_reagents(self, reagent_names: list[str]):
+        """Phase 24: Use Hybrid RAG to discover SMILES of unknown reagents.
+        
+        Attempts to find SMILES in specialized knowledge base (reaction_enthalpies)
+        if common_reagents_smiles dictionary lookup fails.
+        """
+        for r in reagent_names:
+            if not self.parse_smiles(r):
+                rag_cfg = self.physics_config.get("rag_parameters", {})
+                top_k = rag_cfg.get("top_k", 3)
+                snippets = search_manuals(
+                    query=f"SMILES string for {r}",
+                    collection_name=COLLECTION_THERMO,
+                    top_k=top_k
+                )
+                if snippets:
+                    # Use LLM to fish out the SMILES from snippets
+                    prompt = f"Extract the SMILES string for '{r}' from these snippets:\n\n" + "\n---\n".join(snippets)
+                    try:
+                        resp = await self.client.chat.completions.create(
+                            model=self.config.planner_model,
+                            messages=[
+                                {"role": "system", "content": "You are a chemical data extractor. Respond ONLY with the SMILES string or 'NONE'."},
+                                {"role": "user", "content": prompt}
+                            ],
+                            temperature=0.0
+                        )
+                        smi_found = resp.choices[0].message.content.strip()
+                        if smi_found and smi_found != "NONE" and " " not in smi_found:
+                            logger.info(f"RAG successfully discovered SMILES for '{r}': {smi_found}")
+                            # Dynamically update the local session dictionary
+                            common_smiles = self.physics_config.get("common_reagents_smiles", self.COMMON_REAGENTS_SMILES)
+                            common_smiles[r.lower()] = smi_found
+                            self.physics_config["common_reagents_smiles"] = common_smiles
+                    except Exception as e:
+                        logger.error(f"RAG SMILES extraction failed for '{r}': {e}")
+
+    async def simulate_step(self, step_reagents_full: list[dict[str, Any]], temperature_celsius: float = constants.DEFAULT_ROOM_TEMP_C, active_interventions: list[ActionDirective] | None = None, ambient_temp_override: float | None = None, u_multiplier: float = 1.0, environment: EnvironmentContext | None = None, **kwargs: Any) -> list[dict[str, Any]]:
         hazards = []
+        
+        reagent_names = [(r.get("name", "") if isinstance(r, dict) else r) for r in step_reagents_full]
+        
+        # Phase 24: Pre-resolve unknown SMILES via RAG
+        if self.config.rag_enabled: # Assuming a toggle in config
+             await self._resolve_unknown_reagents(reagent_names)
         
         # Apply intervention effects
         cooling_boost = 0.0
@@ -1195,14 +1257,14 @@ class ChemicalSimulator:
                 
                 # Temp increase: dT = Q / (mass * Cp)
                 # Using constants.DEFAULT_THERMAL_MASS_J_K as the heat capacity anchor
-                thermal_mass = getattr(constants, "DEFAULT_THERMAL_MASS_J_K", 4184.0)
+                thermal_mass = float(getattr(constants, "DEFAULT_THERMAL_MASS_J_K", 4184.0))
                 # Define duration for heat calc (integration step)
                 duration = 60.0 # Default 1 minute for step-wise heating update
-                dT = (q_gen * duration) / thermal_mass
-                current_temp += dT * (1.0 + Cp_noise)
+                dT = (float(q_gen) * duration) / thermal_mass
+                current_temp += dT * (1.0 + float(Cp_noise))
                 
                 # Inject Adiabatic Temperature Rise (dT_ad) for safety reporting
-                frame["dT_ad_C"] = round(dT * 10, 2) # Simplified projection
+                frame["dT_ad_C"] = round(float(dT * 10), 2) # Simplified projection
             else:
                 # Passive cooling
                 current_temp = max(ambient_temp_override or constants.DEFAULT_ROOM_TEMP_C, current_temp - 2.0)
