@@ -10,18 +10,7 @@ from chemconsensus.tools import pubchem
 import re
 from chemconsensus import constants
 
-# SMARTS patterns for common hazardous functional groups (Standard Chemical Definitions)
-HAZARD_PATTERNS = {
-    "azide": "[N-]=[N+]=N",
-    "peroxide": "OO",
-    "nitro_explosive": "[O-][N+](=O)[C,N,O]",
-    "nitro_aromatic": "c[N+](=O)[O-]",
-    "cyanide": "C#N",
-    "hydrazine": "NN",
-    "diazo": "[P,C]=[N+]=[N-]",
-    "perchlorate": "Cl(=O)(=O)(=O)O",
-    "epoxide": "C1OC1",
-}
+
 
 class SafetyCalibrationAgent(BaseAgent):
     """Calibrates safety thresholds dynamically based on molecular structure."""
@@ -141,13 +130,19 @@ class SafetyCalibrationAgent(BaseAgent):
         
         max_score = baseline
         
+        # Load severity map from config
+        h_map = self.physics_config.get("hazard_severity_map", {})
+        critical_kws = h_map.get("critical_keywords", [])
+        high_kws = h_map.get("high_keywords", [])
+
         for hazard, pattern in patterns.items():
             patt = Chem.MolFromSmarts(pattern)
             if patt and mol.HasSubstructMatch(patt):
-                # Classify severity based on known hazardous classes
-                if any(x in hazard.upper() for x in ["AZIDE", "PEROXIDE", "EXPLOSIVE", "PERCHLORATE", "FULMINATE", "OZONIDE"]):
+                # Classify severity based on externalized keyword map
+                h_name = hazard.upper()
+                if any(x in h_name for x in critical_kws):
                     max_score = max(max_score, score_high)
-                elif any(x in hazard.upper() for x in ["CYANIDE", "DIAZO", "HYDRAZINE", "NITROSO"]):
+                elif any(x in h_name for x in high_kws):
                     score_int = m_cfg.get("score_threshold_intermediate", constants.SCORE_THRESH_INTERMEDIATE)
                     max_score = max(max_score, score_int)
                 else:

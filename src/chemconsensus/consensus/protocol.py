@@ -17,6 +17,7 @@ from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.agents.planner import PlannerAgent
 from chemconsensus.agents.router import RouterAgent
 from chemconsensus.agents.calibration import SafetyCalibrationAgent
+from chemconsensus.agents.corrector import SelfCorrectionAgent
 from chemconsensus.agents.registry import AgentRegistry
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
@@ -41,6 +42,7 @@ from chemconsensus.iot.gateway import BaseIoTGateway
 from chemconsensus.iot.notifier import WeChatNotifier
 from chemconsensus.tools.recalibrator import RealTimeRecalibrator
 from chemconsensus.cost_estimator import get_pricing
+from chemconsensus.tools.experience_extractor import ExperienceExtractor
 
 console = Console()
 logger = logging.getLogger(__name__)
@@ -79,17 +81,21 @@ class ConsensusProtocol:
         self.iot_orchestrator = IoTOrchestrator(config, iot_gateway)
         self.notifier_service = AlertDispatcher(config, notifier)
         
+        # Phase 3: Autonomous Learning Loop Components
+        self.extractor = ExperienceExtractor()
+        self.corrector = SelfCorrectionAgent(config)
+        
         if safety_committee is None:
             # Phase 7: Dynamic "Plug-and-Play" Committee Registration
             self.safety_committee = self._initialize_committee()
         else:
             self.safety_committee = safety_committee
             
-        # Phase 46: Reputation and Adaptive Weights
-        # Standardized to use agent_key for reputation tracking
-        self.agent_reputation = {a.agent_key: 1.0 for a in self.safety_committee}
-        self.agent_reputation[self.arbiter.agent_key] = 1.0
-        self.agent_reputation[self.planner.agent_key] = 1.0
+        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
+        init_rep = p_params.get("initial_reputation", 1.0)
+        self.agent_reputation = {a.agent_key: init_rep for a in self.safety_committee}
+        self.agent_reputation[self.arbiter.agent_key] = init_rep
+        self.agent_reputation[self.planner.agent_key] = init_rep
         
         # Load adaptive parameters from physics config (Phase 46)
         p_params = self.arbiter.physics_config.get("protocol_parameters", {})
@@ -101,6 +107,9 @@ class ConsensusProtocol:
         self.rep_max = p_params.get("reputation_max", 2.0)
         self.blind_penalty = p_params.get("blindbox_penalty_factor", 0.5)
         self.blind_keywords = p_params.get("blind_keywords", ["blindness", "compromised", "failure"])
+        
+        # Phase 48: Resource Management
+        self.cache: ReagentCache | None = None
 
     def log(self, message: str, style: str = "bold") -> None:
         """Utility for protocol-level logging with rich formatting."""
@@ -166,7 +175,7 @@ class ConsensusProtocol:
             environment = EnvironmentContext()
         
         # Reset Digital Twin history for the new run
-        self.digital_twin.reset()
+        self.iot_orchestrator.digital_twin.reset()
 
         console.print(
             Panel(
@@ -249,7 +258,7 @@ class ConsensusProtocol:
         entropy = 0.0
 
         # Create a shared cache for PubChem data across all agents
-        reagent_cache = ReagentCache()
+        self.cache = ReagentCache()
 
         # Phase 1.5: Dynamic Agent Orchestration
         console.rule("[bold cyan]Phase 1.5: Dynamic Orchestration[/bold cyan]")
@@ -271,7 +280,7 @@ class ConsensusProtocol:
             active_agents = await self.router.arun(plan, environment)
 
         if not self.demo_mode:
-            await self.sentinel.start()
+            await self.iot_orchestrator.start()
 
         for round_num in range(1, max_rounds + 1):
             # Phase 44: Reflexive Hardware Guard Check
@@ -315,7 +324,7 @@ class ConsensusProtocol:
                     human_alert_message="CONSENSUS DEADLOCK: Automated safety alignment failed to converge within allowed rounds."
                 )
             # Phase 1.7: Physical Simulation/Digital Twin Feedback for CURRENT plan
-            self.digital_twin.reset()
+            self.iot_orchestrator.digital_twin.reset()
             
             console.print(f"  [dim]Simulating trajectory for {'modified ' if round_num > 1 else ''}plan...[/dim]")
             
@@ -354,7 +363,10 @@ class ConsensusProtocol:
                 
                 return await asyncio.gather(c_task, p_task, s_task)
 
-            calibration, _, (sim_results, trajectory) = await _prefetch_and_calibrate()
+            results = await _prefetch_and_calibrate()
+            calibration = results[0]
+            sim_output = results[2]
+            sim_results, trajectory = sim_output if isinstance(sim_output, tuple) else ({}, [])
             
             # Sync to digital twin and recalibrate environment (Phase 24 Decoupling)
             latest = await self.iot_orchestrator.sync_state(environment, trajectory)
@@ -364,8 +376,11 @@ class ConsensusProtocol:
             std_dev = trajectory[-1].get("temp_std_dev", constants.DEFAULT_RISK_VAL) if trajectory else constants.DEFAULT_ENERGY_W
             environment.energy_residue_w = latest.get("energy_residue_w", constants.DEFAULT_ENERGY_W)
 
-            # Phase 2: Safety Committee reviews
-            committee_reports = await self._committee_review(plan, environment, previous_rejection_reason, active_agents=active_agents)
+            # Phase 2: Safety Committee reviews (Now with pre-calculated calibration)
+            committee_reports = await self._committee_review(
+                plan, environment, previous_rejection_reason, active_agents=active_agents, 
+                calibration=calibration, cache=self.cache
+            )
             combined_report = self._merge_safety_reports(committee_reports)
             all_safety_reports.append(combined_report)
             self._display_safety_summary(combined_report)
@@ -420,15 +435,33 @@ class ConsensusProtocol:
                     entropy = arb_result.risk_entropy_score
                     actions = arb_result.recommended_actions
                 elif active_agents.is_fast_path:
-                    # Fast-Path: Minimal arbitration
-                    decision = ConsensusDecision.APPROVE
-                    reasoning = "Fast-Path Approval: Plan verified to only involve benign reagents under routine conditions."
-                    alert_msg = ""
-                    revision_directive = None
-                    p_params = self.arbiter.physics_config.get("protocol_parameters", {})
-                    scorecard = p_params.get("default_scorecard", {"Physical": 0, "Toxic": 0, "Regulatory": 0, "Confidence": 100})
-                    entropy = 0.0
-                    console.print("  [bold green]⚡ Fast-Path Arbitration: Automated approval for benign task.[/bold green]")
+                    # Fast-Path: Minimal arbitration (Phase 48 Optimized)
+                    # We only allow approve if no high/critical issues were flagged by committees
+                    if combined_report.overall_risk in [RiskLevel.LOW, RiskLevel.MEDIUM]:
+                        decision = ConsensusDecision.APPROVE
+                        reasoning = "Fast-Path Approval: Plan verified to involve benign reagents or routine operations with manageable risk."
+                        alert_msg = ""
+                        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
+                        scorecard = p_params.get("default_scorecard", {"Physical": 5, "Toxic": 5, "Regulatory": 0, "Confidence": 100})
+                        entropy = p_params.get("fast_path_baseline_entropy", 0.05)
+                        console.print("  [bold green]⚡ Fast-Path Arbitration: Automated approval for verified safe task.[/bold green]")
+                    else:
+                        # Fallback to full arbitration if committee found something
+                        arb_result = await self.arbiter.arun(
+                            plan=plan,
+                            environment=environment,
+                            safety_reports=combined_report.sub_reports,
+                            round_num=round_num,
+                            max_rounds=max_rounds,
+                            previous_directives=previous_directives
+                        )
+                        decision = arb_result.decision
+                        reasoning = arb_result.arbiter_reasoning
+                        alert_msg = arb_result.human_alert_message
+                        revision_directive = arb_result.revision_directives
+                        scorecard = arb_result.safety_scorecard
+                        entropy = arb_result.risk_entropy_score
+                        actions = arb_result.recommended_actions
                 else:
                     # Perform arbitration with explicit keywords to avoid positional mismatches
                     arb_result = await self.arbiter.arun(
@@ -531,6 +564,26 @@ class ConsensusProtocol:
                 await self.notifier_service.dispatch_escalation(result)
                     
                 self._update_reputations(committee_reports, decision)
+                
+                # Phase 3: Experience Extraction and Self-Audit (Autonomous Loop)
+                try:
+                    if result.decision == ConsensusDecision.APPROVE:
+                        self.log("Extracting experience for successful run...")
+                        equation = instruction.title if isinstance(instruction, SynthesisPlan) else str(instruction)
+                        if trajectory:
+                            self.extractor.extract_from_history(equation, trajectory)
+                    
+                    # Perform system self-audit
+                    audit_result = await self.corrector.audit_run(
+                        plan_smiles=str(instruction),
+                        reports=all_safety_reports[-1].sub_reports if all_safety_reports else [],
+                        trajectory=trajectory
+                    )
+                    if audit_result.get("discrepancies"):
+                        self.log(f"Self-Audit Alert: {len(audit_result['discrepancies'])} discrepancies found.", style="bold yellow")
+                except Exception as e:
+                    logger.warning(f"Autonomous Learning Loop failed: {e}")
+
                 return result
 
             # REJECT — revise and loop
@@ -564,13 +617,16 @@ class ConsensusProtocol:
         self,
         instruction: str,
         environment: EnvironmentContext | None = None,
-        stress_levels: list[float] = [1.0, 0.5, 0.2]
+        stress_levels: list[float] | None = None
     ) -> list[dict[str, Any]]:
         """Run multiple consensus loops with decreasing cooling efficiency (Stress Test).
         
         This finds the 'edge of safety' for a given reaction by simulating 
         cooling failure or degradation.
         """
+        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
+        if stress_levels is None:
+            stress_levels = p_params.get("stress_levels", [1.0, 0.5, 0.2])
         stress_results = []
         original_cooling = self.config.default_cooling_w
         
@@ -609,7 +665,7 @@ class ConsensusProtocol:
         if environment is None:
             environment = EnvironmentContext()
         
-        reagent_cache = ReagentCache()
+        reagent_cache = self.cache if hasattr(self, 'cache') else ReagentCache()
         
         # Phase 1: Dynamic Routing (Determine required agents)
         if self.demo_mode:
@@ -624,13 +680,13 @@ class ConsensusProtocol:
             active_agents = await self.router.arun(plan, environment)
 
         # Phase 1.7: Re-Audit Simulation
-        self.digital_twin.reset()
-        self.digital_twin.current_state.temperature_c = environment.temperature_celsius
+        self.iot_orchestrator.digital_twin.reset()
+        self.iot_orchestrator.digital_twin.current_state.temperature_c = environment.temperature_celsius
         
         plan_mass_g = plan.estimate_total_mass_g()
-        env_cfg = self.digital_twin.physics_config.get("environment_physics", {})
+        env_cfg = self.iot_orchestrator.digital_twin.physics_config.get("environment_physics", {})
         water_equiv = env_cfg.get("thermal_mass_water_equiv", constants.SPECIFIC_HEAT_WATER)
-        self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * water_equiv
+        self.iot_orchestrator.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * water_equiv
 
         steps_data = [
             {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
@@ -644,13 +700,13 @@ class ConsensusProtocol:
         default_duration = p_params.get("reaudit_default_duration_s", constants.FINAL_FALLBACK_DURATION_S)
         
         for t_step in trajectory:
-            await self.digital_twin.update_simulation(
+            await self.iot_orchestrator.digital_twin.update_simulation(
                 q_gen_w=t_step.get("q_gen_W", constants.DEFAULT_ENERGY_W),
                 cooling_w=default_cooling,
                 duration_s=t_step.get("duration_s", default_duration),
                 reagent_name=t_step.get("reagent_name")
             )
-        latest = self.digital_twin.get_latest_telemetry()
+        latest = self.iot_orchestrator.digital_twin.get_latest_telemetry()
         environment.temperature_celsius = latest["temp"]
         # environment.current_pressure_bar = latest["pressure"] # Field not in schema yet
 
@@ -660,7 +716,8 @@ class ConsensusProtocol:
         else:
             reports = await self._committee_review(
                 plan, environment, cache=reagent_cache, 
-                status_callback=status_callback, active_agents=active_agents
+                status_callback=status_callback, active_agents=active_agents,
+                calibration={"dynamic_sif": constants.ROUTER_SIF_THRESHOLD} # Manual fallback for re-audit
             )
 
         merged_report = self._merge_safety_reports(reports)
@@ -722,6 +779,7 @@ class ConsensusProtocol:
         status_callback: Any | None = None,
         cache: Any | None = None,
         parallel: bool = True,
+        calibration: dict[str, Any] | None = None,
     ) -> list[SafetyReport]:
         """Orchestrate parallel review by all active safety agents."""
         if self.demo_mode:
@@ -741,6 +799,7 @@ class ConsensusProtocol:
             cache: Thread-safe cache.
             status_callback: Status updates.
             active_agents: Dynamic routing flags.
+            calibration: Pre-calculated dynamic safety factors.
         """
         import asyncio
 
@@ -779,14 +838,18 @@ class ConsensusProtocol:
                 status_callback(f"{label} reviewing...")
             console.print(f"  [bold]{label} reviewing...[/bold]")
             # Phase 9: Dynamic Safety Calibration (Magic Number Elimination)
-            # Use cached or previously calculated calibration from the main loop if possible
-            # For now, keeping as-is but ensuring we pass it along if needed
-            calibration = await self.calibrator.arun(plan)
-            dynamic_sif = calibration.get("dynamic_sif", constants.ROUTER_SIF_THRESHOLD)
+            # Use pre-calculated calibration from the main loop
+            if calibration:
+                dynamic_sif = calibration.get("dynamic_sif", constants.ROUTER_SIF_THRESHOLD)
+            else:
+                # Fallback to dynamic calculation if not provided (e.g. unit tests)
+                cal_result = await self.calibrator.arun(plan)
+                dynamic_sif = cal_result.get("dynamic_sif", constants.ROUTER_SIF_THRESHOLD)
+
             try:
                 # Update environment with latest digital twin telemetry for agent context
                 if environment:
-                    telemetry = self.digital_twin.get_latest_telemetry()
+                    telemetry = self.iot_orchestrator.digital_twin.get_latest_telemetry()
                     # Merge telemetry into environment, preserving existing non-OK statuses
                     t_status = telemetry.get("spatial_status", {})
                     for zone, status in t_status.items():
@@ -831,7 +894,7 @@ class ConsensusProtocol:
                     # We don't await here to avoid blocking other potential emergency cleanups? 
                     # Actually, we should execute immediately.
                     from chemconsensus.models.schemas import ActionDirective, ActionTag
-                    await self.kill_switch_hub.execute(ActionDirective(
+                    await self.iot_orchestrator.kill_switch_hub.execute(ActionDirective(
                         tag=ActionTag.ABORT,
                         reasoning=f"Emergency shutdown triggered by {report.agent_name}: {report.summary}"
                     ))
@@ -1032,7 +1095,7 @@ class ConsensusProtocol:
 
         plan_json = plan.model_dump_json(exclude={"raw_response"})
         # Sync environment with latest digital twin telemetry if possible
-        telemetry = self.digital_twin.get_latest_telemetry()
+        telemetry = self.iot_orchestrator.digital_twin.get_latest_telemetry()
         environment.spatial_status = telemetry.get("spatial_status", environment.spatial_status)
         env_json = environment.model_dump_json()
 

@@ -10,6 +10,7 @@ import logging
 from datetime import datetime
 from typing import Any, List, Dict
 from pathlib import Path
+from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
 
@@ -20,13 +21,9 @@ class ExperienceExtractor:
         self.output_dir = output_dir
         os.makedirs(output_dir, exist_ok=True)
         
-        # Load Centralized Physics Config
-        root = Path(__file__).resolve().parent.parent.parent.parent
-        config_path = root / "data" / "physics_engine.json"
-        self.physics_config = {}
-        if config_path.exists():
-            with open(config_path, "r") as f:
-                self.physics_config = json.load(f)
+        # Phase 3: Use Centralized Physics Config
+        from chemconsensus.tools.physics_loader import physics_cfg
+        self.physics_config = physics_cfg.config
 
     def extract_from_history(self, equation: str, history: List[Dict[str, Any]]) -> str | None:
         """Process a simulation history and generate a Markdown experience report.

@@ -194,7 +194,9 @@ If "Historical Accident Reports" are provided in the context:
             p_risk = scorecard.get("physical_risk", constants.DEFAULT_RISK_SCORE) * weights["physical_risk"]
             t_risk = scorecard.get("toxicological_risk", constants.DEFAULT_RISK_SCORE) * weights["toxicological_risk"]
             r_risk = scorecard.get("regulatory_risk", constants.DEFAULT_RISK_SCORE) * weights["regulatory_risk"]
-            risk_entropy = (p_risk + t_risk + r_risk) / 100.0
+            a_params = self.physics_config.get("arbiter_parameters", {})
+            norm_factor = a_params.get("entropy_normalization_factor", 100.0)
+            risk_entropy = (p_risk + t_risk + r_risk) / norm_factor
 
             decision_val = parsed.get("decision", constants.DEFAULT_ARBITER_DECISION).lower()
 
@@ -301,18 +303,17 @@ If "Historical Accident Reports" are provided in the context:
     def _is_jury_required(self, reports: list[Any]) -> bool:
         """Check if any safety report contains a CRITICAL risk level."""
         from chemconsensus.models.schemas import RiskLevel
+        a_params = self.physics_config.get("arbiter_parameters", {})
+        if not a_params.get("jury_required_on_critical", True):
+            return False
         return any(r.overall_risk == RiskLevel.CRITICAL for r in reports)
 
     async def _run_judicial_review(self, plan: Any, reports: list[Any], original_reasoning: str) -> Any:
         """Perform a second pass with a 'conservative judge' persona."""
-        jury_prompt = """
-You are a Senior Judicial Arbiter specializing in chemical catastrophe prevention.
-A first-pass Arbiter has suggested APPROVING a plan that contains a CRITICAL expert risk.
-Your job is to CRITIQUE that decision. You are extremely conservative.
-If there is ANY doubt about the expert's critical concern being unresolved, you must REJECT or ESCALATE.
-
-RESPONSE MUST BE JSON with 'decision', 'reasoning', and 'human_alert_message'.
-"""
+        a_params = self.physics_config.get("arbiter_parameters", {})
+        jury_prompt = a_params.get("jury_persona", "Senior Judicial Arbiter...")
+        jury_temp = a_params.get("jury_temperature", 0.0)
+        
         reports_json = "\n".join([r.model_dump_json(indent=2) for r in reports])
         user_message = (
             f"## original Arbiter Reasoning\n{original_reasoning}\n\n"
@@ -324,7 +325,7 @@ RESPONSE MUST BE JSON with 'decision', 'reasoning', and 'human_alert_message'.
             system_prompt=jury_prompt,
             user_message=user_message,
             model=self.config.arbiter_model,
-            temperature=0.0,
+            temperature=jury_temp,
         )
         
         from chemconsensus.models.schemas import ConsensusResult
