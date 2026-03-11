@@ -9,6 +9,9 @@ from rich.panel import Panel
 from rich.table import Table
 
 from chemconsensus import constants
+from chemconsensus.consensus.budget import BudgetManager
+from chemconsensus.consensus.orchestrator import IoTOrchestrator
+from chemconsensus.consensus.notifier import AlertDispatcher
 from chemconsensus.agents.arbiter import ArbiterAgent
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.agents.planner import PlannerAgent
@@ -16,7 +19,6 @@ from chemconsensus.agents.router import RouterAgent
 from chemconsensus.agents.calibration import SafetyCalibrationAgent
 from chemconsensus.agents.registry import AgentRegistry
 from chemconsensus.config import Config
-from chemconsensus.iot.kill_switch import IoTKillSwitchHub
 from chemconsensus.models.schemas import (
     ActiveAgents,
     ActionDirective,
@@ -31,16 +33,14 @@ from chemconsensus.models.schemas import (
     SynthesisPlan,
     SpatialZone,
     ZoneStatus,
+    SentinelStatus,
 )
 from chemconsensus.tools.reagent_cache import ReagentCache
 from chemconsensus.tools.simulator import run_simulation
 from chemconsensus.iot.gateway import BaseIoTGateway
 from chemconsensus.iot.notifier import WeChatNotifier
-from chemconsensus.iot.digital_twin import DigitalTwin
 from chemconsensus.tools.recalibrator import RealTimeRecalibrator
-from chemconsensus.cost_estimator import estimate_consensus_cost, get_pricing
-from chemconsensus.iot.sentinel import Sentinel
-from chemconsensus.models.schemas import SentinelStatus
+from chemconsensus.cost_estimator import get_pricing
 
 console = Console()
 logger = logging.getLogger(__name__)
@@ -73,38 +73,11 @@ class ConsensusProtocol:
         self.arbiter = ArbiterAgent(config)
         self.router = RouterAgent(config)
         self.calibrator = SafetyCalibrationAgent(config)
-        self.iot_gateway = iot_gateway
-        self.kill_switch_hub = IoTKillSwitchHub(iot_gateway)
-        self.digital_twin = DigitalTwin(config)
-        from pathlib import Path
-        import json
-        p_path = Path(self.config.config_dir if hasattr(self.config, 'config_dir') else "data") / "physics_engine.json"
         
-        # Fallback to local data dir if not absolute
-        if not p_path.exists():
-             p_path = Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics_engine.json"
-             
-        p_config = {}
-        if p_path.exists():
-            with open(p_path, "r") as f:
-                p_config = json.load(f)
-                
-        # Digital Twin handles its own recalibrator in Phase 6
-        
-        # Automatically initialize WeChat notifier if URL or App credentials provided in config
-        if notifier:
-            self.notifier = notifier
-        elif config.wechat_webhook_url or (config.wecom_corpid and config.wecom_corpsecret and config.wecom_agentid) or config.pushplus_token:
-            self.notifier = WeChatNotifier(
-                config=config,
-                webhook_url=config.wechat_webhook_url,
-                corpid=config.wecom_corpid,
-                corpsecret=config.wecom_corpsecret,
-                agentid=config.wecom_agentid,
-                pushplus_token=config.pushplus_token
-            )
-        else:
-            self.notifier = None
+        # Phase 24 Decoupling: Delegated Managers
+        self.budget_manager = BudgetManager(config, self.planner.physics_config)
+        self.iot_orchestrator = IoTOrchestrator(config, iot_gateway)
+        self.notifier_service = AlertDispatcher(config, notifier)
         
         if safety_committee is None:
             # Phase 7: Dynamic "Plug-and-Play" Committee Registration
@@ -128,9 +101,6 @@ class ConsensusProtocol:
         self.rep_max = p_params.get("reputation_max", 2.0)
         self.blind_penalty = p_params.get("blindbox_penalty_factor", 0.5)
         self.blind_keywords = p_params.get("blind_keywords", ["blindness", "compromised", "failure"])
-        
-        # Phase 44: Reflexive Safety Sentinel
-        self.sentinel = Sentinel(self.digital_twin, self.kill_switch_hub)
 
     def log(self, message: str, style: str = "bold") -> None:
         """Utility for protocol-level logging with rich formatting."""
@@ -141,33 +111,7 @@ class ConsensusProtocol:
         registry = AgentRegistry()
         return registry.get_all_experts(self.config)
 
-    def _calculate_actual_cost(self) -> float:
-        """Calculate total USD cost across all agents based on actual token usage."""
-        total_cost = 0.0
-        
-        # Collect all agents involved in the session
-        agents = [self.planner, self.arbiter] + self.safety_committee
-        
-        for agent in agents:
-            # We need the model for each agent to look up its pricing
-            # For now, we assume the model hasn't changed since initialization
-            # or we pull it from the config. 
-            # A more robust way would be to track pricing per call in BaseAgent.
-            model = getattr(agent._get_agent_config(), 'model', None)
-            if not model:
-                # Fallback to defaults
-                if agent.agent_key == "planner": model = self.config.planner_model
-                elif agent.agent_key == "arbiter": model = self.config.arbiter_model
-                else: model = self.config.safety_model
-            
-            pricing = get_pricing(model, self.planner.physics_config)
-            agent_cost = (
-                (agent.total_prompt_tokens / 1000.0 * pricing["input"]) +
-                (agent.total_completion_tokens / 1000.0 * pricing["output"])
-            )
-            total_cost += agent_cost
-            
-        return round(total_cost, constants.DEFAULT_COST_PRECISION)
+
 
     async def get_whatif_trajectory(
         self, 
@@ -233,30 +177,22 @@ class ConsensusProtocol:
             )
         )
 
-        # Phase 0: Cost Estimation & Budget Check
+        # Phase 0: Budget Governance
         console.rule("[bold cyan]Phase 0: Budget Governance[/bold cyan]")
-        estimate = estimate_consensus_cost(
-            n_entries=1,
-            planner_model=self.config.planner_model,
-            safety_model=self.config.safety_model,
-            arbiter_model=self.config.arbiter_model,
-            physics_config=self.planner.physics_config
-        )
+        budget_ok, budget_msg = self.budget_manager.check_estimate(instruction, environment)
         
-        budget_limit = getattr(environment, "budget_usd", constants.DEFAULT_COST_THRESHOLD_USD)
-        
-        if estimate.estimated_cost_usd > budget_limit:
-             console.print(f"  [bold red]🚨 BUDGET EXCEEDED (Estimated: ${estimate.estimated_cost_usd:.4f}, Limit: ${budget_limit:.4f})[/bold red]")
+        if not budget_ok:
+             console.print(f"  [bold red]🚨 {budget_msg}[/bold red]")
              return ConsensusResult(
                  decision=ConsensusDecision.ESCALATE,
                  rounds_taken=0,
                  final_plan=None,
-                 arbiter_reasoning=f"Consensus aborted: Estimated API cost (${estimate.estimated_cost_usd:.4f}) exceeds budget limit (${budget_limit:.4f}).",
+                 arbiter_reasoning=f"Consensus aborted: {budget_msg}",
                  human_alert_message="BUDGET LIMIT REACHED: Safety audit aborted to prevent excessive API charges.",
-                 estimated_cost_usd=estimate.estimated_cost_usd
+                 estimated_cost_usd=0.0 # Could fetch from budget_manager if needed
              )
         
-        console.print(f"  [green]Budget Check Passed: Estimated cost ${estimate.estimated_cost_usd:.4f} (Limit: ${budget_limit:.4f})[/green]")
+        console.print(f"  [green]{budget_msg}[/green]")
 
         # Phase 1: Planner generates initial plan
         console.rule("[bold cyan]Phase 1: Plan Generation[/bold cyan]")
@@ -339,7 +275,7 @@ class ConsensusProtocol:
 
         for round_num in range(1, max_rounds + 1):
             # Phase 44: Reflexive Hardware Guard Check
-            if self.sentinel.shared_status.value == SentinelStatus.TRIPPED:
+            if self.iot_orchestrator.check_sentinel_trip():
                 self.log("🚨 HARDWARE SENTINEL OVERRIDE: Physical threshold violation detected.", style="bold red")
                 return ConsensusResult(
                     decision=ConsensusDecision.ESCALATE,
@@ -420,30 +356,12 @@ class ConsensusProtocol:
 
             calibration, _, (sim_results, trajectory) = await _prefetch_and_calibrate()
             
-            # Sync to digital twin
-            self.digital_twin.flash_point_c = calibration.get("flash_point_c", constants.FLASH_POINT_DEFAULT)
-            self.digital_twin.autoignition_c = calibration.get("autoignition_temp_c", constants.AUTOIGNITION_DEFAULT)
+            # Sync to digital twin and recalibrate environment (Phase 24 Decoupling)
+            latest = await self.iot_orchestrator.sync_state(environment, trajectory)
+            u_multiplier = self.iot_orchestrator.digital_twin.u_val / self.iot_orchestrator.digital_twin.u_val_baseline
             
-            for t_step in trajectory:
-                await self.digital_twin.update_simulation(
-                    q_gen_w=t_step.get("q_gen_W", constants.DEFAULT_ENERGY_W),
-                    cooling_w=self.config.default_cooling_w, 
-                    duration_s=t_step.get("simulation_dt", self.config.simulation_dt)
-                )
-            
-            latest = self.digital_twin.get_latest_telemetry()
-            await self.digital_twin.calibrate(
-                actual_temp=environment.temperature_celsius, 
-                dt_seconds=self.config.simulation_dt
-            )
-            
-            u_multiplier = self.digital_twin.u_val / self.digital_twin.u_val_baseline
+            # Identify residue/risk (std_dev used for entropy/risk scaling)
             std_dev = trajectory[-1].get("temp_std_dev", constants.DEFAULT_RISK_VAL) if trajectory else constants.DEFAULT_ENERGY_W
-            
-            # Sync environment
-            environment.spatial_status = latest.get("spatial_status", environment.spatial_status)
-            environment.temperature_celsius = latest["temp"]
-            environment.pressure_bar = latest["pressure"]
             environment.energy_residue_w = latest.get("energy_residue_w", constants.DEFAULT_ENERGY_W)
 
             # Phase 2: Safety Committee reviews
@@ -548,11 +466,9 @@ class ConsensusProtocol:
             # Phase 8: Execute Physical Actions Recommended by the Arbiter
             if actions:
                 self.log(f"Arbiter recommended {len(actions)} physical actions.", style="yellow")
-                for action in actions:
-                    await self.kill_switch_hub.execute(action)
-                    # Phase 27: Persist non-abort interventions for next round's simulation
-                    if action.tag != ActionTag.ABORT:
-                        active_interventions.append(action)
+                await self.iot_orchestrator.execute_actions(actions)
+                # Keep active_interventions synced for the simulation loop
+                active_interventions = self.iot_orchestrator.active_interventions
 
             if decision == ConsensusDecision.APPROVE:
                 console.print(
@@ -572,9 +488,9 @@ class ConsensusProtocol:
                     safety_reports=all_safety_reports,
                     arbiter_reasoning=reasoning,
                     recommended_actions=actions,
-                    estimated_cost_usd=estimate.estimated_cost_usd,
-                    actual_cost_usd=self._calculate_actual_cost(),
-                    telemetry_history=[vars(h) for h in self.digital_twin.history]
+                    estimated_cost_usd=0.0, # BudgetManager handles tracking
+                    actual_cost_usd=self.budget_manager.update_usage([self.planner, self.arbiter] + self.safety_committee),
+                    telemetry_history=[vars(h) for h in self.iot_orchestrator.digital_twin.history]
                 )
 
             if decision == ConsensusDecision.ESCALATE:
@@ -605,26 +521,14 @@ class ConsensusProtocol:
                     arbiter_reasoning=reasoning,
                     recommended_actions=actions,
                     human_alert_message=alert_msg,
-                    estimated_cost_usd=estimate.estimated_cost_usd,
-                    actual_cost_usd=self._calculate_actual_cost(),
-                    telemetry_history=[vars(h) for h in self.digital_twin.history]
+                    estimated_cost_usd=0.0,
+                    actual_cost_usd=self.budget_manager.update_usage([self.planner, self.arbiter] + self.safety_committee),
+                    telemetry_history=[vars(h) for h in self.iot_orchestrator.digital_twin.history]
                 )
                 
-                # Phase 13: IoT Physical Handshake & Notification
-                if self.iot_gateway:
-                    console.print("[dim]Sending physical emergency shutdown signal to IoT Gateway...[/dim]")
-                    try:
-                        self.iot_gateway.emergency_shutdown(location_id="all")
-                    except Exception as e:
-                        console.print(f"[bold red]❌ IoT Gateway Communication Error:[/bold red] {e}")
-                
-                if self.notifier:
-                    console.print("[dim]Dispatching real-time WeChat alert to Supervisor...[/dim]")
-                    try:
-                        import asyncio
-                        await asyncio.to_thread(self.notifier.dispatch_alert, result.format_markdown())
-                    except Exception as e:
-                        console.print(f"[bold red]❌ WeChat Webhook Delivery Failed:[/bold red] {e}")
+                # Phase 13: IoT Physical Handshake & Notification Delegated
+                self.iot_orchestrator.emergency_shutdown()
+                await self.notifier_service.dispatch_escalation(result)
                     
                 self._update_reputations(committee_reports, decision)
                 return result

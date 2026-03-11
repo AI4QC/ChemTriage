@@ -1,0 +1,80 @@
+"""Budget and Cost Governance for ChemConsensus.
+
+This module handles real-time cost tracking, API pricing lookups, 
+and budget enforcement to ensure safety audits remain within fiscal limits.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from chemconsensus import constants
+from chemconsensus.cost_estimator import get_pricing, estimate_consensus_cost
+
+logger = logging.getLogger(__name__)
+
+class BudgetManager:
+    """Manages the financial lifecycle of a consensus session."""
+    
+    total_spent_usd: float
+    default_budget: float
+    cost_precision: int
+
+    def __init__(self, config: Any, physics_config: dict[str, Any] | None = None):
+        self.config = config
+        self.physics_config = physics_config or {}
+        self.total_spent_usd = 0.0
+        self._init_budget_params()
+
+    def _init_budget_params(self):
+        """Load budget parameters from physics config or constants."""
+        p_params = self.physics_config.get("protocol_parameters", {})
+        self.default_budget = p_params.get("default_budget_usd", constants.DEFAULT_COST_THRESHOLD_USD)
+        self.cost_precision = p_params.get("cost_precision", constants.DEFAULT_COST_PRECISION)
+        self.total_spent_usd = 0.0
+
+    def check_estimate(self, instruction: str, environment: Any) -> tuple[bool, str]:
+        """Verify if the estimated cost of the instruction fits in the budget."""
+        estimate = estimate_consensus_cost(
+            n_entries=1,
+            planner_model=self.config.planner_model,
+            safety_model=self.config.safety_model,
+            arbiter_model=self.config.arbiter_model,
+            physics_config=self.physics_config
+        )
+        
+        limit = getattr(environment, "budget_usd", self.default_budget)
+        if estimate.estimated_cost_usd > limit:
+            reason = f"Budget exceeded: Estimated ${estimate.estimated_cost_usd:.4f} > Limit ${limit:.4f}"
+            return False, reason
+        
+        return True, f"Budget check passed: Estimated ${estimate.estimated_cost_usd:.4f}"
+
+    def update_usage(self, agents: list[Any]) -> float:
+        """Calculate and update total spent USD based on agent token usage."""
+        session_cost = 0.0
+        for agent in agents:
+            # Resolve model for pricing
+            model = getattr(agent._get_agent_config(), 'model', None)
+            if not model:
+                if agent.agent_key == "planner": model = self.config.planner_model
+                elif agent.agent_key == "arbiter": model = self.config.arbiter_model
+                else: model = self.config.safety_model
+            
+            pricing = get_pricing(model, self.physics_config)
+            agent_cost = (
+                (agent.total_prompt_tokens / 1000.0 * pricing["input"]) +
+                (agent.total_completion_tokens / 1000.0 * pricing["output"])
+            )
+            session_cost += agent_cost
+        
+        self.total_spent_usd = round(float(session_cost), int(self.cost_precision))
+        return self.total_spent_usd
+
+    def get_summary(self) -> str:
+        """Return a human-readable summary of spending."""
+        return f"Total Session Cost: ${self.total_spent_usd:.4f}"
