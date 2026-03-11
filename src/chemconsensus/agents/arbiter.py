@@ -9,9 +9,9 @@ from typing import Any
 from chemconsensus import constants
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
+from chemconsensus import constants
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
-from chemconsensus import constants
 
 
 class ArbiterAgent(BaseAgent):
@@ -262,6 +262,17 @@ If "Historical Accident Reports" are provided in the context:
                         parsed["reasoning"] = f"[Synergistic Hazard: {h_title}] " + parsed.get("reasoning", "") + f"\nDescription: {hazard.get('description', '')}"
                         break
 
+            # ── Phase 44: Arbiter Jury Mode (Judicial Cross-Audit) ──
+            # If any expert flagged CRITICAL, we perform a second high-strictness pass.
+            if self._is_jury_required(reports) and decision_val == "approve":
+                self.log("⚖️ CRITICAL RISK DETECTED: Convening Arbiter Jury for Judicial Cross-Audit...", style="bold magenta")
+                jury_decision = await self._run_judicial_review(plan, reports, parsed["reasoning"])
+                if jury_decision.decision != "approve":
+                    self.log(f"🏛️ JURY OVERRIDE: Decision downgraded to {jury_decision.decision.upper()}.", style="bold red")
+                    decision_val = jury_decision.decision
+                    parsed["reasoning"] = f"[JURY OVERRIDE] {jury_decision.arbiter_reasoning}\n\nOriginal Reasoning: {parsed['reasoning']}"
+                    parsed["human_alert_message"] = jury_decision.human_alert_message
+
             decision = ConsensusResult(
                 decision=decision_val,
                 rounds_taken=1,
@@ -286,3 +297,44 @@ If "Historical Accident Reports" are provided in the context:
             )
 
         return decision
+
+    def _is_jury_required(self, reports: list[Any]) -> bool:
+        """Check if any safety report contains a CRITICAL risk level."""
+        from chemconsensus.models.schemas import RiskLevel
+        return any(r.overall_risk == RiskLevel.CRITICAL for r in reports)
+
+    async def _run_judicial_review(self, plan: Any, reports: list[Any], original_reasoning: str) -> Any:
+        """Perform a second pass with a 'conservative judge' persona."""
+        jury_prompt = """
+You are a Senior Judicial Arbiter specializing in chemical catastrophe prevention.
+A first-pass Arbiter has suggested APPROVING a plan that contains a CRITICAL expert risk.
+Your job is to CRITIQUE that decision. You are extremely conservative.
+If there is ANY doubt about the expert's critical concern being unresolved, you must REJECT or ESCALATE.
+
+RESPONSE MUST BE JSON with 'decision', 'reasoning', and 'human_alert_message'.
+"""
+        reports_json = "\n".join([r.model_dump_json(indent=2) for r in reports])
+        user_message = (
+            f"## original Arbiter Reasoning\n{original_reasoning}\n\n"
+            f"## Safety Committee Reports\n{reports_json}\n\n"
+            f"Review the above and provide a final judicial verdict."
+        )
+
+        raw = await self.acall_anthropic(
+            system_prompt=jury_prompt,
+            user_message=user_message,
+            model=self.config.arbiter_model,
+            temperature=0.0,
+        )
+        
+        from chemconsensus.models.schemas import ConsensusResult
+        try:
+            parsed = self.parse_json_response(raw)
+            return ConsensusResult(
+                decision=parsed.get("decision", "escalate"),
+                rounds_taken=1,
+                arbiter_reasoning=parsed.get("reasoning", "Jury review failed to provide reasoning."),
+                human_alert_message=parsed.get("human_alert_message", "Jury review triggered escalation.")
+            )
+        except:
+            return ConsensusResult(decision="escalate", rounds_taken=1, arbiter_reasoning="Jury parsing failure.")
