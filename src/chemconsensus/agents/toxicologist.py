@@ -117,7 +117,7 @@ class ToxicologistAgent(BaseAgent):
             )
 
         # 1. Gather toxicity data and incompatibility data for all reagents
-        tox_data, incompatibility_data = await asyncio.to_thread(self._gather_reagent_data, plan, cache)
+        tox_data, incompatibility_data = await self._gather_reagent_data(plan, cache)
 
         # 2. Build LLM prompt with plan + real data + environment
         from chemconsensus.tools.reaction import estimate_reaction_energy
@@ -128,7 +128,7 @@ class ToxicologistAgent(BaseAgent):
         user_message = self._build_review_prompt(plan, tox_data, incompatibility_data, environment, previous_rejection_reasoning, total_joules, total_mass_g)
 
         # 3. Ask the LLM for safety assessment
-        raw = await self.acall_openai(
+        raw = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
             model=self.config.toxicologist_model or self.config.safety_model,
@@ -140,14 +140,14 @@ class ToxicologistAgent(BaseAgent):
             parsed = self.parse_json_response(raw)
 
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
             except ValueError:
                 overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
 
             issues = []
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
+                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
                 except ValueError:
                     risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 issue_dict["risk_level"] = risk
@@ -168,11 +168,13 @@ class ToxicologistAgent(BaseAgent):
                 overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
                 issues=[],
                 is_safe=False,
-                summary=f"LLM response could not be parsed: {exc}",
+                summary=f"Toxicological review could not be completed: {exc}",
                 raw_response=raw,
             )
+        
+        risk_str = report.overall_risk.value if hasattr(report.overall_risk, "value") else str(report.overall_risk)
         self.log(
-            f"Safety review complete: {report.overall_risk.value.upper()} risk, "
+            f"Toxicological review complete: {risk_str.upper()} risk, "
             f"{len(report.issues)} issue(s) found"
         )
         return report

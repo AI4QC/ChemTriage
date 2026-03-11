@@ -96,8 +96,8 @@ class LogisticsManagerAgent(BaseAgent):
 
         self.log(f"Checking logistics feasibility (budget: ${environment.budget_usd})...")
 
-        phys_data = await asyncio.to_thread(self._gather_reagent_data, plan, cache)
-        search_data = await asyncio.to_thread(self._gather_search_data, plan, phys_data)
+        phys_data = await self._gather_reagent_data(plan, cache)
+        search_data = await self._gather_search_data(plan, phys_data)
         user_message = self._build_review_prompt(plan, environment, phys_data, search_data, previous_rejection_reasoning)
 
         # Build dynamic guidelines from config
@@ -110,7 +110,7 @@ class LogisticsManagerAgent(BaseAgent):
             regulatory_guidelines=reg_text
         )
 
-        raw = await self.acall_openai(
+        raw = await self.acall_llm(
             system_prompt=sys_prompt,
             user_message=user_message,
             model=self.config.logistics_model or self.config.safety_model,
@@ -121,7 +121,7 @@ class LogisticsManagerAgent(BaseAgent):
             parsed = self.parse_json_response(raw)
 
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
             except ValueError:
                 overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
 
@@ -149,7 +149,7 @@ class LogisticsManagerAgent(BaseAgent):
 
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
+                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
                 except ValueError:
                     risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 issue_dict["risk_level"] = risk
@@ -170,12 +170,14 @@ class LogisticsManagerAgent(BaseAgent):
                 overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
                 issues=[],
                 is_safe=False,
-                summary=f"LLM response could not be parsed: {exc}",
+                summary=f"Logistics review could not be completed: {exc}",
                 raw_response=raw,
             )
+        
+        risk_str = report.overall_risk.value if hasattr(report.overall_risk, "value") else str(report.overall_risk)
         self.log(
-            f"Logistics review complete: {report.overall_risk.value.upper()} risk, "
-            f"{len(report.issues)} issue(s)"
+            f"Logistics review complete: {risk_str.upper()} risk, "
+            f"{len(report.issues)} issue(s) found"
         )
         return report
 

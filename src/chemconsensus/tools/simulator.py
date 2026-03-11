@@ -14,7 +14,12 @@ import math
 import random
 import re
 from typing import Any
-from chemconsensus import constants
+from rdkit import Chem
+from rdkit.Chem import Descriptors, AllChem
+from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, ActionDirective, ActionTag
+from chemconsensus.config import Config
+from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
+import chemconsensus.constants as constants
 
 
 # Removed global heavy imports (RDKit, xTB) for Phase 3 modularity.
@@ -940,7 +945,7 @@ class ChemicalSimulator:
             # Link q_gen to predicted enthalpy delta (Phase 7: Comprehensive Physics)
             if step_hazards and any(h['type'] in ["THERMODYNAMIC", "THERMODYNAMIC_KINETIC", "PHYSICS_ENGINE_ALERT"] for h in step_hazards):
                 # Calculate heat generation based on enthalpy delta and estimated reactive mass
-                dH = self.physics_engine.predict_enthalpy_delta(instr)
+                dH = self.physics_engine.predict_enthalpy_delta(step_data.get("description", ""))
                 # q_gen = dH * mass_factor * noise (Anchor: 1.0 dH ~ 5W for 2kg scale)
                 q_gen = dH * (m_total_g / 1000.0) * 0.5 * uncertainty_factor
                 frame["q_gen_W"] = round(q_gen, 2)

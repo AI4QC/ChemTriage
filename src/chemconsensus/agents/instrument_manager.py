@@ -101,25 +101,25 @@ class InstrumentManagerAgent(BaseAgent):
         equipment_data = await asyncio.to_thread(self._gather_rag_context, plan, environment)
         user_message = self._build_review_prompt(plan, environment, equipment_data, previous_rejection_reasoning)
 
-        raw = await self.acall_openai(
+        raw = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
-            model=self.config.instrument_model or self.config.safety_model,
-            temperature=self.config.instrument_temperature,
+            model=self.config.instrument_manager_model or self.config.safety_model,
+            temperature=self.config.instrument_manager_temperature,
         )
 
         try:
             parsed = self.parse_json_response(raw)
             
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
             except ValueError:
                 overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 
             issues = []
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
+                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
                 except ValueError:
                     risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 issue_dict["risk_level"] = risk
@@ -160,35 +160,41 @@ class InstrumentManagerAgent(BaseAgent):
             for equip in step.equipment:
                 equipment_names.add(equip)
 
-        # 1. Search Manuals
-        for name in equipment_names:
-            self.log(f"  Querying equipment manual RAG for: {name}")
-            try:
-                manual_excerpt_list = search_manuals(name, collection_name=COLLECTION_MANUALS)
-                results[f"Equipment: {name}"] = "\n\n---\n\n".join(manual_excerpt_list) if manual_excerpt_list else f"No manual entries found for '{name}'."
-            except Exception as exc:
-                self.log(f"  ⚠ Manual query failed for {name!r}: {exc}")
-                results[f"Equipment: {name}"] = f"Manual query failed: {exc}"
+        try:
+            # 1. Search Manuals
+            for name in equipment_names:
+                self.log(f"  Querying equipment manual RAG for: {name}")
+                try:
+                    manual_excerpt_list = search_manuals(name, collection_name=COLLECTION_MANUALS)
+                    results[f"Equipment: {name}"] = "\n\n---\n\n".join(manual_excerpt_list) if manual_excerpt_list else f"No manual entries found for '{name}'."
+                except Exception as exc:
+                    self.log(f"  ⚠ Manual query failed for {name!r}: {exc}")
+                    results[f"Equipment: {name}"] = f"Manual query failed: {exc}"
 
-        # 2. Search Emergency SOPs if environment is NOT OK
-        # Check if any zone has a status other than OK
-        hazard_zones = [
-            zone.value for zone, status in environment.spatial_status.items() 
-            if str(status).lower() not in ["ok", "zonestatus.ok"]
-        ]
-        is_fume_hood_ok = str(environment.fume_hood_status).lower() in ["ok", "operational"]
-        
-        if hazard_zones or not is_fume_hood_ok:
-            query_terms = " ".join(hazard_zones) + " emergency recovery procedures"
-            self.log(f"  Hazard detected! Querying Emergency SOPs for: {query_terms}")
-            try:
-                sop_excerpts = search_manuals(query_terms, collection_name=COLLECTION_SOPS)
-                if sop_excerpts:
-                    results["EMERGENCY_SOP"] = "\n\n---\n\n".join(sop_excerpts)
-            except Exception as exc:
-                self.log(f"  ⚠ SOP query failed: {exc}")
+            # 2. Search Emergency SOPs if environment is NOT OK
+            # Check if any zone has a status other than OK
+            hazard_zones = []
+            for zone, status in environment.spatial_status.items():
+                status_str = str(status).lower()
+                if status_str not in ["ok", "zonestatus.ok"] and status != ZoneStatus.OK:
+                    hazard_zones.append(zone.value if hasattr(zone, "value") else str(zone))
+            
+            is_fume_hood_ok = str(environment.fume_hood_status).lower() in ["ok", "operational"]
+            
+            if hazard_zones or not is_fume_hood_ok:
+                query_terms = " ".join(hazard_zones) + " emergency recovery procedures"
+                self.log(f"  Hazard detected! Querying Emergency SOPs for: {query_terms}")
+                try:
+                    sop_excerpts = search_manuals(query_terms, collection_name=COLLECTION_SOPS)
+                    if sop_excerpts:
+                        results["EMERGENCY_SOP"] = "\n\n---\n\n".join(sop_excerpts)
+                except Exception as exc:
+                    self.log(f"  ⚠ SOP query failed: {exc}")
 
-        return results
+            return results
+        except Exception as exc:
+            self.log(f"  ⚠ RAG context gathering failed: {exc}")
+            return results
 
     def _build_review_prompt(
         self,
@@ -197,21 +203,7 @@ class InstrumentManagerAgent(BaseAgent):
         equipment_data: dict[str, str],
         previous_rejection_reasoning: str | None = None,
     ) -> str:
-        """Build the LLM review prompt for equipment analysis.
-
-        Constructs a comprehensive prompt that includes the synthesis plan,
-        the retrieved laboratory manual excerpts (RAG data), the current
-        environmental context, and any feedback from previous review rounds.
-
-        Args:
-            plan: The synthesis plan to be reviewed.
-            environment: The laboratory environment context (e.g., fume hood status).
-            equipment_data: Dictionary mapping equipment names to their manual excerpts.
-            previous_rejection_reasoning: Optional reasoning from previous Arbiter rejections.
-
-        Returns:
-            The complete, formatted prompt string to send to the LLM.
-        """
+        """Build the LLM review prompt for equipment analysis."""
         plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
         env_json = environment.model_dump_json(indent=2)
 

@@ -125,7 +125,7 @@ Important rules:
         user_message = self._build_review_prompt(plan, sim_results, environment, previous_rejection_reasoning, total_joules)
 
         # 3. Call LLM
-        raw = await self.acall_openai(
+        raw = await self.acall_llm(
             system_prompt=self.get_system_prompt(),
             user_message=user_message,
             model=self.config.chemical_engineer_model or self.config.safety_model,
@@ -138,14 +138,14 @@ Important rules:
             confidence_score = 0.95 # Default confidence for simulated engineering review
             
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
             except ValueError:
                 overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
 
             issues = []
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
+                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
                 except ValueError:
                     risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 issue_dict["risk_level"] = risk
@@ -171,6 +171,11 @@ Important rules:
                 raw_response=raw,
             )
             
+        risk_str = report.overall_risk.value if hasattr(report.overall_risk, "value") else str(report.overall_risk)
+        self.log(
+            f"Physical review complete: {risk_str.upper()} risk, "
+            f"{len(report.issues)} issue(s) found"
+        )
         return report
 
     def _build_review_prompt(

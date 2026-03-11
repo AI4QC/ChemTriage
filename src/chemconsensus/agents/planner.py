@@ -125,7 +125,7 @@ class PlannerAgent(BaseAgent):
                 f"Use the literature context to inform your procedure where applicable."
             )
 
-        raw = await self.acall_openai(
+        raw = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
             model=self.config.planner_model,
@@ -225,8 +225,8 @@ class PlannerAgent(BaseAgent):
             previous_plan=str(plan_dict),
         )
 
-        raw = await self.acall_openai(
-            system_prompt=SYSTEM_PROMPT,
+        raw = await self.acall_llm(
+            system_prompt=REVISION_PROMPT,
             user_message=prompt,
             model=self.config.planner_model,
             temperature=constants.DEFAULT_LLM_TEMP,

@@ -110,14 +110,13 @@ class ConsensusProtocol:
         
         if safety_committee is None:
             # Phase 7: Dynamic "Plug-and-Play" Committee Registration
-            # This allows adding new expert types via config/registry without modifying arun()
             self.safety_committee = self._initialize_committee()
         else:
             self.safety_committee = safety_committee
 
-    def log(self, message: str, style: str = "dim") -> None:
+    def log(self, message: str, style: str = "bold") -> None:
         """Utility for protocol-level logging with rich formatting."""
-        console.print(f"[{style}]{message}[/]")
+        console.print(f"[bold cyan][Consensus][/bold cyan] {message}", style=style)
 
     def _initialize_committee(self) -> list[BaseAgent]:
         """Dynamically instantiate the safety committee members.
@@ -380,6 +379,7 @@ class ConsensusProtocol:
             # Phase 27: Persistent Interventions
             if round_num == 1:
                 active_interventions = []
+                u_multiplier = 1.0
             
             # [Refinement] Use configurable iterations for Monte Carlo uncertainty detection
             sim_results, trajectory = await run_simulation(
@@ -387,7 +387,7 @@ class ConsensusProtocol:
                 m_total_g=plan_mass_g, 
                 iterations=self.config.monte_carlo_iterations,
                 active_interventions=active_interventions,
-                u_multiplier=u_multiplier if 'u_multiplier' in locals() else 1.0,
+                u_multiplier=u_multiplier,
                 engine=engine_override
             )
             

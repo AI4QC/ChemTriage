@@ -65,8 +65,21 @@ class Config:
 
     # Model selection
     planner_model: str = constants.DEFAULT_PLANNER_MODEL
+    planner_temperature: float = constants.DEFAULT_LLM_TEMP
     arbiter_model: str = constants.DEFAULT_ARBITER_MODEL
+    arbiter_temperature: float = constants.DEFAULT_LLM_TEMP
     safety_model: str = constants.DEFAULT_SAFETY_MODEL
+    safety_temperature: float = constants.DEFAULT_LLM_TEMP
+    toxicologist_model: str = constants.DEFAULT_SAFETY_MODEL
+    toxicologist_temperature: float = constants.DEFAULT_LLM_TEMP
+    chemical_engineer_model: str = constants.DEFAULT_PLANNER_MODEL
+    chemical_engineer_temperature: float = constants.DEFAULT_LLM_TEMP
+    instrument_manager_model: str = constants.DEFAULT_PLANNER_MODEL
+    instrument_manager_temperature: float = constants.DEFAULT_LLM_TEMP
+    recalibrator_model: str = constants.DEFAULT_PLANNER_MODEL
+    recalibrator_temperature: float = constants.DEFAULT_LLM_TEMP
+    router_model: str = constants.DEFAULT_PLANNER_MODEL
+    router_temperature: float = constants.DEFAULT_LLM_TEMP
     vision_model: str = constants.DEFAULT_VISION_MODEL
     vision_provider: LLMProvider | None = None
 
@@ -84,6 +97,9 @@ class Config:
 
     # Performance
     max_consensus_rounds: int = int(constants.DEFAULT_AVG_ROUNDS)
+    monte_carlo_iterations: int = 10
+    default_cooling_w: float = 20.0
+    simulation_dt: float = 1.0
     
     # Physics Engine (Phase 25: Absolute Zero)
     physics_engine: dict = field(default_factory=dict)
@@ -95,6 +111,7 @@ class Config:
     # Mode Flags (Phase 1 & 2 Improvements)
     lite_mode: bool = False
     physics_fidelity: str = "heuristic" # or "xtb"
+    agent_overrides: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         # Load Physics Engine
@@ -136,9 +153,25 @@ class Config:
             api_key=api_key,
             base_url=base_url,
             planner_model=os.getenv("PLANNER_MODEL", constants.DEFAULT_PLANNER_MODEL),
+            planner_temperature=float(os.getenv("PLANNER_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP))),
             safety_model=os.getenv("SAFETY_MODEL", constants.DEFAULT_SAFETY_MODEL),
+            safety_temperature=float(os.getenv("SAFETY_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP))),
+            toxicologist_model=os.getenv("TOXICOLOGIST_MODEL", os.getenv("SAFETY_MODEL", constants.DEFAULT_SAFETY_MODEL)),
+            toxicologist_temperature=float(os.getenv("TOXICOLOGIST_TEMPERATURE", os.getenv("SAFETY_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP)))),
+            chemical_engineer_model=os.getenv("CHEMICAL_ENGINEER_MODEL", os.getenv("PLANNER_MODEL", constants.DEFAULT_PLANNER_MODEL)),
+            chemical_engineer_temperature=float(os.getenv("CHEMICAL_ENGINEER_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP)))),
+            instrument_manager_model=os.getenv("INSTRUMENT_MANAGER_MODEL", os.getenv("PLANNER_MODEL", constants.DEFAULT_PLANNER_MODEL)),
+            instrument_manager_temperature=float(os.getenv("INSTRUMENT_MANAGER_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP)))),
+            recalibrator_model=os.getenv("RECALIBRATOR_MODEL", os.getenv("PLANNER_MODEL", constants.DEFAULT_PLANNER_MODEL)),
+            recalibrator_temperature=float(os.getenv("RECALIBRATOR_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP)))),
+            router_model=os.getenv("ROUTER_MODEL", os.getenv("PLANNER_MODEL", constants.DEFAULT_PLANNER_MODEL)),
+            router_temperature=float(os.getenv("ROUTER_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP)))),
             arbiter_model=os.getenv("ARBITER_MODEL", constants.DEFAULT_ARBITER_MODEL),
+            arbiter_temperature=float(os.getenv("ARBITER_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP))),
             max_consensus_rounds=int(os.getenv("MAX_CONSENSUS_ROUNDS", "3")),
+            monte_carlo_iterations=int(os.getenv("MONTE_CARLO_ITERATIONS", "10")),
+            default_cooling_w=float(os.getenv("DEFAULT_COOLING_W", "20.0")),
+            simulation_dt=float(os.getenv("SIMULATION_DT", "1.0")),
             wecom_token_url=os.getenv("WECOM_TOKEN_URL", constants.DEFAULT_WECOM_TOKEN_URL),
             wecom_push_url=os.getenv("WECOM_PUSH_URL", constants.DEFAULT_WECOM_PUSH_URL),
             pushplus_url=os.getenv("PUSHPLUS_URL", constants.DEFAULT_PUSHPLUS_URL),

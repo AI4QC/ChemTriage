@@ -243,7 +243,7 @@ You must strictly output a valid JSON response containing your safety assessment
             
             # Ensure robust RiskLevel mapping
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
             except ValueError:
                 overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
                 
@@ -262,11 +262,10 @@ You must strictly output a valid JSON response containing your safety assessment
                 issues=issues,
                 is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
-                round_num = kwargs.get("round_num", constants.INITIAL_ROUND),
+                round_num=kwargs.get("round_num", constants.INITIAL_ROUND),
                 raw_response=raw_response,
             )
         except Exception as exc:
-            from chemconsensus.agents.base import AgentError
             self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
             report = SafetyReport(
                 agent_name=self.name,
@@ -277,8 +276,9 @@ You must strictly output a valid JSON response containing your safety assessment
                 raw_response=raw_response,
             )
             
+        risk_str = report.overall_risk.value if hasattr(report.overall_risk, "value") else str(report.overall_risk)
         self.log(
-            f"Safety review complete: {report.overall_risk.value.upper()} risk, "
+            f"Safety review complete: {risk_str.upper()} risk, "
             f"{len(report.issues)} issue(s) found"
         )
         return report

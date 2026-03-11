@@ -34,6 +34,8 @@ class ThermoFetcher:
         self._cache: dict[str, ThermoProps] = {}
         self._physics_config = _get_physics_config()
         # Pre-seed with existing DB
+        from chemconsensus.tools.thermo_db import load_thermo_db
+        load_thermo_db()
         for smiles, props in THERMO_DB.items():
             self._cache[smiles] = props
 

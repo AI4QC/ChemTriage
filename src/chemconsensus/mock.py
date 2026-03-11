@@ -408,7 +408,7 @@ class MockLLM:
             report = {"is_safe": False, "overall_risk": "high"}
 
         is_safe = report.get("is_safe", False)
-        overall_risk = report.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value)
+        overall_risk = report.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL)
         issues = report.get("issues", [])
 
         if is_safe:
