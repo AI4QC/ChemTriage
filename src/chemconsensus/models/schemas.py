@@ -66,6 +66,13 @@ class ZoneStatus(str, Enum):
     COMPROMISED = "compromised"
 
 
+class SentinelStatus(int, Enum):
+    """Execution status for the safety Sentinel (Phase 44)."""
+    STOPPED = 0
+    RUNNING = 1
+    TRIPPED = 2
+
+
 class ActionDirective(BaseModel):
     """A specific physical instruction for laboratory equipment."""
     tag: ActionTag = Field(description="The action type")
@@ -166,15 +173,13 @@ class EnvironmentContext(BaseModel):
 
 
 class ActiveAgents(BaseModel):
-    """Dynamic allocation of agents based on the specific synthesis task."""
-    use_toxicologist: bool = Field(description="Whether chemical toxicity hazards are possible")
-    use_chemical_engineer: bool = Field(description="Whether thermodynamic/reaction hazards are possible")
-    use_instrument_manager: bool = Field(description="Whether physical lab equipment is used")
-    use_logistics_manager: bool = Field(description="Whether budget or supply constraints matter")
-    use_fire_safety: bool = Field(description="Whether flammable materials or fire hazards are present")
-    use_vision_guard: bool = Field(description="Whether a visual camera/video feed is provided")
-    is_fast_path: bool = Field(default=False, description="Whether the task is routine/benign and can skip high-latency debate")
-    reasoning: str = Field(description="Why certain agents were skipped")
+    """Dynamic allocation of experts based on the task (Phase 48: Hot-swapping)."""
+    activated_experts: List[str] = Field(
+        default_factory=list, 
+        description="Keys of the experts to awaken (e.g., ['toxicologist', 'fire_safety'])"
+    )
+    is_fast_path: bool = Field(default=False, description="Whether the task is routine/benign")
+    reasoning: str = Field(description="Why certain agents were selected")
 
 
 
@@ -198,6 +203,7 @@ class SafetyIssue(BaseModel):
 class SafetyReport(BaseModel):
     """Safety assessment report from a Safety Committee member."""
     agent_name: str = Field(description="Name of the reviewing agent (e.g., 'Toxicologist')")
+    agent_key: str = Field(default="unknown", description="Unique key of the agent (e.g., 'toxicologist')")
     overall_risk: RiskLevel = Field(description="Overall risk assessment")
     issues: list[SafetyIssue] = Field(default_factory=list, description="List of identified issues")
     is_safe: bool = Field(description="Whether the plan is considered safe")
