@@ -61,9 +61,9 @@ class TestPlannerAgent:
     """Tests for PlannerAgent."""
 
     def _make_config(self) -> Config:
-        return Config(openai_api_key="test-key", planner_model="gpt-4o")
+        return Config(api_key="test-key", planner_model="gpt-4o")
 
-    @patch.object(PlannerAgent, "acall_openai", return_value=MOCK_PLAN_JSON)
+    @patch.object(PlannerAgent, "acall_llm", return_value=MOCK_PLAN_JSON)
     @pytest.mark.asyncio
     async def test_generates_plan(self, mock_call: MagicMock) -> None:
         """Should generate a structured SynthesisPlan from an instruction."""
@@ -77,7 +77,7 @@ class TestPlannerAgent:
         assert plan.steps[0].step_number == 1
         assert plan.steps[0].reagents[0].name == "salicylic acid"
 
-    @patch.object(PlannerAgent, "acall_openai", return_value=MOCK_PLAN_JSON)
+    @patch.object(PlannerAgent, "acall_llm", return_value=MOCK_PLAN_JSON)
     @pytest.mark.asyncio
     async def test_revise_plan(self, mock_call: MagicMock) -> None:
         """Should revise a plan based on safety feedback."""
@@ -113,7 +113,7 @@ class TestPlannerAgent:
         # Verify call_openai was called for revision
         assert mock_call.call_count == 1
 
-    @patch.object(PlannerAgent, "acall_openai")
+    @patch.object(PlannerAgent, "acall_llm")
     @pytest.mark.asyncio
     async def test_handles_json_in_markdown_fences(self, mock_call: MagicMock) -> None:
         """Should handle LLM responses wrapped in markdown code fences."""

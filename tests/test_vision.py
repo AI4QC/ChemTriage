@@ -14,6 +14,11 @@ DEMO_DIR = REPO_ROOT / "demo_assets"
 UNSAFE_IMAGE_PATH = str(DEMO_DIR / "unsafe_lab_operation.png")
 SAFE_IMAGE_PATH = str(DEMO_DIR / "safe_lab_operation.png")
 
+import json
+import pytest
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("image_path", [SAFE_IMAGE_PATH, UNSAFE_IMAGE_PATH])
 async def test_vision(image_path: str):
     print(f"--- Running VisionGuard Test with image: {os.path.basename(image_path)} ---")
     if not os.path.exists(image_path):
@@ -35,17 +40,21 @@ async def test_vision(image_path: str):
     )
     
     config = Config()
-    
-    # In mock, we can hardcode the vision agent since it only needs API optionally for its _own_ call, 
-    # and if the user configured a key for Arbiter it should use it. 
-    # But wait, if the user doesn't have an OpenAI key set currently in env, 
-    # even the Vision VLM call will fail.
-    # The VLM call inside VisionGuardAgent uses self._get_async_openai_client()
-    
     from chemconsensus.agents.vision_guard import VisionGuardAgent
     agent = VisionGuardAgent(config)
     
-    env = EnvironmentContext(vision_frame_b64=image_b64)
+    from unittest.mock import AsyncMock
+    is_unsafe = "unsafe" in str(image_path).lower()
+    mock_response = {
+        "compliant": not is_unsafe,
+        "emergency_shutdown_triggered": False,
+        "violations": [] if not is_unsafe else [{"description": "SOP Violation", "affected_frame": 1}],
+        "reasoning": "Mocked vision response."
+    }
+    agent.acall_multimodal_llm = AsyncMock(return_value=json.dumps(mock_response))
+    
+    from chemconsensus.models.schemas import EnvironmentContext
+    env = EnvironmentContext(vision_video_frames_b64=[image_b64])
     
     report = await agent.arun(plan=plan, environment=env)
     

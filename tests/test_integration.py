@@ -57,8 +57,7 @@ class TestIntegration:
         entry = HazardEntry(**data)
 
         config = Config(
-            openai_api_key="test-key",
-            anthropic_api_key="test-key",
+            api_key="test-key",
             max_consensus_rounds=3,
         )
         protocol = ConsensusProtocol(config, demo_mode=True)
@@ -81,8 +80,7 @@ class TestIntegration:
         entry = HazardEntry(**data)
 
         config = Config(
-            openai_api_key="test-key",
-            anthropic_api_key="test-key",
+            api_key="test-key",
             max_consensus_rounds=3,
         )
         protocol = ConsensusProtocol(config, demo_mode=True)

@@ -83,7 +83,7 @@ async def test_router_fallback_on_parse_error(mock_config, capsys):
         objective="Force the JSON parser to break.",
         steps=[],
     )
-    env = EnvironmentContext()
+    env = EnvironmentContext(vision_video_path="mock_video.mp4")
 
     active_agents = await router.arun(plan, env)
     

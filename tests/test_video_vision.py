@@ -2,6 +2,8 @@ import asyncio
 import base64
 import os
 import sys
+import json
+import pytest
 from pathlib import Path
 
 from chemconsensus.config import Config
@@ -13,6 +15,7 @@ DEMO_DIR = REPO_ROOT / "demo_assets"
 UNSAFE_IMAGE_PATH = str(DEMO_DIR / "unsafe_lab_operation.png")
 SAFE_IMAGE_PATH = str(DEMO_DIR / "safe_lab_operation.png")
 
+@pytest.mark.asyncio
 async def test_video_vision():
     print("--- Running Continuous Sequence (Video) World Model Test ---")
     if not os.path.exists(UNSAFE_IMAGE_PATH) or not os.path.exists(SAFE_IMAGE_PATH):
@@ -46,6 +49,21 @@ async def test_video_vision():
     agent = VisionGuardAgent(config)
     
     env = EnvironmentContext(vision_video_frames_b64=video_sequence)
+    
+    from unittest.mock import AsyncMock
+    agent.acall_multimodal_llm = AsyncMock(return_value=json.dumps({
+        "compliant": False,
+        "emergency_shutdown_triggered": False,
+        "violations": [
+            {
+                "description": "Operator removed gloves",
+                "affected_frame": 3,
+                "affected_timecode": "00:01s",
+                "is_gesture": False
+            }
+        ],
+        "reasoning": "Temporal analysis shows operator was compliant until frame 3, where PPE was removed."
+    }))
     
     print(f"Submitting {len(video_sequence)} frames to VisionGuard in temporal sequence...")
     report = await agent.arun(plan=plan, environment=env)

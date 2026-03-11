@@ -7,6 +7,8 @@ import tempfile
 import time
 from typing import Optional
 
+from chemconsensus import constants
+
 logger = logging.getLogger(__name__)
 
 class ActivityDetector:

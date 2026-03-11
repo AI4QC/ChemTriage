@@ -115,8 +115,7 @@ ESCALATE_DECISION_JSON = json.dumps(
 
 def _make_config() -> Config:
     return Config(
-        openai_api_key="test-key",
-        anthropic_api_key="test-key",
+        api_key="test-key",
         max_consensus_rounds=3,
     )
 
@@ -133,16 +132,16 @@ def _committee_patches(
 ):
     """Create patch decorators for all agents."""
     return [
-        patch("chemconsensus.agents.planner.PlannerAgent.acall_openai", return_value=plan_response),
+        patch("chemconsensus.agents.planner.PlannerAgent.acall_llm", return_value=plan_response),
         patch("chemconsensus.agents.router.RouterAgent.acall_llm", return_value=router_response),
         patch("chemconsensus.agents.toxicologist.ToxicologistAgent._gather_reagent_data", return_value=({}, {})),
-        patch("chemconsensus.agents.toxicologist.ToxicologistAgent.acall_openai", return_value=tox_response),
-        patch("chemconsensus.agents.chemical_engineer.ChemicalEngineerAgent.acall_openai", return_value=tox_response),
-        patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_equipment_data", return_value={}),
-        patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.acall_openai", return_value=inst_response),
+        patch("chemconsensus.agents.toxicologist.ToxicologistAgent.acall_llm", return_value=tox_response),
+        patch("chemconsensus.agents.chemical_engineer.ChemicalEngineerAgent.acall_llm", return_value=tox_response),
+        patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_rag_context", return_value={}),
+        patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.acall_llm", return_value=inst_response),
         patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_reagent_data", return_value={}),
         patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_search_data", return_value={}),
-        patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_openai", return_value=logi_response),
+        patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_llm", return_value=logi_response),
         patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_ghs_data", return_value={}),
         patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_rag_data", return_value=[]),
         patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_physical_data", return_value={}),
@@ -178,18 +177,18 @@ class TestConsensusProtocol:
     async def test_reject_then_approve(self) -> None:
         """A rejected plan should be revised and then approved."""
         # Set up mocks with side effects for multi-round
-        plan_patch = patch("chemconsensus.agents.planner.PlannerAgent.acall_openai", return_value=SAFE_PLAN_JSON)
+        plan_patch = patch("chemconsensus.agents.planner.PlannerAgent.acall_llm", return_value=SAFE_PLAN_JSON)
         gather_tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent._gather_reagent_data", return_value=({}, {}))
-        tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent.acall_openai",
+        tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent.acall_llm",
                           side_effect=[HIGH_RISK_REPORT_JSON, SAFE_REPORT_JSON])
-        chem_patch = patch("chemconsensus.agents.chemical_engineer.ChemicalEngineerAgent.acall_openai",
+        chem_patch = patch("chemconsensus.agents.chemical_engineer.ChemicalEngineerAgent.acall_llm",
                            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
-        inst_equip_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_equipment_data", return_value={})
-        inst_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.acall_openai",
+        inst_equip_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_rag_context", return_value={})
+        inst_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.acall_llm",
                            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
         gather_logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_reagent_data", return_value={})
         search_logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_search_data", return_value={})
-        logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_openai",
+        logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_llm",
                            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
                            
         gather_fire_ghs_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_ghs_data", return_value={})

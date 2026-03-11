@@ -1,6 +1,7 @@
 import asyncio
 import os
 import sys
+import pytest
 from pathlib import Path
 
 from chemconsensus.config import Config, LLMProvider
@@ -12,6 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEMO_DIR = REPO_ROOT / "demo_assets"
 MOCK_RAW_VIDEO = str(DEMO_DIR / "simulated_ar_raw_stream.mp4")
 
+@pytest.mark.asyncio
 async def test_native_edge_pipeline():
     print("--- Running Phase 10: HKUST Edge-to-Cloud Native Video Pipeline Test ---")
     

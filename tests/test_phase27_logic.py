@@ -1,7 +1,9 @@
 import asyncio
+import pytest
 from chemconsensus.tools.simulator import ChemicalSimulator, run_simulation
 from chemconsensus.models.schemas import ActionDirective, ActionTag
 
+@pytest.mark.asyncio
 async def test_modulation_physics():
     sim = ChemicalSimulator()
     reagents = ["5M Sodium Hydroxide", "concentrated Hydrochloric Acid"]

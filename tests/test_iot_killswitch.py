@@ -18,7 +18,7 @@ async def test_iot_killswitch_on_critical_veto():
     
     # Initialize protocol with mock IoT components in demo mode
     from chemconsensus.config import LLMProvider
-    config = Config(provider=LLMProvider.OPENAI) 
+    config = Config(api_key="test-key")
     
     protocol = ConsensusProtocol(
         config=config,
@@ -53,7 +53,7 @@ async def test_iot_killswitch_skipped_on_approve():
     mock_notifier = MagicMock(spec=WeChatNotifier)
     
     from chemconsensus.config import LLMProvider
-    config = Config(provider=LLMProvider.OPENAI)
+    config = Config(api_key="test-key")
     protocol = ConsensusProtocol(
         config=config,
         demo_mode=True,

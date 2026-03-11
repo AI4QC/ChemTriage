@@ -4,6 +4,9 @@ from chemconsensus.iot.notifier import WeChatNotifier
 
 logging.basicConfig(level=logging.INFO)
 
+import pytest
+
+@pytest.mark.skip(reason="Interactive test requires user input")
 def test_push():
     print("=== ChemConsensus 微信推送测试工具 ===")
     print("1. 测试 Webhook (ServerChan/企业微信群机器人)")
