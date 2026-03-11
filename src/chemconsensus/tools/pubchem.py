@@ -9,10 +9,15 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
+import requests
 from urllib.parse import quote
 from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
+
+# PubChem API Endpoints
+PUBCHEM_BASE = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
+PUBCHEM_VIEW = "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view"
 
 # Load Centralized Config (Phase 38+)
 import json
@@ -43,7 +48,6 @@ _MIN_INTERVAL = _P_CFG.get("min_interval_s", constants.PUBCHEM_MIN_INTERVAL)
 
 def _rate_limited_get(url: str, **kwargs: Any) -> Any:
     """Thread-safe rate-limited HTTP GET for PubChem."""
-    import requests
     global _last_request_time
     with _rate_lock:
         now = time.monotonic()

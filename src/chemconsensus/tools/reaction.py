@@ -19,11 +19,18 @@ logger = logging.getLogger(__name__)
 
 
 def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: dict[str, Any] | None = None) -> str:
-    """Classify a reagent into a broad hazard category based on name and properties.
+    """Classify a reagent into a broad hazard category based on name and properties."""
+    if physics_config is None:
+        physics_path = Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics_engine.json"
+        if physics_path.exists():
+            try:
+                with open(physics_path, "r") as f:
+                    physics_config = json.load(f)
+            except:
+                physics_config = {}
+        else:
+            physics_config = {}
     
-    Uses exact phrase matching (not substring) against a curated keyword list,
-    falling back to PubChem XLogP for uncategorized compounds.
-    """
     r_lower = reagent_name.lower().strip()
 
     # Collect synonyms from PubChem
@@ -67,6 +74,17 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
     """Check a list of reagents for dangerous incompatibilities."""
     if len(reagents) < 2:
         return []
+
+    if physics_config is None:
+        physics_path = Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics_engine.json"
+        if physics_path.exists():
+            try:
+                with open(physics_path, "r") as f:
+                    physics_config = json.load(f)
+            except:
+                physics_config = {}
+        else:
+            physics_config = {}
 
     logger.info("Checking incompatibilities for mixture: %s", reagents)
 

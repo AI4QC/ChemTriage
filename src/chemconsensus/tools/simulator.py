@@ -422,8 +422,19 @@ class ChemicalSimulator:
         reagent_data = self.physics_config.get("reagent_properties", self.REAGENT_PROPS_FALLBACK)
         
         for r in reagents:
-            name = r.get("name", "").lower()
-            qty_val, unit = self._parse_quantity(r.get("quantity", ""))
+            if isinstance(r, dict):
+                name = r.get("name", "").lower()
+                quantity = r.get("quantity", "")
+            else:
+                name = str(r).lower()
+                quantity = ""
+            qty_val, unit = self._parse_quantity(quantity)
+            
+            # Phase 39: Robust fallback for string reagents
+            if qty_val == 0.0:
+                props = reagent_data.get(name, {})
+                qty_val = constants.DEFAULT_MOL_QUANTITY * (props.get("mw", constants.DEFAULT_MW_G_MOL))
+                unit = "g"
             
             props = reagent_data.get(name, {})
             mw = props.get("mw")
@@ -466,7 +477,7 @@ class ChemicalSimulator:
     ) -> dict[str, Any] | None:
         """Deep thermodynamics & kinetics calculation using the solver and remote fetcher."""
         
-        reagent_names = [r.get("name", "") for r in step_reagents_full]
+        reagent_names = [(r.get("name", "") if isinstance(r, dict) else r) for r in step_reagents_full]
         rxn_data = await self.solver.solve(reagent_names)
         if not rxn_data.get("reaction_occurs"):
             return None
@@ -550,7 +561,7 @@ class ChemicalSimulator:
         # Use quantitative kinetics if possible
         ea, log_a = self._predict_kinetics_arrhenius(reagent_names)
         a_factor = 10**log_a
-        r_gas_kj = constants.GAS_CONSTANT_R / 1000.0 # Standard conversion
+        r_gas_kj = 0.00831446 # SI Gas constant in kJ/(K*mol)
         t_kelvin_initial = t_initial + constants.KELVIN_OFFSET
         
         # Rate constant k = A * exp(-Ea / RT)
@@ -570,6 +581,9 @@ class ChemicalSimulator:
         target_conv = constants.SIM_CONVERSION_TARGET
         duration_s = min(constants.SIM_MAX_DURATION_S, max(constants.SIM_MIN_DURATION_S, -math.log(1.0 - target_conv) / max(k_val, 1e-9)))
         
+        # Power calculation (Phase 32+)
+        q_gen_W = q_released_J / duration_s
+
         # Fallback to qualitative if flow rate is active (Phase 24 legacy)
         if flow_rate_ml_min > 0:
             dh_kJ_mol = dH_rxn / n_moles
@@ -629,11 +643,11 @@ class ChemicalSimulator:
 
     def _predict_viscosity_increase(self, reagents: list[str]) -> float:
         """Heuristic to predict viscosity increase based on chemical keywords."""
-        viscosity = self.config.viscosity_ref_pa_s # Baseline (water/solvent)
+        viscosity = constants.Viscosity_Ref_Pa_s # Baseline (water/solvent)
         polymer_keywords = ["polymer", "resin", "poly", "isocyanate", "acrylate", "acrylamide", "urethane"]
         for r in reagents:
             if any(kw in r.lower() for kw in polymer_keywords):
-                viscosity = self.config.viscosity_polymer_limit_pa_s # Significant thickening
+                viscosity = constants.Viscosity_Polymer_Limit # Significant thickening
                 break
         return viscosity
 
@@ -652,7 +666,7 @@ class ChemicalSimulator:
              ea -= k_cfg.get("catalyst_ea_drop", constants.CATALYST_EA_DROP) 
              log_a += (constants.DEFAULT_CALIBRATION_LR if hasattr(constants, "DEFAULT_CALIBRATION_LR") else 0.5)
              
-        if any("acid" in r and "hydroxide" in r for r in low_reagents):
+        if any("acid" in r for r in low_reagents) and any("hydroxide" in r for r in low_reagents):
              ea = k_cfg.get("neutralization_ea", constants.NEUTRALIZATION_EA)
              log_a = constants.MC_TEMP_STD_DEV_THRESHOLD
         if any("permanganate" in r or "peroxide" in r for r in low_reagents):
@@ -738,7 +752,7 @@ class ChemicalSimulator:
         
         mols = []
         unparsed_reagents = []
-        reagent_names = [r.get("name", "") for r in step_reagents_full]
+        reagent_names = [(r.get("name", "") if isinstance(r, dict) else r) for r in step_reagents_full]
 
         if Chem:
             for r in reagent_names:
@@ -945,14 +959,16 @@ class ChemicalSimulator:
             # Link q_gen to predicted enthalpy delta (Phase 7: Comprehensive Physics)
             if step_hazards and any(h['type'] in ["THERMODYNAMIC", "THERMODYNAMIC_KINETIC", "PHYSICS_ENGINE_ALERT"] for h in step_hazards):
                 # Calculate heat generation based on enthalpy delta and estimated reactive mass
-                dH = self.physics_engine.predict_enthalpy_delta(step_data.get("description", ""))
+                dH = self.physics_engine.predict_enthalpy_delta(step.get("description", ""))
                 # q_gen = dH * mass_factor * noise (Anchor: 1.0 dH ~ 5W for 2kg scale)
                 q_gen = dH * (m_total_g / 1000.0) * 0.5 * uncertainty_factor
                 frame["q_gen_W"] = round(q_gen, 2)
                 
                 # Temp increase: dT = Q / (mass * Cp)
                 # Using constants.DEFAULT_THERMAL_MASS_J_K as the heat capacity anchor
-                thermal_mass = constants.DEFAULT_THERMAL_MASS_J_K
+                thermal_mass = getattr(constants, "DEFAULT_THERMAL_MASS_J_K", 4184.0)
+                # Define duration for heat calc (integration step)
+                duration = 60.0 # Default 1 minute for step-wise heating update
                 dT = (q_gen * duration) / thermal_mass
                 current_temp += dT * (1.0 + Cp_noise)
                 
