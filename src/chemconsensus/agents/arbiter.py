@@ -231,25 +231,36 @@ If "Historical Accident Reports" are provided in the context:
             dissonance = []
             phys_risk = scorecard.get("physical_risk", 0)
             
-            # Check if any agent (like Toxicologist) reported LOW risk while Simulator predicts HIGH/CRITICAL physical risk
-            if phys_risk > 70:
+            # Check if any agent (spec. toxicologist) reported LOW risk while Simulator predicts HIGH/CRITICAL physical risk
+            priors = self.physics_config.get("machine_learning_priors", {})
+            dissonance_thresh = priors.get("score_threshold_high", 0.7) * 100
+            
+            if phys_risk > dissonance_thresh:
                 for rep in reports:
-                    if rep.agent_name == "Toxicologist" and rep.overall_risk == RiskLevel.LOW:
-                        dissonance.append(f"Cognitive Dissonance: Toxicologist claims LOW risk, but Physics Simulator predicts CRITICAL exotherm/pressure ({phys_risk}%).")
+                    # Role-aware arbitration using agent_key
+                    if rep.agent_key == "toxicologist" and rep.overall_risk == RiskLevel.LOW:
+                        dissonance.append(f"Cognitive Dissonance: Toxicologist ({rep.agent_name}) claims LOW risk, but Physics Simulator predicts CRITICAL exotherm/pressure ({phys_risk}%).")
             
             if dissonance:
                 self.log("⚠️ COGNITIVE DISSONANCE DETECTED! FLAG: SENSOR_OVERRIDE_REASONING", style="bold red")
                 decision_val = "reject" if decision_val == "approve" else decision_val
                 parsed["reasoning"] = "[Dissonance Warning] " + parsed.get("reasoning", "") + "\n" + "\n".join(dissonance)
 
-            # [Phase 29] Synergistic Risk Detection (Beyond SMARTS)
-            # Example: Nitric Acid + Ethanol (individual agents might see low tox/low pressure, but combo is explosive)
-            all_reagents = [r.name.lower() for r in plan.all_reagents]
-            if "nitric acid" in all_reagents and any(e in all_reagents for e in ["ethanol", "methanol", "acetone"]):
-                if decision_val == "approve":
-                    self.log("☢️ SYNERGISTIC RISK DETECTED: Acid/Organics interaction. Overriding to REJECT.", style="bold red")
-                    decision_val = "reject"
-                    parsed["reasoning"] = "[Synergistic Hazard] " + parsed.get("reasoning", "") + "\nDetected hazardous Nitric Acid + Organic Solvent combination missed by heuristics."
+            # [Phase 29] Parametric Synergistic Risk Detection
+            from chemconsensus.tools.reagent_cache import clean_reagent_name
+            syn_hazards = self.physics_config.get("synergistic_hazards", [])
+            all_reagents = {clean_reagent_name(r.name).lower() for r in plan.all_reagents}
+            
+            for hazard in syn_hazards:
+                combination = [clean_reagent_name(r).lower() for r in hazard.get("combination", [])]
+                # Check if all required reagents are present (intersection check)
+                if combination and all(tr in all_reagents for tr in combination):
+                    if decision_val == "approve":
+                        h_title = hazard.get("hazard_title", "Unknown Synergistic Hazard")
+                        self.log(f"☢️ SYNERGISTIC RISK DETECTED: {h_title}. Overriding to REJECT.", style="bold red")
+                        decision_val = "reject"
+                        parsed["reasoning"] = f"[Synergistic Hazard: {h_title}] " + parsed.get("reasoning", "") + f"\nDescription: {hazard.get('description', '')}"
+                        break
 
             decision = ConsensusResult(
                 decision=decision_val,

@@ -130,20 +130,24 @@ class SafetyCalibrationAgent(BaseAgent):
         return list(reagents)
 
     def _analyze_molecule(self, mol: Chem.Mol) -> float:
-        """Score a molecule based on hazardous functional groups."""
+        """Score a molecule based on hazardous functional groups (Parametric)."""
         m_cfg = self.physics_config.get("agent_thresholds", {}) 
         score_high = m_cfg.get("score_threshold_high", constants.SCORE_THRESH_HIGH)
         score_mod = m_cfg.get("score_threshold_low", constants.SCORE_THRESH_LOW)
         baseline = m_cfg.get("score_threshold_baseline", constants.SCORE_THRESH_BASELINE)
         
+        # Load patterns from physics_engine.json (Phase 32)
+        patterns = self.physics_config.get("radical_stability_patterns", {})
+        
         max_score = baseline
         
-        for hazard, pattern in HAZARD_PATTERNS.items():
+        for hazard, pattern in patterns.items():
             patt = Chem.MolFromSmarts(pattern)
             if patt and mol.HasSubstructMatch(patt):
-                if hazard in ["azide", "peroxide", "nitro_explosive", "perchlorate"]:
+                # Classify severity based on known hazardous classes
+                if any(x in hazard.upper() for x in ["AZIDE", "PEROXIDE", "EXPLOSIVE", "PERCHLORATE", "FULMINATE", "OZONIDE"]):
                     max_score = max(max_score, score_high)
-                elif hazard in ["cyanide", "diazo", "hydrazine"]:
+                elif any(x in hazard.upper() for x in ["CYANIDE", "DIAZO", "HYDRAZINE", "NITROSO"]):
                     score_int = m_cfg.get("score_threshold_intermediate", constants.SCORE_THRESH_INTERMEDIATE)
                     max_score = max(max_score, score_int)
                 else:
