@@ -336,6 +336,26 @@ class ConsensusProtocol:
             active_agents = await self.router.arun(plan, environment)
 
         for round_num in range(1, max_rounds + 1):
+            # Phase 43: Visual Entropy Guard (Deterministic Behavior Analysis)
+            v_frames = getattr(environment, "vision_video_frames_b64", []) or []
+            if v_frames:
+                try:
+                    from chemconsensus.iot.sentinel import VisualSentinel
+                    sentinel = VisualSentinel(threshold=self.config.visual_entropy_threshold)
+                    sentinel_actions = sentinel.analyze_behavior(v_frames)
+                    if sentinel_actions:
+                        self.log("🚨 VISUAL ENTROPY OVERRIDE: Abnormal behavior detected in video feed.", style="bold red")
+                        return ConsensusResult(
+                            decision=ConsensusDecision.ESCALATE,
+                            rounds_taken=round_num,
+                            final_plan=plan,
+                            arbiter_reasoning=f"Automated Visual Sentinel Trigger: Entropy exceeded threshold ({self.config.visual_entropy_threshold}).",
+                            recommended_actions=sentinel_actions,
+                            human_alert_message="CRITICAL: Visual anomaly (smoke/fire/explosion) detected by the sentinel."
+                        )
+                except Exception as e:
+                    console.print(f"  [dim red]Visual sentinel error: {e}[/dim red]")
+
             # Phase 4: Consensus Timeout / Deadlock Check
             if round_num > max_rounds:
                 self.log(f"‼ CONSENSUS TIMEOUT: Reached max rounds ({max_rounds}). Deadlock detected.", style="bold red")

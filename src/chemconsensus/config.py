@@ -100,6 +100,7 @@ class Config:
     monte_carlo_iterations: int = 10
     default_cooling_w: float = 20.0
     simulation_dt: float = 1.0
+    visual_entropy_threshold: float = 0.5
     
     # Physics Engine (Phase 25: Absolute Zero)
     physics_engine: dict = field(default_factory=dict)
@@ -172,6 +173,7 @@ class Config:
             monte_carlo_iterations=int(os.getenv("MONTE_CARLO_ITERATIONS", "10")),
             default_cooling_w=float(os.getenv("DEFAULT_COOLING_W", "20.0")),
             simulation_dt=float(os.getenv("SIMULATION_DT", "1.0")),
+            visual_entropy_threshold=float(os.getenv("VISUAL_ENTROPY_THRESHOLD", "0.5")),
             wecom_token_url=os.getenv("WECOM_TOKEN_URL", constants.DEFAULT_WECOM_TOKEN_URL),
             wecom_push_url=os.getenv("WECOM_PUSH_URL", constants.DEFAULT_WECOM_PUSH_URL),
             pushplus_url=os.getenv("PUSHPLUS_URL", constants.DEFAULT_PUSHPLUS_URL),

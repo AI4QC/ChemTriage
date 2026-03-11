@@ -113,3 +113,86 @@ class Sentinel:
                 gc.enable() # Re-enable after check
 
             await asyncio.sleep(self.interval)
+
+class VisualSentinel:
+    """
+    Phase 43: Visual Entropy & Abnormal Behavior Detection.
+    Monitors pixel-level variations to detect fires, explosions, or rapid motion anomalies.
+    """
+    
+    def __init__(self, threshold: float = 0.5):
+        self.threshold = threshold
+
+    def calculate_visual_entropy(self, frames_b64: list[str]) -> float:
+        """
+        Calculates the normalized visual entropy based on frame differencing.
+        Values closer to 1.0 indicate high disorder (e.g., fire/smoke).
+        """
+        import base64
+        import numpy as np
+        if not frames_b64 or len(frames_b64) < 2:
+            return 0.0
+            
+        try:
+            import cv2
+        except ImportError:
+            logger.warning("OpenCV (cv2) not installed. Visual entropy detection is disabled.")
+            return 0.0
+        
+        def b64_to_gray(b64: str) -> np.ndarray | None:
+            try:
+                if "," in b64:
+                    b64 = b64.split(",")[1]
+                img_data = base64.b64decode(b64)
+                nparr = np.frombuffer(img_data, np.uint8)
+                img = cv2.imdecode(nparr, cv2.IMREAD_GRAYSCALE)
+                return img
+            except Exception as e:
+                logger.error(f"Failed to decode frame: {e}")
+                return None
+
+        diffs = []
+        for i in range(len(frames_b64) - 1):
+            f1 = b64_to_gray(frames_b64[i])
+            f2 = b64_to_gray(frames_b64[i+1])
+            if f1 is None or f2 is None: 
+                continue
+            
+            if f1.shape != f2.shape:
+                f2 = cv2.resize(f2, (f1.shape[1], f1.shape[0]))
+            
+            diff = cv2.absdiff(f1, f2)
+            _, thresh = cv2.threshold(diff, 25, 255, cv2.THRESH_BINARY)
+            diffs.append(np.mean(thresh) / 255.0)
+            
+        if not diffs:
+            return 0.0
+            
+        entropy = np.mean(diffs)
+        return float(entropy)
+
+    def analyze_behavior(self, frames_b64: list[str]) -> list[ActionDirective]:
+        """
+        Analyzes the physical behavior of the video feed. If entropy exceeds threshold, 
+        dispatches immediate ABORT directives.
+        """
+        entropy = self.calculate_visual_entropy(frames_b64)
+        logger.info(f"Visual Entropy Analysis: {entropy:.4f} (Threshold: {self.threshold})")
+        
+        actions = []
+        if entropy > self.threshold:
+            actions.append(ActionDirective(
+                tag=ActionTag.ABORT,
+                target="all",
+                intensity=1.0,
+                reasoning=f"CRITICAL: Visual entropy ({entropy:.4f}) exceeds safety threshold ({self.threshold}). "
+                          f"Detection of rapid spatial disorder (smoke, fire, or explosion) triggered an automated safety override."
+            ))
+            actions.append(ActionDirective(
+                tag=ActionTag.PURGE,
+                target="fume_hood",
+                intensity=1.0,
+                reasoning="Automated purge activated to mitigate gas buildup detected via visual entropy."
+            ))
+            
+        return actions
