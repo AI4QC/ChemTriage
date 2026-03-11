@@ -19,6 +19,7 @@ from rdkit.Chem import Descriptors, AllChem
 from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, ActionDirective, ActionTag
 from chemconsensus.config import Config
 from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
+from chemconsensus.tools.qspr_engine import QSPREngine
 import chemconsensus.constants as constants
 
 
@@ -478,16 +479,40 @@ class ChemicalSimulator:
         """Deep thermodynamics & kinetics calculation using the solver and remote fetcher."""
         
         reagent_names = [(r.get("name", "") if isinstance(r, dict) else r) for r in step_reagents_full]
-        rxn_data = await self.solver.solve(reagent_names)
-        if not rxn_data.get("reaction_occurs"):
-            return None
-            
+        
+        # Phase 42: Structured KB Lookup (Deterministic Path)
+        reagent_smiles = [s for s in [self.parse_smiles(r) for r in reagent_names] if s]
+        structured_rxn = None
+        if reagent_smiles:
+             from chemconsensus.tools.rag import lookup_reaction_data, search_manuals, COLLECTION_THERMO
+             structured_rxn = lookup_reaction_data(reagent_smiles)
+        
+        if structured_rxn:
+             logger.info(f"Phase 42: Structured KB Hit: {structured_rxn.name}")
+             rag_dH_rxn_per_mol = structured_rxn.dh_rxn_kj_mol
+             ea_override = structured_rxn.ea_kj_mol
+             log_a_override = structured_rxn.log_a
+             # Provide a dummy rxn_data to bypass solver
+             rxn_data = {
+                 "reaction_occurs": True,
+                 "equation": structured_rxn.reaction_smiles,
+                 "arrhenius_rate": "fast",
+                 "gas_moles_evolved_per_mol": structured_rxn.gas_moles_per_mol
+             }
+        else:
+             rxn_data = await self.solver.solve(reagent_names)
+             if not rxn_data.get("reaction_occurs"):
+                 return None
+             ea_override = None
+             log_a_override = None
+             
         rate_str = rxn_data.get("arrhenius_rate", constants.DEFAULT_ARRHENIUS_RATE)
 
-        # 0. RAG-based dH_rxn retrieval (Phase 19)
+        # 0. RAG-based dH_rxn retrieval (Phase 19/42 Fallback)
         equation = rxn_data.get("equation", "")
-        rag_dH_rxn_per_mol = None
-        if equation:
+        rag_dH_rxn_per_mol = rag_dH_rxn_per_mol if structured_rxn else None
+        
+        if equation and not structured_rxn:
             from chemconsensus.tools.rag import search_manuals, COLLECTION_THERMO
             logger.debug(f"  [DEBUG] RAG Query for dH_rxn: enthalpy of {equation}")
             # Increase top_k to find best match among similar reactions
@@ -558,15 +583,23 @@ class ChemicalSimulator:
         u_eff = u_baseline * u_multiplier
         
         # 4. Power Output & Kinetics (Phase 32: Arrhenius Integration)
-        # Use quantitative kinetics if possible
+        # 3. Arrhenius Predictor & Heat Power calculation
         ea, log_a = self._predict_kinetics_arrhenius(reagent_names)
+        
+        # Phase 42: Apply Structured KB overrides if present
+        if structured_rxn:
+            if structured_rxn.ea_kj_mol is not None: ea = structured_rxn.ea_kj_mol
+            if structured_rxn.log_a is not None: log_a = structured_rxn.log_a
+        
+        # Phase 36/41: Apply Ea uncertainty & QSPR delta
+        ea *= ea_uncertainty 
         a_factor = 10**log_a
         r_gas_kj = 0.00831446 # SI Gas constant in kJ/(K*mol)
         t_kelvin_initial = t_initial + constants.KELVIN_OFFSET
         
         # Rate constant k = A * exp(-Ea / RT)
         # Phase 36: Apply stochastic uncertainty to Ea
-        k_val = a_factor * math.exp(-(ea * ea_uncertainty) / (r_gas_kj * t_kelvin_initial))
+        k_val = a_factor * math.exp(-(ea) / (r_gas_kj * t_kelvin_initial))
         
         # --- Phase 36: Trommsdorff Effect (Auto-acceleration) ---
         # As viscosity increases, termination reactions slow down, accelerating the rate.
@@ -642,22 +675,40 @@ class ChemicalSimulator:
         }
 
     def _predict_viscosity_increase(self, reagents: list[str]) -> float:
-        """Heuristic to predict viscosity increase based on chemical keywords."""
-        viscosity = constants.Viscosity_Ref_Pa_s # Baseline (water/solvent)
-        polymer_keywords = ["polymer", "resin", "poly", "isocyanate", "acrylate", "acrylamide", "urethane"]
+        """Phase 41: QSPR-based viscosity prediction."""
+        max_visc = constants.Viscosity_Ref_Pa_s
         for r in reagents:
-            if any(kw in r.lower() for kw in polymer_keywords):
-                viscosity = constants.Viscosity_Polymer_Limit # Significant thickening
-                break
-        return viscosity
+            smi = self.parse_smiles(r)
+            if smi:
+                mol = Chem.MolFromSmiles(smi)
+                if mol:
+                    visc = QSPREngine.estimate_viscosity_pa_s(mol)
+                    max_visc = max(max_visc, visc)
+            else:
+                # Fallback for known polymeric keywords if SMILES unavailable
+                polymer_keywords = ["polymer", "resin", "poly", "isocyanate", "acrylate", "acrylamide", "urethane"]
+                if any(kw in r.lower() for kw in polymer_keywords):
+                    max_visc = max(max_visc, constants.Viscosity_Polymer_Limit)
+        return max_visc
 
     def _predict_kinetics_arrhenius(self, reagents: list[str]) -> tuple[float, float]:
-        """Deep-Kinetics Proxy: Predict Activation Energy (Ea) and Pre-exponential factor (A)."""
+        """Phase 41: QSPR-enhanced kinetics prediction."""
         k_cfg = self.physics_config.get("kinetics_constants", {})
-        ea = k_cfg.get("ea_baseline_kj", constants.EA_BASELINE_KJ)
+        ea_baseline = k_cfg.get("ea_baseline_kj", constants.EA_BASELINE_KJ)
         log_a = k_cfg.get("log_a_baseline", constants.LOG_A_BASELINE)
         
-        # Heuristic adjusters
+        # QSPR Adjustment for molecular complexity
+        qspr_ea_adj = 0.0
+        for r in reagents:
+            smi = self.parse_smiles(r)
+            if smi:
+                mol = Chem.MolFromSmiles(smi)
+                if mol:
+                    qspr_ea_adj += QSPREngine.estimate_ea_adjustment_kj(mol)
+        
+        ea = ea_baseline + qspr_ea_adj
+        
+        # Heuristic adjusters (High-priority overrides)
         low_reagents = [r.lower() for r in reagents]
         
         # catalysts lower Ea effectively
