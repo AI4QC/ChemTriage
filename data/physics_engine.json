@@ -49,7 +49,22 @@
     "cooling_capacity_baseline_w": 100.0,
     "academic_exotherm_limit_c": 50.0,
     "kelvin_offset": 273.15,
-    "standard_pressure_bar": 1.0
+    "standard_pressure_bar": 1.0,
+    "multiphase_heat_transfer_coeffs": {
+      "liquid_liquid": 1.2,
+      "liquid_gas": 0.8,
+      "solid_liquid": 0.5
+    },
+    "geometry_adjustment_factors": {
+      "round_bottom": 1.0,
+      "beaker": 0.85,
+      "flow_tube": 1.5
+    },
+    "solvent_params": {
+      "water_latent_heat_j_g": 2260.0,
+      "organic_latent_heat_j_g": 400.0,
+      "default_bp_c": 100.0
+    }
   },
   "iot_parameters": {
     "ambient_temp_c": 25.0,
