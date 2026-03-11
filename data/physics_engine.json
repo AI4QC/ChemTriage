@@ -59,6 +59,9 @@
     "sentinel_temp_threshold_c": 150.0,
     "sentinel_pressure_threshold_bar": 8.0,
     "sentinel_check_interval_s": 0.1,
+    "sentinel_near_threshold_margin": 0.9,
+    "sentinel_adaptive_frequency_divisor": 4.0,
+    "visual_entropy_threshold_default": 0.5,
     "drift_compensation_factor": 0.5,
     "zone_propagation_chance": 0.5,
     "activity_detector_sensitivity": 0.6,
@@ -66,19 +69,14 @@
     "autoignition_default": 400.0
   },
   "routing_parameters": {
-    "sif_chemical_threshold": 0.2,
+    "sif_chemical_threshold": 0.3,
+    "mandatory_experts_chemical": ["toxicologist", "fire_safety"],
+    "vision_activation_threshold": 0.5,
+    "high_hazard_keywords": ["explosive", "highly toxic", "pyrophoric"],
+    "moderate_hazard_keywords": ["flammable", "corrosive", "irritant"],
     "weight_high": 1.0,
     "weight_medium": 0.6,
-    "weight_complexity": 0.4,
-    "weight_low": 0.2,
-    "high_hazard_keywords": [
-      "azide", "peroxide", "fulminate", "nitrate", "picrate", 
-      "explosive", "toxic", "lethal", "cyanide", "diazomethane", "hydrazine"
-    ],
-    "moderate_hazard_keywords": [
-      "acid", "base", "flammable", "corrosive", "oxidizer", "reductant", "lithium", "sodium"
-    ],
-    "complexity_reagent_count": 5
+    "weight_low": 0.2
   },
   "lab_defaults": {
     "humidity_percent": 45.0,
@@ -106,6 +104,26 @@
     "twa_floor_confidence": 0.3,
     "twa_skepticism_threshold": 0.8,
     "twa_weight_threshold": 0.5,
+    "reputation_increment_alignment": 0.05,
+    "reputation_increment_good_catch": 0.1,
+    "reputation_penalty_alarmist": 0.1,
+    "reputation_penalty_miss": 0.2,
+    "reputation_min": 0.1,
+    "reputation_max": 2.0,
+    "blindbox_penalty_factor": 0.5,
+    "blind_keywords": ["blindness", "compromised", "failure", "vision error"],
+    "synergistic_hazards": [
+      {
+        "combination": ["nitric acid", "ethanol"],
+        "risk": "explosive",
+        "reasoning": "Acid/Organics synergistic explosion hazard."
+      },
+      {
+        "combination": ["nitric acid", "methanol"],
+        "risk": "explosive",
+        "reasoning": "Acid/Organics synergistic explosion hazard."
+      }
+    ],
     "reaudit_default_cooling_w": 0.5,
     "reaudit_default_duration_s": 300.0
   },
