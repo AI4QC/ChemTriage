@@ -13,6 +13,7 @@ import logging
 import math
 import random
 import re
+from pathlib import Path
 from typing import Any
 from rdkit import Chem
 from rdkit.Chem import Descriptors, AllChem
@@ -32,8 +33,83 @@ class SimulatorError(Exception):
     """Raised when the simulation cannot proceed."""
 
 
+import numpy as np
+
+
+class MatrixStoichiometrySolver:
+    """Solves chemical equations using linear algebra (atom balancing)."""
+
+    def __init__(self, physics_config: dict[str, Any]):
+        self.physics_config = physics_config
+        self.reagent_smiles = physics_config.get("common_reagents_smiles", {})
+
+    def _get_atom_vector(self, smiles: str) -> dict[str, int]:
+        """Convert SMILES to an atom count dictionary."""
+        from rdkit import Chem
+        mol = Chem.MolFromSmiles(smiles)
+        if not mol:
+            return {}
+        mol = Chem.AddHs(mol)
+        atoms = {}
+        for atom in mol.GetAtoms():
+            symbol = atom.GetSymbol()
+            atoms[symbol] = atoms.get(symbol, 0) + 1
+        return atoms
+
+    def solve(self, reactant_names: list[str], product_names: list[str]) -> list[float] | None:
+        """Find integer stoichiometric coefficients for the given reaction.
+        
+        Solves the system: sum(coeff_i * reactant_i) = sum(coeff_j * product_j)
+        """
+        all_species = reactant_names + product_names
+        smiles_list = []
+        for name in all_species:
+            smi = self.reagent_smiles.get(name.lower().strip()) or name
+            smiles_list.append(smi)
+
+        # Build the atom matrix
+        atom_vectors = [self._get_atom_vector(s) for s in smiles_list]
+        unique_atoms = sorted(list(set().union(*atom_vectors)))
+        
+        if not unique_atoms:
+            return None
+
+        # Matrix A: rows = atoms, cols = species
+        # Entries: reactants are positive, products are negative
+        A = np.zeros((len(unique_atoms), len(all_species)))
+        for j, vec in enumerate(atom_vectors):
+            for i, atom in enumerate(unique_atoms):
+                count = vec.get(atom, 0)
+                A[i, j] = count if j < len(reactant_names) else -count
+
+        # We want to find a non-zero integer vector x such that Ax = 0
+        from scipy.linalg import null_space
+        ns = null_space(A)
+        
+        if ns.shape[1] == 0:
+            return None # No solution
+
+        # Use the first basis vector of the null space
+        # Normalize so the minimum absolute value is 1, and scale to integers if possible
+        x = ns[:, 0]
+        # Ensure all coefficients are the same sign (basis vector might be negative)
+        if all(val <= 0 for val in x if abs(val) > 1e-9):
+            x = -x
+            
+        if any(val < -1e-9 for val in x):
+             # This indicates an unbalanced equation (e.g., negative coefficients needed)
+             return None
+
+        # Normalize so min coefficient is ~1.0
+        min_val = np.min(np.abs(x[np.abs(x) > 1e-9]))
+        x = x / min_val
+        
+        # Round to 2 decimals for cleaner output
+        return [round(val, 2) for val in x]
+
+
 class StoichiometrySolver:
-    """Uses the LLM to predict products and balance simple equations."""
+    """Uses a hybrid approach (Matrix + LLM) to predict and balance reactions."""
     
     SYSTEM_PROMPT = """
 You are a master chemical thermodynamicist.
@@ -75,7 +151,10 @@ Respond strictly with a JSON object matching this schema, nothing else:
     def __init__(self, config: Config):
         self.config = config
         self._init_client()
-        
+        with open(Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics_engine.json", "r") as f:
+            self.physics_config = json.load(f)
+        self.matrix_solver = MatrixStoichiometrySolver(self.physics_config)
+
     def _init_client(self):
         from openai import AsyncOpenAI
         self.client = AsyncOpenAI(
@@ -84,7 +163,7 @@ Respond strictly with a JSON object matching this schema, nothing else:
         )
 
     async def solve(self, reactants: list[str]) -> dict[str, Any]:
-        """Predict balanced products using local rules first, then LLM."""
+        """Predict balanced products using local rules, then hybrid LLM/Matrix approach."""
         if len(reactants) < 2:
             return {"reaction_occurs": False, "reactants": [], "products": []}
             
@@ -109,7 +188,58 @@ Respond strictly with a JSON object matching this schema, nothing else:
             if all(r in low_reactants for r in rule_reactants):
                 return rule
 
-        # 3. LLM Fallback (restored)
+        # 3. LLM Intent Discovery + Matrix Balancing
+        prompt = f"Reactants mixed: {', '.join(reactants)}\nPredict the MAJOR chemical products. Only return products that would likely form under standard lab conditions."
+        try:
+            resp = await self.client.chat.completions.create(
+                model=self.config.planner_model,
+                messages=[
+                    {"role": "system", "content": "You are a chemical reaction predictor. Return a JSON list of product names. Example: [\"Sodium Chloride\", \"Water\"]"},
+                    {"role": "user", "content": prompt}
+                ],
+                temperature=0.0
+            )
+            content = resp.choices[0].message.content or ""
+            if "```json" in content:
+                content = content.split("```json")[1].split("```")[0].strip()
+            elif "```" in content:
+                content = content.split("```")[1].split("```")[0].strip()
+            
+            product_names = json.loads(content)
+            coeffs = self.matrix_solver.solve(reactants, product_names)
+            
+            if coeffs:
+                # Successfully balanced!
+                r_dicts = [{"name": reactants[i], "coefficient": coeffs[i]} for i in range(len(reactants))]
+                p_dicts = [{"name": product_names[i], "coefficient": coeffs[i + len(reactants)], "is_gas": False} for i in range(len(product_names))]
+                
+                # Check for common gases (Refinement)
+                gas_keywords = ["carbon dioxide", "hydrogen", "nitrogen", "oxygen", "ammonia", "chlorine"]
+                for p in p_dicts:
+                    if any(kw in p["name"].lower() for kw in gas_keywords):
+                        p["is_gas"] = True
+
+                eq_str = " + ".join([f"{c['coefficient']} {c['name']}" for c in r_dicts]) + " -> " + \
+                         " + ".join([f"{c['coefficient']} {c['name']}" for c in p_dicts])
+
+                return {
+                    "reaction_occurs": True,
+                    "arrhenius_rate": "fast",
+                    "equation": eq_str,
+                    "reactants": r_dicts,
+                    "products": p_dicts,
+                    "deterministic_balancing": True
+                }
+            
+            # If matrix solver fails (e.g. LLM predicted impossible products), fallback to pure LLM legacy way
+            return await self._solve_with_llm_fallback(reactants)
+            
+        except Exception as e:
+            logger.warning(f"Hybrid stoichiometry solver failed: {e}")
+            return {"reaction_occurs": False, "reactants": [], "products": []}
+
+    async def _solve_with_llm_fallback(self, reactants: list[str]) -> dict[str, Any]:
+        """Legacy full-LLM balancing as a last resort."""
         prompt = f"Reactants mixed: {', '.join(reactants)}\nCompute the balanced reaction."
         try:
             resp = await self.client.chat.completions.create(
@@ -127,7 +257,7 @@ Respond strictly with a JSON object matching this schema, nothing else:
                 content = content.split("```")[1].split("```")[0].strip()
             return json.loads(content)
         except Exception as e:
-            logger.warning(f"Stoichiometry solver failed: {e}")
+            logger.warning(f"Stoichiometry fallback solver failed: {e}")
             return {"reaction_occurs": False, "reactants": [], "products": []}
 
 
@@ -474,7 +604,8 @@ class ChemicalSimulator:
         active_interventions: list[ActionDirective] | None = None,
         ambient_temp_override: float | None = None,
         u_multiplier: float = 1.0,
-        ea_uncertainty: float = 1.0 # Phase 36: Stochastic perturbation factor
+        ea_uncertainty: float = 1.0, # Phase 36: Stochastic perturbation factor
+        environment: EnvironmentContext | None = None # Phase 49: Context awareness
     ) -> dict[str, Any] | None:
         """Deep thermodynamics & kinetics calculation using the solver and remote fetcher."""
         
@@ -630,18 +761,47 @@ class ChemicalSimulator:
         eta_ref = self.config.viscosity_ref_pa_s if (self.config and hasattr(self.config, 'viscosity_ref_pa_s')) else constants.Viscosity_Ref_Pa_s
         u_eff *= ( (eta_ref / max(1e-6, viscosity)) ** constants.RHEOLOGY_SCALING_EXPONENT )
         
+        # 4. Integrate Geometry and Multiphase Heat Transfer factors
+        geometry = self.physics_config.get("environment_physics", {}).get("geometry_adjustment_factors", {}).get("round_bottom", 1.0)
+        # Attempt to detect geometry from additional_constraints
+        for constraint in environment.additional_constraints if environment else []:
+             if "GEOMETRY:" in constraint:
+                 geom_key = constraint.split(":")[1].lower()
+                 geometry = self.physics_config.get("environment_physics", {}).get("geometry_adjustment_factors", {}).get(geom_key, 1.0)
+                 break
+        
+        u_eff *= geometry
+        
         ambient_t = ambient_temp_override if ambient_temp_override is not None else (self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else constants.DEFAULT_ROOM_TEMP_C)
         
+        # --- Phase 49: Phase-Change Energy Sink Model ---
+        # Predict boiling point and latent heat
+        bp_c = self._predict_boiling_point(reagent_names)
+        latent_heat_j_g = self.physics_config.get("environment_physics", {}).get("solvent_params", {}).get("organic_latent_heat_j_g", 400.0)
+        if any("water" in r.lower() for r in reagent_names):
+            latent_heat_j_g = self.physics_config.get("environment_physics", {}).get("solvent_params", {}).get("water_latent_heat_j_g", 2260.0)
+
         # Use average temperature for cooling estimate
         # T_avg approx T_initial + dT_ad/2
         dT_ad_pure = q_released_J / (m_total_g * Cp_avg)
         t_mid = t_initial + (dT_ad_pure / 2.0)
         
+        # Iterative cooling/phase-change check
         q_leak_J = u_eff * (t_mid - ambient_t) * duration_s
-        q_net_J = max(0.0, q_released_J - q_leak_J) # Heat can't go negative from cooling in this simple model
+        q_net_J = max(0.0, q_released_J - q_leak_J)
         
-        dT_actual = q_net_J / (m_total_g * Cp_avg)
-        t_final = t_initial + dT_actual
+        temp_rise_potential = q_net_J / (m_total_g * Cp_avg)
+        t_final_unconstrained = t_initial + temp_rise_potential
+        
+        t_final = t_final_unconstrained
+        phase_change_mass_g = 0.0
+        
+        if t_final_unconstrained > bp_c:
+            # Clamp temp to b.p. and use excess energy for evaporation
+            t_final = bp_c
+            excess_energy_J = (t_final_unconstrained - bp_c) * (m_total_g * Cp_avg)
+            phase_change_mass_g = min(m_total_g, excess_energy_J / max(1.0, latent_heat_j_g))
+            logger.info(f"Phase 49: Phase change detected. Temperature clamped at {bp_c}°C. {phase_change_mass_g:.2f}g evaporated.")
         
         # 5. Pressure Calculation (Phase 25)
         gas_moles = 0.0
@@ -664,6 +824,7 @@ class ChemicalSimulator:
             "dH_rxn_kJ": round(dH_rxn, 1),
             "dT_ad_C": round(dT_ad_pure, 1),
             "t_final_C": round(t_final, 1),
+            "evaporated_mass_g": round(phase_change_mass_g, 2),
             "q_gen_W": round(q_gen_W, 2),
             "power_density_w_ml": round(power_density_w_ml, 4),
             "addition_mode": "dynamic" if flow_rate_ml_min > 0 else "bulk",
@@ -673,6 +834,22 @@ class ChemicalSimulator:
             "n_moles": round(n_moles, 4),
             "m_total_g": round(m_total_g, 1)
         }
+
+    def _predict_boiling_point(self, species_names: list[str]) -> float:
+        """Heuristic boiling point prediction for Phase 49."""
+        params = self.physics_config.get("solvation_params", {})
+        baseline = params.get("boiling_point_intercept", constants.BOILING_POINT_INTERCEPT)
+        
+        avg_bp = baseline
+        for species in species_names:
+            if "water" in species.lower():
+                avg_bp = max(avg_bp, 100.0)
+            elif "ether" in species.lower():
+                avg_bp = min(avg_bp, 35.0)
+            else:
+                avg_bp += 10.0 
+        
+        return avg_bp
 
     def _predict_viscosity_increase(self, reagents: list[str]) -> float:
         """Phase 41: QSPR-based viscosity prediction."""
@@ -831,7 +1008,8 @@ class ChemicalSimulator:
             flow_rate_ml_min=effective_flow,
             active_interventions=active_interventions,
             ambient_temp_override=ambient_temp_override,
-            u_multiplier=u_multiplier
+            u_multiplier=u_multiplier,
+            environment=environment
         )
 
         has_acid = any(m.HasSubstructMatch(self._patterns.get("STRONG_ACID")) for m in mols if self._patterns.get("STRONG_ACID"))
