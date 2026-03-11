@@ -15,13 +15,17 @@ import random
 import re
 from pathlib import Path
 from typing import Any
+import numpy as np
 from rdkit import Chem
 from rdkit.Chem import Descriptors, AllChem
+from scipy.linalg import null_space
+
 from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, ActionDirective, ActionTag
 from chemconsensus.config import Config
 from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
 from chemconsensus.tools.qspr_engine import QSPREngine
 from chemconsensus.tools.rag import search_manuals, COLLECTION_THERMO
+from chemconsensus.tools.physics_loader import physics_cfg
 import chemconsensus.constants as constants
 
 
@@ -34,9 +38,6 @@ class SimulatorError(Exception):
     """Raised when the simulation cannot proceed."""
 
 
-import numpy as np
-
-
 class MatrixStoichiometrySolver:
     """Solves chemical equations using linear algebra (atom balancing)."""
 
@@ -46,7 +47,6 @@ class MatrixStoichiometrySolver:
 
     def _get_atom_vector(self, smiles: str) -> dict[str, int]:
         """Convert SMILES to an atom count dictionary."""
-        from rdkit import Chem
         mol = Chem.MolFromSmiles(smiles)
         if not mol:
             return {}
@@ -84,7 +84,6 @@ class MatrixStoichiometrySolver:
                 A[i, j] = count if j < len(reactant_names) else -count
 
         # We want to find a non-zero integer vector x such that Ax = 0
-        from scipy.linalg import null_space
         ns = null_space(A)
         
         if ns.shape[1] == 0:
@@ -111,49 +110,11 @@ class MatrixStoichiometrySolver:
 
 class StoichiometrySolver:
     """Uses a hybrid approach (Matrix + LLM) to predict and balance reactions."""
-    
-    SYSTEM_PROMPT = """
-You are a master chemical thermodynamicist.
-Given a list of REACTANTS in an aqueous or standard mixture, predict the major PRODUCTS and their stoichiometric coefficients.
-Focus ONLY on highly exothermic, violent, or gas-evolving main reactions (like strong acid-base neutralizations or redox).
-If there is no obvious reaction, return empty products.
-
-Respond strictly with a JSON object matching this schema, nothing else:
-{
-  "reaction_occurs": true | false,
-  "arrhenius_rate": "fast" | "medium" | "slow",
-  "equation": "e.g., 1 HCl + 1 NaOH -> 1 NaCl + 1 H2O",
-  "reactants": [{"name": "HCl", "coefficient": 1.0}],
-  "products": [{"name": "NaCl", "coefficient": 1.0, "is_gas": false}, {"name": "CO2", "coefficient": 1.0, "is_gas": true}]
-}
-"""
-    # Hard-coded physics rules for common high-energy pairs (deterministic fallback)
-    HARD_RULES = {
-        ("sulfuric acid", "water"): {
-            "reaction_occurs": True, "arrhenius_rate": "fast",
-            "equation": "H2SO4 + H2O -> H3O+ + HSO4-",
-            "reactants": [{"name": "sulfuric acid", "coefficient": 1.0}, {"name": "water", "coefficient": 1.0}],
-            "products": [{"name": "hydronium", "coefficient": 1.0}, {"name": "hydrogen sulfate", "coefficient": 1.0}]
-        },
-        ("sulfuric acid", "sodium hydroxide"): {
-            "reaction_occurs": True, "arrhenius_rate": "fast",
-            "equation": "H2SO4 + 2 NaOH -> Na2SO4 + 2 H2O",
-            "reactants": [{"name": "sulfuric acid", "coefficient": 1.0}, {"name": "sodium hydroxide", "coefficient": 2.0}],
-            "products": [{"name": "sodium sulfate", "coefficient": 1.0}, {"name": "water", "coefficient": 2.0}]
-        },
-        ("hydrochloric acid", "sodium hydroxide"): {
-            "reaction_occurs": True, "arrhenius_rate": "fast",
-            "equation": "HCl + NaOH -> NaCl + H2O",
-            "reactants": [{"name": "hydrochloric acid", "coefficient": 1.0}, {"name": "sodium hydroxide", "coefficient": 1.0}],
-            "products": [{"name": "sodium chloride", "coefficient": 1.0}, {"name": "water", "coefficient": 1.0}]
-        }
-    }
 
     def __init__(self, config: Config):
         self.config = config
         self._init_client()
-        with open(Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics_engine.json", "r") as f:
-            self.physics_config = json.load(f)
+        self.physics_config = physics_cfg.config
         self.matrix_solver = MatrixStoichiometrySolver(self.physics_config)
 
     def _init_client(self):
@@ -183,11 +144,12 @@ Respond strictly with a JSON object matching this schema, nothing else:
                 "enthalpy_kj_mol": rule_match.get("enthalpy_kj_mol", -50.0)
             }
 
-        # 2. Hard-coded legacy fallback
+        # 2. Config-Based Hard Rules (Phase 1 Refactoring)
         low_reactants = sorted([r.lower().strip() for r in reactants])
-        for rule_reactants, rule in self.HARD_RULES.items():
-            if all(r in low_reactants for r in rule_reactants):
-                return rule
+        for entry in self.physics_config.get("stoichiometry_hard_rules", []):
+            rule_reactants = entry.get("reactants", [])
+            if all(r.lower() in low_reactants for r in rule_reactants):
+                return entry.get("rule", {})
 
         # 3. LLM Intent Discovery + Matrix Balancing
         prompt = f"Reactants mixed: {', '.join(reactants)}\nPredict the MAJOR chemical products. Only return products that would likely form under standard lab conditions."
@@ -242,11 +204,26 @@ Respond strictly with a JSON object matching this schema, nothing else:
     async def _solve_with_llm_fallback(self, reactants: list[str]) -> dict[str, Any]:
         """Legacy full-LLM balancing as a last resort."""
         prompt = f"Reactants mixed: {', '.join(reactants)}\nCompute the balanced reaction."
+        model_system_prompt = """
+You are a master chemical thermodynamicist.
+Given a list of REACTANTS in an aqueous or standard mixture, predict the major PRODUCTS and their stoichiometric coefficients.
+Focus ONLY on highly exothermic, violent, or gas-evolving main reactions (like strong acid-base neutralizations or redox).
+If there is no obvious reaction, return empty products.
+
+Respond strictly with a JSON object matching this schema, nothing else:
+{
+  "reaction_occurs": true | false,
+  "arrhenius_rate": "fast" | "medium" | "slow",
+  "equation": "e.g., 1 HCl + 1 NaOH -> 1 NaCl + 1 H2O",
+  "reactants": [{"name": "HCl", "coefficient": 1.0}],
+  "products": [{"name": "NaCl", "coefficient": 1.0, "is_gas": false}, {"name": "CO2", "coefficient": 1.0, "is_gas": true}]
+}
+"""
         try:
             resp = await self.client.chat.completions.create(
                 model=self.config.planner_model,
                 messages=[
-                    {"role": "system", "content": self.SYSTEM_PROMPT},
+                    {"role": "system", "content": model_system_prompt},
                     {"role": "user", "content": prompt}
                 ],
                 temperature=0.0
@@ -448,49 +425,6 @@ class ChemicalSimulator:
     SMARTS_CYANIDE = "[$([C-]#N),$([C]#N)]"
     SMARTS_SULFIDE = "[S-2]"
 
-    # Mechanistic Priors: High-energy and unstable structural motifs (radical stability/explosivity)
-    # Anchored in DFT-derived energetics for high-energy density materials (HEDM)
-    RADICAL_STABILITY_PATTERNS = {
-        "AZIDE": "[N-]=[N+]=N",
-        "PEROXIDE": "OO",
-        "DIAZO": "[C]=[N+]=[N-]",
-        "NITRO_ORGANIC": "[N+](=O)[O-][C,c]",
-        "EXPLOSIVE_NITRITE": "ON=O",
-        "PERCHLORATE": "Cl(=O)(=O)(=O)[O-]",
-        "FULMINATE": "[C-]#[N+]O",
-        "NITRATE_ESTER": "CO[N+](=O)[O-]",
-        "HYDRAZINE": "NN",
-        "CHLORITE": "[O-]Cl=O",
-        "NITROSO": "[N+]=O",
-        "OZONIDE": "OOO",
-        "AZO_COMPOUND": "N=N",
-        "HYDROXAMIC_ACID": "C(=O)NO",
-        "METAL_ACETYLIDE": "[C-]#[C-].[Metal]",
-        "TETRAZOLE": "n1nnnc1",
-        "STRESS_RING_3": "*1**1", # 3-membered rings (cyclopropane/epoxide)
-        "STRESS_RING_4": "*1***1" # 4-membered rings
-    }
-    COMMON_REAGENTS_SMILES = {
-        "water": "O",
-        "h2o": "O",
-        "hydrochloric acid": "Cl",
-        "sulfuric acid": "OS(=O)(=O)O",
-        "nitric acid": "O[N+](=O)[O-]",
-        "sodium hydroxide": "[OH-].[Na+]",
-        "potassium hydroxide": "[OH-].[K+]",
-        "sodium cyanide": "[C-]#N.[Na+]",
-        "potassium cyanide": "[C-]#N.[K+]",
-        "hydrogen sulfide": "S",
-        "potassium permanganate": "[O-][Mn](=O)(=O)=O.[K+]",
-        "lithium aluminum hydride": "[Al-]([H])([H])([H])[H].[Li+]",
-        "sodium borohydride": "[BH4-].[Na+]",
-        "sodium azide": "[N-]=[N+]=N.[Na+]",
-        "hydrogen peroxide": "OO"
-    }
-    REAGENT_PROPS_FALLBACK = {
-        "water": {"mw": 18.02, "density": 1.0}
-    }
-
     def __init__(self, config: Config | None = None, engine_override: str | None = None):
         if config is None:
             config = Config.from_env()
@@ -506,15 +440,8 @@ class ChemicalSimulator:
             base_url=self.config.base_url if self.config.base_url else None
         )
         
-        # Load Centralized Physics Config (Phase 24)
-        from pathlib import Path
-        root = Path(__file__).resolve().parent.parent.parent.parent
-        config_path = root / "data" / "physics_engine.json"
-        if config_path.exists():
-            with open(config_path, "r") as f:
-                self.physics_config = json.load(f)
-        else:
-            self.physics_config = {}
+        # Load Centralized Physics Config (Phase 24/Absolute Zero Refactoring)
+        self.physics_config = physics_cfg.config
         
         if Chem is None:
             logger.warning("RDKit is not installed. Simulation will fallback to basic rules.")
@@ -527,8 +454,8 @@ class ChemicalSimulator:
                 "CYANIDE": Chem.MolFromSmarts(self.SMARTS_CYANIDE),
                 "SULFIDE": Chem.MolFromSmarts(self.SMARTS_SULFIDE),
             }
-            # Initialize radical stability patterns from Config (Phase 38+)
-            radical_patterns = self.physics_config.get("radical_stability_patterns", self.RADICAL_STABILITY_PATTERNS)
+            # Initialize radical stability patterns from Config (Phase 38/Absolute Zero)
+            radical_patterns = self.physics_config.get("radical_stability_patterns", {})
             self._rad_patterns = {
                 name: Chem.MolFromSmarts(smarts) 
                 for name, smarts in radical_patterns.items()
@@ -537,7 +464,7 @@ class ChemicalSimulator:
 
     def parse_smiles(self, smiles_or_name: str) -> str | None:
         name_lower = smiles_or_name.strip().lower()
-        common_smiles = self.physics_config.get("common_reagents_smiles", self.COMMON_REAGENTS_SMILES)
+        common_smiles = self.physics_config.get("common_reagents_smiles", {})
         if name_lower in common_smiles:
             return common_smiles[name_lower]
         
@@ -569,7 +496,7 @@ class ChemicalSimulator:
         total_mass_g = 0.0
         total_moles = 0.0
         
-        reagent_data = self.physics_config.get("reagent_properties", self.REAGENT_PROPS_FALLBACK)
+        reagent_data = self.physics_config.get("reagent_properties", {})
         
         for r in reagents:
             if isinstance(r, dict):
@@ -882,7 +809,8 @@ class ChemicalSimulator:
                     max_visc = max(max_visc, visc)
             else:
                 # Fallback for known polymeric keywords if SMILES unavailable
-                polymer_keywords = ["polymer", "resin", "poly", "isocyanate", "acrylate", "acrylamide", "urethane"]
+                heuris_cfg = self.physics_config.get("simulation_heuristics", {})
+                polymer_keywords = heuris_cfg.get("polymer_keywords", [])
                 if any(kw in r.lower() for kw in polymer_keywords):
                     max_visc = max(max_visc, constants.Viscosity_Polymer_Limit)
         return max_visc
@@ -906,17 +834,25 @@ class ChemicalSimulator:
         
         # Heuristic adjusters (High-priority overrides)
         low_reagents = [r.lower() for r in reagents]
+        heuris_cfg = self.physics_config.get("simulation_heuristics", {})
         
         # catalysts lower Ea effectively
-        catalysts = ["palladium", "pd/c", "platinum", "nickel", "ruphos", "catalyst", "lewis acid", "alcl3"]
+        catalysts = heuris_cfg.get("catalyst_keywords", [])
         if any(c in r for r in low_reagents for c in catalysts):
              ea -= k_cfg.get("catalyst_ea_drop", constants.CATALYST_EA_DROP) 
              log_a += (constants.DEFAULT_CALIBRATION_LR if hasattr(constants, "DEFAULT_CALIBRATION_LR") else 0.5)
              
-        if any("acid" in r for r in low_reagents) and any("hydroxide" in r for r in low_reagents):
-             ea = k_cfg.get("neutralization_ea", constants.NEUTRALIZATION_EA)
-             log_a = constants.MC_TEMP_STD_DEV_THRESHOLD
-        if any("permanganate" in r or "peroxide" in r for r in low_reagents):
+        # Neutralization
+        neut_kw = heuris_cfg.get("neutralization_keywords", [])
+        if len(neut_kw) >= 2:
+            acid_kw, hydroxide_kw = neut_kw[0], neut_kw[1]
+            if any(acid_kw in r for r in low_reagents) and any(hydroxide_kw in r for r in low_reagents):
+                 ea = k_cfg.get("neutralization_ea", constants.NEUTRALIZATION_EA)
+                 log_a = constants.MC_TEMP_STD_DEV_THRESHOLD
+
+        # Redox
+        redox_kw = heuris_cfg.get("redox_keywords", [])
+        if any(kw in r for r in low_reagents for kw in redox_kw):
              ea = k_cfg.get("redox_ea", constants.REDOX_EA)
              log_a = constants.DEFAULT_LOG_A
              
@@ -924,16 +860,21 @@ class ChemicalSimulator:
 
     def _estimate_bde_enthalpy(self, mol: Any) -> float:
         """Estimate the standard enthalpy of formation (dH_f) using Bond Dissociation Energy (BDE) proxies."""
-        if not Chem: return (0.0 - (constants.EA_BASELINE_KJ if hasattr(constants, "EA_BASELINE_KJ") else 50.0)) # Standard fallback
+        heuris_cfg = self.physics_config.get("simulation_heuristics", {})
+        enth_cfg = self.physics_config.get("heuristic_enthalpies_kj_mol", {})
+        
+        if not Chem: 
+            return (0.0 - (constants.EA_BASELINE_KJ if hasattr(constants, "EA_BASELINE_KJ") else enth_cfg.get("bde_fallback_kj", 50.0)))
         
         # Penalize unstable bonds (shifted to positive regions for formation enthalpy)
         penalty = 0.0
-        smarts_penalties = self.physics_config.get("bde_enthalpy_penalties", {
-            "[N]~[N]": constants.BOILING_WARN_THRESHOLD_C,  # Azo/Hydrazine
-            "[O]~[O]": constants.SENTINEL_TEMP_THRESHOLD,  # Peroxide
-            "[C]#[N]": 80.0,   # Cyano (Legacy fallback)
-            "[N+](=O)[O-]": 50.0 # Nitro
-        })
+        smarts_penalties = heuris_cfg.get("bde_enthalpy_penalties", {})
+        
+        # Add constant-based defaults if not in JSON
+        if "[N]~[N]" not in smarts_penalties:
+            smarts_penalties["[N]~[N]"] = constants.BOILING_WARN_THRESHOLD_C
+        if "[O]~[O]" not in smarts_penalties:
+            smarts_penalties["[O]~[O]"] = constants.SENTINEL_TEMP_THRESHOLD
         
         for smarts, val in smarts_penalties.items():
             pat = Chem.MolFromSmarts(smarts)
@@ -943,7 +884,8 @@ class ChemicalSimulator:
                 
         # Base organic ~ -100 kJ/mol, minus heteroatom stability, plus unstable bond penalties
         wt = Descriptors.MolWt(mol)
-        return (0.0 - constants.BOILING_WARN_THRESHOLD_C) + (wt * 0.1) + penalty
+        mass_slope = heuris_cfg.get("bde_mass_slope", 0.1)
+        return (0.0 - constants.BOILING_WARN_THRESHOLD_C) + (wt * mass_slope) + penalty
 
     def check_radical_stability(self, mols: list[Any]) -> list[dict[str, Any]]:
         """Identify structurally unstable or explosive intermediates via SMARTS pattern matching.
@@ -1015,7 +957,7 @@ class ChemicalSimulator:
                         if smi_found and smi_found != "NONE" and " " not in smi_found:
                             logger.info(f"RAG successfully discovered SMILES for '{r}': {smi_found}")
                             # Dynamically update the local session dictionary
-                            common_smiles = self.physics_config.get("common_reagents_smiles", self.COMMON_REAGENTS_SMILES)
+                            common_smiles = self.physics_config.get("common_reagents_smiles", {})
                             common_smiles[r.lower()] = smi_found
                             self.physics_config["common_reagents_smiles"] = common_smiles
                     except Exception as e:

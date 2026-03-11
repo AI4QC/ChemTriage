@@ -93,6 +93,10 @@
     "weight_medium": 0.6,
     "weight_low": 0.2
   },
+  "hazard_severity_map": {
+    "critical_keywords": ["AZIDE", "PEROXIDE", "EXPLOSIVE", "PERCHLORATE", "FULMINATE", "OZONIDE"],
+    "high_keywords": ["CYANIDE", "DIAZO", "HYDRAZINE", "NITROSO"]
+  },
   "lab_defaults": {
     "humidity_percent": 45.0,
     "temperature_celsius": 22.0,
@@ -127,7 +131,13 @@
     "reputation_max": 2.0,
     "blindbox_penalty_factor": 0.5,
     "blind_keywords": ["blindness", "compromised", "failure", "vision error"],
-    "synergistic_hazards": [
+    "arbiter_parameters": {
+    "entropy_normalization_factor": 100.0,
+    "jury_required_on_critical": true,
+    "jury_persona": "You are a Senior Judicial Arbiter specializing in chemical catastrophe prevention. A first-pass Arbiter has suggested APPROVING a plan that contains a CRITICAL expert risk. Your job is to CRITIQUE that decision. You are extremely conservative. If there is ANY doubt about the expert's critical concern being unresolved, you must REJECT or ESCALATE.",
+    "jury_temperature": 0.0
+  },
+  "synergistic_hazards": [
       {
         "combination": ["nitric acid", "ethanol"],
         "risk": "explosive",
@@ -140,7 +150,9 @@
       }
     ],
     "reaudit_default_cooling_w": 0.5,
-    "reaudit_default_duration_s": 300.0
+    "reaudit_default_duration_s": 300.0,
+    "stress_levels": [1.0, 0.5, 0.2],
+    "fast_path_baseline_entropy": 0.05
   },
   "recalibrator_thresholds": {
     "q_gen_w_min": 0.1,
@@ -148,6 +160,12 @@
     "error_divergence_threshold": 10.0,
     "u_min": 0.1,
     "u_max": 100.0
+  },
+  "audit_parameters": {
+    "initial_temp_default_c": 25.0,
+    "risk_high_threshold_k": 50.0,
+    "risk_medium_threshold_k": 20.0,
+    "discrepancy_types": ["MISS_CATCH", "FALSE_ALARM"]
   },
   "digital_twin_defaults": {
     "vessel_volume_ml": 2000.0,
@@ -200,6 +218,17 @@
     "default_pricing_fallback": {"input": 0.005, "output": 0.015},
     "cost_precision": 4
   },
+  "simulation_heuristics": {
+    "polymer_keywords": ["polymer", "resin", "poly", "isocyanate", "acrylate", "acrylamide", "urethane"],
+    "catalyst_keywords": ["palladium", "pd/c", "platinum", "nickel", "ruphos", "catalyst", "lewis acid", "alcl3"],
+    "redox_keywords": ["permanganate", "peroxide"],
+    "neutralization_keywords": ["acid", "hydroxide"],
+    "bde_enthalpy_penalties": {
+      "[C]#[N]": 80.0,
+      "[N+](=O)[O-]": 50.0
+    },
+    "bde_mass_slope": 0.1
+  },
   "watchdog_parameters": {
     "heartbeat_timeout_s": 0.5,
     "udp_port": 9999,
@@ -246,7 +275,8 @@
     "oxidizer_organic": 500.0,
     "water_reactive": 150.0,
     "grignard": 100.0,
-    "generic_fallback": 20.0
+    "generic_fallback": 20.0,
+    "bde_fallback_kj": 50.0
   },
   "reasoning_weights": {
     "physical_risk": 0.4,

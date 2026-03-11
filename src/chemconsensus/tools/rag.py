@@ -59,19 +59,8 @@ _DB_DIR = _ROOT_DIR / constants.DATA_DIR_NAME / constants.DB_DIR_NAME
 # Load Centralized Config (Phase 38+)
 import json
 def _get_rag_config():
-    p_path = _DATA_DIR / constants.PHYSICS_ENGINE_FILENAME
-    if p_path.exists():
-        try:
-            with open(p_path, "r") as f:
-                # The user's provided snippet for this section was malformed.
-                # Assuming the intent was to load the rag_parameters from the config.
-                # No hardcoded values "medium", "reject", 800, 150, 5, 60 are directly present here
-                # to be replaced with constants in the original code.
-                # The original line `return json.load(f).get("rag_parameters", {})` is kept.
-                return json.load(f).get("rag_parameters", {})
-        except:
-            return {}
-    return {}
+    from chemconsensus.tools.physics_loader import physics_cfg
+    return physics_cfg.config.get("rag_parameters", {})
 
 _RAG_CFG = _get_rag_config()
 
