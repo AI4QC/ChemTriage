@@ -383,45 +383,46 @@ class ConsensusProtocol:
             
             console.print(f"  [dim]Simulating trajectory for {'modified ' if round_num > 1 else ''}plan...[/dim]")
             
+            # Phase 48: Latency Optimization — Parallel Pre-fetching & Simulation
+            console.print(f"  [dim]Initiating Parallel Safety Sprint (Calibrator + Simulation + Cache Prefetch)...[/dim]")
+            
+            # Identify engine and reagents
             plan_mass_g = plan.estimate_total_mass_g()
-            
-            # Phase 10.6: Deep Data Calibration - Use real physical constants
-            calibration = await self.calibrator.arun(plan)
-            self.digital_twin.flash_point_c = calibration.get("flash_point_c", constants.FLASH_POINT_DEFAULT)
-            self.digital_twin.autoignition_c = calibration.get("autoignition_temp_c", constants.AUTOIGNITION_DEFAULT)
-            
-            console.print(f"  [dim]Calibrated Simulation: Flash {self.digital_twin.flash_point_c}°C, Autoignition {self.digital_twin.autoignition_c}°C[/dim]")
-
-            self.digital_twin.current_state.temperature_c = environment.temperature_celsius
-            p_config = self.digital_twin.physics_config
-            water_equiv = p_config.get("environment_physics", {}).get("thermal_mass_water_equiv", constants.SPECIFIC_HEAT_WATER)
-            self.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * water_equiv
-
             steps_data = [
                 {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
                 for s in plan.steps
             ]
+            engine_override = next((c.split(":")[1].lower() for c in environment.additional_constraints if c.startswith("FORCE_ENGINE:")), None)
             
-            # Phase 7: Engine Override from additional_constraints
-            engine_override = None
-            for constraint in environment.additional_constraints:
-                if constraint.startswith("FORCE_ENGINE:"):
-                    engine_override = constraint.split(":")[1].lower()
-                    break
-            # Phase 27: Persistent Interventions
             if round_num == 1:
                 active_interventions = []
                 u_multiplier = 1.0
+
+            async def _prefetch_and_calibrate():
+                # Parallelize independent IO/compute tasks
+                c_task = self.calibrator.arun(plan)
+                
+                # Pre-fetch PubChem data early
+                reagent_names = [r.name for r in plan.all_reagents]
+                p_task = asyncio.to_thread(self.cache.prefetch, reagent_names) if hasattr(self, 'cache') else asyncio.sleep(0)
+                
+                # Start Simulation early
+                s_task = run_simulation(
+                    steps_data, 
+                    m_total_g=plan_mass_g, 
+                    iterations=self.config.monte_carlo_iterations,
+                    active_interventions=active_interventions,
+                    u_multiplier=u_multiplier,
+                    engine=engine_override
+                )
+                
+                return await asyncio.gather(c_task, p_task, s_task)
+
+            calibration, _, (sim_results, trajectory) = await _prefetch_and_calibrate()
             
-            # [Refinement] Use configurable iterations for Monte Carlo uncertainty detection
-            sim_results, trajectory = await run_simulation(
-                steps_data, 
-                m_total_g=plan_mass_g, 
-                iterations=self.config.monte_carlo_iterations,
-                active_interventions=active_interventions,
-                u_multiplier=u_multiplier,
-                engine=engine_override
-            )
+            # Sync to digital twin
+            self.digital_twin.flash_point_c = calibration.get("flash_point_c", constants.FLASH_POINT_DEFAULT)
+            self.digital_twin.autoignition_c = calibration.get("autoignition_temp_c", constants.AUTOIGNITION_DEFAULT)
             
             for t_step in trajectory:
                 await self.digital_twin.update_simulation(
@@ -431,25 +432,19 @@ class ConsensusProtocol:
                 )
             
             latest = self.digital_twin.get_latest_telemetry()
-            
-            # Phase 26/6: Bayesian Feedback Loop Calibration
-            # If valid sensor data exists, perform calibration
             await self.digital_twin.calibrate(
-                actual_temp=environment.temperature_celsius, # In live mode this comes from sensors
+                actual_temp=environment.temperature_celsius, 
                 dt_seconds=self.config.simulation_dt
             )
             
             u_multiplier = self.digital_twin.u_val / self.digital_twin.u_val_baseline
-            
             std_dev = trajectory[-1].get("temp_std_dev", constants.DEFAULT_RISK_VAL) if trajectory else constants.DEFAULT_ENERGY_W
-            console.print(f"  [bold green]Feedback Loop: Lab state updated (T={latest['temp']}°C, StdDev={std_dev}°C)[/bold green]")
-            # Sync environment with digital twin for agents
+            
+            # Sync environment
             environment.spatial_status = latest.get("spatial_status", environment.spatial_status)
             environment.temperature_celsius = latest["temp"]
             environment.pressure_bar = latest["pressure"]
             environment.energy_residue_w = latest.get("energy_residue_w", constants.DEFAULT_ENERGY_W)
-
-            # Bayesian recalibration now handled via self.digital_twin.calibrate above
 
             # Phase 2: Safety Committee reviews
             committee_reports = await self._committee_review(plan, environment, previous_rejection_reason, active_agents=active_agents)
