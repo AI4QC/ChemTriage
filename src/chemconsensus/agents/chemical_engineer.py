@@ -152,7 +152,7 @@ Important rules:
                 issues.append(SafetyIssue(**issue_dict))
 
             report = SafetyReport(
-                agent_name="⚙️ ChemEngineer",
+                agent_name=self.name,
                 overall_risk=overall_risk,
                 issues=issues,
                 is_safe=parsed.get("is_safe", False),
@@ -163,11 +163,11 @@ Important rules:
         except (AgentError, Exception) as exc:
             self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
             report = SafetyReport(
-                agent_name="Chemical Engineer",
+                agent_name=self.name,
                 overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
                 issues=[],
                 is_safe=False,
-                summary=f"Simulation analysis could not be completed: {exc}",
+                summary=f"Simulation analysis could not be completed due to error: {exc}",
                 raw_response=raw,
             )
             

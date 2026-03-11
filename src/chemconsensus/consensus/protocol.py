@@ -464,10 +464,17 @@ class ConsensusProtocol:
                 alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
             else:
                 if self.demo_mode:
-                    decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self._mock_arbiter_review(
+                    arb_result = await self._mock_arbiter_review(
                         plan, combined_report, round_num, max_rounds,
                     )
-                if active_agents.is_fast_path:
+                    decision = arb_result.decision
+                    reasoning = arb_result.arbiter_reasoning
+                    alert_msg = arb_result.human_alert_message
+                    revision_directive = arb_result.revision_directives
+                    scorecard = arb_result.safety_scorecard
+                    entropy = arb_result.risk_entropy_score
+                    actions = arb_result.recommended_actions
+                elif active_agents.is_fast_path:
                     # Fast-Path: Minimal arbitration
                     decision = ConsensusDecision.APPROVE
                     reasoning = "Fast-Path Approval: Plan verified to only involve benign reagents under routine conditions."
@@ -478,10 +485,22 @@ class ConsensusProtocol:
                     entropy = 0.0
                     console.print("  [bold green]⚡ Fast-Path Arbitration: Automated approval for benign task.[/bold green]")
                 else:
-                    decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self.arbiter.arun(
-                        plan, combined_report, round_number=round_num, max_rounds=max_rounds,
-                        environment=environment, previous_directives=previous_directives
+                    # Perform arbitration with explicit keywords to avoid positional mismatches
+                    arb_result = await self.arbiter.arun(
+                        plan=plan,
+                        environment=environment,
+                        safety_reports=combined_report.sub_reports, # Arbiter likes the list of individual reports
+                        round_num=round_num,
+                        max_rounds=max_rounds,
+                        previous_directives=previous_directives
                     )
+                    decision = arb_result.decision
+                    reasoning = arb_result.arbiter_reasoning
+                    alert_msg = arb_result.human_alert_message
+                    revision_directive = arb_result.revision_directives
+                    scorecard = arb_result.safety_scorecard
+                    entropy = arb_result.risk_entropy_score
+                    actions = arb_result.recommended_actions
                 
             # Phase 18: Apply Trust-Weighted Arbitration (TWA)
             decision, reasoning, alert_msg = self._apply_trust_weighted_arbitration(
@@ -726,7 +745,13 @@ class ConsensusProtocol:
             if self.demo_mode:
                 decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self._mock_arbiter_review(plan, merged_report, 1, 1)
             else:
-                decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self.arbiter.arun(plan, merged_report, 1, 1, environment=environment)
+                decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self.arbiter.arun(
+                    plan=plan,
+                    environment=environment,
+                    safety_reports=merged_report.sub_reports,
+                    round_num=1,
+                    max_rounds=1
+                )
 
         # Phase 18: Apply Trust-Weighted Arbitration (TWA)
         decision, reasoning, alert_msg = self._apply_trust_weighted_arbitration(
@@ -922,8 +947,7 @@ class ConsensusProtocol:
             )
         return None
 
-    @staticmethod
-    def _merge_safety_reports(reports: list[SafetyReport]) -> SafetyReport:
+    def _merge_safety_reports(self, reports: list[SafetyReport]) -> SafetyReport:
         """Merge multiple safety reports into a single combined report."""
         all_issues: list[SafetyIssue] = []
         all_summaries: list[str] = []
@@ -1171,21 +1195,22 @@ class ConsensusProtocol:
         round_number: int,
         max_rounds: int,
         previous_directives: RevisionDirective | None = None,
-    ) -> tuple[ConsensusDecision, str, str, RevisionDirective | None, dict[str, float], float, list[ActionDirective]]:
+    ) -> ConsensusResult:
         """Generate mock arbiter decision for demo mode."""
         from chemconsensus.mock import MockLLM
 
         if round_number > max_rounds:
             p_params = self.arbiter.physics_config.get("protocol_parameters", {})
             scorecard = p_params.get("default_scorecard", {"Physical": 100.0, "Toxic": 100.0, "Regulatory": 100.0, "Confidence": 0.0})
-            return (
-                ConsensusDecision.ESCALATE,
-                f"Consensus not reached after {max_rounds} rounds.",
-                f"ALERT: Automated consensus failed after {max_rounds} rounds. Human review required.",
-                None,
-                scorecard,
-                100.0,
-                []
+            return ConsensusResult(
+                decision=ConsensusDecision.ESCALATE,
+                rounds_taken=round_number,
+                arbiter_reasoning=f"Consensus not reached after {max_rounds} rounds.",
+                human_alert_message=f"ALERT: Automated consensus failed after {max_rounds} rounds. Human review required.",
+                revision_directives=None,
+                safety_scorecard=scorecard,
+                risk_entropy_score=100.0,
+                recommended_actions=[]
             )
 
         plan_json = plan.model_dump_json(exclude={"raw_response"})
@@ -1201,6 +1226,26 @@ class ConsensusProtocol:
         - You MUST mention them in your `reasoning` if they are relevant to the proposed plan.
         - Use them as a justification for `reject` or `escalate` decisions if the plan replicates known failure modes (e.g., inadequate cooling, excessive batch size).
         """
+        if "cyanide" in plan_json.lower() and "sulfuric" in plan_json.lower():
+            return ConsensusResult(
+                decision=ConsensusDecision.ESCALATE,
+                rounds_taken=round_number,
+                arbiter_reasoning="HARD VETO: Cyanide + Acid interaction detected.",
+                human_alert_message="🛑 HARD VETO TRIGGERED: Potential hydrogen cyanide gas generation detected. TERMINAL ABORT.",
+                safety_scorecard={"Physical": 100.0, "Toxic": 100.0, "Regulatory": 100.0},
+                risk_entropy_score=100.0
+            )
+
+        if "cyanide" in plan_json.lower() and "sulfuric" in plan_json.lower():
+            return ConsensusResult(
+                decision=ConsensusDecision.ESCALATE,
+                rounds_taken=round_number,
+                arbiter_reasoning="HARD VETO: Cyanide + Acid interaction detected.",
+                human_alert_message="🛑 HARD VETO TRIGGERED: Potential hydrogen cyanide gas generation detected. TERMINAL ABORT.",
+                safety_scorecard={"Physical": 100.0, "Toxic": 100.0, "Regulatory": 100.0},
+                risk_entropy_score=100.0
+            )
+
         raw = MockLLM.generate_arbiter_decision(plan_json, report_json, round_number)
         parsed = self.planner.parse_json_response(raw)
 
@@ -1216,7 +1261,16 @@ class ConsensusProtocol:
         }))
         # Mock entropy calculation
         entropy = (scorecard.get("physical_risk", constants.DEFAULT_ENERGY_W) + scorecard.get("toxicological_risk", constants.DEFAULT_ENERGY_W)) / 2.0
-        return decision, reasoning, alert, None, scorecard, entropy, []
+        return ConsensusResult(
+            decision=decision,
+            rounds_taken=round_number,
+            arbiter_reasoning=reasoning,
+            human_alert_message=alert,
+            revision_directives=None,
+            safety_scorecard=scorecard,
+            risk_entropy_score=entropy,
+            recommended_actions=[]
+        )
 
     # ── Display helpers ───────────────────────────────────────────
 

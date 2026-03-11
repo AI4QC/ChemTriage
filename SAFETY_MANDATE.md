@@ -47,4 +47,15 @@ As your AI assistant, I have hardened the code to eliminate logical loops and ed
 * Ensure the emergency stop is correctly mapped to your reactor's actual safety valves.
 * Regularly review the `data/thermo/experience` folder to audit the system's "learned" behaviors.
 
-**Status: Logic-Hardened. Physics-Parametric. Watchdog-Verified.**
+## 🌌 CURRENT SYSTEM BOUNDARIES (Truth in Governance)
+
+To prevent **Automation Bias** and ensure rigorous oversight, users must acknowledge the following inherent limitations of ChemConsensus:
+
+1.  **Simulation Fidelity**: Our Digital Twin uses non-linear parametric models (physics_engine.json). While robust, it is an approximation. **High-viscosity polymerization and non-Newtonian multiphase flows** may exceed the predictive accuracy of current algorithms.
+2.  **Cognitive "Red-Teaming" Gap**: LLMs (GPT/Claude) are probabilistic. While we employ adversarial consensus, a sufficiently sophisticated **chain-of-adversary prompt** may still bypass safety agents. Real-world structural chemistry remains the ultimate arbiter.
+3.  **Hardware Integrity Reliance**: The `Sentinel` and `Watchdog` layers depend on the integrity of your lab sensors. **Failing to calibrate hardware** or ignoring sensor drift renders digital safety layers impotent. 
+4.  **Synergistic Complexity**: While SMARTS rules capture known explosive motifs, the combinatorial explosion of "reagent + environment + catalyst" interactions means certain **novel synergistic risks** may pass as "benign" in LiteMode.
+
+---
+
+**Status: Logic-Hardened. Physics-Parametric. Watchdog-Verified. Transparency-Ensured.**

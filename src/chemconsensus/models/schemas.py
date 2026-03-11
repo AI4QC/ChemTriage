@@ -24,6 +24,7 @@ class ConsensusDecision(str, Enum):
     APPROVE = "approve"        # Plan is safe to execute
     REJECT = "reject"          # Plan has safety issues, needs revision
     ESCALATE = "escalate"      # Consensus failed, human intervention required
+    ACTIVE_PROBE = "active_probe" # Request manual stress-test simulation
 
 
 class SafetyTier(str, Enum):
@@ -111,7 +112,13 @@ class SynthesisPlan(BaseModel):
         """Estimate the total mass of reagents in the system for thermal modeling."""
         total_g = 0.0
         import re
-        for reagent in self.all_reagents:
+        reagents_to_check = self.all_reagents
+        if not reagents_to_check:
+            reagents_to_check = []
+            for step in self.steps:
+                reagents_to_check.extend(step.reagents)
+
+        for reagent in reagents_to_check:
             q = reagent.quantity.lower()
             # Basic parsing for 'g', 'mg', 'kg', 'ml' (assuming density ~1)
             match = re.search(r"(\d+\.?\d*)\s*(g|mg|kg|ml|l)", q)
@@ -211,6 +218,7 @@ class ConsensusResult(BaseModel):
     overall_confidence: float = Field(default=1.0, description="Aggregate trust score across all agents [0.0 - 1.0]")
     safety_reports: list[SafetyReport] = Field(default_factory=list, description="All agent reports")
     arbiter_reasoning: str = Field(default="", description="Arbiter's reasoning for the decision")
+    revision_directives: RevisionDirective | None = Field(default=None, description="Structured revision instructions from the Arbiter")
     recommended_actions: list[ActionDirective] = Field(default_factory=list, description="Physical actions to be executed via IoT")
     human_alert_message: str = Field(default="", description="Message for human if escalated")
     estimated_cost_usd: float = Field(default=0.0, description="Estimated total API cost for this instruction based on initial orchestration")

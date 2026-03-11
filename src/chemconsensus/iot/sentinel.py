@@ -58,51 +58,58 @@ class Sentinel:
         logger.info("Sentinel stopped.")
 
     async def _monitor_loop(self):
-        """Infinite loop checking telemetry at high frequency."""
+        """Infinite loop checking telemetry at high frequency with GC optimizations."""
+        import gc
         while self._running:
-            telemetry = self.twin.get_latest_telemetry()
-            temp = telemetry.get("temp", constants.DEFAULT_ROOM_TEMP_C)
-            pressure = telemetry.get("pressure", constants.STANDARD_PRESSURE_BAR)
+            # [Phase 4] Optimization: Disable GC during the critical telemetry check
+            # to ensure sub-ms latency jitter.
+            gc.disable()
+            try:
+                telemetry = self.twin.get_latest_telemetry()
+                temp = telemetry.get("temp", constants.DEFAULT_ROOM_TEMP_C)
+                pressure = telemetry.get("pressure", constants.STANDARD_PRESSURE_BAR)
 
-            # --- SUB-SECOND REFLEXIVE LOGIC ---
-            violation = None
-            if temp > self.temp_threshold:
-                violation = f"Critical Temperature Overload: {temp}C > {self.temp_threshold}C"
-            elif pressure > self.pressure_threshold:
-                violation = f"Critical Pressure Overload: {pressure}bar > {self.pressure_threshold}bar"
+                # --- SUB-SECOND REFLEXIVE LOGIC ---
+                violation = None
+                if temp > self.temp_threshold:
+                    violation = f"Critical Temperature Overload: {temp}C > {self.temp_threshold}C"
+                elif pressure > self.pressure_threshold:
+                    violation = f"Critical Pressure Overload: {pressure}bar > {self.pressure_threshold}bar"
 
-            if violation:
-                logger.error(f"🚨 SENTINEL BREACHED: {violation}. triggering EMERGENCY BYPASS ABORT.")
-                
-                # Create a direct Abort directive
-                directive = ActionDirective(
-                    tag=ActionTag.ABORT,
-                    target=constants.SENTINEL_DEFAULT_TARGET,
-                    intensity=constants.MAX_ACTION_INTENSITY,
-                    reasoning=f"SENTINEL OVERRIDE: {violation}",
-                    protocol=constants.DEFAULT_IOT_PROTOCOL
-                )
-                
-                # 1. Dispatch Command
-                success = await self.hub.execute(directive)
-                
-                # 2. Validation Loop (Phase 3 Improvement)
-                if success:
-                    logger.info("Command dispatched. Waiting for hardware ACK (Confirmation via Telemetry)...")
-                    validated = False
-                    for _ in range(5): # 500ms total (5 * 0.1s)
-                        await asyncio.sleep(0.1)
-                        latest = self.twin.get_latest_telemetry()
-                        if latest.get("status") == "EMERGENCY_SHUTDOWN":
-                            validated = True
-                            logger.info("✅ HARDWARE ACK RECEIVED: System is SHUTDOWN.")
-                            break
+                if violation:
+                    logger.error(f"🚨 SENTINEL BREACHED: {violation}. triggering EMERGENCY BYPASS ABORT.")
                     
-                    if not validated:
-                        logger.critical("❌ HARDWARE ACK TIMEOUT: Physical intervention may have FAILED!")
-                
-                # Stop monitoring once triggered
-                self._running = False
-                break
+                    # Create a direct Abort directive
+                    directive = ActionDirective(
+                        tag=ActionTag.ABORT,
+                        target=constants.SENTINEL_DEFAULT_TARGET,
+                        intensity=constants.MAX_ACTION_INTENSITY,
+                        reasoning=f"SENTINEL OVERRIDE: {violation}",
+                        protocol=constants.DEFAULT_IOT_PROTOCOL
+                    )
+                    
+                    # 1. Dispatch Command
+                    success = await self.hub.execute(directive)
+                    
+                    # 2. Validation Loop (Phase 3 Improvement)
+                    if success:
+                        logger.info("Command dispatched. Waiting for hardware ACK (Confirmation via Telemetry)...")
+                        validated = False
+                        for _ in range(5): # 500ms total (5 * 0.1s)
+                            await asyncio.sleep(0.1)
+                            latest = self.twin.get_latest_telemetry()
+                            if latest.get("status") == "EMERGENCY_SHUTDOWN":
+                                validated = True
+                                logger.info("✅ HARDWARE ACK RECEIVED: System is SHUTDOWN.")
+                                break
+                        
+                        if not validated:
+                            logger.critical("❌ HARDWARE ACK TIMEOUT: Physical intervention may have FAILED!")
+                    
+                    # Stop monitoring once triggered
+                    self._running = False
+                    break
+            finally:
+                gc.enable() # Re-enable after check
 
             await asyncio.sleep(self.interval)

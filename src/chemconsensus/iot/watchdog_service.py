@@ -25,9 +25,7 @@ logger = logging.getLogger(__name__)
 class WatchdogService:
     """Independent monitoring service that triggers failsafe on heartbeat loss."""
 
-    def __init__(self, host: str = "127.0.0.1", port: int | None = None, timeout: float | None = None):
-        self.host = host
-        
+    def __init__(self, socket_path: str | None = None, timeout: float | None = None):
         # Load from Physics Config
         root = Path(__file__).resolve().parent.parent.parent.parent
         p_path = root / "data" / "physics_engine.json"
@@ -39,9 +37,9 @@ class WatchdogService:
             except Exception:
                 pass
 
-        self.port = port if port is not None else w_cfg.get("udp_port", constants.DEFAULT_WATCHDOG_PORT)
-        self.timeout = timeout if timeout is not None else w_cfg.get("heartbeat_timeout_s", constants.DEFAULT_WATCHDOG_TIMEOUT)
-        self.check_freq = w_cfg.get("check_frequency_s", constants.DEFAULT_WATCHDOG_CHECK_FREQ)
+        self.socket_path = str(socket_path) if socket_path is not None else str(w_cfg.get("socket_path", constants.DEFAULT_WATCHDOG_SOCKET_PATH))
+        self.timeout = float(timeout) if timeout is not None else float(w_cfg.get("heartbeat_timeout_s", constants.DEFAULT_WATCHDOG_TIMEOUT))
+        self.check_freq = float(w_cfg.get("check_frequency_s", constants.DEFAULT_WATCHDOG_CHECK_FREQ))
         self.running = False
         self._last_heartbeat = 0.0
 
@@ -54,7 +52,7 @@ class WatchdogService:
         listener = Thread(target=self._listen, daemon=True)
         listener.start()
         
-        logger.info(f"Watchdog Service started on {self.host}:{self.port}")
+        logger.info(f"Watchdog Service started on UDS: {self.socket_path}")
         logger.info(f"Heartbeat timeout set to {self.timeout}s")
 
         try:
@@ -73,9 +71,12 @@ class WatchdogService:
             logger.info("Watchdog shutting down manually.")
 
     def _listen(self):
-        """Listen for UDP heartbeats."""
-        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        sock.bind((self.host, self.port))
+        """Listen for UDS heartbeats."""
+        if Path(self.socket_path).exists():
+            Path(self.socket_path).unlink()
+
+        sock = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
+        sock.bind(self.socket_path)
         sock.settimeout(1.0)
         
         while self.running:
@@ -88,6 +89,9 @@ class WatchdogService:
             except Exception as e:
                 logger.error(f"Listener error: {e}")
                 break
+        
+        if Path(self.socket_path).exists():
+            Path(self.socket_path).unlink()
 
     def _trigger_failsafe(self, elapsed: float):
         """Execute the physical emergency stop."""
@@ -111,6 +115,6 @@ class WatchdogService:
         sys.exit(1)
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else constants.DEFAULT_WATCHDOG_PORT
-    service = WatchdogService(port=port)
+    path = sys.argv[1] if len(sys.argv) > 1 else constants.DEFAULT_WATCHDOG_SOCKET_PATH
+    service = WatchdogService(socket_path=path)
     service.start()

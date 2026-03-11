@@ -7,6 +7,7 @@ channels including PushPlus, Enterprise WeChat (WeCom), and Generic Webhooks.
 import logging
 import requests
 from chemconsensus import constants
+from chemconsensus.config import Config
 
 logger = logging.getLogger(__name__)
 

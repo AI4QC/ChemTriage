@@ -16,7 +16,7 @@ console = Console()
 class HeartbeatSender:
     """Async background task that pings the external Watchdog service."""
     
-    def __init__(self, host: str = "127.0.0.1", port: int | None = None, interval: float | None = None):
+    def __init__(self, socket_path: str | None = None, interval: float | None = None):
         # Load Centralized Physics Config
         from pathlib import Path
         import json
@@ -29,19 +29,18 @@ class HeartbeatSender:
         
         watch_p = config_data.get("watchdog_parameters", {})
         
-        self.host = host
-        self.port = port or watch_p.get("udp_port", constants.DEFAULT_UDP_PORT)
+        self.socket_path = socket_path or watch_p.get("socket_path", constants.DEFAULT_WATCHDOG_SOCKET_PATH)
         self.interval = interval or watch_p.get("check_frequency_s", constants.SENTINEL_CHECK_INTERVAL_S)
         self._running = False
         self._task = None
-        self._sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self._sock = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
 
     async def start(self):
         if self._running:
             return
         self._running = True
         self._task = asyncio.create_task(self._loop())
-        logger.info(f"HeartbeatSender started: Pinging watchdog at {self.host}:{self.port}")
+        logger.info(f"HeartbeatSender started: Pinging watchdog at UDS: {self.socket_path}")
 
     async def stop(self):
         self._running = False
@@ -52,8 +51,8 @@ class HeartbeatSender:
     async def _loop(self):
         while self._running:
             try:
-                # Send raw PULSE packet
-                self._sock.sendto(b"PULSE", (self.host, self.port))
+                # Send raw PULSE packet via UDS
+                self._sock.sendto(b"PULSE", self.socket_path)
             except Exception as e:
                 logger.error(f"Heartbeat failed: {e}")
             await asyncio.sleep(self.interval)

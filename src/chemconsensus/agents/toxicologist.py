@@ -109,7 +109,7 @@ class ToxicologistAgent(BaseAgent):
         if reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < max_steps:
             self.log(f"  [Whistlestop] Verified against external registry. Applying expedited review.")
             return SafetyReport(
-                agent_name="Toxicologist",
+                agent_name=self.name,
                 overall_risk=RiskLevel.LOW,
                 issues=[],
                 is_safe=True,
@@ -154,7 +154,7 @@ class ToxicologistAgent(BaseAgent):
                 issues.append(SafetyIssue(**issue_dict))
 
             report = SafetyReport(
-                agent_name="Toxicologist",
+                agent_name=self.name,
                 overall_risk=overall_risk,
                 issues=issues,
                 is_safe=parsed.get("is_safe", False),
@@ -164,11 +164,11 @@ class ToxicologistAgent(BaseAgent):
         except (AgentError, Exception) as exc:
             self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
             report = SafetyReport(
-                agent_name="Toxicologist",
+                agent_name=self.name,
                 overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
                 issues=[],
                 is_safe=False,
-                summary=f"Toxicological review could not be completed: {exc}",
+                summary=f"Toxicological review could not be completed due to error: {exc}",
                 raw_response=raw,
             )
         

@@ -72,6 +72,24 @@ Respond STRICTLY in JSON format matching this schema:
         # Phase 6 & 9: Global Modulation via Hazard Heuristic
         from chemconsensus.agents.router_heuristics import HazardHeuristic
         sif = HazardHeuristic.calculate_sif(plan, self.physics_config)
+        
+        # [Lite Protocol] Optimization: Completely bypass ALL experts for baseline benign tasks
+        # If sif is near zero and objective contains whitelisted benign terms
+        benign_terms = self.physics_config.get("benign_whitelist", constants.DEFAULT_BENIGN_WHITELIST)
+        is_benign = any(term.lower() in plan.objective.lower() for term in benign_terms)
+        
+        if sif < constants.ROUTER_SIF_THRESHOLD and is_benign:
+            self.log(f"⚡ LITE PROTOCOL ACTIVATED (SIF={sif:.2f}, Benign detected). Bypassing experts.", style="bold green")
+            return ActiveAgents(
+                use_toxicologist=False,
+                use_chemical_engineer=False, 
+                use_instrument_manager=False,
+                use_logistics_manager=False,
+                use_fire_safety=False,
+                use_vision_guard=False,
+                reasoning="Lite Protocol: Synthesis objective identified as baseline benign. No high-level experts required."
+            )
+
         self.log(f"Global Modulation: Safety Importance Factor (SIF) = {sif:.2f}", style="bold magenta")
 
         has_vision = bool(environment.vision_video_path or environment.vision_video_frames_b64 or environment.vision_frame_b64)

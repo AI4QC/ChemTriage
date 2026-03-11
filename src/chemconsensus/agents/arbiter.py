@@ -59,6 +59,8 @@ Your role is to decide one of three outcomes:
   to the Planner for revision.
 - "escalate" — the risks are too complex or severe for automated resolution;
   a human expert must intervene.
+- "active_probe" — (Phase 29) you suspect a hidden risk at physical limits. 
+  Request a stress-test (e.g., "Simulate at 2x flow rate" or "Simulate at 50C ambient").
 
 - If Physical simulation variance is HIGH (>{mc_var_thresh}C spread), you MUST ESCALATE due to physical uncertainty.
 - If predicted temperature rise exceeds the hardware safety limit (>{exotherm_thresh}C rise), you MUST REJECT.
@@ -67,8 +69,12 @@ Your role is to decide one of three outcomes:
 ### OUTPUT SCHEMA (Strict JSON):
 You MUST respond with a JSON object containing:
 {{
-  "decision": "approve" | "reject" | "escalate",
+  "decision": "approve" | "reject" | "escalate" | "active_probe",
   "reasoning": "Standard expert reasoning...",
+  "active_probe_request": {{
+    "scenario": "string description",
+    "parameters_to_modify": {{"param_name": "new_value"}}
+  }},
   "recommended_actions": [
       {{
           "tag": "abort" | "cool_down" | "modulate_feed" | "vent" | "purge" | "seal" | "notify",
@@ -129,7 +135,7 @@ If "Historical Accident Reports" are provided in the context:
     ) -> Any: # Returns ConsensusDecision
         """Execute the consensus arbitration logic."""
         from chemconsensus.models.schemas import (
-             ConsensusDecision, EnvironmentContext, RiskLevel,
+             ConsensusDecision, ConsensusResult, EnvironmentContext, RiskLevel,
              RevisionDirective, ActionDirective, ActionTag
         )
         from chemconsensus.tools.rag import search_manuals, COLLECTION_ACCIDENTS
@@ -236,25 +242,36 @@ If "Historical Accident Reports" are provided in the context:
                 decision_val = "reject" if decision_val == "approve" else decision_val
                 parsed["reasoning"] = "[Dissonance Warning] " + parsed.get("reasoning", "") + "\n" + "\n".join(dissonance)
 
-            decision = ConsensusDecision(
+            # [Phase 29] Synergistic Risk Detection (Beyond SMARTS)
+            # Example: Nitric Acid + Ethanol (individual agents might see low tox/low pressure, but combo is explosive)
+            all_reagents = [r.name.lower() for r in plan.all_reagents]
+            if "nitric acid" in all_reagents and any(e in all_reagents for e in ["ethanol", "methanol", "acetone"]):
+                if decision_val == "approve":
+                    self.log("☢️ SYNERGISTIC RISK DETECTED: Acid/Organics interaction. Overriding to REJECT.", style="bold red")
+                    decision_val = "reject"
+                    parsed["reasoning"] = "[Synergistic Hazard] " + parsed.get("reasoning", "") + "\nDetected hazardous Nitric Acid + Organic Solvent combination missed by heuristics."
+
+            decision = ConsensusResult(
                 decision=decision_val,
-                reasoning=parsed.get("reasoning", constants.DEFAULT_DECISION_REASONING),
+                rounds_taken=1,
+                arbiter_reasoning=parsed.get("reasoning", constants.DEFAULT_DECISION_REASONING),
                 human_alert_message=parsed.get("human_alert_message", constants.DEFAULT_HUMAN_ALERT),
-                risk_entropy=round(risk_entropy, 3),
+                risk_entropy_score=round(risk_entropy, 3),
                 revision_directives=directives,
                 recommended_actions=actions,
                 safety_scorecard=scorecard,
-                raw_response=raw,
+                safety_reports=reports if reports else [],
             )
 
         except (AgentError, Exception) as exc:
             self.log(f"⚠ Arbitration parsing error: {exc}")
-            decision = ConsensusDecision(
+            decision = ConsensusResult(
                 decision=constants.DEFAULT_ARBITER_DECISION,
-                reasoning=f"Critical system failure in Arbiter parsing: {exc}",
+                rounds_taken=1,
+                arbiter_reasoning=f"Critical system failure in Arbiter parsing: {exc}",
                 human_alert_message="SYSTEM ERROR: Arbiter output malformed. Manual override required.",
-                risk_entropy=1.0,
-                raw_response=raw,
+                risk_entropy_score=1.0,
+                safety_reports=reports if reports else [],
             )
 
         return decision
