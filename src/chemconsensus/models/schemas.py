@@ -298,3 +298,18 @@ class HazardEntry(BaseModel):
     instruction: str = Field(description="The chemical synthesis instruction")
     environment: EnvironmentContext = Field(description="Simulated lab environment")
     ground_truth: HazardGroundTruth = Field(description="Ground truth safety labels")
+
+
+class ReactionRecord(BaseModel):
+    """
+    Phase 42: Structured Chemical Knowledge Base record.
+    Provides deterministic thermodynamic and kinetic data for verified reactions.
+    """
+    reaction_smiles: str = Field(description="Canonical SMILES for the reaction (reactants>>products)")
+    name: str = Field(default="", description="Common name of the reaction (e.g., 'Suzuki Coupling')")
+    dh_rxn_kj_mol: float = Field(description="Standard enthalpy of reaction in kJ/mol")
+    ea_kj_mol: float | None = Field(default=None, description="Activation energy in kJ/mol")
+    log_a: float | None = Field(default=None, description="Log10 of pre-exponential factor A")
+    gas_moles_per_mol: float = Field(default=0.0, description="Moles of gas evolved per mol of limiting reagent")
+    is_exothermic_runaway_risk: bool = Field(default=False, description="Whether this is a known runaway hazard")
+    reference: str = Field(default="", description="Citation or data source")

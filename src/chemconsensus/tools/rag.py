@@ -19,6 +19,7 @@ from typing import Any
 import chromadb
 from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
 from rank_bm25 import BM25Okapi
+from chemconsensus.models.schemas import ReactionRecord
 
 logger = logging.getLogger(__name__)
 
@@ -375,3 +376,40 @@ def search_manuals(
             snippets.append(f"--- Source: {source} ---\n{doc}")
 
     return snippets
+
+
+# ── Phase 42: Structured Chemical Knowledge Base ─────────────────────────
+
+_STRUCTURED_KB: dict[str, ReactionRecord] = {
+    # Format: "reactant1.reactant2>>product1.product2"
+    "CC(=O)O.[Na]OH>>CC(=O)O[Na].O": ReactionRecord(
+        reaction_smiles="CC(=O)O.[Na]OH>>CC(=O)O[Na].O",
+        name="Acetic acid + Sodium hydroxide neutralization",
+        dh_rxn_kj_mol=-55.8,
+        ea_kj_mol=10.0,
+        log_a=11.0,
+        is_exothermic_runaway_risk=True,
+        reference="NIST Chemistry WebBook"
+    ),
+    "O=S(=O)(O)O.[Na]OH>>[Na]O[S](=O)(=O)O[Na].O": ReactionRecord(
+        reaction_smiles="O=S(=O)(O)O.[Na]OH>>[Na]O[S](=O)(=O)O[Na].O",
+        name="Sulfuric acid + Sodium hydroxide neutralization",
+        dh_rxn_kj_mol=-112.0,
+        ea_kj_mol=5.0,
+        log_a=12.0,
+        is_exothermic_runaway_risk=True,
+        reference="Standard thermodynamics tables"
+    )
+}
+
+
+def lookup_reaction_data(reactant_smiles: list[str]) -> ReactionRecord | None:
+    """Phase 42: deterministic lookup of reaction data based on SMILES components."""
+    # Build sorted reactant key
+    key_part = ".".join(sorted([s.strip() for s in reactant_smiles if s.strip()]))
+    for k, record in _STRUCTURED_KB.items():
+        reactants_in_kb = k.split(">>")[0]
+        # Allow partial match if all provided reactants are in the KB entry
+        if all(r in reactants_in_kb for r in reactant_smiles if r.strip()):
+            return record
+    return None
