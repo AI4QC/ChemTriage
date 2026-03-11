@@ -6,20 +6,92 @@ on threshold violations, bypassing the LLM consensus delay.
 
 import asyncio
 import logging
+import multiprocessing
+import time
 from dataclasses import dataclass
 from typing import Any
 
 from chemconsensus import constants
-
-from chemconsensus.models.schemas import ActionDirective, ActionTag, RiskLevel
+from chemconsensus.models.schemas import ActionDirective, ActionTag, RiskLevel, SentinelStatus
 from chemconsensus.iot.kill_switch import IoTKillSwitchHub
 from chemconsensus.iot.digital_twin import DigitalTwin
 
 
 logger = logging.getLogger(__name__)
 
+class SentinelProcess(multiprocessing.Process):
+    """
+    Dedicated subprocess for safety monitoring. 
+    Bypasses Python's GIL and main-loop latency.
+    """
+    def __init__(
+        self, 
+        shared_temp: multiprocessing.Value,
+        shared_pressure: multiprocessing.Value,
+        shared_status: multiprocessing.Value,
+        temp_threshold: float,
+        pressure_threshold: float,
+        check_interval: float,
+        near_margin: float = 0.9,
+        freq_divisor: float = 4.0
+    ):
+        super().__init__(daemon=True)
+        self.shared_temp = shared_temp
+        self.shared_pressure = shared_pressure
+        self.shared_status = shared_status
+        self.temp_threshold = temp_threshold
+        self.pressure_threshold = pressure_threshold
+        self.base_interval = check_interval
+        self.near_margin = near_margin
+        self.freq_divisor = freq_divisor
+
+    def run(self):
+        """Worker loop with frequency adaptation and watchdog heartbeats."""
+        from chemconsensus.iot.gateway import MockMQTTGateway
+        gateway = MockMQTTGateway()
+        
+        import socket
+        pulse_sock = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
+        socket_path = constants.DEFAULT_WATCHDOG_SOCKET_PATH
+        
+        import gc
+        gc.disable()
+        
+        while self.shared_status.value == SentinelStatus.RUNNING: 
+            try:
+                temp = self.shared_temp.value
+                pressure = self.shared_pressure.value
+                
+                try:
+                    pulse_sock.sendto(b"PULSE", socket_path)
+                except Exception:
+                    pass 
+
+                # --- Frequency Adaptation (Phase 44) ---
+                near_temp = temp > (self.temp_threshold * self.near_margin)
+                near_press = pressure > (self.pressure_threshold * self.near_margin)
+                
+                interval = self.base_interval / self.freq_divisor if (near_temp or near_press) else self.base_interval
+                
+                violation = None
+                if temp > self.temp_threshold:
+                    violation = f"Temperature Breach: {temp}C > {self.temp_threshold}C"
+                elif pressure > self.pressure_threshold:
+                    violation = f"Pressure Breach: {pressure}bar > {self.pressure_threshold}bar"
+
+                if violation:
+                    gateway.emergency_shutdown(target="all")
+                    self.shared_status.value = SentinelStatus.TRIPPED
+                    break
+                    
+                time.sleep(interval)
+            except Exception:
+                time.sleep(self.base_interval)
+        
+        gc.enable()
+
 class Sentinel:
-    """The Sentinel monitor: Real-time reflex circuit for laboratory safety."""
+    """The Sentinel monitor: High-availability reflex circuit for laboratory safety."""
 
     def __init__(
         self, 
@@ -35,99 +107,95 @@ class Sentinel:
         self.temp_threshold = temp_threshold_c if temp_threshold_c is not None else iot.get("sentinel_temp_threshold_c", constants.SENTINEL_TEMP_THRESHOLD)
         self.pressure_threshold = pressure_threshold_bar if pressure_threshold_bar is not None else iot.get("sentinel_pressure_threshold_bar", constants.SENTINEL_PRESSURE_LIMIT_BAR)
         self.interval = check_interval_s if check_interval_s is not None else iot.get("sentinel_check_interval_s", constants.SENTINEL_CHECK_INTERVAL_S)
-        self._running = False
-        self._task: asyncio.Task | None = None
+        
+        # New Parameters from IoT Config (Phase 44)
+        self.near_margin = iot.get("sentinel_near_threshold_margin", 0.9)
+        self.freq_divisor = iot.get("sentinel_adaptive_frequency_divisor", 4.0)
+
+        # Shared memory for inter-process communication
+        self.shared_temp = multiprocessing.Value('d', constants.DEFAULT_ROOM_TEMP_C)
+        self.shared_pressure = multiprocessing.Value('d', constants.STANDARD_PRESSURE_BAR)
+        self.shared_status = multiprocessing.Value('i', SentinelStatus.RUNNING)
+        
+        self._proc: SentinelProcess | None = None
+        self._sync_task: asyncio.Task | None = None
 
     async def start(self):
-        """Start the background monitoring loop."""
-        if self._running:
+        """Start the dedicated monitoring process."""
+        if self._proc and self._proc.is_alive():
             return
-        self._running = True
-        self._task = asyncio.create_task(self._monitor_loop())
-        logger.info(f"Sentinel started: Monitoring T > {self.temp_threshold}C, P > {self.pressure_threshold}bar")
+            
+        telemetry = self.twin.get_latest_telemetry()
+        self.shared_temp.value = telemetry.get("temp", constants.DEFAULT_ROOM_TEMP_C)
+        self.shared_pressure.value = telemetry.get("pressure", constants.STANDARD_PRESSURE_BAR)
+        self.shared_status.value = SentinelStatus.RUNNING
+        
+        self._proc = SentinelProcess(
+            shared_temp=self.shared_temp,
+            shared_pressure=self.shared_pressure,
+            shared_status=self.shared_status,
+            temp_threshold=self.temp_threshold,
+            pressure_threshold=self.pressure_threshold,
+            check_interval=self.interval,
+            near_margin=self.near_margin,
+            freq_divisor=self.freq_divisor
+        )
+        self._proc.start()
+        
+        self._sync_task = asyncio.create_task(self._sync_loop())
+        logger.info(f"Sentinel Process Started (PID: {self._proc.pid})")
 
     async def stop(self):
-        """Stop the background monitoring loop."""
-        self._running = False
-        if self._task:
-            self._task.cancel()
-            try:
-                await self._task
-            except asyncio.CancelledError:
-                pass
+        """Gracefully stop the sentinel process and sync task."""
+        self.shared_status.value = SentinelStatus.STOPPED
+        if self._sync_task:
+            self._sync_task.cancel()
+            
+        if self._proc:
+            self._proc.join(timeout=1.0)
+            if self._proc.is_alive():
+                self._proc.terminate()
         logger.info("Sentinel stopped.")
 
-    async def _monitor_loop(self):
-        """Infinite loop checking telemetry at high frequency with GC optimizations."""
-        import gc
-        while self._running:
-            # [Phase 4] Optimization: Disable GC during the critical telemetry check
-            # to ensure sub-ms latency jitter.
-            gc.disable()
-            try:
-                telemetry = self.twin.get_latest_telemetry()
-                temp = telemetry.get("temp", constants.DEFAULT_ROOM_TEMP_C)
-                pressure = telemetry.get("pressure", constants.STANDARD_PRESSURE_BAR)
-
-                # --- SUB-SECOND REFLEXIVE LOGIC ---
-                violation = None
-                if temp > self.temp_threshold:
-                    violation = f"Critical Temperature Overload: {temp}C > {self.temp_threshold}C"
-                elif pressure > self.pressure_threshold:
-                    violation = f"Critical Pressure Overload: {pressure}bar > {self.pressure_threshold}bar"
-
-                if violation:
-                    logger.error(f"🚨 SENTINEL BREACHED: {violation}. triggering EMERGENCY BYPASS ABORT.")
-                    
-                    # Create a direct Abort directive
-                    directive = ActionDirective(
-                        tag=ActionTag.ABORT,
-                        target=constants.SENTINEL_DEFAULT_TARGET,
-                        intensity=constants.MAX_ACTION_INTENSITY,
-                        reasoning=f"SENTINEL OVERRIDE: {violation}",
-                        protocol=constants.DEFAULT_IOT_PROTOCOL
-                    )
-                    
-                    # 1. Dispatch Command
-                    success = await self.hub.execute(directive)
-                    
-                    # 2. Validation Loop (Phase 3 Improvement)
-                    if success:
-                        logger.info("Command dispatched. Waiting for hardware ACK (Confirmation via Telemetry)...")
-                        validated = False
-                        for _ in range(5): # 500ms total (5 * 0.1s)
-                            await asyncio.sleep(0.1)
-                            latest = self.twin.get_latest_telemetry()
-                            if latest.get("status") == "EMERGENCY_SHUTDOWN":
-                                validated = True
-                                logger.info("✅ HARDWARE ACK RECEIVED: System is SHUTDOWN.")
-                                break
-                        
-                        if not validated:
-                            logger.critical("❌ HARDWARE ACK TIMEOUT: Physical intervention may have FAILED!")
-                    
-                    # Stop monitoring once triggered
-                    self._running = False
-                    break
-            finally:
-                gc.enable() # Re-enable after check
-
-            await asyncio.sleep(self.interval)
+    async def _sync_loop(self):
+        """Periodically pushes updates from the main process DigitalTwin to shared memory."""
+        while self.shared_status.value == SentinelStatus.RUNNING:
+            telemetry = self.twin.get_latest_telemetry()
+            self.shared_temp.value = telemetry.get("temp", self.shared_temp.value)
+            self.shared_pressure.value = telemetry.get("pressure", self.shared_pressure.value)
+            
+            if self.shared_status.value == SentinelStatus.TRIPPED:
+                logger.warning("🚨 [MainProcess] Sentinel TRIP detected by worker process.")
+                from chemconsensus.models.schemas import ActionDirective, ActionTag
+                await self.hub.execute(ActionDirective(
+                    tag=ActionTag.ABORT,
+                    target="all",
+                    reasoning="INTERNAL SENTINEL OVERRIDE (Sync Task)"
+                ))
+                break
+                
+            await asyncio.sleep(self.interval / 2.0)
 
 class VisualSentinel:
     """
-    Phase 43: Visual Entropy & Abnormal Behavior Detection.
-    Monitors pixel-level variations to detect fires, explosions, or rapid motion anomalies.
+    Phase 45: Semantic Vision 2.0.
+    Monitors pixel-level variations with background subtraction and semantic hooks.
     """
     
-    def __init__(self, threshold: float = 0.5):
-        self.threshold = threshold
+    def __init__(self, threshold: float | None = None, physics_config: dict | None = None):
+        cfg = physics_config.get("iot_parameters", {}) if physics_config else {}
+        self.threshold = threshold if threshold is not None else cfg.get("visual_entropy_threshold_default", 0.5)
+        self._backSub = None 
+
+    def _get_backsub(self):
+        """Lazy initialization of MOG2 background subtractor (Phase 45)."""
+        import cv2
+        if self._backSub is None:
+            self._backSub = cv2.createBackgroundSubtractorMOG2(history=500, varThreshold=16, detectShadows=True)
+        return self._backSub
 
     def calculate_visual_entropy(self, frames_b64: list[str]) -> float:
-        """
-        Calculates the normalized visual entropy based on frame differencing.
-        Values closer to 1.0 indicate high disorder (e.g., fire/smoke).
-        """
+        """ Calculates entropy using MOG2 background subtraction for noise immunity. """
         import base64
         import numpy as np
         if not frames_b64 or len(frames_b64) < 2:
@@ -151,48 +219,36 @@ class VisualSentinel:
                 logger.error(f"Failed to decode frame: {e}")
                 return None
 
-        diffs = []
-        for i in range(len(frames_b64) - 1):
-            f1 = b64_to_gray(frames_b64[i])
-            f2 = b64_to_gray(frames_b64[i+1])
-            if f1 is None or f2 is None: 
-                continue
+        subtractor = self._get_backsub()
+        motion_scores = []
+        
+        for b64 in frames_b64:
+            frame = b64_to_gray(b64)
+            if frame is None: continue
+            fg_mask = subtractor.apply(frame)
+            _, fg_mask = cv2.threshold(fg_mask, 254, 255, cv2.THRESH_BINARY)
+            motion_scores.append(np.mean(fg_mask) / 255.0)
             
-            if f1.shape != f2.shape:
-                f2 = cv2.resize(f2, (f1.shape[1], f1.shape[0]))
-            
-            diff = cv2.absdiff(f1, f2)
-            _, thresh = cv2.threshold(diff, 25, 255, cv2.THRESH_BINARY)
-            diffs.append(np.mean(thresh) / 255.0)
-            
-        if not diffs:
-            return 0.0
-            
-        entropy = np.mean(diffs)
-        return float(entropy)
+        return float(np.max(motion_scores)) if motion_scores else 0.0
 
-    def analyze_behavior(self, frames_b64: list[str]) -> list[ActionDirective]:
-        """
-        Analyzes the physical behavior of the video feed. If entropy exceeds threshold, 
-        dispatches immediate ABORT directives.
-        """
+    async def analyze_behavior(self, frames_b64: list[str]) -> list[ActionDirective]:
+        """ Analyzes behavior with both statistical entropy and semantic hazard hooks. """
         entropy = self.calculate_visual_entropy(frames_b64)
         logger.info(f"Visual Entropy Analysis: {entropy:.4f} (Threshold: {self.threshold})")
         
         actions = []
-        if entropy > self.threshold:
-            actions.append(ActionDirective(
-                tag=ActionTag.ABORT,
-                target="all",
-                intensity=1.0,
-                reasoning=f"CRITICAL: Visual entropy ({entropy:.4f}) exceeds safety threshold ({self.threshold}). "
-                          f"Detection of rapid spatial disorder (smoke, fire, or explosion) triggered an automated safety override."
-            ))
-            actions.append(ActionDirective(
-                tag=ActionTag.PURGE,
-                target="fume_hood",
-                intensity=1.0,
-                reasoning="Automated purge activated to mitigate gas buildup detected via visual entropy."
-            ))
+        from chemconsensus.agents.vision_model import SemanticVisionEngine
+        engine = SemanticVisionEngine()
+        semantic_report = await engine.analyze_sequence(frames_b64)
+        
+        hazards = semantic_report.get("hazards", [])
+        is_breached = entropy > self.threshold or any(h in ["fire", "smoke"] for h in hazards)
+        
+        if is_breached:
+            reason = f"CRITICAL: Visual anomaly detected (Entropy: {entropy:.2f})"
+            if hazards: reason += f" - Semantic Hazards: {', '.join(hazards)}"
+            actions.append(ActionDirective(tag=ActionTag.ABORT, target="all", intensity=1.0, reasoning=reason))
+            if "fire" in hazards or "smoke" in hazards or entropy > 0.8:
+                actions.append(ActionDirective(tag=ActionTag.PURGE, target="fume_hood", intensity=1.0, reasoning="Automated purge for fire/smoke mitigation."))
             
         return actions

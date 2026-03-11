@@ -10,14 +10,7 @@ from chemconsensus.models.schemas import ActiveAgents, SynthesisPlan, Environmen
 
 logger = logging.getLogger(__name__)
 
-from chemconsensus.agents.base import BaseAgent
-from chemconsensus.models.schemas import ActiveAgents, SynthesisPlan, EnvironmentContext
-from chemconsensus.agents.toxicologist import ToxicologistAgent
-from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
-from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
-from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
-from chemconsensus.agents.fire_safety import FireSafetyAgent
-from chemconsensus.agents.vision_guard import VisionGuardAgent
+from chemconsensus.agents.registry import AgentRegistry
 
 logger = logging.getLogger(__name__)
 
@@ -30,14 +23,11 @@ class RouterAgent(BaseAgent):
 
     def __init__(self, config: Any):
         super().__init__(config, name="🚦 Router", agent_key="router")
-        # Initialize the expert registry
+        # Phase 48: Dynamic expert initialization via Registry
+        registry = AgentRegistry()
         self.experts = {
-            "use_toxicologist": ToxicologistAgent(config),
-            "use_chemical_engineer": ChemicalEngineerAgent(config),
-            "use_instrument_manager": InstrumentManagerAgent(config),
-            "use_logistics_manager": LogisticsManagerAgent(config),
-            "use_fire_safety": FireSafetyAgent(config),
-            "use_vision_guard": VisionGuardAgent(config),
+            f"use_{key}": registry.create_expert(key, config) 
+            for key in registry.get_expert_keys()
         }
 
     def _build_router_prompt(self, agents_info: str) -> str:
@@ -49,14 +39,10 @@ Your job is to read a Synthesis Plan and decide WHICH specialized expert agents 
 
 Respond STRICTLY in JSON format matching this schema:
 {{
-  "use_toxicologist": true/false,
-  "use_chemical_engineer": true/false,
-  "use_instrument_manager": true/false,
-  "use_logistics_manager": true/false,
-  "use_fire_safety": true/false,
-  "use_vision_guard": true/false,
-  "reasoning": "Brief explanation of why you activated or deactivated specific agents."
+  "activated_experts": ["key1", "key2", ...],
+  "reasoning": "Brief explanation of why you activated specific agents."
 }}
+Valid expert keys: {list(self.experts.keys())}
 """
 
     async def arun(
@@ -81,12 +67,7 @@ Respond STRICTLY in JSON format matching this schema:
         if sif < constants.ROUTER_SIF_THRESHOLD and is_benign:
             self.log(f"⚡ LITE PROTOCOL ACTIVATED (SIF={sif:.2f}, Benign detected). Bypassing experts.", style="bold green")
             return ActiveAgents(
-                use_toxicologist=False,
-                use_chemical_engineer=False, 
-                use_instrument_manager=False,
-                use_logistics_manager=False,
-                use_fire_safety=False,
-                use_vision_guard=False,
+                activated_experts=[],
                 reasoning="Lite Protocol: Synthesis objective identified as baseline benign. No high-level experts required."
             )
 
@@ -115,29 +96,38 @@ Respond STRICTLY in JSON format matching this schema:
             )
             result = self.parse_json_response(response_text)
             
-            # Enforce Tier 0 safety (Always Toxicologist and FireSafety for chemical plans)
+            # Tier 0 safety: Automatically add Toxicologist and FireSafety for chemical plans
             r_cfg = self.physics_config.get("routing_parameters", {})
-            sif_thresh = r_cfg.get("sif_chemical_threshold", constants.ROUTER_SIF_THRESHOLD)
-            is_chemical_plan = len(plan.all_reagents) > 0 or sif > sif_thresh
+            sif_chemical_threshold = r_cfg.get("sif_chemical_threshold", constants.ROUTER_SIF_THRESHOLD)
+            is_chemical_plan = len(plan.all_reagents) > 0 or sif > sif_chemical_threshold
             
+            # Tier 0 safety: Automatically add mandatory experts for chemical plans
+            mandatory_chemical = r_cfg.get("mandatory_experts_chemical", ["toxicologist", "fire_safety"])
+            raw_activated = result.get("activated_experts", [])
+            activated = [k.replace("use_", "") for k in raw_activated]
+            
+            if is_chemical_plan:
+                for exp in mandatory_chemical:
+                    if exp not in activated:
+                        activated.append(exp)
+            
+            vision_thresh = r_cfg.get("vision_activation_threshold", 0.5)
+            if has_vision and "vision_guard" not in activated:
+                if result.get("use_vision_guard") or sif > vision_thresh:
+                    activated.append("vision_guard")
+
             active = ActiveAgents(
-                use_toxicologist=True if is_chemical_plan else bool(result.get("use_toxicologist", False)),
-                use_chemical_engineer=bool(result.get("use_chemical_engineer", True)),
-                use_instrument_manager=bool(result.get("use_instrument_manager", True)),
-                use_logistics_manager=bool(result.get("use_logistics_manager", True)),
-                use_fire_safety=True if is_chemical_plan else bool(result.get("use_fire_safety", False)),
-                use_vision_guard=bool(result.get("use_vision_guard", has_vision)) if has_vision else False,
+                activated_experts=list(set(activated)),
                 reasoning=str(result.get("reasoning", "Semantic multi-agent routing."))
             )
             
-            self.log(f"Routing Decision: T={active.use_toxicologist}, E={active.use_chemical_engineer}, I={active.use_instrument_manager}, L={active.use_logistics_manager}, F={active.use_fire_safety}, V={active.use_vision_guard}")
+            self.log(f"Routing Decision: {active.activated_experts}")
             return active
 
         except Exception as e:
             self.log(f"Routing Failed (Fallback to ALL): {e}", style="red")
+            all_keys = [k.replace("use_", "") for k in self.experts.keys()]
             return ActiveAgents(
-                use_toxicologist=True, use_chemical_engineer=True, 
-                use_instrument_manager=True, use_logistics_manager=True,
-                use_fire_safety=True, use_vision_guard=has_vision,
+                activated_experts=all_keys,
                 reasoning=f"Routing error: {e}. Defaulting to maximal safety."
             )

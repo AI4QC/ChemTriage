@@ -1,7 +1,7 @@
 """Consensus Protocol — orchestrates the Propose-Critique-Refine loop."""
 
-from __future__ import annotations
-
+import logging
+import asyncio
 from typing import Any
 
 from rich.console import Console
@@ -11,15 +11,10 @@ from rich.table import Table
 from chemconsensus import constants
 from chemconsensus.agents.arbiter import ArbiterAgent
 from chemconsensus.agents.base import AgentError, BaseAgent
-from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
-from chemconsensus.agents.fire_safety import FireSafetyAgent
-from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
-from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
 from chemconsensus.agents.planner import PlannerAgent
-from chemconsensus.agents.toxicologist import ToxicologistAgent
-from chemconsensus.agents.vision_guard import VisionGuardAgent
 from chemconsensus.agents.router import RouterAgent
 from chemconsensus.agents.calibration import SafetyCalibrationAgent
+from chemconsensus.agents.registry import AgentRegistry
 from chemconsensus.config import Config
 from chemconsensus.iot.kill_switch import IoTKillSwitchHub
 from chemconsensus.models.schemas import (
@@ -44,8 +39,11 @@ from chemconsensus.iot.notifier import WeChatNotifier
 from chemconsensus.iot.digital_twin import DigitalTwin
 from chemconsensus.tools.recalibrator import RealTimeRecalibrator
 from chemconsensus.cost_estimator import estimate_consensus_cost, get_pricing
+from chemconsensus.iot.sentinel import Sentinel
+from chemconsensus.models.schemas import SentinelStatus
 
 console = Console()
+logger = logging.getLogger(__name__)
 
 
 class ConsensusProtocol:
@@ -113,34 +111,35 @@ class ConsensusProtocol:
             self.safety_committee = self._initialize_committee()
         else:
             self.safety_committee = safety_committee
+            
+        # Phase 46: Reputation and Adaptive Weights
+        # Standardized to use agent_key for reputation tracking
+        self.agent_reputation = {a.agent_key: 1.0 for a in self.safety_committee}
+        self.agent_reputation[self.arbiter.agent_key] = 1.0
+        self.agent_reputation[self.planner.agent_key] = 1.0
+        
+        # Load adaptive parameters from physics config (Phase 46)
+        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
+        self.rep_inc_align = p_params.get("reputation_increment_alignment", 0.05)
+        self.rep_inc_catch = p_params.get("reputation_increment_good_catch", 0.1)
+        self.rep_pen_alarm = p_params.get("reputation_penalty_alarmist", 0.1)
+        self.rep_pen_miss = p_params.get("reputation_penalty_miss", 0.2)
+        self.rep_min = p_params.get("reputation_min", 0.1)
+        self.rep_max = p_params.get("reputation_max", 2.0)
+        self.blind_penalty = p_params.get("blindbox_penalty_factor", 0.5)
+        self.blind_keywords = p_params.get("blind_keywords", ["blindness", "compromised", "failure"])
+        
+        # Phase 44: Reflexive Safety Sentinel
+        self.sentinel = Sentinel(self.digital_twin, self.kill_switch_hub)
 
     def log(self, message: str, style: str = "bold") -> None:
         """Utility for protocol-level logging with rich formatting."""
         console.print(f"[bold cyan][Consensus][/bold cyan] {message}", style=style)
 
     def _initialize_committee(self) -> list[BaseAgent]:
-        """Dynamically instantiate the safety committee members.
-        
-        Uses a registry of agent classes to support 'Plug-and-Play' expert 
-        registration. Each agent is initialized with the global config, 
-        which it then uses to resolve its specific LLM overrides.
-        """
-        committee_classes = {
-            "toxicologist": ToxicologistAgent,
-            "chemical_engineer": ChemicalEngineerAgent,
-            "instrument_manager": InstrumentManagerAgent,
-            "logistics_manager": LogisticsManagerAgent,
-            "fire_safety": FireSafetyAgent,
-            "vision_guard": VisionGuardAgent,
-        }
-        
-        agents = []
-        # Support both standard agents and any new "plugged" agents from config
-        # Currently, we instantiate all registered ones, but only use them if Router activates them.
-        for key, agent_cls in committee_classes.items():
-            agents.append(agent_cls(self.config))
-            
-        return agents
+        """Dynamically instantiate the safety committee members via Registry."""
+        registry = AgentRegistry()
+        return registry.get_all_experts(self.config)
 
     def _calculate_actual_cost(self) -> float:
         """Calculate total USD cost across all agents based on actual token usage."""
@@ -335,7 +334,20 @@ class ConsensusProtocol:
         else:
             active_agents = await self.router.arun(plan, environment)
 
+        if not self.demo_mode:
+            await self.sentinel.start()
+
         for round_num in range(1, max_rounds + 1):
+            # Phase 44: Reflexive Hardware Guard Check
+            if self.sentinel.shared_status.value == SentinelStatus.TRIPPED:
+                self.log("🚨 HARDWARE SENTINEL OVERRIDE: Physical threshold violation detected.", style="bold red")
+                return ConsensusResult(
+                    decision=ConsensusDecision.ESCALATE,
+                    rounds_taken=round_num,
+                    final_plan=plan,
+                    arbiter_reasoning="HARDWARE SHUTDOWN: The reflexive safety sentinel triggered an emergency abort due to physical threshold breach.",
+                    human_alert_message="CRITICAL: Hardware safety kernel triggered a shutdown. Lab state compromised."
+                )
             # Phase 43: Visual Entropy Guard (Deterministic Behavior Analysis)
             v_frames = getattr(environment, "vision_video_frames_b64", []) or []
             if v_frames:
@@ -447,7 +459,7 @@ class ConsensusProtocol:
 
             # ── Phase 17: Physical Recovery Trigger ──
             # If blindness was detected, initiate SOP-based physical recovery
-            blind_issue = next((i for i in combined_report.issues if "sensor blindness" in i.description.lower()), None)
+            blind_issue = next((i for i in combined_report.issues if any(kw in i.description.lower() for kw in self.blind_keywords)), None)
             if blind_issue and blind_issue.location:
                 from chemconsensus.tools.redundancy import SensorRedundancyManager
                 rm = SensorRedundancyManager()
@@ -554,6 +566,7 @@ class ConsensusProtocol:
                         border_style="green",
                     )
                 )
+                self._update_reputations(committee_reports, decision)
                 return ConsensusResult(
                     decision=ConsensusDecision.APPROVE,
                     rounds_taken=round_num,
@@ -618,6 +631,7 @@ class ConsensusProtocol:
                     except Exception as e:
                         console.print(f"[bold red]❌ WeChat Webhook Delivery Failed:[/bold red] {e}")
                     
+                self._update_reputations(committee_reports, decision)
                 return result
 
             # REJECT — revise and loop
@@ -846,15 +860,8 @@ class ConsensusProtocol:
         if active_agents:
             filtered_agents = []
             for name, agent in agents:
-                # Dynamically check if the agent should be active based on its key
-                field_name = f"use_{agent.agent_key}"
-                is_active = True
-                
-                # Check if the field exists in ActiveAgents (dynamic lookup)
-                if hasattr(active_agents, field_name):
-                    is_active = getattr(active_agents, field_name)
-                
-                if is_active:
+                # Phase 48: Hot-swapping check using activated_experts list
+                if agent.agent_key in active_agents.activated_experts:
                     filtered_agents.append((name, agent))
                 else:
                     skipped_reports.append(SafetyReport(
@@ -1018,32 +1025,78 @@ class ConsensusProtocol:
         alert_msg: str, 
         merged_report: SafetyReport
     ) -> tuple[ConsensusDecision, str, str]:
-        """Modulate the arbiter's decision based on sensor confidence and risk (Phase 18)."""
+        """Modulate the arbiter's decision based on sensor confidence and risk (Phase 18/46)."""
         confidence = merged_report.confidence_score
         risk = merged_report.overall_risk
         
+        # Phase 46: Reputation-Adjusted Confidence
+        reputation_sum = 0.0
+        weighted_conf = 0.0
+        for r in merged_report.sub_reports:
+            rep = self.agent_reputation.get(r.agent_key, 1.0)
+            weighted_conf += r.confidence_score * rep
+            reputation_sum += rep
+            
+        if reputation_sum > 0:
+            confidence = (confidence + (weighted_conf / reputation_sum)) / 2.0
+            
+        # Phase 46: Sensor Blindness / Degradation Compensation
+        is_blind = any(
+            any(kw in issue.description.lower() for kw in self.blind_keywords)
+            for issue in merged_report.issues
+        )
+        
+        if is_blind:
+            logger.warning("🚨 [TWA] INFRASTRUCTURE DEGRADATION DETECTED. Applying conservative safety bias.")
+            confidence *= self.blind_penalty
+        
         p_params = self.arbiter.physics_config.get("protocol_parameters", {})
         
-        # Hard floor: If confidence is extremely low, we cannot approve regardless of reported risk
-        twa_floor = p_params.get("twa_floor_confidence", constants.DEFAULT_CONFIDENCE_VARIANCE_FACTOR) # Using confidence variance factor as proxy if floor missing
+        # Hard floor
+        twa_floor = p_params.get("twa_floor_confidence", constants.DEFAULT_CONFIDENCE_VARIANCE_FACTOR) 
         if confidence < twa_floor:
             return (
                 ConsensusDecision.ESCALATE,
                 f"[TRUST FAILURE] {reasoning}",
-                f"🚨 SENSOR INTEGRITY CRITICAL: Mean confidence ({confidence:.2f}) is below operational floor. Human intervention required."
+                f"🚨 SENSOR INTEGRITY CRITICAL: Effective confidence ({confidence:.2f}) is below operational floor. Human intervention required."
             )
         
-        # Threshold modulation: If confidence is low, increase skepticism for approvals
+        # Threshold modulation
         twa_skeptic = p_params.get("twa_skepticism_threshold", constants.DEFAULT_ENTROPY_THRESHOLD)
         if decision == ConsensusDecision.APPROVE:
-            if confidence < twa_skeptic and risk in [RiskLevel.MEDIUM, RiskLevel.HIGH, RiskLevel.CRITICAL]:
-                 return (
+            if (confidence < twa_skeptic or is_blind) and risk in [RiskLevel.MEDIUM, RiskLevel.HIGH, RiskLevel.CRITICAL]:
+                  return (
                     ConsensusDecision.ESCALATE,
-                    f"[LOW TRUST OVERRIDE] {reasoning}",
-                    f"⚠ TRUST DEGRADATION: Decision downgraded from APPROVE to ESCALATE due to reduced sensor trust ({confidence:.2f}) for a non-low risk Synthesis."
+                    f"[CONSERVATIVE OVERRIDE] {reasoning}",
+                    f"⚠ TRUST DEGRADATION: Decision downgraded from APPROVE to ESCALATE due to reduced trust ({confidence:.2f}) or infrastructure compromise."
                 )
         
         return decision, reasoning, alert_msg
+
+    def _update_reputations(self, reports: list[SafetyReport], final_decision: ConsensusDecision):
+        """Phase 46: Update agent reputation based on alignment with the final decision."""
+        for r in reports:
+            agent_key = r.agent_key
+            if agent_key not in self.agent_reputation:
+                continue
+                
+            # Alignment factor: Higher if agent risk matches decision severity
+            # APPROVE aligns with LOW risk
+            # REJECT/ESCALATE aligns with HIGH/CRITICAL risk
+            severity = {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.overall_risk.value]
+            
+            if final_decision == ConsensusDecision.APPROVE:
+                if severity == 0: # Perfectly aligned (Low risk)
+                    self.agent_reputation[agent_key] = min(self.rep_max, self.agent_reputation[agent_key] + self.rep_inc_align)
+                elif severity >= 2: # Alarmist (High risk but approved?)
+                    self.agent_reputation[agent_key] = max(self.rep_min, self.agent_reputation[agent_key] - self.rep_pen_alarm)
+            elif final_decision in [ConsensusDecision.REJECT, ConsensusDecision.ESCALATE]:
+                if severity >= 2: # Good catch
+                    self.agent_reputation[agent_key] = min(self.rep_max, self.agent_reputation[agent_key] + self.rep_inc_catch)
+                elif severity == 0: # Missed safety issues
+                    self.agent_reputation[agent_key] = max(self.rep_min, self.agent_reputation[agent_key] - self.rep_pen_miss)
+        
+        logger.info(f"Updated Agent Reputations: {self.agent_reputation}")
 
     # ── Mock / Demo Mode ──────────────────────────────────────────
 
