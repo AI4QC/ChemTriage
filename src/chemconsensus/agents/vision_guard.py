@@ -115,7 +115,8 @@ class VisionGuardAgent(BaseAgent):
             else:
                 self.log("  Edge Filter found no significant activity in raw feed. Skipping VLM analysis.", style="yellow")
                 return SafetyReport(
-                    agent_name="VisionGuard",
+                    agent_name=self.name,
+                    agent_key=self.agent_key,
                     overall_risk=RiskLevel.LOW,
                     issues=[],
                     is_safe=True,
@@ -160,7 +161,8 @@ class VisionGuardAgent(BaseAgent):
                 else:
                     self.log(f"  [Critical Failure] {zone.value} sensor blinded and no redundancy available.", style="red")
                     return SafetyReport(
-                        agent_name="VisionGuard",
+                        agent_name=self.name,
+                        agent_key=self.agent_key,
                         overall_risk=RiskLevel.CRITICAL,
                         issues=[
                             SafetyIssue(
@@ -187,7 +189,8 @@ class VisionGuardAgent(BaseAgent):
         if not frames_b64 and not video_path:
             self.log("No vision frames or video provided. Skipping visual inspection (assuming blind-pass).", style="yellow")
             return SafetyReport(
-                agent_name="VisionGuard",
+                agent_name=self.name,
+                agent_key=self.agent_key,
                 overall_risk=RiskLevel.LOW,
                 issues=[],
                 is_safe=True,
@@ -214,7 +217,10 @@ class VisionGuardAgent(BaseAgent):
         except Exception as e:
             self.log(f"Unified Multimodal API Call Fatal Error: {e}", style="red")
             return SafetyReport(
-                agent_name="VisionGuard", overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL, is_safe=False,
+                agent_name=self.name,
+                agent_key=self.agent_key,
+                overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
+                is_safe=False,
                 issues=[SafetyIssue(description=f"API Fatal Error: {str(e)[:50]}", risk_level=constants.DEFAULT_FALLBACK_RISK_LEVEL)],
                 summary="Visual backend failed completely.",
                 confidence_score=0.0
@@ -274,7 +280,8 @@ class VisionGuardAgent(BaseAgent):
             )
 
             return SafetyReport(
-                agent_name="VisionGuard",
+                agent_name=self.name,
+                agent_key=self.agent_key,
                 overall_risk=RiskLevel.CRITICAL if triggered else RiskLevel.HIGH,
                 issues=issues,
                 is_safe=False,
@@ -285,7 +292,8 @@ class VisionGuardAgent(BaseAgent):
             
         self.log("Temporal Visual Inspection Passed. Operator sequence is compliant.", style="green bold")
         return SafetyReport(
-            agent_name="VisionGuard",
+            agent_name=self.name,
+            agent_key=self.agent_key,
             overall_risk=RiskLevel.LOW if not infra_issues else RiskLevel.MEDIUM,
             issues=issues,
             is_safe=True,

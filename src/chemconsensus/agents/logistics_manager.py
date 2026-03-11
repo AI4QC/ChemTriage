@@ -157,6 +157,7 @@ class LogisticsManagerAgent(BaseAgent):
 
             report = SafetyReport(
                 agent_name=self.name,
+                agent_key=self.agent_key,
                 overall_risk=overall_risk,
                 issues=issues,
                 is_safe=parsed.get("is_safe", False),
@@ -167,6 +168,7 @@ class LogisticsManagerAgent(BaseAgent):
             self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
             report = SafetyReport(
                 agent_name=self.name,
+                agent_key=self.agent_key,
                 overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
                 issues=[],
                 is_safe=False,

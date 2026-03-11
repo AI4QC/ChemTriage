@@ -258,11 +258,11 @@ You must strictly output a valid JSON response containing your safety assessment
 
             report = SafetyReport(
                 agent_name=self.name,
+                agent_key=self.agent_key,
                 overall_risk=overall_risk,
                 issues=issues,
                 is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
-                round_num=kwargs.get("round_num", constants.INITIAL_ROUND),
                 raw_response=raw_response,
             )
         except Exception as exc:
