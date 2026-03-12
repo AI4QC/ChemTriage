@@ -111,6 +111,7 @@ class Config:
 
     # Mode Flags (Phase 1 & 2 Improvements)
     lite_mode: bool = False
+    rag_enabled: bool = False
     physics_fidelity: str = "heuristic" # or "xtb"
     agent_overrides: dict[str, Any] = field(default_factory=dict)
 

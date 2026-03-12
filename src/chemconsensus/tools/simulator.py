@@ -585,7 +585,8 @@ class ChemicalSimulator:
         ambient_temp_override: float | None = None,
         u_multiplier: float = 1.0,
         ea_uncertainty: float = 1.0, # Phase 36: Stochastic perturbation factor
-        environment: EnvironmentContext | None = None # Phase 49: Context awareness
+        environment: EnvironmentContext | None = None, # Phase 49: Context awareness
+        num_mc_samples: int = 5 # Phase 52: Active UQ samples
     ) -> dict[str, Any] | None:
         """Deep thermodynamics & kinetics calculation using the solver and remote fetcher."""
         
@@ -752,6 +753,13 @@ class ChemicalSimulator:
         
         u_eff *= geometry
         
+        # --- Phase 52: Local Shear Correction for Polymers ---
+        polymer_keywords = self.physics_config.get("simulation_heuristics", {}).get("polymer_keywords", [])
+        if any(kw in "".join(reagent_names).lower() for kw in polymer_keywords):
+            if viscosity > 1.0: # Highly viscous resin/polymer
+                u_eff *= 0.5 # Penalty for reduced mixing efficiency
+                logger.info(f"Phase 52: High-viscosity polymer detected (visc={viscosity:.2f}). Applying 0.5x heat transfer penalty.")
+
         ambient_t = ambient_temp_override if ambient_temp_override is not None else (self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else constants.DEFAULT_ROOM_TEMP_C)
         
         # --- Phase 49: Phase-Change Energy Sink Model ---
@@ -796,21 +804,48 @@ class ChemicalSimulator:
         t_kelvin = t_final + constants.KELVIN_OFFSET
         delta_p = (gas_moles * R * t_kelvin) / V
         p_final = constants.STANDARD_PRESSURE_BAR + delta_p
+
+        # --- Phase 52: Active Uncertainty Quantification (Monte Carlo Loop) ---
+        mc_results = []
+        for _ in range(num_mc_samples):
+            # Perturb Ea by +/- 10% and dH_rxn by +/- 5%
+            ea_perturbed = ea * (1.0 + random.uniform(-0.1, 0.1) * ea_uncertainty)
+            dH_perturbed = dH_rxn * (1.0 + random.uniform(-0.05, 0.05))
+            
+            # Re-calculate k_val and duration
+            k_mc = a_factor * math.exp(-(ea_perturbed) / (r_gas_kj * t_kelvin_initial))
+            dur_mc = min(constants.SIM_MAX_DURATION_S, max(constants.SIM_MIN_DURATION_S, -math.log(1.0 - target_conv) / max(k_mc, 1e-9)))
+            
+            # Re-calculate Cooling and Phase Change
+            q_rel_mc = abs(dH_perturbed) * 1000.0
+            q_leak_mc = u_eff * (t_mid - ambient_t) * dur_mc
+            q_net_mc = max(0.0, q_rel_mc - q_leak_mc)
+            
+            tr_mc = q_net_mc / (m_total_g * Cp_avg)
+            tf_mc = min(t_initial + tr_mc, bp_c)
+            mc_results.append(tf_mc)
+            
+        temp_std_dev = np.std(mc_results)
+        confidence = max(0.0, 1.0 - (temp_std_dev / 50.0)) # Scale confidence by variance
         
         return {
-            "equation": rxn_data.get("equation", ""),
-            "arrhenius_rate": f"Ea={ea}kJ, logA={log_a}",
+            "t_final_c": round(t_final, 1),
+            "temp_rise_c": round(t_final - t_initial, 1),
+            "p_final_bar": round(p_final, 2),
+            "gas_moles": round(gas_moles, 4),
+            "is_runaway": t_final > bp_c or (t_final - t_initial) > env_props.get("max_allowed_exotherm_c", 80.0),
             "duration_s": round(duration_s, 1),
-            "dH_rxn_kJ": round(dH_rxn, 1),
-            "dT_ad_C": round(dT_ad_pure, 1),
-            "t_final_C": round(t_final, 1),
-            "evaporated_mass_g": round(phase_change_mass_g, 2),
-            "q_gen_W": round(q_gen_W, 2),
+            "q_gen_w": round(q_gen_W, 2),
             "power_density_w_ml": round(power_density_w_ml, 4),
+            "viscosity_pa_s": round(viscosity, 6),
+            "u_eff": round(u_eff, 3),
+            "phase_change_mass_g": round(phase_change_mass_g, 2),
+            "confidence_score": round(confidence, 2),
+            "uncertainty_sigma": round(temp_std_dev, 2),
+            "equation": equation,
+            "dH_rxn_kj": round(dH_rxn, 1),
+            "dT_ad_c": round(dT_ad_pure, 1),
             "addition_mode": "dynamic" if flow_rate_ml_min > 0 else "bulk",
-            "gas_moles_evolved": round(gas_moles, 4),
-            "pressure_bar": round(p_final, 2),
-            "viscosity_pa_s": self._predict_viscosity_increase(reagent_names),
             "n_moles": round(n_moles, 4),
             "m_total_g": round(m_total_g, 1)
         }
