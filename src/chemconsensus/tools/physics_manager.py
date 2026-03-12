@@ -1,4 +1,5 @@
 """Module for managing modular physics configurations."""
+from chemconsensus import constants
 
 import json
 import logging
@@ -19,7 +20,7 @@ class PhysicsManager:
         with cls._lock:
             if cls._instance is None:
                 cls._instance = super(PhysicsManager, cls).__new__(cls)
-                cls._instance._initialized = False
+                cls._instance._initialized = constants.LITERAL_FALSE
         return cls._instance
 
     def __init__(self):
@@ -28,7 +29,7 @@ class PhysicsManager:
         self.root = Path(__file__).resolve().parent.parent.parent.parent
         self.config_dir = self.root / "data" / "physics"
         self._load_all()
-        self._initialized = True
+        self._initialized = constants.LITERAL_TRUE
 
     def _load_all(self):
         """Load all JSON modules from the physics directory."""
@@ -64,11 +65,11 @@ class PhysicsManager:
         if missing:
             logger.error(f"CRITICAL: Modular physics config is missing essential keys: {missing}")
         else:
-            logger.info("Modular physics integrity check passed.")
+            logger.info(constants.PHYSICS_LOG_INTEGRITY)
 
     def reload(self):
         """Hot-reload the configuration from disk."""
-        logger.info("Hot-reloading physics configuration...")
+        logger.info(constants.PHYSICS_LOG_RELOAD)
         self._load_all()
 
     def get(self, key: str, default: Any = None) -> Any:

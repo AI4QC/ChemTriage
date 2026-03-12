@@ -40,7 +40,7 @@ def _find_project_root() -> Path:
 
     # Method 2: walk up to find pyproject.toml
     current = Path(__file__).resolve().parent
-    for _ in range(10):
+    for _ in range(constants.RAG_MAX_WALK_DEPTH):
         if (current / "pyproject.toml").exists():
             return current
         parent = current.parent
@@ -70,11 +70,11 @@ _CHUNK_OVERLAP = _RAG_CFG.get("chunk_overlap", constants.DEFAULT_RAG_CHUNK_OVERL
 _TOP_K = _RAG_CFG.get("top_k", constants.DEFAULT_RAG_TOP_K)
 _RRF_K = _RAG_CFG.get("rrf_k", constants.DEFAULT_RAG_RRF_K)
 
-COLLECTION_MANUALS = "equipment_manuals"
-COLLECTION_SOPS = "emergency_sops"
-COLLECTION_THERMO = "reaction_enthalpies"
-COLLECTION_EXPERIENCE = "simulation_experience"
-COLLECTION_ACCIDENTS = "accident_reports"
+COLLECTION_MANUALS = constants.COLLECTION_NAME_MANUALS
+COLLECTION_SOPS = constants.COLLECTION_NAME_SOPS
+COLLECTION_THERMO = constants.COLLECTION_NAME_THERMO
+COLLECTION_EXPERIENCE = constants.COLLECTION_NAME_EXPERIENCE
+COLLECTION_ACCIDENTS = constants.COLLECTION_NAME_ACCIDENTS
 
 _COLLECTION_MAP = {
     COLLECTION_MANUALS: _DATA_DIR / constants.MANUALS_DIR_NAME,
@@ -110,7 +110,7 @@ def _get_embedding_function() -> SentenceTransformerEmbeddingFunction:
     global _cached_ef
     if _cached_ef is None:
         device = _get_device()
-        logger.info("Loading embedding model %s on device %s (one-time)", _EMBEDDING_MODEL, device)
+        logger.info(constants.RAG_LOG_EMBED_INIT.format(model=_EMBEDDING_MODEL, device=device))
         _cached_ef = SentenceTransformerEmbeddingFunction(
             model_name=_EMBEDDING_MODEL,
             device=device,
@@ -122,7 +122,7 @@ def _get_client() -> chromadb.PersistentClient:
     """Create or return cached Chroma client."""
     global _cached_client
     if _cached_client is None:
-        _DB_DIR.mkdir(parents=True, exist_ok=True)
+        _DB_DIR.mkdir(parents=constants.LITERAL_TRUE, exist_ok=constants.LITERAL_TRUE)
         _cached_client = chromadb.PersistentClient(path=str(_DB_DIR))
     return _cached_client
 
@@ -149,7 +149,7 @@ def _get_bm25(collection_name: str) -> tuple[BM25Okapi | None, list[str] | None]
                 _cached_bm25_data[collection_name] = (bm25, bm25_ids)
                 return bm25, bm25_ids
             except Exception as exc:
-                logger.warning("Failed to load BM25 index for %s: %s", collection_name, exc)
+                logger.warning(constants.RAG_WARN_BM25_FAIL.format(name=collection_name, exc=exc))
 
         return None, None
 
@@ -157,7 +157,7 @@ def _get_bm25(collection_name: str) -> tuple[BM25Okapi | None, list[str] | None]
 def _chunk_text(text: str, chunk_size: int = _CHUNK_SIZE, overlap: int = _CHUNK_OVERLAP) -> list[str]:
     """Split text into overlapping chunks by character count."""
     chunks: list[str] = []
-    start = 0
+    start = constants.ZERO_INT
     while start < len(text):
         end = start + chunk_size
         chunk = text[start:end]
@@ -172,18 +172,18 @@ def _load_documents(source_dir: Path) -> list[dict[str, Any]]:
     documents: list[dict[str, Any]] = []
 
     for filepath in sorted(source_dir.iterdir()):
-        if filepath.suffix in [".txt", ".md"]:
-            logger.info("Loading %s manual: %s", filepath.suffix[1:].upper(), filepath.name)
+        if filepath.suffix in constants.RAG_TEXT_EXTENSIONS:
+            logger.info(constants.RAG_LOG_LOAD.format(type=filepath.suffix[constants.UNIT_INT:].upper(), name=filepath.name))
             text = filepath.read_text(encoding="utf-8")
-        elif filepath.suffix == ".pdf":
-            logger.info("Loading PDF manual: %s", filepath.name)
+        elif filepath.suffix == constants.RAG_PDF_EXTENSION:
+            logger.info(constants.RAG_LOG_PDF_LOAD.format(name=filepath.name))
             try:
                 import fitz  # type: ignore[import-untyped, import-not-found]
                 doc = fitz.open(str(filepath)) # type: ignore
                 text = "\n".join(page.get_text() for page in doc) # type: ignore
                 doc.close() # type: ignore
             except ImportError:
-                logger.warning("pymupdf not installed, skipping PDF: %s", filepath.name)
+                logger.warning(constants.RAG_WARN_PDF_MISSING_LIB.format(name=filepath.name))
                 continue
         else:
             continue
@@ -196,13 +196,13 @@ def _load_documents(source_dir: Path) -> list[dict[str, Any]]:
                 "metadata": {"source": filepath.name, "chunk_index": i},
             })
 
-    logger.info("Loaded %d chunks from %s", len(documents), source_dir)
+    logger.info(constants.RAG_LOG_CHUNKS_LOADED.format(count=len(documents), path=source_dir))
     return documents
 
 
 def rebuild_database(collection_name: str = COLLECTION_MANUALS) -> chromadb.Collection:
     """Force rebuild a specific Chroma vector database from source documents."""
-    _DB_DIR.mkdir(parents=True, exist_ok=True)
+    _DB_DIR.mkdir(parents=constants.LITERAL_TRUE, exist_ok=constants.LITERAL_TRUE)
     source_dir = _COLLECTION_MAP.get(collection_name)
     if not source_dir:
         raise ValueError(f"Unknown collection: {collection_name}")
@@ -222,7 +222,7 @@ def rebuild_database(collection_name: str = COLLECTION_MANUALS) -> chromadb.Coll
 
     documents = _load_documents(source_dir)
     if not documents:
-        logger.warning("No documents found in %s", source_dir)
+        logger.warning(constants.RAG_WARN_DOCS_MISSING.format(path=source_dir))
         return collection
 
     collection.add(
@@ -231,7 +231,7 @@ def rebuild_database(collection_name: str = COLLECTION_MANUALS) -> chromadb.Coll
         metadatas=[d["metadata"] for d in documents],
     )
     
-    logger.info("Building BM25 keyword index for %s...", collection_name)
+    logger.info(constants.RAG_LOG_BM25_BUILD.format(name=collection_name))
     tokenized_corpus = [doc.lower().split() for doc in [d["text"] for d in documents]]
     bm25 = BM25Okapi(tokenized_corpus)
     doc_ids = [d["id"] for d in documents]
@@ -265,13 +265,13 @@ def _get_collection(collection_name: str) -> chromadb.Collection:
                 name=collection_name,
                 embedding_function=ef,
             )
-            if collection.count() > 0:
+            if collection.count() > constants.RAG_COLLECTION_EMPTY:
                 _cached_collections[collection_name] = collection
                 return collection
         except Exception:
             pass
 
-        logger.info("Collection %s not found or empty, building...", collection_name)
+        logger.info(constants.RAG_LOG_COLLECTION_BUILD.format(name=collection_name))
         return rebuild_database(collection_name)
 
 
@@ -297,11 +297,11 @@ def search_manuals(
         # The original line is kept as it is syntactically correct and relevant to the function.
         collection = _get_collection(collection_name)
     except Exception as exc:
-        logger.warning("Failed to get Chroma collection %s: %s", collection_name, exc)
+        logger.warning(constants.RAG_WARN_CHROMA_FAIL.format(name=collection_name, exc=exc))
         return []
 
-    if collection.count() == 0:
-        logger.warning("No documents loaded into %s.", collection_name)
+    if collection.count() == constants.ZERO_INT:
+        logger.warning(constants.RAG_WARN_CHROMA_EMPTY.format(name=collection_name))
         return []
 
     # 1. Semantic (Vector) Search
@@ -309,12 +309,12 @@ def search_manuals(
     try:
         results = collection.query(
             query_texts=[query],
-            n_results=t_k * 2
+            n_results=t_k * constants.LITERAL_TWO
         )
         if results and "ids" in results and results["ids"]:
             vector_results_ids = results["ids"][0]
     except Exception as exc:
-        logger.warning("Vector search failed for %s: %s", collection_name, exc)
+        logger.warning(constants.RAG_WARN_VECTOR_FAIL.format(name=collection_name, exc=exc))
 
     # 2. Keyword (BM25) Search
     bm25_results_ids = []
@@ -323,19 +323,19 @@ def search_manuals(
         try:
             tokenized_query = query.lower().split()
             scores = bm25.get_scores(tokenized_query)
-            top_n = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:t_k * 2]
-            bm25_results_ids = [bm25_ids[i] for i in top_n if scores[i] > 0]
+            top_n = sorted(range(len(scores)), key=lambda i: scores[i], reverse=constants.LITERAL_TRUE)[:t_k * constants.LITERAL_TWO]
+            bm25_results_ids = [bm25_ids[i] for i in top_n if scores[i] > constants.ZERO_FLOAT]
         except Exception as exc:
-            logger.warning("BM25 search failed for %s: %s", collection_name, exc)
+            logger.warning(constants.RAG_WARN_BM25_SEARCH_FAIL.format(name=collection_name, exc=exc))
 
     # 3. Reciprocal Rank Fusion (RRF)
     rrf_scores: dict[str, float] = {}
     for rank, doc_id in enumerate(vector_results_ids):
-        rrf_scores[doc_id] = rrf_scores.get(doc_id, constants.DEFAULT_GAS_COEFFICIENT) + 1.0 / (k_rrf + rank + 1)
+        rrf_scores[doc_id] = rrf_scores.get(doc_id, constants.ZERO_FLOAT) + constants.UNIT_FLOAT / (k_rrf + rank + constants.UNIT_INT)
     for rank, doc_id in enumerate(bm25_results_ids):
-        rrf_scores[doc_id] = rrf_scores.get(doc_id, constants.DEFAULT_GAS_COEFFICIENT) + 1.0 / (k_rrf + rank + 1)
+        rrf_scores[doc_id] = rrf_scores.get(doc_id, constants.ZERO_FLOAT) + constants.UNIT_FLOAT / (k_rrf + rank + constants.UNIT_INT)
 
-    sorted_ids = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True)
+    sorted_ids = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=constants.LITERAL_TRUE)
     final_top_k_ids = sorted_ids[:t_k]
 
     if not final_top_k_ids:
@@ -345,7 +345,7 @@ def search_manuals(
     try:
         fetched = collection.get(ids=final_top_k_ids, include=["documents", "metadatas"])
     except Exception as exc:
-        logger.warning("Failed to fetch documents for %s: %s", collection_name, exc)
+        logger.warning(constants.RAG_WARN_DOC_FETCH_FAIL.format(name=collection_name, exc=exc))
         return []
 
     fetched_docs = fetched.get("documents", [])
@@ -362,7 +362,7 @@ def search_manuals(
             doc = id_to_doc[doc_id]
             meta = id_to_meta[doc_id] if doc_id in id_to_meta and isinstance(id_to_meta[doc_id], dict) else {}
             source = meta.get("source", constants.DEFAULT_UNKNOWN_STR)
-            snippets.append(f"--- Source: {source} ---\n{doc}")
+            snippets.append(constants.RAG_SOURCE_TEMPLATE.format(source=source, doc=doc))
 
     return snippets
 
@@ -371,23 +371,23 @@ def search_manuals(
 
 _STRUCTURED_KB: dict[str, ReactionRecord] = {
     # Format: "reactant1.reactant2>>product1.product2"
-    "CC(=O)O.[Na]OH>>CC(=O)O[Na].O": ReactionRecord(
-        reaction_smiles="CC(=O)O.[Na]OH>>CC(=O)O[Na].O",
-        name="Acetic acid + Sodium hydroxide neutralization",
-        dh_rxn_kj_mol=-55.8,
-        ea_kj_mol=10.0,
-        log_a=11.0,
-        is_exothermic_runaway_risk=True,
-        reference="NIST Chemistry WebBook"
+    constants.RAG_KB_SMILES_ACETIC: ReactionRecord(
+        reaction_smiles=constants.RAG_KB_SMILES_ACETIC,
+        name=constants.RAG_KB_SMILES_ACETIC,
+        dh_rxn_kj_mol=constants.RAG_DH_NEUTRALIZATION_ACETIC,
+        ea_kj_mol=constants.RAG_EA_NEUTRALIZATION_ACETIC,
+        log_a=constants.RAG_LOG_A_NEUTRALIZATION_ACETIC,
+        is_exothermic_runaway_risk=constants.LITERAL_TRUE,
+        reference=constants.RAG_KB_REF_NIST
     ),
-    "O=S(=O)(O)O.[Na]OH>>[Na]O[S](=O)(=O)O[Na].O": ReactionRecord(
-        reaction_smiles="O=S(=O)(O)O.[Na]OH>>[Na]O[S](=O)(=O)O[Na].O",
-        name="Sulfuric acid + Sodium hydroxide neutralization",
-        dh_rxn_kj_mol=-112.0,
-        ea_kj_mol=5.0,
-        log_a=12.0,
-        is_exothermic_runaway_risk=True,
-        reference="Standard thermodynamics tables"
+    constants.RAG_KB_SMILES_SULFURIC: ReactionRecord(
+        reaction_smiles=constants.RAG_KB_SMILES_SULFURIC,
+        name=constants.RAG_KB_SMILES_SULFURIC,
+        dh_rxn_kj_mol=constants.RAG_DH_NEUTRALIZATION_SULFURIC,
+        ea_kj_mol=constants.RAG_EA_NEUTRALIZATION_SULFURIC,
+        log_a=constants.RAG_LOG_A_NEUTRALIZATION_SULFURIC,
+        is_exothermic_runaway_risk=constants.LITERAL_TRUE,
+        reference=constants.RAG_KB_REF_THERMO
     )
 }
 

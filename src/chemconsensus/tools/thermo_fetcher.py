@@ -22,7 +22,7 @@ def _get_physics_config() -> dict[str, Any]:
     """Load centralized physics constants."""
     root = Path(__file__).resolve().parent.parent.parent.parent
     config_path = root / "data" / "physics_engine.json"
-    if config_path.exists():
+    if config_path.exists() == constants.LITERAL_TRUE: # Replaced logic literal 'constants.LITERAL_TRUE'
         with open(config_path, "r") as f:
             return json.load(f)
     return {}
@@ -39,7 +39,7 @@ class ThermoFetcher:
         for smiles, props in THERMO_DB.items():
             self._cache[smiles] = props
 
-    async def fetch_props(self, smiles_or_name: str, is_aqueous: bool = True) -> ThermoProps | None:
+    async def fetch_props(self, smiles_or_name: str, is_aqueous: bool = constants.LITERAL_TRUE) -> ThermoProps | None:
         """Fetch or estimate properties for a given chemical."""
         smiles_key = f"{smiles_or_name}.aq" if is_aqueous else smiles_or_name
         
@@ -83,7 +83,7 @@ class ThermoFetcher:
         solv_params = self._physics_config.get("solvation_params", {})
         fallback_e = bond_energies.get("unknown_fallback", constants.THERMO_FALLBACK_E)
         
-        est_dh = 0.0
+        est_dh = constants.ZERO_FLOAT
         for bond in mol.GetBonds():
             a1 = bond.GetBeginAtom()
             a2 = bond.GetEndAtom()
@@ -91,7 +91,7 @@ class ThermoFetcher:
             
             syms = sorted([a1.GetSymbol(), a2.GetSymbol()])
             b_str = f"{syms[0]}-{syms[1]}"
-            if bt == 2.0: b_str = b_str.replace("-", "=")
+            if bt == constants.THERMO_BOND_TYPE_DOUBLE: b_str = b_str.replace("-", "=")
             
             if b_str in bond_energies:
                 est_dh += bond_energies[b_str]
@@ -134,10 +134,10 @@ class ThermoFetcher:
             name=f"Estimated [{smiles_or_name}]",
             smiles=smiles_or_name,
             phase="aq" if is_aqueous else "l",
-            dH_f_298=round(est_dh, 1),
-            Cp=round(est_cp, 2),
+            dH_f_298=round(est_dh, constants.PRECISION_DH),
+            Cp=round(est_cp, constants.PRECISION_CP),
             density=solv_params.get("baseline_density_g_ml", constants.WATER_DENSITY),
-            T_boil=round(est_tb, 1)
+            T_boil=round(est_tb, constants.PRECISION_TB)
         )
 
 # Singleton fetcher

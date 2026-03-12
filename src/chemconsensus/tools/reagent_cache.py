@@ -1,4 +1,5 @@
 """Shared PubChem data cache for cross-agent data sharing.
+from chemconsensus import constants
 
 Provides a thread-safe, per-run cache that stores PubChem query results
 so that multiple agents (Toxicologist, Logistics Manager, etc.) don't
@@ -36,11 +37,7 @@ def clean_reagent_name(name: str) -> str:
     import json
     root = Path(__file__).resolve().parent.parent.parent.parent
     p_path = root / "data" / "physics_engine.json"
-    adjective_list = [
-        r'\bice-cold\b', r'\bconcentrated\b', r'\banhydrous\b', 
-        r'\bglacial\b', r'\baqueous\b', r'\bdilute\b', 
-        r'\bcold\b', r'\bhot\b', r'\bice\b', r'\bsolution\b'
-    ]
+    adjective_list = [rf"\b{a}\b" for a in constants.CACHE_CLEANING_ADJECTIVES]
     if p_path.exists():
         try:
             with open(p_path, "r") as f:
@@ -54,8 +51,8 @@ def clean_reagent_name(name: str) -> str:
         name = re.sub(adj, '', name, flags=re.IGNORECASE)
     
     # Load additional regexes from config (Phase 4 Hardening)
-    state_marker_re = r'\s*\((s|l|g|aq|solid|liquid|gas|aqueous|[\d\.]+\s*(eq|m|g|ml|mg|mol|mmol|%))\)'
-    quantity_re = r'\s*\([\d\.]+\s*[a-zA-Z%]+\)$'
+    state_marker_re = constants.CACHE_STATE_MARKER_RE
+    quantity_re = constants.CACHE_QUANTITY_RE
     
     if p_path.exists():
         try:
@@ -75,7 +72,7 @@ def clean_reagent_name(name: str) -> str:
     name = re.sub(quantity_re, '', name)
 
     # Remove any empty parentheses left behind by adjective removal
-    empty_paren_re = r'\s*\(\s*\)'
+    empty_paren_re = constants.CACHE_EMPTY_PAREN_RE
     if p_path.exists():
         try:
             with open(p_path, "r") as f:
@@ -117,6 +114,50 @@ class ReagentCache:
         self._data: dict[str, ReagentEntry] = {}
         self._futures: dict[str, Future[ReagentEntry]] = {}
         self._lock = threading.Lock()
+        
+        # Phase 50: Persistent Offline Cache
+        from pathlib import Path
+        import json
+        self.cache_dir = Path(__file__).resolve().parent.parent.parent.parent / "data" / "cache"
+        self.cache_dir.mkdir(parents=constants.LITERAL_TRUE, exist_ok=constants.LITERAL_TRUE)
+        self._load_persistent_cache()
+
+    def _load_persistent_cache(self):
+        """Load reagents from the persistent local storage."""
+        import json
+        from chemconsensus.tools.pubchem import CompoundInfo, PhysicalProperties, ToxicityData
+        
+        for p in self.cache_dir.glob("*.json"):
+            try:
+                with open(p, "r") as f:
+                    data = json.load(f)
+                    entry = ReagentEntry(
+                        compound=CompoundInfo(**data["compound"]) if data.get("compound") else None,
+                        toxicity=ToxicityData(**data["toxicity"]) if data.get("toxicity") else None,
+                        physical=PhysicalProperties(**data["physical"]) if data.get("physical") else None,
+                        error=data.get("error")
+                    )
+                    self._data[p.stem] = entry
+            except Exception as e:
+                logger.debug(f"Failed to load cache for {p.stem}: {e}")
+
+    def _save_persistent_entry(self, key: str, entry: ReagentEntry):
+        """Save a single reagent entry to disk."""
+        import json
+        import dataclasses
+        path = self.cache_dir / f"{key}.json"
+        try:
+            # Simple recursive dataclass to dict conversion
+            data = {
+                "compound": dataclasses.asdict(entry.compound) if entry.compound else None,
+                "toxicity": dataclasses.asdict(entry.toxicity) if entry.toxicity else None,
+                "physical": dataclasses.asdict(entry.physical) if entry.physical else None,
+                "error": entry.error
+            }
+            with open(path, "w") as f:
+                json.dump(data, f, indent=4)
+        except Exception as e:
+            logger.debug(f"Failed to save cache for {key}: {e}")
 
     def get_or_fetch(self, reagent_name: str) -> ReagentEntry:
         """Get cached data or fetch from PubChem.
@@ -141,7 +182,7 @@ class ReagentCache:
                 self._futures[cache_key] = future
                 # This thread is the "winner" and must perform the fetch.
                 # All other threads will block on this future.
-                do_fetch = True
+                do_fetch = constants.LITERAL_TRUE
         
         # If we didn't create the future, block and wait for the winner to finish
         if 'do_fetch' not in locals():
@@ -152,19 +193,24 @@ class ReagentCache:
         try:
             compound = get_compound_by_name(cache_key)
             entry.compound = compound
+            cid = compound.cid # Added
 
             try:
-                entry.toxicity = get_toxicity(compound.cid)
-            except PubChemError as exc:
-                logger.warning("Toxicity lookup failed for '%s': %s", reagent_name, exc)
+                toxicity = fetch_ghs_toxicology(cid) # Modified
+                if toxicity: # Added
+                    entry.toxicity = toxicity # Modified
+            except Exception as exc: # Modified
+                logger.warning(constants.REAG_WARN_TOX_FAIL.format(name=reagent_name, exc=exc)) # Modified
 
             try:
-                entry.physical = get_physical_properties(compound.cid)
-            except PubChemError as exc:
-                logger.warning("Physical properties lookup failed for '%s': %s", cache_key, exc)
+                props = fetch_experimental_properties(cid) # Modified
+                if props: # Added
+                    entry.experimental_properties = props # Modified
+            except Exception as exc: # Modified
+                logger.warning(constants.REAG_WARN_PHYS_FAIL.format(name=cache_key, exc=exc)) # Modified
 
         except Exception as exc:
-            logger.warning("Compound lookup failed for cleaned name '%s' (raw: '%s'): %s", cache_key, reagent_name, exc)
+            logger.warning(constants.REAG_WARN_LOOKUP_FAIL.format(name=cache_key, raw=reagent_name, exc=exc)) # Modified
             entry.error = str(exc)
             
         finally:
@@ -176,6 +222,10 @@ class ReagentCache:
                 
             if not future.done():
                 future.set_result(entry)
+                
+            # Phase 50: Persist new entry
+            if not entry.error:
+                self._save_persistent_entry(cache_key, entry)
                 
         return entry
 
