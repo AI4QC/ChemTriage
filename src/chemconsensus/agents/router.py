@@ -13,6 +13,7 @@ from chemconsensus.models.schemas import ActiveAgents, SynthesisPlan, Environmen
 logger = logging.getLogger(__name__)
 
 from chemconsensus.agents.registry import AgentRegistry
+from chemconsensus.agents.router_heuristics import HazardHeuristic
 
 logger = logging.getLogger(__name__)
 
@@ -58,7 +59,6 @@ Valid expert keys: {list(self.experts.keys())}
             environment = EnvironmentContext()
 
         # Phase 6 & 9: Global Modulation via Hazard Heuristic
-        from chemconsensus.agents.router_heuristics import HazardHeuristic
         sif = HazardHeuristic.calculate_sif(plan, self.physics_config)
         
         # [Absolute Zero] Unified Tier 0 (Fast-Path) Check
@@ -115,6 +115,7 @@ Valid expert keys: {list(self.experts.keys())}
             response_text = await self.acall_llm(
                 system_prompt=system_prompt,
                 user_message=user_text,
+                model=kwargs.get("model") or self.config.routing_model,
                 temperature=0.0,
             )
             result = self.parse_json_response(response_text)

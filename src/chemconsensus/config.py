@@ -82,6 +82,10 @@ class Config:
     router_temperature: float = 0.7
     vision_model: str = "gpt-4o"
     vision_provider: LLMProvider | None = None
+    
+    # Hybrid Routing (Phase 7)
+    lite_model: str = "gpt-4o-mini"
+    lite_model_provider: LLMProvider | None = None
 
     # Notifier Config (Phase 31: Absolute Zero)
     wecom_token_url: str = "https://qyapi.weixin.qq.com/cgi-bin/gettoken"
@@ -95,6 +99,14 @@ class Config:
     wecom_agentid: str = ""
     pushplus_token: str = ""
 
+    # Physics Parameters (Phase 31: Absolute Zero)
+    lab_humidity: float = 45.0
+    lab_temperature: float = 25.0
+    lab_budget: float = 1000.0
+    ambient_temp: float = 25.0
+    u_val_baseline: float = 5.0
+    max_allowed_exotherm_c: float = 80.0
+
     # Performance
     max_consensus_rounds: int = 3
     max_linter_retries: int = 2
@@ -102,6 +114,10 @@ class Config:
     default_cooling_w: float = 20.0
     simulation_dt: float = 1.0
     visual_entropy_threshold: float = 0.5
+    
+    # LLM Retry Settings (Phase 31: Absolute Zero)
+    llm_max_retries: int = 3
+    llm_retry_backoff: float = 2.0
     
     # Physics Engine (Phase 25: Absolute Zero)
     physics_engine: dict = field(default_factory=dict)
@@ -130,6 +146,9 @@ class Config:
                             self.physics_engine.update(data)
                 except Exception:
                     pass
+        
+        # Load any additional typing if needed
+        from typing import Any
         
         linter_rules = self.physics_engine.get("linter_rules", {})
         self.max_linter_retries = linter_rules.get("max_retries", self.max_linter_retries)
@@ -191,7 +210,11 @@ class Config:
             wecom_push_url=os.getenv("WECOM_PUSH_URL", "https://qyapi.weixin.qq.com/cgi-bin/message/send"),
             pushplus_url=os.getenv("PUSHPLUS_URL", "http://www.pushplus.plus/send"),
             lite_mode=os.getenv("LITE_MODE", "false").lower() == "true",
-            physics_fidelity=os.getenv("PHYSICS_FIDELITY", "heuristic")
+            lite_model=os.getenv("LITE_MODEL", "gpt-4o-mini"),
+            lite_model_provider=LLMProvider.from_string(os.getenv("LITE_MODEL_PROVIDER", provider_str)) if os.getenv("LITE_MODEL_PROVIDER") else None,
+            physics_fidelity=os.getenv("PHYSICS_FIDELITY", "heuristic"),
+            llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "3")),
+            llm_retry_backoff=float(os.getenv("LLM_RETRY_BACKOFF", "2.0"))
         )
 
     @property
