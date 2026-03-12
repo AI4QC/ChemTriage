@@ -331,8 +331,10 @@ class BaseAgent(ABC):
     ) -> str:
         """Legacy: call Anthropic API wrapper. Routes through the configured provider."""
         override = self._get_agent_config()
-        # If the model or provider is overridden to something else, use acall_llm
-        if override.provider and override.provider != LLMProvider.ANTHROPIC:
+        provider = override.provider or self.config.provider
+
+        # If the provider is not Anthropic, use the unified acall_llm
+        if provider != LLMProvider.ANTHROPIC:
             return await self.acall_llm(
                 system_prompt=system_prompt,
                 user_message=user_message,

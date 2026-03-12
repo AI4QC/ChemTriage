@@ -20,7 +20,7 @@ from rdkit import Chem
 from rdkit.Chem import Descriptors, AllChem
 from scipy.linalg import null_space
 
-from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, ActionDirective, ActionTag
+from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, ActionDirective, ActionTag, PhysicsConfidence
 from chemconsensus.config import Config
 from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
 from chemconsensus.tools.qspr_engine import QSPREngine
@@ -1227,7 +1227,15 @@ async def run_simulation(
     sim = ChemicalSimulator(engine_override=engine)
     
     if iterations <= 1:
-        return await sim.simulate_plan(steps_data, m_total_g=m_total_g, active_interventions=active_interventions, u_multiplier=u_multiplier)
+        res, traj = await sim.simulate_plan(steps_data, m_total_g=m_total_g, active_interventions=active_interventions, u_multiplier=u_multiplier)
+        # Low confidence for single-run simulation
+        confidence = PhysicsConfidence(
+            thermal_entropy=0.5,
+            kinetic_certainty=0.7 if engine != "xtb" else 0.9,
+            sim_gap_risk=0.2,
+            overall_score=0.6
+        )
+        return res, traj, confidence
     
     # Monte Carlo Loop
     all_trajectories = []
@@ -1272,4 +1280,25 @@ async def run_simulation(
                 "recommendation": "Perform pilot run at 1/10th scale or use advanced heat-flux monitoring."
             })
             
-    return all_results, final_traj
+        
+    # Calculate overall confidence
+    max_std_dev = max([step.get("temp_std_dev", 0.0) for step in final_traj]) if final_traj else 0.0
+    thermal_entropy = min(1.0, max_std_dev / 25.0) # 25°C variance is critical
+    
+    # Kinetic certainty from engine fidelity
+    k_certainty = 0.9 if engine == "xtb" else 0.7
+    
+    # Gap risk from viscosity and complexity
+    max_visc = max([step.get("viscosity_pa_s", 0.001) for step in final_traj]) if final_traj else 0.001
+    sim_gap_risk = min(1.0, max_visc / 2.0) # High risk if > 2 Pa·s (syrupy)
+    
+    overall_score = 1.0 - (0.4 * thermal_entropy + 0.3 * (1.0 - k_certainty) + 0.3 * sim_gap_risk)
+    
+    confidence = PhysicsConfidence(
+        thermal_entropy=round(thermal_entropy, 3),
+        kinetic_certainty=round(k_certainty, 3),
+        sim_gap_risk=round(sim_gap_risk, 3),
+        overall_score=round(max(0.0, overall_score), 3)
+    )
+            
+    return all_results, final_traj, confidence

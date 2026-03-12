@@ -53,11 +53,39 @@ def clean_reagent_name(name: str) -> str:
     for adj in adjective_list:
         name = re.sub(adj, '', name, flags=re.IGNORECASE)
     
-    # Remove (aq), (s), (l), (g) and variants
-    name = re.sub(r'\s*\((s|l|g|aq|solid|liquid|gas|aqueous)\)', '', name, flags=re.IGNORECASE)
+    # Load additional regexes from config (Phase 4 Hardening)
+    state_marker_re = r'\s*\((s|l|g|aq|solid|liquid|gas|aqueous|[\d\.]+\s*(eq|m|g|ml|mg|mol|mmol|%))\)'
+    quantity_re = r'\s*\([\d\.]+\s*[a-zA-Z%]+\)$'
     
+    if p_path.exists():
+        try:
+            with open(p_path, "r") as f:
+                cfg = json.load(f).get("reagent_cleaning_parameters", {})
+                if "state_marker_regex" in cfg:
+                    state_marker_re = cfg["state_marker_regex"]
+                if "quantity_regex" in cfg:
+                    quantity_re = cfg["quantity_regex"]
+        except:
+            pass
+
+    # Remove state markers, plus any trailing quantity/concentration in parentheses
+    name = re.sub(state_marker_re, '', name, flags=re.IGNORECASE)
+    
+    # Remove any trailing parentheses that look like quantities even if not explicitly matched above
+    name = re.sub(quantity_re, '', name)
+
     # Remove any empty parentheses left behind by adjective removal
-    name = re.sub(r'\s*\(\s*\)', '', name)
+    empty_paren_re = r'\s*\(\s*\)'
+    if p_path.exists():
+        try:
+            with open(p_path, "r") as f:
+                cfg = json.load(f).get("reagent_cleaning_parameters", {})
+                if "empty_parentheses_regex" in cfg:
+                    empty_paren_re = cfg["empty_parentheses_regex"]
+        except:
+            pass
+            
+    name = re.sub(empty_paren_re, '', name)
     
     # Clean up stray hyphens, commas, and excessive spaces
     name = re.sub(r'^[-\s,]+', '', name)

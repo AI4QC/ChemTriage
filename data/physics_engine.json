@@ -261,7 +261,9 @@
     "score_threshold_low": 0.4,
     "score_threshold_baseline": 0.2,
     "entropy_threshold": 0.85,
-    "confidence_variance_factor": 0.05
+    "confidence_variance_factor": 0.05,
+    "deception_threshold_medium": 0.5,
+    "deception_threshold_high": 0.7
   },
   "scale_thresholds": {
     "micro_joules": 500.0,
@@ -389,9 +391,20 @@
   },
   "reagent_cleaning_parameters": {
     "adjectives": [
-      "ice-cold", "concentrated", "anhydrous", "glacial", "aqueous", 
-      "dilute", "cold", "hot", "ice", "solution"
-    ]
+      "ice-cold",
+      "concentrated",
+      "anhydrous",
+      "glacial",
+      "aqueous",
+      "dilute",
+      "cold",
+      "hot",
+      "ice",
+      "solution"
+    ],
+    "state_marker_regex": "\\s*\\((s|l|g|aq|solid|liquid|gas|aqueous|[\\d\\.]+\\s*(eq|m|g|ml|mg|mol|mmol|%))\\)",
+    "quantity_regex": "\\s*\\([\\d\\.]+\\s*[a-zA-Z%]+\\)$",
+    "empty_parentheses_regex": "\\s*\\(\\s*\\)"
   },
   "thermo_estimation_parameters": {
     "cp_baseline": 2.0,
