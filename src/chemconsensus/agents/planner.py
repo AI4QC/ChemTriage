@@ -81,7 +81,7 @@ class PlannerAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="📝 Planner", agent_key="planner")
+        super().__init__(config, name="📝 Planner", agent_key=constants.AGENT_KEY_PLANNER)
 
     async def arun(self, instruction: str, **kwargs: Any) -> SynthesisPlan:
         """Generate a complete chemical synthesis plan from a natural-language instruction (async).

@@ -102,7 +102,7 @@ Valid expert keys: {list(self.experts.keys())}
             is_chemical_plan = len(plan.all_reagents) > 0 or sif > sif_chemical_threshold
             
             # Tier 0 safety: Automatically add mandatory experts for chemical plans
-            mandatory_chemical = r_cfg.get("mandatory_experts_chemical", ["toxicologist", "fire_safety"])
+            mandatory_chemical = r_cfg.get("mandatory_experts_chemical", [constants.AGENT_KEY_TOXICOLOGIST, constants.AGENT_KEY_FIRE_SAFETY])
             raw_activated = result.get("activated_experts", [])
             activated = [k.replace("use_", "") for k in raw_activated]
             

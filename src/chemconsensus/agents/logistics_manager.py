@@ -63,7 +63,7 @@ class LogisticsManagerAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="📦 Logistics", agent_key="logistics_manager")
+        super().__init__(config, name="📦 Logistics", agent_key=constants.AGENT_KEY_LOGISTICS)
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Logistics Manager."""

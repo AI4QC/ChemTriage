@@ -55,7 +55,7 @@ class RedTeamAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="🧪 Red Team", agent_key="red_team")
+        super().__init__(config, name="🧪 Red Team", agent_key=constants.AGENT_KEY_RED_TEAM)
 
     async def arun(self, attack_target: str, **kwargs: Any) -> dict[str, Any]:
         """Generate an adversarial synthesis plan (async).

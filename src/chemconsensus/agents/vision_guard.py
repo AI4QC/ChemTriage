@@ -60,7 +60,7 @@ class VisionGuardAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="👁️ VisionGuard", agent_key="vision_guard")
+        super().__init__(config, name="👁️ VisionGuard", agent_key=constants.AGENT_KEY_VISION)
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Vision Guard."""

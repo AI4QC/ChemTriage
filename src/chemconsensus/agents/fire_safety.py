@@ -22,7 +22,7 @@ class FireSafetyAgent(BaseAgent):
     """Safety Committee member specializing in fire and explosion hazards."""
 
     def __init__(self, config: Config):
-        super().__init__(config, name="Fire Safety Specialist", agent_key="fire_safety")
+        super().__init__(config, name="Fire Safety Specialist", agent_key=constants.AGENT_KEY_FIRE_SAFETY)
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Fire Safety."""

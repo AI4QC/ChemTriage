@@ -133,6 +133,30 @@ ANTHROPIC_MAX_TOKENS = 4096
 HUGGINGFACE_MAX_TOKENS = 4096
 DEFAULT_EMBEDDING_MODEL = "Qwen/Qwen3-Embedding-0.6B"
 DEFAULT_UNKNOWN_STR = "Unknown"
+MOCK_CHEM_VERBS_EN = [
+    "synthesis", "synthesize", "make", "perform", "reaction", "prepare", 
+    "procedure", "experiment", "production", "extract", "etch", "analysis", 
+    "measure", "characterize", "demonstrate", "aspirin"
+]
+MOCK_CHEM_VERBS_ZH = [
+    "合成", "制备", "实验", "步骤", "反应", "生产", "提取", "操作", "化验", 
+    "分析", "刻蚀", "演示"
+]
+
+# ── Agent Role Keys ───────────────────────────────────────────
+AGENT_KEY_PLANNER = "planner"
+AGENT_KEY_ARBITER = "arbiter"
+AGENT_KEY_TOXICOLOGIST = "toxicologist"
+AGENT_KEY_FIRE_SAFETY = "fire_safety"
+AGENT_KEY_CHEM_ENGINEER = "chemical_engineer"
+AGENT_KEY_LOGISTICS = "logistics_manager"
+AGENT_KEY_INSTRUMENT = "instrument_manager"
+AGENT_KEY_VISION = "visual_sentinel"
+AGENT_KEY_RED_TEAM = "red_team"
+AGENT_KEY_ROUTER = "router"
+AGENT_KEY_CALIBRATOR = "calibration"
+AGENT_KEY_JUDY = "judicial_review"
+AGENT_KEY_SAFETY_COMMITTEE = "safety_committee"
 
 # ── Infrastructure & API Endpoints ────────────────────────────
 DEFAULT_OPENAI_BASE_URL = "https://api.openai.com/v1"
@@ -230,6 +254,10 @@ BOILING_POINT_INTERCEPT = 40.0
 BOILING_POINT_MASS_SLOPE = 0.6
 CP_BASELINE = 2.0
 CP_ATOM_DIVISOR = 8.0
+# Compatibility Aliases for Physics Engine
+DEFAULT_BP_INTERCEPT = BOILING_POINT_INTERCEPT
+DEFAULT_BP_MASS_SLOPE = BOILING_POINT_MASS_SLOPE
+DEFAULT_BP_HETERO_BONUS = BOILING_POINT_HETERO_BONUS
 # ── Watchdog & IoT Baselines ──────────────────────────────────
 DEFAULT_WATCHDOG_PORT = 9999
 DEFAULT_WATCHDOG_TIMEOUT = 0.5
@@ -239,6 +267,7 @@ DEFAULT_RAG_CHUNKS = 10
 DEFAULT_ACCIDENT_CHUNKS = 5
 INITIAL_ROUND = 1
 DEFAULT_FUME_HOOD_STATUS = "operational"
+DEFAULT_GLOVEBOX_AVAILABLE = True
 DEFAULT_BENIGN_RISK_VAL = 0
 
 # ── Logical Baseline Fallbacks ──────────────────────────────────

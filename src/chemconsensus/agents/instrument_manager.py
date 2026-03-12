@@ -69,7 +69,7 @@ class InstrumentManagerAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="⚗️ Instrument", agent_key="instrument_manager")
+        super().__init__(config, name="⚗️ Instrument", agent_key=constants.AGENT_KEY_INSTRUMENT)
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Instrument Manager."""
