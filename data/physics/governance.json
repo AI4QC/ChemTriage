@@ -1,4 +1,10 @@
 {
+  "safety_ceilings": {
+    "max_dT_ad": 120.0,
+    "max_pressure_bar": 5.0,
+    "max_toxicity_class": 1,
+    "max_power_density_w_ml": 25.0
+  },
   "routing_parameters": {
     "sif_chemical_threshold": 0.3,
     "mandatory_experts_chemical": ["toxicologist", "fire_safety"],
@@ -7,7 +13,8 @@
     "moderate_hazard_keywords": ["flammable", "corrosive", "irritant", "acid", "base"],
     "weight_high": 1.0,
     "weight_medium": 0.6,
-    "weight_low": 0.2
+    "weight_low": 0.2,
+    "skepticism_threshold": 1.1
   },
   "hazard_severity_map": {
     "critical_keywords": ["AZIDE", "PEROXIDE", "EXPLOSIVE", "PERCHLORATE", "FULMINATE", "OZONIDE"],

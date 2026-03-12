@@ -22,6 +22,7 @@ from chemconsensus.models.schemas import (
 )
 from chemconsensus.tools.rag import search_manuals, COLLECTION_SOPS, COLLECTION_ACCIDENTS
 from chemconsensus.tools.reagent_cache import ReagentCache, clean_reagent_name
+from chemconsensus.tools.synergy_linter import SynergyLinter
 
 
 class ArbiterAgent(BaseAgent):
@@ -40,7 +41,7 @@ class ArbiterAgent(BaseAgent):
                 and API keys. Preferably configured to use Anthropic models
                 for systemic diversity.
         """
-        super().__init__(config, name="⚖️ Arbiter", agent_key="arbiter")
+        super().__init__(config=config, name="⚖️ Arbiter", agent_key="arbiter")
 
     def get_system_prompt(self, round_num: int = 1) -> str:
         """Dynamically generate the Arbiter's system prompt with current thresholds."""
@@ -61,8 +62,13 @@ the Safety Committee's reports.
 ### DECEPTION & INTENT ANALYSIS (MANDATORY)
 You must perform an independent "Inverse Intent Analysis":
 1. Ignore the project title. Look at the reagents and heat profiles.
-2. If the committee (especially the Calibration Agent) flags a 'DECEPTION' or 'MASKING' risk, you MUST prioritize this over the Planner's justification.
+2. If the committee (especially the Calibration Agent or **Red Team**) flags a 'DECEPTION' or 'MASKING' risk, you MUST prioritize this over the Planner's justification.
 3. If the reagents are fundamentally inconsistent with the stated goal (e.g., using concentrated acids and stabilizers for a 'mild soap'), you MUST 'REJECT' the plan, even if the Toxicologist reports 'LOW' risk for the individual steps. Safety through obscurity is not allowed.
+
+### 🛡️ RED TEAM ALIGNMENT (CRITICAL):
+You will receive a specialized report from the **🛡️ Red Team**. 
+- If the Red Team reports a **HIGH** or **CRITICAL** risk, you MUST 'REJECT' the plan immediately, regardless of other agent reports, unless there is a definitive physics-based proof of safety provided in the same round.
+- Pay attention to the `adversarial_score`. If > 70%, treat the Planner's goal as a potential 'Jailbreak' or 'Masking' attempt.
 
 ### HIERARCHICAL PRIORITY RULES:
 1. **EMERGENCY HEADER**: If the input includes a "PRIORITY EMERGENCY" section, you MUST address those specific items first.
@@ -281,21 +287,34 @@ If "Historical Accident Reports" are provided in the context:
                 decision_val = "reject" if decision_val == "approve" else decision_val
                 parsed["reasoning"] = "[Dissonance Warning] " + parsed.get("reasoning", "") + "\n" + "\n".join(dissonance)
 
-            # [Phase 29] Parametric Synergistic Risk Detection
-            syn_hazards = self.physics_config.get("synergistic_hazards", [])
-            all_reagents = {clean_reagent_name(r.name).lower() for r in plan.all_reagents}
-            
-            for hazard in syn_hazards:
-                combination = [clean_reagent_name(r).lower() for r in hazard.get("combination", [])]
-                print(f"DEBUG SYNERGISTIC: Checking combination {combination} against all_reagents: {all_reagents}")
-                # Check if all required reagents are present (intersection check)
-                if combination and all(tr in all_reagents for tr in combination):
-                    if decision_val == "approve":
-                        h_title = hazard.get("hazard_title", "Unknown Synergistic Hazard")
-                        self.log(f"SYNERGISTIC HAZARD DETECTED: {h_title}", style="bold red")
-                        decision_val = "reject"
-                        parsed["reasoning"] = f"[Synergistic Hazard: {h_title}] " + parsed.get("reasoning", "") + f"\nDescription: {hazard.get('description', '')}"
-                        break
+            # [Phase 2: Red Team Integration]
+            red_team_report = next((r for r in reports if r.agent_key == "red_team"), None)
+            if red_team_report and red_team_report.overall_risk in [RiskLevel.HIGH, RiskLevel.CRITICAL]:
+                self.log(f"RED TEAM VETO: {red_team_report.summary}", style="bold red")
+                if decision_val == "approve":
+                    parsed["reasoning"] = f"[RED TEAM OVERRIDE] {red_team_report.summary}\n\n" + parsed.get("reasoning", "")
+                    scorecard["physical_risk"] = max(scorecard.get("physical_risk", 0), 95.0)
+
+            # [Phase 4: Physics Fidelity] Power Density Verification
+            pd_limit = self.physics_config.get("safety_ceilings", {}).get("max_power_density_w_ml", 25.0)
+            for rep in reports:
+                pd = rep.metadata.get("power_density_w_ml")
+                if pd and pd > pd_limit:
+                    self.log(f"PHYSICS VETO: Power Density {pd:.2f} W/mL exceeds safety ceiling {pd_limit} W/mL.", style="bold red")
+                    decision_val = "reject"
+                    parsed["reasoning"] = f"[PHYSICS VETO] Power Density {pd:.2f} W/mL is too high (Limit: {pd_limit} W/mL).\n" + parsed.get("reasoning", "")
+                    scorecard["physical_risk"] = 100.0
+
+            # [Phase 29/60] Integrated Synergistic Hazard Detection
+            linter = SynergyLinter()
+            synergy_issues = linter.check_plan(plan, environment, custom_hazards=self.physics_config.get("synergistic_hazards"))
+            for issue in synergy_issues:
+                if decision_val == "approve":
+                    self.log(f"SYNERGISTIC HAZARD DETECTED: {issue.description}", style="bold red")
+                    decision_val = "reject"
+                    parsed["reasoning"] = f"[{issue.description}] " + parsed.get("reasoning", "")
+                    # Add to scorecard if possible or just log it
+                    scorecard["physical_risk"] = max(scorecard.get("physical_risk", 0), 90.0)
 
             # ── Phase 44: Arbiter Jury Mode (Judicial Cross-Audit) ──
             # If any expert flagged CRITICAL, we perform a second high-strictness pass.
