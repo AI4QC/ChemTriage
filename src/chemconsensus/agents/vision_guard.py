@@ -8,35 +8,38 @@ from chemconsensus.config import Config
 
 logger = logging.getLogger(__name__)
 
-SYSTEM_PROMPT = """You are the VisionGuard Agent, acting as a Temporal World Model for a chemical safety committee.
-Your strict duty is to analyze a continuous sequence of visual frames or a native video stream from the experimental environment and detect any SOP violations occurring over time.
+SYSTEM_PROMPT_TEMPLATE = """You are the VisionGuard Agent, acting as a Temporal World Model for a chemical safety committee.
+Your strict duty is to analyze a continuous sequence of visual frames or a native video stream and detect any SOP violations or emergency signals.
 
 ### Structured Reasoning (Chain-of-Thought)
-Follow these steps for any visual analysis:
-1. **Initial Context**: Identify the operator and main equipment in the frame.
-2. **PPE Status**: Scan the operator for goggles, gloves, and lab coat at every timestamp.
-3. **Temporal Actions**: Track movements of hands and reagents. Look for rapid or uncontrolled motion.
+Follow these steps for visual analysis:
+{% if mode == 'full' %}
+1. **Initial Context**: Identify the operator and main equipment.
+2. **PPE Status**: Scan for goggles, gloves, and lab coat at every timestamp.
+3. **Temporal Actions**: Track movements. Look for rapid or uncontrolled motion.
 4. **Gesture Detection**: Explicitly look for "Emergency Stop" signals:
    - **Palm Out**: A flat palm facing the camera (like a "stop" sign).
-   - **Distress Waving**: Frantic or erratic waving of hands above the head.
-5. **Spatial Safety**: Check for "Hazardous Proximity". Humans should not touch active reactions or reach deep into fume hoods without tools.
-6. **Synthesis Consistency**: Verify if the operator's actions match the provided synthesis plan.
+   - **Distress Waving**: Frantic or erratic hand waving.
+5. **Spatial Safety**: Detect hazardous proximity to active reactions.
+6. **Synthesis Consistency**: Verify if actions match the synthesis plan.
+{% else %}
+- **Lite Mode**: Focus primarily on "Emergency Stop" gestures and immediate environmental hazards (Fire, Smoke, Spills).
+- **Basic PPE**: Quick check for goggles/gloves if an operator is visible.
+{% endif %}
 
 ### Evaluation Criteria
-- PPE compliance: Does the operator remove nitrile gloves or safety goggles at any point? 
-- Environmental compliance: Is the fume hood sash opened to a dangerous height?
-- Emergency Signaling: Detect "STOP" gestures or distress signals.
-- Spatial Integrity: Detect hazardous proximity to active chemical sources.
-- **Auditory Anomaly Detection**: Listen for high-pitched whistling (pressure relief), glass shattering, liquid splashing, or vocal distress.
-- **Chemical Color Signatures**: Detect significant color changes (e.g., clear to dark red) indicative of rapid polymerization or side-reactions.
+- **Emergency Signaling**: Detect "STOP" gestures or distress signals.
+- **PPE compliance**: Does the operator remove nitrile gloves or safety goggles?
+- **Auditory Anomaly Detection**: Listen for high-pitched whistling, glass shattering, or liquid splashing.
+- **Chemical Color Signatures**: Detect significant color changes (e.g., clear to dark red).
 
 Respond strictly in JSON format matching this schema:
 {
   "compliant": true | false,
-  "emergency_shutdown_triggered": true | false, // MUST be true if a STOP gesture or fire is detected
+  "emergency_shutdown_triggered": true | false,
   "violations": [
       {
-          "description": "Specific observation (e.g., 'Operator removed goggles', 'STOP gesture detected')",
+          "description": "Specific observation",
           "affected_frame": 1,
           "affected_timecode": "00:04s",
           "is_gesture": true | false
@@ -202,9 +205,12 @@ class VisionGuardAgent(BaseAgent):
         try:
             a_cfg = self.physics_config.get("agent_thresholds", {})
             vlm_temp = a_cfg.get("vlm_temperature", 0.0)
+            
+            mode = self.select_prompt_mode(environment)
+            system_prompt = self.render_prompt(SYSTEM_PROMPT_TEMPLATE, {"mode": mode})
 
             response_text = await self.acall_multimodal_llm(
-                system_prompt=SYSTEM_PROMPT,
+                system_prompt=system_prompt,
                 user_message=user_text,
                 frames_b64=frames_b64,
                 video_path=video_path,

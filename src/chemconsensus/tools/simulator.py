@@ -1323,10 +1323,11 @@ class ChemicalSimulator:
 async def run_simulation(
     steps_data: list[dict[str, Any]], 
     m_total_g: float = 100.0,
-    iterations: int = 1, # Using 1
+    iterations: int = 1,
     active_interventions: list[ActionDirective] | None = None,
     ambient_temp_override: float | None = None,
-    u_multiplier: float = 1.0
+    u_multiplier: float = 1.0,
+    engine: str | None = None
 ) -> tuple[dict[int, list[dict[str, Any]]], list[dict[str, Any]], PhysicsConfidence]:
     sim = ChemicalSimulator(engine_override=engine)
     

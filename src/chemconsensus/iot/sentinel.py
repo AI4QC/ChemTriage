@@ -29,6 +29,7 @@ class SentinelProcess(multiprocessing.Process):
         shared_temp: multiprocessing.Value,
         shared_pressure: multiprocessing.Value,
         shared_status: multiprocessing.Value,
+        lock: multiprocessing.Lock,
         temp_threshold: float,
         pressure_threshold: float,
         check_interval: float,
@@ -40,6 +41,7 @@ class SentinelProcess(multiprocessing.Process):
         self.shared_temp = shared_temp
         self.shared_pressure = shared_pressure
         self.shared_status = shared_status
+        self.lock = lock
         self.temp_threshold = temp_threshold
         self.pressure_threshold = pressure_threshold
         self.base_interval = check_interval
@@ -59,15 +61,23 @@ class SentinelProcess(multiprocessing.Process):
         import gc
         gc.disable()
         
-        while self.shared_status.value == SentinelStatus.RUNNING: 
+        while True:
+            # 1. Heartbeat - outside of locks and logic
             try:
+                pulse_sock.sendto(b"PULSE", socket_path)
+            except Exception:
+                pass
+
+            # 2. Atomic Telemetry Read
+            with self.lock:
+                status = self.shared_status.value
                 temp = self.shared_temp.value
                 pressure = self.shared_pressure.value
-                
-                try:
-                    pulse_sock.sendto(b"PULSE", socket_path)
-                except Exception:
-                    pass 
+
+            if status != SentinelStatus.RUNNING:
+                break
+
+            try:
 
                 # --- Frequency Adaptation (Phase 44) ---
                 near_temp = temp > (self.temp_threshold * self.near_margin)
@@ -98,7 +108,8 @@ class SentinelProcess(multiprocessing.Process):
 
                 if violation:
                     gateway.emergency_shutdown(target="all")
-                    self.shared_status.value = SentinelStatus.TRIPPED
+                    with self.lock:
+                        self.shared_status.value = SentinelStatus.TRIPPED
                     break
                     
                 time.sleep(interval)
@@ -134,6 +145,7 @@ class Sentinel:
         self.shared_temp = multiprocessing.Value('d', 20.0)
         self.shared_pressure = multiprocessing.Value('d', 1.01325)
         self.shared_status = multiprocessing.Value('i', SentinelStatus.RUNNING)
+        self.lock = multiprocessing.Lock()
         
         self._proc: SentinelProcess | None = None
         self._sync_task: asyncio.Task | None = None
@@ -152,6 +164,7 @@ class Sentinel:
             shared_temp=self.shared_temp,
             shared_pressure=self.shared_pressure,
             shared_status=self.shared_status,
+            lock=self.lock,
             temp_threshold=self.temp_threshold,
             pressure_threshold=self.pressure_threshold,
             check_interval=self.interval,
@@ -166,7 +179,8 @@ class Sentinel:
 
     async def stop(self):
         """Gracefully stop the sentinel process and sync task."""
-        self.shared_status.value = SentinelStatus.STOPPED
+        with self.lock:
+            self.shared_status.value = SentinelStatus.STOPPED
         if self._sync_task:
             self._sync_task.cancel()
             
@@ -178,12 +192,23 @@ class Sentinel:
 
     async def _sync_loop(self):
         """Periodically pushes updates from the main process DigitalTwin to shared memory."""
-        while self.shared_status.value == SentinelStatus.RUNNING:
+        while True:
             telemetry = self.twin.get_latest_telemetry()
-            self.shared_temp.value = telemetry.get("temp", self.shared_temp.value)
-            self.shared_pressure.value = telemetry.get("pressure", self.shared_pressure.value)
             
-            if self.shared_status.value == SentinelStatus.TRIPPED:
+            with self.lock:
+                self.shared_temp.value = telemetry.get("temp", self.shared_temp.value)
+                self.shared_pressure.value = telemetry.get("pressure", self.shared_pressure.value)
+                
+                status = self.shared_status.value
+                if status == SentinelStatus.TRIPPED:
+                    tripped = True
+                else:
+                    tripped = False
+                    
+                if status == SentinelStatus.STOPPED:
+                    break
+
+            if tripped:
                 logger.warning("SENTINEL TRIP DETECTED - FORCING EMERGENCY ABORT")
                 from chemconsensus.models.schemas import ActionDirective, ActionTag
                 await self.hub.execute(ActionDirective(

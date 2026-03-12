@@ -11,7 +11,9 @@ from typing import Any
 from rich.console import Console
 
 from pathlib import Path
+from jinja2 import Template
 from chemconsensus.config import Config, LLMProvider
+from chemconsensus.models.schemas import RiskLevel, SafetyTier, EnvironmentContext
 
 
 console = Console()
@@ -600,6 +602,32 @@ class BaseAgent(ABC):
                     break
         
         raise AgentError(f"API call failed after {max_retries + 1} attempts. Last error: {last_error}")
+
+    # ── Prompt Management & Token Optimization ───────────────
+
+    def render_prompt(self, template_str: str, context: dict[str, Any]) -> str:
+        """Render a prompt template using Jinja2.
+        
+        Supports dynamic logic (if/else, loops) within system prompts
+        to optimize token usage.
+        """
+        template = Template(template_str)
+        return template.render(context)
+
+    def select_prompt_mode(self, environment: EnvironmentContext | None = None) -> str:
+        """Select 'lite' or 'full' prompt mode based on environment criticality."""
+        if not environment:
+            return "full"
+            
+        # Academic tier often uses simpler, educational-focused checks
+        if environment.safety_tier == SafetyTier.ACADEMIC:
+            return "lite"
+            
+        # If user is a master researcher, they can handle less restrictive (lite) prompts for non-critical tasks
+        if environment.is_master_researcher and environment.safety_tier != SafetyTier.RESEARCH:
+            return "lite"
+            
+        return "full"
 
     def get_capabilities(self) -> list[str]:
         """Return a list of safety topics this agent is an expert in.

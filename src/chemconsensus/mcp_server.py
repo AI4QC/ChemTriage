@@ -26,7 +26,8 @@ async def validate_synthesis_plan(
     budget_usd: float | None = None, 
     humidity_percent: float | None = None,
     temperature_celsius: float | None = None,
-    fume_hood_operational: bool | None = None
+    fume_hood_operational: bool | None = None,
+    deep_audit: bool = False
 ) -> str:
     """Validate a chemical synthesis instruction using the ChemConsensus multi-agent Safety Committee.
     
@@ -39,6 +40,7 @@ async def validate_synthesis_plan(
         humidity_percent: Relative humidity (%). Defaults to physics_engine.json.
         temperature_celsius: Room temperature (°C). Defaults to physics_engine.json.
         fume_hood_operational: Whether the lab's fume hood is working.
+        deep_audit: Whether to return a detailed safety report with raw agent reasoning.
     """
     config = Config()
     
@@ -68,7 +70,7 @@ async def validate_synthesis_plan(
     result = await protocol.arun(instruction=instruction, environment=env)
     
     # Format the ConsensusResult into a clean markdown string for the LLM Client
-    return result.format_markdown()
+    return result.format_markdown(detailed=deep_audit)
 
 
 def main():

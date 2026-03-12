@@ -262,16 +262,17 @@ class PhysicsConfidence(BaseModel):
     sim_gap_risk: float = Field(default=0.0, description="Risk of simulation-to-reality gap [0.0 - 1.0].")
     overall_score: float = Field(default=1.0, description="Aggregate physics confidence score [0.0 - 1.0].")
 
-    def format_markdown(self) -> str:
+    def format_markdown(self, detailed: bool = False) -> str:
         """Format the result as a Markdown string for MCP client consumption."""
         status_emoji = {
             ConsensusDecision.APPROVE: "✅",
             ConsensusDecision.REJECT: "❌",
-            ConsensusDecision.ESCALATE: "🚨"
+            ConsensusDecision.ESCALATE: "🚨",
+            ConsensusDecision.ACTIVE_PROBE: "🔍"
         }.get(self.decision, "❓")
         
         md = f"# ChemConsensus Safety Review: {status_emoji} {self.decision.value.upper()}\n\n"
-        md += f"**Rounds Taken:** {self.rounds_taken}\n\n"
+        md += f"**Rounds Taken:** {self.rounds_taken} | **Aggregate Confidence:** {self.overall_confidence:.2f}\n\n"
         
         if self.human_alert_message:
             md += f"## 🚨 Escalation Triggered\n{self.human_alert_message}\n\n"
@@ -280,18 +281,23 @@ class PhysicsConfidence(BaseModel):
             md += f"## Arbiter Reasoning\n{self.arbiter_reasoning}\n\n"
             
         md += "## Safety Committee Reports\n"
-        for idx, report in enumerate(self.safety_reports):
+        for report in self.safety_reports:
             md += f"### {report.agent_name} ({report.overall_risk.value.upper()} risk)\n"
             md += f"{report.summary}\n"
             for issue in report.issues:
                 md += f"- **[{issue.risk_level.value.upper()}]** {issue.description}\n"
                 if issue.recommendation:
                     md += f"  - *Recommendation:* {issue.recommendation}\n"
+            
+            if detailed and report.raw_response:
+                md += f"\n<details>\n<summary>Raw Agent Response</summary>\n\n```json\n{report.raw_response}\n```\n</details>\n"
             md += "\n"
         
-        md += f"## 💰 Cost Tracking\n"
-        md += f"- **Estimated Cost:** ${self.estimated_cost_usd:.4f}\n"
-        md += f"- **Actual Cost:** ${self.actual_cost_usd:.4f}\n\n"
+        if detailed:
+            md += f"## 💰 Transaction Details\n"
+            md += f"- **Estimated Cost:** ${self.estimated_cost_usd:.4f}\n"
+            md += f"- **Actual Cost:** ${self.actual_cost_usd:.4f}\n"
+            md += f"- **Rounds:** {self.rounds_taken}\n\n"
             
         return md
 
