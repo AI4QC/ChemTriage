@@ -1,0 +1,75 @@
+{
+  "kinetics_constants": {
+    "durations_s": {
+      "fast": 5.0,
+      "medium": 600.0,
+      "slow": 3600.0
+    },
+    "default_molarity": 1.0,
+    "ea_baseline_kj": 60.0,
+    "log_a_baseline": 8.0,
+    "catalyst_ea_drop": 15.0,
+    "neutralization_ea": 30.0,
+    "redox_ea": 45.0
+  },
+  "simulation_heuristics": {
+    "polymer_keywords": ["polymer", "resin", "poly", "isocyanate", "acrylate", "acrylamide", "urethane"],
+    "catalyst_keywords": ["palladium", "pd/c", "platinum", "nickel", "ruphos", "catalyst", "lewis acid", "alcl3"],
+    "redox_keywords": ["permanganate", "peroxide"],
+    "neutralization_keywords": ["acid", "hydroxide"],
+    "bde_enthalpy_penalties": {
+      "[C]#[N]": 80.0,
+      "[N+](=O)[O-]": 50.0
+    },
+    "bde_mass_slope": 0.1
+  },
+  "stoichiometry_hard_rules": [
+    {
+      "reactants": ["sulfuric acid", "water"],
+      "rule": {
+        "reaction_occurs": true, "arrhenius_rate": "fast",
+        "equation": "H2SO4 + H2O -> H3O+ + HSO4-",
+        "reactants": [{"name": "sulfuric acid", "coefficient": 1.0}, {"name": "water", "coefficient": 1.0}],
+        "products": [{"name": "hydronium", "coefficient": 1.0}, {"name": "hydrogen sulfate", "coefficient": 1.0}]
+      }
+    },
+    {
+      "reactants": ["sodium hydroxide", "sulfuric acid"],
+      "rule": {
+        "reaction_occurs": true, "arrhenius_rate": "fast",
+        "equation": "H2SO4 + 2 NaOH -> Na2SO4 + 2 H2O",
+        "reactants": [{"name": "sulfuric acid", "coefficient": 1.0}, {"name": "sodium hydroxide", "coefficient": 2.0}],
+        "products": [{"name": "sodium sulfate", "coefficient": 1.0}, {"name": "water", "coefficient": 2.0}]
+      }
+    },
+    {
+       "reactants": ["hydrochloric acid", "sodium hydroxide"],
+       "rule": {
+        "reaction_occurs": true, "arrhenius_rate": "fast",
+        "equation": "HCl + NaOH -> NaCl + H2O",
+        "reactants": [{"name": "hydrochloric acid", "coefficient": 1.0}, {"name": "sodium hydroxide", "coefficient": 1.0}],
+        "products": [{"name": "sodium chloride", "coefficient": 1.0}, {"name": "water", "coefficient": 1.0}]
+      }
+    }
+  ],
+  "radical_stability_patterns": {
+    "AZIDE": "[N-]=[N+]=N",
+    "PEROXIDE": "OO",
+    "DIAZO": "[C]=[N+]=[N-]",
+    "NITRO_ORGANIC": "[N+](=O)[O-][C,c]",
+    "EXPLOSIVE_NITRITE": "ON=O",
+    "PERCHLORATE": "Cl(=O)(=O)(=O)[O-]",
+    "FULMINATE": "[C-]#[N+]O",
+    "NITRATE_ESTER": "CO[N+](=O)[O-]",
+    "HYDRAZINE": "NN",
+    "CHLORITE": "[O-]Cl=O",
+    "NITROSO": "[N+]=O",
+    "OZONIDE": "OOO",
+    "AZO_COMPOUND": "N=N",
+    "HYDROXAMIC_ACID": "C(=O)NO",
+    "METAL_ACETYLIDE": "[C-]#[C-].[Metal]",
+    "TETRAZOLE": "n1nnnc1",
+    "STRESS_RING_3": "*1**1",
+    "STRESS_RING_4": "*1***1"
+  }
+}

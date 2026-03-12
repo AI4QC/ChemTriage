@@ -1,0 +1,52 @@
+{
+  "bond_contributions_kj_mol": {
+    "C-H": -15.0,
+    "C-C": -2.0,
+    "C=C": 25.0,
+    "C-O": -55.0,
+    "C=O": -140.0,
+    "O-H": -110.0,
+    "C-N": 5.0,
+    "N-H": -20.0,
+    "C-Cl": -95.0,
+    "unknown_fallback": -10.0
+  },
+  "solvation_params": {
+    "aqueous_stabilization_kj_mol": -50.0,
+    "baseline_density_g_ml": 1.0,
+    "boiling_point_intercept": 40.0,
+    "boiling_point_mass_slope": 0.6,
+    "boiling_point_hetero_bonus": 25.0
+  },
+  "thermo_database": {
+    "O": {"name": "Water", "smiles": "O", "phase": "l", "dH_f_298": -285.83, "Cp": 4.18, "density": 1.0, "T_boil": 100.0},
+    "Cl.aq": {"name": "Hydrochloric Acid (aq)", "smiles": "Cl", "phase": "aq", "dH_f_298": -167.16, "Cp": 4.18, "density": 1.19, "T_boil": 108.0},
+    "OS(=O)(=O)O.aq": {"name": "Sulfuric Acid (aq)", "smiles": "OS(=O)(=O)O", "phase": "aq", "dH_f_298": -909.3, "Cp": 3.34, "density": 1.84, "T_boil": 300.0},
+    "O[N+](=O)[O-].aq": {"name": "Nitric Acid (aq)", "smiles": "O[N+](=O)[O-]", "phase": "aq", "dH_f_298": -207.4, "Cp": 4.18, "density": 1.41, "T_boil": 120.0},
+    "[OH-].[Na+].aq": {"name": "Sodium Hydroxide (aq)", "smiles": "[OH-].[Na+]", "phase": "aq", "dH_f_298": -470.1, "Cp": 4.18, "density": 1.53, "T_boil": 140.0},
+    "[OH-].[K+].aq": {"name": "Potassium Hydroxide (aq)", "smiles": "[OH-].[K+]", "phase": "aq", "dH_f_298": -482.4, "Cp": 4.18, "density": 1.46, "T_boil": 132.0},
+    "[Cl-].[Na+].aq": {"name": "Sodium Chloride (aq)", "smiles": "[Cl-].[Na+]", "phase": "aq", "dH_f_298": -407.3, "Cp": 4.18, "density": 1.2, "T_boil": 108.0},
+    "[Cl-].[K+].aq": {"name": "Potassium Chloride (aq)", "smiles": "[Cl-].[K+]", "phase": "aq", "dH_f_298": -419.5, "Cp": 4.18, "density": 1.16, "T_boil": 108.0},
+    "GENERIC_ORGANIC": {"name": "Generic Organic Solvent", "smiles": "*C*", "phase": "l", "dH_f_298": -250.0, "Cp": 2.0, "density": 0.85, "T_boil": 80.0}
+  },
+  "thermo_estimation_parameters": {
+    "cp_baseline": 2.0,
+    "cp_atom_divisor": 8.0
+  },
+  "heuristic_enthalpies_kj_mol": {
+    "acid_base": 55.0,
+    "oxidizer_organic": 500.0,
+    "water_reactive": 150.0,
+    "grignard": 100.0,
+    "generic_fallback": 20.0,
+    "bde_fallback_kj": 50.0
+  },
+  "reagent_properties": {
+    "water": {"mw": 18.02, "density": 1.0, "cp_j_gk": 4.18, "flash_point": 999.0, "autoignition": 999.0},
+    "sulfuric acid": {"mw": 98.08, "density": 1.84, "cp_j_gk": 1.4},
+    "hydrochloric acid": {"mw": 36.46, "density": 1.18, "cp_j_gk": 2.4},
+    "sodium hydroxide": {"mw": 40.0, "density": 2.13, "cp_j_gk": 3.2},
+    "ethanol": {"mw": 46.07, "density": 0.789, "cp_j_gk": 2.44, "flash_point": 13.0, "autoignition": 363.0},
+    "acetone": {"mw": 58.08, "density": 0.791, "cp_j_gk": 2.15}
+  }
+}

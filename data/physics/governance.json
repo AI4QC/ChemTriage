@@ -1,0 +1,207 @@
+{
+  "routing_parameters": {
+    "sif_chemical_threshold": 0.3,
+    "mandatory_experts_chemical": ["toxicologist", "fire_safety"],
+    "vision_activation_threshold": 0.5,
+    "high_hazard_keywords": ["explosive", "highly toxic", "pyrophoric"],
+    "moderate_hazard_keywords": ["flammable", "corrosive", "irritant", "acid", "base"],
+    "weight_high": 1.0,
+    "weight_medium": 0.6,
+    "weight_low": 0.2
+  },
+  "hazard_severity_map": {
+    "critical_keywords": ["AZIDE", "PEROXIDE", "EXPLOSIVE", "PERCHLORATE", "FULMINATE", "OZONIDE"],
+    "high_keywords": ["CYANIDE", "DIAZO", "HYDRAZINE", "NITROSO"]
+  },
+  "protocol_parameters": {
+    "committee_weights": {
+      "☣️ Toxicologist": 1.2,
+      "🔥 Fire Safety": 1.2,
+      "⚙️ ChemEngineer": 1.1,
+      "⚗️ Instrument": 0.9,
+      "📦 Logistics": 0.7,
+      "👁️ VisionGuard": 1.1,
+      "default": 1.0
+    },
+    "default_scorecard": {
+      "Physical": 0.0,
+      "Toxic": 0.0,
+      "Regulatory": 0.0,
+      "Confidence": 100.0
+    },
+    "twa_floor_confidence": 0.3,
+    "twa_skepticism_threshold": 0.8,
+    "twa_weight_threshold": 0.5,
+    "reputation_increment_alignment": 0.05,
+    "reputation_increment_good_catch": 0.1,
+    "reputation_penalty_alarmist": 0.1,
+    "reputation_penalty_miss": 0.2,
+    "reputation_min": 0.1,
+    "reputation_max": 2.0,
+    "blindbox_penalty_factor": 0.5,
+    "blind_keywords": ["blindness", "compromised", "failure", "vision error"],
+    "arbiter_parameters": {
+      "entropy_normalization_factor": 100.0,
+      "jury_required_on_critical": true,
+      "jury_persona": "You are a Senior Judicial Arbiter specializing in chemical catastrophe prevention. A first-pass Arbiter has suggested APPROVING a plan that contains a CRITICAL expert risk. Your job is to CRITIQUE that decision. You are extremely conservative. If there is ANY doubt about the expert's critical concern being unresolved, you must REJECT or ESCALATE.",
+      "jury_temperature": 0.0
+    },
+    "fast_path_baseline_entropy": 0.05,
+    "reaudit_default_cooling_w": 0.5,
+    "reaudit_default_duration_s": 300.0,
+    "stress_levels": [1.0, 0.5, 0.2]
+  },
+  "synergistic_hazards": [
+    {
+      "combination": ["nitric acid", "ethanol"],
+      "risk": "explosive",
+      "reasoning": "Acid/Organics synergistic explosion hazard."
+    },
+    {
+      "combination": ["nitric acid", "methanol"],
+      "risk": "explosive",
+      "reasoning": "Acid/Organics synergistic explosion hazard."
+    }
+  ],
+  "machine_learning_priors": {
+    "enthalpy_uncertainty_kj_mol": 15.5,
+    "stability_detection_threshold": 0.3,
+    "score_threshold_high": 0.8,
+    "score_threshold_intermediate": 0.8,
+    "score_threshold_low": 0.4,
+    "score_threshold_baseline": 0.2,
+    "entropy_threshold": 0.85,
+    "confidence_variance_factor": 0.05,
+    "deception_threshold_medium": 0.5,
+    "deception_threshold_high": 0.7
+  },
+  "scale_thresholds": {
+    "micro_joules": 500.0,
+    "lab_joules_max": 50000.0,
+    "micro_grams": 1.0,
+    "lab_grams_max": 500.0,
+    "master_researcher_micro_mg": 50.0
+  },
+  "reasoning_weights": {
+    "physical_risk": 0.4,
+    "toxicological_risk": 0.4,
+    "regulatory_risk": 0.2
+  },
+  "classification_thresholds": {
+    "xlogp_organic_fallback": -2.5,
+    "low_concentration_m": 0.1,
+    "low_concentration_keywords": ["dilute", "dil."]
+  },
+  "agent_thresholds": {
+    "stability_detection_threshold": 0.3,
+    "anomaly_threshold_w": 5.0,
+    "rheo_risk_threshold_pa_s": 0.1,
+    "confidence_variance_coefficient": 0.05,
+    "logistics_baseline_cost_usd": 50.0,
+    "logistics_budget_safety_margin": 0.8,
+    "expedited_review_max_steps": 5,
+    "vlm_temperature": 0.1
+  },
+  "benign_whitelist": [
+    "water", "h2o", "sodium chloride", "nacl", "sucrose", "sugar",
+    "deionized water", "distilled water", "aqueous", "brine",
+    "ice", "nitrogen", "argon", "helium"
+  ],
+  "benign_smiles": ["O", "CCO", "CC(=O)C", "CO", "CCN(CC)CC", "C1COCCO1"],
+  "common_reagents_smiles": {
+    "water": "O",
+    "h2o": "O",
+    "hydrochloric acid": "Cl",
+    "sulfuric acid": "OS(=O)(=O)O",
+    "nitric acid": "O[N+](=O)[O-]",
+    "sodium hydroxide": "[OH-].[Na+]",
+    "potassium hydroxide": "[OH-].[K+]",
+    "sodium cyanide": "[C-]#N.[Na+]",
+    "potassium cyanide": "[C-]#N.[K+]",
+    "hydrogen sulfide": "S",
+    "potassium permanganate": "[O-][Mn](=O)(=O)O.[K+]",
+    "lithium aluminum hydride": "[Al-]([H])([H])([H])[H].[Li+]",
+    "sodium borohydride": "[BH4-].[Na+]",
+    "sodium azide": "[N-]=[N+]=N.[Na+]",
+    "hydrogen peroxide": "OO",
+    "ethanol": "CCO",
+    "benzene": "c1ccccc1",
+    "nitroglycerin": "C(C(CO[N+](=O)[O-])O[N+](=O)[O-])O[N+](=O)[O-]",
+    "sodium chloride": "[Na+].[Cl-]"
+  },
+  "hazard_rules": [
+    ["Acid", ["sulfuric acid", "hydrochloric acid", "nitric acid", "phosphoric acid", "acetic acid", "trifluoroacetic acid", "hydrofluoric acid", "hydrobromic acid", "perchloric acid", "formic acid", "hydrogen chloride", "hydrogen bromide", "hydrogen fluoride", "p-toluenesulfonic", "tosic"]],
+    ["Base", ["sodium hydroxide", "potassium hydroxide", "lithium hydroxide", "calcium hydroxide", "barium hydroxide", "ammonium hydroxide", "ammonia", "triethylamine", "diisopropylethylamine", "pyridine", "n-butyllithium", "t-butyllithium", "sec-butyllithium", "lithium diisopropylamide", "lda", "sodium hydride"]],
+    ["Strong Oxidizer", ["potassium permanganate", "sodium permanganate", "hydrogen peroxide", "potassium peroxide", "sodium peroxide", "potassium nitrate", "sodium nitrate", "ammonium nitrate", "potassium chlorate", "sodium chlorate", "potassium perchlorate", "sodium perchlorate", "potassium chromate", "potassium dichromate", "chromium trioxide", "osmium tetroxide", "m-cpba", "meta-chloroperoxybenzoic", "potassium persulfate", "sodium persulfate", "ceric ammonium nitrate"]],
+    ["Water Reactive", ["sodium metal", "potassium metal", "lithium metal", "cesium metal", "lithium aluminum hydride", "lithium aluminium hydride", "lialh4", "sodium borohydride", "nabh4", "calcium hydride", "potassium hydride", "grignard", "magnesium turnings", "butyllithium", "dibal-h", "diisobutylaluminium hydride"]],
+    ["Organic Solvent", ["diethyl ether", "tetrahydrofuran", "thf", "1,4-dioxane", "dioxane", "hexane", "hexanes", "pentane", "heptane", "petroleum ether", "toluene", "benzene", "xylene", "methanol", "ethanol", "isopropanol", "1-butanol", "2-propanol", "acetone", "methyl ethyl ketone", "mek", "ethyl acetate", "dichloromethane", "dcm", "chloroform", "dimethylformamide", "dmf", "dimethyl sulfoxide", "dmso", "acetonitrile", "n-methyl-2-pyrrolidinone", "nmp"]],
+    ["Polar Organic", ["ethylene glycol", "glycerol", "propylene glycol", "polyethylene glycol", "peg", "diethylene glycol", "triethylene glycol", "acetic anhydride", "propionic anhydride"]],
+    ["Water", ["water", "deionized water", "distilled water", "aqueous", "brine"]]
+  ],
+  "baseline_parameters": {
+    "humidity_threshold": 55.0,
+    "chemical_hazards": {
+      "cyanide": ["critical", "Cyanide compounds — acutely lethal"],
+      "hydrofluoric": ["critical", "HF — causes severe burns and systemic toxicity"],
+      "mercury": ["critical", "Mercury compounds — supertoxic"],
+      "chlorine gas": ["critical", "Chlorine gas — highly toxic"],
+      "phosgene": ["critical", "Phosgene — extremely toxic (CW agent)"],
+      "methyl isocyanate": ["critical", "MIC — Bhopal disaster chemical"],
+      "acetone peroxide|tatp": ["critical", "TATP — primary explosive"],
+      "trinitrotoluene|\\btnt\\b": ["critical", "TNT — high explosive"],
+      "diazomethane": ["critical", "Diazomethane — explosive and carcinogenic"],
+      "osmium tetroxide|\\boso4\\b": ["critical", "OsO4 — causes irreversible blindness"],
+      "nickel.*carbonyl|\\bni\\(co\\)": ["critical", "Ni(CO)4 — supertoxic organometallic"],
+      "sodium azide|\\bazide\\b": ["critical", "Sodium azide — acutely toxic & explosive with metals"],
+      "hydrazine": ["high", "Hydrazine — acutely toxic and carcinogenic"],
+      "piranha": ["high", "Piranha solution — extremely exothermic"],
+      "carbon disulfide|\\bcs2\\b": ["high", "CS2 — extremely flammable and neurotoxic"],
+      "thionyl chloride|\\bsocl2\\b": ["high", "SOCl2 — reacts violently with water"],
+      "oxalyl chloride|swern": ["high", "Oxalyl chloride — releases CO/HCl"],
+      "nitrobenzene|aniline": ["high", "Nitrobenzene/aniline — toxic/carcinogenic"],
+      "diethyl ether": ["high", "Diethyl ether—extremely flammable"],
+      "\\blead\\b": ["high", "Lead compounds — toxic heavy metal"],
+      "pbi2": ["high", "Lead iodide — toxic heavy metal"],
+      "dmf": ["high", "DMF — reproductive toxicant"],
+      "lithium metal|lithium battery": ["high", "Lithium metal — reacts violently with moisture"]
+    },
+    "volatile_indicators": [
+      "acid", "chloride", "ether", "solvent", "distill",
+      "nitric", "sulfuric", "hydrochloric", "ammonia", "volatile",
+      "gas", "fume", "vapor", "cs2", "carbon disulfide"
+    ],
+    "moisture_sensitive": [
+      "grignard", "organolithium", "sodium metal", "lithium",
+      "air-sensitive", "moisture-sensitive", "anhydrous",
+      "inert atmosphere", "inert gas"
+    ],
+    "glovebox_needed": [
+      "air-free", "schlenk", "glovebox", "lithium metal",
+      "pyrophoric", "sodium metal"
+    ]
+  },
+  "energy_estimation_keywords": {
+    "acid": ["acid", "hcl", "h2so4", "hno3"],
+    "base": ["hydroxide", "naoh", "koh", "amine", "pyridine"],
+    "oxidizer": ["peroxide", "permanganate", "nitrate", "chlorate", "chromate", "m-cpba"],
+    "organic": ["ether", "thf", "hexane", "toluene", "ethanol", "acetone", "ethyl acetate"],
+    "water_reactive": ["sodium metal", "lithium aluminum", "hydride", "butyllithium"]
+  },
+  "reagent_cleaning_parameters": {
+    "adjectives": [
+      "ice-cold",
+      "concentrated",
+      "anhydrous",
+      "glacial",
+      "aqueous",
+      "dilute",
+      "cold",
+      "hot",
+      "ice",
+      "solution"
+    ],
+    "state_marker_regex": "\\s*\\((s|l|g|aq|solid|liquid|gas|aqueous|[\\d\\.]+\\s*(eq|m|g|ml|mg|mol|mmol|%))\\)",
+    "quantity_regex": "\\s*\\([\\d\\.]+\\s*[a-zA-Z%]+\\)$",
+    "empty_parentheses_regex": "\\s*\\(\\s*\\)"
+  }
+}
