@@ -1,4 +1,5 @@
 """Automated Knowledge Crawler for Safety Bulletins."""
+from chemconsensus import constants
 
 import asyncio
 import logging
@@ -17,7 +18,7 @@ class SafetyCrawler:
     def __init__(self):
         self.root_dir = _find_project_root()
         self.manuals_dir = self.root_dir / constants.DATA_DIR_NAME / constants.MANUALS_DIR_NAME
-        self.manuals_dir.mkdir(parents=True, exist_ok=True)
+        self.manuals_dir.mkdir(parents=constants.LITERAL_TRUE, exist_ok=constants.LITERAL_TRUE)
 
     async def crawl_pubchem_safety_data(self, common_chemicals: list[str]):
         """Fetch GHS and safety summary text for common reagents."""
@@ -53,12 +54,12 @@ class SafetyCrawler:
         """Simulate scraping OSHA safety alerts."""
         alerts = [
             {
-                "id": "OSHA-SHIB-2024-01",
+                "id": constants.CRAWLER_OSHA_ID_1,
                 "title": "Hazards of Incompatible Chemical Storage",
                 "content": "Recent incidents involve the unintended mixing of nitric acid with organic solvents in waste containers. Ensure secondary containment and strict separation of oxidizers from flammable liquids."
             },
             {
-                "id": "OSHA-SHIB-2024-02",
+                "id": constants.CRAWLER_OSHA_ID_2,
                 "title": "Pressure Relief Valve Maintenance",
                 "content": "Verify that all autoclaves and high-pressure reactors have calibrated relief valves. Blocked outlets have caused vessel fragmentation."
             }
@@ -74,6 +75,6 @@ async def run_crawler_pipeline():
     """Main entry point for the crawler pipeline."""
     crawler = SafetyCrawler()
     # Prioritize common high-risk reagents
-    high_risk = ["Sodium Azide", "Nitric Acid", "Lithium Aluminum Hydride", "Hydrogen Peroxide"]
+    high_risk = constants.CRAWLER_HIGH_RISK_REAGENTS
     await crawler.crawl_pubchem_safety_data(high_risk)
     await crawler.crawl_osha_alerts()

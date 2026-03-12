@@ -19,7 +19,7 @@ class ExperienceExtractor:
 
     def __init__(self, output_dir: str = "data/thermo/experience"):
         self.output_dir = output_dir
-        os.makedirs(output_dir, exist_ok=True)
+        os.makedirs(output_dir, exist_ok=constants.LITERAL_TRUE)
         
         # Phase 3: Use Centralized Physics Config
         from chemconsensus.tools.physics_loader import physics_cfg

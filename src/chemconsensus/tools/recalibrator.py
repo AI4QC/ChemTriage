@@ -10,6 +10,8 @@ import logging
 import json
 from pathlib import Path
 
+from chemconsensus import logging
+import math
 from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
@@ -17,7 +19,7 @@ logger = logging.getLogger(__name__)
 class RealTimeRecalibrator:
     """Uses a Bayesian-lite approach to adjust the heat transfer coefficient (u_val)."""
     
-    def __init__(self, u_baseline: float = 5.0, learning_rate: float = 0.1, physics_config: dict | None = None):
+    def __init__(self, u_baseline: float = constants.RECALIBRATOR_U_BASE, learning_rate: float = constants.RECALIBRATOR_LR, physics_config: dict | None = None):
         if physics_config is None:
             config_path = Path(__file__).resolve().parent.parent.parent / "data" / "physics_engine.json"
             if config_path.exists():

@@ -14,7 +14,7 @@ from chemconsensus import constants
 logger = logging.getLogger(__name__)
 
 
-def search_synthesis_literature(query: str, max_results: int = 3) -> str:
+def search_synthesis_literature(query: str, max_results: int = constants.LIT_MAX_RESULTS) -> str:
     """Search academic literature for synthesis procedures.
 
     Args:
@@ -27,19 +27,19 @@ def search_synthesis_literature(query: str, max_results: int = 3) -> str:
     # Scope the search to academic sources
     scoped_query = f"{query} synthesis procedure site:arxiv.org OR site:chemrxiv.org OR site:doi.org OR site:pubs.acs.org"
     
-    logger.info("Searching literature for: %s", query)
+    logger.info(constants.LIT_LOG_SEARCH.format(query=query))
     results = search_web(scoped_query, max_results=max_results)
     
     if not results:
         # Fallback: broader search without site restriction
-        logger.info("No academic results found, trying broader search...")
+        logger.info(constants.LIT_LOG_BROADER)
         results = search_web(f"{query} synthesis procedure chemistry", max_results=max_results)
     
     if not results:
         return "No relevant literature found."
     
     snippets = []
-    for i, r in enumerate(results, 1):
+    for i, r in enumerate(results, constants.UNIT_INT):
         title = r.get("title", constants.DEFAULT_PLAN_TITLE)
         href = r.get("href", "")
         body = r.get("body", "")

@@ -17,7 +17,6 @@ def search_web(query: str, max_results: int = constants.SEARCH_MAX_RESULTS) -> l
     Args:
         query: The search query string.
         max_results: Maximum number of results to return.
-        iterations: Number of search iterations to perform (currently unused, but for future expansion).
 
     Returns:
         A list of dictionaries containing 'title', 'href', and 'body' (snippet).
@@ -30,21 +29,21 @@ def search_web(query: str, max_results: int = constants.SEARCH_MAX_RESULTS) -> l
         return results
 
     try:
-        with ThreadPoolExecutor(max_workers=1) as pool:
+        with ThreadPoolExecutor(max_workers=constants.DEFAULT_MAX_WORKERS) as pool:
             future = pool.submit(_do_search)
             return future.result(timeout=_SEARCH_TIMEOUT)
     except FuturesTimeoutError:
-        logger.warning("Web search timed out after %ds for query %r", _SEARCH_TIMEOUT, query)
+        logger.warning(constants.SEARCH_WARN_TIMEOUT.format(timeout=_SEARCH_TIMEOUT, query=query))
         return []
     except Exception as exc:
-        logger.warning("Web search failed for query %r: %s", query, exc)
+        logger.warning(constants.SEARCH_WARN_FAIL.format(query=query, exc=exc))
         return []
 
 
 def search_reagent_price(reagent_name: str) -> str:
     """Search for the approximate market price of a reagent."""
     query = f"{reagent_name} chemical price sigma aldrich fisher scientific"
-    results = search_web(query, max_results=2)
+    results = search_web(query, max_results=constants.DEFAULT_SEARCH_RESULTS)
     
     if not results:
         return "Price information unavailable via web search."
@@ -56,7 +55,7 @@ def search_reagent_price(reagent_name: str) -> str:
 def check_regulatory_status(reagent_name: str, cas_number: str = "") -> str:
     """Search for regulatory and compliance status (e.g., DEA controlled)."""
     query = f"{reagent_name} {cas_number} DEA EPA regulated controlled substance list"
-    results = search_web(query, max_results=2)
+    results = search_web(query, max_results=constants.DEFAULT_SEARCH_RESULTS)
     
     if not results:
         return "Regulatory information unavailable via web search."

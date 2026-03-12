@@ -31,10 +31,9 @@ class QSPREngine:
         # Base viscosity is constants.Viscosity_Ref_Pa_s (approx water)
         
         # log_eta ~ a*MW + b*TPSA + c*ASA
-        # We target constants.Viscosity_Polymer_Limit for large, complex structures
-        
-        score = (mw * 0.005) + (tpsa * 0.02) + (asa * 0.001)
-        eta = constants.Viscosity_Ref_Pa_s * math.exp(min(score, 10.0))
+        # We target constants.Viscosity_Polymer_Limit        # Score baseline roughly maps MW, polarity and surface area to viscosity
+        score = (mw * constants.QSPR_MW_COEFF) + (tpsa * constants.QSPR_TPSA_COEFF) + (asa * constants.QSPR_ASA_COEFF)
+        eta = constants.Viscosity_Ref_Pa_s * math.exp(min(score, constants.QSPR_VISC_LIMIT))
         
         return min(eta, constants.Viscosity_Polymer_Limit)
 
@@ -45,7 +44,7 @@ class QSPREngine:
         Higher complexity often correlates with more sterically hindered or stable states.
         """
         if not mol:
-            return 0.0
+            return constants.ZERO_FLOAT
         
         # Molecular Complexity (BertzCT) is a good proxy for 'synthetic difficulty/stability'
         complexity = Descriptors.BertzCT(mol)
@@ -53,9 +52,9 @@ class QSPREngine:
         # Heuristic: More complex molecules might have slightly higher baseline Ea
         # due to steric effects or more stable configurations.
         # This is a delta adjustment to the baseline EA_BASELINE_KJ.
-        adjustment = (complexity / 1000.0) * 5.0 # Max ~5-10 kJ shift
+        adjustment = (complexity / constants.QSPR_COMPLEXITY_DIVISOR) * constants.QSPR_COMPLEXITY_MULTIPLIER # Max ~5-10 kJ shift
         
-        return min(adjustment, 20.0)
+        return min(adjustment, constants.QSPR_EA_ADJ_LIMIT)
 
     @staticmethod
     def detect_synergistic_risk_score(mols: list[Chem.Mol]) -> float:
@@ -63,13 +62,13 @@ class QSPREngine:
         Calculate a 'Interaction Entropy' score between multiple species.
         High diversity in functional groups + high concentrations = higher score.
         """
-        if not mols or len(mols) < 2:
-            return 0.0
+        if not mols or len(mols) < constants.MIN_SPECIES_FOR_SYNERGY:
+            return constants.ZERO_FLOAT
             
         total_tpsa = sum(Descriptors.TPSA(m) for m in mols)
         total_rotatable = sum(Descriptors.NumRotatableBonds(m) for m in mols)
         
         # Interaction proxy: Polarity density * freedom of movement
-        score = (total_tpsa / len(mols)) * (total_rotatable / 10.0)
+        score = (total_tpsa / len(mols)) * (total_rotatable / constants.QSPR_ROTATABLE_DIVISOR)
         
         return score

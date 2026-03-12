@@ -45,7 +45,7 @@ def load_thermo_db():
         except Exception:
             pass
 
-def lookup_thermo(smiles: str, is_aqueous: bool = True) -> ThermoProps | None:
+def lookup_thermo(smiles: str, is_aqueous: bool = constants.LITERAL_TRUE) -> ThermoProps | None:
     """Lookup thermodynamic data by SMILES.
     
     Defaults to matching explicitly mapped '.aq' species if requested.
