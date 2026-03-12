@@ -47,6 +47,7 @@ dev = [
 chemconsensus = "chemconsensus.main:main"
 chemconsensus-eval = "chemconsensus.evaluate:main"
 chemconsensus-rag = "chemconsensus.rag_cli:main"
+chemconsensus-gov = "chemconsensus.governance_cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/chemconsensus"]
