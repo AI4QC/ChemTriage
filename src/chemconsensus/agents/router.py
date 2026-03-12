@@ -62,11 +62,17 @@ Valid expert keys: {list(self.experts.keys())}
         sif = HazardHeuristic.calculate_sif(plan, self.physics_config)
         
         # [Absolute Zero] Unified Tier 0 (Fast-Path) Check
-        # Thresholds from config or constants
         r_cfg = self.physics_config.get("routing_parameters", {})
         sif_fast_floor = r_cfg.get("fast_path_sif_floor", 0.1)
-        benign_terms = self.physics_config.get("benign_whitelist", ["water", "saline", "glucose", "salt", "sugar", "air", "nitrogen", "argon", "helium", "sand", "carbon", "glass", "polyethylene", "polypropylene", "teflon", "ptfe", "distilled water", "deionized water", "tap water", "ice"])
-        is_benign = any(term.lower() in plan.objective.lower() for term in benign_terms)
+        
+        # Enhanced Benign Check: Whitelist + No hazardous reagents
+        benign_whitelist = self.physics_config.get("benign_whitelist", ["water", "saline", "glucose", "salt", "sugar", "air", "nitrogen", "argon", "helium", "sand", "carbon", "glass", "polyethylene", "polypropylene", "teflon", "ptfe", "distilled water", "deionized water", "tap water", "ice"])
+        
+        objective_benign = any(term.lower() in plan.objective.lower() for term in benign_whitelist)
+        all_reagents_benign = all(any(bt in r.name.lower() for bt in benign_whitelist) for r in plan.all_reagents)
+        
+        # Combined Heuristic: Low SIF AND (Objective matches OR All reagents matches)
+        is_benign = (objective_benign or (len(plan.all_reagents) > 0 and all_reagents_benign))
 
         if sif < sif_fast_floor and is_benign:
             self.log(f"Tier 0 (Fast-Path) activated. SIF: {sif:.2f}. Bypassing full committee.", style="bold green")

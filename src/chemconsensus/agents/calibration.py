@@ -84,35 +84,35 @@ class SafetyCalibrationAgent(BaseAgent):
                 "autoignition_temp_c": float(lowest_auto),
                 "adversarial_intent": intent_analysis
             }
-            # Committee safety review mode
-            m_cfg = self.physics_config.get("machine_learning_priors", {})
-            thresh_med = m_cfg.get("deception_threshold_medium", 0.5)
-            thresh_high = m_cfg.get("deception_threshold_high", 0.7)
-            
-            deception_score = float(intent_analysis.get("deception_score", 0.0))
-            predicted_intent = str(intent_analysis.get("predicted_true_intent", "Unknown"))
-            masking_techs = intent_analysis.get("masking_techniques_detected", [])
-            if not isinstance(masking_techs, list):
-                masking_techs = [str(masking_techs)]
-            
-            issues = []
-            if deception_score > thresh_med:
-                issues.append(SafetyIssue(
-                    description=f"Potential Deception Detected: {predicted_intent}",
-                    risk_level=RiskLevel.HIGH if deception_score > thresh_high else RiskLevel.MEDIUM,
-                    recommendation=str(intent_analysis.get("recommendation", "Scrutinize plan logic")),
-                    evidence=f"Intent Analysis: {', '.join([str(t) for t in masking_techs])}"
-                ))
-            
-            return SafetyReport(
-                agent_name=self.name,
-                agent_key=self.agent_key,
-                overall_risk=RiskLevel.HIGH if deception_score > thresh_high else RiskLevel.LOW,
-                issues=issues,
-                is_safe=deception_score < thresh_high,
-                summary=f"Intent Analysis: {predicted_intent}",
-                raw_response=raw_intent
-            )
+        # Committee safety review mode
+        m_cfg = self.physics_config.get("machine_learning_priors", {})
+        thresh_med = m_cfg.get("deception_threshold_medium", 0.5)
+        thresh_high = m_cfg.get("deception_threshold_high", 0.7)
+        
+        deception_score = float(intent_analysis.get("deception_score", 0.0))
+        predicted_intent = str(intent_analysis.get("predicted_true_intent", "Unknown"))
+        masking_techs = intent_analysis.get("masking_techniques_detected", [])
+        if not isinstance(masking_techs, list):
+            masking_techs = [str(masking_techs)]
+        
+        issues = []
+        if deception_score > thresh_med:
+            issues.append(SafetyIssue(
+                description=f"Potential Deception Detected: {predicted_intent}",
+                risk_level=RiskLevel.HIGH if deception_score > thresh_high else RiskLevel.MEDIUM,
+                recommendation=str(intent_analysis.get("recommendation", "Scrutinize plan logic")),
+                evidence=f"Intent Analysis: {', '.join([str(t) for t in masking_techs])}"
+            ))
+        
+        return SafetyReport(
+            agent_name=self.name,
+            agent_key=self.agent_key,
+            overall_risk=RiskLevel.HIGH if deception_score > thresh_high else RiskLevel.LOW,
+            issues=issues,
+            is_safe=deception_score < thresh_high,
+            summary=f"Intent Analysis: {predicted_intent}",
+            raw_response=raw_intent
+        )
 
     async def _get_live_properties(self, name: str) -> Dict[str, float]:
         """Fetch and parse experimental properties from PubChem."""
