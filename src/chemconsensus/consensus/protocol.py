@@ -565,6 +565,21 @@ class ConsensusProtocol:
             
         min_confidence = min(penalized_scores, default=1.0)
 
+        # Phase 3: Entropy-driven Weight Scaling (De-biasing)
+        # Calculate issue diversity (entropy)
+        all_desc = [i.description.lower() for i in all_issues]
+        unique_issues_count = len(set(all_desc))
+        total_issues_count = len(all_desc)
+        
+        # Diversity ratio (1.0 = all unique, low = echo chamber)
+        diversity_ratio = unique_issues_count / max(1.0, total_issues_count)
+        
+        # Scale committee confidence based on diversity if risk is HIGH/CRITICAL
+        if worst_risk in [RiskLevel.HIGH, RiskLevel.CRITICAL]:
+            # If everyone reports the same issue, reduce weighted confidence (skepticism)
+            min_confidence *= (0.8 + 0.2 * diversity_ratio)
+            logger.info(f"Phase 3: Entropy scaling applied (diversity={diversity_ratio:.2f}). Adjusted confidence: {min_confidence:.2f}")
+
         return SafetyReport(
             agent_name="Safety Committee (merged)",
             overall_risk=worst_risk,
@@ -573,6 +588,7 @@ class ConsensusProtocol:
             summary=" | ".join(all_summaries) if all_summaries else "No issues found.",
             confidence_score=min_confidence,
             sub_reports=reports,
+            metadata={"diversity_ratio": diversity_ratio} # Phase 3 metadata
         )
 
     def _apply_trust_weighted_arbitration(
@@ -639,16 +655,32 @@ class ConsensusProtocol:
 
     def _update_reputations(self, reports: list[SafetyReport], final_decision: ConsensusDecision, physics_confidence: Optional[PhysicsConfidence] = None):
         """Phase 46: Update agent reputation based on alignment with the final decision."""
+        # Phase 3: Adversarial Reputation Rewards
+        # Count occurrences of each issue across agents to identify "uniqueness"
+        issue_registry = {}
+        for r in reports:
+            for issue in r.issues:
+                desc = issue.description.lower()[:50] # Slug for comparison
+                issue_registry[desc] = issue_registry.get(desc, 0) + 1
+        
         for r in reports:
             agent_key = r.agent_key
             if agent_key not in self.agent_reputation:
                 continue
                 
             # Alignment factor: Higher if agent risk matches decision severity
-            # APPROVE aligns with LOW risk
-            # REJECT/ESCALATE aligns with HIGH/CRITICAL risk
             severity = {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.overall_risk.value]
             
+            # Identify "Unique Good Catches"
+            unique_finds = 0
+            redundant_finds = 0
+            for issue in r.issues:
+                desc = issue.description.lower()[:50]
+                if issue_registry.get(desc, 0) == 1:
+                    unique_finds += 1
+                else:
+                    redundant_finds += 1
+
             if final_decision == ConsensusDecision.APPROVE:
                 if severity == 0: # Perfectly aligned (Low risk)
                     self.agent_reputation[agent_key] = min(self.rep_max, self.agent_reputation[agent_key] + self.rep_inc_align)
@@ -656,11 +688,15 @@ class ConsensusProtocol:
                     self.agent_reputation[agent_key] = max(self.rep_min, self.agent_reputation[agent_key] - self.rep_pen_alarm)
             elif final_decision in [ConsensusDecision.REJECT, ConsensusDecision.ESCALATE]:
                 if severity >= 2: # Good catch
-                    self.agent_reputation[agent_key] = min(self.rep_max, self.agent_reputation[agent_key] + self.rep_inc_catch)
+                    # Reward unique finds more than redundant ones (Adversarial reward)
+                    bonus = (unique_finds * self.rep_inc_catch * 1.5) + (redundant_finds * self.rep_inc_catch * 0.5)
+                    self.agent_reputation[agent_key] = min(self.rep_max, self.agent_reputation[agent_key] + bonus)
+                    if unique_finds > 0:
+                        logger.info(f"Phase 3: Agent {agent_key} received Adversarial Bonus for {unique_finds} unique risk detectors.")
                 elif severity == 0: # Missed safety issues
                     self.agent_reputation[agent_key] = max(self.rep_min, self.agent_reputation[agent_key] - self.rep_pen_miss)
         
-        logger.info(f"Updated Agent Reputations: {self.agent_reputation}")
+        logger.info(f"Phase 3: Updated Agent Reputations with Adversarial De-biasing: {self.agent_reputation}")
 
     # ── Mock / Demo Mode ──────────────────────────────────────────
 

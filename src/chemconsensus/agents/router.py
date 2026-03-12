@@ -59,16 +59,19 @@ Valid expert keys: {list(self.experts.keys())}
         from chemconsensus.agents.router_heuristics import HazardHeuristic
         sif = HazardHeuristic.calculate_sif(plan, self.physics_config)
         
-        # [Lite Protocol] Optimization: Completely bypass ALL experts for baseline benign tasks
-        # If sif is near zero and objective contains whitelisted benign terms
+        # [Absolute Zero] Unified Tier 0 (Fast-Path) Check
+        # Thresholds from config or constants
+        r_cfg = self.physics_config.get("routing_parameters", {})
+        sif_fast_floor = r_cfg.get("fast_path_sif_floor", constants.ROUTER_FAST_PATH_SIF_FLOOR)
         benign_terms = self.physics_config.get("benign_whitelist", constants.DEFAULT_BENIGN_WHITELIST)
         is_benign = any(term.lower() in plan.objective.lower() for term in benign_terms)
-        
-        if sif < constants.ROUTER_SIF_THRESHOLD and is_benign:
-            self.log(f"⚡ LITE PROTOCOL ACTIVATED (SIF={sif:.2f}, Benign detected). Bypassing experts.", style="bold green")
+
+        if sif < sif_fast_floor and is_benign:
+            self.log(f"⚡ FAST-PATH ACTIVATED (SIF={sif:.2f}, Benign detected). Bypassing LLM routing.", style="bold green")
             return ActiveAgents(
                 activated_experts=[],
-                reasoning="Lite Protocol: Synthesis objective identified as baseline benign. No high-level experts required."
+                is_fast_path=True,
+                reasoning=f"Tier 0: Synthesis objective '{plan.objective}' identified as baseline benign with negligible risk factor."
             )
 
         self.log(f"Global Modulation: Safety Importance Factor (SIF) = {sif:.2f}", style="bold magenta")
@@ -89,6 +92,24 @@ Valid expert keys: {list(self.experts.keys())}
         user_text += "Please output your JSON routing decision."
 
         try:
+            # Phase 48: Tiered Routing Logic
+            r_cfg = self.physics_config.get("routing_parameters", {})
+            sif_fast_floor = r_cfg.get("fast_path_sif_floor", constants.ROUTER_FAST_PATH_SIF_FLOOR)
+            sif_skepticism = r_cfg.get("skepticism_threshold", constants.ROUTER_SKEPTICISM_THRESHOLD)
+
+            # Skip redundant Fast-Path check (moved to top for unified bypass)
+
+            # Tier 2 (Full Committee) Check
+            if sif > sif_skepticism:
+                self.log(f"🕵️ FULL COMMITTEE ACTIVATED (SIF={sif:.2f} > {sif_skepticism}). Maximum skepticism mode.", style="bold red")
+                all_keys = [k.replace("use_", "") for k in self.experts.keys()]
+                return ActiveAgents(
+                    activated_experts=all_keys,
+                    is_fast_path=False,
+                    reasoning=f"Tier 2: Safety Importance Factor ({sif:.2f}) exceeds skepticism threshold ({sif_skepticism}). Forcing all experts."
+                )
+
+            # Tier 1 (Standard): Call LLM for granular routing
             response_text = await self.acall_llm(
                 system_prompt=system_prompt,
                 user_message=user_text,
@@ -96,12 +117,10 @@ Valid expert keys: {list(self.experts.keys())}
             )
             result = self.parse_json_response(response_text)
             
-            # Tier 0 safety: Automatically add Toxicologist and FireSafety for chemical plans
-            r_cfg = self.physics_config.get("routing_parameters", {})
+            # Tier 0 safety: Automatically add mandatory experts for chemical plans
             sif_chemical_threshold = r_cfg.get("sif_chemical_threshold", constants.ROUTER_SIF_THRESHOLD)
             is_chemical_plan = len(plan.all_reagents) > 0 or sif > sif_chemical_threshold
             
-            # Tier 0 safety: Automatically add mandatory experts for chemical plans
             mandatory_chemical = r_cfg.get("mandatory_experts_chemical", [constants.AGENT_KEY_TOXICOLOGIST, constants.AGENT_KEY_FIRE_SAFETY])
             raw_activated = result.get("activated_experts", [])
             activated = [k.replace("use_", "") for k in raw_activated]
@@ -112,12 +131,13 @@ Valid expert keys: {list(self.experts.keys())}
                         activated.append(exp)
             
             vision_thresh = r_cfg.get("vision_activation_threshold", 0.5)
-            if has_vision and "vision_guard" not in activated:
+            if has_vision and constants.AGENT_KEY_VISION not in activated:
                 if result.get("use_vision_guard") or sif > vision_thresh:
-                    activated.append("vision_guard")
+                    activated.append(constants.AGENT_KEY_VISION)
 
             active = ActiveAgents(
                 activated_experts=list(set(activated)),
+                is_fast_path=False,
                 reasoning=str(result.get("reasoning", "Semantic multi-agent routing."))
             )
             

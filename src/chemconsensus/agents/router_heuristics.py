@@ -20,8 +20,15 @@ class HazardHeuristic:
         """
         # Load from config if available
         r_cfg = (physics_config or {}).get("routing_parameters", {})
+        h_map = (physics_config or {}).get("hazard_severity_map", {})
+        
+        # Merge keywords from routing_parameters and hazard_severity_map
         high_kws = set(r_cfg.get("high_hazard_keywords", ["azide", "peroxide", "explosive", "toxic", "lethal", "cyanide"]))
+        high_kws.update([k.lower() for k in h_map.get("critical_keywords", [])])
+        high_kws.update([k.lower() for k in h_map.get("high_keywords", [])])
+
         mod_kws = set(r_cfg.get("moderate_hazard_keywords", ["acid", "base", "flammable", "corrosive", "oxidizer"]))
+        mod_kws.update([k.lower() for k in h_map.get("moderate_keywords", [])])
         
         w_high = r_cfg.get("weight_high", constants.ROUTER_HIGH_WEIGHT)
         w_mod = r_cfg.get("weight_medium", constants.ROUTER_MODERATE_WEIGHT)
@@ -31,10 +38,13 @@ class HazardHeuristic:
 
         all_text = (plan.title + " " + plan.objective).lower()
         reagent_names = []
-        for step in plan.steps:
-            for r in step.reagents:
-                reagent_names.append(r.name.lower())
-                all_text += " " + r.name.lower()
+        for r in plan.all_reagents:
+            if isinstance(r, dict):
+                name = r.get("name", "").lower()
+            else:
+                name = str(r).lower()
+            reagent_names.append(name)
+            all_text += " " + name
         
         # Check for high-hazard keywords
         if any(kw in all_text for kw in high_kws):

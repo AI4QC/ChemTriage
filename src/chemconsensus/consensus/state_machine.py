@@ -113,14 +113,24 @@ class ReviewState(BaseState):
             engine_override = next((c.split(":")[1].lower() for c in state_context.environment.additional_constraints if c.startswith("FORCE_ENGINE:")), None)
 
             # Initiate parallel tasks
+            if state_context.reagent_cache is None:
+                state_context.reagent_cache = protocol_context.reagent_cache
+
             c_task = protocol_context.calibrator.arun(plan)
             reagent_names = [r.name for r in plan.all_reagents]
-            p_task = asyncio.to_thread(state_context.reagent_cache.prefetch, reagent_names)
+            
+            if state_context.reagent_cache:
+                p_task = asyncio.to_thread(state_context.reagent_cache.prefetch, reagent_names)
+            else:
+                p_task = asyncio.sleep(0)
+            s_iterations = 1 if (state_context.active_agents and state_context.active_agents.is_fast_path) else protocol_context.config.monte_carlo_iterations
+            s_engine = "heuristic" if (state_context.active_agents and state_context.active_agents.is_fast_path) else engine_override
+
             s_task = run_simulation(
                 steps_data, 
                 m_total_g=plan_mass_g, 
-                iterations=protocol_context.config.monte_carlo_iterations,
-                engine=engine_override
+                iterations=s_iterations,
+                engine=s_engine
             )
             
             # Wait for all parallel tasks
@@ -135,6 +145,13 @@ class ReviewState(BaseState):
             else:
                 sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
             
+            # Tier 0 (Fast-Path) Bypass
+            if state_context.active_agents and state_context.active_agents.is_fast_path:
+                protocol_context.log("⚡ [Review] Fast-Path Bypass: Skipping Committee Review.", style="green")
+                state_context.reports = []
+                state_context.combined_report = protocol_context._merge_safety_reports([])
+                return ConsensusState.ARBITRATION
+
             # Committee Review
             state_context.reports = await protocol_context._committee_review(
                 plan=state_context.plan,
@@ -147,6 +164,7 @@ class ReviewState(BaseState):
             
             return ConsensusState.ARBITRATION
         except Exception as e:
+            protocol_context.log(f"🕵️ Safety review process halted: {e}", style="bold red")
             state_context.error = f"Review failed: {e}"
             return ConsensusState.ESCALATION
 
@@ -170,6 +188,17 @@ class ArbitrationState(BaseState):
                 raw = MockLLM.generate_arbiter_decision(plan_json, report_json, state_context.round_num)
                 parsed = protocol_context.arbiter.parse_json_response(raw)
                 arb_result = ConsensusResult(**parsed, rounds_taken=state_context.round_num, raw_response=raw)
+            elif state_context.active_agents and state_context.active_agents.is_fast_path:
+                # Fast-Path Arbitration: Skip LLM, issue immediate approval
+                from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
+                protocol_context.log("⚡ [Arbitration] Fast-Path Bypass: Generating Automatic Approval.", style="green")
+                arb_result = ConsensusResult(
+                    decision=ConsensusDecision.APPROVE,
+                    rounds_taken=state_context.round_num,
+                    arbiter_reasoning="Fast-Path: Auto-approved based on low Safety Importance Factor (SIF) and benign objective whitelist.",
+                    overall_confidence=1.0,
+                    physics_confidence=state_context.physics_confidence
+                )
             else:
                 # Arbiter Evaluation
                 arb_result = await protocol_context.arbiter.arun(
@@ -227,6 +256,7 @@ class ArbitrationState(BaseState):
             else:
                 return ConsensusState.ESCALATION
         except Exception as e:
+            protocol_context.log(f"🕵️ Arbitration failed: {e}", style="bold red")
             state_context.error = f"Arbitration failed: {e}"
             return ConsensusState.ESCALATION
 
