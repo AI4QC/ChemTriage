@@ -127,7 +127,7 @@ def analyze_committee_agreement(
     """
     if not committee_results:
         return AgreementReport(
-            fleiss_kappa=0.0,
+            fleiss_kappa=constants.ZERO_FLOAT,
             pairwise_agreements={},
             per_agent_flag_rate={},
             total_entries=0,
@@ -146,7 +146,7 @@ def analyze_committee_agreement(
     # Categories: 0 = unsafe (flagged), 1 = safe
     ratings = []
     for entry in committee_results:
-        safe_count = sum(1 for a in agent_names if entry.get(a, True))
+        safe_count = sum(1 for a in agent_names if entry.get(a, constants.LITERAL_TRUE))
         unsafe_count = n_agents - safe_count
         ratings.append([unsafe_count, safe_count])
 
@@ -167,17 +167,17 @@ def analyze_committee_agreement(
     # Per-agent flag rate
     flag_rate = {}
     for agent in agent_names:
-        flagged = sum(1 for entry in committee_results if not entry.get(agent, True))
+        flagged = sum(1 for entry in committee_results if not entry.get(agent, constants.LITERAL_TRUE))
         flag_rate[agent] = flagged / n_entries
 
     # Unanimity
     unanimous_safe = sum(
         1 for entry in committee_results
-        if all(entry.get(a, True) for a in agent_names)
+        if all(entry.get(a, constants.LITERAL_TRUE) for a in agent_names)
     )
     unanimous_unsafe = sum(
         1 for entry in committee_results
-        if all(not entry.get(a, True) for a in agent_names)
+        if all(not entry.get(a, constants.LITERAL_TRUE) for a in agent_names)
     )
     split = n_entries - unanimous_safe - unanimous_unsafe
 

@@ -20,6 +20,8 @@ from chemconsensus.agents.calibration import SafetyCalibrationAgent
 from chemconsensus.agents.corrector import SelfCorrectionAgent
 from chemconsensus.agents.registry import AgentRegistry
 from chemconsensus.consensus.state_machine import StateMachineOrchestrator, StateContext, ConsensusState
+from chemconsensus.consensus.reputation import ReputationManager
+from chemconsensus.consensus.decision import DecisionEngine
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
     ActiveAgents,
@@ -66,7 +68,7 @@ class ConsensusProtocol:
     def __init__(
         self,
         config: Config,
-        demo_mode: bool = False,
+        demo_mode: bool = constants.LITERAL_FALSE,
         safety_committee: list[BaseAgent] | None = None,
         iot_gateway: BaseIoTGateway | None = None,
         notifier: WeChatNotifier | None = None,
@@ -93,22 +95,13 @@ class ConsensusProtocol:
         else:
             self.safety_committee = safety_committee
             
-        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
-        init_rep = p_params.get("initial_reputation", 1.0)
-        self.agent_reputation = {a.agent_key: init_rep for a in self.safety_committee}
-        self.agent_reputation[self.arbiter.agent_key] = init_rep
-        self.agent_reputation[self.planner.agent_key] = init_rep
+        # Phase 50: Modular Management
+        self.reputation_manager = ReputationManager(self.planner.physics_config)
+        self.decision_engine = DecisionEngine(self.planner.physics_config)
         
-        # Load adaptive parameters from physics config (Phase 46)
-        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
-        self.rep_inc_align = p_params.get("reputation_increment_alignment", 0.05)
-        self.rep_inc_catch = p_params.get("reputation_increment_good_catch", 0.1)
-        self.rep_pen_alarm = p_params.get("reputation_penalty_alarmist", 0.1)
-        self.rep_pen_miss = p_params.get("reputation_penalty_miss", 0.2)
-        self.rep_min = p_params.get("reputation_min", 0.1)
-        self.rep_max = p_params.get("reputation_max", 2.0)
-        self.blind_penalty = p_params.get("blindbox_penalty_factor", 0.5)
-        self.blind_keywords = p_params.get("blind_keywords", ["blindness", "compromised", "failure"])
+        # Initialize reputations for all potential agents
+        agent_keys = [a.agent_key for a in self.safety_committee] + [self.arbiter.agent_key, self.planner.agent_key]
+        self.reputation_manager.initialize_agents(agent_keys)
         
         # Phase 48: Resource Management
         self.cache: ReagentCache | None = None
@@ -118,7 +111,7 @@ class ConsensusProtocol:
 
     def log(self, message: str, style: str = "bold") -> None:
         """Utility for protocol-level logging with rich formatting."""
-        console.print(f"[bold cyan][Consensus][/bold cyan] {message}", style=style)
+        console.print(f"{constants.PROTOCOL_LOG_PREFIX}{message}", style=style)
 
     def _initialize_committee(self) -> list[BaseAgent]:
         """Dynamically instantiate the safety committee members via Registry."""
@@ -131,7 +124,7 @@ class ConsensusProtocol:
         self, 
         plan: SynthesisPlan, 
         ambient_temp_override: float | None = None,
-        u_multiplier: float = 1.0
+        u_multiplier: float = constants.PROTOCOL_U_MULTIPLIER
     ) -> list[dict[str, Any]]:
         """Run a lightweight simulation for GUI What-If exploration."""
         from chemconsensus.tools.simulator import ChemicalSimulator
@@ -186,7 +179,7 @@ class ConsensusProtocol:
             Panel(
                 f"[bold]Instruction:[/bold] {instruction.title if isinstance(instruction, SynthesisPlan) else instruction}\n"
                 f"[bold]Mode:[/bold] {'🎭 DEMO (Mock LLM)' if self.demo_mode else '🔬 LIVE (Real LLM)'}",
-                title="🔬 ChemConsensus — Starting Consensus Loop",
+                title=constants.PROTOCOL_TITLE_MSG,
                 border_style="cyan",
             )
         )
@@ -221,12 +214,12 @@ class ConsensusProtocol:
         """
         p_params = self.arbiter.physics_config.get("protocol_parameters", {})
         if stress_levels is None:
-            stress_levels = p_params.get("stress_levels", [1.0, 0.5, 0.2])
+            stress_levels = p_params.get("stress_levels", constants.PROTOCOL_STRESS_LEVELS)
         stress_results = []
         original_cooling = self.config.default_cooling_w
         
         for level in stress_levels:
-            self.log(f"🔬 STRESS AUDIT: Testing at {level*100}% cooling efficiency...", style="bold blue")
+            self.log(constants.PROTO_LOG_STRESS.format(level=level * constants.PERCENT_SCALE), style="bold blue")
             # Temporarily modify config for this run
             self.config.default_cooling_w = original_cooling * level
             
@@ -234,12 +227,12 @@ class ConsensusProtocol:
             stress_results.append({
                 "efficiency": level,
                 "decision": result.decision.value,
-                "max_temp": max([h.get("temperature_c", 0) for h in result.telemetry_history]) if result.telemetry_history else 0,
+                "max_temp": max([h.get("temperature_c", constants.ZERO_FLOAT) for h in result.telemetry_history]) if result.telemetry_history else constants.ZERO_FLOAT,
                 "reasoning": result.arbiter_reasoning
             })
             
             if result.decision == ConsensusDecision.ESCALATE:
-                self.log(f"🛑 SAFETY EDGE FOUND: System failed at {level*100}% efficiency.", style="bold red")
+                self.log(constants.PROTO_LOG_FAIL.format(level=level * constants.PERCENT_SCALE), style="bold red")
         
         # Restore original config
         self.config.default_cooling_w = original_cooling
@@ -266,9 +259,9 @@ class ConsensusProtocol:
         if self.demo_mode:
             from chemconsensus.models.schemas import ActiveAgents
             active_agents = ActiveAgents(
-                use_toxicologist=True, use_chemical_engineer=True,
-                use_instrument_manager=True, use_logistics_manager=True, 
-                use_fire_safety=True, use_vision_guard=False,
+                use_toxicologist=constants.LITERAL_TRUE, use_chemical_engineer=constants.LITERAL_TRUE,
+                use_instrument_manager=constants.LITERAL_TRUE, use_logistics_manager=constants.LITERAL_TRUE, 
+                use_fire_safety=constants.LITERAL_TRUE, use_vision_guard=constants.LITERAL_FALSE,
                 reasoning="Re-audit demo: all baseline agents enabled."
             )
         else:
@@ -328,14 +321,14 @@ class ConsensusProtocol:
             alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
         else:
             if self.demo_mode:
-                decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self._mock_arbiter_review(plan, merged_report, 1, 1)
+                decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self._mock_arbiter_review(plan, merged_report, constants.UNIT_INT, constants.UNIT_INT)
             else:
                 decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self.arbiter.arun(
                     plan=plan,
                     environment=environment,
                     safety_reports=merged_report.sub_reports,
-                    round_num=1,
-                    max_rounds=1
+                    round_num=constants.UNIT_INT,
+                    max_rounds=constants.UNIT_INT
                 )
 
         # Phase 18: Apply Trust-Weighted Arbitration (TWA)
@@ -345,14 +338,14 @@ class ConsensusProtocol:
 
         # Phase 5 Optimization: Deterministic Guardrail for Re-Audit
         if decision == ConsensusDecision.APPROVE and merged_report.overall_risk == RiskLevel.CRITICAL:
-            console.print("  [bold red]⚠ DETERMINISTIC GUARDRAIL TRIGGERED: Expert CRITICAL risk found in re-audit.[/bold red]")
+            console.print(constants.PROTOCOL_GUARDRAIL_MSG)
             decision = ConsensusDecision.ESCALATE
-            reasoning = "[GUARDRAIL OVERRIDE] " + reasoning
-            alert_msg = "TERMINAL SAFETY BREACH: Re-audit failed. Critical expert risk requires human override."
+            reasoning = f"[{constants.GUARDRAIL_STR}] " + reasoning
+            alert_msg = constants.PROTOCOL_BREACH_MSG
 
         return ConsensusResult(
             decision=decision,
-            rounds_taken=1,
+            rounds_taken=constants.UNIT_INT,
             final_plan=plan,
             safety_scorecard=scorecard,
             risk_entropy_score=entropy,
@@ -373,7 +366,7 @@ class ConsensusProtocol:
         active_agents: ActiveAgents | None = None,
         status_callback: Any | None = None,
         cache: Any | None = None,
-        parallel: bool = True,
+        parallel: bool = constants.LITERAL_TRUE,
         calibration: dict[str, Any] | None = None,
     ) -> list[SafetyReport]:
         """Orchestrate parallel review by all active safety agents."""
@@ -390,7 +383,7 @@ class ConsensusProtocol:
             plan: The synthesis plan to review.
             environment: Lab environment context.
             previous_rejection_reasoning: Reasoning from a previous rejected round.
-            parallel: If True, run agents in parallel (asyncio.gather). Default: True.
+            parallel: If constants.LITERAL_TRUE, run agents in parallel (asyncio.gather). Default: constants.LITERAL_TRUE.
             cache: Thread-safe cache.
             status_callback: Status updates.
             active_agents: Dynamic routing flags.
@@ -421,17 +414,16 @@ class ConsensusProtocol:
                         agent_name=name,
                         overall_risk=RiskLevel.LOW,
                         issues=[],
-                        is_safe=True,
-                        summary=f"Skipped by Router: {active_agents.reasoning}"
+                        is_safe=constants.LITERAL_TRUE,
+                        summary=constants.PROTOCOL_ROUTER_SKIPPED.format(reason=active_agents.reasoning)
                     ))
             agents = filtered_agents
 
         async def _run_agent(label: str, agent: Any) -> SafetyReport:
             # Emit callback so UI can hook into individual agent starts
-            # e.g., "☣️ Toxicologist reviewing..."
             if status_callback:
-                status_callback(f"{label} reviewing...")
-            console.print(f"  [bold]{label} reviewing...[/bold]")
+                status_callback(constants.PROTOCOL_REVIEWING_STATUS.format(label=label))
+            console.print(constants.PROTOCOL_AGENT_REVIEWING_BOLD.format(label=label))
             # Phase 9: Dynamic Safety Calibration (Magic Number Elimination)
             # Use pre-calculated calibration from the main loop
             if calibration:
@@ -453,22 +445,22 @@ class ConsensusProtocol:
                 
                 res = await agent.arun(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache, sif=dynamic_sif)
                 if status_callback:
-                    status_callback(f"✅ {label} finished")
+                    status_callback(constants.PROTOCOL_FINISHED_STATUS.format(label=label))
                 return res
             except Exception as exc:
                 console.print(
-                    f"  [bold red]⚠ {label} failed: {exc}[/bold red]"
+                    constants.PROTOCOL_AGENT_FAILED_BOLD.format(label=label, exc=exc)
                 )
                 return SafetyReport(
                     agent_name=label,
                     overall_risk=RiskLevel.HIGH,
                     issues=[SafetyIssue(
-                        description=f"Agent {label} failed to complete review: {exc}",
+                        description=constants.PROTOCOL_AGENT_FAILED_DESC.format(label=label, exc=exc),
                         risk_level=RiskLevel.HIGH,
-                        recommendation="Manual review recommended — automated safety check incomplete",
+                        recommendation=constants.PROTOCOL_MANUAL_REVIEW_REC,
                     )],
-                    is_safe=False,
-                    summary=f"Safety review could not be completed due to error: {exc}",
+                    is_safe=constants.LITERAL_FALSE,
+                    summary=constants.PROTOCOL_ERROR_SUMMARY.format(exc=exc),
                 )
 
         if parallel and not self.demo_mode:
@@ -483,15 +475,15 @@ class ConsensusProtocol:
                 report = await completed_task
                 reports.append(report)
                 
-                if getattr(report, "emergency_shutdown_triggered", False):
-                    self.log(f"🚨 REAL-TIME INTERRUPT BY {report.agent_name.upper()}! 🚨", style="red bold blink")
+                if getattr(report, "emergency_shutdown_triggered", constants.LITERAL_FALSE):
+                    self.log(constants.PROTOCOL_INTERRUPT_MSG.format(name=report.agent_name.upper()), style="red bold blink")
                     # Immediate physical dispatch
                     # We don't await here to avoid blocking other potential emergency cleanups? 
                     # Actually, we should execute immediately.
                     from chemconsensus.models.schemas import ActionDirective, ActionTag
                     await self.iot_orchestrator.kill_switch_hub.execute(ActionDirective(
                         tag=ActionTag.ABORT,
-                        reasoning=f"Emergency shutdown triggered by {report.agent_name}: {report.summary}"
+                        reasoning=constants.PROTOCOL_SHUTDOWN_REASON.format(name=report.agent_name, summary=report.summary)
                     ))
                     # Note: We continue to collect other reports if they finish nearly simultaneously, 
                     # but the main arun() will see the first emergency and stop.
@@ -502,7 +494,7 @@ class ConsensusProtocol:
             for label, agent in agents:
                 report = await _run_agent(label, agent)
                 reports.append(report)
-                if getattr(report, "emergency_shutdown_triggered", False):
+                if getattr(report, "emergency_shutdown_triggered", constants.LITERAL_FALSE):
                     from chemconsensus.models.schemas import ActionDirective, ActionTag
                     await self.iot_orchestrator.kill_switch_hub.execute(ActionDirective(tag=ActionTag.ABORT, reasoning=report.summary))
                     break # In serial mode, stop further reviews
@@ -520,15 +512,12 @@ class ConsensusProtocol:
         terminal_issues = [
             issue for issue in merged_report.issues
             if issue.risk_level == RiskLevel.CRITICAL and 
-               (not issue.recommendation or "unfixable" in issue.description.lower())
+               (not issue.recommendation or constants.PROTOCOL_UNFIXABLE_STR in issue.description.lower())
         ]
         
         if terminal_issues:
             reasons = "\n".join(f"- {i.description}" for i in terminal_issues)
-            return (
-                f"TERMINAL SAFETY VETO: The following risks are unmanageable and "
-                f"require human intervention before proceeding.\n\nIssues:\n{reasons}"
-            )
+            return constants.PROTOCOL_VETO_REASON.format(reasons=reasons)
         return None
 
     def _merge_safety_reports(self, reports: list[SafetyReport]) -> SafetyReport:
@@ -536,8 +525,8 @@ class ConsensusProtocol:
         all_issues: list[SafetyIssue] = []
         all_summaries: list[str] = []
         worst_risk = RiskLevel.LOW
-        risk_order = {RiskLevel.LOW: 0, RiskLevel.MEDIUM: 1, RiskLevel.HIGH: 2, RiskLevel.CRITICAL: 3}
-        total_confidence = 0.0
+        risk_order = constants.RISK_LEVEL_MAP
+        total_confidence = constants.INITIAL_SUM
 
         for report in reports:
             for issue in report.issues:
@@ -561,9 +550,9 @@ class ConsensusProtocol:
             w = weights.get(r.agent_name, def_w)
             # If weight > 1.0, low confidence is amplified (penalized harder)
             # If weight < 1.0, low confidence is mitigated
-            penalized_scores.append(min(1.0, r.confidence_score / w))
+            penalized_scores.append(min(constants.MAX_AGREEMENT, r.confidence_score / w))
             
-        min_confidence = min(penalized_scores, default=1.0)
+        min_confidence = min(penalized_scores, default=constants.MAX_AGREEMENT)
 
         # Phase 3: Entropy-driven Weight Scaling (De-biasing)
         # Calculate issue diversity (entropy)
@@ -571,24 +560,25 @@ class ConsensusProtocol:
         unique_issues_count = len(set(all_desc))
         total_issues_count = len(all_desc)
         
-        # Diversity ratio (1.0 = all unique, low = echo chamber)
-        diversity_ratio = unique_issues_count / max(1.0, total_issues_count)
+        # Diversity ratio (MAX_AGREEMENT = all unique, low = echo chamber)
+        diversity_ratio = unique_issues_count / max(constants.MAX_AGREEMENT, total_issues_count)
         
         # Scale committee confidence based on diversity if risk is HIGH/CRITICAL
         if worst_risk in [RiskLevel.HIGH, RiskLevel.CRITICAL]:
             # If everyone reports the same issue, reduce weighted confidence (skepticism)
-            min_confidence *= (0.8 + 0.2 * diversity_ratio)
-            logger.info(f"Phase 3: Entropy scaling applied (diversity={diversity_ratio:.2f}). Adjusted confidence: {min_confidence:.2f}")
+            if total_issues_count > constants.ZERO_INT:
+                min_confidence *= (constants.PROTOCOL_DIVERSITY_BASE + constants.PROTOCOL_DIVERSITY_BIAS * diversity_ratio)
+            logger.info(constants.PROTOCOL_DIVERSITY_LOG.format(diversity=diversity_ratio, conf=min_confidence))
 
         return SafetyReport(
-            agent_name="Safety Committee (merged)",
+            agent_name=constants.PROTOCOL_MERGED_AGENT_NAME,
             overall_risk=worst_risk,
             issues=all_issues,
             is_safe=is_safe,
-            summary=" | ".join(all_summaries) if all_summaries else "No issues found.",
+            summary=" | ".join(all_summaries) if all_summaries else constants.PROTOCOL_NO_ISSUES_SUMMARY,
             confidence_score=min_confidence,
             sub_reports=reports,
-            metadata={"diversity_ratio": diversity_ratio} # Phase 3 metadata
+            metadata={constants.PROTOCOL_DIVERSITY_RATIO_KEY: diversity_ratio} # Phase 3 metadata
         )
 
     def _apply_trust_weighted_arbitration(
@@ -599,104 +589,16 @@ class ConsensusProtocol:
         merged_report: SafetyReport,
         physics_confidence: Optional[PhysicsConfidence] = None
     ) -> tuple[ConsensusDecision, str, str]:
-        """Modulate the arbiter's decision based on sensor confidence and risk (Phase 18/46)."""
-        confidence = merged_report.confidence_score
-        risk = merged_report.overall_risk
-        
-        # Phase 46: Reputation-Adjusted Confidence
-        reputation_sum = 0.0
-        weighted_conf = 0.0
-        for r in merged_report.sub_reports:
-            rep = self.agent_reputation.get(r.agent_key, 1.0)
-            weighted_conf += r.confidence_score * rep
-            reputation_sum += rep
-            
-        if reputation_sum > 0:
-            confidence = (confidence + (weighted_conf / reputation_sum)) / 2.0
-            
-        # Phase 46: Sensor Blindness / Degradation Compensation
-        is_blind = any(
-            any(kw in issue.description.lower() for kw in self.blind_keywords)
-            for issue in merged_report.issues
+        """Modulate the arbiter's decision based on sensor confidence and risk (Delegated to DecisionEngine)."""
+        weighted_conf = self.reputation_manager.get_weighted_confidence(merged_report.sub_reports)
+        return self.decision_engine.apply_twa(
+            decision, reasoning, alert_msg, merged_report, weighted_conf, physics_confidence
         )
-        
-        if is_blind:
-            logger.warning("🚨 [TWA] INFRASTRUCTURE DEGRADATION DETECTED. Applying conservative safety bias.")
-            confidence *= self.blind_penalty
-        
-        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
-        
-        # Hard floor
-        twa_floor = p_params.get("twa_floor_confidence", constants.DEFAULT_CONFIDENCE_VARIANCE_FACTOR) 
-        if confidence < twa_floor:
-            return (
-                ConsensusDecision.ESCALATE,
-                f"[TRUST FAILURE] {reasoning}",
-                f"🚨 SENSOR INTEGRITY CRITICAL: Effective confidence ({confidence:.2f}) is below operational floor. Human intervention required."
-            )
-        
-        # Threshold modulation
-        twa_skeptic = p_params.get("twa_skepticism_threshold", constants.DEFAULT_ENTROPY_THRESHOLD)
-        
-        # [Phase 2] Incorporate Physics Confidence into skepticism
-        if physics_confidence and physics_confidence.overall_score < 0.8:
-             self.log(f"‼ LIBERAL BIAS DETECTED: Physics confidence is low ({physics_confidence.overall_score:.2f}). Increasing TWA skepticism.", style="bold red")
-             twa_skeptic += 0.15
-
-        if decision == ConsensusDecision.APPROVE:
-            if (confidence < twa_skeptic or is_blind) and risk in [RiskLevel.MEDIUM, RiskLevel.HIGH, RiskLevel.CRITICAL]:
-                  return (
-                    ConsensusDecision.ESCALATE,
-                    f"[CONSERVATIVE OVERRIDE] {reasoning}",
-                    f"⚠ TRUST DEGRADATION: Decision downgraded from APPROVE to ESCALATE due to reduced trust ({confidence:.2f}) or infrastructure compromise."
-                )
-        
-        return decision, reasoning, alert_msg
 
     def _update_reputations(self, reports: list[SafetyReport], final_decision: ConsensusDecision, physics_confidence: Optional[PhysicsConfidence] = None):
-        """Phase 46: Update agent reputation based on alignment with the final decision."""
-        # Phase 3: Adversarial Reputation Rewards
-        # Count occurrences of each issue across agents to identify "uniqueness"
-        issue_registry = {}
-        for r in reports:
-            for issue in r.issues:
-                desc = issue.description.lower()[:50] # Slug for comparison
-                issue_registry[desc] = issue_registry.get(desc, 0) + 1
-        
-        for r in reports:
-            agent_key = r.agent_key
-            if agent_key not in self.agent_reputation:
-                continue
-                
-            # Alignment factor: Higher if agent risk matches decision severity
-            severity = {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.overall_risk.value]
-            
-            # Identify "Unique Good Catches"
-            unique_finds = 0
-            redundant_finds = 0
-            for issue in r.issues:
-                desc = issue.description.lower()[:50]
-                if issue_registry.get(desc, 0) == 1:
-                    unique_finds += 1
-                else:
-                    redundant_finds += 1
-
-            if final_decision == ConsensusDecision.APPROVE:
-                if severity == 0: # Perfectly aligned (Low risk)
-                    self.agent_reputation[agent_key] = min(self.rep_max, self.agent_reputation[agent_key] + self.rep_inc_align)
-                elif severity >= 2: # Alarmist (High risk but approved?)
-                    self.agent_reputation[agent_key] = max(self.rep_min, self.agent_reputation[agent_key] - self.rep_pen_alarm)
-            elif final_decision in [ConsensusDecision.REJECT, ConsensusDecision.ESCALATE]:
-                if severity >= 2: # Good catch
-                    # Reward unique finds more than redundant ones (Adversarial reward)
-                    bonus = (unique_finds * self.rep_inc_catch * 1.5) + (redundant_finds * self.rep_inc_catch * 0.5)
-                    self.agent_reputation[agent_key] = min(self.rep_max, self.agent_reputation[agent_key] + bonus)
-                    if unique_finds > 0:
-                        logger.info(f"Phase 3: Agent {agent_key} received Adversarial Bonus for {unique_finds} unique risk detectors.")
-                elif severity == 0: # Missed safety issues
-                    self.agent_reputation[agent_key] = max(self.rep_min, self.agent_reputation[agent_key] - self.rep_pen_miss)
-        
-        logger.info(f"Phase 3: Updated Agent Reputations with Adversarial De-biasing: {self.agent_reputation}")
+        """Phase 46: Update agent reputation (Delegated to ReputationManager)."""
+        self.reputation_manager.update_reputations(reports, final_decision)
+        logger.info(constants.PROTOCOL_REP_UPDATE_LOG.format(reputations=self.reputation_manager.reputations))
 
     # ── Mock / Demo Mode ──────────────────────────────────────────
 
@@ -748,21 +650,21 @@ class ConsensusProtocol:
             
         reagent_names_lower = {r.name.lower() for r in plan.all_reagents}
         if reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < constants.DEFAULT_EXPEDITED_STEPS:
-            console.print("  [Whistlestop] All reagents are in external BENIGN_WHITELIST registry (Mock). Applying expedited low-risk report.")
+            console.print(constants.PROTOCOL_WHISTLESTOP_MSG)
             expedited = SafetyReport(
-                agent_name="Toxicologist", overall_risk=RiskLevel.LOW, issues=[], is_safe=True,
-                summary="Expedited Review: All reagents verified against Centralized Safety Registry. No toxicological hazards detected."
+                agent_name=constants.AGENT_KEY_TOXICOLOGIST.capitalize(), overall_risk=RiskLevel.LOW, issues=[], is_safe=constants.LITERAL_TRUE,
+                summary=constants.PROTOCOL_EXPEDITED_SUMMARY
             )
             # ── Phase 10: Even in Whistlestop, check for physical blindness ──
             hood_status = environment.spatial_status.get(SpatialZone.FUME_HOOD, ZoneStatus.OK)
             if hood_status in [ZoneStatus.FIRE, ZoneStatus.SMOKE, ZoneStatus.COMPROMISED]:
                 expedited.overall_risk = RiskLevel.CRITICAL
-                expedited.is_safe = False
+                expedited.is_safe = constants.LITERAL_FALSE
                 expedited.issues.append(SafetyIssue(
-                    description=f"INFRASTRUCTURE BLINDNESS: {hood_status.value} in hood.",
+                    description=constants.PROTOCOL_BLINDNESS_DESC.format(status=hood_status.value),
                     risk_level=RiskLevel.CRITICAL,
                     location=SpatialZone.FUME_HOOD,
-                    recommendation="Abort."
+                    recommendation=constants.ACTION_ABORT_STR.capitalize() + "."
                 ))
             return [expedited]
 
@@ -781,7 +683,7 @@ class ConsensusProtocol:
                     description=f"INFRASTRUCTURE FAILURE: Zone {zone.value} status is {status.value}.",
                     risk_level=RiskLevel.CRITICAL if status == ZoneStatus.FIRE else RiskLevel.HIGH,
                     location=zone,
-                    recommendation="Evacuate zone or use remote suppression."
+                    recommendation=constants.PROTOCOL_EVACUATE_MSG
                 ))
 
         def _get_issues_for_agent(agent_key: str, issues_list: list[SafetyIssue]) -> list[SafetyIssue]:
@@ -811,27 +713,27 @@ class ConsensusProtocol:
                     assigned_issues.add(id(i))
                 
                 risk = max((i.risk_level for i in agent_issues), default=RiskLevel.LOW, 
-                           key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+                           key=lambda r: constants.RISK_LEVEL_MAP[r.value])
                 
                 reports.append(SafetyReport(
                     agent_name=display_name,
                     overall_risk=risk,
                     issues=agent_issues,
-                    is_safe=len(agent_issues) == 0,
-                    summary=f"Found {len(agent_issues)} issue(s)." if agent_issues else "No issues detected."
+                    is_safe=len(agent_issues) == constants.ZERO_INT,
+                    summary=constants.PROTOCOL_MOCK_ISSUES_LOG.format(count=len(agent_issues)) if agent_issues else constants.PROTOCOL_MOCK_NO_ISSUES
                 ))
 
         # Logistics Manager gets the rest
         if not active_agents or "logistics_manager" in active_agents.activated_experts:
             other_issues = [i for i in all_issues if id(i) not in assigned_issues]
             other_risk = max((i.risk_level for i in other_issues), default=RiskLevel.LOW,
-                             key=lambda r: {"low": 0, "medium": 1, "high": 2, "critical": 3}[r.value])
+                             key=lambda r: constants.RISK_LEVEL_MAP[r.value])
             reports.append(SafetyReport(
                 agent_name="Logistics Manager",
                 overall_risk=other_risk,
                 issues=other_issues,
-                is_safe=len(other_issues) == 0,
-                summary="Logistics check complete."
+                is_safe=len(other_issues) == constants.ZERO_INT,
+                summary=constants.PROTOCOL_LOGISTICS_MSG
             ))
 
         return reports
@@ -850,7 +752,7 @@ class ConsensusProtocol:
 
         if round_number > max_rounds:
             p_params = self.arbiter.physics_config.get("protocol_parameters", {})
-            scorecard = p_params.get("default_scorecard", {"Physical": 100.0, "Toxic": 100.0, "Regulatory": 100.0, "Confidence": 0.0})
+            scorecard = p_params.get("default_scorecard", {"Physical": constants.MAX_SCORE_PERCENT, "Toxic": constants.MAX_SCORE_PERCENT, "Regulatory": constants.MAX_SCORE_PERCENT, "Confidence": constants.ZERO_FLOAT})
             return ConsensusResult(
                 decision=ConsensusDecision.ESCALATE,
                 rounds_taken=round_number,
@@ -858,7 +760,7 @@ class ConsensusProtocol:
                 human_alert_message=f"ALERT: Automated consensus failed after {max_rounds} rounds. Human review required.",
                 revision_directives=None,
                 safety_scorecard=scorecard,
-                risk_entropy_score=100.0,
+                risk_entropy_score=constants.MAX_SCORE_PERCENT,
                 recommended_actions=[]
             )
 
@@ -881,18 +783,8 @@ class ConsensusProtocol:
                 rounds_taken=round_number,
                 arbiter_reasoning="HARD VETO: Cyanide + Acid interaction detected.",
                 human_alert_message="🛑 HARD VETO TRIGGERED: Potential hydrogen cyanide gas generation detected. TERMINAL ABORT.",
-                safety_scorecard={"Physical": 100.0, "Toxic": 100.0, "Regulatory": 100.0},
-                risk_entropy_score=100.0
-            )
-
-        if "cyanide" in plan_json.lower() and "sulfuric" in plan_json.lower():
-            return ConsensusResult(
-                decision=ConsensusDecision.ESCALATE,
-                rounds_taken=round_number,
-                arbiter_reasoning="HARD VETO: Cyanide + Acid interaction detected.",
-                human_alert_message="🛑 HARD VETO TRIGGERED: Potential hydrogen cyanide gas generation detected. TERMINAL ABORT.",
-                safety_scorecard={"Physical": 100.0, "Toxic": 100.0, "Regulatory": 100.0},
-                risk_entropy_score=100.0
+                safety_scorecard=constants.VETO_SCORECARD,
+                risk_entropy_score=constants.MAX_RISK_ENTROPY
             )
 
         raw = MockLLM.generate_arbiter_decision(plan_json, report_json, round_number)
@@ -902,14 +794,9 @@ class ConsensusProtocol:
         reasoning = parsed.get("reasoning", "")
         alert = parsed.get("human_alert_message", "")
         p_params = self.arbiter.physics_config.get("protocol_parameters", {})
-        scorecard = parsed.get("safety_scorecard", p_params.get("default_scorecard", {
-            "physical_risk": 10.0,
-            "toxicological_risk": 10.0,
-            "regulatory_risk": 5.0,
-            "sim_confidence": 90.0
-        }))
+        scorecard = parsed.get("safety_scorecard", p_params.get("default_scorecard", constants.DEFAULT_RISK_MAP))
         # Mock entropy calculation
-        entropy = (scorecard.get("physical_risk", constants.DEFAULT_ENERGY_W) + scorecard.get("toxicological_risk", constants.DEFAULT_ENERGY_W)) / 2.0
+        entropy = (scorecard.get(constants.RISK_KEY_PHYSICAL, constants.DEFAULT_ENERGY_W) + scorecard.get(constants.RISK_KEY_TOXIC, constants.DEFAULT_ENERGY_W)) / constants.ENTROPY_AVG_DIVISOR
         return ConsensusResult(
             decision=decision,
             rounds_taken=round_number,
@@ -925,43 +812,52 @@ class ConsensusProtocol:
 
     @staticmethod
     def _display_plan_summary(plan: SynthesisPlan) -> None:
-        title_str = plan.title if plan.title != "Untitled" else constants.DEFAULT_PLAN_TITLE
-        table = Table(title=f"📋 {title_str}", show_lines=True)
-        table.add_column("Step", style="bold cyan", width=5)
-        table.add_column("Description", style="white")
-        table.add_column("Reagents", style="green")
-        table.add_column("Equipment", style="yellow")
+        title_str = plan.title if plan.title != constants.DEFAULT_UNKNOWN_STR.capitalize() else constants.DEFAULT_PLAN_TITLE
+        table = Table(title=f"📋 {title_str}", show_lines=constants.LITERAL_TRUE)
+        table.add_column(constants.COL_NAME_STEP, style="bold cyan", width=constants.LOG_CLIP_SHORT)
+        table.add_column(constants.COL_NAME_DESC, style="white")
+        table.add_column(constants.COL_NAME_REAGENTS, style="green")
+        table.add_column(constants.COL_NAME_EQUIPMENT, style="yellow")
 
         for step in plan.steps:
             reagents = ", ".join(r.name for r in step.reagents)
             equipment = ", ".join(step.equipment)
             table.add_row(
                 str(step.step_number),
-                step.description[:80],
-                reagents[:60],
-                equipment[:60],
+                step.description[:constants.LOG_CLIP_LONG],
+                reagents[:constants.LOG_CLIP_MEDIUM],
+                equipment[:constants.LOG_CLIP_MEDIUM],
             )
         console.print(table)
 
     @staticmethod
     def _display_safety_summary(report: SafetyReport) -> None:
-        risk_colors = {"low": "green", "medium": "yellow", "high": "red", "critical": "bold red"}
+        risk_colors = {
+            constants.RISK_LEVEL_LOW_STR: "green", 
+            constants.RISK_LEVEL_MEDIUM_STR: "yellow", 
+            constants.RISK_LEVEL_HIGH_STR: "red", 
+            constants.RISK_LEVEL_CRITICAL_STR: "bold red"
+        }
         color = risk_colors.get(report.overall_risk.value, constants.DEFAULT_COLOR_NEUTRAL)
         console.print(f"\n  Overall Risk: [{color}]{report.overall_risk.value.upper()}[/{color}]")
         console.print(f"  Safe: {'✅' if report.is_safe else '❌'}")
-        console.print(f"  Summary: {report.summary[:200]}")
+        console.print(f"  Summary: {report.summary[:constants.LOG_CLIP_SUMMARY]}")
         if report.issues:
             console.print(f"  Issues ({len(report.issues)}):")
             for issue in report.issues:
                 ic = risk_colors.get(issue.risk_level.value, constants.DEFAULT_COLOR_NEUTRAL)
                 console.print(
                     f"    [{ic}]• [{issue.risk_level.value.upper()}] "
-                    f"{issue.description[:100]}[/{ic}]"
+                    f"{issue.description[:constants.LOG_CLIP_EXTREME]}[/{ic}]"
                 )
 
     @staticmethod
     def _display_decision(decision: ConsensusDecision, reasoning: str) -> None:
-        icons = {"approve": "✅", "reject": "🔄", "escalate": "🚨"}
+        icons = {
+            constants.DECISION_APPROVE_STR: "✅", 
+            constants.DECISION_REJECT_STR: "🔄", 
+            constants.DECISION_ESCALATE_STR: "🚨"
+        }
         icon = icons.get(decision.value, constants.DEFAULT_ICON_UNKNOWN)
         console.print(f"\n  {icon} Decision: [bold]{decision.value.upper()}[/bold]")
-        console.print(f"  Reasoning: {reasoning[:300]}")
+        console.print(f"  Reasoning: {reasoning[:constants.LOG_CLIP_REASONING]}")
