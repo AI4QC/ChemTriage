@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from enum import Enum
 from typing import Any, Dict, List, Optional, Union
 
@@ -81,6 +82,20 @@ class ActionDirective(BaseModel):
     protocol: str = Field(default="mqtt", description="Hardware protocol (e.g., 'mqtt', 'zigbee')")
     metadata: Dict[str, Any] = Field(default_factory=dict, description="Action-specific parameters")
     reasoning: str = Field(default="", description="Why this action was triggered")
+
+class Telemetry(BaseModel):
+    """Real-time sensor data from the laboratory."""
+    timestamp: float = Field(default_factory=time.time)
+    temperature_c: float = Field(description="Measured temperature in Celsius")
+    pressure_bar: float = Field(description="Measured pressure in bar")
+    total_mass_g: float | None = Field(default=None, description="Total system mass in grams")
+    heater_power_w: float | None = Field(default=None, description="Current heater output in Watts")
+    cooling_power_w: float | None = Field(default=None, description="Current cooling output in Watts")
+    inlet_flow_ml_min: float | None = Field(default=None, description="Measured inlet flow rate")
+    outlet_flow_ml_min: float | None = Field(default=None, description="Measured outlet flow rate")
+    status: str = Field(default="RUNNING")
+    sensor_entropy: float = Field(default=0.0)
+    spatial_status: Dict[SpatialZone, ZoneStatus] = Field(default_factory=dict)
 
 # === Core Models ===
 

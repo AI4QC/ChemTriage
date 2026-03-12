@@ -12,7 +12,8 @@ from chemconsensus import constants
 from chemconsensus.iot.kill_switch import IoTKillSwitchHub
 from chemconsensus.iot.digital_twin import DigitalTwin
 from chemconsensus.iot.sentinel import Sentinel
-from chemconsensus.models.schemas import ActionDirective, ActionTag, SentinelStatus, SpatialZone, ZoneStatus
+from chemconsensus.iot.hardware_vitals import HardwareVitals
+from chemconsensus.models.schemas import ActionDirective, ActionTag, SentinelStatus, SpatialZone, ZoneStatus, Telemetry
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +26,7 @@ class IoTOrchestrator:
         self.kill_switch_hub = IoTKillSwitchHub(iot_gateway)
         self.digital_twin = DigitalTwin(config)
         self.sentinel = Sentinel(self.digital_twin, self.kill_switch_hub)
+        self.vitals = HardwareVitals(getattr(self.digital_twin, "physics_config", None))
         self._active_interventions: list[ActionDirective] = []
 
     async def start(self):
@@ -60,6 +62,24 @@ class IoTOrchestrator:
         environment.temperature_celsius = latest["temp"]
         environment.pressure_bar = latest["pressure"]
         
+        # Phase 4: Hardware Health Sentinel Cross-Validation
+        telemetry_obj = Telemetry(
+            temperature_c=latest["temp"],
+            pressure_bar=latest["pressure"],
+            status=latest["status"],
+            sensor_entropy=latest.get("sensor_entropy", 0.0),
+            spatial_status=latest.get("spatial_status", {}),
+            # In a real system, these would come from the IoT Gateway
+            total_mass_g=latest.get("total_mass_g"),
+            heater_power_w=latest.get("heater_power_w"),
+            cooling_power_w=latest.get("cooling_power_w")
+        )
+        self.vitals.update(telemetry_obj)
+        vitals_actions = self.vitals.validate_physics()
+        if vitals_actions:
+            logger.warning(f"🚨 HARDWARE VITALS ALERT: {vitals_actions[0].reasoning}")
+            await self.execute_actions(vitals_actions)
+
         return latest
 
     async def execute_actions(self, actions: list[ActionDirective]):
