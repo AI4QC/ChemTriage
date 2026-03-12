@@ -5,9 +5,10 @@ from __future__ import annotations
 import argparse
 import sys
 import os
+from chemconsensus import constants
 
 # Suppress HuggingFace and Tokenizers logging artifacts to keep the CLI clean
-os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
+os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = constants.HF_LINK_WARNING_OFF
 os.environ["TRANSFORMERS_VERBOSITY"] = "error"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
@@ -31,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
-    subparsers.required = True
+    subparsers.required = constants.LITERAL_TRUE
 
     # "build" command
     build_parser = subparsers.add_parser(

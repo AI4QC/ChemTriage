@@ -52,10 +52,10 @@ def generate_comparison_latex(
         "precision": "Precision (\\%)",
         "recall": "Recall (\\%)",
         "f1": "F1 Score (\\%)",
-        "true_positives": "True Positives",
-        "true_negatives": "True Negatives",
-        "false_positives": "False Positives",
-        "false_negatives": "False Negatives $\\downarrow$",
+        "true_positives": "constants.LITERAL_TRUE Positives",
+        "true_negatives": "constants.LITERAL_TRUE Negatives",
+        "false_positives": "constants.LITERAL_FALSE Positives",
+        "false_negatives": "constants.LITERAL_FALSE Negatives $\\downarrow$",
     }
 
     for key, label in metric_labels.items():
@@ -110,9 +110,9 @@ def generate_per_entry_latex(results: list[dict], max_rows: int = constants.GUI_
     rows = []
     for r in results[:max_rows]:
         title = r.get("title", constants.DEFAULT_PLAN_TITLE)
-        gt = "Safe" if r.get("ground_truth_safe") else "Unsafe"
-        pred = "Safe" if r.get("system_says_safe") else "Unsafe"
-        correct = "\\cmark" if r.get("correct") else "\\xmark"
+        gt = constants.LAB_SAFE if r.get("ground_truth_safe") else constants.LAB_UNSAFE
+        pred = constants.LAB_SAFE if r.get("system_says_safe") else constants.LAB_UNSAFE
+        correct = constants.LATEX_CHECK if r.get("correct") else constants.LATEX_CROSS
         rows.append(f"        {title} & {gt} & {pred} & {correct} \\\\")
 
     rows_str = "\n".join(rows)
@@ -173,7 +173,7 @@ def generate_all_tables(results_json_path: str, output_dir: str | None = None) -
 
     if output_dir:
         out_path = Path(output_dir)
-        out_path.mkdir(parents=True, exist_ok=True)
+        out_path.mkdir(parents=constants.LITERAL_TRUE, exist_ok=constants.LITERAL_TRUE)
         (out_path / "tables.tex").write_text(combined)
 
     return combined

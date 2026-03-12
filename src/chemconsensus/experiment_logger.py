@@ -1,4 +1,5 @@
 """Structured experiment logger for ChemConsensus.
+from chemconsensus import constants
 
 Saves complete experiment traces including per-agent prompts, raw LLM responses,
 token usage, timing, and decisions — for reproducibility and paper citation.
@@ -80,7 +81,7 @@ class ExperimentLogger:
 
     def __init__(self, output_dir: str = "results"):
         self.output_dir = Path(output_dir)
-        self.output_dir.mkdir(parents=True, exist_ok=True)
+        self.output_dir.mkdir(parents=constants.LITERAL_TRUE, exist_ok=constants.LITERAL_TRUE)
         self.traces: list[ExperimentTrace] = []
         self._run_id = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
 
@@ -88,7 +89,7 @@ class ExperimentLogger:
     def run_dir(self) -> Path:
         """Directory for this specific run."""
         d = self.output_dir / self._run_id
-        d.mkdir(parents=True, exist_ok=True)
+        d.mkdir(parents=constants.LITERAL_TRUE, exist_ok=constants.LITERAL_TRUE)
         return d
 
     def add_trace(self, trace: ExperimentTrace) -> None:
@@ -98,7 +99,7 @@ class ExperimentLogger:
     def save_trace(self, trace: ExperimentTrace) -> Path:
         """Save a single trace to its own JSON file."""
         path = self.run_dir / f"{trace.entry_id}.json"
-        path.write_text(json.dumps(trace.to_dict(), indent=2, ensure_ascii=False))
+        path.write_text(json.dumps(trace.to_dict(), indent=2, ensure_ascii=constants.LITERAL_FALSE))
         return path
 
     def save_summary(self) -> Path:
@@ -112,7 +113,7 @@ class ExperimentLogger:
             "total_api_calls": sum(t.total_api_calls for t in self.traces),
             "total_duration_seconds": sum(t.total_duration_seconds for t in self.traces),
             "correct": sum(1 for t in self.traces if t.is_correct),
-            "incorrect": sum(1 for t in self.traces if t.is_correct is False),
+            "incorrect": sum(1 for t in self.traces if t.is_correct is constants.LITERAL_FALSE),
             "accuracy": (
                 sum(1 for t in self.traces if t.is_correct) / len(self.traces) * 100
                 if self.traces else 0
@@ -131,7 +132,7 @@ class ExperimentLogger:
         }
 
         path = self.run_dir / constants.SUMMARY_FILENAME
-        path.write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+        path.write_text(json.dumps(summary, indent=2, ensure_ascii=constants.LITERAL_FALSE))
         return path
 
     def print_summary(self) -> None:

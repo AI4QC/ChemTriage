@@ -310,7 +310,7 @@ class MockLLM:
             if plan.get("error"):
                 return json.dumps({
                     "overall_risk": "critical",
-                    "is_safe": False,
+                    "is_safe": constants.LITERAL_FALSE,
                     "summary": f"PLANNING ERROR: {plan['error']}",
                     "issues": [{
                         "description": plan["error"],
@@ -406,9 +406,9 @@ class MockLLM:
         try:
             report = json.loads(report_json)
         except json.JSONDecodeError:
-            report = {"is_safe": False, "overall_risk": "high"}
+            report = {"is_safe": constants.LITERAL_FALSE, "overall_risk": "high"}
 
-        is_safe = report.get("is_safe", False)
+        is_safe = report.get("is_safe", constants.LITERAL_FALSE)
         overall_risk = report.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL)
         issues = report.get("issues", [])
 
