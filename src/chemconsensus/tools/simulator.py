@@ -442,10 +442,54 @@ class Gfn2XTBEngine(BasePhysicsEngine):
             return HeuristicEngine().predict_stability_score(smiles, physics_config)
 
     def predict_enthalpy_delta(self, equation: str) -> float:
-        """Anchored Enthalpy based on MMFF94 energy differences (scaled to kJ/mol)."""
-        heuristic_val = HeuristicEngine().predict_enthalpy_delta(equation)
-        # Use a fidelity factor to reflect increased sensitivity to strain
-        return heuristic_val * 1.2
+        """Anchored Enthalpy based on MMFF94 energy differences (scaled to kJ/mol).
+        
+        This attempts to sum the MMFF94 energies of products and subtract reactants.
+        """
+        try:
+            from rdkit import Chem
+            from rdkit.Chem import AllChem
+            
+            # Simple parser for "A + B -> C + D"
+            if "->" not in equation:
+                return HeuristicEngine().predict_enthalpy_delta(equation)
+                
+            parts = equation.split("->")
+            reactants = [p.strip().split()[-1] for p in parts[0].split("+")]
+            products = [p.strip().split()[-1] for p in parts[1].split("+")]
+            
+            def get_energy(name):
+                # Try to get SMILES
+                smi = name # In this context, name is often already SMILES or name
+                mol = Chem.MolFromSmiles(smi)
+                if not mol: return 0.0
+                mol = Chem.AddHs(mol)
+                AllChem.EmbedMolecule(mol, randomSeed=42)
+                mp = AllChem.MMFFGetMoleculeProperties(mol)
+                ff = AllChem.MMFFGetMoleculeForceField(mol, mp)
+                if ff:
+                    ff.Minimize()
+                    return ff.CalcEnergy()
+                return 0.0
+
+            r_energy = sum(get_energy(r) for r in reactants)
+            p_energy = sum(get_energy(p) for p in products)
+            
+            # MMFF94 energy is in kcal/mol, convert diff to kJ/mol (1 kcal = 4.184 kJ)
+            # This is a very rough approximation of dH_rxn
+            diff_kcal = p_energy - r_energy
+            
+            # Heuristic adjustment: if LLM/Heuristic predicts highly exothermic, 
+            # we anchor to that but add structural variance.
+            h_val = HeuristicEngine().predict_enthalpy_delta(equation)
+            
+            anchor_val = h_val + (diff_kcal * 4.184)
+            logger.info(f"Physics-Anchored Enthalpy ({equation}): {anchor_val:.2f} kJ/mol (Diff_MMFF: {diff_kcal:.2f} kcal/mol)")
+            return anchor_val
+            
+        except Exception as e:
+            logger.error(f"MMFF94 Enthalpy calculation failed: {e}")
+            return HeuristicEngine().predict_enthalpy_delta(equation)
 
 class EngineRegistry:
     """Registry for physics engines."""
