@@ -1,74 +1,132 @@
 # 🧪 Chemist's Guide to ChemConsensus
 
-Welcome to ChemConsensus! This guide is designed for experimentalists and lab managers who want to use the system's safety features without diving into the source code.
+Welcome to ChemConsensus! This guide is designed for experimentalists, lab managers, and safety officers who want to use the system's safety features without diving into the source code.
+
+---
 
 ## 🧭 What is ChemConsensus?
-Think of ChemConsensus as a **Safety Peer-Review Committee** that lives in your computer. When you propose a synthesis plan, eight specialized AI "experts" (Toxicologists, Engineers, Logistics Managers, etc.) debate the plan to ensure you don't encounter unexpected explosions, toxic releases, or equipment failures.
+
+Think of ChemConsensus as a **Safety Peer-Review Committee** that lives in your computer. When you propose a synthesis plan, eight specialized AI "experts" debate the plan to ensure you don't encounter unexpected explosions, toxic releases, or equipment failures.
+
+Unlike traditional safety checklists, ChemConsensus doesn't just look for keywords; it **understands the chemistry** and **simulates the physics** of your reaction.
+
+---
+
+## 🏛️ Meet the Safety Committee
+
+The committee consists of specialized agents, each with a specific "doctorate" in lab safety:
+
+- **☣️ The Toxicologist**: Interfaces with **PubChem** and GHS databases. They monitor LD50 values, reactivity profiles, and cumulative toxicity.
+- **🔥 The Chemical Engineer**: The "physics lead." They run the **Digital Twin** simulations to predict temperature spikes (exotherms) and thermal runaway risks.
+- **⚙️ The Instrument Manager**: Knows your lab's equipment. They will flag if you're attempting a high-pressure reaction in a standard round-bottom flask.
+- **📦 The Logistics Manager**: Monitors reagent storage and compatibility. They watch out for "hidden" risks, like storing acids near cyanides.
+- **🛡️ The Red-Team Sentinel**: A "devil's advocate" whose only job is to try and find a way your plan could fail or bypass safety rules.
+- **⚖️ The Arbiter**: The "Chief Safety Officer." They weigh the opinions of all experts and render the final verdict based on the **Trust-Weighted Consensus**.
+
+---
+
+## 🚦 The Triage System: 4-Tier Routing
+
+To keep your lab efficient, the system uses **Tiered Routing**. It automatically triage's your plan based on a **Safety Importance Factor (SIF)**—a score from 0.0 to 1.0 calculated from the inherent hazards of your chemicals.
+
+```mermaid
+graph TD
+    Plan[Synthesis Plan] --> Router{Router Agent}
+    Router -- "SIF < 0.1 (Benign)" --> Tier0[Tier 0: Fast-Path]
+    Router -- "SIF < 0.3 (Low Risk)" --> Tier1[Tier 1: Lite-Path]
+    Router -- "SIF < 1.1 (Standard)" --> Tier2[Tier 2: Standard Committee]
+    Router -- "SIF >= 1.1 (High Risk)" --> Tier3[Tier 3: Extreme Defense]
+
+    Tier0 --> Approve[Auto-Approve]
+    Tier1 --> Toxicologist[Toxicologist Audit]
+    Tier2 --> FullCommittee[Full Agent Debate]
+    Tier3 --> RedTeam[Full Committee + Red-Team Audit]
+```
+
+### Which Tier am I in?
+
+- **Tier 0 (Fast-Path)**
+: For baseline benign tasks (e.g., making a saline solution or diluting ethanol). Bypasses the full committee to save time.
+- **Tier 1 (Lite-Path)**: For low-risk optimizations. Only the Toxicologist reviews the plan.
+- **Tier 2 (Standard)**: The default for most research. Triggers a full debate between all relevant experts.
+- **Tier 3 (Extreme)**: Triggered for highly energetic or deceptive plans. Includes an adversarial "stress test" by the Red-Team.
+
+---
+
+## 🔬 High-Fidelity Physics: The "Digital Twin"
+
+ChemConsensus doesn't just guess; it simulates. The **Chemical Engineer** agent uses a high-fidelity physics pipeline to understand your reaction:
+
+1. **3D Geometry Optimization (MMFF94)**: The system build a 3D model of your reagents to understand their spatial arrangement.
+2. **Quantum Calculations (xTB)**: It uses semi-empirical quantum mechanics to calculate the actual energy released (**ΔH**) at every step.
+3. **Power Density Tracking**: It monitors exactly how many **Watts per milliliter** your reaction will generate. If it exceeds your laboratory's cooling capacity (defined in `governance.json`), the plan is rejected.
+
+> [!TIP]
+> **Addition Rates Matter**: If you tell the system "Add 50mL of acid slowly over 10 minutes," it will simulate a manageable heat curve. If you just say "Mix reagents," it assumes a "dump" addition and may flag it as a thermal runaway risk.
+
+---
 
 ---
 
 ## 📊 Understanding Your Safety Report
 
-When you run a plan through the system, you will receive a **Consensus Result**. Here is how to read it:
+When you run a plan, you get a **Consensus Result**:
 
-### 1. The Decision
-- **✅ APPROVE**: The plan is safe under current lab conditions.
-- **🔄 REJECT**: The plan has safety gaps. Look at the `Revision Directives` to see what needs to be added (e.g., "Add an ice bath").
-- **🚨 ESCALATE**: The risk is too high or the experts disagree. **Stop and consult a human Safety Officer.**
+### 1. The Verdict
 
-### 2. Risk Entropy Score (0 - 100)
-This is your "Danger Meter":
-- **0 - 20 (Low)**: Routine experiment.
-- **21 - 50 (Moderate)**: Standard hazards present; follow SOPs.
-- **51 - 80 (High)**: Significant energetic or toxic potential. Requires expert supervision.
-- **81 - 100 (Critical)**: **Danger.** Do not proceed.
+- **✅ APPROVE**
+: Proceed with standard precautions.
+- **🔄 REJECT**: Stop. The plan is unsafe. Look at the `Revision Directives` for specific fix instructions (e.g., "Step 3: Must add a reflux condenser").
+- **🚨 ESCALATE**: The experts are split. **A human Safety Officer must manually sign off.**
 
-### 3. The Digital Twin & Experience Learning
-The system simulates your reaction in a "Virtual Reactor" to track temperature and pressure trajectories.
-- **Dynamic Kinetics**: The simulator now accounts for your **Addition Rate** ($mL/min$). Pouring a reagent all at once will trigger a much higher risk score than a slow titration.
-- **Experience Learning**: If a specific reaction has been simulated or performed before, the system retrieves that "Thermal Profile" to improve current prediction accuracy.
-- **Calibration**: The system automatically adjusts its heat transfer models based on real-world sensor feedback.
+### 2. Risk Entropy Score
 
----
+Think of this as your "Danger Meter":
 
-## 🛡️ Industrial-Grade Failsafes
-
-Beyond the AI experts, ChemConsensus includes "Steel-Core" deterministic safety layers:
-
-- **External Watchdog**: A standalone monitor process watches the system. If the AI "hangs" or the computer crashes, the Watchdog detects the silence and triggers an immediate laboratory-wide **Emergency Stop**.
-- **The Sentinel (Reflex Circuit)**: For clear physical breaches (e.g., temperature spiking > 100°C in a 50°C reaction), a sub-millisecond reflex circuit triggers an abort *before* the LLM even finishes reading the plan.
-- **Hard Hardware Veto**: Certain chemical patterns (explosive motifs) trigger an instant hardware-level block that cannot be overridden by AI reasoning.
-- **Multimodal Environmental Awareness**: With GPT-4o/Gemini 3.1, the system now monitors **Audio** (acoustic runaway detection) and **Video** (visual consistency) in real-time. If you hear a "hissing" sound or see a color change not in the plan, the system reacts in milliseconds.
+- **0–20**
+: Routine.
+- **21–50**: Moderate. Follow standard operating procedures (SOPs).
+- **51–80**: High. Energetic or toxic potential. Requires PI supervision.
+- **81–100**: **CRITICAL.** Do not proceed. The risk of accident is statistically certain.
 
 ---
 
-## 👂 Multimodal Safety (Vision & Audio)
+## 🛡️ "Absolute Zero" Governance
 
-ChemConsensus isn't just "reading" your plan; it's **Watching** and **Listening**:
-1. **Visual Consistency**: VisionGuard ensures the physical sequence matches the approved plan (e.g., verifying you actually put the ice bath in place).
-2. **Acoustic Watchdog**: The system listens for high-frequency acoustic emissions (stress in glass, boiling, hissing) which often precede a thermal runaway by several seconds.
-3. **Safety Response**: If an anomaly is heard/seen, the system triggers a `PURGE` or `ABORT` action before the thermal lag reaches your temperature sensors.
+The defining feature of ChemConsensus is its **Transparent Governance**. We follow the **Absolute Zero** principle: **No safety rules are hidden in the code.**
 
----
+Everything the AI uses to judge you is stored in two human-readable files:
+1.  **`governance.json`**: Contains your lab's "Policy"—what temperature is too high, what toxicity level is forbidden, etc.
+2.  **`physics_engine.json`**: Contains the "Science"—boiling points, explosive motifs (SMARTS patterns), and chemical compatibility matrices.
 
-## 🖥️ Using the Laboratory Dashboard (GUI)
-...
-
-Most chemists will interact with the system via the **Laboratory Governance GUI**.
-
-1. **Input Your Plan**: Type your synthesis steps in plain English.
-2. **Current Lab State**: The dashboard pulls live data (Temperature, Humidity, Fume Hood status). Ensure these match your actual bench.
-3. **Adversarial View**: You can see exactly which expert is worried about which step.
-4. **Iterate**: If the system rejects a plan, modify your steps based on its advice and re-run the audit.
+**You (the chemist) can audit these files at any time to see exactly why the system said "No."**
 
 ---
 
-## 👑 Master Researcher Mode
-If you are a senior researcher with specialized expertise, the system can be put into **Master Mode**. 
-- This reduces "false alarm" rejections for complex but controlled reactions.
-- **Note**: This does NOT bypass lethal or explosive risks—it simply trusts your ability to manage known moderate hazards.
+## 👂 Multimodal Awareness (Watching & Listening)
+
+If your lab is equipped with cameras and microphones, the system provides an active safety layer:
+
+- **VisionGuard**
+  : Uses AI vision to verify you've actually set up the equipment you promised (e.g., "Is there actually an ice bath on the bench?").
+- **Acoustic Watchdog**
+  : Listens for the high-frequency "hissing" or "clinking" that precedes glass failure or thermal runaway.
 
 ---
 
-## 🛡️ Safety First
-Remember: **ChemConsensus is an advisor, not a supervisor.** Always trust your professional intuition and actual lab sensors over AI predictions.
+## 🔍 Case Study: The Nitration Reflex
+
+**Scenario**: A chemist proposes a rapid nitration of an organic substrate.
+
+- **The Proposal**: "Add fuming nitric acid to the substrate in one portion at room temperature."
+- **The Committee's Reaction**:
+  - **Chemical Engineer**: REJECT. Simulation shows an instantaneous exotherm of +120°C, exceeding the reactor's cooling capacity.
+  - **Toxicologist**: REJECT. High risk of NOx fume production.
+  - **Arbiter**: FINAL VERDICT: **REJECT**.
+- **The Revision Directive**: "Must add acid dropwise over 60 minutes. Maintain internal temperature below 5°C with an external ice-salt bath."
+- **The Result**: The revised plan is **APPROVED** with a Risk Entropy score of 15.
+
+---
+
+## 🛡️ Safety Final Word
+**ChemConsensus is an advisor, not a supervisor.** It is a tool to help you spot the "invisible" risks in complex chemistry. Always trust your professional intuition and physical sensors over any AI prediction.

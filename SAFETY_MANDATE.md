@@ -1,61 +1,71 @@
-# 🧪 ChemConsensus: Lab Deployment Safety Mandate (HKUST)
+# 🧪 ChemConsensus: Lab Deployment Safety Mandate
 
 ## ⚠️ CRITICAL DISCLAIMER
 
 This system is an **Autonomous Safety Alignment Tool**. While it employs a multi-agent adversarial framework and physical physics simulation (Digital Twin), it is **NOT** a replacement for professional safety oversight.
 
-**Deployment at HKUST or any research facility REQUIRES a qualified safety officer to review all final "APPROVED" plans.**
+**Deployment in any research facility REQUIRES a qualified safety officer to review all final "APPROVED" plans.**
 
 ---
 
-**🛡️ Safety Outcome: Defense-in-Depth**
+## 🛡️ Defense-in-Depth Architecture
 
-The system ensures your safety via three layers of protection:
+ChemConsensus protects the lab through three distinct, overlapping layers:
 
-1. **MECHANISTIC VETO (Physics First)**: If our physics engine detects an explosion-prone molecular motif (like Azides or Peroxides), it triggers a **Hard Veto**. This is fixed in science and cannot be argued away.
-2. **ADVERSARIAL CONSENSUS (Expert Debate)**: Your plan is reviewed by cross-disciplinary AI agents. If any expert feels there is a risk, the system favors caution.
-3. **HARDWARE KILL-SWITCH & WATCHDOG**: If a real-world sensor breaches safety limits (Temp > 80°C), or if the **Distributed Watchdog** detects a software hang, an emergency stop signal is sent to immediately abort the process.
+### 1. MECHANISTIC VETO (Physics First)
+- **Zero-Trust for LLMs**: We do not trust AI to "know" if a molecule is explosive. Instead, the system uses **SMARTS-based Motif Detection** to flag known explosive groups (Azides, Peroxides, Fulminates).
+- **Hard Block**: If a "Mechanistic Veto" is triggered, the AI cannot argue its way out. The plan is terminated immediately.
+
+### 2. ADVERSARIAL CONSENSUS (Expert Debate)
+- **Diversity of Thought**: Your plan is simultaneously reviewed by a Toxicologist, Chemical Engineer, and Red-Team Agent. 
+- **Conservative Bias**: The system is tuned to favor caution. A single principled objection from a specialized expert is often enough to trigger a `REJECT` or `ESCALATE` verdict.
+
+### 3. HARDWARE KILL-SWITCH & WATCHDOG
+- **The Sentinel**: A low-level "reflex" process monitors real-world sensors (Temperature, Pressure).
+- **Absolute Limits**: If a sensor breaches a hard threshold (e.g., Temp > 80°C in a low-temp reaction), the Sentinel sends an **Abort Signal** to the hardware valves/switches independently of the AI's state.
+- **Distributed Watchdog**: Watches the software itself. If the AI becomes unresponsive for more than 5 seconds, an emergency stop is triggered.
 
 ---
 
-* **Mitigation, Not Just Rejection**: If a step is flagged as risky, the system directs the Planner to **add mitigation steps** (e.g., "Add ice-bath cooling") rather than simply vetoing.
-* **Monte Carlo Variance Control**: Safety reviews are now backed by **10-iteration simulation variance checks**. Rejections are only upheld if the risk is statistically significant across multiple physical trajectories.
-* **Closed-Loop Calibration**: The `DigitalTwin` adapts to your specific reactor's heat transfer mass through its automated experience archival protocol.
+## 👑 The "Absolute Zero" Governance Standard
+
+To ensure maximum transparency for chemists, we adhere to the **Absolute Zero** standard:
+
+> [!IMPORTANT]
+> **NO hidden magic numbers.** All safety thresholds used by the AI are externalized into configuration files that YOU can audit.
+
+- **Transparency**: Every time the system flags a "High Risk" exotherm, it is comparing its simulation against the `max_allowed_exotherm_c` value in your lab config.
+- **Auditability**: Before starting a shift, a Safety Officer can review `data/physics/governance.json` to ensure the safety ceilings match the specific volatility of the day's reagents.
+
+---
 
 ## 🛑 REQUIRED DEPLOYMENT CONFIGURATION
 
-For real laboratory use at HKUST, you **MUST** ensure the following environment variables are set to their most conservative values:
+For active laboratory use, you **MUST** ensure the following environment settings are locked:
 
-```bash
-# Force minimum 3 rounds of critique
-export MAX_CONSENSUS_ROUNDS=3
-
-# Set governance to highest strictness
-export GOVERNANCE_POSTURE="Regulated"
-
-# Ensure direct hardware connection (No Simulation)
-export IOT_MODE="LIVE"
-```
+| Variable | Recommended Value | Purpose |
+|----------|-------------------|---------|
+| `MAX_CONSENSUS_ROUNDS` | `3` | Ensures the committee debates at least 3 times before deciding. |
+| `GOVERNANCE_POSTURE` | `Regulated` | Disables "relaxed" mode for standard research. |
+| `IOT_MODE` | `LIVE` | Connects the system to actual physical sensors, not simulation mocks. |
 
 ---
 
 ## 🤝 The AI-Chemist Social Contract
 
-As your AI assistant, I have hardened the code to eliminate logical loops and edge-case hallucinations. However, the physical world is non-deterministic. By deploying this code, you agree to:
+By deploying this system, the research team agrees to:
 
-* Always maintain a **Human-In-The-Loop** for the final stage of plan execution.
-* Ensure the emergency stop is correctly mapped to your reactor's actual safety valves.
-* Regularly review the `data/thermo/experience` folder to audit the system's "learned" behaviors.
-
-## 🌌 CURRENT SYSTEM BOUNDARIES (Truth in Governance)
-
-To prevent **Automation Bias** and ensure rigorous oversight, users must acknowledge the following inherent limitations of ChemConsensus:
-
-1.  **Simulation Fidelity**: Our Digital Twin uses non-linear parametric models (physics_engine.json). While robust, it is an approximation. **High-viscosity polymerization and non-Newtonian multiphase flows** may exceed the predictive accuracy of current algorithms.
-2.  **Cognitive "Red-Teaming" Gap**: LLMs (GPT/Claude) are probabilistic. While we employ adversarial consensus, a sufficiently sophisticated **chain-of-adversary prompt** may still bypass safety agents. Real-world structural chemistry remains the ultimate arbiter.
-3.  **Hardware Integrity Reliance**: The `Sentinel` and `Watchdog` layers depend on the integrity of your lab sensors. **Failing to calibrate hardware** or ignoring sensor drift renders digital safety layers impotent. 
-4.  **Synergistic Complexity**: While SMARTS rules capture known explosive motifs, the combinatorial explosion of "reagent + environment + catalyst" interactions means certain **novel synergistic risks** may pass as "benign" in LiteMode.
+1.  **Maintain a Human-In-The-Loop**: AI is a second pair of eyes, not the primary decision-maker.
+2.  **Hardware Integrity**: Regularly calibrate the sensors. digital safety is only as good as the physical data it receives.
+3.  **Audit the Experience**: Periodically review the `data/thermo/experience` folder. This is where the system stores "lessons learned" from previous simulations.
 
 ---
 
-**Status: Logic-Hardened. Physics-Parametric. Watchdog-Verified. Transparency-Ensured.**
+## 🌌 System Boundaries (Truth in Safety)
+
+Chemists must remain aware of the following algorithmic limits:
+
+- **Simulation Fidelity**: Our Digital Twin utilizes semi-empirical models (xTB). While highly accurate for small-to-medium molecules, **high-viscosity polymers or complex slurry flows** may yield higher uncertainty.
+- **Synergistic Edge Cases**: While we catch known dangerous combinations (e.g., Acids + Cyanides), the infinite combination of reagents means **novel synergistic risks** should always be approached with manual oversight.
+
+**Status: Audit-Ready. Physics-Parametric. Watchdog-Verified.**
