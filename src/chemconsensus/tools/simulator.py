@@ -130,7 +130,7 @@ class StoichiometrySolver:
             
         # 1. Deterministic Rule-Based Check (Phase 1 Improvement)
         engine = ReactionEngine(self.config)
-        rule_match = engine.match_reaction(reactants)
+        rule_match = await asyncio.to_thread(engine.match_reaction, reactants)
         if rule_match:
             logger.info(f"Stoichiometry resolved by matrix for: {rule_match['name']}")
             return {
@@ -169,7 +169,7 @@ class StoichiometrySolver:
             
             product_names = json.loads(content)
             if self.matrix_solver:
-                coeffs = self.matrix_solver.solve(reactants, product_names)
+                coeffs = await asyncio.to_thread(self.matrix_solver.solve, reactants, product_names)
                 # Normalize so min coefficient is ~UNIT_FLOAT
                 min_c = min(coeffs) if coeffs else 1.0
             
@@ -313,8 +313,16 @@ class ReactionEngine:
 
 class BasePhysicsEngine:
     """Abstract base class for physics engines in ChemConsensus."""
+    async def apredict_stability_score(self, smiles: str, physics_config: dict[str, Any] | None = None) -> float:
+        """Async wrapper for stability score prediction."""
+        return await asyncio.to_thread(self.predict_stability_score, smiles, physics_config)
+
     def predict_stability_score(self, smiles: str, physics_config: dict[str, Any] | None = None) -> float:
         raise NotImplementedError
+
+    async def apredict_enthalpy_delta(self, equation: str) -> float:
+        """Async wrapper for enthalpy prediction."""
+        return await asyncio.to_thread(self.predict_enthalpy_delta, equation)
 
     def predict_enthalpy_delta(self, equation: str) -> float:
         raise NotImplementedError
@@ -461,13 +469,14 @@ class ChemicalSimulator:
     SMARTS_CYANIDE = "[$([C-]#N),$([C]#N)]"
     SMARTS_SULFIDE = "[S-2]"
 
-    def __init__(self, config: Config | None = None, engine_override: str | None = None):
+    def __init__(self, config: Config | None = None, engine_override: str | None = None, status_callback: Any = None):
         if config is None:
             config = Config.from_env()
         self.config = config
         self.solver = StoichiometrySolver(config)
         self.engine_registry = EngineRegistry(config)
         self.physics_engine = self.engine_registry.get_engine(override=engine_override)
+        self.status_callback = status_callback
         
         # Initialize LLM client for RAG-driven discovery (Phase 24)
         from openai import AsyncOpenAI
@@ -527,7 +536,7 @@ class ChemicalSimulator:
             return float(match.group(1)), match.group(2).lower()
         return 0.0, ""
 
-    def _resolve_step_moles(self, reagents: list[dict[str, Any]]) -> tuple[float, float]:
+    async def _resolve_step_moles(self, reagents: list[dict[str, Any]]) -> tuple[float, float]:
         """Resolve total moles and total mass from reagent definitions."""
         total_mass_g = 0.0
         total_moles = 0.0
@@ -554,9 +563,10 @@ class ChemicalSimulator:
             if mw is None and Chem: # Try RDKit if not in lookup
                 smi = self.parse_smiles(name)
                 if smi:
-                    m = Chem.MolFromSmiles(smi)
-                    if m:
-                        mw = Descriptors.MolWt(m)
+                    def get_mw(smiles):
+                        m = Chem.MolFromSmiles(smiles)
+                        return Descriptors.MolWt(m) if m else 100.0
+                    mw = await asyncio.to_thread(get_mw, smi)
             
             mw = mw or 100.0 # Extreme fallback
             density = props.get("density", 1.00)
@@ -671,7 +681,7 @@ class ChemicalSimulator:
         p_res = all_res[len(reactants):]
         
         # --- Phase 37: Quantity-Aware Molar Resolution ---
-        calc_mass, calc_moles = self._resolve_step_moles(step_reagents_full)
+        calc_mass, calc_moles = await self._resolve_step_moles(step_reagents_full)
         m_total_g = m_total_g_override if m_total_g_override is not None else max(10.0, calc_mass)
         n_moles = max(0.001, calc_moles)
              
@@ -802,7 +812,7 @@ class ChemicalSimulator:
         # 5. Pressure Calculation (Phase 25)
         gas_moles = 0.0
         for p in products:
-            if p.get("is_gas"):
+            if isinstance(p, dict) and p.get("is_gas"):
                 gas_moles += p.get("coefficient", 1.0) * n_moles
         
         R = self.physics_config.get("environment_physics", {}).get("molar_gas_constant_R", 0.083144626)
@@ -1218,7 +1228,7 @@ class ChemicalSimulator:
             for r in reagent_names:
                 smi = self.parse_smiles(r)
                 if smi:
-                    score = self.physics_engine.predict_stability_score(smi, self.physics_config)
+                    score = await self.physics_engine.apredict_stability_score(smi, self.physics_config)
                     m_priors = self.physics_config.get("machine_learning_priors", {})
                     stab_thresh = m_priors.get("stability_detection_threshold", 0.7)
                     if score < stab_thresh:
@@ -1278,6 +1288,18 @@ class ChemicalSimulator:
             )
             elapsed = time.time() - start_time
             
+            # Phase 6: Real-time Telemetry Hook
+            if self.status_callback:
+                try:
+                    self.status_callback({
+                        "type": "SIMULATION_STEP",
+                        "message": f"Step {idx} Physics: {round(float(current_temp), 1)}°C | Latency: {round(elapsed, 4)}s",
+                        "agent": "ChemicalSimulator",
+                        "payload": {"temperature_c": float(current_temp), "step": idx, "elapsed_s": elapsed}
+                    })
+                except Exception:
+                    pass
+            
             if step_hazards:
                 results[idx] = step_hazards
                 
@@ -1296,7 +1318,7 @@ class ChemicalSimulator:
             # Link q_gen to predicted enthalpy delta (Phase 7: Comprehensive Physics)
             if step_hazards and any(h['type'] in ["THERMODYNAMIC", "THERMODYNAMIC_KINETIC", "PHYSICS_ENGINE_ALERT"] for h in step_hazards):
                 # Calculate heat generation based on enthalpy delta and estimated reactive mass
-                dH = self.physics_engine.predict_enthalpy_delta(step.get("description", ""))
+                dH = await self.physics_engine.apredict_enthalpy_delta(step.get("description", ""))
                 # q_gen = dH * mass_factor * noise (Anchor: 1.0 dH ~ 5W for 2kg scale)
                 q_gen = dH * (m_total_g / 1000.0) * 0.5 * uncertainty_factor
                 frame["q_gen_W"] = round(float(q_gen), 2)

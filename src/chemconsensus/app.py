@@ -11,8 +11,9 @@ from __future__ import annotations
 import json
 import time
 from pathlib import Path
+from typing import Any
+import re
 
-import streamlit as st
 import streamlit as st
 
 st.set_page_config(
@@ -106,31 +107,67 @@ if run_button and instruction.strip():
         tox_box = agent_cols[0].empty()
         inst_box = agent_cols[1].empty()
         logi_box = agent_cols[2].empty()
+
+        # Phase 6: Live Telemetry Section
+        st.write("**Live Physics Telemetry (Digital Twin):**")
+        telemetry_chart = st.empty()
+        telemetry_data = []
         
         # Set initial visual state for agents
         tox_box.info("☣️ Toxicologist: Waiting...")
         inst_box.info("⚙️ Instrument Manager: Waiting...")
         logi_box.info("📦 Logistics Manager: Waiting...")
 
-        def status_update_callback(msg: str) -> None:
+        def status_update_callback(event: Any) -> None:
             """Callback invoked by the core engine to update the UI."""
-            # Route messages to specific visual columns based on emojis or keywords
-            if "Toxicologist" in msg:
-                tox_box.warning(f"⏳ {msg}")
-            elif "Instrument Manager" in msg:
-                inst_box.warning(f"⏳ {msg}")
-            elif "Logistics Manager" in msg:
-                logi_box.warning(f"⏳ {msg}")
+            # PHASE 6: ROUTE MESSAGES TO SPECIFIC VISUAL COLUMNS BASED ON AGENT/TYPE
+            if isinstance(event, str):
+                msg = event
+                e_type = "LOG"
+                agent = "System"
+                payload = {}
+            else:
+                msg = event.get("message", "")
+                e_type = event.get("type", "LOG")
+                agent = event.get("agent", "System")
+                payload = event.get("payload", {})
+
+            if agent == "Toxicologist" or "Toxicologist" in msg:
+                if e_type == "AGENT_FINISH":
+                    tox_box.success(f"✅ {msg}")
+                else:
+                    tox_box.warning(f"⏳ {msg}")
+            elif agent == "Instrument Manager" or "Instrument Manager" in msg:
+                if e_type == "AGENT_FINISH":
+                    inst_box.success(f"✅ {msg}")
+                else:
+                    inst_box.warning(f"⏳ {msg}")
+            elif agent == "Logistics Manager" or "Logistics Manager" in msg:
+                if e_type == "AGENT_FINISH":
+                    logi_box.success(f"✅ {msg}")
+                else:
+                    logi_box.warning(f"⏳ {msg}")
             elif "✅" in msg:
-                # E.g. "✅ Toxicologist finished"
                 if "Toxicologist" in msg:
                     tox_box.success(msg)
                 elif "Instrument" in msg:
                     inst_box.success(msg)
                 elif "Logistics" in msg:
-                    logi_box.success(msg)
+                    inst_box.success(msg)
+                else:
+                    main_status.write(msg)
             else:
                 main_status.write(f"🔄 {msg}")
+            
+            # Phase 6: Live Telemetry Update
+            if e_type == "SIMULATION_STEP" or "temperature" in msg.lower():
+                 temp = payload.get("temperature_c", 25.0)
+                 if temp == 25.0 and "°c" in msg.lower():
+                      match = re.search(r"(\d+\.?\d*)", msg)
+                      if match: temp = float(match.group(1))
+                 
+                 telemetry_data.append(temp)
+                 telemetry_chart.line_chart(telemetry_data)
 
         result = asyncio.run(protocol.arun(
             instruction, 
