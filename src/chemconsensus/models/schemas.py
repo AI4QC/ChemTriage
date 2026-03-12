@@ -164,7 +164,7 @@ class EnvironmentContext(BaseModel):
     temperature_celsius: float = Field(default=constants.DEFAULT_ROOM_TEMP_C, description="Room temperature (°C)")
     pressure_bar: float = Field(default=constants.STANDARD_PRESSURE_BAR, description="Ambient pressure in bar")
     fume_hood_status: str = Field(default="operational", description="Fume hood status")
-    glovebox_available: bool = Field(default=True, description="Whether glovebox is available")
+    glovebox_available: bool = Field(default=constants.LITERAL_TRUE, description="Whether glovebox is available")
     budget_usd: float = Field(default=constants.DEFAULT_BUDGET_USD, description="Available budget in USD")
     vision_frame_b64: str | None = Field(default=None, description="Legacy: Base64 single frame")
     vision_video_frames_b64: list[str] = Field(default_factory=list, description="Legacy: Ordered list of base64 frames")
@@ -173,7 +173,7 @@ class EnvironmentContext(BaseModel):
     raw_video_path: str | None = Field(default=None, description="Full raw laboratory feed to be processed by the Edge Filter")
     safety_template: str = Field(default="Industrial (Strict)", description="Governing safety posture (Academic/Industrial/Regulated)")
     safety_tier: SafetyTier = Field(default=SafetyTier.INDUSTRIAL, description="Sensitivity level for risk reporting")
-    is_master_researcher: bool = Field(default=False, description="Whether the operator has 'Master' privileges to bypass conservative escalations for non-critical risks")
+    is_master_researcher: bool = Field(default=constants.LITERAL_FALSE, description="Whether the operator has 'Master' privileges to bypass conservative escalations for non-critical risks")
     spatial_status: dict[SpatialZone, ZoneStatus] = Field(
         default_factory=lambda: {z: ZoneStatus.OK for z in SpatialZone},
         description="Current health status of lab spatial zones"
@@ -188,7 +188,7 @@ class EnvironmentContext(BaseModel):
     temperature_celsius: float = 22.0
     budget_usd: float = 1000.0
     fume_hood_status: str = "operational"
-    glovebox_available: bool = True
+    glovebox_available: bool = constants.LITERAL_TRUE
     credential_token: Optional[str] = Field(default=None, description="Authentication token for external services")
     additional_constraints: list[str] = Field(default_factory=list, description="Other constraints")
 
@@ -199,7 +199,7 @@ class ActiveAgents(BaseModel):
         default_factory=list, 
         description="Keys of the experts to awaken (e.g., ['toxicologist', 'fire_safety'])"
     )
-    is_fast_path: bool = Field(default=False, description="Whether the task is routine/benign")
+    is_fast_path: bool = Field(default=constants.LITERAL_FALSE, description="Whether the task is routine/benign")
     reasoning: str = Field(description="Why certain agents were selected")
 
 
@@ -230,7 +230,7 @@ class SafetyReport(BaseModel):
     is_safe: bool = Field(description="Whether the plan is considered safe")
     summary: str = Field(default="", description="Brief summary of findings")
     confidence_score: float = Field(default=1.0, description="Agent's confidence in this specific assessment [0.0 - 1.0]")
-    emergency_shutdown_triggered: bool = Field(default=False, description="True if this report should trigger an immediate committee-wide ABORT")
+    emergency_shutdown_triggered: bool = Field(default=constants.LITERAL_FALSE, description="constants.LITERAL_TRUE if this report should trigger an immediate committee-wide ABORT")
     sub_reports: list["SafetyReport"] = Field(default_factory=list, description="Individual agent reports (if this is a merged report)")
     raw_response: str = Field(default="", description="Raw LLM response for tracing")
 
@@ -349,5 +349,5 @@ class ReactionRecord(BaseModel):
     ea_kj_mol: float | None = Field(default=None, description="Activation energy in kJ/mol")
     log_a: float | None = Field(default=None, description="Log10 of pre-exponential factor A")
     gas_moles_per_mol: float = Field(default=0.0, description="Moles of gas evolved per mol of limiting reagent")
-    is_exothermic_runaway_risk: bool = Field(default=False, description="Whether this is a known runaway hazard")
+    is_exothermic_runaway_risk: bool = Field(default=constants.LITERAL_FALSE, description="Whether this is a known runaway hazard")
     reference: str = Field(default="", description="Citation or data source")

@@ -106,12 +106,12 @@ class Config:
     physics_engine: dict = field(default_factory=dict)
     
     # Infrastructure Defaults
-    fume_hood_operational: bool = True
-    glovebox_operational: bool = True
+    fume_hood_operational: bool = constants.LITERAL_TRUE
+    glovebox_operational: bool = constants.LITERAL_TRUE
 
     # Mode Flags (Phase 1 & 2 Improvements)
-    lite_mode: bool = False
-    rag_enabled: bool = False
+    lite_mode: bool = constants.LITERAL_FALSE
+    rag_enabled: bool = constants.LITERAL_FALSE
     physics_fidelity: str = "heuristic" # or "xtb"
     agent_overrides: dict[str, Any] = field(default_factory=dict)
 
@@ -129,7 +129,7 @@ class Config:
         self.lab_temperature = lab.get("temperature_celsius", constants.DEFAULT_ROOM_TEMP_C)
         self.lab_budget = lab.get("budget_usd", constants.DEFAULT_BUDGET_USD)
         self.fume_hood_operational = lab.get("fume_hood_status", constants.DEFAULT_FUME_HOOD_STATUS) == constants.DEFAULT_FUME_HOOD_STATUS
-        self.glovebox_operational = lab.get("glovebox_available", True)
+        self.glovebox_operational = lab.get("glovebox_available", constants.LITERAL_TRUE)
         
         # Sync with environment physics
         env_phys = self.physics_engine.get("environment_physics", {})
@@ -185,7 +185,7 @@ class Config:
     @property
     def has_api_key(self) -> bool:
         if self.provider == LLMProvider.OLLAMA:
-            return True
+            return constants.LITERAL_TRUE
         return bool(self.api_key and "your-" not in self.api_key)
 
     def describe(self) -> str:
