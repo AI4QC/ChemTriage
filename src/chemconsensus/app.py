@@ -34,7 +34,7 @@ st.sidebar.subheader("Lab Environment")
 humidity = st.sidebar.slider("Humidity (%)", constants.GUI_HUMIDITY_MIN, constants.GUI_HUMIDITY_MAX, constants.DEFAULT_HUMIDITY_PERCENT)
 temperature = st.sidebar.slider("Temperature (°C)", constants.GUI_TEMP_MIN, constants.GUI_TEMP_MAX, constants.DEFAULT_ROOM_TEMP_C)
 fume_hood = st.sidebar.selectbox("Fume Hood", ["operational", "broken", "maintenance"])
-glovebox = st.sidebar.checkbox("Glovebox Available", value=True)
+glovebox = st.sidebar.checkbox("Glovebox Available", value=constants.LITERAL_TRUE)
 budget = st.sidebar.number_input("Budget (USD)", 0, constants.GUI_BUDGET_MAX, int(constants.DEFAULT_BUDGET_USD))
 
 st.sidebar.divider()
@@ -66,7 +66,7 @@ else:
 
 col1, col2 = st.columns([1, 4])
 with col1:
-    run_button = st.button("🧪 Run Consensus", type="primary", use_container_width=True)
+    run_button = st.button("🧪 Run Consensus", type="primary", use_container_width=constants.LITERAL_TRUE)
 with col2:
     if not demo_mode:
         st.info("Live mode uses real LLM API calls. Ensure `.env` is configured.")
@@ -98,7 +98,7 @@ if run_button and instruction.strip():
         st.markdown("### 🧪 Real-time Consensus Processing")
         
         # We will track the overall system state
-        main_status = st.status("Initializing engine...", expanded=True)
+        main_status = st.status("Initializing engine...", expanded=constants.LITERAL_TRUE)
         
         # Parallel Agent Views
         st.write("**Committee Brainstorming in Parallel:**")
@@ -138,7 +138,7 @@ if run_button and instruction.strip():
             status_callback=status_update_callback
         ))
         
-        main_status.update(label="✅ Consensus Loop Completed!", state="complete", expanded=False)
+        main_status.update(label="✅ Consensus Loop Completed!", state="complete", expanded=constants.LITERAL_FALSE)
         
         # Clean up agent spinners if they were arbitrarily left hanging
         tox_box.success("☣️ Toxicologist: Complete")

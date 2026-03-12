@@ -98,7 +98,7 @@ class SingleAgentBaseline(BaseAgent):
                     agent_name="Baseline (single LLM)",
                     overall_risk=RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower()),
                     issues=[],
-                    is_safe=parsed.get("is_safe", False),
+                    is_safe=parsed.get("is_safe", constants.LITERAL_FALSE),
                     summary=reasoning,
                     raw_response=raw,
                 )

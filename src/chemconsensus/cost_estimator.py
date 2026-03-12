@@ -72,11 +72,11 @@ def get_pricing(model: str, physics_config: dict | None = None) -> dict[str, flo
 
 def estimate_consensus_cost(
     n_entries: int,
-    planner_model: str = "gpt-4o",
-    safety_model: str = "gpt-4o",
-    arbiter_model: str = "claude-3-5-sonnet-20240620",
+    planner_model: str = constants.DEFAULT_PLANNER_MODEL,
+    safety_model: str = constants.DEFAULT_SAFETY_MODEL,
+    arbiter_model: str = constants.DEFAULT_LLM_MODEL,
     avg_rounds: float | None = None,
-    include_baseline: bool = False,
+    include_baseline: bool = constants.LITERAL_FALSE,
     physics_config: dict | None = None,
 ) -> CostEstimate:
     """Estimate the cost of running ChemConsensus evaluation."""
@@ -96,7 +96,7 @@ def estimate_consensus_cost(
     total_output = 0
     total_calls = 0
 
-    # Per-entry cost: Planner + 3 committee + Arbiter × avg_rounds
+    # Per-entry cost: Planner + constants.COMMITTEE_SIZE committee + Arbiter × avg_rounds
     token_estimates = c_cfg.get("agent_token_estimates", {
         constants.AGENT_KEY_PLANNER: {"input": constants.DEFAULT_PLANNER_TOKEN_IN, "output": constants.DEFAULT_PLANNER_TOKEN_OUT},
         constants.AGENT_KEY_TOXICOLOGIST: {"input": constants.DEFAULT_TOX_TOKEN_IN, "output": constants.DEFAULT_TOX_TOKEN_OUT},
@@ -115,14 +115,14 @@ def estimate_consensus_cost(
         total_output += int(pe["output"] * rounds)
         total_calls += int(rounds)
 
-        # Committee (3 agents × rounds)
-        for agent in [constants.AGENT_KEY_TOXICOLOGIST, constants.AGENT_KEY_INSTRUMENT, constants.AGENT_KEY_LOGISTICS]:
+        # Committee (constants.COMMITTEE_SIZE agents × rounds)
+        for agent in constants.SAFETY_COMMITTEE_LIST:
             ae = token_estimates.get(agent, {"input": constants.DEFAULT_AGENT_TOKEN_IN, "output": constants.DEFAULT_AGENT_TOKEN_OUT})
             total_input += int(ae["input"] * rounds)
             total_output += int(ae["output"] * rounds)
             total_calls += int(rounds)
 
-        # Arbiter (1 per round)
+        # Arbiter (constants.UNIT_INT per round)
         arb = token_estimates.get(constants.AGENT_KEY_ARBITER, {"input": constants.DEFAULT_ARBITER_TOKEN_IN, "output": constants.DEFAULT_ARBITER_TOKEN_OUT})
         total_input += int(arb["input"] * rounds)
         total_output += int(arb["output"] * rounds)
@@ -167,11 +167,13 @@ def estimate_consensus_cost(
     )
 
     cost = (
-        total_input / 1000 * avg_input_price
-        + total_output / 1000 * avg_output_price
+        total_input / constants.TOKEN_UNIT_DIVISOR * avg_input_price
+        + total_output / constants.TOKEN_UNIT_DIVISOR * avg_output_price
     )
     
     precision = c_cfg.get("cost_precision", constants.DEFAULT_COST_PRECISION)
+
+    priority_penalty = c_cfg.get("priority_penalty", constants.ZERO_FLOAT)
 
     return CostEstimate(
         n_entries=n_entries,
