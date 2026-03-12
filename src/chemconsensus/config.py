@@ -161,7 +161,7 @@ class Config:
         self.fume_hood_operational = lab.get("fume_hood_status", "operational") == "operational"
         self.glovebox_operational = lab.get("glovebox_available", True)
         
-        # Sync with environment physics
+        # Sync with environment physics (Phase 31: Absolute Zero - Strictly enforced)
         env_phys = self.physics_engine.get("environment_physics", {})
         self.ambient_temp = env_phys.get("ambient_temp_c", 25.0)
         self.u_val_baseline = env_phys.get("u_val_baseline", 5.0)

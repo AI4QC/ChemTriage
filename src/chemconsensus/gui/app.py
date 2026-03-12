@@ -123,8 +123,12 @@ with st.sidebar:
     # I will stick to the fallback replacement.
     drift_range = gui_p.get("max_sensor_drift_c", 2.0)
     sensor_drift = st.slider("🌡️ Sensor Drift (°C)", -drift_range, drift_range, 0.0, help="Simulate a faulty thermocouple.")
-    cool_fail = st.toggle("❄️ Inject Cooling Failure", value=False, help="Simulate a pump/actuator breakdown breakdown.")
+    cool_fail = st.toggle("❄️ Inject Cooling Failure", value=False, help="Simulate a pump/actuator breakdown.")
     
+    if st.button("🔄 Recalibrate Digital Twin"):
+        st.toast("Digital Twin recalibrating against baseline...", icon="✨")
+        st.session_state.sensor_offset = -sensor_drift
+        
     st.markdown("---")
     st.info("ChemConsensus v0.1.0\nPhase 25: Absolute Zero Sweep")
 
@@ -286,6 +290,34 @@ if st.session_state.consensus_result:
     tabs = st.tabs(["📊 Reports Overview", "⚡ Active Control", "🔮 Shadow Mode (Trajectory)", "🧪 Toxicologist", "⚙️ Chemical Engineer", "📋 Logistics", "⚖️ Arbiter Reasoning"])
     
     with tabs[0]:
+        st.subheader("📊 Reports & Dissonance Overview")
+        
+        # Phase 60: Advanced Dissonance Heatmap (Expert vs Physics)
+        if hasattr(res, "safety_scorecard") and res.safety_scorecard:
+            st.write("**Agent-Physics Consensus Matrix**")
+            
+            # Simulated Dissonance Calculation
+            phys_risk = res.safety_scorecard.get("Physical", 0.0)
+            tox_risk = res.safety_scorecard.get("Tox", 0.0)
+            
+            # Generate a more 'Premium' comparison
+            comparison_data = {
+                "Dimension": ["Physics-Sim", "Toxicologist", "Chemical Engineer", "Logistics"],
+                "Risk Level": [phys_risk, tox_risk, res.safety_scorecard.get("Reg", 0.0), res.safety_scorecard.get("Sim", 0.0)],
+                "Confidence": [res.physics_confidence.overall_score * 100 if res.physics_confidence else 100] * 4
+            }
+            comp_df = pd.DataFrame(comparison_data)
+            
+            st.bar_chart(comp_df, x="Dimension", y="Risk Level", color="Confidence")
+            
+            # Explicit Dissonance Warning logic
+            dissonance = abs(phys_risk - tox_risk)
+            if dissonance > 40:
+                st.error(f"🔴 CRITICAL DISSONANCE: {dissonance:.1f}pts gap between physical sensors and expert reasoning.")
+            elif dissonance > 20:
+                st.warning(f"🟡 MODERATE DISSONANCE: {dissonance:.1f}pts gap detected.")
+        
+        st.markdown("---")
         st.subheader("Safety Issues Identified")
         for report in res.safety_reports:
             for issue in report.issues:
@@ -398,7 +430,11 @@ if st.session_state.consensus_result:
             # Use real data from Digital Twin
             t_col1.metric("Reactor Temp", f"{latest['temperature_c']} °C")
             t_col2.metric("System Pressure", f"{latest['pressure_bar']} bar")
-            t_col3.metric("Status", "RUNNING" if latest['is_active'] else "HALTED")
+            
+            # Phase 25/60: Physics Confidence Metric
+            p_conf = getattr(res, "physics_confidence", None)
+            conf_val = f"{p_conf.overall_score * 100:.1f}%" if p_conf else "N/A"
+            t_col3.metric("Sim Confidence", conf_val)
             
             p_warn = gui_p.get("pressure_warning_bar", 2.5)
             if latest.get("pressure_bar", 0.0) > p_warn:

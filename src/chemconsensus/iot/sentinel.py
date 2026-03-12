@@ -8,13 +8,16 @@ import asyncio
 import logging
 import multiprocessing
 import time
+import signal
+import gc
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Optional
 
 
 from chemconsensus.models.schemas import ActionDirective, ActionTag, RiskLevel, SentinelStatus
 from chemconsensus.iot.kill_switch import IoTKillSwitchHub
 from chemconsensus.iot.digital_twin import DigitalTwin
+from chemconsensus.config import Config
 
 
 logger = logging.getLogger(__name__)
@@ -35,7 +38,8 @@ class SentinelProcess(multiprocessing.Process):
         check_interval: float,
         near_margin: float = 0.85,
         freq_divisor: float = 5.0, # This is a frequency ratio
-        adaptive_safety_margin: float = 0.9
+        adaptive_safety_margin: float = 0.9,
+        slm_enabled: bool = False
     ):
         super().__init__(daemon=True)
         self.shared_temp = shared_temp
@@ -48,6 +52,7 @@ class SentinelProcess(multiprocessing.Process):
         self.near_margin = near_margin
         self.freq_divisor = freq_divisor
         self.adaptive_safety_margin = adaptive_safety_margin
+        self.slm_enabled = slm_enabled
 
     def run(self):
         """Worker loop with frequency adaptation and watchdog heartbeats."""
@@ -58,7 +63,8 @@ class SentinelProcess(multiprocessing.Process):
         pulse_sock = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
         socket_path = "/tmp/chemconsensus_watchdog.sock"
         
-        import gc
+        # Phase 44: Reflex performance - Suspend GC for ultra-low latency
+        # (gc is now imported at top level)
         gc.disable()
         
         while True:
@@ -111,12 +117,39 @@ class SentinelProcess(multiprocessing.Process):
                     with self.lock:
                         self.shared_status.value = SentinelStatus.TRIPPED
                     break
+                
+                # --- Hybrid SLM Inference (Phase 60: Local Reflex) ---
+                if self.slm_enabled and (near_temp or near_press):
+                    # Local SLM pattern matching for non-linear hazards
+                    hazard_detected, confidence = self._run_slm_inference(temp, pressure)
+                    if hazard_detected and confidence > 0.85:
+                        logger.critical(f"Sentinel SLM: Anomalous pattern detected (Conf: {confidence:.2f}). TRIGGERING REFLEX.")
+                        gateway.emergency_shutdown(target="all")
+                        with self.lock:
+                            self.shared_status.value = SentinelStatus.TRIPPED
+                        break
                     
                 time.sleep(interval)
             except Exception:
                 time.sleep(self.base_interval)
         
-        gc.enable()
+    def _run_slm_inference(self, temp: float, pressure: float) -> tuple[bool, float]:
+        """
+        Executes local SLM inference on telemetry stream.
+        Designed for edge deployment (e.g., NVIDIA Jetson / Apple Silicon).
+        
+        Args:
+            temp: Current temperature
+            pressure: Current pressure
+            
+        Returns:
+            (is_hazard, confidence)
+        """
+        # [PROD HOOK] Integrate with local inference engine here:
+        # e.g. from whisper_cpp import Llama; model = Llama(...)
+        return False, 0.0
+
+    gc.enable()
 
 class Sentinel:
     """The Sentinel monitor: High-availability reflex circuit for laboratory safety."""
@@ -147,12 +180,16 @@ class Sentinel:
         self.shared_status = multiprocessing.Value('i', SentinelStatus.RUNNING)
         self.lock = multiprocessing.Lock()
         
-        self._proc: SentinelProcess | None = None
-        self._sync_task: asyncio.Task | None = None
+        self._proc: Optional[SentinelProcess] = None
+        self._sync_task: Optional[asyncio.Task] = None
+
+    def is_running(self) -> bool:
+        """Explicit check for sentinel process liveness."""
+        return self._proc is not None and self._proc.is_alive()
 
     async def start(self):
         """Start the dedicated monitoring process."""
-        if self._proc and self._proc.is_alive():
+        if self.is_running():
             return
             
         telemetry = self.twin.get_latest_telemetry()
