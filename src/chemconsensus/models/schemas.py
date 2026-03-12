@@ -184,11 +184,7 @@ class EnvironmentContext(BaseModel):
     )
     energy_residue_w: float = Field(default=0.0, description="Real-time heat flux discrepancy (Observed - Predicted) in Watts")
     viscosity_pa_s: float = Field(default=0.001, description="Simulation-predicted or sensor-measured viscosity in Pascal-seconds (Pa·s)")
-    humidity_percent: float = 45.0
-    temperature_celsius: float = 22.0
-    budget_usd: float = 1000.0
-    fume_hood_status: str = "operational"
-    glovebox_available: bool = True
+    manual_calibration_bias_c: float = Field(default=0.0, description="Manual offset to override or correct raw sensor drift (°C)")
     credential_token: Optional[str] = Field(default=None, description="Authentication token for external services")
     additional_constraints: list[str] = Field(default_factory=list, description="Other constraints")
 

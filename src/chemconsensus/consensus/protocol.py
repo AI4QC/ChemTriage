@@ -214,6 +214,7 @@ class ConsensusProtocol:
         
         # Reset Digital Twin history for the new run
         self.iot_orchestrator.digital_twin.reset()
+        self.iot_orchestrator.digital_twin.manual_bias_c = environment.manual_calibration_bias_c
         self._emit_event("INIT_PROTOCOL", "Consensus Protocol Initialized", payload={"instruction": instruction}, callback=status_callback)
 
         console.print(

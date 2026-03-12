@@ -57,6 +57,7 @@ class DigitalTwin:
         self.last_cooling_w = 0.0
         self.fault_injection_enabled = False
         self.fault_configs = {"sensor_drift": 0.0, "cooling_failure": False}
+        self.manual_bias_c = 0.0  # Manual calibration offset
         self.reset()
         self._lock = asyncio.Lock()
 
@@ -196,8 +197,9 @@ class DigitalTwin:
         # Add random noise based on current variance
         noise = random.uniform(-self.current_state.sensor_variance, self.current_state.sensor_variance)
         
+        # Apply manual calibration bias
         return {
-            "temp": round(self.current_state.temperature_c + base_drift + noise, 2),
+            "temp": round(self.current_state.temperature_c + base_drift + noise + self.manual_bias_c, 2),
             "pressure": round(self.current_state.pressure_bar + (noise * 0.01), 2),
             "status": "RUNNING" if self.current_state.is_active else "EMERGENCY_SHUTDOWN",
             "spatial_status": self.current_state.spatial_status,
