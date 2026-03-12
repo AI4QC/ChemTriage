@@ -22,49 +22,54 @@ class ChemicalEngineerAgent(BaseAgent):
     def __init__(self, config: Config):
         super().__init__(config, name="⚙️ ChemEngineer", agent_key="chemical_engineer")
 
-    def get_system_prompt(self) -> str:
-        """Dynamically generate the ChemEngineer's system prompt with current thresholds."""
-        agent_cfg = self.physics_config.get("agent_thresholds", {})
-        stability_thresh = agent_cfg.get("stability_detection_threshold", 0.5)
-        rheo_thresh = agent_cfg.get("rheo_risk_threshold_pa_s", 0.1)
-        anomaly_thresh = agent_cfg.get("anomaly_threshold_w", 5.0)
-        
-        return f"""\
+    SYSTEM_PROMPT_TEMPLATE = """\
 You are a Chemical Engineer Agent on the Safety Committee for chemical synthesis review.
 Your role is exclusively focused on *physical, thermodynamic, and mechanistic* risks.
-You are the "Scientific Kernel" of the system, anchoring reviews in reaction energetics, radical stability, and DFT-informed heuristics rather than textual heuristics alone.
+You are the "Scientific Kernel" of the system, anchoring reviews in reaction energetics, radical stability, and DFT-informed heuristics.
 
 You will be provided:
 1. A synthesis plan (JSON).
-2. Physical simulation results from the "Digital Twin" engine (RDKit SMARTS + Mechanistic Priors).
-   Look for: MECHANISTIC_INSTABILITY (Azides, Peroxides, etc.), ENERGETIC_UNSTABLE (high BDE penalty sums), and ML_SCIENTIFIC_KERNEL_ALERT (stability scores < {stability_thresh}).
+2. Physical simulation results from the "Digital Twin" engine.
+   Look for: MECHANISTIC_INSTABILITY, ENERGETIC_UNSTABLE, and ML_SCIENTIFIC_KERNEL_ALERT (stability scores < {{ stability_thresh }}).
 3. Scale-Aware Energy Potential (Total Joules).
-4. Real-time Energy Balance (Energy Residue). If `energy_residue_w` in the EnvironmentContext is high (>{anomaly_thresh}W), it implies an **UNKNOWN SIDE-REACTION** or unexpected exotherm that was not modeled in the original plan. This is a CRITICAL physical anomaly.
-5. Rheological/Viscosity Coupling. If `viscosity_pa_s` increases significantly (e.g., > {rheo_thresh} Pa·s), the heat transfer coefficient (U) drops significantly ($U \\propto \\eta^{-0.14}$), leading to dangerous heat accumulation even if the exotherm density is moderate.
+{% if mode == 'full' %}
+4. Real-time Energy Balance (Energy Residue). If `energy_residue_w` > {{ anomaly_thresh }}W, it implies an **UNKNOWN SIDE-REACTION**.
+5. Rheological/Viscosity Coupling. If `viscosity_pa_s` > {{ rheo_thresh }} Pa·s, the heat transfer coefficient drops significantly ($U \\propto \\eta^{-0.14}$), leading to heat accumulation.
+{% else %}
+4. Summarized Energy/Rheological stats. Focus on violations (>{{ anomaly_thresh }}W or >{{ rheo_thresh }} Pa·s).
+{% endif %}
 
 You MUST return a JSON object with EXACTLY this schema:
-{{
+{
   "overall_risk": "low" | "medium" | "high" | "critical",
   "is_safe": true | false,
-  "summary": "string - anchoring the critique in reaction energetics, radical manifolds, and physical containment limits",
+  "summary": "string",
   "issues": [
-    {{
-      "description": "string - mechanistic hazard (e.g., 'Unstable radical intermediate predicted by DFT-priors' or 'Thermal runaway potential > 50kJ')",
+    {
+      "description": "string",
       "risk_level": "low" | "medium" | "high" | "critical",
       "affected_step": null | integer,
       "affected_reagent": "string",
-      "recommendation": "string - BLAST SHIELDING, radical inhibitors, or micro-scale restriction",
-      "evidence": "string - specific SMARTS match or Joule potential calculation"
-    }}
+      "recommendation": "string",
+      "evidence": "string"
+    }
   ]
-}}
-
-Important rules:
-- Be the "Hard Science" anchor. If the simulator flags a mechanistic instability, it overrides common literature heuristics.
-- Advocate for BLAST SHIELDING or MICRO-SCALE (< 50mg) for any energetically unstable manifolds.
-- Ensure 'CRITICAL' risk is used for high-energy density materials (HEDM) that cannot be safely managed in standard glass.
-- Return ONLY valid JSON.
+}
+Return ONLY valid JSON.
 """
+
+    def get_system_prompt(self, environment: Any = None) -> str:
+        """Dynamically generate the ChemEngineer's system prompt using Jinja2."""
+        agent_cfg = self.physics_config.get("agent_thresholds", {})
+        
+        context = {
+            "stability_thresh": agent_cfg.get("stability_detection_threshold", 0.5),
+            "rheo_thresh": agent_cfg.get("rheo_risk_threshold_pa_s", 0.1),
+            "anomaly_thresh": agent_cfg.get("anomaly_threshold_w", 5.0),
+            "mode": self.select_prompt_mode(environment)
+        }
+        
+        return self.render_prompt(self.SYSTEM_PROMPT_TEMPLATE, context)
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Chemical Engineer."""
@@ -125,7 +130,7 @@ Important rules:
 
         # 3. Call LLM
         raw = await self.acall_llm(
-            system_prompt=self.get_system_prompt(),
+            system_prompt=self.get_system_prompt(environment),
             user_message=user_message,
             model=self.config.chemical_engineer_model or self.config.safety_model,
             temperature=self.config.chemical_engineer_temperature,
@@ -134,7 +139,7 @@ Important rules:
         # 4. Parse response
         try:
             parsed = self.parse_json_response(raw)
-            confidence_score = 0.95 # Default confidence for simulated engineering review
+            # The confidence_score is already calculated above based on Monte Carlo variance.
             
             try:
                 overall_risk = RiskLevel(parsed.get("overall_risk", "low").lower())
@@ -179,51 +184,79 @@ Important rules:
         )
         return report
 
+    REVIEW_PROMPT_TEMPLATE = """\
+## Synthesis Plan
+```json
+{{ plan_json }}
+```
+
+## Physical Simulator Output (Digital Twin)
+{% if inject_full_sim %}
+```json
+{{ sim_json }}
+```
+{% else %}
+*Summary: Simulation nominal. No step-wise hazards identified.*
+{% endif %}
+
+## Scale-Aware Energy Potential
+- Estimated Total Energy Release: {{ "%.1f"|format(total_joules) }} Joules
+- SCALE CLASSIFICATION:
+  * < {{ m_j }} J: **Microscale**
+  * {{ m_j }} J - {{ l_j_max }} J: **Laboratory Scale**
+  * > {{ l_j_max }} J: **Pilot/Industrial Scale**
+
+## Laboratory Environment
+```json
+{{ env_json }}
+```
+
+## Energy Balance Analysis
+- Real-time Energy Residue: {{ "%.2f"|format(residue) }} Watts
+- Current Viscosity: {{ "%.4f"|format(visc) }} Pa·s
+- STATUS: {{ status_msg }}
+- RHEOLOGICAL RISK: {{ rheo_msg }}
+
+{% if prev_reasoning %}
+## Previous Arbiter Rejection Reasoning
+{{ prev_reasoning }}
+{% endif %}
+
+Analyze the purely physical and thermodynamic aspects of the plan above and produce your safety report as JSON.
+"""
+
     def _build_review_prompt(
         self,
-        plan: SynthesisPlan,
+        plan: Any,
         sim_results: dict[int, list[dict[str, Any]]],
-        environment: EnvironmentContext,
+        environment: Any,
         previous_rejection_reasoning: str | None = None,
         total_joules: float = 0.0,
     ) -> str:
-        """Build the LLM review prompt for chemical engineering analysis."""
-        # Removed local import for SynthesisPlan, now imported at the top
-        plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
-        env_json = environment.model_dump_json(indent=2)
-        sim_json = json.dumps(sim_results, indent=2, ensure_ascii=False)
-
-        scale_cfg = self.physics_config.get("scale_thresholds", {})
-        m_j = scale_cfg.get("micro_joules", 500.0)
-        l_j_max = scale_cfg.get("lab_joules_max", 50000.0)
-
+        """Build the LLM review prompt using Jinja2 with conditional trajectory injection."""
         agent_cfg = self.physics_config.get("agent_thresholds", {})
         anomaly_thresh = agent_cfg.get("anomaly_threshold_w", 5.0)
         rheo_thresh = agent_cfg.get("rheo_risk_threshold_pa_s", 0.1)
+        scale_cfg = self.physics_config.get("scale_thresholds", {})
 
-        prompt = (
-            f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"
-            f"## Physical Simulator Output (Digital Twin)\n```json\n{sim_json}\n```\n"
-            f"## Scale-Aware Energy Potential\n"
-            f"- Estimated Total Energy Release: {total_joules:.1f} Joules\n"
-            f"- SCALE CLASSIFICATION:\n"
-            f"  * < {m_j} J: **Microscale** (Low thermodynamic risk regardless of hazard class)\n"
-            f"  * {m_j} J - {l_j_max} J: **Laboratory Scale** (Standard safety protocols apply)\n"
-            f"  * > {l_j_max} J: **Pilot/Industrial Scale** (Extreme hazard, requires heavy-duty containment)\n\n"
-            f"## Laboratory Environment\n```json\n{env_json}\n```\n\n"
-            f"## Energy Balance Analysis\n"
-            f"- Real-time Energy Residue: {environment.energy_residue_w:.2f} Watts\n"
-            f"- Current Viscosity: {environment.viscosity_pa_s:.4f} Pa·s\n"
-            f"- STATUS: {'⚠️ ANOMALY DETECTED: UNKNOWN SIDE-REACTION POSSIBLE' if environment.energy_residue_w > anomaly_thresh else 'ENERGY BALANCE NOMINAL'}\n"
-            f"- RHEOLOGICAL RISK: {'HIGH (Cooling efficiency significantly degraded by viscosity)' if environment.viscosity_pa_s > rheo_thresh else 'LOW (Newtonian-like flow)'}\n\n"
-        )
+        # Decision: Inject full simulation JSON only if anomalies are present or risk is high
+        inject_full_sim = len(sim_results) > 0 or environment.energy_residue_w > anomaly_thresh or environment.viscosity_pa_s > rheo_thresh
         
-        if previous_rejection_reasoning:
-            prompt += (
-                f"## Previous Arbiter Rejection Reasoning\n"
-                f"{previous_rejection_reasoning}\n"
-                f"Ensure you address this feedback concerning kinetics or equipment scaling.\n\n"
-            )
-
-        prompt += f"Analyze the purely physical and thermodynamic aspects of the plan above and produce your safety report as JSON."
-        return prompt
+        mode = self.select_prompt_mode(environment)
+        
+        context = {
+            "plan_json": plan.model_dump_json(indent=2, exclude={"raw_response"}) if mode == 'full' else plan.title,
+            "sim_json": json.dumps(sim_results, indent=2, ensure_ascii=False),
+            "inject_full_sim": inject_full_sim,
+            "total_joules": total_joules,
+            "m_j": scale_cfg.get("micro_joules", 500.0),
+            "l_j_max": scale_cfg.get("lab_joules_max", 50000.0),
+            "env_json": environment.model_dump_json(indent=2) if mode == 'full' else "Lite Environment Data",
+            "residue": environment.energy_residue_w,
+            "visc": environment.viscosity_pa_s,
+            "status_msg": '⚠️ ANOMALY DETECTED' if environment.energy_residue_w > anomaly_thresh else 'NOMINAL',
+            "rheo_msg": 'HIGH RISK' if environment.viscosity_pa_s > rheo_thresh else 'LOW RISK',
+            "prev_reasoning": previous_rejection_reasoning
+        }
+        
+        return self.render_prompt(self.REVIEW_PROMPT_TEMPLATE, context)
