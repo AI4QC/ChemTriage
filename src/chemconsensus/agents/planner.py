@@ -23,6 +23,7 @@ You MUST return a JSON object with EXACTLY this schema:
         {"name": "string", "formula": "string", "quantity": "string"}
       ],
       "equipment": ["string"],
+      "reaction_smiles": "string — strict generic SMILES format 'Reactants>>Products'. E.g. 'CC(=O)O.OCC>>CC(=O)OCC.O'. If purely physical operation (e.g. distillation), use empty string.",
       "temperature": "string",
       "duration": "string",
       "safety_notes": "string"

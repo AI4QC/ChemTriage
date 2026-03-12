@@ -8,10 +8,10 @@ async def test_digital_twin_reset():
     """Verify that the simulation resets its state correctly."""
     dt = DigitalTwin()
     await dt.update_simulation(q_gen_w=1000.0, cooling_w=0.0, duration_s=60.0)
-    assert dt.current_state.temperature_c > 25.0
+    assert dt.current_state.temperature_c > 22.0
     
     dt.reset()
-    assert dt.current_state.temperature_c == 25.0
+    assert dt.current_state.temperature_c == 22.0
 
 @pytest.mark.asyncio
 async def test_dynamic_mass_influence():

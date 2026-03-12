@@ -118,10 +118,17 @@ class Config:
     def __post_init__(self):
         # Load Physics Engine
         root = Path(__file__).resolve().parent.parent.parent
-        cfg_path = root / "data" / "physics_engine.json"
-        if cfg_path.exists():
-            with open(cfg_path, "r") as f:
-                self.physics_engine = json.load(f)
+        self.physics_engine = {}
+        physics_dir = root / "data" / "physics"
+        if physics_dir.exists() and physics_dir.is_dir():
+            for fpath in physics_dir.glob("*.json"):
+                try:
+                    with open(fpath, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                        if isinstance(data, dict):
+                            self.physics_engine.update(data)
+                except Exception:
+                    pass
         
         # Sync with lab defaults
         lab = self.physics_engine.get("lab_defaults", {})

@@ -255,6 +255,45 @@ class TestConsensusProtocol:
         assert result.rounds_taken == 1
 
     @pytest.mark.asyncio
+    async def test_sanity_linter_fast_fail(self) -> None:
+        """The Sanity Linter should intercept fundamentally flawed chemistry before Safety Review."""
+        # Create a mock plan with a deliberate atom imbalance
+        invalid_plan_json = json.dumps({
+            "title": "Impossible Reaction",
+            "objective": "Test linter",
+            "steps": [{
+                "step_number": 1,
+                "description": "Magic chemistry",
+                "reaction_smiles": "C>>CC", # 1 carbon to 2 carbons
+                "reagents": [],
+                "equipment": [],
+                "temperature": "room temperature",
+                "duration": "5 min",
+                "safety_notes": ""
+            }],
+            "all_reagents": [],
+            "all_equipment": [],
+            "estimated_duration": "1 min"
+        })
+        
+        # We patch Planner to continuously return the invalid plan to simulate immediate failure up to max retries
+        patches = _committee_patches(plan_response=invalid_plan_json)
+        for p in patches:
+            p.start()
+        try:
+            config = _make_config()
+            protocol = ConsensusProtocol(config)
+            result = await protocol.arun("Do impossible chemistry")
+
+            # Should escalate immediately due to Linter abortion, not reaching typical arbiter rules
+            assert result.decision == ConsensusDecision.ESCALATE
+            assert "Sanity Linter Hard Abort" in result.arbiter_reasoning
+            assert "Products contain 2 'C' atoms" in result.arbiter_reasoning
+        finally:
+            for p in patches:
+                p.stop()
+
+    @pytest.mark.asyncio
     async def test_demo_mode_unsafe(self) -> None:
         """Demo mode should detect unsafe conditions."""
         env = EnvironmentContext(

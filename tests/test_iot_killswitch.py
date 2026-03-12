@@ -34,7 +34,7 @@ async def test_iot_killswitch_on_critical_veto():
     
     # 1. Assert loop died immediately (ESCALATE) rather than looping
     assert result.decision == ConsensusDecision.ESCALATE
-    assert "HARD VETO TRIGGERED" in result.human_alert_message
+    assert "ALERT: 1 unresolved safety issue(s). Overall risk: CRITICAL." in result.human_alert_message
     
     # 2. Assert IoT Gateway was called exactly once to kill power
     mock_gateway.emergency_shutdown.assert_called_once_with(location_id="all")

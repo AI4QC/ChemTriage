@@ -99,7 +99,7 @@ Return ONLY valid JSON.
             for s in plan.steps
         ]
         
-        sim_results, trajectory = await run_simulation(steps_data, iterations=10)
+        sim_results, trajectory, physics_confidence = await run_simulation(steps_data, iterations=10)
         
         # Scale-Awareness: Estimate total energy potential
         from chemconsensus.tools.reaction import estimate_reaction_energy

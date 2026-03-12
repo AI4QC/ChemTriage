@@ -80,7 +80,7 @@ async def test_router_fallback_on_parse_error(mock_config, capsys):
     # On failure, it MUST default to the maximum safety baseline
     assert "toxicologist" in active_agents.activated_experts
     assert "instrument_manager" in active_agents.activated_experts
-    assert "vision_guard" in active_agents.activated_experts
+    assert "visual_sentinel" in active_agents.activated_experts
     
     captured = capsys.readouterr()
     assert "System Error: I cannot route this request" in captured.out

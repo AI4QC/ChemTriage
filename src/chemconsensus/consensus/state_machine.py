@@ -56,13 +56,43 @@ class PlanningState(BaseState):
         protocol_context.log("Phase 1: Planning & Dynamic Routing", style="bold cyan")
         try:
             if state_context.round_num == 1:
-                if protocol_context.demo_mode:
-                    state_context.plan = protocol_context._mock_plan(state_context.instruction)
-                else:
-                    if isinstance(state_context.instruction, str):
-                        state_context.plan = await protocol_context.planner.arun(state_context.instruction)
+                # Local Linter Retries (Self-Correction without Arbitration Overhead)
+                max_linter_retries = 2
+                linter_attempts = 0
+                
+                while linter_attempts <= max_linter_retries:
+                    if protocol_context.demo_mode:
+                        state_context.plan = protocol_context._mock_plan(state_context.instruction)
                     else:
-                        state_context.plan = state_context.instruction
+                        if isinstance(state_context.instruction, str):
+                            # Pass linter feedback if we are retrying
+                            prompt = state_context.instruction
+                            if linter_attempts > 0 and getattr(state_context, 'linter_error', None):
+                                prompt += f"\n\n[SYSTEM REJECTION: Your previous plan failed chemical sanity checks. You MUST fix this error: {state_context.linter_error}]"
+                            state_context.plan = await protocol_context.planner.arun(prompt)
+                        else:
+                            state_context.plan = state_context.instruction
+                            
+                    # --- Pre-Review Fast Fail (Sanity Linter) ---
+                    from chemconsensus.tools.linter import SanityLinter
+                    linter = SanityLinter()
+                    is_valid, error_reason, routing_flags = linter.validate_plan(state_context.plan)
+                    
+                    if not is_valid:
+                        protocol_context.log(f"🚫 Sanity Linter Veto: {error_reason}", style="bold red blink")
+                        state_context.linter_error = error_reason
+                        linter_attempts += 1
+                        
+                        if linter_attempts > max_linter_retries:
+                            state_context.error = f"Sanity Linter Hard Abort: LLM failed to generate a chemically valid plan after {max_linter_retries} retries. Last error: {error_reason}"
+                            return ConsensusState.ESCALATION
+                        else:
+                            protocol_context.log("🔁 Fast-Fail triggered. Forcing Planner Self-Correction...", style="bold yellow")
+                            continue # Retry planner generation immediately
+                    
+                    # Store any hard-routing flags for the Router
+                    state_context.linter_routing_flags = routing_flags
+                    break # Linter passed, exit the retry loop
             
             # Phase 1.5: Dynamic Orchestration
             protocol_context.log("Phase 1.5: IoT & Hardware Orchestration", style="bold cyan")
@@ -78,6 +108,14 @@ class PlanningState(BaseState):
                     reasoning="DEMO MODE: Activating full standard safety committee."
                 )
             else:
+                # Add linter flags into environment so router can use them
+                if getattr(state_context, 'linter_routing_flags', None):
+                    if not hasattr(state_context.environment, "additional_constraints"):
+                        state_context.environment.additional_constraints = []
+                    for flag in state_context.linter_routing_flags:
+                        flag_constraint = f"LINTER_HARD_ROUTE:{flag}"
+                        if flag_constraint not in state_context.environment.additional_constraints:
+                            state_context.environment.additional_constraints.append(flag_constraint)
                 state_context.active_agents = await protocol_context.router.arun(state_context.plan, state_context.environment)
             
             return ConsensusState.REVIEW

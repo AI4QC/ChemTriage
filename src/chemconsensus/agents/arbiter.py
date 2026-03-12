@@ -282,6 +282,7 @@ If "Historical Accident Reports" are provided in the context:
             
             for hazard in syn_hazards:
                 combination = [clean_reagent_name(r).lower() for r in hazard.get("combination", [])]
+                print(f"DEBUG SYNERGISTIC: Checking combination {combination} against all_reagents: {all_reagents}")
                 # Check if all required reagents are present (intersection check)
                 if combination and all(tr in all_reagents for tr in combination):
                     if decision_val == "approve":

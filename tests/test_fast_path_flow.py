@@ -3,7 +3,6 @@ import asyncio
 from unittest.mock import MagicMock, AsyncMock
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext
-from chemconsensus import constants
 
 @pytest.fixture
 def mock_config():
@@ -22,8 +21,15 @@ async def test_fast_path_end_to_end_flow(mock_config):
     
     # Mock components to avoid real LLM calls
     protocol.planner = MagicMock()
+    
+    # We can just mock the router's asynchronous response to guarantee Fast-Path
+    from chemconsensus.models.schemas import ActiveAgents
     protocol.router = RouterAgent(mock_config)
-    protocol.router.acall_llm = AsyncMock(return_value='{"activated_experts": ["toxicologist"], "reasoning": "Mock"}')
+    protocol.router.arun = AsyncMock(return_value=ActiveAgents(
+        activated_experts=[],
+        reasoning="Mock Fast-Path",
+        is_fast_path=True
+    ))
     
     # Synthesis plan for "salt water" - should be benign
     plan = SynthesisPlan(

@@ -113,6 +113,7 @@ class SynthesisStep(BaseModel):
     description: str = Field(description="What to do in this step")
     reagents: List[Reagent] = Field(default_factory=list, description="Reagents used")
     equipment: List[str] = Field(default_factory=list, description="Equipment required")
+    reaction_smiles: str = Field(default="", description="RDKit-compatible reaction SMILES for this step (Reactants>>Products)")
     temperature: str = Field(default="room temperature", description="Temperature condition")
     duration: str = Field(default="", description="Duration of step")
     safety_notes: str = Field(default="", description="Any safety considerations")

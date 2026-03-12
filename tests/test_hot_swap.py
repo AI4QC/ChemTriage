@@ -1,5 +1,5 @@
 import pytest
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch, MagicMock
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.agents.registry import AgentRegistry
 from chemconsensus.consensus.protocol import ConsensusProtocol
@@ -44,7 +44,7 @@ async def test_hot_swap_plugin_activation():
     mock_twin = MagicMock()
     mock_hub = AsyncMock()
     
-    with patch("chemconsensus.consensus.protocol.Sentinel"), \
+    with patch("chemconsensus.consensus.protocol.Sentinel", create=True), \
          patch("chemconsensus.consensus.protocol.ArbiterAgent"), \
          patch("chemconsensus.consensus.protocol.PlannerAgent"), \
          patch("chemconsensus.consensus.protocol.SafetyCalibrationAgent") as mock_cal:
@@ -68,4 +68,3 @@ async def test_hot_swap_plugin_activation():
         assert any(r.agent_name == "🛰️ Radiation Specialist" for r in reports)
         print("\n✅ Hot-swap successful: Radiation Specialist participated in the consensus.")
 
-from unittest.mock import patch, MagicMock

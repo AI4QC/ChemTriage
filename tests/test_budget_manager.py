@@ -1,7 +1,6 @@
 import pytest
 from unittest.mock import MagicMock
 from chemconsensus.consensus.budget import BudgetManager
-import chemconsensus.constants as constants
 
 @pytest.fixture
 def mock_config():

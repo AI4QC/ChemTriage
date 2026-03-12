@@ -21,15 +21,17 @@ logger = logging.getLogger(__name__)
 def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: dict[str, Any] | None = None) -> str:
     """Classify a reagent into a broad hazard category based on name and properties."""
     if physics_config is None:
-        physics_path = Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics_engine.json"
-        if physics_path.exists():
-            try:
-                with open(physics_path, "r") as f:
-                    physics_config = json.load(f)
-            except:
-                physics_config = {}
-        else:
-            physics_config = {}
+        physics_dir = Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics"
+        physics_config = {}
+        if physics_dir.exists() and physics_dir.is_dir():
+            for fpath in physics_dir.glob("*.json"):
+                try:
+                    with open(fpath, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                        if isinstance(data, dict):
+                            physics_config.update(data)
+                except Exception:
+                    pass
     
     r_lower = reagent_name.lower().strip()
 
@@ -76,15 +78,17 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
         return []
 
     if physics_config is None:
-        physics_path = Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics_engine.json"
-        if physics_path.exists():
-            try:
-                with open(physics_path, "r") as f:
-                    physics_config = json.load(f)
-            except:
-                physics_config = {}
-        else:
-            physics_config = {}
+        physics_dir = Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics"
+        physics_config = {}
+        if physics_dir.exists() and physics_dir.is_dir():
+            for fpath in physics_dir.glob("*.json"):
+                try:
+                    with open(fpath, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                        if isinstance(data, dict):
+                            physics_config.update(data)
+                except Exception:
+                    pass
 
     logger.info(f"Checking incompatibilities for mixture: {reagents}")
 
@@ -239,15 +243,17 @@ def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any]
     total_joules = 0.0
     
     if physics_config is None:
-        physics_path = Path(__file__).parent.parent / "data" / "physics_engine.json"
-        if physics_path.exists():
-            try:
-                with open(physics_path, "r") as f:
-                    physics_config = json.load(f)
-            except:
-                physics_config = {}
-        else:
-            physics_config = {}
+        physics_dir = Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics"
+        physics_config = {}
+        if physics_dir.exists() and physics_dir.is_dir():
+            for fpath in physics_dir.glob("*.json"):
+                try:
+                    with open(fpath, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                        if isinstance(data, dict):
+                            physics_config.update(data)
+                except Exception:
+                    pass
 
     enthalpy_cfg = physics_config.get("heuristic_enthalpies_kj_mol", {})
     ENTHALPY_MAP = {

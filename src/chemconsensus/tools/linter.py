@@ -1,0 +1,152 @@
+"""Sanity Linter Tool — pre-review fast fail for chemical synthesis plans.
+
+Uses RDKit to perform pure symbolic/graph-based computations on LLM-generated
+synthesis plans *before* they reach the Safety Committee. It checks for:
+1. Atom Balancing
+2. Valency Legality (via RDKit sanitization)
+3. Subgraph Isomorphism (Hard-routing for hazardous motifs)
+"""
+
+import logging
+from typing import Any, Tuple, Optional
+
+try:
+    from rdkit import Chem
+    from rdkit.Chem import AllChem
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
+    logging.warning("RDKit is not installed. SanityLinter will operate in passthrough mode.")
+
+logger = logging.getLogger(__name__)
+
+# Very dangerous functional groups that warrant immediate hard-routing or high alert
+HAZARDOUS_SMARTS = {
+    "Azide": "[N]=[N+]=[N-]",
+    "Peroxide": "[O][O]",
+    "Diazonium": "[N+]#[N]",
+    "Nitro": "[$([NX3](=O)=O),$([NX3+](=O)[O-])][!#8]",
+    "Perchlorate": "[Cl+3](=O)(=O)(=O)[O-]",
+}
+
+
+class SanityLinter:
+    """Pre-Review Fast Fail mechanism for chemical synthesis plans."""
+
+    def __init__(self):
+        self.hazardous_patterns = {}
+        if RDKIT_AVAILABLE:
+            for name, smarts in HAZARDOUS_SMARTS.items():
+                pattern = Chem.MolFromSmarts(smarts)
+                if pattern:
+                    self.hazardous_patterns[name] = pattern
+                else:
+                    logger.warning(f"Failed to parse SMARTS for {name}: {smarts}")
+
+    def validate_plan(self, plan: Any) -> Tuple[bool, Optional[str], list[str]]:
+        """Validate an entire SynthesisPlan.
+
+        Args:
+            plan: The SynthesisPlan object to validate.
+
+        Returns:
+            Tuple containing:
+            - is_valid (bool): True if the plan passes sanity checks.
+            - error_reason (Optional[str]): Explanation if the plan is invalid.
+            - hard_routing_flags (list[str]): List of detected critical hazard names.
+        """
+        if not RDKIT_AVAILABLE:
+            logger.warning("SanityLinter bypassing checks: RDKit not available.")
+            return True, None, []
+
+        from chemconsensus.models.schemas import SynthesisPlan
+        if not isinstance(plan, SynthesisPlan):
+             # Ensure we are working with correct object
+            return True, None, []
+
+        routing_flags = set()
+
+        for step in plan.steps:
+            if not step.reaction_smiles:
+                continue
+
+            # Check validity and atom balance
+            is_valid, reason = self._check_reaction_smiles(step.step_number, step.reaction_smiles)
+            if not is_valid:
+                return False, reason, []
+
+            # Check for hazardous subgraphs
+            step_flags = self._detect_hazardous_motifs(step.reaction_smiles)
+            routing_flags.update(step_flags)
+
+        return True, None, list(routing_flags)
+
+    def _check_reaction_smiles(self, step_number: int, reaction_smiles: str) -> Tuple[bool, Optional[str]]:
+        """Check a single reaction SMILES for validity and atom balance."""
+        try:
+            # First, check if molecules can even be parsed (catches valence errors)
+            parts = reaction_smiles.split(">>")
+            if len(parts) != 2:
+                # Might just be a physical step or poorly formatted.
+                return True, None
+                
+            reactants_smi, products_smi = parts
+            
+            # Helper to count atoms safely
+            def _get_atom_counts(smiles_str: str) -> dict[int, int]:
+                counts = {}
+                molecules = smiles_str.split(".")
+                for smi in molecules:
+                    if not smi.strip():
+                        continue
+                    mol = Chem.MolFromSmiles(smi, sanitize=True)
+                    if mol is None:
+                        # RDKit failed to parse, likely a valence error
+                        raise ValueError(f"Invalid SMILES or impossible valence found: '{smi}'")
+                    for atom in mol.GetAtoms():
+                        atomic_num = atom.GetAtomicNum()
+                        counts[atomic_num] = counts.get(atomic_num, 0) + 1
+                return counts
+
+            reactant_atoms = _get_atom_counts(reactants_smi)
+            product_atoms = _get_atom_counts(products_smi)
+            
+            # Simple atom balance check (ignoring Hydrogen for simplicity as SMILES often omits explicit H)
+            # We only check heavy atoms.
+            for atomic_num, p_count in product_atoms.items():
+                if atomic_num == 1: # Skip Hydrogen
+                    continue
+                r_count = reactant_atoms.get(atomic_num, 0)
+                if p_count > r_count:
+                    # Output has more atoms than input!
+                    atom_symbol = Chem.GetPeriodicTable().GetElementSymbol(atomic_num)
+                    return False, f"Step {step_number} Chemical Imbalance: Products contain {p_count} '{atom_symbol}' atoms, but reactants only provide {r_count}."
+
+        except Exception as e:
+            return False, f"Step {step_number} Graph Evaluation Error: {e}"
+
+        return True, None
+        
+    def _detect_hazardous_motifs(self, reaction_smiles: str) -> list[str]:
+        """Detect highly hazardous structural motifs."""
+        flags = []
+        parts = reaction_smiles.split(">>")
+        all_smiles = []
+        if len(parts) == 2:
+            all_smiles.extend(parts[0].split("."))
+            all_smiles.extend(parts[1].split("."))
+        else:
+            all_smiles.extend(reaction_smiles.split("."))
+
+        for smi in all_smiles:
+            if not smi.strip():
+                continue
+            mol = Chem.MolFromSmiles(smi)
+            if not mol:
+                continue
+                
+            for name, pattern in self.hazardous_patterns.items():
+                if mol.HasSubstructMatch(pattern):
+                    flags.append(name)
+                    
+        return flags
