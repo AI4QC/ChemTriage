@@ -17,9 +17,11 @@ class ConsensusState(Enum):
 
 class StateContext:
     """Shared context maintained during the consensus lifecycle."""
-    def __init__(self, instruction: str, environment: Any):
+    def __init__(self, instruction: str, environment: Any, tier_model: str | None = None, tier_provider: Any | None = None):
         self.instruction = instruction
         self.environment = environment
+        self.tier_model = tier_model
+        self.tier_provider = tier_provider
         self.plan: Optional[Any] = None
         self.active_agents: Optional[Any] = None
         self.calibration: Optional[dict[str, Any]] = None
@@ -69,7 +71,7 @@ class PlanningState(BaseState):
                             prompt = state_context.instruction
                             if linter_attempts > 0 and getattr(state_context, 'linter_error', None):
                                 prompt += f"\n\n[SYSTEM REJECTION: Your previous plan failed chemical sanity checks. You MUST fix this error: {state_context.linter_error}]"
-                            state_context.plan = await protocol_context.planner.arun(prompt)
+                            state_context.plan = await protocol_context.planner.arun(prompt, model=state_context.tier_model)
                         else:
                             state_context.plan = state_context.instruction
                             
@@ -116,7 +118,7 @@ class PlanningState(BaseState):
                         flag_constraint = f"LINTER_HARD_ROUTE:{flag}"
                         if flag_constraint not in state_context.environment.additional_constraints:
                             state_context.environment.additional_constraints.append(flag_constraint)
-                state_context.active_agents = await protocol_context.router.arun(state_context.plan, state_context.environment)
+                state_context.active_agents = await protocol_context.router.arun(state_context.plan, state_context.environment, model=state_context.tier_model)
             
             return ConsensusState.REVIEW
         except Exception as e:
@@ -154,7 +156,7 @@ class ReviewState(BaseState):
             if state_context.reagent_cache is None:
                 state_context.reagent_cache = protocol_context.reagent_cache
 
-            c_task = protocol_context.calibrator.arun(plan)
+            c_task = protocol_context.calibrator.arun(plan, model=state_context.tier_model)
             reagent_names = [r.name for r in plan.all_reagents]
             
             if state_context.reagent_cache:
@@ -245,7 +247,8 @@ class ArbitrationState(BaseState):
                     safety_reports=state_context.reports,
                     round_num=state_context.round_num,
                     max_rounds=protocol_context.config.max_consensus_rounds,
-                    physics_confidence=state_context.physics_confidence
+                    physics_confidence=state_context.physics_confidence,
+                    model=state_context.tier_model
                 )
             
             # Handle string decision from arbiter

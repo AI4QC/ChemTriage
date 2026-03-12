@@ -22,7 +22,7 @@ from chemconsensus.agents.registry import AgentRegistry
 from chemconsensus.consensus.state_machine import StateMachineOrchestrator, StateContext, ConsensusState
 from chemconsensus.consensus.reputation import ReputationManager
 from chemconsensus.consensus.decision import DecisionEngine
-from chemconsensus.config import Config
+from chemconsensus.config import Config, LLMProvider
 from chemconsensus.models.schemas import (
     ActionDirective,
     ActionTag,
@@ -110,9 +110,27 @@ class ConsensusProtocol:
         # Phase 1 Optimization: State Machine Orchestrator
         self.orchestrator = StateMachineOrchestrator(self)
 
-    def log(self, message: str, style: str = "bold") -> None:
-        """Utility for protocol-level logging with rich formatting."""
+    def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
+        """Utility for protocol-level logging with rich formatting and event emission."""
         console.print(f"  [Consensus] {message}", style=style)
+        if event_type and hasattr(self, '_current_status_callback') and self._current_status_callback:
+            self._emit_event(event_type, message, payload=payload, callback=self._current_status_callback)
+
+    def _emit_event(self, event_type: str, message: str, payload: dict[str, Any] | None = None, callback: Any = None) -> None:
+        """Standardized event emission for UI/Dashboard hooks."""
+        if not callback:
+            return
+        event = {
+            "type": event_type,
+            "message": message,
+            "agent": "ConsensusProtocol",
+            "payload": payload or {}
+        }
+        try:
+            callback(event)
+        except TypeError:
+            # Fallback for old-style string callbacks
+            callback(message)
 
     def _initialize_committee(self) -> list[BaseAgent]:
         """Dynamically instantiate the safety committee members via Registry."""
@@ -120,6 +138,26 @@ class ConsensusProtocol:
         return registry.get_all_experts(self.config)
 
 
+
+    def _select_optimal_tier(self, environment: EnvironmentContext) -> tuple[str | None, LLMProvider | None]:
+        """Determine the LLM model and provider for the current context (Hybrid Routing)."""
+        from chemconsensus.models.schemas import SafetyTier
+        
+        # 1. Global Override: If lite_mode is globally forced, use Lite model cross-tier
+        if getattr(self.config, "lite_mode", False):
+             return self.config.lite_model, self.config.lite_model_provider
+             
+        # 2. Tier-based Routing
+        # If it's an Academic/Educational context, use the Lite model
+        if environment.safety_tier == SafetyTier.ACADEMIC:
+             return self.config.lite_model, self.config.lite_model_provider
+             
+        # if it's high-priority research/industrial environment, stay with the Expert model
+        if environment.safety_tier in [SafetyTier.RESEARCH, SafetyTier.INDUSTRIAL]:
+             return None, None # Use defaults from individual agent configs
+             
+        # Default to standard expert models defined in agent configs
+        return None, None
 
     async def get_whatif_trajectory(
         self, 
@@ -129,7 +167,7 @@ class ConsensusProtocol:
     ) -> list[dict[str, Any]]:
         """Run a lightweight simulation for GUI What-If exploration."""
         from chemconsensus.tools.simulator import ChemicalSimulator
-        simulator = ChemicalSimulator(self.config)
+        simulator = ChemicalSimulator(self.config, status_callback=getattr(self, '_current_status_callback', None))
         steps_data = [
             {
                 "reagents": [{"name": r.name, "quantity": r.quantity} for r in s.reagents], 
@@ -170,11 +208,13 @@ class ConsensusProtocol:
             ConsensusResult: The final outcome with scorecard, entropy, and history.
         """
         max_rounds = self.config.max_consensus_rounds
+        self._current_status_callback = status_callback
         if environment == None:
             environment = EnvironmentContext()
         
         # Reset Digital Twin history for the new run
         self.iot_orchestrator.digital_twin.reset()
+        self._emit_event("INIT_PROTOCOL", "Consensus Protocol Initialized", payload={"instruction": instruction}, callback=status_callback)
 
         console.print(
             Panel(
@@ -188,8 +228,11 @@ class ConsensusProtocol:
         budget_msg = self.budget_manager.get_summary()
         console.print(f"  [green]{budget_msg}[/green]")
 
+        # Phase 7: Hybrid Routing - Initialize tier for the session
+        tier_model, tier_provider = self._select_optimal_tier(environment)
+        
         # Phase 1: State Machine Execution
-        state_context = StateContext(instruction, environment)
+        state_context = StateContext(instruction, environment, tier_model=tier_model, tier_provider=tier_provider)
         final_state = await self.orchestrator.run(state_context)
         
         if final_state in [ConsensusState.SUCCESS, ConsensusState.ESCALATION]:
@@ -411,6 +454,9 @@ class ConsensusProtocol:
 
         agents = [(agent.name, agent) for agent in self.safety_committee]
         skipped_reports = []
+        
+        # Phase 7: Hybrid Routing - Selection of LLM Tier
+        tier_model, tier_provider = self._select_optimal_tier(environment)
 
         if active_agents:
             filtered_agents = []
@@ -430,11 +476,11 @@ class ConsensusProtocol:
 
         async def _run_agent(label: str, agent: Any) -> SafetyReport:
             # Emit callback so UI can hook into individual agent starts
-            if status_callback:
-                status_callback(f"Asking {label} for safety feedback...")
+            self._emit_event("AGENT_START", f"Asking {label} for safety feedback...", payload={"agent_key": agent.agent_key}, callback=status_callback)
             console.print(f"  [Reviewing] [bold]{label}[/bold]...")
             # Phase 9: Dynamic Safety Calibration (Magic Number Elimination)
             # Use pre-calculated calibration from the main loop
+            dynamic_sif = 0.5
             if calibration:
                 dynamic_sif = calibration.get("dynamic_sif", 0.5)
 
@@ -448,9 +494,10 @@ class ConsensusProtocol:
                         if environment.spatial_status.get(zone, ZoneStatus.OK) == ZoneStatus.OK:
                             environment.spatial_status[zone] = status
                 
-                res = await agent.arun(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache, sif=dynamic_sif)
-                if status_callback:
-                    status_callback(f"{label} review complete.")
+                # Propagate callback to agent for direct logging
+                agent._status_callback = status_callback
+                res = await agent.arun(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache, sif=dynamic_sif, model=tier_model)
+                self._emit_event("AGENT_FINISH", f"{label} review complete.", payload={"agent_key": agent.agent_key, "is_safe": res.is_safe}, callback=status_callback)
                 return res
             except Exception as exc:
                 console.print(
