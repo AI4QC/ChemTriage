@@ -2,7 +2,7 @@
 
 import logging
 from typing import Any, Optional
-from chemconsensus import constants
+
 
 from chemconsensus.models.schemas import (
     ConsensusDecision,
@@ -20,14 +20,14 @@ class DecisionEngine:
         self.physics_config = physics_config
         p_params = physics_config.get("protocol_parameters", {})
         
-        self.twa_floor = p_params.get("twa_floor_confidence", constants.TWA_FLOOR_CONFIDENCE)
-        self.twa_skeptic = p_params.get("twa_skepticism_threshold", constants.TWA_SKEPTICISM_THRESHOLD)
-        self.blind_penalty = p_params.get("blindbox_penalty_factor", constants.BLINDBOX_PENALTY_FACTOR)
-        self.blind_keywords = p_params.get("blind_keywords", constants.BLIND_KEYWORDS)
+        self.twa_floor = p_params.get("twa_floor_confidence", 0.4)
+        self.twa_skeptic = p_params.get("twa_skepticism_threshold", 0.7)
+        self.blind_penalty = p_params.get("blindbox_penalty_factor", 0.5)
+        self.blind_keywords = p_params.get("blind_keywords", ["blind", "blocked", "compromised", "degraded", "failure"])
         
         # Phase 50: Absolute Zero Skepticism
-        self.physics_skeptic_trigger = p_params.get("physics_skepticism_trigger", constants.PHYSICS_SKEPTIC_TRIGGER)
-        self.physics_skeptic_boost = p_params.get("physics_skepticism_boost", constants.PHYSICS_SKEPTIC_BOOST)
+        self.physics_skeptic_trigger = p_params.get("physics_skepticism_trigger", 0.6)
+        self.physics_skeptic_boost = p_params.get("physics_skepticism_boost", 0.2)
 
     def apply_twa(
         self,
@@ -40,7 +40,7 @@ class DecisionEngine:
     ) -> tuple[ConsensusDecision, str, str]:
         """Modulate the arbiter's decision based on infrastructure trust and risk entropy."""
         
-        confidence = (merged_report.confidence_score + weighted_confidence) / constants.CONFIDENCE_AVG_DIVISOR
+        confidence = (merged_report.confidence_score + weighted_confidence) / 2.0
         risk = merged_report.overall_risk
         
         # Check for Infrastructure Blindness / Degradation
@@ -50,15 +50,15 @@ class DecisionEngine:
         )
         
         if is_blind:
-            logger.warning(constants.DECISION_BLIND_ALERT)
+            logger.warning("Infrastructure Blindness/Degradation detected. Reducing confidence scores.")
             confidence *= self.blind_penalty
         
         # 1. Hard Floor: If confidence is too low, we cannot approve anything.
         if confidence < self.twa_floor:
             return (
                 ConsensusDecision.ESCALATE,
-                f"{constants.DECISION_TRUST_FAILURE_PREFIX}{reasoning}",
-                constants.DECISION_TRUST_FAIL_MSG.format(conf=confidence, prec=constants.PRECISION_COEFF)
+                f"[TRUST FAILURE] {reasoning}",
+                f"Confidence score {confidence:.2f} is below trust floor. Escalating for human safety audit."
             )
         
         # 2. Threshold Modulation for APPROVE decisions
@@ -74,8 +74,8 @@ class DecisionEngine:
             if (confidence < current_skepticism or is_blind) and risk != RiskLevel.LOW:
                 return (
                     ConsensusDecision.ESCALATE,
-                    f"{constants.DECISION_CONSERVATIVE_PREFIX}{reasoning}",
-                    constants.DECISION_TRUST_DEGRADATION_MSG.format(conf=confidence, prec=constants.PRECISION_COEFF)
+                    f"[CONSERVATIVE MODULATION] {reasoning}",
+                    f"Risk detected with sub-optimal confidence ({confidence:.2f}). Downgrading to ESCALATE for safety."
                 )
         
         return decision, reasoning, alert_msg

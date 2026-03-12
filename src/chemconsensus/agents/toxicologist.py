@@ -10,7 +10,6 @@ from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
-from chemconsensus import constants
 
 SYSTEM_PROMPT = """\
 You are a Toxicologist Agent on the Safety Committee for chemical synthesis review.
@@ -61,7 +60,7 @@ class ToxicologistAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="☣️ Toxicologist", agent_key=constants.AGENT_KEY_TOXICOLOGIST)
+        super().__init__(config, name="☣️ Toxicologist", agent_key="toxicologist")
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Toxicologist."""
@@ -89,20 +88,20 @@ class ToxicologistAgent(BaseAgent):
             if status != ZoneStatus.OK:
                 infra_issues.append(
                     SafetyIssue(
-                        description=constants.TOX_INFRA_DESC.format(zone=zone.value, status=status.value),
+                        description=f"INFRASTRUCTURE DEGRADATION: Laboratory zone {zone.value} is currently {status.value}.",
                         risk_level=RiskLevel.HIGH if status != ZoneStatus.FIRE else RiskLevel.CRITICAL,
                         location=zone,
-                        recommendation=constants.TOX_INFRA_REC
+                        recommendation="Evacuate zone or use localized suppression before proceeding."
                     )
                 )
 
-        self.log(constants.TOXO_LOG_REVIEW)
+        self.log("Reviewing synthesis plan for safety risks...")
 
         # 0. Benign Whitelist Bypass (Scaling/Externalization)
         benign_whitelist = set(self.physics_config.get("benign_whitelist", []))
         if not benign_whitelist:
             # Absolute fallback if config is missing
-            benign_whitelist = set(constants.DEFAULT_BENIGN_WHITELIST)
+            benign_whitelist = {"water", "h2o", "sodium chloride", "nacl", "sucrose", "sugar", "deionized water", "distilled water", "aqueous", "brine", "ice", "nitrogen", "argon", "helium"}
             
         # Collect ALL reagents (top-level + steps)
         reagent_objects = list(plan.all_reagents)
@@ -111,16 +110,16 @@ class ToxicologistAgent(BaseAgent):
             
         reagent_names_lower = {r.name.lower() for r in reagent_objects if r.name}
         t_cfg = self.physics_config.get("agent_thresholds", {})
-        max_steps = t_cfg.get("expedited_review_max_steps", constants.DEFAULT_EXPEDITED_STEPS)
+        max_steps = t_cfg.get("expedited_review_max_steps", 5)
         
         if reagent_names_lower and reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < max_steps:
-            self.log(constants.TOX_EXPEDITED_LOG)
+            self.log("  [Whistlestop] Verified against external registry. Applying expedited review.")
             return SafetyReport(
                 agent_name=self.name,
                 overall_risk=RiskLevel.LOW,
                 issues=[],
-                is_safe=constants.LITERAL_TRUE,
-                summary=constants.TOX_EXPEDITED_SUMMARY,
+                is_safe=True,
+                summary="Expedited Review: All reagents verified against Centralized Safety Registry. No hazards detected.",
             )
 
         # 1. Gather toxicity data and incompatibility data for all reagents
@@ -147,16 +146,16 @@ class ToxicologistAgent(BaseAgent):
             parsed = self.parse_json_response(raw)
 
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", "low").lower())
             except ValueError:
-                overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
+                overall_risk = RiskLevel.LOW
 
             issues = []
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
+                    risk = RiskLevel(issue_dict.get("risk_level", "low").lower())
                 except ValueError:
-                    risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
+                    risk = RiskLevel.LOW
                 issue_dict["risk_level"] = risk
                 issues.append(SafetyIssue(**issue_dict))
 
@@ -165,24 +164,24 @@ class ToxicologistAgent(BaseAgent):
                 agent_key=self.agent_key,
                 overall_risk=overall_risk,
                 issues=issues,
-                is_safe=parsed.get("is_safe", constants.LITERAL_FALSE),
+                is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
                 raw_response=raw,
             )
         except (AgentError, Exception) as exc:
-            self.log(constants.TOX_ERROR_LOG.format(exc=exc))
+            self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
             report = SafetyReport(
                 agent_name=self.name,
                 agent_key=self.agent_key,
-                overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
+                overall_risk=RiskLevel.HIGH,
                 issues=[],
-                is_safe=constants.LITERAL_FALSE,
-                summary=constants.TOX_ERROR_SUMMARY.format(exc=exc),
+                is_safe=False,
+                summary=f"Toxicological review could not be completed due to error: {exc}",
                 raw_response=raw,
             )
         
         risk_str = report.overall_risk.value if hasattr(report.overall_risk, "value") else str(report.overall_risk)
-        self.log(constants.TOXO_LOG_COMPLETE.format(risk=risk_str.upper(), count=len(report.issues)))
+        self.log(f"Toxicological review complete: {risk_str.upper()} risk, {len(report.issues)} issue(s) found")
         return report
 
     async def _gather_reagent_data(self, plan: Any, cache: Any = None) -> tuple[dict[str, Any], dict[int, list[str]]]:
@@ -219,7 +218,7 @@ class ToxicologistAgent(BaseAgent):
 
         for name in reagent_names:
             search_name = clean_reagent_name(name)
-            self.log(constants.TOX_PUBCHEM_QUERY_LOG.format(name=search_name))
+            self.log(f"  Querying PubChem for: {search_name}")
             try:
                 if cache:
                     entry = cache.get_or_fetch(search_name)
@@ -251,11 +250,11 @@ class ToxicologistAgent(BaseAgent):
                 else:
                     tox_results[name] = {"error": "Compound not found or no data available."}
             except PubChemError as exc:
-                self.log(constants.TOXO_ERR_PARSE.format(exc=exc), style="yellow")
+                self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}", style="yellow")
                 tox_results[name] = {"error": str(exc)}
 
         # Check for reaction incompatibilities step-by-step
-        self.log(constants.TOX_INCOMPAT_CHECK_LOG)
+        self.log("  Checking for chemical incompatibilities in each step...")
         for i, step in enumerate(plan.steps):
             # Include quantity/concentration in the name string so the rule engine can see it
             step_reagents = [f"{r.name} ({r.quantity})" for r in step.reagents]
@@ -264,10 +263,10 @@ class ToxicologistAgent(BaseAgent):
                 if issues:
                     incompatibility_results[i + 1] = issues
                     for issue in issues:
-                        self.log(constants.TOX_INCOMPAT_FOUND_LOG.format(step=i + 1, issue=issue))
+                        self.log(f"  ⚠ Incompatibility found in Step {i + 1}: {issue}")
 
         # Check cross-step hazards (intermediates from earlier steps)
-        self.log(constants.TOX_CROSS_STEP_LOG)
+        self.log("  Checking for cross-step intermediate hazards...")
         try:
             steps_data = [
                 {
@@ -281,9 +280,9 @@ class ToxicologistAgent(BaseAgent):
             if cross_issues:
                 incompatibility_results[-1] = cross_issues
                 for issue in cross_issues:
-                    self.log(constants.TOX_CROSS_STEP_ISSUE_LOG.format(issue=issue))
+                    self.log(f"  ⚠ Cross-step hazard: {issue}")
         except Exception as exc:
-            self.log(constants.TOX_CROSS_STEP_FAIL_LOG.format(exc=exc))
+            self.log(f"  ⚠ Cross-step check failed: {exc}")
 
         return tox_results, incompatibility_results
 
@@ -300,15 +299,15 @@ class ToxicologistAgent(BaseAgent):
         """Build the user message for the LLM review (Scale-Aware)."""
         plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
         env_json = environment.model_dump_json(indent=2)
-        tox_json = json.dumps(tox_data, indent=2, ensure_ascii=constants.LITERAL_FALSE)
-        incompatibility_json = json.dumps(incompatibility_data, indent=2, ensure_ascii=constants.LITERAL_FALSE)
+        tox_json = json.dumps(tox_data, indent=2, ensure_ascii=False)
+        incompatibility_json = json.dumps(incompatibility_data, indent=2, ensure_ascii=False)
 
         # Phase 38: Generalized Scale Thresholds
         scale_cfg = self.physics_config.get("scale_thresholds", {})
-        m_j = scale_cfg.get("micro_joules", constants.DEFAULT_MICRO_JOULES)
-        l_j_max = scale_cfg.get("lab_joules_max", constants.DEFAULT_LAB_JOULES_MAX)
-        m_g = scale_cfg.get("micro_grams", constants.DEFAULT_MICRO_GRAMS)
-        l_g_max = scale_cfg.get("lab_grams_max", constants.DEFAULT_LAB_GRAMS_MAX)
+        m_j = scale_cfg.get("micro_joules", 500.0)
+        l_j_max = scale_cfg.get("lab_joules_max", 50000.0)
+        m_g = scale_cfg.get("micro_grams", 1.0)
+        l_g_max = scale_cfg.get("lab_grams_max", 500.0)
 
         prompt = (
             f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"

@@ -1,5 +1,5 @@
 """Model Context Protocol (MCP) Server for ChemConsensus.
-from chemconsensus import constants
+
 
 Transforms the internal multi-agent Safety Committee into an interactive
 plug-and-play safety validation filter for other autonomous AI scientists.
@@ -64,7 +64,7 @@ async def validate_synthesis_plan(
     )
     
     # Run the full adversarial protocol
-    protocol = ConsensusProtocol(config=config, demo_mode=constants.LITERAL_FALSE)
+    protocol = ConsensusProtocol(config=config, demo_mode=False)
     result = await protocol.arun(instruction=instruction, environment=env)
     
     # Format the ConsensusResult into a clean markdown string for the LLM Client

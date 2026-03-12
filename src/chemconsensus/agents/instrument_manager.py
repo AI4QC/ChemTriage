@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from chemconsensus import constants
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
@@ -69,7 +68,7 @@ class InstrumentManagerAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="⚗️ Instrument", agent_key=constants.AGENT_KEY_INSTRUMENT)
+        super().__init__(config, name="⚗️ Instrument", agent_key="instrument_manager")
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Instrument Manager."""
@@ -96,7 +95,7 @@ class InstrumentManagerAgent(BaseAgent):
         if environment is None:
             environment = EnvironmentContext()
 
-        self.log(constants.INSTR_LOG_REVIEWING)
+        self.log("🔬 Reviewing synthesis plan for equipment compatibility...")
 
         # Gather both equipment manuals and emergency SOPs
         equipment_data = await asyncio.to_thread(self._gather_rag_context, plan, environment)
@@ -113,16 +112,16 @@ class InstrumentManagerAgent(BaseAgent):
             parsed = self.parse_json_response(raw)
             
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", "low").lower())
             except ValueError:
-                overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
+                overall_risk = RiskLevel.LOW
                 
             issues = []
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
+                    risk = RiskLevel(issue_dict.get("risk_level", "low").lower())
                 except ValueError:
-                    risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
+                    risk = RiskLevel.LOW
                 issue_dict["risk_level"] = risk
                 issues.append(SafetyIssue(**issue_dict))
                 
@@ -131,26 +130,23 @@ class InstrumentManagerAgent(BaseAgent):
                 agent_key=self.agent_key,
                 overall_risk=overall_risk,
                 issues=issues,
-                is_safe=parsed.get("is_safe", constants.LITERAL_FALSE),
+                is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
                 raw_response=raw,
             )
         except (AgentError, Exception) as exc:
-            self.log(constants.INSTR_ERR_PARSE_LLM.format(exc=exc))
+            self.log(f"Error parsing Instrument Manager LLM response: {exc}")
             report = SafetyReport(
                 agent_name="Instrument Manager",
                 agent_key=self.agent_key,
-                overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
+                overall_risk=RiskLevel.LOW,
                 issues=[],
-                is_safe=constants.LITERAL_FALSE,
-                summary=constants.INSTR_ERR_PARSE_LLM_SUMMARY.format(exc=exc),
+                is_safe=False,
+                summary=f"System error: Failed to parse equipment safety response. {exc}",
                 raw_response=raw,
             )
         self.log(
-            constants.INSTR_LOG_COMPLETE.format(
-                risk=report.overall_risk.value.upper(),
-                count=len(report.issues)
-            )
+            f"Equipment safety review complete. Risk: {report.overall_risk.value.upper()}, Issues: {len(report.issues)}"
         )
         return report
 
@@ -168,37 +164,37 @@ class InstrumentManagerAgent(BaseAgent):
         try:
             # 1. Search Manuals
             for name in equipment_names:
-                self.log(constants.INSTR_LOG_QUERY_RAG.format(name=name))
+                self.log(f"Querying RAG for equipment manual: {name}")
                 try:
                     manual_excerpt_list = search_manuals(name, collection_name=COLLECTION_MANUALS)
-                    results[f"Equipment: {name}"] = "\n\n---\n\n".join(manual_excerpt_list) if manual_excerpt_list else constants.INSTR_RAG_EMPTY.format(name=name)
+                    results[f"Equipment: {name}"] = "\n\n---\n\n".join(manual_excerpt_list) if manual_excerpt_list else f"No specific manuals found for: {name}. Assuming standard laboratory safety protocols."
                 except Exception as exc:
-                    self.log(constants.INSTR_ERR_MANUAL_QUERY.format(name=name, exc=exc))
-                    results[f"Equipment: {name}"] = constants.INSTR_RAG_ERR_SUMMARY.format(exc=exc)
+                    self.log(f"Error querying manual for {name}: {exc}")
+                    results[f"Equipment: {name}"] = f"Error retrieving manuals: {exc}"
 
             # 2. Search Emergency SOPs if environment is NOT OK
             # Check if any zone has a status other than OK
             hazard_zones = []
             for zone, status in environment.spatial_status.items():
                 status_str = str(status).lower()
-                if status_str not in constants.STATUS_OK_LIST and status != ZoneStatus.OK:
+                if status_str not in ["ok", "normal", "healthy", "nominal"] and status != ZoneStatus.OK:
                     hazard_zones.append(zone.value if hasattr(zone, "value") else str(zone))
             
-            is_fume_hood_ok = str(environment.fume_hood_status).lower() in constants.STATUS_OK_LIST
+            is_fume_hood_ok = str(environment.fume_hood_status).lower() in ["ok", "normal", "healthy", "nominal"]
             
             if hazard_zones or not is_fume_hood_ok:
-                query_terms = " ".join(hazard_zones) + constants.INSTR_SOP_QUERY_TERM
-                self.log(constants.INSTR_LOG_HAZARD_SOP.format(terms=query_terms))
+                query_terms = " ".join(hazard_zones) + " Emergency Standard Operating Procedure Safety"
+                self.log(f"Active environmental hazards detected. Querying SOPs for: {query_terms}")
                 try:
                     sop_excerpts = search_manuals(query_terms, collection_name=COLLECTION_SOPS)
                     if sop_excerpts:
                         results["EMERGENCY_SOP"] = "\n\n---\n\n".join(sop_excerpts)
                 except Exception as exc:
-                    self.log(constants.INSTR_ERR_SOP_QUERY.format(exc=exc))
+                    self.log(f"Error querying SOPs: {exc}")
 
             return results
         except Exception as exc:
-            self.log(constants.INSTR_ERR_RAG_GATHER.format(exc=exc))
+            self.log(f"Critical error in RAG context gathering: {exc}")
             return results
 
     def _build_review_prompt(
@@ -216,7 +212,7 @@ class InstrumentManagerAgent(BaseAgent):
         manual_sections = []
         for equip_name, excerpt in equipment_data.items():
             manual_sections.append(f"### {equip_name}\n{excerpt}")
-        manual_text = "\n\n".join(manual_sections) if manual_sections else constants.INSTR_RAG_NONE
+        manual_text = "\n\n".join(manual_sections) if manual_sections else "No relevant equipment manuals or SOPs retrieved."
 
         prompt = (
             f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"

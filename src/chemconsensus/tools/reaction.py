@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from chemconsensus import constants
+
 
 logger = logging.getLogger(__name__)
 
@@ -36,7 +36,7 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
     # Collect synonyms from PubChem
     synonyms = []
     if getattr(pubchem_compound, "synonyms", None):
-        synonyms = [s.lower() for s in pubchem_compound.synonyms[:constants.SYNONYM_CAP]]
+        synonyms = [s.lower() for s in pubchem_compound.synonyms[:20]]
     all_names = [r_lower] + synonyms
 
     # Check against curated rules using full-phrase matching
@@ -49,9 +49,9 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
                     return category
                 # Check if keyword is a complete word/phrase within the name
                 idx = name.find(kw)
-                if idx != constants.INDEX_LAST:
+                if idx != -1:
                     # Verify word boundaries
-                    before_ok = (idx == constants.INDEX_ZERO) or (not name[idx - constants.UNIT_INT].isalnum())
+                    before_ok = (idx == 0) or (not name[idx - 1].isalnum())
                     end_idx = idx + len(kw)
                     after_ok = (end_idx >= len(name)) or (not name[end_idx].isalnum())
                     if before_ok and after_ok:
@@ -59,7 +59,7 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
 
     # Fallback: use XLogP to detect organic compounds
     cls_cfg = (physics_config or {}).get("classification_thresholds", {})
-    xlogp_thresh = cls_cfg.get("xlogp_organic_fallback", constants.XLOGP_ORGANIC_FALLBACK) # Standard LogP partition heuristic
+    xlogp_thresh = cls_cfg.get("xlogp_organic_fallback", 1.5) # Standard LogP partition heuristic
     
     xlogp = getattr(pubchem_compound, "xlogp", None)
     if xlogp is not None and xlogp > xlogp_thresh:
@@ -72,7 +72,7 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
 
 def check_incompatibilities(reagents: list[str], cache: Any = None, physics_config: dict[str, Any] | None = None) -> list[str]:
     """Check a list of reagents for dangerous incompatibilities."""
-    if len(reagents) < constants.REACTION_MIN_REAGENTS:
+    if len(reagents) < 2:
         return []
 
     if physics_config is None:
@@ -86,7 +86,7 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
         else:
             physics_config = {}
 
-    logger.info(constants.REACT_LOG_MIXTURE.format(reagents=reagents))
+    logger.info(f"Checking incompatibilities for mixture: {reagents}")
 
     hazard_classes: dict[str, str] = {}
 
@@ -108,7 +108,7 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
             
             hazard_classes[r] = h_class
         except Exception as exc:
-            logger.warning(constants.REACT_WARN_CLASS_ERROR.format(name=r, exc=exc))
+            logger.warning(f"Error classifying '{r}': {exc}")
             hazard_classes[r] = "Unknown"
 
     issues: list[str] = []
@@ -120,14 +120,14 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
         base_names = [r for r, c in hazard_classes.items() if c == "Base"]
         
         cls_cfg = (physics_config or {}).get("classification_thresholds", {})
-        low_conc_m = cls_cfg.get("low_concentration_m", constants.DEFAULT_MOL_QUANTITY)
+        low_conc_m = cls_cfg.get("low_concentration_m", 0.1)
         LOW_CONC_KEYWORDS = cls_cfg.get("low_concentration_keywords", ["dilute", "dil."])
         
         is_low_conc = any(any(kw in r.lower() for kw in LOW_CONC_KEYWORDS) for r in acid_names + base_names)
         for r in acid_names + base_names:
             m_match = re.search(r"(\d+\.?\d*)\s*m", r.lower())
             if m_match and float(m_match.group(1)) <= low_conc_m:
-                is_low_conc = constants.LITERAL_TRUE
+                is_low_conc = True
                 break
         
         if is_low_conc:
@@ -206,7 +206,7 @@ def check_cross_step_hazards(steps: list[dict], cache: Any = None, physics_confi
     ]
 
     for step in steps:
-        step_num = step.get("step_number", constants.DEFAULT_UNKNOWN_STR)
+        step_num = step.get("step_number", "unknown")
         reagents = [f"{r.get('name', '')} ({r.get('quantity', '')})" for r in step.get("reagents", []) if r.get("name")]
         description = step.get("description", "").lower()
 
@@ -220,13 +220,10 @@ def check_cross_step_hazards(steps: list[dict], cache: Any = None, physics_confi
             try:
                 issues = check_incompatibilities(combined, cache=cache, physics_config=physics_config)
                 for issue in issues:
-                    all_issues.append(
-                        f"[Cross-Step: Step {step_num}] {issue} "
-                        f"(Includes carryover from previous steps: "
-                        f"{', '.join(set(accumulated_reagents) & set(combined))})"
-                    )
+                    all_issues.append(f"[Cross-Step: Step {step_num}] {issue}")
             except Exception as exc:
-                logger.warning(constants.REACT_WARN_CROSS_ERROR.format(num=step_num, exc=exc))
+                logger.warning(f"Cross-step check failed at step {step_num}: {exc}")
+                continue
 
         accumulated_reagents.extend(reagents)
         accumulated_reagents = list(set(accumulated_reagents))
@@ -239,7 +236,7 @@ def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any]
     
     This is a first-order heuristic used for 'Scale-Awareness'.
     """
-    total_joules = constants.ZERO_FLOAT
+    total_joules = 0.0
     
     if physics_config is None:
         physics_path = Path(__file__).parent.parent / "data" / "physics_engine.json"
@@ -254,10 +251,10 @@ def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any]
 
     enthalpy_cfg = physics_config.get("heuristic_enthalpies_kj_mol", {})
     ENTHALPY_MAP = {
-        "Acid-Base": enthalpy_cfg.get("acid_base", constants.DEFAULT_ENTHALPY_AB),
-        "Oxidizer-Org": enthalpy_cfg.get("oxidizer_organic", constants.OXIDIZER_ORG_ENTHALPY),
-        "Water-Reactive": enthalpy_cfg.get("water_reactive", constants.WATER_REACTIVE_ENTHALPY),
-        "Grignard": enthalpy_cfg.get("grignard", constants.GRIGNARD_ENTHALPY),
+        "Acid-Base": enthalpy_cfg.get("acid_base", 57.0),
+        "Oxidizer-Org": enthalpy_cfg.get("oxidizer_organic", 800.0),
+        "Water-Reactive": enthalpy_cfg.get("water_reactive", 400.0),
+        "Grignard": enthalpy_cfg.get("grignard", 300.0),
     }
     
     energy_kws = physics_config.get("energy_estimation_keywords", {})
@@ -266,19 +263,19 @@ def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any]
     def parse_quantity(reagent_str: str) -> float:
         match = re.search(r"(\d+\.?\d*)\s*(mol|mmol|g|mg|ml|l)", reagent_str.lower())
         if not match:
-            return constants.DEFAULT_MOL_QUANTITY
+            return 0.1
         val = float(match.group(1))
         unit = match.group(2)
-        if unit == "mmol": return val / constants.KILO_FACTOR
+        if unit == "mmol": return val / 1000.0
         if unit == "mol": return val
         name_clean = reagent_str.split("(")[0].strip().lower()
-        mw = reagent_props.get(name_clean, {}).get("mw", constants.DEFAULT_MW_G_MOL)
-        dens = reagent_props.get(name_clean, {}).get("density", constants.WATER_DENSITY)
-        if unit == "mg": return val / (mw * constants.KILO_FACTOR)
+        mw = reagent_props.get(name_clean, {}).get("mw", 100.0)
+        dens = reagent_props.get(name_clean, {}).get("density", 1.0)
+        if unit == "mg": return val / (mw * 1000.0)
         if unit == "g": return val / mw
         if unit == "ml": return (val * dens) / mw
-        if unit == "l": return (val * constants.ML_PER_L * dens) / mw
-        return constants.DEFAULT_MOL_QUANTITY
+        if unit == "l": return (val * 1000.0 * dens) / mw
+        return 0.1
 
     r_lower = " ".join(reagents).lower()
     
@@ -290,18 +287,18 @@ def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any]
         moles_list = [parse_quantity(r) for r in reagents if any(kw in r.lower() for kw in all_ab)]
         if moles_list:
             moles = min(moles_list)
-            total_joules += moles * ENTHALPY_MAP["Acid-Base"] * constants.JOULES_PER_KJ
+            total_joules += moles * ENTHALPY_MAP["Acid-Base"] * 1000.0
 
     # 2. Oxidizer-Organic
     has_ox = any(kw in r_lower for kw in energy_kws.get("oxidizer", []))
     has_org = any(kw in r_lower for kw in energy_kws.get("organic", []))
     if has_ox and has_org:
         moles = parse_quantity(reagents[0])
-        total_joules += moles * ENTHALPY_MAP["Oxidizer-Org"] * constants.JOULES_PER_KJ
+        total_joules += moles * ENTHALPY_MAP["Oxidizer-Org"] * 1000.0
 
     # 3. Water-Reactive
     if any(kw in r_lower for kw in energy_kws.get("water_reactive", [])):
         moles_sum = sum([parse_quantity(r) for r in reagents if any(kw in r.lower() for kw in energy_kws.get("water_reactive", []))])
-        total_joules += moles_sum * ENTHALPY_MAP["Water-Reactive"] * constants.JOULES_PER_KJ
+        total_joules += moles_sum * ENTHALPY_MAP["Water-Reactive"] * 1000.0
 
     return total_joules

@@ -11,9 +11,20 @@ from typing import Any
 
 import requests
 from urllib.parse import quote
-from chemconsensus import constants
-
 logger = logging.getLogger(__name__)
+
+# Internal Warning Templates
+_WARN_SYNONYMS = "Failed to fetch synonyms for CID {cid}: {exc}"
+_WARN_GHS_MISS = "No GHS data for CID {cid} (status {status})"
+_WARN_GHS_FAIL = "Failed to fetch GHS data for CID {cid}: {exc}"
+_WARN_TOX_MISS = "No toxicity data for CID {cid} (status {status})"
+_WARN_TOX_FAIL = "Failed to fetch toxicity data for CID {cid}: {exc}"
+_WARN_SAF_MISS = "No safety data for CID {cid} (status {status})"
+_WARN_SAF_FAIL = "Failed to fetch safety data for CID {cid}: {exc}"
+_WARN_EXP_MISS = "No experimental properties for CID {cid} (status {status})"
+_WARN_EXP_FAIL = "Failed to fetch experimental properties for CID {cid}: {exc}"
+_WARN_CAS_MISS = "No CAS data for CID {cid} (status {status})"
+_WARN_CAS_FAIL = "Failed to fetch CAS data for CID {cid}: {exc}"
 
 # PubChem API Endpoints
 PUBCHEM_BASE = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
@@ -38,12 +49,12 @@ def _get_pubchem_config():
 _P_CFG = _get_pubchem_config()
 
 # Timeout for API requests (seconds)
-REQUEST_TIMEOUT = _P_CFG.get("request_timeout", constants.PUBCHEM_REQUEST_TIMEOUT)
+REQUEST_TIMEOUT = _P_CFG.get("request_timeout", 10.0)
 
 # Thread-safe rate limiter
 _rate_lock = threading.Lock()
-_last_request_time = constants.ZERO_FLOAT
-_MIN_INTERVAL = _P_CFG.get("min_interval_s", constants.PUBCHEM_MIN_INTERVAL)
+_last_request_time = 0.0
+_MIN_INTERVAL = _P_CFG.get("min_interval_s", 0.2)
 
 
 def _rate_limited_get(url: str, **kwargs: Any) -> Any:
@@ -65,7 +76,7 @@ class CompoundInfo:
     cid: int
     name: str
     molecular_formula: str = ""
-    molecular_weight: float = constants.ZERO_FLOAT
+    molecular_weight: float = 0.0
     iupac_name: str = ""
     canonical_smiles: str = ""
     xlogp: float | None = None
@@ -133,9 +144,9 @@ def get_compound_by_name(name: str) -> CompoundInfo:
         # Check if it's a requests exception without importing it globally
         exc_type = type(exc).__name__
         if "HTTPError" in exc_type:
-            status_code = getattr(exc.response, "status_code", constants.ZERO_INT)
-            text = getattr(exc.response, "text", "")[:constants.PUBCHEM_TEXT_PREVIEW_LIMIT]
-            if status_code == constants.HTTP_NOT_FOUND:
+            status_code = getattr(exc.response, "status_code", 0)
+            text = getattr(exc.response, "text", "")[:100]
+            if status_code == 404:
                 raise PubChemError(f"Compound not found: {name!r}") from exc
             raise PubChemError(f"PubChem API error ({status_code}): {text}") from exc
         raise PubChemError(f"Network error querying PubChem: {exc}") from exc
@@ -145,8 +156,8 @@ def get_compound_by_name(name: str) -> CompoundInfo:
     if not compounds:
         raise PubChemError(f"No compound data returned for: {name!r}")
 
-    compound = compounds[constants.ZERO_INT]
-    cid = compound.get("id", {}).get("id", {}).get("cid", constants.DEFAULT_CID)
+    compound = compounds[0]
+    cid = compound.get("id", {}).get("id", {}).get("cid", 0)
 
     # Extract properties from the nested structure
     props: dict[str, Any] = {}
@@ -167,18 +178,18 @@ def get_compound_by_name(name: str) -> CompoundInfo:
     try:
         syn_url = f"{PUBCHEM_BASE}/compound/cid/{cid}/synonyms/JSON"
         syn_resp = _rate_limited_get(syn_url, timeout=REQUEST_TIMEOUT)
-        if syn_resp.status_code == constants.HTTP_OK:
+        if syn_resp.status_code == 200:
             syn_info = syn_resp.json().get("InformationList", {}).get("Information", [])
             if syn_info:
-                synonyms = syn_info[0].get("Synonym", [])[:constants.PUBCHEM_SYNONYM_LIMIT]  # Take top 50
+                synonyms = syn_info[0].get("Synonym", [])[:50]  # Take top 50
     except requests.exceptions.RequestException as exc:
-        logger.warning(constants.PUB_WARN_SYNONYMS.format(cid=cid, exc=exc))
+        logger.warning(_WARN_SYNONYMS.format(cid=cid, exc=exc))
 
     return CompoundInfo(
         cid=cid,
         name=name,
         molecular_formula=str(props.get("Molecular Formula", "")),
-        molecular_weight=float(props.get("Molecular Weight", constants.DEFAULT_MW_G_MOL) or constants.DEFAULT_MW_G_MOL),
+        molecular_weight=float(props.get("Molecular Weight", 100.0) or 100.0),
         iupac_name=str(props.get("IUPAC Name|Preferred", props.get("IUPAC Name", ""))),
         canonical_smiles=str(props.get("SMILES|Canonical", "")),
         xlogp=float(props.get("XLogP3", props.get("XLogP3-AA"))) if "XLogP3" in props or "XLogP3-AA" in props else None,
@@ -204,23 +215,23 @@ def get_toxicity(cid: int) -> ToxicityData:
     ghs_url = f"{PUBCHEM_VIEW}/data/compound/{cid}/JSON?heading=GHS+Classification"
     try:
         resp = _rate_limited_get(ghs_url, timeout=REQUEST_TIMEOUT)
-        if resp.status_code == constants.HTTP_OK:
+        if resp.status_code == 200:
             _parse_ghs_data(resp.json(), toxicity)
         else:
-            logger.warning(constants.PUB_WARN_GHS_MISS.format(cid=cid, status=resp.status_code))
+            logger.warning(_WARN_GHS_MISS.format(cid=cid, status=resp.status_code))
     except Exception as exc:
-        logger.warning(constants.PUB_WARN_GHS_FAIL.format(cid=cid, exc=exc))
+        logger.warning(_WARN_GHS_FAIL.format(cid=cid, exc=exc))
 
     # --- LD50 via PUG View ---
     tox_url = f"{PUBCHEM_VIEW}/data/compound/{cid}/JSON?heading=Toxicity"
     try:
         resp = _rate_limited_get(tox_url, timeout=REQUEST_TIMEOUT)
-        if resp.status_code == constants.HTTP_OK:
+        if resp.status_code == 200:
             _parse_ld50_data(resp.json(), toxicity)
         else:
-            logger.warning(constants.PUB_WARN_TOX_MISS.format(cid=cid, status=resp.status_code))
+            logger.warning(_WARN_TOX_MISS.format(cid=cid, status=resp.status_code))
     except Exception as exc:
-        logger.warning(constants.PUB_WARN_TOX_FAIL.format(cid=cid, exc=exc))
+        logger.warning(_WARN_TOX_FAIL.format(cid=cid, exc=exc))
 
     return toxicity
 
@@ -241,12 +252,12 @@ def get_safety_info(cid: int) -> SafetyInfo:
     url = f"{PUBCHEM_VIEW}/data/compound/{cid}/JSON?heading=Safety+and+Hazards"
     try:
         resp = _rate_limited_get(url, timeout=REQUEST_TIMEOUT)
-        if resp.status_code == constants.HTTP_OK:
+        if resp.status_code == 200:
             _parse_safety_data(resp.json(), safety)
         else:
-            logger.warning(constants.PUB_WARN_SAF_MISS.format(cid=cid, status=resp.status_code))
+            logger.warning(_WARN_SAF_MISS.format(cid=cid, status=resp.status_code))
     except Exception as exc:
-        logger.warning(constants.PUB_WARN_SAF_FAIL.format(cid=cid, exc=exc))
+        logger.warning(_WARN_SAF_FAIL.format(cid=cid, exc=exc))
 
     return safety
 
@@ -266,32 +277,32 @@ def get_physical_properties(cid: int) -> PhysicalProperties:
     exp_url = f"{PUBCHEM_VIEW}/data/compound/{cid}/JSON?heading=Experimental+Properties"
     try:
         resp = _rate_limited_get(exp_url, timeout=REQUEST_TIMEOUT)
-        if resp.status_code == constants.HTTP_OK:
+        if resp.status_code == 200:
             _parse_experimental_properties(resp.json(), props)
         else:
-            logger.warning(constants.PUB_WARN_EXP_MISS.format(cid=cid, status=resp.status_code))
+            logger.warning(_WARN_EXP_MISS.format(cid=cid, status=resp.status_code))
     except Exception as exc:
-        logger.warning(constants.PUB_WARN_EXP_FAIL.format(cid=cid, exc=exc))
+        logger.warning(_WARN_EXP_FAIL.format(cid=cid, exc=exc))
 
     # --- CAS Number via PUG View ---
     cas_url = f"{PUBCHEM_VIEW}/data/compound/{cid}/JSON?heading=CAS"
     try:
         resp = _rate_limited_get(cas_url, timeout=REQUEST_TIMEOUT)
-        if resp.status_code == constants.HTTP_OK:
-            strings = _extract_strings_recursive(resp.json(), max_depth=constants.MAX_RECURSION_DEPTH_UI)
+        if resp.status_code == 200:
+            strings = _extract_strings_recursive(resp.json(), max_depth=8)
             # Find the first string that looks like a CAS number
-            cas_pattern = re.compile(constants.CAS_REGEX)
+            cas_pattern = re.compile(r'^\d{2,7}-\d{2}-\d$')
             for s in strings:
                 if cas_pattern.match(s.strip()):
                     props.cas_number = s.strip()
                     break
             
             if not props.cas_number and strings:
-                props.cas_number = strings[constants.ZERO_INT].strip()
+                props.cas_number = strings[0].strip()
         else:
-            logger.warning(constants.PUB_WARN_CAS_MISS.format(cid=cid, status=resp.status_code))
+            logger.warning(_WARN_CAS_MISS.format(cid=cid, status=resp.status_code))
     except Exception as exc:
-        logger.warning(constants.PUB_WARN_CAS_FAIL.format(cid=cid, exc=exc))
+        logger.warning(_WARN_CAS_FAIL.format(cid=cid, exc=exc))
 
     return props
 
@@ -299,7 +310,7 @@ def get_physical_properties(cid: int) -> PhysicalProperties:
 # ── Internal helpers ──────────────────────────────────────────────
 
 
-def _extract_strings_recursive(node: Any, depth: int = constants.ZERO_INT, max_depth: int = constants.PUBCHEM_MAX_RECURSION_DEPTH) -> list[str]:
+def _extract_strings_recursive(node: Any, depth: int = 0, max_depth: int = 10) -> list[str]:
     """Recursively walk PUG View JSON to extract string values."""
     if depth > max_depth:
         return []
@@ -308,7 +319,7 @@ def _extract_strings_recursive(node: Any, depth: int = constants.ZERO_INT, max_d
         # Collect direct string information
         if "String" in node:
             val = node["String"]
-            if isinstance(val, str) and len(val.strip()) > constants.ZERO_INT:
+            if isinstance(val, str) and len(val.strip()) > 0:
                 results.append(val.strip())
         if "StringWithMarkup" in node:
             for item in node["StringWithMarkup"]:
@@ -339,24 +350,24 @@ def _parse_ghs_data(data: dict[str, Any], toxicity: ToxicityData) -> None:
             sub_sections = section.get("Section", [])
             for sub in sub_sections:
                 sub_heading = sub.get("TOCHeading", "")
-                strings = _extract_strings_recursive(sub, max_depth=constants.MAX_RECURSION_DEPTH_UI)
+                strings = _extract_strings_recursive(sub, max_depth=8)
                 if "Signal" in sub_heading:
                     if strings:
-                        toxicity.signal_word = strings[constants.ZERO_INT]
+                        toxicity.signal_word = strings[0]
                 elif "Hazard Statements" in sub_heading or "H-" in sub_heading:
-                    toxicity.hazard_statements.extend(strings[:constants.PUBCHEM_GHS_LIMIT])
+                    toxicity.hazard_statements.extend(strings[:20])
                 elif "Pictogram" in sub_heading or "Classification" in sub_heading:
-                    toxicity.ghs_classifications.extend(strings[:constants.PUBCHEM_GHS_LIMIT])
+                    toxicity.ghs_classifications.extend(strings[:20])
 
 
 def _parse_ld50_data(data: dict[str, Any], toxicity: ToxicityData) -> None:
     """Parse LD50 values from PUG View toxicity response."""
-    strings = _extract_strings_recursive(data, max_depth=constants.MAX_RECURSION_DEPTH_TOX)
+    strings = _extract_strings_recursive(data, max_depth=12)
     for s in strings:
         s_lower = s.lower()
         if "ld50" in s_lower or "lc50" in s_lower or "lethal" in s_lower:
             toxicity.ld50_values.append(s)
-            if len(toxicity.ld50_values) >= constants.PUBCHEM_LD50_LIMIT:
+            if len(toxicity.ld50_values) >= 10:
                 break
 
 
@@ -367,9 +378,9 @@ def _parse_safety_data(data: dict[str, Any], safety: SafetyInfo) -> None:
         sub_sections = section.get("Section", [])
         for sub in sub_sections:
             heading = sub.get("TOCHeading", "").lower()
-            strings = _extract_strings_recursive(sub, max_depth=constants.MAX_RECURSION_DEPTH_UI)
+            strings = _extract_strings_recursive(sub, max_depth=8)
             # Keep only a reasonable number of items
-            limited = strings[:constants.PUBCHEM_SAFETY_LIMIT]
+            limited = strings[:15]
             if "first aid" in heading:
                 safety.first_aid.extend(limited)
             elif "handling" in heading or "storage" in heading:
@@ -387,9 +398,9 @@ def _parse_experimental_properties(data: dict[str, Any], props: PhysicalProperti
         sub_sections = section.get("Section", [])
         for sub in sub_sections:
             heading = sub.get("TOCHeading", "").lower()
-            strings = _extract_strings_recursive(sub, max_depth=constants.MAX_RECURSION_DEPTH_UI)
+            strings = _extract_strings_recursive(sub, max_depth=8)
             # Keep only a reasonable number of items
-            limited = strings[:constants.PUBCHEM_EXPERIMENTAL_LIMIT]
+            limited = strings[:15]
             if "boiling point" in heading:
                 props.boiling_point.extend(limited)
             elif "flash point" in heading:

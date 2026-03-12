@@ -8,7 +8,7 @@ import json
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, List, Dict
-from chemconsensus import constants
+from typing import Any, List, Dict
 from chemconsensus.models.schemas import SpatialZone, ZoneStatus, ActionDirective, ActionTag
 
 logger = logging.getLogger(__name__)
@@ -17,17 +17,17 @@ logger = logging.getLogger(__name__)
 class LabState:
     """Historical and current sensor data for the laboratory."""
     timestamp: datetime = field(default_factory=datetime.now)
-    temperature_c: float = constants.DEFAULT_ROOM_TEMP_C
-    pressure_bar: float = constants.STANDARD_PRESSURE_BAR
+    temperature_c: float = 22.0
+    pressure_bar: float = 1.01325
     stir_rate_rpm: float = 0.0
-    is_active: bool = constants.LITERAL_TRUE
+    is_active: bool = True
     cooling_power_w: float = 0.0
-    thermal_mass_j_k: float = constants.DEFAULT_THERMAL_MASS_J_K
+    thermal_mass_j_k: float = 4184.0
     energy_residue_w: float = 0.0
-    viscosity_pa_s: float = constants.DEFAULT_VISCOSITY_PA_S
-    reactor_volume_ml: float = constants.DEFAULT_VESSEL_VOLUME_ML
+    viscosity_pa_s: float = 0.001
+    reactor_volume_ml: float = 1000.0
     concentration_m: float = 0.0 
-    sensor_variance: float = constants.DEFAULT_SENSOR_DRIFT_INIT
+    sensor_variance: float = 0.05
     spatial_status: Dict[SpatialZone, ZoneStatus] = field(
         default_factory=lambda: {z: ZoneStatus.OK for z in SpatialZone}
     )
@@ -49,14 +49,14 @@ class DigitalTwin:
             
         iot = self.physics_config.get("iot_parameters", {})
         
-        self.u_val_baseline = getattr(config, 'u_val_baseline', iot.get("u_val_baseline", constants.DEFAULT_U_VALUE))
+        self.u_val_baseline = getattr(config, 'u_val_baseline', iot.get("u_val_baseline", 15.0))
         self.u_val = self.u_val_baseline
-        self.ambient_temp = getattr(config, 'ambient_temp', iot.get("ambient_temp_c", constants.DEFAULT_ROOM_TEMP_C))
+        self.ambient_temp = getattr(config, 'ambient_temp', iot.get("ambient_temp_c", 22.0))
         
         self.last_q_predicted_w = 0.0
         self.last_cooling_w = 0.0
-        self.fault_injection_enabled = constants.LITERAL_FALSE
-        self.fault_configs = {"sensor_drift": 0.0, "cooling_failure": constants.LITERAL_FALSE}
+        self.fault_injection_enabled = False
+        self.fault_configs = {"sensor_drift": 0.0, "cooling_failure": False}
         self.reset()
         self._lock = asyncio.Lock()
 
@@ -71,27 +71,27 @@ class DigitalTwin:
         env = self.physics_config.get("environment_physics", {})
         dt_def = self.physics_config.get("digital_twin_defaults", {})
         
-        vol = dt_def.get("vessel_volume_ml", constants.DEFAULT_VESSEL_VOLUME_ML)
-        tmass = vol * env.get("thermal_mass_water_equiv", constants.SPECIFIC_HEAT_WATER)
+        vol = dt_def.get("vessel_volume_ml", 1000.0)
+        tmass = vol * env.get("thermal_mass_water_equiv", 4.184)
         
         self.current_state = LabState(
             temperature_c=self.ambient_temp,
             thermal_mass_j_k=tmass,
             reactor_volume_ml=vol,
-            viscosity_pa_s=dt_def.get("viscosity_pa_s", constants.DEFAULT_VISCOSITY_PA_S),
+            viscosity_pa_s=dt_def.get("viscosity_pa_s", 0.001),
             spatial_status={z: ZoneStatus.OK for z in SpatialZone}
         )
         self.history: list[LabState] = [self.current_state]
 
-    async def calibrate(self, actual_temp: float, dt_seconds: float = constants.DEFAULT_CALIBRATION_INTERVAL):
+    async def calibrate(self, actual_temp: float, dt_seconds: float = 300.0):
         """Perform adaptive online calibration of physical constants."""
         env = self.physics_config.get("environment_physics", {})
         dt_def = self.physics_config.get("digital_twin_defaults", {})
         iot = self.physics_config.get("iot_parameters", {})
         
-        max_t = getattr(self.config, 'sensor_max_temp', env.get("temp_ceiling_c", constants.TEMP_CEILING_C))
-        min_t = getattr(self.config, 'sensor_min_temp', env.get("temp_floor_c", constants.TEMP_FLOOR_C))
-        max_jump = getattr(self.config, 'sensor_max_jump', dt_def.get("temp_rate_limit_c_min", constants.DEFAULT_TEMP_RATE_LIMIT))
+        max_t = getattr(self.config, 'sensor_max_temp', env.get("temp_ceiling_c", 350.0))
+        min_t = getattr(self.config, 'sensor_min_temp', env.get("temp_floor_c", -10.0))
+        max_jump = getattr(self.config, 'sensor_max_jump', dt_def.get("temp_rate_limit_c_min", 20.0))
 
         if actual_temp < min_t or actual_temp > max_t:
             return
@@ -101,14 +101,14 @@ class DigitalTwin:
             if abs(discrepancy) > max_jump:
                   return
 
-            lr = getattr(self.config, 'calibration_learning_rate', iot.get("drift_compensation_factor", constants.DEFAULT_CALIBRATION_LR))
+            lr = getattr(self.config, 'calibration_learning_rate', iot.get("drift_compensation_factor", 0.01))
             
             # Use the new Bayesian Recalibrator tool
             new_u = self.recalibrator.update(
                 t_sim=self.current_state.temperature_c,
                 t_actual=actual_temp,
                 q_gen_w=self.last_q_predicted_w, # Assumes this was set during last update_simulation
-                mass_g=self.current_state.reactor_volume_ml * constants.WATER_DENSITY # Estimate
+                mass_g=self.current_state.reactor_volume_ml * 1.0 # Estimate density 1.0
             )
             
             self.u_val = new_u
@@ -137,18 +137,18 @@ class DigitalTwin:
             new_volume_ml = self.current_state.reactor_volume_ml + volume_added_ml
             
             props = self.physics_config.get("reagent_properties", {}).get((reagent_name or "").lower(), {})
-            fallback_cp = env.get("thermal_mass_water_equiv", constants.SPECIFIC_HEAT_WATER)
+            fallback_cp = env.get("thermal_mass_water_equiv", 4.184)
             reagent_cp = props.get("cp_j_gk", fallback_cp)
-            mass_added_g = volume_added_ml * props.get("density", constants.WATER_DENSITY)
+            mass_added_g = volume_added_ml * props.get("density", 1.0)
             new_thermal_mass = self.current_state.thermal_mass_j_k + (mass_added_g * reagent_cp)
             
             # Heat flow
-            eta_ref = dt_def.get("viscosity_ref_pa_s", constants.DEFAULT_VISCOSITY_PA_S)
+            eta_ref = dt_def.get("viscosity_ref_pa_s", 0.001)
             eta_actual = max(1e-6, self.current_state.viscosity_pa_s)
-            u_effective = self.u_val * ( (eta_ref / eta_actual) ** iot.get("rheology_scaling_exponent", constants.RHEOLOGY_SCALING_EXPONENT) )
+            u_effective = self.u_val * ( (eta_ref / eta_actual) ** iot.get("rheology_scaling_exponent", 0.1) )
             
             if self.current_state.spatial_status.get(SpatialZone.FUME_HOOD) != ZoneStatus.OK:
-                u_effective *= iot.get("efficiency_loss_factor", constants.EFFICIENCY_LOSS_FACTOR)
+                u_effective *= iot.get("efficiency_loss_factor", 0.7)
                 
             effective_cooling = 0.0 if (self.fault_injection_enabled and self.fault_configs.get("cooling_failure")) else cooling_w
             self.last_q_predicted_w = q_gen_w # Store for calibration
@@ -158,23 +158,23 @@ class DigitalTwin:
             
             # Integration
             new_temp = self.current_state.temperature_c + ((q_gen_w - effective_cooling - q_leak) * duration_s / new_thermal_mass)
-            new_temp = max(new_temp, env.get("temp_floor_c", constants.TEMP_FLOOR_C))
+            new_temp = max(new_temp, env.get("temp_floor_c", -10.0))
 
-            new_temp = self.current_state.temperature_c + k_on / self.mass_balance_tolerance
+            # Temperature integration already done above
             k_off = 273.15
-            new_pressure = self.current_state.pressure_bar * (max(new_temp + k_off, constants.DIGITAL_TWIN_TEMP_FLOOR_K) / max(self.current_state.temperature_c + k_off, constants.DIGITAL_TWIN_TEMP_FLOOR_K))
+            new_pressure = self.current_state.pressure_bar * (max(new_temp + k_off, 10.0) / max(self.current_state.temperature_c + k_off, 10.0))
             
             # Spatial Propagation
             new_spatial = self.current_state.spatial_status.copy()
-            fire_t = getattr(self.config, 'fire_threshold_c', iot.get("flash_point_default", constants.FLASH_POINT_DEFAULT))
-            smoke_t = getattr(self.config, 'smoke_threshold_c', iot.get("sentinel_temp_threshold_c", constants.SENTINEL_TEMP_THRESHOLD))
-            rec_drop = env.get("zone_recovery_temp_drop", constants.RECOVERY_TEMP_DROP)
+            fire_t = getattr(self.config, 'fire_threshold_c', iot.get("flash_point_default", 150.0))
+            smoke_t = getattr(self.config, 'smoke_threshold_c', iot.get("sentinel_temp_threshold_c", 60.0))
+            rec_drop = env.get("zone_recovery_temp_drop", 10.0)
             
             if new_temp > fire_t: new_spatial[SpatialZone.FUME_HOOD] = ZoneStatus.FIRE
             elif new_temp > smoke_t: new_spatial[SpatialZone.FUME_HOOD] = ZoneStatus.SMOKE
             elif new_temp < (smoke_t - rec_drop): new_spatial[SpatialZone.FUME_HOOD] = ZoneStatus.OK
 
-            prop_chance = iot.get("zone_propagation_chance", constants.ZONE_PROPAGATION_CHANCE)
+            prop_chance = iot.get("zone_propagation_chance", 0.3)
             if new_spatial[SpatialZone.FUME_HOOD] == ZoneStatus.FIRE and random.random() < prop_chance:
                 new_spatial[SpatialZone.BENCH] = ZoneStatus.COMPROMISED
 
@@ -183,7 +183,7 @@ class DigitalTwin:
                 temperature_c=round(new_temp, 2),
                 pressure_bar=round(new_pressure, 2),
                 stir_rate_rpm=self.current_state.stir_rate_rpm,
-                is_active=new_temp < env.get("emergency_shutdown_temp_c", constants.EMERGENCY_SHUTDOWN_TEMP),
+                is_active=new_temp < env.get("emergency_shutdown_temp_c", 300.0),
                 reactor_volume_ml=new_volume_ml,
                 thermal_mass_j_k=new_thermal_mass,
                 spatial_status=new_spatial

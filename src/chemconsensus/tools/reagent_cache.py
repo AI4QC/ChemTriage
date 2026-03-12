@@ -1,5 +1,5 @@
 """Shared PubChem data cache for cross-agent data sharing.
-from chemconsensus import constants
+
 
 Provides a thread-safe, per-run cache that stores PubChem query results
 so that multiple agents (Toxicologist, Logistics Manager, etc.) don't
@@ -37,7 +37,7 @@ def clean_reagent_name(name: str) -> str:
     import json
     root = Path(__file__).resolve().parent.parent.parent.parent
     p_path = root / "data" / "physics_engine.json"
-    adjective_list = [rf"\b{a}\b" for a in constants.CACHE_CLEANING_ADJECTIVES]
+    adjective_list = [rf"\b{a}\b" for a in ["anhydrous", "ice-cold", "pure", "dry", "dilute", "concentrated"]]
     if p_path.exists():
         try:
             with open(p_path, "r") as f:
@@ -51,8 +51,8 @@ def clean_reagent_name(name: str) -> str:
         name = re.sub(adj, '', name, flags=re.IGNORECASE)
     
     # Load additional regexes from config (Phase 4 Hardening)
-    state_marker_re = constants.CACHE_STATE_MARKER_RE
-    quantity_re = constants.CACHE_QUANTITY_RE
+    state_marker_re = r"\((aq|s|l|g|soln)\)"
+    quantity_re = r"\([\d\.]+\s*(mg|g|kg|ml|l|mol|mmol|w/w|v/v|%)\)"
     
     if p_path.exists():
         try:
@@ -72,7 +72,7 @@ def clean_reagent_name(name: str) -> str:
     name = re.sub(quantity_re, '', name)
 
     # Remove any empty parentheses left behind by adjective removal
-    empty_paren_re = constants.CACHE_EMPTY_PAREN_RE
+    empty_paren_re = r"\(\s*\)"
     if p_path.exists():
         try:
             with open(p_path, "r") as f:
@@ -119,7 +119,7 @@ class ReagentCache:
         from pathlib import Path
         import json
         self.cache_dir = Path(__file__).resolve().parent.parent.parent.parent / "data" / "cache"
-        self.cache_dir.mkdir(parents=constants.LITERAL_TRUE, exist_ok=constants.LITERAL_TRUE)
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
         self._load_persistent_cache()
 
     def _load_persistent_cache(self):
@@ -182,7 +182,7 @@ class ReagentCache:
                 self._futures[cache_key] = future
                 # This thread is the "winner" and must perform the fetch.
                 # All other threads will block on this future.
-                do_fetch = constants.LITERAL_TRUE
+                do_fetch = True
         
         # If we didn't create the future, block and wait for the winner to finish
         if 'do_fetch' not in locals():
@@ -196,21 +196,21 @@ class ReagentCache:
             cid = compound.cid # Added
 
             try:
-                toxicity = fetch_ghs_toxicology(cid) # Modified
-                if toxicity: # Added
-                    entry.toxicity = toxicity # Modified
-            except Exception as exc: # Modified
-                logger.warning(constants.REAG_WARN_TOX_FAIL.format(name=reagent_name, exc=exc)) # Modified
+                toxicity = get_toxicity(cid)
+                if toxicity:
+                    entry.toxicity = toxicity
+            except Exception as exc:
+                logger.warning(f"Failed to fetch toxicology for {reagent_name}: {exc}")
 
             try:
-                props = fetch_experimental_properties(cid) # Modified
-                if props: # Added
-                    entry.experimental_properties = props # Modified
-            except Exception as exc: # Modified
-                logger.warning(constants.REAG_WARN_PHYS_FAIL.format(name=cache_key, exc=exc)) # Modified
+                props = get_physical_properties(cid)
+                if props:
+                    entry.physical = props # Changed from entry.experimental_properties to match dataclass
+            except Exception as exc:
+                logger.warning(f"Failed to fetch physical props for {cache_key}: {exc}")
 
         except Exception as exc:
-            logger.warning(constants.REAG_WARN_LOOKUP_FAIL.format(name=cache_key, raw=reagent_name, exc=exc)) # Modified
+            logger.warning(f"PubChem lookup failed for {cache_key} ({reagent_name}): {exc}")
             entry.error = str(exc)
             
         finally:

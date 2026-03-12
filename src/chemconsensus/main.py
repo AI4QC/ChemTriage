@@ -13,9 +13,9 @@ os.environ["TRANSFORMERS_VERBOSITY"] = "error"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
 from rich.console import Console
+
 from rich.panel import Panel
 
-from chemconsensus import constants
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import ConsensusDecision, EnvironmentContext
@@ -134,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
         config.max_consensus_rounds = args.max_rounds
     
     if args.lite:
-        config.lite_mode = constants.LITERAL_TRUE
+        config.lite_mode = True
     
     if args.fidelity:
         config.physics_fidelity = args.fidelity
@@ -147,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
             "[bold yellow]Warning:[/bold yellow] No API key configured. "
             "Switching to demo mode automatically.\n"
         )
-        demo_mode = constants.LITERAL_TRUE
+        demo_mode = True
 
     # Build environment
     if args.env_json:
@@ -157,16 +157,16 @@ def main(argv: list[str] | None = None) -> int:
         lab_def = config.physics_engine.get("lab_defaults", {})
         
         # Priority: CLI Argument > Physics Engine Default
-        humidity_percent = args.humidity if args.humidity is not None else lab_def.get("humidity_percent", constants.DEFAULT_HUMIDITY_PERCENT)
-        temperature_celsius = args.temperature if args.temperature is not None else lab_def.get("temperature_celsius", constants.DEFAULT_ROOM_TEMP_C)
-        budget_usd = args.budget if args.budget is not None else lab_def.get("budget_usd", constants.DEFAULT_BUDGET_USD)
+        humidity_percent = args.humidity if args.humidity is not None else lab_def.get("humidity_percent", 45.0)
+        temperature_celsius = args.temperature if args.temperature is not None else lab_def.get("temperature_celsius", 22.0)
+        budget_usd = args.budget if args.budget is not None else lab_def.get("budget_usd", 10000.0)
 
         # Infrastructure status
-        fume_hood_status = args.fume_hood if args.fume_hood is not None else lab_def.get("fume_hood_status", constants.DEFAULT_FUME_HOOD_STATUS)
+        fume_hood_status = args.fume_hood if args.fume_hood is not None else lab_def.get("fume_hood_status", "operational")
         if not args.no_glovebox:
-            glovebox_available = lab_def.get("glovebox_available", constants.DEFAULT_GLOVEBOX_AVAILABLE)
+            glovebox_available = lab_def.get("glovebox_available", True)
         else:
-            glovebox_available = constants.LITERAL_FALSE
+            glovebox_available = False
 
         environment = EnvironmentContext(
             humidity_percent=humidity_percent,

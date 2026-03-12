@@ -6,7 +6,6 @@ from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
-from chemconsensus import constants
 
 SYSTEM_PROMPT = """\
 You are a Planner Agent specializing in chemical synthesis planning.
@@ -81,38 +80,23 @@ class PlannerAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="📝 Planner", agent_key=constants.AGENT_KEY_PLANNER)
+        super().__init__(config, name="📝 Planner", agent_key="planner")
 
     async def arun(self, instruction: str, **kwargs: Any) -> SynthesisPlan:
         """Generate a complete chemical synthesis plan from a natural-language instruction (async).
-
-        This method acts as the entry point for the protocol. It first searches academic
-        literature (e.g., ArXiv, ChemRxiv) for relevant synthesis procedures to prevent
-        hallucination. It then prompts the LLM to generate a detailed, structured,
-        step-by-step synthesis plan in JSON format.
-
-        Args:
-            instruction: A natural-language description of the desired chemical synthesis
-                (e.g., "Synthesize aspirin from salicylic acid").
-
-        Returns:
-            A populated SynthesisPlan object containing steps, reagents, and equipment.
-
-        Raises:
-            AgentError: If the LLM response fails to parse into a valid JSON conforming
-                to the SynthesisPlan schema.
+        ...
         """
-        self.log(constants.PLAN_LOG_GENERATE.format(instruction=instruction!r))
+        self.log(f"Planner: Generating synthesis plan for instruction: {instruction!r}")
 
         from chemconsensus.models.schemas import SynthesisPlan
         from chemconsensus.tools.literature import search_synthesis_literature
         import asyncio
         # Gather literature context (run synchronous tool in thread pool)
-        self.log(constants.PLAN_LOG_LIT_SEARCH)
+        self.log("Planner: Searching academic literature...")
         try:
             literature_context = await asyncio.to_thread(search_synthesis_literature, instruction)
         except Exception as exc:
-            self.log(constants.PLAN_LOG_LIT_FAIL.format(exc=exc))
+            self.log(f"Planner: Literature search failed: {exc}")
             literature_context = "No relevant literature found."
 
         # Build prompt with literature
@@ -138,7 +122,7 @@ class PlannerAgent(BaseAgent):
             raise AgentError(
                 f"Failed to parse synthesis plan from LLM response: {exc}"
             ) from exc
-        self.log(constants.PLAN_LOG_GENERATED.format(title=plan.title, steps=len(plan.steps)))
+        self.log(f"Planner: Generated plan '{plan.title}' with {len(plan.steps)} steps.")
         return plan
 
     def _gather_literature(self, instruction: str) -> str:
@@ -155,11 +139,11 @@ class PlannerAgent(BaseAgent):
             A string containing retrieved abstracts and text snippets, or a
             fallback string if the search fails or returns empty.
         """
-        self.log(constants.PLAN_LOG_LIT_SEARCH)
+        self.log("Planner: Searching academic literature...")
         try:
             return search_synthesis_literature(instruction)
         except Exception as exc:
-            self.log(constants.PLAN_LOG_LIT_FAIL.format(exc=exc))
+            self.log(f"Planner: Literature search failed: {exc}")
             return "No relevant literature found."
 
     async def arevise(
@@ -187,7 +171,7 @@ class PlannerAgent(BaseAgent):
             AgentError: If the revised plan JSON parsing fails.
         """
         from chemconsensus.models.schemas import SynthesisPlan
-        self.log(constants.PLAN_LOG_REVISE)
+        self.log("Planner: Revising plan based on safety feedback...")
 
         # Build a concise safety feedback string
         issues_text = "\n".join(
@@ -229,7 +213,7 @@ class PlannerAgent(BaseAgent):
             system_prompt=REVISION_PROMPT,
             user_message=prompt,
             model=self.config.planner_model,
-            temperature=constants.DEFAULT_LLM_TEMP,
+            temperature=0.7,
         )
         try:
             parsed = self.parse_json_response(raw)
@@ -238,5 +222,5 @@ class PlannerAgent(BaseAgent):
             raise AgentError(
                 f"Failed to parse revised plan from LLM response: {exc}"
             ) from exc
-        self.log(constants.PLAN_LOG_REVISED.format(title=revised.title, steps=len(revised.steps)))
+        self.log(f"Planner: Revised plan '{revised.title}' with {len(revised.steps)} steps.")
         return revised

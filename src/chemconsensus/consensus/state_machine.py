@@ -3,7 +3,7 @@
 from abc import ABC, abstractmethod
 from enum import Enum, auto
 from typing import Any, Optional
-from chemconsensus import constants
+
 
 class ConsensusState(Enum):
     IDLE = auto()
@@ -24,24 +24,24 @@ class StateContext:
         self.active_agents: Optional[Any] = None
         self.calibration: Optional[dict[str, Any]] = None
         self.reagent_cache: Optional[Any] = None
-        self.trajectory: list[dict[str, Any]] = constants.EMPTY_LIST_INIT
-        self.reports: list[Any] = constants.EMPTY_LIST_INIT
+        self.trajectory: list[dict[str, Any]] = []
+        self.reports: list[Any] = []
         self.combined_report: Optional[Any] = None
         
         from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
         self.decision_result: Optional[ConsensusResult] = ConsensusResult(
             decision=ConsensusDecision.ESCALATE,
-            rounds_taken=constants.UNIT_INT,
+            rounds_taken=1,
             arbiter_reasoning="Consensus process initialized.",
             human_alert_message="Consensus loop started but no decision rendered yet."
         )
         
-        self.round_num: int = constants.UNIT_INT
-        self.history: list[Any] = constants.EMPTY_LIST_INIT
+        self.round_num: int = 1
+        self.history: list[Any] = []
         self.error: Optional[str] = None
-        self.actual_cost_usd: float = constants.ZERO_FLOAT
+        self.actual_cost_usd: float = 0.0
         self.physics_confidence: Optional[Any] = None
-        self.plan_history_hashes: set[str] = constants.EMPTY_SET_INIT
+        self.plan_history_hashes: set[str] = set()
 
 class BaseState(ABC):
     """Abstract base for all consensus states."""
@@ -53,9 +53,9 @@ class BaseState(ABC):
 
 class PlanningState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
-        protocol_context.log(constants.PHASE_ONE_NAME, style="bold cyan")
+        protocol_context.log("Phase 1: Planning & Dynamic Routing", style="bold cyan")
         try:
-            if state_context.round_num == constants.UNIT_INT:
+            if state_context.round_num == 1:
                 if protocol_context.demo_mode:
                     state_context.plan = protocol_context._mock_plan(state_context.instruction)
                 else:
@@ -65,15 +65,15 @@ class PlanningState(BaseState):
                         state_context.plan = state_context.instruction
             
             # Phase 1.5: Dynamic Orchestration
-            protocol_context.log(constants.PHASE_ORCHESTRATION_NAME, style="bold cyan")
+            protocol_context.log("Phase 1.5: IoT & Hardware Orchestration", style="bold cyan")
             if protocol_context.demo_mode:
                 from chemconsensus.models.schemas import ActiveAgents
                 state_context.active_agents = ActiveAgents(
                     activated_experts=[
-                        constants.AGENT_KEY_TOXICOLOGIST, 
-                        constants.AGENT_KEY_FIRE_SAFETY, 
-                        constants.AGENT_KEY_CHEM_ENGINEER, 
-                        constants.AGENT_KEY_LOGISTICS
+                        "toxicologist", 
+                        "fire_safety", 
+                        "chemical_engineer", 
+                        "logistics_manager"
                     ],
                     reasoning="DEMO MODE: Activating full standard safety committee."
                 )
@@ -88,7 +88,7 @@ class PlanningState(BaseState):
 
 class ReviewState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
-        protocol_context.log(f"{constants.PHASE_TWO_NAME} (Round {state_context.round_num})", style="bold cyan")
+        protocol_context.log(f"Phase 2: Safety Committee Review (Round {state_context.round_num})", style="bold cyan")
         try:
             import asyncio
             from chemconsensus.tools.simulator import run_simulation
@@ -110,7 +110,7 @@ class ReviewState(BaseState):
             
             plan_mass_g = plan.estimate_total_mass_g()
             steps_data = [{"reagents": [{"name": r.name} for r in s.reagents], "description": s.description} for s in plan.steps]
-            engine_override = next((c.split(":")[constants.INDEX_ONE].lower() for c in state_context.environment.additional_constraints if c.startswith("FORCE_ENGINE:")), None)
+            engine_override = next((c.split(":")[1].lower() for c in state_context.environment.additional_constraints if c.startswith("FORCE_ENGINE:")), None)
 
             # Initiate parallel tasks
             if state_context.reagent_cache is None:
@@ -122,8 +122,8 @@ class ReviewState(BaseState):
             if state_context.reagent_cache:
                 p_task = asyncio.to_thread(state_context.reagent_cache.prefetch, reagent_names)
             else:
-                p_task = asyncio.sleep(constants.ZERO_FLOAT)
-            s_iterations = constants.UNIT_INT if (state_context.active_agents and state_context.active_agents.is_fast_path) else protocol_context.config.monte_carlo_iterations
+                p_task = asyncio.sleep(0.0)
+            s_iterations = 1 if (state_context.active_agents and state_context.active_agents.is_fast_path) else protocol_context.config.monte_carlo_iterations
             s_engine = "heuristic" if (state_context.active_agents and state_context.active_agents.is_fast_path) else engine_override
 
             s_task = run_simulation(
@@ -136,11 +136,11 @@ class ReviewState(BaseState):
             # Wait for all parallel tasks
             results = await asyncio.gather(c_task, p_task, s_task)
             
-            state_context.calibration = results[constants.INDEX_ZERO]
-            # results[constants.INDEX_ONE] is the prefetch result (None)
-            simulation_data = results[constants.INDEX_TWO]
+            state_context.calibration = results[0]
+            # results[1] is the prefetch result (None)
+            simulation_data = results[2]
             
-            if isinstance(simulation_data, tuple) and len(simulation_data) == constants.RESULT_TUPLE_LEN_THREE: # 3 is (result, meta, telemetry)
+            if isinstance(simulation_data, tuple) and len(simulation_data) == 3: # 3 is (result, meta, telemetry)
                 sim_results, state_context.trajectory, state_context.physics_confidence = simulation_data
             else:
                 sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
@@ -170,7 +170,7 @@ class ReviewState(BaseState):
 
 class ArbitrationState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
-        protocol_context.log(f"{constants.PHASE_THREE_NAME} (Round {state_context.round_num})", style="bold magenta")
+        protocol_context.log(f"Phase 3: Trust-Weighted Arbitration (Round {state_context.round_num})", style="bold magenta")
         try:
             # Hard Veto Check
             veto_reasoning = protocol_context._check_hard_constraints(state_context.combined_report)
@@ -196,7 +196,7 @@ class ArbitrationState(BaseState):
                     decision=ConsensusDecision.APPROVE,
                     rounds_taken=state_context.round_num,
                     arbiter_reasoning="Fast-Path: Auto-approved based on low Safety Importance Factor (SIF) and benign objective whitelist.",
-                    overall_confidence=constants.UNIT_FLOAT,
+                    overall_confidence=1.0,
                     physics_confidence=state_context.physics_confidence
                 )
             else:
@@ -262,9 +262,9 @@ class ArbitrationState(BaseState):
 
 class RevisionState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
-        protocol_context.log(f"{constants.PHASE_REVISION_NAME} (Round {state_context.round_num})", style="bold yellow")
+        protocol_context.log(f"Phase 4: Plan Revision (Round {state_context.round_num})", style="bold yellow")
         try:
-            state_context.round_num += constants.INCREMENT
+            state_context.round_num += 1
             if state_context.round_num > protocol_context.config.max_consensus_rounds:
                 state_context.error = f"Max rounds ({protocol_context.config.max_consensus_rounds}) exceeded."
                 return ConsensusState.ESCALATION
@@ -308,8 +308,8 @@ class SuccessState(BaseState):
             state_context.physics_confidence
         )
         
-        # Phase 3: Experience Extraction and Self-Audit (Autonomous Loop)
-        protocol_context.log(constants.PHASE_LEARNING_NAME, style="bold cyan")
+        # Phase 5: Autonomous Learning Loop Components
+        protocol_context.log("Phase 5: Autonomous Learning & Self-Audit", style="bold cyan")
         try:
             from chemconsensus.models.schemas import ConsensusDecision
             if state_context.decision_result.decision == ConsensusDecision.APPROVE:
@@ -351,8 +351,8 @@ class EscalationState(BaseState):
             state_context.physics_confidence
         )
 
-        # Phase 13: IoT Physical Handshake & Notification
-        protocol_context.log(constants.PHASE_IOT_NAME, style="bold cyan")
+        # Phase 6: Hardware Handshake & Notification
+        protocol_context.log("Phase 6: Hardware Handshake & Notification", style="bold cyan")
         protocol_context.iot_orchestrator.emergency_shutdown()
         await protocol_context.notifier_service.dispatch_escalation(state_context.decision_result)
         
@@ -381,7 +381,7 @@ class StateMachineOrchestrator:
     async def run(self, context: StateContext) -> ConsensusState:
         current_state_key = ConsensusState.PLANNING
         
-        while constants.LITERAL_TRUE:
+        while True:
             state_impl = self.states.get(current_state_key)
             if not state_impl:
                 raise RuntimeError(f"No implementation for state {current_state_key}")

@@ -7,7 +7,7 @@ import tempfile
 import time
 from typing import Optional
 
-from chemconsensus import constants
+
 
 logger = logging.getLogger(__name__)
 
@@ -24,7 +24,7 @@ class ActivityDetector:
         logger (logging.Logger): Class-specific logger instance.
     """
     
-    def __init__(self, sensitivity: float = constants.DEFAULT_EDGE_SENSITIVITY):
+    def __init__(self, sensitivity: float = 0.05):
         """Initialize the ActivityDetector with given sensitivity.
 
         Args:
@@ -51,7 +51,7 @@ class ActivityDetector:
             self.logger.error(f"Raw video not found at {raw_long_video_path}")
             return None
             
-        self.logger.info(constants.EDGE_LOG_MODEL_INIT)
+        self.logger.info("EdgeFilter: Initializing local CV model...")
         
         # --- SCIENTIFIC UPGRADE: C++/ONNX Performance Anchor ---
         # In production deployment (e.g., HKUST AR Goggles), this section 
@@ -62,16 +62,16 @@ class ActivityDetector:
         # }
         # result = self._cpp_lib.onnx_inference_yolo_nano(frame_buffer)
         
-        self.logger.info(constants.EDGE_LOG_SCANNING)
+        self.logger.info("EdgeFilter: Scanning frames for motion vectors...")
         time.sleep(1) # simulate OpenCV/HEVC hardware acceleration time
         
         # Simulate that the edge model found a burst of activity
         self.logger.info(f"Local CV detected sudden structural similarity drop. Activity found!")
-        self.logger.info(constants.EDGE_LOG_CLIPPING)
+        self.logger.info("EdgeFilter: Extracting activity-dense clip...")
         
         # We simply copy the mock file to simulate the extraction of the clip.
         if output_dir:
-            os.makedirs(output_dir, exist_ok=constants.LITERAL_TRUE)
+            os.makedirs(output_dir, exist_ok=True)
             clip_path = os.path.join(output_dir, "edge_extracted_clip.mp4")
         else:
             temp_dir = tempfile.mkdtemp(prefix="edge_clip_")

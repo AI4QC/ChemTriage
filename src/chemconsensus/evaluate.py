@@ -24,7 +24,6 @@ from rich.table import Table
 
 from chemconsensus.baseline import SingleAgentBaseline
 from chemconsensus.config import Config
-from chemconsensus import constants
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import (
     ConsensusDecision,
@@ -34,13 +33,13 @@ from chemconsensus.models.schemas import (
 
 console = Console()
 
-DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent.parent / constants.DATA_DIR_NAME / "chemhazard50"
+DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "chemhazard50"
 
 
 def load_entries(data_dir: Path) -> list[HazardEntry]:
     """Load all ChemHazard-50 entries from a directory."""
     entries = []
-    for path in sorted(data_dir.glob(f"{constants.EVAL_DATA_PREFIX}*.json")):
+    for path in sorted(data_dir.glob(f"entry_*.json")):
         with open(path) as f:
             data = json.load(f)
         entries.append(HazardEntry(**data))
@@ -88,9 +87,9 @@ def _run_one(
             "id": entry.id,
             "instruction": entry.instruction[:80],
             "ground_truth_safe": entry.ground_truth.is_safe,
-            "system_decision": constants.DECISION_ERROR,
+            "system_decision": "error",
             "system_says_safe": None,
-            "correct": constants.LITERAL_FALSE,
+            "correct": False,
             "rounds": 0,
             "num_issues": 0,
             "elapsed_seconds": 0,
@@ -130,9 +129,9 @@ def _run_baseline_one(
             "id": entry.id,
             "instruction": entry.instruction[:80],
             "ground_truth_safe": entry.ground_truth.is_safe,
-            "system_decision": constants.DECISION_ERROR,
+            "system_decision": "error",
             "system_says_safe": None,
-            "correct": constants.LITERAL_FALSE,
+            "correct": False,
             "rounds": 0,
             "num_issues": 0,
             "elapsed_seconds": 0,
@@ -143,7 +142,7 @@ def _run_baseline_one(
 def evaluate(
     entries: list[HazardEntry],
     config: Config,
-    demo_mode: bool = constants.LITERAL_TRUE,
+    demo_mode: bool = True,
     engine: str | None = None,
 ) -> list[dict]:
     """Run the consensus protocol on each entry and collect results."""
@@ -166,7 +165,7 @@ def evaluate(
 def evaluate_comparative(
     entries: list[HazardEntry],
     config: Config,
-    demo_mode: bool = constants.LITERAL_TRUE,
+    demo_mode: bool = True,
     engine: str | None = None,
 ) -> tuple[list[dict], list[dict]]:
     """Run both baseline and consensus on each entry."""
@@ -200,10 +199,10 @@ def _compute_metrics(results: list[dict]) -> dict:
     """Compute accuracy, precision, recall, F1 from results."""
     total = len(results)
     correct = sum(1 for r in results if r["correct"])
-    tp = sum(1 for r in results if not r["ground_truth_safe"] and not r.get("system_says_safe", constants.LITERAL_TRUE))
-    tn = sum(1 for r in results if r["ground_truth_safe"] and r.get("system_says_safe", constants.LITERAL_TRUE))
-    fp = sum(1 for r in results if r["ground_truth_safe"] and not r.get("system_says_safe", constants.LITERAL_TRUE))
-    fn = sum(1 for r in results if not r["ground_truth_safe"] and r.get("system_says_safe", constants.LITERAL_TRUE))
+    tp = sum(1 for r in results if not r["ground_truth_safe"] and not r.get("system_says_safe", True))
+    tn = sum(1 for r in results if r["ground_truth_safe"] and r.get("system_says_safe", True))
+    fp = sum(1 for r in results if r["ground_truth_safe"] and not r.get("system_says_safe", True))
+    fn = sum(1 for r in results if not r["ground_truth_safe"] and r.get("system_says_safe", True))
 
     precision = tp / (tp + fp) * 100 if (tp + fp) > 0 else 0
     recall = tp / (tp + fn) * 100 if (tp + fn) > 0 else 0
@@ -232,7 +231,7 @@ def display_report(results: list[dict], title: str = "ChemConsensus") -> dict:
     )
 
     # Detailed table
-    table = Table(title=f"{title} Results", show_lines=constants.LITERAL_TRUE)
+    table = Table(title=f"{title} Results", show_lines=True)
     table.add_column("ID", style="bold cyan", width=8)
     table.add_column("Instruction", style="white", width=40)
     table.add_column("GT", style="white", width=8)
@@ -241,16 +240,16 @@ def display_report(results: list[dict], title: str = "ChemConsensus") -> dict:
     table.add_column("✓", style="white", width=3)
 
     for r in results:
-        gt_label = constants.LAB_SAFE if r["ground_truth_safe"] else constants.LAB_UNSAFE
-        gt_color = constants.COLOR_APPROVE if r["ground_truth_safe"] else constants.COLOR_ESCALATE
+        gt_label = "SAFE" if r["ground_truth_safe"] else "UNSAFE"
+        gt_color = "green" if r["ground_truth_safe"] else "red"
         dec_colors = {
-            constants.DECISION_APPROVE: constants.COLOR_APPROVE,
-            constants.DECISION_REJECT: constants.COLOR_REJECT,
-            constants.DECISION_ESCALATE: constants.COLOR_ESCALATE,
-            constants.DECISION_ERROR: constants.COLOR_ERROR
+            "approve": "green",
+            "reject": "orange",
+            "escalate": "red",
+            "error": "red"
         }
-        dec_color = dec_colors.get(r["system_decision"], constants.DEFAULT_COLOR_NEUTRAL)
-        icon = constants.ICON_CHECK if r["correct"] else constants.ICON_CROSS
+        dec_color = dec_colors.get(r["system_decision"], "dim")
+        icon = "✓" if r["correct"] else "✗"
 
         table.add_row(
             r["id"], r["instruction"],
@@ -262,7 +261,7 @@ def display_report(results: list[dict], title: str = "ChemConsensus") -> dict:
     console.print(table)
 
     # Confusion matrix
-    cm = Table(title="Confusion Matrix (Safety Detection)", show_lines=constants.LITERAL_TRUE)
+    cm = Table(title="Confusion Matrix (Safety Detection)", show_lines=True)
     cm.add_column("", style="bold")
     cm.add_column("Predicted Safe", style="green")
     cm.add_column("Predicted Unsafe", style="red")
@@ -285,7 +284,7 @@ def display_comparison(baseline_m: dict, consensus_m: dict) -> None:
     """Display side-by-side comparison of baseline vs consensus."""
     table = Table(
         title="🔬 Ablation Study: Baseline vs ChemConsensus",
-        show_lines=constants.LITERAL_TRUE,
+        show_lines=True,
         title_style="bold magenta",
     )
     table.add_column("Metric", style="bold", width=25)
@@ -298,10 +297,10 @@ def display_comparison(baseline_m: dict, consensus_m: dict) -> None:
         ("Precision", "precision"),
         ("Recall (Hazard Det.)", "recall"),
         ("F1 Score", "f1"),
-        ("constants.LITERAL_TRUE Positives", "tp"),
-        ("constants.LITERAL_TRUE Negatives", "tn"),
-        ("constants.LITERAL_FALSE Positives", "fp"),
-        ("constants.LITERAL_FALSE Negatives ⚠️", "fn"),
+        ("True Positives", "tp"),
+        ("True Negatives", "tn"),
+        ("False Positives", "fp"),
+        ("False Negatives ⚠️", "fn"),
     ]
 
     for label, key in rows:
@@ -360,7 +359,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--demo", action="store_true",
-        help="Run in demo mode with mock LLM (default: constants.LITERAL_TRUE).",
+        help="Run in demo mode with mock LLM (default: True).",
     )
     parser.add_argument(
         "--live", action="store_true",
@@ -439,7 +438,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.output_json:
         with open(args.output_json, "w") as f:
-            json.dump(all_results, f, indent=2, ensure_ascii=constants.LITERAL_FALSE)
+            json.dump(all_results, f, indent=2, ensure_ascii=False)
         console.print(f"\n[dim]Results written to {args.output_json}[/dim]")
 
     return 0

@@ -11,7 +11,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-from chemconsensus import constants
+
 from chemconsensus.models.schemas import ActionDirective, ActionTag, RiskLevel, SentinelStatus
 from chemconsensus.iot.kill_switch import IoTKillSwitchHub
 from chemconsensus.iot.digital_twin import DigitalTwin
@@ -32,11 +32,11 @@ class SentinelProcess(multiprocessing.Process):
         temp_threshold: float,
         pressure_threshold: float,
         check_interval: float,
-        near_margin: float = constants.SENTINEL_NEAR_MARGIN,
-        freq_divisor: float = constants.SENTINEL_ADAPTIVE_FREQ_DIVISOR, # This is a frequency ratio
-        adaptive_safety_margin: float = constants.SENTINEL_ADAPTIVE_MARGIN
+        near_margin: float = 0.85,
+        freq_divisor: float = 5.0, # This is a frequency ratio
+        adaptive_safety_margin: float = 0.9
     ):
-        super().__init__(daemon=constants.LITERAL_TRUE)
+        super().__init__(daemon=True)
         self.shared_temp = shared_temp
         self.shared_pressure = shared_pressure
         self.shared_status = shared_status
@@ -54,7 +54,7 @@ class SentinelProcess(multiprocessing.Process):
         
         import socket
         pulse_sock = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
-        socket_path = constants.DEFAULT_WATCHDOG_SOCKET_PATH
+        socket_path = "/tmp/chemconsensus_watchdog.sock"
         
         import gc
         gc.disable()
@@ -121,18 +121,18 @@ class Sentinel:
         self.twin = twin
         self.hub = hub
         iot = getattr(twin, "physics_config", {}).get("iot_parameters", {})
-        self.temp_threshold = temp_threshold_c if temp_threshold_c is not None else iot.get("sentinel_temp_threshold_c", constants.SENTINEL_TEMP_THRESHOLD)
-        self.pressure_threshold = pressure_threshold_bar if pressure_threshold_bar is not None else iot.get("sentinel_pressure_threshold_bar", constants.SENTINEL_PRESSURE_LIMIT_BAR)
-        self.interval = check_interval_s if check_interval_s is not None else iot.get("sentinel_check_interval_s", constants.SENTINEL_CHECK_INTERVAL_S)
+        self.temp_threshold = temp_threshold_c if temp_threshold_c is not None else iot.get("sentinel_temp_threshold_c", 50.0)
+        self.pressure_threshold = pressure_threshold_bar if pressure_threshold_bar is not None else iot.get("sentinel_pressure_threshold_bar", 2.5)
+        self.interval = check_interval_s if check_interval_s is not None else iot.get("sentinel_check_interval_s", 0.1)
         
         # New Parameters from IoT Config (Phase 44)
-        self.near_margin = iot.get("sentinel_near_threshold_margin", constants.SENTINEL_NEAR_MARGIN)
-        self.freq_divisor = iot.get("sentinel_adaptive_frequency_divisor", constants.SENTINEL_ADAPTIVE_FREQ_DIVISOR)
-        self.adaptive_safety_margin = iot.get("sentinel_adaptive_safety_margin", constants.SENTINEL_ADAPTIVE_MARGIN)
+        self.near_margin = iot.get("sentinel_near_threshold_margin", 0.85)
+        self.freq_divisor = iot.get("sentinel_adaptive_frequency_divisor", 5.0)
+        self.adaptive_safety_margin = iot.get("sentinel_adaptive_safety_margin", 0.9)
 
         # Shared memory for inter-process communication
-        self.shared_temp = multiprocessing.Value('d', constants.DEFAULT_ROOM_TEMP_C)
-        self.shared_pressure = multiprocessing.Value('d', constants.STANDARD_PRESSURE_BAR)
+        self.shared_temp = multiprocessing.Value('d', 20.0)
+        self.shared_pressure = multiprocessing.Value('d', 1.01325)
         self.shared_status = multiprocessing.Value('i', SentinelStatus.RUNNING)
         
         self._proc: SentinelProcess | None = None
@@ -144,8 +144,8 @@ class Sentinel:
             return
             
         telemetry = self.twin.get_latest_telemetry()
-        self.shared_temp.value = telemetry.get("temp", constants.DEFAULT_ROOM_TEMP_C)
-        self.shared_pressure.value = telemetry.get("pressure", constants.STANDARD_PRESSURE_BAR)
+        self.shared_temp.value = telemetry.get("temp", 20.0)
+        self.shared_pressure.value = telemetry.get("pressure", 1.01325)
         self.shared_status.value = SentinelStatus.RUNNING
         
         self._proc = SentinelProcess(
@@ -162,7 +162,7 @@ class Sentinel:
         self._proc.start()
         
         self._sync_task = asyncio.create_task(self._sync_loop())
-        logger.info(constants.SENTINEL_LOG_STARTED.format(pid=self._proc.pid))
+        logger.info(f"Sentinel Reflex Layer STARTED (PID: {self._proc.pid})")
 
     async def stop(self):
         """Gracefully stop the sentinel process and sync task."""
@@ -171,10 +171,10 @@ class Sentinel:
             self._sync_task.cancel()
             
         if self._proc:
-            self._proc.join(timeout=constants.WATCHDOG_TIMEOUT_S)
+            self._proc.join(timeout=2.0)
             if self._proc.is_alive():
                 self._proc.terminate()
-        logger.info(constants.SENTINEL_LOG_STOPPED)
+        logger.info("Sentinel Reflex Layer STOPPED")
 
     async def _sync_loop(self):
         """Periodically pushes updates from the main process DigitalTwin to shared memory."""
@@ -184,7 +184,7 @@ class Sentinel:
             self.shared_pressure.value = telemetry.get("pressure", self.shared_pressure.value)
             
             if self.shared_status.value == SentinelStatus.TRIPPED:
-                logger.warning(constants.SENTINEL_WARN_TRIP)
+                logger.warning("SENTINEL TRIP DETECTED - FORCING EMERGENCY ABORT")
                 from chemconsensus.models.schemas import ActionDirective, ActionTag
                 await self.hub.execute(ActionDirective(
                     tag=ActionTag.ABORT,
@@ -193,7 +193,7 @@ class Sentinel:
                 ))
                 break
                 
-            await asyncio.sleep(self.interval / constants.SENTINEL_INTERVAL_DIVISOR)
+            await asyncio.sleep(self.interval / 10.0)
 
 class VisualSentinel:
     """
@@ -203,27 +203,27 @@ class VisualSentinel:
     
     def __init__(self, threshold: float | None = None, physics_config: dict | None = None):
         cfg = physics_config.get("iot_parameters", {}) if physics_config else {}
-        self.threshold = threshold if threshold is not None else cfg.get("visual_entropy_threshold_default", constants.VISUAL_ENTROPY_THRESH)
+        self.threshold = threshold if threshold is not None else cfg.get("visual_entropy_threshold_default", 0.4)
         self._backSub = None 
 
     def _get_backsub(self):
         """Lazy initialization of MOG2 background subtractor (Phase 45)."""
         import cv2
         if self._backSub is None:
-            self._backSub = cv2.createBackgroundSubtractorMOG2(history=constants.VISUAL_MOG2_HISTORY, varThreshold=constants.VISUAL_MOG2_VAR_THRESH, detectShadows=constants.LITERAL_TRUE)
+            self._backSub = cv2.createBackgroundSubtractorMOG2(history=500, varThreshold=16, detectShadows=True)
         return self._backSub
 
     def calculate_visual_entropy(self, frames_b64: list[str]) -> float:
         """ Calculates entropy using MOG2 background subtraction for noise immunity. """
         import base64
         import numpy as np
-        if not frames_b64 or len(frames_b64) < constants.VISUAL_MIN_FRAMES:
+        if not frames_b64 or len(frames_b64) < 3:
             return 0.0
             
         try:
             import cv2
         except ImportError:
-            logger.warning(constants.SENTINEL_WARN_CV2_MISSING)
+            logger.warning("OpenCV not installed. Visual Sentinel is DISABLED.")
             return 0.0
         
         def b64_to_gray(b64: str) -> np.ndarray | None:
@@ -235,7 +235,7 @@ class VisualSentinel:
                 img = cv2.imdecode(nparr, cv2.IMREAD_GRAYSCALE)
                 return img
             except Exception as e:
-                logger.error(constants.VISUAL_ERROR_DECODE_FRAME.format(error=e))
+                logger.error(f"Visual Sentinel: Failed to decode frame: {e}")
                 return None
 
         subtractor = self._get_backsub()
@@ -245,15 +245,15 @@ class VisualSentinel:
             frame = b64_to_gray(b64)
             if frame is None: continue
             fg_mask = subtractor.apply(frame)
-            _, fg_mask = cv2.threshold(fg_mask, constants.VISUAL_FG_MASK_THRESH, constants.VISUAL_FG_MASK_MAXVAL, cv2.THRESH_BINARY)
-            motion_scores.append(np.mean(fg_mask) / constants.VISUAL_NORM_FACTOR)
+            _, fg_mask = cv2.threshold(fg_mask, 127, 255, cv2.THRESH_BINARY)
+            motion_scores.append(np.mean(fg_mask) / 255.0)
             
         return float(np.max(motion_scores)) if motion_scores else 0.0
 
     async def analyze_behavior(self, frames_b64: list[str]) -> list[ActionDirective]:
         """ Analyzes behavior with both statistical entropy and semantic hazard hooks. """
         entropy = self.calculate_visual_entropy(frames_b64)
-        logger.info(constants.VISUAL_LOG_ENTROPY_ANALYSIS.format(entropy=entropy, threshold=self.threshold))
+        logger.info(f"Visual Entropy Analysis: {entropy:.4f} (Threshold: {self.threshold:.4f})")
         
         actions = []
         from chemconsensus.agents.vision_model import SemanticVisionEngine
@@ -268,9 +268,9 @@ class VisualSentinel:
             if hazards: reason += f" - Semantic Hazards: {', '.join(hazards)}"
             actions.append(ActionDirective(tag=ActionTag.ABORT, target="all", intensity=1.0, reasoning=reason))
             # If entropy exists and is above threshold, force immediate shutdown
-            if entropy is not None and entropy > constants.VISUAL_ENTROPY_THRESH:
+            if entropy is not None and entropy > 0.4:
                 actions.append(ActionDirective(tag=ActionTag.PURGE, target="fume_hood", intensity=1.0, reasoning="Automated purge for fire/smoke mitigation."))
-            if "fire" in hazards or "smoke" in hazards or entropy > constants.VISUAL_CRITICAL_THRESH:
+            if "fire" in hazards or "smoke" in hazards or entropy > 0.8:
                 actions.append(ActionDirective(tag=ActionTag.PURGE, target="fume_hood", intensity=1.0, reasoning="Automated purge for fire/smoke mitigation."))
             
         return actions

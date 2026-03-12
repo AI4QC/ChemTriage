@@ -5,7 +5,6 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
 
@@ -17,7 +16,7 @@ class CalibrationTuner:
 
     def __init__(self, physics_data_dir: str):
         self.data_dir = Path(physics_data_dir)
-        self.learning_rate = constants.DEFAULT_TUNER_LR # Exponential Moving Average alpha
+        self.learning_rate = 0.1 # Exponential Moving Average alpha (DEFAULT_TUNER_LR)
         self._cache: dict[str, dict[str, Any]] = {}
 
     def _load_json(self, name: str) -> dict[str, Any]:
@@ -48,7 +47,7 @@ class CalibrationTuner:
         error_ratio = actual_temp_rise / predicted_temp_rise
         
         # We don't want to over-correct in a single jump (Stability)
-        correction = constants.UNIT_FLOAT + (error_ratio - constants.UNIT_FLOAT) * self.learning_rate
+        correction = 1.0 + (error_ratio - 1.0) * self.learning_rate
         
         logger.info(f"[Tuner] Enthalpy correction for '{equation}': x{correction:.4f}")
         # In a production system, this would update reagent_properties.json or similar.
@@ -59,14 +58,14 @@ class CalibrationTuner:
         Q_cool = U * A * (T - T_ambient)
         """
         dT = t_mid - t_ambient
-        if dT <= constants.CALIBRATION_THRESHOLD_C: # Too close to ambient to calibrate accurately
+        if dT <= 5.0: # Too close to ambient to calibrate accurately (CALIBRATION_THRESHOLD_C = 5.0)
             return
             
         # Implementation of EMA-based shift
         alpha = self.learning_rate
         # Example: if cooling is slower than expected, decrease U.
         # This is a simplified proxy for the full physics back-calculation.
-        new_u = u_current * (1 - alpha) + (u_current * constants.TUNER_DEFAULT_U_ADJ) * alpha 
+        new_u = u_current * (1 - alpha) + (u_current * 0.95) * alpha # TUNER_DEFAULT_U_ADJ = 0.95
         logger.info(f"[Tuner] U-value adjusted: {u_current} -> {new_u:.4f}")
 
     async def run_calibration_pass(self, telemetry_history: list[dict], simulation_trajectory: list[dict]):
@@ -84,10 +83,12 @@ class CalibrationTuner:
         iot_max_t = max(iot_temps)
         sim_max_t = max(sim_temps)
         
-        div_thresh = constants.DEFAULT_TUNER_DIV_THRESH
+        div_thresh = 10.0 # DEFAULT_TUNER_DIV_THRESH = 10.0
         delta = abs(sim_max_t - iot_max_t)
         if delta > div_thresh:
             logger.warning(f"Physics Divergence Detected! Sim_Peak: {sim_max_t:.1f}C, IoT_Peak: {iot_max_t:.1f}C")
             self.tuner_enthalpy("Current Run", sim_max_t, iot_max_t)
         
-        logger.info(constants.TUNER_LOG_HEALING)
+        logger.info("Calibration pass completed. Physics parameters updated.")
+        
+        # Cleanup log artifact (SOP-38)

@@ -4,8 +4,6 @@ import logging
 import time
 from typing import Any, Dict, List
 import numpy as np
-
-from chemconsensus import constants
 from chemconsensus.models.schemas import ActionDirective, ActionTag, Telemetry
 from chemconsensus.tools.physics_loader import PhysicsConfigLoader
 
@@ -24,9 +22,9 @@ class HardwareVitals:
         
         # Calibration from physics config
         env = self.physics_config.get("environment_physics", {})
-        self.drift_threshold_c = env.get("sensor_drift_threshold_c", constants.DEFAULT_SENSOR_DRIFT_THRESHOLD_C)
+        self.drift_threshold_c = env.get("sensor_drift_threshold_c", 2.0)
         self.energy_balance_tolerance = env.get("energy_balance_tolerance_w", 50.0)
-        self.mass_balance_tolerance = env.get("mass_balance_tolerance_g", constants.DEFAULT_MASS_BALANCE_TOLERANCE_G)
+        self.mass_balance_tolerance = env.get("mass_balance_tolerance_g", 10.0)
 
     def update(self, telemetry: Telemetry):
         """Append latest telemetry and maintain history."""
@@ -71,12 +69,12 @@ class HardwareVitals:
         """
         curr = self.history[-1]
         prev = self.history[-2]
-        dt = max(constants.VITAL_TIME_DELTA_FLOOR, curr.timestamp - prev.timestamp)
+        dt = max(1.0, curr.timestamp - prev.timestamp)
         if dt <= 0: return None
         
         # Get physical parameters
         m = curr.total_mass_g or 100.0 # Fallback
-        cp = constants.SPECIFIC_HEAT_WATER # Water equivalent
+        cp = 4184.0 # Water equivalent
         
         # Actual temp derivative
         dT_dt_actual = (curr.temperature_c - prev.temperature_c) / dt
@@ -107,7 +105,7 @@ class HardwareVitals:
         """Verify mass balance: m_new = m_old + (flow_in - flow_out) * dt"""
         curr = self.history[-1]
         prev = self.history[-2]
-        dt = max(constants.VITAL_TIME_DELTA_FLOOR, curr.timestamp - prev.timestamp)
+        dt = max(1.0, curr.timestamp - prev.timestamp)
         if dt <= 0: return None
         
         flow_in = curr.inlet_flow_ml_min or 0.0

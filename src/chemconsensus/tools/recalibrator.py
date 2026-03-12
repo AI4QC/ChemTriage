@@ -10,16 +10,15 @@ import logging
 import json
 from pathlib import Path
 
-from chemconsensus import logging
+import logging
 import math
-from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
 
 class RealTimeRecalibrator:
     """Uses a Bayesian-lite approach to adjust the heat transfer coefficient (u_val)."""
     
-    def __init__(self, u_baseline: float = constants.RECALIBRATOR_U_BASE, learning_rate: float = constants.RECALIBRATOR_LR, physics_config: dict | None = None):
+    def __init__(self, u_baseline: float = 15.0, learning_rate: float = 0.05, physics_config: dict | None = None):
         if physics_config is None:
             config_path = Path(__file__).resolve().parent.parent.parent / "data" / "physics_engine.json"
             if config_path.exists():
@@ -33,10 +32,10 @@ class RealTimeRecalibrator:
         self.learning_rate = learning_rate
         self.history = []
 
-    def update(self, t_sim: float, t_actual: float, q_gen_w: float, mass_g: float, cp: float = constants.SPECIFIC_HEAT_WATER) -> float:
+    def update(self, t_sim: float, t_actual: float, q_gen_w: float, mass_g: float, cp: float = 4.184) -> float:
         """Update U based on temperature divergence."""
         r_thresh = self.physics_config.get("recalibrator_thresholds", {})
-        q_min = r_thresh.get("q_gen_w_min", constants.RECALIBRATOR_Q_MIN)
+        q_min = r_thresh.get("q_gen_w_min", 20.0)
         
         if abs(q_gen_w) < q_min:
             return self.u_current # No significant heat flux, calibration unreliable
@@ -45,12 +44,12 @@ class RealTimeRecalibrator:
         adjustment = self.learning_rate * error
         
         old_u = self.u_current
-        u_min = r_thresh.get("u_min", constants.RECALIBRATOR_Q_MIN)
-        u_max = r_thresh.get("u_max", constants.RECALIBRATOR_U_MAX)
+        u_min = r_thresh.get("u_min", 5.0)
+        u_max = r_thresh.get("u_max", 50.0)
         
         self.u_current = max(u_min, min(u_max, self.u_current + adjustment))
         
-        log_thresh = r_thresh.get("adjustment_log_threshold", constants.RECALIBRATOR_ADJ_LOG_THRESH)
+        log_thresh = r_thresh.get("adjustment_log_threshold", 0.5)
         if abs(adjustment) > log_thresh:
             logger.info(f"Bayesian Recalibration: U_val adjusted from {old_u:.2f} to {self.u_current:.2f} (Error: {error:.2f}°C)")
             
@@ -68,7 +67,7 @@ class RealTimeRecalibrator:
             return "IDLE"
         
         r_thresh = self.physics_config.get("recalibrator_thresholds", {})
-        div_thresh = r_thresh.get("error_divergence_threshold", constants.RECALIBRATOR_DIV_THRESH)
+        div_thresh = r_thresh.get("error_divergence_threshold", 5.0)
         
         last_error = self.history[-1]["error"]
         if abs(last_error) > div_thresh:

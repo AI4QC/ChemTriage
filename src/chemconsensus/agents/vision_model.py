@@ -4,7 +4,6 @@ import logging
 import base64
 from typing import Dict, List, Any
 
-from chemconsensus import constants
 
 logger = logging.getLogger(__name__)
 

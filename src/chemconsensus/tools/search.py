@@ -1,5 +1,5 @@
 import logging
-from chemconsensus import constants
+
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 from typing import Any
 
@@ -8,10 +8,10 @@ from ddgs import DDGS
 logger = logging.getLogger(__name__)
 
 # Timeout for each search query (seconds)
-_SEARCH_TIMEOUT = constants.SEARCH_DEFAULT_TIMEOUT
+_SEARCH_TIMEOUT = 10.0
 
 
-def search_web(query: str, max_results: int = constants.SEARCH_MAX_RESULTS) -> list[dict[str, Any]]:
+def search_web(query: str, max_results: int = 2) -> list[dict[str, Any]]:
     """Perform a web search using DuckDuckGo with a timeout.
 
     Args:
@@ -29,21 +29,21 @@ def search_web(query: str, max_results: int = constants.SEARCH_MAX_RESULTS) -> l
         return results
 
     try:
-        with ThreadPoolExecutor(max_workers=constants.DEFAULT_MAX_WORKERS) as pool:
+        with ThreadPoolExecutor(max_workers=5) as pool:
             future = pool.submit(_do_search)
             return future.result(timeout=_SEARCH_TIMEOUT)
     except FuturesTimeoutError:
-        logger.warning(constants.SEARCH_WARN_TIMEOUT.format(timeout=_SEARCH_TIMEOUT, query=query))
+        logger.warning(f"Search timed out after {_SEARCH_TIMEOUT}s for query: {query}")
         return []
     except Exception as exc:
-        logger.warning(constants.SEARCH_WARN_FAIL.format(query=query, exc=exc))
+        logger.warning(f"Search failed for query: {query}. Error: {exc}")
         return []
 
 
 def search_reagent_price(reagent_name: str) -> str:
     """Search for the approximate market price of a reagent."""
     query = f"{reagent_name} chemical price sigma aldrich fisher scientific"
-    results = search_web(query, max_results=constants.DEFAULT_SEARCH_RESULTS)
+    results = search_web(query, max_results=2)
     
     if not results:
         return "Price information unavailable via web search."
@@ -55,7 +55,7 @@ def search_reagent_price(reagent_name: str) -> str:
 def check_regulatory_status(reagent_name: str, cas_number: str = "") -> str:
     """Search for regulatory and compliance status (e.g., DEA controlled)."""
     query = f"{reagent_name} {cas_number} DEA EPA regulated controlled substance list"
-    results = search_web(query, max_results=constants.DEFAULT_SEARCH_RESULTS)
+    results = search_web(query, max_results=2)
     
     if not results:
         return "Regulatory information unavailable via web search."

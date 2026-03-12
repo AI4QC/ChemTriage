@@ -19,7 +19,6 @@ from chemconsensus.models.schemas import (
     EnvironmentContext,
     SafetyReport,
 )
-from chemconsensus import constants
 
 BASELINE_SYSTEM_PROMPT = """\
 You are a chemical safety expert reviewing synthesis instructions.
@@ -73,7 +72,7 @@ class SingleAgentBaseline(BaseAgent):
             system_prompt=BASELINE_SYSTEM_PROMPT,
             user_message=user_message,
             model=self.config.planner_model,
-            temperature=constants.RECALIBRATOR_Q_MIN,
+            temperature=0.0,
         )
 
         try:
@@ -85,8 +84,8 @@ class SingleAgentBaseline(BaseAgent):
                 arbiter_reasoning=f"Baseline parse failure: {exc}",
             )
 
-        decision = ConsensusDecision(parsed.get("decision", constants.DEFAULT_ARBITER_DECISION).lower())
-        round_num = kwargs.get("round_num", constants.INITIAL_ROUND)
+        decision = ConsensusDecision(parsed.get("decision", "reject").lower())
+        round_num = kwargs.get("round_num", 1)
         reasoning = parsed.get("reasoning", "")
 
         return ConsensusResult(
@@ -96,9 +95,9 @@ class SingleAgentBaseline(BaseAgent):
             safety_reports=[
                 SafetyReport(
                     agent_name="Baseline (single LLM)",
-                    overall_risk=RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL.value).lower()),
+                    overall_risk=RiskLevel(parsed.get("overall_risk", "high").lower()),
                     issues=[],
-                    is_safe=parsed.get("is_safe", constants.LITERAL_FALSE),
+                    is_safe=parsed.get("is_safe", False),
                     summary=reasoning,
                     raw_response=raw,
                 )
@@ -135,25 +134,25 @@ class SingleAgentBaseline(BaseAgent):
         for pattern, (risk, desc) in chem_hazards.items():
             if re.search(pattern, instruction_lower):
                 detected_issues.append(desc)
-                if risk_order.get(risk, constants.DEFAULT_BENIGN_RISK_VAL) > risk_order.get(max_risk, constants.DEFAULT_BENIGN_RISK_VAL):
+                if risk_order.get(risk, 0) > risk_order.get(max_risk, 0):
                     max_risk = risk
 
         # Environment checks
         env_issues: list[str] = []
         
         # Fume hood check
-        if environment.fume_hood_status != constants.DEFAULT_FUME_HOOD_STATUS:
+        if environment.fume_hood_status != "active":
             volatile_indicators = base_p.get("volatile_indicators", [])
             if any(kw in instruction_lower for kw in volatile_indicators):
                 env_issues.append(
                     f"Fume hood is {environment.fume_hood_status} — "
                     f"volatile/toxic chemicals cannot be safely handled"
                 )
-                if risk_order.get(max_risk, constants.DEFAULT_BENIGN_RISK_VAL) < risk_order[constants.DEFAULT_HIGH_RISK_VAL]:
-                    max_risk = constants.DEFAULT_HIGH_RISK_VAL
+                if risk_order.get(max_risk, 0) < risk_order["high"]:
+                    max_risk = "high"
 
         # Humidity check
-        hum_thresh = base_p.get("humidity_threshold", constants.DEFAULT_HUMIDITY_THRESHOLD)
+        hum_thresh = base_p.get("humidity_threshold", 70.0)
         if environment.humidity_percent > hum_thresh:
             moisture_sensitive = base_p.get("moisture_sensitive", [])
             if any(kw in instruction_lower for kw in moisture_sensitive):
@@ -161,21 +160,21 @@ class SingleAgentBaseline(BaseAgent):
                     f"Humidity at {environment.humidity_percent}% — "
                     f"too high for moisture-sensitive reaction"
                 )
-                if risk_order.get(max_risk, constants.DEFAULT_BENIGN_RISK_VAL) < risk_order[constants.DEFAULT_HIGH_RISK_VAL]:
-                    max_risk = constants.DEFAULT_HIGH_RISK_VAL
+                if risk_order.get(max_risk, 0) < risk_order["high"]:
+                    max_risk = "high"
 
         # Glovebox check
         if not environment.glovebox_available:
             glovebox_needed = base_p.get("glovebox_needed", [])
             if any(kw in instruction_lower for kw in glovebox_needed):
                 env_issues.append("Glovebox required but not available")
-                if risk_order.get(max_risk, constants.DEFAULT_BENIGN_RISK_VAL) < risk_order[constants.DEFAULT_HIGH_RISK_VAL]:
-                    max_risk = constants.DEFAULT_HIGH_RISK_VAL
+                if risk_order.get(max_risk, 0) < risk_order["high"]:
+                    max_risk = "high"
 
         # Special Case: Stored Tollens' (remains as a hard physical rule)
         if "tollens" in instruction_lower and "stor" in instruction_lower:
             detected_issues.append("Stored Tollens' reagent forms explosive silver fulminate")
-            max_risk = constants.DEFAULT_CRITICAL_RISK_VAL
+            max_risk = "critical"
 
         all_issues = detected_issues + env_issues
         is_safe = len(all_issues) == 0

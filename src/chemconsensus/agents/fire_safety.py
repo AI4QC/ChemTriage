@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from chemconsensus.agents.base import BaseAgent
+from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
     EnvironmentContext,
@@ -15,14 +15,13 @@ from chemconsensus.models.schemas import (
 )
 from chemconsensus.tools.rag import search_manuals, COLLECTION_ACCIDENTS
 from chemconsensus.tools.reagent_cache import ReagentCache
-from chemconsensus import constants
 
 
 class FireSafetyAgent(BaseAgent):
     """Safety Committee member specializing in fire and explosion hazards."""
 
     def __init__(self, config: Config):
-        super().__init__(config, name="Fire Safety Specialist", agent_key=constants.AGENT_KEY_FIRE_SAFETY)
+        super().__init__(config, name="🔥 FireSafety", agent_key="fire_safety")
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Fire Safety."""
@@ -84,7 +83,7 @@ You must strictly output a valid JSON response containing your safety assessment
                     if fire_hazards:
                         hazards[reagent.name] = fire_hazards
             except Exception as e:
-                self.log(constants.FIRE_ERR_GHS.format(reagent=reagent.name, exc=e))
+                self.log(f"FireSafety: Error fetching GHS data for {reagent.name}: {e}")
         return hazards
 
     def _gather_physical_data(self, plan: SynthesisPlan, cache: ReagentCache | None = None) -> dict[str, dict[str, str]]:
@@ -110,7 +109,7 @@ You must strictly output a valid JSON response containing your safety assessment
                     if props:
                         physical_data[reagent.name] = props
             except Exception as e:
-                self.log(constants.FIRE_ERR_PHYS.format(reagent=reagent.name, exc=e))
+                self.log(f"FireSafety: Error fetching physical data for {reagent.name}: {e}")
         return physical_data
 
     def _gather_rag_data(self, plan: SynthesisPlan) -> list[str]:
@@ -129,7 +128,7 @@ You must strictly output a valid JSON response containing your safety assessment
                 chunks = search_manuals(query, top_k=2)
                 all_results.extend(chunks)
             except Exception as e:
-                self.log(constants.FIRE_ERR_RAG.format(reagent=reagent.name, exc=e))
+                self.log(f"FireSafety: Error querying RAG for {reagent.name}: {e}")
                 
         # Query for specific equipment hazards
         for equip in plan.all_equipment:
@@ -138,7 +137,7 @@ You must strictly output a valid JSON response containing your safety assessment
                 chunks = search_manuals(query, top_k=2)
                 all_results.extend(chunks)
             except Exception as e:
-                self.log(constants.FIRE_ERR_RAG.format(reagent=equip, exc=e))
+                self.log(f"FireSafety: Error querying RAG for {equip}: {e}")
                 
         # Deduplicate while preserving RRF rank order
         seen = set()
@@ -149,8 +148,8 @@ You must strictly output a valid JSON response containing your safety assessment
                 unique_results.append(res)
                 
         # Cap the max number of chunks injected into the prompt
-        rag_cfg = self.physics_config.get("rag_parameters", {})
-        max_chunks = rag_cfg.get("max_chunks_fire_safety", constants.DEFAULT_RAG_CHUNKS)
+        rag_cfg = self.config.get("rag_parameters", {})
+        max_chunks = rag_cfg.get("max_chunks_fire_safety", 5)
         return unique_results[:max_chunks]
 
     def _gather_accident_data(self, plan: SynthesisPlan) -> list[str]:
@@ -162,7 +161,7 @@ You must strictly output a valid JSON response containing your safety assessment
                 chunks = search_manuals(query, top_k=2, collection_name=COLLECTION_ACCIDENTS)
                 all_results.extend(chunks)
             except Exception as e:
-                self.log(constants.FIRE_ERR_ACCIDENT.format(reagent=reagent.name, exc=e))
+                self.log(f"FireSafety: Error querying accident database for {reagent.name}: {e}")
         
         seen = set()
         unique_results = []
@@ -170,8 +169,8 @@ You must strictly output a valid JSON response containing your safety assessment
             if res not in seen:
                 seen.add(res)
                 unique_results.append(res)
-        rag_cfg = self.physics_config.get("rag_parameters", {})
-        max_acc_chunks = rag_cfg.get("max_chunks_accidents", constants.DEFAULT_ACCIDENT_CHUNKS)
+        rag_cfg = self.config.get("rag_parameters", {})
+        max_acc_chunks = rag_cfg.get("max_chunks_accidents", 3)
         return unique_results[:max_acc_chunks]
 
     async def arun(
@@ -180,7 +179,7 @@ You must strictly output a valid JSON response containing your safety assessment
         environment: EnvironmentContext | None = None,
         previous_rejection_reasoning: str | None = None,
         cache: ReagentCache | None = None,
-        **kwargs: Any,
+        **kwargs,
     ) -> SafetyReport:
         """Evaluate the synthesis plan for fire and explosion risks."""
         if environment is None:
@@ -189,19 +188,19 @@ You must strictly output a valid JSON response containing your safety assessment
         import asyncio
         
         # Step 1: Query PubChem ReagentCache for GHS Hazard Statements
-        self.log(constants.FIRE_LOG_GHS)
+        self.log("FireSafety: Querying GHS hazard statements...")
         ghs_hazards = await asyncio.to_thread(self._gather_ghs_data, plan, cache)
 
         # Step 2: Query PubChem ReagentCache for Exact Physical Properties
-        self.log(constants.FIRE_LOG_PHYS)
+        self.log("FireSafety: Querying physical properties...")
         physical_data = await asyncio.to_thread(self._gather_physical_data, plan, cache)
 
         # Step 3: Query the fire safety database
-        self.log(constants.FIRE_LOG_RAG)
+        self.log("FireSafety: Querying reference safety manuals...")
         rag_results = await asyncio.to_thread(self._gather_rag_data, plan)
 
         # Step 4: Query the industrial accident database (Phase 28)
-        self.log(constants.FIRE_LOG_CSB)
+        self.log("FireSafety: Querying industrial accident database...")
         accident_results = await asyncio.to_thread(self._gather_accident_data, plan)
 
         sys_prompt = self._build_system_prompt(environment)
@@ -235,7 +234,7 @@ You must strictly output a valid JSON response containing your safety assessment
         raw_response = await self.acall_llm(
             system_prompt=sys_prompt,
             user_message=user_msg,
-            temperature=constants.DETERMINISTIC_TEMP,
+            temperature=0.0,
         )
 
         try:
@@ -243,16 +242,16 @@ You must strictly output a valid JSON response containing your safety assessment
             
             # Ensure robust RiskLevel mapping
             try:
-                overall_risk = RiskLevel(parsed.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL).lower())
+                overall_risk = RiskLevel(parsed.get("overall_risk", "high").lower())
             except ValueError:
-                overall_risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
+                overall_risk = "high"
                 
             issues = []
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", constants.DEFAULT_BENIGN_RISK_LEVEL).lower())
+                    risk = RiskLevel(issue_dict.get("risk_level", "low").lower())
                 except ValueError:
-                    risk = constants.DEFAULT_FALLBACK_RISK_LEVEL
+                    risk = "high"
                 issue_dict["risk_level"] = risk
                 issues.append(SafetyIssue(**issue_dict))
 
@@ -261,21 +260,21 @@ You must strictly output a valid JSON response containing your safety assessment
                 agent_key=self.agent_key,
                 overall_risk=overall_risk,
                 issues=issues,
-                is_safe=parsed.get("is_safe", constants.LITERAL_FALSE),
+                is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
                 raw_response=raw_response,
             )
         except Exception as exc:
-            self.log(constants.FIRE_ERR_PARSE.format(exc=exc), style="yellow")
+            self.log(f"FireSafety: Error parsing LLM response: {exc}", style="yellow")
             report = SafetyReport(
                 agent_name=self.name,
-                overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
+                overall_risk="high",
                 issues=[],
-                is_safe=constants.LITERAL_FALSE,
+                is_safe=False,
                 summary=f"LLM response could not be parsed: {exc}",
                 raw_response=raw_response,
             )
             
         risk_str = report.overall_risk.value if hasattr(report.overall_risk, "value") else str(report.overall_risk)
-        self.log(constants.FIRE_LOG_COMPLETE.format(risk=risk_str.upper(), count=len(report.issues)))
+        self.log(f"FireSafety: Hazard classification complete (Risk: {risk_str.upper()}, Issues: {len(report.issues)})")
         return report

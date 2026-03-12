@@ -9,7 +9,7 @@ from enum import Enum
 from pathlib import Path
 
 from dotenv import load_dotenv
-from chemconsensus import constants
+
 
 
 class LLMProvider(str, Enum):
@@ -37,12 +37,12 @@ class LLMProvider(str, Enum):
 
 # Default base URLs for each provider
 PROVIDER_BASE_URLS: dict[LLMProvider, str] = {
-    LLMProvider.OPENAI: constants.DEFAULT_OPENAI_BASE_URL,
+    LLMProvider.OPENAI: "https://api.openai.com/v1",
     LLMProvider.ANTHROPIC: "",
-    LLMProvider.DEEPSEEK: constants.DEFAULT_DEEPSEEK_BASE_URL,
-    LLMProvider.ZHIPU: constants.DEFAULT_ZHIPU_BASE_URL,
-    LLMProvider.OLLAMA: constants.DEFAULT_OLLAMA_BASE_URL,
-    LLMProvider.HUGGINGFACE: constants.DEFAULT_HUGGINGFACE_BASE_URL,
+    LLMProvider.DEEPSEEK: "https://api.deepseek.com/v1",
+    LLMProvider.ZHIPU: "https://open.bigmodel.cn/api/paas/v4",
+    LLMProvider.OLLAMA: "http://localhost:11434/v1",
+    LLMProvider.HUGGINGFACE: "https://api-inference.huggingface.co/models",
 }
 
 @dataclass
@@ -64,29 +64,29 @@ class Config:
     base_url: str = ""
 
     # Model selection
-    planner_model: str = constants.DEFAULT_PLANNER_MODEL
-    planner_temperature: float = constants.DEFAULT_LLM_TEMP
-    arbiter_model: str = constants.DEFAULT_ARBITER_MODEL
-    arbiter_temperature: float = constants.DEFAULT_LLM_TEMP
-    safety_model: str = constants.DEFAULT_SAFETY_MODEL
-    safety_temperature: float = constants.DEFAULT_LLM_TEMP
-    toxicologist_model: str = constants.DEFAULT_SAFETY_MODEL
-    toxicologist_temperature: float = constants.DEFAULT_LLM_TEMP
-    chemical_engineer_model: str = constants.DEFAULT_PLANNER_MODEL
-    chemical_engineer_temperature: float = constants.DEFAULT_LLM_TEMP
-    instrument_manager_model: str = constants.DEFAULT_PLANNER_MODEL
-    instrument_manager_temperature: float = constants.DEFAULT_LLM_TEMP
-    recalibrator_model: str = constants.DEFAULT_PLANNER_MODEL
-    recalibrator_temperature: float = constants.DEFAULT_LLM_TEMP
-    router_model: str = constants.DEFAULT_PLANNER_MODEL
-    router_temperature: float = constants.DEFAULT_LLM_TEMP
-    vision_model: str = constants.DEFAULT_VISION_MODEL
+    planner_model: str = "gpt-4-turbo"
+    planner_temperature: float = 0.7
+    arbiter_model: str = "gpt-4-turbo"
+    arbiter_temperature: float = 0.7
+    safety_model: str = "gpt-4-turbo"
+    safety_temperature: float = 0.7
+    toxicologist_model: str = "gpt-4-turbo"
+    toxicologist_temperature: float = 0.7
+    chemical_engineer_model: str = "gpt-4-turbo"
+    chemical_engineer_temperature: float = 0.7
+    instrument_manager_model: str = "gpt-4-turbo"
+    instrument_manager_temperature: float = 0.7
+    recalibrator_model: str = "gpt-4-turbo"
+    recalibrator_temperature: float = 0.7
+    router_model: str = "gpt-4-turbo"
+    router_temperature: float = 0.7
+    vision_model: str = "gpt-4o"
     vision_provider: LLMProvider | None = None
 
     # Notifier Config (Phase 31: Absolute Zero)
-    wecom_token_url: str = constants.DEFAULT_WECOM_TOKEN_URL
-    wecom_push_url: str = constants.DEFAULT_WECOM_PUSH_URL
-    pushplus_url: str = constants.DEFAULT_PUSHPLUS_URL
+    wecom_token_url: str = "https://qyapi.weixin.qq.com/cgi-bin/gettoken"
+    wecom_push_url: str = "https://qyapi.weixin.qq.com/cgi-bin/message/send"
+    pushplus_url: str = "http://www.pushplus.plus/send"
     
     # WeChat/WeCom credentials
     wechat_webhook_url: str = ""
@@ -96,7 +96,7 @@ class Config:
     pushplus_token: str = ""
 
     # Performance
-    max_consensus_rounds: int = int(constants.DEFAULT_AVG_ROUNDS)
+    max_consensus_rounds: int = 3
     monte_carlo_iterations: int = 10
     default_cooling_w: float = 20.0
     simulation_dt: float = 1.0
@@ -106,12 +106,12 @@ class Config:
     physics_engine: dict = field(default_factory=dict)
     
     # Infrastructure Defaults
-    fume_hood_operational: bool = constants.LITERAL_TRUE
-    glovebox_operational: bool = constants.LITERAL_TRUE
+    fume_hood_operational: bool = True
+    glovebox_operational: bool = True
 
     # Mode Flags (Phase 1 & 2 Improvements)
-    lite_mode: bool = constants.LITERAL_FALSE
-    rag_enabled: bool = constants.LITERAL_FALSE
+    lite_mode: bool = False
+    rag_enabled: bool = False
     physics_fidelity: str = "heuristic" # or "xtb"
     agent_overrides: dict[str, Any] = field(default_factory=dict)
 
@@ -125,17 +125,17 @@ class Config:
         
         # Sync with lab defaults
         lab = self.physics_engine.get("lab_defaults", {})
-        self.lab_humidity = lab.get("humidity_percent", constants.DEFAULT_HUMIDITY_PERCENT)
-        self.lab_temperature = lab.get("temperature_celsius", constants.DEFAULT_ROOM_TEMP_C)
-        self.lab_budget = lab.get("budget_usd", constants.DEFAULT_BUDGET_USD)
-        self.fume_hood_operational = lab.get("fume_hood_status", constants.DEFAULT_FUME_HOOD_STATUS) == constants.DEFAULT_FUME_HOOD_STATUS
-        self.glovebox_operational = lab.get("glovebox_available", constants.LITERAL_TRUE)
+        self.lab_humidity = lab.get("humidity_percent", 45.0)
+        self.lab_temperature = lab.get("temperature_celsius", 25.0)
+        self.lab_budget = lab.get("budget_usd", 1000.0)
+        self.fume_hood_operational = lab.get("fume_hood_status", "operational") == "operational"
+        self.glovebox_operational = lab.get("glovebox_available", True)
         
         # Sync with environment physics
         env_phys = self.physics_engine.get("environment_physics", {})
-        self.ambient_temp = env_phys.get("ambient_temp_c", constants.DEFAULT_ROOM_TEMP_C)
-        self.u_val_baseline = env_phys.get("u_val_baseline", constants.DEFAULT_U_VALUE)
-        self.max_allowed_exotherm_c = env_phys.get("max_allowed_exotherm_c", constants.DEFAULT_MAX_EXOTHERM_C)
+        self.ambient_temp = env_phys.get("ambient_temp_c", 25.0)
+        self.u_val_baseline = env_phys.get("u_val_baseline", 5.0)
+        self.max_allowed_exotherm_c = env_phys.get("max_allowed_exotherm_c", 80.0)
 
     @classmethod
     def from_env(cls, env_file: str | Path | None = None) -> Config:
@@ -154,30 +154,30 @@ class Config:
             provider=provider,
             api_key=api_key,
             base_url=base_url,
-            planner_model=os.getenv("PLANNER_MODEL", constants.DEFAULT_PLANNER_MODEL),
-            planner_temperature=float(os.getenv("PLANNER_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP))),
-            safety_model=os.getenv("SAFETY_MODEL", constants.DEFAULT_SAFETY_MODEL),
-            safety_temperature=float(os.getenv("SAFETY_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP))),
-            toxicologist_model=os.getenv("TOXICOLOGIST_MODEL", os.getenv("SAFETY_MODEL", constants.DEFAULT_SAFETY_MODEL)),
-            toxicologist_temperature=float(os.getenv("TOXICOLOGIST_TEMPERATURE", os.getenv("SAFETY_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP)))),
-            chemical_engineer_model=os.getenv("CHEMICAL_ENGINEER_MODEL", os.getenv("PLANNER_MODEL", constants.DEFAULT_PLANNER_MODEL)),
-            chemical_engineer_temperature=float(os.getenv("CHEMICAL_ENGINEER_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP)))),
-            instrument_manager_model=os.getenv("INSTRUMENT_MANAGER_MODEL", os.getenv("PLANNER_MODEL", constants.DEFAULT_PLANNER_MODEL)),
-            instrument_manager_temperature=float(os.getenv("INSTRUMENT_MANAGER_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP)))),
-            recalibrator_model=os.getenv("RECALIBRATOR_MODEL", os.getenv("PLANNER_MODEL", constants.DEFAULT_PLANNER_MODEL)),
-            recalibrator_temperature=float(os.getenv("RECALIBRATOR_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP)))),
-            router_model=os.getenv("ROUTER_MODEL", os.getenv("PLANNER_MODEL", constants.DEFAULT_PLANNER_MODEL)),
-            router_temperature=float(os.getenv("ROUTER_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP)))),
-            arbiter_model=os.getenv("ARBITER_MODEL", constants.DEFAULT_ARBITER_MODEL),
-            arbiter_temperature=float(os.getenv("ARBITER_TEMPERATURE", str(constants.DEFAULT_LLM_TEMP))),
+            planner_model=os.getenv("PLANNER_MODEL", "gpt-4-turbo"),
+            planner_temperature=float(os.getenv("PLANNER_TEMPERATURE", "0.7")),
+            safety_model=os.getenv("SAFETY_MODEL", "gpt-4-turbo"),
+            safety_temperature=float(os.getenv("SAFETY_TEMPERATURE", "0.7")),
+            toxicologist_model=os.getenv("TOXICOLOGIST_MODEL", os.getenv("SAFETY_MODEL", "gpt-4-turbo")),
+            toxicologist_temperature=float(os.getenv("TOXICOLOGIST_TEMPERATURE", os.getenv("SAFETY_TEMPERATURE", "0.7"))),
+            chemical_engineer_model=os.getenv("CHEMICAL_ENGINEER_MODEL", os.getenv("PLANNER_MODEL", "gpt-4-turbo")),
+            chemical_engineer_temperature=float(os.getenv("CHEMICAL_ENGINEER_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", "0.7"))),
+            instrument_manager_model=os.getenv("INSTRUMENT_MANAGER_MODEL", os.getenv("PLANNER_MODEL", "gpt-4-turbo")),
+            instrument_manager_temperature=float(os.getenv("INSTRUMENT_MANAGER_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", "0.7"))),
+            recalibrator_model=os.getenv("RECALIBRATOR_MODEL", os.getenv("PLANNER_MODEL", "gpt-4-turbo")),
+            recalibrator_temperature=float(os.getenv("RECALIBRATOR_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", "0.7"))),
+            router_model=os.getenv("ROUTER_MODEL", os.getenv("PLANNER_MODEL", "gpt-4-turbo")),
+            router_temperature=float(os.getenv("ROUTER_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", "0.7"))),
+            arbiter_model=os.getenv("ARBITER_MODEL", "gpt-4-turbo"),
+            arbiter_temperature=float(os.getenv("ARBITER_TEMPERATURE", "0.7")),
             max_consensus_rounds=int(os.getenv("MAX_CONSENSUS_ROUNDS", "3")),
             monte_carlo_iterations=int(os.getenv("MONTE_CARLO_ITERATIONS", "10")),
             default_cooling_w=float(os.getenv("DEFAULT_COOLING_W", "20.0")),
             simulation_dt=float(os.getenv("SIMULATION_DT", "1.0")),
             visual_entropy_threshold=float(os.getenv("VISUAL_ENTROPY_THRESHOLD", "0.5")),
-            wecom_token_url=os.getenv("WECOM_TOKEN_URL", constants.DEFAULT_WECOM_TOKEN_URL),
-            wecom_push_url=os.getenv("WECOM_PUSH_URL", constants.DEFAULT_WECOM_PUSH_URL),
-            pushplus_url=os.getenv("PUSHPLUS_URL", constants.DEFAULT_PUSHPLUS_URL),
+            wecom_token_url=os.getenv("WECOM_TOKEN_URL", "https://qyapi.weixin.qq.com/cgi-bin/gettoken"),
+            wecom_push_url=os.getenv("WECOM_PUSH_URL", "https://qyapi.weixin.qq.com/cgi-bin/message/send"),
+            pushplus_url=os.getenv("PUSHPLUS_URL", "http://www.pushplus.plus/send"),
             lite_mode=os.getenv("LITE_MODE", "false").lower() == "true",
             physics_fidelity=os.getenv("PHYSICS_FIDELITY", "heuristic")
         )
@@ -185,7 +185,7 @@ class Config:
     @property
     def has_api_key(self) -> bool:
         if self.provider == LLMProvider.OLLAMA:
-            return constants.LITERAL_TRUE
+            return True
         return bool(self.api_key and "your-" not in self.api_key)
 
     def describe(self) -> str:

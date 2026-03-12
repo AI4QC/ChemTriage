@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from chemconsensus import constants
+
 
 
 def generate_confusion_matrix_latex(
@@ -52,15 +52,15 @@ def generate_comparison_latex(
         "precision": "Precision (\\%)",
         "recall": "Recall (\\%)",
         "f1": "F1 Score (\\%)",
-        "true_positives": "constants.LITERAL_TRUE Positives",
-        "true_negatives": "constants.LITERAL_TRUE Negatives",
-        "false_positives": "constants.LITERAL_FALSE Positives",
-        "false_negatives": "constants.LITERAL_FALSE Negatives $\\downarrow$",
+        "true_positives": "True Positives",
+        "true_negatives": "True Negatives",
+        "false_positives": "False Positives",
+        "false_negatives": "False Negatives $\\downarrow$",
     }
 
     for key, label in metric_labels.items():
-        b_val = baseline_metrics.get(key, constants.DEFAULT_METRIC_COUNT)
-        c_val = consensus_metrics.get(key, constants.DEFAULT_METRIC_COUNT)
+        b_val = baseline_metrics.get(key, 0)
+        c_val = consensus_metrics.get(key, 0)
 
         if isinstance(b_val, float):
             b_str = f"{b_val:.1f}"
@@ -105,14 +105,14 @@ def generate_comparison_latex(
 """
 
 
-def generate_per_entry_latex(results: list[dict], max_rows: int = constants.GUI_TABLE_MAX_ROWS) -> str:
+def generate_per_entry_latex(results: list[dict], max_rows: int = 10) -> str:
     """Generate a per-entry results table (truncated for paper appendix)."""
     rows = []
     for r in results[:max_rows]:
-        title = r.get("title", constants.DEFAULT_PLAN_TITLE)
-        gt = constants.LAB_SAFE if r.get("ground_truth_safe") else constants.LAB_UNSAFE
-        pred = constants.LAB_SAFE if r.get("system_says_safe") else constants.LAB_UNSAFE
-        correct = constants.LATEX_CHECK if r.get("correct") else constants.LATEX_CROSS
+        title = r.get("title", "Untitled Plan")
+        gt = "SAFE" if r.get("ground_truth_safe") else "UNSAFE"
+        pred = "SAFE" if r.get("system_says_safe") else "UNSAFE"
+        correct = "\\checkmark" if r.get("correct") else "\\times"
         rows.append(f"        {title} & {gt} & {pred} & {correct} \\\\")
 
     rows_str = "\n".join(rows)
@@ -152,10 +152,10 @@ def generate_all_tables(results_json_path: str, output_dir: str | None = None) -
     if "consensus" in data and "metrics" in data:
         m = data["metrics"]
         tables.append(generate_confusion_matrix_latex(
-            tp=m.get("true_positives", constants.DEFAULT_METRIC_COUNT),
-            tn=m.get("true_negatives", constants.DEFAULT_METRIC_COUNT),
-            fp=m.get("false_positives", constants.DEFAULT_METRIC_COUNT),
-            fn=m.get("false_negatives", constants.DEFAULT_METRIC_COUNT),
+            tp=m.get("true_positives", 0),
+            tn=m.get("true_negatives", 0),
+            fp=m.get("false_positives", 0),
+            fn=m.get("false_negatives", 0),
         ))
 
     # Ablation comparison
@@ -173,7 +173,7 @@ def generate_all_tables(results_json_path: str, output_dir: str | None = None) -
 
     if output_dir:
         out_path = Path(output_dir)
-        out_path.mkdir(parents=constants.LITERAL_TRUE, exist_ok=constants.LITERAL_TRUE)
+        out_path.mkdir(parents=True, exist_ok=True)
         (out_path / "tables.tex").write_text(combined)
 
     return combined

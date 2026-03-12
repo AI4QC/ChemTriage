@@ -10,7 +10,7 @@ import logging
 from datetime import datetime
 from typing import Any, List, Dict
 from pathlib import Path
-from chemconsensus import constants
+
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +19,7 @@ class ExperienceExtractor:
 
     def __init__(self, output_dir: str = "data/thermo/experience"):
         self.output_dir = output_dir
-        os.makedirs(output_dir, exist_ok=constants.LITERAL_TRUE)
+        os.makedirs(output_dir, exist_ok=True)
         
         # Phase 3: Use Centralized Physics Config
         from chemconsensus.tools.physics_loader import physics_cfg
@@ -51,9 +51,9 @@ class ExperienceExtractor:
         filename = f"{safe_name}_{int(datetime.now().timestamp())}.md"
         filepath = os.path.join(self.output_dir, filename)
         
-        volatile_thresh = env.get("max_allowed_exotherm_c", constants.DEFAULT_MAX_EXOTHERM_C)
-        default_p = env.get("standard_pressure_bar", constants.STANDARD_PRESSURE_BAR)
-        default_vol = dt_def.get("vessel_volume_ml", constants.DEFAULT_VESSEL_VOLUME_ML)
+        volatile_thresh = env.get("max_allowed_exotherm_c", 80.0)
+        default_p = env.get("standard_pressure_bar", 1.01325)
+        default_vol = dt_def.get("vessel_volume_ml", 2000.0)
         
         # Generate Markdown
         content = f"""# Experience Record: {equation}

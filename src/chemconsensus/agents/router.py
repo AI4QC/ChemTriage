@@ -1,11 +1,13 @@
 """Meta-agent responsible for dynamically orchestrating the Safety Committee."""
 
+from __future__ import annotations
+
 import json
 import logging
 from typing import Any
-from chemconsensus import constants
 
-from chemconsensus.agents.base import BaseAgent
+from chemconsensus.agents.base import AgentError, BaseAgent
+from chemconsensus.config import Config
 from chemconsensus.models.schemas import ActiveAgents, SynthesisPlan, EnvironmentContext
 
 logger = logging.getLogger(__name__)
@@ -62,19 +64,19 @@ Valid expert keys: {list(self.experts.keys())}
         # [Absolute Zero] Unified Tier 0 (Fast-Path) Check
         # Thresholds from config or constants
         r_cfg = self.physics_config.get("routing_parameters", {})
-        sif_fast_floor = r_cfg.get("fast_path_sif_floor", constants.ROUTER_FAST_PATH_SIF_FLOOR)
-        benign_terms = self.physics_config.get("benign_whitelist", constants.DEFAULT_BENIGN_WHITELIST)
+        sif_fast_floor = r_cfg.get("fast_path_sif_floor", 0.1)
+        benign_terms = self.physics_config.get("benign_whitelist", ["water", "saline", "glucose", "salt", "sugar", "air", "nitrogen", "argon", "helium", "sand", "carbon", "glass", "polyethylene", "polypropylene", "teflon", "ptfe", "distilled water", "deionized water", "tap water", "ice"])
         is_benign = any(term.lower() in plan.objective.lower() for term in benign_terms)
 
         if sif < sif_fast_floor and is_benign:
-            self.log(constants.ROUTER_LOG_FAST.format(sif=sif), style="bold green")
+            self.log(f"Tier 0 (Fast-Path) activated. SIF: {sif:.2f}. Bypassing full committee.", style="bold green")
             return ActiveAgents(
                 activated_experts=[],
-                is_fast_path=constants.LITERAL_TRUE,
+                is_fast_path=True,
                 reasoning=f"Tier 0: Synthesis objective '{plan.objective}' identified as baseline benign with negligible risk factor."
             )
 
-        self.log(constants.ROUTER_LOG_SIF.format(sif=sif), style="bold magenta")
+        self.log(f"Safety Importance Factor (SIF) calculated: {sif:.2f}", style="bold magenta")
 
         has_vision = bool(environment.vision_video_path or environment.vision_video_frames_b64 or environment.vision_frame_b64)
         
@@ -94,18 +96,18 @@ Valid expert keys: {list(self.experts.keys())}
         try:
             # Phase 48: Tiered Routing Logic
             r_cfg = self.physics_config.get("routing_parameters", {})
-            sif_fast_floor = r_cfg.get("fast_path_sif_floor", constants.ROUTER_FAST_PATH_SIF_FLOOR)
-            sif_skepticism = r_cfg.get("skepticism_threshold", constants.ROUTER_SKEPTICISM_THRESHOLD)
+            sif_fast_floor = r_cfg.get("fast_path_sif_floor", 0.1)
+            sif_skepticism = r_cfg.get("skepticism_threshold", 0.8)
 
             # Skip redundant Fast-Path check (moved to top for unified bypass)
 
             # Tier 2 (Full Committee) Check
             if sif > sif_skepticism:
-                self.log(constants.ROUTER_LOG_FULL.format(sif=sif, limit=sif_skepticism), style="bold red")
+                self.log(f"Tier 2 (Skepticism) activated. SIF: {sif:.2f} > {sif_skepticism}. Forcing all experts.", style="bold red")
                 all_keys = [k.replace("use_", "") for k in self.experts.keys()]
                 return ActiveAgents(
                     activated_experts=all_keys,
-                    is_fast_path=constants.LITERAL_FALSE,
+                    is_fast_path=False,
                     reasoning=f"Tier 2: Safety Importance Factor ({sif:.2f}) exceeds skepticism threshold ({sif_skepticism}). Forcing all experts."
                 )
 
@@ -113,26 +115,26 @@ Valid expert keys: {list(self.experts.keys())}
             response_text = await self.acall_llm(
                 system_prompt=system_prompt,
                 user_message=user_text,
-                temperature=constants.DETERMINISTIC_TEMP,
+                temperature=0.0,
             )
             result = self.parse_json_response(response_text)
             
             # Tier 0 safety: Automatically add mandatory experts for chemical plans
-            sif_chemical_threshold = r_cfg.get("sif_chemical_threshold", constants.ROUTER_SIF_THRESHOLD)
+            sif_chemical_threshold = r_cfg.get("sif_chemical_threshold", 0.3)
             is_chemical_plan = len(plan.all_reagents) > 0 or sif > sif_chemical_threshold
             
-            mandatory_chemical = r_cfg.get("mandatory_experts_chemical", [constants.AGENT_KEY_TOXICOLOGIST, constants.AGENT_KEY_FIRE_SAFETY])
+            mandatory_chemical = r_cfg.get("mandatory_experts_chemical", ["toxicologist", "fire_safety"])
             raw_activated = result.get("activated_experts", [])
             activated = [k.replace("use_", "") for k in raw_activated]
             
             # Phase 50: "Lite Committee" Optimization
             # For plans with very low SIF, we only mandate ONE expert (Toxicologist) instead of two.
-            sif_lite_threshold = r_cfg.get("lite_committee_sif_threshold", constants.ROUTER_LITE_SIF_THRESH)
+            sif_lite_threshold = r_cfg.get("lite_committee_sif_threshold", 0.5)
             
             if is_chemical_plan:
                 # If SIF is very low, we only mandate the first expert in the list (usually Toxicologist)
                 if sif < sif_lite_threshold:
-                    self.log(constants.ROUTER_LOG_LITE.format(chem=mandatory_chemical[0]), style="dim green")
+                    self.log(f"Tier 1 (Lite-Path) activated. Mandating chemical safety: {mandatory_chemical[0]}.", style="dim green")
                     if mandatory_chemical[0] not in activated:
                         activated.append(mandatory_chemical[0])
                 else:
@@ -141,21 +143,21 @@ Valid expert keys: {list(self.experts.keys())}
                             activated.append(exp)
             
             vision_thresh = r_cfg.get("vision_activation_threshold", 0.5)
-            if has_vision and constants.AGENT_KEY_VISION not in activated:
+            if has_vision and "visual_sentinel" not in activated:
                 if result.get("use_vision_guard") or sif > vision_thresh:
-                    activated.append(constants.AGENT_KEY_VISION)
+                    activated.append("visual_sentinel")
 
             active = ActiveAgents(
                 activated_experts=list(set(activated)),
-                is_fast_path=constants.LITERAL_FALSE,
+                is_fast_path=False,
                 reasoning=str(result.get("reasoning", "Semantic multi-agent routing."))
             )
             
-            self.log(constants.ROUTER_LOG_DECISION.format(experts=active.activated_experts))
+            self.log(f"Routing decision finalized. Activated experts: {active.activated_experts}")
             return active
 
         except Exception as e:
-            self.log(constants.ROUTER_ERR_FAIL.format(exc=e), style="red")
+            self.log(f"RouterAgent execution failed: {e}. Defaulting to maximal safety.", style="red")
             all_keys = [k.replace("use_", "") for k in self.experts.keys()]
             return ActiveAgents(
                 activated_experts=all_keys,

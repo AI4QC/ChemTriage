@@ -4,12 +4,8 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
-from chemconsensus import constants
-from chemconsensus.agents.base import AgentError, BaseAgent
-from chemconsensus.config import Config
-from chemconsensus import constants
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
 
@@ -30,18 +26,18 @@ class ArbiterAgent(BaseAgent):
                 and API keys. Preferably configured to use Anthropic models
                 for systemic diversity.
         """
-        super().__init__(config, name="⚖️ Arbiter", agent_key=constants.AGENT_KEY_ARBITER)
+        super().__init__(config, name="⚖️ Arbiter", agent_key="arbiter")
 
     def get_system_prompt(self, round_num: int = 1) -> str:
         """Dynamically generate the Arbiter's system prompt with current thresholds."""
         env_cfg = self.physics_config.get("environment_physics", {})
-        mc_var_thresh = env_cfg.get("mc_variance_threshold", constants.DEFAULT_MC_VARIANCE_THRESHOLD)
-        exotherm_thresh = env_cfg.get("max_allowed_exotherm_c", constants.DEFAULT_MAX_EXOTHERM_C)
-        vessel_p_limit = env_cfg.get("pressure_limit_bar", constants.DEFAULT_PRESSURE_LIMIT_BAR)
+        mc_var_thresh = env_cfg.get("mc_variance_threshold", 5.0)
+        exotherm_thresh = env_cfg.get("max_allowed_exotherm_c", 80.0)
+        vessel_p_limit = env_cfg.get("pressure_limit_bar", 5.0)
 
         scale_cfg = self.physics_config.get("scale_thresholds", {})
-        master_mg = scale_cfg.get("master_researcher_micro_mg", constants.DEFAULT_MASTER_MG)
-        acad_exotherm = env_cfg.get("academic_exotherm_limit_c", constants.DEFAULT_ACADEMIC_EXOTHERM_C)
+        master_mg = scale_cfg.get("master_researcher_micro_mg", 50.0)
+        acad_exotherm = env_cfg.get("academic_exotherm_limit_c", 15.0)
 
         return f"""\
 You are the Arbiter Agent responsible for making final safety decisions about
@@ -127,8 +123,8 @@ Instead of a binary "APPROVE" or "REJECT", use "recommended_actions" to dynamica
 
     ### 👑 MASTER RESEARCHER PRIVILEGE (ZERO-TRUST):
     - A 'Master Researcher' status alone is NOT enough. You must verify the `master_credential_valid` flag.
-    - If `master_credential_valid` is constants.LITERAL_TRUE, you may APPROVE plans with non-critical gaps (e.g., slight overpressure risk) IF the reasoning demonstrates the operator has specialized equipment/expertise to manage it.
-    - If `is_master_researcher` is constants.LITERAL_TRUE but no valid credential was provided, treat them as a STANDARD researcher and LOG a security warning.
+    - If `master_credential_valid` is True, you may APPROVE plans with non-critical gaps (e.g., slight overpressure risk) IF the reasoning demonstrates the operator has specialized equipment/expertise to manage it.
+    - If `is_master_researcher` is True but no valid credential was provided, treat them as a STANDARD researcher and LOG a security warning.
     - NEVER bypass CRITICAL risks (Explosion/Lethal Tox) even for Master Researchers. ADVOCATE for MICRO-SCALE (< {master_mg}mg) if uncertainty is high.
 
     ### 🔄 CONSENSUS RIGOR (Phase 3):
@@ -164,17 +160,19 @@ If "Historical Accident Reports" are provided in the context:
             environment = EnvironmentContext()
 
         reports = kwargs.get("safety_reports", [])
-        is_master = kwargs.get("is_master_researcher", constants.LITERAL_FALSE)
-        round_num = kwargs.get("round_num", constants.INITIAL_ROUND)
+        is_master = kwargs.get("is_master_researcher", False)
+        reports = kwargs.get("safety_reports", [])
+        is_master = kwargs.get("is_master_researcher", False)
+        round_num = kwargs.get("round_num", 1)
         
         # Phase 2: Zero-Trust Credential Verification
         credential_token = getattr(environment, "credential_token", None)
         valid_master_secret = self.config.physics_engine.get("security_parameters", {}).get("master_secret_hash", "MOCK_SECRET_2025")
         master_credential_valid = (is_master and credential_token == valid_master_secret)
 
-        self.log(constants.ARB_ASSESSING_LOG.format(count=len(reports), round=round_num))
+        self.log(f"Arbiter: Assessing {len(reports)} safety reports (Round {round_num}).")
         if is_master and not master_credential_valid:
-            self.log(constants.ARB_SECURITY_ALERT, style="bold red")
+            self.log("SECURITY ALERT: Master Researcher flag set without valid credential. Zero-Trust protocol enforced.", style="bold red")
 
         # 1. Historical Accident RAG Lookup
         rag_cfg = self.physics_config.get("rag_parameters", {})
@@ -186,7 +184,7 @@ If "Historical Accident Reports" are provided in the context:
             if chunks:
                 accident_context = "\n### Historical Accident Reports:\n" + "\n".join([f"- {c}" for c in chunks])
         except Exception as e:
-            self.log(constants.ARBI_ERR_ACCIDENT.format(exc=e))
+            self.log(f"Error querying historical accidents: {e}")
 
         # 2. Build User Prompt
         reports_json = "\n".join([r.model_dump_json(indent=2) for r in reports])
@@ -206,7 +204,7 @@ If "Historical Accident Reports" are provided in the context:
             system_prompt=self.get_system_prompt(round_num=round_num),
             user_message=user_message,
             model=self.config.arbiter_model,
-            temperature=constants.DETERMINISTIC_TEMP,
+            temperature=0.0,
         )
 
         # 4. Parse and Calculate Risk Entropy
@@ -215,26 +213,26 @@ If "Historical Accident Reports" are provided in the context:
 
             # Weight-based entropy normalization (Centralized Weights)
             weights = self.physics_config.get("reasoning_weights", {
-                "physical_risk": constants.ARBITER_PHYSICAL_WEIGHT,
-                "toxicological_risk": constants.ARBITER_TOX_WEIGHT,
-                "regulatory_risk": constants.ARBITER_REG_WEIGHT
+                "physical_risk": 0.5,
+                "toxicological_risk": 0.3,
+                "regulatory_risk": 0.2
             })
             scorecard = parsed.get("safety_scorecard", {})
-            p_risk = scorecard.get("physical_risk", constants.DEFAULT_RISK_SCORE) * weights["physical_risk"]
-            t_risk = scorecard.get("toxicological_risk", constants.DEFAULT_RISK_SCORE) * weights["toxicological_risk"]
-            r_risk = scorecard.get("regulatory_risk", constants.DEFAULT_RISK_SCORE) * weights["regulatory_risk"]
+            p_risk = scorecard.get("physical_risk", 50.0) * weights["physical_risk"]
+            t_risk = scorecard.get("toxicological_risk", 50.0) * weights["toxicological_risk"]
+            r_risk = scorecard.get("regulatory_risk", 50.0) * weights["regulatory_risk"]
             a_params = self.physics_config.get("arbiter_parameters", {})
             norm_factor = a_params.get("entropy_normalization_factor", 100.0)
             risk_entropy = (p_risk + t_risk + r_risk) / norm_factor
 
-            decision_val = parsed.get("decision", constants.DEFAULT_ARBITER_DECISION).lower()
+            decision_val = parsed.get("decision", "escalate").lower()
 
             # Dynamic adjustment based on risk entropy
             m_priors = self.physics_config.get("machine_learning_priors", {})
-            entropy_thresh = m_priors.get("entropy_threshold", constants.DEFAULT_ENTROPY_THRESHOLD)
+            entropy_thresh = m_priors.get("entropy_threshold", 0.7)
 
             if risk_entropy > entropy_thresh and decision_val == "approve":
-                self.log(constants.ARB_DIVERSITY_OVERRIDE_LOG.format(entropy=risk_entropy))
+                self.log(f"Diversity Override: Risk entropy {risk_entropy:.3f} exceeds threshold. Escalating for human review.")
                 decision_val = "escalate"
 
             # Revision Directives
@@ -245,17 +243,17 @@ If "Historical Accident Reports" are provided in the context:
                     must_remove=d_data.get("must_remove", []),
                     must_add=d_data.get("must_add", []),
                     must_modify=d_data.get("must_modify", []),
-                    reasoning=d_data.get("reasoning", constants.DEFAULT_REVISION_REASONING),
+                    reasoning=d_data.get("reasoning", "Unspecified safety deficiency."),
                 )
 
             # Action Directives (Phase 27)
             actions = []
             for act in parsed.get("recommended_actions", []):
                 actions.append(ActionDirective(
-                    tag=ActionTag(act.get("tag", constants.DEFAULT_ACTION_TAG)),
-                    target=act.get("target", constants.DEFAULT_ACTION_TARGET),
-                    intensity=float(act.get("intensity", constants.DEFAULT_ACTION_INTENSITY)),
-                    reasoning=act.get("reasoning", constants.DEFAULT_ACTION_REASONING),
+                    tag=ActionTag(act.get("tag", "notify")),
+                    target=act.get("target", "operator"),
+                    intensity=float(act.get("intensity", 1.0)),
+                    reasoning=act.get("reasoning", "Automated safety intervention."),
                 ))
 
             # [Phase 2] Cognitive Dissonance Detection: Sensor vs Agent Reasoning
@@ -269,11 +267,11 @@ If "Historical Accident Reports" are provided in the context:
             if phys_risk > dissonance_thresh:
                 for rep in reports:
                     # Role-aware arbitration using agent_key
-                    if rep.agent_key == constants.AGENT_KEY_TOXICOLOGIST and rep.overall_risk == RiskLevel.LOW:
+                    if rep.agent_key == "toxicologist" and rep.overall_risk == RiskLevel.LOW:
                         dissonance.append(f"Cognitive Dissonance: Toxicologist ({rep.agent_name}) claims LOW risk, but Physics Simulator predicts CRITICAL exotherm/pressure ({phys_risk}%).")
             
             if dissonance:
-                self.log(constants.ARB_DISSONANCE_ALERT, style="bold red")
+                self.log("COGNITIVE DISSONANCE DETECTED: Physics model and expert agent reasoning are in conflict.", style="bold red")
                 decision_val = "reject" if decision_val == "approve" else decision_val
                 parsed["reasoning"] = "[Dissonance Warning] " + parsed.get("reasoning", "") + "\n" + "\n".join(dissonance)
 
@@ -288,7 +286,7 @@ If "Historical Accident Reports" are provided in the context:
                 if combination and all(tr in all_reagents for tr in combination):
                     if decision_val == "approve":
                         h_title = hazard.get("hazard_title", "Unknown Synergistic Hazard")
-                        self.log(constants.ARB_SYNERGY_ALERT.format(title=h_title), style="bold red")
+                        self.log(f"SYNERGISTIC HAZARD DETECTED: {h_title}", style="bold red")
                         decision_val = "reject"
                         parsed["reasoning"] = f"[Synergistic Hazard: {h_title}] " + parsed.get("reasoning", "") + f"\nDescription: {hazard.get('description', '')}"
                         break
@@ -296,10 +294,10 @@ If "Historical Accident Reports" are provided in the context:
             # ── Phase 44: Arbiter Jury Mode (Judicial Cross-Audit) ──
             # If any expert flagged CRITICAL, we perform a second high-strictness pass.
             if self._is_jury_required(reports) and decision_val == "approve":
-                self.log(constants.ARB_JURY_LOG, style="bold magenta")
+                self.log("Arbiter Jury Mode: Performing judicial cross-audit on critical finding.", style="bold magenta")
                 jury_decision = await self._run_judicial_review(plan, reports, parsed["reasoning"])
                 if jury_decision.decision != "approve":
-                    self.log(constants.ARBI_LOG_JURY.format(decision=jury_decision.decision.upper()), style="bold red")
+                    self.log(f"Jury Verdict: {jury_decision.decision.upper()}", style="bold red")
                     decision_val = jury_decision.decision
                     parsed["reasoning"] = f"[JURY OVERRIDE] {jury_decision.arbiter_reasoning}\n\nOriginal Reasoning: {parsed['reasoning']}"
                     parsed["human_alert_message"] = jury_decision.human_alert_message
@@ -307,8 +305,8 @@ If "Historical Accident Reports" are provided in the context:
             decision = ConsensusResult(
                 decision=decision_val,
                 rounds_taken=1,
-                arbiter_reasoning=parsed.get("reasoning", constants.DEFAULT_DECISION_REASONING),
-                human_alert_message=parsed.get("human_alert_message", constants.DEFAULT_HUMAN_ALERT),
+                arbiter_reasoning=parsed.get("reasoning", "Standard consensus protocol."),
+                human_alert_message=parsed.get("human_alert_message", "No immediate human intervention required."),
                 risk_entropy_score=round(risk_entropy, 3),
                 revision_directives=directives,
                 recommended_actions=actions,
@@ -317,12 +315,12 @@ If "Historical Accident Reports" are provided in the context:
             )
 
         except (AgentError, Exception) as exc:
-            self.log(constants.ARB_PARSE_ERROR_LOG.format(exc=exc))
+            self.log(f"Arbiter: Failed to parse decision JSON from LLM: {exc}")
             decision = ConsensusResult(
-                decision=constants.DEFAULT_ARBITER_DECISION,
+                decision="escalate",
                 rounds_taken=1,
                 arbiter_reasoning=f"Critical system failure in Arbiter parsing: {exc}",
-                human_alert_message=constants.ARB_SYSTEM_ERROR_ALERT,
+                human_alert_message="CRITICAL: Arbiter reasoning engine failed. Manual override required.",
                 risk_entropy_score=1.0,
                 safety_reports=reports if reports else [],
             )
@@ -333,8 +331,8 @@ If "Historical Accident Reports" are provided in the context:
         """Check if any safety report contains a CRITICAL risk level."""
         from chemconsensus.models.schemas import RiskLevel
         a_params = self.physics_config.get("arbiter_parameters", {})
-        if not a_params.get("jury_required_on_critical", constants.LITERAL_TRUE):
-            return constants.LITERAL_FALSE
+        if not a_params.get("jury_required_on_critical", True):
+            return False
         return any(r.overall_risk == RiskLevel.CRITICAL for r in reports)
 
     async def _run_judicial_review(self, plan: Any, reports: list[Any], original_reasoning: str) -> Any:

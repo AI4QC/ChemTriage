@@ -6,7 +6,6 @@ channels including PushPlus, Enterprise WeChat (WeCom), and Generic Webhooks.
 
 import logging
 import requests
-from chemconsensus import constants
 from chemconsensus.config import Config
 
 logger = logging.getLogger(__name__)
@@ -45,7 +44,7 @@ class WeChatNotifier:
             return None
         try:
             url = f"{self.config.wecom_token_url}?corpid={self.corpid}&corpsecret={self.corpsecret}"
-            response = requests.get(url, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
+            response = requests.get(url, timeout=10.0) # DEFAULT_NOTIFIER_TIMEOUT = 10.0
             response.raise_for_status()
             data = response.json()
             return data.get("access_token")
@@ -66,14 +65,14 @@ class WeChatNotifier:
                 url = self.config.pushplus_url
                 payload = {
                     "token": self.pushplus_token,
-                    "title": constants.NOTIF_TITLE,
+                    "title": "ChemConsensus Escalation Alert", # NOTIF_TITLE
                     "content": markdown_report,
                     "template": "markdown"
                 }
-                response = requests.post(url, json=payload, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
+                response = requests.post(url, json=payload, timeout=10.0)
                 response.raise_for_status()
-                logger.info(constants.NOTI_LOG_SUCCESS)
-                return constants.LITERAL_TRUE
+                logger.info("PushPlus alert sent.") # NOTI_LOG_SUCCESS
+                return True
             except Exception as e:
                 logger.error(f"PushPlus dispatch failed: {e}")
 
@@ -87,12 +86,12 @@ class WeChatNotifier:
                     "agentid": self.agentid,
                     "msgtype": "markdown",
                     "markdown": {"content": markdown_report},
-                    "duplicate_check_interval": constants.WECOM_DUPLICATE_CHECK_INTERVAL_S
+                    "duplicate_check_interval": 120 # WECOM_DUPLICATE_CHECK_INTERVAL_S
                 }
-                response = requests.post(url, json=payload, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
+                response = requests.post(url, json=payload, timeout=10.0)
                 response.raise_for_status()
-                logger.info(constants.NOTI_LOG_WECOM_SUCCESS)
-                return constants.LITERAL_TRUE
+                logger.info("WeCom alert sent.") # NOTI_LOG_WECOM_SUCCESS
+                return True
             except Exception as e:
                 logger.error(f"WeCom App dispatch failed: {e}")
 
@@ -101,27 +100,27 @@ class WeChatNotifier:
             from rich.console import Console
             console = Console()
             console.print("[dim yaml]No valid notification channel configured. Suppressing alert...[/dim yaml]")
-            return constants.LITERAL_FALSE
+            return False
             
         try:
-            if constants.SERVERCHAN_HOST in self.webhook_url:
+            if "sctapi.ftqq.com" in self.webhook_url: # SERVERCHAN_HOST
                 # ServerChan format
                 payload = {
-                    "title": constants.NOTIF_TITLE,
+                    "title": "ChemConsensus Escalation Alert", # NOTIF_TITLE
                     "desp": markdown_report
                 }
-                response = requests.post(self.webhook_url, data=payload, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
+                response = requests.post(self.webhook_url, data=payload, timeout=10.0)
             else:
                 # Standard Group Bot Webhook format
                 payload = {
                     "msgtype": "markdown",
                     "markdown": {"content": markdown_report}
                 }
-                response = requests.post(self.webhook_url, json=payload, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
+                response = requests.post(self.webhook_url, json=payload, timeout=10.0)
             
             response.raise_for_status()
-            logger.info(constants.NOTI_LOG_WEBHOOK_SUCCESS)
-            return constants.LITERAL_TRUE
+            logger.info("Webhook alert sent.") # NOTI_LOG_WEBHOOK_SUCCESS
+            return True
         except requests.exceptions.RequestException as e:
             logger.error(f"Failed to dispatch alert via Webhook: {e}")
-            return constants.LITERAL_FALSE
+            return False

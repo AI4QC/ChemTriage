@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 import streamlit as st
-from chemconsensus import constants
+import streamlit as st
 
 st.set_page_config(
     page_title="ChemConsensus",
@@ -31,14 +31,14 @@ mode = st.sidebar.radio("Mode", ["🎭 Demo (Mock LLM)", "🔬 Live (Real LLM)"]
 demo_mode = mode.startswith("🎭")
 
 st.sidebar.subheader("Lab Environment")
-humidity = st.sidebar.slider("Humidity (%)", constants.GUI_HUMIDITY_MIN, constants.GUI_HUMIDITY_MAX, constants.DEFAULT_HUMIDITY_PERCENT)
-temperature = st.sidebar.slider("Temperature (°C)", constants.GUI_TEMP_MIN, constants.GUI_TEMP_MAX, constants.DEFAULT_ROOM_TEMP_C)
+humidity = st.sidebar.slider("Humidity (%)", 0.0, 100.0, 45.0)
+temperature = st.sidebar.slider("Temperature (°C)", -50.0, 500.0, 25.0)
 fume_hood = st.sidebar.selectbox("Fume Hood", ["operational", "broken", "maintenance"])
-glovebox = st.sidebar.checkbox("Glovebox Available", value=constants.LITERAL_TRUE)
-budget = st.sidebar.number_input("Budget (USD)", 0, constants.GUI_BUDGET_MAX, int(constants.DEFAULT_BUDGET_USD))
+glovebox = st.sidebar.checkbox("Glovebox Available", value=True)
+budget = st.sidebar.number_input("Budget (USD)", 0, 50000, 1000)
 
 st.sidebar.divider()
-max_rounds = st.sidebar.slider("Max Consensus Rounds", 1, constants.GUI_MAX_ROUNDS, int(constants.DEFAULT_AVG_ROUNDS * 2))
+max_rounds = st.sidebar.slider("Max Consensus Rounds", 1, 10, 6)
 
 # ── Main content ────────────────────────────────────────
 st.title("⚗️ ChemConsensus")
@@ -66,7 +66,7 @@ else:
 
 col1, col2 = st.columns([1, 4])
 with col1:
-    run_button = st.button("🧪 Run Consensus", type="primary", use_container_width=constants.LITERAL_TRUE)
+    run_button = st.button("🧪 Run Consensus", type="primary", use_container_width=True)
 with col2:
     if not demo_mode:
         st.info("Live mode uses real LLM API calls. Ensure `.env` is configured.")
@@ -98,7 +98,7 @@ if run_button and instruction.strip():
         st.markdown("### 🧪 Real-time Consensus Processing")
         
         # We will track the overall system state
-        main_status = st.status("Initializing engine...", expanded=constants.LITERAL_TRUE)
+        main_status = st.status("Initializing engine...", expanded=True)
         
         # Parallel Agent Views
         st.write("**Committee Brainstorming in Parallel:**")
@@ -138,7 +138,7 @@ if run_button and instruction.strip():
             status_callback=status_update_callback
         ))
         
-        main_status.update(label="✅ Consensus Loop Completed!", state="complete", expanded=constants.LITERAL_FALSE)
+        main_status.update(label="✅ Consensus Loop Completed!", state="complete", expanded=False)
         
         # Clean up agent spinners if they were arbitrarily left hanging
         tox_box.success("☣️ Toxicologist: Complete")
@@ -171,7 +171,7 @@ if run_button and instruction.strip():
                 st.markdown(f"### 🛡️ Round {i + 1} Review")
                 
                 risk_colors = {"low": "🟢", "medium": "🟡", "high": "🟠", "critical": "🔴"}
-                risk_icon = risk_colors.get(merged_report.overall_risk.value, constants.DEFAULT_ICON_EMPTY)
+                risk_icon = risk_colors.get(merged_report.overall_risk.value, "⚪")
                 
                 with st.expander(
                     f"{risk_icon} Committee Verdict: {merged_report.overall_risk.value.upper()} risk — "

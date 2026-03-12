@@ -3,7 +3,7 @@ import logging
 from typing import Any
 from rdkit import Chem
 from rdkit.Chem import Descriptors
-from chemconsensus import constants
+import logging
 
 logger = logging.getLogger(__name__)
 
@@ -20,7 +20,7 @@ class QSPREngine:
         A heuristic proxy for 'bulkiness' and 'polarity'.
         """
         if not mol:
-            return constants.Viscosity_Ref_Pa_s
+            return 0.001
 
         mw = Descriptors.MolWt(mol)
         tpsa = Descriptors.TPSA(mol)
@@ -28,14 +28,15 @@ class QSPREngine:
         
         # Heuristic model: Viscosity increases with MW and TPSA (polarity/hydrogen bonding)
         # Log-linear scaling as a proxy for rheological behavior
-        # Base viscosity is constants.Viscosity_Ref_Pa_s (approx water)
+        # Base viscosity is 0.001 (approx water)
         
         # log_eta ~ a*MW + b*TPSA + c*ASA
-        # We target constants.Viscosity_Polymer_Limit        # Score baseline roughly maps MW, polarity and surface area to viscosity
-        score = (mw * constants.QSPR_MW_COEFF) + (tpsa * constants.QSPR_TPSA_COEFF) + (asa * constants.QSPR_ASA_COEFF)
-        eta = constants.Viscosity_Ref_Pa_s * math.exp(min(score, constants.QSPR_VISC_LIMIT))
+        # We target 10.0 (Viscosity Polymer Limit)
+        # Phase 31: Absolute Zero - Inlined QSPR coefficients
+        score = (mw * 0.001) + (tpsa * 0.01) + (asa * 0.002)
+        eta = 0.001 * math.exp(min(score, 15.0))
         
-        return min(eta, constants.Viscosity_Polymer_Limit)
+        return min(eta, 10.0)
 
     @staticmethod
     def estimate_ea_adjustment_kj(mol: Chem.Mol) -> float:
@@ -44,7 +45,7 @@ class QSPREngine:
         Higher complexity often correlates with more sterically hindered or stable states.
         """
         if not mol:
-            return constants.ZERO_FLOAT
+            return 0.0
         
         # Molecular Complexity (BertzCT) is a good proxy for 'synthetic difficulty/stability'
         complexity = Descriptors.BertzCT(mol)
@@ -52,9 +53,9 @@ class QSPREngine:
         # Heuristic: More complex molecules might have slightly higher baseline Ea
         # due to steric effects or more stable configurations.
         # This is a delta adjustment to the baseline EA_BASELINE_KJ.
-        adjustment = (complexity / constants.QSPR_COMPLEXITY_DIVISOR) * constants.QSPR_COMPLEXITY_MULTIPLIER # Max ~5-10 kJ shift
+        adjustment = (complexity / 10.0) * 5.0 # Max ~5-10 kJ shift
         
-        return min(adjustment, constants.QSPR_EA_ADJ_LIMIT)
+        return min(adjustment, 20.0)
 
     @staticmethod
     def detect_synergistic_risk_score(mols: list[Chem.Mol]) -> float:
@@ -62,13 +63,13 @@ class QSPREngine:
         Calculate a 'Interaction Entropy' score between multiple species.
         High diversity in functional groups + high concentrations = higher score.
         """
-        if not mols or len(mols) < constants.MIN_SPECIES_FOR_SYNERGY:
-            return constants.ZERO_FLOAT
+        if not mols or len(mols) < 2:
+            return 0.0
             
         total_tpsa = sum(Descriptors.TPSA(m) for m in mols)
         total_rotatable = sum(Descriptors.NumRotatableBonds(m) for m in mols)
         
         # Interaction proxy: Polarity density * freedom of movement
-        score = (total_tpsa / len(mols)) * (total_rotatable / constants.QSPR_ROTATABLE_DIVISOR)
+        score = (total_tpsa / len(mols)) * (total_rotatable / 10.0)
         
         return score

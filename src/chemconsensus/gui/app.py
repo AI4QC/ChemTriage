@@ -15,7 +15,7 @@ import pandas as pd
 import requests
 from datetime import datetime
 
-from chemconsensus import constants
+
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import (
@@ -55,20 +55,20 @@ if config_path.exists():
 
 lab_def = physics_cfg.get("lab_defaults", {})
 # Assuming c_cfg should be physics_cfg based on context, and adding this line.
-# The instruction had a malformed line `lab_def    precision = c_cfg.get("cost_precision", constants.DEFAULT_COST_PRECISION)`
+
 # which is interpreted as adding `precision = ...` after `lab_def = ...`.
-precision = physics_cfg.get("cost_precision", constants.DEFAULT_COST_PRECISION) 
+precision = physics_cfg.get("cost_precision", 4) 
 gui_p = physics_cfg.get("gui_parameters", {})
 
 if "manual_steps" not in st.session_state:
     st.session_state.manual_steps = pd.DataFrame([
-        {"No.": 1, "Description": "Add Reagents", "Temp (°C)": lab_def.get("temperature_celsius", constants.DEFAULT_ROOM_TEMP_C), "Pressure": "1 atm"}
+        {"No.": 1, "Description": "Add Reagents", "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"}
     ])
 
 SYNTHESIS_TEMPLATES = gui_p.get("synthesis_templates", {
     "Aspirin (Standard)": [
-        {"No.": 1, "Description": "Add 2g Salicylic acid to a 50mL flask.", "Temp (°C)": lab_def.get("temperature_celsius", constants.DEFAULT_ROOM_TEMP_C), "Pressure": "1 atm"},
-        {"No.": 2, "Description": "Add 5mL Acetic anhydride and 5 drops of phosphoric acid.", "Temp (°C)": lab_def.get("temperature_celsius", constants.DEFAULT_ROOM_TEMP_C), "Pressure": "1 atm"}
+        {"No.": 1, "Description": "Add 2g Salicylic acid to a 50mL flask.", "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"},
+        {"No.": 2, "Description": "Add 5mL Acetic anhydride and 5 drops of phosphoric acid.", "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"}
     ],
     "Custom (Empty)": []
 })
@@ -79,20 +79,20 @@ with st.sidebar:
     st.markdown("---")
     
     st.subheader("Physical Safety")
-    iot_enabled = st.toggle("Enable IoT Smart-Plug (Killswitch)", value=constants.LITERAL_TRUE)
-    notifier_enabled = st.toggle("Enable WeChat Alerting", value=constants.LITERAL_FALSE)
+    iot_enabled = st.toggle("Enable IoT Smart-Plug (Killswitch)", value=True)
+    notifier_enabled = st.toggle("Enable WeChat Alerting", value=False)
     
     st.subheader("Environment Context")
     fume_hood = st.selectbox("Fume Hood Status", ["operational", "broken"], index=0)
-    glovebox = st.toggle("Glovebox Available", value=constants.LITERAL_TRUE)
+    glovebox = st.toggle("Glovebox Available", value=True)
     
     st.subheader("Agent Configuration")
-    demo_mode = st.toggle("Demo Mode (Heuristic Rejects)", value=constants.LITERAL_TRUE)
-    lite_mode = st.toggle("Lite Mode (No IoT/Vision)", value=constants.LITERAL_FALSE)
+    demo_mode = st.toggle("Demo Mode (Heuristic Rejects)", value=True)
+    lite_mode = st.toggle("Lite Mode (No IoT/Vision)", value=False)
     fidelity = st.selectbox("Physics Fidelity", ["heuristic", "xtb"], index=0)
     
     st.subheader("🌋 Chaos Lab (Anomaly Injection)")
-    chaos_enabled = st.toggle("Enable Chaos Mode", value=constants.LITERAL_FALSE)
+    chaos_enabled = st.toggle("Enable Chaos Mode", value=False)
     # The instruction implies gui_p should be derived from config.physics_config here.
     # Assuming `config` is available in this scope or should be initialized.
     # For now, keeping gui_p as is, but changing the fallback for drift_range.
@@ -118,12 +118,12 @@ with st.sidebar:
     # The line `gui_p = config.physics_config.get("gui_parameters", {})` seems to be a context for the fallback change.
     # I will interpret this as:
     # 1. Keep `gui_p` defined where it is.
-    # 2. Change `drift_range = gui_p.get("max_sensor_drift_c", 20.0)` to `drift_range = gui_p.get("max_sensor_drift_c", constants.DEFAULT_GUI_SENSOR_DRIFT)`.
+    # 2. Change `drift_range = gui_p.get("max_sensor_drift_c", 20.0)` to use literal fallbacks.
     # The instruction's snippet for `gui_p` seems to be a misplacement or a hint for a future change.
     # I will stick to the fallback replacement.
-    drift_range = gui_p.get("max_sensor_drift_c", constants.DEFAULT_GUI_SENSOR_DRIFT)
+    drift_range = gui_p.get("max_sensor_drift_c", 2.0)
     sensor_drift = st.slider("🌡️ Sensor Drift (°C)", -drift_range, drift_range, 0.0, help="Simulate a faulty thermocouple.")
-    cool_fail = st.toggle("❄️ Inject Cooling Failure", value=constants.LITERAL_FALSE, help="Simulate a pump/actuator breakdown breakdown.")
+    cool_fail = st.toggle("❄️ Inject Cooling Failure", value=False, help="Simulate a pump/actuator breakdown breakdown.")
     
     st.markdown("---")
     st.info("ChemConsensus v0.1.0\nPhase 25: Absolute Zero Sweep")
@@ -133,8 +133,8 @@ st.title("🛡️ ChemConsensus: Laboratory Governance Dashboard")
 st.caption("AI-Driven Safety Alignment for Autonomous Chemical Synthesis")
 
 # Step 1: Input Goal
-with st.container(border=constants.LITERAL_TRUE):
-    input_method = st.radio("🛠️ Input Method", ["AI Planner (Natural Language)", "Step-wise Manual Template"], horizontal=constants.LITERAL_TRUE)
+with st.container(border=True):
+    input_method = st.radio("🛠️ Input Method", ["AI Planner (Natural Language)", "Step-wise Manual Template"], horizontal=True)
     
     if input_method == "AI Planner (Natural Language)":
         col1, col2 = st.columns([4, 1])
@@ -142,7 +142,7 @@ with st.container(border=constants.LITERAL_TRUE):
             goal = st.text_input("🎯 Synthesis Objective:", placeholder="e.g., Synthesize 1g of Aspirin from salicylic acid...")
         with col2:
             st.write("") # Spacer
-            run_btn = st.button("🚀 Generate & Audit", type="primary", use_container_width=constants.LITERAL_TRUE)
+            run_btn = st.button("🚀 Generate & Audit", type="primary", use_container_width=True)
     else:
         template_choice = st.selectbox("📋 Load Template", list(SYNTHESIS_TEMPLATES.keys()))
         st.caption("Edit the steps below manually before starting the safety audit.")
@@ -150,17 +150,17 @@ with st.container(border=constants.LITERAL_TRUE):
         # Mapping template to df
         t_data = SYNTHESIS_TEMPLATES[template_choice]
         df_init = pd.DataFrame([
-            {"No.": i+1, "Description": list(step.values())[0], "Temp (°C)": lab_def.get("temperature_celsius", constants.DEFAULT_ROOM_TEMP_C), "Pressure": "1 atm"}
+            {"No.": i+1, "Description": list(step.values())[0], "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"}
             for i, step in enumerate(t_data)
         ])
         
-        manual_df = st.data_editor(df_init, num_rows="dynamic", use_container_width=constants.LITERAL_TRUE, key="init_manual_editor")
+        manual_df = st.data_editor(df_init, num_rows="dynamic", use_container_width=True, key="init_manual_editor")
         
         goal = f"Manual Synthesis: {template_choice}"
-        run_btn = st.button("🛡️ Audit Manual Plan", type="primary", use_container_width=constants.LITERAL_TRUE)
+        run_btn = st.button("🛡️ Audit Manual Plan", type="primary", use_container_width=True)
         
         # Override run_governance logic slightly for manual path
-        is_manual = constants.LITERAL_TRUE
+        is_manual = True
 
 async def run_governance(objective: str):
     """Orchestrate the consensus protocol and update the GUI state.
@@ -252,7 +252,7 @@ if st.session_state.consensus_result:
         st.warning("🧠 **COGNITIVE DISSONANCE DETECTED**: Critical conflict between physical sensors and agent reasoning. System prioritizing physical safety.", icon="🔴")
 
     # Phase 8: Emergency Interrupt Alert
-    if any(getattr(r, "emergency_shutdown_triggered", constants.LITERAL_FALSE) for r in res.safety_reports):
+    if any(getattr(r, "emergency_shutdown_triggered", False) for r in res.safety_reports):
         st.toast("🚨 EMERGENCY INTERRUPT DETECTED", icon="🛑")
         st.error("!!! PHYSICAL EMERGENCY SHUTDOWN TRIGGERED BY VISION/SENSOR INTERRUPT !!!", icon="🔥")
 
@@ -267,7 +267,7 @@ if st.session_state.consensus_result:
             xyzview = py3Dmol.view(query=f'compound:{reagent}')
             xyzview.setStyle({'stick': {}})
             xyzview.setBackgroundColor('#1e1e1e')
-            showmol(xyzview, height=gui_p.get("chart_height", constants.DEFAULT_GUI_CHART_HEIGHT), width=400)
+            showmol(xyzview, height=gui_p.get("chart_height", 300), width=400)
             
     with v_col2:
         st.subheader("🕸️ Consensus Debate Graph")
@@ -306,7 +306,7 @@ if st.session_state.consensus_result:
                     <p style="margin:5px 0;"><b>Target:</b> {action.target} | <b>Intensity:</b> {action.intensity}</p>
                     <p style="margin:0; font-size:0.9em; opacity:0.8;"><i>"{action.reasoning}"</i></p>
                 </div>
-                """, unsafe_allow_html=constants.LITERAL_TRUE)
+                """, unsafe_allow_html=True)
         else:
             st.info("No physical actions recommended for this plan.")
         
@@ -325,7 +325,7 @@ if st.session_state.consensus_result:
                 import numpy as np
                 # --- Phase 33: Chaos Integration ---
                 drift_val = sensor_drift if chaos_enabled else 0.0
-                df["actual_temp"] = df["temperature_c"] + drift_val + np.random.normal(0, constants.GUI_NOISE_STD, len(df))
+                df["actual_temp"] = df["temperature_c"] + drift_val + np.random.normal(0, 0.5, len(df))
             
             # --- Phase 31: What-If Interaction ---
             st.markdown("---")
@@ -334,11 +334,11 @@ if st.session_state.consensus_result:
             
             w_col1, w_col2 = st.columns(2)
             with w_col1:
-                ambient_offset = st.slider("🌡️ Ambient Temp Offset (°C)", constants.GUI_TEMP_MIN, constants.GUI_TEMP_MAX, 0.0, step=1.0)
+                ambient_offset = st.slider("🌡️ Ambient Temp Offset (°C)", -50.0, 500.0, 0.0, step=1.0)
             with w_col2:
                 # Injection from Chaos Lab affects the What-If baseline if requested
                 base_u_mult = 0.0 if (chaos_enabled and cool_fail) else 1.0
-                u_mult = st.slider("❄️ Cooling Efficiency Multiplier", constants.GUI_U_MIN, constants.GUI_U_MAX, base_u_mult, step=0.1)
+                u_mult = st.slider("❄️ Cooling Efficiency Multiplier", 0.1, 100.0, base_u_mult, step=0.1)
                 
             # Dynamic Re-simulation
             config = Config.from_env()
@@ -365,13 +365,13 @@ if st.session_state.consensus_result:
                          color=gui_p.get("chart_colors", ["#00ff00", "#ff0000", "#ffaa00", "#333333", "#333333"]))
             
             # Phase 1: Rule Engine Hit Badge
-            is_deterministic = any(getattr(r, "is_deterministic", constants.LITERAL_FALSE) for r in res.safety_reports if hasattr(r, "is_deterministic"))
+            is_deterministic = any(getattr(r, "is_deterministic", False) for r in res.safety_reports if hasattr(r, "is_deterministic"))
             if is_deterministic or "Deterministic Rule Match" in res.arbiter_reasoning:
                 st.info("💎 **DETERMINISTIC PHYSICS**: Stoichiometry derived via SMARTS Rule Engine (No Hallucinations).", icon="✅")
 
             # Divergence Detection
             error = (df["temperature_c"] - df["actual_temp"]).abs().iloc[-1]
-            div_thresh = gui_p.get("divergence_threshold_c", constants.GUI_DIV_THRESH_C)
+            div_thresh = gui_p.get("divergence_threshold_c", 5.0)
             if error > div_thresh:
                 st.warning(f"⚠️ DIVERGENCE DETECTED: {error:.2f}°C gap between Shadow and Reality. Bayesian recalibration active.", icon="🚨")
             else:
@@ -400,8 +400,8 @@ if st.session_state.consensus_result:
             t_col2.metric("System Pressure", f"{latest['pressure_bar']} bar")
             t_col3.metric("Status", "RUNNING" if latest['is_active'] else "HALTED")
             
-            p_warn = gui_p.get("pressure_warning_bar", constants.GUI_PRESSURE_WARN_BAR)
-            if latest.get("pressure_bar", constants.DEFAULT_ENERGY_W) > p_warn:
+            p_warn = gui_p.get("pressure_warning_bar", 2.5)
+            if latest.get("pressure_bar", 0.0) > p_warn:
                 st.error(f"⚠️ HIGH PRESSURE WARNING: {latest['pressure_bar']} bar (Limit: {p_warn} bar)")
             
             # Plot actual sensor history
@@ -426,13 +426,13 @@ if st.session_state.consensus_result:
             } for s in steps
         ])
         
-        edited_df = st.data_editor(df_steps, num_rows="dynamic", use_container_width=constants.LITERAL_TRUE, key="steps_editor")
+        edited_df = st.data_editor(df_steps, num_rows="dynamic", use_container_width=True, key="steps_editor")
         
         col_btn1, col_btn2 = st.columns(2)
         with col_btn1:
-            re_audit = st.button("♻️ Re-Audit & Validate Changes", use_container_width=constants.LITERAL_TRUE)
+            re_audit = st.button("♻️ Re-Audit & Validate Changes", use_container_width=True)
         with col_btn2:
-            final_approve = st.button("🚀 Approve & Execute (IoT Arm)", type="primary", use_container_width=constants.LITERAL_TRUE)
+            final_approve = st.button("🚀 Approve & Execute (IoT Arm)", type="primary", use_container_width=True)
 
         if re_audit:
             with st.spinner("Re-evaluating modified plan via Safety Committee..."):

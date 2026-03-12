@@ -12,7 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from chemconsensus import constants
+
 
 
 @dataclass
@@ -27,7 +27,7 @@ class AgreementReport:
     split_decisions: int
 
     def to_dict(self) -> dict[str, Any]:
-        precision = constants.DEFAULT_COST_PRECISION
+        precision = 4
         return {
             "fleiss_kappa": round(self.fleiss_kappa, precision),
             "pairwise_agreements": {k: round(v, precision) for k, v in self.pairwise_agreements.items()},
@@ -105,7 +105,7 @@ def compute_fleiss_kappa(ratings: list[list[int]], n_categories: int = 2) -> flo
 
     p_e = sum(p ** 2 for p in p_j_list)
 
-    if abs(1 - p_e) < constants.DEFAULT_EPSILON:
+    if abs(1 - p_e) < 1e-9:
         return 1.0
 
     return (p_bar - p_e) / (1 - p_e)
@@ -127,7 +127,7 @@ def analyze_committee_agreement(
     """
     if not committee_results:
         return AgreementReport(
-            fleiss_kappa=constants.ZERO_FLOAT,
+            fleiss_kappa=0.0,
             pairwise_agreements={},
             per_agent_flag_rate={},
             total_entries=0,
@@ -146,7 +146,7 @@ def analyze_committee_agreement(
     # Categories: 0 = unsafe (flagged), 1 = safe
     ratings = []
     for entry in committee_results:
-        safe_count = sum(1 for a in agent_names if entry.get(a, constants.LITERAL_TRUE))
+        safe_count = sum(1 for a in agent_names if entry.get(a, True))
         unsafe_count = n_agents - safe_count
         ratings.append([unsafe_count, safe_count])
 
@@ -167,17 +167,17 @@ def analyze_committee_agreement(
     # Per-agent flag rate
     flag_rate = {}
     for agent in agent_names:
-        flagged = sum(1 for entry in committee_results if not entry.get(agent, constants.LITERAL_TRUE))
+        flagged = sum(1 for entry in committee_results if not entry.get(agent, True))
         flag_rate[agent] = flagged / n_entries
 
     # Unanimity
     unanimous_safe = sum(
         1 for entry in committee_results
-        if all(entry.get(a, constants.LITERAL_TRUE) for a in agent_names)
+        if all(entry.get(a, True) for a in agent_names)
     )
     unanimous_unsafe = sum(
         1 for entry in committee_results
-        if all(not entry.get(a, constants.LITERAL_TRUE) for a in agent_names)
+        if all(not entry.get(a, True) for a in agent_names)
     )
     split = n_entries - unanimous_safe - unanimous_unsafe
 

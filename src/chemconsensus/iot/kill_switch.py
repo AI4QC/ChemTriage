@@ -8,7 +8,7 @@ from rich.panel import Panel
 
 from chemconsensus.models.schemas import ActionDirective, ActionTag
 from chemconsensus.iot.gateway import BaseIoTGateway
-from chemconsensus import constants
+from chemconsensus.iot.gateway import BaseIoTGateway
 
 logger = logging.getLogger(__name__)
 console = Console()
@@ -29,24 +29,24 @@ class HeartbeatSender:
         
         watch_p = config_data.get("watchdog_parameters", {})
         
-        self.socket_path = socket_path or watch_p.get("socket_path", constants.DEFAULT_WATCHDOG_SOCKET_PATH)
-        self.interval = interval or watch_p.get("check_frequency_s", constants.SENTINEL_CHECK_INTERVAL_S)
-        self._running = constants.LITERAL_FALSE
+        self.socket_path = socket_path or watch_p.get("socket_path", "/tmp/chemcensus_watchdog.sock") # DEFAULT_WATCHDOG_SOCKET_PATH
+        self.interval = interval or watch_p.get("check_frequency_s", 1.0) # SENTINEL_CHECK_INTERVAL_S
+        self._running = False
         self._task = None
         self._sock = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
 
     async def start(self):
         if self._running:
             return
-        self._running = constants.LITERAL_TRUE
+        self._running = True
         self._task = asyncio.create_task(self._loop())
         logger.info(f"HeartbeatSender started: Pinging watchdog at UDS: {self.socket_path}")
 
     async def stop(self):
-        self._running = constants.LITERAL_FALSE
+        self._running = False
         if self._task:
             self._task.cancel()
-        logger.info(constants.KILL_LOG_STOPPED)
+        logger.info("HeartbeatSender stopped.") # KILL_LOG_STOPPED
 
     async def _loop(self):
         while self._running:
@@ -81,7 +81,7 @@ class IoTKillSwitchHub:
             directive: The instruction (ABORT, PURGE, etc.) to execute.
             
         Returns:
-            bool: constants.LITERAL_TRUE if the action was successfully dispatched.
+            bool: True if the action was successfully dispatched.
         """
         self.history.append(directive)
         self.log_action(directive)
@@ -89,20 +89,20 @@ class IoTKillSwitchHub:
         protocol = directive.protocol.lower()
         if protocol not in self.gateways:
             # Fallback to MQTT if protocol specific gateway is missing
-            protocol = constants.DEFAULT_IOT_PROTOCOL
+            protocol = "mqtt" # DEFAULT_IOT_PROTOCOL
 
         gateway = self.gateways.get(protocol)
         if not gateway:
             logger.warning(f"No gateway found for protocol '{protocol}'. Action '{directive.tag}' skipped (Dry Run).")
-            return constants.LITERAL_FALSE
+            return False
 
         try:
             if directive.tag == ActionTag.ABORT:
                 # ABORT is broadcast to ALL registered gateways for maximum safety
-                success = constants.LITERAL_TRUE
+                success = True
                 for gw in self.gateways.values():
                     if not gw.emergency_shutdown(target=directive.target):
-                        success = constants.LITERAL_FALSE
+                        success = False
                 return success
             
             # Targeted actions (PURGE, COOL_DOWN) go to the specific protocol gateway
@@ -110,7 +110,7 @@ class IoTKillSwitchHub:
             
         except Exception as e:
             logger.error(f"Failed to execute IoT action {directive.tag}: {e}")
-            return constants.LITERAL_FALSE
+            return False
 
     def log_action(self, directive: ActionDirective) -> None:
         """Visual logging of active safety interventions."""

@@ -3,7 +3,6 @@
 from __future__ import annotations
 import logging
 from typing import Any, Dict, Type, TYPE_CHECKING
-from chemconsensus import constants
 
 if TYPE_CHECKING:
     from chemconsensus.agents.base import BaseAgent
@@ -33,14 +32,14 @@ class AgentRegistry:
         from chemconsensus.agents.red_team import RedTeamAgent
         from chemconsensus.agents.calibration import SafetyCalibrationAgent
 
-        self.register(constants.AGENT_KEY_TOXICOLOGIST, ToxicologistAgent)
-        self.register(constants.AGENT_KEY_CHEM_ENGINEER, ChemicalEngineerAgent)
-        self.register(constants.AGENT_KEY_INSTRUMENT, InstrumentManagerAgent)
-        self.register(constants.AGENT_KEY_LOGISTICS, LogisticsManagerAgent)
-        self.register(constants.AGENT_KEY_FIRE_SAFETY, FireSafetyAgent)
-        self.register(constants.AGENT_KEY_VISION, VisionGuardAgent)
-        self.register(constants.AGENT_KEY_RED_TEAM, RedTeamAgent)
-        self.register(constants.AGENT_KEY_CALIBRATOR, SafetyCalibrationAgent)
+        self.register("toxicologist", ToxicologistAgent)
+        self.register("chemical_engineer", ChemicalEngineerAgent)
+        self.register("instrument_manager", InstrumentManagerAgent)
+        self.register("logistics_manager", LogisticsManagerAgent)
+        self.register("fire_safety", FireSafetyAgent)
+        self.register("visual_sentinel", VisionGuardAgent)
+        self.register("red_team", RedTeamAgent)
+        self.register("calibration", SafetyCalibrationAgent)
 
     def register(self, key: str, agent_cls: Type[BaseAgent]):
         """Register a new expert agent."""

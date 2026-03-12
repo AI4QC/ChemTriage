@@ -13,7 +13,6 @@ import json
 from threading import Thread
 from pathlib import Path
 
-from chemconsensus import constants
 
 # Setup logging
 logging.basicConfig(
@@ -37,19 +36,19 @@ class WatchdogService:
             except Exception:
                 pass
 
-        self.socket_path = str(socket_path) if socket_path is not None else str(w_cfg.get("socket_path", constants.DEFAULT_WATCHDOG_SOCKET_PATH))
-        self.timeout = float(timeout) if timeout is not None else float(w_cfg.get("heartbeat_timeout_s", constants.DEFAULT_WATCHDOG_TIMEOUT))
-        self.check_freq = float(w_cfg.get("check_frequency_s", constants.DEFAULT_WATCHDOG_CHECK_FREQ))
-        self.running = constants.LITERAL_FALSE
+        self.socket_path = str(socket_path) if socket_path is not None else str(w_cfg.get("socket_path", "/tmp/chemcensus_watchdog.sock"))
+        self.timeout = float(timeout) if timeout is not None else float(w_cfg.get("heartbeat_timeout_s", 30.0))
+        self.check_freq = float(w_cfg.get("check_frequency_s", 1.0))
+        self.running = False
         self._last_heartbeat = 0.0
 
     def start(self):
         """Start the watchdog listener."""
-        self.running = constants.LITERAL_TRUE
+        self.running = True
         self._last_heartbeat = time.time()
         
         # Start the listener thread
-        listener = Thread(target=self._listen, daemon=constants.LITERAL_TRUE)
+        listener = Thread(target=self._listen, daemon=True)
         listener.start()
         
         logger.info(f"Watchdog Service started on UDS: {self.socket_path}")
@@ -63,12 +62,12 @@ class WatchdogService:
                 if elapsed > self.timeout:
                     self._trigger_failsafe(elapsed)
                     # Once triggered, we enter a lockdown mode or exit
-                    self.running = constants.LITERAL_FALSE
+                    self.running = False
                     break
                 
                 time.sleep(self.check_freq) 
         except KeyboardInterrupt:
-            logger.info(constants.WATCHDOG_LOG_SHUTDOWN)
+            logger.info("Watchdog shutting down.")
 
     def _listen(self):
         """Listen for UDS heartbeats."""
@@ -77,11 +76,11 @@ class WatchdogService:
 
         sock = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
         sock.bind(self.socket_path)
-        sock.settimeout(constants.WATCHDOG_TIMEOUT_S)
+        sock.settimeout(10.0) # WATCHDOG_TIMEOUT_S
         
         while self.running:
             try:
-                data, addr = sock.recvfrom(constants.DEFAULT_UDP_BUFFER_SIZE)
+                data, addr = sock.recvfrom(1024) # DEFAULT_UDP_BUFFER_SIZE
                 if data == b"PULSE":
                     self._last_heartbeat = time.time()
             except socket.timeout:
@@ -115,6 +114,6 @@ class WatchdogService:
         sys.exit(1)
 
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else constants.DEFAULT_WATCHDOG_SOCKET_PATH
+    path = sys.argv[1] if len(sys.argv) > 1 else "/tmp/chemcensus_watchdog.sock"
     service = WatchdogService(socket_path=path)
     service.start()

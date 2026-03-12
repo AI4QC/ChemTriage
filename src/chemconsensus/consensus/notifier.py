@@ -37,7 +37,7 @@ class AlertDispatcher:
     async def dispatch_escalation(self, result: ConsensusResult):
         """Send urgent alerts for escalated plans."""
         if not self.notifier:
-            logger.warning(constants.NOTI_WARN_NO_PROVIDER)
+            logger.warning("No notification provider configured. Alerts will only be logged.")
             return
 
         try:
@@ -45,6 +45,6 @@ class AlertDispatcher:
             # Format report into markdown for the notifier
             report_md = result.format_markdown() if hasattr(result, 'format_markdown') else str(result)
             await asyncio.to_thread(self.notifier.dispatch_alert, report_md)
-            logger.info(constants.NOTI_LOG_SUCCESS)
+            logger.info("Escalation alert dispatched successfully.")
         except Exception as e:
             logger.error(f"Failed to dispatch escalation alert: {e}")

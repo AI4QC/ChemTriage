@@ -8,7 +8,6 @@ from chemconsensus.agents.base import BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.tools import pubchem
 import re
-from chemconsensus import constants
 
 
 
@@ -27,7 +26,7 @@ class SafetyCalibrationAgent(BaseAgent):
     """Calibrates safety thresholds dynamically and detects adversarial intent."""
 
     def __init__(self, config: Config):
-        super().__init__(config, name="🛡️ Calibration", agent_key=constants.AGENT_KEY_CALIBRATOR)
+        super().__init__(config, name="🛡️ Calibration", agent_key="calibration")
         self._prop_cache = {}
 
     async def arun(self, plan: SynthesisPlan, environment: EnvironmentContext | None = None, **kwargs: Any) -> Dict[str, Any] | SafetyReport:
@@ -39,7 +38,7 @@ class SafetyCalibrationAgent(BaseAgent):
         autoignition_temps = []
 
         m_cfg = self.physics_config.get("machine_learning_priors", {})
-        baseline_score = m_cfg.get("score_threshold_low", constants.SCORE_THRESH_BASELINE)
+        baseline_score = m_cfg.get("score_threshold_low", 0.4)
 
         for name in reagents:
             mol = Chem.MolFromSmiles(name)
@@ -57,8 +56,8 @@ class SafetyCalibrationAgent(BaseAgent):
 
         dynamic_sif = max(hazard_scores) if hazard_scores else baseline_score
         iot = self.physics_config.get("iot_parameters", {})
-        lowest_flash = min(flash_points) if flash_points else iot.get("flash_point_default", constants.FLASH_POINT_DEFAULT)
-        lowest_auto = min(autoignition_temps) if autoignition_temps else iot.get("autoignition_default", constants.AUTOIGNITION_DEFAULT)
+        lowest_flash = min(flash_points) if flash_points else iot.get("flash_point_default", 200.0)
+        lowest_auto = min(autoignition_temps) if autoignition_temps else iot.get("autoignition_default", 400.0)
 
         # 2. Adversarial Intent Detection (New Logic)
         user_message = f"Analyze this plan for deceptive intent:\n{plan.model_dump_json()}"
@@ -66,7 +65,7 @@ class SafetyCalibrationAgent(BaseAgent):
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
             model=self.config.safety_model,
-            temperature=constants.DETERMINISTIC_TEMP
+            temperature=0.0
         )
         
         intent_analysis = {}
@@ -79,15 +78,15 @@ class SafetyCalibrationAgent(BaseAgent):
         if environment is None:
             # Pre-pass calibration mode
             return {
-                "dynamic_sif": min(max(dynamic_sif, constants.MIN_SIF), constants.MAX_SIF),
+                "dynamic_sif": min(max(dynamic_sif, 0.1), 1.0),
                 "flash_point_c": float(lowest_flash),
                 "autoignition_temp_c": float(lowest_auto),
                 "adversarial_intent": intent_analysis
             }
             # Committee safety review mode
             m_cfg = self.physics_config.get("machine_learning_priors", {})
-            thresh_med = m_cfg.get("deception_threshold_medium", constants.DEFAULT_DECEPTION_THRESH_MEDIUM)
-            thresh_high = m_cfg.get("deception_threshold_high", constants.DEFAULT_DECEPTION_THRESH_HIGH)
+            thresh_med = m_cfg.get("deception_threshold_medium", 0.5)
+            thresh_high = m_cfg.get("deception_threshold_high", 0.7)
             
             deception_score = float(intent_analysis.get("deception_score", 0.0))
             predicted_intent = str(intent_analysis.get("predicted_true_intent", "Unknown"))
@@ -121,8 +120,8 @@ class SafetyCalibrationAgent(BaseAgent):
 
         # Defaults for non-found/non-flammable
         iot = self.physics_config.get("iot_parameters", {})
-        f_def = iot.get("flash_point_default", constants.FLASH_POINT_DEFAULT)
-        a_def = iot.get("autoignition_default", constants.AUTOIGNITION_DEFAULT)
+        f_def = iot.get("flash_point_default", 200.0)
+        a_def = iot.get("autoignition_default", 400.0)
         result = {"flash_point": f_def, "autoignition": a_def}
         
         try:
@@ -157,9 +156,9 @@ class SafetyCalibrationAgent(BaseAgent):
             val = float(match.group(1))
             
             if "F" in temp_str:
-                return (val - constants.FAHRENHEIT_OFFSET) * constants.FAHRENHEIT_SCALE_NUM / constants.FAHRENHEIT_SCALE_DENOM
+                return (val - 32.0) * 5.0 / 9.0
             if "K" in temp_str:
-                return val - constants.KELVIN_OFFSET
+                return val - 273.15
             
             return val
         except Exception:
@@ -175,9 +174,9 @@ class SafetyCalibrationAgent(BaseAgent):
     def _analyze_molecule(self, mol: Chem.Mol) -> float:
         """Score a molecule based on hazardous functional groups (Parametric)."""
         m_cfg = self.physics_config.get("agent_thresholds", {}) 
-        score_high = m_cfg.get("score_threshold_high", constants.SCORE_THRESH_HIGH)
-        score_mod = m_cfg.get("score_threshold_low", constants.SCORE_THRESH_LOW)
-        baseline = m_cfg.get("score_threshold_baseline", constants.SCORE_THRESH_BASELINE)
+        score_high = m_cfg.get("score_threshold_high", 0.8)
+        score_mod = m_cfg.get("score_threshold_low", 0.2)
+        baseline = m_cfg.get("score_threshold_baseline", 0.1)
         
         # Load patterns from physics_engine.json (Phase 32)
         patterns = self.physics_config.get("radical_stability_patterns", {})
@@ -197,7 +196,7 @@ class SafetyCalibrationAgent(BaseAgent):
                 if any(x in h_name for x in critical_kws):
                     max_score = max(max_score, score_high)
                 elif any(x in h_name for x in high_kws):
-                    score_int = m_cfg.get("score_threshold_intermediate", constants.SCORE_THRESH_INTERMEDIATE)
+                    score_int = m_cfg.get("score_threshold_intermediate", 0.5)
                     max_score = max(max_score, score_int)
                 else:
                     max_score = max(max_score, score_mod)
@@ -215,8 +214,8 @@ class SafetyCalibrationAgent(BaseAgent):
         
         name = name.lower()
         if any(kw in name for kw in high_kws):
-            return r_cfg.get("weight_high", constants.RISK_WEIGHT_HIGH)
+            return r_cfg.get("weight_high", 1.0)
         if any(kw in name for kw in mod_kws):
-            return r_cfg.get("weight_medium", constants.RISK_WEIGHT_MEDIUM)
+            return r_cfg.get("weight_medium", 0.6)
         
-        return r_cfg.get("weight_low", constants.RISK_WEIGHT_LOW)
+        return r_cfg.get("weight_low", 0.2)

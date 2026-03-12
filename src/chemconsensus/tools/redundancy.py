@@ -2,7 +2,6 @@
 
 import logging
 from typing import Any, Dict, Optional
-from chemconsensus import constants
 from chemconsensus.models.schemas import SpatialZone, ZoneStatus
 
 logger = logging.getLogger(__name__)
@@ -25,7 +24,7 @@ class SensorRedundancyManager:
         if zone not in self.health_history:
             self.health_history[zone] = []
         self.health_history[zone].append(status)
-        logger.info(constants.RED_HEALTH_LOG.format(zone=zone.value, status=status.value))
+        logger.info(f"Zone {zone.value} health update: {status.value}")
 
     def get_failover_video(self, zone: SpatialZone, current_path: Optional[str]) -> Optional[str]:
         """
@@ -41,15 +40,15 @@ class SensorRedundancyManager:
             
         latest_status = history[-1]
         if latest_status in [ZoneStatus.FIRE, ZoneStatus.SMOKE, ZoneStatus.COMPROMISED]:
-            logger.warning(constants.RED_FAILOVER_LOG.format(zone=zone.value))
+            logger.warning(f"CRITICAL: Vision failure in zone {zone.value}. Initiating IR failover (SOP-02).")
             
             # Simulation logic: if it's the mock clip, we return the 'ir' version
-            if current_path and constants.REDUNDANCY_FILENAME_MASK in current_path.lower():
-                return current_path.replace(constants.REDUNDANCY_FILENAME_MASK, constants.REDUNDANCY_FILENAME_IR)
+            if current_path and "mock_clip" in current_path.lower():
+                return current_path.replace("mock_clip", "mock_clip_ir")
             
             # Generic fallback naming convention
-            if current_path and constants.REDUNDANCY_FILENAME_VISIBLE in current_path:
-                return current_path.replace(constants.REDUNDANCY_FILENAME_VISIBLE, constants.REDUNDANCY_FILENAME_IR_SUFFIX)
+            if current_path and "visible" in current_path:
+                return current_path.replace("visible", "ir")
                 
         return current_path
 
@@ -60,25 +59,25 @@ class SensorRedundancyManager:
         """
         latest_status = self.health_history.get(zone, [ZoneStatus.OK])[-1]
         if latest_status == ZoneStatus.OK:
-            return constants.MAX_AGREEMENT
+            return 1.0
         
         # Implementation of Sop-02 degradation rules
         # ... (other logic)
         elif latest_status == ZoneStatus.SMOKE:
-            return constants.REDUNDANCY_SMOKE_FACTOR  # IR through smoke has artifacts
+            return 0.7  # REDUNDANCY_SMOKE_FACTOR
         elif latest_status == ZoneStatus.FIRE:
-            return constants.REDUNDANCY_HEAT_FACTOR  # Heat turbulence distorts IR
+            return 0.5  # REDUNDANCY_HEAT_FACTOR
         elif latest_status == ZoneStatus.COMPROMISED:
-            return constants.REDUNDANCY_BLOCKAGE_FACTOR  # Partial blockage
-        return constants.MAX_AGREEMENT # Default
+            return 0.3  # REDUNDANCY_BLOCKAGE_FACTOR
+        return 1.0 # Default
 
     def suggest_recovery_action(self, zone: SpatialZone) -> Optional[str]:
         """Suggests a physical recovery action based on SOP-02."""
         latest_status = self.health_history.get(zone, [ZoneStatus.OK])[-1]
         
         if latest_status == ZoneStatus.COMPROMISED:
-            return constants.REDUNDANCY_IPA_CLEANING_MSG
+            return "Manual cleaning of primary lens with IPA required."
         elif latest_status == ZoneStatus.SMOKE:
-            return constants.REDUNDANCY_ROBOT_MSG
+            return "Deploy external ventilator to clear smoke profile."
         
         return None

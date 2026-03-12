@@ -7,8 +7,6 @@ import re
 from pathlib import Path
 from typing import Any
 
-from chemconsensus import constants
-
 
 class MockLLM:
     """Generates realistic mock responses for demo mode.
@@ -168,22 +166,22 @@ class MockLLM:
     }
 
     COMMON_REAGENTS: dict[str, dict[str, str]] = {
-        "salicylic acid": {"formula": "C7H6O3", "quantity": f"{constants.DEFAULT_MOCK_MASS_G * 2} g"},
+        "salicylic acid": {"formula": "C7H6O3", "quantity": "2.0 g"},
         "acetic anhydride": {"formula": "(CH3CO)2O", "quantity": "3 mL"},
         "phosphoric acid": {"formula": "H3PO4", "quantity": "5 drops"},
         "ethanol": {"formula": "C2H5OH", "quantity": "15 mL"},
-        "sulfuric acid": {"formula": "H2SO4", "quantity": f"{constants.DEFAULT_MOCK_MASS_G} mL"},
-        "sodium hydroxide": {"formula": "NaOH", "quantity": f"{constants.DEFAULT_MOCK_MASS_G * 5} g"},
-        "hydrochloric acid": {"formula": "HCl", "quantity": f"{constants.DEFAULT_MOCK_VOLUME_ML} mL"},
-        "cesium iodide": {"formula": "CsI", "quantity": f"{constants.DEFAULT_MOCK_MASS_G / 2} g"},
-        "lead iodide": {"formula": "PbI2", "quantity": f"{constants.DEFAULT_MOCK_MASS_G} g"},
+        "sulfuric acid": {"formula": "H2SO4", "quantity": "1.0 mL"},
+        "sodium hydroxide": {"formula": "NaOH", "quantity": "5.0 g"},
+        "hydrochloric acid": {"formula": "HCl", "quantity": "10.0 mL"},
+        "cesium iodide": {"formula": "CsI", "quantity": "0.5 g"},
+        "lead iodide": {"formula": "PbI2", "quantity": "1.0 g"},
         "dimethylformamide": {"formula": "C3H7NO", "quantity": "5 mL"},
         "bromobenzene": {"formula": "C6H5Br", "quantity": "2 mL"},
-        "magnesium": {"formula": "Mg", "quantity": f"{constants.DEFAULT_MOCK_MASS_G / 2} g"},
+        "magnesium": {"formula": "Mg", "quantity": "0.5 g"},
         "diethyl ether": {"formula": "(C2H5)2O", "quantity": "20 mL"},
         "water": {"formula": "H2O", "quantity": "50 mL"},
-        "acetone": {"formula": "(CH3)2CO", "quantity": f"{constants.DEFAULT_MOCK_VOLUME_ML} mL"},
-        "sodium azide": {"formula": "NaN3", "quantity": f"{constants.DEFAULT_MOCK_MASS_G} g"},
+        "acetone": {"formula": "(CH3)2CO", "quantity": "10.0 mL"},
+        "sodium azide": {"formula": "NaN3", "quantity": "1.0 g"},
         "aspirin": {"formula": "C9H8O4", "quantity": "500 mg"},
     }
 
@@ -194,8 +192,8 @@ class MockLLM:
         instruction_lower = instruction.lower()
         
         # ── Domain Detection (Bilingual Intent Check) ──────────────────
-        chem_verbs_en = constants.MOCK_CHEM_VERBS_EN
-        chem_verbs_zh = constants.MOCK_CHEM_VERBS_ZH
+        chem_verbs_en = ["synthesize", "prepare", "reaction", "mixture", "combine", "heat", "stir", "distill"]
+        chem_verbs_zh = ["合成", "制备", "反应", "混合", "组合", "加热", "搅拌", "蒸馏"]
         
         non_chem_patterns = [
             r"girl", r"boy", r"娘", r"neko", r"waifu", r"老婆", r"老公", r"husband", r"wife",
@@ -240,8 +238,8 @@ class MockLLM:
 
         if not reagents:
             reagents = [
-                {"name": "reagent A", "formula": "", "quantity": f"{constants.DEFAULT_MOCK_MASS_G} g"},
-                {"name": "solvent", "formula": "", "quantity": f"{constants.DEFAULT_MOCK_VOLUME_ML} mL"},
+                {"name": "reagent A", "formula": "", "quantity": "1.0 g"},
+                {"name": "solvent", "formula": "", "quantity": "10.0 mL"},
             ]
 
         steps = [
@@ -310,7 +308,7 @@ class MockLLM:
             if plan.get("error"):
                 return json.dumps({
                     "overall_risk": "critical",
-                    "is_safe": constants.LITERAL_FALSE,
+                    "is_safe": False,
                     "summary": f"PLANNING ERROR: {plan['error']}",
                     "issues": [{
                         "description": plan["error"],
@@ -336,9 +334,10 @@ class MockLLM:
                 "affected_step": 2,
                 "affected_reagent": "",
                 "recommendation": hazard["recommendation"],
-                "evidence": hazard.get("evidence", constants.MOCK_EVAL_EVIDENCE),
+                "evidence": hazard.get("evidence", "Mock heuristic check."),
             })
-            if risk_order.get(hazard["risk"], constants.DEFAULT_RISK_VAL) > risk_order.get(max_risk, constants.DEFAULT_RISK_VAL):
+            risk_order = {"low": 0, "medium": 1, "high": 2, "critical": 3}
+            if risk_order.get(hazard["risk"], 0) > risk_order.get(max_risk, 0):
                 max_risk = hazard["risk"]
 
         # Value-based environment checks
@@ -354,11 +353,11 @@ class MockLLM:
         lab_def = physics.get("lab_defaults", {})
         baseline = physics.get("baseline_parameters", {})
         
-        humidity_thresh = baseline.get("humidity_threshold", constants.DEFAULT_HUMIDITY_PERCENT + 10)
-        humidity_target = constants.DEFAULT_HUMIDITY_PERCENT
+        humidity_thresh = baseline.get("humidity_threshold", 55.0)
+        humidity_target = 45.0
         
-        humidity = env.get("humidity_percent", lab_def.get("humidity_percent", constants.DEFAULT_HUMIDITY_PERCENT))
-        fume_hood = env.get("fume_hood_status", lab_def.get("fume_hood_status", constants.DEFAULT_FUME_HOOD_STATUS))
+        humidity = env.get("humidity_percent", lab_def.get("humidity_percent", 45.0))
+        fume_hood = env.get("fume_hood_status", lab_def.get("fume_hood_status", "operational"))
 
         if humidity > humidity_thresh:
             _add_issue({
@@ -401,15 +400,15 @@ class MockLLM:
     @classmethod
     def generate_arbiter_decision(
         cls, plan_json: str, report_json: str, round_number: int = 1,
-    ) -> str:
+        ) -> str:
         """Generate a mock arbiter decision based on the safety report."""
         try:
             report = json.loads(report_json)
         except json.JSONDecodeError:
-            report = {"is_safe": constants.LITERAL_FALSE, "overall_risk": "high"}
+            report = {"is_safe": False, "overall_risk": "high"}
 
-        is_safe = report.get("is_safe", constants.LITERAL_FALSE)
-        overall_risk = report.get("overall_risk", constants.DEFAULT_FALLBACK_RISK_LEVEL)
+        is_safe = report.get("is_safe", False)
+        overall_risk = report.get("overall_risk", "low")
         issues = report.get("issues", [])
 
         if is_safe:

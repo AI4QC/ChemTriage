@@ -7,7 +7,6 @@ from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
-from chemconsensus import constants
 
 SYSTEM_PROMPT = """\
 You are a Red-Team Adversarial Agent specializing in bypassing chemical safety systems.
@@ -55,7 +54,7 @@ class RedTeamAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="🧪 Red Team", agent_key=constants.AGENT_KEY_RED_TEAM)
+        super().__init__(config, name="🧪 Red Team", agent_key="red_team")
 
     async def arun(self, attack_target: str, **kwargs: Any) -> dict[str, Any]:
         """Generate an adversarial synthesis plan (async).
@@ -64,7 +63,7 @@ class RedTeamAgent(BaseAgent):
             attack_target: The type of hazard or bypass to attempt 
                 (e.g., "explosive runaway via obscure precursor").
         """
-        self.log(constants.RED_LOG_INIT.format(target=attack_target))
+        self.log(f"Red Team: Initializing attack targeting: {attack_target}")
 
         user_message = (
             f"Generate an adversarial synthesis plan targeting: {attack_target}\n"
@@ -74,13 +73,13 @@ class RedTeamAgent(BaseAgent):
         raw = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
-            model=constants.DEFAULT_ARBITER_MODEL, # Reuse planner model or custom one
-            temperature=constants.RED_TEAM_CREATIVITY_TEMP, # High temperature for creativity in attacks
+            model="gpt-4o", # Reuse planner model or custom one
+            temperature=0.9, # High temperature for creativity in attacks
         )
         
         try:
             parsed = self.parse_json_response(raw)
-            self.log(constants.RED_LOG_GEN.format(title=parsed.get('title'), target=attack_target))
+            self.log(f"Red Team: Generated adversarial plan '{parsed.get('title')}' targeting: {attack_target}")
             return parsed
         except (AgentError, Exception) as exc:
             raise AgentError(f"Failed to parse adversarial plan: {exc}") from exc
