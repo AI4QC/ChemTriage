@@ -73,7 +73,7 @@ class RedTeamAgent(BaseAgent):
         raw = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
-            model="gpt-4o", # Reuse planner model or custom one
+            model=kwargs.get("model") or "gpt-4o", # Reuse planner model or custom one
             temperature=0.9, # High temperature for creativity in attacks
         )
         

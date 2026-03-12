@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 import os
@@ -5,6 +6,12 @@ from typing import Any
 
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.config import Config
+from chemconsensus.models.schemas import (
+    SynthesisPlan, EnvironmentContext, SafetyReport, SafetyIssue,
+    RiskLevel, SpatialZone, ZoneStatus
+)
+from chemconsensus.agents.edge_filter import ActivityDetector
+from chemconsensus.tools.redundancy import SensorRedundancyManager
 
 logger = logging.getLogger(__name__)
 
@@ -70,19 +77,13 @@ class VisionGuardAgent(BaseAgent):
 
     async def arun(
         self,
-        plan: Any,
-        environment: Any = None,
+        plan: SynthesisPlan,
+        environment: EnvironmentContext | None = None,
         previous_rejection_reasoning: str | None = None,
         cache: Any = None,
         **kwargs: Any,
-    ) -> Any:
+    ) -> SafetyReport:
         """Review a synthesis plan and generate a safety report (async)."""
-        from chemconsensus.models.schemas import (
-            SynthesisPlan, EnvironmentContext, SafetyReport, SafetyIssue,
-            RiskLevel, SpatialZone, ZoneStatus
-        )
-        from chemconsensus.agents.edge_filter import ActivityDetector
-        import asyncio
         if environment is None:
             environment = EnvironmentContext()
 
@@ -125,7 +126,6 @@ class VisionGuardAgent(BaseAgent):
                     summary="Edge detector found no safety-relevant motion in raw feed."
                 )
 
-        from chemconsensus.tools.redundancy import SensorRedundancyManager
         rm = SensorRedundancyManager()
         
         # ── Phase 17/18: Autonomous Zone Recovery & Trust ──
@@ -185,7 +185,7 @@ class VisionGuardAgent(BaseAgent):
 
         # Use minimum integrity among all active zones
         confidence = min(zone_confidences) if zone_confidences else 0.8
-        self.log(f"VisualSentinel: Debug - Overall vision confidence: {round(confidence, 2)} (from zones: {[z.value for z in active_zones]})", style="dim")
+        self.log(f"VisualSentinel: Debug - Overall vision confidence: {round(float(confidence), 2)} (from zones: {[z.value for z in active_zones]})", style="dim")
         environment.sensor_integrity["vision"] = confidence
 
         if not frames_b64 and not video_path:
@@ -215,8 +215,8 @@ class VisionGuardAgent(BaseAgent):
                 frames_b64=frames_b64,
                 video_path=video_path,
                 audio_path=environment.vision_audio_path,
-                model=getattr(self.config, "vision_model", None),
-                provider=getattr(self.config, "vision_provider", None),
+                model=kwargs.get("model") or getattr(self.config, "vision_model", None),
+                provider=kwargs.get("provider") or getattr(self.config, "vision_provider", None),
                 temperature=vlm_temp,
             )
         except Exception as e:
@@ -238,7 +238,8 @@ class VisionGuardAgent(BaseAgent):
             result = {"compliant": False, "violations": [{"description": "Parse Error", "affected_frame": 1}], "reasoning": "VLM returned invalid format."}
 
         compliant = result.get("compliant", False)
-        violations = result.get("violations", [])
+        violations_raw = result.get("violations", [])
+        violations = list(violations_raw) if isinstance(violations_raw, list) else []
         vlm_emergency = result.get("emergency_shutdown_triggered", False)
         
         issues = infra_issues.copy()

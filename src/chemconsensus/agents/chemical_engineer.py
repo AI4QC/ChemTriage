@@ -8,8 +8,11 @@ from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
-from chemconsensus.agents.base import AgentError, BaseAgent
-from chemconsensus.config import Config
+from chemconsensus.models.schemas import (
+    EnvironmentContext, RiskLevel, SafetyIssue, SafetyReport, SynthesisPlan
+)
+from chemconsensus.tools.simulator import run_simulation
+from chemconsensus.tools.reaction import estimate_reaction_energy
 
 class ChemicalEngineerAgent(BaseAgent):
     """Review synthesis plans for thermodynamic and kinetic feasibility.
@@ -77,17 +80,13 @@ Return ONLY valid JSON.
 
     async def arun(
         self,
-        plan: Any,
-        environment: Any = None,
+        plan: SynthesisPlan,
+        environment: EnvironmentContext | None = None,
         previous_rejection_reasoning: str | None = None,
         cache: Any = None,
         **kwargs: Any,
-    ) -> Any:
+    ) -> SafetyReport:
         """Execute the thermodynamic safety review for a given synthesis plan."""
-        from chemconsensus.models.schemas import (
-            EnvironmentContext, RiskLevel, SafetyIssue, SafetyReport
-        )
-        from chemconsensus.tools.simulator import run_simulation
         if environment is None:
             environment = EnvironmentContext()
 
@@ -102,7 +101,6 @@ Return ONLY valid JSON.
         sim_results, trajectory, physics_confidence = await run_simulation(steps_data, iterations=10)
         
         # Scale-Awareness: Estimate total energy potential
-        from chemconsensus.tools.reaction import estimate_reaction_energy
         plan_reagents = plan.all_reagents
         if not plan_reagents:
             plan_reagents = []
@@ -121,9 +119,9 @@ Return ONLY valid JSON.
         confidence_score = math.exp(-coeff * mean_std_dev)
         
         if sim_results:
-            self.log(f"  ⚠ Potential physical hazards detected in {len(sim_results)} steps. Total Energy: {round(total_joules, 1)} J (Conf: {round(confidence_score, 2)})")
+            self.log(f"  ⚠ Potential physical hazards detected in {len(sim_results)} steps. Total Energy: {round(float(total_joules), 1)} J (Conf: {round(float(confidence_score), 2)})")
         else:
-            self.log(f"  ✓ Physical simulation nominal. Total Energy: {round(total_joules, 1)} J (Conf: {round(confidence_score, 2)})")
+            self.log(f"  ✓ Physical simulation nominal. Total Energy: {round(float(total_joules), 1)} J (Conf: {round(float(confidence_score), 2)})")
 
         # 2. Build prompt
         user_message = self._build_review_prompt(plan, sim_results, environment, previous_rejection_reasoning, total_joules)
@@ -132,7 +130,8 @@ Return ONLY valid JSON.
         raw = await self.acall_llm(
             system_prompt=self.get_system_prompt(environment),
             user_message=user_message,
-            model=self.config.chemical_engineer_model or self.config.safety_model,
+            model=kwargs.get("model") or self.config.chemical_engineer_model or self.config.safety_model,
+            provider=kwargs.get("provider"),
             temperature=self.config.chemical_engineer_temperature,
         )
 

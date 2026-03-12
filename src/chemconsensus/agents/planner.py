@@ -3,9 +3,15 @@
 from __future__ import annotations
 
 from typing import Any
+import asyncio
+import asyncio
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
+from chemconsensus.models.schemas import SynthesisPlan, RevisionDirective
+from chemconsensus.tools.literature import (
+    search_synthesis_literature, COLLECTION_SYNTHESIS
+)
 
 SYSTEM_PROMPT = """\
 You are a Planner Agent specializing in chemical synthesis planning.
@@ -83,15 +89,18 @@ class PlannerAgent(BaseAgent):
     def __init__(self, config: Config):
         super().__init__(config, name="📝 Planner", agent_key="planner")
 
-    async def arun(self, instruction: str, **kwargs: Any) -> SynthesisPlan:
+    async def arun(
+        self, 
+        instruction: str, 
+        cache: Any = None,
+        **kwargs: Any
+    ) -> SynthesisPlan:
         """Generate a complete chemical synthesis plan from a natural-language instruction (async).
         ...
         """
         self.log(f"Planner: Generating synthesis plan for instruction: {instruction!r}")
+        self.log(f"Planner: Generating synthesis plan for instruction: {instruction!r}")
 
-        from chemconsensus.models.schemas import SynthesisPlan
-        from chemconsensus.tools.literature import search_synthesis_literature
-        import asyncio
         # Gather literature context (run synchronous tool in thread pool)
         self.log("Planner: Searching academic literature...")
         try:
@@ -113,7 +122,8 @@ class PlannerAgent(BaseAgent):
         raw = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
-            model=self.config.planner_model,
+            model=kwargs.get("model") or self.config.planner_model,
+            provider=kwargs.get("provider"),
             temperature=self.config.planner_temperature,
         )
         try:
@@ -152,6 +162,7 @@ class PlannerAgent(BaseAgent):
         previous_plan: Any, 
         safety_report: Any,
         revision_directive: Any = None,
+        **kwargs: Any,
     ) -> Any: 
         """Revise an existing synthesis plan based on a safety report and directives.
 
@@ -171,7 +182,7 @@ class PlannerAgent(BaseAgent):
         Raises:
             AgentError: If the revised plan JSON parsing fails.
         """
-        from chemconsensus.models.schemas import SynthesisPlan
+        # No local imports needed as they are now at the top
         self.log("Planner: Revising plan based on safety feedback...")
 
         # Build a concise safety feedback string
@@ -211,9 +222,10 @@ class PlannerAgent(BaseAgent):
         )
 
         raw = await self.acall_llm(
-            system_prompt=REVISION_PROMPT,
+            system_prompt=SYSTEM_PROMPT, # Generic instructions for plan generation
             user_message=prompt,
-            model=self.config.planner_model,
+            model=kwargs.get("model") or self.config.planner_model,
+            provider=kwargs.get("provider"),
             temperature=0.7,
         )
         try:

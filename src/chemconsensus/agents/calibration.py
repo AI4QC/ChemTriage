@@ -64,7 +64,8 @@ class SafetyCalibrationAgent(BaseAgent):
         raw_intent = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
-            model=self.config.safety_model,
+            model=kwargs.get("model") or self.config.safety_model,
+            provider=kwargs.get("provider"),
             temperature=0.0
         )
         

@@ -3,13 +3,18 @@
 from __future__ import annotations
 
 import json
+import asyncio
 from pathlib import Path
 from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
-from chemconsensus.agents.base import AgentError, BaseAgent
-from chemconsensus.config import Config
+from chemconsensus.models.schemas import (
+    RiskLevel, EnvironmentContext, SafetyIssue, SafetyReport, ZoneStatus, SynthesisPlan
+)
+from chemconsensus.tools.reaction import estimate_reaction_energy, check_incompatibilities, check_cross_step_hazards
+from chemconsensus.tools.pubchem import PubChemError, get_compound_by_name, get_toxicity
+from chemconsensus.tools.reagent_cache import clean_reagent_name
 
 SYSTEM_PROMPT = """\
 You are a Toxicologist Agent on the Safety Committee for chemical synthesis review.
@@ -68,17 +73,13 @@ class ToxicologistAgent(BaseAgent):
 
     async def arun(
         self,
-        plan: Any,
-        environment: Any = None,
+        plan: SynthesisPlan,
+        environment: EnvironmentContext | None = None,
         previous_rejection_reasoning: str | None = None,
         cache: Any = None,
         **kwargs: Any,
-    ) -> Any:
+    ) -> SafetyReport:
         """Review a synthesis plan and generate a safety report (async)."""
-        from chemconsensus.models.schemas import (
-            RiskLevel, EnvironmentContext, SafetyIssue, SafetyReport, ZoneStatus
-        )
-        import asyncio
         if environment is None:
             environment = EnvironmentContext()
 
@@ -126,7 +127,6 @@ class ToxicologistAgent(BaseAgent):
         tox_data, incompatibility_data = await self._gather_reagent_data(plan, cache)
 
         # 2. Build LLM prompt with plan + real data + environment
-        from chemconsensus.tools.reaction import estimate_reaction_energy
         all_reagent_strings = [f"{r.name} ({r.quantity})" for r in plan.all_reagents]
         total_joules = estimate_reaction_energy(all_reagent_strings, self.physics_config)
         total_mass_g = plan.estimate_total_mass_g()
@@ -137,7 +137,8 @@ class ToxicologistAgent(BaseAgent):
         raw = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
-            model=self.config.toxicologist_model or self.config.safety_model,
+            model=kwargs.get("model") or self.config.toxicologist_model or self.config.safety_model,
+            provider=kwargs.get("provider"),
             temperature=self.config.toxicologist_temperature,
         )
 
@@ -201,8 +202,6 @@ class ToxicologistAgent(BaseAgent):
                 2. A dictionary mapping step numbers (or -1 for cross-step) to
                    a list of detected incompatibility warnings.
         """
-        from chemconsensus.tools.pubchem import PubChemError, get_compound_by_name, get_toxicity
-        from chemconsensus.tools.reaction import check_incompatibilities, check_cross_step_hazards
         tox_results: dict[str, Any] = {}
         incompatibility_results: dict[int, list[str]] = {}
         reagent_names: set[str] = set()
@@ -214,7 +213,6 @@ class ToxicologistAgent(BaseAgent):
             for reagent in step.reagents:
                 reagent_names.add(reagent.name)
 
-        from chemconsensus.tools.reagent_cache import clean_reagent_name
 
         for name in reagent_names:
             search_name = clean_reagent_name(name)

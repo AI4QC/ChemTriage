@@ -3,6 +3,15 @@
 from __future__ import annotations
 import logging
 from typing import Any, Dict, Type, TYPE_CHECKING
+ 
+from chemconsensus.agents.toxicologist import ToxicologistAgent
+from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
+from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
+from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
+from chemconsensus.agents.fire_safety import FireSafetyAgent
+from chemconsensus.agents.vision_guard import VisionGuardAgent
+from chemconsensus.agents.red_team import RedTeamAgent
+from chemconsensus.agents.calibration import SafetyCalibrationAgent
 
 if TYPE_CHECKING:
     from chemconsensus.agents.base import BaseAgent
@@ -23,14 +32,6 @@ class AgentRegistry:
 
     def _register_defaults(self):
         """Register the baseline safety committee agents."""
-        from chemconsensus.agents.toxicologist import ToxicologistAgent
-        from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
-        from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
-        from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
-        from chemconsensus.agents.fire_safety import FireSafetyAgent
-        from chemconsensus.agents.vision_guard import VisionGuardAgent
-        from chemconsensus.agents.red_team import RedTeamAgent
-        from chemconsensus.agents.calibration import SafetyCalibrationAgent
 
         self.register("toxicologist", ToxicologistAgent)
         self.register("chemical_engineer", ChemicalEngineerAgent)

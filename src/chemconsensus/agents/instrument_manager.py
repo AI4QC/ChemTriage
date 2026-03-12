@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import asyncio
 from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
@@ -91,7 +92,6 @@ class InstrumentManagerAgent(BaseAgent):
         Returns:
             SafetyReport focused on equipment issues.
         """
-        import asyncio
         if environment is None:
             environment = EnvironmentContext()
 
@@ -104,7 +104,8 @@ class InstrumentManagerAgent(BaseAgent):
         raw = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
-            model=self.config.instrument_manager_model or self.config.safety_model,
+            model=kwargs.get("model") or self.config.instrument_manager_model or self.config.safety_model,
+            provider=kwargs.get("provider"),
             temperature=self.config.instrument_manager_temperature,
         )
 

@@ -10,6 +10,7 @@ from typing import Any, Dict, List
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.models.schemas import SafetyReport, RiskLevel
 from chemconsensus.config import Config
+from chemconsensus.tools.physics_loader import physics_cfg
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +51,6 @@ class SelfCorrectionAgent(BaseAgent):
 
         max_temp = max([s.get("temperature_c", 0) for s in trajectory])
         # Determine 'Ground Truth' risk based on physics simulation
-        from chemconsensus.tools.physics_loader import physics_cfg
         audit_cfg = physics_cfg.get("audit_parameters", {})
         initial_temp_default = audit_cfg.get("initial_temp_default_c", 25.0)
         risk_high = audit_cfg.get("risk_high_threshold_k", 50.0)

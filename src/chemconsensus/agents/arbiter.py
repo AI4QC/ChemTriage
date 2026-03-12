@@ -3,11 +3,23 @@
 from __future__ import annotations
 
 import json
+import asyncio
 from pathlib import Path
 from typing import Any, Optional
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
+from chemconsensus.models.schemas import (
+    ConsensusDecision,
+    ConsensusResult,
+    EnvironmentContext,
+    RiskLevel,
+    SafetyReport,
+    SynthesisPlan,
+    RevisionDirective,
+)
+from chemconsensus.tools.rag import search_manuals, COLLECTION_SOPS
+from chemconsensus.tools.reagent_cache import ReagentCache
 
 
 class ArbiterAgent(BaseAgent):
@@ -149,18 +161,9 @@ If "Historical Accident Reports" are provided in the context:
         physics_confidence: Any = None,
         **kwargs: Any,
     ) -> Any: # Returns ConsensusDecision
-        """Execute the consensus arbitration logic."""
-        from chemconsensus.models.schemas import (
-             ConsensusDecision, ConsensusResult, EnvironmentContext, RiskLevel,
-             RevisionDirective, ActionDirective, ActionTag
-        )
-        from chemconsensus.tools.rag import search_manuals, COLLECTION_ACCIDENTS
-        
         if environment is None:
             environment = EnvironmentContext()
 
-        reports = kwargs.get("safety_reports", [])
-        is_master = kwargs.get("is_master_researcher", False)
         reports = kwargs.get("safety_reports", [])
         is_master = kwargs.get("is_master_researcher", False)
         round_num = kwargs.get("round_num", 1)
@@ -180,7 +183,7 @@ If "Historical Accident Reports" are provided in the context:
         try:
             # Query for objective and reagents
             query = f"accidents and explosions involving {plan.objective}"
-            chunks = search_manuals(query, top_k=3, collection_name=COLLECTION_ACCIDENTS, rag_config=rag_cfg)
+            chunks = await asyncio.to_thread(search_manuals, query, 3, COLLECTION_ACCIDENTS, rag_cfg)
             if chunks:
                 accident_context = "\n### Historical Accident Reports:\n" + "\n".join([f"- {c}" for c in chunks])
         except Exception as e:
@@ -203,7 +206,8 @@ If "Historical Accident Reports" are provided in the context:
         raw = await self.acall_llm(
             system_prompt=self.get_system_prompt(round_num=round_num),
             user_message=user_message,
-            model=self.config.arbiter_model,
+            model=kwargs.get("model") or self.config.arbiter_model,
+            provider=kwargs.get("provider"),
             temperature=0.0,
         )
 
@@ -276,7 +280,6 @@ If "Historical Accident Reports" are provided in the context:
                 parsed["reasoning"] = "[Dissonance Warning] " + parsed.get("reasoning", "") + "\n" + "\n".join(dissonance)
 
             # [Phase 29] Parametric Synergistic Risk Detection
-            from chemconsensus.tools.reagent_cache import clean_reagent_name
             syn_hazards = self.physics_config.get("synergistic_hazards", [])
             all_reagents = {clean_reagent_name(r.name).lower() for r in plan.all_reagents}
             
@@ -296,7 +299,13 @@ If "Historical Accident Reports" are provided in the context:
             # If any expert flagged CRITICAL, we perform a second high-strictness pass.
             if self._is_jury_required(reports) and decision_val == "approve":
                 self.log("Arbiter Jury Mode: Performing judicial cross-audit on critical finding.", style="bold magenta")
-                jury_decision = await self._run_judicial_review(plan, reports, parsed["reasoning"])
+                jury_decision = await self._run_judicial_review(
+                    plan, 
+                    reports, 
+                    parsed["reasoning"],
+                    model=kwargs.get("model") or self.config.arbiter_model,
+                    provider=kwargs.get("provider")
+                )
                 if jury_decision.decision != "approve":
                     self.log(f"Jury Verdict: {jury_decision.decision.upper()}", style="bold red")
                     decision_val = jury_decision.decision
@@ -332,13 +341,13 @@ If "Historical Accident Reports" are provided in the context:
 
     def _is_jury_required(self, reports: list[Any]) -> bool:
         """Check if any safety report contains a CRITICAL risk level."""
-        from chemconsensus.models.schemas import RiskLevel
+        # No local imports needed as they are now at the top
         a_params = self.physics_config.get("arbiter_parameters", {})
         if not a_params.get("jury_required_on_critical", True):
             return False
         return any(r.overall_risk == RiskLevel.CRITICAL for r in reports)
 
-    async def _run_judicial_review(self, plan: Any, reports: list[Any], original_reasoning: str) -> Any:
+    async def _run_judicial_review(self, plan: Any, reports: list[Any], original_reasoning: str, **kwargs: Any) -> Any:
         """Perform a second pass with a 'conservative judge' persona."""
         a_params = self.physics_config.get("arbiter_parameters", {})
         jury_prompt = a_params.get("jury_persona", "Senior Judicial Arbiter...")
@@ -351,14 +360,15 @@ If "Historical Accident Reports" are provided in the context:
             f"Review the above and provide a final judicial verdict."
         )
 
-        raw = await self.acall_anthropic(
+        raw = await self.acall_llm(
             system_prompt=jury_prompt,
             user_message=user_message,
-            model=self.config.arbiter_model,
+            model=kwargs.get("model") or self.config.arbiter_model,
+            provider=kwargs.get("provider"),
             temperature=jury_temp,
         )
         
-        from chemconsensus.models.schemas import ConsensusResult
+        # No local imports needed as they are now at the top
         try:
             parsed = self.parse_json_response(raw)
             return ConsensusResult(

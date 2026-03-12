@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import asyncio
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
@@ -149,8 +150,9 @@ You must strictly output a valid JSON response containing your safety assessment
                 
         # Cap the max number of chunks injected into the prompt
         rag_cfg = self.physics_config.get("rag_parameters", {})
-        max_chunks = rag_cfg.get("max_chunks_fire_safety", 5)
-        return unique_results[:max_chunks]
+        max_chunks = int(rag_cfg.get("max_chunks_fire_safety", 5))
+        safe_results: list[str] = [str(r) for r in unique_results]
+        return safe_results[:max_chunks]
 
     def _gather_accident_data(self, plan: SynthesisPlan) -> list[str]:
         """Perform RAG query against the industrial accident database."""
@@ -170,8 +172,9 @@ You must strictly output a valid JSON response containing your safety assessment
                 seen.add(res)
                 unique_results.append(res)
         rag_cfg = self.physics_config.get("rag_parameters", {})
-        max_acc_chunks = rag_cfg.get("max_chunks_accidents", 3)
-        return unique_results[:max_acc_chunks]
+        max_acc_chunks = int(rag_cfg.get("max_chunks_accidents", 3))
+        unique_results_typed: list[str] = [str(r) for r in unique_results]
+        return unique_results_typed[:max_acc_chunks]
 
     async def arun(
         self,
@@ -185,15 +188,14 @@ You must strictly output a valid JSON response containing your safety assessment
         if environment is None:
             environment = EnvironmentContext()
 
-        import asyncio
         
         # Step 1: Query PubChem ReagentCache for GHS Hazard Statements
         self.log("FireSafety: Querying GHS hazard statements...")
-        ghs_hazards = await asyncio.to_thread(self._gather_ghs_data, plan, cache)
+        ghs_hazards = await asyncio.to_thread(lambda: self._gather_ghs_data(plan, cache))
 
         # Step 2: Query PubChem ReagentCache for Exact Physical Properties
         self.log("FireSafety: Querying physical properties...")
-        physical_data = await asyncio.to_thread(self._gather_physical_data, plan, cache)
+        physical_data = await asyncio.to_thread(lambda: self._gather_physical_data(plan, cache))
 
         # Step 3: Query the fire safety database
         self.log("FireSafety: Querying reference safety manuals...")
@@ -234,6 +236,8 @@ You must strictly output a valid JSON response containing your safety assessment
         raw_response = await self.acall_llm(
             system_prompt=sys_prompt,
             user_message=user_msg,
+            model=kwargs.get("model") or self.config.safety_model,
+            provider=kwargs.get("provider"),
             temperature=0.0,
         )
 
@@ -249,9 +253,14 @@ You must strictly output a valid JSON response containing your safety assessment
             issues = []
             for issue_dict in parsed.get("issues", []):
                 try:
-                    risk = RiskLevel(issue_dict.get("risk_level", "low").lower())
+                    # Robust enum mapping
+                    risk_val = issue_dict.get("risk_level", "low")
+                    if isinstance(risk_val, str):
+                        risk = RiskLevel(risk_val.lower())
+                    else:
+                        risk = RiskLevel.LOW
                 except ValueError:
-                    risk = "high"
+                    risk = RiskLevel.HIGH
                 issue_dict["risk_level"] = risk
                 issues.append(SafetyIssue(**issue_dict))
 

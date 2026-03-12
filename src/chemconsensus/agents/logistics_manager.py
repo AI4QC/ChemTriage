@@ -76,7 +76,8 @@ Physical Data from PubChem:
         raw = await self.acall_llm(
             system_prompt=self._build_system_prompt(environment),
             user_message=user_prompt,
-            model=self.config.safety_model,
+            model=kwargs.get("model") or self.config.safety_model,
+            provider=kwargs.get("provider"),
             temperature=0.0
         )
 

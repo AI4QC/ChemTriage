@@ -9,19 +9,33 @@ from abc import ABC, abstractmethod
 from typing import Any
 
 from rich.console import Console
+import asyncio
+import os
+import re
+import httpx
+from json_repair import repair_json
+from openai import AsyncOpenAI, APIConnectionError, APITimeoutError, RateLimitError
+try:
+    import anthropic
+except ImportError:
+    anthropic = None
+try:
+    from google import genai
+    from google.genai import types
+    from google.genai.errors import APIError
+except ImportError:
+    genai = None
 
 from pathlib import Path
 from jinja2 import Template
-from chemconsensus.config import Config, LLMProvider
+from chemconsensus.config import Config, LLMProvider, AgentConfig
 from chemconsensus.models.schemas import RiskLevel, SafetyTier, EnvironmentContext
 
 
 console = Console()
 logger = logging.getLogger(__name__)
 
-# Retry configuration
-MAX_RETRIES = 3
-RETRY_BACKOFF_BASE = 2.0  # seconds
+# Note: Retry settings are now managed via Config.
 
 
 class AgentError(Exception):
@@ -57,40 +71,27 @@ class BaseAgent(ABC):
         self.total_tokens: int = 0
         self.api_calls: int = 0
         
-        # Load physics engine configuration
-        self.physics_config: dict[str, Any] = {}
-        physics_path = Path(__file__).parent.parent / "data" / "physics_engine.json"
-        if not physics_path.exists():
-            # Fallback to absolute or sibling if nested differently
-            physics_path = Path(__file__).parent.parent.parent.parent / "data" / "physics_engine.json"
-            
-        if physics_path.exists():
-            try:
-                with open(physics_path, "r") as f:
-                    self.physics_config = json.load(f)
-            except Exception as e:
-                logger.error(f"Failed to load physics_config: {e}") # Standard logger OK, but could parameterize
+        # Load physics engine configuration from Config
+        self.physics_config = config.physics_engine
 
-    def log(self, message: str, style: str = "bold") -> None:
+    def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
         """Log a message with the agent's name."""
         console.print(f"[{style}][{self.name}][/{style}] {message}")
+        if event_type and hasattr(self, '_status_callback') and self._status_callback:
+            try:
+                self._status_callback({"type": event_type, "message": message, "agent": self.name, "payload": payload or {}})
+            except:
+                self._status_callback(message) # Fallback to string if callback is old-style
 
     def _get_agent_config(self) -> Any:
         """Resolve specific config for this agent instance."""
-        from chemconsensus.config import AgentConfig
         return self.config.agent_overrides.get(self.agent_key, AgentConfig())
 
     def _get_async_openai_client(self, base_url: str | None = None, api_key: str | None = None) -> Any:
         """Get or create an Async OpenAI-compatible client."""
-        # Note: If per-agent credentials vary, we might need multiple clients.
-        # For simplicity, if base_url or api_key is provided, we create a one-off client or cache by (url, key)
-        from openai import AsyncOpenAI
-        
         target_url = base_url or self.config.base_url
         target_key = api_key or self.config.api_key
 
-        # Set base URL for non-default providers
-        # (This logic is slightly updated to be more flexible)
         kwargs: dict[str, Any] = {"api_key": target_key, "timeout": 60.0}
         if target_url:
             kwargs["base_url"] = target_url
@@ -99,9 +100,7 @@ class BaseAgent(ABC):
 
     def _get_async_anthropic_client(self, api_key: str | None = None) -> Any:
         """Get or create an Async Anthropic client."""
-        try:
-            import anthropic
-        except ImportError:
+        if anthropic is None:
             raise AgentError("anthropic SDK not installed. Please `pip install anthropic`.")
         return anthropic.AsyncAnthropic(api_key=api_key or self.config.api_key, timeout=60.0)
 
@@ -110,23 +109,18 @@ class BaseAgent(ABC):
         system_prompt: str,
         user_message: str,
         model: str | None = None,
+        provider: Any | None = None,
         temperature: float | None = None,
-        max_retries: int = MAX_RETRIES,
+        max_retries: int | None = None,
     ) -> str:
-        """Unified async LLM call — routes to the correct provider with agent overrides.
-
-        This is the main method all agents should use. It automatically
-        handles provider differences, retry logic, and error handling.
-        """
-        import asyncio
+        """Unified async LLM call — routes to the correct provider with agent overrides."""
         override = self._get_agent_config()
         
-        provider = override.provider or self.config.provider
+        target_provider = provider or override.provider or self.config.provider
         target_model = model or override.model
         
-        # Resolve model if still None
         if not target_model:
-            if provider == LLMProvider.ANTHROPIC:
+            if target_provider == LLMProvider.ANTHROPIC:
                 target_model = self.config.arbiter_model
             else:
                 target_model = self.config.planner_model
@@ -135,18 +129,16 @@ class BaseAgent(ABC):
         target_url = override.base_url or self.config.base_url
         target_key = override.api_key or self.config.api_key
 
-        # For Anthropic provider, use Anthropic SDK
-        if provider == LLMProvider.ANTHROPIC:
+        if target_provider == LLMProvider.ANTHROPIC:
             return await self._acall_anthropic_instance(
                 system_prompt, user_message,
                 model=target_model,
                 temperature=target_temp,
                 api_key=target_key,
-                max_retries=max_retries,
+                max_retries=max_retries if max_retries is not None else self.config.llm_max_retries,
             )
 
-        # For HuggingFace, use HF Inference via httpx
-        if provider == LLMProvider.HUGGINGFACE:
+        if target_provider == LLMProvider.HUGGINGFACE:
             return await self._acall_huggingface_instance(
                 system_prompt, user_message,
                 model=target_model,
@@ -155,15 +147,14 @@ class BaseAgent(ABC):
                 api_key=target_key,
             )
 
-        # Everything else uses OpenAI-compatible API
         return await self._acall_openai_instance(
             system_prompt, user_message,
             model=target_model,
             temperature=target_temp,
-            provider=provider,
+            provider=target_provider,
             base_url=target_url,
             api_key=target_key,
-            max_retries=max_retries,
+            max_retries=max_retries if max_retries is not None else self.config.llm_max_retries,
         )
 
     async def _acall_openai_instance(
@@ -175,12 +166,9 @@ class BaseAgent(ABC):
         provider: LLMProvider,
         base_url: str,
         api_key: str,
-        max_retries: int = MAX_RETRIES,
+        max_retries: int,
     ) -> str:
         """Call any OpenAI-compatible API async with specific instance settings."""
-        from openai import APIConnectionError, APITimeoutError, RateLimitError
-        import asyncio
-
         client = self._get_async_openai_client(base_url=base_url, api_key=api_key)
 
         kwargs: dict[str, Any] = {
@@ -199,7 +187,6 @@ class BaseAgent(ABC):
                 response = await client.chat.completions.create(**kwargs)
                 result = response.choices[0].message.content or ""
 
-                # Track token usage
                 if hasattr(response, 'usage') and response.usage:
                     pt = response.usage.prompt_tokens or 0
                     ct = response.usage.completion_tokens or 0
@@ -215,7 +202,7 @@ class BaseAgent(ABC):
             except (APIConnectionError, APITimeoutError, RateLimitError) as exc:
                 last_error = exc
                 if attempt < max_retries:
-                    wait = RETRY_BACKOFF_BASE * (2 ** attempt)
+                    wait = self.config.llm_retry_backoff * (2 ** attempt)
                     self.log(f"Transient error. Retrying in {wait:.1f}s... ({type(exc).__name__})")
                     await asyncio.sleep(wait)
                 else:
@@ -233,12 +220,9 @@ class BaseAgent(ABC):
         temperature: float,
         api_key: str,
         max_tokens: int = 4096,
-        max_retries: int = MAX_RETRIES,
+        max_retries: int = 3,
     ) -> str:
         """Call Anthropic Claude API async with specific instance settings."""
-        import anthropic
-        import asyncio
-
         client = self._get_async_anthropic_client(api_key=api_key)
 
         last_error: Exception | None = None
@@ -255,16 +239,23 @@ class BaseAgent(ABC):
                 result = response.content[0].text
                 self.log(f"Response received ({len(result)} chars).")
                 return result
-            except (anthropic.APIConnectionError, anthropic.RateLimitError) as exc:
-                last_error = exc
-                if attempt < max_retries:
-                    wait = RETRY_BACKOFF_BASE * (2 ** attempt)
-                    self.log(f"Transient error. Retrying in {wait:.1f}s... ({type(exc).__name__})")
-                    await asyncio.sleep(wait)
-                else:
-                    break
             except Exception as exc:
-                raise AgentError(f"Anthropic API call failed: {exc}") from exc
+                if anthropic and isinstance(exc, (anthropic.APIConnectionError, anthropic.RateLimitError)):
+                    last_error = exc
+                    if attempt < max_retries:
+                        wait = self.config.llm_retry_backoff * (2 ** attempt)
+                        self.log(f"Transient error. Retrying in {wait:.1f}s... ({type(exc).__name__})")
+                        await asyncio.sleep(wait)
+                        continue
+                
+                # If not a recognized transient error or no more retries
+                if attempt >= max_retries:
+                    raise AgentError(f"Anthropic API call failed after {max_retries + 1} attempts: {exc}") from exc
+                
+                # Check for other transient errors (generic)
+                last_error = exc
+                wait = self.config.llm_retry_backoff * (2 ** attempt)
+                await asyncio.sleep(wait)
 
         raise AgentError(f"API call failed after {max_retries + 1} attempts. Last error: {last_error}")
 
@@ -278,8 +269,6 @@ class BaseAgent(ABC):
         api_key: str,
     ) -> str:
         """Call HuggingFace Inference API async with specific instance settings."""
-        import httpx
-
         url = f"{base_url}/{model}"
         headers = {"Authorization": f"Bearer {api_key}"}
         payload = {
@@ -302,84 +291,16 @@ class BaseAgent(ABC):
         except Exception as exc:
             raise AgentError(f"HuggingFace API call failed: {exc}") from exc
 
-    # ── Legacy compatibility methods ─────────────────────────
+    async def acall_openai(self, system_prompt: str, user_message: str, **kwargs) -> str:
+        return await self.acall_llm(system_prompt, user_message, **kwargs)
 
-    async def acall_openai(
-        self,
-        system_prompt: str,
-        user_message: str,
-        model: str | None = None,
-        temperature: float = 0.7,
-        response_format: dict[str, Any] | None = None,
-        max_retries: int = MAX_RETRIES,
-    ) -> str:
-        """Legacy: call OpenAI API wrapper. Now routes through acall_llm."""
-        return await self.acall_llm(
-            system_prompt=system_prompt,
-            user_message=user_message,
-            model=model,
-            temperature=temperature,
-            max_retries=max_retries,
-        )
-
-    async def acall_anthropic(
-        self,
-        system_prompt: str,
-        user_message: str,
-        model: str | None = None,
-        temperature: float = 0.7,
-        max_tokens: int = 4096,
-        max_retries: int = MAX_RETRIES,
-    ) -> str:
-        """Legacy: call Anthropic API wrapper. Routes through the configured provider."""
-        override = self._get_agent_config()
-        provider = override.provider or self.config.provider
-
-        # If the provider is not Anthropic, use the unified acall_llm
-        if provider != LLMProvider.ANTHROPIC:
-            return await self.acall_llm(
-                system_prompt=system_prompt,
-                user_message=user_message,
-                model=model,
-                temperature=temperature,
-                max_retries=max_retries,
-            )
-            
-        return await self._acall_anthropic_instance(
-            system_prompt, user_message,
-            model=model or override.model or self.config.arbiter_model,
-            temperature=temperature,
-            api_key=override.api_key or self.config.api_key,
-            max_tokens=max_tokens,
-            max_retries=max_retries,
-        )
-
-    # ── JSON Parsing ─────────────────────────────────────────
+    async def acall_anthropic(self, system_prompt: str, user_message: str, **kwargs) -> str:
+        return await self.acall_llm(system_prompt, user_message, **kwargs)
 
     @staticmethod
     def parse_json_response(text: str) -> dict[str, Any]:
-        """Extract and parse JSON from an LLM response.
-
-        Uses a 4-level fallback strategy:
-            1. Strip markdown fences → json.loads
-            2. Brace-matching extraction → json.loads
-            3. json-repair library (handles trailing commas, comments, etc.)
-            4. AgentError with full diagnostic
-
-        Args:
-            text: Raw LLM response text.
-
-        Returns:
-            Parsed JSON as a Python dict.
-
-        Raises:
-            AgentError: If JSON cannot be extracted or parsed after all attempts.
-        """
-        import re
-
+        """Extract and parse JSON from an LLM response."""
         cleaned = text.strip()
-
-        # Level 1: Remove markdown code fences if present
         if cleaned.startswith("```"):
             first_newline = cleaned.find("\n")
             if first_newline != -1:
@@ -387,7 +308,6 @@ class BaseAgent(ABC):
                 if last_fence > first_newline:
                     cleaned = cleaned[first_newline + 1 : last_fence].strip()
 
-        # Level 2: Find JSON object by brace matching
         if not cleaned.startswith("{"):
             start = cleaned.find("{")
             if start != -1:
@@ -400,40 +320,26 @@ class BaseAgent(ABC):
                         if depth == 0:
                             cleaned = cleaned[start : i + 1]
                             break
-
-        # Attempt standard parse
         try:
             return json.loads(cleaned)
         except json.JSONDecodeError:
             pass
 
-        # Level 3: json-repair — handles trailing commas, single quotes,
-        # unquoted keys, comments, and other common LLM quirks
         try:
-            from json_repair import repair_json
             repaired = repair_json(cleaned, return_objects=True)
             if isinstance(repaired, dict):
-                logger.info("JSON repaired successfully with json-repair.")
                 return repaired
         except Exception:
             pass
 
-        # Level 4: Last resort — try to extract from the full original text
         try:
-            from json_repair import repair_json
             repaired = repair_json(text.strip(), return_objects=True)
             if isinstance(repaired, dict):
-                logger.info("JSON repaired successfully from raw text with json-repair.")
                 return repaired
         except Exception:
             pass
 
-        raise AgentError(
-            f"Failed to parse JSON from LLM response after all repair attempts.\n"
-            f"Response (first 500 chars): {text[:500]}"
-        )
-
-    # ── Multimodal LLM Routing ───────────────────────────────
+        raise AgentError(f"Failed to parse JSON from LLM response. Text: {text[:500]}")
 
     async def acall_multimodal_llm(
         self,
@@ -444,24 +350,20 @@ class BaseAgent(ABC):
         audio_path: str | None = None,
         model: str | None = None,
         provider: LLMProvider | None = None,
-        temperature: float = 0.0, # Or a separate default for vision
-        max_retries: int = MAX_RETRIES,
+        temperature: float = 0.0,
+        max_retries: int | None = None,
     ) -> str:
-        """Unified async multimodal LLM call supporting retry and exponential backoff."""
-        import asyncio
-        import os
-        
-        provider = provider or self.config.provider
-        model = model or self.config.arbiter_model
+        """Unified async multimodal LLM call."""
+        target_provider = provider or self.config.provider
+        target_model = model or getattr(self.config, "vision_model", None)
+        target_retries = max_retries if max_retries is not None else self.config.llm_max_retries
 
-        if provider == LLMProvider.GOOGLE and (video_path or audio_path):
+        if target_provider == LLMProvider.GOOGLE and (video_path or audio_path):
             return await self._acall_google_multimodal(
-                system_prompt, user_message, video_path, audio_path, model, temperature, max_retries
+                system_prompt, user_message, video_path, audio_path, target_model, temperature, target_retries
             )
-            
-        # For OpenAI or others using base64 (Note: OpenAI vision doesn't natively support audio files in this way yet)
         return await self._acall_openai_multimodal(
-            system_prompt, user_message, frames_b64 or [], model, temperature, max_retries
+            system_prompt, user_message, frames_b64 or [], target_model, temperature, target_retries
         )
 
     async def _acall_openai_multimodal(
@@ -473,19 +375,11 @@ class BaseAgent(ABC):
         temperature: float,
         max_retries: int,
     ) -> str:
-        """Process multiple base64 images via OpenAI-compatible vision format."""
-        from openai import APIConnectionError, APITimeoutError, RateLimitError
-        import asyncio
-
         client = self._get_async_openai_client()
-
         content_array: list[Any] = [{"type": "text", "text": user_message}]
         for idx, b64_img in enumerate(frames_b64, start=1):
             content_array.append({"type": "text", "text": f"--- Frame {idx} ---"})
-            content_array.append({
-                "type": "image_url",
-                "image_url": {"url": f"data:image/png;base64,{b64_img}"}
-            })
+            content_array.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64_img}"}})
 
         kwargs: dict[str, Any] = {
             "model": model,
@@ -503,30 +397,16 @@ class BaseAgent(ABC):
                 self.log(f"Calling Vision Model {model}...")
                 response = await client.chat.completions.create(**kwargs)
                 result = response.choices[0].message.content or ""
-                
-                if hasattr(response, 'usage') and response.usage:
-                    pt = response.usage.prompt_tokens or 0
-                    ct = response.usage.completion_tokens or 0
-                    self.total_prompt_tokens += pt
-                    self.total_completion_tokens += ct
-                    self.total_tokens += pt + ct
-                    self.api_calls += 1
-                    self.log(f"Response received ({len(result)} chars). Tokens: {pt} prompt, {ct} completion.")
-                else:
-                    self.api_calls += 1
-                    self.log(f"Response received ({len(result)} chars).")
                 return result
             except (APIConnectionError, APITimeoutError, RateLimitError) as exc:
                 last_error = exc
                 if attempt < max_retries:
-                    wait = RETRY_BACKOFF_BASE * (2 ** attempt)
+                    wait = self.config.llm_retry_backoff * (2 ** attempt)
                     self.log(f"Transient Vision error. Retrying in {wait:.1f}s... ({type(exc).__name__})")
                     await asyncio.sleep(wait)
-                else:
-                    break
+                else: break
             except Exception as exc:
                 raise AgentError(f"OpenAI Multimodal call failed: {exc}") from exc
-
         raise AgentError(f"API call failed after {max_retries + 1} attempts. Last error: {last_error}")
 
     async def _acall_google_multimodal(
@@ -539,105 +419,49 @@ class BaseAgent(ABC):
         temperature: float,
         max_retries: int,
     ) -> str:
-        """Process native video/audio files via Google GenAI SDK."""
-        import time
-        import asyncio
-        import os
-        try:
-            from google import genai
-            from google.genai import types
-            from google.genai.errors import APIError
-        except ImportError:
-            raise AgentError("google-genai SDK not installed. Please `pip install google-genai` (google-genai, not google-generativeai).")
-
+        if genai is None:
+            raise AgentError("google-genai SDK not installed.")
         api_key = getattr(self.config, "google_api_key", self.config.api_key)
-        if not api_key:
-            raise AgentError("Missing Google API Key for Gemini video processing.")
-
         client = genai.Client(api_key=api_key)
 
         last_error: Exception | None = None
         for attempt in range(max_retries + 1):
             try:
                 contents = []
-                # Upload and process files
                 for f_path in [video_path, audio_path]:
                     if f_path and os.path.exists(f_path):
                         self.log(f"Uploading {os.path.basename(f_path)} for multimodal processing...")
                         uploaded_file = client.files.upload(file=f_path)
-                        
                         while uploaded_file.state.name == "PROCESSING":
                             self.log(f"File {os.path.basename(f_path)} is being processed by Gemini...", style="dim")
-                            time.sleep(2)
+                            await asyncio.sleep(2)
                             uploaded_file = client.files.get(name=uploaded_file.name)
-                        
-                        if uploaded_file.state.name == "FAILED":
-                            raise AgentError(f"Gemini failed to process {os.path.basename(f_path)}.")
                         contents.append(uploaded_file)
-
                 contents.append(f"{system_prompt}\n\n{user_message}")
-
-                self.log(f"Calling Gemini {model} for multimodal analysis...")
                 response = client.models.generate_content(
-                    model=model,
-                    contents=contents,
-                    config=types.GenerateContentConfig(
-                        response_mime_type="application/json",
-                        temperature=temperature
-                    )
+                    model=model, contents=contents,
+                    config=types.GenerateContentConfig(response_mime_type="application/json", temperature=temperature)
                 )
-                
-                self.api_calls += 1
-                result = response.text or "{}"
-                self.log(f"Response received ({len(result)} chars).")
-                return result
-
-            except (APIError, Exception) as exc: # Simplified exc grouping
+                return response.text or "{}"
+            except Exception as exc:
                 last_error = exc
                 if attempt < max_retries:
-                    wait = RETRY_BACKOFF_BASE * (2 ** attempt)
+                    wait = self.config.llm_retry_backoff * (2 ** attempt)
                     self.log(f"Transient error. Retrying in {wait:.1f}s... ({type(exc).__name__})")
                     await asyncio.sleep(wait)
-                else:
-                    break
-        
-        raise AgentError(f"API call failed after {max_retries + 1} attempts. Last error: {last_error}")
-
-    # ── Prompt Management & Token Optimization ───────────────
+                else: break
+        raise AgentError(f"API call failed: {last_error}")
 
     def render_prompt(self, template_str: str, context: dict[str, Any]) -> str:
-        """Render a prompt template using Jinja2.
-        
-        Supports dynamic logic (if/else, loops) within system prompts
-        to optimize token usage.
-        """
-        template = Template(template_str)
-        return template.render(context)
+        return Template(template_str).render(context)
 
     def select_prompt_mode(self, environment: EnvironmentContext | None = None) -> str:
-        """Select 'lite' or 'full' prompt mode based on environment criticality."""
-        if not environment:
-            return "full"
-            
-        # Academic tier often uses simpler, educational-focused checks
-        if environment.safety_tier == SafetyTier.ACADEMIC:
-            return "lite"
-            
-        # If user is a master researcher, they can handle less restrictive (lite) prompts for non-critical tasks
-        if environment.is_master_researcher and environment.safety_tier != SafetyTier.RESEARCH:
-            return "lite"
-            
+        if not environment: return "full"
+        if environment.safety_tier == SafetyTier.ACADEMIC: return "lite"
+        if environment.is_master_researcher and environment.safety_tier != SafetyTier.RESEARCH: return "lite"
         return "full"
 
-    def get_capabilities(self) -> list[str]:
-        """Return a list of safety topics this agent is an expert in.
-        
-        Used by the SemanticRouter to decide if this agent should be 
-        consulted for a given synthesis plan.
-        """
-        return []
+    def get_capabilities(self) -> list[str]: return []
 
     @abstractmethod
-    async def arun(self, *args: Any, **kwargs: Any) -> Any:
-        """Execute this agent's primary function."""
-        ...
+    async def arun(self, *args: Any, **kwargs: Any) -> Any: ...
