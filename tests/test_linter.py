@@ -5,7 +5,18 @@ from chemconsensus.tools.linter import SanityLinter
 
 @pytest.fixture
 def linter():
-    return SanityLinter()
+    mock_config = MagicMock()
+    mock_config.physics_engine = {
+        "linter_rules": {
+            "hazardous_smarts": {
+                "Azide": {
+                    "smarts": "[N]=[N+]=[N-]",
+                    "routing_flag": "fire_safety"
+                }
+            }
+        }
+    }
+    return SanityLinter(config=mock_config)
 
 def test_linter_approves_balanced_reaction(linter):
     """Esterification: Acetic Acid + Ethanol -> Ethyl Acetate + Water."""
@@ -69,4 +80,4 @@ def test_linter_detects_hazardous_motifs(linter):
     is_valid, error, flags = linter.validate_plan(plan)
     assert is_valid is True
     assert error is None
-    assert "Azide" in flags
+    assert "fire_safety" in flags

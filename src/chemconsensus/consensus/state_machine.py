@@ -75,7 +75,7 @@ class PlanningState(BaseState):
                             
                     # --- Pre-Review Fast Fail (Sanity Linter) ---
                     from chemconsensus.tools.linter import SanityLinter
-                    linter = SanityLinter()
+                    linter = SanityLinter(protocol_context.config)
                     is_valid, error_reason, routing_flags = linter.validate_plan(state_context.plan)
                     
                     if not is_valid:

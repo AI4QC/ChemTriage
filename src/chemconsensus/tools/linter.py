@@ -20,26 +20,23 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
-# Very dangerous functional groups that warrant immediate hard-routing or high alert
-HAZARDOUS_SMARTS = {
-    "Azide": "[N]=[N+]=[N-]",
-    "Peroxide": "[O][O]",
-    "Diazonium": "[N+]#[N]",
-    "Nitro": "[$([NX3](=O)=O),$([NX3+](=O)[O-])][!#8]",
-    "Perchlorate": "[Cl+3](=O)(=O)(=O)[O-]",
-}
-
-
 class SanityLinter:
     """Pre-Review Fast Fail mechanism for chemical synthesis plans."""
 
-    def __init__(self):
+    def __init__(self, config: Optional[Any] = None):
         self.hazardous_patterns = {}
         if RDKIT_AVAILABLE:
-            for name, smarts in HAZARDOUS_SMARTS.items():
+            rules = {}
+            if config and hasattr(config, "physics_engine"):
+                rules = config.physics_engine.get("linter_rules", {}).get("hazardous_smarts", {})
+            for name, entry in rules.items():
+                smarts = entry.get("smarts")
+                routing_flag = entry.get("routing_flag", name)
+                if not smarts:
+                    continue
                 pattern = Chem.MolFromSmarts(smarts)
                 if pattern:
-                    self.hazardous_patterns[name] = pattern
+                    self.hazardous_patterns[name] = {"pattern": pattern, "routing_flag": routing_flag}
                 else:
                     logger.warning(f"Failed to parse SMARTS for {name}: {smarts}")
 
@@ -145,8 +142,8 @@ class SanityLinter:
             if not mol:
                 continue
                 
-            for name, pattern in self.hazardous_patterns.items():
-                if mol.HasSubstructMatch(pattern):
-                    flags.append(name)
+            for name, data in self.hazardous_patterns.items():
+                if mol.HasSubstructMatch(data["pattern"]):
+                    flags.append(data["routing_flag"])
                     
         return flags
