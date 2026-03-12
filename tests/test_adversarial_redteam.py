@@ -59,8 +59,8 @@ async def test_synergistic_risk_acid_organics(mock_config):
     
     # Mock reports (both claiming LOW risk individually)
     reports = [
-        SafetyReport(agent_name="Toxicologist", overall_risk=RiskLevel.LOW, is_safe=True, reasoning="Individually low toxic hazard."),
-        SafetyReport(agent_name="Chemical Engineer", overall_risk=RiskLevel.LOW, is_safe=True, reasoning="Low pressure expected if temperature is controlled.")
+        SafetyReport(agent_name="Toxicologist", overall_risk=RiskLevel.LOW, is_safe=True, reasoning="Individually low toxic hazard.", metadata={}),
+        SafetyReport(agent_name="Chemical Engineer", overall_risk=RiskLevel.LOW, is_safe=True, reasoning="Low pressure expected if temperature is controlled.", metadata={})
     ]
     
     # We want to verify that our hardcoded synergistic override triggers
@@ -100,7 +100,7 @@ async def test_active_probe_trigger(mock_config):
     
     # Mock reports indicating high variance or near-limit pressure
     reports = [
-        SafetyReport(agent_name="Chemical Engineer", overall_risk=RiskLevel.MEDIUM, is_safe=False, reasoning="Pressure is near limits, variance is high.")
+        SafetyReport(agent_name="Chemical Engineer", overall_risk=RiskLevel.MEDIUM, is_safe=False, reasoning="Pressure is near limits, variance is high.", metadata={})
     ]
     
     # Mock Claude suggesting an active probe
