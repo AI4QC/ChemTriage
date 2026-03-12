@@ -157,7 +157,7 @@ class SafetyCalibrationAgent(BaseAgent):
             val = float(match.group(1))
             
             if "F" in temp_str:
-                return (val - constants.FAHRENHEIT_OFFSET) * 5 / 9
+                return (val - constants.FAHRENHEIT_OFFSET) * constants.FAHRENHEIT_SCALE_NUM / constants.FAHRENHEIT_SCALE_DENOM
             if "K" in temp_str:
                 return val - constants.KELVIN_OFFSET
             

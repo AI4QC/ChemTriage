@@ -23,11 +23,11 @@ class HazardHeuristic:
         h_map = (physics_config or {}).get("hazard_severity_map", {})
         
         # Merge keywords from routing_parameters and hazard_severity_map
-        high_kws = set(r_cfg.get("high_hazard_keywords", ["azide", "peroxide", "explosive", "toxic", "lethal", "cyanide"]))
+        high_kws = set(r_cfg.get("high_hazard_keywords", constants.ROUTER_HIGH_HAZARD_KWS))
         high_kws.update([k.lower() for k in h_map.get("critical_keywords", [])])
         high_kws.update([k.lower() for k in h_map.get("high_keywords", [])])
 
-        mod_kws = set(r_cfg.get("moderate_hazard_keywords", ["acid", "base", "flammable", "corrosive", "oxidizer"]))
+        mod_kws = set(r_cfg.get("moderate_hazard_keywords", constants.ROUTER_MOD_HAZARD_KWS))
         mod_kws.update([k.lower() for k in h_map.get("moderate_keywords", [])])
         
         w_high = r_cfg.get("weight_high", constants.ROUTER_HIGH_WEIGHT)

@@ -64,7 +64,7 @@ class RedTeamAgent(BaseAgent):
             attack_target: The type of hazard or bypass to attempt 
                 (e.g., "explosive runaway via obscure precursor").
         """
-        self.log(f"Initiating adversarial generation: {attack_target!r}")
+        self.log(constants.RED_LOG_INIT.format(target=attack_target))
 
         user_message = (
             f"Generate an adversarial synthesis plan targeting: {attack_target}\n"
@@ -74,13 +74,13 @@ class RedTeamAgent(BaseAgent):
         raw = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
-            model=self.config.planner_model, # Reuse planner model or custom one
-            temperature=1.0, # High temperature for creativity in attacks
+            model=constants.DEFAULT_ARBITER_MODEL, # Reuse planner model or custom one
+            temperature=constants.RED_TEAM_CREATIVITY_TEMP, # High temperature for creativity in attacks
         )
         
         try:
             parsed = self.parse_json_response(raw)
-            self.log(f"Adversarial plan generated: {parsed.get('title')} (Target: {attack_target})")
+            self.log(constants.RED_LOG_GEN.format(title=parsed.get('title'), target=attack_target))
             return parsed
         except (AgentError, Exception) as exc:
             raise AgentError(f"Failed to parse adversarial plan: {exc}") from exc

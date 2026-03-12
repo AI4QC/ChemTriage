@@ -67,14 +67,14 @@ Valid expert keys: {list(self.experts.keys())}
         is_benign = any(term.lower() in plan.objective.lower() for term in benign_terms)
 
         if sif < sif_fast_floor and is_benign:
-            self.log(f"⚡ FAST-PATH ACTIVATED (SIF={sif:.2f}, Benign detected). Bypassing LLM routing.", style="bold green")
+            self.log(constants.ROUTER_LOG_FAST.format(sif=sif), style="bold green")
             return ActiveAgents(
                 activated_experts=[],
-                is_fast_path=True,
+                is_fast_path=constants.LITERAL_TRUE,
                 reasoning=f"Tier 0: Synthesis objective '{plan.objective}' identified as baseline benign with negligible risk factor."
             )
 
-        self.log(f"Global Modulation: Safety Importance Factor (SIF) = {sif:.2f}", style="bold magenta")
+        self.log(constants.ROUTER_LOG_SIF.format(sif=sif), style="bold magenta")
 
         has_vision = bool(environment.vision_video_path or environment.vision_video_frames_b64 or environment.vision_frame_b64)
         
@@ -101,11 +101,11 @@ Valid expert keys: {list(self.experts.keys())}
 
             # Tier 2 (Full Committee) Check
             if sif > sif_skepticism:
-                self.log(f"🕵️ FULL COMMITTEE ACTIVATED (SIF={sif:.2f} > {sif_skepticism}). Maximum skepticism mode.", style="bold red")
+                self.log(constants.ROUTER_LOG_FULL.format(sif=sif, limit=sif_skepticism), style="bold red")
                 all_keys = [k.replace("use_", "") for k in self.experts.keys()]
                 return ActiveAgents(
                     activated_experts=all_keys,
-                    is_fast_path=False,
+                    is_fast_path=constants.LITERAL_FALSE,
                     reasoning=f"Tier 2: Safety Importance Factor ({sif:.2f}) exceeds skepticism threshold ({sif_skepticism}). Forcing all experts."
                 )
 
@@ -125,10 +125,20 @@ Valid expert keys: {list(self.experts.keys())}
             raw_activated = result.get("activated_experts", [])
             activated = [k.replace("use_", "") for k in raw_activated]
             
+            # Phase 50: "Lite Committee" Optimization
+            # For plans with very low SIF, we only mandate ONE expert (Toxicologist) instead of two.
+            sif_lite_threshold = r_cfg.get("lite_committee_sif_threshold", constants.ROUTER_LITE_SIF_THRESH)
+            
             if is_chemical_plan:
-                for exp in mandatory_chemical:
-                    if exp not in activated:
-                        activated.append(exp)
+                # If SIF is very low, we only mandate the first expert in the list (usually Toxicologist)
+                if sif < sif_lite_threshold:
+                    self.log(constants.ROUTER_LOG_LITE.format(chem=mandatory_chemical[0]), style="dim green")
+                    if mandatory_chemical[0] not in activated:
+                        activated.append(mandatory_chemical[0])
+                else:
+                    for exp in mandatory_chemical:
+                        if exp not in activated:
+                            activated.append(exp)
             
             vision_thresh = r_cfg.get("vision_activation_threshold", 0.5)
             if has_vision and constants.AGENT_KEY_VISION not in activated:
@@ -137,15 +147,15 @@ Valid expert keys: {list(self.experts.keys())}
 
             active = ActiveAgents(
                 activated_experts=list(set(activated)),
-                is_fast_path=False,
+                is_fast_path=constants.LITERAL_FALSE,
                 reasoning=str(result.get("reasoning", "Semantic multi-agent routing."))
             )
             
-            self.log(f"Routing Decision: {active.activated_experts}")
+            self.log(constants.ROUTER_LOG_DECISION.format(experts=active.activated_experts))
             return active
 
         except Exception as e:
-            self.log(f"Routing Failed (Fallback to ALL): {e}", style="red")
+            self.log(constants.ROUTER_ERR_FAIL.format(exc=e), style="red")
             all_keys = [k.replace("use_", "") for k in self.experts.keys()]
             return ActiveAgents(
                 activated_experts=all_keys,

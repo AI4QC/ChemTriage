@@ -87,7 +87,7 @@ Important rules:
         if environment is None:
             environment = EnvironmentContext()
 
-        self.log("Running physical simulation and thermodynamic analysis...")
+        self.log(constants.CHEM_LOG_SIM)
 
         # 1. Run physical simulation based on reagents and inferred descriptors
         steps_data = [
@@ -117,9 +117,9 @@ Important rules:
         confidence_score = math.exp(-coeff * mean_std_dev)
         
         if sim_results:
-            self.log(f"  Simulation detected {len(sim_results)} step(s) with physical hazards. Total Energy: {total_joules:.1f} J. Conf: {confidence_score:.2f}")
+            self.log(constants.CHEM_LOG_HAZARD.format(count=len(sim_results), energy=round(total_joules, 1), conf=round(confidence_score, 2)))
         else:
-            self.log(f"  Simulation returned no immediate physical heuristics violations. Total Energy: {total_joules:.1f} J. Conf: {confidence_score:.2f}")
+            self.log(constants.CHEM_LOG_PASS.format(energy=round(total_joules, 1), conf=round(confidence_score, 2)))
 
         # 2. Build prompt
         user_message = self._build_review_prompt(plan, sim_results, environment, previous_rejection_reasoning, total_joules)
@@ -156,19 +156,19 @@ Important rules:
                 agent_key=self.agent_key,
                 overall_risk=overall_risk,
                 issues=issues,
-                is_safe=parsed.get("is_safe", False),
+                is_safe=parsed.get("is_safe", constants.LITERAL_FALSE),
                 summary=parsed.get("summary", ""),
                 confidence_score=round(confidence_score, 2),
                 raw_response=raw,
             )
         except (AgentError, Exception) as exc:
-            self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
+            self.log(constants.CHEM_ERR_PARSE.format(exc=exc))
             report = SafetyReport(
                 agent_name=self.name,
                 agent_key=self.agent_key,
                 overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
                 issues=[],
-                is_safe=False,
+                is_safe=constants.LITERAL_FALSE,
                 summary=f"Simulation analysis could not be completed due to error: {exc}",
                 raw_response=raw,
             )
@@ -192,7 +192,7 @@ Important rules:
         # Removed local import for SynthesisPlan, now imported at the top
         plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
         env_json = environment.model_dump_json(indent=2)
-        sim_json = json.dumps(sim_results, indent=2, ensure_ascii=False)
+        sim_json = json.dumps(sim_results, indent=2, ensure_ascii=constants.LITERAL_FALSE)
 
         scale_cfg = self.physics_config.get("scale_thresholds", {})
         m_j = scale_cfg.get("micro_joules", constants.DEFAULT_MICRO_JOULES)
