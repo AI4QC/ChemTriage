@@ -1,4 +1,5 @@
-# 🧪 Chemist's Guide to ChemConsensus
+# 🧪 ChemConsensus: Chemist's Operations Guide
+[中文版](CHEMIST_GUIDE.zh.md)
 
 Welcome to ChemConsensus! This guide is designed for experimentalists, lab managers, and safety officers who want to use the system's safety features without diving into the source code.
 

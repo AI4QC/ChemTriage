@@ -1,5 +1,7 @@
 # 🧪 ChemConsensus: Lab Deployment Safety Mandate
 
+[中文版](SAFETY_MANDATE.zh.md)
+
 ## ⚠️ CRITICAL DISCLAIMER
 
 This system is an **Autonomous Safety Alignment Tool**. While it employs a multi-agent adversarial framework and physical physics simulation (Digital Twin), it is **NOT** a replacement for professional safety oversight.

@@ -1,5 +1,7 @@
 # 👑 ChemConsensus: Governance & Safety Policy Explainer
 
+[中文版](GOVERNANCE_EXPLAINER.zh.md)
+
 This document is intended for **Lab Managers, Safety Officers, and Principal Investigators**. It explains how to audit and adjust the safety "posture" of the autonomous lab without modifying the source code.
 
 ---
