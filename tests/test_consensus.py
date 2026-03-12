@@ -140,15 +140,15 @@ def _committee_patches(
         patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_rag_context", return_value={}),
         patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.acall_llm", return_value=inst_response),
         patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_reagent_data", return_value={}),
-        patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_search_data", return_value={}),
         patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_llm", return_value=logi_response),
         patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_ghs_data", return_value={}),
         patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_rag_data", return_value=[]),
         patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_physical_data", return_value={}),
         patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm", return_value=fire_response),
         patch("chemconsensus.agents.vision_guard.VisionGuardAgent.acall_multimodal_llm", return_value=SAFE_REPORT_JSON),
-        patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_anthropic", return_value=arbiter_response),
+        patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_llm", return_value=arbiter_response),
         patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
+        patch("chemconsensus.agents.calibration.SafetyCalibrationAgent.arun", return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}}),
     ]
 
 
@@ -187,7 +187,6 @@ class TestConsensusProtocol:
         inst_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.acall_llm",
                            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
         gather_logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_reagent_data", return_value={})
-        search_logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_search_data", return_value={})
         logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_llm",
                            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
                            
@@ -201,15 +200,16 @@ class TestConsensusProtocol:
         router_patch = patch("chemconsensus.agents.router.RouterAgent.acall_llm", return_value=json.dumps({"reasoning": "mock", "use_toxicologist": True, "use_chemical_engineer": True, "use_instrument_manager": True, "use_logistics_manager": True, "use_fire_safety": True, "use_vision_guard": False}))
 
         # Arbiter REJECTS in round 1 because of HIGH_RISK_REPORT_JSON, then APPROVES in round 2.
-        arb_patch = patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_anthropic",
+        arb_patch = patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_llm",
                           side_effect=[REJECT_DECISION_JSON, APPROVE_DECISION_JSON])
         cache_patch = patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None)
+        cal_patch = patch("chemconsensus.agents.calibration.SafetyCalibrationAgent.arun", return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}})
 
         all_patches = [
             plan_patch, gather_tox_patch, tox_patch, chem_patch, inst_equip_patch, inst_patch, 
-            gather_logi_patch, search_logi_patch, logi_patch, 
+            gather_logi_patch, logi_patch, 
             gather_fire_ghs_patch, gather_fire_rag_patch, gather_fire_phys_patch, fire_patch,
-            vision_patch, router_patch, arb_patch, cache_patch
+            vision_patch, router_patch, arb_patch, cache_patch, cal_patch
         ]
         for p in all_patches:
             p.start()
@@ -300,8 +300,8 @@ class TestConsensusProtocol:
             assert isinstance(result, ConsensusResult)
             assert result.decision == ConsensusDecision.APPROVE
             assert len(result.safety_reports) >= 1  # at least 1 round
-            merged = result.safety_reports[-1]
-            assert "Fire Safety Specialist" in merged.summary
+            agent_names = [report.agent_name for report in result.safety_reports]
+            assert "🔥 FireSafety" in agent_names
         finally:
             for p in patches:
                 p.stop()

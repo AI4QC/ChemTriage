@@ -305,6 +305,7 @@ If "Historical Accident Reports" are provided in the context:
             decision = ConsensusResult(
                 decision=decision_val,
                 rounds_taken=1,
+                final_plan=plan,
                 arbiter_reasoning=parsed.get("reasoning", "Standard consensus protocol."),
                 human_alert_message=parsed.get("human_alert_message", "No immediate human intervention required."),
                 risk_entropy_score=round(risk_entropy, 3),
@@ -319,6 +320,7 @@ If "Historical Accident Reports" are provided in the context:
             decision = ConsensusResult(
                 decision="escalate",
                 rounds_taken=1,
+                final_plan=plan,
                 arbiter_reasoning=f"Critical system failure in Arbiter parsing: {exc}",
                 human_alert_message="CRITICAL: Arbiter reasoning engine failed. Manual override required.",
                 risk_entropy_score=1.0,
@@ -361,8 +363,9 @@ If "Historical Accident Reports" are provided in the context:
             return ConsensusResult(
                 decision=parsed.get("decision", "escalate"),
                 rounds_taken=1,
+                final_plan=plan,
                 arbiter_reasoning=parsed.get("reasoning", "Jury review failed to provide reasoning."),
                 human_alert_message=parsed.get("human_alert_message", "Jury review triggered escalation.")
             )
         except:
-            return ConsensusResult(decision="escalate", rounds_taken=1, arbiter_reasoning="Jury parsing failure.")
+            return ConsensusResult(decision="escalate", rounds_taken=1, final_plan=plan, arbiter_reasoning="Jury parsing failure.")

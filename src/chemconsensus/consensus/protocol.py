@@ -39,6 +39,7 @@ from chemconsensus.models.schemas import (
     ZoneStatus,
     SentinelStatus,
     PhysicsConfidence,
+    ActiveAgents,
 )
 from chemconsensus.tools.reagent_cache import ReagentCache
 from chemconsensus.tools.simulator import run_simulation
@@ -104,7 +105,7 @@ class ConsensusProtocol:
         self.reputation_manager.initialize_agents(agent_keys)
         
         # Phase 48: Resource Management
-        self.cache: ReagentCache | None = None
+        self.reagent_cache: ReagentCache | None = None
         
         # Phase 1 Optimization: State Machine Orchestrator
         self.orchestrator = StateMachineOrchestrator(self)
@@ -319,17 +320,24 @@ class ConsensusProtocol:
             decision = ConsensusDecision.ESCALATE
             reasoning = veto_reasoning
             alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
+            result = ConsensusResult(
+                decision=decision,
+                rounds_taken=1,
+                arbiter_reasoning=reasoning,
+                human_alert_message=alert_msg
+            )
         else:
             if self.demo_mode:
-                decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self._mock_arbiter_review(plan, merged_report, 1, 1)
+                result = await self._mock_arbiter_review(plan, merged_report, 1, 1)
             else:
-                decision, reasoning, alert_msg, revision_directive, scorecard, entropy, actions = await self.arbiter.arun(
+                result = await self.arbiter.arun(
                     plan=plan,
                     environment=environment,
                     safety_reports=merged_report.sub_reports,
                     round_num=1,
                     max_rounds=1
                 )
+            decision, reasoning, alert_msg = result.decision, result.arbiter_reasoning, result.human_alert_message
 
         # Phase 18: Apply Trust-Weighted Arbitration (TWA)
         decision, reasoning, alert_msg = self._apply_trust_weighted_arbitration(
@@ -347,14 +355,15 @@ class ConsensusProtocol:
             decision=decision,
             rounds_taken=1,
             final_plan=plan,
-            safety_scorecard=scorecard,
-            risk_entropy_score=entropy,
+            safety_scorecard=result.safety_scorecard if hasattr(result, 'safety_scorecard') else {},
+            risk_entropy_score=result.risk_entropy_score if hasattr(result, 'risk_entropy_score') else 0.0,
             overall_confidence=merged_report.confidence_score,
             safety_reports=reports,
             arbiter_reasoning=reasoning,
             human_alert_message=alert_msg,
             telemetry_history=[vars(h) for h in self.iot_orchestrator.digital_twin.history]
         )
+
 
     # ── Safety Committee ──────────────────────────────────────────
 
@@ -427,7 +436,7 @@ class ConsensusProtocol:
             # Phase 9: Dynamic Safety Calibration (Magic Number Elimination)
             # Use pre-calculated calibration from the main loop
             if calibration:
-                dynamic_sif = cal_result.get("dynamic_sif", 0.5)
+                dynamic_sif = calibration.get("dynamic_sif", 0.5)
 
             try:
                 # Update environment with latest digital twin telemetry for agent context
@@ -646,13 +655,13 @@ class ConsensusProtocol:
         if reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < 3:
             console.print("  [Whistlestop] Verified against external registry. Applying expedited review.")
             expedited = SafetyReport(
-                expedited.is_safe = False
-                expedited.issues.append(SafetyIssue(
-                    description=f"CRITICAL: Sensor blindness detected. Fume hood status is {status.value}.",
-                    risk_level=RiskLevel.CRITICAL,
-                    location=SpatialZone.FUME_HOOD,
-                    recommendation="Abort."
-                ))
+                agent_name="Whistlestop",
+                agent_key="whistlestop_bypass",
+                overall_risk=RiskLevel.LOW,
+                issues=[],
+                is_safe=True,
+                summary="Verified against external registry. No hazardous reagents detected."
+            )
             return [expedited]
 
         raw = MockLLM.generate_safety_report(plan_json, env_json)

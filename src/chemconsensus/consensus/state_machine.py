@@ -240,7 +240,12 @@ class ArbitrationState(BaseState):
                     arbiter_reasoning=reasoning,
                     human_alert_message=alert_msg,
                     rounds_taken=state_context.round_num,
-                    physics_confidence=state_context.physics_confidence
+                    physics_confidence=state_context.physics_confidence,
+                    final_plan=state_context.plan,
+                    safety_reports=state_context.reports,
+                    safety_scorecard=arb_result.safety_scorecard if hasattr(arb_result, 'safety_scorecard') else {},
+                    risk_entropy_score=arb_result.risk_entropy_score if hasattr(arb_result, 'risk_entropy_score') else 0.0,
+                    overall_confidence=state_context.combined_report.confidence_score if state_context.combined_report else 1.0
                 )
             else:
                 state_context.decision_result.decision = decision
@@ -248,6 +253,12 @@ class ArbitrationState(BaseState):
                 state_context.decision_result.human_alert_message = alert_msg
                 state_context.decision_result.physics_confidence = state_context.physics_confidence
                 state_context.decision_result.rounds_taken = state_context.round_num
+                state_context.decision_result.final_plan = state_context.plan
+                state_context.decision_result.safety_reports = state_context.reports
+                if hasattr(arb_result, 'safety_scorecard'):
+                    state_context.decision_result.safety_scorecard = arb_result.safety_scorecard
+                if hasattr(arb_result, 'risk_entropy_score'):
+                    state_context.decision_result.risk_entropy_score = arb_result.risk_entropy_score
 
             if decision == ConsensusDecision.APPROVE:
                 return ConsensusState.SUCCESS
