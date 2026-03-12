@@ -29,6 +29,8 @@ class AgentRegistry:
         from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
         from chemconsensus.agents.fire_safety import FireSafetyAgent
         from chemconsensus.agents.vision_guard import VisionGuardAgent
+        from chemconsensus.agents.red_team import RedTeamAgent
+        from chemconsensus.agents.calibration import SafetyCalibrationAgent
 
         self.register("toxicologist", ToxicologistAgent)
         self.register("chemical_engineer", ChemicalEngineerAgent)
@@ -36,6 +38,8 @@ class AgentRegistry:
         self.register("logistics_manager", LogisticsManagerAgent)
         self.register("fire_safety", FireSafetyAgent)
         self.register("vision_guard", VisionGuardAgent)
+        self.register("red_team", RedTeamAgent)
+        self.register("safety_calibration", SafetyCalibrationAgent)
 
     def register(self, key: str, agent_cls: Type[BaseAgent]):
         """Register a new expert agent."""

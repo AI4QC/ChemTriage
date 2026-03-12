@@ -2,7 +2,7 @@
 
 import logging
 import asyncio
-from typing import Any
+from typing import Any, Optional
 
 from rich.console import Console
 from rich.panel import Panel
@@ -14,11 +14,10 @@ from chemconsensus.consensus.orchestrator import IoTOrchestrator
 from chemconsensus.consensus.notifier import AlertDispatcher
 from chemconsensus.agents.arbiter import ArbiterAgent
 from chemconsensus.agents.base import AgentError, BaseAgent
-from chemconsensus.agents.planner import PlannerAgent
-from chemconsensus.agents.router import RouterAgent
 from chemconsensus.agents.calibration import SafetyCalibrationAgent
 from chemconsensus.agents.corrector import SelfCorrectionAgent
 from chemconsensus.agents.registry import AgentRegistry
+from chemconsensus.consensus.state_machine import StateMachineOrchestrator, StateContext, ConsensusState
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
     ActiveAgents,
@@ -35,6 +34,7 @@ from chemconsensus.models.schemas import (
     SpatialZone,
     ZoneStatus,
     SentinelStatus,
+    PhysicsConfidence,
 )
 from chemconsensus.tools.reagent_cache import ReagentCache
 from chemconsensus.tools.simulator import run_simulation
@@ -110,6 +110,9 @@ class ConsensusProtocol:
         
         # Phase 48: Resource Management
         self.cache: ReagentCache | None = None
+        
+        # Phase 1 Optimization: State Machine Orchestrator
+        self.orchestrator = StateMachineOrchestrator(self)
 
     def log(self, message: str, style: str = "bold") -> None:
         """Utility for protocol-level logging with rich formatting."""
@@ -186,22 +189,21 @@ class ConsensusProtocol:
             )
         )
 
-        # Phase 0: Budget Governance
-        console.rule("[bold cyan]Phase 0: Budget Governance[/bold cyan]")
-        budget_ok, budget_msg = self.budget_manager.check_estimate(instruction, environment)
-        
-        if not budget_ok:
-             console.print(f"  [bold red]🚨 {budget_msg}[/bold red]")
-             return ConsensusResult(
-                 decision=ConsensusDecision.ESCALATE,
-                 rounds_taken=0,
-                 final_plan=None,
-                 arbiter_reasoning=f"Consensus aborted: {budget_msg}",
-                 human_alert_message="BUDGET LIMIT REACHED: Safety audit aborted to prevent excessive API charges.",
-                 estimated_cost_usd=0.0 # Could fetch from budget_manager if needed
-             )
-        
         console.print(f"  [green]{budget_msg}[/green]")
+
+        # Phase 1: State Machine Execution
+        state_context = StateContext(instruction, environment)
+        final_state = await self.orchestrator.run(state_context)
+        
+        if final_state in [ConsensusState.SUCCESS, ConsensusState.ESCALATION]:
+            return state_context.decision_result
+        
+        return ConsensusResult(
+            decision=ConsensusDecision.ESCALATE,
+            rounds_taken=state_context.round_num,
+            arbiter_reasoning="Consensus aborted or reached a terminal error state.",
+            human_alert_message=f"SYSTEM ABORT: {state_context.error or 'The consensus process was terminated abruptly.'}"
+        )
 
         # Phase 1: Planner generates initial plan
         console.rule("[bold cyan]Phase 1: Plan Generation[/bold cyan]")
@@ -985,7 +987,8 @@ class ConsensusProtocol:
         decision: ConsensusDecision, 
         reasoning: str, 
         alert_msg: str, 
-        merged_report: SafetyReport
+        merged_report: SafetyReport,
+        physics_confidence: Optional[PhysicsConfidence] = None
     ) -> tuple[ConsensusDecision, str, str]:
         """Modulate the arbiter's decision based on sensor confidence and risk (Phase 18/46)."""
         confidence = merged_report.confidence_score
@@ -1025,6 +1028,12 @@ class ConsensusProtocol:
         
         # Threshold modulation
         twa_skeptic = p_params.get("twa_skepticism_threshold", constants.DEFAULT_ENTROPY_THRESHOLD)
+        
+        # [Phase 2] Incorporate Physics Confidence into skepticism
+        if physics_confidence and physics_confidence.overall_score < 0.8:
+             self.log(f"‼ LIBERAL BIAS DETECTED: Physics confidence is low ({physics_confidence.overall_score:.2f}). Increasing TWA skepticism.", style="bold red")
+             twa_skeptic += 0.15
+
         if decision == ConsensusDecision.APPROVE:
             if (confidence < twa_skeptic or is_blind) and risk in [RiskLevel.MEDIUM, RiskLevel.HIGH, RiskLevel.CRITICAL]:
                   return (
@@ -1035,7 +1044,7 @@ class ConsensusProtocol:
         
         return decision, reasoning, alert_msg
 
-    def _update_reputations(self, reports: list[SafetyReport], final_decision: ConsensusDecision):
+    def _update_reputations(self, reports: list[SafetyReport], final_decision: ConsensusDecision, physics_confidence: Optional[PhysicsConfidence] = None):
         """Phase 46: Update agent reputation based on alignment with the final decision."""
         for r in reports:
             agent_key = r.agent_key
