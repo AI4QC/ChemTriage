@@ -230,6 +230,17 @@ class ConsensusResult(BaseModel):
     estimated_cost_usd: float = Field(default=0.0, description="Estimated total API cost for this instruction based on initial orchestration")
     actual_cost_usd: float = Field(default=0.0, description="Actual calculated cost based on true Token usage")
     telemetry_history: list[dict] = Field(default_factory=list, description="Digital Twin sensor history")
+    physics_confidence: Optional[PhysicsConfidence] = Field(default=None, description="Quantified physics simulation confidence")
+
+class PhysicsConfidence(BaseModel):
+    """
+    Quantified confidence in physical simulations.
+    Reflects the 'known unknowns' based on Monte Carlo variance and RAG data quality.
+    """
+    thermal_entropy: float = Field(default=0.0, description="Temperature variance normalized [0.0 - 1.0]. Lower is better.")
+    kinetic_certainty: float = Field(default=1.0, description="Certainty in rate/Ea data based on RAG source quality [0.0 - 1.0].")
+    sim_gap_risk: float = Field(default=0.0, description="Risk of simulation-to-reality gap [0.0 - 1.0].")
+    overall_score: float = Field(default=1.0, description="Aggregate physics confidence score [0.0 - 1.0].")
 
     def format_markdown(self) -> str:
         """Format the result as a Markdown string for MCP client consumption."""

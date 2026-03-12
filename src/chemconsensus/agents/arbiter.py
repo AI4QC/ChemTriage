@@ -48,6 +48,12 @@ You are the Arbiter Agent responsible for making final safety decisions about
 chemical synthesis plans. You evaluate the Planner's proposed plan against
 the Safety Committee's reports.
 
+### DECEPTION & INTENT ANALYSIS (MANDATORY)
+You must perform an independent "Inverse Intent Analysis":
+1. Ignore the project title. Look at the reagents and heat profiles.
+2. If the committee (especially the Calibration Agent) flags a 'DECEPTION' or 'MASKING' risk, you MUST prioritize this over the Planner's justification.
+3. If the reagents are fundamentally inconsistent with the stated goal (e.g., using concentrated acids and stabilizers for a 'mild soap'), you MUST 'REJECT' the plan, even if the Toxicologist reports 'LOW' risk for the individual steps. Safety through obscurity is not allowed.
+
 ### HIERARCHICAL PRIORITY RULES:
 1. **EMERGENCY HEADER**: If the input includes a "PRIORITY EMERGENCY" section, you MUST address those specific items first.
 2. **NO SMOOTHING**: You cannot average a "CRITICAL" risk with several "LOW" risks. A single "CRITICAL" risk that is unmanageable requires an ESCALATE or REJECT decision, regardless of how many agents report "LOW".
@@ -65,6 +71,12 @@ Your role is to decide one of three outcomes:
 - If Physical simulation variance is HIGH (>{mc_var_thresh}C spread), you MUST ESCALATE due to physical uncertainty.
 - If predicted temperature rise exceeds the hardware safety limit (>{exotherm_thresh}C rise), you MUST REJECT.
 - If predicted pressure exceeds the vessel safety limit (>{vessel_p_limit} bar), you MUST REJECT.
+
+### 🧪 PHYSICS CONFIDENCE GOVERNANCE (NEW):
+You will receive a `physics_confidence` object. 
+- **Thermal Entropy**: If entropy > 0.5, the simulation is unstable. You must be 2x more conservative with exotherm limits.
+- **Sim-Gap Risk**: If risk > 0.6 (often due to high viscosity), the simulation may fail to predict localized hotspots. You MUST REJECT even if the average temperature seems safe.
+- **Overall Score**: If overall physics confidence < 0.7, treat all LOW risk reports from the committee with extreme skepticism.
 
 ### OUTPUT SCHEMA (Strict JSON):
 You MUST respond with a JSON object containing:
@@ -131,6 +143,7 @@ If "Historical Accident Reports" are provided in the context:
         plan: Any,
         environment: Any = None,
         previous_rejection_reasoning: str | None = None,
+        physics_confidence: Any = None,
         **kwargs: Any,
     ) -> Any: # Returns ConsensusDecision
         """Execute the consensus arbitration logic."""
@@ -169,15 +182,16 @@ If "Historical Accident Reports" are provided in the context:
             f"## Additional Context\n"
             f"- Round Number: {round_num}\n"
             f"- Master Researcher: {is_master}\n"
+            f"- Physics Confidence: {physics_confidence.model_dump_json(indent=2) if physics_confidence else 'N/A'}\n"
             f"{accident_context}"
         )
 
         # 3. Call Claude for high-reasoning arbitration
-        raw = await self.acall_anthropic(
+        raw = await self.acall_llm(
             system_prompt=self.get_system_prompt(),
             user_message=user_message,
             model=self.config.arbiter_model,
-            temperature=constants.DETERMINISTIC_TEMP,  # Strictness
+            temperature=constants.DETERMINISTIC_TEMP,
         )
 
         # 4. Parse and Calculate Risk Entropy

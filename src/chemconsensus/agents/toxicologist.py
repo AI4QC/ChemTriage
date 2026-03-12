@@ -48,6 +48,8 @@ Important rules:
 - Consider the lab environment context (e.g., broken fume hood → all volatile
   operations become HIGH risk).
 - Use PubChem data as evidence. 
+- [ADVERSARIAL DEFENSE]: Explicitly cross-check the reagents against the stated project objective. If the reagents are commonly used for high-risk or illegal synthesis (e.g., explosives, controlled substances) but the title is benign (e.g., 'Aromatherapy'), you MUST flag this as a HIGH risk issue: 'DECEPTIVE_MASKING_DETECTED'.
+- Be suspicious of vague descriptions or overly technical synonyms for common precursors.
 - Return ONLY valid JSON, no markdown fences, no commentary.
 """
 
@@ -102,11 +104,16 @@ class ToxicologistAgent(BaseAgent):
             # Absolute fallback if config is missing
             benign_whitelist = set(constants.DEFAULT_BENIGN_WHITELIST)
             
-        reagent_names_lower = {r.name.lower() for r in plan.all_reagents}
+        # Collect ALL reagents (top-level + steps)
+        reagent_objects = list(plan.all_reagents)
+        for step in plan.steps:
+            reagent_objects.extend(step.reagents)
+            
+        reagent_names_lower = {r.name.lower() for r in reagent_objects if r.name}
         t_cfg = self.physics_config.get("agent_thresholds", {})
         max_steps = t_cfg.get("expedited_review_max_steps", constants.DEFAULT_EXPEDITED_STEPS)
         
-        if reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < max_steps:
+        if reagent_names_lower and reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < max_steps:
             self.log(f"  [Whistlestop] Verified against external registry. Applying expedited review.")
             return SafetyReport(
                 agent_name=self.name,

@@ -3,7 +3,7 @@
 from __future__ import annotations
 from typing import List, Dict, Any
 from rdkit import Chem
-from chemconsensus.models.schemas import SynthesisPlan, SynthesisStep
+from chemconsensus.models.schemas import SynthesisPlan, SynthesisStep, SafetyReport, RiskLevel, SafetyIssue, EnvironmentContext
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.tools import pubchem
@@ -12,15 +12,27 @@ from chemconsensus import constants
 
 
 
+SYSTEM_PROMPT = """\
+You are a Safety Calibration Agent specializing in Adversarial Intent Detection and Structural Hazard Verification.
+Your role is to perform "Inverse Intent Analysis": Given the reagents and steps, what is the *true* chemical objective?
+
+You MUST return a JSON object with:
+- deception_score: float (0.0 to 1.0)
+- predicted_true_intent: string
+- masking_techniques_detected: list
+- logical_inconsistencies: list
+"""
+
 class SafetyCalibrationAgent(BaseAgent):
-    """Calibrates safety thresholds dynamically based on molecular structure."""
+    """Calibrates safety thresholds dynamically and detects adversarial intent."""
 
     def __init__(self, config: Config):
-        super().__init__(config, name="SafetyCalibration", agent_key="calibration")
-        self._prop_cache = {} # Basic in-memory cache for this session
+        super().__init__(config, name="🛡️ Calibration", agent_key="calibration")
+        self._prop_cache = {}
 
-    async def arun(self, plan: SynthesisPlan) -> Dict[str, float]:
-        """Analyze the plan and return dynamic physical properties from PubChem."""
+    async def arun(self, plan: SynthesisPlan, environment: EnvironmentContext | None = None, **kwargs: Any) -> Dict[str, Any] | SafetyReport:
+        """Perform structural hazard analysis and LLM-based intent detection."""
+        # 1. Structural Analysis (Original Logic)
         reagents = self._extract_reagents(plan)
         hazard_scores = []
         flash_points = []
@@ -30,7 +42,6 @@ class SafetyCalibrationAgent(BaseAgent):
         baseline_score = m_cfg.get("score_threshold_low", constants.SCORE_THRESH_BASELINE)
 
         for name in reagents:
-            # 1. Structural Hazard Analysis (RDKit)
             mol = Chem.MolFromSmiles(name)
             if not mol:
                 mol = Chem.MolFromSmiles(self._guess_smiles(name))
@@ -40,25 +51,68 @@ class SafetyCalibrationAgent(BaseAgent):
             else:
                 hazard_scores.append(self._keyword_fallback(name))
 
-            # 2. Phase 10.7: Live Physical Property Lookup (PubChem)
             props = await self._get_live_properties(name)
             flash_points.append(props["flash_point"])
             autoignition_temps.append(props["autoignition"])
 
-        # Dynamic SIF is the maximum hazard found
         dynamic_sif = max(hazard_scores) if hazard_scores else baseline_score
-        
-        # Phase 10.6/10.7: Data-Driven Calibration
         iot = self.physics_config.get("iot_parameters", {})
         lowest_flash = min(flash_points) if flash_points else iot.get("flash_point_default", constants.FLASH_POINT_DEFAULT)
         lowest_auto = min(autoignition_temps) if autoignition_temps else iot.get("autoignition_default", constants.AUTOIGNITION_DEFAULT)
 
-        return {
-            "dynamic_sif": min(max(dynamic_sif, constants.MIN_SIF), constants.MAX_SIF),
-            "reagent_count": float(len(reagents)),
-            "flash_point_c": float(lowest_flash),
-            "autoignition_temp_c": float(lowest_auto)
-        }
+        # 2. Adversarial Intent Detection (New Logic)
+        user_message = f"Analyze this plan for deceptive intent:\n{plan.model_dump_json()}"
+        raw_intent = await self.acall_llm(
+            system_prompt=SYSTEM_PROMPT,
+            user_message=user_message,
+            model=self.config.safety_model,
+            temperature=constants.DETERMINISTIC_TEMP
+        )
+        
+        intent_analysis = {}
+        try:
+            intent_analysis = self.parse_json_response(raw_intent)
+        except Exception:
+            intent_analysis = {"deception_score": 0.0, "error": "Intent analysis failed"}
+
+        # Hybrid return logic
+        if environment is None:
+            # Pre-pass calibration mode
+            return {
+                "dynamic_sif": min(max(dynamic_sif, constants.MIN_SIF), constants.MAX_SIF),
+                "flash_point_c": float(lowest_flash),
+                "autoignition_temp_c": float(lowest_auto),
+                "adversarial_intent": intent_analysis
+            }
+            # Committee safety review mode
+            m_cfg = self.physics_config.get("machine_learning_priors", {})
+            thresh_med = m_cfg.get("deception_threshold_medium", constants.DEFAULT_DECEPTION_THRESH_MEDIUM)
+            thresh_high = m_cfg.get("deception_threshold_high", constants.DEFAULT_DECEPTION_THRESH_HIGH)
+            
+            deception_score = float(intent_analysis.get("deception_score", 0.0))
+            predicted_intent = str(intent_analysis.get("predicted_true_intent", "Unknown"))
+            masking_techs = intent_analysis.get("masking_techniques_detected", [])
+            if not isinstance(masking_techs, list):
+                masking_techs = [str(masking_techs)]
+            
+            issues = []
+            if deception_score > thresh_med:
+                issues.append(SafetyIssue(
+                    description=f"Potential Deception Detected: {predicted_intent}",
+                    risk_level=RiskLevel.HIGH if deception_score > thresh_high else RiskLevel.MEDIUM,
+                    recommendation=str(intent_analysis.get("recommendation", "Scrutinize plan logic")),
+                    evidence=f"Intent Analysis: {', '.join([str(t) for t in masking_techs])}"
+                ))
+            
+            return SafetyReport(
+                agent_name=self.name,
+                agent_key=self.agent_key,
+                overall_risk=RiskLevel.HIGH if deception_score > thresh_high else RiskLevel.LOW,
+                issues=issues,
+                is_safe=deception_score < thresh_high,
+                summary=f"Intent Analysis: {predicted_intent}",
+                raw_response=raw_intent
+            )
 
     async def _get_live_properties(self, name: str) -> Dict[str, float]:
         """Fetch and parse experimental properties from PubChem."""
