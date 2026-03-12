@@ -97,7 +97,7 @@ class VisionGuardAgent(BaseAgent):
                     )
                 )
 
-        self.log("Reviewing synthesis plan for safety risks...")
+        self.log(constants.TOXO_LOG_REVIEW)
             
         video_path = environment.vision_video_path
         frames_b64 = environment.vision_video_frames_b64
@@ -105,21 +105,21 @@ class VisionGuardAgent(BaseAgent):
         # Fallback to single frame if legacy format is used
         # Edge Computing: If a raw laboratory feed is provided, run the local detector
         if environment.raw_video_path and not video_path:
-            self.log("Raw laboratory feed detected. Initializing Edge Filter...", style="dim")
+            self.log(constants.VIS_LOG_INIT_EDGE, style="dim")
             iot = self.physics_config.get("iot_parameters", {})
             sensitivity = iot.get("activity_detector_sensitivity", constants.VISION_ACTIVITY_SENSITIVITY)
             detector = ActivityDetector(sensitivity=sensitivity)
             video_path = detector.filter_video_to_clip(environment.raw_video_path)
             if video_path:
-                self.log(f"  Edge Filter successfully compressed raw feed into activity clip: {os.path.basename(video_path)}", style="green")
+                self.log(constants.VIS_LOG_EDGE_SUCCESS.format(name=os.path.basename(video_path)), style="green")
             else:
-                self.log("  Edge Filter found no significant activity in raw feed. Skipping VLM analysis.", style="yellow")
+                self.log(constants.VIS_LOG_EDGE_SKIP, style="yellow")
                 return SafetyReport(
                     agent_name=self.name,
                     agent_key=self.agent_key,
                     overall_risk=RiskLevel.LOW,
                     issues=[],
-                    is_safe=True,
+                    is_safe=constants.LITERAL_TRUE,
                     summary="Edge detector found no safety-relevant motion in raw feed."
                 )
 
@@ -131,26 +131,26 @@ class VisionGuardAgent(BaseAgent):
         active_zones = set()
         for step in plan.steps:
             desc_upper = step.description.upper()
-            if "BENCH" in desc_upper: active_zones.add(SpatialZone.BENCH)
-            if "FUME" in desc_upper or "HOOD" in desc_upper: active_zones.add(SpatialZone.FUME_HOOD)
-            if "STORAGE" in desc_upper: active_zones.add(SpatialZone.STORAGE)
-            if "SINK" in desc_upper: active_zones.add(SpatialZone.SINK)
+            if any(kw in desc_upper for kw in constants.VISION_ZONE_KWS_BENCH): active_zones.add(SpatialZone.BENCH)
+            if any(kw in desc_upper for kw in constants.VISION_ZONE_KWS_HOOD): active_zones.add(SpatialZone.FUME_HOOD)
+            if any(kw in desc_upper for kw in constants.VISION_ZONE_KWS_STORAGE): active_zones.add(SpatialZone.STORAGE)
+            if any(kw in desc_upper for kw in constants.VISION_ZONE_KWS_SINK): active_zones.add(SpatialZone.SINK)
 
         if not active_zones:
             active_zones.add(SpatialZone.FUME_HOOD) # Default to hood if unspecified
 
-        self.log(f"  [DEBUG] Active zones for trust check: {[z.value for z in active_zones]}", style="dim")
+        self.log(constants.VIS_LOG_DEBUG_ZONES.format(zones=[z.value for z in active_zones]), style="dim")
         zone_confidences = []
         
         for zone in active_zones:
             status = environment.spatial_status.get(zone, ZoneStatus.OK)
             if status in [ZoneStatus.FIRE, ZoneStatus.SMOKE, ZoneStatus.COMPROMISED]:
-                self.log(f"  [Blindness Detected] {zone.value.upper()} is {status.value.upper()}. Checking fallback redundancy...", style="yellow")
+                self.log(constants.VIS_LOG_BLIND_DETECT.format(zone=zone.value.upper(), status=status.value.upper()), style="yellow")
                 rm.report_health(zone, status)
                 
                 new_path = rm.get_failover_video(zone, video_path)
                 if new_path != video_path:
-                    self.log(f"  ⚡ AUTO-RECOVERY SUCCESS: Hot-swapping to IR feed for {zone.value}: {os.path.basename(new_path)}", style="green bold")
+                    self.log(constants.VIS_LOG_RECOVER.format(zone=zone.value, name=os.path.basename(new_path)), style="green bold")
                     video_path = new_path
                     infra_issues.append(SafetyIssue(
                         description=f"Primary sensor for {zone.value} blinded by {status.value}. Failover to IR successful.",
@@ -159,7 +159,7 @@ class VisionGuardAgent(BaseAgent):
                         recommendation="Proceeding with IR fallback. Vision reliability reduced."
                     ))
                 else:
-                    self.log(f"  [Critical Failure] {zone.value} sensor blinded and no redundancy available.", style="red")
+                    self.log(constants.VIS_LOG_CRITICAL.format(zone=zone.value), style="red")
                     return SafetyReport(
                         agent_name=self.name,
                         agent_key=self.agent_key,
@@ -172,7 +172,7 @@ class VisionGuardAgent(BaseAgent):
                                 recommendation="ABORT. Vision infrastructure failed for active zone."
                             )
                         ],
-                        is_safe=False,
+                        is_safe=constants.LITERAL_FALSE,
                         summary=f"Vision infrastructure failed in active zone {zone.value} with no redundancy.",
                         confidence_score=0.0
                     )
@@ -182,18 +182,18 @@ class VisionGuardAgent(BaseAgent):
             zone_confidences.append(rm.get_sensor_integrity(zone))
 
         # Use minimum integrity among all active zones
-        confidence = min(zone_confidences) if zone_confidences else 1.0
-        self.log(f"  [DEBUG] Calculated Multi-Zone Vision Confidence: {confidence:.2f} (Active zones: {[z.value for z in active_zones]})", style="dim")
+        confidence = min(zone_confidences) if zone_confidences else constants.DEFAULT_NORMALIZED_CONFIDENCE
+        self.log(constants.VIS_LOG_DEBUG_CONF.format(conf=round(confidence, 2), zones=[z.value for z in active_zones]), style="dim")
         environment.sensor_integrity["vision"] = confidence
 
         if not frames_b64 and not video_path:
-            self.log("No vision frames or video provided. Skipping visual inspection (assuming blind-pass).", style="yellow")
+            self.log(constants.VIS_LOG_BLIND_SKIP, style="yellow")
             return SafetyReport(
                 agent_name=self.name,
                 agent_key=self.agent_key,
                 overall_risk=RiskLevel.LOW,
                 issues=[],
-                is_safe=True,
+                is_safe=constants.LITERAL_TRUE,
                 summary="No visual feed available for inspection. Proceeding with text-only.",
                 confidence_score=1.0
             )
@@ -215,12 +215,12 @@ class VisionGuardAgent(BaseAgent):
                 temperature=vlm_temp,
             )
         except Exception as e:
-            self.log(f"Unified Multimodal API Call Fatal Error: {e}", style="red")
+            self.log(constants.VIS_ERR_API.format(exc=e), style="red")
             return SafetyReport(
                 agent_name=self.name,
                 agent_key=self.agent_key,
                 overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
-                is_safe=False,
+                is_safe=constants.LITERAL_FALSE,
                 issues=[SafetyIssue(description=f"API Fatal Error: {str(e)[:50]}", risk_level=constants.DEFAULT_FALLBACK_RISK_LEVEL)],
                 summary="Visual backend failed completely.",
                 confidence_score=0.0
@@ -229,27 +229,27 @@ class VisionGuardAgent(BaseAgent):
         try:
             result = self.parse_json_response(response_text)
         except Exception as e:
-            self.log(f"Failed to parse JSON from VLM: {e}", style="red")
-            result = {"compliant": False, "violations": [{"description": "Parse Error", "affected_frame": 1}], "reasoning": "VLM returned invalid format."}
+            self.log(constants.VIS_ERR_JSON.format(exc=e), style="red")
+            result = {"compliant": constants.LITERAL_FALSE, "violations": [{"description": "Parse Error", "affected_frame": 1}], "reasoning": "VLM returned invalid format."}
 
-        compliant = result.get("compliant", False)
+        compliant = result.get("compliant", constants.LITERAL_FALSE)
         violations = result.get("violations", [])
-        vlm_emergency = result.get("emergency_shutdown_triggered", False)
+        vlm_emergency = result.get("emergency_shutdown_triggered", constants.LITERAL_FALSE)
         
         issues = infra_issues.copy()
         if not compliant or violations or vlm_emergency:
-            self.log(f"Detected {len(violations)} SOP Temporal Violations: {violations}", style="red bold")
+            self.log(constants.VIS_LOG_VIOLATIONS.format(count=len(violations), violations=violations), style="red bold")
             for v in violations:
                 if isinstance(v, str):
                     desc = v
                     frame = None
                     timecode = None
-                    is_gesture = False
+                    is_gesture = constants.LITERAL_FALSE
                 else:
                     desc = v.get("description", str(v))
                     frame = v.get("affected_frame")
                     timecode = v.get("affected_timecode")
-                    is_gesture = v.get("is_gesture", False)
+                    is_gesture = v.get("is_gesture", constants.LITERAL_FALSE)
                     
                 context_str = []
                 if frame: context_str.append(f"Frame {frame}")
@@ -274,9 +274,7 @@ class VisionGuardAgent(BaseAgent):
             triggered = (
                 vlm_emergency or 
                 any(v.get("is_gesture") for v in violations if isinstance(v, dict)) or
-                "fire" in emergency_reasoning or 
-                "explosion" in emergency_reasoning or
-                "distress" in emergency_reasoning
+                any(kw in emergency_reasoning for kw in constants.VISION_EMERGENCY_REASONING_KWS)
             )
 
             return SafetyReport(
@@ -284,19 +282,19 @@ class VisionGuardAgent(BaseAgent):
                 agent_key=self.agent_key,
                 overall_risk=RiskLevel.CRITICAL if triggered else RiskLevel.HIGH,
                 issues=issues,
-                is_safe=False,
+                is_safe=constants.LITERAL_FALSE,
                 summary=result.get("reasoning", "Critical temporal safety violations detected."),
                 emergency_shutdown_triggered=triggered,
                 confidence_score=confidence
             )
             
-        self.log("Temporal Visual Inspection Passed. Operator sequence is compliant.", style="green bold")
+        self.log(constants.VIS_LOG_PASSED, style="green bold")
         return SafetyReport(
             agent_name=self.name,
             agent_key=self.agent_key,
             overall_risk=RiskLevel.LOW if not infra_issues else RiskLevel.MEDIUM,
             issues=issues,
-            is_safe=True,
+            is_safe=constants.LITERAL_TRUE,
             summary=result.get("reasoning", "All visible events across frames are compliant."),
             confidence_score=confidence
         )

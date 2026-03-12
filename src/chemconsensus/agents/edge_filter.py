@@ -51,7 +51,7 @@ class ActivityDetector:
             self.logger.error(f"Raw video not found at {raw_long_video_path}")
             return None
             
-        self.logger.info("Initializing Edge local ActivityDetector model...")
+        self.logger.info(constants.EDGE_LOG_MODEL_INIT)
         
         # --- SCIENTIFIC UPGRADE: C++/ONNX Performance Anchor ---
         # In production deployment (e.g., HKUST AR Goggles), this section 
@@ -62,16 +62,16 @@ class ActivityDetector:
         # }
         # result = self._cpp_lib.onnx_inference_yolo_nano(frame_buffer)
         
-        self.logger.info("Scanning continuous raw frames via (pseudo) ONNX Runtime...")
+        self.logger.info(constants.EDGE_LOG_SCANNING)
         time.sleep(1) # simulate OpenCV/HEVC hardware acceleration time
         
         # Simulate that the edge model found a burst of activity
         self.logger.info(f"Local CV detected sudden structural similarity drop. Activity found!")
-        self.logger.info("Clipping 5-second compressed MP4 (H.265 Hardware Encoded)...")
+        self.logger.info(constants.EDGE_LOG_CLIPPING)
         
         # We simply copy the mock file to simulate the extraction of the clip.
         if output_dir:
-            os.makedirs(output_dir, exist_ok=True)
+            os.makedirs(output_dir, exist_ok=constants.LITERAL_TRUE)
             clip_path = os.path.join(output_dir, "edge_extracted_clip.mp4")
         else:
             temp_dir = tempfile.mkdtemp(prefix="edge_clip_")

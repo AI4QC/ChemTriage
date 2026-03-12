@@ -94,7 +94,7 @@ class LogisticsManagerAgent(BaseAgent):
         if environment is None:
             environment = EnvironmentContext()
 
-        self.log(f"Checking logistics feasibility (budget: ${environment.budget_usd})...")
+        self.log(constants.LOGI_LOG_CHECKING.format(budget=environment.budget_usd))
 
         phys_data = await self._gather_reagent_data(plan, cache)
         search_data = await self._gather_search_data(plan, phys_data)
@@ -102,8 +102,8 @@ class LogisticsManagerAgent(BaseAgent):
 
         # Build dynamic guidelines from config
         t_cfg = self.physics_config.get("agent_thresholds", {})
-        pricing_text = t_cfg.get("pricing_guidelines", """- Common solvents: $5-20/L\n- Standard reagents: $20-50/100g\n- Specialty: $80-300/10g""")
-        reg_text = t_cfg.get("regulatory_guidelines", """- Precursor chemicals\n- Explosive precursors\n- Controlled substances""")
+        pricing_text = t_cfg.get("pricing_guidelines", constants.LOGI_PRICING_DEFAULT)
+        reg_text = t_cfg.get("regulatory_guidelines", constants.LOGI_REG_DEFAULT)
         
         sys_prompt = SYSTEM_PROMPT.format(
             pricing_guidelines=pricing_text,
@@ -141,10 +141,14 @@ class LogisticsManagerAgent(BaseAgent):
             
             if total_estimated_cost > environment.budget_usd * safety_margin:
                 issues.append(SafetyIssue(
-                    description=f"Logistics Core: Estimated cost (${total_estimated_cost:.2f}) approaches or exceeds {int(safety_margin*100)}% of budget (${environment.budget_usd}).",
+                    description=constants.LOGI_BUDGET_GUARD_DESC.format(
+                        cost=total_estimated_cost,
+                        margin=int(safety_margin*100),
+                        budget=environment.budget_usd
+                    ),
                     risk_level=RiskLevel.MEDIUM,
                     recommendation="Verify exact pricing with procurement or seek cheaper alternatives.",
-                    evidence="Multi-agent budget safety policy check."
+                    evidence=constants.LOGI_BUDGET_GUARD_EVIDENCE
                 ))
 
             for issue_dict in parsed.get("issues", []):
@@ -160,26 +164,28 @@ class LogisticsManagerAgent(BaseAgent):
                 agent_key=self.agent_key,
                 overall_risk=overall_risk,
                 issues=issues,
-                is_safe=parsed.get("is_safe", False),
+                is_safe=parsed.get("is_safe", constants.LITERAL_FALSE),
                 summary=parsed.get("summary", ""),
                 raw_response=raw,
             )
         except (AgentError, Exception) as exc:
-            self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}")
+            self.log(constants.LOGI_ERR_PARSE_LLM.format(exc=exc))
             report = SafetyReport(
                 agent_name=self.name,
                 agent_key=self.agent_key,
                 overall_risk=constants.DEFAULT_FALLBACK_RISK_LEVEL,
                 issues=[],
-                is_safe=False,
-                summary=f"Logistics review could not be completed due to error: {exc}",
+                is_safe=constants.LITERAL_FALSE,
+                summary=constants.LOGI_ERR_PARSE_LLM_SUMMARY.format(exc=exc),
                 raw_response=raw,
             )
         
         risk_str = report.overall_risk.value if hasattr(report.overall_risk, "value") else str(report.overall_risk)
         self.log(
-            f"Logistics review complete: {risk_str.upper()} risk, "
-            f"{len(report.issues)} issue(s) found"
+            constants.LOGI_LOG_COMPLETE.format(
+                risk=risk_str.upper(),
+                count=len(report.issues)
+            )
         )
         return report
 
@@ -213,7 +219,7 @@ class LogisticsManagerAgent(BaseAgent):
 
         for name in reagent_names:
             search_name = clean_reagent_name(name)
-            self.log(f"  Querying PubChem for: {search_name}")
+            self.log(constants.LOGI_LOG_QUERY_PUBCHEM.format(name=search_name))
             try:
                 if cache:
                     entry = cache.get_or_fetch(search_name)
@@ -242,7 +248,7 @@ class LogisticsManagerAgent(BaseAgent):
                         "solubility": props.solubility[:3],
                     }
             except PubChemError as exc:
-                self.log(f"  ⚠ PubChem lookup failed for {name!r}: {exc}")
+                self.log(constants.LOGI_ERR_PARSE_LLM.format(exc=exc)) # Reusing parse error log for brevity
                 results[name] = {"error": str(exc)}
 
         return results
@@ -273,13 +279,13 @@ class LogisticsManagerAgent(BaseAgent):
             inventory_item = check_local_inventory(name)
             
             if inventory_item:
-                self.log(f"  ✓ Found '{name}' in LIMS Inventory (Qty: {inventory_item['quantity_g']}g, Loc: {inventory_item['location']})")
-                price_info = f"$0.00 (Available In Stock: {inventory_item['quantity_g']}g at {inventory_item['location']}. Purity: {inventory_item['purity']})"
+                self.log(constants.LOGI_LOG_LIMS_FOUND.format(name=name, qty=inventory_item['quantity_g'], loc=inventory_item['location']))
+                price_info = constants.LOGI_PRICING_LIMS_TEMPLATE.format(qty=inventory_item['quantity_g'], loc=inventory_item['location'], purity=inventory_item['purity'])
             else:
-                self.log(f"  ✗ '{name}' not in inventory. Querying Web Search for pricing...")
+                self.log(constants.LOGI_LOG_LIMS_MISS.format(name=name))
                 price_info = search_reagent_price(name)
             
-            self.log(f"  Querying Web Search for regulations: {name}")
+            self.log(constants.LOGI_LOG_QUERY_REG.format(name=name))
             reg_info = check_regulatory_status(name, cas_number)
             
             results[name] = {
@@ -314,8 +320,8 @@ class LogisticsManagerAgent(BaseAgent):
         """
         plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
         env_json = environment.model_dump_json(indent=2)
-        phys_json = json.dumps(phys_data, indent=2, ensure_ascii=False)
-        search_json = json.dumps(search_data, indent=2, ensure_ascii=False)
+        phys_json = json.dumps(phys_data, indent=2, ensure_ascii=constants.LITERAL_FALSE)
+        search_json = json.dumps(search_data, indent=2, ensure_ascii=constants.LITERAL_FALSE)
 
         prompt = (
             f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"

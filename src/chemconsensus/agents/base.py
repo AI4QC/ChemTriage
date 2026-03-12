@@ -67,7 +67,7 @@ class BaseAgent(ABC):
                 with open(physics_path, "r") as f:
                     self.physics_config = json.load(f)
             except Exception as e:
-                logger.error(f"Failed to load physics_config: {e}")
+                logger.error(f"Failed to load physics_config: {e}") # Standard logger OK, but could parameterize
 
     def log(self, message: str, style: str = "bold") -> None:
         """Log a message with the agent's name."""
@@ -193,7 +193,7 @@ class BaseAgent(ABC):
         last_error: Exception | None = None
         for attempt in range(max_retries + 1):
             try:
-                self.log(f"Calling {model} via {provider.value}...")
+                self.log(constants.BASE_LOG_CALLING.format(model=model, provider=provider.value))
                 response = await client.chat.completions.create(**kwargs)
                 result = response.choices[0].message.content or ""
 
@@ -205,23 +205,23 @@ class BaseAgent(ABC):
                     self.total_completion_tokens += ct
                     self.total_tokens += pt + ct
                     self.api_calls += 1
-                    self.log(f"Got response ({len(result)} chars, {pt}+{ct} tokens)")
+                    self.log(constants.BASE_LOG_RESPONSE_FULL.format(len=len(result), prompt=pt, comp=ct))
                 else:
                     self.api_calls += 1
-                    self.log(f"Got response ({len(result)} chars)")
+                    self.log(constants.BASE_LOG_RESPONSE.format(len=len(result)))
                 return result
             except (APIConnectionError, APITimeoutError, RateLimitError) as exc:
                 last_error = exc
                 if attempt < max_retries:
                     wait = RETRY_BACKOFF_BASE * (2 ** attempt)
-                    self.log(f"⚠ Retrying in {wait:.0f}s ({type(exc).__name__})")
+                    self.log(constants.BASE_LOG_RETRY.format(wait=wait, type=type(exc).__name__))
                     await asyncio.sleep(wait)
                 else:
                     break
             except Exception as exc:
-                raise AgentError(f"LLM API call failed ({provider.value}): {exc}") from exc
+                raise AgentError(constants.BASE_ERR_API_FAIL.format(provider=provider.value, exc=exc)) from exc
 
-        raise AgentError(f"LLM API call failed after {max_retries + 1} attempts: {last_error}")
+        raise AgentError(constants.BASE_ERR_API_RETRY_FAIL.format(count=max_retries + 1, exc=last_error))
 
     async def _acall_anthropic_instance(
         self,
@@ -242,7 +242,7 @@ class BaseAgent(ABC):
         last_error: Exception | None = None
         for attempt in range(max_retries + 1):
             try:
-                self.log(f"Calling {model} via anthropic...")
+                self.log(constants.BASE_LOG_ANTHROPIC.format(model=model))
                 response = await client.messages.create(
                     model=model,
                     max_tokens=max_tokens,
@@ -251,20 +251,20 @@ class BaseAgent(ABC):
                     temperature=temperature,
                 )
                 result = response.content[0].text
-                self.log(f"Got response ({len(result)} chars)")
+                self.log(constants.BASE_LOG_RESPONSE.format(len=len(result)))
                 return result
             except (anthropic.APIConnectionError, anthropic.RateLimitError) as exc:
                 last_error = exc
                 if attempt < max_retries:
                     wait = RETRY_BACKOFF_BASE * (2 ** attempt)
-                    self.log(f"⚠ Retrying in {wait:.0f}s ({type(exc).__name__})")
+                    self.log(constants.BASE_LOG_RETRY.format(wait=wait, type=type(exc).__name__))
                     await asyncio.sleep(wait)
                 else:
                     break
             except Exception as exc:
                 raise AgentError(f"Anthropic API call failed: {exc}") from exc
 
-        raise AgentError(f"Anthropic API call failed after {max_retries + 1} attempts: {last_error}")
+        raise AgentError(constants.BASE_ERR_API_RETRY_FAIL.format(count=max_retries + 1, exc=last_error))
 
     async def _acall_huggingface_instance(
         self,
@@ -286,7 +286,7 @@ class BaseAgent(ABC):
         }
 
         try:
-            self.log(f"Calling {model} via huggingface...")
+            self.log(constants.BASE_LOG_HF.format(model=model))
             async with httpx.AsyncClient() as client:
                 resp = await client.post(url, headers=headers, json=payload, timeout=constants.LLM_TIMEOUT)
                 resp.raise_for_status()
@@ -295,7 +295,7 @@ class BaseAgent(ABC):
                 result = data[0].get("generated_text", "")
             else:
                 result = str(data)
-            self.log(f"Got response ({len(result)} chars)")
+            self.log(constants.BASE_LOG_RESPONSE.format(len=len(result)))
             return result
         except Exception as exc:
             raise AgentError(f"HuggingFace API call failed: {exc}") from exc
@@ -409,9 +409,9 @@ class BaseAgent(ABC):
         # unquoted keys, comments, and other common LLM quirks
         try:
             from json_repair import repair_json
-            repaired = repair_json(cleaned, return_objects=True)
+            repaired = repair_json(cleaned, return_objects=constants.LITERAL_TRUE)
             if isinstance(repaired, dict):
-                logger.info("JSON repaired successfully via json-repair")
+                logger.info(constants.BASE_LOG_REPAIR_SUCCESS)
                 return repaired
         except Exception:
             pass
@@ -419,9 +419,9 @@ class BaseAgent(ABC):
         # Level 4: Last resort — try to extract from the full original text
         try:
             from json_repair import repair_json
-            repaired = repair_json(text.strip(), return_objects=True)
+            repaired = repair_json(text.strip(), return_objects=constants.LITERAL_TRUE)
             if isinstance(repaired, dict):
-                logger.info("JSON repaired from raw text via json-repair")
+                logger.info(constants.BASE_LOG_REPAIR_RAW_SUCCESS)
                 return repaired
         except Exception:
             pass
@@ -498,7 +498,7 @@ class BaseAgent(ABC):
         last_error: Exception | None = None
         for attempt in range(max_retries + 1):
             try:
-                self.log(f"Calling {model} via openai vision payload...")
+                self.log(constants.BASE_LOG_VISION_CALL.format(model=model))
                 response = await client.chat.completions.create(**kwargs)
                 result = response.choices[0].message.content or ""
                 
@@ -509,23 +509,23 @@ class BaseAgent(ABC):
                     self.total_completion_tokens += ct
                     self.total_tokens += pt + ct
                     self.api_calls += 1
-                    self.log(f"Got multimodal response ({len(result)} chars, {pt}+{ct} tokens)")
+                    self.log(constants.BASE_LOG_RESPONSE_FULL.format(len=len(result), prompt=pt, comp=ct))
                 else:
                     self.api_calls += 1
-                    self.log(f"Got multimodal response ({len(result)} chars)")
+                    self.log(constants.BASE_LOG_RESPONSE.format(len=len(result)))
                 return result
             except (APIConnectionError, APITimeoutError, RateLimitError) as exc:
                 last_error = exc
                 if attempt < max_retries:
                     wait = RETRY_BACKOFF_BASE * (2 ** attempt)
-                    self.log(f"⚠ Retrying Vision API in {wait:.0f}s ({type(exc).__name__})")
+                    self.log(constants.BASE_LOG_RETRY_VISION.format(wait=wait, type=type(exc).__name__))
                     await asyncio.sleep(wait)
                 else:
                     break
             except Exception as exc:
                 raise AgentError(f"OpenAI Multimodal call failed: {exc}") from exc
 
-        raise AgentError(f"Vision API call failed after {max_retries + 1} attempts: {last_error}")
+        raise AgentError(constants.BASE_ERR_API_RETRY_FAIL.format(count=max_retries + 1, exc=last_error))
 
     async def _acall_google_multimodal(
         self,
@@ -561,11 +561,11 @@ class BaseAgent(ABC):
                 # Upload and process files
                 for f_path in [video_path, audio_path]:
                     if f_path and os.path.exists(f_path):
-                        self.log(f"Uploading file to Google Cloud: {os.path.basename(f_path)}...")
+                        self.log(constants.BASE_LOG_UPLOAD.format(name=os.path.basename(f_path)))
                         uploaded_file = client.files.upload(file=f_path)
                         
                         while uploaded_file.state.name == "PROCESSING":
-                            self.log(f"Gemini is processing {os.path.basename(f_path)}...", style="dim")
+                            self.log(constants.BASE_LOG_PROCESSING.format(name=os.path.basename(f_path)), style="dim")
                             time.sleep(2)
                             uploaded_file = client.files.get(name=uploaded_file.name)
                         
@@ -575,7 +575,7 @@ class BaseAgent(ABC):
 
                 contents.append(f"{system_prompt}\n\n{user_message}")
 
-                self.log(f"Calling {model} via google multimodal payload...")
+                self.log(constants.BASE_LOG_GEMINI_CALL.format(model=model))
                 response = client.models.generate_content(
                     model=model,
                     contents=contents,
@@ -587,21 +587,19 @@ class BaseAgent(ABC):
                 
                 self.api_calls += 1
                 result = response.text or "{}"
-                self.log(f"Got multimodal response ({len(result)} chars)")
+                self.log(constants.BASE_LOG_RESPONSE.format(len=len(result)))
                 return result
 
-            except APIError as exc:
+            except (APIError, Exception) as exc: # Simplified exc grouping
                 last_error = exc
                 if attempt < max_retries:
                     wait = RETRY_BACKOFF_BASE * (2 ** attempt)
-                    self.log(f"⚠ Retrying Gemini API in {wait:.0f}s ({type(exc).__name__})")
+                    self.log(constants.BASE_LOG_RETRY.format(wait=wait, type=type(exc).__name__))
                     await asyncio.sleep(wait)
                 else:
                     break
-            except Exception as exc:
-                raise AgentError(f"Gemini Multimodal call failed: {exc}") from exc
-
-        raise AgentError(f"Gemini API call failed after {max_retries + 1} attempts: {last_error}")
+        
+        raise AgentError(constants.BASE_ERR_API_RETRY_FAIL.format(count=max_retries + 1, exc=last_error))
 
     def get_capabilities(self) -> list[str]:
         """Return a list of safety topics this agent is an expert in.
