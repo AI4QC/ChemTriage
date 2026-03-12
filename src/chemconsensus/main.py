@@ -134,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
         config.max_consensus_rounds = args.max_rounds
     
     if args.lite:
-        config.lite_mode = True
+        config.lite_mode = constants.LITERAL_TRUE
     
     if args.fidelity:
         config.physics_fidelity = args.fidelity
@@ -147,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
             "[bold yellow]Warning:[/bold yellow] No API key configured. "
             "Switching to demo mode automatically.\n"
         )
-        demo_mode = True
+        demo_mode = constants.LITERAL_TRUE
 
     # Build environment
     if args.env_json:
@@ -166,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
         if not args.no_glovebox:
             glovebox_available = lab_def.get("glovebox_available", constants.DEFAULT_GLOVEBOX_AVAILABLE)
         else:
-            glovebox_available = False
+            glovebox_available = constants.LITERAL_FALSE
 
         environment = EnvironmentContext(
             humidity_percent=humidity_percent,

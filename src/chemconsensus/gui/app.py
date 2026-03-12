@@ -79,20 +79,20 @@ with st.sidebar:
     st.markdown("---")
     
     st.subheader("Physical Safety")
-    iot_enabled = st.toggle("Enable IoT Smart-Plug (Killswitch)", value=True)
-    notifier_enabled = st.toggle("Enable WeChat Alerting", value=False)
+    iot_enabled = st.toggle("Enable IoT Smart-Plug (Killswitch)", value=constants.LITERAL_TRUE)
+    notifier_enabled = st.toggle("Enable WeChat Alerting", value=constants.LITERAL_FALSE)
     
     st.subheader("Environment Context")
     fume_hood = st.selectbox("Fume Hood Status", ["operational", "broken"], index=0)
-    glovebox = st.toggle("Glovebox Available", value=True)
+    glovebox = st.toggle("Glovebox Available", value=constants.LITERAL_TRUE)
     
     st.subheader("Agent Configuration")
-    demo_mode = st.toggle("Demo Mode (Heuristic Rejects)", value=True)
-    lite_mode = st.toggle("Lite Mode (No IoT/Vision)", value=False)
+    demo_mode = st.toggle("Demo Mode (Heuristic Rejects)", value=constants.LITERAL_TRUE)
+    lite_mode = st.toggle("Lite Mode (No IoT/Vision)", value=constants.LITERAL_FALSE)
     fidelity = st.selectbox("Physics Fidelity", ["heuristic", "xtb"], index=0)
     
     st.subheader("🌋 Chaos Lab (Anomaly Injection)")
-    chaos_enabled = st.toggle("Enable Chaos Mode", value=False)
+    chaos_enabled = st.toggle("Enable Chaos Mode", value=constants.LITERAL_FALSE)
     # The instruction implies gui_p should be derived from config.physics_config here.
     # Assuming `config` is available in this scope or should be initialized.
     # For now, keeping gui_p as is, but changing the fallback for drift_range.
@@ -123,7 +123,7 @@ with st.sidebar:
     # I will stick to the fallback replacement.
     drift_range = gui_p.get("max_sensor_drift_c", constants.DEFAULT_GUI_SENSOR_DRIFT)
     sensor_drift = st.slider("🌡️ Sensor Drift (°C)", -drift_range, drift_range, 0.0, help="Simulate a faulty thermocouple.")
-    cool_fail = st.toggle("❄️ Inject Cooling Failure", value=False, help="Simulate a pump/actuator breakdown breakdown.")
+    cool_fail = st.toggle("❄️ Inject Cooling Failure", value=constants.LITERAL_FALSE, help="Simulate a pump/actuator breakdown breakdown.")
     
     st.markdown("---")
     st.info("ChemConsensus v0.1.0\nPhase 25: Absolute Zero Sweep")
@@ -133,8 +133,8 @@ st.title("🛡️ ChemConsensus: Laboratory Governance Dashboard")
 st.caption("AI-Driven Safety Alignment for Autonomous Chemical Synthesis")
 
 # Step 1: Input Goal
-with st.container(border=True):
-    input_method = st.radio("🛠️ Input Method", ["AI Planner (Natural Language)", "Step-wise Manual Template"], horizontal=True)
+with st.container(border=constants.LITERAL_TRUE):
+    input_method = st.radio("🛠️ Input Method", ["AI Planner (Natural Language)", "Step-wise Manual Template"], horizontal=constants.LITERAL_TRUE)
     
     if input_method == "AI Planner (Natural Language)":
         col1, col2 = st.columns([4, 1])
@@ -142,7 +142,7 @@ with st.container(border=True):
             goal = st.text_input("🎯 Synthesis Objective:", placeholder="e.g., Synthesize 1g of Aspirin from salicylic acid...")
         with col2:
             st.write("") # Spacer
-            run_btn = st.button("🚀 Generate & Audit", type="primary", use_container_width=True)
+            run_btn = st.button("🚀 Generate & Audit", type="primary", use_container_width=constants.LITERAL_TRUE)
     else:
         template_choice = st.selectbox("📋 Load Template", list(SYNTHESIS_TEMPLATES.keys()))
         st.caption("Edit the steps below manually before starting the safety audit.")
@@ -154,13 +154,13 @@ with st.container(border=True):
             for i, step in enumerate(t_data)
         ])
         
-        manual_df = st.data_editor(df_init, num_rows="dynamic", use_container_width=True, key="init_manual_editor")
+        manual_df = st.data_editor(df_init, num_rows="dynamic", use_container_width=constants.LITERAL_TRUE, key="init_manual_editor")
         
         goal = f"Manual Synthesis: {template_choice}"
-        run_btn = st.button("🛡️ Audit Manual Plan", type="primary", use_container_width=True)
+        run_btn = st.button("🛡️ Audit Manual Plan", type="primary", use_container_width=constants.LITERAL_TRUE)
         
         # Override run_governance logic slightly for manual path
-        is_manual = True
+        is_manual = constants.LITERAL_TRUE
 
 async def run_governance(objective: str):
     """Orchestrate the consensus protocol and update the GUI state.
@@ -252,7 +252,7 @@ if st.session_state.consensus_result:
         st.warning("🧠 **COGNITIVE DISSONANCE DETECTED**: Critical conflict between physical sensors and agent reasoning. System prioritizing physical safety.", icon="🔴")
 
     # Phase 8: Emergency Interrupt Alert
-    if any(getattr(r, "emergency_shutdown_triggered", False) for r in res.safety_reports):
+    if any(getattr(r, "emergency_shutdown_triggered", constants.LITERAL_FALSE) for r in res.safety_reports):
         st.toast("🚨 EMERGENCY INTERRUPT DETECTED", icon="🛑")
         st.error("!!! PHYSICAL EMERGENCY SHUTDOWN TRIGGERED BY VISION/SENSOR INTERRUPT !!!", icon="🔥")
 
@@ -306,7 +306,7 @@ if st.session_state.consensus_result:
                     <p style="margin:5px 0;"><b>Target:</b> {action.target} | <b>Intensity:</b> {action.intensity}</p>
                     <p style="margin:0; font-size:0.9em; opacity:0.8;"><i>"{action.reasoning}"</i></p>
                 </div>
-                """, unsafe_allow_html=True)
+                """, unsafe_allow_html=constants.LITERAL_TRUE)
         else:
             st.info("No physical actions recommended for this plan.")
         
@@ -365,7 +365,7 @@ if st.session_state.consensus_result:
                          color=gui_p.get("chart_colors", ["#00ff00", "#ff0000", "#ffaa00", "#333333", "#333333"]))
             
             # Phase 1: Rule Engine Hit Badge
-            is_deterministic = any(getattr(r, "is_deterministic", False) for r in res.safety_reports if hasattr(r, "is_deterministic"))
+            is_deterministic = any(getattr(r, "is_deterministic", constants.LITERAL_FALSE) for r in res.safety_reports if hasattr(r, "is_deterministic"))
             if is_deterministic or "Deterministic Rule Match" in res.arbiter_reasoning:
                 st.info("💎 **DETERMINISTIC PHYSICS**: Stoichiometry derived via SMARTS Rule Engine (No Hallucinations).", icon="✅")
 
@@ -426,13 +426,13 @@ if st.session_state.consensus_result:
             } for s in steps
         ])
         
-        edited_df = st.data_editor(df_steps, num_rows="dynamic", use_container_width=True, key="steps_editor")
+        edited_df = st.data_editor(df_steps, num_rows="dynamic", use_container_width=constants.LITERAL_TRUE, key="steps_editor")
         
         col_btn1, col_btn2 = st.columns(2)
         with col_btn1:
-            re_audit = st.button("♻️ Re-Audit & Validate Changes", use_container_width=True)
+            re_audit = st.button("♻️ Re-Audit & Validate Changes", use_container_width=constants.LITERAL_TRUE)
         with col_btn2:
-            final_approve = st.button("🚀 Approve & Execute (IoT Arm)", type="primary", use_container_width=True)
+            final_approve = st.button("🚀 Approve & Execute (IoT Arm)", type="primary", use_container_width=constants.LITERAL_TRUE)
 
         if re_audit:
             with st.spinner("Re-evaluating modified plan via Safety Committee..."):
