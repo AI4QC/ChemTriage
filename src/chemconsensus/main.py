@@ -15,6 +15,7 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"
 from rich.console import Console
 from rich.panel import Panel
 
+from chemconsensus import constants
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import ConsensusDecision, EnvironmentContext
@@ -54,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
         "--humidity",
         type=float,
         default=None,
-        help="Relative humidity (%). Default: from physics_engine.json",
+        help="Relative humidity (%%). Default: from physics_engine.json",
     )
     parser.add_argument(
         "--temperature",
@@ -205,7 +206,11 @@ def main(argv: list[str] | None = None) -> int:
         result = asyncio.run(protocol.arun(args.instruction, environment))
     except Exception as exc:
         console.print(f"[bold red]Error during consensus loop:[/bold red] {exc}")
-        console.exception(exc)
+        console.print_exception()
+        return 1
+    
+    if result is None:
+        console.print("[bold red]Error: Consensus loop returned None.[/bold red]")
         return 1
 
     decision_icon = {"approve": "✅", "reject": "🔄", "escalate": "🚨"}.get(

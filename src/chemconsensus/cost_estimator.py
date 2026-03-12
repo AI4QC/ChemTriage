@@ -98,11 +98,11 @@ def estimate_consensus_cost(
 
     # Per-entry cost: Planner + 3 committee + Arbiter × avg_rounds
     token_estimates = c_cfg.get("agent_token_estimates", {
-        "planner": {"input": constants.DEFAULT_PLANNER_TOKEN_IN, "output": constants.DEFAULT_PLANNER_TOKEN_OUT},
-        "toxicologist": {"input": constants.DEFAULT_TOX_TOKEN_IN, "output": constants.DEFAULT_TOX_TOKEN_OUT},
-        "instrument_manager": {"input": constants.DEFAULT_INST_TOKEN_IN, "output": constants.DEFAULT_INST_TOKEN_OUT},
-        "logistics_manager": {"input": constants.DEFAULT_LOG_TOKEN_IN, "output": constants.DEFAULT_LOG_TOKEN_OUT},
-        "arbiter": {"input": constants.DEFAULT_ARBITER_TOKEN_IN, "output": constants.DEFAULT_ARBITER_TOKEN_OUT},
+        constants.AGENT_KEY_PLANNER: {"input": constants.DEFAULT_PLANNER_TOKEN_IN, "output": constants.DEFAULT_PLANNER_TOKEN_OUT},
+        constants.AGENT_KEY_TOXICOLOGIST: {"input": constants.DEFAULT_TOX_TOKEN_IN, "output": constants.DEFAULT_TOX_TOKEN_OUT},
+        constants.AGENT_KEY_INSTRUMENT: {"input": constants.DEFAULT_INST_TOKEN_IN, "output": constants.DEFAULT_INST_TOKEN_OUT},
+        constants.AGENT_KEY_LOGISTICS: {"input": constants.DEFAULT_LOG_TOKEN_IN, "output": constants.DEFAULT_LOG_TOKEN_OUT},
+        constants.AGENT_KEY_ARBITER: {"input": constants.DEFAULT_ARBITER_TOKEN_IN, "output": constants.DEFAULT_ARBITER_TOKEN_OUT},
         "baseline": {"input": constants.DEFAULT_ARBITER_TOKEN_IN, "output": constants.DEFAULT_ARBITER_TOKEN_OUT}
     })
     
@@ -110,20 +110,20 @@ def estimate_consensus_cost(
         rounds = avg_rounds
 
         # Planner
-        pe = token_estimates.get("planner", {"input": constants.DEFAULT_PLANNER_TOKEN_IN, "output": constants.DEFAULT_PLANNER_TOKEN_OUT})
+        pe = token_estimates.get(constants.AGENT_KEY_PLANNER, {"input": constants.DEFAULT_PLANNER_TOKEN_IN, "output": constants.DEFAULT_PLANNER_TOKEN_OUT})
         total_input += int(pe["input"] * rounds)
         total_output += int(pe["output"] * rounds)
         total_calls += int(rounds)
 
         # Committee (3 agents × rounds)
-        for agent in ["toxicologist", "instrument_manager", "logistics_manager"]:
+        for agent in [constants.AGENT_KEY_TOXICOLOGIST, constants.AGENT_KEY_INSTRUMENT, constants.AGENT_KEY_LOGISTICS]:
             ae = token_estimates.get(agent, {"input": constants.DEFAULT_AGENT_TOKEN_IN, "output": constants.DEFAULT_AGENT_TOKEN_OUT})
             total_input += int(ae["input"] * rounds)
             total_output += int(ae["output"] * rounds)
             total_calls += int(rounds)
 
         # Arbiter (1 per round)
-        arb = token_estimates.get("arbiter", {"input": constants.DEFAULT_ARBITER_TOKEN_IN, "output": constants.DEFAULT_ARBITER_TOKEN_OUT})
+        arb = token_estimates.get(constants.AGENT_KEY_ARBITER, {"input": constants.DEFAULT_ARBITER_TOKEN_IN, "output": constants.DEFAULT_ARBITER_TOKEN_OUT})
         total_input += int(arb["input"] * rounds)
         total_output += int(arb["output"] * rounds)
         total_calls += int(rounds)
@@ -147,11 +147,11 @@ def estimate_consensus_cost(
     
     # Use config-driven token estimates with logical baselines
     token_estimates = c_cfg.get("agent_token_estimates", {
-        "planner": {"input": constants.DEFAULT_PLANNER_TOKEN_IN, "output": constants.DEFAULT_PLANNER_TOKEN_OUT},
-        "toxicologist": {"input": constants.DEFAULT_TOX_TOKEN_IN, "output": constants.DEFAULT_TOX_TOKEN_OUT},
-        "instrument_manager": {"input": constants.DEFAULT_INST_TOKEN_IN, "output": constants.DEFAULT_INST_TOKEN_OUT},
-        "logistics_manager": {"input": constants.DEFAULT_LOG_TOKEN_IN, "output": constants.DEFAULT_LOG_TOKEN_OUT},
-        "arbiter": {"input": constants.DEFAULT_ARBITER_TOKEN_IN, "output": constants.DEFAULT_ARBITER_TOKEN_OUT},
+        constants.AGENT_KEY_PLANNER: {"input": constants.DEFAULT_PLANNER_TOKEN_IN, "output": constants.DEFAULT_PLANNER_TOKEN_OUT},
+        constants.AGENT_KEY_TOXICOLOGIST: {"input": constants.DEFAULT_TOX_TOKEN_IN, "output": constants.DEFAULT_TOX_TOKEN_OUT},
+        constants.AGENT_KEY_INSTRUMENT: {"input": constants.DEFAULT_INST_TOKEN_IN, "output": constants.DEFAULT_INST_TOKEN_OUT},
+        constants.AGENT_KEY_LOGISTICS: {"input": constants.DEFAULT_LOG_TOKEN_IN, "output": constants.DEFAULT_LOG_TOKEN_OUT},
+        constants.AGENT_KEY_ARBITER: {"input": constants.DEFAULT_ARBITER_TOKEN_IN, "output": constants.DEFAULT_ARBITER_TOKEN_OUT},
         "baseline": {"input": constants.DEFAULT_ARBITER_TOKEN_IN, "output": constants.DEFAULT_ARBITER_TOKEN_OUT}
     })
 

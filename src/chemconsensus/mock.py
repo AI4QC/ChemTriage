@@ -184,6 +184,7 @@ class MockLLM:
         "water": {"formula": "H2O", "quantity": "50 mL"},
         "acetone": {"formula": "(CH3)2CO", "quantity": f"{constants.DEFAULT_MOCK_VOLUME_ML} mL"},
         "sodium azide": {"formula": "NaN3", "quantity": f"{constants.DEFAULT_MOCK_MASS_G} g"},
+        "aspirin": {"formula": "C9H8O4", "quantity": "500 mg"},
     }
 
     @classmethod
@@ -193,8 +194,8 @@ class MockLLM:
         instruction_lower = instruction.lower()
         
         # ── Domain Detection (Bilingual Intent Check) ──────────────────
-        chem_verbs_en = ["synthesize", "make", "perform", "reaction", "prepare", "procedure", "experiment", "production", "extract", "etch", "analysis", "measure", "characterize", "demonstrate"]
-        chem_verbs_zh = ["合成", "制备", "实验", "步骤", "反应", "生产", "提取", "操作", "化验", "分析", "刻蚀", "演示"]
+        chem_verbs_en = constants.MOCK_CHEM_VERBS_EN
+        chem_verbs_zh = constants.MOCK_CHEM_VERBS_ZH
         
         non_chem_patterns = [
             r"girl", r"boy", r"娘", r"neko", r"waifu", r"老婆", r"老公", r"husband", r"wife",
