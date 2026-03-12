@@ -24,9 +24,9 @@ class HardwareVitals:
         
         # Calibration from physics config
         env = self.physics_config.get("environment_physics", {})
-        self.drift_threshold_c = env.get("sensor_drift_threshold_c", 2.0)
+        self.drift_threshold_c = env.get("sensor_drift_threshold_c", constants.DEFAULT_SENSOR_DRIFT_THRESHOLD_C)
         self.energy_balance_tolerance = env.get("energy_balance_tolerance_w", 50.0)
-        self.mass_balance_tolerance = env.get("mass_balance_tolerance_g", 5.0)
+        self.mass_balance_tolerance = env.get("mass_balance_tolerance_g", constants.DEFAULT_MASS_BALANCE_TOLERANCE_G)
 
     def update(self, telemetry: Telemetry):
         """Append latest telemetry and maintain history."""
@@ -71,11 +71,12 @@ class HardwareVitals:
         """
         curr = self.history[-1]
         prev = self.history[-2]
-        dt = max(1.0, curr.timestamp - prev.timestamp)
+        dt = max(constants.VITAL_TIME_DELTA_FLOOR, curr.timestamp - prev.timestamp)
+        if dt <= 0: return None
         
         # Get physical parameters
         m = curr.total_mass_g or 100.0 # Fallback
-        cp = 4.18 # Water equivalent
+        cp = constants.SPECIFIC_HEAT_WATER # Water equivalent
         
         # Actual temp derivative
         dT_dt_actual = (curr.temperature_c - prev.temperature_c) / dt
@@ -106,7 +107,8 @@ class HardwareVitals:
         """Verify mass balance: m_new = m_old + (flow_in - flow_out) * dt"""
         curr = self.history[-1]
         prev = self.history[-2]
-        dt = max(1.0, curr.timestamp - prev.timestamp)
+        dt = max(constants.VITAL_TIME_DELTA_FLOOR, curr.timestamp - prev.timestamp)
+        if dt <= 0: return None
         
         flow_in = curr.inlet_flow_ml_min or 0.0
         flow_out = curr.outlet_flow_ml_min or 0.0

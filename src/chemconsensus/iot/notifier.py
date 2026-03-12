@@ -66,14 +66,14 @@ class WeChatNotifier:
                 url = self.config.pushplus_url
                 payload = {
                     "token": self.pushplus_token,
-                    "title": "🚨 ChemConsensus 危急阻断警报",
+                    "title": constants.NOTIF_TITLE,
                     "content": markdown_report,
                     "template": "markdown"
                 }
                 response = requests.post(url, json=payload, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
                 response.raise_for_status()
-                logger.info("Successfully dispatched alert via PushPlus.")
-                return True
+                logger.info(constants.NOTI_LOG_SUCCESS)
+                return constants.LITERAL_TRUE
             except Exception as e:
                 logger.error(f"PushPlus dispatch failed: {e}")
 
@@ -91,8 +91,8 @@ class WeChatNotifier:
                 }
                 response = requests.post(url, json=payload, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
                 response.raise_for_status()
-                logger.info("Successfully dispatched alert via WeCom App API.")
-                return True
+                logger.info(constants.NOTI_LOG_WECOM_SUCCESS)
+                return constants.LITERAL_TRUE
             except Exception as e:
                 logger.error(f"WeCom App dispatch failed: {e}")
 
@@ -101,13 +101,13 @@ class WeChatNotifier:
             from rich.console import Console
             console = Console()
             console.print("[dim yaml]No valid notification channel configured. Suppressing alert...[/dim yaml]")
-            return False
+            return constants.LITERAL_FALSE
             
         try:
-            if "sctapi.ftqq.com" in self.webhook_url:
+            if constants.SERVERCHAN_HOST in self.webhook_url:
                 # ServerChan format
                 payload = {
-                    "title": "🚨 ChemConsensus 危急阻断警报",
+                    "title": constants.NOTIF_TITLE,
                     "desp": markdown_report
                 }
                 response = requests.post(self.webhook_url, data=payload, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
@@ -120,8 +120,8 @@ class WeChatNotifier:
                 response = requests.post(self.webhook_url, json=payload, timeout=constants.DEFAULT_NOTIFIER_TIMEOUT)
             
             response.raise_for_status()
-            logger.info("Successfully dispatched alert via Webhook URL.")
-            return True
+            logger.info(constants.NOTI_LOG_WEBHOOK_SUCCESS)
+            return constants.LITERAL_TRUE
         except requests.exceptions.RequestException as e:
             logger.error(f"Failed to dispatch alert via Webhook: {e}")
-            return False
+            return constants.LITERAL_FALSE

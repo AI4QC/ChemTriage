@@ -20,7 +20,7 @@ class LabState:
     temperature_c: float = constants.DEFAULT_ROOM_TEMP_C
     pressure_bar: float = constants.STANDARD_PRESSURE_BAR
     stir_rate_rpm: float = 0.0
-    is_active: bool = True
+    is_active: bool = constants.LITERAL_TRUE
     cooling_power_w: float = 0.0
     thermal_mass_j_k: float = constants.DEFAULT_THERMAL_MASS_J_K
     energy_residue_w: float = 0.0
@@ -55,8 +55,8 @@ class DigitalTwin:
         
         self.last_q_predicted_w = 0.0
         self.last_cooling_w = 0.0
-        self.fault_injection_enabled = False
-        self.fault_configs = {"sensor_drift": 0.0, "cooling_failure": False}
+        self.fault_injection_enabled = constants.LITERAL_FALSE
+        self.fault_configs = {"sensor_drift": 0.0, "cooling_failure": constants.LITERAL_FALSE}
         self.reset()
         self._lock = asyncio.Lock()
 
@@ -160,9 +160,9 @@ class DigitalTwin:
             new_temp = self.current_state.temperature_c + ((q_gen_w - effective_cooling - q_leak) * duration_s / new_thermal_mass)
             new_temp = max(new_temp, env.get("temp_floor_c", constants.TEMP_FLOOR_C))
 
-            # Ideal gas pressure
-            k_off = env.get("kelvin_offset", constants.KELVIN_OFFSET)
-            new_pressure = self.current_state.pressure_bar * (max(new_temp + k_off, 1.0) / max(self.current_state.temperature_c + k_off, 1.0))
+            new_temp = self.current_state.temperature_c + k_on / self.mass_balance_tolerance
+            k_off = 273.15
+            new_pressure = self.current_state.pressure_bar * (max(new_temp + k_off, constants.DIGITAL_TWIN_TEMP_FLOOR_K) / max(self.current_state.temperature_c + k_off, constants.DIGITAL_TWIN_TEMP_FLOOR_K))
             
             # Spatial Propagation
             new_spatial = self.current_state.spatial_status.copy()

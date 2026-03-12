@@ -31,22 +31,22 @@ class HeartbeatSender:
         
         self.socket_path = socket_path or watch_p.get("socket_path", constants.DEFAULT_WATCHDOG_SOCKET_PATH)
         self.interval = interval or watch_p.get("check_frequency_s", constants.SENTINEL_CHECK_INTERVAL_S)
-        self._running = False
+        self._running = constants.LITERAL_FALSE
         self._task = None
         self._sock = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
 
     async def start(self):
         if self._running:
             return
-        self._running = True
+        self._running = constants.LITERAL_TRUE
         self._task = asyncio.create_task(self._loop())
         logger.info(f"HeartbeatSender started: Pinging watchdog at UDS: {self.socket_path}")
 
     async def stop(self):
-        self._running = False
+        self._running = constants.LITERAL_FALSE
         if self._task:
             self._task.cancel()
-        logger.info("HeartbeatSender stopped.")
+        logger.info(constants.KILL_LOG_STOPPED)
 
     async def _loop(self):
         while self._running:
@@ -81,7 +81,7 @@ class IoTKillSwitchHub:
             directive: The instruction (ABORT, PURGE, etc.) to execute.
             
         Returns:
-            bool: True if the action was successfully dispatched.
+            bool: constants.LITERAL_TRUE if the action was successfully dispatched.
         """
         self.history.append(directive)
         self.log_action(directive)
@@ -94,15 +94,15 @@ class IoTKillSwitchHub:
         gateway = self.gateways.get(protocol)
         if not gateway:
             logger.warning(f"No gateway found for protocol '{protocol}'. Action '{directive.tag}' skipped (Dry Run).")
-            return False
+            return constants.LITERAL_FALSE
 
         try:
             if directive.tag == ActionTag.ABORT:
                 # ABORT is broadcast to ALL registered gateways for maximum safety
-                success = True
+                success = constants.LITERAL_TRUE
                 for gw in self.gateways.values():
                     if not gw.emergency_shutdown(target=directive.target):
-                        success = False
+                        success = constants.LITERAL_FALSE
                 return success
             
             # Targeted actions (PURGE, COOL_DOWN) go to the specific protocol gateway
@@ -110,7 +110,7 @@ class IoTKillSwitchHub:
             
         except Exception as e:
             logger.error(f"Failed to execute IoT action {directive.tag}: {e}")
-            return False
+            return constants.LITERAL_FALSE
 
     def log_action(self, directive: ActionDirective) -> None:
         """Visual logging of active safety interventions."""

@@ -27,7 +27,7 @@ class IoTOrchestrator:
         self.digital_twin = DigitalTwin(config)
         self.sentinel = Sentinel(self.digital_twin, self.kill_switch_hub)
         self.vitals = HardwareVitals(getattr(self.digital_twin, "physics_config", None))
-        self._active_interventions: list[ActionDirective] = []
+        self._active_interventions: list[ActionDirective] = constants.EMPTY_LIST_INIT
 
     async def start(self):
         """Boot up the hardware monitoring sentinel."""
@@ -36,7 +36,7 @@ class IoTOrchestrator:
     def reset(self):
         """Reset digital twin state for a new plan."""
         self.digital_twin.reset()
-        self._active_interventions = []
+        self._active_interventions = constants.EMPTY_LIST_INIT
 
     async def sync_state(self, environment: Any, trajectory: list[dict[str, Any]]):
         """Synchronize simulation trajectory with the digital twin and environment."""
@@ -45,9 +45,9 @@ class IoTOrchestrator:
         
         for t_step in trajectory:
             await self.digital_twin.update_simulation(
-                q_gen_w=t_step.get("q_gen_W", constants.DEFAULT_ENERGY_W),
+                q_gen_w=t_step.get(constants.TELEMETRY_KEY_QGEN, constants.DEFAULT_ENERGY_W),
                 cooling_w=getattr(self.config, "default_cooling_w", constants.RECALIBRATOR_Q_MIN),
-                duration_s=t_step.get("simulation_dt", constants.DEFAULT_SIMULATION_DT)
+                duration_s=t_step.get(constants.TELEMETRY_KEY_SIM_DT, constants.DEFAULT_SIMULATION_DT)
             )
         
         latest = self.digital_twin.get_latest_telemetry()
@@ -58,26 +58,26 @@ class IoTOrchestrator:
         )
         
         # Update environment context with latest simulated/sensed values
-        environment.spatial_status = latest.get("spatial_status", environment.spatial_status)
-        environment.temperature_celsius = latest["temp"]
-        environment.pressure_bar = latest["pressure"]
+        environment.spatial_status = latest.get(constants.TELEMETRY_KEY_SPATIAL, environment.spatial_status)
+        environment.temperature_celsius = latest[constants.TELEMETRY_KEY_TEMP]
+        environment.pressure_bar = latest[constants.TELEMETRY_KEY_PRESSURE]
         
         # Phase 4: Hardware Health Sentinel Cross-Validation
         telemetry_obj = Telemetry(
-            temperature_c=latest["temp"],
-            pressure_bar=latest["pressure"],
-            status=latest["status"],
-            sensor_entropy=latest.get("sensor_entropy", 0.0),
-            spatial_status=latest.get("spatial_status", {}),
+            temperature_c=latest[constants.TELEMETRY_KEY_TEMP],
+            pressure_bar=latest[constants.TELEMETRY_KEY_PRESSURE],
+            status=latest[constants.TELEMETRY_KEY_STATUS],
+            sensor_entropy=latest.get(constants.TELEMETRY_KEY_ENTROPY, constants.ZERO_FLOAT),
+            spatial_status=latest.get(constants.TELEMETRY_KEY_SPATIAL, constants.EMPTY_DICT_INIT),
             # In a real system, these would come from the IoT Gateway
-            total_mass_g=latest.get("total_mass_g"),
-            heater_power_w=latest.get("heater_power_w"),
-            cooling_power_w=latest.get("cooling_power_w")
+            total_mass_g=latest.get(constants.TELEMETRY_KEY_MASS),
+            heater_power_w=latest.get(constants.TELEMETRY_KEY_HEATER),
+            cooling_power_w=latest.get(constants.TELEMETRY_KEY_COOLER)
         )
         self.vitals.update(telemetry_obj)
         vitals_actions = self.vitals.validate_physics()
         if vitals_actions:
-            logger.warning(f"🚨 HARDWARE VITALS ALERT: {vitals_actions[0].reasoning}")
+            logger.warning(f"🚨 HARDWARE VITALS ALERT: {vitals_actions[constants.INDEX_ZERO].reasoning}")
             await self.execute_actions(vitals_actions)
 
         return latest
@@ -100,4 +100,4 @@ class IoTOrchestrator:
     def emergency_shutdown(self):
         """Trigger global emergency shutdown via gateway."""
         if self.iot_gateway:
-            self.iot_gateway.emergency_shutdown(location_id="all")
+            self.iot_gateway.emergency_shutdown(location_id=constants.LOCATION_ALL)
