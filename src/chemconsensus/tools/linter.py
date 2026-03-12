@@ -78,16 +78,39 @@ class SanityLinter:
 
         return True, None, list(routing_flags)
 
+    def _parse_reaction(self, reaction_smiles: str) -> Tuple[Optional[str], Optional[str]]:
+        """Parse reaction SMILES into generic reactants (including agents) and products.
+        Returns (reactants_smi, products_smi).
+        """
+        rxn = reaction_smiles.strip()
+        if not rxn:
+            return None, None
+            
+        if ">>" in rxn:
+            parts = rxn.split(">>")
+            if len(parts) == 2:
+                return parts[0], parts[1]
+        elif rxn.count(">") == 2:
+            parts = rxn.split(">")
+            reactants = parts[0] if parts[0] else ""
+            agents = parts[1] if parts[1] else ""
+            products = parts[2] if parts[2] else ""
+            
+            combined_reactants = reactants
+            if agents:
+                combined_reactants = f"{reactants}.{agents}" if reactants else agents
+            return combined_reactants, products
+            
+        return None, None
+
     def _check_reaction_smiles(self, step_number: int, reaction_smiles: str) -> Tuple[bool, Optional[str]]:
         """Check a single reaction SMILES for validity and atom balance."""
         try:
-            # First, check if molecules can even be parsed (catches valence errors)
-            parts = reaction_smiles.split(">>")
-            if len(parts) != 2:
-                # Might just be a physical step or poorly formatted.
-                return True, None
-                
-            reactants_smi, products_smi = parts
+            reactants_smi, products_smi = self._parse_reaction(reaction_smiles)
+            if reactants_smi is None or products_smi is None:
+                if reaction_smiles.strip() == "":
+                    return True, None
+                return False, f"Step {step_number} Parse Error: SMILES '{reaction_smiles}' must contain '>>' or '>...>'."
             
             # Helper to count atoms safely
             def _get_atom_counts(smiles_str: str) -> dict[int, int]:
@@ -127,13 +150,14 @@ class SanityLinter:
     def _detect_hazardous_motifs(self, reaction_smiles: str) -> list[str]:
         """Detect highly hazardous structural motifs."""
         flags = []
-        parts = reaction_smiles.split(">>")
+        reactants_smi, products_smi = self._parse_reaction(reaction_smiles)
+        
         all_smiles = []
-        if len(parts) == 2:
-            all_smiles.extend(parts[0].split("."))
-            all_smiles.extend(parts[1].split("."))
+        if reactants_smi is not None and products_smi is not None:
+            all_smiles.extend(reactants_smi.split("."))
+            all_smiles.extend(products_smi.split("."))
         else:
-            all_smiles.extend(reaction_smiles.split("."))
+            all_smiles.extend(reaction_smiles.replace(">", ".").split("."))
 
         for smi in all_smiles:
             if not smi.strip():

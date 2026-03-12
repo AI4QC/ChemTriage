@@ -57,7 +57,7 @@ class PlanningState(BaseState):
         try:
             if state_context.round_num == 1:
                 # Local Linter Retries (Self-Correction without Arbitration Overhead)
-                max_linter_retries = 2
+                max_linter_retries = getattr(protocol_context.config, "max_linter_retries", 2)
                 linter_attempts = 0
                 
                 while linter_attempts <= max_linter_retries:

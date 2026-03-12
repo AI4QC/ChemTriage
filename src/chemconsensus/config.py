@@ -97,6 +97,7 @@ class Config:
 
     # Performance
     max_consensus_rounds: int = 3
+    max_linter_retries: int = 2
     monte_carlo_iterations: int = 10
     default_cooling_w: float = 20.0
     simulation_dt: float = 1.0
@@ -129,6 +130,9 @@ class Config:
                             self.physics_engine.update(data)
                 except Exception:
                     pass
+        
+        linter_rules = self.physics_engine.get("linter_rules", {})
+        self.max_linter_retries = linter_rules.get("max_retries", self.max_linter_retries)
         
         # Sync with lab defaults
         lab = self.physics_engine.get("lab_defaults", {})
@@ -178,6 +182,7 @@ class Config:
             arbiter_model=os.getenv("ARBITER_MODEL", "gpt-4-turbo"),
             arbiter_temperature=float(os.getenv("ARBITER_TEMPERATURE", "0.7")),
             max_consensus_rounds=int(os.getenv("MAX_CONSENSUS_ROUNDS", "3")),
+            max_linter_retries=int(os.getenv("MAX_LINTER_RETRIES", "2")),
             monte_carlo_iterations=int(os.getenv("MONTE_CARLO_ITERATIONS", "10")),
             default_cooling_w=float(os.getenv("DEFAULT_COOLING_W", "20.0")),
             simulation_dt=float(os.getenv("SIMULATION_DT", "1.0")),

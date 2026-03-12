@@ -1,4 +1,5 @@
 {
+    "max_retries": 3,
     "hazardous_smarts": {
         "Azide": {
             "smarts": "[N]=[N+]=[N-]",
