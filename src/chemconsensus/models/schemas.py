@@ -229,6 +229,7 @@ class SafetyReport(BaseModel):
     emergency_shutdown_triggered: bool = Field(default=False, description="True if this report should trigger an immediate committee-wide ABORT")
     sub_reports: list["SafetyReport"] = Field(default_factory=list, description="Individual agent reports (if this is a merged report)")
     raw_response: str = Field(default="", description="Raw LLM response for tracing")
+    metadata: Dict[str, Any] = Field(default_factory=dict, description="Metadata for simulations")
 
 
 class ConsensusResult(BaseModel):

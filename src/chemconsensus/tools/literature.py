@@ -13,6 +13,12 @@ from chemconsensus.tools.search import search_web
 logger = logging.getLogger(__name__)
 
 
+COLLECTION_LITERATURE = "chem_literature"
+COLLECTION_SYNTHESIS = "synthesis_protocols"
+COLLECTION_ACCIDENTS = "accident_reports"
+COLLECTION_THERMO = "thermo_data"
+
+
 def search_synthesis_literature(query: str, max_results: int = 5) -> str:
     """Search academic literature for synthesis procedures.
 

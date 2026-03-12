@@ -1,0 +1,23 @@
+{
+  "synergistic_hazards": [
+    {
+      "hazard_title": "Haloalkanes + Strong Base (Elimination Hazard)",
+      "combination": ["dichloromethane", "sodium hydroxide"],
+      "description": "Potential for rapid exothermic decomposition or formation of carbene intermediates in restricted environments.",
+      "mitigation": "Use dilute base or slow addition at low temperature."
+    },
+    {
+      "hazard_title": "Nitro Compounds + Reducers (Runaway Risk)",
+      "combination": ["nitrobenzene", "tin", "hydrochloric acid"],
+      "description": "The reduction of nitro compounds is highly exothermic and prone to thermal runaway if cooling fails.",
+      "mitigation": "Mandatory active cooling and drip-wise addition."
+    },
+    {
+      "hazard_title": "Active Metal + High Humidity",
+      "combination": ["sodium", "humidity"],
+      "description": "Sodium reacts violently with moisture, liberating hydrogen gas which may ignite.",
+      "trigger_condition": "humidity > 60",
+      "mitigation": "Operate strictly in glovebox or under dry argon."
+    }
+  ]
+}
