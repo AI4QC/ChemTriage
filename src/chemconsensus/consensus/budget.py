@@ -61,8 +61,8 @@ class BudgetManager:
             # Resolve model for pricing
             model = getattr(agent._get_agent_config(), 'model', None)
             if not model:
-                if agent.agent_key == "planner": model = self.config.planner_model
-                elif agent.agent_key == "arbiter": model = self.config.arbiter_model
+                if agent.agent_key == constants.AGENT_KEY_PLANNER: model = self.config.planner_model
+                elif agent.agent_key == constants.AGENT_KEY_ARBITER: model = self.config.arbiter_model
                 else: model = self.config.safety_model
             
             pricing = get_pricing(model, self.physics_config)

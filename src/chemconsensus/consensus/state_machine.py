@@ -3,6 +3,7 @@
 from abc import ABC, abstractmethod
 from enum import Enum, auto
 from typing import Any, Optional
+from chemconsensus import constants
 
 class ConsensusState(Enum):
     IDLE = auto()
@@ -26,12 +27,21 @@ class StateContext:
         self.trajectory: list[dict[str, Any]] = []
         self.reports: list[Any] = []
         self.combined_report: Optional[Any] = None
-        self.decision_result: Optional[Any] = None
+        
+        from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
+        self.decision_result: Optional[ConsensusResult] = ConsensusResult(
+            decision=ConsensusDecision.ESCALATE,
+            rounds_taken=1,
+            arbiter_reasoning="Consensus process initialized.",
+            human_alert_message="Consensus loop started but no decision rendered yet."
+        )
+        
         self.round_num: int = 1
         self.history: list[Any] = []
         self.error: Optional[str] = None
         self.actual_cost_usd: float = 0.0
         self.physics_confidence: Optional[Any] = None
+        self.plan_history_hashes: set[str] = set()
 
 class BaseState(ABC):
     """Abstract base for all consensus states."""
@@ -46,17 +56,33 @@ class PlanningState(BaseState):
         protocol_context.log("Phase 1: Plan Generation", style="bold cyan")
         try:
             if state_context.round_num == 1:
-                if isinstance(state_context.instruction, str):
-                    state_context.plan = await protocol_context.planner.arun(state_context.instruction)
+                if protocol_context.demo_mode:
+                    state_context.plan = protocol_context._mock_plan(state_context.instruction)
                 else:
-                    state_context.plan = state_context.instruction
+                    if isinstance(state_context.instruction, str):
+                        state_context.plan = await protocol_context.planner.arun(state_context.instruction)
+                    else:
+                        state_context.plan = state_context.instruction
             
             # Phase 1.5: Dynamic Orchestration
             protocol_context.log("Phase 1.5: Dynamic Orchestration", style="bold cyan")
-            state_context.active_agents = await protocol_context.router.arun(state_context.plan, state_context.environment)
+            if protocol_context.demo_mode:
+                from chemconsensus.models.schemas import ActiveAgents
+                state_context.active_agents = ActiveAgents(
+                    activated_experts=[
+                        constants.AGENT_KEY_TOXICOLOGIST, 
+                        constants.AGENT_KEY_FIRE_SAFETY, 
+                        constants.AGENT_KEY_CHEM_ENGINEER, 
+                        constants.AGENT_KEY_LOGISTICS
+                    ],
+                    reasoning="DEMO MODE: Activating full standard safety committee."
+                )
+            else:
+                state_context.active_agents = await protocol_context.router.arun(state_context.plan, state_context.environment)
             
             return ConsensusState.REVIEW
         except Exception as e:
+            protocol_context.log(f"DEBUG: Planning failed: {e}", style="red")
             state_context.error = f"Planning failed: {e}"
             return ConsensusState.ESCALATION
 
@@ -68,8 +94,15 @@ class ReviewState(BaseState):
             from chemconsensus.tools.simulator import run_simulation
             from chemconsensus.tools.reagent_cache import ReagentCache
 
-            if not state_context.reagent_cache:
-                state_context.reagent_cache = ReagentCache()
+            if protocol_context.demo_mode:
+                # In demo mode, we use mock review logic which doesn't require real simulation
+                state_context.reports = await protocol_context._mock_committee_review(
+                    plan=state_context.plan,
+                    environment=state_context.environment,
+                    active_agents=state_context.active_agents
+                )
+                state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
+                return ConsensusState.ARBITRATION
 
             # Parallel Pre-fetching, Calibration & Simulation
             plan = state_context.plan
@@ -127,19 +160,37 @@ class ArbitrationState(BaseState):
                 state_context.error = veto_reasoning
                 return ConsensusState.ESCALATION
 
-            # Arbiter Evaluation
-            arb_result = await protocol_context.arbiter.arun(
-                plan=state_context.plan,
-                environment=state_context.environment,
-                safety_reports=state_context.reports,
-                round_num=state_context.round_num,
-                max_rounds=protocol_context.config.max_consensus_rounds,
-                physics_confidence=state_context.physics_confidence
-            )
+            if protocol_context.demo_mode:
+                from chemconsensus.mock import MockLLM
+                from chemconsensus.models.schemas import ConsensusResult
+                
+                plan_json = state_context.plan.model_dump_json(exclude={"raw_response"})
+                report_json = state_context.combined_report.model_dump_json()
+                
+                raw = MockLLM.generate_arbiter_decision(plan_json, report_json, state_context.round_num)
+                parsed = protocol_context.arbiter.parse_json_response(raw)
+                arb_result = ConsensusResult(**parsed, rounds_taken=state_context.round_num, raw_response=raw)
+            else:
+                # Arbiter Evaluation
+                arb_result = await protocol_context.arbiter.arun(
+                    plan=state_context.plan,
+                    environment=state_context.environment,
+                    safety_reports=state_context.reports,
+                    round_num=state_context.round_num,
+                    max_rounds=protocol_context.config.max_consensus_rounds,
+                    physics_confidence=state_context.physics_confidence
+                )
             
+            # Handle string decision from arbiter
+            if isinstance(arb_result.decision, str):
+                from chemconsensus.models.schemas import ConsensusDecision
+                decision_val = ConsensusDecision(arb_result.decision)
+            else:
+                decision_val = arb_result.decision
+
             # Phase 18: Trust-Weighted Arbitration (TWA)
             decision, reasoning, alert_msg = protocol_context._apply_trust_weighted_arbitration(
-                arb_result.decision, 
+                decision_val, 
                 arb_result.arbiter_reasoning, 
                 arb_result.human_alert_message, 
                 state_context.combined_report,
@@ -152,13 +203,22 @@ class ArbitrationState(BaseState):
                 protocol_context.log("⚠ DETERMINISTIC GUARDRAIL TRIGGERED", style="bold red")
                 decision = ConsensusDecision.ESCALATE
             
-            assert state_context.combined_report is not None
-            assert state_context.decision_result is not None
-
-            state_context.decision_result.decision = decision
-            state_context.decision_result.arbiter_reasoning = reasoning
-            state_context.decision_result.human_alert_message = alert_msg
-            state_context.decision_result.physics_confidence = state_context.physics_confidence
+            # Initialize decision_result if not exists
+            if state_context.decision_result is None:
+                from chemconsensus.models.schemas import ConsensusResult
+                state_context.decision_result = ConsensusResult(
+                    decision=decision,
+                    arbiter_reasoning=reasoning,
+                    human_alert_message=alert_msg,
+                    rounds_taken=state_context.round_num,
+                    physics_confidence=state_context.physics_confidence
+                )
+            else:
+                state_context.decision_result.decision = decision
+                state_context.decision_result.arbiter_reasoning = reasoning
+                state_context.decision_result.human_alert_message = alert_msg
+                state_context.decision_result.physics_confidence = state_context.physics_confidence
+                state_context.decision_result.rounds_taken = state_context.round_num
 
             if decision == ConsensusDecision.APPROVE:
                 return ConsensusState.SUCCESS
@@ -180,11 +240,28 @@ class RevisionState(BaseState):
                 return ConsensusState.ESCALATION
             
             # Revision logic
-            revised_plan = await protocol_context.planner.arevise(
-                original_plan=state_context.plan,
-                directives=state_context.decision_result.revision_directives
-            )
+            if protocol_context.demo_mode:
+                revised_plan = protocol_context._mock_revised_plan(state_context.instruction)
+            else:
+                revised_plan = await protocol_context.planner.arevise(
+                    previous_plan=state_context.plan,
+                    safety_report=state_context.combined_report,
+                    revision_directive=state_context.decision_result.revision_directives if state_context.decision_result else None
+                )
             state_context.plan = revised_plan
+            import hashlib
+            plan_str = state_context.plan.model_dump_json() if hasattr(state_context.plan, "model_dump_json") else str(state_context.plan)
+            plan_hash = hashlib.sha256(plan_str.encode()).hexdigest()
+            
+            if hasattr(state_context, "plan_history_hashes"):
+                if plan_hash in state_context.plan_history_hashes:
+                    protocol_context.log("⚠️ DEADLOCK DETECTED: Plan hash repeated. Escalating to prevent infinite loop.", style="bold red")
+                    state_context.error = "Consensus deadlock: same plan generated twice."
+                    return ConsensusState.ESCALATION
+                state_context.plan_history_hashes.add(plan_hash)
+            else:
+                state_context.plan_history_hashes = {plan_hash}
+
             return ConsensusState.REVIEW
         except Exception as e:
             state_context.error = f"Revision failed: {e}"
@@ -201,15 +278,23 @@ class SuccessState(BaseState):
             state_context.physics_confidence
         )
         
-        # Extract Experience
+        # Phase 3: Experience Extraction and Self-Audit (Autonomous Loop)
         try:
-            await protocol_context.experience_extractor.arun(
-                state_context.plan, 
-                state_context.combined_report, 
-                state_context.decision_result
+            from chemconsensus.models.schemas import ConsensusDecision
+            if state_context.decision_result.decision == ConsensusDecision.APPROVE:
+                protocol_context.log("Extracting experience for successful run...")
+                equation = state_context.instruction.title if hasattr(state_context.instruction, "title") else str(state_context.instruction)
+                if state_context.trajectory:
+                    protocol_context.extractor.extract_from_history(equation, state_context.trajectory)
+            
+            # Perform system self-audit
+            await protocol_context.corrector.audit_run(
+                plan_smiles=str(state_context.instruction),
+                reports=state_context.reports,
+                trajectory=state_context.trajectory
             )
         except Exception as e:
-            protocol_context.log(f"Experience extraction failed: {e}", style="dim red")
+            protocol_context.log(f"Autonomous Learning Loop failed: {e}", style="dim red")
 
         protocol_context._display_decision(state_context.decision_result.decision, state_context.decision_result.arbiter_reasoning)
         return ConsensusState.SUCCESS
@@ -218,13 +303,13 @@ class EscalationState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
         protocol_context.log("🚨 Consensus Escalated", style="bold red")
         
-        if not state_context.decision_result:
+        if state_context.error or not state_context.decision_result:
             from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
             state_context.decision_result = ConsensusResult(
                 decision=ConsensusDecision.ESCALATE,
                 rounds_taken=state_context.round_num,
                 arbiter_reasoning=state_context.error or "Unknown error occurred.",
-                human_alert_message=f"CRITICAL: {state_context.error}",
+                human_alert_message=f"CRITICAL: {state_context.error or 'The consensus loop failed to complete.'}",
                 physics_confidence=state_context.physics_confidence
             )
 
@@ -264,7 +349,7 @@ class StateMachineOrchestrator:
     async def run(self, context: StateContext) -> ConsensusState:
         current_state_key = ConsensusState.PLANNING
         
-        while current_state_key not in [ConsensusState.SUCCESS, ConsensusState.ESCALATION, ConsensusState.ABORTED]:
+        while True:
             state_impl = self.states.get(current_state_key)
             if not state_impl:
                 raise RuntimeError(f"No implementation for state {current_state_key}")
@@ -272,7 +357,20 @@ class StateMachineOrchestrator:
             try:
                 current_state_key = await state_impl.execute(self.protocol, context)
             except Exception as e:
-                context.error = f"Unhandled state error: {e}"
-                current_state_key = ConsensusState.ESCALATION
+                if current_state_key == ConsensusState.ESCALATION:
+                    # If escalating itself fails, we must abort
+                    context.error = f"Fatal escalation error: {e}"
+                    current_state_key = ConsensusState.ABORTED
+                else:
+                    context.error = f"Unhandled state error: {e}"
+                    current_state_key = ConsensusState.ESCALATION
+            
+            # Check if we've reached a terminal state
+            if current_state_key in [ConsensusState.SUCCESS, ConsensusState.ESCALATION, ConsensusState.ABORTED]:
+                # Execute the terminal state logic exactly once
+                terminal_impl = self.states.get(current_state_key)
+                if terminal_impl:
+                    await terminal_impl.execute(self.protocol, context)
+                break
             
         return current_state_key
