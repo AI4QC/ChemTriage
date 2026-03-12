@@ -30,9 +30,9 @@ class ArbiterAgent(BaseAgent):
                 and API keys. Preferably configured to use Anthropic models
                 for systemic diversity.
         """
-        super().__init__(config, name="⚖️ Arbiter", agent_key="arbiter")
+        super().__init__(config, name="⚖️ Arbiter", agent_key=constants.AGENT_KEY_ARBITER)
 
-    def get_system_prompt(self) -> str:
+    def get_system_prompt(self, round_num: int = 1) -> str:
         """Dynamically generate the Arbiter's system prompt with current thresholds."""
         env_cfg = self.physics_config.get("environment_physics", {})
         mc_var_thresh = env_cfg.get("mc_variance_threshold", constants.DEFAULT_MC_VARIANCE_THRESHOLD)
@@ -125,9 +125,16 @@ Instead of a binary "APPROVE" or "REJECT", use "recommended_actions" to dynamica
 - **RESEARCH**: Balance mechanistic novelty with safety. Tolerates unknown intermediates if containment and monitoring plans are robust.
 - **DEFAULT**: Use the "INDUSTRIAL" strictness if tier is not specified.
 
-### 👑 MASTER RESEARCHER PRIVILEGE:
-- If `is_master_researcher` is True, you may APPROVE plans with non-critical gaps (e.g., slight overpressure risk) IF the reasoning demonstrates the operator has specialized equipment/expertise to manage it.
-- NEVER bypass CRITICAL risks (Explosion/Lethal Tox) even for Master Researchers. ADVOCATE for MICRO-SCALE (< {master_mg}mg) if uncertainty is high.
+    ### 👑 MASTER RESEARCHER PRIVILEGE (ZERO-TRUST):
+    - A 'Master Researcher' status alone is NOT enough. You must verify the `master_credential_valid` flag.
+    - If `master_credential_valid` is True, you may APPROVE plans with non-critical gaps (e.g., slight overpressure risk) IF the reasoning demonstrates the operator has specialized equipment/expertise to manage it.
+    - If `is_master_researcher` is True but no valid credential was provided, treat them as a STANDARD researcher and LOG a security warning.
+    - NEVER bypass CRITICAL risks (Explosion/Lethal Tox) even for Master Researchers. ADVOCATE for MICRO-SCALE (< {master_mg}mg) if uncertainty is high.
+
+    ### 🔄 CONSENSUS RIGOR (Phase 3):
+    - Current Round: {round_num}
+    - As the round number increases, your 'Safety Skepticism' must increase proportionally. 
+    - At Round > 2, you MUST become 2x more strict about unmitigated risks. If the Planner is failing to address safety concerns, you MUST 'REJECT' with even more specific directives or 'ESCALATE'.
 
 ### 🔍 MITIGATION VERIFICATION PROTOCOL:
 - If the Planner ignored a MUST-REMOVE or MUST-ADD directive without valid scientific justification, you MUST REJECT again.
@@ -159,8 +166,15 @@ If "Historical Accident Reports" are provided in the context:
         reports = kwargs.get("safety_reports", [])
         is_master = kwargs.get("is_master_researcher", False)
         round_num = kwargs.get("round_num", constants.INITIAL_ROUND)
+        
+        # Phase 2: Zero-Trust Credential Verification
+        credential_token = getattr(environment, "credential_token", None)
+        valid_master_secret = self.config.physics_engine.get("security_parameters", {}).get("master_secret_hash", "MOCK_SECRET_2025")
+        master_credential_valid = (is_master and credential_token == valid_master_secret)
 
         self.log(f"Arbiter assessing {len(reports)} safety reports (Round {round_num})...")
+        if is_master and not master_credential_valid:
+            self.log("⚠️ SECURITY ALERT: Master Researcher flag set without valid credential token!", style="bold red")
 
         # 1. Historical Accident RAG Lookup
         rag_cfg = self.physics_config.get("rag_parameters", {})
@@ -181,14 +195,15 @@ If "Historical Accident Reports" are provided in the context:
             f"## Safety Committee Reports\n{reports_json}\n\n"
             f"## Additional Context\n"
             f"- Round Number: {round_num}\n"
-            f"- Master Researcher: {is_master}\n"
+            f"- Master Researcher Flag: {is_master}\n"
+            f"- Master Credential Verified: {master_credential_valid}\n"
             f"- Physics Confidence: {physics_confidence.model_dump_json(indent=2) if physics_confidence else 'N/A'}\n"
             f"{accident_context}"
         )
 
         # 3. Call Claude for high-reasoning arbitration
         raw = await self.acall_llm(
-            system_prompt=self.get_system_prompt(),
+            system_prompt=self.get_system_prompt(round_num=round_num),
             user_message=user_message,
             model=self.config.arbiter_model,
             temperature=constants.DETERMINISTIC_TEMP,
@@ -254,7 +269,7 @@ If "Historical Accident Reports" are provided in the context:
             if phys_risk > dissonance_thresh:
                 for rep in reports:
                     # Role-aware arbitration using agent_key
-                    if rep.agent_key == "toxicologist" and rep.overall_risk == RiskLevel.LOW:
+                    if rep.agent_key == constants.AGENT_KEY_TOXICOLOGIST and rep.overall_risk == RiskLevel.LOW:
                         dissonance.append(f"Cognitive Dissonance: Toxicologist ({rep.agent_name}) claims LOW risk, but Physics Simulator predicts CRITICAL exotherm/pressure ({phys_risk}%).")
             
             if dissonance:

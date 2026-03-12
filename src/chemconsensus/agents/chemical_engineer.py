@@ -21,7 +21,7 @@ class ChemicalEngineerAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="⚙️ ChemEngineer", agent_key="chemical_engineer")
+        super().__init__(config, name="⚙️ ChemEngineer", agent_key=constants.AGENT_KEY_CHEM_ENGINEER)
 
     def get_system_prompt(self) -> str:
         """Dynamically generate the ChemEngineer's system prompt with current thresholds."""

@@ -61,7 +61,7 @@ class ToxicologistAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        super().__init__(config, name="☣️ Toxicologist", agent_key="toxicologist")
+        super().__init__(config, name="☣️ Toxicologist", agent_key=constants.AGENT_KEY_TOXICOLOGIST)
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Toxicologist."""
