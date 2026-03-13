@@ -15,16 +15,59 @@ def mock_config():
     return config
 
 @pytest.mark.asyncio
-async def test_fast_path_end_to_end_flow(mock_config):
+async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
+    # Monkeypatch BudgetManager to bypass cost calculation
+    from chemconsensus.consensus.budget import BudgetManager
+    def mock_update_usage(self, agents):
+        self.total_spent_usd = 0.0
+        return 0.0
+    monkeypatch.setattr(BudgetManager, "update_usage", mock_update_usage)
+
     # Initialize protocol with mock components
     protocol = ConsensusProtocol(mock_config)
     
-    # Mock components to avoid real LLM calls
-    protocol.planner = MagicMock()
+    # Patch get_pricing to be robust against MagicMocks during test
+    import chemconsensus.consensus.budget
+    original_get_pricing = chemconsensus.consensus.budget.get_pricing
+    def robust_get_pricing(model, physics_config=None):
+        if not isinstance(model, str):
+            model = "gpt-4-turbo"
+        return original_get_pricing(model, physics_config)
+    monkeypatch.setattr(chemconsensus.consensus.budget, "get_pricing", robust_get_pricing)
+    
+    # Aggressive mock for all agents tracked by BudgetSession
+    def mock_agent_model(agent):
+        if not agent: return
+        agent.model = "gpt-4-turbo"
+        agent._get_agent_config = MagicMock()
+        agent._get_agent_config.return_value.model = "gpt-4-turbo"
+        # Initialize token counts to zero to prevent MagicMock math/formatting errors
+        agent.total_prompt_tokens = 0
+        agent.total_completion_tokens = 0
+        
+        # Also handle standard MagicMock behaviors
+        if isinstance(agent, MagicMock):
+            agent.return_value.total_prompt_tokens = 0
+            agent.return_value.total_completion_tokens = 0
+            # Some code might do agent()._get_agent_config().model
+            agent.return_value._get_agent_config.return_value.model = "gpt-4-turbo"
+            agent.return_value.model = "gpt-4-turbo"
+
+    for attr_name in ["planner", "arbiter", "router", "calibrator", "corrector"]:
+        mock_agent_model(getattr(protocol, attr_name, None))
+    for agent in protocol.safety_committee:
+        mock_agent_model(agent)
+    
+    # Special fix for the error: mock._get_agent_config().model
+    # This might happen if protocol.safety_committee itself is mocked or contains mocks
+    for agent in protocol.safety_committee:
+        if isinstance(agent, MagicMock):
+            agent._get_agent_config.return_value.model = "gpt-4-turbo"
     
     # We can just mock the router's asynchronous response to guarantee Fast-Path
     from chemconsensus.models.schemas import ActiveAgents
     protocol.router = RouterAgent(mock_config)
+    protocol.router.model = "gpt-4-turbo"
     protocol.router.arun = AsyncMock(return_value=ActiveAgents(
         activated_experts=[],
         reasoning="Mock Fast-Path",
@@ -61,6 +104,10 @@ async def test_fast_path_end_to_end_flow(mock_config):
     protocol.notifier_service = MagicMock()
     protocol.notifier_service.dispatch_escalation = AsyncMock()
     protocol.iot_orchestrator = MagicMock()
+    protocol.iot_orchestrator.start = AsyncMock()
+    protocol.iot_orchestrator.stop = AsyncMock()
+    protocol.iot_orchestrator.reset = MagicMock() # reset is synchronous in IoTSession usage? let me check orchestrator.py
+    protocol.iot_orchestrator.emergency_shutdown = MagicMock()
     protocol.extractor = MagicMock()
     protocol.corrector = MagicMock()
     protocol.corrector.audit_run = AsyncMock()

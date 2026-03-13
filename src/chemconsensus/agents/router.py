@@ -70,7 +70,7 @@ Valid expert keys: {list(self.experts.keys())}
         sif_fast_floor = r_cfg.get("fast_path_sif_floor", 0.1)
 
         # 1. Tier 0: Fast-Path (Absolute Zero Risk)
-        if sif < sif_fast_floor and is_benign:
+        if sif <= sif_fast_floor and is_benign:
             self.log(f"Tier 0 (Fast-Path) activated. SIF: {sif:.2f}. Bypassing full committee.", style="bold green")
             return ActiveAgents(
                 activated_experts=[],
