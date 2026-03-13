@@ -68,7 +68,7 @@ class BaseState(ABC):
 
 class PlanningState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
-        protocol_context.log("Phase 1: Planning & Dynamic Routing", style="bold cyan")
+        await protocol_context.log("Phase 1: Planning & Dynamic Routing", style="bold cyan")
         try:
             if state_context.round_num == 1:
                 # Local Linter Retries (Self-Correction without Arbitration Overhead)
@@ -94,7 +94,7 @@ class PlanningState(BaseState):
                     is_valid, error_reason, routing_flags = linter.validate_plan(state_context.plan)
                     
                     if not is_valid:
-                        protocol_context.log(f"🚫 Sanity Linter Veto: {error_reason}", style="bold red blink")
+                        await protocol_context.log(f"🚫 Sanity Linter Veto: {error_reason}", style="bold red blink")
                         state_context.linter_error = error_reason
                         linter_attempts += 1
                         
@@ -102,7 +102,7 @@ class PlanningState(BaseState):
                             state_context.error = f"Sanity Linter Hard Abort: LLM failed to generate a chemically valid plan after {max_linter_retries} retries. Last error: {error_reason}"
                             return ConsensusState.ESCALATION
                         else:
-                            protocol_context.log("🔁 Fast-Fail triggered. Forcing Planner Self-Correction...", style="bold yellow")
+                            await protocol_context.log("🔁 Fast-Fail triggered. Forcing Planner Self-Correction...", style="bold yellow")
                             continue # Retry planner generation immediately
                     
                     # Store any hard-routing flags for the Router
@@ -110,7 +110,7 @@ class PlanningState(BaseState):
                     break # Linter passed, exit the retry loop
             
             # Phase 1.5: Dynamic Orchestration
-            protocol_context.log("Phase 1.5: IoT & Hardware Orchestration", style="bold cyan")
+            await protocol_context.log("Phase 1.5: IoT & Hardware Orchestration", style="bold cyan")
             if protocol_context.demo_mode:
                 from chemconsensus.models.schemas import ActiveAgents
                 state_context.active_agents = ActiveAgents(
@@ -140,19 +140,19 @@ class PlanningState(BaseState):
                 
             cached_result = cache_instance.get_result(state_context.plan)
             if cached_result:
-                protocol_context.log(f"⚡ [Cache HIT] Skipping safety review for {state_context.plan.title}", style="bold green")
+                await protocol_context.log(f"⚡ [Cache HIT] Skipping safety review for {state_context.plan.title}", style="bold green")
                 state_context.decision_result = cached_result
                 return ConsensusState.SUCCESS if cached_result.decision == ConsensusDecision.APPROVE else ConsensusState.ESCALATION
 
             return ConsensusState.REVIEW
         except Exception as e:
-            protocol_context.log(f"DEBUG: Planning failed: {e}", style="red")
+            await protocol_context.log(f"DEBUG: Planning failed: {e}", style="red")
             state_context.error = f"Planning failed: {e}"
             return ConsensusState.ESCALATION
 
 class ReviewState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
-        protocol_context.log(f"Phase 2: Safety Committee Review (Round {state_context.round_num})", style="bold cyan")
+        await protocol_context.log(f"Phase 2: Safety Committee Review (Round {state_context.round_num})", style="bold cyan")
         try:
             import asyncio
             from chemconsensus.tools.simulator import run_simulation
@@ -190,7 +190,7 @@ class ReviewState(BaseState):
                         agent_source="SynergySentinel"
                     ) for c1, c2, reason in incompatibilities
                 ]
-                protocol_context.log(f"🚫 Synergy Matrix Veto: {len(issues)} hazardous combinations found.", style="bold red blink")
+                await protocol_context.log(f"🚫 Synergy Matrix Veto: {len(issues)} hazardous combinations found.", style="bold red blink")
                 state_context.reports = [SafetyReport(
                     agent_name="SynergySentinel",
                     overall_risk=RiskLevel.CRITICAL,
@@ -230,7 +230,7 @@ class ReviewState(BaseState):
             )
 
             # --- SERIAL STEP: Wait for Simulation results first for mechanistic priors ---
-            protocol_context.log("  [Simulation] Running mechanistic priors analysis...", style="dim")
+            await protocol_context.log("  [Simulation] Running mechanistic priors analysis...", style="dim")
             simulation_data = await s_task
             if isinstance(simulation_data, tuple) and len(simulation_data) == 3:
                 sim_results, state_context.trajectory, state_context.physics_confidence = simulation_data
@@ -238,7 +238,7 @@ class ReviewState(BaseState):
                 sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
 
             # --- Phase 2.1: Experimental Priors (Literature Mining) ---
-            protocol_context.log("  [Literature] Mining academic papers for experimental priors...", style="dim")
+            await protocol_context.log("  [Literature] Mining academic papers for experimental priors...", style="dim")
             from chemconsensus.tools.literature_miner import LiteratureMiner
             miner = LiteratureMiner(protocol_context.config)
             state_context.experimental_priors = await miner.mine_for_plan(plan)
@@ -263,7 +263,7 @@ class ReviewState(BaseState):
             
             # Tier 0 (Fast-Path) Bypass Check - Apply AFTER reports are collected (which might be empty for fast path)
             if state_context.active_agents and state_context.active_agents.is_fast_path:
-                protocol_context.log("⚡ [Review] Fast-Path Bypass: Ensuring reports are clean.", style="green")
+                await protocol_context.log("⚡ [Review] Fast-Path Bypass: Ensuring reports are clean.", style="green")
                 # For fast path, the reports might already be empty or contain bypass notes
                 if not state_context.reports:
                     state_context.reports = []
@@ -277,13 +277,13 @@ class ReviewState(BaseState):
             
             return ConsensusState.ARBITRATION
         except Exception as e:
-            protocol_context.log(f"🕵️ Safety review process halted: {e}", style="bold red")
+            await protocol_context.log(f"🕵️ Safety review process halted: {e}", style="bold red")
             state_context.error = f"Review failed: {e}"
             return ConsensusState.ESCALATION
 
 class ArbitrationState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
-        protocol_context.log(f"Phase 3: Trust-Weighted Arbitration (Round {state_context.round_num})", style="bold magenta")
+        await protocol_context.log(f"Phase 3: Trust-Weighted Arbitration (Round {state_context.round_num})", style="bold magenta")
         try:
             # Hard Veto Check
             veto_reasoning = protocol_context._check_hard_constraints(state_context.combined_report)
@@ -342,7 +342,7 @@ class ArbitrationState(BaseState):
             
             # Phase 4.1: Deterministic Guardrail
             if decision == ConsensusDecision.APPROVE and state_context.combined_report.overall_risk == RiskLevel.CRITICAL:
-                protocol_context.log("⚠ DETERMINISTIC GUARDRAIL TRIGGERED", style="bold red")
+                await protocol_context.log("⚠ DETERMINISTIC GUARDRAIL TRIGGERED", style="bold red")
                 decision = ConsensusDecision.ESCALATE
             
             # Initialize decision_result if not exists
@@ -389,13 +389,13 @@ class ArbitrationState(BaseState):
             else:
                 return ConsensusState.ESCALATION
         except Exception as e:
-            protocol_context.log(f"🕵️ Arbitration failed: {e}", style="bold red")
+            await protocol_context.log(f"🕵️ Arbitration failed: {e}", style="bold red")
             state_context.error = f"Arbitration failed: {e}"
             return ConsensusState.ESCALATION
 
 class RevisionState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
-        protocol_context.log(f"Phase 4: Plan Revision (Round {state_context.round_num})", style="bold yellow")
+        await protocol_context.log(f"Phase 4: Plan Revision (Round {state_context.round_num})", style="bold yellow")
         try:
             state_context.round_num += 1
             if state_context.round_num > protocol_context.config.max_consensus_rounds:
@@ -418,7 +418,7 @@ class RevisionState(BaseState):
             
             if hasattr(state_context, "plan_history_hashes"):
                 if plan_hash in state_context.plan_history_hashes:
-                    protocol_context.log("⚠️ DEADLOCK DETECTED: Plan hash repeated. Escalating to prevent infinite loop.", style="bold red")
+                    await protocol_context.log("⚠️ DEADLOCK DETECTED: Plan hash repeated. Escalating to prevent infinite loop.", style="bold red")
                     state_context.error = "Consensus deadlock: same plan generated twice."
                     return ConsensusState.ESCALATION
                 state_context.plan_history_hashes.add(plan_hash)
@@ -432,7 +432,7 @@ class RevisionState(BaseState):
 
 class SuccessState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
-        protocol_context.log("✅ Consensus Success", style="bold green")
+        await protocol_context.log("✅ Consensus Success", style="bold green")
         
         # Update reputations for alignment
         protocol_context._update_reputations(
@@ -442,11 +442,11 @@ class SuccessState(BaseState):
         )
         
         # Phase 5: Autonomous Learning Loop Components
-        protocol_context.log("Phase 5: Autonomous Learning & Self-Audit", style="bold cyan")
+        await protocol_context.log("Phase 5: Autonomous Learning & Self-Audit", style="bold cyan")
         try:
             from chemconsensus.models.schemas import ConsensusDecision
             if state_context.decision_result.decision == ConsensusDecision.APPROVE:
-                protocol_context.log("Extracting experience for successful run...")
+                await protocol_context.log("Extracting experience for successful run...")
                 equation = state_context.instruction.title if hasattr(state_context.instruction, "title") else str(state_context.instruction)
                 if state_context.trajectory:
                     protocol_context.extractor.extract_from_history(equation, state_context.trajectory)
@@ -458,7 +458,7 @@ class SuccessState(BaseState):
                 trajectory=state_context.trajectory
             )
         except Exception as e:
-            protocol_context.log(f"Autonomous Learning Loop failed: {e}", style="dim red")
+            await protocol_context.log(f"Autonomous Learning Loop failed: {e}", style="dim red")
 
         # --- Phase 1.9: Save to Semantic Cache ---
         if state_context.plan and state_context.decision_result:
@@ -469,7 +469,7 @@ class SuccessState(BaseState):
 
 class EscalationState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
-        protocol_context.log("🚨 Consensus Escalated", style="bold red")
+        await protocol_context.log("🚨 Consensus Escalated", style="bold red")
         
         if state_context.error or not state_context.decision_result:
             from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
@@ -489,7 +489,7 @@ class EscalationState(BaseState):
         )
 
         # Phase 6: Hardware Handshake & Notification
-        protocol_context.log("Phase 6: Hardware Handshake & Notification", style="bold cyan")
+        await protocol_context.log("Phase 6: Hardware Handshake & Notification", style="bold cyan")
         protocol_context.iot_orchestrator.emergency_shutdown()
         await protocol_context.comms_manager.dispatch_escalation(state_context.decision_result)
         
@@ -497,7 +497,7 @@ class EscalationState(BaseState):
 
 class AbortedState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
-        protocol_context.log("🛑 Consensus Aborted", style="bold red")
+        await protocol_context.log("🛑 Consensus Aborted", style="bold red")
         return ConsensusState.ABORTED
 
 class ConsensusEngine:
