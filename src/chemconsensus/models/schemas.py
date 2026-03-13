@@ -98,6 +98,19 @@ class Telemetry(BaseModel):
 
 # === Core Models ===
 
+class MoleculeContext(BaseModel):
+    """
+    Hybrid Molecule Representation.
+    Supports multiple formats to handle complexity and ensure validity.
+    """
+    name: str = Field(default="", description="Common name")
+    smiles: str = Field(description="SMILES string")
+    selfies: Optional[str] = Field(default=None, description="SELFIES string (100% robust for AI)")
+    inchi: Optional[str] = Field(default=None, description="InChI string (canonical)")
+    sdf_3d: Optional[str] = Field(default=None, description="3D coordinates in SDF/MOL format")
+    cas: Optional[str] = Field(default=None, description="CAS number")
+    metadata: Dict[str, Any] = Field(default_factory=dict, description="Additional properties")
+
 class Reagent(BaseModel):
     """A chemical reagent used in a synthesis step."""
     name: str = Field(description="Chemical name")
@@ -105,6 +118,7 @@ class Reagent(BaseModel):
     quantity: str = Field(default="", description="Amount with units (e.g., '10 mL', '5 g')")
     cas_number: str = Field(default="", description="CAS registry number")
     pubchem_cid: int | None = Field(default=None, description="PubChem Compound ID")
+    molecule: Optional[MoleculeContext] = Field(default=None, description="Detailed molecular context")
 
 
 class SynthesisStep(BaseModel):
