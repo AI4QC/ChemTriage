@@ -18,7 +18,7 @@ radical_stability_patterns:
   FULMINATE: '[C-]#[N+]O'
   HYDRAZINE: NN
   HYDROXAMIC_ACID: C(=O)NO
-  METAL_ACETYLIDE: '[C-]#[C-].[Metal]'
+  METAL_ACETYLIDE: '[C-]#[C-].[Na,K,Li,Mg,Al]'
   NITRATE_ESTER: CO[N+](=O)[O-]
   NITROSO: '[N+]=O'
   NITRO_ORGANIC: '[N+](=O)[O-][C,c]'

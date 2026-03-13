@@ -148,16 +148,25 @@ class Config:
     agent_overrides: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
-        # 1. Initialize ConfigHub
-        root = Path(__file__).resolve().parent.parent.parent
-        physics_dir = root / "data" / "physics"
+        # 1. Initialize PhysicsManager (Singleton)
+        from chemconsensus.tools.physics_manager import PhysicsManager
+        pm = PhysicsManager()
+        
+        # 2. Maintain Backward Compatibility with self.physics_engine
+        # Ensure we have a baseline even if ConfigHub fails
+        self.physics_engine = pm.config
+        
+        # 3. Initialize ConfigHub for high-level schema validation/hot-reloading
+        # Robust discovery of physics directory
+        current = Path(__file__).resolve().parent
+        physics_dir = pm.config_dir # Trust the singleton's discovery
         
         from chemconsensus.config.hub import ConfigHub
         hub = ConfigHub(physics_dir)
         self.global_config = hub.reload()
         
-        # 2. Maintain Backward Compatibility with self.physics_engine
-        self.physics_engine = self.global_config.model_dump()
+        # 4. Sync physics_engine with validated data
+        self.physics_engine.update(self.global_config.model_dump())
         
         # 3. Sync legacy attributes for backward compatibility
         linter_rules = self.physics_engine.get("linter_rules", {})

@@ -55,9 +55,9 @@ Valid expert keys: {list(self.experts.keys())}
         if environment is None:
             environment = EnvironmentContext()
 
-        # Phase 6 & 9: Global Modulation via Hazard Heuristic
         sif = HazardHeuristic.calculate_sif(plan, self.physics_config)
         r_cfg = self.physics_config.get("routing_parameters", {})
+        has_vision = bool(environment.vision_video_path or environment.vision_video_frames_b64 or environment.vision_frame_b64)
         
         # Enhanced Benign Check
         benign_whitelist = self.physics_config.get("benign_whitelist", ["water", "saline", "glucose", "salt", "sugar", "air", "nitrogen", "argon", "helium", "sand", "carbon", "glass", "polyethylene", "polypropylene", "teflon", "ptfe", "distilled water", "deionized water", "tap water", "ice"])
@@ -93,7 +93,7 @@ Valid expert keys: {list(self.experts.keys())}
 
         # 3. Tier 1: Lite Path (Low Risk)
         sif_lite = r_cfg.get("sif_lite_threshold", 0.3)
-        if sif < sif_lite:
+        if sif < sif_lite and not has_vision:
             self.log(f"Tier 1 (Lite-Path) activated. SIF: {sif:.2f} < {sif_lite}.", style="bold green")
             return ActiveAgents(
                 activated_experts=["toxicologist"],
@@ -101,10 +101,8 @@ Valid expert keys: {list(self.experts.keys())}
                 reasoning=f"Tier 1: Low-risk synthesis. Only Toxicologist required."
             )
 
-        # 4. Tier 2: Standard Path (Intermediate Risk)
         self.log(f"Tier 2 (Standard Path) activated. SIF: {sif:.2f}. Using LLM routing.", style="bold magenta")
         
-        has_vision = bool(environment.vision_video_path or environment.vision_video_frames_b64 or environment.vision_frame_b64)
         agents_info = ""
         for key, agent in self.experts.items():
             caps = ", ".join(agent.get_capabilities())

@@ -465,6 +465,12 @@ routing_parameters:
   - explosive
   - highly toxic
   - pyrophoric
+  - radiation
+  - microgravity
+  - orbital
+  - satellite
+  - neurotoxic
+  - biohazard
   mandatory_experts_chemical:
   - toxicologist
   - fire_safety
@@ -474,6 +480,10 @@ routing_parameters:
   - irritant
   - acid
   - base
+  - polymer
+  - pressure
+  - exothermic
+  - unstable
   sif_chemical_threshold: 0.3
   skepticism_threshold: 1.1
   vision_activation_threshold: 0.5

@@ -117,6 +117,7 @@ def _make_config() -> Config:
     return Config(
         api_key="test-key",
         max_consensus_rounds=3,
+        rag_enabled=False,
     )
 
 
@@ -149,6 +150,7 @@ def _committee_patches(
         patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_llm", return_value=arbiter_response),
         patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
         patch("chemconsensus.agents.calibration.SafetyCalibrationAgent.arun", return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}}),
+        patch("chemconsensus.consensus.engine.cache_instance.get_result", return_value=None),
     ]
 
 
@@ -205,12 +207,13 @@ class TestConsensusProtocol:
                           side_effect=[REJECT_DECISION_JSON, APPROVE_DECISION_JSON])
         cache_patch = patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None)
         cal_patch = patch("chemconsensus.agents.calibration.SafetyCalibrationAgent.arun", return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}})
+        semantic_cache_patch = patch("chemconsensus.consensus.engine.cache_instance.get_result", return_value=None)
 
         all_patches = [
             plan_patch, gather_tox_patch, tox_patch, chem_patch, inst_equip_patch, inst_patch, 
             gather_logi_patch, logi_patch, 
             gather_fire_ghs_patch, gather_fire_rag_patch, gather_fire_phys_patch, fire_patch,
-            vision_patch, router_patch, arb_patch, cache_patch, cal_patch
+            vision_patch, router_patch, arb_patch, cache_patch, cal_patch, semantic_cache_patch
         ]
         for p in all_patches:
             p.start()
