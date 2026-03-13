@@ -64,10 +64,13 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
         xlogp_thresh = 0.7
     
     xlogp = getattr(pubchem_compound, "xlogp", None)
-    if xlogp is not None and xlogp > xlogp_thresh:
-        # Make sure it's not water
-        if not any("water" in n for n in all_names):
-            return "Organic"
+    if xlogp is not None:
+        if xlogp < 0.0:
+            return "Polar Organic"
+        if xlogp > xlogp_thresh:
+            # Make sure it's not water
+            if not any("water" in n for n in all_names):
+                return "Organic Solvent"
 
     return "Unknown"
 

@@ -40,15 +40,14 @@ class PhysicsManager:
                         "mandatory_experts_chemical": ["toxicologist", "fire_safety"]
                     },
                     "hazard_rules": [
-                        ["Strong Oxidizer", ["permanganate", "peroxide", "nitrate", "chlorite", "oxidizer"]],
-                        ["Acid", ["hcl", "sulfuric", "nitric", "acetic", "acid"]],
-                        ["Base", ["naoh", "koh", "amine", "pyridine", "base"]],
-                        ["Water Reactive", ["sodium", "lithium", "hydride", "grignard", "water_reactive"]],
-                        ["Organic Solvent", ["ethanol", "acetone", "thf", "organic", "solvent"]]
+                        ["Strong Oxidizer", ["permanganate", "peroxide", "nitrate", "chlorite"]],
+                        ["Acid", ["sulfuric acid", "hydrochloric acid", "hcl", "nitric acid", "acetic acid", "sulfuric", "nitric"]],
+                        ["Base", ["sodium hydroxide", "naoh", "potassium hydroxide", "koh", "amine", "pyridine"]],
+                        ["Water Reactive", ["sodium metal", "lithium metal", "potassium metal", "butyl lithium", "grignard", "hydride"]],
+                        ["Organic Solvent", ["ethanol", "acetone", "tetrahydrofuran", "thf", "chloroform", "trichloromethane"]],
+                        ["Polar Organic", ["ethylene glycol", "glycerol", "dmso", "dmf"]],
+                        ["Water", ["water", "dihydrogen monoxide", "h2o"]]
                     ],
-                    "classification_thresholds": {
-                        "xlogp_organic_fallback": 0.5
-                    },
                     "auto_acceleration_cap": 10.0,
                     "noise_simulation_parameters": {
                         "max_synonyms_to_check": 20,
@@ -120,6 +119,12 @@ class PhysicsManager:
                             "thf": 66.0,
                             "sulfuric acid": 337.0
                         }
+                    },
+                    "agent_thresholds": {
+                        "activity_detector_sensitivity": 0.5,
+                        "vision_confidence_default": 0.8,
+                        "vlm_temperature": 0.0,
+                        "vision_confidence_threshold_override": 0.4
                     }
                 }
         return cls._instance
