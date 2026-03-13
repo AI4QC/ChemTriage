@@ -563,7 +563,7 @@ class ChemicalSimulator:
         Cp_avg = env_props.get("thermal_mass_water_equiv", 4184.0) / 1000.0 # J/g to kJ/kg equivalent
         
         # --- Phase 31: Non-adiabatic Prediction ---
-        u_baseline = float(env_props.get("u_val_baseline"))
+        u_baseline = float(env_props.get("u_val_baseline", 5.0))
         u_eff = u_baseline * u_multiplier
         
         # 4. Power Output & Kinetics (Phase 32+ Integration)

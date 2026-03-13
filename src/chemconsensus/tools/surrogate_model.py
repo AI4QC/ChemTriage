@@ -41,8 +41,8 @@ class GNNEnthalpySurrogate:
         num_hetero = Descriptors.NumHeteroatoms(mol)
         
         # Absolute Zero: Coefficients from config
-        base_coeff = float(surr_cfg.get("base_energy_coeff"))
-        comp_coeff = float(surr_cfg.get("complexity_penalty_coeff"))
+        base_coeff = float(surr_cfg.get("base_energy_coeff", -0.5))
+        comp_coeff = float(surr_cfg.get("complexity_penalty_coeff", -0.05))
         
         base_energy = mw * base_coeff
         complexity_adjustment = num_hetero * comp_coeff
@@ -59,7 +59,7 @@ class GNNEnthalpySurrogate:
         p_cfg = self.physics_config
         surr_cfg = p_cfg.get("surrogate_settings", p_cfg)
         # Hartree to kJ/mol conversion
-        h_to_kj = float(surr_cfg.get("hartree_to_kj_mol"))
+        h_to_kj = float(surr_cfg.get("hartree_to_kj_mol", 2625.5))
         delta_h_kj = (e_prod - e_react) * h_to_kj
         return delta_h_kj
 
