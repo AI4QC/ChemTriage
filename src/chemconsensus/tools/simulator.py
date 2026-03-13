@@ -309,6 +309,7 @@ class ReactionEngine:
             "sodium hydroxide": "[OH-].[Na+]", "naoh": "[OH-].[Na+]",
             "potassium hydroxide": "[OH-].[K+]", "koh": "[OH-].[K+]",
             "sodium cyanide": "[C-]#N.[Na+]", "nacn": "[C-]#N.[Na+]",
+        }
         return common.get(name) or (name if " " not in name else None)
 
 

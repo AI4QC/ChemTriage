@@ -35,7 +35,7 @@ class HeuristicSolver(BasePhysicsSolver):
         mol = Chem.MolFromSmiles(smiles)
         if not mol: return 1.0
         num_atoms = mol.GetNumAtoms()
-        min_atoms = int(sim_const.get("heuristic_min_atoms_for_penalty"))
+        min_atoms = int(sim_const.get("heuristic_min_atoms_for_penalty", 5))
         if num_atoms <= min_atoms: return 1.0
 
         num_hetero = Descriptors.NumHeteroatoms(mol)
@@ -43,13 +43,13 @@ class HeuristicSolver(BasePhysicsSolver):
         
         score = 1.0
         if num_atoms > min_atoms:
-            score -= (ratio * float(sim_const.get("heuristic_hetero_ratio_penalty_coeff")))
+            score -= (ratio * float(sim_const.get("heuristic_hetero_ratio_penalty_coeff", 0.1)))
         
-        energy_groups = sim_const.get("heuristic_high_energy_smarts")
+        energy_groups = sim_const.get("heuristic_high_energy_smarts", [])
         for pg in energy_groups:
             patt = Chem.MolFromSmarts(pg)
             if patt and mol.HasSubstructMatch(patt):
-                score -= float(sim_const.get("heuristic_smarts_penalty"))
+                score -= float(sim_const.get("heuristic_smarts_penalty", 0.2))
         
         return max(0.0, min(1.0, score))
 
@@ -63,9 +63,9 @@ class HeuristicSolver(BasePhysicsSolver):
         sim_const = p_cfg.get("simulation_constants", p_cfg)
         
         complexity = len(equation.split("+"))
-        base_dh = float(sim_const.get("heuristic_base_enthalpy_kj_mol"))
-        high_energy_keywords = sim_const.get("heuristic_high_energy_keywords")
-        penalty = float(sim_const.get("heuristic_keyword_penalty_kj_mol"))
+        base_dh = float(sim_const.get("heuristic_base_enthalpy_kj_mol", 0.0))
+        high_energy_keywords = sim_const.get("heuristic_high_energy_keywords", [])
+        penalty = float(sim_const.get("heuristic_keyword_penalty_kj_mol", 100.0))
         
         for kw in high_energy_keywords:
             if kw in equation.lower(): 

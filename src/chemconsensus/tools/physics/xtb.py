@@ -41,14 +41,14 @@ class XTBSolver(BasePhysicsSolver):
             
             if xtb_energy is not None:
                 mol = Chem.MolFromSmiles(smiles)
-                s_min = float(sim_const.get("xtb_min_stability"))
+                s_min = float(sim_const.get("xtb_min_stability", 0.0))
                 if not mol: return s_min
                 mw = Descriptors.MolWt(mol)
                 
-                e_slope = sim_const.get("xtb_expected_energy_slope")
-                e_ref = sim_const.get("xtb_expected_energy_mass_ref")
-                s_base = sim_const.get("xtb_stability_base")
-                s_coeff = sim_const.get("xtb_stability_penalty_coeff")
+                e_slope = sim_const.get("xtb_expected_energy_slope", -1.0)
+                e_ref = sim_const.get("xtb_expected_energy_mass_ref", 100.0)
+                s_base = sim_const.get("xtb_stability_base", 1.0)
+                s_coeff = sim_const.get("xtb_stability_penalty_coeff", 0.5)
                 
                 expected = -(mw / float(e_ref)) * abs(float(e_slope))
                 rel_diff = (xtb_energy - expected) / abs(expected)
@@ -65,16 +65,16 @@ class XTBSolver(BasePhysicsSolver):
 
     def _predict_stability_mmff(self, smiles: str, sim_const: dict[str, Any], physics_config: dict[str, Any] | None) -> float:
         mol = Chem.MolFromSmiles(smiles)
-        if not mol: return float(sim_const.get("xtb_min_stability"))
+        if not mol: return float(sim_const.get("xtb_min_stability", 0.0))
         mol = Chem.AddHs(mol)
         
-        num_confs = sim_const.get("conformer_num_confs")
-        seed = sim_const.get("conformer_seed")
-        prune = sim_const.get("conformer_prune_thresh")
+        num_confs = sim_const.get("conformer_num_confs", 10)
+        seed = sim_const.get("conformer_seed", 42)
+        prune = sim_const.get("conformer_prune_thresh", 0.1)
         
         cids = AllChem.EmbedMultipleConformers(mol, numConfs=int(num_confs), randomSeed=int(seed), pruneRhsThresh=float(prune))
         if not cids:
-            return float(sim_const.get("xtb_min_stability"))
+            return float(sim_const.get("xtb_min_stability", 0.0))
             
         energies = []
         try:
@@ -85,13 +85,13 @@ class XTBSolver(BasePhysicsSolver):
                     ff.Minimize()
                     energies.append(ff.CalcEnergy())
         except:
-            energies = [float(sim_const.get("mmff_max_energy_fallback"))]
+            energies = [float(sim_const.get("mmff_max_energy_fallback", 1000.0))]
             
-        avg_energy = sum(energies) / len(energies) if energies else float(sim_const.get("mmff_max_energy_fallback"))
+        avg_energy = sum(energies) / len(energies) if energies else float(sim_const.get("mmff_max_energy_fallback", 1000.0))
         
-        s_base_en = sim_const.get("mmff_strain_base_energy")
-        s_div = sim_const.get("mmff_strain_div")
-        s_max_p = sim_const.get("mmff_max_strain_penalty")
+        s_base_en = sim_const.get("mmff_strain_base_energy", 0.0)
+        s_div = sim_const.get("mmff_strain_div", 100.0)
+        s_max_p = sim_const.get("mmff_max_strain_penalty", 0.8)
         
         strain_penalty = min(float(s_max_p), (max(0.0, avg_energy - float(s_base_en)) / float(s_div)))
         score = 1.0 - strain_penalty
@@ -107,8 +107,8 @@ class XTBSolver(BasePhysicsSolver):
         if num_heavy > 0:
             num_hetero = Descriptors.NumHeteroatoms(mol)
             hetero_ratio = num_hetero / num_heavy
-            if hetero_ratio > float(sim_const.get("hetero_ratio_threshold")): 
-                score -= float(sim_const.get("hetero_ratio_penalty"))
+            if hetero_ratio > float(sim_const.get("hetero_ratio_threshold", 0.5)): 
+                score -= float(sim_const.get("hetero_ratio_penalty", 0.2))
                 
         # Motifs
         high_energy_motifs = sim_const.get("high_energy_motif_penalties", {})
