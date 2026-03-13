@@ -17,8 +17,17 @@ from pathlib import Path
 from typing import Any
 
 import chromadb
-from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
-from rank_bm25 import BM25Okapi
+try:
+    from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
+    ST_AVAILABLE = True
+except ImportError:
+    ST_AVAILABLE = False
+
+try:
+    from rank_bm25 import BM25Okapi
+    BM25_AVAILABLE = True
+except ImportError:
+    BM25_AVAILABLE = False
 from chemconsensus.models.schemas import ReactionRecord
 
 logger = logging.getLogger(__name__)
@@ -90,10 +99,10 @@ _COLLECTION_MAP = {
 }
 
 # Module-level caches to avoid reloading the embedding model and Chroma client
-_cached_ef: SentenceTransformerEmbeddingFunction | None = None
+_cached_ef: Any | None = None
 _cached_client: chromadb.PersistentClient | None = None
-_cached_collections: dict[str, chromadb.Collection] = {}
-_cached_bm25_data: dict[str, tuple[BM25Okapi, list[str]]] = {}
+_cached_collections: dict[str, Any] = {}
+_cached_bm25_data: dict[str, tuple[Any, list[str]]] = {}
 _init_lock = threading.Lock()
 
 
@@ -110,9 +119,13 @@ def _get_device() -> str:
     return "cpu"
 
 
-def _get_embedding_function() -> SentenceTransformerEmbeddingFunction:
+def _get_embedding_function() -> Any:
     """Create or return cached SentenceTransformer embedding function."""
     global _cached_ef
+    if not ST_AVAILABLE:
+        logger.warning("sentence-transformers not installed. Vector search will be disabled.")
+        return None
+        
     if _cached_ef is None:
         device = _get_device()
         logger.info(f"Initializing embedding model: {_EMBEDDING_MODEL} on {device}")
@@ -132,8 +145,12 @@ def _get_client() -> chromadb.PersistentClient:
     return _cached_client
 
 
-def _get_bm25(collection_name: str) -> tuple[BM25Okapi | None, list[str] | None]:
+def _get_bm25(collection_name: str) -> tuple[Any | None, list[str] | None]:
     """Create or return cached BM25 index for a specific collection."""
+    if not BM25_AVAILABLE:
+        logger.warning("rank_bm25 not installed. Keyword search will be disabled.")
+        return None, None
+        
     global _cached_bm25_data
     if collection_name in _cached_bm25_data:
         return _cached_bm25_data[collection_name]
@@ -207,6 +224,7 @@ def _load_documents(source_dir: Path) -> list[dict[str, Any]]:
 
 def rebuild_database(collection_name: str = COLLECTION_MANUALS) -> chromadb.Collection:
     """Force rebuild a specific Chroma vector database from source documents."""
+    global _cached_collections, _cached_bm25_data
     _DB_DIR.mkdir(parents=True, exist_ok=True)
     source_dir = _COLLECTION_MAP.get(collection_name)
     if not source_dir:
@@ -214,6 +232,8 @@ def rebuild_database(collection_name: str = COLLECTION_MANUALS) -> chromadb.Coll
 
     client = _get_client()
     ef = _get_embedding_function()
+    if not ef:
+        raise RuntimeError("Cannot rebuild database: embedding function (sentence-transformers) not available.")
 
     try:
         client.delete_collection(collection_name)
@@ -236,19 +256,23 @@ def rebuild_database(collection_name: str = COLLECTION_MANUALS) -> chromadb.Coll
         metadatas=[d["metadata"] for d in documents],
     )
     
-    logger.info(f"Building BM25 index for {collection_name}")
-    tokenized_corpus = [doc.lower().split() for doc in [d["text"] for d in documents]]
-    bm25 = BM25Okapi(tokenized_corpus)
-    doc_ids = [d["id"] for d in documents]
     
-    with open(_DB_DIR / f"bm25_{collection_name}_index.pkl", "wb") as f:
-        pickle.dump(bm25, f)
-    with open(_DB_DIR / f"bm25_{collection_name}_ids.pkl", "wb") as f:
-        pickle.dump(doc_ids, f)
+    if BM25_AVAILABLE:
+        logger.info(f"Building BM25 index for {collection_name}")
+        tokenized_corpus = [doc.lower().split() for doc in [d["text"] for d in documents]]
+        bm25 = BM25Okapi(tokenized_corpus)
+        doc_ids = [d["id"] for d in documents]
         
-    global _cached_collections, _cached_bm25_data
-    _cached_collections[collection_name] = collection
-    _cached_bm25_data[collection_name] = (bm25, doc_ids)
+        with open(_DB_DIR / f"bm25_{collection_name}_index.pkl", "wb") as f:
+            pickle.dump(bm25, f)
+        with open(_DB_DIR / f"bm25_{collection_name}_ids.pkl", "wb") as f:
+            pickle.dump(doc_ids, f)
+            
+        _cached_collections[collection_name] = collection
+        _cached_bm25_data[collection_name] = (bm25, doc_ids)
+    else:
+        _cached_collections[collection_name] = collection
+        
     return collection
 
 
@@ -264,6 +288,10 @@ def _get_collection(collection_name: str) -> chromadb.Collection:
 
         client = _get_client()
         ef = _get_embedding_function()
+        if not ef:
+            logger.warning(f"Embedding function unavailable. Collection '{collection_name}' cannot be indexed or retrieved.")
+            # Return a mock collection if possible, or handle in callers
+            raise RuntimeError("RAG unavailable: embedding model mismatch.")
 
         try:
             collection = client.get_collection(

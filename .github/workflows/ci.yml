@@ -31,8 +31,9 @@ jobs:
 
       - name: Install dependencies
         run: |
-          # Try to install full environment, fallback to dev if it fails (per mentor advice)
-          uv pip install -e ".[dev,full]" --system || uv pip install -e ".[dev]" --system
+          # Install core development environment for faster CI
+          uv pip install -e ".[dev]"
+          uv pip install pytest-asyncio anyio respx
 
       - name: Run tests
         run: |

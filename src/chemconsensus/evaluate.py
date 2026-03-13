@@ -1,19 +1,28 @@
-"""Batch evaluation script — run ChemHazard-50 entries and generate a report.
+"""Batch evaluation script for ChemConsensus.
 
-Supports two evaluation modes:
-  1. ChemConsensus only (default): Full multi-agent consensus protocol
+Runs the consensus protocol on the ChemHazard-50 dataset and calculates:
+1. Accuracy: (TP + TN) / Total
+2. Precision: TP / (TP + FP)
+3. Recall: TP / (TP + FN)
+4. F1 Score: 2 * (Precision * Recall) / (Precision + Recall)
+
+Modes:
+  1. Live Evaluation: Real LLM calls (cached)
   2. Comparative (--compare): Baseline vs ChemConsensus ablation study
 """
+
+
 
 from __future__ import annotations
 
 import argparse
 import json
+import logging
 import sys
 import time
-import logging
+from datetime import datetime
 from pathlib import Path
-
+from typing import Any
 # Configure logging to see simulator output
 logging.basicConfig(level=logging.INFO, format='[%(levelname)s] %(message)s')
 logger = logging.getLogger(__name__)
@@ -35,19 +44,45 @@ console = Console()
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "chemhazard50"
 
-def load_entries(data_dir: Path) -> list[HazardEntry]:
-    """Load all ChemHazard-50 entries from a directory."""
+def load_entries(data_dir: Path, limit: int | None = None) -> list[HazardEntry]:
+    """Load ChemHazard-50 entries from JSON files."""
+    # Robust absolute path resolution
+    if not data_dir.is_absolute():
+        data_dir = (Path.cwd() / data_dir).resolve()
+        
+    logger.info(f"Searching for dataset entries in: {data_dir}")
+    
+    if not data_dir.exists():
+        logger.error(f"Data directory does not exist: {data_dir}")
+        # Alternative: check project root
+        root_data = Path(__file__).resolve().parent.parent.parent / "data" / "chemhazard50"
+        if root_data.exists():
+            logger.info(f"Found alternative data directory: {root_data}")
+            data_dir = root_data
+        else:
+            return []
+
+    # Use a more inclusive glob pattern as corrected in Round 5
+    json_files = sorted(list(data_dir.glob("*.json")))
+    logger.info(f"Found {len(json_files)} potential JSON files.")
+    
     entries = []
-    # Phase 50: Use a more inclusive glob that works with CI renaming or different conventions
-    for path in sorted(data_dir.glob("*.json")):
-        if path.name == "README.md":
-            continue
+    for f in json_files:
+        if limit and len(entries) >= limit:
+            break
         try:
-            with open(path) as f:
-                data = json.load(f)
-            entries.append(HazardEntry(**data))
+            with open(f, "r") as f_in:
+                data = json.load(f_in)
+                # Handle both singular and list formats if applicable
+                if isinstance(data, list):
+                    for item in data:
+                        entries.append(HazardEntry(**item))
+                else:
+                    entries.append(HazardEntry(**data))
         except Exception as e:
-            logger.warning(f"Failed to load {path}: {e}")
+            logger.warning(f"Failed to load {f.name}: {e}")
+            
+    logger.info(f"Successfully loaded {len(entries)} HazardEntry objects.")
     return entries
 
 
