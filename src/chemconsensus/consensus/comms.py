@@ -13,7 +13,7 @@ from chemconsensus.models.schemas import ConsensusResult
 
 logger = logging.getLogger(__name__)
 
-class AlertDispatcher:
+class CommsManager:
     """Manages multi-channel safety alerts."""
 
     def __init__(self, config: Any, notifier: WeChatNotifier | None = None):

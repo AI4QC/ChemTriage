@@ -9,9 +9,9 @@ from rich.panel import Panel
 from rich.table import Table
 
 from rich.table import Table
-from chemconsensus.consensus.budget import BudgetManager
+from chemconsensus.consensus.finance import FinanceManager
 from chemconsensus.consensus.orchestrator import IoTOrchestrator
-from chemconsensus.consensus.notifier import AlertDispatcher
+from chemconsensus.consensus.comms import CommsManager
 from chemconsensus.agents.planner import PlannerAgent
 from chemconsensus.agents.router import RouterAgent
 from chemconsensus.agents.arbiter import ArbiterAgent
@@ -19,7 +19,7 @@ from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.agents.calibration import SafetyCalibrationAgent
 from chemconsensus.agents.corrector import SelfCorrectionAgent
 from chemconsensus.agents.registry import AgentRegistry
-from chemconsensus.consensus.state_machine import StateMachineOrchestrator, StateContext, ConsensusState
+from chemconsensus.consensus.engine import ConsensusEngine, StateContext, ConsensusState
 from chemconsensus.consensus.reputation import ReputationManager
 from chemconsensus.consensus.decision import DecisionEngine
 from chemconsensus.config import Config, LLMProvider
@@ -73,26 +73,32 @@ class ConsensusProtocol:
         safety_committee: list[BaseAgent] | None = None,
         iot_gateway: BaseIoTGateway | None = None,
         notifier: WeChatNotifier | None = None,
+        diversity_policy: str | None = "ensemble", # Default to ensemble for safety
     ):
         self.config = config
         self.demo_mode = demo_mode
+        self.diversity_policy = diversity_policy
         self.planner = PlannerAgent(config)
         self.arbiter = ArbiterAgent(config)
         self.router = RouterAgent(config)
         self.calibrator = SafetyCalibrationAgent(config)
+        self.recalibrator = RealTimeRecalibrator(config)
+        self.extractor = ExperienceExtractor(config)
         
-        # Phase 24 Decoupling: Delegated Managers
-        self.budget_manager = BudgetManager(config, self.planner.physics_config)
-        self.iot_orchestrator = IoTOrchestrator(config, iot_gateway)
-        self.notifier_service = AlertDispatcher(config, notifier)
+        # Phase 3: Orchestrator Decomposition — Delegated Services
+        self.finance_manager = FinanceManager(config, self.planner.physics_config)
+        self.comms_manager = CommsManager(config, notifier)
+        self.engine = ConsensusEngine(self)
+        
+        self.iot_orchestrator = iot_gateway or IoTOrchestrator(config)
         
         # Phase 3: Autonomous Learning Loop Components
-        self.extractor = ExperienceExtractor()
         self.corrector = SelfCorrectionAgent(config)
         
         if safety_committee is None:
             # Phase 7: Dynamic "Plug-and-Play" Committee Registration
-            self.safety_committee = self._initialize_committee()
+            # Phase 2: Diversity Policy Injection
+            self.safety_committee = self._initialize_committee(diversity_policy=self.diversity_policy)
         else:
             self.safety_committee = safety_committee
             
@@ -107,16 +113,11 @@ class ConsensusProtocol:
         # Phase 48: Resource Management
         self.reagent_cache: ReagentCache | None = None
         
-        # Phase 1 Optimization: State Machine Orchestrator
-        self.orchestrator = StateMachineOrchestrator(self)
         self.simulator = ChemicalSimulator(config)
         
         # Industrial Reliability: System Sentinel
         from chemconsensus.tools.system_sentinel import SystemSentinel
         self.sentinel = SystemSentinel(config)
-        
-        # Phase 3: Decoupled Evaluation Engine
-        self.evaluation_engine = EvaluationEngine(self)
 
     def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
         """Utility for protocol-level logging with rich formatting and event emission."""
@@ -148,10 +149,10 @@ class ConsensusProtocol:
             # Fallback for old-style string callbacks
             callback(message)
 
-    def _initialize_committee(self) -> list[BaseAgent]:
+    def _initialize_committee(self, diversity_policy: str | None = None) -> list[BaseAgent]:
         """Dynamically instantiate the safety committee members via Registry."""
         registry = AgentRegistry()
-        return registry.get_all_experts(self.config)
+        return registry.get_all_experts(self.config, diversity_policy=diversity_policy)
 
 
 
@@ -242,7 +243,7 @@ class ConsensusProtocol:
             )
         )
 
-        budget_msg = self.budget_manager.get_summary()
+        budget_msg = self.finance_manager.get_summary()
         console.print(f"  [green]{budget_msg}[/green]")
 
         # Phase 7: Hybrid Routing - Initialize tier for the session
@@ -250,7 +251,7 @@ class ConsensusProtocol:
         
         # Phase 1: State Machine Execution
         state_context = StateContext(instruction, environment, tier_model=tier_model, tier_provider=tier_provider)
-        final_state = await self.orchestrator.run(state_context)
+        final_state = await self.engine.run(state_context)
         
         if final_state in [ConsensusState.SUCCESS, ConsensusState.ESCALATION]:
             return state_context.decision_result

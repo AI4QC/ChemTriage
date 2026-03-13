@@ -17,7 +17,7 @@ from chemconsensus.cost_estimator import get_pricing, estimate_consensus_cost
 
 logger = logging.getLogger(__name__)
 
-class BudgetManager:
+class FinanceManager:
     """Manages the financial lifecycle of a consensus session."""
     
     total_spent_usd: float
@@ -35,9 +35,11 @@ class BudgetManager:
     def _init_budget_params(self):
         """Load budget parameters from physics config or defaults."""
         p_params = self.physics_config.get("protocol_parameters", {})
-        self.default_budget = p_params.get("default_budget_usd", 1.0)
-        self.cost_precision = p_params.get("cost_precision", 4)
-        # self.total_spent_usd = 0.0 # This line was removed as per instruction
+        # Hierarchy: physics_config -> agent_thresholds -> hard default (last resort)
+        thresholds = self.physics_config.get("agent_thresholds", {})
+        
+        self.default_budget = p_params.get("default_budget_usd", thresholds.get("default_budget_usd", 1.0))
+        self.cost_precision = p_params.get("cost_precision", thresholds.get("cost_precision", 4))
 
     def check_estimate(self, instruction: str, environment: Any) -> tuple[bool, str]:
         """Verify if the estimated cost of the instruction fits in the budget."""
@@ -81,9 +83,9 @@ class BudgetManager:
         """Return a human-readable summary of spending."""
         return f"Total Session Cost: ${self.total_spent_usd:.4f}"
 
-class BudgetSession:
+class FinanceSession:
     """Context manager for managing budget lifecycle within a consensus run."""
-    def __init__(self, manager: BudgetManager, agents: list[Any]):
+    def __init__(self, manager: FinanceManager, agents: list[Any]):
         self.manager = manager
         self.agents = agents
 

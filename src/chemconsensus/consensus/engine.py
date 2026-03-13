@@ -466,7 +466,7 @@ class EscalationState(BaseState):
         # Phase 6: Hardware Handshake & Notification
         protocol_context.log("Phase 6: Hardware Handshake & Notification", style="bold cyan")
         protocol_context.iot_orchestrator.emergency_shutdown()
-        await protocol_context.notifier_service.dispatch_escalation(state_context.decision_result)
+        await protocol_context.comms_manager.dispatch_escalation(state_context.decision_result)
         
         return ConsensusState.ESCALATION
 
@@ -475,7 +475,7 @@ class AbortedState(BaseState):
         protocol_context.log("🛑 Consensus Aborted", style="bold red")
         return ConsensusState.ABORTED
 
-class StateMachineOrchestrator:
+class ConsensusEngine:
     """Drives the state machine execution."""
     
     def __init__(self, protocol: Any):
@@ -494,7 +494,7 @@ class StateMachineOrchestrator:
         current_state_key = ConsensusState.PLANNING
         
         from chemconsensus.consensus.orchestrator import IoTSession
-        from chemconsensus.consensus.budget import BudgetSession
+        from chemconsensus.consensus.finance import FinanceSession
         
         # Phase 24 Decoupling: Resource & Hardware Lifecycle Management
         async with IoTSession(self.protocol.iot_orchestrator):
@@ -506,7 +506,7 @@ class StateMachineOrchestrator:
                 self.protocol.calibrator
             ] + self.protocol.safety_committee
             
-            with BudgetSession(self.protocol.budget_manager, agents_to_track):
+            with FinanceSession(self.protocol.finance_manager, agents_to_track):
                 while True:
                     state_impl = self.states.get(current_state_key)
                     if not state_impl:
