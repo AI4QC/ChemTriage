@@ -31,8 +31,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          # Install core development environment for faster CI
-          uv pip install --system -e ".[dev]"
+          # Install full environment including RDKit for evaluation accuracy
+          uv pip install --system -e ".[dev,full]"
           uv pip install --system pytest-asyncio anyio respx
 
       - name: Run tests
