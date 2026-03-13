@@ -1,0 +1,75 @@
+# Physics Simulation Core Constants for xTB, MMFF, and Heuristic Solvers
+# Strictly adheres to the "Absolute Zero" principle.
+
+# xTB (Semi-empirical Quantum Chemistry) parameters
+xtb_expected_energy_slope: 0.51
+xtb_expected_energy_mass_ref: 100.0
+xtb_stability_base: 0.95
+xtb_stability_penalty_coeff: 0.45
+xtb_min_stability: 0.15
+xtb_timeout_s: 45.0
+xtb_conformer_seed: 42
+
+# MMFF94 and Conformer Ensemble parameters
+conformer_num_confs: 15
+conformer_seed: 42
+conformer_prune_thresh: 0.05
+mmff_max_energy_fallback: 150.0
+mmff_strain_base_energy: 0.0
+mmff_strain_div: 50.0
+mmff_max_strain_penalty: 0.6
+ring_3_penalty: 0.35
+ring_4_penalty: 0.15
+hetero_ratio_threshold: 0.45
+hetero_ratio_penalty: 0.25
+
+# High-energy motif penalties for deterministic safety overrides
+high_energy_motif_penalties:
+  "[N-]=[N+]=N": 0.5
+  "OO": 0.4
+  "[N+](=O)[O-]": 0.3
+  "NN": 0.2
+  "P(=O)(O)O": 0.1
+
+# Heuristic Solver (Fallback) Constants
+heuristic_min_atoms_for_penalty: 3
+heuristic_hetero_ratio_penalty_coeff: 0.25
+heuristic_high_energy_smarts:
+  - "[N-]=[N+]=N"
+  - "OO"
+  - "[N+](=O)[O-]"
+  - "NN"
+heuristic_smarts_penalty: 0.45
+heuristic_base_enthalpy_kj_mol: -45.0
+heuristic_high_energy_keywords:
+  - "peroxide"
+  - "azide"
+  - "nitro"
+  - "oxidation"
+  - "grignard"
+  - "combustion"
+  - "explosive"
+heuristic_keyword_penalty_kj_mol: -120.0
+
+surrogate_settings:
+  base_energy_coeff: -0.58
+  complexity_penalty_coeff: -2.5
+  hartree_to_kj_mol: 2625.5
+
+boiling_point_settings:
+  boiling_point_mass_slope: 0.8
+  boiling_point_hetero_bonus: 5.0
+  boiling_points_known:
+    water: 100.0
+    ether: 34.6
+    ethanol: 78.3
+    acetone: 56.1
+    dcm: 39.6
+
+kinetics_settings:
+  auto_acceleration_cap: 5.0
+  viscosity_power_law_index: 0.14
+  mixing_efficiency_penalty: 0.5
+  neutralization_ea: 15.0
+  neutralization_log_a: 5.0
+  gas_constant_r: 0.008314

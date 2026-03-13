@@ -1,0 +1,110 @@
+kinetics_constants:
+  catalyst_ea_drop: 15.0
+  default_molarity: 1.0
+  durations_s:
+    fast: 5.0
+    medium: 600.0
+    slow: 3600.0
+  ea_baseline_kj: 60.0
+  log_a_baseline: 8.0
+  neutralization_ea: 30.0
+  redox_ea: 45.0
+radical_stability_patterns:
+  AZIDE: '[N-]=[N+]=N'
+  AZO_COMPOUND: N=N
+  CHLORITE: '[O-]Cl=O'
+  DIAZO: '[C]=[N+]=[N-]'
+  EXPLOSIVE_NITRITE: ON=O
+  FULMINATE: '[C-]#[N+]O'
+  HYDRAZINE: NN
+  HYDROXAMIC_ACID: C(=O)NO
+  METAL_ACETYLIDE: '[C-]#[C-].[Metal]'
+  NITRATE_ESTER: CO[N+](=O)[O-]
+  NITROSO: '[N+]=O'
+  NITRO_ORGANIC: '[N+](=O)[O-][C,c]'
+  OZONIDE: OOO
+  PERCHLORATE: Cl(=O)(=O)(=O)[O-]
+  PEROXIDE: OO
+  STRESS_RING_3: '*1**1'
+  STRESS_RING_4: '*1***1'
+  TETRAZOLE: n1nnnc1
+simulation_heuristics:
+  bde_enthalpy_penalties:
+    '[C]#[N]': 80.0
+    '[N+](=O)[O-]': 50.0
+  bde_mass_slope: 0.1
+  catalyst_keywords:
+  - palladium
+  - pd/c
+  - platinum
+  - nickel
+  - ruphos
+  - catalyst
+  - lewis acid
+  - alcl3
+  neutralization_keywords:
+  - acid
+  - hydroxide
+  polymer_keywords:
+  - polymer
+  - resin
+  - poly
+  - isocyanate
+  - acrylate
+  - acrylamide
+  - urethane
+  redox_keywords:
+  - permanganate
+  - peroxide
+stoichiometry_hard_rules:
+- reactants:
+  - sulfuric acid
+  - water
+  rule:
+    arrhenius_rate: fast
+    equation: H2SO4 + H2O -> H3O+ + HSO4-
+    products:
+    - coefficient: 1.0
+      name: hydronium
+    - coefficient: 1.0
+      name: hydrogen sulfate
+    reactants:
+    - coefficient: 1.0
+      name: sulfuric acid
+    - coefficient: 1.0
+      name: water
+    reaction_occurs: true
+- reactants:
+  - sodium hydroxide
+  - sulfuric acid
+  rule:
+    arrhenius_rate: fast
+    equation: H2SO4 + 2 NaOH -> Na2SO4 + 2 H2O
+    products:
+    - coefficient: 1.0
+      name: sodium sulfate
+    - coefficient: 2.0
+      name: water
+    reactants:
+    - coefficient: 1.0
+      name: sulfuric acid
+    - coefficient: 2.0
+      name: sodium hydroxide
+    reaction_occurs: true
+- reactants:
+  - hydrochloric acid
+  - sodium hydroxide
+  rule:
+    arrhenius_rate: fast
+    equation: HCl + NaOH -> NaCl + H2O
+    products:
+    - coefficient: 1.0
+      name: sodium chloride
+    - coefficient: 1.0
+      name: water
+    reactants:
+    - coefficient: 1.0
+      name: hydrochloric acid
+    - coefficient: 1.0
+      name: sodium hydroxide
+    reaction_occurs: true

@@ -1,0 +1,164 @@
+bond_contributions_kj_mol:
+  C-C: -2.0
+  C-Cl: -95.0
+  C-H: -15.0
+  C-N: 5.0
+  C-O: -55.0
+  C=C: 25.0
+  C=O: -140.0
+  N-H: -20.0
+  O-H: -110.0
+  unknown_fallback: -10.0
+heuristic_enthalpies_kj_mol:
+  acid_base: 55.0
+  bde_fallback_kj: 50.0
+  generic_fallback: 20.0
+  grignard: 100.0
+  oxidizer_organic: 500.0
+  water_reactive: 150.0
+heuristic_stability_constants:
+  hetero_ratio_penalty_coeff: 0.2
+  high_energy_smarts:
+  - '[N-]=[N+]=N'
+  - OO
+  - '[N+](=O)[O-]'
+  - NN
+  min_atoms_for_penalty: 2
+  no_rdkit_score: 0.8
+  smarts_penalty: 0.5
+reagent_properties:
+  acetone:
+    cp_j_gk: 2.15
+    density: 0.791
+    mw: 58.08
+  ethanol:
+    autoignition: 363.0
+    cp_j_gk: 2.44
+    density: 0.789
+    flash_point: 13.0
+    mw: 46.07
+  hydrochloric acid:
+    cp_j_gk: 2.4
+    density: 1.18
+    mw: 36.46
+  sodium hydroxide:
+    cp_j_gk: 3.2
+    density: 2.13
+    mw: 40.0
+  sulfuric acid:
+    cp_j_gk: 1.4
+    density: 1.84
+    mw: 98.08
+  water:
+    autoignition: 999.0
+    cp_j_gk: 4.18
+    density: 1.0
+    flash_point: 999.0
+    mw: 18.02
+simulation_constants:
+  conformer_num_confs: 10
+  conformer_prune_thresh: 0.5
+  conformer_seed: 42
+  hetero_ratio_penalty: 0.2
+  hetero_ratio_threshold: 0.5
+  high_energy_motif_penalties:
+    C#N: 0.2
+    N=N: 0.2
+    OO: 0.4
+    '[C,c]1[C,c][C,c]1': 0.1
+    '[N+](=O)[O-]': 0.3
+    '[N-]=[N+]=N': 0.5
+  min_mol_weight_stability: 50.0
+  mmff_max_energy_fallback: 100.0
+  mmff_max_strain_penalty: 0.5
+  mmff_strain_base_energy: 10.0
+  mmff_strain_div: 50.0
+  ring_3_penalty: 0.3
+  ring_4_penalty: 0.2
+  xtb_expected_energy_mass_ref: 50.0
+  xtb_expected_energy_slope: -10.0
+  xtb_min_stability: 0.1
+  xtb_stability_base: 1.0
+  xtb_stability_penalty_coeff: 2.0
+solvation_params:
+  aqueous_stabilization_kj_mol: -50.0
+  baseline_density_g_ml: 1.0
+  boiling_point_hetero_bonus: 25.0
+  boiling_point_intercept: 40.0
+  boiling_point_mass_slope: 0.6
+thermo_database:
+  Cl.aq:
+    Cp: 4.18
+    T_boil: 108.0
+    dH_f_298: -167.16
+    density: 1.19
+    name: Hydrochloric Acid (aq)
+    phase: aq
+    smiles: Cl
+  GENERIC_ORGANIC:
+    Cp: 2.0
+    T_boil: 80.0
+    dH_f_298: -250.0
+    density: 0.85
+    name: Generic Organic Solvent
+    phase: l
+    smiles: '*C*'
+  O:
+    Cp: 4.18
+    T_boil: 100.0
+    dH_f_298: -285.83
+    density: 1.0
+    name: Water
+    phase: l
+    smiles: O
+  OS(=O)(=O)O.aq:
+    Cp: 3.34
+    T_boil: 300.0
+    dH_f_298: -909.3
+    density: 1.84
+    name: Sulfuric Acid (aq)
+    phase: aq
+    smiles: OS(=O)(=O)O
+  O[N+](=O)[O-].aq:
+    Cp: 4.18
+    T_boil: 120.0
+    dH_f_298: -207.4
+    density: 1.41
+    name: Nitric Acid (aq)
+    phase: aq
+    smiles: O[N+](=O)[O-]
+  '[Cl-].[K+].aq':
+    Cp: 4.18
+    T_boil: 108.0
+    dH_f_298: -419.5
+    density: 1.16
+    name: Potassium Chloride (aq)
+    phase: aq
+    smiles: '[Cl-].[K+]'
+  '[Cl-].[Na+].aq':
+    Cp: 4.18
+    T_boil: 108.0
+    dH_f_298: -407.3
+    density: 1.2
+    name: Sodium Chloride (aq)
+    phase: aq
+    smiles: '[Cl-].[Na+]'
+  '[OH-].[K+].aq':
+    Cp: 4.18
+    T_boil: 132.0
+    dH_f_298: -482.4
+    density: 1.46
+    name: Potassium Hydroxide (aq)
+    phase: aq
+    smiles: '[OH-].[K+]'
+  '[OH-].[Na+].aq':
+    Cp: 4.18
+    T_boil: 140.0
+    dH_f_298: -470.1
+    density: 1.53
+    name: Sodium Hydroxide (aq)
+    phase: aq
+    smiles: '[OH-].[Na+]'
+thermo_estimation_parameters:
+  cp_atom_divisor: 8.0
+  cp_baseline: 2.0

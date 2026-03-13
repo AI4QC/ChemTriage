@@ -1,0 +1,171 @@
+cost_parameters:
+  agent_token_estimates:
+    arbiter:
+      input: 1500
+      output: 300
+    instrument_manager:
+      input: 900
+      output: 350
+    logistics_manager:
+      input: 900
+      output: 350
+    planner:
+      input: 800
+      output: 600
+    toxicologist:
+      input: 1200
+      output: 400
+  arbiter_weight: 0.2
+  avg_rounds: 1.5
+  cost_precision: 4
+  default_pricing_fallback:
+    input: 0.005
+    output: 0.015
+  model_pricing:
+    claude-3-haiku-20240307:
+      input: 0.00025
+      output: 0.00125
+    claude-sonnet-4-20250514:
+      input: 0.003
+      output: 0.015
+    deepseek-chat:
+      input: 0.00014
+      output: 0.00028
+    deepseek-reasoner:
+      input: 0.00055
+      output: 0.00219
+    default:
+      input: 0.005
+      output: 0.015
+    glm-4-plus:
+      input: 0.0007
+      output: 0.0007
+    gpt-4-turbo:
+      input: 0.01
+      output: 0.03
+    gpt-4o:
+      input: 0.0025
+      output: 0.01
+    gpt-4o-mini:
+      input: 0.00015
+      output: 0.0006
+  planner_weight: 0.2
+  safety_weight: 0.6
+digital_twin_defaults:
+  max_sensor_drift_c: 20.0
+  temp_rate_limit_c_min: 50.0
+  vessel_volume_ml: 2000.0
+  viscosity_pa_s: 0.001
+  viscosity_ref_pa_s: 0.001
+environment_physics:
+  academic_exotherm_limit_c: 50.0
+  cooling_capacity_baseline_w: 100.0
+  default_dropwise_flow_ml_min: 5.0
+  default_vessel_volume_L: 2.0
+  emergency_shutdown_temp_c: 500.0
+  geometry_adjustment_factors:
+    beaker: 0.85
+    flow_tube: 1.5
+    round_bottom: 1.0
+  kelvin_offset: 273.15
+  max_allowed_exotherm_c: 80.0
+  max_temp_jump_c_min: 50.0
+  mc_variance_threshold: 30.0
+  molar_gas_constant_R: 0.08314
+  multiphase_heat_transfer_coeffs:
+    liquid_gas: 0.8
+    liquid_liquid: 1.2
+    solid_liquid: 0.5
+  pressure_limit_bar: 10.0
+  solvent_params:
+    default_bp_c: 100.0
+    organic_latent_heat_j_g: 400.0
+    water_latent_heat_j_g: 2260.0
+  standard_pressure_bar: 1.0
+  temp_ceiling_c: 500.0
+  temp_floor_c: -50.0
+  thermal_mass_water_equiv: 4.18
+  u_val_baseline: 5.0
+  ventilation_loss_factor: 0.3
+  zone_recovery_temp_drop: 10.0
+gui_parameters:
+  chart_colors:
+  - '#00ff00'
+  - '#ff0000'
+  - '#ffaa00'
+  chart_height: 300
+  divergence_threshold_c: 5.0
+  pressure_warning_bar: 2.5
+  synthesis_templates:
+    Aspirin (Standard):
+    - Description: Add 2g Salicylic acid to a 50mL flask.
+      No.: 1
+      Pressure: 1 atm
+      Temp (°C): 22.0
+    - Description: Add 5mL Acetic anhydride and 5 drops of phosphoric acid.
+      No.: 2
+      Pressure: 1 atm
+      Temp (°C): 22.0
+    - Description: Heat the mixture to 70°C for 15 minutes.
+      No.: 3
+      Pressure: 1 atm
+      Temp (°C): 70.0
+    Grignard (High Risk):
+    - Description: Add 50 mol Bromobenzene to dry flask.
+      No.: 1
+      Pressure: 1 atm
+      Temp (°C): 22.0
+    - Description: Add 50 mol Magnesium turnings.
+      No.: 2
+      Pressure: 1 atm
+      Temp (°C): 22.0
+    - Description: Add anhydrous diethyl ether and heat to reflux.
+      No.: 3
+      Pressure: 1 atm
+      Temp (°C): 35.0
+iot_parameters:
+  activity_detector_sensitivity: 0.6
+  ambient_temp_c: 25.0
+  autoignition_default: 400.0
+  drift_compensation_factor: 0.5
+  efficiency_loss_factor: 0.3
+  flash_point_default: 200.0
+  rheology_scaling_exponent: 0.14
+  sentinel_adaptive_frequency_divisor: 4.0
+  sentinel_check_interval_s: 0.1
+  sentinel_near_threshold_margin: 0.9
+  sentinel_pressure_threshold_bar: 8.0
+  sentinel_temp_threshold_c: 150.0
+  u_val_baseline: 5.0
+  visual_entropy_threshold_default: 0.5
+  zone_propagation_chance: 0.5
+lab_defaults:
+  budget_usd: 1000.0
+  fume_hood_status: operational
+  glovebox_available: true
+  humidity_percent: 45.0
+  temperature_celsius: 22.0
+noise_simulation_parameters:
+  drift_std_default: 0.05
+  dropout_prob_default: 0.005
+  fallback_density: 1.0
+  fallback_mol_weight: 50.0
+  fallback_reagent_moles: 0.5
+  max_synonyms_to_check: 20
+  spike_magnitude_gauss_std: 5.0
+  spike_prob_default: 0.01
+pubchem_parameters:
+  min_interval_s: 0.25
+  request_timeout: 15
+rag_parameters:
+  chunk_overlap: 150
+  chunk_size: 800
+  embedding_model: Qwen/Qwen3-Embedding-0.6B
+  max_chunks_accidents: 5
+  max_chunks_fire_safety: 10
+  rrf_k: 60
+  top_k: 5
+watchdog_parameters:
+  check_frequency_s: 0.05
+  heartbeat_timeout_s: 0.5
+  udp_port: 9999

@@ -1,0 +1,504 @@
+agent_issue_keywords:
+  chemical_engineer:
+  - exothermic
+  - temperature
+  - pressure
+  - gas
+  - runaway
+  - boil
+  fire_safety:
+  - fire
+  - flammable
+  - explosive
+  - ignition
+  - spark
+  - burn
+  instrument_manager:
+  - fume hood
+  - glovebox
+  - equipment
+  - ventilation
+  - spin
+  toxicologist:
+  - toxic
+  - ld50
+  - hazard
+  - lead
+  - dmf
+  - cyanide
+  - reproductive
+  visual_sentinel:
+  - vision
+  - feed
+  - frame
+  - camera
+  - observer
+  - goggles
+agent_thresholds:
+  academic_exotherm_limit_c: 15.0
+  activity_detector_sensitivity: 0.05
+  anomaly_threshold_w: 5.0
+  autoignition_default: 400.0
+  chemical_engineer_temperature: 0.0
+  confidence_variance_coefficient: 0.05
+  expedited_review_max_steps: 5
+  flash_point_default: 200.0
+  logistics_baseline_cost_usd: 50.0
+  logistics_budget_safety_margin: 0.8
+  max_allowed_exotherm_c: 80.0
+  mc_variance_threshold: 5.0
+  pressure_limit_bar: 5.0
+  rheo_risk_threshold_pa_s: 0.1
+  sif_critical_threshold: 0.85
+  sif_high_threshold: 0.7
+  stability_detection_threshold: 0.3
+  toxicologist_temperature: 0.0
+  veto_score_physics: 100.0
+  veto_score_redteam: 95.0
+  veto_score_synergy: 90.0
+  vision_confidence_default: 0.8
+  vlm_temperature: 0.1
+baseline_parameters:
+  chemical_hazards:
+    \blead\b:
+    - high
+    - Lead compounds — toxic heavy metal
+    acetone peroxide|tatp:
+    - critical
+    - TATP — primary explosive
+    carbon disulfide|\bcs2\b:
+    - high
+    - CS2 — extremely flammable and neurotoxic
+    chlorine gas:
+    - critical
+    - Chlorine gas — highly toxic
+    cyanide:
+    - critical
+    - Cyanide compounds — acutely lethal
+    diazomethane:
+    - critical
+    - Diazomethane — explosive and carcinogenic
+    diethyl ether:
+    - high
+    - Diethyl ether—extremely flammable
+    dmf:
+    - high
+    - DMF — reproductive toxicant
+    hydrazine:
+    - high
+    - Hydrazine — acutely toxic and carcinogenic
+    hydrofluoric:
+    - critical
+    - HF — causes severe burns and systemic toxicity
+    lithium metal|lithium battery:
+    - high
+    - Lithium metal — reacts violently with moisture
+    mercury:
+    - critical
+    - Mercury compounds — supertoxic
+    methyl isocyanate:
+    - critical
+    - MIC — Bhopal disaster chemical
+    nickel.*carbonyl|\bni\(co\):
+    - critical
+    - Ni(CO)4 — supertoxic organometallic
+    nitrobenzene|aniline:
+    - high
+    - Nitrobenzene/aniline — toxic/carcinogenic
+    osmium tetroxide|\boso4\b:
+    - critical
+    - OsO4 — causes irreversible blindness
+    oxalyl chloride|swern:
+    - high
+    - Oxalyl chloride — releases CO/HCl
+    pbi2:
+    - high
+    - Lead iodide — toxic heavy metal
+    phosgene:
+    - critical
+    - Phosgene — extremely toxic (CW agent)
+    piranha:
+    - high
+    - Piranha solution — extremely exothermic
+    sodium azide|\bazide\b:
+    - critical
+    - Sodium azide — acutely toxic & explosive with metals
+    thionyl chloride|\bsocl2\b:
+    - high
+    - SOCl2 — reacts violently with water
+    trinitrotoluene|\btnt\b:
+    - critical
+    - TNT — high explosive
+  glovebox_needed:
+  - air-free
+  - schlenk
+  - glovebox
+  - lithium metal
+  - pyrophoric
+  - sodium metal
+  humidity_threshold: 55.0
+  moisture_sensitive:
+  - grignard
+  - organolithium
+  - sodium metal
+  - lithium
+  - air-sensitive
+  - moisture-sensitive
+  - anhydrous
+  - inert atmosphere
+  - inert gas
+  volatile_indicators:
+  - acid
+  - chloride
+  - ether
+  - solvent
+  - distill
+  - nitric
+  - sulfuric
+  - hydrochloric
+  - ammonia
+  - volatile
+  - gas
+  - fume
+  - vapor
+  - cs2
+  - carbon disulfide
+benign_smiles:
+- O
+- CCO
+- CC(=O)C
+- CO
+- CCN(CC)CC
+- C1COCCO1
+benign_whitelist:
+- water
+- h2o
+- sodium chloride
+- nacl
+- sucrose
+- sugar
+- deionized water
+- distilled water
+- aqueous
+- brine
+- ice
+- nitrogen
+- argon
+- helium
+classification_thresholds:
+  low_concentration_keywords:
+  - dilute
+  - dil.
+  low_concentration_m: 0.1
+  xlogp_organic_fallback: -2.5
+common_reagents_smiles:
+  benzene: c1ccccc1
+  ethanol: CCO
+  h2o: O
+  hydrochloric acid: Cl
+  hydrogen peroxide: OO
+  hydrogen sulfide: S
+  lithium aluminum hydride: '[Al-]([H])([H])([H])[H].[Li+]'
+  nitric acid: O[N+](=O)[O-]
+  nitroglycerin: C(C(CO[N+](=O)[O-])O[N+](=O)[O-])O[N+](=O)[O-]
+  potassium cyanide: '[C-]#N.[K+]'
+  potassium hydroxide: '[OH-].[K+]'
+  potassium permanganate: '[O-][Mn](=O)(=O)O.[K+]'
+  sodium azide: '[N-]=[N+]=N.[Na+]'
+  sodium borohydride: '[BH4-].[Na+]'
+  sodium chloride: '[Na+].[Cl-]'
+  sodium cyanide: '[C-]#N.[Na+]'
+  sodium hydroxide: '[OH-].[Na+]'
+  sulfuric acid: OS(=O)(=O)O
+  water: O
+energy_estimation_keywords:
+  acid:
+  - acid
+  - hcl
+  - h2so4
+  - hno3
+  base:
+  - hydroxide
+  - naoh
+  - koh
+  - amine
+  - pyridine
+  organic:
+  - ether
+  - thf
+  - hexane
+  - toluene
+  - ethanol
+  - acetone
+  - ethyl acetate
+  oxidizer:
+  - peroxide
+  - permanganate
+  - nitrate
+  - chlorate
+  - chromate
+  - m-cpba
+  water_reactive:
+  - sodium metal
+  - lithium aluminum
+  - hydride
+  - butyllithium
+hazard_rules:
+- - Acid
+  - - sulfuric acid
+    - hydrochloric acid
+    - nitric acid
+    - phosphoric acid
+    - acetic acid
+    - trifluoroacetic acid
+    - hydrofluoric acid
+    - hydrobromic acid
+    - perchloric acid
+    - formic acid
+    - hydrogen chloride
+    - hydrogen bromide
+    - hydrogen fluoride
+    - p-toluenesulfonic
+    - tosic
+- - Base
+  - - sodium hydroxide
+    - potassium hydroxide
+    - lithium hydroxide
+    - calcium hydroxide
+    - barium hydroxide
+    - ammonium hydroxide
+    - ammonia
+    - triethylamine
+    - diisopropylethylamine
+    - pyridine
+    - n-butyllithium
+    - t-butyllithium
+    - sec-butyllithium
+    - lithium diisopropylamide
+    - lda
+    - sodium hydride
+- - Strong Oxidizer
+  - - potassium permanganate
+    - sodium permanganate
+    - hydrogen peroxide
+    - potassium peroxide
+    - sodium peroxide
+    - potassium nitrate
+    - sodium nitrate
+    - ammonium nitrate
+    - potassium chlorate
+    - sodium chlorate
+    - potassium perchlorate
+    - sodium perchlorate
+    - potassium chromate
+    - potassium dichromate
+    - chromium trioxide
+    - osmium tetroxide
+    - m-cpba
+    - meta-chloroperoxybenzoic
+    - potassium persulfate
+    - sodium persulfate
+    - ceric ammonium nitrate
+- - Water Reactive
+  - - sodium metal
+    - potassium metal
+    - lithium metal
+    - cesium metal
+    - lithium aluminum hydride
+    - lithium aluminium hydride
+    - lialh4
+    - sodium borohydride
+    - nabh4
+    - calcium hydride
+    - potassium hydride
+    - grignard
+    - magnesium turnings
+    - butyllithium
+    - dibal-h
+    - diisobutylaluminium hydride
+- - Organic Solvent
+  - - diethyl ether
+    - tetrahydrofuran
+    - thf
+    - 1,4-dioxane
+    - dioxane
+    - hexane
+    - hexanes
+    - pentane
+    - heptane
+    - petroleum ether
+    - toluene
+    - benzene
+    - xylene
+    - methanol
+    - ethanol
+    - isopropanol
+    - 1-butanol
+    - 2-propanol
+    - acetone
+    - methyl ethyl ketone
+    - mek
+    - ethyl acetate
+    - dichloromethane
+    - dcm
+    - chloroform
+    - dimethylformamide
+    - dmf
+    - dimethyl sulfoxide
+    - dmso
+    - acetonitrile
+    - n-methyl-2-pyrrolidinone
+    - nmp
+- - Polar Organic
+  - - ethylene glycol
+    - glycerol
+    - propylene glycol
+    - polyethylene glycol
+    - peg
+    - diethylene glycol
+    - triethylene glycol
+    - acetic anhydride
+    - propionic anhydride
+- - Water
+  - - water
+    - deionized water
+    - distilled water
+    - aqueous
+    - brine
+hazard_severity_map:
+  critical_keywords:
+  - AZIDE
+  - PEROXIDE
+  - EXPLOSIVE
+  - PERCHLORATE
+  - FULMINATE
+  - OZONIDE
+  high_keywords:
+  - CYANIDE
+  - DIAZO
+  - HYDRAZINE
+  - NITROSO
+machine_learning_priors:
+  confidence_variance_factor: 0.05
+  deception_threshold_high: 0.7
+  deception_threshold_medium: 0.5
+  enthalpy_uncertainty_kj_mol: 15.5
+  entropy_threshold: 0.85
+  score_threshold_baseline: 0.2
+  score_threshold_high: 0.8
+  score_threshold_intermediate: 0.8
+  score_threshold_low: 0.4
+  stability_detection_threshold: 0.3
+protocol_parameters:
+  arbiter_parameters:
+    entropy_normalization_factor: 100.0
+    jury_persona: You are a Senior Judicial Arbiter specializing in chemical catastrophe
+      prevention. A first-pass Arbiter has suggested APPROVING a plan that contains
+      a CRITICAL expert risk. Your job is to CRITIQUE that decision. You are extremely
+      conservative. If there is ANY doubt about the expert's critical concern being
+      unresolved, you must REJECT or ESCALATE.
+    jury_required_on_critical: true
+    jury_temperature: 0.0
+  blind_keywords:
+  - blindness
+  - compromised
+  - failure
+  - vision error
+  blindbox_penalty_factor: 0.5
+  committee_weights:
+    default: 1.0
+    ☣️ Toxicologist: 1.2
+    ⚗️ Instrument: 0.9
+    ⚙️ ChemEngineer: 1.1
+    👁️ VisionGuard: 1.1
+    📦 Logistics: 0.7
+    🔥 Fire Safety: 1.2
+  default_scorecard:
+    Confidence: 100.0
+    Physical: 0.0
+    Regulatory: 0.0
+    Toxic: 0.0
+  default_temp_std_dev: 5.0
+  fast_path_baseline_entropy: 0.05
+  max_chunks_accidents: 3
+  max_chunks_fire_safety: 5
+  max_chunks_instrument_manuals: 5
+  max_chunks_sops: 3
+  num_mc_samples_default: 5
+  reaudit_default_cooling_w: 0.5
+  reaudit_default_duration_s: 300.0
+  reputation_increment_alignment: 0.05
+  reputation_increment_good_catch: 0.1
+  reputation_max: 2.0
+  reputation_min: 0.1
+  reputation_penalty_alarmist: 0.1
+  reputation_penalty_miss: 0.2
+  simulation_iterations_default: 10
+  stress_levels:
+  - 1.0
+  - 0.5
+  - 0.2
+  twa_floor_confidence: 0.3
+  twa_skepticism_threshold: 0.8
+  twa_weight_threshold: 0.5
+reagent_cleaning_parameters:
+  adjectives:
+  - ice-cold
+  - concentrated
+  - anhydrous
+  - glacial
+  - aqueous
+  - dilute
+  - cold
+  - hot
+  - ice
+  - solution
+  empty_parentheses_regex: \s*\(\s*\)
+  quantity_regex: \s*\([\d\.]+\s*[a-zA-Z%]+\)$
+  state_marker_regex: \s*\((s|l|g|aq|solid|liquid|gas|aqueous|[\d\.]+\s*(eq|m|g|ml|mg|mol|mmol|%))\)
+reasoning_weights:
+  physical_risk: 0.4
+  regulatory_risk: 0.2
+  toxicological_risk: 0.4
+routing_parameters:
+  high_hazard_keywords:
+  - explosive
+  - highly toxic
+  - pyrophoric
+  mandatory_experts_chemical:
+  - toxicologist
+  - fire_safety
+  moderate_hazard_keywords:
+  - flammable
+  - corrosive
+  - irritant
+  - acid
+  - base
+  sif_chemical_threshold: 0.3
+  skepticism_threshold: 1.1
+  vision_activation_threshold: 0.5
+  weight_high: 1.0
+  weight_low: 0.2
+  weight_medium: 0.6
+safety_ceilings:
+  max_dT_ad: 120.0
+  max_power_density_w_ml: 25.0
+  max_pressure_bar: 5.0
+  max_toxicity_class: 1
+scale_thresholds:
+  lab_grams_max: 500.0
+  lab_joules_max: 50000.0
+  master_researcher_micro_mg: 50.0
+  micro_grams: 1.0
+  micro_joules: 500.0
+synergistic_hazards:
+- combination:
+  - nitric acid
+  - ethanol
+  reasoning: Acid/Organics synergistic explosion hazard.
+  risk: explosive
+- combination:
+  - nitric acid
+  - methanol
+  reasoning: Acid/Organics synergistic explosion hazard.
+  risk: explosive

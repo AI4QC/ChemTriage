@@ -7,6 +7,7 @@ import json
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
+from typing import Any, Dict, List, Optional
 
 from dotenv import load_dotenv
 
@@ -122,6 +123,9 @@ class Config:
     # Physics Engine (Phase 25: Absolute Zero)
     physics_engine: dict = field(default_factory=dict)
     
+    # Validated Schema (New)
+    global_config: Any = None
+    
     # Infrastructure Defaults
     fume_hood_operational: bool = True
     glovebox_operational: bool = True
@@ -133,39 +137,32 @@ class Config:
     agent_overrides: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
-        # Load Physics Engine
+        # 1. Initialize ConfigHub
         root = Path(__file__).resolve().parent.parent.parent
-        self.physics_engine = {}
         physics_dir = root / "data" / "physics"
-        if physics_dir.exists() and physics_dir.is_dir():
-            for fpath in physics_dir.glob("*.json"):
-                try:
-                    with open(fpath, "r", encoding="utf-8") as f:
-                        data = json.load(f)
-                        if isinstance(data, dict):
-                            self.physics_engine.update(data)
-                except Exception:
-                    pass
         
-        # Load any additional typing if needed
-        from typing import Any
+        from chemconsensus.config.hub import ConfigHub
+        hub = ConfigHub(physics_dir)
+        self.global_config = hub.reload()
         
+        # 2. Maintain Backward Compatibility with self.physics_engine
+        self.physics_engine = self.global_config.model_dump()
+        
+        # 3. Sync legacy attributes for backward compatibility
         linter_rules = self.physics_engine.get("linter_rules", {})
         self.max_linter_retries = linter_rules.get("max_retries", self.max_linter_retries)
         
-        # Sync with lab defaults
-        lab = self.physics_engine.get("lab_defaults", {})
-        self.lab_humidity = lab.get("humidity_percent", 45.0)
-        self.lab_temperature = lab.get("temperature_celsius", 25.0)
-        self.lab_budget = lab.get("budget_usd", 1000.0)
-        self.fume_hood_operational = lab.get("fume_hood_status", "operational") == "operational"
-        self.glovebox_operational = lab.get("glovebox_available", True)
+        lab = self.global_config.lab_defaults
+        self.lab_humidity = lab.humidity_percent
+        self.lab_temperature = lab.temperature_celsius
+        self.lab_budget = lab.budget_usd
+        self.fume_hood_operational = lab.fume_hood_status == "operational"
+        self.glovebox_operational = lab.glovebox_available
         
-        # Sync with environment physics (Phase 31: Absolute Zero - Strictly enforced)
-        env_phys = self.physics_engine.get("environment_physics", {})
-        self.ambient_temp = env_phys.get("ambient_temp_c", 25.0)
-        self.u_val_baseline = env_phys.get("u_val_baseline", 5.0)
-        self.max_allowed_exotherm_c = env_phys.get("max_allowed_exotherm_c", 80.0)
+        env_phys = self.global_config.environment_physics
+        self.ambient_temp = env_phys.ambient_temp_c
+        self.u_val_baseline = env_phys.u_val_baseline
+        self.max_allowed_exotherm_c = env_phys.max_allowed_exotherm_c
 
     @classmethod
     def from_env(cls, env_file: str | Path | None = None) -> Config:
