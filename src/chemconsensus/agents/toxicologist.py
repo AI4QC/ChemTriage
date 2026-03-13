@@ -304,6 +304,7 @@ class ToxicologistAgent(BaseAgent):
         tox_json = json.dumps(tox_data, indent=2, ensure_ascii=False)
         incompatibility_json = json.dumps(incompatibility_data, indent=2, ensure_ascii=False)
 
+        scale_cfg = self.physics_config.get("scale_thresholds", {})
         if not scale_cfg:
              self.log("  [AUDIT_WARNING] Scale thresholds missing from physics_config. Using safety-pessimistic defaults (1.0 g / 10.0 J).", style="yellow")
              scale_cfg = {"micro_joules": 10.0, "lab_joules_max": 1000.0, "micro_grams": 1.0, "lab_grams_max": 500.0}

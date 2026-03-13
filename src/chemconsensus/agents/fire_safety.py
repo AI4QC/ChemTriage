@@ -149,6 +149,7 @@ You must strictly output a valid JSON response containing your safety assessment
                 unique_results.append(res)
                 
         # Cap the max number of chunks injected into the prompt
+        p_params = self.physics_config.get("rag_parameters", {})
         max_chunks = p_params.get("max_chunks_fire_safety", 5)
         if max_chunks is None:
              max_chunks = 5
@@ -173,6 +174,7 @@ You must strictly output a valid JSON response containing your safety assessment
             if res not in seen:
                 seen.add(res)
                 unique_results.append(res)
+        p_params = self.physics_config.get("rag_parameters", {})
         max_acc_chunks = p_params.get("max_chunks_accidents", 5)
         if max_acc_chunks is None:
              max_acc_chunks = 5
