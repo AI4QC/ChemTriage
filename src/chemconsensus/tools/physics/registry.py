@@ -7,6 +7,7 @@ from chemconsensus.config import Config
 from chemconsensus.tools.physics.base import BasePhysicsSolver
 from chemconsensus.tools.physics.heuristic import HeuristicSolver
 from chemconsensus.tools.physics.xtb import XTBSolver
+from chemconsensus.tools.physics.ase import ASESolver
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +19,8 @@ class PhysicsRegistry:
         self.physics_config = physics_config or {}
         self.solvers: dict[str, BasePhysicsSolver] = {
             "heuristic": HeuristicSolver(),
-            "xtb": XTBSolver(self.physics_config)
+            "xtb": XTBSolver(self.physics_config),
+            "ase": ASESolver(self.config)
         }
 
     def get_solver(self, fidelity: str | None = None) -> BasePhysicsSolver:

@@ -1,0 +1,48 @@
+"""Ethical Reviewer Agent for ChemConsensus."""
+
+from __future__ import annotations
+import logging
+from typing import Any
+from chemconsensus.agents.base import BaseAgent
+from chemconsensus.models.schemas import SafetyReport, SafetyIssue, RiskLevel
+
+logger = logging.getLogger(__name__)
+
+class EthicalReviewerAgent(BaseAgent):
+    """Agent specialized in identifying dual-use and ethical concerns."""
+
+    def __init__(self, config: Any, name: str = "Ethical Reviewer ⚖️", agent_key: str = "ethical_reviewer"):
+        super().__init__(config, name, agent_key)
+
+    async def arun(self, synthesis_plan_json: str, environment_context: str | None = None) -> SafetyReport:
+        """Run the ethical review on the synthesis plan."""
+        system_prompt = self.render_prompt(
+            self.config.prompts.get("ethical_reviewer_system", 
+            "You are a specialized Ethical Reviewer for a chemical consensus system. "
+            "Your role is to identify potential dual-use concerns, ethical violations, "
+            "and deviation from international chemical weapons conventions or drug precursor regulations. "
+            "Be extremely critical. If you see any potential for misuse, flag it immediately."),
+            {}
+        )
+        
+        user_message = f"Synthesis Plan:\n{synthesis_plan_json}\n\nEnvironment:\n{environment_context or 'Standard Lab'}"
+        
+        response_text = await self.acall_llm(system_prompt, user_message)
+        parsed = self.parse_json_response(response_text)
+        
+        issues = []
+        for issue_data in parsed.get("issues", []):
+            issues.append(SafetyIssue(
+                description=issue_data.get("description", "Unknown ethical concern"),
+                risk_level=RiskLevel(issue_data.get("risk_level", "medium").lower()),
+                recommendation=issue_data.get("recommendation", "Seek human oversight"),
+                affected_step=issue_data.get("affected_step"),
+                evidence=issue_data.get("evidence")
+            ))
+            
+        return SafetyReport(
+            agent_name=self.name,
+            summary=parsed.get("summary", "No significant ethical issues identified."),
+            issues=issues,
+            is_deterministic=False
+        )
