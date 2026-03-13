@@ -217,6 +217,14 @@ Return ONLY valid JSON.
 *Summary: Simulation nominal. No step-wise hazards identified.*
 {% endif %}
 
+## Physical Narrative Insights
+{% for step_id, alerts in narratives.items() %}
+Step {{ step_id }}:
+{% for alert in alerts %}
+- {{ alert }}
+{% endfor %}
+{% endfor %}
+
 ## Scale-Aware Energy Potential
 - Estimated Total Energy Release: {{ "%.1f"|format(total_joules) }} Joules
 - SCALE CLASSIFICATION:
@@ -260,11 +268,24 @@ Analyze the purely physical and thermodynamic aspects of the plan above and prod
         # Decision: Inject full simulation JSON only if anomalies are present or risk is high
         inject_full_sim = len(sim_results) > 0 or environment.energy_residue_w > anomaly_thresh or environment.viscosity_pa_s > rheo_thresh
         
+        # Extract concatenated narratives for all steps
+        narratives = {}
+        for step_id, alerts in sim_results.items():
+            if isinstance(alerts, list):
+                # Search for 'narratives' key in each alert dictionary
+                step_notes = []
+                for a in alerts:
+                    if isinstance(a, dict) and "narratives" in a:
+                        step_notes.extend(a["narratives"])
+                if step_notes:
+                    narratives[step_id] = step_notes
+
         mode = self.select_prompt_mode(environment)
         
         context = {
             "plan_json": plan.model_dump_json(indent=2, exclude={"raw_response"}) if mode == 'full' else plan.title,
             "sim_json": json.dumps(sim_results, indent=2, ensure_ascii=False),
+            "narratives": narratives,
             "inject_full_sim": inject_full_sim,
             "total_joules": total_joules,
             "m_j": scale_cfg.get("micro_joules"),

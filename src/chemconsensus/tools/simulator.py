@@ -34,6 +34,7 @@ except ImportError:
     null_space = None
 
 from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, ActionDirective, ActionTag, PhysicsConfidence
+from chemconsensus.tools.physics.narrative_registry import NarrativeHazardRegistry
 from chemconsensus.config import Config
 from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
 from chemconsensus.tools.qspr_engine import QSPREngine
@@ -777,7 +778,14 @@ class ChemicalSimulator:
             "dT_ad_c": round(dT_ad_pure, 1),
             "addition_mode": "dynamic" if flow_rate_ml_min > 0.0 else "bulk",
             "n_moles": round(n_moles, 4),
-            "m_total_g": round(m_total_g, 1)
+            "m_total_g": round(m_total_g, 1),
+            "narratives": NarrativeHazardRegistry.get_narratives({
+                "temp_rise_c": t_final - t_initial,
+                "p_final_bar": p_final,
+                "viscosity_pa_s": viscosity,
+                "power_density_w_ml": power_density_w_ml,
+                "is_runaway": t_final > bp_c or (t_final - t_initial) > env_props.get("max_allowed_exotherm_c", 80.0)
+            })
         }
 
     def _predict_boiling_point(self, species_names: list[str]) -> float:
