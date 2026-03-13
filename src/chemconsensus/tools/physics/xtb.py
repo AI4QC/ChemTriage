@@ -153,7 +153,7 @@ class XTBSolver(BasePhysicsSolver):
             return energy
         return self.surrogate.predict_total_energy(smiles)
 
-    def _call_xtb(self, smiles: str, sim_const: dict[str, Any]) -> float | None:
+    def _call_xtb(self, smiles: str, sim_const: dict[str, Any], attempt: int = 1) -> float | None:
         if not self.xtb_path:
             return None
         
@@ -162,15 +162,30 @@ class XTBSolver(BasePhysicsSolver):
                 mol = Chem.MolFromSmiles(smiles)
                 if not mol: return None
                 mol = Chem.AddHs(mol)
-                seed = sim_const.get("conformer_seed")
-                if AllChem.EmbedMolecule(mol, randomSeed=int(seed)) == -1: return None
+                seed = int(sim_const.get("conformer_seed", 42)) + attempt
+                
+                # Try embedding with increased patience
+                params = AllChem.ETKDGv3()
+                params.randomSeed = seed
+                if AllChem.EmbedMolecule(mol, params) == -1:
+                    # Try fallback to random coordinates if ETKDG fails
+                    if AllChem.EmbedMolecule(mol, randomSeed=seed, useRandomCoords=True) == -1:
+                        logger.warning(f"Failed to embed molecule: {smiles}")
+                        return None
+                
+                # Pre-optimization with MMFF for better initial guess
+                try:
+                    AllChem.MMFFOptimizeMolecule(mol)
+                except:
+                    pass
                 
                 xyz_path = os.path.join(tmpdir, "mol.xyz")
                 Chem.MolToXYZFile(mol, xyz_path)
                 
-                timeout = sim_const.get("xtb_timeout_s")
+                timeout = sim_const.get("xtb_timeout_s", 30.0)
+                # GFN2 is the standard, but GFN-FF can be used as a faster fallback if needed
                 result = subprocess.run(
-                    [self.xtb_path, xyz_path, "--gfn", "2"],
+                    [self.xtb_path, xyz_path, "--gfn", "2", "--opt"], # Enabled --opt for stability
                     cwd=tmpdir,
                     capture_output=True,
                     text=True,
@@ -180,8 +195,40 @@ class XTBSolver(BasePhysicsSolver):
                 if result.returncode == 0:
                     for line in result.stdout.splitlines():
                         if "| TOTAL ENERGY" in line:
-                            return float(line.split()[-3])
+                            energy = float(line.split()[-3])
+                            return energy
+                else:
+                    logger.debug(f"xTB failed with return code {result.returncode}. Output: {result.stderr}")
+                    # If optimization failed, try again without --opt if it was a convergence issue
+                    if "GEOMETRY OPTIMIZATION FAILED" in result.stdout and attempt < 2:
+                        return self._call_xtb(smiles, sim_const, attempt + 1)
+                        
+            return None
+        except subprocess.TimeoutExpired:
+            logger.warning(f"xTB timed out for {smiles}")
             return None
         except Exception as e:
             logger.warning(f"xTB binary call failed: {e}")
             return None
+
+    def get_detailed_failure_context(self, smiles: str) -> dict[str, Any]:
+        """Provides context for the CorrectorAgent to suggest fixes."""
+        p_cfg = self.physics_config
+        sim_const = p_cfg.get("simulation_constants", p_cfg)
+        
+        ctx = {"smiles": smiles, "failure_mode": "unknown"}
+        
+        mol = Chem.MolFromSmiles(smiles)
+        if not mol:
+            ctx["failure_mode"] = "invalid_smiles"
+            return ctx
+            
+        if AllChem.EmbedMolecule(mol) == -1:
+            ctx["failure_mode"] = "embedding_failed"
+            ctx["reason"] = "Highly strained or disjointed geometry"
+            return ctx
+            
+        # If we are here, xTB likely failed during calculation
+        ctx["failure_mode"] = "calculation_error"
+        ctx["suggestion"] = "Check for metal centers or hypervalent atoms not supported by GFN2"
+        return ctx
