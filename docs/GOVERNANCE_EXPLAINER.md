@@ -29,11 +29,12 @@ This file defines the **Physical Reality**. It contains the chemical constants a
 
 ---
 
-## 🚦 Tuning the Router: SIF & Triage
+### Hybrid SIF Calculation
+The Router calculates the SIF using a hybrid of two models:
+1.  **Lexical (Database-Driven)**: $SIF_{lex} = \sum (Hazard\_Weight \times Concentration)$
+2.  **Neural (ChemBERTa-Driven)**: A transformer-based risk score that identifies hazards by molecular embedding.
 
-The **Safety Importance Factor (SIF)** is the "urgency" score for a synthesis plan. It determines which committee tier is activated.
-
-$$SIF = \sum (Hazard\_Weight \times Concentration)$$
+The system uses the **maximum** of these two scores (or a "Neural Veto") to decide the triage tier.
 
 ### How to Adjust SIF Sensitivity
 In `governance.json`, you can modify the **SIF Weights** for different hazard categories (GHS):
@@ -64,7 +65,7 @@ The system communicates with the lab's programmable logic controllers (PLCs).
 ## 📈 Audit Workflow for Safety Officers
 
 1. **Review Configs**: Regularly check `data/physics/governance.json` to ensure thresholds match the current lab ventilation/cooling capacity.
-2. **Inspect Decision Logs**: Look at the `ConsensusReasoning` field in the audit logs. It provides a plain-English explanation of why certain plans were rejected.
+2. **Inspect Decision Logs**: Look at the `ConsensusReasoning` and **`Physical Narrative Insights`** fields in the audit logs. These provide plain-English explanations of why certain plans were rejected.
 3. **Calibrate the Digital Twin**: Compare the simulated exotherms against real sensor data. If the AI is consistently too cautious, increase the `cooling_efficiency` factor in the config.
 
 ---

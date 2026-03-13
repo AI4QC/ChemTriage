@@ -30,15 +30,17 @@ The committee consists of specialized agents, each with a specific "doctorate" i
 
 ## 🚦 The Triage System: 4-Tier Routing
 
-To keep your lab efficient, the system uses **Tiered Routing**. It automatically triage's your plan based on a **Safety Importance Factor (SIF)**—a score from 0.0 to 1.0 calculated from the inherent hazards of your chemicals.
+To keep your lab efficient, the system uses **Tiered Routing**. It automatically triages your plan based on a **Safety Importance Factor (SIF)**—a score from 0.0 to 1.0. This score is now calculated using a hybrid approach:
+1.  **Lexical Heuristics**: Matching SMILES strings against known hazardous chemical databases.
+2.  **Neural SIF (ChemBERTa)**: A transformer AI model trained on millions of chemical embeddings to detect "latent" hazards that keywords might miss.
 
 ```mermaid
 graph TD
     Plan[Synthesis Plan] --> Router{Router Agent}
     Router -- "SIF < 0.1 (Benign)" --> Tier0[Tier 0: Fast-Path]
     Router -- "SIF < 0.3 (Low Risk)" --> Tier1[Tier 1: Lite-Path]
-    Router -- "SIF < 1.1 (Standard)" --> Tier2[Tier 2: Standard Committee]
-    Router -- "SIF >= 1.1 (High Risk)" --> Tier3[Tier 3: Extreme Defense]
+    Router -- "SIF < 0.85 (Standard)" --> Tier2[Tier 2: Standard Committee]
+    Router -- "SIF >= 0.85 (High Risk/Neural Veto)" --> Tier3[Tier 3: Extreme Defense]
 
     Tier0 --> Approve[Auto-Approve]
     Tier1 --> Toxicologist[Toxicologist Audit]
@@ -63,7 +65,8 @@ ChemConsensus doesn't just guess; it simulates. The **Chemical Engineer** agent 
 1. **3D Geometry Optimization (MMFF94)**: The system build a 3D model of your reagents to understand their spatial arrangement.
 2. **Quantum Calculations (xTB/ASE)**: It uses semi-empirical quantum mechanics or high-fidelity **ASE (Atomic Simulation Environment)** with **MACE/Uni-Mol** ML force fields to calculate the actual energy released (**ΔH**).
 3. **Power Density Tracking**: It monitors exactly how many **Watts per milliliter** your reaction will generate. If it exceeds your laboratory's cooling capacity (defined in `governance.json`), the plan is rejected.
-4. **Literature Mining**: Automatically cross-references your plan against academic papers (arXiv, ChemRxiv) and accident reports to anchor critiques in experimental reality.
+4. **Hazard Narratives**: Raw physics data is translated into human-readable insights. Instead of just seeing "T_rise: 150K," you will see: *"CRITICAL: Predicted temperature exceeds solvent boiling point, leading to overpressure."*
+5. **Literature Mining**: Automatically cross-references your plan against academic papers (arXiv, ChemRxiv) and accident reports to anchor critiques in experimental reality.
 
 > [!TIP]
 > **Addition Rates Matter**: If you tell the system "Add 50mL of acid slowly over 10 minutes," it will simulate a manageable heat curve. If you just say "Mix reagents," it assumes a "dump" addition and may flag it as a thermal runaway risk.

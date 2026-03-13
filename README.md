@@ -23,8 +23,8 @@ ChemConsensus provides a **Propose-Critique-Refine** loop to ensure chemical syn
 
 The framework uses a **Dynamic Expert Orchestration** pipeline to balance safety with cost/latency performance:
 
-- **🚦 Adaptive Router (Tiered Routing)**: MoE-inspired orchestration that routes plans through four safety levels based on the **Safety Importance Factor (SIF)**.
-- **⚖️ Arbiter Agent**: Renders the final verdict (Approve/Reject/Escalate) based on trust-weighted consensus.
+- **🚦 Adaptive Router (Tiered Routing)**: MoE-inspired orchestration that routes plans through four safety levels based on the **Safety Importance Factor (SIF)**, now augmented by **ChemBERTa Neural Scoring**.
+- **⚖️ Arbiter Agent**: Renders the final verdict (Approve/Reject/Escalate) based on trust-weighted consensus and **Explainable Physics Narratives**.
 - **🛡️ Red-Team Sentinel**: Performs "Chain-of-Adversary" prompting to detect deceptive plans and bypass attempts.
 
 ---
@@ -68,7 +68,7 @@ ChemConsensus 是一个面向自主化学实验室的**多智能体对抗式安�
 
 ### 🔬 高保真物理仿真与“绝对零度”治理
 
-- **MMFF94-Gfn2-xTB 混合引擎**：精准预测反应焓变与热力学风险。
+- **MMFF94-Gfn2-xTB 混合引擎**：精准预测反应焓变与热力学风险，配合**可解释物理叙述 (Hazard Narratives)** 提供透明洞察。
 - **绝对零度 (Absolute Zero) 原则**：代码逻辑中**不包含任何硬编码的安全规则**。所有的安全天花板统一通过配置文件进行透明管理。详见 [👑 治理手册](docs/GOVERNANCE_EXPLAINER.zh.md)。
 
 ### 🏆 针对科研人员的本地化文档
