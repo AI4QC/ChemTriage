@@ -27,6 +27,7 @@ dependencies = [
     "httpx>=0.25.0",
     "google-genai>=0.3.0",
     "numpy<2",
+    "PyYAML>=6.0.0",
 ]
 
 [project.optional-dependencies]
@@ -43,6 +44,7 @@ full = [
     "stmol>=0.0.9",
     "py3Dmol>=2.0.0",
     "selfies>=2.1.0",
+    "scipy>=1.10.0",
 ]
 
 [project.scripts]
