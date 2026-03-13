@@ -89,7 +89,7 @@ with st.sidebar:
     st.subheader("Agent Configuration")
     demo_mode = st.toggle("Demo Mode (Heuristic Rejects)", value=True)
     lite_mode = st.toggle("Lite Mode (No IoT/Vision)", value=False)
-    fidelity = st.selectbox("Physics Fidelity", ["heuristic", "xtb"], index=0)
+    fidelity = st.selectbox("Physics Fidelity", ["heuristic", "xtb", "ase"], index=0)
     
     st.subheader("🌋 Chaos Lab (Anomaly Injection)")
     chaos_enabled = st.toggle("Enable Chaos Mode", value=False)
@@ -132,14 +132,34 @@ with st.sidebar:
     st.markdown("---")
     st.info("ChemConsensus v0.1.0\nPhase 25: Absolute Zero Sweep")
     
-    # --- Token Meter (New) ---
+    # --- Token Meter ---
     st.markdown("---")
-    st.subheader("💎 Governance Meter")
+    st.subheader("Governance Meter")
     if "protocol" in st.session_state:
-        usage = st.session_state.protocol.finance_manager.get_total_usage()
-        col1, col2 = st.columns(2)
+        fm = st.session_state.protocol.finance_manager
+        usage = fm.get_total_usage()
+        col1, col2, col3 = st.columns(3)
         col1.metric("Cost (USD)", f"${usage['total_spent_usd']:.4f}")
         col2.metric("Tokens", f"{usage['total_tokens']:,}")
+        col3.metric("API Calls", f"{usage['request_count']}")
+
+        # Per-agent token breakdown (bar chart)
+        per_agent = fm.get_per_agent_usage()
+        if per_agent:
+            agent_df = pd.DataFrame([
+                {"Agent": name, "Tokens": info["total_tokens"], "Cost ($)": info["cost_usd"]}
+                for name, info in per_agent.items()
+                if info["total_tokens"] > 0
+            ])
+            if not agent_df.empty:
+                st.caption("Per-Agent Token Usage")
+                st.bar_chart(agent_df, x="Agent", y="Tokens")
+
+        # Cumulative cost over time (line chart)
+        if fm.usage_timeline and len(fm.usage_timeline) > 1:
+            timeline_df = pd.DataFrame(fm.usage_timeline)
+            st.caption("Cumulative Cost Over Time")
+            st.line_chart(timeline_df, x="timestamp", y="total_spent_usd")
     else:
         st.caption("No active session tracked.")
 
@@ -233,6 +253,7 @@ async def run_governance(objective: str):
     # Note: In a real app, we might want to stream logs from agents
     result = await protocol.arun(objective, environment=env)
     
+    st.session_state.protocol = protocol
     st.session_state.consensus_result = result
     st.session_state.plan = result.final_plan
     st.session_state.history.append({
@@ -240,7 +261,7 @@ async def run_governance(objective: str):
         "decision": result.decision.value,
         "summary": result.human_alert_message
     })
-    
+
     return result
 
 if run_btn and goal:
@@ -266,7 +287,8 @@ if run_btn and goal:
             loop = asyncio.new_event_loop()
             asyncio.set_event_loop(loop)
             result = loop.run_until_complete(protocol.evaluate_plan(m_plan, environment=env))
-            
+
+            st.session_state.protocol = protocol
             st.session_state.consensus_result = result
             st.session_state.plan = result.final_plan
             st.rerun()
