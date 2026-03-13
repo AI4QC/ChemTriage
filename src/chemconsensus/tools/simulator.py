@@ -1313,11 +1313,11 @@ async def run_simulation(
     # Calculate overall confidence
     max_std_dev = max([step.get("temp_std_dev", 0.0) for step in final_traj]) if final_traj else 0.0
     kin_cfg = sim.physics_config.get("kinetics_settings", {})
-    var_limit = float(kin_cfg.get("critical_variance_c"))
+    var_limit = float(kin_cfg.get("critical_variance_c", 5.0))
     thermal_entropy = min(1.0, max_std_dev / var_limit) 
     
     # Kinetic certainty from engine fidelity
-    k_certainty = float(kin_cfg.get("engine_fidelity_weights", {}).get(engine))
+    k_certainty = float(kin_cfg.get("engine_fidelity_weights", {}).get(engine, 0.7))
     
     # Gap risk from viscosity and complexity
     max_visc = max([step.get("viscosity_pa_s", 0.001) for step in final_traj]) if final_traj else 0.001

@@ -18,9 +18,9 @@ class CalibrationTuner:
     def __init__(self, physics_data_dir: str):
         self.data_dir = Path(physics_data_dir)
         t_cfg = physics_cfg.config.get("tuner_settings", {})
-        self.learning_rate = float(t_cfg.get("learning_rate"))
-        self.min_dt = float(t_cfg.get("min_calibration_dt"))
-        self.u_adj = float(t_cfg.get("default_u_adj"))
+        self.learning_rate = float(t_cfg.get("learning_rate", 0.05))
+        self.min_dt = float(t_cfg.get("min_calibration_dt", 1.0))
+        self.u_adj = float(t_cfg.get("default_u_adj", 1.1))
         self._cache: dict[str, dict[str, Any]] = {}
 
     def _load_json(self, name: str) -> dict[str, Any]:
