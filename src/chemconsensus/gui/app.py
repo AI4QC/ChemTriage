@@ -131,6 +131,17 @@ with st.sidebar:
         
     st.markdown("---")
     st.info("ChemConsensus v0.1.0\nPhase 25: Absolute Zero Sweep")
+    
+    # --- Token Meter (New) ---
+    st.markdown("---")
+    st.subheader("💎 Governance Meter")
+    if "protocol" in st.session_state:
+        usage = st.session_state.protocol.finance_manager.get_total_usage()
+        col1, col2 = st.columns(2)
+        col1.metric("Cost (USD)", f"${usage['total_spent_usd']:.4f}")
+        col2.metric("Tokens", f"{usage['total_tokens']:,}")
+    else:
+        st.caption("No active session tracked.")
 
 # Main Header
 st.title("🛡️ ChemConsensus: Laboratory Governance Dashboard")
@@ -160,8 +171,29 @@ with st.container(border=True):
         
         manual_df = st.data_editor(df_init, num_rows="dynamic", use_container_width=True, key="init_manual_editor")
         
+        col_s1, col_s2 = st.columns([1, 1])
+        with col_s1:
+            run_btn = st.button("🛡️ Audit Manual Plan", type="primary", use_container_width=True)
+        with col_s2:
+            new_template_name = st.text_input("New Template Name:", placeholder="MyCustomReaction")
+            if st.button("💾 Save as Template", use_container_width=True):
+                if new_template_name:
+                    # Logic to save to SYNTHESIS_TEMPLATES and persist
+                    new_steps = []
+                    for _, row in manual_df.iterrows():
+                        new_steps.append({"step": row["Description"]})
+                    
+                    SYNTHESIS_TEMPLATES[new_template_name] = new_steps
+                    # Persist to local data dir
+                    data_dir = Path(config.CHEMCONSENSUS_DATA_DIR) / "templates"
+                    data_dir.mkdir(parents=True, exist_ok=True)
+                    with open(data_dir / f"{new_template_name}.json", "w") as f:
+                        json.dump(new_steps, f)
+                    st.success(f"Template '{new_template_name}' saved successfully!")
+                else:
+                    st.error("Please enter a template name.")
+        
         goal = f"Manual Synthesis: {template_choice}"
-        run_btn = st.button("🛡️ Audit Manual Plan", type="primary", use_container_width=True)
         
         # Override run_governance logic slightly for manual path
         is_manual = True
@@ -396,6 +428,27 @@ if st.session_state.consensus_result:
                          x="timestamp", 
                          color=gui_p.get("chart_colors", ["#00ff00", "#ff0000", "#ffaa00", "#333333", "#333333"]))
             
+            # --- New: Mechanistic Priors Visualization ---
+            st.markdown("---")
+            st.subheader("🧬 Mechanistic Grounding (Physics Priors)")
+            col_p1, col_p2 = st.columns(2)
+            
+            if hasattr(res, "metadata") and "priors" in res.metadata:
+                priors = res.metadata["priors"]
+                enthalpy = priors.get("enthalpy_kcal_mol", "N/A")
+                stability = priors.get("radical_stability_score", "N/A")
+                fidelity = priors.get("fidelity", "low")
+                
+                col_p1.metric("Enthalpy (kcal/mol)", enthalpy, help="Computed thermodynamic stability.")
+                col_p2.metric("Radical Stability Score", stability, help="High score indicates high reactivity risk.")
+                
+                if fidelity == "high":
+                    st.success("✅ Results grounded in high-fidelity ASE/MLFF simulation.")
+                else:
+                    st.warning("⚠️ Using lightweight heuristic calculations.")
+            else:
+                st.info("No mechanistic priors available for this plan.")
+
             # Phase 1: Rule Engine Hit Badge
             is_deterministic = any(getattr(r, "is_deterministic", False) for r in res.safety_reports if hasattr(r, "is_deterministic"))
             if is_deterministic or "Deterministic Rule Match" in res.arbiter_reasoning:
@@ -490,6 +543,17 @@ if st.session_state.consensus_result:
                     all_reagents=st.session_state.plan.all_reagents,
                     all_equipment=st.session_state.plan.all_equipment
                 )
+                
+                # --- Phase 36: Template Persistence ---
+                from chemconsensus.config import Config
+                config = Config.from_env()
+                template_dir = config.data_dir / "templates"
+                template_dir.mkdir(parents=True, exist_ok=True)
+                
+                template_path = template_dir / f"{st.session_state.plan.title.replace(' ', '_')}.json"
+                with open(template_path, "w") as f:
+                    f.write(st.session_state.plan.model_dump_json(indent=2))
+                st.success(f"✅ Synthesis layout saved as high-fidelity template in {template_path}")
                 
                 # Execute real evaluation
                 config = Config.from_env()
