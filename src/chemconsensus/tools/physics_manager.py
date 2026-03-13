@@ -57,6 +57,65 @@ class PhysicsManager:
                         "oxidizer": ["oxidizer", "permanganate", "peroxide", "nitrate", "chlorite"],
                         "organic": ["organic", "solvent", "ethanol", "acetone", "thf"],
                         "water_reactive": ["sodium", "lithium", "hydride", "grignard"]
+                    },
+                    "radical_stability_patterns": {
+                        "AZIDE": "[N-]=[N+]=N",
+                        "PEROXIDE": "[O,o]~[O,o]",
+                        "SULFIDE": "[S-2]"
+                    },
+                    "simulation_heuristics": {
+                        "autocatalytic_keywords": ["peroxide", "autocatalytic", "runaway"],
+                        "explosive_keywords": ["azide", "explosive", "detonator", "tnt", "nitrate"],
+                        "polymer_keywords": ["polymer", "monomer", "resin", "viscous"],
+                        "catalyst_keywords": ["pd", "pt", "ni", "catalyst"],
+                        "neutralization_keywords": ["acid", "hydroxide"],
+                        "redox_keywords": ["oxidizer", "reducer"],
+                        "bde_enthalpy_penalties": {
+                            "[N]~[N]": 100.0,
+                            "[O]~[O]": 200.0
+                        },
+                        "bde_mass_slope": 0.01
+                    },
+                    "kinetics_settings": {
+                        "ea_baseline_kj": 70.0,
+                        "log_a_baseline": 10.0,
+                        "catalyst_ea_drop": 20.0,
+                        "catalyst_log_a_bonus": 0.5,
+                        "neutralization_ea": 30.0,
+                        "neutralization_log_a": 12.0,
+                        "redox_ea": 40.0,
+                        "redox_log_a": 10.0,
+                        "target_conversion_standard": 0.99,
+                        "auto_acceleration_cap": 10.0,
+                        "gas_constant_r": 0.008314,
+                        "viscosity_power_law_index": 0.14,
+                        "mixing_efficiency_penalty": 0.5,
+                        "single_run_confidence_defaults": {"entropy": 0.5, "certainty": 0.7, "gap": 0.3, "score": 0.6},
+                        "monte_carlo_settings": {
+                            "mc_run_uncertainty": 0.1,
+                            "ea_uncertainty_factor": 0.1,
+                            "dh_uncertainty_factor": 0.05,
+                            "variance_alert_threshold_c": 5.0
+                        },
+                        "confidence_variance_scale": 5.0,
+                        "confidence_weighting": {"thermal": 0.4, "kinetic": 0.3, "gap": 0.3},
+                        "critical_variance_c": 5.0,
+                        "viscosity_risk_limit_pa_s": 2.0,
+                        "engine_fidelity_weights": {"heuristic": 0.7, "xtb": 0.9, "ase": 0.8},
+                        "safe_ice_bath_temp_c": 5.0,
+                        "heat_of_neutralization_kj_mol": -57.3
+                    },
+                    "boiling_point_settings": {
+                        "boiling_point_intercept": 100.0,
+                        "boiling_point_mass_slope": 0.5,
+                        "boiling_point_hetero_bonus": 20.0,
+                        "boiling_points_known": {
+                            "water": 100.0,
+                            "ethanol": 78.0,
+                            "acetone": 56.0,
+                            "thf": 66.0,
+                            "sulfuric acid": 337.0
+                        }
                     }
                 }
         return cls._instance

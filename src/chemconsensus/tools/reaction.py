@@ -18,7 +18,7 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 
-def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: dict[str, Any]) -> str:
+def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: dict[str, Any] | None = None) -> str:
     """Classify a reagent into a broad hazard category based on name and properties."""
     if not physics_config:
         logger.critical("Critical Audit Failure: physics_config must be provided to _classify_hazard. 'Absolute Zero' violation.")

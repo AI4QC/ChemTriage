@@ -31,3 +31,7 @@ class PhysicsRegistry:
             logger.warning(f"Physics fidelity '{fid}' not found. Falling back to heuristic.")
             return self.solvers["heuristic"]
         return solver
+
+    def get_engine(self, name: str | None = None) -> BasePhysicsSolver:
+        """Shim for legacy EngineRegistry.get_engine."""
+        return self.get_solver(fidelity=name)

@@ -79,6 +79,7 @@ class Config:
     instrument_manager_temperature: float = 0.7
     recalibrator_model: str = "gpt-4-turbo"
     recalibrator_temperature: float = 0.7
+    router_model: str = "gpt-4-turbo"
     router_temperature: float = 0.7
     ethical_reviewer_model: str = "gpt-4-turbo"
     ethical_reviewer_temperature: float = 0.7
@@ -230,3 +231,7 @@ class Config:
     def describe(self) -> str:
         key_preview = f"{self.api_key[:8]}..." if len(self.api_key) > 8 else "***"
         return f"Provider: {self.provider.name} | Model: {self.planner_model} | API Key: {key_preview}"
+
+    def get(self, key: str, default: Any = None) -> Any:
+        """Compatibility shim to allow Config to act as a dict."""
+        return getattr(self, key, default)

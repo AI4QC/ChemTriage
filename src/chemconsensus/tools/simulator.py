@@ -313,8 +313,8 @@ class ReactionEngine:
         return common.get(name) or (name if " " not in name else None)
 
 
-# Removed BasePhysicsEngine, HeuristicEngine, Gfn2XTBEngine, and EngineRegistry.
 # They have been migrated to chemconsensus.tools.physics.
+EngineRegistry = PhysicsRegistry
 
 
 class ChemicalSimulator:
