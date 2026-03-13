@@ -7,7 +7,7 @@ from typing import Any
 
 from chemconsensus.tools.pubchem import get_compound_by_name
 from chemconsensus.tools.thermo_db import THERMO_DB, ThermoProps
-import os
+from chemconsensus.tools.physics_loader import physics_cfg
 
 try:
     from rdkit import Chem
@@ -18,22 +18,13 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
-def _get_physics_config() -> dict[str, Any]:
-    """Load centralized physics constants."""
-    root = Path(__file__).resolve().parent.parent.parent.parent
-    config_path = root / "data" / "physics_engine.json"
-    if config_path.exists():
-        # Simplified this check while I'm at it.
-        with open(config_path, "r") as f:
-            return json.load(f)
-    return {}
 
 class ThermoFetcher:
     """Fetches and estimates thermodynamic properties dynamically."""
 
     def __init__(self):
         self._cache: dict[str, ThermoProps] = {}
-        self._physics_config = _get_physics_config()
+        self._physics_config = physics_cfg.config
         # Pre-seed with existing DB
         from chemconsensus.tools.thermo_db import load_thermo_db
         load_thermo_db()
@@ -82,7 +73,7 @@ class ThermoFetcher:
         # Physical Constants from Config
         bond_energies = self._physics_config.get("bond_contributions_kj_mol", {})
         solv_params = self._physics_config.get("solvation_params", {})
-        fallback_e = bond_energies.get("unknown_fallback", 50.0)
+        fallback_e = bond_energies.get("unknown_fallback")
         
         est_dh = 0.0
         for bond in mol.GetBonds():
@@ -99,7 +90,9 @@ class ThermoFetcher:
             elif f"{syms[1]}-{syms[0]}" in bond_energies:
                 est_dh += bond_energies[f"{syms[1]}-{syms[0]}"]
             else:
-                est_dh += fallback_e
+                if fallback_e is None:
+                     raise ValueError("Critical Audit Failure: 'unknown_fallback' bond energy missing from config.")
+                est_dh += float(fallback_e)
 
         # Add H-bond contributions
         for atom in mol.GetAtoms():
@@ -111,25 +104,33 @@ class ThermoFetcher:
 
         # Solvation stabilization
         if is_aqueous:
-            est_dh += solv_params.get("aqueous_stabilization_kj_mol", -50.0)
+            aq_stab = solv_params.get("aqueous_stabilization_kj_mol")
+            if aq_stab is None:
+                 raise ValueError("Critical Audit Failure: 'aqueous_stabilization_kj_mol' missing from config.")
+            est_dh += float(aq_stab)
 
         # Phase 38+: Configurable Heuristics
         t_params = self._physics_config.get("thermo_estimation_parameters", {})
-        cp_base = t_params.get("cp_baseline", 30.0)
-        cp_div = t_params.get("cp_atom_divisor", 5.0)
+        cp_base = t_params.get("cp_baseline")
+        cp_div = t_params.get("cp_atom_divisor")
+        if cp_base is None or cp_div is None:
+             raise ValueError("Critical Audit Failure: Thermo estimation parameters (cp) missing from config.")
         
         num_atoms = mol.GetNumAtoms()
-        est_cp = cp_base * (num_atoms / cp_div) if num_atoms > 0 else cp_base
+        est_cp = float(cp_base) * (num_atoms / float(cp_div)) if num_atoms > 0 else float(cp_base)
         
         # Boiling point estimation
         wt = Descriptors.MolWt(mol)
         num_hetero = Descriptors.NumHeteroatoms(mol)
         
-        intercept = solv_params.get("boiling_point_intercept", 100.0)
-        slope = solv_params.get("boiling_point_mass_slope", 0.8)
-        h_bonus = solv_params.get("boiling_point_hetero_bonus", 25.0)
+        intercept = solv_params.get("boiling_point_intercept")
+        slope = solv_params.get("boiling_point_mass_slope")
+        h_bonus = solv_params.get("boiling_point_hetero_bonus")
         
-        est_tb = intercept + (wt * slope) + (num_hetero * h_bonus)
+        if any(v is None for v in [intercept, slope, h_bonus]):
+             raise ValueError("Critical Audit Failure: Boiling point constants missing from config.")
+             
+        est_tb = float(intercept) + (wt * float(slope)) + (num_hetero * float(h_bonus))
         
         return ThermoProps(
             name=f"Estimated [{smiles_or_name}]",

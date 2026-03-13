@@ -126,5 +126,15 @@
   "pubchem_parameters": {
     "request_timeout": 15,
     "min_interval_s": 0.25
+  },
+  "noise_simulation_parameters": {
+    "drift_std_default": 0.05,
+    "spike_prob_default": 0.01,
+    "dropout_prob_default": 0.005,
+    "spike_magnitude_gauss_std": 5.0,
+    "max_synonyms_to_check": 20,
+    "fallback_mol_weight": 50.0,
+    "fallback_density": 1.0,
+    "fallback_reagent_moles": 0.5
   }
 }

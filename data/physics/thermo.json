@@ -48,5 +48,39 @@
     "sodium hydroxide": {"mw": 40.0, "density": 2.13, "cp_j_gk": 3.2},
     "ethanol": {"mw": 46.07, "density": 0.789, "cp_j_gk": 2.44, "flash_point": 13.0, "autoignition": 363.0},
     "acetone": {"mw": 58.08, "density": 0.791, "cp_j_gk": 2.15}
+  },
+  "simulation_constants": {
+    "xtb_expected_energy_slope": -10.0,
+    "xtb_expected_energy_mass_ref": 50.0,
+    "xtb_stability_base": 1.0,
+    "xtb_stability_penalty_coeff": 2.0,
+    "xtb_min_stability": 0.1,
+    "conformer_num_confs": 10,
+    "conformer_seed": 42,
+    "conformer_prune_thresh": 0.5,
+    "mmff_max_energy_fallback": 100.0,
+    "mmff_strain_base_energy": 10.0,
+    "mmff_strain_div": 50.0,
+    "mmff_max_strain_penalty": 0.5,
+    "ring_3_penalty": 0.3,
+    "ring_4_penalty": 0.2,
+    "hetero_ratio_threshold": 0.5,
+    "hetero_ratio_penalty": 0.2,
+    "min_mol_weight_stability": 50.0,
+    "high_energy_motif_penalties": {
+        "[N-]=[N+]=N": 0.5,
+        "OO": 0.4,
+        "[N+](=O)[O-]": 0.3,
+        "C#N": 0.2,
+        "[C,c]1[C,c][C,c]1": 0.1,
+        "N=N": 0.2
+    }
+  },
+  "heuristic_stability_constants": {
+    "no_rdkit_score": 0.8,
+    "min_atoms_for_penalty": 2,
+    "hetero_ratio_penalty_coeff": 0.2,
+    "smarts_penalty": 0.5,
+    "high_energy_smarts": ["[N-]=[N+]=N", "OO", "[N+](=O)[O-]", "NN"]
   }
 }

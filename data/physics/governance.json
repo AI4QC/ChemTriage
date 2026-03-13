@@ -56,7 +56,14 @@
     "fast_path_baseline_entropy": 0.05,
     "reaudit_default_cooling_w": 0.5,
     "reaudit_default_duration_s": 300.0,
-    "stress_levels": [1.0, 0.5, 0.2]
+    "stress_levels": [1.0, 0.5, 0.2],
+    "max_chunks_fire_safety": 5,
+    "max_chunks_accidents": 3,
+    "max_chunks_instrument_manuals": 5,
+    "max_chunks_sops": 3,
+    "simulation_iterations_default": 10,
+    "default_temp_std_dev": 5.0,
+    "num_mc_samples_default": 5
   },
   "synergistic_hazards": [
     {
@@ -107,7 +114,29 @@
     "logistics_baseline_cost_usd": 50.0,
     "logistics_budget_safety_margin": 0.8,
     "expedited_review_max_steps": 5,
-    "vlm_temperature": 0.1
+    "vlm_temperature": 0.1,
+    "toxicologist_temperature": 0.0,
+    "chemical_engineer_temperature": 0.0,
+    "mc_variance_threshold": 5.0,
+    "max_allowed_exotherm_c": 80.0,
+    "pressure_limit_bar": 5.0,
+    "academic_exotherm_limit_c": 15.0,
+    "veto_score_redteam": 95.0,
+    "veto_score_physics": 100.0,
+    "veto_score_synergy": 90.0,
+    "flash_point_default": 200.0,
+    "autoignition_default": 400.0,
+    "activity_detector_sensitivity": 0.05,
+    "vision_confidence_default": 0.8,
+    "sif_critical_threshold": 0.85,
+    "sif_high_threshold": 0.7
+  },
+  "agent_issue_keywords": {
+    "toxicologist": ["toxic", "ld50", "hazard", "lead", "dmf", "cyanide", "reproductive"],
+    "chemical_engineer": ["exothermic", "temperature", "pressure", "gas", "runaway", "boil"],
+    "instrument_manager": ["fume hood", "glovebox", "equipment", "ventilation", "spin"],
+    "fire_safety": ["fire", "flammable", "explosive", "ignition", "spark", "burn"],
+    "visual_sentinel": ["vision", "feed", "frame", "camera", "observer", "goggles"]
   },
   "benign_whitelist": [
     "water", "h2o", "sodium chloride", "nacl", "sucrose", "sugar",

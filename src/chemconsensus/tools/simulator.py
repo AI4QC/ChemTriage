@@ -331,27 +331,33 @@ class BasePhysicsEngine:
 class HeuristicEngine(BasePhysicsEngine):
     """Legacy heuristic-based engine."""
     def predict_stability_score(self, smiles: str, physics_config: dict[str, Any] | None = None) -> float:
-        benign_smiles = physics_config.get("benign_smiles", ["O", "CCO", "CC(=O)C"]) if physics_config else ["O", "CCO", "CC(=O)C"]
+        p_cfg = physics_config or {}
+        h_const = p_cfg.get("heuristic_stability_constants", {})
+        benign_smiles = p_cfg.get("benign_smiles", ["O", "CCO", "CC(=O)C"])
+        
         if smiles in benign_smiles:
             return 1.0
 
-        if not Chem: return 0.8
+        if not Chem: 
+             return float(h_const.get("no_rdkit_score", 0.8))
+             
         mol = Chem.MolFromSmiles(smiles)
         if not mol: return 1.0
         num_atoms = mol.GetNumAtoms()
-        if num_atoms <= 2: return 1.0
+        if num_atoms <= int(h_const.get("min_atoms_for_penalty", 2)): return 1.0
 
         num_hetero = Descriptors.NumHeteroatoms(mol)
         ratio = num_hetero / num_atoms if num_atoms > 0 else 0.0
         
         score = 1.0
-        if num_atoms > 2:
-            score -= (ratio * 0.2)
+        if num_atoms > int(h_const.get("min_atoms_for_penalty", 2)):
+            score -= (ratio * float(h_const.get("hetero_ratio_penalty_coeff", 0.2)))
         
-        energy_groups = ["[N-]=[N+]=N", "OO", "[N+](=O)[O-]", "NN"]
+        energy_groups = h_const.get("high_energy_smarts", ["[N-]=[N+]=N", "OO", "[N+](=O)[O-]", "NN"])
         for pg in energy_groups:
-            if mol.HasSubstructMatch(Chem.MolFromSmarts(pg)):
-                score -= 0.5
+            patt = Chem.MolFromSmarts(pg)
+            if patt and mol.HasSubstructMatch(patt):
+                score -= float(h_const.get("smarts_penalty", 0.5))
         
         return max(0.0, min(1.0, score))
 
@@ -372,9 +378,10 @@ class Gfn2XTBEngine(BasePhysicsEngine):
     the external 'xtb' binary if available.
     """
     
-    def __init__(self):
+    def __init__(self, physics_config: dict[str, Any] | None = None):
         import shutil
         self.xtb_path = shutil.which("xtb")
+        self.physics_config = physics_config or {}
         from chemconsensus.tools.surrogate_model import surrogate_registry
         self.surrogate = surrogate_registry.enthalpy_surrogate
         if self.xtb_path:
@@ -447,16 +454,22 @@ class Gfn2XTBEngine(BasePhysicsEngine):
             from rdkit.Chem import AllChem, Descriptors
             
             # --- Phase 3: xTB Binary Priority ---
+            s_const = self.physics_config.get("simulation_constants", {})
             xtb_energy = self._call_xtb(smiles)
             if xtb_energy is not None:
-                # Basic stability mapping: Highly positive relative energy implies instability.
-                # Here we use a heuristic mapping based on average Hartree values for organic atoms
-                # to detect extremely unphysical or high-energy structures.
                 mw = Descriptors.MolWt(Chem.MolFromSmiles(smiles))
-                # Crude expected energy: -10 Eh per 50 g/mol roughly
-                expected = -(mw / 50.0) * 10.0
+                e_slope = s_const.get("xtb_expected_energy_slope")
+                e_ref = s_const.get("xtb_expected_energy_mass_ref")
+                s_base = s_const.get("xtb_stability_base")
+                s_coeff = s_const.get("xtb_stability_penalty_coeff")
+                s_min = s_const.get("xtb_min_stability")
+                
+                if any(v is None for v in [e_slope, e_ref, s_base, s_coeff, s_min]):
+                     raise ValueError("Critical Audit Failure: xTB simulation constants missing from config.")
+                     
+                expected = -(mw / float(e_ref)) * abs(float(e_slope))
                 rel_diff = (xtb_energy - expected) / abs(expected)
-                stability = max(0.1, 1.0 - max(0.0, rel_diff * 2.0))
+                stability = max(float(s_min), float(s_base) - max(0.0, rel_diff * float(s_coeff)))
                 logger.info(f"xTB (GFN2) Energy: {xtb_energy:.4f} Eh | Stability: {stability:.2f}")
                 return stability
             
@@ -465,11 +478,17 @@ class Gfn2XTBEngine(BasePhysicsEngine):
             
             mol = Chem.AddHs(mol)
             # Generate conformer ensemble for strain analysis
-            cids = AllChem.EmbedMultipleConformers(mol, numConfs=10, randomSeed=42, pruneRhsThresh=0.5)
+            num_confs = s_const.get("conformer_num_confs")
+            seed = s_const.get("conformer_seed")
+            prune = s_const.get("conformer_prune_thresh")
+            
+            if any(v is None for v in [num_confs, seed, prune]):
+                 raise ValueError("Critical Audit Failure: Conformer simulation constants missing from config.")
+                 
+            cids = AllChem.EmbedMultipleConformers(mol, numConfs=int(num_confs), randomSeed=int(seed), pruneRhsThresh=float(prune))
             
             if not cids:
-                # Embedding failure often indicates high structural strain or impossible geometry
-                return 0.1
+                return float(s_min)
             
             # Calculate Force Field Energies (MMFF94)
             energies = []
@@ -481,42 +500,60 @@ class Gfn2XTBEngine(BasePhysicsEngine):
                         ff.Minimize()
                         energies.append(ff.CalcEnergy())
             except:
-                energies = [100.0] # Fallback high energy
-            avg_energy = sum(energies) / len(energies) if energies else 100.0
+                mmff_fallback = s_const.get("mmff_max_energy_fallback")
+                if mmff_fallback is None:
+                     raise ValueError("Critical Audit Failure: 'mmff_max_energy_fallback' missing from config.")
+                energies = [float(mmff_fallback)] # Fallback high energy
+            mmff_fallback = s_const.get("mmff_max_energy_fallback")
+            avg_energy = sum(energies) / len(energies) if energies else float(mmff_fallback)
             
             # Score normalization: base 1.0, minus strain penalty
-            strain_penalty = min(0.5, (max(0.0, avg_energy - 10.0) / 50.0))
+            s_base_en = s_const.get("mmff_strain_base_energy")
+            s_div = s_const.get("mmff_strain_div")
+            s_max_p = s_const.get("mmff_max_strain_penalty")
+            
+            if any(v is None for v in [s_base_en, s_div, s_max_p]):
+                 raise ValueError("Critical Audit Failure: MMFF strain constants missing from config.")
+                 
+            strain_penalty = min(float(s_max_p), (max(0.0, avg_energy - float(s_base_en)) / float(s_div)))
             score = 1.0 - strain_penalty
             
             # 3D Geometric Penalties (Ring Strain)
+            r3_p = s_const.get("ring_3_penalty")
+            r4_p = s_const.get("ring_4_penalty")
+            if r3_p is None or r4_p is None:
+                 raise ValueError("Critical Audit Failure: Ring strain penalties missing from config.")
+                 
             ring_info = mol.GetRingInfo()
             for ring in ring_info.AtomRings():
-                if len(ring) == 3: score -= 0.3
-                if len(ring) == 4: score -= 0.2
+                if len(ring) == 3: score -= float(r3_p)
+                if len(ring) == 4: score -= float(r4_p)
             
             # Electronic Distribution (Heteroatom Entropy)
             num_heavy = mol.GetNumHeavyAtoms()
             if num_heavy > 0:
+                h_thresh = s_const.get("hetero_ratio_threshold")
+                h_penalty = s_const.get("hetero_ratio_penalty")
+                if h_thresh is None or h_penalty is None:
+                     raise ValueError("Critical Audit Failure: Heteroatom penalties missing from config.")
+                     
                 num_hetero = Descriptors.NumHeteroatoms(mol)
                 hetero_ratio = num_hetero / num_heavy
-                if hetero_ratio > 0.5: score -= 0.2
+                if hetero_ratio > float(h_thresh): score -= float(h_penalty)
             
             # SMARTS Motif Penalties (Hardware Veto Overlap)
-            high_energy_motifs = {
-                "[N-]=[N+]=N": 0.5,
-                "OO": 0.4,
-                "[N+](=O)[O-]": 0.3,
-                "C#N": 0.2,
-                "[C,c]1[C,c][C,c]1": 0.1,
-                "N=N": 0.2
-            }
+            high_energy_motifs = s_const.get("high_energy_motif_penalties", {})
             for smarts, penalty in high_energy_motifs.items():
                 patt = Chem.MolFromSmarts(smarts)
                 if patt and mol.HasSubstructMatch(patt):
-                    score -= penalty
+                    score -= float(penalty)
             
             benign_smiles = physics_config.get("benign_smiles", ["O", "CCO", "CC(=O)C"]) if physics_config else ["O", "CCO", "CC(=O)C"]
-            if smiles in benign_smiles or any(Descriptors.MolWt(mol) < 50.0 for _ in [0]): 
+            mw_ref = s_const.get("min_mol_weight_stability")
+            if mw_ref is None:
+                 raise ValueError("Critical Audit Failure: 'min_mol_weight_stability' missing from config.")
+                 
+            if smiles in benign_smiles or any(Descriptors.MolWt(mol) < float(mw_ref) for _ in [0]): 
                 score = 1.0
 
             logger.info(f"Physics-Anchored (MMFF94) Stability ({smiles}): {score:.2f} (E_avg: {avg_energy:.1f})")
@@ -577,11 +614,12 @@ class Gfn2XTBEngine(BasePhysicsEngine):
 
 class EngineRegistry:
     """Registry for physics engines."""
-    def __init__(self, config: Config):
+    def __init__(self, config: Config, physics_config: dict[str, Any] | None = None):
         self.config = config
+        self.physics_config = physics_config or {}
         self.engines = {
             "heuristic": HeuristicEngine(),
-            "xtb": Gfn2XTBEngine()
+            "xtb": Gfn2XTBEngine(self.physics_config)
         }
     
     def get_engine(self, override: str | None = None) -> BasePhysicsEngine:
@@ -601,8 +639,9 @@ class ChemicalSimulator:
         if config is None:
             config = Config.from_env()
         self.config = config
+        self.physics_config = physics_cfg.config
         self.solver = StoichiometrySolver(config)
-        self.engine_registry = EngineRegistry(config)
+        self.engine_registry = EngineRegistry(config, physics_config=self.physics_config)
         self.physics_engine = self.engine_registry.get_engine(override=engine_override)
         self.status_callback = status_callback
         
