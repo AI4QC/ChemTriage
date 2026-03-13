@@ -124,7 +124,57 @@ class PhysicsManager:
                         "activity_detector_sensitivity": 0.5,
                         "vision_confidence_default": 0.8,
                         "vlm_temperature": 0.0,
-                        "vision_confidence_threshold_override": 0.4
+                        "vision_confidence_threshold_override": 0.4,
+                        "mc_variance_threshold": 5.0,
+                        "max_allowed_exotherm_c": 50.0,
+                        "pressure_limit_bar": 10.0,
+                        "academic_exotherm_limit_c": 10.0,
+                        "veto_score_redteam": 90.0,
+                        "veto_score_physics": 85.0,
+                        "veto_score_synergy": 80.0,
+                        "confidence_variance_coefficient": 0.1,
+                        "stability_detection_threshold": 0.7,
+                        "rheo_risk_threshold_pa_s": 0.1,
+                        "anomaly_threshold_w": 5.0,
+                        "chemical_engineer_temperature": 0.0,
+                        "default_budget_usd": 1.0,
+                        "cost_precision": 4
+                    },
+                    "reasoning_weights": {
+                        "physical_risk": 0.4,
+                        "toxicological_risk": 0.3,
+                        "regulatory_risk": 0.3
+                    },
+                    "arbiter_parameters": {
+                        "entropy_normalization_factor": 100.0,
+                        "jury_required_on_critical": True,
+                        "jury_persona": "Senior Judicial Arbiter...",
+                        "jury_temperature": 0.0
+                    },
+                    "machine_learning_priors": {
+                        "entropy_threshold": 0.7,
+                        "score_threshold_high": 0.7
+                    },
+                    "scale_thresholds": {
+                        "master_researcher_micro_mg": 50.0,
+                        "micro_joules": 500.0,
+                        "lab_joules_max": 5000.0
+                    },
+                    "protocol_parameters": {
+                        "simulation_iterations_default": 100,
+                        "default_temp_std_dev": 5.0
+                    },
+                    "recalibration_settings": {
+                        "u_baseline": 0.5,
+                        "learning_rate": 0.1,
+                        "q_gen_w_min": 0.1,
+                        "u_min": 0.01,
+                        "u_max": 10.0,
+                        "adjustment_log_threshold": 0.5,
+                        "error_divergence_threshold": 5.0
+                    },
+                    "security_parameters": {
+                        "master_secret_hash": "MOCK_SECRET_2025"
                     }
                 }
         return cls._instance

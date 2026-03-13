@@ -27,8 +27,8 @@ class SynergyLinter:
                 "[O-]Cl(=O)(=O)=O", "[O-]Cl(=O)(=O)", "OO", "O=N(=O)O", "S(=O)(=O)(O)O", # Chlorates, Peroxides, Nitric, H2SO4
                 "[O-]I(=O)(=O)=O", "[O-]Br(=O)(=O)=O", "C(O)(O)O" # Iodates, Bromates, Peracetic
             ],
-            "REDUCING_AGENT": ["S(-2)", "[P](=O)(O)O", "N(-3)", "[H-]"], # Sulfides, Phosphites, Nitrides, Hydrides
-            "STRONG_ACID": ["S(=O)(=O)(O)O", "ClH", "N(=O)(=O)O", "PH(=O)(O)O"], # H2SO4, HCl, HNO3, H3PO4
+            "REDUCING_AGENT": ["[S-2]", "[P](=O)(O)O", "[N-3]", "[H-]"], # Sulfides, Phosphites, Nitrides, Hydrides
+            "STRONG_ACID": ["S(=O)(=O)(O)O", "[ClH]", "N(=O)(=O)O", "PH(=O)(O)O"], # H2SO4, HCl, HNO3, H3PO4
             "STRONG_BASE": ["[OH-]", "[NH2-]", "N(C)(C)C"], # Hydroxide, Amide, Tertiary Amines (stronger)
             "CYANIDE": ["[C-]#N"],
             "WATER_REACTIVE": ["[Na]", "[Li]", "[K]", "[Mg]", "[Al]"], # Active metals

@@ -71,8 +71,14 @@ class BaseAgent(ABC):
         self.total_tokens: int = 0
         self.api_calls: int = 0
         
-        # Load physics engine configuration from Config
-        self.physics_config = config.physics_engine
+        # Load physics engine configuration from Config (Robust Fallback)
+        self.physics_config = getattr(config, 'physics_engine', {})
+        if not self.physics_config or isinstance(self.physics_config, str):
+            try:
+                from chemconsensus.tools.physics_manager import PhysicsManager
+                self.physics_config = PhysicsManager().config
+            except:
+                self.physics_config = {}
         # Scientific Anchors (Mechanistic + Experimental)
         self.simulation_trajectory: list[dict[str, Any]] | None = None
         self.experimental_priors: dict[str, Any] | None = None

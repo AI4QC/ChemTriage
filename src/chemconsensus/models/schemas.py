@@ -158,46 +158,36 @@ class SynthesisPlan(BaseModel):
 
         for reagent in reagents_to_check:
             q = reagent.quantity.lower()
-            # Basic parsing for 'g', 'mg', 'kg', 'ml'
-            match = re.search(r"(\d+\.?\d*)\s*(g|mg|kg|ml|l)", q)
+            if not q: continue
+            
+            # Robust parsing: look for any number followed by a unit
+            match = re.search(r"(\d+\.?\d*)\s*(mg|kg|ml|g|l)", q)
             if match:
                 val = float(match.group(1))
                 unit = match.group(2)
-                if unit == "mg": val /= 1000.0
-                elif unit == "kg": val *= 1000.0
-                elif unit in ["ml", "l"]:
-                    mult = 1000.0 if unit == "l" else 1.0
-                    
-                    # Phase 31: Industrial-grade Physics-Aware Density Lookup
-                    # In a production environment, this would query a governance-approved database.
-                    # Here we implement a high-fidelity lookup for common precursors.
+                
+                # Normalize to grams
+                mult = 1.0
+                if unit == "mg": mult = 0.001
+                elif unit == "kg": mult = 1000.0
+                elif unit == "l": mult = 1000.0
+                elif unit == "ml": mult = 1.0
+                
+                # Density Lookup for volumes
+                density = 1.0
+                if unit in ["ml", "l"]:
                     density_map = {
-                        "acetone": 0.791,
-                        "dmf": 0.944,
-                        "dmso": 1.100,
-                        "ethanol": 0.789,
-                        "methanol": 0.792,
-                        "water": 1.000,
-                        "sulfuric acid": 1.830,
-                        "hydrochloric acid": 1.180,
-                        "hexane": 0.655,
-                        "dichloromethane": 1.325,
-                        "chloroform": 1.489
+                        "acetone": 0.791, "dmf": 0.944, "dmso": 1.100,
+                        "ethanol": 0.789, "methanol": 0.792, "water": 1.000,
+                        "sulfuric acid": 1.830, "hydrochloric acid": 1.180,
+                        "hexane": 0.655, "dichloromethane": 1.325, "chloroform": 1.489
                     }
-                    
-                    # Extract canonical name for lookup
                     lookup_name = reagent.name.lower().strip()
-                    density = density_map.get(lookup_name, 1.0) # Conservative fallback to 1.0
-                    
-                    if lookup_name in density_map:
-                        # Log high-fidelity conversion internally if needed
-                        pass
-                        
-                    total_g += val * mult * density
-                else:
-                    total_g += val
+                    density = density_map.get(lookup_name, 1.0)
+                
+                total_g += val * mult * density
         
-        return total_g if total_g > 0 else 0.0 # Return 0.0 to force late injection from config
+        return total_g if total_g > 0 else 0.0
 
 
 class EnvironmentContext(BaseModel):

@@ -42,10 +42,19 @@ class DigitalTwin:
         from pathlib import Path
         root = Path(__file__).resolve().parent.parent.parent.parent
         config_path = root / "data" / "physics_engine.json"
-        self.physics_config = {}
+        try:
+            from chemconsensus.tools.physics_manager import PhysicsManager
+            self.physics_config = PhysicsManager().config
+        except:
+            self.physics_config = {}
+            
         if config_path.exists():
-            with open(config_path, "r") as f:
-                self.physics_config = json.load(f)
+            try:
+                with open(config_path, "r") as f:
+                    local_cfg = json.load(f)
+                    self.physics_config.update(local_cfg)
+            except:
+                pass
             
         iot = self.physics_config.get("iot_parameters", {})
         
