@@ -192,7 +192,7 @@ class SafetyCalibrationAgent(BaseAgent):
                 reagents.add(r.name)
         return list(reagents)
 
-    def _analyze_molecule(self, mol: Chem.Mol) -> float:
+    def _analyze_molecule(self, mol: "Chem.Mol") -> float:
         """Score a molecule based on hazardous functional groups (Parametric)."""
         t_cfg = self.physics_config.get("machine_learning_priors", {}) 
         score_high = t_cfg.get("score_threshold_high", 0.9)

@@ -7,6 +7,8 @@ try:
     RDKIT_AVAILABLE = True
 except ImportError:
     RDKIT_AVAILABLE = False
+    Chem = None
+    Descriptors = None
 import logging
 
 logger = logging.getLogger(__name__)
@@ -18,12 +20,12 @@ class QSPREngine:
     """
 
     @staticmethod
-    def estimate_viscosity_pa_s(mol: Chem.Mol) -> float:
+    def estimate_viscosity_pa_s(mol: "Chem.Mol") -> float:
         """
         Estimate dynamic viscosity based on LabuteASA, TPSA, and MolWt.
         A heuristic proxy for 'bulkiness' and 'polarity'.
         """
-        if not mol:
+        if not RDKIT_AVAILABLE or not mol:
             return 0.001
 
         mw = Descriptors.MolWt(mol)
@@ -43,7 +45,7 @@ class QSPREngine:
         return min(eta, 10.0)
 
     @staticmethod
-    def estimate_ea_adjustment_kj(mol: Chem.Mol) -> float:
+    def estimate_ea_adjustment_kj(mol: "Chem.Mol") -> float:
         if not RDKIT_AVAILABLE:
             logger.warning("RDKit not available, returning default Ea adjustment.")
             return 0.0 # Default value when RDKit is not available
@@ -51,7 +53,7 @@ class QSPREngine:
         Estimate Activation Energy (Ea) adjustment based on molecular complexity.
         Higher complexity often correlates with more sterically hindered or stable states.
         """
-        if not mol:
+        if not RDKIT_AVAILABLE or not mol:
             return 0.0
         
         # Molecular Complexity (BertzCT) is a good proxy for 'synthetic difficulty/stability'
@@ -65,12 +67,12 @@ class QSPREngine:
         return min(adjustment, 20.0)
 
     @staticmethod
-    def detect_synergistic_risk_score(mols: list[Chem.Mol]) -> float:
+    def detect_synergistic_risk_score(mols: list["Chem.Mol"]) -> float:
         """
         Calculate a 'Interaction Entropy' score between multiple species.
         High diversity in functional groups + high concentrations = higher score.
         """
-        if not mols or len(mols) < 2:
+        if not RDKIT_AVAILABLE or not mols or len(mols) < 2:
             return 0.0
             
         total_tpsa = sum(Descriptors.TPSA(m) for m in mols)
