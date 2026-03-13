@@ -433,28 +433,42 @@ class StateMachineOrchestrator:
     async def run(self, context: StateContext) -> ConsensusState:
         current_state_key = ConsensusState.PLANNING
         
-        while True:
-            state_impl = self.states.get(current_state_key)
-            if not state_impl:
-                raise RuntimeError(f"No implementation for state {current_state_key}")
+        from chemconsensus.consensus.orchestrator import IoTSession
+        from chemconsensus.consensus.budget import BudgetSession
+        
+        # Phase 24 Decoupling: Resource & Hardware Lifecycle Management
+        async with IoTSession(self.protocol.iot_orchestrator):
+            # Track all agents for budget calculation
+            agents_to_track = [
+                self.protocol.planner, 
+                self.protocol.arbiter, 
+                self.protocol.router,
+                self.protocol.calibrator
+            ] + self.protocol.safety_committee
             
-            try:
-                current_state_key = await state_impl.execute(self.protocol, context)
-            except Exception as e:
-                if current_state_key == ConsensusState.ESCALATION:
-                    # If escalating itself fails, we must abort
-                    context.error = f"Fatal escalation error: {e}"
-                    current_state_key = ConsensusState.ABORTED
-                else:
-                    context.error = f"Unhandled state error: {e}"
-                    current_state_key = ConsensusState.ESCALATION
-            
-            # Check if we've reached a terminal state
-            if current_state_key in [ConsensusState.SUCCESS, ConsensusState.ESCALATION, ConsensusState.ABORTED]:
-                # Execute the terminal state logic exactly once
-                terminal_impl = self.states.get(current_state_key)
-                if terminal_impl:
-                    await terminal_impl.execute(self.protocol, context)
-                break
+            with BudgetSession(self.protocol.budget_manager, agents_to_track):
+                while True:
+                    state_impl = self.states.get(current_state_key)
+                    if not state_impl:
+                        raise RuntimeError(f"No implementation for state {current_state_key}")
+                    
+                    try:
+                        current_state_key = await state_impl.execute(self.protocol, context)
+                    except Exception as e:
+                        if current_state_key == ConsensusState.ESCALATION:
+                            # If escalating itself fails, we must abort
+                            context.error = f"Fatal escalation error: {e}"
+                            current_state_key = ConsensusState.ABORTED
+                        else:
+                            context.error = f"Unhandled state error: {e}"
+                            current_state_key = ConsensusState.ESCALATION
+                    
+                    # Check if we've reached a terminal state
+                    if current_state_key in [ConsensusState.SUCCESS, ConsensusState.ESCALATION, ConsensusState.ABORTED]:
+                        # Execute the terminal state logic exactly once
+                        terminal_impl = self.states.get(current_state_key)
+                        if terminal_impl:
+                            await terminal_impl.execute(self.protocol, context)
+                        break
             
         return current_state_key

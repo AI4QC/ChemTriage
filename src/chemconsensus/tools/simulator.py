@@ -104,11 +104,12 @@ class MatrixStoichiometrySolver:
         x = x / min_val
         
         # Round to 2 decimals for cleaner output
-        return [round(val, 2) for val in x]
+        return [round(float(val), 2) for val in x]
 
 
 class StoichiometrySolver:
     """Uses a hybrid approach (Matrix + LLM) to predict and balance reactions."""
+    client: Any
 
     def __init__(self, config: Config):
         self.config = config
@@ -355,26 +356,110 @@ class HeuristicEngine(BasePhysicsEngine):
         return max(0.0, min(1.0, score))
 
     def predict_enthalpy_delta(self, equation: str) -> float:
-        """Predicts dH_rxn based on structural motif complexity (Proxy for high-fidelity XTB)."""
+        """Fallback to heuristic complexity model."""
         complexity = len(equation.split("+"))
-        high_energy_keywords = ["peroxide", "azide", "nitro", "oxidation", "grignard", "combustion"]
         base_dh = -50.0
+        high_energy_keywords = ["peroxide", "azide", "nitro", "oxidation", "grignard", "combustion"]
         for kw in high_energy_keywords:
-            if kw in equation.lower():
-                base_dh += -100.0
+            if kw in equation.lower(): base_dh += -100.0
         return base_dh
 
 class Gfn2XTBEngine(BasePhysicsEngine):
     """High-fidelity 'Physics-Anchored' engine using RDKit Force Fields & Conformer Analysis.
     
     Provides a semi-empirical approximation of molecular stability and enthalpy 
-    by calculating conformer strain and electronic distribution, fulfilling the 
-    fidelity upgrade without requiring external Fortran binaries.
+    by calculating conformer strain and electronic distribution, and calling 
+    the external 'xtb' binary if available.
     """
+    
+    def __init__(self):
+        import shutil
+        self.xtb_path = shutil.which("xtb")
+        if self.xtb_path:
+            logger.info(f"xTB binary detected at {self.xtb_path}. Enabling semi-empirical fidelity.")
+
+    def _call_xtb(self, smiles: str) -> float | None:
+        """Attempt to call external xtb binary for GFN2-xTB energy."""
+        if not self.xtb_path:
+            return None
+        
+        import subprocess
+        import tempfile
+        import os
+        from rdkit import Chem
+        from rdkit.Chem import AllChem
+        
+        try:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                mol = Chem.MolFromSmiles(smiles)
+                if not mol: return None
+                mol = Chem.AddHs(mol)
+                if AllChem.EmbedMolecule(mol, randomSeed=42) == -1: return None
+                
+                xyz_path = os.path.join(tmpdir, "mol.xyz")
+                Chem.MolToXYZFile(mol, xyz_path)
+                
+                # Execute xtb
+                result = subprocess.run(
+                    [self.xtb_path, xyz_path, "--gfn", "2"],
+                    cwd=tmpdir,
+                    capture_output=True,
+                    text=True,
+                    timeout=30
+                )
+                
+                if result.returncode == 0:
+                    # Parse energy from output (TOTAL ENERGY)
+                    for line in result.stdout.splitlines():
+                        if "| TOTAL ENERGY" in line:
+                            return float(line.split()[-3])
+            return None
+        except Exception as e:
+            logger.warning(f"xTB binary call failed: {e}")
+            return None
+
+    def predict_enthalpy_delta(self, equation: str) -> float:
+        """Predicts dH_rxn (kJ/mol). Calls xTB for individual species if binary is available."""
+        if not self.xtb_path:
+            return super().predict_enthalpy_delta(equation)
+
+        # High-fidelity: try to parse equation and sum energies
+        try:
+            parts = equation.split("->")
+            if len(parts) != 2: return -50.0
+            reactants = [r.strip() for r in parts[0].split("+")]
+            products = [p.strip() for p in parts[1].split("+")]
+            
+            e_react = sum([self._call_xtb(r) or 0.0 for r in reactants])
+            e_prod = sum([self._call_xtb(p) or 0.0 for p in products])
+            
+            if e_react != 0.0 and e_prod != 0.0:
+                # dH (Hartree) -> kJ/mol (1 Hartree = 2625.5 kJ/mol)
+                delta_h_kj = (e_prod - e_react) * 2625.5
+                logger.info(f"xTB predicted dH_rxn: {delta_h_kj:.1f} kJ/mol")
+                return delta_h_kj
+        except Exception:
+            pass
+        return -50.0
+
     def predict_stability_score(self, smiles: str, physics_config: dict[str, Any] | None = None) -> float:
         try:
             from rdkit import Chem
             from rdkit.Chem import AllChem, Descriptors
+            
+            # --- Phase 3: xTB Binary Priority ---
+            xtb_energy = self._call_xtb(smiles)
+            if xtb_energy is not None:
+                # Basic stability mapping: Highly positive relative energy implies instability.
+                # Here we use a heuristic mapping based on average Hartree values for organic atoms
+                # to detect extremely unphysical or high-energy structures.
+                mw = Descriptors.MolWt(Chem.MolFromSmiles(smiles))
+                # Crude expected energy: -10 Eh per 50 g/mol roughly
+                expected = -(mw / 50.0) * 10.0
+                rel_diff = (xtb_energy - expected) / abs(expected)
+                stability = max(0.1, 1.0 - max(0.0, rel_diff * 2.0))
+                logger.info(f"xTB (GFN2) Energy: {xtb_energy:.4f} Eh | Stability: {stability:.2f}")
+                return stability
             
             mol = Chem.MolFromSmiles(smiles)
             if not mol: return 0.1
@@ -432,7 +517,7 @@ class Gfn2XTBEngine(BasePhysicsEngine):
                     score -= penalty
             
             benign_smiles = physics_config.get("benign_smiles", ["O", "CCO", "CC(=O)C"]) if physics_config else ["O", "CCO", "CC(=O)C"]
-            if smiles in benign_smiles or any(Descriptors.MolWt(mol) < 500.0 for _ in [0]): 
+            if smiles in benign_smiles or any(Descriptors.MolWt(mol) < 50.0 for _ in [0]): 
                 score = 1.0
 
             logger.info(f"Physics-Anchored (MMFF94) Stability ({smiles}): {score:.2f} (E_avg: {avg_energy:.1f})")

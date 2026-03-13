@@ -43,6 +43,30 @@ class DecisionEngine:
         confidence = (merged_report.confidence_score + weighted_confidence) / 2.0
         risk = merged_report.overall_risk
         
+        # Phase 2: Redline Expert Veto (Absolute Safety Redlines)
+        redline_experts = self.physics_config.get("routing_parameters", {}).get("mandatory_experts_chemical", ["toxicologist", "fire_safety"])
+        
+        veto_triggered = False
+        veto_reason = ""
+        
+        # Check sub-reports for critical risks from redline experts
+        if hasattr(merged_report, 'sub_reports') and merged_report.sub_reports:
+            for sub in merged_report.sub_reports:
+                # Normalize agent key for comparison
+                agent_key = getattr(sub, 'agent_key', sub.agent_name.lower().replace(" ", "_"))
+                if any(rl in agent_key for rl in redline_experts) and sub.overall_risk == RiskLevel.CRITICAL:
+                    veto_triggered = True
+                    veto_reason = f"REDLINE VETO: {sub.agent_name} reported CRITICAL risk. Arbiter decision overridden."
+                    break
+        
+        if veto_triggered:
+            logger.warning(f"Expert Veto Triggered: {veto_reason}")
+            return (
+                ConsensusDecision.ESCALATE,
+                f"[{veto_reason}] {reasoning}",
+                f"SAFETY REDLINE BREACH: A critical expert warning was detected. Automatic escalation to human supervisor required."
+            )
+        
         # Check for Infrastructure Blindness / Degradation
         is_blind = any(
             any(kw in issue.description.lower() for kw in self.blind_keywords)

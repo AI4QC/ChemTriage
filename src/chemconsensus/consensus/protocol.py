@@ -189,32 +189,11 @@ class ConsensusProtocol:
         environment: EnvironmentContext | None = None,
         status_callback: Any = None,
     ) -> ConsensusResult:
-        """Execute the full consensus loop (async) from a natural language instruction.
-        
-        This method orchestrates:
-        1. Plan Generation from instruction.
-        2. Dynamic Routing (skipping unneeded experts).
-        3. High-fidelity Simulation via Digital Twin with Adaptive Calibration.
-        4. Parallel Safety Committee Review.
-        5. Multi-round Arbitration with Mitigation Verification and Risk Entropy.
-        6. Deterministic Safety Guardrail (Steel-Core) to prevent AI hallucinations.
-        
-        Args:
-            instruction (str): Natural-language chemical synthesis instruction.
-            environment (EnvironmentContext): Lab context (Tier, Master Mode, Sensors).
-            status_callback (callable): Optional UI hook for live progress updates.
-            
-        Returns:
-            ConsensusResult: The final outcome with scorecard, entropy, and history.
-        """
-        max_rounds = self.config.max_consensus_rounds
+        """Execute the full consensus loop (async) from a natural language instruction."""
         self._current_status_callback = status_callback
         if environment == None:
             environment = EnvironmentContext()
         
-        # Reset Digital Twin history for the new run
-        self.iot_orchestrator.digital_twin.reset()
-        self.iot_orchestrator.digital_twin.manual_bias_c = environment.manual_calibration_bias_c
         self._emit_event("INIT_PROTOCOL", "Consensus Protocol Initialized", payload={"instruction": instruction}, callback=status_callback)
 
         console.print(

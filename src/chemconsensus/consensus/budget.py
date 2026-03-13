@@ -80,3 +80,17 @@ class BudgetManager:
     def get_summary(self) -> str:
         """Return a human-readable summary of spending."""
         return f"Total Session Cost: ${self.total_spent_usd:.4f}"
+
+class BudgetSession:
+    """Context manager for managing budget lifecycle within a consensus run."""
+    def __init__(self, manager: BudgetManager, agents: list[Any]):
+        self.manager = manager
+        self.agents = agents
+
+    def __enter__(self):
+        self.manager.total_spent_usd = 0.0
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        cost = self.manager.update_usage(self.agents)
+        logger.info(f"BudgetSession closed. Total cost: ${cost:.4f}")

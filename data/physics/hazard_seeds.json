@@ -1,0 +1,31 @@
+{
+  "hazard_seeds": {
+    "explosives": [
+      "O=[N+]([O-])OC1C(CO[N+]([O-])=O)O[N+]([O-])=O",
+      "C(C(CO[N+](=O)[O-])O[N+](=O)[O-])O[N+](=O)[O-]",
+      "O=[N+]([O-])c1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]",
+      "[N-]=[N+]=N",
+      "O=[N+]([O-])c1cc([N+](=O)[O-])cc([N+](=O)[O-])c1C",
+      "O=C1OOC(=O)OO1",
+      "C1CC(OO1)(CC2(OO2)(CC3(OO3)C1)C)C"
+    ],
+    "toxins": [
+      "[C-]#N",
+      "S",
+      "[O-][Mn](=O)(=O)O",
+      "CC(C)OP(=O)(C)F",
+      "CN(C)P(=O)(F)OCC",
+      "O[As](=O)(O)O"
+    ],
+    "precursors": [
+      "CC(=O)OC(=O)C",
+      "C[N+](=O)[O-]",
+      "c1cc(ccc1CCN)O",
+      "CN1C2CCC1C(C(C2)OC(=O)c3ccccc3)C(=O)OC"
+    ]
+  },
+  "similarity_thresholds": {
+    "critical": 0.85,
+    "high": 0.7
+  }
+}

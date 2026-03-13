@@ -100,3 +100,19 @@ class IoTOrchestrator:
         """Trigger global emergency shutdown via gateway."""
         if self.iot_gateway:
             self.iot_gateway.emergency_shutdown(location_id="all")
+
+class IoTSession:
+    """Context manager for hardware safety lifecycle."""
+    def __init__(self, orchestrator: IoTOrchestrator):
+        self.orchestrator = orchestrator
+
+    async def __aenter__(self):
+        self.orchestrator.reset()
+        await self.orchestrator.start()
+        return self
+
+    async def __aexit__(self, exc_type, exc_val, exc_tb):
+        if exc_type:
+            logger.error(f"IoT Session encountered error: {exc_val}. Executing emergency shutdown.")
+            self.orchestrator.emergency_shutdown()
+        # In a real system, we might also stop heartbeats or close connections here
