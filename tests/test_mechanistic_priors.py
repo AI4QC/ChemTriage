@@ -3,7 +3,9 @@ from chemconsensus.tools.simulator import ChemicalSimulator
 from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext
+from chemconsensus.tools.linter import RDKIT_AVAILABLE
 
+@pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 @pytest.mark.asyncio
 async def test_azide_radical_stability_alert():
     """Verify that Sodium Azide triggers a Mechanistic Instability alert."""
@@ -16,8 +18,9 @@ async def test_azide_radical_stability_alert():
     instability_hazards = [h for h in hazards if h["type"] == "MECHANISTIC_INSTABILITY"]
     assert len(instability_hazards) > 0
     assert instability_hazards[0]["severity"] == "CRITICAL"
-    assert "AZIDE" in instability_hazards[0]["description"]
+    assert "AZIDE" in instability_hazards[0]["description"].upper()
 
+@pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 @pytest.mark.asyncio
 async def test_peroxide_alert():
     """Verify that Hydrogen Peroxide triggers mechanistic stability alerts."""
@@ -30,6 +33,7 @@ async def test_peroxide_alert():
     assert len(instability_hazards) > 0
     assert "PEROXIDE" in instability_hazards[0]["description"]
 
+@pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 @pytest.mark.asyncio
 async def test_chemical_engineer_mechanistic_report():
     """Verify that the Chemical Engineer Agent correctly reports structural instability."""

@@ -6,8 +6,10 @@ from chemconsensus.config import Config
 from chemconsensus.models.schemas import ConsensusDecision
 from chemconsensus.iot.gateway import MockMQTTGateway
 from chemconsensus.iot.notifier import WeChatNotifier
+from chemconsensus.tools.linter import RDKIT_AVAILABLE
 
 
+@pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 @pytest.mark.asyncio
 async def test_iot_killswitch_on_critical_veto():
     """Test that a CRITICAL hazard hard-veto triggers both the physical IoT killswitch and WeChat Notifier."""

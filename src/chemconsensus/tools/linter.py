@@ -16,6 +16,8 @@ try:
     RDKIT_AVAILABLE = True
 except ImportError:
     RDKIT_AVAILABLE = False
+    Chem = None
+    AllChem = None
     logging.warning("RDKit is not installed. SanityLinter will operate in passthrough mode.")
 
 logger = logging.getLogger(__name__)
@@ -105,6 +107,9 @@ class SanityLinter:
 
     def _check_reaction_smiles(self, step_number: int, reaction_smiles: str) -> Tuple[bool, Optional[str]]:
         """Check a single reaction SMILES for validity and atom balance."""
+        if not RDKIT_AVAILABLE:
+            return True, None
+
         try:
             reactants_smi, products_smi = self._parse_reaction(reaction_smiles)
             if reactants_smi is None or products_smi is None:

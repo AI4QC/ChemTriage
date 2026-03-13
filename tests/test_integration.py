@@ -10,6 +10,7 @@ import pytest
 
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
+from chemconsensus.tools.linter import RDKIT_AVAILABLE
 from chemconsensus.models.schemas import (
     ConsensusDecision,
     ConsensusResult,
@@ -20,6 +21,7 @@ from chemconsensus.models.schemas import (
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "chemhazard50"
 
 
+@pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 class TestIntegration:
     """End-to-end integration tests using ChemHazard-50 samples."""
 

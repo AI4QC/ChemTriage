@@ -304,7 +304,7 @@ class ArbitrationState(BaseState):
             elif state_context.active_agents and state_context.active_agents.is_fast_path:
                 # Fast-Path Arbitration: Skip LLM, issue immediate approval
                 from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
-                protocol_context.log("⚡ [Arbitration] Fast-Path Bypass: Generating Automatic Approval.", style="green")
+                await protocol_context.log("⚡ [Arbitration] Fast-Path Bypass: Generating Automatic Approval.", style="green")
                 arb_result = ConsensusResult(
                     decision=ConsensusDecision.APPROVE,
                     rounds_taken=state_context.round_num,

@@ -8,6 +8,8 @@ try:
     RDKIT_AVAILABLE = True
 except ImportError:
     RDKIT_AVAILABLE = False
+    Chem = None
+    AllChem = None
 import selfies as sf
 
 from chemconsensus.models.schemas import MoleculeContext

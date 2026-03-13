@@ -9,6 +9,7 @@ import pytest
 
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
+from chemconsensus.tools.linter import RDKIT_AVAILABLE
 from chemconsensus.models.schemas import (
     ConsensusDecision,
     ConsensusResult,
@@ -154,6 +155,7 @@ def _committee_patches(
     ]
 
 
+@pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 class TestConsensusProtocol:
     """Tests for the consensus protocol loop."""
 

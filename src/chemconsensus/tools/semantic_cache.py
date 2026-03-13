@@ -35,8 +35,14 @@ class SemanticCache:
         """Generate a stable semantic hash for a synthesis plan."""
         # 1. Resolve all reagents to canonical molecular descriptors to follow "Absolute Zero" (name invariance)
         fingerprints = []
-        from rdkit import Chem
-        from rdkit.Chem import AllChem
+        try:
+            from rdkit import Chem
+            from rdkit.Chem import AllChem
+            RDKIT_AVAILABLE = True
+        except ImportError:
+            RDKIT_AVAILABLE = False
+            Chem = None
+            AllChem = None
         
         for r in plan.all_reagents:
             # Try to get SMILES via simulator
@@ -45,12 +51,14 @@ class SemanticCache:
                 smi = self.simulator.parse_smiles(r.name)
             
             # Phase 42: Robust identifier resolution
-            mol = Chem.MolFromSmiles(smi) if smi else None
-            if not mol:
-                # Late-stage fallback: try to parse name as SMILES directly if RDKit can handle it
-                mol = Chem.MolFromSmiles(r.name)
+            mol = None
+            if RDKIT_AVAILABLE:
+                mol = Chem.MolFromSmiles(smi) if smi else None
+                if not mol:
+                    # Late-stage fallback: try to parse name as SMILES directly if RDKit can handle it
+                    mol = Chem.MolFromSmiles(r.name)
             
-            if mol:
+            if RDKIT_AVAILABLE and mol:
                 # Phase 2: Industrial-grade Morgan Fingerprint (Radius 2, 2048 bits)
                 fp = AllChem.GetMorganFingerprintAsBitVect(mol, 2, nBits=2048)
                 fingerprints.append(fp.ToBitString())

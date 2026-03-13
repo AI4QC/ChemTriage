@@ -10,6 +10,8 @@ try:
     RDKIT_AVAILABLE = True
 except ImportError:
     RDKIT_AVAILABLE = False
+    Chem = None
+    Descriptors = None
 from chemconsensus.tools.physics.base import BasePhysicsSolver
 
 logger = logging.getLogger(__name__)

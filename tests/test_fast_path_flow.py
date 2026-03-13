@@ -3,6 +3,7 @@ import asyncio
 from unittest.mock import MagicMock, AsyncMock
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext
+from chemconsensus.tools.linter import RDKIT_AVAILABLE
 
 @pytest.fixture
 def mock_config():
@@ -14,6 +15,7 @@ def mock_config():
     config.max_consensus_rounds = 3
     return config
 
+@pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 @pytest.mark.asyncio
 async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
     # Monkeypatch BudgetManager to bypass cost calculation
