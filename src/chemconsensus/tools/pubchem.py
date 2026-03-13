@@ -49,12 +49,12 @@ def _get_pubchem_config():
 _P_CFG = _get_pubchem_config()
 
 # Timeout for API requests (seconds)
-REQUEST_TIMEOUT = _P_CFG.get("request_timeout", 10.0)
+REQUEST_TIMEOUT = float(_P_CFG.get("request_timeout"))
 
 # Thread-safe rate limiter
 _rate_lock = threading.Lock()
 _last_request_time = 0.0
-_MIN_INTERVAL = _P_CFG.get("min_interval_s", 0.2)
+_MIN_INTERVAL = float(_P_CFG.get("min_interval_s"))
 
 
 def _rate_limited_get(url: str, **kwargs: Any) -> Any:

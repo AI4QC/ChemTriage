@@ -18,16 +18,17 @@ class DecisionEngine:
 
     def __init__(self, physics_config: dict[str, Any]):
         self.physics_config = physics_config
-        p_params = physics_config.get("protocol_parameters", {})
+        # Hierarchy: DecisionConfig -> protocol_parameters -> init overrides
+        d_cfg = physics_config.get("decision_settings") or physics_config.get("protocol_parameters") or {}
         
-        self.twa_floor = p_params.get("twa_floor_confidence", 0.4)
-        self.twa_skeptic = p_params.get("twa_skepticism_threshold", 0.7)
-        self.blind_penalty = p_params.get("blindbox_penalty_factor", 0.5)
-        self.blind_keywords = p_params.get("blind_keywords", ["blind", "blocked", "compromised", "degraded", "failure"])
+        self.twa_floor = float(d_cfg.get("twa_floor_confidence"))
+        self.twa_skeptic = float(d_cfg.get("twa_skepticism_threshold"))
+        self.blind_penalty = float(d_cfg.get("blindbox_penalty_factor"))
+        self.blind_keywords = d_cfg.get("blind_keywords", ["blind", "blocked", "compromised", "degraded", "failure"])
         
         # Phase 50: Absolute Zero Skepticism
-        self.physics_skeptic_trigger = p_params.get("physics_skepticism_trigger", 0.6)
-        self.physics_skeptic_boost = p_params.get("physics_skepticism_boost", 0.2)
+        self.physics_skeptic_trigger = float(d_cfg.get("physics_skepticism_trigger"))
+        self.physics_skeptic_boost = float(d_cfg.get("physics_skepticism_boost"))
 
     def apply_twa(
         self,

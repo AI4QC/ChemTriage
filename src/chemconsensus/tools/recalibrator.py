@@ -24,20 +24,24 @@ class RealTimeRecalibrator:
             
         self.physics_config = physics_config
         
-        # Load from config or provided overrides
+        # Hierarchy: recalibration_settings -> recalibrator_parameters -> init overrides
         r_params = physics_config.get("recalibrator_parameters", {})
-        self.u_current = u_baseline if u_baseline is not None else r_params.get("u_baseline")
-        self.learning_rate = learning_rate if learning_rate is not None else r_params.get("learning_rate")
+        r_cfg = physics_config.get("recalibration_settings", r_params)
+        
+        self.u_current = u_baseline if u_baseline is not None else r_cfg.get("u_baseline")
+        self.learning_rate = learning_rate if learning_rate is not None else r_cfg.get("learning_rate")
         
         if self.u_current is None or self.learning_rate is None:
              raise ValueError("Critical Audit Failure: 'u_baseline' or 'learning_rate' missing from config/init.")
              
         self.history = []
 
-    def update(self, t_sim: float, t_actual: float, q_gen_w: float, mass_g: float, cp: float = 4.184) -> float:
+    def update(self, t_sim: float, t_actual: float, q_gen_w: float, mass_g: float, cp: float | None = None) -> float:
         """Update U based on temperature divergence."""
-        r_thresh = self.physics_config.get("recalibrator_thresholds", {})
-        q_min = r_thresh.get("q_gen_w_min")
+        r_params = self.physics_config.get("recalibrator_parameters", {})
+        r_cfg = self.physics_config.get("recalibration_settings", r_params)
+        
+        q_min = r_cfg.get("q_gen_w_min")
         if q_min is None:
             raise ValueError("Critical Audit Failure: 'q_gen_w_min' missing from physics_config.")
             
@@ -48,13 +52,16 @@ class RealTimeRecalibrator:
         adjustment = self.learning_rate * error
         
         old_u = self.u_current
-        u_min = r_thresh.get("u_min", 5.0)
-        u_max = r_thresh.get("u_max", 50.0)
+        u_min = r_cfg.get("u_min")
+        u_max = r_cfg.get("u_max")
         
-        self.u_current = max(u_min, min(u_max, self.u_current + adjustment))
+        if u_min is None or u_max is None:
+             raise ValueError("Critical Audit Failure: 'u_min' or 'u_max' missing from recalibration_settings.")
+             
+        self.u_current = max(float(u_min), min(float(u_max), self.u_current + adjustment))
         
-        log_thresh = r_thresh.get("adjustment_log_threshold", 0.5)
-        if abs(adjustment) > log_thresh:
+        log_thresh = r_cfg.get("adjustment_log_threshold", 0.5)
+        if abs(adjustment) > float(log_thresh):
             logger.info(f"Bayesian Recalibration: U_val adjusted from {old_u:.2f} to {self.u_current:.2f} (Error: {error:.2f}°C)")
             
         self.history.append({
@@ -70,10 +77,14 @@ class RealTimeRecalibrator:
         if not self.history:
             return "IDLE"
         
-        r_thresh = self.physics_config.get("recalibrator_thresholds", {})
-        div_thresh = r_thresh.get("error_divergence_threshold", 5.0)
+        r_params = self.physics_config.get("recalibrator_parameters", {})
+        r_cfg = self.physics_config.get("recalibration_settings", r_params)
+        div_thresh = r_cfg.get("error_divergence_threshold")
         
+        if div_thresh is None:
+             raise ValueError("Critical Audit Failure: 'error_divergence_threshold' missing from recalibration_settings.")
+             
         last_error = self.history[-1]["error"]
-        if abs(last_error) > div_thresh:
+        if abs(last_error) > float(div_thresh):
             return "DIVERGENT (Possible Sensor Failure or Unknown Side Reaction)"
         return "STABLE"

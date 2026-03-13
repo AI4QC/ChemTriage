@@ -3,6 +3,7 @@
 import logging
 from typing import Any, Dict, Optional
 from chemconsensus.models.schemas import SpatialZone, ZoneStatus
+from chemconsensus.tools.physics_loader import physics_cfg
 
 logger = logging.getLogger(__name__)
 
@@ -14,7 +15,8 @@ class SensorRedundancyManager:
     primary sensors are blinded or compromised.
     """
 
-    def __init__(self):
+    def __init__(self, redundancy_config: dict[str, Any] | None = None):
+        self.config = redundancy_config or physics_cfg.config.get("redundancy_settings", {})
         self.sensor_registry: Dict[SpatialZone, Dict[str, Any]] = {}
         # Simple health mapping for demo/simulation
         self.health_history: Dict[SpatialZone, list[ZoneStatus]] = {}
@@ -62,13 +64,18 @@ class SensorRedundancyManager:
             return 1.0
         
         # Implementation of Sop-02 degradation rules
-        # ... (other logic)
         elif latest_status == ZoneStatus.SMOKE:
-            return 0.7  # REDUNDANCY_SMOKE_FACTOR
+            fact = self.config.get("smoke_factor")
+            if fact is None: raise ValueError("Absolute Zero Violation: 'smoke_factor' missing.")
+            return float(fact)
         elif latest_status == ZoneStatus.FIRE:
-            return 0.5  # REDUNDANCY_HEAT_FACTOR
+            fact = self.config.get("heat_factor")
+            if fact is None: raise ValueError("Absolute Zero Violation: 'heat_factor' missing.")
+            return float(fact)
         elif latest_status == ZoneStatus.COMPROMISED:
-            return 0.3  # REDUNDANCY_BLOCKAGE_FACTOR
+            fact = self.config.get("blockage_factor")
+            if fact is None: raise ValueError("Absolute Zero Violation: 'blockage_factor' missing.")
+            return float(fact)
         return 1.0 # Default
 
     def suggest_recovery_action(self, zone: SpatialZone) -> Optional[str]:

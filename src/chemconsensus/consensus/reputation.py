@@ -16,16 +16,19 @@ class ReputationManager:
 
     def __init__(self, physics_config: dict[str, Any]):
         self.physics_config = physics_config
-        p_params = physics_config.get("protocol_parameters", {})
+        # Hierarchy: GlobalConfig.reputation_settings -> physics_engine map
+        rep_cfg = physics_config.get("reputation_settings") or physics_config.get("protocol_parameters") or {}
         
-        self.rep_inc_align = p_params.get("reputation_increment_alignment", 5.0)
-        self.rep_inc_catch = p_params.get("reputation_increment_good_catch", 10.0)
-        self.rep_pen_alarm = p_params.get("reputation_penalty_alarmist", 2.0)
-        self.rep_pen_miss = p_params.get("reputation_penalty_miss", 8.0)
-        self.rep_min = p_params.get("reputation_min", 0.0)
-        self.rep_max = p_params.get("reputation_max", 200.0)
-        
-        self.slug_length = p_params.get("reputation_slug_length", 8)
+        self.rep_inc_align = float(rep_cfg.get("increment_alignment", 5.0))
+        self.rep_inc_catch = float(rep_cfg.get("increment_good_catch", 10.0))
+        self.rep_pen_alarm = float(rep_cfg.get("penalty_alarmist", 2.0))
+        self.rep_pen_miss = float(rep_cfg.get("penalty_miss", 8.0))
+        self.rep_unique_mult = float(rep_cfg.get("bonus_unique_multiplier", 1.5))
+        self.rep_redundant_mult = float(rep_cfg.get("bonus_redundant_multiplier", 1.0))
+        self.rep_min = float(rep_cfg.get("min_score", 0.0))
+        self.rep_max = float(rep_cfg.get("max_score", 200.0))
+        self.initial_rep = float(rep_cfg.get("initial_reputation", 100.0))
+        self.slug_length = int(rep_cfg.get("slug_length", 8))
         
         self.reputations: dict[str, float] = {}
 
@@ -89,7 +92,8 @@ class ReputationManager:
             elif final_decision in [ConsensusDecision.REJECT, ConsensusDecision.ESCALATE]:
                 if severity >= 2: # Good catch
                     # Adversarial bonus for unique finds
-                    bonus = (unique_finds * self.rep_inc_catch * 1.5) + (redundant_finds * self.rep_inc_catch * 1.0)
+                    bonus = (unique_finds * self.rep_inc_catch * self.rep_unique_mult) + \
+                            (redundant_finds * self.rep_inc_catch * self.rep_redundant_mult)
                     new_rep = min(self.rep_max, current_rep + bonus)
                     if unique_finds > 0:
                         logger.info(f"Adversarial bonus for {agent_key}: {unique_finds} unique finding(s) rewarded.")

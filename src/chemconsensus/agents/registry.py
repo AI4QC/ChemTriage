@@ -59,6 +59,36 @@ class AgentRegistry:
             raise KeyError(f"No expert registered for key: {key}")
         return self._experts[key](config)
 
-    def get_all_experts(self, config: Any) -> list[BaseAgent]:
-        """Instantiate all registered experts."""
-        return [self.create_expert(k, config) for k in self._experts]
+    def get_all_experts(self, config: Any, diversity_policy: str | None = None) -> list[BaseAgent]:
+        """Instantiate all registered experts with optional diversity enforcement.
+        
+        Args:
+            config: The global Config object.
+            diversity_policy: If "ensemble", ensures provider diversity.
+        """
+        agents = [self.create_expert(k, config) for k in self._experts]
+        
+        if diversity_policy == "ensemble":
+            # Phase 2 Improvement: Provider Diversity Enforcement
+            # Ensure at least 30% of agents use a different provider than the main one (config.provider)
+            main_provider = config.provider
+            
+            # Alternative providers available in LLMProvider
+            from chemconsensus.config import LLMProvider
+            alternatives = [p for p in LLMProvider if p != main_provider and p != LLMProvider.OLLAMA]
+            
+            if not alternatives:
+                return agents
+                
+            for i, agent in enumerate(agents):
+                # Simple round-robin or modulo-rule to force diversity for some agents
+                if i % 3 == 1:
+                    target_p = alternatives[i % len(alternatives)]
+                    logger.info(f"Enforcing diversity: Swapping {agent.name} provider to {target_p}")
+                    # Update the agent's internal config if supported, or store override
+                    # Most agents in ChemConsensus support 'provider' override in arun, 
+                    # but setting it at init time is cleaner if possible.
+                    if hasattr(agent.config, 'agent_overrides'):
+                        agent.config.agent_overrides[agent.agent_key] = {"provider": target_p}
+        
+        return agents

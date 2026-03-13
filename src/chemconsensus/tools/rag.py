@@ -40,7 +40,8 @@ def _find_project_root() -> Path:
 
     # Method 2: walk up to find pyproject.toml
     current = Path(__file__).resolve().parent
-    for _ in range(10): # RAG_MAX_WALK_DEPTH = 10
+    max_depth = int(os.environ.get("RAG_MAX_WALK_DEPTH", 10))
+    for _ in range(max_depth):
         if (current / "pyproject.toml").exists():
             return current
         parent = current.parent
@@ -76,12 +77,16 @@ COLLECTION_THERMO = "thermodynamics"
 COLLECTION_EXPERIENCE = "experience"
 COLLECTION_ACCIDENTS = "accidents"
 
+_COLLECTIONS_BASE = _RAG_CFG.get("collections_base_dir", "data")
 _COLLECTION_MAP = {
-    COLLECTION_MANUALS: _DATA_DIR / "manuals",
-    COLLECTION_SOPS: _DATA_DIR / "sops",
-    COLLECTION_THERMO: _DATA_DIR / "thermo",
-    COLLECTION_EXPERIENCE: _DATA_DIR / "thermo" / "experience",
-    COLLECTION_ACCIDENTS: _DATA_DIR / "accidents",
+    c: _ROOT_DIR / _COLLECTIONS_BASE / p 
+    for c, p in _RAG_CFG.get("collection_paths", {
+        COLLECTION_MANUALS: "manuals",
+        COLLECTION_SOPS: "sops",
+        COLLECTION_THERMO: "thermo",
+        COLLECTION_EXPERIENCE: "thermo/experience",
+        COLLECTION_ACCIDENTS: "accidents",
+    }).items()
 }
 
 # Module-level caches to avoid reloading the embedding model and Chroma client

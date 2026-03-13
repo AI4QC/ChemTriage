@@ -18,13 +18,18 @@ class HardwareVitals:
     def __init__(self, physics_config: Dict[str, Any] | None = None):
         self.physics_config = physics_config or PhysicsConfigLoader().get_all_config()
         self.history: List[Telemetry] = []
-        self.max_history = 50
-        
         # Calibration from physics config
+        v_cfg = self.physics_config.get("vitals_settings", {})
         env = self.physics_config.get("environment_physics", {})
-        self.drift_threshold_c = env.get("sensor_drift_threshold_c", 2.0)
-        self.energy_balance_tolerance = env.get("energy_balance_tolerance_w", 50.0)
-        self.mass_balance_tolerance = env.get("mass_balance_tolerance_g", 10.0)
+        
+        self.max_history = int(v_cfg.get("max_history", 50))
+        self.drift_threshold_c = float(v_cfg.get("sensor_drift_threshold_c", env.get("sensor_drift_threshold_c", 2.0)))
+        self.energy_balance_tolerance = float(v_cfg.get("energy_balance_tolerance_w", 50.0))
+        self.mass_balance_tolerance = float(v_cfg.get("mass_balance_tolerance_g", 10.0))
+        self.cp_water_ref = float(v_cfg.get("cp_water_ref", 4184.0))
+        self.cooling_paradox_thresh = float(v_cfg.get("cooling_paradox_dt_dt", -0.1))
+        self.heating_paradox_thresh = float(v_cfg.get("heating_paradox_dt_dt", 0.5))
+        self.static_drift_std = float(v_cfg.get("static_drift_std_thresh", 0.001))
 
     def update(self, telemetry: Telemetry):
         """Append latest telemetry and maintain history."""
@@ -91,12 +96,12 @@ class HardwareVitals:
         
         # If discrepancy is huge (e.g. heater on but temp falling), flag it
         if discrepancy > self.energy_balance_tolerance:
-            # Check for "Paradoxical Cooling": heater is on but temp continues to fall
-            if q_heater > 50 and dT_dt_actual < -0.1:
+            # Check for "Paradoxical Cooling"
+            if q_heater > 50 and dT_dt_actual < self.cooling_paradox_thresh:
                 return f"Paradoxical Cooling detected: Heater is on ({q_heater}W) but temperature is falling ({dT_dt_actual:.2f} C/s)."
             
-            # Check for "Thermal Lag Breach": cooling is max but temp is rising too fast
-            if q_cooling > 100 and dT_dt_actual > 0.5:
+            # Check for "Thermal Lag Breach"
+            if q_cooling > 100 and dT_dt_actual > self.heating_paradox_thresh:
                 return f"Thermal Lag Breach: Maximum cooling active but temperature rising rapidly ({dT_dt_actual:.2f} C/s)."
 
         return None

@@ -17,11 +17,12 @@ class SensorNoiseInjector:
     """
 
     def __init__(self, drift_std: float | None = None, spike_prob: float | None = None, dropout_prob: float | None = None):
-        n_params = physics_cfg.get("noise_simulation_parameters", {})
-        self.drift_std = drift_std if drift_std is not None else float(n_params.get("drift_std_default", 0.05))
-        self.spike_prob = spike_prob if spike_prob is not None else float(n_params.get("spike_prob_default", 0.01))
-        self.dropout_prob = dropout_prob if dropout_prob is not None else float(n_params.get("dropout_prob_default", 0.005))
-        self.spike_mag = float(n_params.get("spike_magnitude_gauss_std", 5.0))
+        n_params = physics_cfg.config.get("noise_settings", physics_cfg.config.get("noise_simulation_parameters", {}))
+        self.drift_std = drift_std if drift_std is not None else float(n_params.get("drift_std_default"))
+        self.spike_prob = spike_prob if spike_prob is not None else float(n_params.get("spike_prob_default"))
+        self.dropout_prob = dropout_prob if dropout_prob is not None else float(n_params.get("dropout_prob_default"))
+        self.spike_mag = float(n_params.get("spike_magnitude_gauss_std"))
+        self.pulse_interval = float(n_params.get("pulse_interval_s"))
         self.drift_accum = 0.0
 
     def inject(self, value: float) -> float | None:
@@ -50,9 +51,5 @@ class SensorNoiseInjector:
             noisy["pressure"] = self.inject(noisy["pressure"])
         return noisy
 
-    # Demo/Test
-    injector = SensorNoiseInjector()
-    val = 25.0
-    for _ in range(5):
-        print(f"Injected: {injector.inject(val):.2f} (Base: {val})")
-        time.sleep(0.5)
+# Expose a default instance for backward compatibility where appropriate
+noise_injector = SensorNoiseInjector()

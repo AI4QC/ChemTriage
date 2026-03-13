@@ -4,6 +4,7 @@ import json
 import logging
 from pathlib import Path
 from typing import Any
+from chemconsensus.tools.physics_loader import physics_cfg
 
 
 logger = logging.getLogger(__name__)
@@ -16,7 +17,10 @@ class CalibrationTuner:
 
     def __init__(self, physics_data_dir: str):
         self.data_dir = Path(physics_data_dir)
-        self.learning_rate = 0.1 # Exponential Moving Average alpha (DEFAULT_TUNER_LR)
+        t_cfg = physics_cfg.config.get("tuner_settings", {})
+        self.learning_rate = float(t_cfg.get("learning_rate"))
+        self.min_dt = float(t_cfg.get("min_calibration_dt"))
+        self.u_adj = float(t_cfg.get("default_u_adj"))
         self._cache: dict[str, dict[str, Any]] = {}
 
     def _load_json(self, name: str) -> dict[str, Any]:
@@ -58,14 +62,14 @@ class CalibrationTuner:
         Q_cool = U * A * (T - T_ambient)
         """
         dT = t_mid - t_ambient
-        if dT <= 5.0: # Too close to ambient to calibrate accurately (CALIBRATION_THRESHOLD_C = 5.0)
+        if dT <= self.min_dt:
             return
             
         # Implementation of EMA-based shift
         alpha = self.learning_rate
         # Example: if cooling is slower than expected, decrease U.
         # This is a simplified proxy for the full physics back-calculation.
-        new_u = u_current * (1 - alpha) + (u_current * 0.95) * alpha # TUNER_DEFAULT_U_ADJ = 0.95
+        new_u = u_current * (1 - alpha) + (u_current * self.u_adj) * alpha
         logger.info(f"[Tuner] U-value adjusted: {u_current} -> {new_u:.4f}")
 
     async def run_calibration_pass(self, telemetry_history: list[dict], simulation_trajectory: list[dict]):
@@ -83,7 +87,8 @@ class CalibrationTuner:
         iot_max_t = max(iot_temps)
         sim_max_t = max(sim_temps)
         
-        div_thresh = 10.0 # DEFAULT_TUNER_DIV_THRESH = 10.0
+        t_cfg = physics_cfg.config.get("tuner_settings", {})
+        div_thresh = float(t_cfg.get("divergence_threshold_c", 10.0))
         delta = abs(sim_max_t - iot_max_t)
         if delta > div_thresh:
             logger.warning(f"Physics Divergence Detected! Sim_Peak: {sim_max_t:.1f}C, IoT_Peak: {iot_max_t:.1f}C")
