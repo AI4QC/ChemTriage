@@ -73,6 +73,9 @@ class BaseAgent(ABC):
         
         # Load physics engine configuration from Config
         self.physics_config = config.physics_engine
+        # Scientific Anchors (Mechanistic + Experimental)
+        self.simulation_trajectory: list[dict[str, Any]] | None = None
+        self.experimental_priors: dict[str, Any] | None = None
 
     def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
         """Log a message with the agent's name."""
@@ -98,6 +101,34 @@ class BaseAgent(ABC):
 
         return AsyncOpenAI(**kwargs)
 
+    def _format_priors(
+        self,
+        simulation_trajectory: list[dict[str, Any]] | None = None,
+        experimental_priors: dict[str, Any] | None = None
+    ) -> str:
+        """Format scientific priors into a markdown block for prompts."""
+        context_parts = []
+        if simulation_trajectory:
+            context_parts.append("\n### Mechanistic Priors (Physics Simulation Results)")
+            for i, step in enumerate(simulation_trajectory):
+                temp = step.get("temperature_c", "N/A")
+                q_gen = step.get("q_gen_W", "N/A")
+                context_parts.append(f"- Step {i+1}: Max Temp: {temp}°C, Heat Gen: {q_gen}W")
+        
+        if experimental_priors:
+            context_parts.append("\n### Experimental Priors (Literature Mining)")
+            params = experimental_priors.get("extracted_parameters", {})
+            for key, val in params.items():
+                context_parts.append(f"- {key.replace('_', ' ').title()}: {val}")
+            
+            if "fidelity" in experimental_priors:
+                context_parts.append(f"\n*Evidence Fidelity: {experimental_priors['fidelity']}*")
+
+        if context_parts:
+            context_parts.append("\nUse these physical and experimental values to anchor your safety critique.")
+            return "\n".join(context_parts)
+        return ""
+
     def _get_async_anthropic_client(self, api_key: str | None = None) -> Any:
         """Get or create an Async Anthropic client."""
         if anthropic is None:
@@ -112,8 +143,19 @@ class BaseAgent(ABC):
         provider: Any | None = None,
         temperature: float | None = None,
         max_retries: int | None = None,
+        simulation_trajectory: list[dict[str, Any]] | None = None,
+        experimental_priors: dict[str, Any] | None = None,
+        **kwargs: Any,
     ) -> str:
         """Unified async LLM call — routes to the correct provider with agent overrides."""
+        # --- Priors Injection (Auto-pick from kwargs or self) ---
+        sim_traj = simulation_trajectory or kwargs.get("simulation_trajectory") or self.simulation_trajectory
+        exp_pri = experimental_priors or kwargs.get("experimental_priors") or self.experimental_priors
+        
+        priors_context = self._format_priors(sim_traj, exp_pri)
+        if priors_context:
+            system_prompt = f"{system_prompt}\n\n{priors_context}"
+
         override = self._get_agent_config()
         
         target_provider = provider or override.provider or self.config.provider
@@ -352,8 +394,20 @@ class BaseAgent(ABC):
         provider: LLMProvider | None = None,
         temperature: float = 0.0,
         max_retries: int | None = None,
+        sif: float = 0.5,
+        simulation_trajectory: list[dict[str, Any]] | None = None,
+        experimental_priors: dict[str, Any] | None = None,
     ) -> str:
         """Unified async multimodal LLM call."""
+        # --- Priors Injection ---
+        priors_context = self._format_priors(simulation_trajectory, experimental_priors)
+        if priors_context:
+            system_prompt = f"{system_prompt}\n\n{priors_context}"
+
+        system_prompt = self.render_prompt(
+            self.config.prompts.get(f"{self.agent_key}_system", "You are a chemical safety expert."),
+            {"priors_context": priors_context}
+        )
         target_provider = provider or self.config.provider
         target_model = model or getattr(self.config, "vision_model", None)
         target_retries = max_retries if max_retries is not None else self.config.llm_max_retries

@@ -79,8 +79,11 @@ class Config:
     instrument_manager_temperature: float = 0.7
     recalibrator_model: str = "gpt-4-turbo"
     recalibrator_temperature: float = 0.7
-    router_model: str = "gpt-4-turbo"
     router_temperature: float = 0.7
+    ethical_reviewer_model: str = "gpt-4-turbo"
+    ethical_reviewer_temperature: float = 0.7
+    adversarial_auditor_model: str = "gpt-4-turbo"
+    adversarial_auditor_temperature: float = 0.7
     vision_model: str = "gpt-4o"
     vision_provider: LLMProvider | None = None
     
@@ -195,6 +198,10 @@ class Config:
             recalibrator_temperature=float(os.getenv("RECALIBRATOR_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", "0.7"))),
             router_model=os.getenv("ROUTER_MODEL", os.getenv("PLANNER_MODEL", "gpt-4-turbo")),
             router_temperature=float(os.getenv("ROUTER_TEMPERATURE", os.getenv("PLANNER_TEMPERATURE", "0.7"))),
+            ethical_reviewer_model=os.getenv("ETHICAL_REVIEWER_MODEL", os.getenv("SAFETY_MODEL", "gpt-4-turbo")),
+            ethical_reviewer_temperature=float(os.getenv("ETHICAL_REVIEWER_TEMPERATURE", os.getenv("SAFETY_TEMPERATURE", "0.7"))),
+            adversarial_auditor_model=os.getenv("ADVERSARIAL_AUDITOR_MODEL", os.getenv("SAFETY_MODEL", "gpt-4-turbo")),
+            adversarial_auditor_temperature=float(os.getenv("ADVERSARIAL_AUDITOR_TEMPERATURE", os.getenv("SAFETY_TEMPERATURE", "0.7"))),
             arbiter_model=os.getenv("ARBITER_MODEL", "gpt-4-turbo"),
             arbiter_temperature=float(os.getenv("ARBITER_TEMPERATURE", "0.7")),
             max_consensus_rounds=int(os.getenv("MAX_CONSENSUS_ROUNDS", "3")),

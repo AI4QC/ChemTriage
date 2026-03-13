@@ -77,11 +77,23 @@ class FinanceManager:
             session_cost += agent_cost
         
         self.total_spent_usd = float(f"{session_cost:.{self.cost_precision}f}")
+        
+        # Update total tokens across all agents
+        self.total_tokens = sum(agent.total_prompt_tokens + agent.total_completion_tokens for agent in agents)
+        
         return self.total_spent_usd
 
     def get_summary(self) -> str:
         """Return a human-readable summary of spending."""
-        return f"Total Session Cost: ${self.total_spent_usd:.4f}"
+        return f"Total Session Cost: ${self.total_spent_usd:.4f} | Tokens: {self.total_tokens}"
+
+    def get_total_usage(self) -> dict[str, Any]:
+        """Return detailed usage statistics for the session."""
+        return {
+            "total_spent_usd": self.total_spent_usd,
+            "total_tokens": self.total_tokens,
+            "request_count": self.request_count
+        }
 
 class FinanceSession:
     """Context manager for managing budget lifecycle within a consensus run."""

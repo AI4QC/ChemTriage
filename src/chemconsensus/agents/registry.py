@@ -12,6 +12,8 @@ from chemconsensus.agents.fire_safety import FireSafetyAgent
 from chemconsensus.agents.vision_guard import VisionGuardAgent
 from chemconsensus.agents.red_team import RedTeamAgent
 from chemconsensus.agents.calibration import SafetyCalibrationAgent
+from chemconsensus.agents.ethical_reviewer import EthicalReviewerAgent
+from chemconsensus.agents.adversarial_auditor import AdversarialAuditorAgent
 
 if TYPE_CHECKING:
     from chemconsensus.agents.base import BaseAgent
@@ -41,6 +43,8 @@ class AgentRegistry:
         self.register("visual_sentinel", VisionGuardAgent)
         self.register("red_team", RedTeamAgent)
         self.register("calibration", SafetyCalibrationAgent)
+        self.register("ethical_reviewer", EthicalReviewerAgent)
+        self.register("adversarial_auditor", AdversarialAuditorAgent)
 
     def register(self, key: str, agent_cls: Type[BaseAgent]):
         """Register a new expert agent."""
