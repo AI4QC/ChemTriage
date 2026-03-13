@@ -34,7 +34,11 @@ class SynergyLinter:
             "WATER_REACTIVE": ["[Na]", "[Li]", "[K]", "[Mg]", "[Al]"], # Active metals
             "SELF_REACTIVE": ["[N-]=[N+]=N", "O-O", "N(=O)(=O)O-N(=O)(=O)O"] # Azides, Peroxides, Nitramines
         }
-        self.patterns = {k: [Chem.MolFromSmarts(s) for s in v] for k, v in self.reactivity_groups.items()}
+        if RDKIT_AVAILABLE:
+            self.patterns = {k: [Chem.MolFromSmarts(s) for s in v] for k, v in self.reactivity_groups.items()}
+        else:
+            self.patterns = {}
+            logger.warning("RDKit not found. SynergyLinter structural checks will be disabled.")
         
         # Incompatibility Matrix: frozenset({GroupA, GroupB}) -> Danger Reason
         self.matrix = {
@@ -46,6 +50,8 @@ class SynergyLinter:
 
     def _get_groups(self, smiles: str) -> Set[str]:
         """Identify which reactivity groups a molecule belongs to."""
+        if not RDKIT_AVAILABLE:
+            return set()
         mol = Chem.MolFromSmiles(smiles)
         if not mol:
             return set()

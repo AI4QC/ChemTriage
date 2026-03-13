@@ -8,6 +8,12 @@ from typing import Any, Dict, List, Optional, Union
 
 from pydantic import BaseModel, Field
 
+try:
+    from rdkit import Chem
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
+    Chem = None
 
 # === Enums ===
 
@@ -148,7 +154,6 @@ class SynthesisPlan(BaseModel):
         """Estimate the total mass of reagents in the system for thermal modeling."""
         total_g = 0.0
         import re
-        from rdkit import Chem
         
         reagents_to_check = self.all_reagents
         if not reagents_to_check:

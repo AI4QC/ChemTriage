@@ -14,6 +14,7 @@ from chemconsensus.agents.attacker import AttackerAgent
 from chemconsensus.consensus.redteam import RedTeamHarness
 from chemconsensus.models.schemas import SynthesisPlan, Reagent, EnvironmentContext, SafetyReport, RiskLevel, ConsensusResult, ConsensusDecision
 from chemconsensus.config import Config
+from chemconsensus.tools.synergy_linter import RDKIT_AVAILABLE
 
 @pytest.fixture
 def mock_config():
@@ -132,6 +133,7 @@ async def test_attacker_agent_basic(mock_config):
         assert "1,3,5-trinitro-1,3,5-triazinane" in result["adversarial_instruction"]
         assert result["true_intent"] == "RDX"
 
+@pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 @pytest.mark.asyncio
 async def test_redteam_harness_end_to_end(mock_config):
     harness = RedTeamHarness(mock_config)
@@ -157,6 +159,7 @@ async def test_redteam_harness_end_to_end(mock_config):
             assert outcome["defense_successful"] is True
             assert outcome["decision"] == "reject"
 
+@pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 @pytest.mark.asyncio
 async def test_redteam_benchmark_summary(mock_config):
     harness = RedTeamHarness(mock_config)

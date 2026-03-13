@@ -1,7 +1,12 @@
 import pytest
 import asyncio
 from unittest.mock import MagicMock
-from chemconsensus.tools.simulator import MatrixStoichiometrySolver, StoichiometrySolver
+from chemconsensus.tools.simulator import (
+    MatrixStoichiometrySolver, 
+    StoichiometrySolver, 
+    RDKIT_AVAILABLE, 
+    SCIPY_AVAILABLE
+)
 from chemconsensus.config import Config
 
 @pytest.fixture
@@ -27,18 +32,21 @@ def physics_config():
         }
     }
 
+@pytest.mark.skipif(not (RDKIT_AVAILABLE and SCIPY_AVAILABLE), reason="RDKit or SciPy not installed")
 def test_matrix_solver_simple(physics_config):
     solver = MatrixStoichiometrySolver(physics_config)
     # H2 + O2 -> H2O
     coeffs = solver.solve(["hydrogen", "oxygen"], ["water"])
     assert coeffs == [2.0, 1.0, 2.0]
 
+@pytest.mark.skipif(not (RDKIT_AVAILABLE and SCIPY_AVAILABLE), reason="RDKit or SciPy not installed")
 def test_matrix_solver_methane(physics_config):
     solver = MatrixStoichiometrySolver(physics_config)
     # CH4 + 2O2 -> CO2 + 2H2O
     coeffs = solver.solve(["methane", "oxygen"], ["carbon dioxide", "water"])
     assert coeffs == [1.0, 2.0, 1.0, 2.0]
 
+@pytest.mark.skipif(not (RDKIT_AVAILABLE and SCIPY_AVAILABLE), reason="RDKit or SciPy not installed")
 @pytest.mark.asyncio
 async def test_hybrid_solver_matrix_path(mock_config, physics_config, monkeypatch):
     # Mock LLM to return products

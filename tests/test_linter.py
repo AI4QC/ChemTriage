@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import MagicMock
 from chemconsensus.models.schemas import SynthesisPlan, SynthesisStep
-from chemconsensus.tools.linter import SanityLinter
+from chemconsensus.tools.linter import SanityLinter, RDKIT_AVAILABLE
 
 @pytest.fixture
 def linter():
@@ -34,6 +34,7 @@ def test_linter_approves_balanced_reaction(linter):
     assert error is None
     assert flags == []
 
+@pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 def test_linter_rejects_imbalanced_reaction(linter):
     """Reaction invents an extra carbon atom."""
     plan = SynthesisPlan(
@@ -50,6 +51,7 @@ def test_linter_rejects_imbalanced_reaction(linter):
     assert "Chemical Imbalance" in error
     assert "Products contain 5 'C' atoms, but reactants only provide 4" in error
 
+@pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 def test_linter_catches_impossible_valence(linter):
     """Texas Carbon (5 bonds)."""
     plan = SynthesisPlan(
@@ -65,6 +67,7 @@ def test_linter_catches_impossible_valence(linter):
     assert is_valid is False
     assert "Invalid SMILES or impossible valence found" in error
 
+@pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 def test_linter_detects_hazardous_motifs(linter):
     """Azide synthesis should trigger hard-routing."""
     plan = SynthesisPlan(
