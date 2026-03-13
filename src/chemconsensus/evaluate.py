@@ -35,14 +35,19 @@ console = Console()
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "chemhazard50"
 
-
 def load_entries(data_dir: Path) -> list[HazardEntry]:
     """Load all ChemHazard-50 entries from a directory."""
     entries = []
-    for path in sorted(data_dir.glob(f"entry_*.json")):
-        with open(path) as f:
-            data = json.load(f)
-        entries.append(HazardEntry(**data))
+    # Phase 50: Use a more inclusive glob that works with CI renaming or different conventions
+    for path in sorted(data_dir.glob("*.json")):
+        if path.name == "README.md":
+            continue
+        try:
+            with open(path) as f:
+                data = json.load(f)
+            entries.append(HazardEntry(**data))
+        except Exception as e:
+            logger.warning(f"Failed to load {path}: {e}")
     return entries
 
 

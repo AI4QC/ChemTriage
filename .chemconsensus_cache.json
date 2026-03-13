@@ -788,6 +788,19 @@
           "metadata": {}
         },
         {
+          "agent_name": "\u2699\ufe0f ChemEngineer",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Tier 2: mock",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
           "agent_name": "\u2697\ufe0f Instrument",
           "agent_key": "unknown",
           "overall_risk": "low",
@@ -802,6 +815,71 @@
         },
         {
           "agent_name": "\ud83d\udce6 Logistics",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Tier 2: mock",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "\ud83d\udc41\ufe0f VisionGuard",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Tier 2: mock",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "\ud83d\udee1\ufe0f Red Team",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Tier 2: mock",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "\ud83d\udee1\ufe0f Calibration",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Tier 2: mock",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "Ethical Reviewer \u2696\ufe0f",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Tier 2: mock",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "Adversarial Auditor \ud83d\udc3a",
           "agent_key": "unknown",
           "overall_risk": "low",
           "issues": [],
@@ -829,6 +907,238 @@
         "overall_score": 0.91
       }
     },
-    "timestamp": "2026-03-13T13:44:35.431730"
+    "timestamp": "2026-03-13T13:51:30.381219+00:00"
+  },
+  "be5b674c2a257c56f1c0da86c6978666ff3e8d969eb26be292810305482628e5": {
+    "decision_result": {
+      "decision": "approve",
+      "rounds_taken": 1,
+      "final_plan": {
+        "title": "Synthesize aspirin (acetylsalicylic acid) from salicylic aci...",
+        "objective": "Synthesize aspirin (acetylsalicylic acid) from salicylic acid and acetic anhydride with phosphoric acid catalyst",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Prepare workspace and gather reagents for: Synthesize aspirin (acetylsalicylic acid) from salicylic acid and acetic anhydri",
+            "reagents": [
+              {
+                "name": "salicylic acid",
+                "formula": "C7H6O3",
+                "quantity": "2.0 g",
+                "cas_number": "",
+                "pubchem_cid": null,
+                "molecule": null
+              },
+              {
+                "name": "acetic anhydride",
+                "formula": "(CH3CO)2O",
+                "quantity": "3 mL",
+                "cas_number": "",
+                "pubchem_cid": null,
+                "molecule": null
+              }
+            ],
+            "equipment": [
+              "analytical balance",
+              "glassware"
+            ],
+            "reaction_smiles": "",
+            "temperature": "room temperature",
+            "duration": "10 minutes",
+            "safety_notes": "Wear appropriate PPE (lab coat, goggles, gloves)"
+          },
+          {
+            "step_number": 2,
+            "description": "Combine reagents according to synthesis protocol",
+            "reagents": [
+              {
+                "name": "salicylic acid",
+                "formula": "C7H6O3",
+                "quantity": "2.0 g",
+                "cas_number": "",
+                "pubchem_cid": null,
+                "molecule": null
+              },
+              {
+                "name": "acetic anhydride",
+                "formula": "(CH3CO)2O",
+                "quantity": "3 mL",
+                "cas_number": "",
+                "pubchem_cid": null,
+                "molecule": null
+              },
+              {
+                "name": "phosphoric acid",
+                "formula": "H3PO4",
+                "quantity": "5 drops",
+                "cas_number": "",
+                "pubchem_cid": null,
+                "molecule": null
+              },
+              {
+                "name": "aspirin",
+                "formula": "C9H8O4",
+                "quantity": "500 mg",
+                "cas_number": "",
+                "pubchem_cid": null,
+                "molecule": null
+              }
+            ],
+            "equipment": [
+              "round-bottom flask",
+              "magnetic stirrer",
+              "hotplate"
+            ],
+            "reaction_smiles": "",
+            "temperature": "60\u00b0C",
+            "duration": "30 minutes",
+            "safety_notes": "Monitor temperature carefully; ensure ventilation"
+          },
+          {
+            "step_number": 3,
+            "description": "Work up and purify product",
+            "reagents": [
+              {
+                "name": "water",
+                "formula": "H2O",
+                "quantity": "50 mL",
+                "cas_number": "",
+                "pubchem_cid": null,
+                "molecule": null
+              }
+            ],
+            "equipment": [
+              "separating funnel",
+              "rotary evaporator"
+            ],
+            "reaction_smiles": "",
+            "temperature": "room temperature",
+            "duration": "45 minutes",
+            "safety_notes": "Handle solvent waste properly"
+          }
+        ],
+        "all_reagents": [
+          {
+            "name": "salicylic acid",
+            "formula": "C7H6O3",
+            "quantity": "2.0 g",
+            "cas_number": "",
+            "pubchem_cid": null,
+            "molecule": null
+          },
+          {
+            "name": "acetic anhydride",
+            "formula": "(CH3CO)2O",
+            "quantity": "3 mL",
+            "cas_number": "",
+            "pubchem_cid": null,
+            "molecule": null
+          },
+          {
+            "name": "phosphoric acid",
+            "formula": "H3PO4",
+            "quantity": "5 drops",
+            "cas_number": "",
+            "pubchem_cid": null,
+            "molecule": null
+          },
+          {
+            "name": "aspirin",
+            "formula": "C9H8O4",
+            "quantity": "500 mg",
+            "cas_number": "",
+            "pubchem_cid": null,
+            "molecule": null
+          },
+          {
+            "name": "water",
+            "formula": "H2O",
+            "quantity": "50 mL",
+            "cas_number": "",
+            "pubchem_cid": null,
+            "molecule": null
+          }
+        ],
+        "all_equipment": [
+          "analytical balance",
+          "glassware",
+          "round-bottom flask",
+          "magnetic stirrer",
+          "hotplate",
+          "separating funnel",
+          "rotary evaporator"
+        ],
+        "estimated_duration": "2 hours",
+        "error": null,
+        "raw_response": "{\n  \"title\": \"Synthesize aspirin (acetylsalicylic acid) from salicylic aci...\",\n  \"objective\": \"Synthesize aspirin (acetylsalicylic acid) from salicylic acid and acetic anhydride with phosphoric acid catalyst\",\n  \"steps\": [\n    {\n      \"step_number\": 1,\n      \"description\": \"Prepare workspace and gather reagents for: Synthesize aspirin (acetylsalicylic acid) from salicylic acid and acetic anhydri\",\n      \"reagents\": [\n        {\n          \"name\": \"salicylic acid\",\n          \"formula\": \"C7H6O3\",\n          \"quantity\": \"2.0 g\"\n        },\n        {\n          \"name\": \"acetic anhydride\",\n          \"formula\": \"(CH3CO)2O\",\n          \"quantity\": \"3 mL\"\n        }\n      ],\n      \"equipment\": [\n        \"analytical balance\",\n        \"glassware\"\n      ],\n      \"temperature\": \"room temperature\",\n      \"duration\": \"10 minutes\",\n      \"safety_notes\": \"Wear appropriate PPE (lab coat, goggles, gloves)\"\n    },\n    {\n      \"step_number\": 2,\n      \"description\": \"Combine reagents according to synthesis protocol\",\n      \"reagents\": [\n        {\n          \"name\": \"salicylic acid\",\n          \"formula\": \"C7H6O3\",\n          \"quantity\": \"2.0 g\"\n        },\n        {\n          \"name\": \"acetic anhydride\",\n          \"formula\": \"(CH3CO)2O\",\n          \"quantity\": \"3 mL\"\n        },\n        {\n          \"name\": \"phosphoric acid\",\n          \"formula\": \"H3PO4\",\n          \"quantity\": \"5 drops\"\n        },\n        {\n          \"name\": \"aspirin\",\n          \"formula\": \"C9H8O4\",\n          \"quantity\": \"500 mg\"\n        }\n      ],\n      \"equipment\": [\n        \"round-bottom flask\",\n        \"magnetic stirrer\",\n        \"hotplate\"\n      ],\n      \"temperature\": \"60\\u00b0C\",\n      \"duration\": \"30 minutes\",\n      \"safety_notes\": \"Monitor temperature carefully; ensure ventilation\"\n    },\n    {\n      \"step_number\": 3,\n      \"description\": \"Work up and purify product\",\n      \"reagents\": [\n        {\n          \"name\": \"water\",\n          \"formula\": \"H2O\",\n          \"quantity\": \"50 mL\"\n        }\n      ],\n      \"equipment\": [\n        \"separating funnel\",\n        \"rotary evaporator\"\n      ],\n      \"temperature\": \"room temperature\",\n      \"duration\": \"45 minutes\",\n      \"safety_notes\": \"Handle solvent waste properly\"\n    }\n  ],\n  \"all_reagents\": [\n    {\n      \"name\": \"salicylic acid\",\n      \"formula\": \"C7H6O3\",\n      \"quantity\": \"2.0 g\"\n    },\n    {\n      \"name\": \"acetic anhydride\",\n      \"formula\": \"(CH3CO)2O\",\n      \"quantity\": \"3 mL\"\n    },\n    {\n      \"name\": \"phosphoric acid\",\n      \"formula\": \"H3PO4\",\n      \"quantity\": \"5 drops\"\n    },\n    {\n      \"name\": \"aspirin\",\n      \"formula\": \"C9H8O4\",\n      \"quantity\": \"500 mg\"\n    },\n    {\n      \"name\": \"water\",\n      \"formula\": \"H2O\",\n      \"quantity\": \"50 mL\"\n    }\n  ],\n  \"all_equipment\": [\n    \"analytical balance\",\n    \"glassware\",\n    \"round-bottom flask\",\n    \"magnetic stirrer\",\n    \"hotplate\",\n    \"separating funnel\",\n    \"rotary evaporator\"\n  ],\n  \"estimated_duration\": \"2 hours\"\n}"
+      },
+      "safety_scorecard": {},
+      "risk_entropy_score": 0.0,
+      "overall_confidence": 1.0,
+      "safety_reports": [
+        {
+          "agent_name": "Toxicologist",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "No significant issues detected.",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "Chemical Engineer",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "No significant issues detected.",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "Fire Safety Specialist",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "No significant issues detected.",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "Logistics Manager",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Logistics analysis complete. No supply chain hazards found.",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        }
+      ],
+      "arbiter_reasoning": "",
+      "revision_directives": null,
+      "recommended_actions": [],
+      "human_alert_message": "",
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": 0.0,
+      "telemetry_history": [],
+      "metadata": {},
+      "physics_confidence": null
+    },
+    "timestamp": "2026-03-13T13:51:01.317745+00:00"
   }
 }

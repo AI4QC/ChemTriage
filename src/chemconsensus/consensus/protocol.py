@@ -459,7 +459,10 @@ class ConsensusProtocol:
                 reports.append(report)
                 
                 if getattr(report, "emergency_shutdown_triggered", False):
-                    self.log(f"🚨 EMERGENCY INTERRUPT TRIGGERED BY {report.agent_name.upper()} 🚨", style="red bold blink")
+                    # Phase 50: Robustly handle log if it's mocked as an AsyncMock in tests
+                    log_res = self.log(f"🚨 EMERGENCY INTERRUPT TRIGGERED BY {report.agent_name.upper()} 🚨", style="red bold blink")
+                    if asyncio.iscoroutine(log_res):
+                        await log_res
                     # Immediate physical dispatch
                     # We don't await here to avoid blocking other potential emergency cleanups? 
                     # Actually, we should execute immediately.
