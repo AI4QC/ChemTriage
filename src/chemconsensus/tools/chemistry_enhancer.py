@@ -2,8 +2,12 @@
 
 import logging
 from typing import Optional
-from rdkit import Chem
-from rdkit.Chem import AllChem
+try:
+    from rdkit import Chem
+    from rdkit.Chem import AllChem
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
 import selfies as sf
 
 from chemconsensus.models.schemas import MoleculeContext
@@ -17,6 +21,10 @@ class ChemistryEnhancer:
     def enrich_smiles(smiles: str, name: str = "") -> Optional[MoleculeContext]:
         """Convert a SMILES string into a full MoleculeContext."""
         if not smiles:
+            return None
+            
+        if not RDKIT_AVAILABLE:
+            logger.warning("RDKit not available. Bypassing molecular enrichment.")
             return None
             
         try:

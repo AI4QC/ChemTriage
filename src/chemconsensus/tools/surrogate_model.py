@@ -9,8 +9,12 @@ from __future__ import annotations
 
 import logging
 from typing import Any, Optional
-from rdkit import Chem
-from rdkit.Chem import Descriptors
+try:
+    from rdkit import Chem
+    from rdkit.Chem import Descriptors
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
 
 logger = logging.getLogger(__name__)
 

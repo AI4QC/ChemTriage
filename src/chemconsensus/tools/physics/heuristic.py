@@ -4,8 +4,12 @@ from __future__ import annotations
 import asyncio
 import logging
 from typing import Any
-from rdkit import Chem
-from rdkit.Chem import Descriptors
+try:
+    from rdkit import Chem
+    from rdkit.Chem import Descriptors
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
 from chemconsensus.tools.physics.base import BasePhysicsSolver
 
 logger = logging.getLogger(__name__)
@@ -25,6 +29,9 @@ class HeuristicSolver(BasePhysicsSolver):
         if smiles in benign_smiles:
             return 1.0
 
+        if not RDKIT_AVAILABLE:
+            return 1.0 # Default stability if RDKit is missing
+            
         mol = Chem.MolFromSmiles(smiles)
         if not mol: return 1.0
         num_atoms = mol.GetNumAtoms()

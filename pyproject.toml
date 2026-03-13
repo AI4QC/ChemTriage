@@ -21,18 +21,11 @@ dependencies = [
     "python-dotenv>=1.0.0",
     "json-repair>=0.30.0",
     "ddgs>=8.0.0",
-    "chromadb>=0.5.0",
-    "sentence-transformers>=3.0.0",
-    "pymupdf>=1.23.0",
     "mcp>=1.0.0",
     "streamlit>=1.30.0",
     "rank_bm25>=0.2.2",
     "httpx>=0.25.0",
-    "rdkit>=2025.9.6",
     "google-genai>=0.3.0",
-    "stmol>=0.0.9",
-    "py3Dmol>=2.0.0",
-    "rdkit-pypi>=2022.9.5",
     "numpy<2",
 ]
 
@@ -41,6 +34,15 @@ dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
     "respx>=0.21.0",
+]
+full = [
+    "rdkit>=2025.9.6",
+    "chromadb>=0.5.0",
+    "sentence-transformers>=3.0.0",
+    "pymupdf>=1.23.0",
+    "stmol>=0.0.9",
+    "py3Dmol>=2.0.0",
+    "selfies>=2.1.0",
 ]
 
 [project.scripts]

@@ -1,8 +1,12 @@
 import math
 import logging
 from typing import Any
-from rdkit import Chem
-from rdkit.Chem import Descriptors
+try:
+    from rdkit import Chem
+    from rdkit.Chem import Descriptors
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
 import logging
 
 logger = logging.getLogger(__name__)
@@ -40,6 +44,9 @@ class QSPREngine:
 
     @staticmethod
     def estimate_ea_adjustment_kj(mol: Chem.Mol) -> float:
+        if not RDKIT_AVAILABLE:
+            logger.warning("RDKit not available, returning default Ea adjustment.")
+            return 0.0 # Default value when RDKit is not available
         """
         Estimate Activation Energy (Ea) adjustment based on molecular complexity.
         Higher complexity often correlates with more sterically hindered or stable states.

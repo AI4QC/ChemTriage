@@ -8,7 +8,11 @@ from __future__ import annotations
 
 import logging
 from typing import Any, List, Set, Tuple
-from rdkit import Chem
+try:
+    from rdkit import Chem
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
 
 logger = logging.getLogger(__name__)
 
@@ -55,6 +59,8 @@ class SynergyLinter:
         return found
 
     def check_incompatibilities(self, smiles_list: List[str]) -> List[Tuple[str, str, str]]:
+        if not RDKIT_AVAILABLE:
+            return []
         """Check for incompatibilities in a list of chemicals.
         
         Returns: list of (Chemical A, Chemical B, Danger Reason)

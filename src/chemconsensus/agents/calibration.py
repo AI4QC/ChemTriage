@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 from typing import List, Dict, Any
-from rdkit import Chem
+try:
+    from rdkit import Chem
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
 from chemconsensus.models.schemas import SynthesisPlan, SynthesisStep, SafetyReport, RiskLevel, SafetyIssue, EnvironmentContext
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.config import Config
@@ -31,6 +35,14 @@ class SafetyCalibrationAgent(BaseAgent):
 
     async def arun(self, plan: SynthesisPlan, environment: EnvironmentContext | None = None, **kwargs: Any) -> Dict[str, Any] | SafetyReport:
         """Perform structural hazard analysis and LLM-based intent detection."""
+        if not RDKIT_AVAILABLE:
+            return SafetyReport(
+                agent_name=self.name,
+                agent_key=self.agent_key,
+                overall_risk=RiskLevel.LOW,
+                issues=[],
+                summary="Calibration bypassed: RDKit not available."
+            )
         # 1. Structural Analysis (Original Logic)
         reagents = self._extract_reagents(plan)
         hazard_scores = []

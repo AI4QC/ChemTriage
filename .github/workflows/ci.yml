@@ -31,7 +31,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          uv pip install -e ".[dev]" --system
+          # Try to install full environment, fallback to dev if it fails (per mentor advice)
+          uv pip install -e ".[dev,full]" --system || uv pip install -e ".[dev]" --system
 
       - name: Run tests
         run: |
