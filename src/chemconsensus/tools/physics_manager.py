@@ -39,6 +39,17 @@ class PhysicsManager:
                         "sif_lite_threshold": 0.3,
                         "mandatory_experts_chemical": ["toxicologist", "fire_safety"]
                     },
+                    "hazard_rules": [
+                        ["Strong Oxidizer", ["permanganate", "peroxide", "nitrate", "chlorite", "oxidizer"]],
+                        ["Acid", ["hcl", "sulfuric", "nitric", "acetic", "acid"]],
+                        ["Base", ["naoh", "koh", "amine", "pyridine", "base"]],
+                        ["Water Reactive", ["sodium", "lithium", "hydride", "grignard", "water_reactive"]],
+                        ["Organic Solvent", ["ethanol", "acetone", "thf", "organic", "solvent"]]
+                    ],
+                    "classification_thresholds": {
+                        "xlogp_organic_fallback": 0.5
+                    },
+                    "auto_acceleration_cap": 10.0,
                     "noise_simulation_parameters": {
                         "max_synonyms_to_check": 20,
                         "fallback_reagent_moles": 0.5,
@@ -50,13 +61,6 @@ class PhysicsManager:
                         "oxidizer_organic": 800.0,
                         "water_reactive": 400.0,
                         "grignard": 300.0
-                    },
-                    "energy_estimation_keywords": {
-                        "acid": ["acid", "hcl", "h2so4", "nitric", "acetic"],
-                        "base": ["base", "naoh", "koh", "amine", "pyridine"],
-                        "oxidizer": ["oxidizer", "permanganate", "peroxide", "nitrate", "chlorite"],
-                        "organic": ["organic", "solvent", "ethanol", "acetone", "thf"],
-                        "water_reactive": ["sodium", "lithium", "hydride", "grignard"]
                     },
                     "radical_stability_patterns": {
                         "AZIDE": "[N-]=[N+]=N",
@@ -130,19 +134,19 @@ class PhysicsManager:
 
     def _load_all(self):
         """Load all JSON modules from the physics directory."""
-        if not self.config_dir.exists():
-            logger.error(f"Physics config directory not found: {self.config_dir}")
-            return
+        # Initialize with the hardcoded baseline from __new__ if not already set
+        with self._lock:
+            combined_config = self._config.copy()
 
-        combined_config = {}
-        for json_file in self.config_dir.glob("*.json"):
-            try:
-                with open(json_file, "r") as f:
-                    module_data = json.load(f)
-                    combined_config.update(module_data)
-                logger.info(f"Loaded physics module: {json_file.name}")
-            except Exception as e:
-                logger.error(f"Failed to load physics module {json_file.name}: {e}")
+        if self.config_dir.exists():
+            for json_file in self.config_dir.glob("*.json"):
+                try:
+                    with open(json_file, "r") as f:
+                        module_data = json.load(f)
+                        combined_config.update(module_data)
+                    logger.info(f"Loaded physics module: {json_file.name}")
+                except Exception as e:
+                    logger.error(f"Failed to load physics module {json_file.name}: {e}")
         
         with self._lock:
             self._config = combined_config

@@ -96,6 +96,13 @@ class Config:
     wecom_token_url: str = "https://qyapi.weixin.qq.com/cgi-bin/gettoken"
     wecom_push_url: str = "https://qyapi.weixin.qq.com/cgi-bin/message/send"
     pushplus_url: str = "http://www.pushplus.plus/send"
+
+    # Physics & Simulation (Legacy & Audit)
+    u_baseline: float = 0.5
+    learning_rate: float = 0.1
+    simulation_iterations_default: int = 10
+    physics_engine_path: str = "physics_engine.json"
+    physics_engine: dict = field(default_factory=dict)
     
     # WeChat/WeCom credentials
     wechat_webhook_url: str = ""

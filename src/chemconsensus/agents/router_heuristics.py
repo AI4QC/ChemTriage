@@ -51,7 +51,10 @@ class HazardHeuristic:
         0.0 = Benign (e.g., Water, Salt)
         1.0 = Critical (e.g., Sodium Azide, Nitroglycerin)
         """
-        # Load from config if available
+        if not physics_config:
+            from chemconsensus.tools.physics_manager import physics_manager
+            physics_config = physics_manager.config
+        
         p_cfg = physics_config or {}
         r_cfg = p_cfg.get("routing_parameters", {})
         h_map = p_cfg.get("hazard_severity_map", {})

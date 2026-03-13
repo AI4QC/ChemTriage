@@ -21,9 +21,11 @@ logger = logging.getLogger(__name__)
 def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: dict[str, Any] | None = None) -> str:
     """Classify a reagent into a broad hazard category based on name and properties."""
     if not physics_config:
-        logger.critical("Critical Audit Failure: physics_config must be provided to _classify_hazard. 'Absolute Zero' violation.")
-        # Fallback to local minimal dict to prevent crash
-        physics_config = {}
+        from chemconsensus.tools.physics_manager import physics_manager
+        physics_config = physics_manager.config
+        if not physics_config:
+            logger.critical("Critical Audit Failure: physics_config must be provided to _classify_hazard. 'Absolute Zero' violation.")
+            physics_config = {}
     
     r_lower = reagent_name.lower().strip()
 
@@ -73,8 +75,11 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
 def check_incompatibilities(reagents: list[str], cache: Any = None, physics_config: dict[str, Any] | None = None) -> list[str]:
     """Check a list of reagents for dangerous incompatibilities."""
     if not physics_config:
-        logger.critical("Critical Audit Failure: physics_config must be provided to check_incompatibilities. Using empty fallback.")
-        physics_config = {}
+        from chemconsensus.tools.physics_manager import physics_manager
+        physics_config = physics_manager.config
+        if not physics_config:
+            logger.critical("Critical Audit Failure: physics_config must be provided to check_incompatibilities. 'Absolute Zero' violation.")
+            physics_config = {}
 
     logger.info(f"Checking incompatibilities for mixture: {reagents}")
 
@@ -232,8 +237,11 @@ def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any]
     total_joules = 0.0
     
     if not physics_config:
-        logger.critical("Critical Audit Failure: physics_config must be provided to estimate_reaction_energy. Using empty fallback.")
-        physics_config = {}
+        from chemconsensus.tools.physics_manager import physics_manager
+        physics_config = physics_manager.config
+        if not physics_config:
+            logger.critical("Critical Audit Failure: physics_config must be provided to estimate_reaction_energy. 'Absolute Zero' violation.")
+            physics_config = {}
 
     enthalpy_cfg = physics_config.get("heuristic_enthalpies_kj_mol")
     if not enthalpy_cfg:
