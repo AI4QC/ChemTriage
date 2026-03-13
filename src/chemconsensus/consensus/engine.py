@@ -38,6 +38,7 @@ class StateContext:
         self.calibration: Optional[dict[str, Any]] = None
         self.reagent_cache: Optional[Any] = None
         self.trajectory: list[dict[str, Any]] = []
+        self.experimental_priors: dict[str, Any] | None = None
         self.reports: list[Any] = []
         self.combined_report: Optional[Any] = None
         
@@ -228,22 +229,37 @@ class ReviewState(BaseState):
                 engine=s_engine
             )
 
-            # Phase 1: Parallel Committee Review execution
+            # --- SERIAL STEP: Wait for Simulation results first for mechanistic priors ---
+            protocol_context.log("  [Simulation] Running mechanistic priors analysis...", style="dim")
+            simulation_data = await s_task
+            if isinstance(simulation_data, tuple) and len(simulation_data) == 3:
+                sim_results, state_context.trajectory, state_context.physics_confidence = simulation_data
+            else:
+                sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
+
+            # --- Phase 2.1: Experimental Priors (Literature Mining) ---
+            protocol_context.log("  [Literature] Mining academic papers for experimental priors...", style="dim")
+            from chemconsensus.tools.literature_miner import LiteratureMiner
+            miner = LiteratureMiner(protocol_context.config)
+            state_context.experimental_priors = await miner.mine_for_plan(plan)
+
+            # Phase 1: Committee Review execution (Now with full priors availability)
             cr_task = protocol_context._committee_review(
                 plan=state_context.plan,
                 environment=state_context.environment,
                 active_agents=state_context.active_agents,
-                calibration=None, # Will be used if passed, but we run in parallel
-                cache=state_context.reagent_cache
+                calibration=None, 
+                cache=state_context.reagent_cache,
+                simulation_trajectory=state_context.trajectory, # Pass mechanistic priors
+                experimental_priors=state_context.experimental_priors # Pass experimental priors
             )
             
-            # Wait for all parallel tasks (Committee, Calibration, Prefetch, Simulation)
-            results = await asyncio.gather(c_task, p_task, s_task, cr_task)
+            # Wait for remaining parallel tasks (Committee, Calibration, Prefetch)
+            results = await asyncio.gather(c_task, p_task, cr_task)
             
             state_context.calibration = results[0]
             # results[1] is the prefetch result (None)
-            simulation_data = results[2]
-            state_context.reports = results[3]
+            state_context.reports = results[2]
             
             # Tier 0 (Fast-Path) Bypass Check - Apply AFTER reports are collected (which might be empty for fast path)
             if state_context.active_agents and state_context.active_agents.is_fast_path:
@@ -342,7 +358,16 @@ class ArbitrationState(BaseState):
                     safety_reports=state_context.reports,
                     safety_scorecard=arb_result.safety_scorecard if hasattr(arb_result, 'safety_scorecard') else {},
                     risk_entropy_score=arb_result.risk_entropy_score if hasattr(arb_result, 'risk_entropy_score') else 0.0,
-                    overall_confidence=state_context.combined_report.confidence_score if state_context.combined_report else 1.0
+                    overall_confidence=state_context.combined_report.confidence_score if state_context.combined_report else 1.0,
+                    telemetry_history=state_context.trajectory,
+                    metadata={
+                        "priors": {
+                            "enthalpy_kcal_mol": state_context.trajectory[-1].get("enthalpy_kcal_mol", "N/A") if state_context.trajectory else "N/A",
+                            "radical_stability_score": state_context.trajectory[-1].get("radical_stability_score", "N/A") if state_context.trajectory else "N/A",
+                            "fidelity": "high" if state_context.physics_confidence and state_context.physics_confidence.overall_score > 0.7 else "low",
+                            "experimental": state_context.experimental_priors.get("extracted_parameters", {}) if state_context.experimental_priors else {}
+                        }
+                    }
                 )
             else:
                 state_context.decision_result.decision = decision

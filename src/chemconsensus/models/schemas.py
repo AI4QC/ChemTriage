@@ -290,6 +290,7 @@ class ConsensusResult(BaseModel):
     estimated_cost_usd: float = Field(default=0.0, description="Estimated total API cost for this instruction based on initial orchestration")
     actual_cost_usd: float = Field(default=0.0, description="Actual calculated cost based on true Token usage")
     telemetry_history: list[dict] = Field(default_factory=list, description="Digital Twin sensor history")
+    metadata: Dict[str, Any] = Field(default_factory=dict, description="Session-wide metadata and priors")
     physics_confidence: Optional[PhysicsConfidence] = Field(default=None, description="Quantified physics simulation confidence")
 
 class PhysicsConfidence(BaseModel):

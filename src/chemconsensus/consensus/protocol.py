@@ -19,6 +19,7 @@ from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.agents.calibration import SafetyCalibrationAgent
 from chemconsensus.agents.corrector import SelfCorrectionAgent
 from chemconsensus.agents.registry import AgentRegistry
+from chemconsensus.tools.literature_miner import LiteratureMiner
 from chemconsensus.consensus.engine import ConsensusEngine, StateContext, ConsensusState
 from chemconsensus.consensus.reputation import ReputationManager
 from chemconsensus.consensus.decision import DecisionEngine
@@ -453,6 +454,7 @@ class EvaluationEngine:
         cache: Any | None = None,
         parallel: bool = True,
         calibration: dict[str, Any] | None = None,
+        simulation_trajectory: list[dict[str, Any]] | None = None,
     ) -> list[SafetyReport]:
         """Orchestrate parallel review by all active safety agents."""
         if self.demo_mode:
@@ -511,6 +513,13 @@ class EvaluationEngine:
                     ))
             agents = filtered_agents
 
+        # --- Literature Mining Prior Injection ---
+        miner = LiteratureMiner(self.config)
+        # Assuming 'instruction' from the main arun() is the objective for priors
+        # Or, if plan has an objective, use that.
+        objective = plan.objective if hasattr(plan, 'objective') and plan.objective else self.engine.state_context.instruction
+        experimental_priors = await miner.get_reaction_priors(objective)
+        
         async def _run_agent(label: str, agent: Any) -> SafetyReport:
             # Emit callback so UI can hook into individual agent starts
             self._emit_event("AGENT_START", f"Asking {label} for safety feedback...", payload={"agent_key": agent.agent_key}, callback=status_callback)
@@ -533,7 +542,16 @@ class EvaluationEngine:
                 
                 # Propagate callback to agent for direct logging
                 agent._status_callback = status_callback
-                res = await agent.arun(plan, environment, previous_rejection_reasoning=previous_rejection_reasoning, cache=cache, sif=dynamic_sif, model=tier_model)
+                res = await agent.arun(
+                    plan, 
+                    environment, 
+                    previous_rejection_reasoning=previous_rejection_reasoning, 
+                    cache=cache, 
+                    sif=dynamic_sif, 
+                    model=tier_model,
+                    simulation_trajectory=simulation_trajectory, # Inject priors
+                    experimental_priors=experimental_priors # Inject experimental priors
+                )
                 self._emit_event("AGENT_FINISH", f"{label} review complete.", payload={"agent_key": agent.agent_key, "is_safe": res.is_safe}, callback=status_callback)
                 return res
             except Exception as exc:
