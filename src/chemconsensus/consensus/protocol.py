@@ -2,6 +2,7 @@
 
 import logging
 import asyncio
+import inspect
 from typing import Any, Optional
 
 from rich.console import Console
@@ -122,7 +123,7 @@ class ConsensusProtocol:
         self.simulator = ChemicalSimulator(config)
         self.evaluation_engine = EvaluationEngine(self)
 
-    def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
+    async def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
         """Utility for protocol-level logging with rich formatting and event emission."""
         console.print(f"  [Consensus] {message}", style=style)
         if event_type:
@@ -134,9 +135,27 @@ class ConsensusProtocol:
             # Use callback if available
             callback = getattr(self, '_current_status_callback', None)
             if callback:
-                self._emit_event(event_type, message, payload=p, callback=callback)
+                await self._emit_event(event_type, message, payload=p, callback=callback)
 
-    def _emit_event(self, event_type: str, message: str, payload: dict[str, Any] | None = None, callback: Any = None) -> None:
+    async def _emit_event(self, event_type: str, message: str, payload: dict[str, Any] | None = None, callback: Any = None) -> None:
+        """Standardized event emission for UI/Dashboard hooks."""
+        if not callback:
+            return
+        event = {
+            "type": event_type,
+            "message": message,
+            "agent": "ConsensusProtocol",
+            "payload": payload or {}
+        }
+        try:
+            res = callback(event)
+            if inspect.isawaitable(res):
+                await res
+        except TypeError:
+            # Fallback for old-style string callbacks
+            res = callback(message)
+            if inspect.isawaitable(res):
+                await res
         """Standardized event emission for UI/Dashboard hooks."""
         if not callback:
             return
@@ -215,10 +234,10 @@ class ConsensusProtocol:
         # 0. Startup Health Check
         health = await self.sentinel.run_startup_checks()
         if self.sentinel.is_degraded():
-            self.log("⚠️ System is running in DEGRADED mode.", style="bold yellow")
-            self.log(self.sentinel.get_health_report())
+            await self.log("⚠️ System is running in DEGRADED mode.", style="bold yellow")
+            await self.log(self.sentinel.get_health_report())
         else:
-            self.log("✅ System Health Check Passed.", style="bold green")
+            await self.log("✅ System Health Check Passed.", style="bold green")
 
         if environment == None:
             environment = EnvironmentContext(
@@ -235,7 +254,7 @@ class ConsensusProtocol:
             if environment.budget_usd is None:
                 environment.budget_usd = self.config.lab_budget
         
-        self._emit_event("INIT_PROTOCOL", "Consensus Protocol Initialized", payload={"instruction": instruction}, callback=status_callback)
+        await self._emit_event("INIT_PROTOCOL", "Consensus Protocol Initialized", payload={"instruction": instruction}, callback=status_callback)
 
         console.print(
             Panel(
@@ -284,7 +303,7 @@ class ConsensusProtocol:
         original_cooling = self.config.default_cooling_w
         
         for level in stress_levels:
-            self.log(f"  [Stress Audit] Iteration: {level * 100.0}% cooling efficiency...", style="bold blue")
+            await self.log(f"  [Stress Audit] Iteration: {level * 100.0}% cooling efficiency...", style="bold blue")
             # Temporarily modify config for this run
             self.config.default_cooling_w = original_cooling * level
             
@@ -297,7 +316,7 @@ class ConsensusProtocol:
             })
             
             if result.decision == ConsensusDecision.ESCALATE:
-                self.log(f"  [Stress Audit] ⚠️ SAFETY BREACH at {level * 100.0}% cooling efficiency.", style="bold red")
+                await self.log(f"  [Stress Audit] ⚠️ SAFETY BREACH at {level * 100.0}% cooling efficiency.", style="bold red")
         
         # Restore original config
         self.config.default_cooling_w = original_cooling
@@ -398,7 +417,7 @@ class ConsensusProtocol:
         
         async def _run_agent(label: str, agent: Any) -> SafetyReport:
             # Emit callback so UI can hook into individual agent starts
-            self._emit_event("AGENT_START", f"Asking {label} for safety feedback...", payload={"agent_key": agent.agent_key}, callback=status_callback)
+            await self._emit_event("AGENT_START", f"Asking {label} for safety feedback...", payload={"agent_key": agent.agent_key}, callback=status_callback)
             console.print(f"  [Reviewing] [bold]{label}[/bold]...")
             # Phase 9: Dynamic Safety Calibration (Magic Number Elimination)
             # Use pre-calculated calibration from the main loop
@@ -428,7 +447,7 @@ class ConsensusProtocol:
                     simulation_trajectory=simulation_trajectory, # Inject priors
                     experimental_priors=experimental_priors # Inject experimental priors
                 )
-                self._emit_event("AGENT_FINISH", f"{label} review complete.", payload={"agent_key": agent.agent_key, "is_safe": res.is_safe}, callback=status_callback)
+                await self._emit_event("AGENT_FINISH", f"{label} review complete.", payload={"agent_key": agent.agent_key, "is_safe": res.is_safe}, callback=status_callback)
                 return res
             except Exception as exc:
                 console.print(
@@ -447,7 +466,6 @@ class ConsensusProtocol:
                 )
 
         if parallel and not self.demo_mode:
-            import asyncio
             console.print("  [dim]Running committee in parallel (Interrupt-aware)...[/dim]")
             tasks = [_run_agent(label, agent) for label, agent in agents]
             
@@ -458,11 +476,9 @@ class ConsensusProtocol:
                 report = await completed_task
                 reports.append(report)
                 
-                if getattr(report, "emergency_shutdown_triggered", False):
+                if getattr(report, "emergency_shutdown_triggered", False) is True:
                     # Phase 50: Robustly handle log if it's mocked as an AsyncMock in tests
-                    log_res = self.log(f"🚨 EMERGENCY INTERRUPT TRIGGERED BY {report.agent_name.upper()} 🚨", style="red bold blink")
-                    if asyncio.iscoroutine(log_res):
-                        await log_res
+                    await self.log(f"🚨 EMERGENCY INTERRUPT TRIGGERED BY {report.agent_name.upper()} 🚨", style="red bold blink")
                     # Immediate physical dispatch
                     # We don't await here to avoid blocking other potential emergency cleanups? 
                     # Actually, we should execute immediately.

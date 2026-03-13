@@ -24,7 +24,7 @@ async def test_hybrid_routing_academic(mock_config):
     mock_expert = AsyncMock()
     mock_expert.name = "MockExpert"
     mock_expert.agent_key = "mock_expert"
-    mock_expert.arun.return_return_value = SafetyReport(
+    mock_expert.arun.return_value = SafetyReport(
         agent_name="MockExpert",
         overall_risk=RiskLevel.LOW,
         issues=[],
@@ -59,6 +59,13 @@ async def test_hybrid_routing_research(mock_config):
     mock_expert = AsyncMock()
     mock_expert.name = "MockExpert"
     mock_expert.agent_key = "mock_expert"
+    mock_expert.arun.return_value = SafetyReport(
+        agent_name="MockExpert",
+        overall_risk=RiskLevel.LOW,
+        issues=[],
+        is_safe=True,
+        summary="All good"
+    )
     
     protocol.safety_committee = [mock_expert]
     
@@ -83,6 +90,13 @@ async def test_hybrid_routing_lite_mode_forced(mock_config):
     mock_expert = AsyncMock()
     mock_expert.name = "MockExpert"
     mock_expert.agent_key = "mock_expert"
+    mock_expert.arun.return_value = SafetyReport(
+        agent_name="MockExpert",
+        overall_risk=RiskLevel.LOW,
+        issues=[],
+        is_safe=True,
+        summary="All good"
+    )
     
     protocol.safety_committee = [mock_expert]
     
