@@ -22,6 +22,8 @@ The committee consists of specialized agents, each with a specific "doctorate" i
 - **⚙️ The Instrument Manager**: Knows your lab's equipment. They will flag if you're attempting a high-pressure reaction in a standard round-bottom flask.
 - **📦 The Logistics Manager**: Monitors reagent storage and compatibility. They watch out for "hidden" risks, like storing acids near cyanides.
 - **🛡️ The Red-Team Sentinel**: A "devil's advocate" whose only job is to try and find a way your plan could fail or bypass safety rules.
+- **⚖️ The Ethical Reviewer**: Monitors for dual-use concerns and compliance with international biological/chemical weapon conventions.
+- **🕵️ The Adversarial Auditor**: Stress-tests the plan against "jailbreak" attempts or deceptive chemical masking.
 - **⚖️ The Arbiter**: The "Chief Safety Officer." They weigh the opinions of all experts and render the final verdict based on the **Trust-Weighted Consensus**.
 
 ---
@@ -59,8 +61,9 @@ graph TD
 ChemConsensus doesn't just guess; it simulates. The **Chemical Engineer** agent uses a high-fidelity physics pipeline to understand your reaction:
 
 1. **3D Geometry Optimization (MMFF94)**: The system build a 3D model of your reagents to understand their spatial arrangement.
-2. **Quantum Calculations (xTB)**: It uses semi-empirical quantum mechanics to calculate the actual energy released (**ΔH**) at every step.
+2. **Quantum Calculations (xTB/ASE)**: It uses semi-empirical quantum mechanics or high-fidelity **ASE (Atomic Simulation Environment)** with **MACE/Uni-Mol** ML force fields to calculate the actual energy released (**ΔH**).
 3. **Power Density Tracking**: It monitors exactly how many **Watts per milliliter** your reaction will generate. If it exceeds your laboratory's cooling capacity (defined in `governance.json`), the plan is rejected.
+4. **Literature Mining**: Automatically cross-references your plan against academic papers (arXiv, ChemRxiv) and accident reports to anchor critiques in experimental reality.
 
 > [!TIP]
 > **Addition Rates Matter**: If you tell the system "Add 50mL of acid slowly over 10 minutes," it will simulate a manageable heat curve. If you just say "Mix reagents," it assumes a "dump" addition and may flag it as a thermal runaway risk.
@@ -112,6 +115,27 @@ If your lab is equipped with cameras and microphones, the system provides an act
   : Uses AI vision to verify you've actually set up the equipment you promised (e.g., "Is there actually an ice bath on the bench?").
 - **Acoustic Watchdog**
   : Listens for the high-frequency "hissing" or "clinking" that precedes glass failure or thermal runaway.
+
+---
+
+### 7. 🔗 科学先验与治理 (Scientific Priors & Governance)
+
+ChemConsensus 绝非仅依赖 LLM 的“幻觉”进行安全评估。系统在每个审查流程中都会进行 **强制性科学锚定**：
+
+1.  **物理机理先验**：自动运行数字孪生模拟（ASE/xTB/MACE），提取反应热、压强变化率和中间体稳定性，将其注入所有专家的提示词中。
+2.  **实验文献先验**：通过 `LiteratureMiner` 工具实时检索学术文献和安全数据库（如 PubChem），提取实验验证的化学性质（如闪点、毒性阈值）作为审查依据。
+
+---
+
+## 🛠️ 资源与治理 (Governance & Resources)
+
+### 代币计量器 (Token Meter)
+系统侧边栏内置了高精度的代币追踪器，实时显示当前 Session 的 API 消耗与预测成本。
+
+### 方案模板库 (Template Persistence)
+通过安全验证的合成方案可以一键保存为标准模板。这些模板存储在配置指定的 `data/templates` 目录中，确保了实验室流程的标准化与可重复性。
+- **Token Meter**: Displays real-time API cost and token usage in the sidebar.
+- **Template Persistence**: Custom synthesis plans can be saved as "Safety Templates" for rapid reuse and laboratory standardization.
 
 ---
 

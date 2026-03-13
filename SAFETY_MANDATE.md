@@ -19,7 +19,8 @@ ChemConsensus protects the lab through three distinct, overlapping layers:
 - **Hard Block**: If a "Mechanistic Veto" is triggered, the AI cannot argue its way out. The plan is terminated immediately.
 
 ### 2. ADVERSARIAL CONSENSUS (Expert Debate)
-- **Diversity of Thought**: Your plan is simultaneously reviewed by a Toxicologist, Chemical Engineer, and Red-Team Agent. 
+- **Diversity of Thought**: Your plan is simultaneously reviewed by a Toxicologist, Chemical Engineer, Ethical Reviewer, and Adversarial Auditor. 
+- **Scientific Anchoring**: All experts are forced to ground their critiques in **Mechanistic Priors** (Physics) and **Experimental Priors** (Literature).
 - **Conservative Bias**: The system is tuned to favor caution. A single principled objection from a specialized expert is often enough to trigger a `REJECT` or `ESCALATE` verdict.
 
 ### 3. HARDWARE KILL-SWITCH & WATCHDOG
@@ -67,7 +68,7 @@ By deploying this system, the research team agrees to:
 
 Chemists must remain aware of the following algorithmic limits:
 
-- **Simulation Fidelity**: Our Digital Twin utilizes semi-empirical models (xTB). While highly accurate for small-to-medium molecules, **high-viscosity polymers or complex slurry flows** may yield higher uncertainty.
-- **Synergistic Edge Cases**: While we catch known dangerous combinations (e.g., Acids + Cyanides), the infinite combination of reagents means **novel synergistic risks** should always be approached with manual oversight.
+- **Simulation Fidelity**: Our Digital Twin utilizes high-fidelity models (ASE/xTB). While extremely robust, **high-viscosity polymers or complex slurry flows** may yield higher uncertainty.
+- **Synergistic Edge Cases**: While we catch known dangerous combinations via Literature Mining and PubChem, the infinite combination of reagents means **novel synergistic risks** should always be approached with manual oversight.
 
 **Status: Audit-Ready. Physics-Parametric. Watchdog-Verified.**
