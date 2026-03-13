@@ -20,25 +20,39 @@ def main():
     # viz-config
     subparsers.add_parser("viz-config", help="Visualize core governance and routing parameters")
 
+    # config-lint
+    subparsers.add_parser("config-lint", help="Strict physical consistency check for configurations")
+
     args = parser.parse_args()
 
     # Determine config directory
     root = Path(__file__).resolve().parent.parent.parent
     config_dir = root / "data" / "physics"
 
-    guardian = SchemaGuardian(config_dir)
+    from chemconsensus.config.hub import ConfigHub
+    hub = ConfigHub(config_dir)
 
     if args.command == "check-config":
-        data, valid = guardian.load_and_validate()
-        console.print(guardian.get_report())
-        if not valid:
+        try:
+            config = hub.reload()
+            console.print("✅ [green]Configuration files are syntactically valid.[/]")
+        except Exception as e:
+            console.print(f"❌ [red]Configuration syntax error: {e}[/]")
+            sys.exit(1)
+
+    elif args.command == "config-lint":
+        try:
+            hub.reload()
+            console.print("✅ [green]Physical consistency check passed.[/]")
+            console.print("  - Exotherm limit vs Ambient: OK")
+            console.print("  - Micro vs Macro limits: OK")
+        except Exception as e:
+            console.print(f"❌ [red]Physical consistency check failed: {e}[/]")
             sys.exit(1)
 
     elif args.command == "viz-config":
-        data, valid = guardian.load_and_validate()
-        if not valid:
-            console.print("[red]Cannot visualize invalid configuration. Run 'check-config' for details.[/]")
-            sys.exit(1)
+        config = hub.reload()
+        data = config.model_dump()
 
         # Visualize Routing Parameters
         routing = data.get("routing_parameters", {})

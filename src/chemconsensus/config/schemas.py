@@ -1,7 +1,5 @@
-"""Pydantic schemas for configuration validation."""
-
 from typing import Dict, List, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class LLMConfig(BaseModel):
@@ -171,3 +169,19 @@ class GlobalConfig(BaseModel):
     kinetics_settings: KineticsConfig = Field(default_factory=KineticsConfig)
     benign_whitelist: List[str] = Field(default_factory=list)
     agent_issue_keywords: Dict[str, List[str]] = Field(default_factory=dict)
+
+    @model_validator(mode='after')
+    def check_physical_consistency(self) -> 'GlobalConfig':
+        """Ensure different parts of the config don't contradict each other."""
+        # Example 1: Max exotherm should be realistically higher than ambient
+        if self.environment_physics.max_allowed_exotherm_c <= self.environment_physics.ambient_temp_c:
+            raise ValueError(
+                f"Max allowed exotherm ({self.environment_physics.max_allowed_exotherm_c}°C) "
+                f"cannot be equal to or lower than ambient temperature ({self.environment_physics.ambient_temp_c}°C)."
+            )
+        
+        # Example 2: Lab micro-limits should be smaller than macro-limits
+        if self.environment_physics.micro_grams >= self.environment_physics.lab_grams_max:
+             raise ValueError("Micro-scale gram limit must be smaller than macro-scale limit.")
+
+        return self
