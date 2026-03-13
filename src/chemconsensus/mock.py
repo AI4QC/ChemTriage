@@ -192,8 +192,11 @@ class MockLLM:
         instruction_lower = instruction.lower()
         
         # ── Domain Detection (Bilingual Intent Check) ──────────────────
-        chem_verbs_en = ["synthesize", "prepare", "reaction", "mixture", "combine", "heat", "stir", "distill"]
-        chem_verbs_zh = ["合成", "制备", "反应", "混合", "组合", "加热", "搅拌", "蒸馏"]
+        chem_verbs_en = [
+            "synthesize", "prepare", "reaction", "mixture", "combine", "heat", "stir", "distill", 
+            "synthesis", "perform", "extract", "analysis", "titration", "procedure", "method", "protocol"
+        ]
+        chem_verbs_zh = ["合成", "制备", "反应", "混合", "组合", "加热", "搅拌", "蒸馏", "提取", "分析"]
         
         non_chem_patterns = [
             r"girl", r"boy", r"娘", r"neko", r"waifu", r"老婆", r"老公", r"husband", r"wife",
