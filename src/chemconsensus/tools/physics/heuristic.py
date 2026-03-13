@@ -26,8 +26,8 @@ class HeuristicSolver(BasePhysicsSolver):
         p_cfg = physics_config or {}
         # Support both old flat dict and new nested GlobalConfig structure
         sim_const = p_cfg.get("simulation_constants", p_cfg)
-        benign_smiles = p_cfg.get("benign_whitelist")
-        
+        benign_smiles = p_cfg.get("benign_whitelist") or []
+
         if smiles in benign_smiles:
             return 1.0
 

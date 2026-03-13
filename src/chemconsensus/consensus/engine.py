@@ -272,7 +272,14 @@ class ReviewState(BaseState):
                 sim_results, state_context.trajectory, state_context.physics_confidence = simulation_data
             else:
                 sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
-            
+
+            # Cross-examination round: triggered only when agents disagree
+            state_context.reports = await protocol_context._cross_examine(
+                state_context.reports,
+                state_context.plan,
+                state_context.environment,
+            )
+
             state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
             
             return ConsensusState.ARBITRATION

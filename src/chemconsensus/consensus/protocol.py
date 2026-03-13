@@ -550,8 +550,11 @@ class ConsensusProtocol:
         penalized_scores = []
         for r in reports:
             w = weights.get(r.agent_name, def_w)
-            # If weight > 1.0, low confidence is amplified (penalized harder)
-            # If weight < 1.0, low confidence is mitigated
+            # If weight > 1.0, low confidence is amplified (penalized harder):
+            # subtract the weighted "uncertainty" from 1.0 so that higher-weight
+            # agents with low confidence drag the score DOWN more aggressively.
+            penalized = 1.0 - w * (1.0 - r.confidence_score)
+            penalized_scores.append(max(0.0, penalized))
         min_confidence = min(penalized_scores, default=1.0)
 
         # Phase 3: Entropy-driven Weight Scaling (De-biasing)
@@ -594,6 +597,93 @@ class ConsensusProtocol:
         return self.decision_engine.apply_twa(
             decision, reasoning, alert_msg, merged_report, weighted_conf, physics_confidence
         )
+
+    async def _cross_examine(
+        self,
+        reports: list[SafetyReport],
+        plan: Any,
+        environment: Any,
+    ) -> list[SafetyReport]:
+        """Run a cross-examination round when committee members disagree.
+
+        Triggered only when at least two agents' risk assessments differ by
+        >= ``disagreement_threshold`` levels (configurable, default 2).
+
+        Currently invokes the AdversarialAuditorAgent with the full set of
+        Round 1 reports so it can challenge the reasoning of all agents.
+        The auditor's report is appended to the report list before merging.
+
+        Future work: allow individual dissenting agents to see each other's
+        reports and produce rebuttals (requires BaseAgent interface change).
+
+        Returns the original reports plus the auditor's critique (if any).
+        """
+        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
+        if not p_params.get("cross_examination_enabled", False):
+            return reports
+
+        if len(reports) < 2:
+            return reports
+
+        # Determine if there is meaningful disagreement
+        risk_order = {"low": 0, "medium": 1, "high": 2, "critical": 3}
+        risk_levels = []
+        for r in reports:
+            val = r.overall_risk.value if hasattr(r.overall_risk, "value") else str(r.overall_risk).lower()
+            risk_levels.append(risk_order.get(val, 0))
+
+        threshold = int(p_params.get("disagreement_threshold", 2))
+        spread = max(risk_levels) - min(risk_levels)
+
+        if spread < threshold:
+            await self.log(
+                f"  [Cross-Exam] Skipped: risk spread {spread} < threshold {threshold}.",
+                style="dim",
+            )
+            return reports
+
+        await self.log(
+            f"  [Cross-Exam] Disagreement detected (spread={spread}). Launching adversarial review.",
+            style="bold yellow",
+        )
+
+        # Find the adversarial auditor in the committee
+        auditor = next(
+            (a for a in self.safety_committee if a.agent_key == "adversarial_auditor"),
+            None,
+        )
+
+        reports_json = "\n\n".join(
+            r.model_dump_json(indent=2, exclude={"raw_response"}) for r in reports
+        )
+        plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
+        env_str = str(environment) if environment else "Standard Lab"
+
+        if auditor is not None:
+            try:
+                auditor_report = await auditor.arun(
+                    synthesis_plan_json=plan_json,
+                    previous_reports_json=reports_json,
+                    environment_context=env_str,
+                )
+                reports.append(auditor_report)
+                await self.log(
+                    f"  [Cross-Exam] Adversarial Auditor added {len(auditor_report.issues)} challenges.",
+                    style="yellow",
+                )
+            except Exception as exc:
+                await self.log(
+                    f"  [Cross-Exam] Adversarial Auditor failed: {exc}",
+                    style="red",
+                )
+
+        # Annotate original reports with cross-examination metadata
+        for r in reports:
+            if not hasattr(r, "metadata") or r.metadata is None:
+                r.metadata = {}
+            r.metadata["cross_examined"] = True
+
+        return reports
 
     def _update_reputations(self, reports: list[SafetyReport], final_decision: ConsensusDecision, physics_confidence: Optional[PhysicsConfidence] = None):
         """Phase 46: Update agent reputation (Delegated to ReputationManager)."""

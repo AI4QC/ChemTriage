@@ -308,7 +308,18 @@ class BaseAgent(ABC):
                     temperature=temperature,
                 )
                 result = response.content[0].text
-                self.log(f"Response received ({len(result)} chars).")
+
+                if hasattr(response, 'usage') and response.usage:
+                    pt = response.usage.input_tokens or 0
+                    ct = response.usage.output_tokens or 0
+                    self.total_prompt_tokens += pt
+                    self.total_completion_tokens += ct
+                    self.total_tokens += pt + ct
+                    self.api_calls += 1
+                    self.log(f"Response received ({len(result)} chars). Tokens: {pt} prompt, {ct} completion.")
+                else:
+                    self.api_calls += 1
+                    self.log(f"Response received ({len(result)} chars).")
                 return result
             except Exception as exc:
                 if anthropic and isinstance(exc, (anthropic.APIConnectionError, anthropic.RateLimitError)):
