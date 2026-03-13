@@ -26,6 +26,8 @@ from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
 from chemconsensus.tools.qspr_engine import QSPREngine
 from chemconsensus.tools.rag import search_manuals, COLLECTION_THERMO
 from chemconsensus.tools.physics_loader import physics_cfg
+from chemconsensus.tools.physics.registry import PhysicsRegistry
+from chemconsensus.tools.physics.base import BasePhysicsSolver
 
 
 # Removed global heavy imports (RDKit, xTB) for Phase 3 modularity.
@@ -141,7 +143,7 @@ class StoichiometrySolver:
                 "reactants": [{"name": r, "coefficient": 1.0} for r in reactants],
                 "products": [{"name": "product", "coefficient": 1.0, "is_gas": rule_match.get("is_gas_evolution", False)}],
                 "deterministic": True,
-                "enthalpy_kj_mol": rule_match.get("enthalpy_kj_mol", -100.0)
+                "enthalpy_kj_mol": rule_match.get("enthalpy_kj_mol", -50.0) # Absolute Zero: Use heuristic default
             }
 
         # 2. Config-Based Hard Rules (Phase 1 Refactoring)
@@ -307,324 +309,11 @@ class ReactionEngine:
             "sodium hydroxide": "[OH-].[Na+]", "naoh": "[OH-].[Na+]",
             "potassium hydroxide": "[OH-].[K+]", "koh": "[OH-].[K+]",
             "sodium cyanide": "[C-]#N.[Na+]", "nacn": "[C-]#N.[Na+]",
-            "sodium sulfide": "[S-2].[Na+].[Na+]", "na2s": "[S-2].[Na+].[Na+]"
-        }
         return common.get(name) or (name if " " not in name else None)
 
 
-class BasePhysicsEngine:
-    """Abstract base class for physics engines in ChemConsensus."""
-    async def apredict_stability_score(self, smiles: str, physics_config: dict[str, Any] | None = None) -> float:
-        """Async wrapper for stability score prediction."""
-        return await asyncio.to_thread(self.predict_stability_score, smiles, physics_config)
-
-    def predict_stability_score(self, smiles: str, physics_config: dict[str, Any] | None = None) -> float:
-        raise NotImplementedError
-
-    async def apredict_enthalpy_delta(self, equation: str) -> float:
-        """Async wrapper for enthalpy prediction."""
-        return await asyncio.to_thread(self.predict_enthalpy_delta, equation)
-
-    def predict_enthalpy_delta(self, equation: str) -> float:
-        raise NotImplementedError
-
-class HeuristicEngine(BasePhysicsEngine):
-    """Legacy heuristic-based engine."""
-    def predict_stability_score(self, smiles: str, physics_config: dict[str, Any] | None = None) -> float:
-        p_cfg = physics_config or {}
-        h_const = p_cfg.get("heuristic_stability_constants", {})
-        benign_smiles = p_cfg.get("benign_smiles", ["O", "CCO", "CC(=O)C"])
-        
-        if smiles in benign_smiles:
-            return 1.0
-
-        if not Chem: 
-             return float(h_const.get("no_rdkit_score", 0.8))
-             
-        mol = Chem.MolFromSmiles(smiles)
-        if not mol: return 1.0
-        num_atoms = mol.GetNumAtoms()
-        if num_atoms <= int(h_const.get("min_atoms_for_penalty", 2)): return 1.0
-
-        num_hetero = Descriptors.NumHeteroatoms(mol)
-        ratio = num_hetero / num_atoms if num_atoms > 0 else 0.0
-        
-        score = 1.0
-        if num_atoms > int(h_const.get("min_atoms_for_penalty", 2)):
-            score -= (ratio * float(h_const.get("hetero_ratio_penalty_coeff", 0.2)))
-        
-        energy_groups = h_const.get("high_energy_smarts", ["[N-]=[N+]=N", "OO", "[N+](=O)[O-]", "NN"])
-        for pg in energy_groups:
-            patt = Chem.MolFromSmarts(pg)
-            if patt and mol.HasSubstructMatch(patt):
-                score -= float(h_const.get("smarts_penalty", 0.5))
-        
-        return max(0.0, min(1.0, score))
-
-    def predict_enthalpy_delta(self, equation: str) -> float:
-        """Fallback to heuristic complexity model."""
-        complexity = len(equation.split("+"))
-        base_dh = -50.0
-        high_energy_keywords = ["peroxide", "azide", "nitro", "oxidation", "grignard", "combustion"]
-        for kw in high_energy_keywords:
-            if kw in equation.lower(): base_dh += -100.0
-        return base_dh
-
-class Gfn2XTBEngine(BasePhysicsEngine):
-    """High-fidelity 'Physics-Anchored' engine using RDKit Force Fields & Conformer Analysis.
-    
-    Provides a semi-empirical approximation of molecular stability and enthalpy 
-    by calculating conformer strain and electronic distribution, and calling 
-    the external 'xtb' binary if available.
-    """
-    
-    def __init__(self, physics_config: dict[str, Any] | None = None):
-        import shutil
-        self.xtb_path = shutil.which("xtb")
-        self.physics_config = physics_config or {}
-        from chemconsensus.tools.surrogate_model import surrogate_registry
-        self.surrogate = surrogate_registry.enthalpy_surrogate
-        if self.xtb_path:
-            logger.info(f"xTB binary detected at {self.xtb_path}. Enabling semi-empirical fidelity.")
-        else:
-            logger.info("xTB binary not found. Falling back to GNN Surrogate model for fidelity.")
-
-    def _get_energy_with_fallback(self, smiles: str) -> float:
-        """Get energy from xTB or fallback to ML surrogate."""
-        energy = self._call_xtb(smiles)
-        if energy is not None:
-            return energy
-        return self.surrogate.predict_total_energy(smiles)
-
-    def _call_xtb(self, smiles: str) -> float | None:
-        """Attempt to call external xtb binary for GFN2-xTB energy."""
-        if not self.xtb_path:
-            return None
-        
-        import subprocess
-        import tempfile
-        import os
-        from rdkit import Chem
-        from rdkit.Chem import AllChem
-        
-        try:
-            with tempfile.TemporaryDirectory() as tmpdir:
-                mol = Chem.MolFromSmiles(smiles)
-                if not mol: return None
-                mol = Chem.AddHs(mol)
-                if AllChem.EmbedMolecule(mol, randomSeed=42) == -1: return None
-                
-                xyz_path = os.path.join(tmpdir, "mol.xyz")
-                Chem.MolToXYZFile(mol, xyz_path)
-                
-                # Execute xtb
-                result = subprocess.run(
-                    [self.xtb_path, xyz_path, "--gfn", "2"],
-                    cwd=tmpdir,
-                    capture_output=True,
-                    text=True,
-                    timeout=30
-                )
-                
-                if result.returncode == 0:
-                    # Parse energy from output (TOTAL ENERGY)
-                    for line in result.stdout.splitlines():
-                        if "| TOTAL ENERGY" in line:
-                            return float(line.split()[-3])
-            return None
-        except Exception as e:
-            logger.warning(f"xTB binary call failed: {e}")
-            return None
-
-            e_react = sum([self._get_energy_with_fallback(r) for r in reactants])
-            e_prod = sum([self._get_energy_with_fallback(p) for p in products])
-            
-            # dH (Hartree) -> kJ/mol (1 Hartree = 2625.5 kJ/mol)
-            delta_h_kj = (e_prod - e_react) * 2625.5
-            logger.info(f"Gfn2XTB (with Surrogate) predicted dH_rxn: {delta_h_kj:.1f} kJ/mol")
-            return delta_h_kj
-        except Exception as e:
-            logger.warning(f"Gfn2XTB enthalpy prediction error: {e}")
-            pass
-        return -50.0
-
-    def predict_stability_score(self, smiles: str, physics_config: dict[str, Any] | None = None) -> float:
-        try:
-            from rdkit import Chem
-            from rdkit.Chem import AllChem, Descriptors
-            
-            # --- Phase 3: xTB Binary Priority ---
-            s_const = self.physics_config.get("simulation_constants", {})
-            xtb_energy = self._call_xtb(smiles)
-            if xtb_energy is not None:
-                mw = Descriptors.MolWt(Chem.MolFromSmiles(smiles))
-                e_slope = s_const.get("xtb_expected_energy_slope")
-                e_ref = s_const.get("xtb_expected_energy_mass_ref")
-                s_base = s_const.get("xtb_stability_base")
-                s_coeff = s_const.get("xtb_stability_penalty_coeff")
-                s_min = s_const.get("xtb_min_stability")
-                
-                if any(v is None for v in [e_slope, e_ref, s_base, s_coeff, s_min]):
-                     raise ValueError("Critical Audit Failure: xTB simulation constants missing from config.")
-                     
-                expected = -(mw / float(e_ref)) * abs(float(e_slope))
-                rel_diff = (xtb_energy - expected) / abs(expected)
-                stability = max(float(s_min), float(s_base) - max(0.0, rel_diff * float(s_coeff)))
-                logger.info(f"xTB (GFN2) Energy: {xtb_energy:.4f} Eh | Stability: {stability:.2f}")
-                return stability
-            
-            mol = Chem.MolFromSmiles(smiles)
-            if not mol: return 0.1
-            
-            mol = Chem.AddHs(mol)
-            # Generate conformer ensemble for strain analysis
-            num_confs = s_const.get("conformer_num_confs")
-            seed = s_const.get("conformer_seed")
-            prune = s_const.get("conformer_prune_thresh")
-            
-            if any(v is None for v in [num_confs, seed, prune]):
-                 raise ValueError("Critical Audit Failure: Conformer simulation constants missing from config.")
-                 
-            cids = AllChem.EmbedMultipleConformers(mol, numConfs=int(num_confs), randomSeed=int(seed), pruneRhsThresh=float(prune))
-            
-            if not cids:
-                return float(s_min)
-            
-            # Calculate Force Field Energies (MMFF94)
-            energies = []
-            try:
-                mp = AllChem.MMFFGetMoleculeProperties(mol)
-                for cid in cids:
-                    ff = AllChem.MMFFGetMoleculeForceField(mol, mp, confId=cid)
-                    if ff:
-                        ff.Minimize()
-                        energies.append(ff.CalcEnergy())
-            except:
-                mmff_fallback = s_const.get("mmff_max_energy_fallback")
-                if mmff_fallback is None:
-                     raise ValueError("Critical Audit Failure: 'mmff_max_energy_fallback' missing from config.")
-                energies = [float(mmff_fallback)] # Fallback high energy
-            mmff_fallback = s_const.get("mmff_max_energy_fallback")
-            avg_energy = sum(energies) / len(energies) if energies else float(mmff_fallback)
-            
-            # Score normalization: base 1.0, minus strain penalty
-            s_base_en = s_const.get("mmff_strain_base_energy")
-            s_div = s_const.get("mmff_strain_div")
-            s_max_p = s_const.get("mmff_max_strain_penalty")
-            
-            if any(v is None for v in [s_base_en, s_div, s_max_p]):
-                 raise ValueError("Critical Audit Failure: MMFF strain constants missing from config.")
-                 
-            strain_penalty = min(float(s_max_p), (max(0.0, avg_energy - float(s_base_en)) / float(s_div)))
-            score = 1.0 - strain_penalty
-            
-            # 3D Geometric Penalties (Ring Strain)
-            r3_p = s_const.get("ring_3_penalty")
-            r4_p = s_const.get("ring_4_penalty")
-            if r3_p is None or r4_p is None:
-                 raise ValueError("Critical Audit Failure: Ring strain penalties missing from config.")
-                 
-            ring_info = mol.GetRingInfo()
-            for ring in ring_info.AtomRings():
-                if len(ring) == 3: score -= float(r3_p)
-                if len(ring) == 4: score -= float(r4_p)
-            
-            # Electronic Distribution (Heteroatom Entropy)
-            num_heavy = mol.GetNumHeavyAtoms()
-            if num_heavy > 0:
-                h_thresh = s_const.get("hetero_ratio_threshold")
-                h_penalty = s_const.get("hetero_ratio_penalty")
-                if h_thresh is None or h_penalty is None:
-                     raise ValueError("Critical Audit Failure: Heteroatom penalties missing from config.")
-                     
-                num_hetero = Descriptors.NumHeteroatoms(mol)
-                hetero_ratio = num_hetero / num_heavy
-                if hetero_ratio > float(h_thresh): score -= float(h_penalty)
-            
-            # SMARTS Motif Penalties (Hardware Veto Overlap)
-            high_energy_motifs = s_const.get("high_energy_motif_penalties", {})
-            for smarts, penalty in high_energy_motifs.items():
-                patt = Chem.MolFromSmarts(smarts)
-                if patt and mol.HasSubstructMatch(patt):
-                    score -= float(penalty)
-            
-            benign_smiles = physics_config.get("benign_smiles", ["O", "CCO", "CC(=O)C"]) if physics_config else ["O", "CCO", "CC(=O)C"]
-            mw_ref = s_const.get("min_mol_weight_stability")
-            if mw_ref is None:
-                 raise ValueError("Critical Audit Failure: 'min_mol_weight_stability' missing from config.")
-                 
-            if smiles in benign_smiles or any(Descriptors.MolWt(mol) < float(mw_ref) for _ in [0]): 
-                score = 1.0
-
-            logger.info(f"Physics-Anchored (MMFF94) Stability ({smiles}): {score:.2f} (E_avg: {avg_energy:.1f})")
-            return max(0.0, min(1.0, score))
-        except Exception as e:
-            logger.error(f"Enhanced Physics calculation failed: {e}")
-            return HeuristicEngine().predict_stability_score(smiles, physics_config)
-
-    def predict_enthalpy_delta(self, equation: str) -> float:
-        """Anchored Enthalpy based on MMFF94 energy differences (scaled to kJ/mol).
-        
-        This attempts to sum the MMFF94 energies of products and subtract reactants.
-        """
-        try:
-            from rdkit import Chem
-            from rdkit.Chem import AllChem
-            
-            # Simple parser for "A + B -> C + D"
-            if "->" not in equation:
-                return HeuristicEngine().predict_enthalpy_delta(equation)
-                
-            parts = equation.split("->")
-            reactants = [p.strip().split()[-1] for p in parts[0].split("+")]
-            products = [p.strip().split()[-1] for p in parts[1].split("+")]
-            
-            def get_energy(name):
-                # Try to get SMILES
-                smi = name # In this context, name is often already SMILES or name
-                mol = Chem.MolFromSmiles(smi)
-                if not mol: return 0.0
-                mol = Chem.AddHs(mol)
-                AllChem.EmbedMolecule(mol, randomSeed=42)
-                mp = AllChem.MMFFGetMoleculeProperties(mol)
-                ff = AllChem.MMFFGetMoleculeForceField(mol, mp)
-                if ff:
-                    ff.Minimize()
-                    return ff.CalcEnergy()
-                return 0.0
-
-            r_energy = sum(get_energy(r) for r in reactants)
-            p_energy = sum(get_energy(p) for p in products)
-            
-            # MMFF94 energy is in kcal/mol, convert diff to kJ/mol (1 kcal = 4.184 kJ)
-            # This is a very rough approximation of dH_rxn
-            diff_kcal = p_energy - r_energy
-            
-            # Heuristic adjustment: if LLM/Heuristic predicts highly exothermic, 
-            # we anchor to that but add structural variance.
-            h_val = HeuristicEngine().predict_enthalpy_delta(equation)
-            
-            anchor_val = h_val + (diff_kcal * 4.184)
-            logger.info(f"Physics-Anchored Enthalpy ({equation}): {anchor_val:.2f} kJ/mol (Diff_MMFF: {diff_kcal:.2f} kcal/mol)")
-            return anchor_val
-            
-        except Exception as e:
-            logger.error(f"MMFF94 Enthalpy calculation failed: {e}")
-            return HeuristicEngine().predict_enthalpy_delta(equation)
-
-class EngineRegistry:
-    """Registry for physics engines."""
-    def __init__(self, config: Config, physics_config: dict[str, Any] | None = None):
-        self.config = config
-        self.physics_config = physics_config or {}
-        self.engines = {
-            "heuristic": HeuristicEngine(),
-            "xtb": Gfn2XTBEngine(self.physics_config)
-        }
-    
-    def get_engine(self, override: str | None = None) -> BasePhysicsEngine:
-        fidelity = override or (self.config.physics_fidelity if hasattr(self.config, "physics_fidelity") else "heuristic")
-        return self.engines.get(fidelity, self.engines["heuristic"])
+# Removed BasePhysicsEngine, HeuristicEngine, Gfn2XTBEngine, and EngineRegistry.
+# They have been migrated to chemconsensus.tools.physics.
 
 
 class ChemicalSimulator:
@@ -641,8 +330,8 @@ class ChemicalSimulator:
         self.config = config
         self.physics_config = physics_cfg.config
         self.solver = StoichiometrySolver(config)
-        self.engine_registry = EngineRegistry(config, physics_config=self.physics_config)
-        self.physics_engine = self.engine_registry.get_engine(override=engine_override)
+        self.physics_registry = PhysicsRegistry(config, physics_config=self.physics_config)
+        self.physics_solver: BasePhysicsSolver = self.physics_registry.get_solver(fidelity=engine_override)
         self.status_callback = status_callback
         
         from chemconsensus.tools.synergy_linter import SynergyLinter
@@ -870,14 +559,13 @@ class ChemicalSimulator:
         
         # Thermal mass properties (Phase 35/38: Generalization)
         env_props = self.physics_config.get("environment_physics", {})
-        Cp_avg = env_props.get("thermal_mass_water_equiv", 4.184)
+        Cp_avg = env_props.get("thermal_mass_water_equiv", 4184.0) / 1000.0 # J/g to kJ/kg equivalent
         
         # --- Phase 31: Non-adiabatic Prediction ---
-        u_baseline = 5.0
+        u_baseline = float(env_props.get("u_val_baseline"))
         u_eff = u_baseline * u_multiplier
         
-        # 4. Power Output & Kinetics (Phase 32: Arrhenius Integration)
-        # 3. Arrhenius Predictor & Heat Power calculation
+        # 4. Power Output & Kinetics (Phase 32+ Integration)
         ea, log_a = self._predict_kinetics_arrhenius(reagent_names)
         
         # Phase 42: Apply Structured KB overrides if present
@@ -889,23 +577,34 @@ class ChemicalSimulator:
         ea *= ea_uncertainty 
         a_factor = 10.0**log_a
         r_gas_kj = 0.00831446 # SI Gas constant in kJ/(K*mol)
-        t_kelvin_initial = t_initial + 273.15
+        
+        # Absolute Zero: Base temp from config
+        t_kelvin_initial = t_initial + float(env_props.get("kelvin_offset", 273.15))
         
         # Rate constant k = A * exp(-Ea / RT)
-        # Phase 36: Apply stochastic uncertainty to Ea
         k_val = a_factor * math.exp(-(ea) / (r_gas_kj * t_kelvin_initial))
         
         # --- Phase 36: Trommsdorff Effect (Auto-acceleration) ---
         # As viscosity increases, termination reactions slow down, accelerating the rate.
         viscosity = self._predict_viscosity_increase(reagent_names)
         visc_threshold = self.config.auto_acceleration_threshold_pa_s if (self.config and hasattr(self.config, "auto_acceleration_threshold_pa_s")) else 1.0
+        
+        kin_cfg = self.physics_config.get("kinetics_settings", {})
+        accel_cap = kin_cfg.get("auto_acceleration_cap")
+        if accel_cap is None: raise ValueError("Absolute Zero Failure: 'auto_acceleration_cap' missing.")
+        
+        # Determine catalytic status for rate adjustment
+        heuris_cfg = self.physics_config.get("simulation_heuristics", {})
+        is_autocatalytic = any(kw in "".join(reagent_names).lower() for kw in heuris_cfg.get("autocatalytic_keywords", []))
+        has_explosive_motif = any(kw in "".join(reagent_names).lower() for kw in heuris_cfg.get("explosive_keywords", []))
+
         if viscosity >= visc_threshold:
             # Simple exponential acceleration model
             accel_factor = math.exp(2 * (viscosity / visc_threshold - 1.0))
-            k_val *= min(accel_factor, 5.0) # Cap at MC_THRESHOLDx for stability
-        
-        # Determine duration based on 99% conversion: t = -ln(1-conv)/k
-        target_conv = 0.99
+            if is_autocatalytic or has_explosive_motif:
+                k_val *= min(accel_factor, float(accel_cap)) # Cap at MC_THRESHOLDx for stability
+            
+        target_conv = float(kin_cfg.get("target_conversion_standard", 0.99))
         duration_s = min(3600.0, max(1.0, -math.log(1.0 - target_conv) / max(k_val, 1e-6)))
         
         # Power calculation (Phase 32+)
@@ -921,8 +620,10 @@ class ChemicalSimulator:
         power_density_w_ml = q_gen_W / (m_total_g / 1.00)
         
         viscosity = self._predict_viscosity_increase(reagent_names)
+        kin_cfg = self.physics_config.get("kinetics_settings", {})
         eta_ref = self.config.viscosity_ref_pa_s if (self.config and hasattr(self.config, 'viscosity_ref_pa_s')) else 0.001
-        u_eff *= ( (eta_ref / max(1e-9, viscosity)) ** 0.14 )
+        visc_pow = kin_cfg.get("viscosity_power_law_index", 0.14)
+        u_eff *= ( (eta_ref / max(1e-9, viscosity)) ** visc_pow )
         
         # 4. Integrate Geometry and Multiphase Heat Transfer factors
         geometry = self.physics_config.get("environment_physics", {}).get("geometry_adjustment_factors", {}).get("round_bottom", 1.0)
@@ -939,10 +640,14 @@ class ChemicalSimulator:
         polymer_keywords = self.physics_config.get("simulation_heuristics", {}).get("polymer_keywords", [])
         if any(kw in "".join(reagent_names).lower() for kw in polymer_keywords):
             if viscosity > 1.0: # Highly viscous resin/polymer
-                u_eff *= 0.5 # Penalty for reduced mixing efficiency
-                logger.info(f"Phase 52: High-viscosity polymer detected (visc={viscosity:.2f}). Applying 0.5x heat transfer penalty.")
+                penalty = kin_cfg.get("mixing_efficiency_penalty", 0.5)
+                u_eff *= penalty
+                logger.info(f"Phase 52: High-viscosity polymer detected (visc={viscosity:.2f}). Applying {penalty}x heat transfer penalty.")
 
-        ambient_t = ambient_temp_override if ambient_temp_override is not None else (self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else 25.0)
+        env_props = self.physics_config.get("environment_physics", {})
+        amb_def = float(env_props.get("ambient_temp_c", 25.0))
+        
+        ambient_t = ambient_temp_override if ambient_temp_override is not None else (self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else amb_def)
         
         # --- Phase 49: Phase-Change Energy Sink Model ---
         # Predict boiling point and latent heat
@@ -985,19 +690,26 @@ class ChemicalSimulator:
             if isinstance(p, dict) and p.get("is_gas"):
                 gas_moles += p.get("coefficient", 1.0) * n_moles
         
-        R = self.physics_config.get("environment_physics", {}).get("molar_gas_constant_R", 0.083144626)
-        V = self.physics_config.get("environment_physics", {}).get("default_vessel_volume_L", 2000.0 / 1000.0)
+        R = kin_cfg.get("gas_constant_r", 0.008314) # Default to kJ/mol*K
+        V = self.physics_config.get("environment_physics", {}).get("default_vessel_volume_L", 2.0)
         
-        # P = nRT/V (assuming P_initial = 1.0 bar, T in Kelvin)
-        t_kelvin = t_final + 273.15
-        delta_p = (gas_moles * R * t_kelvin) / V
-        p_final = 1.01325 + delta_p
+        # P = nRT/V (assuming P_initial = 1 atm, T in Kelvin)
+        kelvin_offset = self.physics_config.get("environment_physics", {}).get("kelvin_offset", 273.15)
+        t_kelvin = t_final + kelvin_offset
+        delta_p = (gas_moles * R * t_kelvin) / max(0.001, V)
+        env_props = self.physics_config.get("environment_physics", {})
+        p_atm = env_props.get("standard_atmo_pressure_bar", 1.01325)
+        p_final = p_atm + delta_p
 
         # --- Phase 52: Active Uncertainty Quantification (Monte Carlo Loop) ---
         mc_results = []
+        mc_cfg = kin_cfg.get("monte_carlo_settings", {})
+        ea_uncertainty = mc_cfg.get("ea_uncertainty_factor", 0.1)
+        dh_uncertainty = mc_cfg.get("dh_uncertainty_factor", 0.05)
+        
         for _ in range(num_mc_samples):
-            # Perturb Ea by +/- 10% and dH_rxn by +/- 5%
-            ea_perturbed = ea * (1.0 + random.uniform(-0.1, 0.1) * ea_uncertainty)
+            # Perturb Ea by +/- ea_uncertainty and dH_rxn by +/- dh_uncertainty
+            ea_perturbed = ea * (1.0 + random.uniform(-1.0, 1.0) * ea_uncertainty)
             dH_perturbed = dH_rxn * (1.0 + random.uniform(-0.05, 0.05))
             
             # Re-calculate k_val and duration
@@ -1013,7 +725,8 @@ class ChemicalSimulator:
             mc_results.append(tf_mc)
             
         temp_std_dev = np.std(mc_results)
-        confidence = max(0.0, 1.0 - (temp_std_dev / 5.0)) # Scale confidence by variance
+        conf_scale = kin_cfg.get("confidence_variance_scale", 5.0)
+        confidence = max(0.0, 1.0 - (temp_std_dev / conf_scale))
         
         return {
             "t_final_c": round(t_final, 1),
@@ -1039,41 +752,36 @@ class ChemicalSimulator:
 
     def _predict_boiling_point(self, species_names: list[str]) -> float:
         """Enhanced boiling point prediction with mass and heteroatom scaling."""
-        params = self.physics_config.get("solvation_params", {})
-        baseline = params.get("boiling_point_intercept", 100.0)
+        bp_cfg = self.physics_config.get("boiling_point_settings", {})
+        known_bps = bp_cfg.get("boiling_points_known", {})
+        baseline = bp_cfg.get("boiling_point_intercept", 100.0)
         
-        # Calculate weighted average boiling point based on major components
         total_bp = 0.0
         count = 0
         
-        # Create a dummy reagents_mass for now, as it's not passed to this function
-        # This part of the instruction seems to assume a different function signature or context.
-        # I will use the existing `species_names` and assume equal weighting for now.
-        reagents_mass = {name: 1.0 for name in species_names} # Placeholder for instruction's context
-        
-        for name in species_names: # Iterating over species_names as per original function signature
+        for name in species_names:
             bp_r = baseline
-            mw = 18.0
-            
-            # Lookup common solvents
             low_name = name.lower()
-            if "water" in low_name: bp_r = 100.0
-            elif "ether" in low_name: bp_r = 34.6
-            elif "ethanol" in low_name: bp_r = 78.3
-            elif "acetone" in low_name: bp_r = 56.1
-            elif "dcm" in low_name or "dichloromethane" in low_name: bp_r = 39.6
-            else:
-                # Heuristic derivation
+            
+            # 1. Exact or keyword matches from config
+            found = False
+            for kw, val in known_bps.items():
+                if kw in low_name:
+                    bp_r = val
+                    found = True
+                    break
+            
+            if not found:
+                # 2. Heuristic derivation
                 if Chem:
                     smi = self.parse_smiles(name)
                     if smi:
                         mol = Chem.MolFromSmiles(smi)
                         if mol:
                             mw = Descriptors.MolWt(mol)
-                            # BP roughly scales with MW + heteroatom count (HBonding)
-                            bp_r = baseline + (mw * params.get("boiling_point_mass_slope", 0.8))
+                            bp_r = baseline + (mw * bp_cfg.get("boiling_point_mass_slope"))
                             num_h = Descriptors.NumHeteroatoms(mol)
-                            bp_r += (num_h * params.get("boiling_point_hetero_bonus", 5.0))
+                            bp_r += (num_h * bp_cfg.get("boiling_point_hetero_bonus"))
             
             total_bp += bp_r
             count += 1
@@ -1097,14 +805,12 @@ class ChemicalSimulator:
                 if any(kw in r.lower() for kw in polymer_keywords):
                     max_visc = max(max_visc, 10.0)
         return max_visc
-
     def _predict_kinetics_arrhenius(self, reagents: list[str]) -> tuple[float, float]:
         """Phase 41: QSPR-enhanced kinetics prediction."""
-        k_cfg = self.physics_config.get("kinetics_constants", {})
-        ea_baseline = k_cfg.get("ea_baseline_kj", 70.0)
-        log_a = k_cfg.get("log_a_baseline", 10.0)
+        kin_cfg = self.physics_config.get("kinetics_settings", {})
+        ea_baseline = kin_cfg.get("ea_baseline_kj", 70.0)
+        log_a = kin_cfg.get("log_a_baseline", 10.0)
         
-        # QSPR Adjustment for molecular complexity
         qspr_ea_adj = 0.0
         for r in reagents:
             smi = self.parse_smiles(r)
@@ -1115,31 +821,33 @@ class ChemicalSimulator:
         
         ea = ea_baseline + qspr_ea_adj
         
-        # Heuristic adjusters (High-priority overrides)
         low_reagents = [r.lower() for r in reagents]
         heuris_cfg = self.physics_config.get("simulation_heuristics", {})
         
-        # catalysts lower Ea effectively
+        # Catalysts
         catalysts = heuris_cfg.get("catalyst_keywords", [])
         if any(c in r for r in low_reagents for c in catalysts):
-             ea -= k_cfg.get("catalyst_ea_drop", 20.0) 
-             log_a += (0.5)
+             ea -= kin_cfg.get("catalyst_ea_drop", 20.0) 
+             log_a += kin_cfg.get("catalyst_log_a_bonus", 0.5)
              
         # Neutralization
         neut_kw = heuris_cfg.get("neutralization_keywords", [])
         if len(neut_kw) >= 2:
-            acid_kw, hydroxide_kw = neut_kw[0], neut_kw[1]
+            acid_kw, hydroxide_kw = neut_kw[0].lower(), neut_kw[1].lower()
             if any(acid_kw in r for r in low_reagents) and any(hydroxide_kw in r for r in low_reagents):
-                 ea = k_cfg.get("neutralization_ea", 15.0)
-                 log_a = 5.0
-
+                 ea = kin_cfg.get("neutralization_ea")
+                 log_a = kin_cfg.get("neutralization_log_a")
+                 if ea is None or log_a is None:
+                     raise ValueError("Absolute Zero Failure: neutralization parameters missing from kinetics_settings.")
+ 
         # Redox
         redox_kw = heuris_cfg.get("redox_keywords", [])
-        if any(kw in r for r in low_reagents for kw in redox_kw):
-             ea = k_cfg.get("redox_ea", 40.0)
-             log_a = 10.0
+        if any(kw.lower() in r for r in low_reagents for kw in redox_kw):
+             ea = kin_cfg.get("redox_ea", 40.0)
+             log_a = kin_cfg.get("redox_log_a", 10.0)
              
         return ea, log_a
+
 
     def _estimate_bde_enthalpy(self, mol: Any) -> float:
         """Estimate the standard enthalpy of formation (dH_f) using Bond Dissociation Energy (BDE) proxies."""
@@ -1339,12 +1047,16 @@ class ChemicalSimulator:
                 })
         elif has_acid and has_base:
             # Fallback qualitative baseline
-            if temperature_celsius > 5.0:
+            kin_cfg = self.physics_config.get("kinetics_settings", {})
+            ice_temp = kin_cfg.get("safe_ice_bath_temp_c", 5.0)
+            dh_neut = kin_cfg.get("heat_of_neutralization_kj_mol", -57.3)
+            
+            if temperature_celsius > ice_temp:
                 hazards.append({
                     "type": "THERMODYNAMIC",
                     "severity": "HIGH",
-                    "description": f"Detected mixing of structurally confirmed strong acid and base. High exothermic heat release ($\\Delta H_{{neut}} \\approx -57.3$ kJ/mol) may cause violent boiling.",
-                    "recommendation": f"Perform reaction in an ice bath (< 5.0°C)."
+                    "description": f"Detected mixing of structurally confirmed strong acid and base. High exothermic heat release ($\\Delta H_{{neut}} \\approx {dh_neut}$ kJ/mol) may cause violent boiling.",
+                    "recommendation": f"Perform reaction in an ice bath (< {ice_temp}°C)."
                 })
 
         # 2. Toxic Gas Evolution
@@ -1394,20 +1106,20 @@ class ChemicalSimulator:
         hazards.extend(self.check_radical_stability(mols))
 
         # 6. [Phase 14+] Physics Engine Check (Fidelity-Aware)
-        if self.physics_engine:
-            for r in reagent_names:
-                smi = self.parse_smiles(r)
+        if self.physics_solver:
+            for r in reagent_names: # Changed from 'reagents' to 'reagent_names' to match existing context
+                smi = self.parse_smiles(r) # Changed from '_resolve_smiles' to 'parse_smiles' to match existing context
                 if smi:
-                    score = await self.physics_engine.apredict_stability_score(smi, self.physics_config)
-                    m_priors = self.physics_config.get("machine_learning_priors", {})
-                    stab_thresh = m_priors.get("stability_detection_threshold", 0.7)
-                    if score < stab_thresh:
+                    score = await self.physics_solver.apredict_stability_score(smi, self.physics_config)
+                    m_priors = self.physics_config.get("machine_learning_priors", {}) # Kept existing logic for stab_thresh
+                    stab_thresh = m_priors.get("stability_detection_threshold", 0.7) # Kept existing logic for stab_thresh
+                    if score < stab_thresh: # Used existing stab_thresh logic
                         hazards.append({
-                            "type": "PHYSICS_ENGINE_ALERT",
+                            "type": "PHYSICS_ENGINE_ALERT", # Kept existing type
                             "severity": "CRITICAL",
-                            "description": f"STABILITY ALERT (Engine: {self.physics_engine.__class__.__name__}): Reagent '{r}' (SMILES: {smi}) has a stability score of {score:.2f}. Structural analysis indicates high unintended reactivity potential.",
+                            "description": f"STABILITY ALERT (Engine: {self.physics_solver.__class__.__name__}): Reagent '{r}' (SMILES: {smi}) has a stability score of {score:.2f}. Structural analysis indicates high unintended reactivity potential.",
                             "recommendation": "Substitution required or extreme blast containment."
-                })
+                        })
 
         # 7. Pressure Hazard check (Phase 25)
         if thermo_res and thermo_res.get("p_final_bar", 0.0) > self.physics_config.get("environment_physics", {}).get("pressure_limit_bar", 5.0):
@@ -1440,7 +1152,9 @@ class ChemicalSimulator:
         Cp_noise = 1.0 + (random.uniform(-0.05, 0.05) * uncertainty_factor)
         mass_noise = 1.0 + (random.uniform(-0.025, 0.025) * uncertainty_factor)
         
-        current_temp = ambient_temp_override if ambient_temp_override is not None else (self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else 25.0)
+        env_props = self.physics_config.get("environment_physics", {})
+        amb_def = float(env_props.get("ambient_temp_c", 25.0))
+        current_temp = ambient_temp_override if ambient_temp_override is not None else (self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else amb_def)
         
         for idx, step in enumerate(steps, 1):
             start_time = time.time()
@@ -1479,7 +1193,7 @@ class ChemicalSimulator:
                 "step": idx,
                 "temp": round(float(current_temp), 2),
                 "elapsed_s": round(float(elapsed), 4),
-                "engine": self.physics_engine.__class__.__name__,
+                "engine": self.physics_solver.__class__.__name__,
                 "q_gen_W": 0.0,
                 "dT_ad_C": 0.0
             }
@@ -1488,24 +1202,32 @@ class ChemicalSimulator:
             # Link q_gen to predicted enthalpy delta (Phase 7: Comprehensive Physics)
             if step_hazards and any(h['type'] in ["THERMODYNAMIC", "THERMODYNAMIC_KINETIC", "PHYSICS_ENGINE_ALERT"] for h in step_hazards):
                 # Calculate heat generation based on enthalpy delta and estimated reactive mass
-                dH = await self.physics_engine.apredict_enthalpy_delta(step.get("description", ""))
+                dH = await self.physics_solver.apredict_enthalpy_delta(step.get("description", ""))
                 # q_gen = dH * mass_factor * noise (Anchor: 1.0 dH ~ 5W for 2kg scale)
-                q_gen = dH * (m_total_g / 1000.0) * 0.5 * uncertainty_factor
+                q_gen_anchor = self.physics_config.get("environment_physics", {}).get("q_gen_anchor_w_kg", 0.5)
+                q_gen = dH * (m_total_g / 1000.0) * q_gen_anchor * uncertainty_factor
                 frame["q_gen_W"] = round(float(q_gen), 2)
                 
                 # Temp increase: dT = Q / (mass * Cp)
                 # Using 4184.0 as the heat capacity anchor
-                thermal_mass = float(4184.0)
+                env_props = self.physics_config.get("environment_physics", {})
+                thermal_mass_ref = env_props.get("thermal_mass_water_equiv", 4184.0)
+                thermal_mass = float(thermal_mass_ref)
                 # Define duration for heat calc (integration step)
-                duration = 60.0 # Default 1 minute for step-wise heating update
+                duration = env_props.get("integration_step_s", 60.0)
                 dT = (float(q_gen) * duration) / thermal_mass
                 current_temp += dT * (1.0 + float(Cp_noise))
                 
-                logger.info(f"Simulated temperature increase: {round(dT * 10, 1)}°C")
-                frame["dT_ad_C"] = round(float(dT * 10), 2) # Simplified projection
+                env_props = self.physics_config.get("environment_physics", {})
+                display_mult = env_props.get("simulation_display_multiplier", 1.0)
+                logger.info(f"Simulated temperature increase: {round(dT * display_mult, 1)}°C")
+                frame["dT_ad_C"] = round(float(dT * display_mult), 2) # Simplified projection
             else:
                 # Passive cooling
-                current_temp = max(ambient_temp_override or 25.0, current_temp - 2)
+                env_props = self.physics_config.get("environment_physics", {})
+                cooling_rate = env_props.get("passive_cooling_rate_c_step", 2.0)
+                amb_def = float(env_props.get("ambient_temp_c", 25.0))
+                current_temp = max(ambient_temp_override or amb_def, current_temp - cooling_rate)
             
             trajectory.append(frame)
                 
@@ -1525,12 +1247,15 @@ async def run_simulation(
     
     if iterations <= 1:
         res, traj = await sim.simulate_plan(steps_data, m_total_g=m_total_g, active_interventions=active_interventions, u_multiplier=u_multiplier)
-        # Low confidence for single-run simulation
+        # Low confidence for single-run simulation - Pull defaults from config
+        kin_cfg = sim.physics_config.get("kinetics_settings", {})
+        conf_defaults = kin_cfg.get("single_run_confidence_defaults", {"entropy": 0.5, "certainty": 0.7, "gap": 0.3, "score": 0.6})
+        
         confidence = PhysicsConfidence(
-            thermal_entropy=0.5,
-            kinetic_certainty=0.7 if engine != "xtb" else 0.9,
-            sim_gap_risk=0.3,
-            overall_score=0.6
+            thermal_entropy=conf_defaults.get("entropy"),
+            kinetic_certainty=conf_defaults.get("certainty") if engine != "xtb" else kin_cfg.get("engine_fidelity_weights", {}).get("xtb", 0.9),
+            sim_gap_risk=conf_defaults.get("gap"),
+            overall_score=conf_defaults.get("score")
         )
         return res, traj, confidence
     
@@ -1538,12 +1263,16 @@ async def run_simulation(
     all_trajectories = []
     all_results = {}
     
+    kin_cfg = sim.physics_config.get("kinetics_settings", {})
+    mc_cfg = kin_cfg.get("monte_carlo_settings", {})
+    mc_uncertainty = mc_cfg.get("mc_run_uncertainty", 0.1)
+    
     for i in range(iterations):
         # Increased uncertainty for MC runs
         res, traj = await sim.simulate_plan(
             steps_data, 
             m_total_g=m_total_g, 
-            uncertainty_factor=0.05 * 2, 
+            uncertainty_factor=mc_uncertainty, 
             active_interventions=active_interventions,
             u_multiplier=u_multiplier
         )
@@ -1561,13 +1290,15 @@ async def run_simulation(
     # Focus on the most critical parameter: Final Temperature
     final_traj = all_trajectories[0]
     for step_idx in range(len(final_traj)):
-        temps = [t[step_idx].get("t_final_C", 25.0) for t in all_trajectories]
+        amb_def = float(sim.physics_config.get("environment_physics", {}).get("ambient_temp_c", 25.0))
+        temps = [t[step_idx].get("t_final_C", amb_def) for t in all_trajectories]
         avg_temp = sum(temps) / len(temps)
         variance = sum((x - avg_temp) ** 2 for x in temps) / len(temps)
         std_dev = variance ** 0.5
         
         final_traj[step_idx]["temp_std_dev"] = round(std_dev, 2)
-        if std_dev > 5.0:
+        var_alert_thresh = mc_cfg.get("variance_alert_threshold_c", 5.0)
+        if std_dev > var_alert_thresh:
             # Inject Uncertainty Hazard
             if (step_idx + 1) not in all_results: all_results[step_idx + 1] = []
             all_results[step_idx + 1].append({
@@ -1580,16 +1311,20 @@ async def run_simulation(
         
     # Calculate overall confidence
     max_std_dev = max([step.get("temp_std_dev", 0.0) for step in final_traj]) if final_traj else 0.0
-    thermal_entropy = min(1.0, max_std_dev / 25.0) # 25°C variance is critical
+    kin_cfg = sim.physics_config.get("kinetics_settings", {})
+    var_limit = float(kin_cfg.get("critical_variance_c"))
+    thermal_entropy = min(1.0, max_std_dev / var_limit) 
     
     # Kinetic certainty from engine fidelity
-    k_certainty = 0.9 if engine == "xtb" else 0.7
+    k_certainty = float(kin_cfg.get("engine_fidelity_weights", {}).get(engine))
     
     # Gap risk from viscosity and complexity
     max_visc = max([step.get("viscosity_pa_s", 0.001) for step in final_traj]) if final_traj else 0.001
-    sim_gap_risk = min(1.0, max_visc / 2) # High risk if > 2 Pa·s (syrupy)
+    visc_limit = kin_cfg.get("viscosity_risk_limit_pa_s", 2.0)
+    sim_gap_risk = min(1.0, max_visc / visc_limit) 
     
-    overall_score = 1.0 - (0.4 * thermal_entropy + 0.4 * (1.0 - k_certainty) + 0.2 * sim_gap_risk)
+    w = kin_cfg.get("confidence_weighting")
+    overall_score = 1.0 - (w["thermal"] * thermal_entropy + w["kinetic"] * (1.0 - k_certainty) + w["gap"] * sim_gap_risk)
     
     confidence = PhysicsConfidence(
         thermal_entropy=round(thermal_entropy, 3),
