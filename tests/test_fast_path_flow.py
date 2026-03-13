@@ -89,13 +89,19 @@ async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
     # Execute the protocol
     # We call orchestrator.run manually or protocol.run
     from chemconsensus.consensus.state_machine import StateContext, StateMachineOrchestrator
-    context = StateContext(instruction=plan, environment=EnvironmentContext())
+    context = StateContext(instruction=plan, environment=EnvironmentContext(
+        humidity_percent=45.0,
+        temperature_celsius=25.0,
+        budget_usd=100.0
+    ))
     orchestrator = StateMachineOrchestrator(protocol)
     
     # Mocking protocol helper methods that might be called
-    protocol._merge_safety_reports = MagicMock(return_value=MagicMock(overall_risk="low"))
+    from chemconsensus.models.schemas import ConsensusDecision, RiskLevel
+    protocol._merge_safety_reports = MagicMock(return_value=MagicMock(overall_risk=RiskLevel.LOW))
     protocol._check_hard_constraints = MagicMock(return_value=None)
-    protocol._apply_trust_weighted_arbitration = MagicMock(return_value=("approve", "Fast-Path approved", ""))
+    from chemconsensus.models.schemas import ConsensusDecision
+    protocol._apply_trust_weighted_arbitration = MagicMock(return_value=(ConsensusDecision.APPROVE, "Fast-Path approved", ""))
     protocol._update_reputations = MagicMock()
     protocol._display_decision = MagicMock()
     protocol.calibrator = MagicMock()
@@ -111,6 +117,7 @@ async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
     protocol.extractor = MagicMock()
     protocol.corrector = MagicMock()
     protocol.corrector.audit_run = AsyncMock()
+    protocol._committee_review = AsyncMock(return_value=[])
 
     # Run the state machine
     final_state = await orchestrator.run(context)

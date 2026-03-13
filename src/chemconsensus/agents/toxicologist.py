@@ -98,11 +98,9 @@ class ToxicologistAgent(BaseAgent):
 
         self.log("Reviewing synthesis plan for safety risks...")
 
-        # 0. Benign Whitelist Bypass (Scaling/Externalization)
         benign_whitelist = set(self.physics_config.get("benign_whitelist", []))
         if not benign_whitelist:
-            # Absolute fallback if config is missing
-            benign_whitelist = {"water", "h2o", "sodium chloride", "nacl", "sucrose", "sugar", "deionized water", "distilled water", "aqueous", "brine", "ice", "nitrogen", "argon", "helium"}
+            raise ValueError("Critical Audit Failure: 'benign_whitelist' missing or empty in physics_config. 'Absolute Zero' violation.")
             
         # Collect ALL reagents (top-level + steps)
         reagent_objects = list(plan.all_reagents)
@@ -134,12 +132,17 @@ class ToxicologistAgent(BaseAgent):
         user_message = self._build_review_prompt(plan, tox_data, incompatibility_data, environment, previous_rejection_reasoning, total_joules, total_mass_g)
 
         # 3. Ask the LLM for safety assessment
+        a_cfg = self.physics_config.get("agent_thresholds", {})
+        tox_temp = a_cfg.get("toxicologist_temperature")
+        if tox_temp is None:
+             raise ValueError("Critical Audit Failure: 'toxicologist_temperature' missing from config.")
+
         raw = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
             user_message=user_message,
             model=kwargs.get("model") or self.config.toxicologist_model or self.config.safety_model,
             provider=kwargs.get("provider"),
-            temperature=self.config.toxicologist_temperature,
+            temperature=float(tox_temp),
         )
 
         # 4. Parse and validate
@@ -301,11 +304,17 @@ class ToxicologistAgent(BaseAgent):
         incompatibility_json = json.dumps(incompatibility_data, indent=2, ensure_ascii=False)
 
         # Phase 38: Generalized Scale Thresholds
-        scale_cfg = self.physics_config.get("scale_thresholds", {})
-        m_j = scale_cfg.get("micro_joules", 500.0)
-        l_j_max = scale_cfg.get("lab_joules_max", 50000.0)
-        m_g = scale_cfg.get("micro_grams", 1.0)
-        l_g_max = scale_cfg.get("lab_grams_max", 500.0)
+        scale_cfg = self.physics_config.get("scale_thresholds")
+        if not scale_cfg:
+             raise ValueError("Critical Audit Failure: 'scale_thresholds' missing from physics_config.")
+             
+        m_j = scale_cfg.get("micro_joules")
+        l_j_max = scale_cfg.get("lab_joules_max")
+        m_g = scale_cfg.get("micro_grams")
+        l_g_max = scale_cfg.get("lab_grams_max")
+        
+        if any(v is None for v in [m_j, l_j_max, m_g, l_g_max]):
+             raise ValueError("Critical Audit Failure: One or more scale thresholds missing from physics_config.")
 
         prompt = (
             f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"

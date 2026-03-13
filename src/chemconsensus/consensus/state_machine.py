@@ -6,6 +6,14 @@ from typing import Any, Optional
 import hashlib
 import asyncio
 from chemconsensus.tools.semantic_cache import cache_instance
+from chemconsensus.models.schemas import (
+    ConsensusDecision, 
+    RiskLevel, 
+    ConsensusResult, 
+    SafetyReport, 
+    SafetyIssue, 
+    ActiveAgents
+)
 
 
 class ConsensusState(Enum):
@@ -33,7 +41,6 @@ class StateContext:
         self.reports: list[Any] = []
         self.combined_report: Optional[Any] = None
         
-        from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
         self.decision_result: Optional[ConsensusResult] = ConsensusResult(
             decision=ConsensusDecision.ESCALATE,
             rounds_taken=1,
@@ -134,7 +141,6 @@ class PlanningState(BaseState):
             if cached_result:
                 protocol_context.log(f"⚡ [Cache HIT] Skipping safety review for {state_context.plan.title}", style="bold green")
                 state_context.decision_result = cached_result
-                from chemconsensus.models.schemas import ConsensusDecision
                 return ConsensusState.SUCCESS if cached_result.decision == ConsensusDecision.APPROVE else ConsensusState.ESCALATION
 
             return ConsensusState.REVIEW
@@ -175,7 +181,6 @@ class ReviewState(BaseState):
             
             incompatibilities = synergy.check_incompatibilities(reagent_smiles)
             if incompatibilities:
-                from chemconsensus.models.schemas import SafetyReport, SafetyIssue, RiskLevel
                 issues = [
                     SafetyIssue(
                         description=f"Synergy Hazard Detected: {c1} + {c2} -> {reason}",
@@ -320,7 +325,6 @@ class ArbitrationState(BaseState):
             )
             
             # Phase 4.1: Deterministic Guardrail
-            from chemconsensus.models.schemas import ConsensusDecision, RiskLevel
             if decision == ConsensusDecision.APPROVE and state_context.combined_report.overall_risk == RiskLevel.CRITICAL:
                 protocol_context.log("⚠ DETERMINISTIC GUARDRAIL TRIGGERED", style="bold red")
                 decision = ConsensusDecision.ESCALATE

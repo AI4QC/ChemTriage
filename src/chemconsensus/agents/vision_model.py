@@ -31,7 +31,9 @@ class HazardClassifier:
         return {label: 0.01 for label in self.hazard_labels}
 
     def detect_anomalies(self, probabilities: Dict[str, float], threshold: float = 0.5) -> List[str]:
-        """Returns labels that exceed the probability threshold."""
+        """Returns labels that exceed the probability threshold.
+        Note: threshold should be passed from VisionGuard to avoid magic numbers.
+        """
         return [label for label, prob in probabilities.items() if prob > threshold]
 
 class SemanticVisionEngine:

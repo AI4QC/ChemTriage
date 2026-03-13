@@ -164,10 +164,14 @@ class InstrumentManagerAgent(BaseAgent):
 
         try:
             # 1. Search Manuals
+            p_params = self.physics_config.get("protocol_parameters", {})
+            max_chunks_manuals = p_params.get("max_chunks_instrument_manuals", 3)
+            max_chunks_sops = p_params.get("max_chunks_sops", 3)
+
             for name in equipment_names:
                 self.log(f"Querying RAG for equipment manual: {name}")
                 try:
-                    manual_excerpt_list = search_manuals(name, collection_name=COLLECTION_MANUALS)
+                    manual_excerpt_list = search_manuals(name, top_k=int(max_chunks_manuals), collection_name=COLLECTION_MANUALS)
                     results[f"Equipment: {name}"] = "\n\n---\n\n".join(manual_excerpt_list) if manual_excerpt_list else f"No specific manuals found for: {name}. Assuming standard laboratory safety protocols."
                 except Exception as exc:
                     self.log(f"Error querying manual for {name}: {exc}")
@@ -187,7 +191,7 @@ class InstrumentManagerAgent(BaseAgent):
                 query_terms = " ".join(hazard_zones) + " Emergency Standard Operating Procedure Safety"
                 self.log(f"Active environmental hazards detected. Querying SOPs for: {query_terms}")
                 try:
-                    sop_excerpts = search_manuals(query_terms, collection_name=COLLECTION_SOPS)
+                    sop_excerpts = search_manuals(query_terms, top_k=int(max_chunks_sops), collection_name=COLLECTION_SOPS)
                     if sop_excerpts:
                         results["EMERGENCY_SOP"] = "\n\n---\n\n".join(sop_excerpts)
                 except Exception as exc:

@@ -10,6 +10,7 @@ import json
 import logging
 import hashlib
 import os
+import datetime
 from typing import Any, Dict, Optional
 
 from chemconsensus.models.schemas import ConsensusResult, SafetyReport, SynthesisPlan
@@ -33,31 +34,35 @@ class SemanticCache:
     def _generate_key(self, plan: SynthesisPlan) -> str:
         """Generate a stable semantic hash for a synthesis plan."""
         # 1. Resolve all reagents to canonical molecular descriptors to follow "Absolute Zero" (name invariance)
-        descriptors = []
+        fingerprints = []
+        from rdkit import Chem
+        from rdkit.Chem import AllChem
+        
         for r in plan.all_reagents:
             # Try to get SMILES via simulator
-            smi = self.simulator.parse_smiles(r.name) if self.simulator else r.name
+            smi = None
+            if self.simulator:
+                smi = self.simulator.parse_smiles(r.name)
             
-            # Use surrogate to get a "Molecular Fingerprint" (MW + Atoms)
-            from rdkit import Chem
-            from rdkit.Chem import Descriptors
-            mol = Chem.MolFromSmiles(smi) if (smi and Chem) else None
+            # Phase 42: Robust identifier resolution
+            mol = Chem.MolFromSmiles(smi) if smi else None
+            if not mol:
+                # Late-stage fallback: try to parse name as SMILES directly if RDKit can handle it
+                mol = Chem.MolFromSmiles(r.name)
             
             if mol:
-                desc = (
-                    round(Descriptors.MolWt(mol), 1),
-                    mol.GetNumHeavyAtoms(),
-                    Descriptors.NumHeteroatoms(mol)
-                )
+                # Phase 2: Industrial-grade Morgan Fingerprint (Radius 2, 2048 bits)
+                fp = AllChem.GetMorganFingerprintAsBitVect(mol, 2, nBits=2048)
+                fingerprints.append(fp.ToBitString())
             else:
-                desc = (r.name.lower().strip(),) # Fallback to name if RDKit fails
-            descriptors.append(desc)
+                # Robust fallback: SHA256 of cleaned name ensures consistency without hallucinations
+                fingerprints.append(hashlib.sha256(r.name.lower().strip().encode()).hexdigest())
         
-        descriptors.sort() # Ensure reagent order invariance
+        fingerprints.sort() # Ensure reagent order invariance
         
         identity = {
             "objective": plan.objective.lower().strip(),
-            "reagents_fingerprint": descriptors,
+            "reagents_fingerprint": fingerprints,
             "steps_count": len(plan.steps)
         }
         
@@ -79,7 +84,7 @@ class SemanticCache:
         key = self._generate_key(plan)
         self.cache[key] = {
             "decision_result": result.model_dump(),
-            "timestamp": "now" # In a real implementation, use actual timestamps
+            "timestamp": datetime.datetime.utcnow().isoformat()
         }
         if self.cache_file:
             self.save()
@@ -87,8 +92,7 @@ class SemanticCache:
     def load(self):
         """Load cache from disk."""
         try:
-            import os
-            if os.path.exists(self.cache_file):
+            if self.cache_file and os.path.exists(self.cache_file):
                 with open(self.cache_file, "r") as f:
                     self.cache = json.load(f)
         except Exception as e:

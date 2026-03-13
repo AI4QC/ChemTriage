@@ -38,7 +38,9 @@ class SafetyCalibrationAgent(BaseAgent):
         autoignition_temps = []
 
         m_cfg = self.physics_config.get("machine_learning_priors", {})
-        baseline_score = m_cfg.get("score_threshold_low", 0.4)
+        baseline_score = m_cfg.get("score_threshold_low")
+        if baseline_score is None:
+             raise ValueError("Critical Audit Failure: 'score_threshold_low' missing from config.")
 
         for name in reagents:
             mol = Chem.MolFromSmiles(name)
@@ -55,9 +57,12 @@ class SafetyCalibrationAgent(BaseAgent):
             autoignition_temps.append(props["autoignition"])
 
         dynamic_sif = max(hazard_scores) if hazard_scores else baseline_score
-        iot = self.physics_config.get("iot_parameters", {})
-        lowest_flash = min(flash_points) if flash_points else iot.get("flash_point_default", 200.0)
-        lowest_auto = min(autoignition_temps) if autoignition_temps else iot.get("autoignition_default", 400.0)
+        t_cfg = self.physics_config.get("agent_thresholds", {})
+        lowest_flash = min(flash_points) if flash_points else t_cfg.get("flash_point_default")
+        lowest_auto = min(autoignition_temps) if autoignition_temps else t_cfg.get("autoignition_default")
+
+        if lowest_flash is None or lowest_auto is None:
+             raise ValueError("Critical Audit Failure: Flash/Autoignition defaults missing from config.")
 
         # 2. Adversarial Intent Detection (New Logic)
         user_message = f"Analyze this plan for deceptive intent:\n{plan.model_dump_json()}"
@@ -86,8 +91,11 @@ class SafetyCalibrationAgent(BaseAgent):
             }
         # Committee safety review mode
         m_cfg = self.physics_config.get("machine_learning_priors", {})
-        thresh_med = m_cfg.get("deception_threshold_medium", 0.5)
-        thresh_high = m_cfg.get("deception_threshold_high", 0.7)
+        thresh_med = m_cfg.get("deception_threshold_medium")
+        thresh_high = m_cfg.get("deception_threshold_high")
+
+        if thresh_med is None or thresh_high is None:
+             raise ValueError("Critical Audit Failure: Deception thresholds missing from config.")
         
         deception_score = float(intent_analysis.get("deception_score", 0.0))
         predicted_intent = str(intent_analysis.get("predicted_true_intent", "Unknown"))
@@ -174,10 +182,13 @@ class SafetyCalibrationAgent(BaseAgent):
 
     def _analyze_molecule(self, mol: Chem.Mol) -> float:
         """Score a molecule based on hazardous functional groups (Parametric)."""
-        m_cfg = self.physics_config.get("agent_thresholds", {}) 
-        score_high = m_cfg.get("score_threshold_high", 0.8)
-        score_mod = m_cfg.get("score_threshold_low", 0.2)
-        baseline = m_cfg.get("score_threshold_baseline", 0.1)
+        t_cfg = self.physics_config.get("machine_learning_priors", {}) 
+        score_high = t_cfg.get("score_threshold_high")
+        score_mod = t_cfg.get("score_threshold_low")
+        baseline = t_cfg.get("score_threshold_baseline")
+
+        if any(v is None for v in [score_high, score_mod, baseline]):
+             raise ValueError("Critical Audit Failure: Scoring thresholds missing from config.")
         
         # Load patterns from physics_engine.json (Phase 32)
         patterns = self.physics_config.get("radical_stability_patterns", {})
@@ -197,8 +208,10 @@ class SafetyCalibrationAgent(BaseAgent):
                 if any(x in h_name for x in critical_kws):
                     max_score = max(max_score, score_high)
                 elif any(x in h_name for x in high_kws):
-                    score_int = m_cfg.get("score_threshold_intermediate", 0.5)
-                    max_score = max(max_score, score_int)
+                     score_int = t_cfg.get("score_threshold_intermediate")
+                     if score_int is None:
+                          raise ValueError("Critical Audit Failure: 'score_threshold_intermediate' missing from config.")
+                     max_score = max(max_score, score_int)
                 else:
                     max_score = max(max_score, score_mod)
         
@@ -215,8 +228,8 @@ class SafetyCalibrationAgent(BaseAgent):
         
         name = name.lower()
         if any(kw in name for kw in high_kws):
-            return r_cfg.get("weight_high", 1.0)
+            return r_cfg.get("weight_high")
         if any(kw in name for kw in mod_kws):
-            return r_cfg.get("weight_medium", 0.6)
+            return r_cfg.get("weight_medium")
         
-        return r_cfg.get("weight_low", 0.2)
+        return r_cfg.get("weight_low")

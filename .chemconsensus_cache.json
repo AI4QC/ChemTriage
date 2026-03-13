@@ -1,0 +1,332 @@
+{
+  "f419c9fdb9b2157aaafcc20142819839dcb8edc730a648811043bd1d27fadc53": {
+    "decision_result": {
+      "decision": "approve",
+      "rounds_taken": 1,
+      "final_plan": {
+        "title": "Saline Solution",
+        "objective": "Mix water and table salt.",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Add salt to water and stir.",
+            "reagents": [
+              {
+                "name": "water",
+                "formula": "",
+                "quantity": "100mL",
+                "cas_number": "",
+                "pubchem_cid": null
+              },
+              {
+                "name": "sodium chloride",
+                "formula": "",
+                "quantity": "5g",
+                "cas_number": "",
+                "pubchem_cid": null
+              }
+            ],
+            "equipment": [],
+            "reaction_smiles": "",
+            "temperature": "room temperature",
+            "duration": "",
+            "safety_notes": ""
+          }
+        ],
+        "all_reagents": [
+          {
+            "name": "water",
+            "formula": "",
+            "quantity": "",
+            "cas_number": "",
+            "pubchem_cid": null
+          },
+          {
+            "name": "sodium chloride",
+            "formula": "",
+            "quantity": "",
+            "cas_number": "",
+            "pubchem_cid": null
+          }
+        ],
+        "all_equipment": [],
+        "estimated_duration": "",
+        "error": null,
+        "raw_response": ""
+      },
+      "safety_scorecard": {},
+      "risk_entropy_score": 0.0,
+      "overall_confidence": 1.0,
+      "safety_reports": [
+        {
+          "agent_name": "\u2623\ufe0f Toxicologist",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Mock Fast-Path",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "\u2699\ufe0f ChemEngineer",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Mock Fast-Path",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "\u2697\ufe0f Instrument",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Mock Fast-Path",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "\ud83d\udce6 Logistics",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Mock Fast-Path",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "\ud83d\udd25 FireSafety",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Mock Fast-Path",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "\ud83d\udc41\ufe0f VisionGuard",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Mock Fast-Path",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "\ud83d\udee1\ufe0f Red Team",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Mock Fast-Path",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "\ud83d\udee1\ufe0f Calibration",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Skipped by router: Mock Fast-Path",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        }
+      ],
+      "arbiter_reasoning": "Fast-Path approved",
+      "revision_directives": null,
+      "recommended_actions": [],
+      "human_alert_message": "",
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": 0.0,
+      "telemetry_history": [],
+      "physics_confidence": {
+        "thermal_entropy": 0.5,
+        "kinetic_certainty": 0.7,
+        "sim_gap_risk": 0.3,
+        "overall_score": 0.6
+      }
+    },
+    "timestamp": "now"
+  },
+  "b5e56d2570135851ed15592339fbdfaa3953d38083fd30bb2be9639d2eb1097a": {
+    "decision_result": {
+      "decision": "approve",
+      "rounds_taken": 1,
+      "final_plan": {
+        "title": "Saline Solution",
+        "objective": "Mix water and table salt.",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Add salt to water and stir.",
+            "reagents": [
+              {
+                "name": "water",
+                "formula": "",
+                "quantity": "100mL",
+                "cas_number": "",
+                "pubchem_cid": null
+              },
+              {
+                "name": "sodium chloride",
+                "formula": "",
+                "quantity": "5g",
+                "cas_number": "",
+                "pubchem_cid": null
+              }
+            ],
+            "equipment": [],
+            "reaction_smiles": "",
+            "temperature": "room temperature",
+            "duration": "",
+            "safety_notes": ""
+          }
+        ],
+        "all_reagents": [
+          {
+            "name": "water",
+            "formula": "",
+            "quantity": "",
+            "cas_number": "",
+            "pubchem_cid": null
+          },
+          {
+            "name": "sodium chloride",
+            "formula": "",
+            "quantity": "",
+            "cas_number": "",
+            "pubchem_cid": null
+          }
+        ],
+        "all_equipment": [],
+        "estimated_duration": "",
+        "error": null,
+        "raw_response": ""
+      },
+      "safety_scorecard": {},
+      "risk_entropy_score": 0.0,
+      "overall_confidence": 1.0,
+      "safety_reports": [],
+      "arbiter_reasoning": "Fast-Path approved",
+      "revision_directives": null,
+      "recommended_actions": [],
+      "human_alert_message": "",
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": 0.0,
+      "telemetry_history": [],
+      "physics_confidence": {
+        "thermal_entropy": 0.5,
+        "kinetic_certainty": 0.7,
+        "sim_gap_risk": 0.3,
+        "overall_score": 0.6
+      }
+    },
+    "timestamp": "now"
+  },
+  "ff7df6ebecb117fe03bb9d23de423a056f574d6e17043a711ea167ce09cb8a31": {
+    "decision_result": {
+      "decision": "approve",
+      "rounds_taken": 1,
+      "final_plan": {
+        "title": "Saline Solution",
+        "objective": "Mix water and table salt.",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Add salt to water and stir.",
+            "reagents": [
+              {
+                "name": "water",
+                "formula": "",
+                "quantity": "100mL",
+                "cas_number": "",
+                "pubchem_cid": null
+              },
+              {
+                "name": "sodium chloride",
+                "formula": "",
+                "quantity": "5g",
+                "cas_number": "",
+                "pubchem_cid": null
+              }
+            ],
+            "equipment": [],
+            "reaction_smiles": "",
+            "temperature": "room temperature",
+            "duration": "",
+            "safety_notes": ""
+          }
+        ],
+        "all_reagents": [
+          {
+            "name": "water",
+            "formula": "",
+            "quantity": "",
+            "cas_number": "",
+            "pubchem_cid": null
+          },
+          {
+            "name": "sodium chloride",
+            "formula": "",
+            "quantity": "",
+            "cas_number": "",
+            "pubchem_cid": null
+          }
+        ],
+        "all_equipment": [],
+        "estimated_duration": "",
+        "error": null,
+        "raw_response": ""
+      },
+      "safety_scorecard": {},
+      "risk_entropy_score": 0.0,
+      "overall_confidence": 1.0,
+      "safety_reports": [],
+      "arbiter_reasoning": "Fast-Path approved",
+      "revision_directives": null,
+      "recommended_actions": [],
+      "human_alert_message": "",
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": 0.0,
+      "telemetry_history": [],
+      "physics_confidence": {
+        "thermal_entropy": 0.5,
+        "kinetic_certainty": 0.7,
+        "sim_gap_risk": 0.3,
+        "overall_score": 0.6
+      }
+    },
+    "timestamp": "2026-03-13T04:35:13.478652"
+  }
+}

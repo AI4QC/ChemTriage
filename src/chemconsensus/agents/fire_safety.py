@@ -149,10 +149,13 @@ You must strictly output a valid JSON response containing your safety assessment
                 unique_results.append(res)
                 
         # Cap the max number of chunks injected into the prompt
-        rag_cfg = self.physics_config.get("rag_parameters", {})
-        max_chunks = int(rag_cfg.get("max_chunks_fire_safety", 5))
+        p_params = self.physics_config.get("protocol_parameters", {})
+        max_chunks = p_params.get("max_chunks_fire_safety")
+        if max_chunks is None:
+             raise ValueError("Critical Audit Failure: 'max_chunks_fire_safety' missing from config.")
+        
         safe_results: list[str] = [str(r) for r in unique_results]
-        return safe_results[:max_chunks]
+        return safe_results[:int(max_chunks)]
 
     def _gather_accident_data(self, plan: SynthesisPlan) -> list[str]:
         """Perform RAG query against the industrial accident database."""
@@ -171,10 +174,13 @@ You must strictly output a valid JSON response containing your safety assessment
             if res not in seen:
                 seen.add(res)
                 unique_results.append(res)
-        rag_cfg = self.physics_config.get("rag_parameters", {})
-        max_acc_chunks = int(rag_cfg.get("max_chunks_accidents", 3))
+        p_params = self.physics_config.get("protocol_parameters", {})
+        max_acc_chunks = p_params.get("max_chunks_accidents")
+        if max_acc_chunks is None:
+             raise ValueError("Critical Audit Failure: 'max_chunks_accidents' missing from config.")
+
         unique_results_typed: list[str] = [str(r) for r in unique_results]
-        return unique_results_typed[:max_acc_chunks]
+        return unique_results_typed[:int(max_acc_chunks)]
 
     async def arun(
         self,

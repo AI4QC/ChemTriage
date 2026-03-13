@@ -18,25 +18,29 @@ logger = logging.getLogger(__name__)
 class RealTimeRecalibrator:
     """Uses a Bayesian-lite approach to adjust the heat transfer coefficient (u_val)."""
     
-    def __init__(self, u_baseline: float = 15.0, learning_rate: float = 0.05, physics_config: dict | None = None):
-        if physics_config is None:
-            config_path = Path(__file__).resolve().parent.parent.parent / "data" / "physics_engine.json"
-            if config_path.exists():
-                with open(config_path, "r") as f:
-                    physics_config = json.load(f)
-            else:
-                physics_config = {}
-        
+    def __init__(self, physics_config: dict, u_baseline: float | None = None, learning_rate: float | None = None):
+        if not physics_config:
+            raise ValueError("Critical Audit Failure: physics_config must be provided to RealTimeRecalibrator.")
+            
         self.physics_config = physics_config
-        self.u_current = u_baseline
-        self.learning_rate = learning_rate
+        
+        # Load from config or provided overrides
+        r_params = physics_config.get("recalibrator_parameters", {})
+        self.u_current = u_baseline if u_baseline is not None else r_params.get("u_baseline")
+        self.learning_rate = learning_rate if learning_rate is not None else r_params.get("learning_rate")
+        
+        if self.u_current is None or self.learning_rate is None:
+             raise ValueError("Critical Audit Failure: 'u_baseline' or 'learning_rate' missing from config/init.")
+             
         self.history = []
 
     def update(self, t_sim: float, t_actual: float, q_gen_w: float, mass_g: float, cp: float = 4.184) -> float:
         """Update U based on temperature divergence."""
         r_thresh = self.physics_config.get("recalibrator_thresholds", {})
-        q_min = r_thresh.get("q_gen_w_min", 20.0)
-        
+        q_min = r_thresh.get("q_gen_w_min")
+        if q_min is None:
+            raise ValueError("Critical Audit Failure: 'q_gen_w_min' missing from physics_config.")
+            
         if abs(q_gen_w) < q_min:
             return self.u_current # No significant heat flux, calibration unreliable
             

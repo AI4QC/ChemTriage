@@ -114,12 +114,23 @@ class ConsensusProtocol:
         # Industrial Reliability: System Sentinel
         from chemconsensus.tools.system_sentinel import SystemSentinel
         self.sentinel = SystemSentinel(config)
+        
+        # Phase 3: Decoupled Evaluation Engine
+        self.evaluation_engine = EvaluationEngine(self)
 
     def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
         """Utility for protocol-level logging with rich formatting and event emission."""
         console.print(f"  [Consensus] {message}", style=style)
-        if event_type and hasattr(self, '_current_status_callback') and self._current_status_callback:
-            self._emit_event(event_type, message, payload=payload, callback=self._current_status_callback)
+        if event_type:
+            # Phase 3 Improvement: Always ensure payload has at least the message
+            p = (payload or {}).copy()
+            if "message" not in p:
+                p["message"] = message
+            
+            # Use callback if available
+            callback = getattr(self, '_current_status_callback', None)
+            if callback:
+                self._emit_event(event_type, message, payload=p, callback=callback)
 
     def _emit_event(self, event_type: str, message: str, payload: dict[str, Any] | None = None, callback: Any = None) -> None:
         """Standardized event emission for UI/Dashboard hooks."""
@@ -206,7 +217,19 @@ class ConsensusProtocol:
             self.log("✅ System Health Check Passed.", style="bold green")
 
         if environment == None:
-            environment = EnvironmentContext()
+            environment = EnvironmentContext(
+                humidity_percent=self.config.lab_humidity,
+                temperature_celsius=self.config.lab_temperature,
+                budget_usd=self.config.lab_budget
+            )
+        else:
+            # Late injection for Absolute Zero compliance
+            if environment.humidity_percent is None:
+                environment.humidity_percent = self.config.lab_humidity
+            if environment.temperature_celsius is None:
+                environment.temperature_celsius = self.config.lab_temperature
+            if environment.budget_usd is None:
+                environment.budget_usd = self.config.lab_budget
         
         self._emit_event("INIT_PROTOCOL", "Consensus Protocol Initialized", payload={"instruction": instruction}, callback=status_callback)
 
@@ -282,37 +305,53 @@ class ConsensusProtocol:
         environment: EnvironmentContext | None = None,
         status_callback: Any = None,
     ) -> ConsensusResult:
-        """Evaluate an existing synthesis plan through the safety committee.
-        
-        This enables 'Re-Audit' scenarios where a researcher has manually 
-        modified a plan and needs to re-verify its physical and chemical safety 
-        before starting laboratory execution.
-        """
+        """Evaluate an existing synthesis plan (Delegated to EvaluationEngine)."""
+        return await self.evaluation_engine.evaluate(plan, environment, status_callback)
+
+
+class EvaluationEngine:
+    """Handles the evaluation of existing synthesis plans for re-audit scenarios."""
+
+    def __init__(self, protocol: ConsensusProtocol):
+        self.protocol = protocol
+
+    async def evaluate(
+        self,
+        plan: SynthesisPlan,
+        environment: EnvironmentContext | None = None,
+        status_callback: Any = None,
+    ) -> ConsensusResult:
+        """Evaluate an existing synthesis plan through the safety committee."""
         if environment is None:
-            environment = EnvironmentContext()
+            environment = EnvironmentContext(
+                humidity_percent=self.protocol.config.lab_humidity,
+                temperature_celsius=self.protocol.config.lab_temperature,
+                budget_usd=self.protocol.config.lab_budget
+            )
         
-        reagent_cache = self.cache if hasattr(self, 'cache') else ReagentCache()
+        reagent_cache = getattr(self.protocol, 'reagent_cache', None) or ReagentCache()
         
         # Phase 1: Dynamic Routing (Determine required agents)
-        if self.demo_mode:
+        if self.protocol.demo_mode:
             from chemconsensus.models.schemas import ActiveAgents
             active_agents = ActiveAgents(
-                use_toxicologist=True, use_chemical_engineer=True,
-                use_instrument_manager=True, use_logistics_manager=True, 
-                use_fire_safety=True, use_vision_guard=False,
+                activated_experts=["toxicologist", "chemical_engineer", "instrument_manager", "fire_safety"],
                 reasoning="Re-audit demo: all baseline agents enabled."
             )
         else:
-            active_agents = await self.router.arun(plan, environment)
+            active_agents = await self.protocol.router.arun(plan, environment)
 
         # Phase 1.7: Re-Audit Simulation
-        self.iot_orchestrator.digital_twin.reset()
-        self.iot_orchestrator.digital_twin.current_state.temperature_c = environment.temperature_celsius
+        self.protocol.iot_orchestrator.digital_twin.reset()
+        self.protocol.iot_orchestrator.digital_twin.current_state.temperature_c = environment.temperature_celsius
         
         plan_mass_g = plan.estimate_total_mass_g()
-        env_cfg = self.iot_orchestrator.digital_twin.physics_config.get("environment_physics", {})
+        if plan_mass_g == 0.0:
+            plan_mass_g = self.protocol.config.physics_engine.get("lab_defaults", {}).get("lab_grams_max", 500.0)
+
+        env_cfg = self.protocol.iot_orchestrator.digital_twin.physics_config.get("environment_physics", {})
         water_equiv = env_cfg.get("thermal_mass_water_equiv", 4184.0)
-        self.iot_orchestrator.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * water_equiv
+        self.protocol.iot_orchestrator.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * water_equiv
 
         steps_data = [
             {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
@@ -321,35 +360,34 @@ class ConsensusProtocol:
         from chemconsensus.tools.simulator import run_simulation
         _, trajectory = await run_simulation(steps_data, m_total_g=plan_mass_g)
         
-        p_params = self.arbiter.physics_config.get("protocol_parameters", {})
+        p_params = self.protocol.arbiter.physics_config.get("protocol_parameters", {})
         default_cooling = p_params.get("reaudit_default_cooling_w", 0.0)
         default_duration = p_params.get("reaudit_default_duration_s", 60.0)
         
         for t_step in trajectory:
-            await self.iot_orchestrator.digital_twin.update_simulation(
+            await self.protocol.iot_orchestrator.digital_twin.update_simulation(
                 q_gen_w=t_step.get("q_gen_W", 0.1),
                 cooling_w=default_cooling,
                 duration_s=t_step.get("duration_s", default_duration),
                 reagent_name=t_step.get("reagent_name")
             )
-        latest = self.iot_orchestrator.digital_twin.get_latest_telemetry()
+        latest = self.protocol.iot_orchestrator.digital_twin.get_latest_telemetry()
         environment.temperature_celsius = latest["temp"]
-        # environment.current_pressure_bar = latest["pressure"] # Field not in schema yet
 
         # Phase 2: Committee Review (Parallel)
-        if self.demo_mode:
-            reports = await self._mock_committee_review(plan, environment, active_agents=active_agents)
+        if self.protocol.demo_mode:
+            reports = await self.protocol._mock_committee_review(plan, environment, active_agents=active_agents)
         else:
-            reports = await self._committee_review(
+            reports = await self.protocol._committee_review(
                 plan, environment, cache=reagent_cache, 
                 status_callback=status_callback, active_agents=active_agents,
                 calibration={"dynamic_sif": 0.5} # Manual fallback for re-audit
             )
 
-        merged_report = self._merge_safety_reports(reports)
+        merged_report = self.protocol._merge_safety_reports(reports)
         
         # Phase 3: Final Decision (Manual re-audit acts as final round)
-        veto_reasoning = self._check_hard_constraints(merged_report)
+        veto_reasoning = self.protocol._check_hard_constraints(merged_report)
         revision_directive = None
         scorecard = {}
         actions = []
@@ -364,10 +402,10 @@ class ConsensusProtocol:
                 human_alert_message=alert_msg
             )
         else:
-            if self.demo_mode:
-                result = await self._mock_arbiter_review(plan, merged_report, 1, 1)
+            if self.protocol.demo_mode:
+                result = await self.protocol._mock_arbiter_review(plan, merged_report, 1, 1)
             else:
-                result = await self.arbiter.arun(
+                result = await self.protocol.arbiter.arun(
                     plan=plan,
                     environment=environment,
                     safety_reports=merged_report.sub_reports,
@@ -377,7 +415,7 @@ class ConsensusProtocol:
             decision, reasoning, alert_msg = result.decision, result.arbiter_reasoning, result.human_alert_message
 
         # Phase 18: Apply Trust-Weighted Arbitration (TWA)
-        decision, reasoning, alert_msg = self._apply_trust_weighted_arbitration(
+        decision, reasoning, alert_msg = self.protocol._apply_trust_weighted_arbitration(
             decision, reasoning, alert_msg, merged_report
         )
 
@@ -398,7 +436,7 @@ class ConsensusProtocol:
             safety_reports=reports,
             arbiter_reasoning=reasoning,
             human_alert_message=alert_msg,
-            telemetry_history=[vars(h) for h in self.iot_orchestrator.digital_twin.history]
+            telemetry_history=[vars(h) for h in self.protocol.iot_orchestrator.digital_twin.history]
         )
 
 
@@ -727,15 +765,16 @@ class ConsensusProtocol:
                     recommendation="Evacuate zone immediately."
                 ))
 
-        def _get_issues_for_agent(agent_key: str, issues_list: list[SafetyIssue]) -> list[SafetyIssue]:
-            keywords = {
-                "toxicologist": ["toxic", "ld50", "hazard", "lead", "dmf", "cyanide", "reproductive"],
-                "chemical_engineer": ["exothermic", "temperature", "pressure", "gas", "runaway", "boil"],
-                "instrument_manager": ["fume hood", "glovebox", "equipment", "ventilation", "spin"],
-                "fire_safety": ["fire", "flammable", "explosive", "ignition", "spark", "burn"],
-                "visual_sentinel": ["vision", "feed", "frame", "camera", "observer", "goggles"]
-            }
-            kws = keywords.get(agent_key, [])
+        def _get_issues_for_agent(agent_key: str, issues_list: list[SafetyIssue], p_cfg: dict) -> list[SafetyIssue]:
+            # Pull keywords from central physics config / governance
+            keywords_cfg = p_cfg.get("agent_issue_keywords", {})
+            kws = keywords_cfg.get(agent_key)
+            
+            if kws is None:
+                 # Fallback to a critical error in audit mode rather than 'toy' behavior
+                 logger.warning(f"No issue keywords found for agent '{agent_key}' in config. 'Absolute Zero' violation.")
+                 kws = []
+                 
             return [i for i in issues_list if any(kw in i.description.lower() for kw in kws)]
 
         committee_mapping = [
@@ -749,7 +788,7 @@ class ConsensusProtocol:
         assigned_issues = set()
         for display_name, agent_key in committee_mapping:
             if not active_agents or agent_key in active_agents.activated_experts:
-                agent_issues = _get_issues_for_agent(agent_key, all_issues)
+                agent_issues = _get_issues_for_agent(agent_key, all_issues, self.physics_config)
                 for i in agent_issues:
                     assigned_issues.add(id(i))
                 

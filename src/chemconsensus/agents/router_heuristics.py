@@ -55,29 +55,40 @@ class HazardHeuristic:
         p_cfg = physics_config or {}
         r_cfg = p_cfg.get("routing_parameters", {})
         h_map = p_cfg.get("hazard_severity_map", {})
-        # Default high-hazard structural seeds for fingerprinting
-        default_seeds = {
-            "explosives": ["C1(N=[N+]=[N-])=CC=CC=C1", "O=[N+]([O-])C1=C(C=CC=C1)[N+]([O-])=O", "CC(OO)=O", "C1(N=[N+]=[N-])=CC=C(C=C1)C"],
-            "toxins": ["C(#N)[K]", "C(#N)C", "S=C=N", "OP(=O)(OCC)SCCN(C(C)C)C(C)C"],
-            "reactive": ["N=[N+]=[N-]", "[Na+].[N-]=[N+]=[N-]", "C[Mg]Cl", "C[Li]"]
-        }
+        h_seeds = p_cfg.get("hazard_seeds")
+        if not h_seeds:
+            raise ValueError("Critical Audit Failure: 'hazard_seeds' missing from physics_config. 'Absolute Zero' violation.")
         
-        h_seeds = p_cfg.get("hazard_seeds", default_seeds)
-        h_thresholds = p_cfg.get("similarity_thresholds", {"critical": 0.85, "high": 0.7})
+        h_thresholds = p_cfg.get("similarity_thresholds")
+        if not h_thresholds:
+            raise ValueError("Critical Audit Failure: 'similarity_thresholds' missing from physics_config.")
         
         # Merge keywords from routing_parameters and hazard_severity_map
-        high_kws = set(r_cfg.get("high_hazard_keywords", ["explosive", "toxic", "cyanide", "peroxide", "azide", "runaway", "exotherm"]))
-        high_kws.update([k.lower() for k in h_map.get("critical_keywords", [])])
-        high_kws.update([k.lower() for k in h_map.get("high_keywords", [])])
+        high_kws = set(r_cfg.get("high_hazard_keywords", []))
+        if not high_kws:
+             # Look in hazard_severity_map as secondary source
+             high_kws.update([k.lower() for k in h_map.get("critical_keywords", [])])
+             high_kws.update([k.lower() for k in h_map.get("high_keywords", [])])
+             
+        if not high_kws:
+            raise ValueError("Critical Audit Failure: 'high_hazard_keywords' missing from physics_config.")
 
-        mod_kws = set(r_cfg.get("moderate_hazard_keywords", ["flammable", "corrosive", "irritant", "sensitizer", "oxidizer", "acid", "base"]))
-        mod_kws.update([k.lower() for k in h_map.get("moderate_keywords", [])])
+        mod_kws = set(r_cfg.get("moderate_hazard_keywords", []))
+        if not mod_kws:
+             # Look in hazard_severity_map as secondary source
+             mod_kws.update([k.lower() for k in h_map.get("moderate_keywords", [])])
+             
+        if not mod_kws:
+            raise ValueError("Critical Audit Failure: 'moderate_hazard_keywords' missing from physics_config.")
         
-        w_high = r_cfg.get("weight_high", 1.0)
-        w_mod = r_cfg.get("weight_medium", 0.6)
-        w_complex = r_cfg.get("weight_complexity", 0.3)
-        w_low = r_cfg.get("weight_low", 0.2)
-        complex_count = r_cfg.get("complexity_reagent_count", 5)
+        w_high = r_cfg.get("weight_high")
+        w_mod = r_cfg.get("weight_medium")
+        w_complex = r_cfg.get("weight_complexity")
+        w_low = r_cfg.get("weight_low")
+        complex_count = r_cfg.get("complexity_reagent_count")
+        
+        if any(v is None for v in [w_high, w_mod, w_complex, w_low, complex_count]):
+             raise ValueError("Critical Audit Failure: One or more routing weights/counts missing from physics_config.")
 
         all_text = (plan.title + " " + plan.objective).lower()
         reagent_names = []
@@ -110,15 +121,19 @@ class HazardHeuristic:
                 sim = HazardHeuristic._calculate_structural_similarity(smi, all_hazards)
                 max_similarity = max(max_similarity, sim)
                 
-        if max_similarity >= h_thresholds.get("critical", 0.85):
-            logger.info(f"SIF Critical boost: Max similarity {max_similarity:.2f} >= threshold")
-            return w_high
+        if max_similarity >= h_thresholds.get("critical"):
+             if h_thresholds.get("critical") is None:
+                  raise ValueError("Critical Audit Failure: 'critical' similarity threshold missing from config.")
+             logger.info(f"SIF Critical boost: Max similarity {max_similarity:.2f} >= threshold")
+             return w_high
         
         # --- Keyword Checks ---
         if any(kw in all_text for kw in high_kws):
             return w_high
         
-        if max_similarity >= h_thresholds.get("high", 0.7):
+        if max_similarity >= h_thresholds.get("high"):
+            if h_thresholds.get("high") is None:
+                 raise ValueError("Critical Audit Failure: 'high' similarity threshold missing from config.")
             logger.info(f"SIF High boost: Max similarity {max_similarity:.2f} >= threshold")
             # Return something between high and moderate
             return (w_high + w_mod) / 2

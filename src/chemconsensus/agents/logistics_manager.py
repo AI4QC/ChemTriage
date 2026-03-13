@@ -94,8 +94,11 @@ Physical Data from PubChem:
             
             # Manual Budget Guard
             t_cfg = self.physics_config.get("agent_thresholds", {})
-            baseline_item_cost = t_cfg.get("logistics_baseline_cost_usd", 150.0)
-            safety_margin = t_cfg.get("logistics_budget_safety_margin", 1.2)
+            baseline_item_cost = t_cfg.get("logistics_baseline_cost_usd")
+            safety_margin = t_cfg.get("logistics_budget_safety_margin")
+
+            if baseline_item_cost is None or safety_margin is None:
+                 raise ValueError("Critical Audit Failure: Logistics thresholds missing from config.")
 
             total_estimated_cost = 0.0
             for reagent in plan.all_reagents:

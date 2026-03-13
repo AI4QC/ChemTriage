@@ -66,11 +66,16 @@ Return ONLY valid JSON.
         agent_cfg = self.physics_config.get("agent_thresholds", {})
         
         context = {
-            "stability_thresh": agent_cfg.get("stability_detection_threshold", 0.5),
-            "rheo_thresh": agent_cfg.get("rheo_risk_threshold_pa_s", 0.1),
-            "anomaly_thresh": agent_cfg.get("anomaly_threshold_w", 5.0),
+            "stability_thresh": agent_cfg.get("stability_detection_threshold"),
+            "rheo_thresh": agent_cfg.get("rheo_risk_threshold_pa_s"),
+            "anomaly_thresh": agent_cfg.get("anomaly_threshold_w"),
             "mode": self.select_prompt_mode(environment)
         }
+        
+        # Validation for 'Absolute Zero'
+        for k, v in context.items():
+            if v is None and k != "mode":
+                raise ValueError(f"Critical Audit Failure: '{k}' missing from physics_config.")
         
         return self.render_prompt(self.SYSTEM_PROMPT_TEMPLATE, context)
 
@@ -97,8 +102,12 @@ Return ONLY valid JSON.
             {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
             for s in plan.steps
         ]
-        
-        sim_results, trajectory, physics_confidence = await run_simulation(steps_data, iterations=10)
+        p_params = self.physics_config.get("protocol_parameters", {})
+        it_val = p_params.get("simulation_iterations_default")
+        if it_val is None:
+             raise ValueError("Critical Audit Failure: 'simulation_iterations_default' missing from config.")
+             
+        sim_results, trajectory, physics_confidence = await run_simulation(steps_data, iterations=int(it_val))
         
         # Scale-Awareness: Estimate total energy potential
         plan_reagents = plan.all_reagents
@@ -111,11 +120,17 @@ Return ONLY valid JSON.
         total_joules = estimate_reaction_energy(all_reagent_strings, self.physics_config)
 
         # Calculate confidence based on Monte Carlo variance
-        total_std_dev = sum(t.get("temp_std_dev", 5.0) for t in trajectory)
-        mean_std_dev = total_std_dev / len(trajectory) if trajectory else 2.0
+        v_fallback = p_params.get("default_temp_std_dev")
+        if v_fallback is None:
+             raise ValueError("Critical Audit Failure: 'default_temp_std_dev' missing from config.")
+             
+        total_std_dev = sum(t.get("temp_std_dev", float(v_fallback)) for t in trajectory)
+        mean_std_dev = total_std_dev / len(trajectory) if trajectory else float(v_fallback)
         
         t_cfg = self.physics_config.get("agent_thresholds", {})
-        coeff = t_cfg.get("confidence_variance_coefficient", 0.05)
+        coeff = t_cfg.get("confidence_variance_coefficient")
+        if coeff is None:
+             raise ValueError("Critical Audit Failure: 'confidence_variance_coefficient' missing from physics_config.")
         confidence_score = math.exp(-coeff * mean_std_dev)
         
         if sim_results:
@@ -124,15 +139,20 @@ Return ONLY valid JSON.
             self.log(f"  ✓ Physical simulation nominal. Total Energy: {round(float(total_joules), 1)} J (Conf: {round(float(confidence_score), 2)})")
 
         # 2. Build prompt
-        user_message = self._build_review_prompt(plan, sim_results, environment, previous_rejection_reasoning, total_joules)
+        user_message = self._build_review_prompt(plan, sim_results, environment, previous_rejection_reasoning, float(total_joules))
 
         # 3. Call LLM
+        a_cfg = self.physics_config.get("agent_thresholds", {})
+        ce_temp = a_cfg.get("chemical_engineer_temperature")
+        if ce_temp is None:
+             raise ValueError("Critical Audit Failure: 'chemical_engineer_temperature' missing from config.")
+             
         raw = await self.acall_llm(
             system_prompt=self.get_system_prompt(environment),
             user_message=user_message,
             model=kwargs.get("model") or self.config.chemical_engineer_model or self.config.safety_model,
             provider=kwargs.get("provider"),
-            temperature=self.config.chemical_engineer_temperature,
+            temperature=float(ce_temp),
         )
 
         # 4. Parse response
@@ -161,7 +181,7 @@ Return ONLY valid JSON.
                 issues=issues,
                 is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
-                confidence_score=round(confidence_score, 2),
+                confidence_score=round(float(confidence_score), 2),
                 raw_response=raw,
             )
         except (AgentError, Exception) as exc:
@@ -248,8 +268,8 @@ Analyze the purely physical and thermodynamic aspects of the plan above and prod
             "sim_json": json.dumps(sim_results, indent=2, ensure_ascii=False),
             "inject_full_sim": inject_full_sim,
             "total_joules": total_joules,
-            "m_j": scale_cfg.get("micro_joules", 500.0),
-            "l_j_max": scale_cfg.get("lab_joules_max", 50000.0),
+            "m_j": scale_cfg.get("micro_joules"),
+            "l_j_max": scale_cfg.get("lab_joules_max"),
             "env_json": environment.model_dump_json(indent=2) if mode == 'full' else "Lite Environment Data",
             "residue": environment.energy_residue_w,
             "visc": environment.viscosity_pa_s,
@@ -257,5 +277,9 @@ Analyze the purely physical and thermodynamic aspects of the plan above and prod
             "rheo_msg": 'HIGH RISK' if environment.viscosity_pa_s > rheo_thresh else 'LOW RISK',
             "prev_reasoning": previous_rejection_reasoning
         }
+        
+        # Validation for 'Absolute Zero'
+        if context["m_j"] is None or context["l_j_max"] is None:
+             raise ValueError("Critical Audit Failure: Scale thresholds missing from physics_config.")
         
         return self.render_prompt(self.REVIEW_PROMPT_TEMPLATE, context)

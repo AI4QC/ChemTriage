@@ -109,9 +109,11 @@ class VisionGuardAgent(BaseAgent):
         # Edge Computing: If a raw laboratory feed is provided, run the local detector
         if environment.raw_video_path and not video_path:
             self.log("VisualSentinel: Initializing edge activity detector...", style="dim")
-            iot = self.physics_config.get("iot_parameters", {})
-            sensitivity = iot.get("activity_detector_sensitivity", 0.05) # Default sensitivity
-            detector = ActivityDetector(sensitivity=sensitivity)
+            iot = self.physics_config.get("agent_thresholds", {})
+            sensitivity = iot.get("activity_detector_sensitivity")
+            if sensitivity is None:
+                 raise ValueError("Critical Audit Failure: 'activity_detector_sensitivity' missing from config.")
+            detector = ActivityDetector(sensitivity=float(sensitivity))
             video_path = detector.filter_video_to_clip(environment.raw_video_path)
             if video_path:
                 self.log(f"VisualSentinel: Edge detector found activity in {os.path.basename(video_path)}", style="green")
@@ -184,8 +186,12 @@ class VisionGuardAgent(BaseAgent):
             zone_confidences.append(rm.get_sensor_integrity(zone))
 
         # Use minimum integrity among all active zones
-        confidence = min(zone_confidences) if zone_confidences else 0.8
-        self.log(f"VisualSentinel: Debug - Overall vision confidence: {round(float(confidence), 2)} (from zones: {[z.value for z in active_zones]})", style="dim")
+        a_cfg = self.physics_config.get("agent_thresholds", {})
+        confidence = min(zone_confidences) if zone_confidences else a_cfg.get("vision_confidence_default")
+        if confidence is None:
+             raise ValueError("Critical Audit Failure: 'vision_confidence_default' missing from config.")
+        
+        self.log(f"VisualSentinel: Debug - Overall vision confidence: {float(confidence):.2f} (from zones: {[z.value for z in active_zones]})", style="dim")
         environment.sensor_integrity["vision"] = confidence
 
         if not frames_b64 and not video_path:
@@ -204,7 +210,9 @@ class VisionGuardAgent(BaseAgent):
         
         try:
             a_cfg = self.physics_config.get("agent_thresholds", {})
-            vlm_temp = a_cfg.get("vlm_temperature", 0.0)
+            vlm_temp = a_cfg.get("vlm_temperature")
+            if vlm_temp is None:
+                 raise ValueError("Critical Audit Failure: 'vlm_temperature' missing from config.")
             
             mode = self.select_prompt_mode(environment)
             system_prompt = self.render_prompt(SYSTEM_PROMPT_TEMPLATE, {"mode": mode})
@@ -226,7 +234,7 @@ class VisionGuardAgent(BaseAgent):
                 agent_key=self.agent_key,
                 overall_risk=RiskLevel.HIGH,
                 is_safe=False,
-                issues=[SafetyIssue(description=f"API Fatal Error: {str(e)[:50]}", risk_level=RiskLevel.HIGH)],
+                issues=[SafetyIssue(description=f"API Fatal Error: {str(e)}", risk_level=RiskLevel.HIGH)],
                 summary="Visual backend failed completely.",
                 confidence_score=0.0
             )
@@ -276,7 +284,7 @@ class VisionGuardAgent(BaseAgent):
                 )
             
             # Final emergency trigger logic
-            emergency_reasoning = result.get("reasoning", "").lower()
+            emergency_reasoning = str(result.get("reasoning", "")).lower()
             triggered = (
                 vlm_emergency or 
                 any(v.get("is_gesture") for v in violations if isinstance(v, dict)) or
