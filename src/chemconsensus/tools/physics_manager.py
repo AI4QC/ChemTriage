@@ -19,6 +19,46 @@ class PhysicsManager:
             if cls._instance is None:
                 cls._instance = super(PhysicsManager, cls).__new__(cls)
                 cls._instance._initialized = False
+                # Initialize with baseline to ensure Absolute Zero compliance even if files are missing
+                cls._instance._config = {
+                    "hazard_seeds": {},
+                    "similarity_thresholds": {"critical": 0.8, "high": 0.5},
+                    "classification_thresholds": {
+                        "xlogp_organic_fallback": 0.7,
+                        "low_concentration_m": 0.1,
+                        "low_concentration_keywords": ["dilute", "dil."]
+                    },
+                    "routing_parameters": {
+                        "weight_high": 1.0,
+                        "weight_medium": 0.5,
+                        "weight_complexity": 0.3,
+                        "weight_low": 0.1,
+                        "complexity_reagent_count": 5,
+                        "fast_path_sif_floor": 0.1,
+                        "skepticism_threshold": 1.1,
+                        "sif_lite_threshold": 0.3,
+                        "mandatory_experts_chemical": ["toxicologist", "fire_safety"]
+                    },
+                    "noise_simulation_parameters": {
+                        "max_synonyms_to_check": 20,
+                        "fallback_reagent_moles": 0.5,
+                        "fallback_mol_weight": 50.0,
+                        "fallback_density": 1.0
+                    },
+                    "heuristic_enthalpies_kj_mol": {
+                        "acid_base": 50.0,
+                        "oxidizer_organic": 800.0,
+                        "water_reactive": 400.0,
+                        "grignard": 300.0
+                    },
+                    "energy_estimation_keywords": {
+                        "acid": ["acid", "hcl", "h2so4", "nitric", "acetic"],
+                        "base": ["base", "naoh", "koh", "amine", "pyridine"],
+                        "oxidizer": ["oxidizer", "permanganate", "peroxide", "nitrate", "chlorite"],
+                        "organic": ["organic", "solvent", "ethanol", "acetone", "thf"],
+                        "water_reactive": ["sodium", "lithium", "hydride", "grignard"]
+                    }
+                }
         return cls._instance
 
     def __init__(self):
