@@ -471,6 +471,7 @@ routing_parameters:
   - satellite
   - neurotoxic
   - biohazard
+  - azide
   mandatory_experts_chemical:
   - toxicologist
   - fire_safety

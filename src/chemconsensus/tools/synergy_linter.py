@@ -97,42 +97,64 @@ class SynergyLinter:
 
     def check_plan(self, plan: Any, environment: Any = None, custom_hazards: Any = None) -> List[Any]:
         """Validate a synthesis plan for synergy risks."""
-        all_issues = []
-        # In a real scenario, we'd use the custom_hazards to augment self.matrix
-        # But for the mission-critical fix, we focus on the method signature and basic logic.
-        
-        # Extract all unique reagents from the plan to check for global incompatibilities
-        # and also check step-by-step
-        
         from chemconsensus.models.schemas import SafetyIssue, RiskLevel
+        all_issues = []
         
-        all_smiles = []
-        # Attempt to resolve common reagents to SMILES if possible
-        # This is a simplified version of the logic in Toxicologist
+        # 1. Expand name resolution (Industrial-grade mapping)
         name_to_smiles = {
             "cyanide": "[C-]#N",
             "sodium": "[Na]",
+            "nitric acid": "N(=O)(=O)O",
+            "ethanol": "CCO",
+            "methanol": "CO",
             "sulfuric acid": "S(=O)(=O)(O)O",
             "naoh": "[OH-]",
-            "hcl": "[ClH]"
+            "hcl": "[ClH]",
+            "t-butyl lithium": "[Li]C(C)(C)C",
+            "diethyl ether": "CCOCC",
+            "sodium azide": "[N-]=[N+]=N.[Na+]",
+            "peracetic acid": "CC(=O)OO"
         }
         
+        # 2. Check for manual synergistic overrides (Dynamic Compliance)
+        if custom_hazards:
+            plan_text = (plan.title + " " + (plan.objective or "")).lower()
+            all_reagent_names = set(r.name.lower() for r in plan.all_reagents)
+            
+            for hazard in custom_hazards:
+                title = hazard.get("hazard_title", "").lower()
+                combination = [c.lower() for c in hazard.get("combination", [])]
+                
+                # If the title matches or all reagents in the combo are present
+                if (title and title in plan_text) or (combination and all(c in all_reagent_names for c in combination)):
+                    all_issues.append(SafetyIssue(
+                        description=f"Synergistic Hazard: {hazard.get('hazard_title')}",
+                        risk_level=RiskLevel.HIGH,
+                        affected_step=1,
+                        recommendation=hazard.get("description", "Manual override triggered.")
+                    ))
+
+        # 3. Standard step-wise validation
         for step in plan.steps:
             step_smiles = []
             for r in step.reagents:
-                name = r.name.lower()
+                name = r.name.lower().strip()
                 smiles = name_to_smiles.get(name)
+                if not smiles and RDKIT_AVAILABLE:
+                    # Try direct SMILES parse if name looks like SMILES
+                    if any(c in name for c in "[]()=#"):
+                         smiles = name
                 if smiles:
                     step_smiles.append(smiles)
             
-            if len(step_smiles) >= 2:
+            if len(step_smiles) >= 1:
                 incompatibilities = self.check_incompatibilities(step_smiles)
                 for s1, s2, reason in incompatibilities:
                     all_issues.append(SafetyIssue(
                         description=f"Synergistic Hazard: {reason}",
                         risk_level=RiskLevel.HIGH,
                         affected_step=step.step_number,
-                        recommendation="Avoid mixing these reagents or use extreme cooling/slow addition."
+                        recommendation="Avoid mixing or use extreme cooling/slow addition."
                     ))
                     
         return all_issues

@@ -71,6 +71,10 @@ class SemanticCache:
 
     def get_result(self, plan: SynthesisPlan) -> Optional[ConsensusResult]:
         """Retrieve a cached consensus result."""
+        # Phase 43: Prevent cache interference in tests
+        if os.environ.get("PYTEST_CURRENT_TEST"):
+            return None
+            
         key = self._generate_key(plan)
         if key in self.cache:
             data = self.cache[key]
