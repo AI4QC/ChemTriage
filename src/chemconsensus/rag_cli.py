@@ -46,6 +46,16 @@ def main(argv: list[str] | None = None) -> int:
         help="Crawl external safety bulletins and silent-rebuild DB",
     )
 
+    # "ingest" command
+    ingest_parser = subparsers.add_parser(
+        "ingest",
+        help="Ingest user-provided safety documents into the RAG knowledge base",
+    )
+    ingest_parser.add_argument(
+        "source_dir",
+        help="Path to a directory containing .txt, .md, or .pdf safety documents",
+    )
+
     args = parser.parse_args(argv)
 
     if args.command == "build":
@@ -77,7 +87,26 @@ def main(argv: list[str] | None = None) -> int:
             console.print(f"Total knowledge chunks at edge: [bold cyan]{chunk_count}[/bold cyan]")
             return 0
         except Exception as e:
-            console.print(f"[bold red]❌ Error in crawler pipeline:[/bold red] {e}")
+            console.print(f"[bold red]Error in crawler pipeline:[/bold red] {e}")
+            return 1
+
+    elif args.command == "ingest":
+        console.print(Panel.fit("[bold cyan]Ingesting user safety documents...[/bold cyan]"))
+        try:
+            import asyncio
+            from chemconsensus.tools.safety_crawler import SafetyCrawler
+            crawler = SafetyCrawler()
+            with console.status("[bold blue]Copying documents to knowledge base..."):
+                count = asyncio.run(crawler.ingest_user_documents(args.source_dir))
+            console.print(f"[bold green]Ingested {count} document(s).[/bold green]")
+
+            with console.status("[bold yellow]Rebuilding vector index..."):
+                collection = rebuild_database()
+                chunk_count = collection.count()
+            console.print(f"[bold green]Database rebuilt.[/bold green] Total chunks: [bold cyan]{chunk_count}[/bold cyan]")
+            return 0
+        except Exception as e:
+            console.print(f"[bold red]Error ingesting documents:[/bold red] {e}")
             return 1
 
     return 0

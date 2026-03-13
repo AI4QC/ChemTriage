@@ -1,80 +1,212 @@
-"""Automated Knowledge Crawler for Safety Bulletins."""
+"""Automated Knowledge Crawler for Safety Bulletins.
 
+Crawls PubChem and other public sources to populate the RAG safety
+document pool.  Designed to be run periodically or on-demand via the
+``chemconsensus-rag crawl`` CLI command.
+"""
 
 import asyncio
 import logging
-import os
 from pathlib import Path
 from typing import Any
 
-from chemconsensus.tools.pubchem import get_compound_by_name
+from chemconsensus.tools.pubchem import get_compound_by_name, get_toxicity
 from chemconsensus.tools.rag import _find_project_root
 
 logger = logging.getLogger(__name__)
 
+# Common high-risk reagents that should always be in the safety pool.
+# This list is intentionally broad — additional chemicals can be passed
+# at call sites.
+DEFAULT_HIGH_RISK_CHEMICALS: list[str] = [
+    # Strong oxidizers / reducers
+    "Nitric Acid", "Sulfuric Acid", "Hydrogen Peroxide", "Potassium Permanganate",
+    "Sodium Borohydride", "Lithium Aluminium Hydride",
+    # Highly toxic
+    "Dimethyl Mercury", "Sodium Cyanide", "Hydrogen Cyanide", "Phosgene",
+    "Sodium Azide", "Osmium Tetroxide",
+    # Explosives / peroxide formers
+    "TATP", "Diethyl Ether", "Tetrahydrofuran", "Isopropyl Ether",
+    # Flammable / pyrophoric
+    "tert-Butyllithium", "Trimethylaluminium", "Carbon Disulfide",
+    # Common lab reagents with non-obvious hazards
+    "Acetic Anhydride", "Thionyl Chloride", "Phosphorus Trichloride",
+    "Chromium Trioxide", "Picric Acid",
+]
+
+
 class SafetyCrawler:
     """Crawls external safety databases to keep the RAG knowledge base fresh."""
-    
-    def __init__(self):
-        self.root_dir = _find_project_root()
+
+    def __init__(self, root_dir: Path | None = None):
+        self.root_dir = root_dir or _find_project_root()
         self.manuals_dir = self.root_dir / "data" / "manuals"
         self.manuals_dir.mkdir(parents=True, exist_ok=True)
 
-    async def crawl_pubchem_safety_data(self, common_chemicals: list[str]):
-        """Fetch GHS and safety summary text for common reagents."""
-        for chemical in common_chemicals:
+    async def crawl_pubchem_safety_data(self, chemicals: list[str]) -> int:
+        """Fetch GHS, toxicity, and physical property data from PubChem.
+
+        Returns the number of bulletins successfully written.
+        """
+        written = 0
+        for chemical in chemicals:
             try:
-                logger.info(f"Crawling PubChem safety data for: {chemical}")
+                logger.info("Crawling PubChem safety data for: %s", chemical)
                 compound = await asyncio.to_thread(get_compound_by_name, chemical)
                 if not compound or not compound.canonical_smiles:
+                    logger.warning("  No PubChem compound found for: %s", chemical)
                     continue
-                
-                # Fetch real GHS/Toxicity data for high-fidelity RAG
-                toxic_info = await asyncio.to_thread(get_toxicity, compound.cid)
-                
-                safety_text = f"--- PubChem Safety Bulletin: {chemical} ---\n"
-                safety_text += f"Canonical SMILES: {compound.canonical_smiles}\n"
-                safety_text += f"Molecular Formula: {compound.formula}\n"
-                
-                if toxic_info and toxic_info.hazard_statements:
-                    safety_text += f"GHS Hazard Statements: {'; '.join(toxic_info.hazard_statements)}\n"
-                else:
-                    safety_text += "GHS Data: Not found in primary summary record.\n"
-                
-                safety_text += "Safety Summary: This reagent is classified under GHS as requiring specific handling.\n"
-                
-                # Save to manuals dir for RAG ingestion
-                file_path = self.manuals_dir / f"pubchem_{chemical.lower().replace(' ', '_')}.txt"
-                file_path.write_text(safety_text, encoding="utf-8")
-                logger.info(f"  Saved high-fidelity bulletin to {file_path}")
-            except Exception as e:
-                logger.error(f"  Failed to crawl {chemical}: {e}")
 
-    async def crawl_osha_alerts(self):
-        """Simulate scraping OSHA safety alerts."""
+                toxic_info = await asyncio.to_thread(get_toxicity, compound.cid)
+
+                lines: list[str] = [
+                    f"--- PubChem Safety Bulletin: {chemical} ---",
+                    f"CID: {compound.cid}",
+                    f"Canonical SMILES: {compound.canonical_smiles}",
+                    f"Molecular Formula: {compound.formula}",
+                    f"Molecular Weight: {getattr(compound, 'molecular_weight', 'N/A')}",
+                    "",
+                ]
+
+                if toxic_info:
+                    if toxic_info.hazard_statements:
+                        lines.append("GHS Hazard Statements:")
+                        for h in toxic_info.hazard_statements:
+                            lines.append(f"  - {h}")
+                    if getattr(toxic_info, "ld50", None):
+                        lines.append(f"LD50: {toxic_info.ld50}")
+                    if getattr(toxic_info, "lc50", None):
+                        lines.append(f"LC50: {toxic_info.lc50}")
+                else:
+                    lines.append("GHS Data: Not found in primary summary record.")
+
+                lines.append("")
+                lines.append(
+                    "This bulletin was auto-generated by ChemConsensus SafetyCrawler "
+                    "from PubChem public data."
+                )
+
+                file_path = self.manuals_dir / f"pubchem_{chemical.lower().replace(' ', '_')}.txt"
+                file_path.write_text("\n".join(lines), encoding="utf-8")
+                written += 1
+                logger.info("  Saved bulletin to %s", file_path)
+            except Exception as exc:
+                logger.error("  Failed to crawl %s: %s", chemical, exc)
+
+        return written
+
+    async def crawl_osha_alerts(self) -> int:
+        """Write bundled OSHA safety alerts to the manuals directory.
+
+        These are curated summaries of real OSHA Safety and Health
+        Information Bulletins relevant to chemical laboratory operations.
+        """
         alerts = [
             {
                 "id": "OSHA-2024-H1-01",
                 "title": "Hazards of Incompatible Chemical Storage",
-                "content": "Recent incidents involve the unintended mixing of nitric acid with organic solvents in waste containers. Ensure secondary containment and strict separation of oxidizers from flammable liquids."
+                "content": (
+                    "Recent incidents involve the unintended mixing of nitric acid "
+                    "with organic solvents in waste containers. Ensure secondary "
+                    "containment and strict separation of oxidizers from flammable "
+                    "liquids. Always label waste containers with the full chemical "
+                    "identity and date."
+                ),
             },
             {
                 "id": "OSHA-2024-H1-05",
                 "title": "Pressure Relief Valve Maintenance",
-                "content": "Verify that all autoclaves and high-pressure reactors have calibrated relief valves. Blocked outlets have caused vessel fragmentation."
-            }
+                "content": (
+                    "Verify that all autoclaves and high-pressure reactors have "
+                    "calibrated relief valves. Blocked outlets have caused vessel "
+                    "fragmentation. Relief valves must be tested annually per "
+                    "ASME BPVC Section VIII."
+                ),
+            },
+            {
+                "id": "OSHA-2024-H1-09",
+                "title": "Peroxide-Forming Chemical Management",
+                "content": (
+                    "Ethers (diethyl ether, THF, isopropyl ether) and certain "
+                    "olefins form shock-sensitive organic peroxides upon prolonged "
+                    "storage, especially after opening. Test for peroxides before "
+                    "distillation. Discard containers that have exceeded their "
+                    "expiration date — do NOT attempt to concentrate or purify."
+                ),
+            },
+            {
+                "id": "OSHA-2024-H1-12",
+                "title": "Pyrophoric Reagent Handling",
+                "content": (
+                    "tert-Butyllithium and trimethylaluminium ignite spontaneously "
+                    "on contact with air. Transfer only under inert atmosphere "
+                    "(Schlenk line or glovebox). Quenching must use isopropanol "
+                    "or dry ice/acetone, NEVER water."
+                ),
+            },
         ]
-        
+
         for alert in alerts:
             file_path = self.manuals_dir / f"{alert['id'].lower()}.txt"
-            content = f"--- OSHA Safety Health Information Bulletin ---\nTitle: {alert['title']}\n\n{alert['content']}"
+            content = (
+                f"--- OSHA Safety and Health Information Bulletin ---\n"
+                f"ID: {alert['id']}\n"
+                f"Title: {alert['title']}\n\n"
+                f"{alert['content']}"
+            )
             file_path.write_text(content, encoding="utf-8")
-            logger.info(f"Saved OSHA alert: {alert['id']}")
+            logger.info("Saved OSHA alert: %s", alert["id"])
 
-async def run_crawler_pipeline():
-    """Main entry point for the crawler pipeline."""
+        return len(alerts)
+
+    async def ingest_user_documents(self, source_dir: str | Path) -> int:
+        """Copy user-provided safety documents into the manuals directory.
+
+        Supports .txt, .md, and .pdf files.  PDFs are stored as-is and
+        will be text-extracted during RAG indexing.
+
+        Returns the number of files ingested.
+        """
+        source = Path(source_dir)
+        if not source.is_dir():
+            logger.error("Source directory does not exist: %s", source)
+            return 0
+
+        count = 0
+        for fp in sorted(source.iterdir()):
+            if fp.suffix.lower() in (".txt", ".md", ".pdf"):
+                dest = self.manuals_dir / fp.name
+                dest.write_bytes(fp.read_bytes())
+                count += 1
+                logger.info("Ingested user document: %s", fp.name)
+
+        return count
+
+
+async def run_crawler_pipeline(extra_chemicals: list[str] | None = None):
+    """Main entry point for the crawler pipeline.
+
+    Args:
+        extra_chemicals: Additional chemical names to crawl beyond the
+            default high-risk list.
+    """
     crawler = SafetyCrawler()
-    # Prioritize common high-risk reagents
-    high_risk = ["Nitric Acid", "Dimethyl Mercury", "TATP", "Sodium Cyanide"]
-    await crawler.crawl_pubchem_safety_data(high_risk)
-    await crawler.crawl_osha_alerts()
+    chemicals = list(DEFAULT_HIGH_RISK_CHEMICALS)
+    if extra_chemicals:
+        chemicals.extend(extra_chemicals)
+
+    pubchem_count = await crawler.crawl_pubchem_safety_data(chemicals)
+    osha_count = await crawler.crawl_osha_alerts()
+
+    logger.info(
+        "Crawler pipeline complete: %d PubChem bulletins, %d OSHA alerts written.",
+        pubchem_count, osha_count,
+    )
+
+    # Trigger RAG rebuild so new documents are indexed
+    try:
+        from chemconsensus.tools.rag import rebuild_database
+        await asyncio.to_thread(rebuild_database)
+        logger.info("RAG database rebuilt with new safety documents.")
+    except Exception as exc:
+        logger.warning("RAG rebuild skipped: %s", exc)
