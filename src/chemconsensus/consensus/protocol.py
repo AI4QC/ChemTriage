@@ -42,7 +42,7 @@ from chemconsensus.models.schemas import (
     ActiveAgents,
 )
 from chemconsensus.tools.reagent_cache import ReagentCache
-from chemconsensus.tools.simulator import run_simulation
+from chemconsensus.tools.simulator import run_simulation, ChemicalSimulator
 from chemconsensus.iot.gateway import BaseIoTGateway
 from chemconsensus.iot.notifier import WeChatNotifier
 from chemconsensus.tools.recalibrator import RealTimeRecalibrator
@@ -109,6 +109,11 @@ class ConsensusProtocol:
         
         # Phase 1 Optimization: State Machine Orchestrator
         self.orchestrator = StateMachineOrchestrator(self)
+        self.simulator = ChemicalSimulator(config)
+        
+        # Industrial Reliability: System Sentinel
+        from chemconsensus.tools.system_sentinel import SystemSentinel
+        self.sentinel = SystemSentinel(config)
 
     def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
         """Utility for protocol-level logging with rich formatting and event emission."""
@@ -191,6 +196,15 @@ class ConsensusProtocol:
     ) -> ConsensusResult:
         """Execute the full consensus loop (async) from a natural language instruction."""
         self._current_status_callback = status_callback
+        
+        # 0. Startup Health Check
+        health = await self.sentinel.run_startup_checks()
+        if self.sentinel.is_degraded():
+            self.log("⚠️ System is running in DEGRADED mode.", style="bold yellow")
+            self.log(self.sentinel.get_health_report())
+        else:
+            self.log("✅ System Health Check Passed.", style="bold green")
+
         if environment == None:
             environment = EnvironmentContext()
         
@@ -431,6 +445,10 @@ class ConsensusProtocol:
             reagent_names = [r.name for r in plan.all_reagents]
             # Since prefetch is synchronous and does network IO, run in a thread
             await asyncio.to_thread(cache.prefetch, reagent_names)
+
+        if active_agents and getattr(active_agents, "is_fast_path", False):
+            # Tier 0 (Fast-Path): Bypassing all experts including "Skipped" placeholders.
+            return []
 
         agents = [(agent.name, agent) for agent in self.safety_committee]
         skipped_reports = []

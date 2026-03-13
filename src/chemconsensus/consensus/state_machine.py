@@ -3,6 +3,9 @@
 from abc import ABC, abstractmethod
 from enum import Enum, auto
 from typing import Any, Optional
+import hashlib
+import asyncio
+from chemconsensus.tools.semantic_cache import cache_instance
 
 
 class ConsensusState(Enum):
@@ -44,6 +47,8 @@ class StateContext:
         self.actual_cost_usd: float = 0.0
         self.physics_confidence: Optional[Any] = None
         self.plan_history_hashes: set[str] = set()
+        self.linter_error: Optional[str] = None
+        self.linter_routing_flags: list[str] = []
 
 class BaseState(ABC):
     """Abstract base for all consensus states."""
@@ -120,6 +125,18 @@ class PlanningState(BaseState):
                             state_context.environment.additional_constraints.append(flag_constraint)
                 state_context.active_agents = await protocol_context.router.arun(state_context.plan, state_context.environment, model=state_context.tier_model)
             
+            # --- Phase 1.9: Semantic Cache Check ---
+            # Ensure cache is initialized with simulator for descriptor-based hashing
+            if cache_instance.simulator is None:
+                cache_instance.simulator = protocol_context.simulator
+                
+            cached_result = cache_instance.get_result(state_context.plan)
+            if cached_result:
+                protocol_context.log(f"⚡ [Cache HIT] Skipping safety review for {state_context.plan.title}", style="bold green")
+                state_context.decision_result = cached_result
+                from chemconsensus.models.schemas import ConsensusDecision
+                return ConsensusState.SUCCESS if cached_result.decision == ConsensusDecision.APPROVE else ConsensusState.ESCALATION
+
             return ConsensusState.REVIEW
         except Exception as e:
             protocol_context.log(f"DEBUG: Planning failed: {e}", style="red")
@@ -144,6 +161,40 @@ class ReviewState(BaseState):
                 state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
                 return ConsensusState.ARBITRATION
 
+            # --- Phase 1.9: Synergy Linter (Fast-Fail Incompatibilities) ---
+            from chemconsensus.tools.synergy_linter import SynergyLinter
+            synergy = SynergyLinter(protocol_context.config)
+            plan = state_context.plan
+            assert plan is not None
+            
+            # Resolve reagents to SMILES for synergy check
+            reagent_smiles = []
+            for r in plan.all_reagents:
+                smi = protocol_context.simulator.parse_smiles(r.name)
+                if smi: reagent_smiles.append(smi)
+            
+            incompatibilities = synergy.check_incompatibilities(reagent_smiles)
+            if incompatibilities:
+                from chemconsensus.models.schemas import SafetyReport, SafetyIssue, RiskLevel
+                issues = [
+                    SafetyIssue(
+                        description=f"Synergy Hazard Detected: {c1} + {c2} -> {reason}",
+                        risk_level=RiskLevel.CRITICAL,
+                        recommendation="Change reagent combination to avoid hazardous synergy.",
+                        agent_source="SynergySentinel"
+                    ) for c1, c2, reason in incompatibilities
+                ]
+                protocol_context.log(f"🚫 Synergy Matrix Veto: {len(issues)} hazardous combinations found.", style="bold red blink")
+                state_context.reports = [SafetyReport(
+                    agent_name="SynergySentinel",
+                    overall_risk=RiskLevel.CRITICAL,
+                    issues=issues,
+                    is_safe=False,
+                    summary="Deterministic synergy check failed."
+                )]
+                state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
+                return ConsensusState.ARBITRATION
+
             # Parallel Pre-fetching, Calibration & Simulation
             plan = state_context.plan
             assert plan is not None, "Plan must be generated before ReviewState"
@@ -159,12 +210,11 @@ class ReviewState(BaseState):
             c_task = protocol_context.calibrator.arun(plan, model=state_context.tier_model)
             reagent_names = [r.name for r in plan.all_reagents]
             
-            if state_context.reagent_cache:
-                p_task = asyncio.to_thread(state_context.reagent_cache.prefetch, reagent_names)
-            else:
-                p_task = asyncio.sleep(0.0)
-            s_iterations = 1 if (state_context.active_agents and state_context.active_agents.is_fast_path) else protocol_context.config.monte_carlo_iterations
-            s_engine = "heuristic" if (state_context.active_agents and state_context.active_agents.is_fast_path) else engine_override
+            p_task = asyncio.to_thread(state_context.reagent_cache.prefetch, reagent_names) if state_context.reagent_cache else asyncio.sleep(0.0)
+            
+            is_fast_path = state_context.active_agents.is_fast_path if state_context.active_agents else False
+            s_iterations = 1 if is_fast_path else protocol_context.config.monte_carlo_iterations
+            s_engine = "heuristic" if is_fast_path else engine_override
 
             s_task = run_simulation(
                 steps_data, 
@@ -172,34 +222,36 @@ class ReviewState(BaseState):
                 iterations=s_iterations,
                 engine=s_engine
             )
+
+            # Phase 1: Parallel Committee Review execution
+            cr_task = protocol_context._committee_review(
+                plan=state_context.plan,
+                environment=state_context.environment,
+                active_agents=state_context.active_agents,
+                calibration=None, # Will be used if passed, but we run in parallel
+                cache=state_context.reagent_cache
+            )
             
-            # Wait for all parallel tasks
-            results = await asyncio.gather(c_task, p_task, s_task)
+            # Wait for all parallel tasks (Committee, Calibration, Prefetch, Simulation)
+            results = await asyncio.gather(c_task, p_task, s_task, cr_task)
             
             state_context.calibration = results[0]
             # results[1] is the prefetch result (None)
             simulation_data = results[2]
+            state_context.reports = results[3]
             
+            # Tier 0 (Fast-Path) Bypass Check - Apply AFTER reports are collected (which might be empty for fast path)
+            if state_context.active_agents and state_context.active_agents.is_fast_path:
+                protocol_context.log("⚡ [Review] Fast-Path Bypass: Ensuring reports are clean.", style="green")
+                # For fast path, the reports might already be empty or contain bypass notes
+                if not state_context.reports:
+                    state_context.reports = []
+
             if isinstance(simulation_data, tuple) and len(simulation_data) == 3: # 3 is (result, meta, telemetry)
                 sim_results, state_context.trajectory, state_context.physics_confidence = simulation_data
             else:
                 sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
             
-            # Tier 0 (Fast-Path) Bypass
-            if state_context.active_agents and state_context.active_agents.is_fast_path:
-                protocol_context.log("⚡ [Review] Fast-Path Bypass: Skipping Committee Review.", style="green")
-                state_context.reports = []
-                state_context.combined_report = protocol_context._merge_safety_reports([])
-                return ConsensusState.ARBITRATION
-
-            # Committee Review
-            state_context.reports = await protocol_context._committee_review(
-                plan=state_context.plan,
-                environment=state_context.environment,
-                active_agents=state_context.active_agents,
-                calibration=state_context.calibration,
-                cache=state_context.reagent_cache
-            )
             state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
             
             return ConsensusState.ARBITRATION
@@ -378,6 +430,10 @@ class SuccessState(BaseState):
             )
         except Exception as e:
             protocol_context.log(f"Autonomous Learning Loop failed: {e}", style="dim red")
+
+        # --- Phase 1.9: Save to Semantic Cache ---
+        if state_context.plan and state_context.decision_result:
+            cache_instance.set_result(state_context.plan, state_context.decision_result)
 
         protocol_context._display_decision(state_context.decision_result.decision, state_context.decision_result.arbiter_reasoning)
         return ConsensusState.SUCCESS

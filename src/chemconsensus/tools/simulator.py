@@ -375,8 +375,19 @@ class Gfn2XTBEngine(BasePhysicsEngine):
     def __init__(self):
         import shutil
         self.xtb_path = shutil.which("xtb")
+        from chemconsensus.tools.surrogate_model import surrogate_registry
+        self.surrogate = surrogate_registry.enthalpy_surrogate
         if self.xtb_path:
             logger.info(f"xTB binary detected at {self.xtb_path}. Enabling semi-empirical fidelity.")
+        else:
+            logger.info("xTB binary not found. Falling back to GNN Surrogate model for fidelity.")
+
+    def _get_energy_with_fallback(self, smiles: str) -> float:
+        """Get energy from xTB or fallback to ML surrogate."""
+        energy = self._call_xtb(smiles)
+        if energy is not None:
+            return energy
+        return self.surrogate.predict_total_energy(smiles)
 
     def _call_xtb(self, smiles: str) -> float | None:
         """Attempt to call external xtb binary for GFN2-xTB energy."""
@@ -418,27 +429,15 @@ class Gfn2XTBEngine(BasePhysicsEngine):
             logger.warning(f"xTB binary call failed: {e}")
             return None
 
-    def predict_enthalpy_delta(self, equation: str) -> float:
-        """Predicts dH_rxn (kJ/mol). Calls xTB for individual species if binary is available."""
-        if not self.xtb_path:
-            return super().predict_enthalpy_delta(equation)
-
-        # High-fidelity: try to parse equation and sum energies
-        try:
-            parts = equation.split("->")
-            if len(parts) != 2: return -50.0
-            reactants = [r.strip() for r in parts[0].split("+")]
-            products = [p.strip() for p in parts[1].split("+")]
+            e_react = sum([self._get_energy_with_fallback(r) for r in reactants])
+            e_prod = sum([self._get_energy_with_fallback(p) for p in products])
             
-            e_react = sum([self._call_xtb(r) or 0.0 for r in reactants])
-            e_prod = sum([self._call_xtb(p) or 0.0 for p in products])
-            
-            if e_react != 0.0 and e_prod != 0.0:
-                # dH (Hartree) -> kJ/mol (1 Hartree = 2625.5 kJ/mol)
-                delta_h_kj = (e_prod - e_react) * 2625.5
-                logger.info(f"xTB predicted dH_rxn: {delta_h_kj:.1f} kJ/mol")
-                return delta_h_kj
-        except Exception:
+            # dH (Hartree) -> kJ/mol (1 Hartree = 2625.5 kJ/mol)
+            delta_h_kj = (e_prod - e_react) * 2625.5
+            logger.info(f"Gfn2XTB (with Surrogate) predicted dH_rxn: {delta_h_kj:.1f} kJ/mol")
+            return delta_h_kj
+        except Exception as e:
+            logger.warning(f"Gfn2XTB enthalpy prediction error: {e}")
             pass
         return -50.0
 
@@ -606,6 +605,9 @@ class ChemicalSimulator:
         self.engine_registry = EngineRegistry(config)
         self.physics_engine = self.engine_registry.get_engine(override=engine_override)
         self.status_callback = status_callback
+        
+        from chemconsensus.tools.synergy_linter import SynergyLinter
+        self.synergy_linter = SynergyLinter(config)
         
         # Initialize LLM client for RAG-driven discovery (Phase 24)
         from openai import AsyncOpenAI
