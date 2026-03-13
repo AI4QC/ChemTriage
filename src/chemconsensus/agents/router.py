@@ -82,13 +82,13 @@ Valid expert keys: {list(self.experts.keys())}
         # SIF for critical compounds is 1.0. We set threshold to 1.1 to avoid auto-triggering
         # Tier 3 for standard high-hazard plans, unless overriding via config.
         sif_extreme = r_cfg.get("skepticism_threshold", 1.1)
-        if sif >= sif_extreme:
-            self.log(f"Tier 3 (Extreme Risk) activated. SIF: {sif:.2f} >= {sif_extreme}. Full committee + Red Team.", style="bold red")
+        if sif >= sif_extreme or sif > 0.85: # Deep SIF early-exit/veto
+            self.log(f"Tier 3 (Extreme Risk) activated. SIF: {sif:.2f}. Full committee + Red Team.", style="bold red")
             all_keys = [k.replace("use_", "") for k in self.experts.keys()]
             return ActiveAgents(
                 activated_experts=all_keys,
                 is_fast_path=False,
-                reasoning=f"Tier 3: Safety Importance Factor ({sif:.2f}) indicates extreme risk. Activating all safeguards."
+                reasoning=f"Tier 3: Safety Importance Factor ({sif:.2f}) indicates extreme risk (Neural Veto)."
             )
 
         # 3. Tier 1: Lite Path (Low Risk)

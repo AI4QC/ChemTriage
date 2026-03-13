@@ -8,6 +8,7 @@ import logging
 from typing import Any, Dict, List
 
 from chemconsensus.models.schemas import SynthesisPlan
+from chemconsensus.tools.deep_sif import DeepSIF
 
 logger = logging.getLogger(__name__)
 
@@ -138,6 +139,18 @@ class HazardHeuristic:
                   logger.critical("Critical Audit Failure: 'critical' similarity threshold missing from config.")
              logger.info(f"SIF Critical boost: Max similarity {max_similarity:.2f} >= threshold")
              return w_high
+        
+        # --- NEW: Neural SIF (ChemBERTa) ---
+        deep_scores = []
+        if reagent_smiles_list:
+             for smi in reagent_smiles_list:
+                  deep_scores.append(DeepSIF.calculate_score(smi))
+        
+        avg_deep_sif = sum(deep_scores) / len(deep_scores) if deep_scores else 0.0
+        if avg_deep_sif > 0.7:
+             logger.info(f"SIF Neural boost: Avg DeepSIF {avg_deep_sif:.2f} indicates high risk.")
+             # Boost to high if neural model is very confident
+             return max(w_high * 0.8, avg_deep_sif)
         
         # --- Keyword Checks ---
         if any(kw in all_text for kw in high_kws):

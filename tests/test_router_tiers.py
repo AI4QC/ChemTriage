@@ -73,7 +73,7 @@ async def test_router_full_committee_trigger(mock_router):
     assert active_agents.is_fast_path is False
     # Should activate ALL experts
     assert len(active_agents.activated_experts) == len(router.experts)
-    assert "Tier 2" in active_agents.reasoning
+    assert "Tier 3" in active_agents.reasoning
 
 @pytest.mark.asyncio
 async def test_router_standard_path(mock_router):
