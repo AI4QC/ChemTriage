@@ -16,11 +16,13 @@ import threading
 from pathlib import Path
 from typing import Any
 
-import chromadb
 try:
+    import chromadb
     from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
+    CHROMA_AVAILABLE = True
     ST_AVAILABLE = True
 except ImportError:
+    CHROMA_AVAILABLE = False
     ST_AVAILABLE = False
 
 try:
@@ -100,7 +102,7 @@ _COLLECTION_MAP = {
 
 # Module-level caches to avoid reloading the embedding model and Chroma client
 _cached_ef: Any | None = None
-_cached_client: chromadb.PersistentClient | None = None
+_cached_client: Any | None = None
 _cached_collections: dict[str, Any] = {}
 _cached_bm25_data: dict[str, tuple[Any, list[str]]] = {}
 _init_lock = threading.Lock()
@@ -136,9 +138,11 @@ def _get_embedding_function() -> Any:
     return _cached_ef
 
 
-def _get_client() -> chromadb.PersistentClient:
+def _get_client() -> Any:
     """Create or return cached Chroma client."""
     global _cached_client
+    if not CHROMA_AVAILABLE:
+        return None
     if _cached_client is None:
         _DB_DIR.mkdir(parents=True, exist_ok=True)
         _cached_client = chromadb.PersistentClient(path=str(_DB_DIR))
@@ -222,7 +226,7 @@ def _load_documents(source_dir: Path) -> list[dict[str, Any]]:
     return documents
 
 
-def rebuild_database(collection_name: str = COLLECTION_MANUALS) -> chromadb.Collection:
+def rebuild_database(collection_name: str = COLLECTION_MANUALS) -> Any:
     """Force rebuild a specific Chroma vector database from source documents."""
     global _cached_collections, _cached_bm25_data
     _DB_DIR.mkdir(parents=True, exist_ok=True)
@@ -276,7 +280,7 @@ def rebuild_database(collection_name: str = COLLECTION_MANUALS) -> chromadb.Coll
     return collection
 
 
-def _get_collection(collection_name: str) -> chromadb.Collection:
+def _get_collection(collection_name: str) -> Any:
     """Get or create a Chroma collection (lazy-init with caching)."""
     global _cached_collections
     if collection_name in _cached_collections:

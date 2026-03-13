@@ -7,6 +7,7 @@ try:
     RDKIT_AVAILABLE = True
 except ImportError:
     RDKIT_AVAILABLE = False
+    Chem = None
 from chemconsensus.models.schemas import SynthesisPlan, SynthesisStep, SafetyReport, RiskLevel, SafetyIssue, EnvironmentContext
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.config import Config
@@ -212,6 +213,8 @@ class SafetyCalibrationAgent(BaseAgent):
         high_kws = h_map.get("high_keywords", [])
 
         for hazard, pattern in patterns.items():
+            if not Chem:
+                continue
             patt = Chem.MolFromSmarts(pattern)
             if patt and mol.HasSubstructMatch(patt):
                 # Classify severity based on externalized keyword map

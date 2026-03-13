@@ -16,9 +16,22 @@ import re
 from pathlib import Path
 from typing import Any
 import numpy as np
-from rdkit import Chem
-from rdkit.Chem import Descriptors, AllChem
-from scipy.linalg import null_space
+try:
+    from rdkit import Chem
+    from rdkit.Chem import Descriptors, AllChem
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
+    Chem = None
+    Descriptors = None
+    AllChem = None
+
+try:
+    from scipy.linalg import null_space
+    SCIPY_AVAILABLE = True
+except ImportError:
+    SCIPY_AVAILABLE = False
+    null_space = None
 
 from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, ActionDirective, ActionTag, PhysicsConfidence
 from chemconsensus.config import Config
@@ -48,6 +61,8 @@ class MatrixStoichiometrySolver:
 
     def _get_atom_vector(self, smiles: str) -> dict[str, int]:
         """Convert SMILES to an atom count dictionary."""
+        if not RDKIT_AVAILABLE:
+            return {}
         mol = Chem.MolFromSmiles(smiles)
         if not mol:
             return {}
@@ -84,6 +99,8 @@ class MatrixStoichiometrySolver:
                 count = vec.get(atom, 0)
                 A[i, j] = count if j < len(reactant_names) else -count
 
+        if not SCIPY_AVAILABLE:
+            return None
         # We want to find a non-zero integer vector x such that Ax = 0
         ns = null_space(A)
         

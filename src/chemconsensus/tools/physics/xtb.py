@@ -8,8 +8,16 @@ import subprocess
 import tempfile
 import os
 from typing import Any
-from rdkit import Chem
-from rdkit.Chem import AllChem, Descriptors
+try:
+    from rdkit import Chem
+    from rdkit.Chem import AllChem, Descriptors
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
+    Chem = None
+    AllChem = None
+    Descriptors = None
+    
 from chemconsensus.tools.physics.base import BasePhysicsSolver
 from chemconsensus.tools.physics.heuristic import HeuristicSolver
 
