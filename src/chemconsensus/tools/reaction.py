@@ -18,27 +18,18 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 
-def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: dict[str, Any] | None = None) -> str:
+def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: dict[str, Any]) -> str:
     """Classify a reagent into a broad hazard category based on name and properties."""
-    if physics_config is None:
-        physics_dir = Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics"
-        physics_config = {}
-        if physics_dir.exists() and physics_dir.is_dir():
-            for fpath in physics_dir.glob("*.json"):
-                try:
-                    with open(fpath, "r", encoding="utf-8") as f:
-                        data = json.load(f)
-                        if isinstance(data, dict):
-                            physics_config.update(data)
-                except Exception:
-                    pass
+    if not physics_config:
+        raise ValueError("Critical Audit Failure: physics_config must be provided to _classify_hazard. 'Absolute Zero' violation.")
     
     r_lower = reagent_name.lower().strip()
 
     # Collect synonyms from PubChem
+    max_syns = int(physics_config.get("noise_simulation_parameters", {}).get("max_synonyms_to_check", 20))
     synonyms = []
     if getattr(pubchem_compound, "synonyms", None):
-        synonyms = [s.lower() for s in pubchem_compound.synonyms[:20]]
+        synonyms = [s.lower() for s in pubchem_compound.synonyms[:max_syns]]
     all_names = [r_lower] + synonyms
 
     # Check against curated rules using full-phrase matching
@@ -46,22 +37,26 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
     for category, keywords in hazard_rules:
         for kw in keywords:
             for name in all_names:
+                # Type safe conversion to string for search
+                name_str = str(name)
                 # Exact match or the keyword appears as a distinct phrase
-                if name == kw or kw in name.split(";"):
+                if name_str == kw or kw in name_str.split(";"):
                     return category
                 # Check if keyword is a complete word/phrase within the name
-                idx = name.find(kw)
+                idx = name_str.find(kw)
                 if idx != -1:
-                    # Verify word boundaries
-                    before_ok = (idx == 0) or (not name[idx - 1].isalnum())
+                    # Verify word boundaries using the string representation
+                    before_ok = (idx == 0) or (not name_str[idx - 1].isalnum())
                     end_idx = idx + len(kw)
-                    after_ok = (end_idx >= len(name)) or (not name[end_idx].isalnum())
+                    after_ok = (end_idx >= len(name_str)) or (not name_str[end_idx].isalnum())
                     if before_ok and after_ok:
                         return category
 
     # Fallback: use XLogP to detect organic compounds
-    cls_cfg = (physics_config or {}).get("classification_thresholds", {})
-    xlogp_thresh = cls_cfg.get("xlogp_organic_fallback", 1.5) # Standard LogP partition heuristic
+    cls_cfg = physics_config.get("classification_thresholds", {})
+    xlogp_thresh = cls_cfg.get("xlogp_organic_fallback")
+    if xlogp_thresh is None:
+        raise ValueError("Critical Audit Failure: 'xlogp_organic_fallback' missing from physics_config.")
     
     xlogp = getattr(pubchem_compound, "xlogp", None)
     if xlogp is not None and xlogp > xlogp_thresh:
@@ -74,21 +69,8 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
 
 def check_incompatibilities(reagents: list[str], cache: Any = None, physics_config: dict[str, Any] | None = None) -> list[str]:
     """Check a list of reagents for dangerous incompatibilities."""
-    if len(reagents) < 2:
-        return []
-
-    if physics_config is None:
-        physics_dir = Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics"
-        physics_config = {}
-        if physics_dir.exists() and physics_dir.is_dir():
-            for fpath in physics_dir.glob("*.json"):
-                try:
-                    with open(fpath, "r", encoding="utf-8") as f:
-                        data = json.load(f)
-                        if isinstance(data, dict):
-                            physics_config.update(data)
-                except Exception:
-                    pass
+    if not physics_config:
+        raise ValueError("Critical Audit Failure: physics_config must be provided to check_incompatibilities.")
 
     logger.info(f"Checking incompatibilities for mixture: {reagents}")
 
@@ -123,8 +105,10 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
         acid_names = [r for r, c in hazard_classes.items() if c == "Acid"]
         base_names = [r for r, c in hazard_classes.items() if c == "Base"]
         
-        cls_cfg = (physics_config or {}).get("classification_thresholds", {})
-        low_conc_m = cls_cfg.get("low_concentration_m", 0.1)
+        cls_cfg = physics_config.get("classification_thresholds", {})
+        low_conc_m = cls_cfg.get("low_concentration_m")
+        if low_conc_m is None:
+            raise ValueError("Critical Audit Failure: 'low_concentration_m' missing from physics_config.")
         LOW_CONC_KEYWORDS = cls_cfg.get("low_concentration_keywords", ["dilute", "dil."])
         
         is_low_conc = any(any(kw in r.lower() for kw in LOW_CONC_KEYWORDS) for r in acid_names + base_names)
@@ -235,33 +219,31 @@ def check_cross_step_hazards(steps: list[dict], cache: Any = None, physics_confi
     return all_issues
 
 
-def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any] | None = None) -> float:
+def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any]) -> float:
     """Estimate the total potential energy (in Joules) released by a mixture.
     
     This is a first-order heuristic used for 'Scale-Awareness'.
     """
     total_joules = 0.0
     
-    if physics_config is None:
-        physics_dir = Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics"
-        physics_config = {}
-        if physics_dir.exists() and physics_dir.is_dir():
-            for fpath in physics_dir.glob("*.json"):
-                try:
-                    with open(fpath, "r", encoding="utf-8") as f:
-                        data = json.load(f)
-                        if isinstance(data, dict):
-                            physics_config.update(data)
-                except Exception:
-                    pass
+    if not physics_config:
+        raise ValueError("Critical Audit Failure: physics_config must be provided to estimate_reaction_energy.")
 
-    enthalpy_cfg = physics_config.get("heuristic_enthalpies_kj_mol", {})
+    enthalpy_cfg = physics_config.get("heuristic_enthalpies_kj_mol")
+    if not enthalpy_cfg:
+        raise ValueError("Critical Audit Failure: 'heuristic_enthalpies_kj_mol' missing from physics_config.")
+        
     ENTHALPY_MAP = {
-        "Acid-Base": enthalpy_cfg.get("acid_base", 57.0),
-        "Oxidizer-Org": enthalpy_cfg.get("oxidizer_organic", 800.0),
-        "Water-Reactive": enthalpy_cfg.get("water_reactive", 400.0),
-        "Grignard": enthalpy_cfg.get("grignard", 300.0),
+        "Acid-Base": enthalpy_cfg.get("acid_base"),
+        "Oxidizer-Org": enthalpy_cfg.get("oxidizer_organic"),
+        "Water-Reactive": enthalpy_cfg.get("water_reactive"),
+        "Grignard": enthalpy_cfg.get("grignard"),
     }
+    
+    # Validation against missing enthalpies
+    for k, v in ENTHALPY_MAP.items():
+        if v is None:
+            raise ValueError(f"Critical Audit Failure: Enthalpy constant '{k}' missing from physics_config.")
     
     energy_kws = physics_config.get("energy_estimation_keywords", {})
     reagent_props = physics_config.get("reagent_properties", {})
@@ -269,19 +251,36 @@ def estimate_reaction_energy(reagents: list[str], physics_config: dict[str, Any]
     def parse_quantity(reagent_str: str) -> float:
         match = re.search(r"(\d+\.?\d*)\s*(mol|mmol|g|mg|ml|l)", reagent_str.lower())
         if not match:
-            return 0.1
+            fallback_moles = physics_config.get("noise_simulation_parameters", {}).get("fallback_reagent_moles", 0.5)
+            logger.warning(f"Quantity detection failed for '{reagent_str}'. Defaulting to 'Critical Suspicion' ({fallback_moles} mol).")
+            return float(fallback_moles)
+            
         val = float(match.group(1))
         unit = match.group(2)
         if unit == "mmol": return val / 1000.0
         if unit == "mol": return val
         name_clean = reagent_str.split("(")[0].strip().lower()
-        mw = reagent_props.get(name_clean, {}).get("mw", 100.0)
-        dens = reagent_props.get(name_clean, {}).get("density", 1.0)
+        
+        # Physics-Aware Lookup for MW and Density (replacing config-driven defaults)
+        reagent_data = reagent_props.get(name_clean)
+        fb_mw = physics_config.get("noise_simulation_parameters", {}).get("fallback_mol_weight", 50.0)
+        fb_dens = physics_config.get("noise_simulation_parameters", {}).get("fallback_density", 1.0)
+        
+        if not reagent_data:
+             logger.warning(f"Physical constant lookup failed for '{name_clean}'. Using safety-pessimistic defaults.")
+             mw = float(fb_mw)
+             dens = float(fb_dens)
+        else:
+             mw = reagent_data.get("mw", float(fb_mw))
+             dens = reagent_data.get("density", float(fb_dens))
+             
         if unit == "mg": return val / (mw * 1000.0)
         if unit == "g": return val / mw
         if unit == "ml": return (val * dens) / mw
         if unit == "l": return (val * 1000.0 * dens) / mw
-        return 0.1
+        
+        fb_moles = physics_config.get("noise_simulation_parameters", {}).get("fallback_reagent_moles", 0.5)
+        return float(fb_moles)
 
     r_lower = " ".join(reagents).lower()
     

@@ -4,7 +4,7 @@ import random
 import time
 import logging
 from typing import Any
-import random
+from chemconsensus.tools.physics_loader import physics_cfg
 
 logger = logging.getLogger(__name__)
 
@@ -17,9 +17,11 @@ class SensorNoiseInjector:
     """
 
     def __init__(self, drift_std: float | None = None, spike_prob: float | None = None, dropout_prob: float | None = None):
-        self.drift_std = drift_std if drift_std is not None else 0.05
-        self.spike_prob = spike_prob if spike_prob is not None else 0.01
-        self.dropout_prob = dropout_prob if dropout_prob is not None else 0.005
+        n_params = physics_cfg.get("noise_simulation_parameters", {})
+        self.drift_std = drift_std if drift_std is not None else float(n_params.get("drift_std_default", 0.05))
+        self.spike_prob = spike_prob if spike_prob is not None else float(n_params.get("spike_prob_default", 0.01))
+        self.dropout_prob = dropout_prob if dropout_prob is not None else float(n_params.get("dropout_prob_default", 0.005))
+        self.spike_mag = float(n_params.get("spike_magnitude_gauss_std", 5.0))
         self.drift_accum = 0.0
 
     def inject(self, value: float) -> float | None:
@@ -34,10 +36,10 @@ class SensorNoiseInjector:
         
         # 3. Spike noise
         spike = 0.0
-        if random.random() < self.spike_prob: # Corrected from spike_chance to spike_prob
-            spike = random.gauss(0.0, 5.0) # Configurable spike magnitude
+        if random.random() < self.spike_prob:
+            spike = random.gauss(0.0, self.spike_mag)
             
-        return value + spike # drift_accum is already added to value
+        return value + spike
 
     def wrap_telemetry(self, telemetry: dict[str, Any]) -> dict[str, Any]:
         """Wrap a telemetry dict with noise."""

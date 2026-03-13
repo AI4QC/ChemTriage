@@ -5,10 +5,8 @@ and phase transition data for common laboratory reagents.
 """
 from __future__ import annotations
 
-import json
-from dataclasses import dataclass
-from typing import Optional, Dict
 from pathlib import Path
+from chemconsensus.tools.physics_loader import physics_cfg
 
 
 
@@ -27,23 +25,14 @@ class ThermoProps:
 THERMO_DB: Dict[str, ThermoProps] = {}
 
 def load_thermo_db():
-    """Load the thermodynamic database from physics_engine.json."""
+    """Load the thermodynamic database from central physics config."""
     global THERMO_DB
     if THERMO_DB:
         return
         
-    root = Path(__file__).resolve().parent.parent.parent.parent
-    config_path = root / "data" / "physics_engine.json"
-    
-    if config_path.exists():
-        try:
-            with open(config_path, "r") as f:
-                data = json.load(f)
-                db = data.get("thermo_database", {})
-                for k, v in db.items():
-                    THERMO_DB[k] = ThermoProps(**v)
-        except Exception:
-            pass
+    db = physics_cfg.get("thermo_database", {})
+    for k, v in db.items():
+        THERMO_DB[k] = ThermoProps(**v)
 
 def lookup_thermo(smiles: str, is_aqueous: bool = True) -> ThermoProps | None:
     """Lookup thermodynamic data by SMILES.
