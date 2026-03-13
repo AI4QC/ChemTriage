@@ -96,9 +96,12 @@ class SurrogateConfig(BaseModel):
 
 class RecalibrationConfig(BaseModel):
     """Parameters for physics-aware sensor recalibration."""
+    u_baseline: float = 15.0
+    learning_rate: float = 0.05
     adjustment_log_threshold: float = 0.5
-    error_divergence_threshold: float = 5.0
-    u_min: float = 5.0
+    error_divergence_threshold: float = 10.0
+    u_min: float = 1.0
+    u_max: float = 100.0
     cp_default: float = 4.184
 
 

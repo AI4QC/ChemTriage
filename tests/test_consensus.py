@@ -163,6 +163,7 @@ class TestConsensusProtocol:
             p.start()
         try:
             protocol = ConsensusProtocol(_make_config())
+
             result = await protocol.arun("Synthesize aspirin")
 
             assert isinstance(result, ConsensusResult)

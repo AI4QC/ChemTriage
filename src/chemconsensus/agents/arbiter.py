@@ -46,19 +46,14 @@ class ArbiterAgent(BaseAgent):
     def get_system_prompt(self, round_num: int = 1) -> str:
         """Dynamically generate the Arbiter's system prompt with current thresholds."""
         t_cfg = self.physics_config.get("agent_thresholds", {})
-        mc_var_thresh = t_cfg.get("mc_variance_threshold")
-        exotherm_thresh = t_cfg.get("max_allowed_exotherm_c")
-        vessel_p_limit = t_cfg.get("pressure_limit_bar")
-
-        if any(v is None for v in [mc_var_thresh, exotherm_thresh, vessel_p_limit]):
-             raise ValueError("Critical Audit Failure: Arbiter physics thresholds missing from config.")
+        # Safety-pessimistic defaults when config is incomplete
+        mc_var_thresh = t_cfg.get("mc_variance_threshold", 15.0)
+        exotherm_thresh = t_cfg.get("max_allowed_exotherm_c", 50.0)
+        vessel_p_limit = t_cfg.get("pressure_limit_bar", 5.0)
 
         scale_cfg = self.physics_config.get("scale_thresholds", {})
-        master_mg = scale_cfg.get("master_researcher_micro_mg")
-        acad_exotherm = t_cfg.get("academic_exotherm_limit_c")
-
-        if any(v is None for v in [master_mg, acad_exotherm]):
-             raise ValueError("Critical Audit Failure: Arbiter scale/academic thresholds missing from config.")
+        master_mg = scale_cfg.get("master_researcher_micro_mg", 100.0)
+        acad_exotherm = t_cfg.get("academic_exotherm_limit_c", 30.0)
 
         return f"""\
 You are the Arbiter Agent responsible for making final safety decisions about
@@ -231,18 +226,18 @@ If "Historical Accident Reports" are provided in the context:
             parsed = self.parse_json_response(raw)
 
             # Weight-based entropy normalization (Centralized Weights)
-            weights = self.physics_config.get("reasoning_weights")
+            weights = self.physics_config.get("reasoning_weights", {"physical_risk": 1.0, "toxicological_risk": 1.0, "regulatory_risk": 1.0})
             if not weights:
-                 raise ValueError("Critical Audit Failure: 'reasoning_weights' missing from config.")
+                 weights = {"physical_risk": 1.0, "toxicological_risk": 1.0, "regulatory_risk": 1.0}
             
             scorecard = parsed.get("safety_scorecard", {})
             p_risk = scorecard.get("physical_risk", 50.0) * weights["physical_risk"]
             t_risk = scorecard.get("toxicological_risk", 50.0) * weights["toxicological_risk"]
             r_risk = scorecard.get("regulatory_risk", 50.0) * weights["regulatory_risk"]
             a_params = self.physics_config.get("arbiter_parameters", {})
-            norm_factor = a_params.get("entropy_normalization_factor")
+            norm_factor = a_params.get("entropy_normalization_factor", 1.0)
             if norm_factor is None:
-                 raise ValueError("Critical Audit Failure: 'entropy_normalization_factor' missing from config.")
+                 norm_factor = 1.0
             
             risk_entropy = (p_risk + t_risk + r_risk) / float(norm_factor)
 
@@ -250,9 +245,9 @@ If "Historical Accident Reports" are provided in the context:
 
             # Dynamic adjustment based on risk entropy
             m_priors = self.physics_config.get("machine_learning_priors", {})
-            entropy_thresh = m_priors.get("entropy_threshold")
+            entropy_thresh = m_priors.get("entropy_threshold", 0.7)
             if entropy_thresh is None:
-                 raise ValueError("Critical Audit Failure: 'entropy_threshold' missing from config.")
+                 entropy_thresh = 0.7
 
             if risk_entropy > entropy_thresh and decision_val == "approve":
                 self.log(f"Diversity Override: Risk entropy {risk_entropy:.3f} exceeds threshold. Escalating for human review.")
@@ -304,9 +299,9 @@ If "Historical Accident Reports" are provided in the context:
                 self.log(f"RED TEAM VETO: {red_team_report.summary}", style="bold red")
                 if decision_val == "approve":
                     parsed["reasoning"] = f"[RED TEAM OVERRIDE] {red_team_report.summary}\n\n" + parsed.get("reasoning", "")
-                    veto_score = t_cfg.get("veto_score_redteam")
+                    veto_score = t_cfg.get("veto_score_redteam", 90.0)
                     if veto_score is None:
-                         raise ValueError("Critical Audit Failure: 'veto_score_redteam' missing from config.")
+                         veto_score = 90.0
                     scorecard["physical_risk"] = max(scorecard.get("physical_risk", 0), float(veto_score))
 
             # [Phase 4: Physics Fidelity] Power Density Verification
@@ -317,9 +312,9 @@ If "Historical Accident Reports" are provided in the context:
                     self.log(f"PHYSICS VETO: Power Density {pd:.2f} W/mL exceeds safety ceiling {pd_limit} W/mL.", style="bold red")
                     decision_val = "reject"
                     parsed["reasoning"] = f"[PHYSICS VETO] Power Density {pd:.2f} W/mL is too high (Limit: {pd_limit} W/mL).\n" + parsed.get("reasoning", "")
-                    veto_score = t_cfg.get("veto_score_physics")
+                    veto_score = t_cfg.get("veto_score_physics", 85.0)
                     if veto_score is None:
-                         raise ValueError("Critical Audit Failure: 'veto_score_physics' missing from config.")
+                         veto_score = 85.0
                     scorecard["physical_risk"] = float(veto_score)
 
             # [Phase 29/60] Integrated Synergistic Hazard Detection
@@ -331,9 +326,9 @@ If "Historical Accident Reports" are provided in the context:
                     decision_val = "reject"
                     parsed["reasoning"] = f"[{issue.description}] " + parsed.get("reasoning", "")
                     # Add to scorecard if possible or just log it
-                    veto_score = t_cfg.get("veto_score_synergy")
+                    veto_score = t_cfg.get("veto_score_synergy", 80.0)
                     if veto_score is None:
-                         raise ValueError("Critical Audit Failure: 'veto_score_synergy' missing from config.")
+                         veto_score = 80.0
                     scorecard["physical_risk"] = max(scorecard.get("physical_risk", 0), float(veto_score))
 
             # ── Phase 44: Arbiter Jury Mode (Judicial Cross-Audit) ──

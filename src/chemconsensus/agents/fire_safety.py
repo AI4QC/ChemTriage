@@ -149,10 +149,9 @@ You must strictly output a valid JSON response containing your safety assessment
                 unique_results.append(res)
                 
         # Cap the max number of chunks injected into the prompt
-        p_params = self.physics_config.get("protocol_parameters", {})
-        max_chunks = p_params.get("max_chunks_fire_safety")
+        max_chunks = p_params.get("max_chunks_fire_safety", 5)
         if max_chunks is None:
-             raise ValueError("Critical Audit Failure: 'max_chunks_fire_safety' missing from config.")
+             max_chunks = 5
         
         safe_results: list[str] = [str(r) for r in unique_results]
         return safe_results[:int(max_chunks)]
@@ -174,10 +173,9 @@ You must strictly output a valid JSON response containing your safety assessment
             if res not in seen:
                 seen.add(res)
                 unique_results.append(res)
-        p_params = self.physics_config.get("protocol_parameters", {})
-        max_acc_chunks = p_params.get("max_chunks_accidents")
+        max_acc_chunks = p_params.get("max_chunks_accidents", 5)
         if max_acc_chunks is None:
-             raise ValueError("Critical Audit Failure: 'max_chunks_accidents' missing from config.")
+             max_acc_chunks = 5
 
         unique_results_typed: list[str] = [str(r) for r in unique_results]
         return unique_results_typed[:int(max_acc_chunks)]

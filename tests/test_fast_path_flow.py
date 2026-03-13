@@ -27,13 +27,13 @@ async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
     protocol = ConsensusProtocol(mock_config)
     
     # Patch get_pricing to be robust against MagicMocks during test
-    import chemconsensus.consensus.budget
-    original_get_pricing = chemconsensus.consensus.budget.get_pricing
+    import chemconsensus.cost_estimator as budget
+    original_get_pricing = budget.get_pricing
     def robust_get_pricing(model, physics_config=None):
         if not isinstance(model, str):
             model = "gpt-4-turbo"
         return original_get_pricing(model, physics_config)
-    monkeypatch.setattr(chemconsensus.consensus.budget, "get_pricing", robust_get_pricing)
+    monkeypatch.setattr(budget, "get_pricing", robust_get_pricing)
     
     # Aggressive mock for all agents tracked by BudgetSession
     def mock_agent_model(agent):
@@ -88,13 +88,13 @@ async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
     
     # Execute the protocol
     # We call orchestrator.run manually or protocol.run
-    from chemconsensus.consensus.state_machine import StateContext, StateMachineOrchestrator
+    from chemconsensus.consensus.engine import StateContext, ConsensusEngine
     context = StateContext(instruction=plan, environment=EnvironmentContext(
         humidity_percent=45.0,
         temperature_celsius=25.0,
         budget_usd=100.0
     ))
-    orchestrator = StateMachineOrchestrator(protocol)
+    orchestrator = ConsensusEngine(protocol)
     
     # Mocking protocol helper methods that might be called
     from chemconsensus.models.schemas import ConsensusDecision, RiskLevel
@@ -122,7 +122,7 @@ async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
     # Run the state machine
     final_state = await orchestrator.run(context)
     
-    from chemconsensus.consensus.state_machine import ConsensusState
+    from chemconsensus.consensus.engine import ConsensusState
     assert final_state == ConsensusState.SUCCESS
     assert context.active_agents.is_fast_path is True
     # Ensure it only took 1 round (Fast-Path shouldn't loop)

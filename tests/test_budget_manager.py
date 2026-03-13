@@ -1,6 +1,6 @@
 import pytest
-from unittest.mock import MagicMock
-from chemconsensus.consensus.budget import BudgetManager
+from unittest.mock import MagicMock, patch
+from chemconsensus.consensus.finance import FinanceManager as BudgetManager
 
 @pytest.fixture
 def mock_config():
@@ -28,31 +28,25 @@ def test_check_estimate_pass(mock_config):
     environment.budget_usd = 1.0
     
     # Mock the external cost estimator to return 0.5
-    with MagicMock() as mock_estimate:
-        from chemconsensus.consensus import budget
-        original_estimator = budget.estimate_consensus_cost
-        budget.estimate_consensus_cost = MagicMock()
-        budget.estimate_consensus_cost.return_value.estimated_cost_usd = 0.5
+    with patch("chemconsensus.consensus.finance.estimate_consensus_cost") as mock_est:
+        from chemconsensus.models.schemas import ConsensusResult
+        mock_est.return_value = MagicMock(spec=ConsensusResult)
+        mock_est.return_value.estimated_cost_usd = 0.5
         
         passed, reason = bm.check_estimate("test task", environment)
         assert passed is True
         assert "Budget check passed" in reason
-        
-        budget.estimate_consensus_cost = original_estimator
 
 def test_check_estimate_fail(mock_config):
     bm = BudgetManager(mock_config)
     environment = MagicMock()
     environment.budget_usd = 0.1
     
-    with MagicMock() as mock_estimate:
-        from chemconsensus.consensus import budget
-        original_estimator = budget.estimate_consensus_cost
-        budget.estimate_consensus_cost = MagicMock()
-        budget.estimate_consensus_cost.return_value.estimated_cost_usd = 0.5
+    with patch("chemconsensus.consensus.finance.estimate_consensus_cost") as mock_est:
+        from chemconsensus.models.schemas import ConsensusResult
+        mock_est.return_value = MagicMock(spec=ConsensusResult)
+        mock_est.return_value.estimated_cost_usd = 0.5
         
         passed, reason = bm.check_estimate("expensive task", environment)
         assert passed is False
         assert "Budget exceeded" in reason
-        
-        budget.estimate_consensus_cost = original_estimator

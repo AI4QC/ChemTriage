@@ -73,18 +73,26 @@ class BaseAgent(ABC):
         
         # Load physics engine configuration from Config (Robust Fallback)
         raw_physics = getattr(config, 'physics_engine', {})
+        # Robustly handle MagicMock or string-based physics_engine configurations
         is_mock = "Mock" in str(type(raw_physics))
         
-        if not raw_physics or isinstance(raw_physics, str) or is_mock:
+        if not raw_physics or isinstance(raw_physics, (str, bytes, os.PathLike)) or is_mock:
             try:
                 from chemconsensus.tools.physics_manager import PhysicsManager
                 self.physics_config = PhysicsManager().config
+                # If it's a dict but flagged as mock, or if we want to merge valid dicts
                 if isinstance(raw_physics, dict) and not is_mock:
                     self.physics_config.update(raw_physics)
             except:
                 self.physics_config = {}
         else:
             self.physics_config = raw_physics
+        
+        # Phase 50: Ensure path-related configs are strings (Fix for test_chaos_reliability)
+        # We don't have a list of all path configs here, but we can ensure output_dir-like 
+        # parameters in sub-classes are stringified. BaseAgent itself doesn't call os.makedirs(self.physics_config[...])
+        # but we can add a helper for sub-classes.
+        
         # Scientific Anchors (Mechanistic + Experimental)
         self.simulation_trajectory: list[dict[str, Any]] | None = None
         self.experimental_priors: dict[str, Any] | None = None
@@ -98,14 +106,23 @@ class BaseAgent(ABC):
             except:
                 self._status_callback(message) # Fallback to string if callback is old-style
 
+    def _to_str(self, val: Any) -> str:
+        """Robustly convert a value to a string, handling MagicMock and PathLike objects."""
+        if val is None:
+            return ""
+        # Handle MagicMock and other non-standard types by stringifying
+        if not isinstance(val, (str, bytes)):
+            return str(val)
+        return val
+
     def _get_agent_config(self) -> Any:
         """Resolve specific config for this agent instance."""
         return self.config.agent_overrides.get(self.agent_key, AgentConfig())
 
     def _get_async_openai_client(self, base_url: str | None = None, api_key: str | None = None) -> Any:
         """Get or create an Async OpenAI-compatible client."""
-        target_url = base_url or self.config.base_url
-        target_key = api_key or self.config.api_key
+        target_url = self._to_str(base_url or self.config.base_url)
+        target_key = self._to_str(api_key or self.config.api_key)
 
         kwargs: dict[str, Any] = {"api_key": target_key, "timeout": 60.0}
         if target_url:
@@ -145,7 +162,7 @@ class BaseAgent(ABC):
         """Get or create an Async Anthropic client."""
         if anthropic is None:
             raise AgentError("anthropic SDK not installed. Please `pip install anthropic`.")
-        return anthropic.AsyncAnthropic(api_key=api_key or self.config.api_key, timeout=60.0)
+        return anthropic.AsyncAnthropic(api_key=self._to_str(api_key or self.config.api_key), timeout=60.0)
 
     async def acall_llm(
         self,
@@ -323,7 +340,9 @@ class BaseAgent(ABC):
         api_key: str,
     ) -> str:
         """Call HuggingFace Inference API async with specific instance settings."""
-        url = f"{base_url}/{model}"
+        s_model = self._to_str(model)
+        s_base = self._to_str(base_url)
+        url = f"{s_base}/{s_model}"
         headers = {"Authorization": f"Bearer {api_key}"}
         payload = {
             "inputs": f"[INST] <<SYS>>\n{system_prompt}\n<</SYS>>\n\n{user_message} [/INST]",

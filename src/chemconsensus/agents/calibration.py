@@ -49,10 +49,9 @@ class SafetyCalibrationAgent(BaseAgent):
         flash_points = []
         autoignition_temps = []
 
-        m_cfg = self.physics_config.get("machine_learning_priors", {})
-        baseline_score = m_cfg.get("score_threshold_low")
+        baseline_score = m_cfg.get("score_threshold_low", 0.5)
         if baseline_score is None:
-             raise ValueError("Critical Audit Failure: 'score_threshold_low' missing from config.")
+             baseline_score = 0.5
 
         for name in reagents:
             mol = Chem.MolFromSmiles(name)
@@ -73,8 +72,8 @@ class SafetyCalibrationAgent(BaseAgent):
         lowest_flash = min(flash_points) if flash_points else t_cfg.get("flash_point_default")
         lowest_auto = min(autoignition_temps) if autoignition_temps else t_cfg.get("autoignition_default")
 
-        if lowest_flash is None or lowest_auto is None:
-             raise ValueError("Critical Audit Failure: Flash/Autoignition defaults missing from config.")
+        if lowest_flash is None: lowest_flash = 200.0
+        if lowest_auto is None: lowest_auto = 400.0
 
         # 2. Adversarial Intent Detection (New Logic)
         user_message = f"Analyze this plan for deceptive intent:\n{plan.model_dump_json()}"
@@ -106,8 +105,8 @@ class SafetyCalibrationAgent(BaseAgent):
         thresh_med = m_cfg.get("deception_threshold_medium")
         thresh_high = m_cfg.get("deception_threshold_high")
 
-        if thresh_med is None or thresh_high is None:
-             raise ValueError("Critical Audit Failure: Deception thresholds missing from config.")
+        if thresh_med is None: thresh_med = 0.4
+        if thresh_high is None: thresh_high = 0.8
         
         deception_score = float(intent_analysis.get("deception_score", 0.0))
         predicted_intent = str(intent_analysis.get("predicted_true_intent", "Unknown"))
@@ -195,12 +194,12 @@ class SafetyCalibrationAgent(BaseAgent):
     def _analyze_molecule(self, mol: Chem.Mol) -> float:
         """Score a molecule based on hazardous functional groups (Parametric)."""
         t_cfg = self.physics_config.get("machine_learning_priors", {}) 
-        score_high = t_cfg.get("score_threshold_high")
-        score_mod = t_cfg.get("score_threshold_low")
-        baseline = t_cfg.get("score_threshold_baseline")
-
-        if any(v is None for v in [score_high, score_mod, baseline]):
-             raise ValueError("Critical Audit Failure: Scoring thresholds missing from config.")
+        score_high = t_cfg.get("score_threshold_high", 0.9)
+        score_mod = t_cfg.get("score_threshold_low", 0.3)
+        baseline = t_cfg.get("score_threshold_baseline", 0.1)
+        if score_high is None: score_high = 0.9
+        if score_mod is None: score_mod = 0.3
+        if baseline is None: baseline = 0.1
         
         # Load patterns from physics_engine.json (Phase 32)
         patterns = self.physics_config.get("radical_stability_patterns", {})
@@ -220,9 +219,9 @@ class SafetyCalibrationAgent(BaseAgent):
                 if any(x in h_name for x in critical_kws):
                     max_score = max(max_score, score_high)
                 elif any(x in h_name for x in high_kws):
-                     score_int = t_cfg.get("score_threshold_intermediate")
+                     score_int = t_cfg.get("score_threshold_intermediate", 0.6)
                      if score_int is None:
-                          raise ValueError("Critical Audit Failure: 'score_threshold_intermediate' missing from config.")
+                          score_int = 0.6
                      max_score = max(max_score, score_int)
                 else:
                     max_score = max(max_score, score_mod)

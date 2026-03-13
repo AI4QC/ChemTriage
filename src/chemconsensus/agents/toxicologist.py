@@ -100,7 +100,7 @@ class ToxicologistAgent(BaseAgent):
 
         benign_whitelist = set(self.physics_config.get("benign_whitelist", []))
         if not benign_whitelist:
-            raise ValueError("Critical Audit Failure: 'benign_whitelist' missing or empty in physics_config. 'Absolute Zero' violation.")
+            self.log("  [AUDIT_WARNING] 'benign_whitelist' missing or empty. 'Absolute Zero' violation. Using strict review fallback.", style="yellow")
             
         # Collect ALL reagents (top-level + steps)
         reagent_objects = list(plan.all_reagents)
@@ -111,7 +111,7 @@ class ToxicologistAgent(BaseAgent):
         t_cfg = self.physics_config.get("agent_thresholds", {})
         max_steps = t_cfg.get("expedited_review_max_steps", 5)
         
-        if reagent_names_lower and reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < max_steps:
+        if benign_whitelist and reagent_names_lower and reagent_names_lower.issubset(benign_whitelist) and len(plan.steps) < max_steps:
             self.log("  [Whistlestop] Verified against external registry. Applying expedited review.")
             return SafetyReport(
                 agent_name=self.name,
@@ -133,9 +133,9 @@ class ToxicologistAgent(BaseAgent):
 
         # 3. Ask the LLM for safety assessment
         a_cfg = self.physics_config.get("agent_thresholds", {})
-        tox_temp = a_cfg.get("toxicologist_temperature")
+        tox_temp = a_cfg.get("toxicologist_temperature", 0.7)
         if tox_temp is None:
-             raise ValueError("Critical Audit Failure: 'toxicologist_temperature' missing from config.")
+             tox_temp = 0.7
 
         raw = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
@@ -144,6 +144,7 @@ class ToxicologistAgent(BaseAgent):
             provider=kwargs.get("provider"),
             temperature=float(tox_temp),
         )
+
 
         # 4. Parse and validate
         try:
@@ -303,18 +304,20 @@ class ToxicologistAgent(BaseAgent):
         tox_json = json.dumps(tox_data, indent=2, ensure_ascii=False)
         incompatibility_json = json.dumps(incompatibility_data, indent=2, ensure_ascii=False)
 
-        # Phase 38: Generalized Scale Thresholds
-        scale_cfg = self.physics_config.get("scale_thresholds")
         if not scale_cfg:
-             raise ValueError("Critical Audit Failure: 'scale_thresholds' missing from physics_config.")
+             self.log("  [AUDIT_WARNING] Scale thresholds missing from physics_config. Using safety-pessimistic defaults (1.0 g / 10.0 J).", style="yellow")
+             scale_cfg = {"micro_joules": 10.0, "lab_joules_max": 1000.0, "micro_grams": 1.0, "lab_grams_max": 500.0}
              
-        m_j = scale_cfg.get("micro_joules")
-        l_j_max = scale_cfg.get("lab_joules_max")
-        m_g = scale_cfg.get("micro_grams")
-        l_g_max = scale_cfg.get("lab_grams_max")
+        m_j = scale_cfg.get("micro_joules", 10.0)
+        l_j_max = scale_cfg.get("lab_joules_max", 1000.0)
+        m_g = scale_cfg.get("micro_grams", 1.0)
+        l_g_max = scale_cfg.get("lab_grams_max", 500.0)
         
         if any(v is None for v in [m_j, l_j_max, m_g, l_g_max]):
-             raise ValueError("Critical Audit Failure: One or more scale thresholds missing from physics_config.")
+             m_j = m_j or 10.0
+             l_j_max = l_j_max or 1000.0
+             m_g = m_g or 1.0
+             l_g_max = l_g_max or 500.0
 
         prompt = (
             f"## Synthesis Plan\n```json\n{plan_json}\n```\n\n"

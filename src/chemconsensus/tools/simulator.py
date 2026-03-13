@@ -121,9 +121,15 @@ class StoichiometrySolver:
 
     def _init_client(self):
         from openai import AsyncOpenAI
+        
+        def _to_str(val):
+            if val is None: return ""
+            if not isinstance(val, (str, bytes)): return str(val)
+            return val
+
         self.client = AsyncOpenAI(
-            api_key=self.config.api_key,
-            base_url=self.config.base_url if self.config.base_url else None
+            api_key=_to_str(self.config.api_key),
+            base_url=_to_str(self.config.base_url) if self.config.base_url else None
         )
 
     async def solve(self, reactants: list[str]) -> dict[str, Any]:
@@ -340,9 +346,15 @@ class ChemicalSimulator:
         
         # Initialize LLM client for RAG-driven discovery (Phase 24)
         from openai import AsyncOpenAI
+        
+        def _to_str(val):
+            if val is None: return ""
+            if not isinstance(val, (str, bytes)): return str(val)
+            return val
+
         self.client = AsyncOpenAI(
-            api_key=self.config.api_key,
-            base_url=self.config.base_url if self.config.base_url else None
+            api_key=_to_str(self.config.api_key),
+            base_url=_to_str(self.config.base_url) if self.config.base_url else None
         )
         
         # Load Centralized Physics Config (Phase 24/Absolute Zero Refactoring)

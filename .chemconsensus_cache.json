@@ -271,14 +271,16 @@
                 "formula": "",
                 "quantity": "100mL",
                 "cas_number": "",
-                "pubchem_cid": null
+                "pubchem_cid": null,
+                "molecule": null
               },
               {
                 "name": "sodium chloride",
                 "formula": "",
                 "quantity": "5g",
                 "cas_number": "",
-                "pubchem_cid": null
+                "pubchem_cid": null,
+                "molecule": null
               }
             ],
             "equipment": [],
@@ -294,14 +296,16 @@
             "formula": "",
             "quantity": "",
             "cas_number": "",
-            "pubchem_cid": null
+            "pubchem_cid": null,
+            "molecule": null
           },
           {
             "name": "sodium chloride",
             "formula": "",
             "quantity": "",
             "cas_number": "",
-            "pubchem_cid": null
+            "pubchem_cid": null,
+            "molecule": null
           }
         ],
         "all_equipment": [],
@@ -320,6 +324,7 @@
       "estimated_cost_usd": 0.0,
       "actual_cost_usd": 0.0,
       "telemetry_history": [],
+      "metadata": {},
       "physics_confidence": {
         "thermal_entropy": 0.5,
         "kinetic_certainty": 0.7,
@@ -327,6 +332,206 @@
         "overall_score": 0.6
       }
     },
-    "timestamp": "2026-03-13T04:35:13.478652"
+    "timestamp": "2026-03-13T13:06:51.740167"
+  },
+  "350bcffac08d17f28dcdfb34a11409d91fccc1ba5320bccc4bf7b2b875420c0f": {
+    "decision_result": {
+      "decision": "approve",
+      "rounds_taken": 1,
+      "final_plan": {
+        "title": "Mix 10ml of ethanol with 10ml of water.",
+        "objective": "Mix 10ml of ethanol with 10ml of water.",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Prepare workspace and gather reagents for: Mix 10ml of ethanol with 10ml of water.",
+            "reagents": [
+              {
+                "name": "ethanol",
+                "formula": "C2H5OH",
+                "quantity": "15 mL",
+                "cas_number": "",
+                "pubchem_cid": null,
+                "molecule": null
+              },
+              {
+                "name": "water",
+                "formula": "H2O",
+                "quantity": "50 mL",
+                "cas_number": "",
+                "pubchem_cid": null,
+                "molecule": null
+              }
+            ],
+            "equipment": [
+              "analytical balance",
+              "glassware"
+            ],
+            "reaction_smiles": "",
+            "temperature": "room temperature",
+            "duration": "10 minutes",
+            "safety_notes": "Wear appropriate PPE (lab coat, goggles, gloves)"
+          },
+          {
+            "step_number": 2,
+            "description": "Combine reagents according to synthesis protocol",
+            "reagents": [
+              {
+                "name": "ethanol",
+                "formula": "C2H5OH",
+                "quantity": "15 mL",
+                "cas_number": "",
+                "pubchem_cid": null,
+                "molecule": null
+              },
+              {
+                "name": "water",
+                "formula": "H2O",
+                "quantity": "50 mL",
+                "cas_number": "",
+                "pubchem_cid": null,
+                "molecule": null
+              }
+            ],
+            "equipment": [
+              "round-bottom flask",
+              "magnetic stirrer",
+              "hotplate"
+            ],
+            "reaction_smiles": "",
+            "temperature": "60\u00b0C",
+            "duration": "30 minutes",
+            "safety_notes": "Monitor temperature carefully; ensure ventilation"
+          },
+          {
+            "step_number": 3,
+            "description": "Work up and purify product",
+            "reagents": [
+              {
+                "name": "water",
+                "formula": "H2O",
+                "quantity": "50 mL",
+                "cas_number": "",
+                "pubchem_cid": null,
+                "molecule": null
+              }
+            ],
+            "equipment": [
+              "separating funnel",
+              "rotary evaporator"
+            ],
+            "reaction_smiles": "",
+            "temperature": "room temperature",
+            "duration": "45 minutes",
+            "safety_notes": "Handle solvent waste properly"
+          }
+        ],
+        "all_reagents": [
+          {
+            "name": "ethanol",
+            "formula": "C2H5OH",
+            "quantity": "15 mL",
+            "cas_number": "",
+            "pubchem_cid": null,
+            "molecule": null
+          },
+          {
+            "name": "water",
+            "formula": "H2O",
+            "quantity": "50 mL",
+            "cas_number": "",
+            "pubchem_cid": null,
+            "molecule": null
+          },
+          {
+            "name": "water",
+            "formula": "H2O",
+            "quantity": "50 mL",
+            "cas_number": "",
+            "pubchem_cid": null,
+            "molecule": null
+          }
+        ],
+        "all_equipment": [
+          "analytical balance",
+          "glassware",
+          "round-bottom flask",
+          "magnetic stirrer",
+          "hotplate",
+          "separating funnel",
+          "rotary evaporator"
+        ],
+        "estimated_duration": "2 hours",
+        "error": null,
+        "raw_response": "{\n  \"title\": \"Mix 10ml of ethanol with 10ml of water.\",\n  \"objective\": \"Mix 10ml of ethanol with 10ml of water.\",\n  \"steps\": [\n    {\n      \"step_number\": 1,\n      \"description\": \"Prepare workspace and gather reagents for: Mix 10ml of ethanol with 10ml of water.\",\n      \"reagents\": [\n        {\n          \"name\": \"ethanol\",\n          \"formula\": \"C2H5OH\",\n          \"quantity\": \"15 mL\"\n        },\n        {\n          \"name\": \"water\",\n          \"formula\": \"H2O\",\n          \"quantity\": \"50 mL\"\n        }\n      ],\n      \"equipment\": [\n        \"analytical balance\",\n        \"glassware\"\n      ],\n      \"temperature\": \"room temperature\",\n      \"duration\": \"10 minutes\",\n      \"safety_notes\": \"Wear appropriate PPE (lab coat, goggles, gloves)\"\n    },\n    {\n      \"step_number\": 2,\n      \"description\": \"Combine reagents according to synthesis protocol\",\n      \"reagents\": [\n        {\n          \"name\": \"ethanol\",\n          \"formula\": \"C2H5OH\",\n          \"quantity\": \"15 mL\"\n        },\n        {\n          \"name\": \"water\",\n          \"formula\": \"H2O\",\n          \"quantity\": \"50 mL\"\n        }\n      ],\n      \"equipment\": [\n        \"round-bottom flask\",\n        \"magnetic stirrer\",\n        \"hotplate\"\n      ],\n      \"temperature\": \"60\\u00b0C\",\n      \"duration\": \"30 minutes\",\n      \"safety_notes\": \"Monitor temperature carefully; ensure ventilation\"\n    },\n    {\n      \"step_number\": 3,\n      \"description\": \"Work up and purify product\",\n      \"reagents\": [\n        {\n          \"name\": \"water\",\n          \"formula\": \"H2O\",\n          \"quantity\": \"50 mL\"\n        }\n      ],\n      \"equipment\": [\n        \"separating funnel\",\n        \"rotary evaporator\"\n      ],\n      \"temperature\": \"room temperature\",\n      \"duration\": \"45 minutes\",\n      \"safety_notes\": \"Handle solvent waste properly\"\n    }\n  ],\n  \"all_reagents\": [\n    {\n      \"name\": \"ethanol\",\n      \"formula\": \"C2H5OH\",\n      \"quantity\": \"15 mL\"\n    },\n    {\n      \"name\": \"water\",\n      \"formula\": \"H2O\",\n      \"quantity\": \"50 mL\"\n    },\n    {\n      \"name\": \"water\",\n      \"formula\": \"H2O\",\n      \"quantity\": \"50 mL\"\n    }\n  ],\n  \"all_equipment\": [\n    \"analytical balance\",\n    \"glassware\",\n    \"round-bottom flask\",\n    \"magnetic stirrer\",\n    \"hotplate\",\n    \"separating funnel\",\n    \"rotary evaporator\"\n  ],\n  \"estimated_duration\": \"2 hours\"\n}"
+      },
+      "safety_scorecard": {},
+      "risk_entropy_score": 0.0,
+      "overall_confidence": 1.0,
+      "safety_reports": [
+        {
+          "agent_name": "Toxicologist",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "No significant issues detected.",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "Chemical Engineer",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "No significant issues detected.",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "Fire Safety Specialist",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "No significant issues detected.",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        },
+        {
+          "agent_name": "Logistics Manager",
+          "agent_key": "unknown",
+          "overall_risk": "low",
+          "issues": [],
+          "is_safe": true,
+          "summary": "Logistics analysis complete. No supply chain hazards found.",
+          "confidence_score": 1.0,
+          "emergency_shutdown_triggered": false,
+          "sub_reports": [],
+          "raw_response": "",
+          "metadata": {}
+        }
+      ],
+      "arbiter_reasoning": "",
+      "revision_directives": null,
+      "recommended_actions": [],
+      "human_alert_message": "",
+      "estimated_cost_usd": 0.0,
+      "actual_cost_usd": 0.0,
+      "telemetry_history": [],
+      "metadata": {},
+      "physics_confidence": null
+    },
+    "timestamp": "2026-03-13T13:06:51.699020"
   }
 }

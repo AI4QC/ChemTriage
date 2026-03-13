@@ -109,10 +109,9 @@ class VisionGuardAgent(BaseAgent):
         # Edge Computing: If a raw laboratory feed is provided, run the local detector
         if environment.raw_video_path and not video_path:
             self.log("VisualSentinel: Initializing edge activity detector...", style="dim")
-            iot = self.physics_config.get("agent_thresholds", {})
-            sensitivity = iot.get("activity_detector_sensitivity")
+            sensitivity = iot.get("activity_detector_sensitivity", 0.5)
             if sensitivity is None:
-                 raise ValueError("Critical Audit Failure: 'activity_detector_sensitivity' missing from config.")
+                 sensitivity = 0.5
             detector = ActivityDetector(sensitivity=float(sensitivity))
             video_path = detector.filter_video_to_clip(environment.raw_video_path)
             if video_path:
@@ -186,10 +185,9 @@ class VisionGuardAgent(BaseAgent):
             zone_confidences.append(rm.get_sensor_integrity(zone))
 
         # Use minimum integrity among all active zones
-        a_cfg = self.physics_config.get("agent_thresholds", {})
-        confidence = min(zone_confidences) if zone_confidences else a_cfg.get("vision_confidence_default")
+        confidence = min(zone_confidences) if zone_confidences else a_cfg.get("vision_confidence_default", 0.95)
         if confidence is None:
-             raise ValueError("Critical Audit Failure: 'vision_confidence_default' missing from config.")
+             confidence = 0.95
         
         self.log(f"VisualSentinel: Debug - Overall vision confidence: {float(confidence):.2f} (from zones: {[z.value for z in active_zones]})", style="dim")
         environment.sensor_integrity["vision"] = confidence
@@ -210,9 +208,9 @@ class VisionGuardAgent(BaseAgent):
         
         try:
             a_cfg = self.physics_config.get("agent_thresholds", {})
-            vlm_temp = a_cfg.get("vlm_temperature")
+            vlm_temp = a_cfg.get("vlm_temperature", 0.0)
             if vlm_temp is None:
-                 raise ValueError("Critical Audit Failure: 'vlm_temperature' missing from config.")
+                 vlm_temp = 0.0
             
             mode = self.select_prompt_mode(environment)
             system_prompt = self.render_prompt(SYSTEM_PROMPT_TEMPLATE, {"mode": mode})

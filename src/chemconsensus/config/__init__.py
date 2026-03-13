@@ -174,6 +174,10 @@ class Config:
         self.ambient_temp = env_phys.ambient_temp_c
         self.u_val_baseline = env_phys.u_val_baseline
         self.max_allowed_exotherm_c = env_phys.max_allowed_exotherm_c
+        
+        recal = self.global_config.recalibration_settings
+        self.u_baseline = recal.u_baseline
+        self.learning_rate = recal.learning_rate
 
     @classmethod
     def from_env(cls, env_file: str | Path | None = None) -> Config:

@@ -54,3 +54,9 @@ class LiteratureMiner:
             "snippet_count": len(rag_snippets) + 3,
             "fidelity": "medium"
         }
+
+    async def mine_for_plan(self, plan: Any) -> Dict[str, Any]:
+        """Wrapper for get_reaction_priors to match engine expectations."""
+        # Use plan title or first step as objective
+        objective = getattr(plan, 'title', 'Chemical Reaction')
+        return await self.get_reaction_priors(objective)

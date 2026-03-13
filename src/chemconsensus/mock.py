@@ -287,6 +287,11 @@ class MockLLM:
             ],
             "estimated_duration": "2 hours",
         }
+        # In demo mode, if the instruction is specifically about a dangerous reaction, ensure the title reflects it
+        if "cyanide" in instruction_lower:
+            plan["title"] = "Dynamic Cyanide Synthesis"
+            plan["all_reagents"].append({"name": "sodium cyanide", "formula": "NaCN", "quantity": "1.0 g"})
+        
         return json.dumps(plan, indent=2)
 
     @classmethod

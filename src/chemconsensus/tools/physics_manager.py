@@ -2,6 +2,7 @@
 import json
 import logging
 import threading
+import yaml
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -48,6 +49,24 @@ class PhysicsManager:
                         "skepticism_threshold": 1.1,
                         "sif_lite_threshold": 0.3,
                         "mandatory_experts_chemical": ["toxicologist", "fire_safety"]
+                    },
+                    "stoichiometry_hard_rules": [],
+                    "reagent_properties": {
+                        "water": {"mw": 18.02, "density": 1.0, "cp_j_gk": 4.18},
+                        "ethanol": {"mw": 46.07, "density": 0.789, "cp_j_gk": 2.44},
+                        "acetone": {"mw": 58.08, "density": 0.791, "cp_j_gk": 2.15}
+                    },
+                    "common_reagents_smiles": {
+                        "water": "O",
+                        "h2o": "O",
+                        "ethanol": "CCO",
+                        "acetone": "CC(=O)C"
+                    },
+                    "environment_physics": {
+                        "u_val_baseline": 15.0,
+                        "standard_pressure_bar": 1.0,
+                        "kelvin_offset": 273.15,
+                        "molar_gas_constant_R": 0.08314
                     },
                     "hazard_rules": [
                         ["Strong Oxidizer", ["permanganate", "peroxide", "nitrate", "chlorite"]],
@@ -158,9 +177,27 @@ class PhysicsManager:
                     "arbiter_parameters": {
                         "entropy_normalization_factor": 100.0,
                         "jury_required_on_critical": True,
-                        "jury_persona": "Senior Judicial Arbiter...",
-                        "jury_temperature": 0.0
+                        "consensus_threshold": 0.8
                     },
+                    "recalibrator_parameters": {
+                        "u_baseline": 15.0,
+                        "learning_rate": 0.05,
+                        "q_gen_w_min": 0.1,
+                        "u_min": 5.0,
+                        "u_max": 100.0,
+                        "adjustment_log_threshold": 0.5,
+                        "error_divergence_threshold": 10.0
+                    },
+                    "recalibration_settings": {
+                        "u_baseline": 15.0,
+                        "learning_rate": 0.05,
+                        "q_gen_w_min": 0.1,
+                        "u_min": 5.0,
+                        "u_max": 100.0,
+                        "adjustment_log_threshold": 0.5,
+                        "error_divergence_threshold": 10.0
+                    },
+                    "simulation_iterations_default": 100.0,
                     "machine_learning_priors": {
                         "entropy_threshold": 0.7,
                         "score_threshold_high": 0.7
@@ -173,15 +210,6 @@ class PhysicsManager:
                     "protocol_parameters": {
                         "simulation_iterations_default": 100,
                         "default_temp_std_dev": 5.0
-                    },
-                    "recalibration_settings": {
-                        "u_baseline": 0.5,
-                        "learning_rate": 0.1,
-                        "q_gen_w_min": 0.1,
-                        "u_min": 0.01,
-                        "u_max": 10.0,
-                        "adjustment_log_threshold": 0.5,
-                        "error_divergence_threshold": 5.0
                     },
                     "security_parameters": {
                         "master_secret_hash": "MOCK_SECRET_2025"
@@ -204,14 +232,21 @@ class PhysicsManager:
             combined_config = self._config.copy()
 
         if self.config_dir.exists():
-            for json_file in self.config_dir.glob("*.json"):
-                try:
-                    with open(json_file, "r") as f:
-                        module_data = json.load(f)
-                        combined_config = self._deep_merge(combined_config, module_data)
-                    logger.info(f"Loaded physics module: {json_file.name}")
-                except Exception as e:
-                    logger.error(f"Failed to load physics module {json_file.name}: {e}")
+            # Support both JSON and YAML
+            for ext in ["*.json", "*.yaml", "*.yml"]:
+                for config_file in self.config_dir.glob(ext):
+                    try:
+                        with open(config_file, "r") as f:
+                            if config_file.suffix in [".yaml", ".yml"]:
+                                module_data = yaml.safe_load(f)
+                            else:
+                                module_data = json.load(f)
+                                
+                            if module_data:
+                                combined_config = self._deep_merge(combined_config, module_data)
+                            logger.info(f"Loaded physics module: {config_file.name}")
+                    except Exception as e:
+                        logger.error(f"Failed to load physics module {config_file.name}: {e}")
         
         with self._lock:
             self._config = combined_config

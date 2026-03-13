@@ -18,12 +18,21 @@ class ExperienceExtractor:
     """Extracts ground-truth thermal profiles from Digital Twin trajectories."""
 
     def __init__(self, output_dir: str = "data/thermo/experience"):
-        self.output_dir = output_dir
-        os.makedirs(output_dir, exist_ok=True)
+        # Handle cases where config might be passed instead of output_dir path
+        if not isinstance(output_dir, str):
+            logger.warning(f"ExperienceExtractor received non-string output_dir: {type(output_dir)}. Resetting to default.")
+            output_dir = "data/thermo/experience"
+            
+        self.output_dir = str(output_dir)
+        os.makedirs(self.output_dir, exist_ok=True)
         
-        # Phase 3: Use Centralized Physics Config
-        from chemconsensus.tools.physics_loader import physics_cfg
-        self.physics_config = physics_cfg.config
+        # Phase 3: Use Centralized Physics Config (Robust Fallback)
+        try:
+            from chemconsensus.tools.physics_manager import PhysicsManager
+            self.physics_config = PhysicsManager().config
+        except Exception as e:
+            logger.error(f"Failed to load PhysicsManager in ExperienceExtractor: {e}")
+            self.physics_config = {}
 
     def extract_from_history(self, equation: str, history: List[Dict[str, Any]]) -> str | None:
         """Process a simulation history and generate a Markdown experience report.

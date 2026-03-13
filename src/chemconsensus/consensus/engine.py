@@ -505,6 +505,7 @@ class ConsensusEngine:
     
     def __init__(self, protocol: Any):
         self.protocol = protocol
+        self.state_context: Optional[StateContext] = None
         self.states = {
             ConsensusState.PLANNING: PlanningState(),
             ConsensusState.REVIEW: ReviewState(),
@@ -516,6 +517,7 @@ class ConsensusEngine:
         }
 
     async def run(self, context: StateContext) -> ConsensusState:
+        self.state_context = context
         current_state_key = ConsensusState.PLANNING
         
         from chemconsensus.consensus.orchestrator import IoTSession

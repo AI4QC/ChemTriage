@@ -44,11 +44,10 @@ class SystemSentinel:
         self.health_record["llm_api_key"] = bool(api_key and "empty" not in api_key.lower())
         
         # 4. Check Physics Config
-        from chemconsensus.tools.physics_loader import physics_cfg
-        self.health_record["physics_config_loaded"] = bool(physics_cfg.config)
+        from chemconsensus.tools.physics_manager import PhysicsManager
+        self.health_record["physics_config_loaded"] = bool(PhysicsManager().config)
 
         # 5. Check Disk Space (Basic)
-        import shutil
         total, used, free = shutil.disk_usage("/")
         self.health_record["disk_space_ok"] = (free > 1024 * 1024 * 500) # > 500MB
 
