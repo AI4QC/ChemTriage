@@ -47,6 +47,7 @@ def _get_pubchem_config():
     return {}
 
 _P_CFG = _get_pubchem_config()
+print(f"DEBUG_CI: Loaded PubChem config: {_P_CFG}")
 
 # Timeout for API requests (seconds)
 REQUEST_TIMEOUT = float(_P_CFG.get("request_timeout", 30))
