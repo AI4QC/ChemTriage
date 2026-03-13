@@ -14,6 +14,16 @@ class PhysicsManager:
     _lock = threading.Lock()
     _config: dict[str, Any] = {}
     
+    @staticmethod
+    def _deep_merge(base: dict, update: dict) -> dict:
+        """Deep merge two dictionaries."""
+        for key, value in update.items():
+            if isinstance(value, dict) and key in base and isinstance(base[key], dict):
+                base[key] = PhysicsManager._deep_merge(base[key], value)
+            else:
+                base[key] = value
+        return base
+
     def __new__(cls):
         with cls._lock:
             if cls._instance is None:
@@ -198,7 +208,7 @@ class PhysicsManager:
                 try:
                     with open(json_file, "r") as f:
                         module_data = json.load(f)
-                        combined_config.update(module_data)
+                        combined_config = self._deep_merge(combined_config, module_data)
                     logger.info(f"Loaded physics module: {json_file.name}")
                 except Exception as e:
                     logger.error(f"Failed to load physics module {json_file.name}: {e}")

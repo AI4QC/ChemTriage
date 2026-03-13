@@ -67,7 +67,11 @@ class DigitalTwin:
         self.fault_injection_enabled = False
         self.fault_configs = {"sensor_drift": 0.0, "cooling_failure": False}
         self.manual_bias_c = 0.0  # Manual calibration offset
+        
+        # Initialize current_state before reset() can use it if needed, 
+        # but reset() creates it anyway.
         self.reset()
+        
         self._lock = asyncio.Lock()
 
         from chemconsensus.tools.recalibrator import RealTimeRecalibrator

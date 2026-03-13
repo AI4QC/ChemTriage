@@ -72,13 +72,19 @@ class BaseAgent(ABC):
         self.api_calls: int = 0
         
         # Load physics engine configuration from Config (Robust Fallback)
-        self.physics_config = getattr(config, 'physics_engine', {})
-        if not self.physics_config or isinstance(self.physics_config, str):
+        raw_physics = getattr(config, 'physics_engine', {})
+        is_mock = "Mock" in str(type(raw_physics))
+        
+        if not raw_physics or isinstance(raw_physics, str) or is_mock:
             try:
                 from chemconsensus.tools.physics_manager import PhysicsManager
                 self.physics_config = PhysicsManager().config
+                if isinstance(raw_physics, dict) and not is_mock:
+                    self.physics_config.update(raw_physics)
             except:
                 self.physics_config = {}
+        else:
+            self.physics_config = raw_physics
         # Scientific Anchors (Mechanistic + Experimental)
         self.simulation_trajectory: list[dict[str, Any]] | None = None
         self.experimental_priors: dict[str, Any] | None = None

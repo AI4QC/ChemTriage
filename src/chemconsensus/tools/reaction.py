@@ -70,7 +70,9 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
         if xlogp > xlogp_thresh:
             # Make sure it's not water
             if not any("water" in n for n in all_names):
-                return "Organic" if xlogp is not None and xlogp > xlogp_thresh else "Unknown"
+                return "Organic"
+    
+    return "Unknown"
 
 
 def check_incompatibilities(reagents: list[str], cache: Any = None, physics_config: dict[str, Any] | None = None) -> list[str]:

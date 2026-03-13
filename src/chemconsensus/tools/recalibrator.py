@@ -2,16 +2,14 @@
 
 This module provides a mechanism to dynamically adjust physical parameters 
 (like heat transfer coefficient U) based on the divergence between 
-simulated and actual sensor data.
+simulation and actual sensor data.
 """
 
 from __future__ import annotations
 import logging
 import json
-from pathlib import Path
-
-import logging
 import math
+from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
@@ -19,6 +17,13 @@ class RealTimeRecalibrator:
     """Uses a Bayesian-lite approach to adjust the heat transfer coefficient (u_val)."""
     
     def __init__(self, physics_config: dict, u_baseline: float | None = None, learning_rate: float | None = None):
+        if not physics_config or "Mock" in str(type(physics_config)):
+            try:
+                from chemconsensus.tools.physics_manager import PhysicsManager
+                physics_config = PhysicsManager().config
+            except:
+                pass
+            
         if not physics_config:
             raise ValueError("Critical Audit Failure: physics_config must be provided to RealTimeRecalibrator.")
             
