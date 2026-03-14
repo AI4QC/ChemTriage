@@ -23,7 +23,7 @@ class RouterAgent(BaseAgent):
 
     def __init__(self, config: Any):
         super().__init__(config=config, name="🚦 Router", agent_key="router")
-        # Phase 48: Dynamic expert initialization via Registry
+        # Dynamic expert initialization via Registry
         registry = AgentRegistry()
         self.experts = {
             f"use_{key}": registry.create_expert(key, config) 
@@ -105,8 +105,10 @@ Valid expert keys: {list(self.experts.keys())}
         
         agents_info = ""
         for key, agent in self.experts.items():
-            caps = ", ".join(agent.get_capabilities())
-            agents_info += f"- {agent.name} (Key: {key}): Expert in {caps}\n"
+            # Use standardized get_capabilities from BaseAgent
+            caps_list = agent.get_capabilities()
+            caps = ", ".join(caps_list) if caps_list else "general safety"
+            agents_info += f"- {agent.name} (Key: {key.replace('use_', '')}): Expert in {caps}\n"
 
         system_prompt = self._build_router_prompt(agents_info)
         user_text = f"Objective: {plan.objective}\nSIF: {sif:.2f}\nHas Vision: {has_vision}\nPlease output JSON routing decision."
