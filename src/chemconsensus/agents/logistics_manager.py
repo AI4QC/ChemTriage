@@ -22,8 +22,10 @@ class LogisticsManagerAgent(BaseAgent):
     restrictions during the safety committee review.
     """
 
+    PROMISED_CAPABILITIES = ["pricing", "shipping", "budget", "procurement", "availability"]
+
     def __init__(self, config: Config):
-        super().__init__(config, name="📦 Logistics", agent_key="logistics_manager")
+        super().__init__(config, name="📦 Logistics", agent_key="logistics_manager", capabilities=self.PROMISED_CAPABILITIES)
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Logistics Manager."""

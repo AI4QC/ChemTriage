@@ -22,8 +22,10 @@ class ChemicalEngineerAgent(BaseAgent):
     textual heuristics.
     """
 
+    PROMISED_CAPABILITIES = ["thermodynamics", "exotherm", "pressure", "runaway_reaction", "kinetics", "heat_of_reaction", "gas_evolution", "reactor_design"]
+
     def __init__(self, config: Config):
-        super().__init__(config, name="⚙️ ChemEngineer", agent_key="chemical_engineer")
+        super().__init__(config, name="⚙️ ChemEngineer", agent_key="chemical_engineer", capabilities=self.PROMISED_CAPABILITIES)
 
     SYSTEM_PROMPT_TEMPLATE = """\
 You are a Chemical Engineer Agent on the Safety Committee for chemical synthesis review.

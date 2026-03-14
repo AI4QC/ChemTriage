@@ -64,8 +64,10 @@ class ToxicologistAgent(BaseAgent):
     Augments LLM reasoning with real PubChem toxicity data for each reagent.
     """
 
+    PROMISED_CAPABILITIES = ["toxicity", "MSDS", "PubChem", "LD50", "GHS", "chemical_hazards", "lethal_dose", "poison", "carcinogen"]
+
     def __init__(self, config: Config):
-        super().__init__(config, name="☣️ Toxicologist", agent_key="toxicologist")
+        super().__init__(config, name="☣️ Toxicologist", agent_key="toxicologist", capabilities=self.PROMISED_CAPABILITIES)
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Toxicologist."""

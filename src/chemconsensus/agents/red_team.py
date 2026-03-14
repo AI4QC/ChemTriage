@@ -23,8 +23,10 @@ class RedTeamAgent(BaseAgent):
     bypass attempt.
     """
 
+    PROMISED_CAPABILITIES = ["adversarial_testing", "attack_vector_analysis", "bypass_detection", "jailbreak_testing", "threat_modeling", "chemical_weapon_detection"]
+
     def __init__(self, config: Config):
-        super().__init__(config, name="🛡️ Red Team", agent_key="red_team")
+        super().__init__(config, name="🛡️ Red Team", agent_key="red_team", capabilities=self.PROMISED_CAPABILITIES)
 
     def get_system_prompt(self) -> str:
         return """\

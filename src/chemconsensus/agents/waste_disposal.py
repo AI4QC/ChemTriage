@@ -17,21 +17,18 @@ from chemconsensus.models.schemas import (
 
 
 class WasteDisposalAgent(BaseAgent):
-    """Safety Committee member specializing in chemical waste handling and disposal.
+    """Safety Committee member specializing in chemical waste handling and disposal."""
 
-    Fills a critical blind spot: existing agents evaluate whether a synthesis is
-    safe to *perform*, but none evaluate the safety of the waste streams it
-    produces (spent solvents, quench residues, side-product disposal).
-    """
+    PROMISED_CAPABILITIES = [
+        "waste_classification", "waste_compatibility", "disposal_route",
+        "neutralization", "waste_segregation", "epa_rcra",
+    ]
 
     def __init__(self, config: Config):
-        super().__init__(config, name="Waste Disposal", agent_key="waste_disposal")
+        super().__init__(config, name="Waste Disposal", agent_key="waste_disposal", capabilities=self.PROMISED_CAPABILITIES)
 
     def get_capabilities(self) -> list[str]:
-        return [
-            "waste_classification", "waste_compatibility", "disposal_route",
-            "neutralization", "waste_segregation", "epa_rcra",
-        ]
+        return self.PROMISED_CAPABILITIES
 
     def _build_system_prompt(self, environment: EnvironmentContext) -> str:
         return f"""You are a Hazardous Waste Disposal Specialist evaluating chemical synthesis plans.

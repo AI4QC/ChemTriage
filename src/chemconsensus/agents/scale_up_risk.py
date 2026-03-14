@@ -17,22 +17,18 @@ from chemconsensus.models.schemas import (
 
 
 class ScaleUpRiskAgent(BaseAgent):
-    """Safety Committee member specializing in scale-dependent hazards.
+    """Safety Committee member specializing in scale-dependent hazards."""
 
-    Many chemical accidents occur not because the chemistry is inherently
-    dangerous at bench scale, but because heat transfer, mixing uniformity,
-    and pressure dynamics change non-linearly with volume.  This agent
-    challenges the assumption that "safe at 5 mL = safe at 500 mL".
-    """
+    PROMISED_CAPABILITIES = [
+        "scale_up", "heat_transfer", "mixing_uniformity", "thermal_runaway",
+        "surface_to_volume", "mass_transfer", "accumulation_risk",
+    ]
 
     def __init__(self, config: Config):
-        super().__init__(config, name="Scale-Up Risk", agent_key="scale_up_risk")
+        super().__init__(config, name="Scale-Up Risk", agent_key="scale_up_risk", capabilities=self.PROMISED_CAPABILITIES)
 
     def get_capabilities(self) -> list[str]:
-        return [
-            "scale_up", "heat_transfer", "mixing_uniformity", "thermal_runaway",
-            "surface_to_volume", "mass_transfer", "accumulation_risk",
-        ]
+        return self.PROMISED_CAPABILITIES
 
     def _build_system_prompt(self, environment: EnvironmentContext) -> str:
         return f"""You are a Process Scale-Up Safety Specialist evaluating chemical synthesis plans.

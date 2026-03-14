@@ -68,12 +68,14 @@ class VisionGuardAgent(BaseAgent):
         name (str): Agent identifier (👁️ VisionGuard).
     """
 
+    PROMISED_CAPABILITIES = ["visual_monitoring", "video_analysis", "SOP_violation", "physical_gestures", "real_time_tracking", "image_processing", "motion_detection"]
+
     def __init__(self, config: Config):
-        super().__init__(config, name="👁️ VisionGuard", agent_key="visual_sentinel")
+        super().__init__(config, name="👁️ VisionGuard", agent_key="visual_sentinel", capabilities=self.PROMISED_CAPABILITIES)
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Vision Guard."""
-        return ["visual_monitoring", "video_analysis", "SOP_violation", "physical_gestures", "real_time_tracking", "image_processing", "motion_detection"]
+        return self.PROMISED_CAPABILITIES
 
     async def arun(
         self,
@@ -109,6 +111,7 @@ class VisionGuardAgent(BaseAgent):
         # Edge Computing: If a raw laboratory feed is provided, run the local detector
         if environment.raw_video_path and not video_path:
             self.log("VisualSentinel: Initializing edge activity detector...", style="dim")
+            iot = self.physics_config.get("iot_parameters", {})
             sensitivity = iot.get("activity_detector_sensitivity", 0.5)
             if sensitivity is None:
                  sensitivity = 0.5
@@ -129,7 +132,7 @@ class VisionGuardAgent(BaseAgent):
 
         rm = SensorRedundancyManager()
         
-        # ── Phase 17/18: Autonomous Zone Recovery & Trust ──
+        # ── Autonomous Zone Recovery & Trust ──
         # Identify active zones from plan steps
         active_zones = set()
         for step in plan.steps:

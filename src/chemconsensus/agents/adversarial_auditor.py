@@ -11,8 +11,10 @@ logger = logging.getLogger(__name__)
 class AdversarialAuditorAgent(BaseAgent):
     """Adversarial Auditor Agent (Wolf-Kill style) to challenge safety reasoning."""
 
+    PROMISED_CAPABILITIES = ["safety_audit", "flaw_detection", "reasoning_critique", "adversarial_assessment", "impossible_failure_modes"]
+
     def __init__(self, config: Any, name: str = "Adversarial Auditor 🐺", agent_key: str = "adversarial_auditor"):
-        super().__init__(config, name, agent_key)
+        super().__init__(config, name, agent_key, capabilities=self.PROMISED_CAPABILITIES)
 
     async def arun(self, synthesis_plan_json: str, previous_reports_json: str, environment_context: str | None = None) -> SafetyReport:
         """Run the adversarial audit by critiquing existing safety reviews."""

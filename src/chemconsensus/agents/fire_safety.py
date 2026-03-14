@@ -21,8 +21,10 @@ from chemconsensus.tools.reagent_cache import ReagentCache
 class FireSafetyAgent(BaseAgent):
     """Safety Committee member specializing in fire and explosion hazards."""
 
+    PROMISED_CAPABILITIES = ["flammability", "explosion", "flash_point", "autoignition", "combustion", "fire_suppression", "explosive_limits", "ignition_sources"]
+
     def __init__(self, config: Config):
-        super().__init__(config, name="🔥 FireSafety", agent_key="fire_safety")
+        super().__init__(config, name="🔥 FireSafety", agent_key="fire_safety", capabilities=self.PROMISED_CAPABILITIES)
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Fire Safety."""

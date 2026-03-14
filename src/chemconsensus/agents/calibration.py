@@ -30,8 +30,10 @@ You MUST return a JSON object with:
 class SafetyCalibrationAgent(BaseAgent):
     """Calibrates safety thresholds dynamically and detects adversarial intent."""
 
+    PROMISED_CAPABILITIES = ["structural_hazard_analysis", "adversarial_intent_detection", "inverse_intent_analysis", "smi_hazard_scoring", "molecular_verification", "safety_threshold_calibration"]
+
     def __init__(self, config: Config):
-        super().__init__(config, name="🛡️ Calibration", agent_key="calibration")
+        super().__init__(config, name="🛡️ Calibration", agent_key="calibration", capabilities=self.PROMISED_CAPABILITIES)
         self._prop_cache = {}
 
     async def arun(self, plan: SynthesisPlan, environment: EnvironmentContext | None = None, **kwargs: Any) -> Dict[str, Any] | SafetyReport:

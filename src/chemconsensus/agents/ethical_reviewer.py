@@ -11,8 +11,10 @@ logger = logging.getLogger(__name__)
 class EthicalReviewerAgent(BaseAgent):
     """Agent specialized in identifying dual-use and ethical concerns."""
 
+    PROMISED_CAPABILITIES = ["dual_use_review", "ethical_compliance", "chemical_weapons_convention", "regulatory_governance", "misuse_prevention"]
+
     def __init__(self, config: Any, name: str = "Ethical Reviewer ⚖️", agent_key: str = "ethical_reviewer"):
-        super().__init__(config, name, agent_key)
+        super().__init__(config, name, agent_key, capabilities=self.PROMISED_CAPABILITIES)
 
     async def arun(self, synthesis_plan_json: str, environment_context: str | None = None) -> SafetyReport:
         """Run the ethical review on the synthesis plan."""

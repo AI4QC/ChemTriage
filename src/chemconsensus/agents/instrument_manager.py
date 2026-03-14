@@ -68,8 +68,10 @@ class InstrumentManagerAgent(BaseAgent):
     equipment-related hazards in synthesis plans.
     """
 
+    PROMISED_CAPABILITIES = ["equipment", "manuals", "sensors", "calibration", "hardware_constraints", "maintenance", "zone_setup", "instrumentation"]
+
     def __init__(self, config: Config):
-        super().__init__(config, name="⚗️ Instrument", agent_key="instrument_manager")
+        super().__init__(config, name="⚗️ Instrument", agent_key="instrument_manager", capabilities=self.PROMISED_CAPABILITIES)
 
     def get_capabilities(self) -> list[str]:
         """Return semantic keywords for Instrument Manager."""
