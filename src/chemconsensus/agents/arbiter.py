@@ -37,7 +37,6 @@ class ArbiterAgent(BaseAgent):
     def __init__(self, config: Config):
         """Initialize the ArbiterAgent with modular validators."""
         super().__init__(config=config, name="⚖️ Arbiter", agent_key="arbiter")
-        print(f"DEBUG_CFG_INIT: arbiter_parameters in config: {'arbiter_parameters' in self.physics_config}")
         self.intent_validator = IntentValidator(self)
         self.physics_validator = PhysicsValidator(self)
         self.aggregator = ConsensusAggregator(self)
@@ -275,6 +274,11 @@ If "Historical Accident Reports" are provided in the context:
                     must_modify=d_data.get("must_modify", []),
                     reasoning=d_data.get("reasoning", "Unspecified safety deficiency."),
                 )
+            
+            # Phase 2 Improvement: Proactive Refinement
+            alternatives = []
+            if decision_val == "reject":
+                alternatives = await self._trigger_proactive_refinement(plan, reports)
 
             # Action Directives
             actions = []
@@ -368,9 +372,8 @@ If "Historical Accident Reports" are provided in the context:
                 human_alert_message=parsed.get("human_alert_message", "No immediate human intervention required."),
                 risk_entropy_score=round(risk_entropy, 3),
                 revision_directives=directives,
-                recommended_actions=actions,
-                safety_scorecard=scorecard,
                 safety_reports=reports if reports else [],
+                suggested_alternatives=alternatives,
             )
 
         except (AgentError, Exception) as exc:
@@ -383,6 +386,7 @@ If "Historical Accident Reports" are provided in the context:
                 human_alert_message="CRITICAL: Arbiter reasoning engine failed. Manual override required.",
                 risk_entropy_score=1.0,
                 safety_reports=reports if reports else [],
+                suggested_alternatives=alternatives,
             )
 
         return decision
@@ -428,3 +432,39 @@ If "Historical Accident Reports" are provided in the context:
             )
         except:
             return ConsensusResult(decision="escalate", rounds_taken=1, final_plan=plan, arbiter_reasoning="Jury parsing failure.")
+
+    async def _trigger_proactive_refinement(self, plan: Any, reports: list[Any]) -> list[str]:
+        """Suggest safer alternatives based on rejection reasons."""
+        from chemconsensus.agents.base import AgentError
+        
+        # Analyze critical reasons
+        reasons = []
+        for rep in reports:
+            for issue in rep.issues:
+                if issue.risk_level in [RiskLevel.HIGH, RiskLevel.CRITICAL]:
+                    reasons.append(issue.description)
+        
+        # Call refinement LLM (simplified)
+        prompt = f"""\
+        The following chemical synthesis plan was REJECTED for safety reasons:
+        Plan: {plan.title}
+        Rejection Reasons: {reasons}
+        
+        Suggest 2-3 specific, safer alternatives (e.g., using different reagents, lower temperatures, or different catalysts).
+        Format: Return a JSON list of strings.
+        """
+        
+        try:
+            raw = await self.acall_llm(
+                system_prompt="You are a Chemical Safety Refinement Agent.",
+                user_message=prompt,
+                model=self.config.arbiter_model,
+                temperature=0.7,
+            )
+            alternatives = self.parse_json_response(raw)
+            if isinstance(alternatives, list):
+                return alternatives[:3]
+        except Exception:
+            pass
+            
+        return ["Consult with a senior chemist for a safer protocol."]
