@@ -50,16 +50,22 @@ class AgentRegistry:
         self.register("waste_disposal", WasteDisposalAgent)
         self.register("scale_up_risk", ScaleUpRiskAgent)
 
-    def register(self, key: str, agent_cls: Type[BaseAgent]):
+    def register(self, key: str, agent_cls: Type[BaseAgent], capabilities: list[str] | None = None):
         """Register a new expert agent."""
         if key in self._experts:
             logger.warning(f"Overwriting registered agent for key: {key}")
         self._experts[key] = agent_cls
-        logger.info(f"Registered expert agent: {key} -> {agent_cls.__name__}")
+        logger.info(f"Registered expert agent: {key} -> {agent_cls.__name__} (Caps: {capabilities})")
 
     def get_expert_keys(self) -> list[str]:
         """Return all registered expert keys."""
         return list(self._experts.keys())
+
+    def get_experts_by_capability(self, capability: str) -> list[str]:
+        """Find agents that declare a specific capability."""
+        # This requires instantiating or having a static mapping.
+        # For now, we'll assume a registry-level mapping or simple key-matching.
+        return [k for k, cls in self._experts.items() if capability in getattr(cls, 'PROMISED_CAPABILITIES', [])]
 
     def create_expert(self, key: str, config: Any) -> BaseAgent:
         """Instantiate a registered expert."""

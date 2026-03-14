@@ -53,6 +53,10 @@ class SimulatorError(Exception):
     """Raised when the simulation cannot proceed."""
 
 
+class PhysicsFidelityError(SimulatorError):
+    """Raised when a reaction cannot be balanced or simulated with physical certainty."""
+
+
 class MatrixStoichiometrySolver:
     """Solves chemical equations using linear algebra (atom balancing)."""
 
@@ -502,7 +506,7 @@ class ChemicalSimulator:
              structured_rxn = lookup_reaction_data(reagent_smiles)
         
         if structured_rxn:
-             logger.info(f"Phase 42: Structured KB Hit: {structured_rxn.name}")
+             logger.info(f"Structured KB Hit: {structured_rxn.name}")
              rag_dH_rxn_per_mol = structured_rxn.dh_rxn_kj_mol
              ea_override = structured_rxn.ea_kj_mol
              log_a_override = structured_rxn.log_a
@@ -514,7 +518,7 @@ class ChemicalSimulator:
                  "gas_moles_evolved_per_mol": structured_rxn.gas_moles_per_mol
              }
         else:
-             rxn_data = await self.solver.solve(reagent_names)
+             rxn_data = await self.solver.solve(reagent_names, environment=environment)
              if not rxn_data.get("reaction_occurs"):
                  return None
              ea_override = None

@@ -58,12 +58,14 @@ class BaseAgent(ABC):
         name (str): Human-readable name (e.g., 'Toxicologist').
         agent_key (str): Unique identifier used for looking up per-agent LLM 
             overrides in the environment (e.g., 'toxicologist').
+        capabilities (list[str]): List of specialized domains this agent handles.
     """
 
-    def __init__(self, config: Config, name: str = "Agent", agent_key: str | None = None):
+    def __init__(self, config: Config, name: str = "Agent", agent_key: str | None = None, capabilities: list[str] | None = None):
         self.config = config
         self.name = name
         self.agent_key = agent_key or name.lower().replace(" ", "_").replace("️", "").replace("🧪", "").replace("🚦", "").replace("☣️", "").replace("⚙️", "").replace("📦", "").replace("🔥", "").replace("👁️", "").replace("⚗️", "")
+        self.capabilities = capabilities or []
         self._client: Any = None
         # Token tracking
         self.total_prompt_tokens: int = 0
@@ -88,7 +90,7 @@ class BaseAgent(ABC):
         else:
             self.physics_config = raw_physics
         
-        # Phase 50: Ensure path-related configs are strings (Fix for test_chaos_reliability)
+        # Ensure path-related configs are strings (Fix for test_chaos_reliability)
         # We don't have a list of all path configs here, but we can ensure output_dir-like 
         # parameters in sub-classes are stringified. BaseAgent itself doesn't call os.makedirs(self.physics_config[...])
         # but we can add a helper for sub-classes.
@@ -557,7 +559,9 @@ class BaseAgent(ABC):
         if environment.is_master_researcher and environment.safety_tier != SafetyTier.RESEARCH: return "lite"
         return "full"
 
-    def get_capabilities(self) -> list[str]: return []
+    def get_capabilities(self) -> list[str]: 
+        """Return the domains/capabilities of this agent."""
+        return self.capabilities
 
     @abstractmethod
     async def arun(self, *args: Any, **kwargs: Any) -> Any: ...
