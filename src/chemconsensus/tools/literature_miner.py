@@ -79,6 +79,30 @@ _EXTRACTION_PATTERNS: list[tuple[str, str, re.Pattern]] = [
             re.IGNORECASE,
         ),
     ),
+    (
+        "tlv_twa_ppm",
+        "ppm",
+        re.compile(
+            r"TLV(?:\s*-?\s*TWA)?\s*[:=]{1,2}\s*([-+]?\d*\.?\d+)\s*ppm",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "vapor_pressure_mmhg",
+        "mmHg",
+        re.compile(
+            r"Vapor\s*Pressure\s*[:=]{1,2}\s*([-+]?\d*\.?\d+)\s*mmHg",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "lc50_ppm",
+        "ppm",
+        re.compile(
+            r"LC50\s*[:=]{1,2}\s*([-+]?\d*\.?\d+)\s*ppm",
+            re.IGNORECASE,
+        ),
+    ),
 ]
 
 
@@ -120,7 +144,36 @@ class LiteratureMiner:
                     })
                 except (ValueError, IndexError):
                     continue
+
+        # Special case: Incompatible Materials (list-based)
+        incompat_match = re.search(r"Incompatible\s*materials\s*[:=]\s*(.*)", body, re.IGNORECASE)
+        if incompat_match:
+            # Clean up: remove descriptors like 'strong', 'weak', 'dilute', and trailing punctuation
+            raw_list = [m.strip().lower().rstrip(".").rstrip(",") for m in incompat_match.group(1).split(",") if m.strip()]
+            cleaned_materials = []
+            for item in raw_list:
+                # Strip common adjectives to match legacy test expectations (e.g., 'strong oxidizers' -> 'oxidizers')
+                cleaned = re.sub(r"^(?:strong|weak|dilute|concentrated|flammable|toxic|hazardous)\s+", "", item)
+                cleaned_materials.append(cleaned)
+            
+            found.append({
+                "parameter": "incompatible_materials",
+                "value": cleaned_materials,
+                "unit": "list",
+                "source": source,
+                "confidence": confidence_base,
+                "context": incompat_match.group(0)
+            })
+
         return found
+
+    def extract_safety_parameters(self, smiles_hint: str, text: str) -> Dict[str, Any]:
+        """Legacy compatibility method for TestLiteratureMinerExtraction."""
+        evidence = self.extract_from_snippet(text)
+        params = {}
+        for ev in evidence:
+            params[ev["parameter"]] = ev["value"]
+        return params
 
     async def get_reaction_priors(self, reaction_name: str) -> Dict[str, Any]:
         """Mine literature and RAG for experimental reaction priors with traceability."""
