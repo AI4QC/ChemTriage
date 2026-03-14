@@ -206,9 +206,10 @@ class TestConsensusProtocol:
         vision_patch = patch("chemconsensus.agents.vision_guard.VisionGuardAgent.acall_multimodal_llm", return_value=SAFE_REPORT_JSON)
         router_patch = patch("chemconsensus.agents.router.RouterAgent.acall_llm", return_value=json.dumps({"reasoning": "mock", "use_toxicologist": True, "use_chemical_engineer": True, "use_instrument_manager": True, "use_logistics_manager": True, "use_fire_safety": True, "use_vision_guard": False}))
 
-        # Arbiter REJECTS in round 1 because of HIGH_RISK_REPORT_JSON, then APPROVES in round 2.
+        # Arbiter REJECTS in round 1 because of HIGH_RISK_REPORT_JSON, 
+        # then triggers Refinement, then APPROVES in round 2.
         arb_patch = patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_llm",
-                          side_effect=[REJECT_DECISION_JSON, APPROVE_DECISION_JSON])
+                          side_effect=[REJECT_DECISION_JSON, "[]", APPROVE_DECISION_JSON])
         cache_patch = patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None)
         cal_patch = patch("chemconsensus.agents.calibration.SafetyCalibrationAgent.arun", return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}})
         semantic_cache_patch = patch("chemconsensus.consensus.engine.cache_instance.get_result", return_value=None)
