@@ -34,7 +34,7 @@ async def test_modulation_physics():
     
     # 1. Baseline: No intervention (Bulk addition)
     # We'll use a high temperature to trigger exotherm logic
-    res_baseline = await sim.simulate_step(reagents, temperature_celsius=25.0)
+    res_baseline, _ = await sim.simulate_step(reagents, temperature_celsius=25.0)
     
     # 2. With Modulation (Dropwise addition)
     intervention = ActionDirective(
@@ -43,7 +43,7 @@ async def test_modulation_physics():
         intensity=0.8, # 80% throttle
         reasoning="Testing modulation"
     )
-    res_modulated = await sim.simulate_step(reagents, temperature_celsius=25.0, active_interventions=[intervention])
+    res_modulated, _ = await sim.simulate_step(reagents, temperature_celsius=25.0, active_interventions=[intervention])
     
     print(f"\nBaseline step result types: {[h.get('type') for h in res_baseline]}")
     print(f"Modulated step result types: {[h.get('type') for h in res_modulated]}")

@@ -13,7 +13,7 @@ async def test_azide_radical_stability_alert():
     sim = ChemicalSimulator(config)
     # Sodium Azide SMILES is [N-]=[N+]=N.[Na+]
     step = {"reagents": [{"name": "Sodium Azide"}]}
-    hazards = await sim.simulate_step(step["reagents"])
+    hazards, _ = await sim.simulate_step(step["reagents"])
     
     instability_hazards = [h for h in hazards if h["type"] == "MECHANISTIC_INSTABILITY"]
     assert len(instability_hazards) > 0
@@ -27,7 +27,7 @@ async def test_peroxide_alert():
     config = Config()
     sim = ChemicalSimulator(config)
     step = {"reagents": [{"name": "Hydrogen Peroxide"}]}
-    hazards = await sim.simulate_step(step["reagents"])
+    hazards, _ = await sim.simulate_step(step["reagents"])
     
     instability_hazards = [h for h in hazards if h["type"] == "MECHANISTIC_INSTABILITY"]
     assert len(instability_hazards) > 0
