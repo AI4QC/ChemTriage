@@ -18,7 +18,7 @@ class PhysicsRegistry:
         self.config = config
         self.physics_config = physics_config or {}
         self.solvers: dict[str, BasePhysicsSolver] = {
-            "heuristic": HeuristicSolver(),
+            "heuristic": HeuristicSolver(self.physics_config),
             "xtb": XTBSolver(self.physics_config),
             "ase": ASESolver(self.config)
         }

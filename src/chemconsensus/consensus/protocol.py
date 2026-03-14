@@ -396,6 +396,7 @@ class ConsensusProtocol:
                 else:
                     skipped_reports.append(SafetyReport(
                         agent_name=name,
+                        agent_key=agent.agent_key,
                         overall_risk=RiskLevel.LOW,
                         issues=[],
                         is_safe=True,
@@ -593,6 +594,7 @@ class ConsensusProtocol:
         physics_confidence: Optional[PhysicsConfidence] = None
     ) -> tuple[ConsensusDecision, str, str]:
         """Modulate the arbiter's decision based on sensor confidence and risk (Delegated to DecisionEngine)."""
+        print(f"DEBUG_PROTOCOL_TWA: Inbound Decision: {decision}")
         weighted_conf = self.reputation_manager.get_weighted_confidence(merged_report.sub_reports)
         return self.decision_engine.apply_twa(
             decision, reasoning, alert_msg, merged_report, weighted_conf, physics_confidence

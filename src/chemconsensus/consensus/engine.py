@@ -229,19 +229,25 @@ class ReviewState(BaseState):
                 engine=s_engine
             )
 
-            # --- SERIAL STEP: Wait for Simulation results first for mechanistic priors ---
-            await protocol_context.log("  [Simulation] Running mechanistic priors analysis...", style="dim")
-            simulation_data = await s_task
-            if isinstance(simulation_data, tuple) and len(simulation_data) == 3:
-                sim_results, state_context.trajectory, state_context.physics_confidence = simulation_data
-            else:
-                sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
+            try:
+                # --- SERIAL STEP: Wait for Simulation results first for mechanistic priors ---
+                await protocol_context.log("  [Simulation] Running mechanistic priors analysis...", style="dim")
+                simulation_data = await s_task
+                if isinstance(simulation_data, tuple) and len(simulation_data) == 3:
+                    sim_results, state_context.trajectory, state_context.physics_confidence = simulation_data
+                else:
+                    sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
 
-            # --- Phase 2.1: Experimental Priors (Literature Mining) ---
-            await protocol_context.log("  [Literature] Mining academic papers for experimental priors...", style="dim")
-            from chemconsensus.tools.literature_miner import LiteratureMiner
-            miner = LiteratureMiner(protocol_context.config)
-            state_context.experimental_priors = await miner.mine_for_plan(plan)
+                # --- Phase 2.1: Experimental Priors (Literature Mining) ---
+                await protocol_context.log("  [Literature] Mining academic papers for experimental priors...", style="dim")
+                from chemconsensus.tools.literature_miner import LiteratureMiner
+                miner = LiteratureMiner(protocol_context.config)
+                state_context.experimental_priors = await miner.mine_for_plan(plan)
+            except Exception:
+                # Still need to await or close these to avoid RuntimeWarnings
+                # In a real failure, we might want to cancel them, but for now we just want to avoid the warning.
+                await asyncio.gather(c_task, p_task, return_exceptions=True)
+                raise
 
             # Phase 1: Committee Review execution (Now with full priors availability)
             cr_task = protocol_context._committee_review(
@@ -292,7 +298,6 @@ class ArbitrationState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
         await protocol_context.log(f"Phase 3: Trust-Weighted Arbitration (Round {state_context.round_num})", style="bold magenta")
         try:
-            # Hard Veto Check
             veto_reasoning = protocol_context._check_hard_constraints(state_context.combined_report)
             if veto_reasoning:
                 state_context.error = veto_reasoning

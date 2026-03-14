@@ -37,6 +37,7 @@ class ArbiterAgent(BaseAgent):
     def __init__(self, config: Config):
         """Initialize the ArbiterAgent with modular validators."""
         super().__init__(config=config, name="⚖️ Arbiter", agent_key="arbiter")
+        print(f"DEBUG_CFG_INIT: arbiter_parameters in config: {'arbiter_parameters' in self.physics_config}")
         self.intent_validator = IntentValidator(self)
         self.physics_validator = PhysicsValidator(self)
         self.aggregator = ConsensusAggregator(self)
@@ -238,11 +239,11 @@ If "Historical Accident Reports" are provided in the context:
             r_risk = scorecard.get("regulatory_risk", 50.0) * weights["regulatory_risk"]
             
             a_params = self.physics_config.get("arbiter_parameters", {})
-            norm_factor = a_params.get("entropy_normalization_factor", 1.0)
+            norm_factor = a_params.get("entropy_normalization_factor", 100.0)
             if norm_factor is None:
-                norm_factor = 1.0
+                norm_factor = 100.0
             risk_entropy = (p_risk + t_risk + r_risk) / float(norm_factor)
-
+            
             decision_val = parsed.get("decision", "escalate").lower()
 
             # Dynamic adjustment based on risk entropy

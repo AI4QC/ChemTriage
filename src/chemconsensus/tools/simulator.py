@@ -43,6 +43,9 @@ from chemconsensus.tools.physics_loader import physics_cfg
 from chemconsensus.tools.physics.registry import PhysicsRegistry
 from chemconsensus.tools.physics.base import BasePhysicsSolver
 
+# Decoupled Physics Modules
+from chemconsensus.tools.physics import thermo, kinetics, mechanics
+
 
 # Removed global heavy imports (RDKit, xTB) for Phase 3 modularity.
 # They are now imported locally in the methods that require them.
@@ -154,7 +157,7 @@ class StoichiometrySolver:
             base_url=_to_str(self.config.base_url) if self.config.base_url else None
         )
 
-    async def solve(self, reactants: list[str]) -> dict[str, Any]:
+    async def solve(self, reactants: list[str], environment: Any | None = None, **kwargs: Any) -> dict[str, Any]:
         """Predict balanced products using local rules, then hybrid LLM/Matrix approach."""
         if len(reactants) < 2:
             return {"reaction_occurs": False, "reactants": [], "products": []}
@@ -424,62 +427,11 @@ class ChemicalSimulator:
 
     def _parse_quantity(self, qty_str: str) -> tuple[float, str]:
         """Parse quantity string like '10 mL' or '5 g' into (value, unit)."""
-        if not qty_str: return 0.0, ""
-        match = re.search(r"([\d\.]+)\s*([a-zA-Z]+)", qty_str)
-        if match:
-            return float(match.group(1)), match.group(2).lower()
-        return 0.0, ""
+        return thermo.parse_quantity(qty_str)
 
     async def _resolve_step_moles(self, reagents: list[dict[str, Any]]) -> tuple[float, float]:
         """Resolve total moles and total mass from reagent definitions."""
-        total_mass_g = 0.0
-        total_moles = 0.0
-        
-        reagent_data = self.physics_config.get("reagent_properties", {})
-        
-        for r in reagents:
-            if isinstance(r, dict):
-                name = r.get("name", "").lower()
-                quantity = r.get("quantity", "")
-            else:
-                name = str(r).lower()
-                quantity = ""
-            qty_val, unit = self._parse_quantity(quantity)
-            
-            # Phase 39: Robust fallback for string reagents
-            if qty_val == 0.0:
-                props = reagent_data.get(name, {})
-                qty_val = 0.1 * (props.get("mw", 100.0))
-                unit = "g"
-            
-            props = reagent_data.get(name, {})
-            mw = props.get("mw")
-            if mw is None and Chem: # Try RDKit if not in lookup
-                smi = self.parse_smiles(name)
-                if smi:
-                    def get_mw(smiles):
-                        m = Chem.MolFromSmiles(smiles)
-                        return Descriptors.MolWt(m) if m else 100.0
-                    mw = await asyncio.to_thread(get_mw, smi)
-            
-            mw = mw or 100.0 # Extreme fallback
-            density = props.get("density", 1.00)
-            
-            mass_g = 0.0
-            if unit == "ml":
-                mass_g = qty_val * density
-            elif unit == "g":
-                mass_g = qty_val
-            elif unit == "mg":
-                mass_g = qty_val / 1000.0
-            elif unit == "l":
-                mass_g = qty_val * 1000.0 * density
-            
-            total_mass_g += mass_g
-            total_moles += (mass_g / mw)
-            
-        # Return total mass and 'representative' moles (sum of all for stoichiometry scaling)
-        return total_mass_g, total_moles
+        return await thermo.resolve_step_moles(reagents, self.physics_config, self.parse_smiles)
 
     async def calculate_adiabatic_temp_rise(
         self, 
@@ -501,10 +453,6 @@ class ChemicalSimulator:
         # Phase 42: Structured KB Lookup (Deterministic Path)
         reagent_smiles = [s for s in [self.parse_smiles(r) for r in reagent_names] if s]
         structured_rxn = None
-        if reagent_smiles:
-             from chemconsensus.tools.rag import lookup_reaction_data, search_manuals, COLLECTION_THERMO
-             structured_rxn = lookup_reaction_data(reagent_smiles)
-        
         if structured_rxn:
              logger.info(f"Structured KB Hit: {structured_rxn.name}")
              rag_dH_rxn_per_mol = structured_rxn.dh_rxn_kj_mol
@@ -526,35 +474,12 @@ class ChemicalSimulator:
              
         rate_str = rxn_data.get("arrhenius_rate", "fast")
 
-        # 0. RAG-based dH_rxn retrieval (Phase 19/42 Fallback)
+        # 0. RAG-based dH_rxn retrieval
         equation = rxn_data.get("equation", "")
         rag_dH_rxn_per_mol = rag_dH_rxn_per_mol if structured_rxn else None
         
         if equation and not structured_rxn:
-            from chemconsensus.tools.rag import search_manuals, COLLECTION_THERMO
-            logger.debug(f"  [DEBUG] RAG Query for dH_rxn: enthalpy of {equation}")
-            # Increase top_k to find best match among similar reactions
-            rag_results = await asyncio.to_thread(search_manuals, f"reaction enthalpy for equation: {equation}", top_k=5, collection_name=COLLECTION_THERMO)
-            
-            for snippet in rag_results:
-                # A snippet might contains multiple reactions if they were in the same chunk
-                for rxn_block in re.split(r"---", snippet):
-                    match_eq = re.search(r"REACTION:\s*([^\n\r]*)", rxn_block, re.IGNORECASE)
-                    if match_eq:
-                        found_eq = match_eq.group(1).strip().lower().replace(" ", "")
-                        norm_eq = equation.lower().replace(" ", "")
-                        
-                        if found_eq == norm_eq or norm_eq in found_eq or found_eq in norm_eq:
-                            logger.debug(f"  [DEBUG] RAG Match Found in block: {match_eq.group(1).strip()}")
-                            match_val = re.search(r"ENTHALPY:\s*([-+]?\d*\.?\d+)\s*kJ/mol", rxn_block, re.IGNORECASE)
-                            if match_val:
-                                rag_dH_rxn_per_mol = float(match_val.group(1))
-                                break
-                if rag_dH_rxn_per_mol:
-                    break
-            
-            if not rag_dH_rxn_per_mol and rag_results:
-                logger.debug(f"  [DEBUG] RAG results found but no reliable match for '{equation}'")
+            rag_dH_rxn_per_mol = await thermo.get_rag_enthalpy(equation, self.config)
             
         # 1. Gathering thermodynamic data in parallel via the fetcher
         async def fetch_for_species(name_and_coeff: dict[str, Any]) -> tuple[float, float]:
@@ -574,7 +499,7 @@ class ChemicalSimulator:
         r_res = all_res[:len(reactants)]
         p_res = all_res[len(reactants):]
         
-        # --- Phase 37: Quantity-Aware Molar Resolution ---
+        # --- Quantity-Aware Molar Resolution ---
         calc_mass, calc_moles = await self._resolve_step_moles(step_reagents_full)
         m_total_g = m_total_g_override if m_total_g_override is not None else max(10.0, calc_mass)
         n_moles = max(0.001, calc_moles)
@@ -600,15 +525,14 @@ class ChemicalSimulator:
         u_baseline = float(env_props.get("u_val_baseline", 5.0))
         u_eff = u_baseline * u_multiplier
         
-        # 4. Power Output & Kinetics (Phase 32+ Integration)
-        ea, log_a = self._predict_kinetics_arrhenius(reagent_names)
+        # 4. Power Output & Kinetics
+        ea, log_a = kinetics.predict_kinetics_arrhenius(reagent_names, self.physics_config)
         
-        # Phase 42: Apply Structured KB overrides if present
+        # Apply Structured KB overrides if present
         if structured_rxn:
             if structured_rxn.ea_kj_mol is not None: ea = structured_rxn.ea_kj_mol
             if structured_rxn.log_a is not None: log_a = structured_rxn.log_a
         
-        # Phase 36/41: Apply Ea uncertainty & QSPR delta
         ea *= ea_uncertainty 
         a_factor = 10.0**log_a
         r_gas_kj = 0.00831446 # SI Gas constant in kJ/(K*mol)
@@ -619,9 +543,8 @@ class ChemicalSimulator:
         # Rate constant k = A * exp(-Ea / RT)
         k_val = a_factor * math.exp(-(ea) / (r_gas_kj * t_kelvin_initial))
         
-        # --- Phase 36: Trommsdorff Effect (Auto-acceleration) ---
-        # As viscosity increases, termination reactions slow down, accelerating the rate.
-        viscosity = self._predict_viscosity_increase(reagent_names)
+        # --- Trommsdorff Effect (Auto-acceleration) ---
+        viscosity = kinetics.predict_viscosity_increase(reagent_names, self.physics_config)
         visc_threshold = self.config.auto_acceleration_threshold_pa_s if (self.config and hasattr(self.config, "auto_acceleration_threshold_pa_s")) else 1.0
         
         kin_cfg = self.physics_config.get("kinetics_settings", {})
@@ -633,16 +556,14 @@ class ChemicalSimulator:
         is_autocatalytic = any(kw in "".join(reagent_names).lower() for kw in heuris_cfg.get("autocatalytic_keywords", []))
         has_explosive_motif = any(kw in "".join(reagent_names).lower() for kw in heuris_cfg.get("explosive_keywords", []))
 
-        if viscosity >= visc_threshold:
-            # Simple exponential acceleration model
-            accel_factor = math.exp(2 * (viscosity / visc_threshold - 1.0))
-            if is_autocatalytic or has_explosive_motif:
-                k_val *= min(accel_factor, float(accel_cap)) # Cap at MC_THRESHOLDx for stability
+        k_val = kinetics.calculate_trommsdorff_acceleration(
+            k_val, viscosity, visc_threshold, is_autocatalytic, has_explosive_motif, float(accel_cap)
+        )
             
         target_conv = float(kin_cfg.get("target_conversion_standard", 0.99))
         duration_s = min(3600.0, max(1.0, -math.log(1.0 - target_conv) / max(k_val, 1e-6)))
         
-        # Power calculation (Phase 32+)
+        # Power calculation
         q_gen_W = q_released_J / duration_s
 
         # Fallback to qualitative if flow rate is active (Phase 24 legacy)
@@ -654,7 +575,7 @@ class ChemicalSimulator:
             
         power_density_w_ml = q_gen_W / (m_total_g / 1.00)
         
-        viscosity = self._predict_viscosity_increase(reagent_names)
+        viscosity = kinetics.predict_viscosity_increase(reagent_names, self.physics_config)
         kin_cfg = self.physics_config.get("kinetics_settings", {})
         eta_ref = self.config.viscosity_ref_pa_s if (self.config and hasattr(self.config, 'viscosity_ref_pa_s')) else 0.001
         visc_pow = kin_cfg.get("viscosity_power_law_index", 0.14)
@@ -719,22 +640,18 @@ class ChemicalSimulator:
             phase_change_mass_g = min(m_total_g, excess_energy_J / max(1.0, latent_heat_j_g))
             logger.info(f"Phase 49: Phase change detected. Temperature clamped at {bp_c}°C. {phase_change_mass_g:.2f}g evaporated.")
         
-        # 5. Pressure Calculation (Phase 25)
+        # 5. Pressure Calculation
         gas_moles = 0.0
         for p in products:
             if isinstance(p, dict) and p.get("is_gas"):
                 gas_moles += p.get("coefficient", 1.0) * n_moles
         
-        R = kin_cfg.get("gas_constant_r", 0.008314) # Default to kJ/mol*K
         V = self.physics_config.get("environment_physics", {}).get("default_vessel_volume_L", 2.0)
         
-        # P = nRT/V (assuming P_initial = 1 atm, T in Kelvin)
+        # Absolute Zero: Kelvin conversion handled in mechanics
         kelvin_offset = self.physics_config.get("environment_physics", {}).get("kelvin_offset", 273.15)
         t_kelvin = t_final + kelvin_offset
-        delta_p = (gas_moles * R * t_kelvin) / max(0.001, V)
-        env_props = self.physics_config.get("environment_physics", {})
-        p_atm = env_props.get("standard_atmo_pressure_bar", 1.01325)
-        p_final = p_atm + delta_p
+        p_final = mechanics.calculate_pressure(gas_moles, t_kelvin, V, self.physics_config)
 
         # --- Phase 52: Active Uncertainty Quantification (Monte Carlo Loop) ---
         mc_results = []
@@ -792,133 +709,8 @@ class ChemicalSimulator:
             })
         }
 
-    def _predict_boiling_point(self, species_names: list[str]) -> float:
-        """Enhanced boiling point prediction with mass and heteroatom scaling."""
-        bp_cfg = self.physics_config.get("boiling_point_settings", {})
-        known_bps = bp_cfg.get("boiling_points_known", {})
-        baseline = bp_cfg.get("boiling_point_intercept", 100.0)
-        
-        total_bp = 0.0
-        count = 0
-        
-        for name in species_names:
-            bp_r = baseline
-            low_name = name.lower()
-            
-            # 1. Exact or keyword matches from config
-            found = False
-            for kw, val in known_bps.items():
-                if kw in low_name:
-                    bp_r = val
-                    found = True
-                    break
-            
-            if not found:
-                # 2. Heuristic derivation
-                if Chem:
-                    smi = self.parse_smiles(name)
-                    if smi:
-                        mol = Chem.MolFromSmiles(smi)
-                        if mol:
-                            mw = Descriptors.MolWt(mol)
-                            bp_r = baseline + (mw * bp_cfg.get("boiling_point_mass_slope"))
-                            num_h = Descriptors.NumHeteroatoms(mol)
-                            bp_r += (num_h * bp_cfg.get("boiling_point_hetero_bonus"))
-            
-            total_bp += bp_r
-            count += 1
-            
-        return (total_bp / max(1, count)) if count > 0 else baseline
-
-    def _predict_viscosity_increase(self, reagents: list[str]) -> float:
-        """Phase 41: QSPR-based viscosity prediction."""
-        max_visc = 0.001
-        for r in reagents:
-            smi = self.parse_smiles(r)
-            if smi:
-                mol = Chem.MolFromSmiles(smi)
-                if mol:
-                    visc = QSPREngine.estimate_viscosity_pa_s(mol)
-                    max_visc = max(max_visc, visc)
-            else:
-                # Fallback for known polymeric keywords if SMILES unavailable
-                heuris_cfg = self.physics_config.get("simulation_heuristics", {})
-                polymer_keywords = heuris_cfg.get("polymer_keywords", [])
-                if any(kw in r.lower() for kw in polymer_keywords):
-                    max_visc = max(max_visc, 10.0)
-        return max_visc
-    def _predict_kinetics_arrhenius(self, reagents: list[str]) -> tuple[float, float]:
-        """Phase 41: QSPR-enhanced kinetics prediction."""
-        kin_cfg = self.physics_config.get("kinetics_settings", {})
-        ea_baseline = kin_cfg.get("ea_baseline_kj", 70.0)
-        log_a = kin_cfg.get("log_a_baseline", 10.0)
-        
-        qspr_ea_adj = 0.0
-        for r in reagents:
-            smi = self.parse_smiles(r)
-            if smi:
-                mol = Chem.MolFromSmiles(smi)
-                if mol:
-                    qspr_ea_adj += QSPREngine.estimate_ea_adjustment_kj(mol)
-        
-        ea = ea_baseline + qspr_ea_adj
-        
-        low_reagents = [r.lower() for r in reagents]
-        heuris_cfg = self.physics_config.get("simulation_heuristics", {})
-        
-        # Catalysts
-        catalysts = heuris_cfg.get("catalyst_keywords", [])
-        if any(c in r for r in low_reagents for c in catalysts):
-             ea -= kin_cfg.get("catalyst_ea_drop", 20.0) 
-             log_a += kin_cfg.get("catalyst_log_a_bonus", 0.5)
-             
-        # Neutralization
-        neut_kw = heuris_cfg.get("neutralization_keywords", [])
-        if len(neut_kw) >= 2:
-            acid_kw, hydroxide_kw = neut_kw[0].lower(), neut_kw[1].lower()
-            if any(acid_kw in r for r in low_reagents) and any(hydroxide_kw in r for r in low_reagents):
-                 ea = kin_cfg.get("neutralization_ea")
-                 log_a = kin_cfg.get("neutralization_log_a")
-                 if ea is None or log_a is None:
-                     raise ValueError("Absolute Zero Failure: neutralization parameters missing from kinetics_settings.")
- 
-        # Redox
-        redox_kw = heuris_cfg.get("redox_keywords", [])
-        if any(kw.lower() in r for r in low_reagents for kw in redox_kw):
-             ea = kin_cfg.get("redox_ea", 40.0)
-             log_a = kin_cfg.get("redox_log_a", 10.0)
-             
-        return ea, log_a
 
 
-    def _estimate_bde_enthalpy(self, mol: Any) -> float:
-        """Estimate the standard enthalpy of formation (dH_f) using Bond Dissociation Energy (BDE) proxies."""
-        heuris_cfg = self.physics_config.get("simulation_heuristics", {})
-        enth_cfg = self.physics_config.get("heuristic_enthalpies_kj_mol", {})
-        
-        if not Chem: 
-            return (0.0 - (70.0))
-        
-        # Penalize unstable bonds (shifted to positive regions for formation enthalpy)
-        penalty = 0.0
-        smarts_penalties = heuris_cfg.get("bde_enthalpy_penalties", {})
-        
-        # Add constant-based defaults if not in JSON
-        if "[N]~[N]" not in smarts_penalties:
-            smarts_penalties["[N]~[N]"] = 100.0
-        if "[O]~[O]" not in smarts_penalties:
-            smarts_penalties["[O]~[O]"] = 200.0
-        
-        for smarts, val in smarts_penalties.items():
-            pat = Chem.MolFromSmarts(smarts)
-            if pat:
-                matches = len(mol.GetSubstructMatches(pat))
-                penalty += matches * val
-                
-        # Base organic ~ -100 kJ/mol, minus heteroatom stability, plus unstable bond penalties
-        wt = Descriptors.MolWt(mol)
-        mass_slope = heuris_cfg.get("bde_mass_slope", 0.01)
-        return (0.0 - 100.0) + (wt * mass_slope) + penalty
 
     def check_radical_stability(self, mols: list[Any]) -> list[dict[str, Any]]:
         """Identify structurally unstable or explosive intermediates via SMARTS pattern matching.
@@ -948,7 +740,7 @@ class ChemicalSimulator:
         # Note: This proxy is applied to individual molecules, not the reaction as a whole.
         # A more robust approach would involve comparing reactant and product dH_f.
         # For this proxy, we sum the BDE penalties of the *reactants* as an indicator of high-energy starting materials.
-        total_bde_penalty = sum(self._estimate_bde_enthalpy(m) for m in mols)
+        total_bde_penalty = sum(thermo.estimate_bde_enthalpy(m, self.physics_config) for m in mols)
         if total_bde_penalty > 500.0: # Threshold for high-energy density
             hazards.append({
                 "type": "ENERGETIC_UNSTABLE",

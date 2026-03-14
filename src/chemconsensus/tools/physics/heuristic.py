@@ -19,11 +19,14 @@ logger = logging.getLogger(__name__)
 class HeuristicSolver(BasePhysicsSolver):
     """Legacy heuristic-based solver using RDKit and SMARTS rules."""
     
+    def __init__(self, physics_config: dict[str, Any] | None = None):
+        self.physics_config = physics_config or {}
+
     async def apredict_stability_score(self, smiles: str, physics_config: dict[str, Any] | None = None) -> float:
         return await asyncio.to_thread(self.predict_stability_score, smiles, physics_config)
 
     def predict_stability_score(self, smiles: str, physics_config: dict[str, Any] | None = None) -> float:
-        p_cfg = physics_config or {}
+        p_cfg = physics_config or self.physics_config
         # Support both old flat dict and new nested GlobalConfig structure
         sim_const = p_cfg.get("simulation_constants", p_cfg)
         benign_smiles = p_cfg.get("benign_whitelist") or []
@@ -56,12 +59,11 @@ class HeuristicSolver(BasePhysicsSolver):
         return max(0.0, min(1.0, score))
 
     async def apredict_enthalpy_delta(self, equation: str) -> float:
-        # We need the config here too
-        return await asyncio.to_thread(self.predict_enthalpy_delta, equation)
+        return await asyncio.to_thread(self.predict_enthalpy_delta, equation, self.physics_config)
 
     def predict_enthalpy_delta(self, equation: str, physics_config: dict[str, Any] | None = None) -> float:
         """Fallback to heuristic complexity model."""
-        p_cfg = physics_config or {}
+        p_cfg = physics_config or self.physics_config
         sim_const = p_cfg.get("simulation_constants", p_cfg)
         
         complexity = len(equation.split("+"))

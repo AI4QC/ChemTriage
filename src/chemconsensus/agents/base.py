@@ -101,7 +101,9 @@ class BaseAgent(ABC):
 
     def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
         """Log a message with the agent's name."""
-        console.print(f"[{style}][{self.name}][/{style}] {message}")
+        from rich.markup import escape
+        safe_name = escape(self.name)
+        console.print(f"[{style}][{safe_name}][/{style}] {message}")
         if event_type and hasattr(self, '_status_callback') and self._status_callback:
             try:
                 self._status_callback({"type": event_type, "message": message, "agent": self.name, "payload": payload or {}})
