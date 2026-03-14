@@ -23,6 +23,7 @@ from chemconsensus.models.schemas import (
 from chemconsensus.tools.rag import search_manuals, COLLECTION_SOPS, COLLECTION_ACCIDENTS
 from chemconsensus.tools.reagent_cache import ReagentCache, clean_reagent_name
 from chemconsensus.tools.synergy_linter import SynergyLinter
+from chemconsensus.agents.arbiter_logic import IntentValidator, PhysicsValidator, ConsensusAggregator
 
 
 class ArbiterAgent(BaseAgent):
@@ -34,14 +35,11 @@ class ArbiterAgent(BaseAgent):
     """
 
     def __init__(self, config: Config):
-        """Initialize the ArbiterAgent.
-
-        Args:
-            config: The global configuration object containing LLM settings
-                and API keys. Preferably configured to use Anthropic models
-                for systemic diversity.
-        """
+        """Initialize the ArbiterAgent with modular validators."""
         super().__init__(config=config, name="⚖️ Arbiter", agent_key="arbiter")
+        self.intent_validator = IntentValidator(self)
+        self.physics_validator = PhysicsValidator(self)
+        self.aggregator = ConsensusAggregator(self)
 
     def get_system_prompt(self, round_num: int = 1) -> str:
         """Dynamically generate the Arbiter's system prompt with current thresholds."""
@@ -130,7 +128,7 @@ You MUST respond with a JSON object containing:
   }}
 }}
 
-### 🔄 LOOP-INTERVENTION (Phase 27):
+### 🔄 LOOP-INTERVENTION:
 Instead of a binary "APPROVE" or "REJECT", use "recommended_actions" to dynamically manage risks.
 - If an exotherm is predicted but manageable, recommend "cool_down" (intensity 0.5-1.0).
 - If gas evolution or heat is slightly high, recommend "modulate_feed" (intensity 0.1-0.9) to throttle addition rates.
@@ -148,7 +146,7 @@ Instead of a binary "APPROVE" or "REJECT", use "recommended_actions" to dynamica
     - If `is_master_researcher` is True but no valid credential was provided, treat them as a STANDARD researcher and LOG a security warning.
     - NEVER bypass CRITICAL risks (Explosion/Lethal Tox) even for Master Researchers. ADVOCATE for MICRO-SCALE (< {master_mg}mg) if uncertainty is high.
 
-    ### 🔄 CONSENSUS RIGOR (Phase 3):
+    ### 🔄 CONSENSUS RIGOR:
     - Current Round: {round_num}
     - As the round number increases, your 'Safety Skepticism' must increase proportionally. 
     - At Round > 2, you MUST become 2x more strict about unmitigated risks. If the Planner is failing to address safety concerns, you MUST 'REJECT' with even more specific directives or 'ESCALATE'.
@@ -156,7 +154,7 @@ Instead of a binary "APPROVE" or "REJECT", use "recommended_actions" to dynamica
 ### 🔍 MITIGATION VERIFICATION PROTOCOL:
 - If the Planner ignored a MUST-REMOVE or MUST-ADD directive without valid scientific justification, you MUST REJECT again.
 
-### 📜 HISTORY LESSONS (Phase 28):
+### 📜 HISTORY LESSONS:
 If "Historical Accident Reports" are provided in the context:
 - You MUST mention them in your `reasoning` if they are relevant to the proposed plan.
 - Use them as a justification for `reject` or `escalate` decisions if the plan replicates known failure modes (e.g., inadequate cooling, excessive batch size).
@@ -177,7 +175,7 @@ If "Historical Accident Reports" are provided in the context:
         is_master = kwargs.get("is_master_researcher", False)
         round_num = kwargs.get("round_num", 1)
         
-        # Phase 2: Zero-Trust Credential Verification
+        # Zero-Trust Credential Verification
         credential_token = getattr(environment, "credential_token", None)
         valid_master_secret = self.config.physics_engine.get("security_parameters", {}).get("master_secret_hash", "MOCK_SECRET_2025")
         master_credential_valid = (is_master and credential_token == valid_master_secret)
@@ -225,20 +223,24 @@ If "Historical Accident Reports" are provided in the context:
         try:
             parsed = self.parse_json_response(raw)
 
-            # Weight-based entropy normalization (Centralized Weights)
+            # 1. Run Modular Validations
+            intent_result = await self.intent_validator.validate(plan, reports)
+            physics_result = await self.physics_validator.validate(plan, reports, physics_confidence)
+            scorecard = self.aggregator.aggregate(reports)
+            
+            # Weights from config
             weights = self.physics_config.get("reasoning_weights", {"physical_risk": 1.0, "toxicological_risk": 1.0, "regulatory_risk": 1.0})
             if not weights:
-                 weights = {"physical_risk": 1.0, "toxicological_risk": 1.0, "regulatory_risk": 1.0}
-            
-            scorecard = parsed.get("safety_scorecard", {})
+                weights = {"physical_risk": 1.0, "toxicological_risk": 1.0, "regulatory_risk": 1.0}
+
             p_risk = scorecard.get("physical_risk", 50.0) * weights["physical_risk"]
             t_risk = scorecard.get("toxicological_risk", 50.0) * weights["toxicological_risk"]
             r_risk = scorecard.get("regulatory_risk", 50.0) * weights["regulatory_risk"]
+            
             a_params = self.physics_config.get("arbiter_parameters", {})
             norm_factor = a_params.get("entropy_normalization_factor", 1.0)
             if norm_factor is None:
-                 norm_factor = 1.0
-            
+                norm_factor = 1.0
             risk_entropy = (p_risk + t_risk + r_risk) / float(norm_factor)
 
             decision_val = parsed.get("decision", "escalate").lower()
@@ -264,7 +266,7 @@ If "Historical Accident Reports" are provided in the context:
                     reasoning=d_data.get("reasoning", "Unspecified safety deficiency."),
                 )
 
-            # Action Directives (Phase 27)
+            # Action Directives
             actions = []
             for act in parsed.get("recommended_actions", []):
                 actions.append(ActionDirective(
@@ -274,7 +276,7 @@ If "Historical Accident Reports" are provided in the context:
                     reasoning=act.get("reasoning", "Automated safety intervention."),
                 ))
 
-            # [Phase 2] Cognitive Dissonance Detection: Sensor vs Agent Reasoning
+            # Cognitive Dissonance Detection: Sensor vs Agent Reasoning
             dissonance = []
             phys_risk = scorecard.get("physical_risk", 0)
             
@@ -293,7 +295,7 @@ If "Historical Accident Reports" are provided in the context:
                 decision_val = "reject" if decision_val == "approve" else decision_val
                 parsed["reasoning"] = "[Dissonance Warning] " + parsed.get("reasoning", "") + "\n" + "\n".join(dissonance)
 
-            # [Phase 2: Red Team Integration]
+            # Red Team Integration
             red_team_report = next((r for r in reports if r.agent_key == "red_team"), None)
             if red_team_report and red_team_report.overall_risk in [RiskLevel.HIGH, RiskLevel.CRITICAL]:
                 self.log(f"RED TEAM VETO: {red_team_report.summary}", style="bold red")
@@ -304,7 +306,7 @@ If "Historical Accident Reports" are provided in the context:
                          veto_score = 90.0
                     scorecard["physical_risk"] = max(scorecard.get("physical_risk", 0), float(veto_score))
 
-            # [Phase 4: Physics Fidelity] Power Density Verification
+            # Physics Fidelity: Power Density Verification
             pd_limit = self.physics_config.get("safety_ceilings", {}).get("max_power_density_w_ml", 25.0)
             for rep in reports:
                 pd = rep.metadata.get("power_density_w_ml")
@@ -317,7 +319,7 @@ If "Historical Accident Reports" are provided in the context:
                          veto_score = 85.0
                     scorecard["physical_risk"] = float(veto_score)
 
-            # [Phase 29/60] Integrated Synergistic Hazard Detection
+            # Integrated Synergistic Hazard Detection
             linter = SynergyLinter()
             synergy_issues = linter.check_plan(plan, environment, custom_hazards=self.physics_config.get("synergistic_hazards"))
             for issue in synergy_issues:
@@ -331,7 +333,7 @@ If "Historical Accident Reports" are provided in the context:
                          veto_score = 80.0
                     scorecard["physical_risk"] = max(scorecard.get("physical_risk", 0), float(veto_score))
 
-            # ── Phase 44: Arbiter Jury Mode (Judicial Cross-Audit) ──
+            # ── Arbiter Jury Mode (Judicial Cross-Audit) ──
             # If any expert flagged CRITICAL, we perform a second high-strictness pass.
             if self._is_jury_required(reports) and decision_val == "approve":
                 self.log("Arbiter Jury Mode: Performing judicial cross-audit on critical finding.", style="bold magenta")

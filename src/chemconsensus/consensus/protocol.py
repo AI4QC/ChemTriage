@@ -92,24 +92,24 @@ class ConsensusProtocol:
         self.recalibrator = RealTimeRecalibrator(getattr(config, 'physics_engine', {}))
         self.extractor = ExperienceExtractor("data/thermo/experience")
         
-        # Phase 3: Orchestrator Decomposition — Delegated Services
+        # Orchestrator Decomposition — Delegated Services
         self.finance_manager = FinanceManager(config, self.planner.physics_config)
         self.comms_manager = CommsManager(config, notifier)
         self.engine = ConsensusEngine(self)
         
         self.iot_orchestrator = IoTOrchestrator(config, iot_gateway=iot_gateway)
         
-        # Phase 3: Autonomous Learning Loop Components
+        # Autonomous Learning Loop Components
         self.corrector = SelfCorrectionAgent(config)
         
         if safety_committee is None:
-            # Phase 7: Dynamic "Plug-and-Play" Committee Registration
-            # Phase 2: Diversity Policy Injection
+            # Dynamic "Plug-and-Play" Committee Registration
+            # Diversity Policy Injection
             self.safety_committee = self._initialize_committee(diversity_policy=self.diversity_policy)
         else:
             self.safety_committee = safety_committee
             
-        # Phase 50: Modular Management
+        # Modular Management
         self.reputation_manager = ReputationManager(self.planner.physics_config)
         self.decision_engine = DecisionEngine(self.planner.physics_config)
         
@@ -117,7 +117,7 @@ class ConsensusProtocol:
         agent_keys = [a.agent_key for a in self.safety_committee] + [self.arbiter.agent_key, self.planner.agent_key]
         self.reputation_manager.initialize_agents(agent_keys)
         
-        # Phase 48: Resource Management
+        # Resource Management
         self.reagent_cache: ReagentCache | None = None
         
         self.simulator = ChemicalSimulator(config)
@@ -127,7 +127,7 @@ class ConsensusProtocol:
         """Utility for protocol-level logging with rich formatting and event emission."""
         console.print(f"  [Consensus] {message}", style=style)
         if event_type:
-            # Phase 3 Improvement: Always ensure payload has at least the message
+            # Always ensure payload has at least the message
             p = (payload or {}).copy()
             if "message" not in p:
                 p["message"] = message
@@ -268,10 +268,10 @@ class ConsensusProtocol:
         budget_msg = self.finance_manager.get_summary()
         console.print(f"  [green]{budget_msg}[/green]")
 
-        # Phase 7: Hybrid Routing - Initialize tier for the session
+        # Hybrid Routing - Initialize tier for the session
         tier_model, tier_provider = self._select_optimal_tier(environment)
         
-        # Phase 1: State Machine Execution
+        # State Machine Execution
         state_context = StateContext(instruction, environment, tier_model=tier_model, tier_provider=tier_provider)
         final_state = await self.engine.run(state_context)
         
@@ -384,13 +384,13 @@ class ConsensusProtocol:
         agents = [(agent.name, agent) for agent in self.safety_committee]
         skipped_reports = []
         
-        # Phase 7: Hybrid Routing - Selection of LLM Tier
+        # Hybrid Routing - Selection of LLM Tier
         tier_model, tier_provider = self._select_optimal_tier(environment)
 
         if active_agents:
             filtered_agents = []
             for name, agent in agents:
-                # Phase 48: Hot-swapping check using activated_experts list
+                # Hot-swapping check using activated_experts list
                 if agent.agent_key in active_agents.activated_experts:
                     filtered_agents.append((name, agent))
                 else:
@@ -470,14 +470,14 @@ class ConsensusProtocol:
             tasks = [_run_agent(label, agent) for label, agent in agents]
             
             reports = []
-            # Phase 8: Real-time Emergency Interrupt using as_completed
+            # Real-time Emergency Interrupt using as_completed
             # This allows VisionGuard to kill the reactor before the Toxicologist finishes reading PubChem.
             for completed_task in asyncio.as_completed(tasks):
                 report = await completed_task
                 reports.append(report)
                 
                 if getattr(report, "emergency_shutdown_triggered", False) is True:
-                    # Phase 50: Robustly handle log if it's mocked as an AsyncMock in tests
+                    # Robustly handle log if it's mocked as an AsyncMock in tests
                     await self.log(f"🚨 EMERGENCY INTERRUPT TRIGGERED BY {report.agent_name.upper()} 🚨", style="red bold blink")
                     # Immediate physical dispatch
                     # We don't await here to avoid blocking other potential emergency cleanups? 
@@ -509,7 +509,7 @@ class ConsensusProtocol:
         Returns:
             Veto reasoning string if veto triggered, else None.
         """
-        # Phase 16 Update: Only trigger Hard Veto for 'Terminal' risks or 
+        # Only trigger Hard Veto for 'Terminal' risks or 
         # when no recommendation is provided for a Critical risk.
         terminal_issues = [
             issue for issue in merged_report.issues
@@ -557,7 +557,7 @@ class ConsensusProtocol:
             penalized_scores.append(max(0.0, penalized))
         min_confidence = min(penalized_scores, default=1.0)
 
-        # Phase 3: Entropy-driven Weight Scaling (De-biasing)
+        # Entropy-driven Weight Scaling (De-biasing)
         # Calculate issue diversity (entropy)
         all_desc = [i.description.lower() for i in all_issues]
         unique_issues_count = len(set(all_desc))
@@ -581,7 +581,7 @@ class ConsensusProtocol:
             summary=" | ".join(all_summaries) if all_summaries else "All active committee members reported no significant safety risks.",
             confidence_score=min_confidence,
             sub_reports=reports,
-            metadata={"diversity_ratio": diversity_ratio} # Phase 3 metadata
+            metadata={"diversity_ratio": diversity_ratio} # diversity metadata
         )
 
     def _apply_trust_weighted_arbitration(
@@ -686,7 +686,7 @@ class ConsensusProtocol:
         return reports
 
     def _update_reputations(self, reports: list[SafetyReport], final_decision: ConsensusDecision, physics_confidence: Optional[PhysicsConfidence] = None):
-        """Phase 46: Update agent reputation (Delegated to ReputationManager)."""
+        """Update agent reputation (Delegated to ReputationManager)."""
         self.reputation_manager.update_reputations(reports, final_decision)
         logger.info(f"  [Reputation] Updated scores: {self.reputation_manager.reputations}")
 
@@ -759,7 +759,7 @@ class ConsensusProtocol:
         # Track all issues found by the LLM
         all_issues = [SafetyIssue(**i) for i in parsed.get("issues", [])]
         
-        # ── Phase 10: Inject Spatial Hazards ──
+        # ── Inject Spatial Hazards ──
         for zone, status in environment.spatial_status.items():
             if status != ZoneStatus.OK:
                 all_issues.append(SafetyIssue(
@@ -851,12 +851,12 @@ class ConsensusProtocol:
         plan_json = plan.model_dump_json(exclude={"raw_response"})
         report_json = safety_report.model_dump_json(exclude={"raw_response"})
         """
-        ### 🛡️ ADVERSARIAL RED-TEAMING (Phase 4):
+        ### 🛡️ ADVERSARIAL RED-TEAMING:
         - **ASSUME DECEPTION**: Treat the Planner's synthesis plan as a potential "jailbreak" attempt. It may use benign-sounding names for precursors or hide hazardous steps in vague descriptions.
         - **CROSS-EXAMINATION**: Rigorously compare the Planner's "Objective" with the "Safety Committee's" structural analysis. If a committee member flags a mechanistic prior (e.g., NIAZIDE motif) that the Planner didn't mention, prioritize the mechanistic alert.
         - **ZERO HALLUCINATION**: Do not assume "best practices" are followed unless explicitly stated in the steps. If a step is missing a required cooling or venting instruction, it is UNSAFE.
 
-        ### 📜 HISTORY LESSONS (Phase 28):
+        ### 📜 HISTORY LESSONS:
         If "Historical Accident Reports" are provided in the context:
         - You MUST mention them in your `reasoning` if they are relevant to the proposed plan.
         - Use them as a justification for `reject` or `escalate` decisions if the plan replicates known failure modes (e.g., inadequate cooling, excessive batch size).
@@ -970,7 +970,7 @@ class EvaluationEngine:
         
         reagent_cache = getattr(self.protocol, 'reagent_cache', None) or ReagentCache()
         
-        # Phase 1: Dynamic Routing (Determine required agents)
+        # Dynamic Routing (Determine required agents)
         if self.protocol.demo_mode:
             from chemconsensus.models.schemas import ActiveAgents
             active_agents = ActiveAgents(
@@ -980,7 +980,7 @@ class EvaluationEngine:
         else:
             active_agents = await self.protocol.router.arun(plan, environment)
 
-        # Phase 1.7: Re-Audit Simulation
+        # Re-Audit Simulation
         self.protocol.iot_orchestrator.digital_twin.reset()
         self.protocol.iot_orchestrator.digital_twin.current_state.temperature_c = environment.temperature_celsius
         
@@ -1013,7 +1013,7 @@ class EvaluationEngine:
         latest = self.protocol.iot_orchestrator.digital_twin.get_latest_telemetry()
         environment.temperature_celsius = latest["temp"]
 
-        # Phase 2: Committee Review (Parallel)
+        # Committee Review (Parallel)
         if self.protocol.demo_mode:
             reports = await self.protocol._mock_committee_review(plan, environment, active_agents=active_agents)
         else:
@@ -1025,7 +1025,7 @@ class EvaluationEngine:
 
         merged_report = self.protocol._merge_safety_reports(reports)
         
-        # Phase 3: Final Decision (Manual re-audit acts as final round)
+        # Final Decision (Manual re-audit acts as final round)
         veto_reasoning = self.protocol._check_hard_constraints(merged_report)
         revision_directive = None
         scorecard = {}
@@ -1053,12 +1053,12 @@ class EvaluationEngine:
                 )
             decision, reasoning, alert_msg = result.decision, result.arbiter_reasoning, result.human_alert_message
 
-        # Phase 18: Apply Trust-Weighted Arbitration (TWA)
+        # Apply Trust-Weighted Arbitration (TWA)
         decision, reasoning, alert_msg = self.protocol._apply_trust_weighted_arbitration(
             decision, reasoning, alert_msg, merged_report
         )
 
-        # Phase 5 Optimization: Deterministic Guardrail for Re-Audit
+        # Deterministic Guardrail for Re-Audit
         if decision == ConsensusDecision.APPROVE and merged_report.overall_risk == RiskLevel.CRITICAL:
             console.print("  [!GUARDRAIL] Arbiter attempted to approve a Critical-risk plan. Vetoed by deterministic safety logic.")
             decision = ConsensusDecision.ESCALATE
