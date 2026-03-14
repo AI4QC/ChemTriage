@@ -11,6 +11,7 @@ from chemconsensus.config import Config
 from chemconsensus.models.schemas import ActiveAgents, SynthesisPlan, EnvironmentContext
 from chemconsensus.agents.registry import AgentRegistry
 from chemconsensus.agents.router_heuristics import HazardHeuristic
+from chemconsensus.models.local_specialists import LocalSpecialists
 
 logger = logging.getLogger(__name__)
 
@@ -93,13 +94,22 @@ Valid expert keys: {list(self.experts.keys())}
 
         # 3. Tier 1: Lite Path (Low Risk)
         sif_lite = r_cfg.get("sif_lite_threshold", 0.3)
-        if sif < sif_lite and not has_vision:
-            self.log(f"Tier 1 (Lite-Path) activated. SIF: {sif:.2f} < {sif_lite}.", style="bold green")
-            return ActiveAgents(
-                activated_experts=["toxicologist"],
-                is_fast_path=False,
-                reasoning=f"Tier 1: Low-risk synthesis. Only Toxicologist required."
-            )
+        is_lite = LocalSpecialists.is_tier_1_compatible(sif, plan)
+        
+        if (sif < sif_lite or is_lite) and not has_vision:
+            self.log(f"Tier 1 (Lite-Path) candidate. SIF: {sif:.2f}. Running local logic check...", style="bold green")
+            l_check = await LocalSpecialists.fast_logic_check(plan.objective)
+            
+            if l_check.get("passed"):
+                self.log(f"Tier 1 (Lite-Path) confirmed via SLM. Reasoning: {l_check.get('reasoning')}", style="bold green")
+                return ActiveAgents(
+                    activated_experts=["toxicologist"],
+                    is_fast_path=False,
+                    reasoning=f"Tier 1 (Local-First): Low-risk synthesis verified by local SLM. Only Toxicologist required."
+                )
+            else:
+                self.log(f"Tier 1 (Lite-Path) local veto: {l_check.get('reasoning')}. Escalating to Standard Path.", style="bold yellow")
+                # Fall through to Tier 2
 
         self.log(f"Tier 2 (Standard Path) activated. SIF: {sif:.2f}. Using LLM routing.", style="bold magenta")
         
