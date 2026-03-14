@@ -1,10 +1,11 @@
 import pytest
+import asyncio
 from unittest.mock import AsyncMock, patch, MagicMock
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.agents.registry import AgentRegistry
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.agents.router import RouterAgent
-from chemconsensus.models.schemas import SynthesisPlan, SafetyReport, RiskLevel, EnvironmentContext, ActiveAgents
+from chemconsensus.models.schemas import SynthesisPlan, SafetyReport, RiskLevel, EnvironmentContext, ActiveAgents, Reagent
 from chemconsensus.config import Config
 
 class SpaceRadiationSpecialistAgent(BaseAgent):
@@ -30,8 +31,20 @@ async def test_hot_swap_plugin_activation():
     registry = AgentRegistry()
     registry.register("radiation_specialist", SpaceRadiationSpecialistAgent)
     
-    config = Config()
+    config = MagicMock(spec=Config)
     config.llm_provider = "mock"
+    # Provide a mock physics_engine to avoid 'Critical Audit Failure' and force high SIF
+    config.physics_engine = {
+        "routing_parameters": {
+            "fast_path_sif_floor": 0.01,
+            "sif_lite_threshold": 0.1,  # Setting this very low ensures we don't hit Tier 1
+            "weight_high": 1.0,
+            "weight_low": 0.1
+        },
+        "hazard_rules": [["Explosive", ["nitrate"]]],
+        "common_reagents_smiles": {},
+        "hazard_seeds": {}
+    }
     
     # 2. Setup Router with mock LLM that activates the new agent
     router = RouterAgent(config)
@@ -40,31 +53,36 @@ async def test_hot_swap_plugin_activation():
     router.acall_llm = mock_router_llm
     
     # 3. Setup Protocol
-    # We need to mock the digital twin and kill switch for the protocol
-    mock_twin = MagicMock()
-    mock_hub = AsyncMock()
+    mock_cal = MagicMock()
+    mock_cal.arun = AsyncMock(return_value={"dynamic_sif": 0.8}) # High SIF
     
     with patch("chemconsensus.consensus.protocol.Sentinel", create=True), \
          patch("chemconsensus.consensus.protocol.ArbiterAgent"), \
          patch("chemconsensus.consensus.protocol.PlannerAgent"), \
-         patch("chemconsensus.consensus.protocol.SafetyCalibrationAgent") as mock_cal:
+         patch("chemconsensus.consensus.protocol.SafetyCalibrationAgent", return_value=mock_cal):
         
-        mock_cal.return_value.arun = AsyncMock(return_value={"dynamic_sif": 0.5})
         protocol = ConsensusProtocol(config)
         
         # Verify the new agent is in the committee
         assert any(isinstance(a, SpaceRadiationSpecialistAgent) for a in protocol.safety_committee)
         
         # 4. Run Routing
-        plan = SynthesisPlan(title="Orbital Polymerization", objective="Synthesize polymers in microgravity.", steps=[])
-        active_agents = await router.arun(plan)
+        # Use a title that should trigger higher SIF or simply rely on the low sif_lite_threshold above
+        plan = SynthesisPlan(
+            title="Orbital Nitro-Polymerization", 
+            objective="Synthesize nitro-polymers in microgravity.", 
+            steps=[],
+            all_reagents=[Reagent(name="Nitrate initiator", amount="1g")]
+        )
         
-        assert "radiation_specialist" in active_agents.activated_experts
-        
-        # 5. Verify Review Execution
-        # We manually trigger committee review to see if it executes our new agent
-        reports = await protocol._committee_review(plan, EnvironmentContext(), active_agents=active_agents)
-        
-        assert any(r.agent_name == "🛰️ Radiation Specialist" for r in reports)
-        print("\n✅ Hot-swap successful: Radiation Specialist participated in the consensus.")
-
+        # We also need to ensure we don't hit Tier 1 via the slm check
+        with patch("chemconsensus.models.local_specialists.LocalSpecialists.is_tier_1_compatible", return_value=False):
+            active_agents = await router.arun(plan)
+            
+            assert "radiation_specialist" in active_agents.activated_experts
+            
+            # 5. Verify Review Execution
+            reports = await protocol._committee_review(plan, EnvironmentContext(), active_agents=active_agents)
+            
+            assert any(r.agent_name == "🛰️ Radiation Specialist" for r in reports)
+            print("\n✅ Hot-swap successful: Radiation Specialist participated in the consensus.")
