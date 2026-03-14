@@ -708,7 +708,7 @@
       "metadata": {},
       "physics_confidence": null
     },
-    "timestamp": "2026-03-13T17:56:21.220769+00:00"
+    "timestamp": "2026-03-14T09:51:48.360098+00:00"
   },
   "6b2c734269a932c959466e75438bb9f37ebbeb36624a45196ba9fad7d269fc49": {
     "decision_result": {
@@ -757,8 +757,12 @@
         "error": null,
         "raw_response": "{\"title\": \"Safe Aspirin Synthesis\", \"objective\": \"Synthesize aspirin\", \"steps\": [{\"step_number\": 1, \"description\": \"Weigh salicylic acid\", \"reagents\": [{\"name\": \"salicylic acid\", \"formula\": \"C7H6O3\", \"quantity\": \"2 g\"}], \"equipment\": [\"balance\"], \"temperature\": \"room temperature\", \"duration\": \"5 min\", \"safety_notes\": \"\"}], \"all_reagents\": [{\"name\": \"salicylic acid\", \"formula\": \"C7H6O3\", \"quantity\": \"2 g\"}], \"all_equipment\": [\"balance\"], \"estimated_duration\": \"1 hour\"}"
       },
-      "safety_scorecard": {},
-      "risk_entropy_score": 0.5,
+      "safety_scorecard": {
+        "physical_risk": 20.0,
+        "toxicological_risk": 20.0,
+        "regulatory_risk": 20.0
+      },
+      "risk_entropy_score": 0.2,
       "overall_confidence": 1.0,
       "safety_reports": [
         {
@@ -789,7 +793,7 @@
         },
         {
           "agent_name": "\u2697\ufe0f Instrument",
-          "agent_key": "unknown",
+          "agent_key": "instrument_manager",
           "overall_risk": "low",
           "issues": [],
           "is_safe": true,
@@ -802,7 +806,7 @@
         },
         {
           "agent_name": "\ud83d\udce6 Logistics",
-          "agent_key": "unknown",
+          "agent_key": "logistics_manager",
           "overall_risk": "low",
           "issues": [],
           "is_safe": true,
@@ -829,7 +833,7 @@
         "overall_score": 0.91
       }
     },
-    "timestamp": "2026-03-13T17:57:00.942347+00:00"
+    "timestamp": "2026-03-14T09:52:15.177488+00:00"
   },
   "be5b674c2a257c56f1c0da86c6978666ff3e8d969eb26be292810305482628e5": {
     "decision_result": {

@@ -607,7 +607,8 @@ class ChemicalSimulator:
         
         # --- Phase 49: Phase-Change Energy Sink Model ---
         # Predict boiling point and latent heat
-        bp_c = self._predict_boiling_point(reagent_names)
+        from chemconsensus.tools.physics.mechanics import predict_boiling_point
+        bp_c = predict_boiling_point(reagent_names, self.physics_config, self.parse_smiles)
         
         # Determine solvent key for latent heat lookup
         solvent_key = "organic"

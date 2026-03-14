@@ -82,9 +82,21 @@ class BaseAgent(ABC):
             try:
                 from chemconsensus.tools.physics_manager import PhysicsManager
                 self.physics_config = PhysicsManager().config
-                # If it's a dict but flagged as mock, or if we want to merge valid dicts
-                if isinstance(raw_physics, dict) and not is_mock:
-                    self.physics_config.update(raw_physics)
+                # If it's a dict or a mock that contains dict data, try to merge it
+                # In tests, a MagicMock(spec=Config).physics_engine might be a dict if assigned directly
+                merged_data = None
+                if isinstance(raw_physics, dict):
+                    merged_data = raw_physics
+                elif is_mock:
+                    # Try to see if the mock has items (dict-like) or just a value
+                    try:
+                        if hasattr(raw_physics, 'items') or (hasattr(raw_physics, '__dict__') and raw_physics.__dict__):
+                            merged_data = raw_physics
+                    except:
+                        pass
+                
+                if merged_data:
+                    self.physics_config.update(merged_data)
             except:
                 self.physics_config = {}
         else:
@@ -101,9 +113,11 @@ class BaseAgent(ABC):
 
     def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
         """Log a message with the agent's name."""
-        from rich.markup import escape
-        safe_name = escape(self.name)
-        console.print(f"[{style}][{safe_name}][/{style}] {message}")
+        from rich.text import Text
+        log_text = Text()
+        log_text.append(f"{self.name} ", style=style)
+        log_text.append(message)
+        console.print(log_text)
         if event_type and hasattr(self, '_status_callback') and self._status_callback:
             try:
                 self._status_callback({"type": event_type, "message": message, "agent": self.name, "payload": payload or {}})

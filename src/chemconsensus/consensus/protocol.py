@@ -125,7 +125,11 @@ class ConsensusProtocol:
 
     async def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
         """Utility for protocol-level logging with rich formatting and event emission."""
-        console.print(f"  [Consensus] {message}", style=style)
+        from rich.text import Text
+        log_text = Text()
+        log_text.append("  [Consensus] ", style=style)
+        log_text.append(message)
+        console.print(log_text)
         if event_type:
             # Always ensure payload has at least the message
             p = (payload or {}).copy()

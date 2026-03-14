@@ -239,18 +239,27 @@ If "Historical Accident Reports" are provided in the context:
             r_risk = scorecard.get("regulatory_risk", 50.0) * weights["regulatory_risk"]
             
             a_params = self.physics_config.get("arbiter_parameters", {})
-            norm_factor = a_params.get("entropy_normalization_factor", 100.0)
-            if norm_factor is None:
+            try:
+                raw_norm = a_params.get("entropy_normalization_factor")
+                norm_factor = float(raw_norm) if raw_norm is not None else 100.0
+            except:
                 norm_factor = 100.0
-            risk_entropy = (p_risk + t_risk + r_risk) / float(norm_factor)
+            
+            if norm_factor <= 0:
+                 norm_factor = 100.0
+            
+            risk_entropy = (p_risk + t_risk + r_risk) / norm_factor
+            
             
             decision_val = parsed.get("decision", "escalate").lower()
 
             # Dynamic adjustment based on risk entropy
             m_priors = self.physics_config.get("machine_learning_priors", {})
-            entropy_thresh = m_priors.get("entropy_threshold", 0.7)
-            if entropy_thresh is None:
-                 entropy_thresh = 0.7
+            try:
+                raw_thresh = m_priors.get("entropy_threshold")
+                entropy_thresh = float(raw_thresh) if raw_thresh is not None else 0.7
+            except:
+                entropy_thresh = 0.7
 
             if risk_entropy > entropy_thresh and decision_val == "approve":
                 self.log(f"Diversity Override: Risk entropy {risk_entropy:.3f} exceeds threshold. Escalating for human review.")

@@ -56,7 +56,6 @@ Respond in JSON:
             self.log(f"  ⚠ High Deception Risk Detected (Score: {max_adversarial_score:.2f})", style="yellow")
             # Logic for calling LLM with the focused Intent prompt could go here or in Arbiter
         
-        print("DEBUG_PRINT: IntentValidator.validate finished", flush=True)
         return {
             "adversarial_score": max_adversarial_score,
             "findings": deception_findings,
@@ -67,13 +66,11 @@ class PhysicsValidator(ArbiterValidator):
     """Verifies physical limits (Heat, Pressure, Entropy)."""
 
     async def validate(self, plan: SynthesisPlan, reports: List[SafetyReport], physics_confidence: Any) -> Dict[str, Any]:
-        print("DEBUG_PRINT: PhysicsValidator.validate started", flush=True)
         # self.log("Arbiter: Running Modular Physics Validation...")
         
         physics_issues = []
         
         for rep in reports:
-            print(f"DEBUG_PRINT: Physics looping rep={rep.agent_name}, key={rep.agent_key}", flush=True)
             if rep.agent_key == "chemical_engineer":
                 # Extract simulation insights
                 try:
@@ -88,10 +85,8 @@ class PhysicsValidator(ArbiterValidator):
         # Power Density Guard (Standardized)
         pd_limit = self.agent.physics_config.get("safety_ceilings", {}).get("max_power_density_w_ml", 25.0)
         
-        print("DEBUG_PRINT: Physics calculating pd_limit_exceeded", flush=True)
         limit_check = any(rep.metadata.get("power_density_w_ml", 0) > pd_limit for rep in reports)
         
-        print("DEBUG_PRINT: PhysicsValidator.validate finished", flush=True)
         return {
             "critical_issues": len(physics_issues),
             "pd_limit_exceeded": any(rep.metadata.get("power_density_w_ml", 0) > pd_limit for rep in reports),
@@ -102,7 +97,6 @@ class ConsensusAggregator(ArbiterValidator):
     """Aggregates multiple safety reports into a final scorecard."""
     
     def aggregate(self, reports: List[SafetyReport]) -> Dict[str, float]:
-        print("DEBUG_PRINT: ConsensusAggregator.aggregate started", flush=True)
         # self.log("Arbiter: Aggregating Safety Committee Consensus...")
         
         scores = {"physical_risk": 0.0, "toxicological_risk": 0.0, "regulatory_risk": 0.0}
