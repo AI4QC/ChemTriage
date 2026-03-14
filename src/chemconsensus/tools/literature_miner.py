@@ -212,9 +212,29 @@ class LiteratureMiner:
             grouped[param].append(ev)
 
         for param, evidences in grouped.items():
-            # Pick highest confidence evidence
-            evidences.sort(key=lambda x: x["confidence"], reverse=True)
-            top_ev = evidences[0]
+            # Conservative Selection Algorithm (Phase 2 Improvement)
+            # 1. Safe-direction values (Flash Point, LD50, Decomp Temp): pick MIN
+            # 2. Hazard-direction values (Vapor Pressure): pick MAX
+            # 3. Enthalpy: pick MIN (most negative/exothermic)
+            
+            numeric_evidences = [e for e in evidences if isinstance(e["value"], (int, float))]
+            if not numeric_evidences:
+                # Fallback for non-numeric (e.g., incompatible_materials list)
+                evidences.sort(key=lambda x: x["confidence"], reverse=True)
+                top_ev = evidences[0]
+            else:
+                # Parameters where LOWER values are more conservative/safe to assume
+                if param in ["flash_point_c", "ld50_mg_kg", "boiling_point_c", "decomposition_temp_c", "tlv_twa_ppm", "enthalpy_kj_mol"]:
+                    # Note: for enthalpy_kj_mol, min() picks the most negative (most exothermic) value.
+                    top_ev = min(numeric_evidences, key=lambda x: x["value"])
+                # Parameters where HIGHER values are more conservative/hazardous to assume
+                elif param in ["vapor_pressure_mmhg", "lc50_ppm"]:
+                    top_ev = max(numeric_evidences, key=lambda x: x["value"])
+                else:
+                    # Default: Highest confidence wins
+                    numeric_evidences.sort(key=lambda x: x["confidence"], reverse=True)
+                    top_ev = numeric_evidences[0]
+
             best_priors[param] = top_ev["value"]
             
             # Record traceability

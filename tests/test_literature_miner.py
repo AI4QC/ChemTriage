@@ -50,14 +50,18 @@ async def test_evidence_consolidation():
             
             priors = await miner.get_reaction_priors("Test Reaction")
             
-            # Should pick the one from COLLECTION_THERMO (-50.0) as it has highest confidence (0.95)
-            assert priors["priors"]["enthalpy_kj_mol"] == -50.0
-            assert priors["found_count"] == 1 # Combined unique parameters
+            # Conservative Consensus: Should pick the minimum (most negative/exothermic) value
+            # Accident snippet provides -60.0, Thermo provides -50.0. Min is -60.0.
+            assert priors["priors"]["enthalpy_kj_mol"] == -60.0
+            assert priors["found_count"] == 1 
             
-            # Check traceability
+            # Check traceability - should point to accident_report (source of -60.0)
             ev = priors["evidence"][0]
             assert ev["parameter"] == "enthalpy_kj_mol"
-            assert ev["source"] == "thermo_db.pdf"
-            assert ev["confidence"] == 0.95
-            assert ev["alternatives_count"] == 2 # Accident + Lit
-            assert priors["fidelity"] == "medium" # 0.95 < 2.0 (high) but > 0.7 (medium)
+            assert ev["value"] == -60.0
+            # Source of -60.0 is 'Accident Report' (mocked source logic in literature_miner)
+            # Actually search_manuals snippet for COLLECTION_ACCIDENTS was "[safety_log.txt] dH = -60.0 kJ/mol"
+            assert ev["source"] == "safety_log.txt"
+            assert ev["confidence"] == 0.70
+            assert ev["alternatives_count"] == 2 
+            assert priors["fidelity"] == "medium" 
