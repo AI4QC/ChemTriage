@@ -7,6 +7,7 @@ from rich.console import Console
 from rich.table import Table
 
 from chemconsensus.tools.governance import SchemaGuardian
+from chemconsensus.tools.gov_validator import GovernanceValidator
 
 console = Console()
 
@@ -42,12 +43,17 @@ def main():
 
     elif args.command == "config-lint":
         try:
-            hub.reload()
+            config = hub.reload()
+            # Perform deep physical validation
+            GovernanceValidator.run_lint(config.model_dump())
             console.print("✅ [green]Physical consistency check passed.[/]")
-            console.print("  - Exotherm limit vs Ambient: OK")
-            console.print("  - Micro vs Macro limits: OK")
+            console.print("  - [blue]SMILES Integrity:[/] OK")
+            console.print("  - [blue]Exotherm vs Ambient Bounds:[/] OK")
+            console.print("  - [blue]Weight Normalization:[/] OK")
+            console.print("  - [blue]Routing SIF Monotonicity:[/] OK")
         except Exception as e:
-            console.print(f"❌ [red]Physical consistency check failed: {e}[/]")
+            console.print(f"❌ [red]Physical consistency check failed:[/]")
+            console.print(f"  [bold yellow]{e}[/]")
             sys.exit(1)
 
     elif args.command == "viz-config":

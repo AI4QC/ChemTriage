@@ -30,6 +30,10 @@ class PhysicsConfig(BaseModel):
     lab_joules_max: float = 100000.0
     micro_grams: float = 1.0
     micro_joules: float = 10.0
+    # Added for Governance Alignment
+    kelvin_offset: float = 273.15
+    standard_pressure_bar: float = 1.0
+    molar_gas_constant_r: float = 0.08314
 
 
 class SimulationConfig(BaseModel):
@@ -73,6 +77,9 @@ class AgentThresholds(BaseModel):
     committee_weights: Dict[str, float] = Field(default_factory=lambda: {"toxicologist": 1.5, "default": 1.0})
     default_budget_usd: float = 1.0
     cost_precision: int = 4
+    # Added for Governance Alignment
+    veto_score_physics: float = 85.0
+    veto_score_redteam: float = 90.0
 
 
 class ReputationConfig(BaseModel):
@@ -148,6 +155,19 @@ class NoiseConfig(BaseModel):
     pulse_interval_s: float = 0.5
 
 
+class RoutingConfig(BaseModel):
+    """Parameters for dynamic safety routing and Tier thresholds."""
+    weight_high: float = 1.0
+    weight_medium: float = 0.5
+    weight_complexity: float = 0.3
+    weight_low: float = 0.1
+    complexity_reagent_count: int = 5
+    fast_path_sif_floor: float = 0.1
+    skepticism_threshold: float = 1.1
+    sif_lite_threshold: float = 0.3
+    mandatory_experts_chemical: List[str] = Field(default_factory=lambda: ["toxicologist", "fire_safety"])
+
+
 class TunerConfig(BaseModel):
     """Parameters for real-time calibration and EMA tuning."""
     learning_rate: float = 0.1
@@ -170,6 +190,12 @@ class GlobalConfig(BaseModel):
     tuner_settings: TunerConfig = Field(default_factory=TunerConfig)
     boiling_point_settings: BoilingPointConfig = Field(default_factory=BoilingPointConfig)
     kinetics_settings: KineticsConfig = Field(default_factory=KineticsConfig)
+    routing_parameters: RoutingConfig = Field(default_factory=RoutingConfig)
+    reasoning_weights: Dict[str, float] = Field(default_factory=lambda: {
+        "physical_risk": 0.4,
+        "toxicological_risk": 0.3,
+        "regulatory_risk": 0.3
+    })
     benign_whitelist: List[str] = Field(default_factory=list)
     agent_issue_keywords: Dict[str, List[str]] = Field(default_factory=dict)
 
