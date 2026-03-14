@@ -15,7 +15,12 @@ import random
 import re
 from pathlib import Path
 from typing import Any
-import numpy as np
+try:
+    import numpy as np
+    NUMPY_AVAILABLE = True
+except ImportError:
+    NUMPY_AVAILABLE = False
+    np = None
 try:
     from rdkit import Chem
     from rdkit.Chem import Descriptors, AllChem
@@ -101,6 +106,8 @@ class MatrixStoichiometrySolver:
 
         # Matrix A: rows = atoms, cols = species
         # Entries: reactants are positive, products are negative
+        if not NUMPY_AVAILABLE:
+            return None
         A = np.zeros((len(unique_atoms), len(all_species)))
         for j, vec in enumerate(atom_vectors):
             for i, atom in enumerate(unique_atoms):
@@ -677,7 +684,13 @@ class ChemicalSimulator:
             tf_mc = min(t_initial + tr_mc, bp_c)
             mc_results.append(tf_mc)
             
-        temp_std_dev = np.std(mc_results)
+        if NUMPY_AVAILABLE:
+            temp_std_dev = np.std(mc_results)
+        else:
+            # Fallback to simple mean deviation or 0 if numpy missing
+            avg = sum(mc_results) / len(mc_results)
+            temp_std_dev = (sum((x - avg)**2 for x in mc_results) / len(mc_results))**0.5
+        
         conf_scale = kin_cfg.get("confidence_variance_scale", 5.0)
         confidence = max(0.0, 1.0 - (temp_std_dev / conf_scale))
         

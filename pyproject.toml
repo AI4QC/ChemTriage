@@ -26,7 +26,6 @@ dependencies = [
     "rank_bm25>=0.2.2",
     "httpx>=0.25.0",
     "google-genai>=0.3.0",
-    "numpy<2",
     "PyYAML>=6.0.0",
     "jinja2>=3.0.0",
 ]
@@ -48,6 +47,9 @@ full = [
     "scipy>=1.10.0",
     "transformers>=4.30.0",
     "torch>=2.0.0",
+    "numpy<2",
+    "xtb>=22.1",
+    "ase>=3.22.1",
 ]
 
 [project.scripts]

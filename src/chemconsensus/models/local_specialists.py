@@ -41,6 +41,12 @@ class LocalSpecialists:
     @staticmethod
     def is_tier_1_compatible(sif: float, plan: Any) -> bool:
         """Determine if a plan is simple enough for purely local/Tier-1 processing."""
+        # Task List:
+        # - [x] Create implementation plan for modifications (`implementation_plan.md`)
+        # - [x] Present modification suggestions to user (Translated to Chinese)
+        # - [x] Execute approved modifications: Architecture (Dependency Decoupling)
+        # - [/] Execute approved modifications: Safety (Conflict Resolution)
+        # - [ ] Execute approved modifications: Governance & UX
         # Baseline threshold: SIF < 0.3 and no vision requirements
         # plus check for known complex keywords in plan
         complexity_keywords = ["hazardous", "distillation", "reflux", "unstable", "pressure"]
