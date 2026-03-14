@@ -287,6 +287,7 @@ class ConsensusResult(BaseModel):
     telemetry_history: list[dict] = Field(default_factory=list, description="Digital Twin sensor history")
     metadata: Dict[str, Any] = Field(default_factory=dict, description="Session-wide metadata and priors")
     physics_confidence: Optional[PhysicsConfidence] = Field(default=None, description="Quantified physics simulation confidence")
+    suggested_alternatives: List[str] = Field(default_factory=list, description="Proactive lower-risk alternatives suggested on rejection")
 
 class PhysicsConfidence(BaseModel):
     """

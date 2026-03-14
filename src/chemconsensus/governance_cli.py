@@ -24,6 +24,11 @@ def main():
     # config-lint
     subparsers.add_parser("config-lint", help="Strict physical consistency check for configurations")
 
+    # verify
+    verify_parser = subparsers.add_parser("verify", help="Verify configuration integrity signature")
+    verify_parser.add_argument("--sig", type=str, help="Expected HMAC signature hex string")
+    verify_parser.add_argument("--sig-file", type=str, help="Path to .sig file")
+
     args = parser.parse_args()
 
     # Determine config directory
@@ -81,6 +86,38 @@ def main():
             table.add_row(key, str(val))
         
         console.print(table)
+
+    elif args.command == "verify":
+        from chemconsensus.config.integrity import verify_config_integrity
+        
+        # We need a target file. By default, check physics_config.yaml in the config_dir
+        config_file = config_dir / "physics_config.yaml"
+        if not config_file.exists():
+             # Fallback if names differ
+             config_files = list(config_dir.glob("*.yaml"))
+             if config_files:
+                 config_file = config_files[0]
+        
+        expected_sig = args.sig
+        if not expected_sig and args.sig_file:
+            sig_path = Path(args.sig_file)
+            if sig_path.exists():
+                expected_sig = sig_path.read_text().strip()
+        elif not expected_sig:
+            sig_file = config_file.with_suffix(config_file.suffix + ".sig")
+            if sig_file.exists():
+                expected_sig = sig_file.read_text().strip()
+        
+        if not expected_sig:
+            console.print("❌ [red]No signature provided or found (.sig).[/]")
+            sys.exit(1)
+            
+        is_valid = verify_config_integrity(config_file, expected_sig)
+        if is_valid:
+            console.print(f"✅ [green]Integrity verified for {config_file.name}[/]")
+        else:
+            console.print(f"❌ [red]INTEGRITY VIOLATION DETECTED in {config_file.name}![/]")
+            sys.exit(1)
 
     else:
         parser.print_help()
