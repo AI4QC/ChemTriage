@@ -1,8 +1,12 @@
-"""Literature Miner for ChemConsensus — Structured extraction from papers and RAG."""
+"""Literature Miner for ChemConsensus — Structured extraction from papers and RAG.
+
+Enhanced with evidence traceability, source-weighted confidence, and 
+explicit reaction enthalpy (dH) extraction.
+"""
 
 import logging
 import re
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple, Optional
 
 from chemconsensus.tools.literature import search_synthesis_literature
 from chemconsensus.tools.rag import (
@@ -15,14 +19,23 @@ from chemconsensus.tools.rag import (
 
 logger = logging.getLogger(__name__)
 
+# Source Weights for Confidence Calibration
+_SOURCE_CONFIDENCE_MAP = {
+    COLLECTION_THERMO: 0.95,     # Peer-reviewed thermodynamics data
+    COLLECTION_SOPS: 0.85,      # Industrial SOPs
+    COLLECTION_EXPERIENCE: 0.80, # Lab historical experience
+    COLLECTION_ACCIDENTS: 0.70,  # Accident reports (high safety value, but potentially noisy)
+    "Literature": 0.65,          # Academic snippets (abstracts/summaries)
+    "default": 0.50
+}
+
 # Regex patterns for safety-critical parameter extraction.
-# Each tuple: (parameter_name, unit_label, compiled_regex).
 _EXTRACTION_PATTERNS: list[tuple[str, str, re.Pattern]] = [
     (
         "flash_point_c",
         "C",
         re.compile(
-            r"(?:FP|Flash\s*Point)\s*[:=]\s*([-+]?\d*\.?\d+)\s*(?:°?C|K)",
+            r"(?:FP|Flash\s*Point)\s*[:=]{1,2}\s*([-+]?\d*\.?\d+)\s*(?:°?C|K)",
             re.IGNORECASE,
         ),
     ),
@@ -30,7 +43,7 @@ _EXTRACTION_PATTERNS: list[tuple[str, str, re.Pattern]] = [
         "autoignition_temp_c",
         "C",
         re.compile(
-            r"(?:Auto[\s-]?ignition\s*(?:Temp(?:erature)?)?)\s*[:=]\s*([-+]?\d*\.?\d+)\s*(?:°?C|K)",
+            r"(?:Auto[\s-]?ignition\s*(?:Temp(?:erature)?)?)\s*[:=]{1,2}\s*([-+]?\d*\.?\d+)\s*(?:°?C|K)",
             re.IGNORECASE,
         ),
     ),
@@ -38,7 +51,15 @@ _EXTRACTION_PATTERNS: list[tuple[str, str, re.Pattern]] = [
         "boiling_point_c",
         "C",
         re.compile(
-            r"(?:BP|Boiling\s*Point)\s*[:=]\s*([-+]?\d*\.?\d+)\s*(?:°?C|K)",
+            r"(?:BP|Boiling\s*Point)\s*[:=]{1,2}\s*([-+]?\d*\.?\d+)\s*(?:°?C|K)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "enthalpy_kj_mol",
+        "kJ/mol",
+        re.compile(
+            r"(?:dH|Enthalpy|Heat\s+of\s+Reaction)\s*[:=]{1,2}\s*([-+]?\d*\.?\d+)\s*kJ/mol",
             re.IGNORECASE,
         ),
     ),
@@ -46,7 +67,7 @@ _EXTRACTION_PATTERNS: list[tuple[str, str, re.Pattern]] = [
         "decomposition_temp_c",
         "C",
         re.compile(
-            r"(?:Decomp(?:osition)?\s*(?:Temp(?:erature)?)?)\s*[:=]\s*([-+]?\d*\.?\d+)\s*(?:°?C|K)",
+            r"(?:Decomp(?:osition)?\s*(?:Temp(?:erature)?)?)\s*[:=]{1,2}\s*([-+]?\d*\.?\d+)\s*(?:°?C|K)",
             re.IGNORECASE,
         ),
     ),
@@ -54,31 +75,7 @@ _EXTRACTION_PATTERNS: list[tuple[str, str, re.Pattern]] = [
         "ld50_mg_kg",
         "mg/kg",
         re.compile(
-            r"LD50\s*[:=]\s*([-+]?\d*\.?\d+)\s*mg/kg",
-            re.IGNORECASE,
-        ),
-    ),
-    (
-        "lc50_ppm",
-        "ppm",
-        re.compile(
-            r"LC50\s*[:=]\s*([-+]?\d*\.?\d+)\s*(?:ppm|mg/L)",
-            re.IGNORECASE,
-        ),
-    ),
-    (
-        "vapor_pressure_mmhg",
-        "mmHg",
-        re.compile(
-            r"(?:Vapor|Vapour)\s*Pressure\s*[:=]\s*([-+]?\d*\.?\d+)\s*(?:mmHg|mm\s*Hg|torr)",
-            re.IGNORECASE,
-        ),
-    ),
-    (
-        "tlv_twa_ppm",
-        "ppm",
-        re.compile(
-            r"(?:TLV|TWA|PEL)\s*[:=]\s*([-+]?\d*\.?\d+)\s*ppm",
+            r"LD50\s*[:=]{1,2}\s*([-+]?\d*\.?\d+)\s*mg/kg",
             re.IGNORECASE,
         ),
     ),
@@ -91,74 +88,108 @@ class LiteratureMiner:
     def __init__(self, config: Any | None = None):
         self.config = config
 
-    def extract_safety_parameters(self, smiles: str, text_context: str) -> Dict[str, Any]:
-        """Parse text context for safety parameters using regex patterns.
+    def _parse_source_and_text(self, snippet: str) -> Tuple[str, str]:
+        """Split a RAG snippet into [source] and body."""
+        match = re.match(r"\[(.+?)\]\s*(.*)", snippet, re.DOTALL)
+        if match:
+            return match.group(1), match.group(2)
+        return "Unknown", snippet
 
-        Extracts: flash point, autoignition temperature, boiling point,
-        decomposition temperature, LD50, LC50, vapor pressure, TLV/TWA.
-        """
-        results: Dict[str, Any] = {}
+    def extract_from_snippet(self, snippet: str, collection_hint: Optional[str] = None) -> List[Dict[str, Any]]:
+        """Extract parameters from a single snippet with source attribution."""
+        found = []
+        source, body = self._parse_source_and_text(snippet)
+        
+        # Determine confidence base
+        confidence_base = _SOURCE_CONFIDENCE_MAP.get(collection_hint or "default", 0.5)
+        if collection_hint is None and ("arxiv" in source or "doi" in source):
+             confidence_base = _SOURCE_CONFIDENCE_MAP["Literature"]
 
-        for param_name, _unit, pattern in _EXTRACTION_PATTERNS:
-            match = pattern.search(text_context)
+        for param_name, unit, pattern in _EXTRACTION_PATTERNS:
+            match = pattern.search(body)
             if match:
                 try:
-                    results[param_name] = float(match.group(1))
+                    val = float(match.group(1))
+                    found.append({
+                        "parameter": param_name,
+                        "value": val,
+                        "unit": unit,
+                        "source": source,
+                        "confidence": confidence_base,
+                        "context": match.group(0)
+                    })
                 except (ValueError, IndexError):
-                    pass
-
-        # Extract incompatible materials (common SDS section)
-        incompat_match = re.search(
-            r"(?:Incompatible\s*(?:Materials?|with))\s*[:=]\s*(.+?)(?:\.|$)",
-            text_context,
-            re.IGNORECASE,
-        )
-        if incompat_match:
-            results["incompatible_materials"] = incompat_match.group(1).strip()
-
-        return results
+                    continue
+        return found
 
     async def get_reaction_priors(self, reaction_name: str) -> Dict[str, Any]:
-        """Mine literature and RAG for experimental reaction priors.
-
-        Searches across multiple RAG collections (experience, accidents,
-        thermodynamics, SOPs) and web literature.
-        """
+        """Mine literature and RAG for experimental reaction priors with traceability."""
         logger.info("Mining literature for priors: %s", reaction_name)
+        
+        all_evidence: List[Dict[str, Any]] = []
 
         # 1. Web literature search
-        lit_snippets = search_synthesis_literature(reaction_name, max_results=5)
+        lit_text = search_synthesis_literature(reaction_name, max_results=5)
+        # Parse individual literature snippets (they start with [i])
+        lit_parts = re.split(r"\n\s*\n", lit_text)
+        for part in lit_parts:
+            if part.strip():
+                all_evidence.extend(self.extract_from_snippet(part, collection_hint=None))
 
         # 2. Search across multiple RAG collections
-        rag_text_parts: list[str] = []
-        snippet_count = 0
-        for collection in [COLLECTION_EXPERIENCE, COLLECTION_ACCIDENTS, COLLECTION_THERMO, COLLECTION_SOPS]:
+        collections = [COLLECTION_THERMO, COLLECTION_SOPS, COLLECTION_EXPERIENCE, COLLECTION_ACCIDENTS]
+        for coll in collections:
             try:
-                chunks = search_manuals(reaction_name, collection_name=collection, top_k=3)
-                rag_text_parts.extend(chunks)
-                snippet_count += len(chunks)
+                snippets = search_manuals(reaction_name, collection_name=coll, top_k=3)
+                for snippet in snippets:
+                    all_evidence.extend(self.extract_from_snippet(snippet, collection_hint=coll))
             except Exception as exc:
-                logger.debug("RAG search in '%s' failed: %s", collection, exc)
+                logger.debug("RAG search in '%s' failed: %s", coll, exc)
 
-        combined_text = lit_snippets + "\n" + "\n".join(rag_text_parts)
+        # 3. Consolidate Evidence
+        best_priors: Dict[str, Any] = {}
+        traceability: List[Dict[str, Any]] = []
+        
+        # Group by parameter
+        grouped: Dict[str, List[Dict[str, Any]]] = {}
+        for ev in all_evidence:
+            param = ev["parameter"]
+            if param not in grouped:
+                grouped[param] = []
+            grouped[param].append(ev)
 
-        # 3. Extract parameters
-        extracted = self.extract_safety_parameters(reaction_name, combined_text)
+        for param, evidences in grouped.items():
+            # Pick highest confidence evidence
+            evidences.sort(key=lambda x: x["confidence"], reverse=True)
+            top_ev = evidences[0]
+            best_priors[param] = top_ev["value"]
+            
+            # Record traceability
+            traceability.append({
+                "parameter": param,
+                "value": top_ev["value"],
+                "unit": top_ev["unit"],
+                "source": top_ev["source"],
+                "confidence": top_ev["confidence"],
+                "context": top_ev["context"],
+                "alternatives_count": len(evidences) - 1
+            })
 
-        # Compute fidelity based on how many parameters were extracted
-        param_count = len(extracted)
-        if param_count >= 4:
+        # Calculate overall fidelity
+        score = sum(ev["confidence"] for ev in traceability)
+        if score >= 2.0:
             fidelity = "high"
-        elif param_count >= 1:
+        elif score >= 0.7:
             fidelity = "medium"
         else:
             fidelity = "low"
 
         return {
-            "source": "Literature Mining",
-            "extracted_parameters": extracted,
-            "snippet_count": snippet_count + 5,  # web results count
+            "source": "Literature Mining (Traceable)",
+            "priors": best_priors,
+            "evidence": traceability,
             "fidelity": fidelity,
+            "found_count": len(traceability)
         }
 
     async def mine_for_plan(self, plan: Any) -> Dict[str, Any]:
