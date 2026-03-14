@@ -138,9 +138,15 @@ Return ONLY valid JSON.
             self.log(f"  ⚠ Potential physical hazards detected in {len(sim_results)} steps. Total Energy: {round(float(total_joules), 1)} J (Conf: {round(float(confidence_score), 2)})")
         else:
             self.log(f"  ✓ Physical simulation nominal. Total Energy: {round(float(total_joules), 1)} J (Conf: {round(float(confidence_score), 2)})")
+        
+        # Stability Awareness: Extract min stability score from trajectory
+        stability_scores = [t.get("stability_score", 1.0) for t in trajectory]
+        min_stability = min(stability_scores) if stability_scores else 1.0
+        if min_stability < p_params.get("stability_detection_threshold", 0.7):
+            self.log(f"  ☢ MIN STABILITY ALERT: Mechanistic prior reached {min_stability:.2f}. Shielding mandated.", style="red")
 
         # 2. Build prompt
-        user_message = self._build_review_prompt(plan, sim_results, environment, previous_rejection_reasoning, float(total_joules))
+        user_message = self._build_review_prompt(plan, sim_results, environment, previous_rejection_reasoning, float(total_joules), min_stability)
 
         # 3. Call LLM
         a_cfg = self.physics_config.get("agent_thresholds", {})
@@ -234,6 +240,10 @@ Step {{ step_id }}:
   * {{ m_j }} J - {{ l_j_max }} J: **Laboratory Scale**
   * > {{ l_j_max }} J: **Pilot/Industrial Scale**
 
+## Mechanistic Stability Engine
+- Minimum Radical Stability Score: {{ "%.3f"|format(min_stability) }}
+- STATUS: {{ "⚠️ UNSTABLE MOTIFS DETECTED" if min_stability < 0.7 else "NOMINAL" }}
+
 ## Laboratory Environment
 ```json
 {{ env_json }}
@@ -260,6 +270,7 @@ Analyze the purely physical and thermodynamic aspects of the plan above and prod
         environment: Any,
         previous_rejection_reasoning: str | None = None,
         total_joules: float = 0.0,
+        min_stability_score: float = 1.0,
     ) -> str:
         """Build the LLM review prompt using Jinja2 with conditional trajectory injection."""
         agent_cfg = self.physics_config.get("agent_thresholds", {})
@@ -297,6 +308,7 @@ Analyze the purely physical and thermodynamic aspects of the plan above and prod
             "visc": environment.viscosity_pa_s,
             "status_msg": '⚠️ ANOMALY DETECTED' if environment.energy_residue_w > anomaly_thresh else 'NOMINAL',
             "rheo_msg": 'HIGH RISK' if environment.viscosity_pa_s > rheo_thresh else 'LOW RISK',
+            "min_stability": min_stability_score,
             "prev_reasoning": previous_rejection_reasoning
         }
         

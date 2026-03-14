@@ -726,7 +726,7 @@ class ChemicalSimulator:
 
 
 
-    def check_radical_stability(self, mols: list[Any]) -> list[dict[str, Any]]:
+    def check_radical_stability(self, mols: list[Any]) -> tuple[list[dict[str, Any]], float]:
         """Identify structurally unstable or explosive intermediates via SMARTS pattern matching.
         
         This method anchors the safety review in physical stability by detecting 
@@ -736,34 +736,44 @@ class ChemicalSimulator:
             mols: A list of RDKit molecule objects representing the reagents/intermediates.
             
         Returns:
-            A list of hazard dictionaries if instability is detected.
+            A tuple of (hazards list, numerical stability_score [0.0 - 1.0]).
         """
         hazards = []
+        score = 1.0
+        
+        # Absolute Zero: Base penalties from config
+        p_cfg = self.physics_config.get("agent_thresholds", {})
+        penalty_step = p_cfg.get("stability_penalty_per_motif", 0.2)
+        
         for mol in mols:
+            matched_motifs = []
             for name, pat in self._rad_patterns.items():
                 if pat and mol.HasSubstructMatch(pat):
-                    hazards.append({
-                        "type": "MECHANISTIC_INSTABILITY",
-                        "severity": "CRITICAL",
-                        "description": f"MECHANISTIC PRIOR ALERT: Detected explosive or radically unstable structural motif [{name}]. These intermediates represent significant high-energy potential unintended by textual heuristics.",
-                        "recommendation": "Perform micro-scale synthesis OR use extreme safety shielding. Radical inhibitors must be present if applicable."
-                    })
+                    matched_motifs.append(name)
+                    score = max(0.0, score - float(penalty_step))
+            
+            if matched_motifs:
+                hazards.append({
+                    "type": "MECHANISTIC_INSTABILITY",
+                    "severity": "CRITICAL",
+                    "description": f"MECHANISTIC PRIOR ALERT: Detected explosive or radically unstable structural motifs {matched_motifs}. These intermediates represent significant high-energy potential unintended by textual heuristics.",
+                    "recommendation": "Perform micro-scale synthesis OR use extreme safety shielding. Radical inhibitors must be present if applicable."
+                })
 
         # 3. Bond-based Energetics Proxy (Reaction Exothermicity)
-        # Compare sum of BDE (penalty-based) of reactants to identify energy-releasing potential
-        # Note: This proxy is applied to individual molecules, not the reaction as a whole.
-        # A more robust approach would involve comparing reactant and product dH_f.
-        # For this proxy, we sum the BDE penalties of the *reactants* as an indicator of high-energy starting materials.
         total_bde_penalty = sum(thermo.estimate_bde_enthalpy(m, self.physics_config) for m in mols)
-        if total_bde_penalty > 500.0: # Threshold for high-energy density
+        bde_thresh = p_cfg.get("bde_hazard_threshold", 500.0)
+        
+        if total_bde_penalty > bde_thresh:
+            score = max(0.0, score - 0.3)
             hazards.append({
                 "type": "ENERGETIC_UNSTABLE",
                 "severity": "HIGH",
                 "description": f"ENERGETICS ALERT: Highly unstable bond configuration detected (BDE Penalty Sum: {total_bde_penalty}). This suggests an energetically unstable intermediate or high-energy reaction manifold.",
-                "recommendation": f"Use blast shielding and restrict scale to < 100.0mg."
+                "recommendation": f"Use blast shielding and restrict scale to < {p_cfg.get('master_researcher_micro_mg', 50.0)}mg."
             })
 
-        return hazards
+        return hazards, round(score, 3)
 
     async def _resolve_unknown_reagents(self, reagent_names: list[str]):
         """Phase 24: Use Hybrid RAG to discover SMILES of unknown reagents.
@@ -803,7 +813,7 @@ class ChemicalSimulator:
                     except Exception as e:
                         logger.error(f"RAG SMILES extraction failed for '{r}': {e}")
 
-    async def simulate_step(self, step_reagents_full: list[dict[str, Any]], temperature_celsius: float = 25.0, active_interventions: list[ActionDirective] | None = None, ambient_temp_override: float | None = None, u_multiplier: float = 1.0, environment: EnvironmentContext | None = None, **kwargs: Any) -> list[dict[str, Any]]:
+    async def simulate_step(self, step_reagents_full: list[dict[str, Any]], temperature_celsius: float = 25.0, active_interventions: list[ActionDirective] | None = None, ambient_temp_override: float | None = None, u_multiplier: float = 1.0, environment: EnvironmentContext | None = None, **kwargs: Any) -> tuple[list[dict[str, Any]], float]:
         hazards = []
         
         reagent_names = [(r.get("name", "") if isinstance(r, dict) else r) for r in step_reagents_full]
@@ -951,7 +961,13 @@ class ChemicalSimulator:
             })
 
         # 5. [Phase 14] Mechanistic Radical Stability Check
-        hazards.extend(self.check_radical_stability(mols))
+        r_hazards, r_score = self.check_radical_stability(mols)
+        hazards.extend(r_hazards)
+        
+        # Inject stability score into hazards list as metadata if hazards exist, 
+        # or just ensure it's available for the caller.
+        # We will return it as part of a metadata-enriched hazards list if needed, 
+        # but for now let's just make sure simulate_step returns it.
 
         # 6. [Phase 14+] Physics Engine Check (Fidelity-Aware)
         if self.physics_solver:
@@ -979,7 +995,7 @@ class ChemicalSimulator:
                 "description": f"MULTIPHASE ALERT: Reaction generates significant gas volume ({thermo_res.get('gas_moles', 0.0)} moles). Predicted internal pressure is {p_now} bar, exceeding vessel safety limit ({p_limit} bar). High risk of physical explosion/shrapnel.",
                 "recommendation": "Use an open system or high-capacity pressure relief valve (PRV). Redesign step to allow continuous venting or reduce scale."
             })
-        return hazards
+        return hazards, r_score
 
     async def simulate_plan(
         self, 
@@ -1009,7 +1025,7 @@ class ChemicalSimulator:
             reagents = [r.get("name", "") for r in step.get("reagents", [])]
             
             # Step simulation using the selected engine
-            step_hazards = await self.simulate_step(
+            step_hazards, s_score = await self.simulate_step(
                 step_reagents_full=step.get("reagents", []),
                 temperature_celsius=current_temp,
                 m_total_g=m_total_g * mass_noise,
@@ -1037,9 +1053,11 @@ class ChemicalSimulator:
                 
             # Heuristic trajectory update (In a real DT, this is more complex)
             # Record trajectory frame with engine and latency metadata
+            # 5. [Phase 14] Trajectory Frame with Stability Scores
             frame = {
                 "step": idx,
                 "temp": round(float(current_temp), 2),
+                "stability_score": s_score,
                 "elapsed_s": round(float(elapsed), 4),
                 "engine": self.physics_solver.__class__.__name__,
                 "q_gen_W": 0.0,

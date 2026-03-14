@@ -165,6 +165,7 @@ class PhysicsManager:
                         "stability_detection_threshold": 0.7,
                         "rheo_risk_threshold_pa_s": 0.1,
                         "anomaly_threshold_w": 5.0,
+                        "ml_hazard_alert_threshold": 0.7,
                         "chemical_engineer_temperature": 0.0,
                         "default_budget_usd": 1.0,
                         "cost_precision": 4
