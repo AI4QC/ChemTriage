@@ -75,6 +75,40 @@ class AgentRegistry:
             raise KeyError(f"No expert registered for key: {key}")
         return self._experts[key](config)
 
+    def is_available(self, key: str, config: Any) -> bool:
+        """Check if a registered agent's dependencies are satisfied.
+        
+        Prefers a lightweight static check via the agent class's REQUIRED_DEPS
+        attribute (a list of importable module names). Falls back to trial
+        instantiation only if REQUIRED_DEPS is not defined.
+        """
+        if key not in self._experts:
+            return False
+        
+        agent_cls = self._experts[key]
+        
+        # Fast path: static dependency check (no side effects)
+        required_deps = getattr(agent_cls, "REQUIRED_DEPS", None)
+        if required_deps is not None:
+            import importlib
+            for dep in required_deps:
+                try:
+                    importlib.import_module(dep)
+                except ImportError:
+                    logger.warning(f"Agent '{key}' unavailable: missing dependency '{dep}'")
+                    return False
+            return True
+        
+        # Slow path: trial instantiation (legacy agents without REQUIRED_DEPS)
+        try:
+            agent = agent_cls(config)
+            if hasattr(agent, "AVAILABLE") and not agent.AVAILABLE:
+                return False
+            return True
+        except Exception as exc:
+            logger.warning(f"Agent '{key}' dependency check failed: {exc}")
+            return False
+
     def get_all_experts(self, config: Any, diversity_policy: str | None = None) -> list[BaseAgent]:
         """Instantiate all registered experts with optional diversity enforcement.
         
@@ -82,10 +116,16 @@ class AgentRegistry:
             config: The global Config object.
             diversity_policy: If "ensemble", ensures provider diversity.
         """
-        agents = [self.create_expert(k, config) for k in self._experts]
+        agents = []
+        for k in self._experts:
+            try:
+                agent = self.create_expert(k, config)
+                agents.append(agent)
+            except Exception as exc:
+                logger.warning(f"Skipping agent '{k}': failed to instantiate ({exc})")
         
         if diversity_policy == "ensemble":
-            # Phase 2 Improvement: Provider Diversity Enforcement
+            # Provider Diversity Enforcement
             # Ensure at least 30% of agents use a different provider than the main one (config.provider)
             main_provider = config.provider
             
@@ -101,10 +141,8 @@ class AgentRegistry:
                 if i % 3 == 1:
                     target_p = alternatives[i % len(alternatives)]
                     logger.info(f"Enforcing diversity: Swapping {agent.name} provider to {target_p}")
-                    # Update the agent's internal config if supported, or store override
-                    # Most agents in ChemConsensus support 'provider' override in arun, 
-                    # but setting it at init time is cleaner if possible.
                     if hasattr(agent.config, 'agent_overrides'):
                         agent.config.agent_overrides[agent.agent_key] = {"provider": target_p}
         
         return agents
+

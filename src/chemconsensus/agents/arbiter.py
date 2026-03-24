@@ -175,10 +175,15 @@ If "Historical Accident Reports" are provided in the context:
         is_master = kwargs.get("is_master_researcher", False)
         round_num = kwargs.get("round_num", 1)
         
-        # Zero-Trust Credential Verification
-        credential_token = getattr(environment, "credential_token", None)
-        valid_master_secret = self.config.physics_engine.get("security_parameters", {}).get("master_secret_hash", "MOCK_SECRET_2025")
-        master_credential_valid = (is_master and credential_token == valid_master_secret)
+        # Zero-Trust Credential Verification (timing-safe comparison)
+        import hmac as _hmac
+        credential_token = getattr(environment, "credential_token", None) or ""
+        valid_master_secret = self.config.physics_engine.get("security_parameters", {}).get("master_secret_hash", "")
+        master_credential_valid = (
+            is_master
+            and bool(valid_master_secret)
+            and _hmac.compare_digest(credential_token, valid_master_secret)
+        )
 
         self.log(f"Arbiter: Assessing {len(reports)} safety reports (Round {round_num}).")
         t_cfg = self.physics_config.get("agent_thresholds", {})

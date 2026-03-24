@@ -160,20 +160,6 @@ class ConsensusProtocol:
             res = callback(message)
             if inspect.isawaitable(res):
                 await res
-        """Standardized event emission for UI/Dashboard hooks."""
-        if not callback:
-            return
-        event = {
-            "type": event_type,
-            "message": message,
-            "agent": "ConsensusProtocol",
-            "payload": payload or {}
-        }
-        try:
-            callback(event)
-        except TypeError:
-            # Fallback for old-style string callbacks
-            callback(message)
 
     def _initialize_committee(self, diversity_policy: str | None = None) -> list[BaseAgent]:
         """Dynamically instantiate the safety committee members via Registry."""
@@ -421,6 +407,26 @@ class ConsensusProtocol:
         experimental_priors = await miner.get_reaction_priors(objective)
         
         async def _run_agent(label: str, agent: Any) -> SafetyReport:
+            # Pre-flight: check agent readiness before dispatching
+            try:
+                health = await agent.health_check()
+                # Only gate on health if it returned a proper dict with explicit failure
+                if isinstance(health, dict) and health.get("status") != "ok":
+                    logger.warning(f"Agent {label} health check failed: {health}")
+                    return SafetyReport(
+                        agent_name=label,
+                        overall_risk=RiskLevel.HIGH,
+                        issues=[SafetyIssue(
+                            description=f"Agent {label} is degraded: {health.get('status', 'unknown')}.",
+                            risk_level=RiskLevel.HIGH,
+                            recommendation="Manual review required for this safety domain.",
+                        )],
+                        is_safe=False,
+                        summary=f"Agent health check returned: {health.get('status')}",
+                    )
+            except Exception as hc_exc:
+                logger.debug(f"Agent {label} health_check raised: {hc_exc} — proceeding anyway")
+
             # Emit callback so UI can hook into individual agent starts
             await self._emit_event("AGENT_START", f"Asking {label} for safety feedback...", payload={"agent_key": agent.agent_key}, callback=status_callback)
             console.print(f"  [Reviewing] [bold]{label}[/bold]...")
@@ -474,11 +480,39 @@ class ConsensusProtocol:
             console.print("  [dim]Running committee in parallel (Interrupt-aware)...[/dim]")
             tasks = [_run_agent(label, agent) for label, agent in agents]
             
+            # Configurable per-agent timeout — fail-safe for production deployments
+            try:
+                agent_timeout_s: float = self.config.physics_engine.get(
+                    "protocol_parameters", {}
+                ).get("agent_timeout_s", 120)
+            except (AttributeError, TypeError):
+                agent_timeout_s = 120
+
             reports = []
             # Real-time Emergency Interrupt using as_completed
             # This allows VisionGuard to kill the reactor before the Toxicologist finishes reading PubChem.
-            for completed_task in asyncio.as_completed(tasks):
-                report = await completed_task
+            for completed_task in asyncio.as_completed(tasks, timeout=agent_timeout_s):
+                try:
+                    report = await completed_task
+                except asyncio.TimeoutError:
+                    logger.warning(
+                        f"Committee review: one or more agents exceeded the {agent_timeout_s}s deadline."
+                    )
+                    reports.append(SafetyReport(
+                        agent_name="TimedOutAgent",
+                        overall_risk=RiskLevel.HIGH,
+                        issues=[SafetyIssue(
+                            description=(
+                                f"Agent timed out after {agent_timeout_s}s. "
+                                "Its safety assessment is UNAVAILABLE."
+                            ),
+                            risk_level=RiskLevel.HIGH,
+                            recommendation="Manual review required for the timed-out domain.",
+                        )],
+                        is_safe=False,
+                        summary=f"Agent exceeded {agent_timeout_s}s timeout deadline.",
+                    ))
+                    continue
                 reports.append(report)
                 
                 if getattr(report, "emergency_shutdown_triggered", False) is True:
@@ -598,7 +632,7 @@ class ConsensusProtocol:
         physics_confidence: Optional[PhysicsConfidence] = None
     ) -> tuple[ConsensusDecision, str, str]:
         """Modulate the arbiter's decision based on sensor confidence and risk (Delegated to DecisionEngine)."""
-        print(f"DEBUG_PROTOCOL_TWA: Inbound Decision: {decision}")
+        logger.debug(f"TWA: Inbound Decision: {decision}")
         weighted_conf = self.reputation_manager.get_weighted_confidence(merged_report.sub_reports)
         return self.decision_engine.apply_twa(
             decision, reasoning, alert_msg, merged_report, weighted_conf, physics_confidence
@@ -898,188 +932,24 @@ class ConsensusProtocol:
             recommended_actions=[]
         )
 
-    # ── Display helpers ───────────────────────────────────────────
+    # ── Display helpers (delegated to consensus.display) ────────
 
     @staticmethod
     def _display_plan_summary(plan: SynthesisPlan) -> None:
-        title_str = plan.title if plan.title != "Unknown" else "Chemical Synthesis Plan"
-        table = Table(title=f"📋 {title_str}", show_lines=True)
-        table.add_column("Step", style="bold cyan", width=10)
-        table.add_column("Description", style="white")
-        table.add_column("Reagents", style="green")
-        table.add_column("Equipment", style="yellow")
-
-        for step in plan.steps:
-            reagents = ", ".join(r.name for r in step.reagents)
-            equipment = ", ".join(step.equipment)
-            table.add_row(
-                str(step.step_number),
-                step.description[:200],
-                reagents[:100],
-                equipment[:100],
-            )
-        console.print(table)
+        from chemconsensus.consensus.display import display_plan_summary
+        display_plan_summary(plan)
 
     @staticmethod
     def _display_safety_summary(report: SafetyReport) -> None:
-        risk_colors = {
-            "low": "green", 
-            "medium": "yellow", 
-            "high": "red", 
-            "critical": "bold red"
-        }
-        color = risk_colors.get(report.overall_risk.value if hasattr(report.overall_risk, 'value') else str(report.overall_risk).lower(), "white")
-        console.print(f"\n  Overall Risk: [{color}]{(report.overall_risk.value if hasattr(report.overall_risk, 'value') else str(report.overall_risk)).upper()}[/{color}]")
-        console.print(f"  Safe: {'✅' if report.is_safe else '❌'}")
-        console.print(f"  Summary: {report.summary[:500]}")
-        if report.issues:
-            console.print(f"  Issues ({len(report.issues)}):")
-            for issue in report.issues:
-                risk_val = issue.risk_level.value if hasattr(issue.risk_level, 'value') else str(issue.risk_level).lower()
-                ic = risk_colors.get(risk_val, "white")
-                console.print(
-                    f"    [{ic}]• [{risk_val.upper()}] "
-                    f"{issue.description[:1000]}[/{ic}]"
-                )
+        from chemconsensus.consensus.display import display_safety_summary
+        display_safety_summary(report)
 
     @staticmethod
     def _display_decision(decision: ConsensusDecision, reasoning: str) -> None:
-        icons = {
-            "approve": "✅", 
-            "reject": "🔄", 
-            "escalate": "🚨"
-        }
-        icon = icons.get(decision.value if hasattr(decision, 'value') else str(decision).lower(), "❓")
-        console.print(f"\n  {icon} Decision: [bold]{(decision.value if hasattr(decision, 'value') else str(decision)).upper()}[/bold]")
-        console.print(f"  Reasoning: {reasoning[:1000]}")
+        from chemconsensus.consensus.display import display_decision
+        display_decision(decision, reasoning)
 
 
-class EvaluationEngine:
-    """Handles the evaluation of existing synthesis plans for re-audit scenarios."""
+# Backward-compatible re-export
+from chemconsensus.consensus.evaluation import EvaluationEngine  # noqa: F401, E402
 
-    def __init__(self, protocol: ConsensusProtocol):
-        self.protocol = protocol
-
-    async def evaluate(
-        self,
-        plan: SynthesisPlan,
-        environment: EnvironmentContext | None = None,
-        status_callback: Any = None,
-    ) -> ConsensusResult:
-        """Evaluate an existing synthesis plan through the safety committee."""
-        if environment is None:
-            environment = EnvironmentContext(
-                humidity_percent=self.protocol.config.lab_humidity,
-                temperature_celsius=self.protocol.config.lab_temperature,
-                budget_usd=self.protocol.config.lab_budget
-            )
-        
-        reagent_cache = getattr(self.protocol, 'reagent_cache', None) or ReagentCache()
-        
-        # Dynamic Routing (Determine required agents)
-        if self.protocol.demo_mode:
-            from chemconsensus.models.schemas import ActiveAgents
-            active_agents = ActiveAgents(
-                activated_experts=["toxicologist", "chemical_engineer", "instrument_manager", "fire_safety"],
-                reasoning="Re-audit demo: all baseline agents enabled."
-            )
-        else:
-            active_agents = await self.protocol.router.arun(plan, environment)
-
-        # Re-Audit Simulation
-        self.protocol.iot_orchestrator.digital_twin.reset()
-        self.protocol.iot_orchestrator.digital_twin.current_state.temperature_c = environment.temperature_celsius
-        
-        plan_mass_g = plan.estimate_total_mass_g()
-        if plan_mass_g == 0.0:
-            plan_mass_g = self.protocol.config.physics_engine.get("lab_defaults", {}).get("lab_grams_max", 500.0)
-
-        env_cfg = self.protocol.iot_orchestrator.digital_twin.physics_config.get("environment_physics", {})
-        water_equiv = env_cfg.get("thermal_mass_water_equiv", 4184.0)
-        self.protocol.iot_orchestrator.digital_twin.current_state.thermal_mass_j_k = plan_mass_g * water_equiv
-
-        steps_data = [
-            {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
-            for s in plan.steps
-        ]
-        from chemconsensus.tools.simulator import run_simulation
-        _, trajectory = await run_simulation(steps_data, m_total_g=plan_mass_g)
-        
-        p_params = self.protocol.arbiter.physics_config.get("protocol_parameters", {})
-        default_cooling = p_params.get("reaudit_default_cooling_w", 0.0)
-        default_duration = p_params.get("reaudit_default_duration_s", 60.0)
-        
-        for t_step in trajectory:
-            await self.protocol.iot_orchestrator.digital_twin.update_simulation(
-                q_gen_w=t_step.get("q_gen_W", 0.1),
-                cooling_w=default_cooling,
-                duration_s=t_step.get("duration_s", default_duration),
-                reagent_name=t_step.get("reagent_name")
-            )
-        latest = self.protocol.iot_orchestrator.digital_twin.get_latest_telemetry()
-        environment.temperature_celsius = latest["temp"]
-
-        # Committee Review (Parallel)
-        if self.protocol.demo_mode:
-            reports = await self.protocol._mock_committee_review(plan, environment, active_agents=active_agents)
-        else:
-            reports = await self.protocol._committee_review(
-                plan, environment, cache=reagent_cache, 
-                status_callback=status_callback, active_agents=active_agents,
-                calibration={"dynamic_sif": 0.5} # Manual fallback for re-audit
-            )
-
-        merged_report = self.protocol._merge_safety_reports(reports)
-        
-        # Final Decision (Manual re-audit acts as final round)
-        veto_reasoning = self.protocol._check_hard_constraints(merged_report)
-        revision_directive = None
-        scorecard = {}
-        actions = []
-        if veto_reasoning:
-            decision = ConsensusDecision.ESCALATE
-            reasoning = veto_reasoning
-            alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
-            result = ConsensusResult(
-                decision=decision,
-                rounds_taken=1,
-                arbiter_reasoning=reasoning,
-                human_alert_message=alert_msg
-            )
-        else:
-            if self.protocol.demo_mode:
-                result = await self.protocol._mock_arbiter_review(plan, merged_report, 1, 1)
-            else:
-                result = await self.protocol.arbiter.arun(
-                    plan=plan,
-                    environment=environment,
-                    safety_reports=merged_report.sub_reports,
-                    round_num=1,
-                    max_rounds=1
-                )
-            decision, reasoning, alert_msg = result.decision, result.arbiter_reasoning, result.human_alert_message
-
-        # Apply Trust-Weighted Arbitration (TWA)
-        decision, reasoning, alert_msg = self.protocol._apply_trust_weighted_arbitration(
-            decision, reasoning, alert_msg, merged_report
-        )
-
-        # Deterministic Guardrail for Re-Audit
-        if decision == ConsensusDecision.APPROVE and merged_report.overall_risk == RiskLevel.CRITICAL:
-            console.print("  [!GUARDRAIL] Arbiter attempted to approve a Critical-risk plan. Vetoed by deterministic safety logic.")
-            decision = ConsensusDecision.ESCALATE
-            reasoning = f"[STEEL-CORE GUARDRAIL] " + reasoning
-            alert_msg = "SAFETY PROTOCOL BREACH: Arbiter overrode a critical expert risk. Escalating to human authority."
-
-        return ConsensusResult(
-            decision=decision,
-            rounds_taken=1,
-            final_plan=plan,
-            safety_scorecard=result.safety_scorecard if hasattr(result, 'safety_scorecard') else {},
-            risk_entropy_score=result.risk_entropy_score if hasattr(result, 'risk_entropy_score') else 0.0,
-            overall_confidence=merged_report.confidence_score,
-            safety_reports=reports,
-            arbiter_reasoning=reasoning,
-            human_alert_message=alert_msg,
-            telemetry_history=[vars(h) for h in self.protocol.iot_orchestrator.digital_twin.history]
-        )

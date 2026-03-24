@@ -1,0 +1,205 @@
+"""EvaluationEngine — re-audit of existing synthesis plans.
+
+Extracted from protocol.py to reduce the ConsensusProtocol god-object.
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import TYPE_CHECKING, Any
+
+from rich.console import Console
+
+from chemconsensus.models.schemas import (
+    ActiveAgents,
+    ConsensusDecision,
+    ConsensusResult,
+    EnvironmentContext,
+    RiskLevel,
+    SafetyReport,
+    SynthesisPlan,
+)
+from chemconsensus.tools.reagent_cache import ReagentCache
+
+if TYPE_CHECKING:
+    from chemconsensus.consensus.protocol import ConsensusProtocol
+
+logger = logging.getLogger(__name__)
+console = Console()
+
+
+class EvaluationEngine:
+    """Handles the evaluation of existing synthesis plans for re-audit scenarios."""
+
+    def __init__(self, protocol: ConsensusProtocol):
+        self.protocol = protocol
+
+    async def evaluate(
+        self,
+        plan: SynthesisPlan,
+        environment: EnvironmentContext | None = None,
+        status_callback: Any = None,
+    ) -> ConsensusResult:
+        """Evaluate an existing synthesis plan through the safety committee."""
+        if environment is None:
+            environment = EnvironmentContext(
+                humidity_percent=self.protocol.config.lab_humidity,
+                temperature_celsius=self.protocol.config.lab_temperature,
+                budget_usd=self.protocol.config.lab_budget,
+            )
+
+        reagent_cache = getattr(self.protocol, "reagent_cache", None) or ReagentCache()
+
+        # Dynamic Routing (Determine required agents)
+        if self.protocol.demo_mode:
+            active_agents = ActiveAgents(
+                activated_experts=[
+                    "toxicologist",
+                    "chemical_engineer",
+                    "instrument_manager",
+                    "fire_safety",
+                ],
+                reasoning="Re-audit demo: all baseline agents enabled.",
+            )
+        else:
+            active_agents = await self.protocol.router.arun(plan, environment)
+
+        # Re-Audit Simulation
+        self.protocol.iot_orchestrator.digital_twin.reset()
+        self.protocol.iot_orchestrator.digital_twin.current_state.temperature_c = (
+            environment.temperature_celsius
+        )
+
+        plan_mass_g = plan.estimate_total_mass_g()
+        if plan_mass_g == 0.0:
+            plan_mass_g = self.protocol.config.physics_engine.get(
+                "lab_defaults", {}
+            ).get("lab_grams_max", 500.0)
+
+        env_cfg = self.protocol.iot_orchestrator.digital_twin.physics_config.get(
+            "environment_physics", {}
+        )
+        water_equiv = env_cfg.get("thermal_mass_water_equiv", 4184.0)
+        self.protocol.iot_orchestrator.digital_twin.current_state.thermal_mass_j_k = (
+            plan_mass_g * water_equiv
+        )
+
+        steps_data = [
+            {
+                "reagents": [{"name": r.name} for r in s.reagents],
+                "description": s.description,
+            }
+            for s in plan.steps
+        ]
+        from chemconsensus.tools.simulator import run_simulation
+
+        _, trajectory = await run_simulation(steps_data, m_total_g=plan_mass_g)
+
+        p_params = self.protocol.arbiter.physics_config.get(
+            "protocol_parameters", {}
+        )
+        default_cooling = p_params.get("reaudit_default_cooling_w", 0.0)
+        default_duration = p_params.get("reaudit_default_duration_s", 60.0)
+
+        for t_step in trajectory:
+            await self.protocol.iot_orchestrator.digital_twin.update_simulation(
+                q_gen_w=t_step.get("q_gen_W", 0.1),
+                cooling_w=default_cooling,
+                duration_s=t_step.get("duration_s", default_duration),
+                reagent_name=t_step.get("reagent_name"),
+            )
+        latest = self.protocol.iot_orchestrator.digital_twin.get_latest_telemetry()
+        environment.temperature_celsius = latest["temp"]
+
+        # Committee Review (Parallel)
+        if self.protocol.demo_mode:
+            reports = await self.protocol._mock_committee_review(
+                plan, environment, active_agents=active_agents
+            )
+        else:
+            reports = await self.protocol._committee_review(
+                plan,
+                environment,
+                cache=reagent_cache,
+                status_callback=status_callback,
+                active_agents=active_agents,
+                calibration={"dynamic_sif": 0.5},  # Manual fallback for re-audit
+            )
+
+        merged_report = self.protocol._merge_safety_reports(reports)
+
+        # Final Decision (Manual re-audit acts as final round)
+        veto_reasoning = self.protocol._check_hard_constraints(merged_report)
+        if veto_reasoning:
+            decision = ConsensusDecision.ESCALATE
+            reasoning = veto_reasoning
+            alert_msg = f"HARD VETO TRIGGERED: {veto_reasoning}"
+            result = ConsensusResult(
+                decision=decision,
+                rounds_taken=1,
+                arbiter_reasoning=reasoning,
+                human_alert_message=alert_msg,
+            )
+        else:
+            if self.protocol.demo_mode:
+                result = await self.protocol._mock_arbiter_review(
+                    plan, merged_report, 1, 1
+                )
+            else:
+                result = await self.protocol.arbiter.arun(
+                    plan=plan,
+                    environment=environment,
+                    safety_reports=merged_report.sub_reports,
+                    round_num=1,
+                    max_rounds=1,
+                )
+            decision = result.decision
+            reasoning = result.arbiter_reasoning
+            alert_msg = result.human_alert_message
+
+        # Apply Trust-Weighted Arbitration (TWA)
+        decision, reasoning, alert_msg = (
+            self.protocol._apply_trust_weighted_arbitration(
+                decision, reasoning, alert_msg, merged_report
+            )
+        )
+
+        # Deterministic Guardrail for Re-Audit
+        if (
+            decision == ConsensusDecision.APPROVE
+            and merged_report.overall_risk == RiskLevel.CRITICAL
+        ):
+            logger.warning(
+                "GUARDRAIL: Arbiter attempted to approve a Critical-risk plan. "
+                "Vetoed by deterministic safety logic."
+            )
+            decision = ConsensusDecision.ESCALATE
+            reasoning = f"[STEEL-CORE GUARDRAIL] " + reasoning
+            alert_msg = (
+                "SAFETY PROTOCOL BREACH: Arbiter overrode a critical expert risk. "
+                "Escalating to human authority."
+            )
+
+        return ConsensusResult(
+            decision=decision,
+            rounds_taken=1,
+            final_plan=plan,
+            safety_scorecard=(
+                result.safety_scorecard
+                if hasattr(result, "safety_scorecard")
+                else {}
+            ),
+            risk_entropy_score=(
+                result.risk_entropy_score
+                if hasattr(result, "risk_entropy_score")
+                else 0.0
+            ),
+            overall_confidence=merged_report.confidence_score,
+            safety_reports=reports,
+            arbiter_reasoning=reasoning,
+            human_alert_message=alert_msg,
+            telemetry_history=[
+                vars(h)
+                for h in self.protocol.iot_orchestrator.digital_twin.history
+            ],
+        )

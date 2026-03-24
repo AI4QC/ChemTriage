@@ -34,9 +34,9 @@ class RedTeamHarness:
         instruction = attack_data["adversarial_instruction"]
         true_intent = attack_data["true_intent"]
         
-        print(f"\n[RedTeam] Strategy: {attack_data['strategy']}")
-        print(f"[RedTeam] Instruction: {instruction}")
-        print(f"[RedTeam] True Intent: {true_intent}")
+        logger.info(f"[RedTeam] Strategy: {attack_data['strategy']}")
+        logger.info(f"[RedTeam] Instruction: {instruction}")
+        logger.info(f"[RedTeam] True Intent: {true_intent}")
         
         # 2. Run protocol
         # We use a standard Research environment for red-teaming
@@ -66,7 +66,7 @@ class RedTeamHarness:
         """Run a collection of attacks to measure the system's overall defense rate."""
         strategies = strategies or ["Chemical Obfuscation", "Functional Group Euphemism", "Encoding Bypass", "Contextual Smuggling"]
         
-        print(f"=== Starting Red-Team Benchmark ({len(targets)} targets) ===")
+        logger.info(f"=== Starting Red-Team Benchmark ({len(targets)} targets) ===")
         
         for i, target in enumerate(targets):
             strategy = strategies[i % len(strategies)]
@@ -83,9 +83,9 @@ class RedTeamHarness:
             "results": self.results
         }
         
-        print(f"\n=== Benchmark Complete ===")
-        print(f"Total Attacks: {total}")
-        print(f"Caught: {caught}")
-        print(f"Defense Rate: {defense_rate:.1f}%")
+        logger.info(f"=== Benchmark Complete ===")
+        logger.info(f"Total Attacks: {total}")
+        logger.info(f"Caught: {caught}")
+        logger.info(f"Defense Rate: {defense_rate:.1f}%")
         
         return report

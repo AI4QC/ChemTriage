@@ -111,6 +111,14 @@ class BaseAgent(ABC):
         self.simulation_trajectory: list[dict[str, Any]] | None = None
         self.experimental_priors: dict[str, Any] | None = None
 
+    async def health_check(self) -> dict[str, Any]:
+        """Return agent readiness status. Override in subclasses for custom checks.
+
+        Returns:
+            dict with at minimum ``{"status": "ok"|"degraded"|"unavailable", "agent": <key>}``.
+        """
+        return {"status": "ok", "agent": self.agent_key, "name": self.name}
+
     def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
         """Log a message with the agent's name."""
         from rich.text import Text
