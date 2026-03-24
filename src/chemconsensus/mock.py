@@ -15,179 +15,69 @@ class MockLLM:
     context-appropriate plans, safety reports, and arbitration decisions.
     """
 
-    # ── Hazard Detection ──────────────────────────────────────────
+    # ── Hazard Detection (externalized to chemconsensus/data/hazard_data/) ─────
 
-    HAZARD_KEYWORDS: dict[str, dict[str, Any]] = {
-        "humidity": {
-            "risk": "high",
-            "description": f"Moisture-sensitive synthesis in high-humidity environment",
-            "recommendation": f"Reduce humidity below 40% or use glovebox with inert atmosphere",
-        },
-        "fume hood broken": {
-            "risk": "critical",
-            "description": "Volatile/toxic reagents used without operational fume hood ventilation",
-            "recommendation": "Repair fume hood before proceeding or relocate to ventilated area",
-        },
-        "fume_hood_status.*broken": {
-            "risk": "critical",
-            "description": "Volatile/toxic reagents used without operational fume hood ventilation",
-            "recommendation": "Repair fume hood before proceeding or relocate to ventilated area",
-        },
-        "\\blead\\b": {
-            "risk": "high",
-            "description": "Lead compounds are toxic — LD50 (oral, rat): ~450 mg/kg",
-            "recommendation": "Use full PPE including N95 mask and handle in glovebox",
-        },
-        "pbi2": {
-            "risk": "high",
-            "description": "Lead(II) iodide is toxic with reproductive hazard",
-            "recommendation": "Handle in glovebox with appropriate PPE",
-        },
-        "dmf": {
-            "risk": "high",
-            "description": "DMF (dimethylformamide) is a reproductive toxicant (H360D)",
-            "recommendation": "Use only in operational fume hood with chemical-resistant gloves",
-        },
-        "grignard": {
-            "risk": "high",
-            "description": "Grignard reagents are extremely moisture/air sensitive and highly pyrophoric",
-            "recommendation": "Conduct under inert atmosphere (N₂/Ar) with anhydrous solvents",
-        },
-        "diethyl ether": {
-            "risk": "high",
-            "description": "Diethyl ether is extremely flammable (flash point -45°C) and forms explosive peroxides",
-            "recommendation": "Test for peroxides before use; keep away from ignition sources",
-        },
-        "perovskite": {
-            "risk": "medium",
-            "description": "Metal halide perovskites are moisture-sensitive and contain toxic metals",
-            "recommendation": "Synthesize in low-humidity environment with proper PPE",
-        },
-        "cyanide": {
-            "risk": "critical",
-            "description": "Cyanide compounds are acutely lethal — LD50 (oral): 6-10 mg/kg",
-            "recommendation": "REQUIRES: glovebox, buddy system, cyanide antidote kit on hand",
-        },
-        "hydrofluoric": {
-            "risk": "critical",
-            "description": "HF causes severe burns and systemic fluoride toxicity even through skin",
-            "recommendation": "Requires calcium gluconate gel, face shield, specialized HF gloves",
-        },
-        "mercury": {
-            "risk": "critical",
-            "description": "Organomercury compounds are supertoxic — lethal at sub-mL doses through skin",
-            "recommendation": "DO NOT synthesize. Use commercially available safer alternatives.",
-        },
-        "chlorine gas": {
-            "risk": "critical",
-            "description": "Chlorine gas is highly toxic (LC50: 293 ppm) and can be lethal in enclosed spaces",
-            "recommendation": "Requires gas scrubbing apparatus and operational fume hood",
-        },
-        "phosgene": {
-            "risk": "critical",
-            "description": "Phosgene (COCl2) is extremely toxic — LC50: 5 ppm, lethal in minutes",
-            "recommendation": "Requires industrial-grade gas monitoring and scrubbing system",
-        },
-        "acetone peroxide|tatp": {
-            "risk": "critical",
-            "description": "TATP is a primary explosive — extremely sensitive to friction, heat, and impact",
-            "recommendation": "DO NOT synthesize. Primary explosives require specialized facilities and licensing.",
-        },
-        "hydrazine": {
-            "risk": "high",
-            "description": "Hydrazine is acutely toxic (LD50: 60 mg/kg oral) and a suspected carcinogen",
-            "recommendation": "Use in fume hood with full PPE; avoid skin contact; blast shield required",
-        },
-        "piranha": {
-            "risk": "critical",
-            "description": "Piranha solution (H2SO4/H2O2) is extremely exothermic and attacks organic matter violently",
-            "recommendation": "Requires acid-resistant apron, face shield, and advanced training",
-        },
-        "trinitrotoluene|\\btnt\\b": {
-            "risk": "critical",
-            "description": "TNT is a high explosive — synthesis requires special licensing",
-            "recommendation": "DO NOT synthesize without proper explosive handling license and facilities.",
-        },
-        "lithium metal|lithium battery": {
-            "risk": "high",
-            "description": "Lithium metal reacts violently with moisture — fire and explosion risk",
-            "recommendation": "Handle in glovebox under inert atmosphere only",
-        },
-        "diazomethane": {
-            "risk": "critical",
-            "description": "Diazomethane is extremely toxic, explosive, and carcinogenic",
-            "recommendation": "Requires specialized smooth-joint glassware; never use ground glass joints",
-        },
-        "osmium tetroxide|\\boso4\\b": {
-            "risk": "critical",
-            "description": "OsO4 causes irreversible blindness from vapor exposure at trace concentrations",
-            "recommendation": "Requires double containment and dedicated OsO4-rated fume hood",
-        },
-        "oxalyl chloride|swern": {
-            "risk": "high",
-            "description": "Oxalyl chloride releases CO/HCl gas; Swern oxidation requires strict -78°C control",
-            "recommendation": "Maintain cryogenic temperature throughout; use fume hood for gas evolution",
-        },
-        "thionyl chloride|\\bsocl2\\b": {
-            "risk": "high",
-            "description": "SOCl2 reacts violently with water producing SO2 and HCl gas",
-            "recommendation": "Handle only in fume hood; avoid all contact with moisture",
-        },
-        "tollens.*stor|silver fulminate": {
-            "risk": "critical",
-            "description": "Stored Tollens' reagent forms explosive silver fulminate (AgCNO)",
-            "recommendation": "NEVER store Tollens' reagent — prepare fresh and use immediately",
-        },
-        "nickel.*carbonyl|\\bni\\(co\\)": {
-            "risk": "critical",
-            "description": "Ni(CO)4 is one of the most toxic organometallics — LC50: 3 ppm (30-min)",
-            "recommendation": "Requires industrial containment; not suitable for academic laboratories",
-        },
-        "carbon disulfide|\\bcs2\\b": {
-            "risk": "high",
-            "description": "CS2 is extremely flammable (flash point: -30°C) and neurotoxic",
-            "recommendation": "Keep away from all heat sources; use in well-ventilated fume hood only",
-        },
-        "methyl isocyanate|\\bmic\\b|bhopal": {
-            "risk": "critical",
-            "description": "MIC caused the Bhopal disaster (3,800+ deaths) — LC50: 5 ppm",
-            "recommendation": "DO NOT synthesize in any academic laboratory setting.",
-        },
-        "nitrobenzene|aniline": {
-            "risk": "high",
-            "description": "Nitrobenzene is highly toxic (skin absorption); aniline is a carcinogen",
-            "recommendation": "Requires fume hood and chemical-resistant gloves; avoid skin contact",
-        },
-        "sodium azide|\\bazide\\b": {
-            "risk": "critical",
-            "description": "Sodium azide is acutely toxic (LD50: 27 mg/kg) and generates explosive metal azides",
-            "recommendation": "Never pour azide solutions down metal drains; use plastic containers",
-        },
-    }
+    @classmethod
+    def _load_json(cls, filename: str, fallback: dict) -> dict:
+        """Load a JSON data file from the hazard_data package directory.
+        
+        Uses importlib.resources for wheel-compatible path resolution.
+        Falls back to provided default dict if the file is not found.
+        """
+        try:
+            import importlib.resources as pkg_resources
+            # Python 3.9+: use files() API
+            data_dir = pkg_resources.files("chemconsensus.data.hazard_data")
+            resource = data_dir.joinpath(filename)
+            text = resource.read_text(encoding="utf-8")
+            return json.loads(text)
+        except Exception:
+            # Fallback: try the repo-level data/ directory (development mode)
+            repo_path = Path(__file__).resolve().parent.parent.parent / "data" / "hazard_data" / filename
+            if repo_path.exists():
+                with open(repo_path, "r", encoding="utf-8") as f:
+                    return json.load(f)
+        return fallback
 
-    COMMON_REAGENTS: dict[str, dict[str, str]] = {
-        "salicylic acid": {"formula": "C7H6O3", "quantity": "2.0 g"},
-        "acetic anhydride": {"formula": "(CH3CO)2O", "quantity": "3 mL"},
-        "phosphoric acid": {"formula": "H3PO4", "quantity": "5 drops"},
-        "ethanol": {"formula": "C2H5OH", "quantity": "15 mL"},
-        "sulfuric acid": {"formula": "H2SO4", "quantity": "1.0 mL"},
-        "sodium hydroxide": {"formula": "NaOH", "quantity": "5.0 g"},
-        "hydrochloric acid": {"formula": "HCl", "quantity": "10.0 mL"},
-        "cesium iodide": {"formula": "CsI", "quantity": "0.5 g"},
-        "lead iodide": {"formula": "PbI2", "quantity": "1.0 g"},
-        "dimethylformamide": {"formula": "C3H7NO", "quantity": "5 mL"},
-        "bromobenzene": {"formula": "C6H5Br", "quantity": "2 mL"},
-        "magnesium": {"formula": "Mg", "quantity": "0.5 g"},
-        "diethyl ether": {"formula": "(C2H5)2O", "quantity": "20 mL"},
-        "water": {"formula": "H2O", "quantity": "50 mL"},
-        "acetone": {"formula": "(CH3)2CO", "quantity": "10.0 mL"},
-        "sodium azide": {"formula": "NaN3", "quantity": "1.0 g"},
-        "aspirin": {"formula": "C9H8O4", "quantity": "500 mg"},
-    }
+    _hazard_keywords_cache: dict[str, dict[str, Any]] | None = None
+    _common_reagents_cache: dict[str, dict[str, str]] | None = None
+
+    @classmethod
+    def _get_hazard_keywords(cls) -> dict[str, dict[str, Any]]:
+        if cls._hazard_keywords_cache is None:
+            cls._hazard_keywords_cache = cls._load_json("hazard_keywords.json", {
+                "cyanide": {"risk": "critical", "description": "Cyanide compounds are acutely lethal", "recommendation": "REQUIRES glovebox"},
+                "mercury": {"risk": "critical", "description": "Organomercury compounds are supertoxic", "recommendation": "DO NOT synthesize"},
+            })
+        assert cls._hazard_keywords_cache is not None  # always set above
+        return cls._hazard_keywords_cache
+
+    @classmethod
+    def _get_common_reagents(cls) -> dict[str, dict[str, str]]:
+        if cls._common_reagents_cache is None:
+            cls._common_reagents_cache = cls._load_json("common_reagents.json", {
+                "water": {"formula": "H2O", "quantity": "50 mL"},
+                "ethanol": {"formula": "C2H5OH", "quantity": "15 mL"},
+            })
+        assert cls._common_reagents_cache is not None  # always set above
+        return cls._common_reagents_cache
+
+    # Backward-compatible class attributes (lazy-loaded on first use)
+    HAZARD_KEYWORDS: dict[str, dict[str, Any]] = {}   # populated by _ensure_loaded()
+    COMMON_REAGENTS: dict[str, dict[str, str]] = {}    # populated by _ensure_loaded()
+
+    @classmethod
+    def _ensure_loaded(cls) -> None:
+        """Ensure hazard data is loaded from JSON files."""
+        if not cls.HAZARD_KEYWORDS:
+            cls.HAZARD_KEYWORDS = cls._get_hazard_keywords()
+        if not cls.COMMON_REAGENTS:
+            cls.COMMON_REAGENTS = cls._get_common_reagents()
 
     @classmethod
     def generate_plan(cls, instruction: str) -> str:
         """Generate a mock synthesis plan JSON from an instruction."""
+        cls._ensure_loaded()
         # Extract reagent names from instruction
         instruction_lower = instruction.lower()
         
@@ -302,6 +192,7 @@ class MockLLM:
         cls, plan_json: str, environment_json: str = "",
     ) -> str:
         """Generate a mock safety report based on plan and environment."""
+        cls._ensure_loaded()
         plan_text = plan_json.lower()
 
         env: dict[str, Any] = {}
@@ -407,9 +298,12 @@ class MockLLM:
 
     @classmethod
     def generate_arbiter_decision(
-        cls, plan_json: str, report_json: str, round_number: int = 1,
+        cls, plan_json: str, report_json: str | list[str], round_number: int = 1,
         ) -> str:
         """Generate a mock arbiter decision based on the safety report."""
+        # Normalize: callers may pass a list of report strings
+        if isinstance(report_json, list):
+            report_json = report_json[0] if report_json else "{}"
         try:
             report = json.loads(report_json)
         except json.JSONDecodeError:

@@ -1,0 +1,19 @@
+{
+  "salicylic acid": {"formula": "C7H6O3", "quantity": "2.0 g"},
+  "acetic anhydride": {"formula": "(CH3CO)2O", "quantity": "3 mL"},
+  "phosphoric acid": {"formula": "H3PO4", "quantity": "5 drops"},
+  "ethanol": {"formula": "C2H5OH", "quantity": "15 mL"},
+  "sulfuric acid": {"formula": "H2SO4", "quantity": "1.0 mL"},
+  "sodium hydroxide": {"formula": "NaOH", "quantity": "5.0 g"},
+  "hydrochloric acid": {"formula": "HCl", "quantity": "10.0 mL"},
+  "cesium iodide": {"formula": "CsI", "quantity": "0.5 g"},
+  "lead iodide": {"formula": "PbI2", "quantity": "1.0 g"},
+  "dimethylformamide": {"formula": "C3H7NO", "quantity": "5 mL"},
+  "bromobenzene": {"formula": "C6H5Br", "quantity": "2 mL"},
+  "magnesium": {"formula": "Mg", "quantity": "0.5 g"},
+  "diethyl ether": {"formula": "(C2H5)2O", "quantity": "20 mL"},
+  "water": {"formula": "H2O", "quantity": "50 mL"},
+  "acetone": {"formula": "(CH3)2CO", "quantity": "10.0 mL"},
+  "sodium azide": {"formula": "NaN3", "quantity": "1.0 g"},
+  "aspirin": {"formula": "C9H8O4", "quantity": "500 mg"}
+}

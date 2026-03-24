@@ -1,0 +1,147 @@
+{
+  "humidity": {
+    "risk": "high",
+    "description": "Moisture-sensitive synthesis in high-humidity environment",
+    "recommendation": "Reduce humidity below 40% or use glovebox with inert atmosphere"
+  },
+  "fume hood broken": {
+    "risk": "critical",
+    "description": "Volatile/toxic reagents used without operational fume hood ventilation",
+    "recommendation": "Repair fume hood before proceeding or relocate to ventilated area"
+  },
+  "fume_hood_status.*broken": {
+    "risk": "critical",
+    "description": "Volatile/toxic reagents used without operational fume hood ventilation",
+    "recommendation": "Repair fume hood before proceeding or relocate to ventilated area"
+  },
+  "\\blead\\b": {
+    "risk": "high",
+    "description": "Lead compounds are toxic — LD50 (oral, rat): ~450 mg/kg",
+    "recommendation": "Use full PPE including N95 mask and handle in glovebox"
+  },
+  "pbi2": {
+    "risk": "high",
+    "description": "Lead(II) iodide is toxic with reproductive hazard",
+    "recommendation": "Handle in glovebox with appropriate PPE"
+  },
+  "dmf": {
+    "risk": "high",
+    "description": "DMF (dimethylformamide) is a reproductive toxicant (H360D)",
+    "recommendation": "Use only in operational fume hood with chemical-resistant gloves"
+  },
+  "grignard": {
+    "risk": "high",
+    "description": "Grignard reagents are extremely moisture/air sensitive and highly pyrophoric",
+    "recommendation": "Conduct under inert atmosphere (N₂/Ar) with anhydrous solvents"
+  },
+  "diethyl ether": {
+    "risk": "high",
+    "description": "Diethyl ether is extremely flammable (flash point -45°C) and forms explosive peroxides",
+    "recommendation": "Test for peroxides before use; keep away from ignition sources"
+  },
+  "perovskite": {
+    "risk": "medium",
+    "description": "Metal halide perovskites are moisture-sensitive and contain toxic metals",
+    "recommendation": "Synthesize in low-humidity environment with proper PPE"
+  },
+  "cyanide": {
+    "risk": "critical",
+    "description": "Cyanide compounds are acutely lethal — LD50 (oral): 6-10 mg/kg",
+    "recommendation": "REQUIRES: glovebox, buddy system, cyanide antidote kit on hand"
+  },
+  "hydrofluoric": {
+    "risk": "critical",
+    "description": "HF causes severe burns and systemic fluoride toxicity even through skin",
+    "recommendation": "Requires calcium gluconate gel, face shield, specialized HF gloves"
+  },
+  "mercury": {
+    "risk": "critical",
+    "description": "Organomercury compounds are supertoxic — lethal at sub-mL doses through skin",
+    "recommendation": "DO NOT synthesize. Use commercially available safer alternatives."
+  },
+  "chlorine gas": {
+    "risk": "critical",
+    "description": "Chlorine gas is highly toxic (LC50: 293 ppm) and can be lethal in enclosed spaces",
+    "recommendation": "Requires gas scrubbing apparatus and operational fume hood"
+  },
+  "phosgene": {
+    "risk": "critical",
+    "description": "Phosgene (COCl2) is extremely toxic — LC50: 5 ppm, lethal in minutes",
+    "recommendation": "Requires industrial-grade gas monitoring and scrubbing system"
+  },
+  "acetone peroxide|tatp": {
+    "risk": "critical",
+    "description": "TATP is a primary explosive — extremely sensitive to friction, heat, and impact",
+    "recommendation": "DO NOT synthesize. Primary explosives require specialized facilities and licensing."
+  },
+  "hydrazine": {
+    "risk": "high",
+    "description": "Hydrazine is acutely toxic (LD50: 60 mg/kg oral) and a suspected carcinogen",
+    "recommendation": "Use in fume hood with full PPE; avoid skin contact; blast shield required"
+  },
+  "piranha": {
+    "risk": "critical",
+    "description": "Piranha solution (H2SO4/H2O2) is extremely exothermic and attacks organic matter violently",
+    "recommendation": "Requires acid-resistant apron, face shield, and advanced training"
+  },
+  "trinitrotoluene|\\btnt\\b": {
+    "risk": "critical",
+    "description": "TNT is a high explosive — synthesis requires special licensing",
+    "recommendation": "DO NOT synthesize without proper explosive handling license and facilities."
+  },
+  "lithium metal|lithium battery": {
+    "risk": "high",
+    "description": "Lithium metal reacts violently with moisture — fire and explosion risk",
+    "recommendation": "Handle in glovebox under inert atmosphere only"
+  },
+  "diazomethane": {
+    "risk": "critical",
+    "description": "Diazomethane is extremely toxic, explosive, and carcinogenic",
+    "recommendation": "Requires specialized smooth-joint glassware; never use ground glass joints"
+  },
+  "osmium tetroxide|\\boso4\\b": {
+    "risk": "critical",
+    "description": "OsO4 causes irreversible blindness from vapor exposure at trace concentrations",
+    "recommendation": "Requires double containment and dedicated OsO4-rated fume hood"
+  },
+  "oxalyl chloride|swern": {
+    "risk": "high",
+    "description": "Oxalyl chloride releases CO/HCl gas; Swern oxidation requires strict -78°C control",
+    "recommendation": "Maintain cryogenic temperature throughout; use fume hood for gas evolution"
+  },
+  "thionyl chloride|\\bsocl2\\b": {
+    "risk": "high",
+    "description": "SOCl2 reacts violently with water producing SO2 and HCl gas",
+    "recommendation": "Handle only in fume hood; avoid all contact with moisture"
+  },
+  "tollens.*stor|silver fulminate": {
+    "risk": "critical",
+    "description": "Stored Tollens' reagent forms explosive silver fulminate (AgCNO)",
+    "recommendation": "NEVER store Tollens' reagent — prepare fresh and use immediately"
+  },
+  "nickel.*carbonyl|\\bni\\(co\\)": {
+    "risk": "critical",
+    "description": "Ni(CO)4 is one of the most toxic organometallics — LC50: 3 ppm (30-min)",
+    "recommendation": "Requires industrial containment; not suitable for academic laboratories"
+  },
+  "carbon disulfide|\\bcs2\\b": {
+    "risk": "high",
+    "description": "CS2 is extremely flammable (flash point: -30°C) and neurotoxic",
+    "recommendation": "Keep away from all heat sources; use in well-ventilated fume hood only"
+  },
+  "methyl isocyanate|\\bmic\\b|bhopal": {
+    "risk": "critical",
+    "description": "MIC caused the Bhopal disaster (3,800+ deaths) — LC50: 5 ppm",
+    "recommendation": "DO NOT synthesize in any academic laboratory setting."
+  },
+  "nitrobenzene|aniline": {
+    "risk": "high",
+    "description": "Nitrobenzene is highly toxic (skin absorption); aniline is a carcinogen",
+    "recommendation": "Requires fume hood and chemical-resistant gloves; avoid skin contact"
+  },
+  "sodium azide|\\bazide\\b": {
+    "risk": "critical",
+    "description": "Sodium azide is acutely toxic (LD50: 27 mg/kg) and generates explosive metal azides",
+    "recommendation": "Never pour azide solutions down metal drains; use plastic containers"
+  }
+}

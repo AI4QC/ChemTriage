@@ -26,44 +26,50 @@ from chemconsensus.tools.pubchem import (
 
 logger = logging.getLogger(__name__)
 
+# Module-level cache for reagent cleaning config (avoids re-reading on every call)
+_reagent_cleaning_config: dict | None = None
+
+
+def _get_cleaning_config() -> dict:
+    """Load and cache the reagent_cleaning_parameters from physics_engine.json."""
+    global _reagent_cleaning_config
+    if _reagent_cleaning_config is not None:
+        return _reagent_cleaning_config
+    
+    from pathlib import Path
+    import json as _json
+    root = Path(__file__).resolve().parent.parent.parent.parent
+    p_path = root / "data" / "physics_engine.json"
+    if p_path.exists():
+        try:
+            with open(p_path, "r") as f:
+                _reagent_cleaning_config = _json.load(f).get("reagent_cleaning_parameters", {})
+                return _reagent_cleaning_config
+        except Exception:
+            pass
+    _reagent_cleaning_config = {}
+    return _reagent_cleaning_config
+
+
 def clean_reagent_name(name: str) -> str:
     """Normalize reagent names to improve PubChem hit rates and cache deduplication.
     
     Removes state markers (e.g., (aq), (s)) and common adjectives (e.g., anhydrous, ice-cold).
     """
     import re
-    # Phase 38+: Load from Centralized Config
-    from pathlib import Path
-    import json
-    root = Path(__file__).resolve().parent.parent.parent.parent
-    p_path = root / "data" / "physics_engine.json"
-    adjective_list = [rf"\b{a}\b" for a in ["anhydrous", "ice-cold", "pure", "dry", "dilute", "concentrated"]]
-    if p_path.exists():
-        try:
-            with open(p_path, "r") as f:
-                cfg = json.load(f).get("reagent_cleaning_parameters", {})
-                if "adjectives" in cfg:
-                    adjective_list = [rf"\b{a}\b" for a in cfg["adjectives"]]
-        except:
-            pass
+    cfg = _get_cleaning_config()
+    
+    # Build adjective patterns from config or defaults
+    default_adjectives = ["anhydrous", "ice-cold", "pure", "dry", "dilute", "concentrated"]
+    adjective_list = [rf"\b{a}\b" for a in cfg.get("adjectives", default_adjectives)]
             
     for adj in adjective_list:
         name = re.sub(adj, '', name, flags=re.IGNORECASE)
     
-    # Load additional regexes from config (Phase 4 Hardening)
-    state_marker_re = r"\((aq|s|l|g|soln)\)"
-    quantity_re = r"\([\d\.]+\s*(mg|g|kg|ml|l|mol|mmol|w/w|v/v|%)\)"
-    
-    if p_path.exists():
-        try:
-            with open(p_path, "r") as f:
-                cfg = json.load(f).get("reagent_cleaning_parameters", {})
-                if "state_marker_regex" in cfg:
-                    state_marker_re = cfg["state_marker_regex"]
-                if "quantity_regex" in cfg:
-                    quantity_re = cfg["quantity_regex"]
-        except:
-            pass
+    # Regex patterns from config or defaults
+    state_marker_re = cfg.get("state_marker_regex", r"\((aq|s|l|g|soln)\)")
+    quantity_re = cfg.get("quantity_regex", r"\([\d\.]+\s*(mg|g|kg|ml|l|mol|mmol|w/w|v/v|%)\)")
+    empty_paren_re = cfg.get("empty_parentheses_regex", r"\(\s*\)")
 
     # Remove state markers, plus any trailing quantity/concentration in parentheses
     name = re.sub(state_marker_re, '', name, flags=re.IGNORECASE)
@@ -72,16 +78,6 @@ def clean_reagent_name(name: str) -> str:
     name = re.sub(quantity_re, '', name)
 
     # Remove any empty parentheses left behind by adjective removal
-    empty_paren_re = r"\(\s*\)"
-    if p_path.exists():
-        try:
-            with open(p_path, "r") as f:
-                cfg = json.load(f).get("reagent_cleaning_parameters", {})
-                if "empty_parentheses_regex" in cfg:
-                    empty_paren_re = cfg["empty_parentheses_regex"]
-        except:
-            pass
-            
     name = re.sub(empty_paren_re, '', name)
     
     # Clean up stray hyphens, commas, and excessive spaces
@@ -99,6 +95,7 @@ class ReagentEntry:
     toxicity: ToxicityData | None = None
     physical: PhysicalProperties | None = None
     error: str | None = None
+    cached_at: float = 0.0  # Unix timestamp of when this entry was cached
 
 
 class ReagentCache:
@@ -115,12 +112,31 @@ class ReagentCache:
         self._futures: dict[str, Future[ReagentEntry]] = {}
         self._lock = threading.Lock()
         
-        # Phase 50: Persistent Offline Cache
+        # TTL configuration (default: 1 hour)
+        import json as _json
+        from pathlib import Path as _Path
+        _ppath = _Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics_engine.json"
+        self._ttl_seconds: float = 3600.0
+        if _ppath.exists():
+            try:
+                with open(_ppath, "r") as _f:
+                    _cfg = _json.load(_f).get("reagent_cache", {})
+                    self._ttl_seconds = float(_cfg.get("ttl_seconds", 3600.0))
+            except Exception:
+                pass
+
+        # Persistent Offline Cache
         from pathlib import Path
-        import json
         self.cache_dir = Path(__file__).resolve().parent.parent.parent.parent / "data" / "cache"
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self._load_persistent_cache()
+
+    def _is_expired(self, entry: ReagentEntry) -> bool:
+        """Check if a cache entry has exceeded the TTL."""
+        import time as _time
+        if entry.cached_at <= 0:
+            return False  # Legacy entries without timestamp are never expired
+        return (_time.time() - entry.cached_at) > self._ttl_seconds
 
     def _load_persistent_cache(self):
         """Load reagents from the persistent local storage."""
@@ -135,7 +151,8 @@ class ReagentCache:
                         compound=CompoundInfo(**data["compound"]) if data.get("compound") else None,
                         toxicity=ToxicityData(**data["toxicity"]) if data.get("toxicity") else None,
                         physical=PhysicalProperties(**data["physical"]) if data.get("physical") else None,
-                        error=data.get("error")
+                        error=data.get("error"),
+                        cached_at=data.get("cached_at", 0.0),
                     )
                     self._data[p.stem] = entry
             except Exception as e:
@@ -152,7 +169,8 @@ class ReagentCache:
                 "compound": dataclasses.asdict(entry.compound) if entry.compound else None,
                 "toxicity": dataclasses.asdict(entry.toxicity) if entry.toxicity else None,
                 "physical": dataclasses.asdict(entry.physical) if entry.physical else None,
-                "error": entry.error
+                "error": entry.error,
+                "cached_at": entry.cached_at,
             }
             with open(path, "w") as f:
                 json.dump(data, f, indent=4)
@@ -170,9 +188,9 @@ class ReagentCache:
         # and remove fragmenting prefixes like "ice-cold" to ensure a single cache entry.
         cache_key = clean_reagent_name(reagent_name)
 
-        # Fast path: already cached or already in-flight
+        # Fast path: already cached (and not expired) or already in-flight
         with self._lock:
-            if cache_key in self._data:
+            if cache_key in self._data and not self._is_expired(self._data[cache_key]):
                 return self._data[cache_key]
             
             if cache_key in self._futures:
@@ -189,7 +207,8 @@ class ReagentCache:
             return future.result()
 
         # Slow path: fetch from PubChem (outside lock to avoid blocking other reagents)
-        entry = ReagentEntry()
+        import time as _time
+        entry = ReagentEntry(cached_at=_time.time())
         try:
             compound = get_compound_by_name(cache_key)
             entry.compound = compound
@@ -223,7 +242,7 @@ class ReagentCache:
             if not future.done():
                 future.set_result(entry)
                 
-            # Phase 50: Persist new entry
+            # Persist new entry to disk
             if not entry.error:
                 self._save_persistent_entry(cache_key, entry)
                 
