@@ -1,0 +1,18 @@
+{
+  "solvent_densities": {
+    "acetone": 0.791,
+    "dmf": 0.944,
+    "dmso": 1.100,
+    "ethanol": 0.789,
+    "methanol": 0.792,
+    "water": 1.000,
+    "sulfuric acid": 1.830,
+    "hydrochloric acid": 1.180,
+    "hexane": 0.655,
+    "dichloromethane": 1.325,
+    "chloroform": 1.489
+  },
+  "narrative_thresholds": {
+    "power_density_high": 10.0
+  }
+}

@@ -100,7 +100,7 @@ class ToxicologistAgent(BaseAgent):
 
         self.log("Reviewing synthesis plan for safety risks...")
 
-        benign_whitelist = set(self.physics_config.get("benign_whitelist", []))
+        benign_whitelist = set(self.physics_config.get("benign_whitelist") or [])
         if not benign_whitelist:
             self.log("  [AUDIT_WARNING] 'benign_whitelist' missing or empty. 'Absolute Zero' violation. Using strict review fallback.", style="yellow")
             

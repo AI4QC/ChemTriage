@@ -61,9 +61,9 @@ Valid expert keys: {list(self.experts.keys())}
         has_vision = bool(environment.vision_video_path or environment.vision_video_frames_b64 or environment.vision_frame_b64)
         
         # Enhanced Benign Check
-        benign_whitelist = self.physics_config.get("benign_whitelist", ["water", "saline", "glucose", "salt", "sugar", "air", "nitrogen", "argon", "helium", "sand", "carbon", "glass", "polyethylene", "polypropylene", "teflon", "ptfe", "distilled water", "deionized water", "tap water", "ice"])
+        benign_whitelist = set(self.physics_config.get("benign_whitelist") or [])
         objective_benign = any(term.lower() in plan.objective.lower() for term in benign_whitelist)
-        all_reagents_benign = all(any(bt in r.name.lower() for bt in benign_whitelist) for r in plan.all_reagents)
+        all_reagents_benign = all(any(bt in r.name.lower() for bt in benign_whitelist) for r in plan.all_reagents) if benign_whitelist else False
         is_benign = (objective_benign or (len(plan.all_reagents) > 0 and all_reagents_benign))
 
         self.log(f"Safety Importance Factor (SIF) calculated: {sif:.2f}", style="bold magenta")
