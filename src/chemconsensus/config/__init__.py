@@ -102,7 +102,6 @@ class Config:
     learning_rate: float = 0.1
     simulation_iterations_default: int = 10
     physics_engine_path: str = "physics_engine.json"
-    physics_engine: dict = field(default_factory=dict)
     
     # WeChat/WeCom credentials
     wechat_webhook_url: str = ""

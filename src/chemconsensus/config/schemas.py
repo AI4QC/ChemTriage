@@ -213,4 +213,16 @@ class GlobalConfig(BaseModel):
         if self.environment_physics.micro_grams >= self.environment_physics.lab_grams_max:
              raise ValueError("Micro-scale gram limit must be smaller than macro-scale limit.")
 
+        # Phase 5: Externalize Domain Knowledge Fallback
+        if not self.benign_whitelist:
+            import json
+            from pathlib import Path
+            data_file = Path(__file__).parent.parent / "data" / "benign_whitelist.json"
+            if data_file.exists():
+                try:
+                    self.benign_whitelist = json.loads(data_file.read_text())
+                except Exception as e:
+                    import logging
+                    logging.getLogger(__name__).warning(f"Failed to load default benign whitelist: {e}")
+
         return self

@@ -92,7 +92,7 @@ class XTBSolver(BasePhysicsSolver):
                 if ff:
                     ff.Minimize()
                     energies.append(ff.CalcEnergy())
-        except:
+        except Exception:
             energies = [float(sim_const.get("mmff_max_energy_fallback", 1000.0))]
             
         avg_energy = sum(energies) / len(energies) if energies else float(sim_const.get("mmff_max_energy_fallback", 1000.0))
@@ -184,7 +184,7 @@ class XTBSolver(BasePhysicsSolver):
                 # Pre-optimization with MMFF for better initial guess
                 try:
                     AllChem.MMFFOptimizeMolecule(mol)
-                except:
+                except Exception:
                     pass
                 
                 xyz_path = os.path.join(tmpdir, "mol.xyz")

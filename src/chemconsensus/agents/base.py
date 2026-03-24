@@ -64,7 +64,7 @@ class BaseAgent(ABC):
     def __init__(self, config: Config, name: str = "Agent", agent_key: str | None = None, capabilities: list[str] | None = None):
         self.config = config
         self.name = name
-        self.agent_key = agent_key or name.lower().replace(" ", "_").replace("️", "").replace("🧪", "").replace("🚦", "").replace("☣️", "").replace("⚙️", "").replace("📦", "").replace("🔥", "").replace("👁️", "").replace("⚗️", "")
+        self.agent_key = agent_key or re.sub(r'[^\w\s]', '', name).strip().lower().replace(" ", "_")
         self.capabilities = capabilities or []
         self._client: Any = None
         # Token tracking
@@ -92,12 +92,12 @@ class BaseAgent(ABC):
                     try:
                         if hasattr(raw_physics, 'items') or (hasattr(raw_physics, '__dict__') and raw_physics.__dict__):
                             merged_data = raw_physics
-                    except:
+                    except Exception:
                         pass
                 
                 if merged_data:
                     self.physics_config.update(merged_data)
-            except:
+            except Exception:
                 self.physics_config = {}
         else:
             self.physics_config = raw_physics
@@ -129,7 +129,7 @@ class BaseAgent(ABC):
         if event_type and hasattr(self, '_status_callback') and self._status_callback:
             try:
                 self._status_callback({"type": event_type, "message": message, "agent": self.name, "payload": payload or {}})
-            except:
+            except (TypeError, AttributeError):
                 self._status_callback(message) # Fallback to string if callback is old-style
 
     def _to_str(self, val: Any) -> str:

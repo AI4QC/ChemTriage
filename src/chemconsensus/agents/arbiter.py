@@ -246,7 +246,7 @@ If "Historical Accident Reports" are provided in the context:
             try:
                 raw_norm = a_params.get("entropy_normalization_factor")
                 norm_factor = float(raw_norm) if raw_norm is not None else 100.0
-            except:
+            except (ValueError, TypeError):
                 norm_factor = 100.0
             
             if norm_factor <= 0:
@@ -262,7 +262,7 @@ If "Historical Accident Reports" are provided in the context:
             try:
                 raw_thresh = m_priors.get("entropy_threshold")
                 entropy_thresh = float(raw_thresh) if raw_thresh is not None else 0.7
-            except:
+            except (ValueError, TypeError):
                 entropy_thresh = 0.7
 
             if risk_entropy > entropy_thresh and decision_val == "approve":
@@ -435,7 +435,7 @@ If "Historical Accident Reports" are provided in the context:
                 arbiter_reasoning=parsed.get("reasoning", "Jury review failed to provide reasoning."),
                 human_alert_message=parsed.get("human_alert_message", "Jury review triggered escalation.")
             )
-        except:
+        except Exception:
             return ConsensusResult(decision="escalate", rounds_taken=1, final_plan=plan, arbiter_reasoning="Jury parsing failure.")
 
     async def _trigger_proactive_refinement(self, plan: Any, reports: list[Any]) -> list[str]:

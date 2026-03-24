@@ -8,7 +8,6 @@ import json
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, List, Dict
-from typing import Any, List, Dict
 from chemconsensus.models.schemas import SpatialZone, ZoneStatus, ActionDirective, ActionTag
 
 logger = logging.getLogger(__name__)
@@ -45,7 +44,7 @@ class DigitalTwin:
         try:
             from chemconsensus.tools.physics_manager import PhysicsManager
             self.physics_config = PhysicsManager().config
-        except:
+        except Exception:
             self.physics_config = {}
             
         if config_path.exists():
@@ -53,7 +52,7 @@ class DigitalTwin:
                 with open(config_path, "r") as f:
                     local_cfg = json.load(f)
                     self.physics_config.update(local_cfg)
-            except:
+            except (json.JSONDecodeError, OSError):
                 pass
             
         iot = self.physics_config.get("iot_parameters", {})

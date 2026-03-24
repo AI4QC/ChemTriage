@@ -21,7 +21,7 @@ def _get_cost_config(physics_config: dict | None = None) -> dict:
         try:
             with open(cfg_path, "r") as f:
                 return json.load(f).get("cost_parameters", {})
-        except:
+        except (json.JSONDecodeError, OSError):
             pass
     return {}
 

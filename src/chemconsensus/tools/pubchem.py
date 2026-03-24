@@ -42,7 +42,7 @@ def _get_pubchem_config():
         try:
             with open(p_path, "r") as f:
                 return json.load(f).get("pubchem_parameters", {})
-        except:
+        except (json.JSONDecodeError, OSError):
             return {}
     return {}
 
