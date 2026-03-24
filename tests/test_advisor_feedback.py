@@ -219,33 +219,35 @@ class TestCrossExamination:
 
     def test_skipped_when_disabled(self):
         """Cross-exam should be skipped when disabled in config."""
-        from chemconsensus.consensus.protocol import ConsensusProtocol
+        from chemconsensus.consensus.committee import CommitteeOrchestrator
 
-        protocol = MagicMock(spec=ConsensusProtocol)
-        protocol.arbiter = MagicMock()
-        protocol.arbiter.physics_config = {
-            "protocol_parameters": {"cross_examination_enabled": False}
-        }
-        protocol.safety_committee = []
-
-        # Call the real method
-        import asyncio
-        result = asyncio.run(
-            ConsensusProtocol._cross_examine(protocol, [], MagicMock(), MagicMock())
+        co = CommitteeOrchestrator(
+            config=MagicMock(),
+            safety_committee=[],
+            arbiter_physics_config={"protocol_parameters": {"cross_examination_enabled": False}},
+            iot_orchestrator=MagicMock(),
+            select_optimal_tier=MagicMock(),
+            emit_event=AsyncMock(),
+            log_fn=AsyncMock(),
         )
+
+        import asyncio
+        result = asyncio.run(co.cross_examine([], MagicMock(), MagicMock()))
         assert result == []
 
     def test_skipped_when_no_disagreement(self):
         """Cross-exam should be skipped when all agents agree."""
-        from chemconsensus.consensus.protocol import ConsensusProtocol
+        from chemconsensus.consensus.committee import CommitteeOrchestrator
 
-        protocol = MagicMock(spec=ConsensusProtocol)
-        protocol.arbiter = MagicMock()
-        protocol.arbiter.physics_config = {
-            "protocol_parameters": {"cross_examination_enabled": True, "disagreement_threshold": 2}
-        }
-        protocol.safety_committee = []
-        protocol.log = AsyncMock()
+        co = CommitteeOrchestrator(
+            config=MagicMock(),
+            safety_committee=[],
+            arbiter_physics_config={"protocol_parameters": {"cross_examination_enabled": True, "disagreement_threshold": 2}},
+            iot_orchestrator=MagicMock(),
+            select_optimal_tier=MagicMock(),
+            emit_event=AsyncMock(),
+            log_fn=AsyncMock(),
+        )
 
         reports = [
             SafetyReport(agent_name="A", overall_risk=RiskLevel.MEDIUM, issues=[], is_safe=True, summary="ok"),
@@ -253,15 +255,13 @@ class TestCrossExamination:
         ]
 
         import asyncio
-        result = asyncio.run(
-            ConsensusProtocol._cross_examine(protocol, reports, MagicMock(), MagicMock())
-        )
+        result = asyncio.run(co.cross_examine(reports, MagicMock(), MagicMock()))
         # No disagreement (spread=0 < threshold=2), returns original reports unchanged
         assert len(result) == 2
 
     def test_triggered_when_disagreement_exceeds_threshold(self):
         """Cross-exam should trigger when risk spread >= threshold."""
-        from chemconsensus.consensus.protocol import ConsensusProtocol
+        from chemconsensus.consensus.committee import CommitteeOrchestrator
 
         auditor = MagicMock()
         auditor.agent_key = "adversarial_auditor"
@@ -272,13 +272,15 @@ class TestCrossExamination:
         )
         auditor.arun = AsyncMock(return_value=auditor_report)
 
-        protocol = MagicMock(spec=ConsensusProtocol)
-        protocol.arbiter = MagicMock()
-        protocol.arbiter.physics_config = {
-            "protocol_parameters": {"cross_examination_enabled": True, "disagreement_threshold": 2}
-        }
-        protocol.safety_committee = [auditor]
-        protocol.log = AsyncMock()
+        co = CommitteeOrchestrator(
+            config=MagicMock(),
+            safety_committee=[auditor],
+            arbiter_physics_config={"protocol_parameters": {"cross_examination_enabled": True, "disagreement_threshold": 2}},
+            iot_orchestrator=MagicMock(),
+            select_optimal_tier=MagicMock(),
+            emit_event=AsyncMock(),
+            log_fn=AsyncMock(),
+        )
 
         reports = [
             SafetyReport(agent_name="A", overall_risk=RiskLevel.LOW, issues=[], is_safe=True, summary="ok"),
@@ -289,9 +291,7 @@ class TestCrossExamination:
         plan.model_dump_json.return_value = "{}"
 
         import asyncio
-        result = asyncio.run(
-            ConsensusProtocol._cross_examine(protocol, reports, plan, MagicMock())
-        )
+        result = asyncio.run(co.cross_examine(reports, plan, MagicMock()))
         # Spread=3 (critical-low) >= threshold=2 → should trigger, adding auditor report
         assert len(result) == 3
         assert result[2].agent_name == "Auditor"
@@ -329,9 +329,8 @@ class TestAgentRegistry:
     def test_new_agents_registered(self):
         from chemconsensus.agents.registry import AgentRegistry
 
-        # Reset singleton for clean test
-        AgentRegistry._instance = None
-        AgentRegistry._experts = {}
+        # Use the new reset() API for proper test isolation
+        AgentRegistry.reset()
 
         registry = AgentRegistry()
         keys = registry.get_expert_keys()

@@ -42,7 +42,7 @@ async def test_hybrid_routing_academic(mock_config):
     # We need to mock _select_optimal_tier or just check if it's called
     # But better to check if arun is called with the right model
     
-    with patch.object(ConsensusProtocol, "_select_optimal_tier", wraps=protocol._select_optimal_tier) as mock_select:
+    with patch.object(protocol.committee_orchestrator, "_select_optimal_tier", wraps=protocol._select_optimal_tier) as mock_select:
         await protocol._committee_review(plan, environment=env)
         
         mock_select.assert_called_once_with(env)

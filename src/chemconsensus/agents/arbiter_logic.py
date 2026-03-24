@@ -48,7 +48,7 @@ Respond in JSON:
                     score = float(raw.get("adversarial_score", 0.0))
                     if score > 1.0: score /= 100.0 # Handle 0-100 scale
                     max_adversarial_score = max(max_adversarial_score, score)
-                except:
+                except (json.JSONDecodeError, ValueError, KeyError, TypeError):
                     pass
 
         # Perform high-reasoning check if flags are detected
@@ -76,7 +76,7 @@ class PhysicsValidator(ArbiterValidator):
                 try:
                     raw = json.loads(rep.raw_response) if isinstance(rep.raw_response, str) else rep.raw_response
                     pass
-                except:
+                except (json.JSONDecodeError, ValueError, KeyError, TypeError):
                     pass
             
             # Aggregate critical issues
