@@ -246,7 +246,7 @@ class MockLLM:
             try:
                 with open(physics_path, "r") as f:
                     physics = json.load(f)
-            except:
+            except (json.JSONDecodeError, OSError):
                 pass
         
         lab_def = physics.get("lab_defaults", {})

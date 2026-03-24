@@ -1,0 +1,373 @@
+"""Committee Orchestrator — extracted from ConsensusProtocol for single-responsibility."""
+
+import logging
+import asyncio
+import inspect
+from typing import Any, Optional
+
+from rich.console import Console
+
+from chemconsensus.agents.base import BaseAgent
+from chemconsensus.config import Config, LLMProvider
+from chemconsensus.models.schemas import (
+    ActiveAgents,
+    RiskLevel,
+    SafetyIssue,
+    SafetyReport,
+    SynthesisPlan,
+    EnvironmentContext,
+    ZoneStatus,
+    ActionDirective,
+    ActionTag,
+)
+from chemconsensus.tools.literature_miner import LiteratureMiner
+
+console = Console()
+logger = logging.getLogger(__name__)
+
+
+class CommitteeOrchestrator:
+    """Orchestrates parallel safety committee reviews.
+
+    Extracted from ConsensusProtocol to isolate the committee review lifecycle
+    (dispatch, timeout, emergency interrupt, merge, cross-examine) from the
+    top-level consensus loop.
+
+    Args:
+        config: Global system configuration.
+        safety_committee: List of instantiated safety agents.
+        arbiter_physics_config: Physics config dict from the ArbiterAgent.
+        iot_orchestrator: IoTOrchestrator for digital twin telemetry.
+        select_optimal_tier: Callable that returns (model, provider) for routing.
+        emit_event: Async callable for UI event emission.
+        log_fn: Async callable for rich-formatted logging.
+    """
+
+    def __init__(
+        self,
+        config: Config,
+        safety_committee: list[BaseAgent],
+        arbiter_physics_config: dict,
+        iot_orchestrator: Any,
+        select_optimal_tier: Any,
+        emit_event: Any,
+        log_fn: Any,
+    ):
+        self.config = config
+        self.safety_committee = safety_committee
+        self.arbiter_physics_config = arbiter_physics_config
+        self.iot_orchestrator = iot_orchestrator
+        self._select_optimal_tier = select_optimal_tier
+        self._emit_event = emit_event
+        self.log = log_fn
+
+    async def review(
+        self,
+        plan: SynthesisPlan,
+        environment: EnvironmentContext,
+        previous_rejection_reasoning: str | None = None,
+        active_agents: ActiveAgents | None = None,
+        status_callback: Any | None = None,
+        cache: Any | None = None,
+        parallel: bool = True,
+        calibration: dict[str, Any] | None = None,
+        simulation_trajectory: list[dict[str, Any]] | None = None,
+        experimental_priors: list[dict] | None = None,
+    ) -> list[SafetyReport]:
+        """Orchestrate parallel review by all active safety agents."""
+
+        # Defend against Cache Stampede Rate Limits
+        if cache and plan.all_reagents and (not active_agents or "toxicologist" in active_agents.activated_experts):
+            if status_callback:
+                status_callback("Prefetching PubChem data to prevent cache stampede...")
+            console.print("  [dim]Prefetching ReagentCache to prevent concurrent API stampede...[/dim]")
+            reagent_names = [r.name for r in plan.all_reagents]
+            await asyncio.to_thread(cache.prefetch, reagent_names)
+
+        if active_agents and getattr(active_agents, "is_fast_path", False):
+            return []
+
+        agents = [(agent.name, agent) for agent in self.safety_committee]
+        skipped_reports: list[SafetyReport] = []
+
+        # Hybrid Routing
+        tier_model, tier_provider = self._select_optimal_tier(environment)
+
+        if active_agents:
+            filtered_agents = []
+            for name, agent in agents:
+                if agent.agent_key in active_agents.activated_experts:
+                    filtered_agents.append((name, agent))
+                else:
+                    skipped_reports.append(SafetyReport(
+                        agent_name=name,
+                        agent_key=agent.agent_key,
+                        overall_risk=RiskLevel.LOW,
+                        issues=[],
+                        is_safe=True,
+                        summary=f"Skipped by router: {active_agents.reasoning}"
+                    ))
+            agents = filtered_agents
+
+        # Literature Mining Prior Injection
+        miner = LiteratureMiner(self.config)
+        objective = getattr(plan, "objective", None) or "Untitled Plan"
+        experimental_priors = await miner.get_reaction_priors(objective)
+
+        async def _run_agent(label: str, agent: Any) -> SafetyReport:
+            # Pre-flight: check agent readiness
+            try:
+                health = await agent.health_check()
+                if isinstance(health, dict) and health.get("status") != "ok":
+                    logger.warning(f"Agent {label} health check failed: {health}")
+                    return SafetyReport(
+                        agent_name=label,
+                        overall_risk=RiskLevel.HIGH,
+                        issues=[SafetyIssue(
+                            description=f"Agent {label} is degraded: {health.get('status', 'unknown')}.",
+                            risk_level=RiskLevel.HIGH,
+                            recommendation="Manual review required for this safety domain.",
+                        )],
+                        is_safe=False,
+                        summary=f"Agent health check returned: {health.get('status')}",
+                    )
+            except Exception as hc_exc:
+                logger.debug(f"Agent {label} health_check raised: {hc_exc} — proceeding anyway")
+
+            await self._emit_event("AGENT_START", f"Asking {label} for safety feedback...", payload={"agent_key": agent.agent_key}, callback=status_callback)
+            console.print(f"  [Reviewing] [bold]{label}[/bold]...")
+
+            dynamic_sif = 0.5
+            if calibration:
+                dynamic_sif = calibration.get("dynamic_sif", 0.5)
+
+            try:
+                if environment:
+                    telemetry = self.iot_orchestrator.digital_twin.get_latest_telemetry()
+                    t_status = telemetry.get("spatial_status", {})
+                    for zone, status in t_status.items():
+                        if environment.spatial_status.get(zone, ZoneStatus.OK) == ZoneStatus.OK:
+                            environment.spatial_status[zone] = status
+
+                agent._status_callback = status_callback
+                res = await agent.arun(
+                    plan,
+                    environment,
+                    previous_rejection_reasoning=previous_rejection_reasoning,
+                    cache=cache,
+                    sif=dynamic_sif,
+                    model=tier_model,
+                    simulation_trajectory=simulation_trajectory,
+                    experimental_priors=experimental_priors
+                )
+                await self._emit_event("AGENT_FINISH", f"{label} review complete.", payload={"agent_key": agent.agent_key, "is_safe": res.is_safe}, callback=status_callback)
+                return res
+            except Exception as exc:
+                console.print(f"  [FAILED] [red]{label}[/red] error: {exc}")
+                return SafetyReport(
+                    agent_name=label,
+                    overall_risk=RiskLevel.HIGH,
+                    issues=[SafetyIssue(
+                        description=f"Critical Error: {label} failed to process the request ({exc}).",
+                        risk_level=RiskLevel.HIGH,
+                        recommendation="Manual secondary review required for this component.",
+                    )],
+                    is_safe=False,
+                    summary=f"Agent execution failed: {exc}",
+                )
+
+        if parallel:
+            console.print("  [dim]Running committee in parallel (Interrupt-aware)...[/dim]")
+            tasks = [_run_agent(label, agent) for label, agent in agents]
+
+            try:
+                agent_timeout_s: float = self.config.physics_engine.get(
+                    "protocol_parameters", {}
+                ).get("agent_timeout_s", 120)
+            except (AttributeError, TypeError):
+                agent_timeout_s = 120
+
+            reports: list[SafetyReport] = []
+            for completed_task in asyncio.as_completed(tasks, timeout=agent_timeout_s):
+                try:
+                    report = await completed_task
+                except asyncio.TimeoutError:
+                    logger.warning(f"Committee review: one or more agents exceeded the {agent_timeout_s}s deadline.")
+                    reports.append(SafetyReport(
+                        agent_name="TimedOutAgent",
+                        overall_risk=RiskLevel.HIGH,
+                        issues=[SafetyIssue(
+                            description=f"Agent timed out after {agent_timeout_s}s. Its safety assessment is UNAVAILABLE.",
+                            risk_level=RiskLevel.HIGH,
+                            recommendation="Manual review required for the timed-out domain.",
+                        )],
+                        is_safe=False,
+                        summary=f"Agent exceeded {agent_timeout_s}s timeout deadline.",
+                    ))
+                    continue
+                reports.append(report)
+
+                if getattr(report, "emergency_shutdown_triggered", False) is True:
+                    await self.log(f"🚨 EMERGENCY INTERRUPT TRIGGERED BY {report.agent_name.upper()} 🚨", style="red bold blink")
+                    await self.iot_orchestrator.kill_switch_hub.execute(ActionDirective(
+                        tag=ActionTag.ABORT,
+                        reasoning=f"Sentinel Shutdown: {report.agent_name} detected {report.summary}"
+                    ))
+
+            return reports + skipped_reports
+        else:
+            reports = []
+            for label, agent in agents:
+                report = await _run_agent(label, agent)
+                reports.append(report)
+                if getattr(report, "emergency_shutdown_triggered", False):
+                    await self.iot_orchestrator.kill_switch_hub.execute(ActionDirective(tag=ActionTag.ABORT, reasoning=report.summary))
+                    break
+            return reports + skipped_reports
+
+    def merge_safety_reports(self, reports: list[SafetyReport]) -> SafetyReport:
+        """Merge multiple safety reports into a single combined report."""
+        all_issues: list[SafetyIssue] = []
+        all_summaries: list[str] = []
+        worst_risk = RiskLevel.LOW
+        risk_order = {"low": 0, "medium": 1, "high": 2, "critical": 3}
+        total_confidence = 0.0
+
+        for report in reports:
+            for issue in report.issues:
+                issue.agent_source = report.agent_name
+            all_issues.extend(report.issues)
+            if report.summary:
+                all_summaries.append(f"[{report.agent_name}] {report.summary}")
+            if risk_order.get(report.overall_risk.value if hasattr(report.overall_risk, 'value') else str(report.overall_risk).lower(), 0) > risk_order.get(worst_risk.value if hasattr(worst_risk, 'value') else str(worst_risk).lower(), 0):
+                worst_risk = report.overall_risk
+            total_confidence += report.confidence_score
+
+        is_safe = all(r.is_safe for r in reports)
+
+        # Weighted Confidence Logic
+        p_params = self.arbiter_physics_config.get("protocol_parameters", {})
+        weights = p_params.get("committee_weights", {})
+        def_w = weights.get("default", 1.0)
+
+        penalized_scores = []
+        for r in reports:
+            w = weights.get(r.agent_name, def_w)
+            penalized = 1.0 - w * (1.0 - r.confidence_score)
+            penalized_scores.append(max(0.0, penalized))
+        min_confidence = min(penalized_scores, default=1.0)
+
+        # Entropy-driven Weight Scaling (De-biasing)
+        all_desc = [i.description.lower() for i in all_issues]
+        unique_issues_count = len(set(all_desc))
+        total_issues_count = len(all_desc)
+        diversity_ratio = unique_issues_count / max(1.0, total_issues_count)
+
+        if worst_risk in [RiskLevel.HIGH, RiskLevel.CRITICAL]:
+            if total_issues_count > 0:
+                min_confidence *= (0.5 + 0.5 * diversity_ratio)
+            logger.info(f"  [Diversity] Ratio: {diversity_ratio:.2f} | Weighted Conf: {min_confidence:.2f}")
+
+        return SafetyReport(
+            agent_name="Safety Committee",
+            overall_risk=worst_risk,
+            issues=all_issues,
+            is_safe=is_safe,
+            summary=" | ".join(all_summaries) if all_summaries else "All active committee members reported no significant safety risks.",
+            confidence_score=min_confidence,
+            sub_reports=reports,
+            metadata={"diversity_ratio": diversity_ratio}
+        )
+
+    async def cross_examine(
+        self,
+        reports: list[SafetyReport],
+        plan: Any,
+        environment: Any,
+    ) -> list[SafetyReport]:
+        """Run a cross-examination round when committee members disagree.
+
+        Triggered only when at least two agents' risk assessments differ by
+        >= ``disagreement_threshold`` levels (configurable, default 2).
+        """
+        p_params = self.arbiter_physics_config.get("protocol_parameters", {})
+        if not p_params.get("cross_examination_enabled", False):
+            return reports
+
+        if len(reports) < 2:
+            return reports
+
+        risk_order = {"low": 0, "medium": 1, "high": 2, "critical": 3}
+        risk_levels = []
+        for r in reports:
+            val = r.overall_risk.value if hasattr(r.overall_risk, "value") else str(r.overall_risk).lower()
+            risk_levels.append(risk_order.get(val, 0))
+
+        threshold = int(p_params.get("disagreement_threshold", 2))
+        spread = max(risk_levels) - min(risk_levels)
+
+        if spread < threshold:
+            await self.log(
+                f"  [Cross-Exam] Skipped: risk spread {spread} < threshold {threshold}.",
+                style="dim",
+            )
+            return reports
+
+        await self.log(
+            f"  [Cross-Exam] Disagreement detected (spread={spread}). Launching adversarial review.",
+            style="bold yellow",
+        )
+
+        auditor = next(
+            (a for a in self.safety_committee if a.agent_key == "adversarial_auditor"),
+            None,
+        )
+
+        reports_json = "\n\n".join(
+            r.model_dump_json(indent=2, exclude={"raw_response"}) for r in reports
+        )
+        plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
+        env_str = str(environment) if environment else "Standard Lab"
+
+        if auditor is not None:
+            try:
+                auditor_report = await auditor.arun(
+                    synthesis_plan_json=plan_json,
+                    previous_reports_json=reports_json,
+                    environment_context=env_str,
+                )
+                reports.append(auditor_report)
+                await self.log(
+                    f"  [Cross-Exam] Adversarial Auditor added {len(auditor_report.issues)} challenges.",
+                    style="yellow",
+                )
+            except Exception as exc:
+                await self.log(
+                    f"  [Cross-Exam] Adversarial Auditor failed: {exc}",
+                    style="red",
+                )
+
+        for r in reports:
+            if not hasattr(r, "metadata") or r.metadata is None:
+                r.metadata = {}
+            r.metadata["cross_examined"] = True
+
+        return reports
+
+    @staticmethod
+    def check_hard_constraints(merged_report: SafetyReport) -> str | None:
+        """Check for terminal issues that require an automatic veto.
+
+        Returns:
+            Veto reasoning string if veto triggered, else None.
+        """
+        terminal_issues = [
+            issue for issue in merged_report.issues
+            if issue.risk_level == RiskLevel.CRITICAL and
+               (not issue.recommendation or "unfixable" in issue.description.lower())
+        ]
+
+        if terminal_issues:
+            reasons = "\n".join(f"- {i.description}" for i in terminal_issues)
+            return f"AUTOMATIC VETO: Plan contains unfixable terminal risks:\n{reasons}"
+        return None

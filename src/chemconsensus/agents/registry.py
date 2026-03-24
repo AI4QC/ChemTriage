@@ -27,13 +27,18 @@ class AgentRegistry:
     """Singleton registry for dynamic expert agent registration."""
     
     _instance: AgentRegistry | None = None
-    _experts: Dict[str, Type[BaseAgent]] = {}
 
     def __new__(cls):
         if cls._instance is None:
             cls._instance = super(AgentRegistry, cls).__new__(cls)
+            cls._instance._experts = {}  # Dict[str, Type[BaseAgent]]
             cls._instance._register_defaults()
         return cls._instance
+
+    @classmethod
+    def reset(cls) -> None:
+        """Reset the singleton instance. Essential for test isolation."""
+        cls._instance = None
 
     def _register_defaults(self):
         """Register the baseline safety committee agents."""
