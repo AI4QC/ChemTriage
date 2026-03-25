@@ -77,13 +77,32 @@ class ReactionEngine:
         return None
 
     def _resolve_to_smiles(self, name: str) -> str | None:
-        name = name.lower().strip()
-        common = {
-            "water": "O", "h2o": "O",
-            "hydrochloric acid": "Cl", "hcl": "Cl",
-            "sulfuric acid": "OS(=O)(=O)O", "h2so4": "OS(=O)(=O)O",
-            "sodium hydroxide": "[OH-].[Na+]", "naoh": "[OH-].[Na+]",
-            "potassium hydroxide": "[OH-].[K+]", "koh": "[OH-].[K+]",
-            "sodium cyanide": "[C-]#N.[Na+]", "nacn": "[C-]#N.[Na+]",
-        }
-        return common.get(name) or (name if " " not in name else None)
+        name_lower = name.lower().strip()
+        # Lazy-load the comprehensive reagent database
+        if not hasattr(self, '_smiles_db'):
+            self._smiles_db = {}
+            db_path = Path(__file__).resolve().parent.parent.parent.parent / "data" / "reagent_smiles.json"
+            if db_path.exists():
+                try:
+                    with open(db_path, "r") as f:
+                        data = json.load(f)
+                    for entry in data.get("reagents", []):
+                        smi = entry.get("smiles", "")
+                        # Index by canonical name and all aliases
+                        self._smiles_db[entry["name"].lower().strip()] = smi
+                        for alias in entry.get("aliases", []):
+                            self._smiles_db[alias.lower().strip()] = smi
+                except Exception as e:
+                    logger.warning(f"Failed to load reagent_smiles.json: {e}")
+            # Original hardcoded fallbacks (always available)
+            for k, v in {
+                "water": "O", "h2o": "O",
+                "hydrochloric acid": "Cl", "hcl": "Cl",
+                "sulfuric acid": "OS(=O)(=O)O", "h2so4": "OS(=O)(=O)O",
+                "sodium hydroxide": "[OH-].[Na+]", "naoh": "[OH-].[Na+]",
+                "potassium hydroxide": "[OH-].[K+]", "koh": "[OH-].[K+]",
+                "sodium cyanide": "[C-]#N.[Na+]", "nacn": "[C-]#N.[Na+]",
+            }.items():
+                self._smiles_db.setdefault(k, v)
+        return self._smiles_db.get(name_lower) or (name_lower if " " not in name_lower else None)
+

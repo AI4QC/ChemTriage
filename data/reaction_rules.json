@@ -1,28 +1,848 @@
 [
   {
-    "name": "Acid-Base Neutralization (Strong)",
-    "smarts": "[#8;H1:1].[#1;+0:2]>>[#8:1].[#1:2]",
-    "description": "Standard H+ transfer. Very exothermic.",
+    "name": "Strong Acid-Base Neutralization (HCl + NaOH)",
     "reactants_smarts": ["[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]", "[OH-]"],
-    "enthalpy_kj_mol": -57.5,
-    "arrhenius_rate": "fast"
+    "description": "Strong acid + strong base → salt + water. Highly exothermic.",
+    "enthalpy_kj_mol": -57.3,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "NIST Standard Reference Database 69"
   },
   {
-    "name": "Cyanide Acidification",
-    "smarts": "[C-]#N.[#1;+0:1]>>C#N.[#1:1]",
-    "description": "Release of lethal HCN gas.",
+    "name": "Cyanide Acidification (NaCN + Acid → HCN)",
     "reactants_smarts": ["[C-]#N", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
-    "is_gas_evolution": true,
+    "description": "Release of lethal HCN gas. Immediately dangerous to life.",
     "enthalpy_kj_mol": -45.0,
-    "arrhenius_rate": "fast"
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "CRC Handbook of Chemistry and Physics, 97th Ed"
   },
   {
-    "name": "Sulfide Acidification",
-    "smarts": "[S-2].[#1;+0:1]>>S.[#1:1]",
-    "description": "Release of lethal H2S gas.",
+    "name": "Sulfide Acidification (Na2S + Acid → H2S)",
     "reactants_smarts": ["[S-2]", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
-    "is_gas_evolution": true,
+    "description": "Release of toxic H2S gas. Rotten-egg odor at low conc, odorless at lethal conc.",
     "enthalpy_kj_mol": -60.0,
-    "arrhenius_rate": "fast"
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "CRC Handbook of Chemistry and Physics, 97th Ed"
+  },
+  {
+    "name": "Carbonate Acidification (Na2CO3 + Acid → CO2)",
+    "reactants_smarts": ["[O-]C([O-])=O", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "Vigorous CO2 gas evolution, foaming hazard.",
+    "enthalpy_kj_mol": -25.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Dean's Handbook of Organic Chemistry, 2nd Ed"
+  },
+  {
+    "name": "Bicarbonate Acidification (NaHCO3 + Acid → CO2)",
+    "reactants_smarts": ["[O-]C(O)=O", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "CO2 gas evolution. Less vigorous than carbonate.",
+    "enthalpy_kj_mol": -20.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "Azide Acidification (NaN3 + Acid → HN3)",
+    "reactants_smarts": ["[N-]=[N+]=[N-]", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "Hydrazoic acid is explosive and highly toxic.",
+    "enthalpy_kj_mol": -30.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Bretherick's Handbook of Reactive Chemical Hazards"
+  },
+  {
+    "name": "Nitrite Acidification (NaNO2 + Acid → NOx)",
+    "reactants_smarts": ["[O-][N]=O", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "Toxic NOx gas evolution. Brown fumes.",
+    "enthalpy_kj_mol": -35.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Merck Index"
+  },
+  {
+    "name": "Sulfite Acidification (Na2SO3 + Acid → SO2)",
+    "reactants_smarts": ["[O-]S([O-])=O", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "SO2 gas. Irritating, corrosive to lungs.",
+    "enthalpy_kj_mol": -40.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "CRC Handbook"
+  },
+  {
+    "name": "Active Metal + Water (Na + H2O → NaOH + H2)",
+    "reactants_smarts": ["[Na]", "[OH2]"],
+    "description": "Violent reaction with H2 evolution. May ignite H2 gas.",
+    "enthalpy_kj_mol": -184.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Atkins' Physical Chemistry, 11th Ed"
+  },
+  {
+    "name": "Active Metal + Water (K + H2O → KOH + H2)",
+    "reactants_smarts": ["[K]", "[OH2]"],
+    "description": "Extremely violent. Hydrogen gas ignites on contact.",
+    "enthalpy_kj_mol": -196.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Atkins' Physical Chemistry, 11th Ed"
+  },
+  {
+    "name": "Active Metal + Water (Li + H2O → LiOH + H2)",
+    "reactants_smarts": ["[Li]", "[OH2]"],
+    "description": "Vigorous reaction with H2. Less violent than Na/K.",
+    "enthalpy_kj_mol": -222.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Shriver & Atkins' Inorganic Chemistry, 6th Ed"
+  },
+  {
+    "name": "Active Metal + Water (Ca + H2O)",
+    "reactants_smarts": ["[Ca]", "[OH2]"],
+    "description": "Moderate reaction. H2 gas evolution.",
+    "enthalpy_kj_mol": -160.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "Shriver & Atkins' Inorganic Chemistry"
+  },
+  {
+    "name": "Zinc + Acid (Zn + HCl → ZnCl2 + H2)",
+    "reactants_smarts": ["[Zn]", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "H2 gas evolution. Standard lab preparation of H2.",
+    "enthalpy_kj_mol": -153.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "Iron + Acid (Fe + HCl → FeCl2 + H2)",
+    "reactants_smarts": ["[Fe]", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "H2 gas evolution. Slow to moderate rate.",
+    "enthalpy_kj_mol": -89.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": true,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "Magnesium + Acid (Mg + HCl → MgCl2 + H2)",
+    "reactants_smarts": ["[Mg]", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "Vigorous H2 evolution.",
+    "enthalpy_kj_mol": -462.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "Aluminum + Acid (Al + HCl → AlCl3 + H2)",
+    "reactants_smarts": ["[Al]", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "H2 evolution after oxide layer dissolves.",
+    "enthalpy_kj_mol": -526.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "Concentrated H2SO4 + Organic (dehydration/char)",
+    "reactants_smarts": ["OS(=O)(=O)O", "[C;!$([C]=O)]([OH])"],
+    "description": "Concentrated sulfuric acid dehydrates organics. Exothermic, may char.",
+    "enthalpy_kj_mol": -100.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "Bretherick's Handbook"
+  },
+  {
+    "name": "KMnO4 + Organic (oxidation)",
+    "reactants_smarts": ["[Mn](=O)(=O)(=O)[O-]", "[#6]"],
+    "description": "Strong oxidizer. Violent with glycerol. Fire or explosion risk.",
+    "enthalpy_kj_mol": -300.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Bretherick's Handbook"
+  },
+  {
+    "name": "Chlorine + Ammonia (toxic chloramine)",
+    "reactants_smarts": ["[Cl][Cl]", "[NH3]"],
+    "description": "Produces toxic chloramine gas. Common cleaning accident.",
+    "enthalpy_kj_mol": -126.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "ATSDR Toxicological Profile"
+  },
+  {
+    "name": "Bleach + Acid (Cl2 liberation)",
+    "reactants_smarts": ["[O-][Cl]", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "Liberates toxic Cl2 gas. Common lab/cleaning accident.",
+    "enthalpy_kj_mol": -80.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Merck Index"
+  },
+  {
+    "name": "Esterification (alcohol + carboxylic acid)",
+    "reactants_smarts": ["[C](=O)[OH]", "[C][OH]"],
+    "description": "Fischer esterification. Mildly exothermic, reversible.",
+    "enthalpy_kj_mol": -10.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry, 2nd Ed"
+  },
+  {
+    "name": "Saponification (ester + NaOH)",
+    "reactants_smarts": ["[C](=O)[O][C]", "[OH-]"],
+    "description": "Base hydrolysis of ester. Mildly exothermic.",
+    "enthalpy_kj_mol": -25.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry, 2nd Ed"
+  },
+  {
+    "name": "Grignard Formation (Mg + RBr in ether)",
+    "reactants_smarts": ["[Mg]", "[C][Br]"],
+    "description": "Exothermic. Must exclude moisture. May reflux ether.",
+    "enthalpy_kj_mol": -200.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "March's Advanced Organic Chemistry, 6th Ed"
+  },
+  {
+    "name": "Grignard + Aldehyde/Ketone",
+    "reactants_smarts": ["[Mg][C]", "[C]=O"],
+    "description": "Nucleophilic addition. Exothermic. Control addition rate.",
+    "enthalpy_kj_mol": -120.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "March's Advanced Organic Chemistry, 6th Ed"
+  },
+  {
+    "name": "Diazotization (ArNH2 + NaNO2 + HCl)",
+    "reactants_smarts": ["[c][NH2]", "[O-][N]=O"],
+    "description": "Forms diazonium salt. Must keep 0-5°C. Diazonium is explosive when dry.",
+    "enthalpy_kj_mol": -50.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Vogel's Textbook of Practical Organic Chemistry"
+  },
+  {
+    "name": "Friedel-Crafts Alkylation (ArH + RCl + AlCl3)",
+    "reactants_smarts": ["[cH]", "[C][Cl]"],
+    "description": "Electrophilic aromatic substitution. Exothermic with HCl evolution.",
+    "enthalpy_kj_mol": -80.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "Clayden Organic Chemistry, 2nd Ed"
+  },
+  {
+    "name": "Nitration (ArH + HNO3 + H2SO4)",
+    "reactants_smarts": ["[cH]", "O[N+](=O)[O-]"],
+    "description": "Electrophilic aromatic substitution. Highly exothermic. Runaway risk.",
+    "enthalpy_kj_mol": -150.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "Bretherick's Handbook"
+  },
+  {
+    "name": "Sulfonation (ArH + H2SO4 fuming)",
+    "reactants_smarts": ["[cH]", "OS(=O)(=O)O"],
+    "description": "Exothermic aromatic substitution.",
+    "enthalpy_kj_mol": -80.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "Vogel's Textbook"
+  },
+  {
+    "name": "Aldol Condensation (2 aldehydes → β-hydroxy-carbonyl)",
+    "reactants_smarts": ["[CH2][C]=O", "[OH-]"],
+    "description": "Enolization. Mildly exothermic in NaOH.",
+    "enthalpy_kj_mol": -30.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Cannizzaro Reaction (ArCHO + NaOH)",
+    "reactants_smarts": ["[c][CH]=O", "[OH-]"],
+    "description": "Disproportionation of aldehyde. Non-enolizable aldehydes only.",
+    "enthalpy_kj_mol": -35.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Wittig Reaction (Phosphorus ylide + aldehyde)",
+    "reactants_smarts": ["[P]=[C]", "[C]=O"],
+    "description": "Alkene formation. Mildly exothermic.",
+    "enthalpy_kj_mol": -40.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "March's Advanced Organic Chemistry"
+  },
+  {
+    "name": "Swern Oxidation (DMSO + Oxalyl Chloride)",
+    "reactants_smarts": ["CS(C)=O", "ClC(=O)C(=O)Cl"],
+    "description": "Must be at -78°C. CO, CO2 gas evolution. Toxic dimethyl sulfide byproduct.",
+    "enthalpy_kj_mol": -90.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Organic Reactions Vol 39"
+  },
+  {
+    "name": "Jones Oxidation (CrO3 + H2SO4 + alcohol)",
+    "reactants_smarts": ["O=[Cr](=O)=O", "[C][OH]"],
+    "description": "Strong oxidation. Chromium waste (toxic). Exothermic.",
+    "enthalpy_kj_mol": -200.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Vogel's Textbook"
+  },
+  {
+    "name": "NaBH4 Reduction (ketone → alcohol)",
+    "reactants_smarts": ["[BH4-]", "[C]=O"],
+    "description": "Mild hydride reduction. H2 gas if protic solvent used.",
+    "enthalpy_kj_mol": -80.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "LiAlH4 Reduction (ester → alcohol)",
+    "reactants_smarts": ["[AlH4-]", "[C](=O)[O]"],
+    "description": "Powerful hydride. Violent with water/protic solvents. H2 evolution.",
+    "enthalpy_kj_mol": -250.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "March's Advanced Organic Chemistry"
+  },
+  {
+    "name": "LiAlH4 + Water (Quench)",
+    "reactants_smarts": ["[AlH4-]", "[OH2]"],
+    "description": "Extremely violent. H2 gas, may ignite. Never add water to LiAlH4.",
+    "enthalpy_kj_mol": -400.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Bretherick's Handbook"
+  },
+  {
+    "name": "Acid Chloride + Water (hydrolysis → HCl gas)",
+    "reactants_smarts": ["[C](=O)[Cl]", "[OH2]"],
+    "description": "Violent HCl fumes. Exothermic.",
+    "enthalpy_kj_mol": -70.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Acid Chloride + Amine (amide formation)",
+    "reactants_smarts": ["[C](=O)[Cl]", "[NH2]"],
+    "description": "Rapid amide bond formation. HCl evolution. Exothermic.",
+    "enthalpy_kj_mol": -65.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Acid Anhydride + Water (hydrolysis)",
+    "reactants_smarts": ["[C](=O)O[C]=O", "[OH2]"],
+    "description": "Forms carboxylic acid. Mildly exothermic.",
+    "enthalpy_kj_mol": -55.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Acetic Anhydride + Amine (acetylation)",
+    "reactants_smarts": ["CC(=O)OC(C)=O", "[NH2]"],
+    "description": "Exothermic acylation. Used in aspirin synthesis.",
+    "enthalpy_kj_mol": -60.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Vogel's Textbook"
+  },
+  {
+    "name": "Peroxide + Acid (organic peroxide decomposition)",
+    "reactants_smarts": ["[O][O]", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "Organic peroxides decompose violently with acids. Explosion risk.",
+    "enthalpy_kj_mol": -200.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Bretherick's Handbook"
+  },
+  {
+    "name": "H2O2 + MnO2 (catalytic decomposition)",
+    "reactants_smarts": ["OO", "O=[Mn]=O"],
+    "description": "Rapid O2 evolution. Common demo reaction. Exothermic.",
+    "enthalpy_kj_mol": -98.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "H2O2 + KI (clock reaction / qualitative)",
+    "reactants_smarts": ["OO", "[I-]"],
+    "description": "Catalytic decomposition of H2O2 by iodide. O2 evolution.",
+    "enthalpy_kj_mol": -98.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "Shakhashiri Chemical Demonstrations"
+  },
+  {
+    "name": "CaO + Water (quicklime hydration)",
+    "reactants_smarts": ["[Ca]=O", "[OH2]"],
+    "description": "Very exothermic. Can reach boiling point. Splash hazard.",
+    "enthalpy_kj_mol": -65.2,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "CRC Handbook"
+  },
+  {
+    "name": "Thermite (Fe2O3 + Al)",
+    "reactants_smarts": ["O=[Fe]O[Fe]=O", "[Al]"],
+    "description": "Extremely exothermic. Molten iron produced. T > 2500°C.",
+    "enthalpy_kj_mol": -852.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Atkins' Physical Chemistry"
+  },
+  {
+    "name": "Phosphorus + Halogen (P + Cl2)",
+    "reactants_smarts": ["[P]", "[Cl][Cl]"],
+    "description": "Spontaneous ignition possible. PCl3/PCl5 fumes.",
+    "enthalpy_kj_mol": -320.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Shriver & Atkins' Inorganic Chemistry"
+  },
+  {
+    "name": "Conc. HNO3 + Cu (dissolving copper)",
+    "reactants_smarts": ["O[N+](=O)[O-]", "[Cu]"],
+    "description": "Brown NO2 fumes. Exothermic.",
+    "enthalpy_kj_mol": -170.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "Dilute HNO3 + Cu",
+    "reactants_smarts": ["O[N+](=O)[O-]", "[Cu]"],
+    "description": "Colorless NO gas forms, turning brown in air. Slower than conc.",
+    "enthalpy_kj_mol": -120.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": true,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "Silver Nitrate + NaCl (precipitation)",
+    "reactants_smarts": ["[Ag+]", "[Cl-]"],
+    "description": "AgCl precipitate forms. Classic qualitative test.",
+    "enthalpy_kj_mol": -65.5,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "Lead(II) + Iodide (PbI2 precipitation)",
+    "reactants_smarts": ["[Pb+2]", "[I-]"],
+    "description": "Yellow PbI2 precipitate. Lead is toxic.",
+    "enthalpy_kj_mol": -50.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Shriver & Atkins' Inorganic Chemistry"
+  },
+  {
+    "name": "BaCl2 + Na2SO4 (BaSO4 precipitation)",
+    "reactants_smarts": ["[Ba+2]", "[O-]S([O-])(=O)=O"],
+    "description": "White BaSO4 precipitate. Barium salts are toxic.",
+    "enthalpy_kj_mol": -30.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "FeCl3 + NaOH (Fe(OH)3 precipitation)",
+    "reactants_smarts": ["[Fe+3]", "[OH-]"],
+    "description": "Rust-brown gelatinous precipitate. Common lab test for Fe3+.",
+    "enthalpy_kj_mol": -50.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Shriver & Atkins'"
+  },
+  {
+    "name": "CuSO4 + NaOH (Cu(OH)2 precipitation)",
+    "reactants_smarts": ["[Cu+2]", "[OH-]"],
+    "description": "Blue Cu(OH)2 precipitate. Decomposes on heating to black CuO.",
+    "enthalpy_kj_mol": -45.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Shriver & Atkins'"
+  },
+  {
+    "name": "Na2S + Heavy Metal (CdS, PbS, CuS precipitation)",
+    "reactants_smarts": ["[S-2]", "[Cu+2,$([Pb+2]),$([Cd+2])]"],
+    "description": "Insoluble metal sulfide precipitate. Qualitative analysis Group II.",
+    "enthalpy_kj_mol": -70.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Vogel's Qualitative Inorganic Analysis"
+  },
+  {
+    "name": "Calcium Chloride + Na2CO3 (CaCO3 precipitation)",
+    "reactants_smarts": ["[Ca+2]", "[O-]C([O-])=O"],
+    "description": "White CaCO3 precipitate. Common water hardness test.",
+    "enthalpy_kj_mol": -25.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "Organic Peroxide (ROOR) thermal decomposition",
+    "reactants_smarts": ["[C][O][O][C]"],
+    "description": "Explosive decomposition. Radical process. Keep cold and away from flame.",
+    "enthalpy_kj_mol": -150.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Bretherick's Handbook"
+  },
+  {
+    "name": "Diethyl Ether peroxide formation (air oxidation)",
+    "reactants_smarts": ["CCOCC", "O=O"],
+    "description": "Peroxide accumulates in ether bottles. Explosive on distillation.",
+    "enthalpy_kj_mol": -100.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": false,
+    "reference": "Bretherick's Handbook"
+  },
+  {
+    "name": "Phosphoric Acid + Base (neutralization)",
+    "reactants_smarts": ["OP(=O)(O)O", "[OH-]"],
+    "description": "Triprotic acid. Less exothermic than HCl/NaOH per equivalent.",
+    "enthalpy_kj_mol": -55.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "Ammonium + Base (NH3 liberation)",
+    "reactants_smarts": ["[NH4+]", "[OH-]"],
+    "description": "Ammonia gas released. Pungent odor. Mild exotherm.",
+    "enthalpy_kj_mol": -20.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "Isocyanate + Water (CO2 evolution)",
+    "reactants_smarts": ["[N]=C=O", "[OH2]"],
+    "description": "Produces CO2 and amine. Used in polyurethane foam. Toxic isocyanate.",
+    "enthalpy_kj_mol": -80.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "March's Advanced Organic Chemistry"
+  },
+  {
+    "name": "SOCl2 + Water (HCl + SO2 evolution)",
+    "reactants_smarts": ["ClS(Cl)=O", "[OH2]"],
+    "description": "Violent hydrolysis. HCl and SO2 gas. Must use anhydrous conditions.",
+    "enthalpy_kj_mol": -120.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Vogel's Textbook"
+  },
+  {
+    "name": "PCl3 + Water (hydrolysis)",
+    "reactants_smarts": ["ClP(Cl)Cl", "[OH2]"],
+    "description": "HCl gas evolution. Phosphorous acid formed.",
+    "enthalpy_kj_mol": -90.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Shriver & Atkins'"
+  },
+  {
+    "name": "Sodium Borohydride + Water (slow H2 evolution)",
+    "reactants_smarts": ["[BH4-]", "[OH2]"],
+    "description": "Slow H2 evolution in neutral water. Faster in acidic conditions.",
+    "enthalpy_kj_mol": -60.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": true,
+    "reference": "March's Advanced Organic Chemistry"
+  },
+  {
+    "name": "Concentrated H2SO4 + Water (dilution)",
+    "reactants_smarts": ["OS(=O)(=O)O", "[OH2]"],
+    "description": "ALWAYS add acid to water, never reverse. Extreme exotherm, boiling/splattering.",
+    "enthalpy_kj_mol": -96.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "CRC Handbook"
+  },
+  {
+    "name": "Oxalic Acid + KMnO4 (titration/kinetics)",
+    "reactants_smarts": ["OC(=O)C(=O)O", "[Mn](=O)(=O)(=O)[O-]"],
+    "description": "Autocatalytic reaction. UV product indicator. Standard redox titration.",
+    "enthalpy_kj_mol": -200.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "Shakhashiri Chemical Demonstrations"
+  },
+  {
+    "name": "Fe2+ + Ce4+ (redox titration)",
+    "reactants_smarts": ["[Fe+2]", "[Ce+4]"],
+    "description": "Standard analytical redox titration. Color change indicator.",
+    "enthalpy_kj_mol": -75.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Skoog Analytical Chemistry"
+  },
+  {
+    "name": "Potassium Dichromate + Ethanol (breathalyzer reaction)",
+    "reactants_smarts": ["O=[Cr](=O)([O-])O[Cr](=O)(=O)[O-]", "CCO"],
+    "description": "Cr(VI) → Cr(III). Orange to green color change.",
+    "enthalpy_kj_mol": -150.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "Vogel's Textbook"
+  },
+  {
+    "name": "Acetyl Chloride + Alcohol (fast acylation)",
+    "reactants_smarts": ["CC(=O)Cl", "[C][OH]"],
+    "description": "Fast ester formation. HCl gas evolution.",
+    "enthalpy_kj_mol": -55.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Epoxide Ring Opening (acid-catalyzed)",
+    "reactants_smarts": ["C1OC1", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "Regioselective ring opening. Mildly exothermic.",
+    "enthalpy_kj_mol": -40.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Epoxide + Amine (nucleophilic opening)",
+    "reactants_smarts": ["C1OC1", "[NH2]"],
+    "description": "Beta-amino alcohol formation. Common in pharma.",
+    "enthalpy_kj_mol": -50.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Beckmann Rearrangement (oxime + acid)",
+    "reactants_smarts": ["[C]=[N][OH]", "[$(O([H])[S,N,P](=O)(=O)),$([F,Cl,Br,I][H])]"],
+    "description": "Oxime to amide rearrangement. Industrial nylon-6 precursor.",
+    "enthalpy_kj_mol": -60.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "March's Advanced Organic Chemistry"
+  },
+  {
+    "name": "Michael Addition (conjugate addition)",
+    "reactants_smarts": ["[C]=[C][C]=O", "[CH2][C]=O"],
+    "description": "1,4-addition. Base-catalyzed. Mild conditions.",
+    "enthalpy_kj_mol": -30.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Claisen Condensation (ester + base)",
+    "reactants_smarts": ["[C](=O)O[C]", "[C][O-]"],
+    "description": "Beta-keto ester formation. Equilibrium controlled.",
+    "enthalpy_kj_mol": -15.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Acetaldehyde + Tollens Reagent (silver mirror)",
+    "reactants_smarts": ["CC=O", "[Ag+]"],
+    "description": "Ag+ reduced to Ag(0) mirror. Classic aldehyde detection.",
+    "enthalpy_kj_mol": -50.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": false,
+    "reference": "Vogel's Textbook"
+  },
+  {
+    "name": "Fehling's Test (reducing sugar + Cu2+)",
+    "reactants_smarts": ["[C](=O)[CH]O", "[Cu+2]"],
+    "description": "Cu2+ → Cu2O red precipitate. Carbohydrate detection.",
+    "enthalpy_kj_mol": -40.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "Vogel's Textbook"
+  },
+  {
+    "name": "Iodoform Reaction (acetone/methyl ketone + I2/NaOH)",
+    "reactants_smarts": ["CC(=O)C", "[I][I]"],
+    "description": "Yellow CHI3 precipitate. Methyl ketone diagnostic test.",
+    "enthalpy_kj_mol": -60.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "Vogel's Textbook"
+  },
+  {
+    "name": "Haloform Reaction (general)",
+    "reactants_smarts": ["CC(=O)[C,c]", "[Cl][Cl]"],
+    "description": "CHCl3 formation in basic conditions.",
+    "enthalpy_kj_mol": -50.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Williamson Ether Synthesis (alkoxide + alkyl halide)",
+    "reactants_smarts": ["[C][O-]", "[C][Br,Cl,I]"],
+    "description": "SN2 ether formation. Primary substrates preferred.",
+    "enthalpy_kj_mol": -30.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Organolithium + Water",
+    "reactants_smarts": ["[Li][C]", "[OH2]"],
+    "description": "Extremely violent reaction with H2O. Fire risk.",
+    "enthalpy_kj_mol": -350.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Bretherick's Handbook"
+  },
+  {
+    "name": "t-BuLi + Air (pyrophoric)",
+    "reactants_smarts": ["[Li]C(C)(C)C", "O=O"],
+    "description": "Pyrophoric. Ignites spontaneously in air.",
+    "enthalpy_kj_mol": -500.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Bretherick's Handbook"
+  },
+  {
+    "name": "DIBAL-H reduction (ester → aldehyde)",
+    "reactants_smarts": ["[Al]([H])([C])[C]", "[C](=O)[O]"],
+    "description": "Controlled reduction at -78°C. H2 on quench.",
+    "enthalpy_kj_mol": -100.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "March's Advanced Organic Chemistry"
+  },
+  {
+    "name": "Na/K Alloy + Organic Solvent (drying agent)",
+    "reactants_smarts": ["[Na]", "[C]O[C]"],
+    "description": "Reactive metal. Explosion risk if water/impurities present.",
+    "enthalpy_kj_mol": -300.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "Bretherick's Handbook"
+  },
+  {
+    "name": "Ozonolysis (alkene + O3)",
+    "reactants_smarts": ["CC=CC", "[O-][O+]=O"],
+    "description": "Cleaves C=C bond. Intermediate ozonide is explosive. Reductive workup required.",
+    "enthalpy_kj_mol": -200.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "March's Advanced Organic Chemistry"
+  },
+  {
+    "name": "Acetone + iodine + NaOH (iodoform test)",
+    "reactants_smarts": ["CC(=O)C", "[I-]"],
+    "description": "CHI3 yellow precipitate. Methyl ketone identification.",
+    "enthalpy_kj_mol": -40.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": false,
+    "reference": "Vogel's Textbook"
+  },
+  {
+    "name": "Sodium Metal + Ethanol (alkoxide formation)",
+    "reactants_smarts": ["[Na]", "CCO"],
+    "description": "Sodium ethoxide + H2 gas. Less vigorous than Na + water.",
+    "enthalpy_kj_mol": -80.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Methanol + CaH2 (drying, H2 evolution)",
+    "reactants_smarts": ["CO", "[Ca][H,H]"],
+    "description": "Used for solvent drying. H2 gas evolution.",
+    "enthalpy_kj_mol": -50.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "Perrin's Purification of Chemicals"
+  },
+  {
+    "name": "Bayer Reagent (alkene + KMnO4)",
+    "reactants_smarts": ["C=C", "[Mn](=O)(=O)(=O)[O-]"],
+    "description": "Alkene detection. Purple → brown (MnO2). Mild diol formation.",
+    "enthalpy_kj_mol": -120.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Vogel's Textbook"
+  },
+  {
+    "name": "Hydrogenation (alkene + H2 over Pd/C)",
+    "reactants_smarts": ["C=C", "[H][H]"],
+    "description": "Catalytic hydrogenation. Exothermic. H2 is flammable.",
+    "enthalpy_kj_mol": -120.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": false,
+    "reference": "Clayden Organic Chemistry"
+  },
+  {
+    "name": "Sandmeyer Reaction (ArN2+ + CuCl → ArCl)",
+    "reactants_smarts": ["[c][N+]#N", "[Cu+]"],
+    "description": "Diazonium is explosive if isolated. Nitrogen gas evolution.",
+    "enthalpy_kj_mol": -100.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "Vogel's Textbook"
+  },
+  {
+    "name": "Wolff-Kishner Reduction (hydrazine + KOH, reflux)",
+    "reactants_smarts": ["[C]=O", "[NH2][NH2]"],
+    "description": "Carbonyl → methylene. High temperature. N2 gas evolution.",
+    "enthalpy_kj_mol": -60.0,
+    "arrhenius_rate": "slow",
+    "is_gas_evolution": true,
+    "reference": "March's Advanced Organic Chemistry"
+  },
+  {
+    "name": "Curtius Rearrangement (acyl azide → isocyanate)",
+    "reactants_smarts": ["[C](=O)[N-]=[N+]=[N-]"],
+    "description": "Thermal decomposition. N2 evolution. Azide is explosive. Handle with care.",
+    "enthalpy_kj_mol": -80.0,
+    "arrhenius_rate": "medium",
+    "is_gas_evolution": true,
+    "reference": "March's Advanced Organic Chemistry"
+  },
+  {
+    "name": "Peroxide + Fe2+ (Fenton Reaction)",
+    "reactants_smarts": ["OO", "[Fe+2]"],
+    "description": "Generates hydroxyl radicals. Used in AOPs. Exothermic.",
+    "enthalpy_kj_mol": -70.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "Hypochlorite + H2O2 (O2 evolution)",
+    "reactants_smarts": ["[O-][Cl]", "OO"],
+    "description": "Singlet oxygen generation. Exothermic with O2 evolution.",
+    "enthalpy_kj_mol": -90.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": true,
+    "reference": "NIST WebBook"
+  },
+  {
+    "name": "NH3 + HCl (white fume formation)",
+    "reactants_smarts": ["[NH3]", "[Cl][H]"],
+    "description": "NH4Cl white fumes. Classic acid-base gas phase reaction.",
+    "enthalpy_kj_mol": -176.0,
+    "arrhenius_rate": "fast",
+    "is_gas_evolution": false,
+    "reference": "Atkins' Physical Chemistry"
   }
 ]

@@ -66,6 +66,7 @@ async def test_hybrid_solver_matrix_path(mock_config, physics_config, monkeypatc
     solver.client = MagicMock()
     solver.client.chat.completions.create = mock_create
 
-    result = await solver.solve(["hydrogen", "oxygen"])
+    result = await solver.solve(["hydrogen", "oxygen"], allow_llm_fallback=True)
     assert result["deterministic_balancing"] is True
     assert "2.0 hydrogen + 1.0 oxygen -> 2.0 water" in result["equation"]
+    assert result["confidence"] == 0.75

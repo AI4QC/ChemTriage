@@ -95,21 +95,22 @@ class ChemicalSimulator:
         from chemconsensus.tools.synergy_linter import SynergyLinter
         self.synergy_linter = SynergyLinter(config)
         
-        # Initialize LLM client for RAG-driven discovery (Phase 24)
-        from openai import AsyncOpenAI
+        # Initialize LLM client for RAG-driven discovery (optional)
+        try:
+            from openai import AsyncOpenAI
+        except ImportError:
+            AsyncOpenAI = None
         
-        def _to_str(val):
-            if val is None: return ""
-            if not isinstance(val, (str, bytes)): return str(val)
-            return val
+        from chemconsensus.utils import to_str as _to_str
 
-        self.client = AsyncOpenAI(
-            api_key=_to_str(self.config.api_key),
-            base_url=_to_str(self.config.base_url) if self.config.base_url else None
-        )
-        
-        # Load Centralized Physics Config (Phase 24/Absolute Zero Refactoring)
-        self.physics_config = physics_cfg.config
+        if AsyncOpenAI is not None:
+            self.client = AsyncOpenAI(
+                api_key=_to_str(self.config.api_key),
+                base_url=_to_str(self.config.base_url) if self.config.base_url else None
+            )
+        else:
+            self.client = None
+            logger.info("openai not installed — LLM-assisted simulation disabled.")
         
         if Chem is None:
             logger.warning("RDKit is not installed. Simulation will fallback to basic rules.")

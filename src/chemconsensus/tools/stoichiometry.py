@@ -125,29 +125,40 @@ class StoichiometrySolver:
         self.matrix_solver = MatrixStoichiometrySolver(self.physics_config)
 
     def _init_client(self):
-        from openai import AsyncOpenAI
+        try:
+            from openai import AsyncOpenAI
+        except ImportError:
+            AsyncOpenAI = None
         
-        def _to_str(val):
-            if val is None: return ""
-            if not isinstance(val, (str, bytes)): return str(val)
-            return val
+        from chemconsensus.utils import to_str as _to_str
 
-        self.client = AsyncOpenAI(
-            api_key=_to_str(self.config.api_key),
-            base_url=_to_str(self.config.base_url) if self.config.base_url else None
-        )
+        if AsyncOpenAI is not None:
+            self.client = AsyncOpenAI(
+                api_key=_to_str(self.config.api_key),
+                base_url=_to_str(self.config.base_url) if self.config.base_url else None
+            )
+        else:
+            self.client = None
+            logger.info("openai not installed — LLM-assisted stoichiometry disabled.")
 
-    async def solve(self, reactants: list[str], environment: Any | None = None, **kwargs: Any) -> dict[str, Any]:
-        """Predict balanced products using local rules, then hybrid LLM/Matrix approach."""
+    async def solve(self, reactants: list[str], environment: Any | None = None, allow_llm_fallback: bool = False, **kwargs: Any) -> dict[str, Any]:
+        """Predict balanced products using deterministic rules first, LLM as last resort.
+        
+        Confidence levels:
+        - 0.95: Deterministic SMARTS rule match
+        - 0.80: Config-based hard rule match
+        - 0.75: Matrix-balanced with LLM-predicted products
+        - 0.40: Pure LLM fallback (requires allow_llm_fallback=True)
+        """
         if len(reactants) < 2:
-            return {"reaction_occurs": False, "reactants": [], "products": []}
+            return {"reaction_occurs": False, "reactants": [], "products": [], "confidence": 1.0}
             
-        # 1. Deterministic Rule-Based Check
+        # 1. Deterministic Rule-Based Check (highest confidence)
         from chemconsensus.tools.reaction_engine import ReactionEngine
         engine = ReactionEngine(self.config)
         rule_match = await asyncio.to_thread(engine.match_reaction, reactants)
         if rule_match:
-            logger.info(f"Stoichiometry resolved by matrix for: {rule_match['name']}")
+            logger.info(f"Stoichiometry resolved by deterministic rules: {rule_match['name']}")
             return {
                 "reaction_occurs": True,
                 "arrhenius_rate": rule_match.get("arrhenius_rate", "fast"),
@@ -155,7 +166,9 @@ class StoichiometrySolver:
                 "reactants": [{"name": r, "coefficient": 1.0} for r in reactants],
                 "products": [{"name": "product", "coefficient": 1.0, "is_gas": rule_match.get("is_gas_evolution", False)}],
                 "deterministic": True,
-                "enthalpy_kj_mol": rule_match.get("enthalpy_kj_mol", -50.0)
+                "enthalpy_kj_mol": rule_match.get("enthalpy_kj_mol", -50.0),
+                "confidence": 0.95,
+                "reference": rule_match.get("reference", "reaction_rules.json")
             }
 
         # 2. Config-Based Hard Rules
@@ -163,9 +176,32 @@ class StoichiometrySolver:
         for entry in self.physics_config.get("stoichiometry_hard_rules", []):
             rule_reactants = entry.get("reactants", [])
             if all(r.lower() in low_reactants for r in rule_reactants):
-                return entry.get("rule", {})
+                result = entry.get("rule", {})
+                result["confidence"] = 0.80
+                return result
 
-        # 3. LLM Intent Discovery + Matrix Balancing
+        # 3. LLM-Assisted Path (only if explicitly enabled)
+        if not allow_llm_fallback:
+            logger.info("No deterministic match found. LLM fallback disabled (allow_llm_fallback=False).")
+            return {
+                "reaction_occurs": False,
+                "reactants": [{"name": r, "coefficient": 1.0} for r in reactants],
+                "products": [],
+                "confidence": 0.0,
+                "warning": "未在确定性数据库中找到匹配反应。如需 AI 推理，请启用 allow_llm_fallback 参数。"
+            }
+
+        # 4. LLM Intent Discovery + Matrix Balancing
+        if self.client is None:
+            logger.warning("LLM fallback requested but openai is not installed.")
+            return {
+                "reaction_occurs": False,
+                "reactants": [{"name": r, "coefficient": 1.0} for r in reactants],
+                "products": [],
+                "confidence": 0.0,
+                "warning": "⚠️ LLM 推理已启用但 openai 未安装。请安装: pip install chemconsensus[llm]"
+            }
+
         prompt = f"Reactants mixed: {', '.join(reactants)}\nPredict the MAJOR chemical products. Only return products that would likely form under standard lab conditions."
         try:
             resp = await self.client.chat.completions.create(
@@ -183,10 +219,9 @@ class StoichiometrySolver:
                 content = content.split("```")[1].split("```")[0].strip()
             
             product_names = json.loads(content)
+            coeffs = None
             if self.matrix_solver:
                 coeffs = await asyncio.to_thread(self.matrix_solver.solve, reactants, product_names)
-                # Normalize so min coefficient is ~UNIT_FLOAT
-                min_c = min(coeffs) if coeffs else 1.0
             
             if coeffs:
                 # Successfully balanced!
@@ -209,15 +244,20 @@ class StoichiometrySolver:
                     "equation": eq_str,
                     "reactants": r_dicts,
                     "products": p_dicts,
-                    "deterministic_balancing": True
+                    "deterministic_balancing": True,
+                    "confidence": 0.75,
+                    "warning": "⚠️ 产物由 AI 推理预测，化学计量系数由矩阵平衡验证。结果未经实验验证。"
                 }
             
             # If matrix solver fails, fallback to pure LLM legacy way
-            return await self._solve_with_llm_fallback(reactants)
+            result = await self._solve_with_llm_fallback(reactants)
+            result["confidence"] = 0.40
+            result["warning"] = "⚠️ 本次反应预测完全由 AI 推理完成，未经确定性验证。请在实验前由专业人员复核。"
+            return result
             
         except Exception as e:
             logger.warning(f"Hybrid stoichiometry solver failed: {e}")
-            return {"reaction_occurs": False, "reactants": [], "products": []}
+            return {"reaction_occurs": False, "reactants": [], "products": [], "confidence": 0.0}
 
     async def _solve_with_llm_fallback(self, reactants: list[str]) -> dict[str, Any]:
         """Legacy full-LLM balancing as a last resort."""
