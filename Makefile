@@ -1,0 +1,77 @@
+.PHONY: help setup pull-models start stop logs test clean
+
+# ─── ChemConsensus 高校实验室部署 Makefile ─────────────────────
+
+help: ## 显示帮助信息
+	@echo ""
+	@echo "  ChemConsensus 实验室部署命令"
+	@echo "  =========================="
+	@echo ""
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
+		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
+	@echo ""
+
+# ─── 初始化 ──────────────────────────────────────────────────
+
+setup: ## 首次部署: 构建镜像 + 拉取模型
+	cd deployment && docker compose build
+	cd deployment && docker compose up -d ollama
+	@echo "⏳ 等待 Ollama 启动..."
+	@sleep 5
+	$(MAKE) pull-models
+	@echo "✅ 部署准备完成。运行 'make start' 启动系统。"
+
+pull-models: ## 拉取 Ollama 离线模型 (Qwen2.5)
+	@echo "📦 拉取 Qwen2.5:14b (规划/仲裁)..."
+	docker exec chemconsensus-ollama ollama pull qwen2.5:14b
+	@echo "📦 拉取 Qwen2.5:7b (评审)..."
+	docker exec chemconsensus-ollama ollama pull qwen2.5:7b
+	@echo "✅ 模型拉取完成"
+
+# ─── 运行 ──────────────────────────────────────────────────
+
+start: ## 启动完整系统 (Ollama + ChemConsensus)
+	cd deployment && docker compose up -d
+	@echo "✅ 系统已启动"
+	@echo "   📊 Dashboard: http://localhost:8501"
+	@echo "   🤖 Ollama:    http://localhost:11434"
+
+stop: ## 停止所有服务
+	cd deployment && docker compose down
+	@echo "✅ 已停止"
+
+restart: ## 重启所有服务
+	$(MAKE) stop
+	$(MAKE) start
+
+# ─── 运维 ──────────────────────────────────────────────────
+
+logs: ## 查看实时日志
+	cd deployment && docker compose logs -f --tail=100
+
+logs-app: ## 仅查看应用日志
+	cd deployment && docker compose logs -f --tail=100 chemconsensus
+
+status: ## 查看服务状态
+	cd deployment && docker compose ps
+
+# ─── 开发 ──────────────────────────────────────────────────
+
+test: ## 运行测试套件
+	uv run pytest tests/ -v --tb=short
+
+test-golden: ## 仅运行确定性黄金测试 (无需 LLM)
+	uv run pytest tests/deterministic/ -v --tb=short
+
+test-fast: ## 快速冒烟测试
+	uv run pytest tests/deterministic/ tests/test_stoichiometry.py tests/test_reaction.py -v --tb=short
+
+# ─── 清理 ──────────────────────────────────────────────────
+
+clean: ## 清理 Docker 资源 (保留模型数据)
+	cd deployment && docker compose down --rmi local
+	@echo "✅ 已清理 (Ollama 模型数据已保留)"
+
+clean-all: ## 完全清理 (包括模型数据)
+	cd deployment && docker compose down --rmi local -v
+	@echo "⚠️  已完全清理，包括 Ollama 模型数据"

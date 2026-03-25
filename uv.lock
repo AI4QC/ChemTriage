@@ -528,21 +528,19 @@ name = "chemconsensus"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "anthropic" },
-    { name = "ddgs" },
-    { name = "google-genai" },
     { name = "httpx" },
     { name = "jinja2" },
     { name = "json-repair" },
-    { name = "mcp" },
-    { name = "openai" },
+    { name = "numpy" },
     { name = "pydantic" },
     { name = "python-dotenv" },
     { name = "pyyaml" },
     { name = "rank-bm25" },
+    { name = "rdkit" },
     { name = "requests" },
     { name = "rich" },
-    { name = "streamlit" },
+    { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 
 [package.optional-dependencies]
@@ -552,16 +550,34 @@ dev = [
     { name = "respx" },
 ]
 full = [
+    { name = "anthropic" },
+    { name = "ase" },
     { name = "chromadb" },
-    { name = "numpy" },
+    { name = "ddgs" },
+    { name = "google-genai" },
+    { name = "mcp" },
+    { name = "openai" },
     { name = "py3dmol" },
     { name = "pymupdf" },
-    { name = "rdkit" },
-    { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "selfies" },
     { name = "sentence-transformers" },
     { name = "stmol" },
+    { name = "streamlit" },
+    { name = "torch" },
+    { name = "transformers" },
+    { name = "xtb" },
+]
+lab = [
+    { name = "anthropic" },
+    { name = "google-genai" },
+    { name = "openai" },
+]
+llm = [
+    { name = "anthropic" },
+    { name = "google-genai" },
+    { name = "openai" },
+]
+ml = [
     { name = "torch" },
     { name = "transformers" },
 ]
@@ -569,42 +585,57 @@ physics = [
     { name = "ase" },
     { name = "xtb" },
 ]
+rag = [
+    { name = "chromadb" },
+    { name = "ddgs" },
+    { name = "pymupdf" },
+    { name = "selfies" },
+    { name = "sentence-transformers" },
+]
+ui = [
+    { name = "mcp" },
+    { name = "py3dmol" },
+    { name = "stmol" },
+    { name = "streamlit" },
+]
 
 [package.metadata]
 requires-dist = [
-    { name = "anthropic", specifier = ">=0.40.0" },
+    { name = "anthropic", marker = "extra == 'llm'", specifier = ">=0.40.0" },
     { name = "ase", marker = "extra == 'physics'", specifier = ">=3.22.1" },
-    { name = "chromadb", marker = "extra == 'full'", specifier = ">=0.5.0" },
-    { name = "ddgs", specifier = ">=8.0.0" },
-    { name = "google-genai", specifier = ">=0.3.0" },
+    { name = "chemconsensus", extras = ["llm"], marker = "extra == 'lab'" },
+    { name = "chemconsensus", extras = ["llm", "ui", "rag", "ml", "physics"], marker = "extra == 'full'" },
+    { name = "chromadb", marker = "extra == 'rag'", specifier = ">=0.5.0" },
+    { name = "ddgs", marker = "extra == 'rag'", specifier = ">=8.0.0" },
+    { name = "google-genai", marker = "extra == 'llm'", specifier = ">=0.3.0" },
     { name = "httpx", specifier = ">=0.25.0" },
     { name = "jinja2", specifier = ">=3.0.0" },
     { name = "json-repair", specifier = ">=0.30.0" },
-    { name = "mcp", specifier = ">=1.0.0" },
-    { name = "numpy", marker = "extra == 'full'", specifier = "<2" },
-    { name = "openai", specifier = ">=1.0.0" },
-    { name = "py3dmol", marker = "extra == 'full'", specifier = ">=2.0.0" },
+    { name = "mcp", marker = "extra == 'ui'", specifier = ">=1.0.0" },
+    { name = "numpy", specifier = "<2" },
+    { name = "openai", marker = "extra == 'llm'", specifier = ">=1.0.0" },
+    { name = "py3dmol", marker = "extra == 'ui'", specifier = ">=2.0.0" },
     { name = "pydantic", specifier = ">=2.0.0" },
-    { name = "pymupdf", marker = "extra == 'full'", specifier = ">=1.23.0" },
+    { name = "pymupdf", marker = "extra == 'rag'", specifier = ">=1.23.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
     { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.23.0" },
     { name = "python-dotenv", specifier = ">=1.0.0" },
     { name = "pyyaml", specifier = ">=6.0.0" },
     { name = "rank-bm25", specifier = ">=0.2.2" },
-    { name = "rdkit", marker = "extra == 'full'", specifier = ">=2025.9.6" },
+    { name = "rdkit", specifier = ">=2025.9.6" },
     { name = "requests", specifier = ">=2.31.0" },
     { name = "respx", marker = "extra == 'dev'", specifier = ">=0.21.0" },
     { name = "rich", specifier = ">=13.0.0" },
-    { name = "scipy", marker = "extra == 'full'", specifier = ">=1.10.0" },
-    { name = "selfies", marker = "extra == 'full'", specifier = ">=2.1.0" },
-    { name = "sentence-transformers", marker = "extra == 'full'", specifier = ">=3.0.0" },
-    { name = "stmol", marker = "extra == 'full'", specifier = ">=0.0.9" },
-    { name = "streamlit", specifier = ">=1.30.0" },
-    { name = "torch", marker = "extra == 'full'", specifier = ">=2.0.0" },
-    { name = "transformers", marker = "extra == 'full'", specifier = ">=4.30.0" },
+    { name = "scipy", specifier = ">=1.10.0" },
+    { name = "selfies", marker = "extra == 'rag'", specifier = ">=2.1.0" },
+    { name = "sentence-transformers", marker = "extra == 'rag'", specifier = ">=3.0.0" },
+    { name = "stmol", marker = "extra == 'ui'", specifier = ">=0.0.9" },
+    { name = "streamlit", marker = "extra == 'ui'", specifier = ">=1.30.0" },
+    { name = "torch", marker = "extra == 'ml'", specifier = ">=2.0.0" },
+    { name = "transformers", marker = "extra == 'ml'", specifier = ">=4.30.0" },
     { name = "xtb", marker = "extra == 'physics'", specifier = ">=22.1" },
 ]
-provides-extras = ["dev", "full", "physics"]
+provides-extras = ["llm", "ui", "rag", "ml", "physics", "lab", "offline", "dev", "full"]
 
 [[package]]
 name = "chromadb"
