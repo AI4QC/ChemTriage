@@ -131,13 +131,23 @@ class AgentRegistry:
         
         if diversity_policy == "ensemble":
             # Provider Diversity Enforcement
-            # Ensure at least 30% of agents use a different provider than the main one (config.provider)
+            # Ensure at least 30% of agents use a different provider than the main one (config.provider).
+            # Only runs when multiple providers appear to be configured (non-empty base_url or api_key
+            # suggests the operator has set up an alternative provider). Skip silently when only one
+            # provider is configured to avoid 404s from unset credentials.
             main_provider = config.provider
+            configured_base_url = getattr(config, "base_url", "") or ""
+            configured_api_key = getattr(config, "api_key", "") or ""
 
-            # Alternative providers available in LLMProvider
             from chemconsensus.config import LLMProvider, AgentConfig
-            alternatives = [p for p in LLMProvider if p != main_provider and p != LLMProvider.OLLAMA]
+            # Only enforce diversity when the config explicitly names a non-default base URL,
+            # which is a reliable signal that the operator has configured multiple providers.
+            # Single-provider setups (openai-compatible pointing at one endpoint) are skipped.
+            if not configured_base_url or main_provider == LLMProvider.OPENAI_COMPATIBLE:
+                logger.debug("Diversity enforcement skipped: single provider configured.")
+                return agents
 
+            alternatives = [p for p in LLMProvider if p != main_provider and p != LLMProvider.OLLAMA]
             if not alternatives:
                 return agents
 

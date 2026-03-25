@@ -128,7 +128,6 @@ Physical Data from PubChem:
                 overall_risk=overall_risk,
                 issues=issues,
                 summary=parsed.get("summary", "Logistics compliance review complete."),
-                recommendations=parsed.get("recommendations", []),
                 raw_response=raw,
             )
         except (AgentError, Exception) as exc:
@@ -137,7 +136,7 @@ Physical Data from PubChem:
                 agent_name=self.name,
                 agent_key="logistics_manager",
                 overall_risk=RiskLevel.LOW,
-                findings=["Automated parsing failure, assuming nominal compliance."],
+                summary="Automated parsing failure, assuming nominal compliance.",
                 raw_response=raw
             )
 

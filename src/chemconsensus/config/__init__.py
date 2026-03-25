@@ -146,6 +146,10 @@ class Config:
     physics_fidelity: str = "heuristic" # or "xtb"
     agent_overrides: dict[str, Any] = field(default_factory=dict)
 
+    # Agent system-prompt overrides: map agent_key → system prompt string.
+    # Loaded from AGENT_PROMPTS_* env vars or left empty to use built-in defaults.
+    prompts: dict[str, str] = field(default_factory=dict)
+
     # Ablation / experiment overrides (set in evaluate.py; ignored in normal operation)
     override_active_experts: list[str] | None = None  # Force specific experts, bypassing router
     twa_floor_confidence_override: float | None = None   # Override TWA floor for FPR sweep

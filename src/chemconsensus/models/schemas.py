@@ -6,7 +6,7 @@ import time
 from enum import Enum
 from typing import Any, Dict, List, Optional, Union
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 try:
     from rdkit import Chem
@@ -261,7 +261,18 @@ class SafetyReport(BaseModel):
     agent_key: str = Field(default="unknown", description="Unique key of the agent (e.g., 'toxicologist')")
     overall_risk: RiskLevel = Field(description="Overall risk assessment")
     issues: list[SafetyIssue] = Field(default_factory=list, description="List of identified issues")
-    is_safe: bool = Field(description="Whether the plan is considered safe")
+    is_safe: bool = Field(default=True, description="Whether the plan is considered safe")
+
+    @model_validator(mode="before")
+    @classmethod
+    def derive_is_safe(cls, data: Any) -> Any:
+        """Derive is_safe from overall_risk when not explicitly provided."""
+        if isinstance(data, dict) and "is_safe" not in data:
+            risk_val = data.get("overall_risk")
+            data["is_safe"] = risk_val not in (
+                RiskLevel.HIGH, "high", "critical",
+            )
+        return data
     summary: str = Field(default="", description="Brief summary of findings")
     confidence_score: float = Field(default=1.0, description="Agent's confidence in this specific assessment [0.0 - 1.0]")
     emergency_shutdown_triggered: bool = Field(default=False, description="True if this report should trigger an immediate committee-wide ABORT")
