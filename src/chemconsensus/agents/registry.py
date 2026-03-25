@@ -133,21 +133,21 @@ class AgentRegistry:
             # Provider Diversity Enforcement
             # Ensure at least 30% of agents use a different provider than the main one (config.provider)
             main_provider = config.provider
-            
+
             # Alternative providers available in LLMProvider
-            from chemconsensus.config import LLMProvider
+            from chemconsensus.config import LLMProvider, AgentConfig
             alternatives = [p for p in LLMProvider if p != main_provider and p != LLMProvider.OLLAMA]
-            
+
             if not alternatives:
                 return agents
-                
+
             for i, agent in enumerate(agents):
                 # Simple round-robin or modulo-rule to force diversity for some agents
                 if i % 3 == 1:
                     target_p = alternatives[i % len(alternatives)]
                     logger.info(f"Enforcing diversity: Swapping {agent.name} provider to {target_p}")
                     if hasattr(agent.config, 'agent_overrides'):
-                        agent.config.agent_overrides[agent.agent_key] = {"provider": target_p}
+                        agent.config.agent_overrides[agent.agent_key] = AgentConfig(provider=target_p)
         
         return agents
 

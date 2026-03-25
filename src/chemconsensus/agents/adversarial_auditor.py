@@ -16,7 +16,7 @@ class AdversarialAuditorAgent(BaseAgent):
     def __init__(self, config: Any, name: str = "Adversarial Auditor 🐺", agent_key: str = "adversarial_auditor"):
         super().__init__(config, name, agent_key, capabilities=self.PROMISED_CAPABILITIES)
 
-    async def arun(self, synthesis_plan_json: str, previous_reports_json: str, environment_context: str | None = None) -> SafetyReport:
+    async def arun(self, synthesis_plan_json: str, previous_reports_json: str = "", environment_context: str | None = None, **kwargs) -> SafetyReport:
         """Run the adversarial audit by critiquing existing safety reviews."""
         system_prompt = self.render_prompt(
             self.config.prompts.get("adversarial_auditor_system", 

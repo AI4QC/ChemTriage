@@ -16,7 +16,7 @@ class EthicalReviewerAgent(BaseAgent):
     def __init__(self, config: Any, name: str = "Ethical Reviewer ⚖️", agent_key: str = "ethical_reviewer"):
         super().__init__(config, name, agent_key, capabilities=self.PROMISED_CAPABILITIES)
 
-    async def arun(self, synthesis_plan_json: str, environment_context: str | None = None) -> SafetyReport:
+    async def arun(self, synthesis_plan_json: str, environment_context: str | None = None, **kwargs) -> SafetyReport:
         """Run the ethical review on the synthesis plan."""
         system_prompt = self.render_prompt(
             self.config.prompts.get("ethical_reviewer_system", 
