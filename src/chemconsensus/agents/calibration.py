@@ -47,6 +47,7 @@ class SafetyCalibrationAgent(BaseAgent):
                 summary="Calibration bypassed: RDKit not available."
             )
         # 1. Structural Analysis (Original Logic)
+        m_cfg = self.physics_config.get("machine_learning_priors", {})
         reagents = self._extract_reagents(plan)
         hazard_scores = []
         flash_points = []
@@ -54,7 +55,7 @@ class SafetyCalibrationAgent(BaseAgent):
 
         baseline_score = m_cfg.get("score_threshold_low", 0.5)
         if baseline_score is None:
-             baseline_score = 0.5
+            baseline_score = 0.5
 
         for name in reagents:
             mol = Chem.MolFromSmiles(name)

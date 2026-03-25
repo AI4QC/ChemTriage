@@ -75,7 +75,7 @@ def clean_reagent_name(name: str) -> str:
     name = re.sub(state_marker_re, '', name, flags=re.IGNORECASE)
     
     # Remove any trailing parentheses that look like quantities even if not explicitly matched above
-    name = re.sub(quantity_re, '', name)
+    name = re.sub(quantity_re, '', name, flags=re.IGNORECASE)
 
     # Remove any empty parentheses left behind by adjective removal
     name = re.sub(empty_paren_re, '', name)
@@ -96,6 +96,7 @@ class ReagentEntry:
     physical: PhysicalProperties | None = None
     error: str | None = None
     cached_at: float = 0.0  # Unix timestamp of when this entry was cached
+    search_chain_exhausted: bool = False  # True when PubChem + all name variants all returned 404
 
 
 class ReagentCache:
@@ -231,7 +232,9 @@ class ReagentCache:
         except Exception as exc:
             logger.warning(f"PubChem lookup failed for {cache_key} ({reagent_name}): {exc}")
             entry.error = str(exc)
-            
+            # Try alternative name forms before giving up
+            entry = self._try_name_variants(cache_key, reagent_name, entry)
+
         finally:
             # Guarantee resolution to prevent waiting threads from deadlocking
             with self._lock:
@@ -247,6 +250,54 @@ class ReagentCache:
                 self._save_persistent_entry(cache_key, entry)
                 
         return entry
+
+    def get_cached(self, reagent_name: str) -> "ReagentEntry | None":
+        """Return the in-memory cache entry without triggering any PubChem fetch.
+
+        Returns None if the reagent has not been looked up yet.
+        """
+        cache_key = clean_reagent_name(reagent_name)
+        with self._lock:
+            return self._data.get(cache_key)
+
+    def _try_name_variants(self, cache_key: str, original_name: str, failed_entry: "ReagentEntry") -> "ReagentEntry":
+        """After a PubChem 404, try IUPAC-style name simplifications.
+
+        If all variants also fail, marks the entry as search_chain_exhausted=True.
+        """
+        import re
+        variants: list[str] = []
+
+        # Strip parenthetical qualifiers: "sodium chloride (anhydrous)" → "sodium chloride"
+        stripped = re.sub(r"\(.*?\)", "", cache_key).strip()
+        if stripped and stripped != cache_key:
+            variants.append(stripped)
+
+        # Try splitting on commas (IUPAC names often contain them)
+        if "," in cache_key:
+            variants.append(cache_key.split(",")[0].strip())
+
+        for variant in variants:
+            try:
+                compound = get_compound_by_name(variant)
+                import time as _time
+                good_entry = ReagentEntry(cached_at=_time.time(), compound=compound)
+                try:
+                    good_entry.toxicity = get_toxicity(compound.cid)
+                except Exception:
+                    pass
+                try:
+                    good_entry.physical = get_physical_properties(compound.cid)
+                except Exception:
+                    pass
+                logger.info(f"PubChem variant hit for '{original_name}' via '{variant}'")
+                return good_entry
+            except Exception:
+                continue
+
+        failed_entry.search_chain_exhausted = True
+        logger.warning(f"All PubChem name variants exhausted for '{original_name}'. Marking as unknown.")
+        return failed_entry
 
     def get_all_names(self) -> list[str]:
         """Return all cached reagent names."""
