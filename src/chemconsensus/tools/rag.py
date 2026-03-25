@@ -428,6 +428,103 @@ _STRUCTURED_KB: dict[str, ReactionRecord] = {
 }
 
 
+def query_safety_guidelines(query: str, n_results: int = 5) -> list[str]:
+    """Query the safety_guidelines ChromaDB collection for relevant passages.
+
+    Returns a list of text snippets ranked by semantic similarity.
+    Used by toxicologist and fire_safety agents to retrieve context from
+    ingested institutional manuals and supplier SDS data.
+    """
+    try:
+        collection = _get_collection("safety_guidelines")
+        results = collection.query(query_texts=[query], n_results=n_results)
+        documents = results.get("documents", [[]])[0]
+        return [str(d) for d in documents if d]
+    except Exception as exc:
+        logger.warning(f"safety_guidelines query failed: {exc}")
+        return []
+
+
+def add_document(path: str, source_tag: str | None = None) -> int:
+    """Add a single document (PDF or JSON) to the safety_guidelines collection.
+
+    Allows lab managers to add local SOPs or custom safety manuals without
+    re-running the full ingestion pipeline.
+
+    Returns the number of chunks added.
+    """
+    from pathlib import Path as _Path
+    import hashlib as _hashlib
+
+    doc_path = _Path(path)
+    if not doc_path.exists():
+        logger.error(f"Document not found: {path}")
+        return 0
+
+    tag = source_tag or doc_path.stem.upper().replace(" ", "_")[:30]
+    collection = _get_collection("safety_guidelines")
+
+    if doc_path.suffix.lower() == ".pdf":
+        try:
+            import fitz
+        except ImportError:
+            logger.error("PyMuPDF required for PDF ingestion. Run: uv pip install pymupdf")
+            return 0
+        doc = fitz.open(str(doc_path))
+        text = "\n".join(page.get_text() for page in doc)
+        doc.close()
+    elif doc_path.suffix.lower() == ".json":
+        import json as _json
+        entry = _json.loads(doc_path.read_text())
+        name = entry.get("name", doc_path.stem)
+        text = (
+            f"Chemical: {name}\nSupplier: {entry.get('supplier', '')}\n"
+            f"CAS: {entry.get('cas_number', '')}\n"
+            f"GHS Hazard Codes: {', '.join(entry.get('ghs_hazard_codes', []))}\n"
+            f"Signal Word: {entry.get('signal_word', '')}"
+        )
+    else:
+        text = doc_path.read_text(errors="replace")
+
+    chunks = _chunk_text(text)
+    if not chunks:
+        return 0
+
+    ids = [f"{tag}_{i}_{_hashlib.md5(c.encode()).hexdigest()[:8]}" for i, c in enumerate(chunks)]
+    metadatas = [{"source": tag, "file": doc_path.name, "chunk": i} for i in range(len(chunks))]
+    for start in range(0, len(chunks), 100):
+        collection.upsert(
+            ids=ids[start:start + 100],
+            documents=chunks[start:start + 100],
+            metadatas=metadatas[start:start + 100],
+        )
+    logger.info(f"Added {len(chunks)} chunks from '{doc_path.name}' ({tag}) to safety_guidelines")
+    return len(chunks)
+
+
+def refresh_supplier_data(reagent_names: list[str], sds_dir: str | None = None) -> int:
+    """Re-ingest SDS JSON files for the given reagents from the supplier SDS directory.
+
+    Useful for periodic freshness updates without full re-ingestion.
+    Returns the number of entries refreshed.
+    """
+    import re as _re
+    from pathlib import Path as _Path
+
+    sds_path = _Path(sds_dir) if sds_dir else _Path(__file__).resolve().parent.parent.parent.parent / "data" / "supplier_sds"
+    refreshed = 0
+    for name in reagent_names:
+        safe_name = _re.sub(r"[^\w\-]", "_", name.lower().strip())
+        json_file = sds_path / f"{safe_name}.json"
+        if json_file.exists():
+            added = add_document(str(json_file), source_tag=f"SDS-{safe_name.upper()}")
+            if added:
+                refreshed += 1
+        else:
+            logger.warning(f"SDS file not found for '{name}': {json_file}")
+    return refreshed
+
+
 def lookup_reaction_data(reactant_smiles: list[str]) -> ReactionRecord | None:
     """Phase 42: deterministic lookup of reaction data based on SMILES components."""
     # Build sorted reactant key

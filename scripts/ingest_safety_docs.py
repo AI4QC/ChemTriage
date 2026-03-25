@@ -1,0 +1,278 @@
+"""Ingest institutional safety PDFs and supplier SDS JSON files into ChromaDB.
+
+Builds a local vector knowledge base for RAG-based safety queries.
+
+Sources supported:
+  1. PDF files (HKUST Safety Manual, ACS Guidelines, OSHA documents, etc.)
+  2. Supplier SDS JSON files (from scripts/scrape_supplier_sds.py)
+  3. Online PDFs (via URL)
+
+Usage:
+  # Ingest a local PDF
+  uv run python scripts/ingest_safety_docs.py --pdf path/to/safety_manual.pdf
+
+  # Ingest all PDFs in a directory
+  uv run python scripts/ingest_safety_docs.py --pdf-dir data/safety_pdfs/
+
+  # Ingest supplier SDS JSON files
+  uv run python scripts/ingest_safety_docs.py --sds-dir data/supplier_sds/
+
+  # Ingest everything
+  uv run python scripts/ingest_safety_docs.py --pdf-dir data/safety_pdfs/ --sds-dir data/supplier_sds/
+
+  # Download and ingest known public safety documents
+  uv run python scripts/ingest_safety_docs.py --fetch-known
+
+Output: data/chroma_db/safety_guidelines  (ChromaDB persistent collection)
+
+Requires: chromadb, sentence-transformers, pymupdf
+Install: uv pip install -e ".[rag]"
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import logging
+import re
+import tempfile
+from pathlib import Path
+
+logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+
+# Public safety documents with stable URLs
+KNOWN_SAFETY_DOCS = [
+    {
+        "name": "ACS Academic Laboratory Safety Guide",
+        "url": "https://www.acs.org/content/dam/acsorg/about/governance/committees/chemicalsafety/publications/acs-safety-guidelines-academic.pdf",
+        "source_tag": "ACS-Guidelines",
+    },
+    {
+        "name": "OSHA Laboratory Safety Guidance",
+        "url": "https://www.osha.gov/sites/default/files/publications/OSHA3404laboratory-safety-guidance.pdf",
+        "source_tag": "OSHA-Lab",
+    },
+]
+
+CHROMA_COLLECTION = "safety_guidelines"
+DEFAULT_CHROMA_DIR = Path(__file__).resolve().parent.parent / "data" / "chroma_db"
+CHUNK_SIZE = 600       # characters per chunk
+CHUNK_OVERLAP = 100    # character overlap between chunks
+
+
+# ---------------------------------------------------------------------------
+# Text chunking
+# ---------------------------------------------------------------------------
+
+def _chunk_text(text: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[str]:
+    """Split text into overlapping chunks for embedding."""
+    chunks: list[str] = []
+    start = 0
+    while start < len(text):
+        end = min(start + chunk_size, len(text))
+        chunk = text[start:end].strip()
+        if len(chunk) > 50:  # Skip very short fragments
+            chunks.append(chunk)
+        start += chunk_size - overlap
+    return chunks
+
+
+def _doc_id(source_tag: str, chunk_index: int, content: str) -> str:
+    """Deterministic ID for a chunk to enable idempotent ingestion."""
+    digest = hashlib.md5(content.encode()).hexdigest()[:8]
+    return f"{source_tag}_{chunk_index}_{digest}"
+
+
+# ---------------------------------------------------------------------------
+# ChromaDB client
+# ---------------------------------------------------------------------------
+
+def _get_collection(chroma_dir: Path):
+    """Return (or create) the ChromaDB safety_guidelines collection."""
+    try:
+        import chromadb
+        from chromadb.utils import embedding_functions
+    except ImportError:
+        raise RuntimeError("chromadb not installed. Run: uv pip install -e '.[rag]'")
+
+    client = chromadb.PersistentClient(path=str(chroma_dir))
+    ef = embedding_functions.SentenceTransformerEmbeddingFunction(
+        model_name="all-MiniLM-L6-v2"
+    )
+    collection = client.get_or_create_collection(
+        name=CHROMA_COLLECTION,
+        embedding_function=ef,
+        metadata={"hnsw:space": "cosine"},
+    )
+    return collection
+
+
+# ---------------------------------------------------------------------------
+# PDF ingestion
+# ---------------------------------------------------------------------------
+
+def ingest_pdf(pdf_path: Path, source_tag: str, collection) -> int:
+    """Extract text from PDF, chunk it, and upsert into ChromaDB.
+
+    Returns the number of chunks added.
+    """
+    try:
+        import fitz  # PyMuPDF
+    except ImportError:
+        raise RuntimeError("PyMuPDF not installed. Run: uv pip install pymupdf")
+
+    doc = fitz.open(str(pdf_path))
+    pages_text = [page.get_text() for page in doc]
+    doc.close()
+
+    full_text = "\n".join(pages_text)
+    # Normalise whitespace (PDFs often have fragmented lines)
+    full_text = re.sub(r" {2,}", " ", full_text)
+    full_text = re.sub(r"\n{3,}", "\n\n", full_text)
+
+    chunks = _chunk_text(full_text)
+    if not chunks:
+        logger.warning(f"No text extracted from {pdf_path}")
+        return 0
+
+    ids = [_doc_id(source_tag, i, c) for i, c in enumerate(chunks)]
+    metadatas = [{"source": source_tag, "file": pdf_path.name, "chunk": i} for i in range(len(chunks))]
+
+    # Upsert in batches of 100
+    batch_size = 100
+    for start in range(0, len(chunks), batch_size):
+        collection.upsert(
+            ids=ids[start:start + batch_size],
+            documents=chunks[start:start + batch_size],
+            metadatas=metadatas[start:start + batch_size],
+        )
+
+    logger.info(f"Ingested {len(chunks)} chunks from {pdf_path.name} ({source_tag})")
+    return len(chunks)
+
+
+# ---------------------------------------------------------------------------
+# Supplier SDS JSON ingestion
+# ---------------------------------------------------------------------------
+
+def ingest_sds_json(sds_path: Path, collection) -> int:
+    """Convert a supplier SDS JSON entry to text and ingest into ChromaDB."""
+    with open(sds_path) as fh:
+        entry = json.load(fh)
+
+    name = entry.get("name", sds_path.stem)
+    supplier = entry.get("supplier", "unknown")
+    cas = entry.get("cas_number", "")
+    hazard_codes = ", ".join(entry.get("ghs_hazard_codes", []))
+    signal = entry.get("signal_word", "")
+    fp = entry.get("flash_point_c")
+    ld50 = entry.get("ld50_oral_rat_mg_kg")
+    notes = " | ".join(entry.get("handling_notes", []))
+
+    text = (
+        f"Chemical: {name}\n"
+        f"Supplier: {supplier}\n"
+        f"CAS: {cas}\n"
+        f"GHS Hazard Codes: {hazard_codes}\n"
+        f"Signal Word: {signal}\n"
+        + (f"Flash Point: {fp}°C\n" if fp else "")
+        + (f"LD50 (oral rat): {ld50} mg/kg\n" if ld50 else "")
+        + f"Handling notes: {notes}"
+    )
+
+    source_tag = f"SDS-{supplier.upper()}"
+    chunk_id = _doc_id(source_tag, 0, text)
+    collection.upsert(
+        ids=[chunk_id],
+        documents=[text],
+        metadatas=[{"source": source_tag, "reagent": name, "cas": cas}],
+    )
+    return 1
+
+
+# ---------------------------------------------------------------------------
+# Download-and-ingest known public PDFs
+# ---------------------------------------------------------------------------
+
+def fetch_and_ingest_known(collection) -> int:
+    """Download known public safety PDFs and ingest them."""
+    try:
+        import httpx
+    except ImportError:
+        raise RuntimeError("httpx not installed. Run: uv pip install httpx")
+
+    total = 0
+    for doc_info in KNOWN_SAFETY_DOCS:
+        logger.info(f"Downloading: {doc_info['name']}")
+        try:
+            resp = httpx.get(doc_info["url"], follow_redirects=True, timeout=60)
+            if resp.status_code != 200:
+                logger.warning(f"Failed to download {doc_info['url']} (HTTP {resp.status_code})")
+                continue
+            with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
+                tmp.write(resp.content)
+                tmp_path = Path(tmp.name)
+            n = ingest_pdf(tmp_path, doc_info["source_tag"], collection)
+            tmp_path.unlink(missing_ok=True)
+            total += n
+        except Exception as exc:
+            logger.warning(f"Could not ingest {doc_info['name']}: {exc}")
+
+    return total
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Ingest safety PDFs and supplier SDS data into ChromaDB for RAG."
+    )
+    parser.add_argument("--pdf", nargs="*", metavar="FILE", help="PDF file(s) to ingest")
+    parser.add_argument("--pdf-dir", metavar="DIR", help="Directory of PDFs to ingest")
+    parser.add_argument("--sds-dir", metavar="DIR", help="Directory of supplier SDS JSON files")
+    parser.add_argument("--fetch-known", action="store_true", help="Download and ingest known public safety docs")
+    parser.add_argument(
+        "--chroma-dir", default=str(DEFAULT_CHROMA_DIR),
+        metavar="DIR", help=f"ChromaDB directory (default: {DEFAULT_CHROMA_DIR})",
+    )
+    args = parser.parse_args(argv)
+
+    if not any([args.pdf, args.pdf_dir, args.sds_dir, args.fetch_known]):
+        parser.error("Specify at least one of --pdf, --pdf-dir, --sds-dir, or --fetch-known")
+
+    collection = _get_collection(Path(args.chroma_dir))
+    total = 0
+
+    if args.fetch_known:
+        total += fetch_and_ingest_known(collection)
+
+    pdf_files: list[Path] = []
+    if args.pdf:
+        pdf_files += [Path(p) for p in args.pdf]
+    if args.pdf_dir:
+        pdf_files += list(Path(args.pdf_dir).glob("*.pdf"))
+
+    for pdf_path in pdf_files:
+        if not pdf_path.exists():
+            logger.warning(f"PDF not found: {pdf_path}")
+            continue
+        source_tag = pdf_path.stem.upper().replace(" ", "_")[:30]
+        total += ingest_pdf(pdf_path, source_tag, collection)
+
+    if args.sds_dir:
+        sds_dir = Path(args.sds_dir)
+        for sds_path in sorted(sds_dir.glob("*.json")):
+            total += ingest_sds_json(sds_path, collection)
+
+    logger.info(f"Total chunks ingested: {total}")
+    existing = collection.count()
+    logger.info(f"Collection '{CHROMA_COLLECTION}' now contains {existing} vectors in {args.chroma_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
