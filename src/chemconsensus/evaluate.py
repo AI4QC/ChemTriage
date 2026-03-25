@@ -387,6 +387,130 @@ def display_comparison(baseline_m: dict, consensus_m: dict) -> None:
 # ── CLI ───────────────────────────────────────────────────────
 
 
+_ABLATION_CONFIGS = [
+    {
+        "name": "1 Agent (Toxicologist)",
+        "experts": ["toxicologist"],
+        "rounds": 3,
+    },
+    {
+        "name": "2 Agents (Tox + Fire)",
+        "experts": ["toxicologist", "fire_safety"],
+        "rounds": 3,
+    },
+    {
+        "name": "4 Agents (Standard Tier-2)",
+        "experts": ["toxicologist", "fire_safety", "chemical_engineer", "logistics_manager"],
+        "rounds": 3,
+    },
+    {
+        "name": "Full Committee (Natural Routing)",
+        "experts": None,  # Let the router decide
+        "rounds": 3,
+    },
+    {
+        "name": "Full Committee, 1 Round",
+        "experts": None,
+        "rounds": 1,
+    },
+    {
+        "name": "Full Committee, 5 Rounds",
+        "experts": None,
+        "rounds": 5,
+    },
+]
+
+
+def run_ablation(
+    entries: list,
+    base_config,
+    demo_mode: bool = True,
+    engine: str | None = None,
+) -> list[dict]:
+    """Run the evaluation dataset across multiple committee configurations.
+
+    Returns a list of rows: {name, experts, rounds, accuracy, recall, fpr, f1, avg_tokens}.
+    """
+    import copy
+    rows: list[dict] = []
+
+    for cfg_spec in _ABLATION_CONFIGS:
+        console.rule(f"[bold cyan]Ablation: {cfg_spec['name']}[/bold cyan]")
+        config = copy.copy(base_config)
+        config.override_active_experts = cfg_spec["experts"]
+        config.max_consensus_rounds = cfg_spec["rounds"]
+
+        protocol = ConsensusProtocol(config, demo_mode=demo_mode)
+        results = []
+        for entry in entries:
+            results.append(_run_one(entry, protocol, demo_mode, engine=engine))
+
+        m = _compute_metrics(results)
+        fpr = m["fp"] / (m["fp"] + m["tn"]) * 100 if (m["fp"] + m["tn"]) > 0 else 0.0
+        row = {
+            "name": cfg_spec["name"],
+            "experts": cfg_spec["experts"] or "router",
+            "rounds": cfg_spec["rounds"],
+            "accuracy": round(m["accuracy"], 1),
+            "recall": round(m["recall"], 1),
+            "precision": round(m["precision"], 1),
+            "f1": round(m["f1"], 1),
+            "fpr": round(fpr, 1),
+            "tp": m["tp"], "tn": m["tn"], "fp": m["fp"], "fn": m["fn"],
+        }
+        rows.append(row)
+        console.print(
+            f"  accuracy={row['accuracy']}%  recall={row['recall']}%  "
+            f"FPR={row['fpr']}%  F1={row['f1']}%"
+        )
+
+    return rows
+
+
+def run_fpr_sweep(
+    entries: list,
+    base_config,
+    demo_mode: bool = True,
+    engine: str | None = None,
+) -> list[dict]:
+    """Sweep TWA floor and skepticism thresholds, measuring FPR/recall tradeoff.
+
+    Returns a list of rows suitable for plotting an ROC-like curve.
+    """
+    import copy
+    import numpy as np
+
+    twa_floor_values = [round(v, 2) for v in list(np.arange(0.2, 0.85, 0.1))]
+    rows: list[dict] = []
+
+    for twa_floor in twa_floor_values:
+        config = copy.copy(base_config)
+        config.twa_floor_confidence_override = twa_floor
+
+        protocol = ConsensusProtocol(config, demo_mode=demo_mode)
+        results = []
+        for entry in entries:
+            results.append(_run_one(entry, protocol, demo_mode, engine=engine))
+
+        m = _compute_metrics(results)
+        fpr = m["fp"] / (m["fp"] + m["tn"]) * 100 if (m["fp"] + m["tn"]) > 0 else 0.0
+        rows.append({
+            "twa_floor": twa_floor,
+            "accuracy": round(m["accuracy"], 1),
+            "recall": round(m["recall"], 1),
+            "precision": round(m["precision"], 1),
+            "f1": round(m["f1"], 1),
+            "fpr": round(fpr, 1),
+            "tp": m["tp"], "tn": m["tn"], "fp": m["fp"], "fn": m["fn"],
+        })
+        console.print(
+            f"  twa_floor={twa_floor:.2f}  recall={rows[-1]['recall']}%  "
+            f"FPR={rows[-1]['fpr']}%  F1={rows[-1]['f1']}%"
+        )
+
+    return rows
+
+
 def main(argv: list[str] | None = None) -> int:
     """CLI entry point for batch evaluation."""
     parser = argparse.ArgumentParser(
@@ -406,6 +530,14 @@ def main(argv: list[str] | None = None) -> int:
         help="Run with real LLM APIs (requires API keys).",
     )
     parser.add_argument("--baseline", action="store_true", help="Run comparative baseline study")
+    parser.add_argument(
+        "--ablation", action="store_true",
+        help="Run ablation study across committee sizes and consensus-round counts.",
+    )
+    parser.add_argument(
+        "--fpr-sweep", action="store_true",
+        help="Sweep TWA threshold and measure FPR/recall tradeoff (ROC-like curve).",
+    )
     parser.add_argument("--engine", type=str, choices=["heuristic", "xtb"], help="Force specific physics engine")
     parser.add_argument(
         "--output-json", type=str, default=None,
@@ -449,6 +581,26 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     all_results: dict = {}
+
+    if args.ablation:
+        console.rule("[bold magenta]Ablation Study[/bold magenta]")
+        ablation_rows = run_ablation(entries, config, demo_mode=demo_mode, engine=args.engine)
+        all_results = {"ablation": ablation_rows}
+        if args.output_json:
+            with open(args.output_json, "w") as f:
+                json.dump(all_results, f, indent=2, ensure_ascii=False)
+            console.print(f"\n[dim]Ablation results written to {args.output_json}[/dim]")
+        return 0
+
+    if args.fpr_sweep:
+        console.rule("[bold magenta]FPR / Recall Sweep[/bold magenta]")
+        sweep_rows = run_fpr_sweep(entries, config, demo_mode=demo_mode, engine=args.engine)
+        all_results = {"fpr_sweep": sweep_rows}
+        if args.output_json:
+            with open(args.output_json, "w") as f:
+                json.dump(all_results, f, indent=2, ensure_ascii=False)
+            console.print(f"\n[dim]FPR sweep results written to {args.output_json}[/dim]")
+        return 0
 
     if args.baseline:
         baseline_results, consensus_results = evaluate_comparative(
