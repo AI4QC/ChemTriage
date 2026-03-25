@@ -212,4 +212,9 @@ __marimo__/
 # ChemConsensus Audit Reports
 audit_report_*.json
 
+# ChemConsensus Runtime Data
+# These files are generated at runtime and must not pollute git history.
+.chemconsensus_cache.json
+data/chroma_db/
+
 # AI assistant
