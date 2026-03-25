@@ -31,8 +31,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          # Install full environment including RDKit for evaluation accuracy
-          uv pip install --system -e ".[dev,full]"
+          # Install environment (exclude [physics] as xtb lacks Python 3.12 wheels)
+          uv pip install --system -e ".[dev,llm,ui,rag,ml]"
           uv pip install --system pytest-asyncio anyio respx
 
       - name: Run tests
