@@ -82,6 +82,7 @@ class StateContext:
         self.round_num: int = 1
         self.history: list[Any] = []
         self.error: Optional[str] = None
+        self.sif_score: float = 0.0
         self.actual_cost_usd: float = 0.0
         self.physics_confidence: Optional[Any] = None
         self.plan_history_hashes: set[str] = set()
@@ -161,8 +162,42 @@ class PlanningState(BaseState):
                         flag_constraint = f"LINTER_HARD_ROUTE:{flag}"
                         if flag_constraint not in state_context.environment.additional_constraints:
                             state_context.environment.additional_constraints.append(flag_constraint)
-                state_context.active_agents = await protocol_context.router.arun(state_context.plan, state_context.environment, model=state_context.tier_model)
-            
+                override_experts = getattr(protocol_context.config, "override_active_experts", None)
+                if override_experts is not None:
+                    from chemconsensus.models.schemas import ActiveAgents as _ActiveAgents
+                    state_context.active_agents = _ActiveAgents(
+                        activated_experts=list(override_experts),
+                        is_fast_path=False,
+                        sif_score=0.5,
+                        reasoning=f"Ablation override: forced experts {override_experts}",
+                    )
+                    state_context.sif_score = 0.5
+                else:
+                    state_context.active_agents = await protocol_context.router.arun(state_context.plan, state_context.environment, model=state_context.tier_model)
+                    state_context.sif_score = state_context.active_agents.sif_score
+
+                # Unknown-reagent conservative override: prefetch all reagents and check for
+                # exhausted search chains. An unrecognised reagent is treated as Tier 3 risk
+                # until proven otherwise — the asymmetric cost of a missed hazard demands it.
+                import asyncio as _asyncio
+                if state_context.plan and state_context.plan.all_reagents and protocol_context.reagent_cache:
+                    reagent_names_for_check = [r.name for r in state_context.plan.all_reagents]
+                    await _asyncio.to_thread(protocol_context.reagent_cache.prefetch, reagent_names_for_check)
+                    state_context.reagent_cache = protocol_context.reagent_cache
+                    unknown_reagents = [
+                        name for name in reagent_names_for_check
+                        if (cached := protocol_context.reagent_cache.get_cached(name)) is not None
+                        and cached.search_chain_exhausted
+                    ]
+                    if unknown_reagents:
+                        state_context.sif_score = max(state_context.sif_score, 0.85)
+                        state_context.active_agents.sif_score = state_context.sif_score
+                        await protocol_context.log(
+                            f"⚠️ Unknown reagents (all PubChem variants failed): {unknown_reagents}. "
+                            f"SIF overridden to {state_context.sif_score:.2f} (Tier 3 conservative default).",
+                            style="bold yellow"
+                        )
+
             # --- Phase 1.9: Semantic Cache Check ---
             # Ensure cache is initialized with simulator for descriptor-based hashing
             if cache_instance.simulator is None:
@@ -437,8 +472,7 @@ class RevisionState(BaseState):
         try:
             state_context.round_num += 1
             if state_context.round_num > protocol_context.config.max_consensus_rounds:
-                state_context.error = f"Max rounds ({protocol_context.config.max_consensus_rounds}) exceeded."
-                return ConsensusState.ESCALATION
+                return self._handle_max_rounds_exceeded(state_context, protocol_context)
             
             # Revision logic
             if protocol_context.demo_mode:
@@ -467,6 +501,96 @@ class RevisionState(BaseState):
         except Exception as e:
             state_context.error = f"Revision failed: {e}"
             return ConsensusState.ESCALATION
+
+    def _handle_max_rounds_exceeded(self, state_context: StateContext, protocol_context: Any) -> ConsensusState:
+        """Risk-stratified response when consensus fails to converge within max rounds.
+
+        Tier 3 (SIF >= 0.85): auto-reject — missing consensus on high-risk synthesis is itself
+        a danger signal. Type II error (missing a hazard) outweighs Type I (blocking a safe run).
+
+        Tier 2 (0.3 <= SIF < 0.85): escalate to human with a structured disagreement summary so
+        reviewers can make an informed decision quickly.
+
+        Tier 1/0 (SIF < 0.3): approve with a monitoring flag — over-blocking benign experiments
+        destroys usability without meaningful safety gain.
+        """
+        from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
+        sif = state_context.sif_score
+        rounds = protocol_context.config.max_consensus_rounds
+        disagreement_points, data_gaps = self._build_escalation_summary(state_context.reports)
+
+        if sif >= 0.85:
+            state_context.error = (
+                f"Max rounds ({rounds}) exceeded for high-risk synthesis (SIF={sif:.2f}). "
+                "Auto-rejecting: unresolved consensus on Tier 3 plan is itself a safety signal."
+            )
+            state_context.decision_result = ConsensusResult(
+                decision=ConsensusDecision.REJECT,
+                rounds_taken=state_context.round_num,
+                arbiter_reasoning=state_context.error,
+                human_alert_message=(
+                    f"TIER 3 AUTO-REJECT | SIF={sif:.2f} | "
+                    f"Agreed risks: {disagreement_points[:2]} | "
+                    f"Missing data: {data_gaps[:2]}"
+                ),
+                disagreement_points=disagreement_points,
+                data_gaps=data_gaps,
+            )
+            return ConsensusState.ABORTED
+
+        if sif >= 0.3:
+            state_context.error = (
+                f"Max rounds ({rounds}) exceeded for moderate-risk synthesis (SIF={sif:.2f}). "
+                "Escalating to human with structured disagreement summary."
+            )
+            state_context.decision_result = ConsensusResult(
+                decision=ConsensusDecision.ESCALATE,
+                rounds_taken=state_context.round_num,
+                arbiter_reasoning=state_context.error,
+                human_alert_message=(
+                    f"TIER 2 ESCALATION | SIF={sif:.2f} | "
+                    f"Disputed points: {'; '.join(disagreement_points) or 'see reports'} | "
+                    f"Data needed: {'; '.join(data_gaps) or 'none identified'}"
+                ),
+                disagreement_points=disagreement_points,
+                data_gaps=data_gaps,
+            )
+            return ConsensusState.ESCALATION
+
+        # Tier 0/1: low-risk, approve with monitoring flag
+        state_context.decision_result = ConsensusResult(
+            decision=ConsensusDecision.APPROVE,
+            rounds_taken=state_context.round_num,
+            arbiter_reasoning=(
+                f"Max rounds ({rounds}) exceeded for low-risk synthesis (SIF={sif:.2f}). "
+                "Approved with enhanced monitoring flag."
+            ),
+            human_alert_message=f"LOW-RISK AUTO-APPROVE | SIF={sif:.2f} | Enhanced monitoring recommended.",
+            disagreement_points=disagreement_points,
+            data_gaps=data_gaps,
+        )
+        return ConsensusState.SUCCESS
+
+    @staticmethod
+    def _build_escalation_summary(reports: list) -> tuple[list[str], list[str]]:
+        """Extract disagreement points and data gaps from agent safety reports."""
+        from chemconsensus.models.schemas import RiskLevel
+        disagreement_points: list[str] = []
+        data_gaps: list[str] = []
+
+        risk_votes: dict[str, list[str]] = {}
+        for report in reports:
+            risk_key = getattr(report, "overall_risk", RiskLevel.LOW)
+            agent_name = getattr(report, "agent_name", "unknown")
+            risk_votes.setdefault(str(risk_key), []).append(agent_name)
+            for issue in getattr(report, "issues", []):
+                desc = getattr(issue, "description", "")
+                if "not found" in desc.lower() or "unavailable" in desc.lower() or "missing" in desc.lower():
+                    data_gaps.append(desc[:120])
+                elif getattr(issue, "risk_level", None) in (RiskLevel.HIGH, RiskLevel.CRITICAL):
+                    disagreement_points.append(f"{agent_name}: {desc[:100]}")
+
+        return disagreement_points[:5], data_gaps[:5]
 
 class SuccessState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
@@ -511,12 +635,22 @@ class EscalationState(BaseState):
         
         if state_context.error or not state_context.decision_result:
             from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
+            disagreement_points, data_gaps = RevisionState._build_escalation_summary(state_context.reports)
+            sif = state_context.sif_score
+            alert = (
+                f"ESCALATION | SIF={sif:.2f} | "
+                f"{state_context.error or 'Consensus loop failed.'} | "
+                f"Disputed: {'; '.join(disagreement_points) or 'see reports'} | "
+                f"Data needed: {'; '.join(data_gaps) or 'none identified'}"
+            )
             state_context.decision_result = ConsensusResult(
                 decision=ConsensusDecision.ESCALATE,
                 rounds_taken=state_context.round_num,
                 arbiter_reasoning=state_context.error or "Unknown error occurred.",
-                human_alert_message=f"CRITICAL: {state_context.error or 'The consensus loop failed to complete.'}",
-                physics_confidence=state_context.physics_confidence
+                human_alert_message=alert,
+                physics_confidence=state_context.physics_confidence,
+                disagreement_points=disagreement_points,
+                data_gaps=data_gaps,
             )
 
         # Update reputations (even for escalation, we align based on caught risks)

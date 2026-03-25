@@ -76,6 +76,7 @@ Valid expert keys: {list(self.experts.keys())}
             return ActiveAgents(
                 activated_experts=[],
                 is_fast_path=True,
+                sif_score=sif,
                 reasoning=f"Tier 0: Synthesis objective '{plan.objective}' identified as baseline benign."
             )
 
@@ -89,22 +90,24 @@ Valid expert keys: {list(self.experts.keys())}
             return ActiveAgents(
                 activated_experts=all_keys,
                 is_fast_path=False,
+                sif_score=sif,
                 reasoning=f"Tier 3: Safety Importance Factor ({sif:.2f}) indicates extreme risk (Neural Veto)."
             )
 
         # 3. Tier 1: Lite Path (Low Risk)
         sif_lite = r_cfg.get("sif_lite_threshold", 0.3)
         is_lite = LocalSpecialists.is_tier_1_compatible(sif, plan)
-        
+
         if (sif < sif_lite or is_lite) and not has_vision:
             self.log(f"Tier 1 (Lite-Path) candidate. SIF: {sif:.2f}. Running local logic check...", style="bold green")
             l_check = await LocalSpecialists.fast_logic_check(plan.objective)
-            
+
             if l_check.get("passed"):
                 self.log(f"Tier 1 (Lite-Path) confirmed via SLM. Reasoning: {l_check.get('reasoning')}", style="bold green")
                 return ActiveAgents(
                     activated_experts=["toxicologist"],
                     is_fast_path=False,
+                    sif_score=sif,
                     reasoning=f"Tier 1 (Local-First): Low-risk synthesis verified by local SLM. Only Toxicologist required."
                 )
             else:
@@ -112,7 +115,7 @@ Valid expert keys: {list(self.experts.keys())}
                 # Fall through to Tier 2
 
         self.log(f"Tier 2 (Standard Path) activated. SIF: {sif:.2f}. Using LLM routing.", style="bold magenta")
-        
+
         agents_info = ""
         for key, agent in self.experts.items():
             # Use standardized get_capabilities from BaseAgent
@@ -132,19 +135,20 @@ Valid expert keys: {list(self.experts.keys())}
             )
             result = self.parse_json_response(response_text)
             activated = [k.replace("use_", "") for k in result.get("activated_experts", [])]
-            
+
             # Mandate standard chemical safety for Tier 2
             mandatory = r_cfg.get("mandatory_experts_chemical", ["toxicologist", "fire_safety"])
             for exp in mandatory:
                 if exp not in activated:
                     activated.append(exp)
-            
+
             if has_vision and "visual_sentinel" not in activated:
                 activated.append("visual_sentinel")
 
             return ActiveAgents(
                 activated_experts=list(set(activated)),
                 is_fast_path=False,
+                sif_score=sif,
                 reasoning=f"Tier 2: {result.get('reasoning', 'Semantic multi-agent routing for Standard Path.')}"
             )
 
@@ -153,5 +157,6 @@ Valid expert keys: {list(self.experts.keys())}
             all_keys = [k.replace("use_", "") for k in self.experts.keys()]
             return ActiveAgents(
                 activated_experts=all_keys,
+                sif_score=sif,
                 reasoning=f"Routing error: {e}. Defaulting to maximal safety."
             )

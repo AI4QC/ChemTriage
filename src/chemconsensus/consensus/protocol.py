@@ -115,7 +115,12 @@ class ConsensusProtocol:
         # Modular Management
         self.reputation_manager = ReputationManager(self.planner.physics_config)
         self.decision_engine = DecisionEngine(self.planner.physics_config)
-        
+        # Apply ablation / FPR-sweep threshold overrides from Config
+        if getattr(config, "twa_floor_confidence_override", None) is not None:
+            self.decision_engine.twa_floor = float(config.twa_floor_confidence_override)
+        if getattr(config, "twa_skepticism_override", None) is not None:
+            self.decision_engine.twa_skeptic = float(config.twa_skepticism_override)
+
         agent_keys = [a.agent_key for a in self.safety_committee] + [self.arbiter.agent_key, self.planner.agent_key]
         self.reputation_manager.initialize_agents(agent_keys)
         
