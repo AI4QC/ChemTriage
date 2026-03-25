@@ -124,7 +124,11 @@ class AgentRegistry:
             diversity_policy: If "ensemble", ensures provider diversity.
         """
         agents = []
-        for k in self._experts:
+        for k, agent_cls in self._experts.items():
+            # Meta-agents (IS_META_AGENT=True) are post-processing steps invoked
+            # directly by the engine, not committee members that run in parallel.
+            if getattr(agent_cls, "IS_META_AGENT", False):
+                continue
             try:
                 agent = self.create_expert(k, config)
                 agents.append(agent)

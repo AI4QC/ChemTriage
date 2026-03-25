@@ -38,7 +38,15 @@ logger = logging.getLogger(__name__)
 
 
 class InconsistencyCheckerAgent(BaseAgent):
-    """Cross-examines all committee reports and flags logical contradictions."""
+    """Cross-examines all committee reports and flags logical contradictions.
+
+    This is a META-AGENT: it is NOT part of the parallel safety committee round.
+    It runs serially after all committee reports are collected (see ReviewState
+    in engine.py). Marking IS_META_AGENT=True prevents it from being included
+    in the standard committee member list returned by AgentRegistry.get_all_experts().
+    """
+
+    IS_META_AGENT: bool = True
 
     PROMISED_CAPABILITIES = [
         "cross_agent_consistency",
