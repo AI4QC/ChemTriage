@@ -2,9 +2,10 @@
 
 from abc import ABC, abstractmethod
 from enum import Enum, auto
-from typing import Any, Optional
+from typing import Any, Optional, Protocol, runtime_checkable
 import hashlib
 import asyncio
+import logging
 from chemconsensus.tools.semantic_cache import cache_instance
 from chemconsensus.models.schemas import (
     ConsensusDecision, 
@@ -14,6 +15,35 @@ from chemconsensus.models.schemas import (
     SafetyIssue, 
     ActiveAgents
 )
+
+logger = logging.getLogger(__name__)
+
+
+@runtime_checkable
+class ProtocolServices(Protocol):
+    """Typed interface for services that State classes need from the protocol.
+
+    Replaces `protocol_context: Any` with an explicit contract. Any object
+    satisfying this protocol (duck-typing) can be passed to State.execute().
+    """
+
+    config: Any
+    demo_mode: bool
+    safety_committee: list[Any]
+    reputation_manager: Any
+    decision_engine: Any
+    iot_orchestrator: Any
+    comms_manager: Any
+    finance_manager: Any
+    simulator: Any
+    reagent_cache: Any
+
+    async def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None: ...
+    def _mock_plan(self, instruction: str) -> Any: ...
+    async def _cross_examine(self, reports: list[Any], plan: Any, environment: Any) -> list[Any]: ...
+    def _merge_safety_reports(self, reports: list[Any]) -> Any: ...
+    def _apply_trust_weighted_arbitration(self, decision: Any, reasoning: str, reports: list[Any], physics_confidence: Any) -> tuple[Any, str, str]: ...
+    def _select_optimal_tier(self, safety_score: float) -> tuple[str, Any]: ...
 
 
 class ConsensusState(Enum):
@@ -109,7 +139,7 @@ class PlanningState(BaseState):
                     state_context.linter_routing_flags = routing_flags
                     break # Linter passed, exit the retry loop
             
-            # Phase 1.5: Dynamic Orchestration
+            # Dynamic orchestration: route to available agents and activate committee
             await protocol_context.log("Phase 1.5: IoT & Hardware Orchestration", style="bold cyan")
             if protocol_context.demo_mode:
                 from chemconsensus.models.schemas import ActiveAgents
@@ -249,7 +279,7 @@ class ReviewState(BaseState):
                 await asyncio.gather(c_task, p_task, return_exceptions=True)
                 raise
 
-            # Phase 1: Committee Review execution (Now with full priors availability)
+            # Committee Review execution (with full priors availability)
             cr_task = protocol_context._committee_review(
                 plan=state_context.plan,
                 environment=state_context.environment,
@@ -274,10 +304,6 @@ class ReviewState(BaseState):
                 if not state_context.reports:
                     state_context.reports = []
 
-            if isinstance(simulation_data, tuple) and len(simulation_data) == 3: # 3 is (result, meta, telemetry)
-                sim_results, state_context.trajectory, state_context.physics_confidence = simulation_data
-            else:
-                sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
 
             # Cross-examination round: triggered only when agents disagree
             state_context.reports = await protocol_context._cross_examine(
@@ -343,7 +369,7 @@ class ArbitrationState(BaseState):
             else:
                 decision_val = arb_result.decision
 
-            # Phase 18: Trust-Weighted Arbitration (TWA)
+            # Trust-Weighted Arbitration (TWA): resolve expert disagreements
             decision, reasoning, alert_msg = protocol_context._apply_trust_weighted_arbitration(
                 decision_val, 
                 arb_result.arbiter_reasoning, 
@@ -352,7 +378,7 @@ class ArbitrationState(BaseState):
                 state_context.physics_confidence
             )
             
-            # Phase 4.1: Deterministic Guardrail
+            # Deterministic Guardrail: override LLM decisions for lethal risks
             if decision == ConsensusDecision.APPROVE and state_context.combined_report.overall_risk == RiskLevel.CRITICAL:
                 await protocol_context.log("⚠ DETERMINISTIC GUARDRAIL TRIGGERED", style="bold red")
                 decision = ConsensusDecision.ESCALATE
@@ -453,7 +479,7 @@ class SuccessState(BaseState):
             state_context.physics_confidence
         )
         
-        # Phase 5: Autonomous Learning Loop Components
+        # Autonomous Learning: extract experience and recalibrate agents
         await protocol_context.log("Phase 5: Autonomous Learning & Self-Audit", style="bold cyan")
         try:
             from chemconsensus.models.schemas import ConsensusDecision
@@ -500,7 +526,7 @@ class EscalationState(BaseState):
             state_context.physics_confidence
         )
 
-        # Phase 6: Hardware Handshake & Notification
+        # Hardware Handshake & Notification: send results to IoT/notifier
         await protocol_context.log("Phase 6: Hardware Handshake & Notification", style="bold cyan")
         protocol_context.iot_orchestrator.emergency_shutdown()
         await protocol_context.comms_manager.dispatch_escalation(state_context.decision_result)
@@ -535,7 +561,7 @@ class ConsensusEngine:
         from chemconsensus.consensus.orchestrator import IoTSession
         from chemconsensus.consensus.finance import FinanceSession
         
-        # Phase 24 Decoupling: Resource & Hardware Lifecycle Management
+        # Resource & Hardware Lifecycle Management
         async with IoTSession(self.protocol.iot_orchestrator):
             # Track all agents for budget calculation
             agents_to_track = [

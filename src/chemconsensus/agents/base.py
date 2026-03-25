@@ -14,7 +14,15 @@ import os
 import re
 import httpx
 from json_repair import repair_json
-from openai import AsyncOpenAI, APIConnectionError, APITimeoutError, RateLimitError
+try:
+    from openai import AsyncOpenAI, APIConnectionError, APITimeoutError, RateLimitError
+    OPENAI_AVAILABLE = True
+except ImportError:
+    AsyncOpenAI = None  # type: ignore[assignment,misc]
+    APIConnectionError = Exception  # type: ignore[assignment,misc]
+    APITimeoutError = Exception  # type: ignore[assignment,misc]
+    RateLimitError = Exception  # type: ignore[assignment,misc]
+    OPENAI_AVAILABLE = False
 try:
     import anthropic
 except ImportError:
@@ -134,12 +142,8 @@ class BaseAgent(ABC):
 
     def _to_str(self, val: Any) -> str:
         """Robustly convert a value to a string, handling MagicMock and PathLike objects."""
-        if val is None:
-            return ""
-        # Handle MagicMock and other non-standard types by stringifying
-        if not isinstance(val, (str, bytes)):
-            return str(val)
-        return val
+        from chemconsensus.utils import to_str
+        return to_str(val)
 
     def _get_agent_config(self) -> Any:
         """Resolve specific config for this agent instance."""
@@ -150,10 +154,16 @@ class BaseAgent(ABC):
         target_url = self._to_str(base_url or self.config.base_url)
         target_key = self._to_str(api_key or self.config.api_key)
 
-        kwargs: dict[str, Any] = {"api_key": target_key, "timeout": 60.0}
+        kwargs: dict[str, Any] = {"timeout": 60.0}
+        
+        if target_key:
+            kwargs["api_key"] = target_key
         if target_url:
             kwargs["base_url"] = target_url
 
+        if AsyncOpenAI is None:
+            raise AgentError("openai SDK not installed. Please `pip install chemconsensus[llm]`.")
+            
         return AsyncOpenAI(**kwargs)
 
     def _format_priors(
@@ -184,11 +194,21 @@ class BaseAgent(ABC):
             return "\n".join(context_parts)
         return ""
 
-    def _get_async_anthropic_client(self, api_key: str | None = None) -> Any:
+    def _get_async_anthropic_client(self, base_url: str | None = None, api_key: str | None = None) -> Any:
         """Get or create an Async Anthropic client."""
         if anthropic is None:
-            raise AgentError("anthropic SDK not installed. Please `pip install anthropic`.")
-        return anthropic.AsyncAnthropic(api_key=self._to_str(api_key or self.config.api_key), timeout=60.0)
+            raise AgentError("anthropic SDK not installed. Please `pip install chemconsensus[llm]`.")
+            
+        target_url = self._to_str(base_url or getattr(self.config, 'anthropic_base_url', self.config.base_url))
+        target_key = self._to_str(api_key or self.config.api_key)
+        
+        kwargs: dict[str, Any] = {"timeout": 60.0}
+        if target_key:
+            kwargs["api_key"] = target_key
+        if target_url:
+            kwargs["base_url"] = target_url
+            
+        return anthropic.AsyncAnthropic(**kwargs)
 
     async def acall_llm(
         self,
@@ -232,6 +252,7 @@ class BaseAgent(ABC):
                 model=target_model,
                 temperature=target_temp,
                 api_key=target_key,
+                base_url=target_url,
                 max_retries=max_retries if max_retries is not None else self.config.llm_max_retries,
             )
 
@@ -316,11 +337,12 @@ class BaseAgent(ABC):
         model: str,
         temperature: float,
         api_key: str,
+        base_url: str = "",
         max_tokens: int = 4096,
         max_retries: int = 3,
     ) -> str:
         """Call Anthropic Claude API async with specific instance settings."""
-        client = self._get_async_anthropic_client(api_key=api_key)
+        client = self._get_async_anthropic_client(base_url=base_url, api_key=api_key)
 
         last_error: Exception | None = None
         for attempt in range(max_retries + 1):
@@ -542,7 +564,7 @@ class BaseAgent(ABC):
         max_retries: int,
     ) -> str:
         if genai is None:
-            raise AgentError("google-genai SDK not installed.")
+            raise AgentError("google-genai SDK not installed. Please `pip install chemconsensus[llm]`.")
         api_key = getattr(self.config, "google_api_key", self.config.api_key)
         client = genai.Client(api_key=api_key)
 

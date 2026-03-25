@@ -246,7 +246,7 @@ class ConsensusProtocol:
         else:
             await self.log("✅ System Health Check Passed.", style="bold green")
 
-        if environment == None:
+        if environment is None:
             environment = EnvironmentContext(
                 humidity_percent=self.config.lab_humidity,
                 temperature_celsius=self.config.lab_temperature,
