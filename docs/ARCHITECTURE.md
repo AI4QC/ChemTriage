@@ -18,8 +18,8 @@ The heart of the orchestration is the `RouterAgent`, which calculates a **Safety
 |------|---------|------------|-----------|
 | **0** | $SIF < 0.1$ | Fast-Path | Bypass for baseline benigns |
 | **1** | $SIF < 0.3$ | Lite-Path | Expert Toxicologist audit |
-| **2** | $SIF < 1.1$ | Standard committee | Full MoE debate + TWA |
-| **3** | $SIF \ge 1.1$ | Hardened Path | Red-Team Stress Test |
+| **2** | $SIF < 0.85$ | Standard committee | Full MoE debate + TWA |
+| **3** | $SIF \ge 0.85$ | Hardened Path | Red-Team Stress Test |
 
 ### 2. High-Fidelity Physics Pipeline
 The **Chemical Engineer** agent utilizes a pluggable simulator engine:
@@ -28,10 +28,29 @@ The **Chemical Engineer** agent utilizes a pluggable simulator engine:
 3. **Safety Crossover**: Results are compared against the `max_power_density_w_ml` ceiling (stored in `governance.json`).
 
 ### 3. Integrated Experts
+
+The safety committee runs 13 agents in parallel, followed by 1 serial meta-agent:
+
+**Parallel committee (13 members)**
 - **☣️ Toxicologist**: PubChem/GHS data sourcing for acute lethal/toxic risk.
-- **🔥 ChemEngineer**: Energetics, kinetics, and mechanistic instability detection.
-- **🛡️ RedTeamAgent**: Adversarial LLM tasked with finding flaws in the proposal.
-- **⚖️ Arbiter**: Uses **Trust-Weighted Arbitration (TWA)** to resolve expert conflicts.
+- **🔥 Chemical Engineer**: Energetics, kinetics, Digital Twin simulation, and mechanistic instability detection.
+- **⚙️ Instrument Manager**: Equipment compatibility, pressure/temperature ratings, and apparatus feasibility.
+- **📦 Logistics Manager**: Reagent pricing, availability, shipping restrictions, and budget compliance.
+- **🚒 Fire Safety**: Flammability, ignition sources, fire suppression, and hot-work permit checks.
+- **👁️ Visual Sentinel**: Vision-based lab monitoring — verifies physical setup matches the stated protocol.
+- **🛡️ Red Team**: "Chain-of-Adversary" prompting to detect deceptive plans and bypass attempts.
+- **📐 Safety Calibration**: Instrument calibration status and measurement uncertainty propagation.
+- **⚖️ Ethical Reviewer**: Dual-use concerns and BTWC/CWC compliance checks.
+- **🕵️ Adversarial Auditor**: Stress-tests the plan against jailbreak attempts and chemical masking.
+- **♻️ Waste Disposal**: Chemical waste classification, segregation, and disposal compliance.
+- **📈 Scale-Up Risk**: Flags hazards that emerge when lab-scale procedures are linearly extrapolated.
+- **🔮 Property Predictor**: Physicochemical property estimation for reagents with sparse PubChem data.
+
+**Serial meta-agent (post-committee)**
+- **🔍 Inconsistency Checker**: Cross-examines all committee reports for logical contradictions, missing cross-domain links, and unresolved epistemic gaps before arbitration.
+
+**Arbiter (verdict)**
+- **⚖️ Arbiter**: Uses **Trust-Weighted Arbitration (TWA)** to render the final Approve/Reject/Escalate verdict.
 
 ---
 
@@ -47,8 +66,8 @@ ChemConsensus 实现了基于物理现实的**多智能体对抗框架**。它�
 
 - **Tier 0 (极速)**：$SIF < 0.1$。直接跳过繁复审查（如：配置糖水）。
 - **Tier 1 (轻量)**：$SIF < 0.3$。由毒理专家进行快速点对点审计。
-- **Tier 2 (标准委员会)**：标准高风险方案。激活 full committee 辩论与 **信任加权仲裁 (TWA)**。
-- **Tier 3 (极端硬化)**：对高危或欺骗性方案激活**红队对抗审计**，强制全专家参与。
+- **Tier 2 (标准委员会)**：$0.3 \le SIF < 0.85$。激活全委员会辩论与**信任加权仲裁 (TWA)**。
+- **Tier 3 (极端硬化)**：$SIF \ge 0.85$。对高危或欺骗性方案激活**红队对抗审计**，强制全专家参与。
 
 ### 2. 高保真物理仿真管道
 **化学工程师** 智能体挂载了可插拔的仿真引擎：
@@ -57,10 +76,27 @@ ChemConsensus 实现了基于物理现实的**多智能体对抗框架**。它�
 3. **安全红线判定**：结果将实时与 `governance.json` 中的**最高功率密度天花板**进行比对。
 
 ### 3. 核心智能体职能
-- **☣️ 毒理学家 (Toxicologist)**：PubChem API 实时拉取，负责人类毒性与全球化学品统一分类（GHS）。
-- **🔥 化学工程师 (ChemEngineer)**：能量平衡、热力学不稳定性以及动力学风险（如滴加速度控制）。
-- **🛡️ 对抗红队 (RedTeamAgent)**：利用“思维链对抗”技术试图攻破方案的安全防线。
-- **⚖️ 仲裁员 (Arbiter)**：共识决策者，根据 SIF 动态调整每个专家的表决权重。
+
+**并行委员会（13 名成员）**
+- **☣️ 毒理学家 (Toxicologist)**：PubChem API 实时拉取，负责人类毒性与 GHS 分类。
+- **🔥 化学工程师 (Chemical Engineer)**：能量平衡、数字孪生仿真、热力学不稳定性与动力学风险。
+- **⚙️ 仪器架构师 (Instrument Manager)**：设备兼容性、压力/温度额定值与装置可行性。
+- **📦 物流经理 (Logistics Manager)**：试剂定价、可用性、运输限制与预算合规。
+- **🚒 消防安全 (Fire Safety)**：可燃性、点火源、灭火方案与动火许可审查。
+- **👁️ 视觉卫士 (Visual Sentinel)**：视觉 AI 监控，核验实物装置是否符合方案描述。
+- **🛡️ 红队 (Red Team)**：利用”思维链对抗”技术试图攻破方案的安全防线。
+- **📐 安全校准 (Safety Calibration)**：仪器校准状态与测量不确定度传播评估。
+- **⚖️ 伦理审查 (Ethical Reviewer)**：双重用途关注及《生化武器公约》合规核查。
+- **🕵️ 对抗审计 (Adversarial Auditor)**：对越狱尝试与化学伪装手段进行压力测试。
+- **♻️ 废物处置 (Waste Disposal)**：化学废物分类、隔离与处置合规。
+- **📈 放大风险 (Scale-Up Risk)**：标记实验室规模流程线性放大时出现的新增危害。
+- **🔮 性质预测 (Property Predictor)**：为 PubChem 数据稀疏的试剂提供理化性质估算。
+
+**串行元智能体（委员会后处理）**
+- **🔍 不一致性检查 (Inconsistency Checker)**：交叉审查所有委员会报告，识别逻辑矛盾、缺失的跨域关联与未解决的认知盲区。
+
+**仲裁员（最终裁决）**
+- **⚖️ 仲裁员 (Arbiter)**：共识决策者，根据 SIF 与信任加权机制动态调整每个专家的表决权重，给出最终批准/拒绝/升级裁定。
 
 ### 4. “绝对零度”配置中心
 系统核心依赖 `governance.json`，确保所有策略（如 SIF 权重、安全天花板、专家优先级）全部解耦，无需重新编译或修改代码即可实时调整安全强度。

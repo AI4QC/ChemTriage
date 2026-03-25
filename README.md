@@ -23,15 +23,16 @@ ChemConsensus provides a **Propose-Critique-Refine** loop to ensure chemical syn
 
 The framework uses a **Dynamic Expert Orchestration** pipeline to balance safety with cost/latency performance:
 
-- **🚦 Adaptive Router (Tiered Routing)**: MoE-inspired orchestration that routes plans through four safety levels based on the **Safety Importance Factor (SIF)**, now augmented by **ChemBERTa Neural Scoring**.
-- **⚖️ Arbiter Agent**: Renders the final verdict (Approve/Reject/Escalate) based on trust-weighted consensus and **Explainable Physics Narratives**.
-- **🛡️ Red-Team Sentinel**: Performs "Chain-of-Adversary" prompting to detect deceptive plans and bypass attempts.
+- **🚦 Adaptive Router (Tiered Routing)**: MoE-inspired orchestration that routes plans through four safety tiers (SIF < 0.1 / 0.3 / 0.85 / ≥ 0.85) based on the **Safety Importance Factor (SIF)**, augmented by **ChemBERTa Neural Scoring**.
+- **13 parallel committee agents**: Toxicologist · Chemical Engineer · Instrument Manager · Logistics Manager · Fire Safety · Visual Sentinel · Red Team · Safety Calibration · Ethical Reviewer · Adversarial Auditor · Waste Disposal · Scale-Up Risk · Property Predictor
+- **🔍 Inconsistency Checker** *(serial meta-agent)*: Cross-examines all parallel reports for logical contradictions before arbitration.
+- **⚖️ Arbiter Agent**: Renders the final verdict (Approve/Reject/Escalate) using **Trust-Weighted Arbitration (TWA)** and **Explainable Physics Narratives**.
 
 ---
 
 ## 🔬 "Absolute Zero" Governance
 
-- **MMFF94-Gfn2-xTB Hybrid**: Accurate enthalpy and thermal risk predictions.
+- **Pluggable Physics Backend**: MMFF94 geometry optimisation → semi-empirical Gfn2-xTB or MACE-MP ML force field (via ASE) for enthalpy and thermal risk prediction.
 - **Absolute Zero Principle**: Project is designed with **zero hardcoded safety rules**. All governance ceilings and hazard maps are in [GOVERNANCE_EXPLAINER.md](docs/GOVERNANCE_EXPLAINER.md).
 
 ---
@@ -68,7 +69,7 @@ ChemConsensus 是一个面向自主化学实验室的**多智能体对抗式安�
 
 ### 🔬 高保真物理仿真与“绝对零度”治理
 
-- **MMFF94-Gfn2-xTB 混合引擎**：精准预测反应焓变与热力学风险，配合**可解释物理叙述 (Hazard Narratives)** 提供透明洞察。
+- **可插拔物理后端**：MMFF94 几何优化 → 半经验 Gfn2-xTB 或 MACE-MP 机器学习力场（通过 ASE 统一接口），精准预测反应焓变与热力学风险，配合**可解释物理叙述 (Hazard Narratives)** 提供透明洞察。
 - **绝对零度 (Absolute Zero) 原则**：代码逻辑中**不包含任何硬编码的安全规则**。所有的安全天花板统一通过配置文件进行透明管理。详见 [👑 治理手册](docs/GOVERNANCE_EXPLAINER.zh.md)。
 
 ### 🏆 针对科研人员的本地化文档

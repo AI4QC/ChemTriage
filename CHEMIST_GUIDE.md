@@ -7,7 +7,7 @@ Welcome to ChemConsensus! This guide is designed for experimentalists, lab manag
 
 ## 🧭 What is ChemConsensus?
 
-Think of ChemConsensus as a **Safety Peer-Review Committee** that lives in your computer. When you propose a synthesis plan, eight specialized AI "experts" debate the plan to ensure you don't encounter unexpected explosions, toxic releases, or equipment failures.
+Think of ChemConsensus as a **Safety Peer-Review Committee** that lives in your computer. When you propose a synthesis plan, thirteen specialized AI "experts" debate the plan in parallel to ensure you don't encounter unexpected explosions, toxic releases, or equipment failures. A fourteenth agent then cross-checks their reports for logical inconsistencies before the final verdict is rendered.
 
 Unlike traditional safety checklists, ChemConsensus doesn't just look for keywords; it **understands the chemistry** and **simulates the physics** of your reaction.
 
@@ -15,16 +15,31 @@ Unlike traditional safety checklists, ChemConsensus doesn't just look for keywor
 
 ## 🏛️ Meet the Safety Committee
 
-The committee consists of specialized agents, each with a specific "doctorate" in lab safety:
+The committee consists of specialized agents, each with a specific "doctorate" in lab safety.
 
-- **☣️ The Toxicologist**: Interfaces with **PubChem** and GHS databases. They monitor LD50 values, reactivity profiles, and cumulative toxicity.
-- **🔥 The Chemical Engineer**: The "physics lead." They run the **Digital Twin** simulations to predict temperature spikes (exotherms) and thermal runaway risks.
-- **⚙️ The Instrument Manager**: Knows your lab's equipment. They will flag if you're attempting a high-pressure reaction in a standard round-bottom flask.
-- **📦 The Logistics Manager**: Monitors reagent storage and compatibility. They watch out for "hidden" risks, like storing acids near cyanides.
-- **🛡️ The Red-Team Sentinel**: A "devil's advocate" whose only job is to try and find a way your plan could fail or bypass safety rules.
-- **⚖️ The Ethical Reviewer**: Monitors for dual-use concerns and compliance with international biological/chemical weapon conventions.
+**Parallel committee (all run simultaneously):**
+
+- **☣️ The Toxicologist**: Interfaces with **PubChem** and GHS databases. Monitors LD50 values, reactivity profiles, and cumulative toxicity.
+- **🔥 The Chemical Engineer**: The "physics lead." Runs **Digital Twin** simulations to predict temperature spikes (exotherms) and thermal runaway risks.
+- **⚙️ The Instrument Manager**: Knows your lab's equipment. Flags if you're attempting a high-pressure reaction in a standard round-bottom flask.
+- **📦 The Logistics Manager**: Monitors reagent pricing, availability, and shipping restrictions. Alerts when the estimated procurement cost exceeds your budget.
+- **🚒 The Fire Safety Officer**: Assesses flammability, ignition sources, fire suppression requirements, and hot-work permit compliance.
+- **👁️ The Visual Sentinel**: AI vision layer that verifies you've actually set up the equipment you promised (e.g., "Is there actually an ice bath on the bench?").
+- **🛡️ The Red-Team Sentinel**: A "devil's advocate" whose only job is to find a way your plan could fail or bypass safety rules.
+- **📐 The Safety Calibration Auditor**: Checks whether the instruments involved are within calibration and flags how measurement uncertainty propagates to safety margins.
+- **⚖️ The Ethical Reviewer**: Monitors for dual-use concerns and compliance with BTWC/CWC international conventions.
 - **🕵️ The Adversarial Auditor**: Stress-tests the plan against "jailbreak" attempts or deceptive chemical masking.
-- **⚖️ The Arbiter**: The "Chief Safety Officer." They weigh the opinions of all experts and render the final verdict based on the **Trust-Weighted Consensus**.
+- **♻️ The Waste Disposal Specialist**: Classifies chemical waste streams, checks segregation rules, and verifies disposal compliance.
+- **📈 The Scale-Up Risk Analyst**: Flags hazards that only emerge when lab-scale procedures are linearly extrapolated to larger volumes.
+- **🔮 The Property Predictor**: Estimates physicochemical properties (flash point, boiling point, solubility) for reagents with sparse database coverage.
+
+**Serial meta-agent (runs after the parallel round):**
+
+- **🔍 The Inconsistency Checker**: Cross-examines all committee reports for logical contradictions (e.g., Toxicologist says "low risk" while Fire Safety flags explosive decomposition of the same compound), missing cross-domain links, and unresolved epistemic gaps.
+
+**Verdict:**
+
+- **⚖️ The Arbiter**: The "Chief Safety Officer." Weighs all expert opinions using **Trust-Weighted Consensus** and renders the final Approve / Reject / Escalate verdict.
 
 ---
 
@@ -121,24 +136,19 @@ If your lab is equipped with cameras and microphones, the system provides an act
 
 ---
 
-### 7. 🔗 科学先验与治理 (Scientific Priors & Governance)
+## 🔗 Scientific Grounding (Why It's More Than an LLM)
 
-ChemConsensus 绝非仅依赖 LLM 的“幻觉”进行安全评估。系统在每个审查流程中都会进行 **强制性科学锚定**：
+ChemConsensus does not rely on LLM “intuition” alone. Every review is anchored in two mandatory evidence layers:
 
-1.  **物理机理先验**：自动运行数字孪生模拟（ASE/xTB/MACE），提取反应热、压强变化率和中间体稳定性，将其注入所有专家的提示词中。
-2.  **实验文献先验**：通过 `LiteratureMiner` 工具实时检索学术文献和安全数据库（如 PubChem），提取实验验证的化学性质（如闪点、毒性阈值）作为审查依据。
+1. **Physics priors**: The Digital Twin automatically runs ASE/xTB/MACE simulations and injects the computed ΔH, pressure rise rate, and intermediate stability into every expert's prompt before they respond.
+2. **Literature priors**: `LiteratureMiner` cross-references academic papers and safety databases (PubChem, arXiv, ChemRxiv) to extract experimentally validated properties (flash point, LD50, autoignition temperature) as concrete evidence.
 
 ---
 
-## 🛠️ 资源与治理 (Governance & Resources)
+## 🛠️ Governance & Resources
 
-### 代币计量器 (Token Meter)
-系统侧边栏内置了高精度的代币追踪器，实时显示当前 Session 的 API 消耗与预测成本。
-
-### 方案模板库 (Template Persistence)
-通过安全验证的合成方案可以一键保存为标准模板。这些模板存储在配置指定的 `data/templates` 目录中，确保了实验室流程的标准化与可重复性。
-- **Token Meter**: Displays real-time API cost and token usage in the sidebar.
-- **Template Persistence**: Custom synthesis plans can be saved as "Safety Templates" for rapid reuse and laboratory standardization.
+- **Token Meter**: The Dashboard sidebar displays real-time API token consumption and predicted cost per session, broken down by agent.
+- **Template Persistence**: Approved synthesis plans can be saved as “Safety Templates” stored in `data/templates/` for rapid reuse and laboratory standardization.
 
 ---
 

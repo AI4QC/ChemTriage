@@ -102,7 +102,7 @@ cp deployment/.env.example .env
 ollama serve &
 
 # 启动 Dashboard
-streamlit run src/chemconsensus/dashboard.py
+streamlit run src/chemconsensus/gui/app.py
 
 # 或使用 CLI
 chemconsensus --instruction "合成阿司匹林的方案"
