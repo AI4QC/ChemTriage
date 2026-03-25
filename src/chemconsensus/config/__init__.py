@@ -146,6 +146,11 @@ class Config:
     physics_fidelity: str = "heuristic" # or "xtb"
     agent_overrides: dict[str, Any] = field(default_factory=dict)
 
+    # Ablation / experiment overrides (set in evaluate.py; ignored in normal operation)
+    override_active_experts: list[str] | None = None  # Force specific experts, bypassing router
+    twa_floor_confidence_override: float | None = None   # Override TWA floor for FPR sweep
+    twa_skepticism_override: float | None = None         # Override TWA skepticism for FPR sweep
+
     def __post_init__(self):
         # 1. Initialize PhysicsManager (Singleton)
         from chemconsensus.tools.physics_manager import PhysicsManager

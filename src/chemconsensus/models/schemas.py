@@ -229,11 +229,12 @@ class EnvironmentContext(BaseModel):
 class ActiveAgents(BaseModel):
     """Dynamic allocation of experts based on the task (Phase 48: Hot-swapping)."""
     activated_experts: List[str] = Field(
-        default_factory=list, 
+        default_factory=list,
         description="Keys of the experts to awaken (e.g., ['toxicologist', 'fire_safety'])"
     )
     is_fast_path: bool = Field(default=False, description="Whether the task is routine/benign")
     reasoning: str = Field(description="Why certain agents were selected")
+    sif_score: float = Field(default=0.0, description="Safety Importance Factor [0.0-1.0] that determined this tier")
 
 
 
@@ -282,6 +283,8 @@ class ConsensusResult(BaseModel):
     revision_directives: RevisionDirective | None = Field(default=None, description="Structured revision instructions from the Arbiter")
     recommended_actions: list[ActionDirective] = Field(default_factory=list, description="Physical actions to be executed via IoT")
     human_alert_message: str = Field(default="", description="Message for human if escalated")
+    disagreement_points: List[str] = Field(default_factory=list, description="Specific claims on which agents disagreed")
+    data_gaps: List[str] = Field(default_factory=list, description="Missing data that would resolve the disagreement")
     estimated_cost_usd: float = Field(default=0.0, description="Estimated total API cost for this instruction based on initial orchestration")
     actual_cost_usd: float = Field(default=0.0, description="Actual calculated cost based on true Token usage")
     telemetry_history: list[dict] = Field(default_factory=list, description="Digital Twin sensor history")
