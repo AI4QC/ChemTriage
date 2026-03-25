@@ -17,6 +17,7 @@ from chemconsensus.agents.adversarial_auditor import AdversarialAuditorAgent
 from chemconsensus.agents.waste_disposal import WasteDisposalAgent
 from chemconsensus.agents.scale_up_risk import ScaleUpRiskAgent
 from chemconsensus.agents.property_predictor import PropertyPredictorAgent
+from chemconsensus.agents.inconsistency_checker import InconsistencyCheckerAgent
 
 if TYPE_CHECKING:
     from chemconsensus.agents.base import BaseAgent
@@ -56,6 +57,7 @@ class AgentRegistry:
         self.register("waste_disposal", WasteDisposalAgent)
         self.register("scale_up_risk", ScaleUpRiskAgent)
         self.register("property_predictor", PropertyPredictorAgent)
+        self.register("inconsistency_checker", InconsistencyCheckerAgent)
 
     def register(self, key: str, agent_cls: Type[BaseAgent], capabilities: list[str] | None = None):
         """Register a new expert agent."""

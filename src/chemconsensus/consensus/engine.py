@@ -340,6 +340,30 @@ class ReviewState(BaseState):
                     state_context.reports = []
 
 
+            # Inconsistency cross-check: serial, runs after all parallel reports
+            # are collected. Flags logical contradictions across agent assessments.
+            if state_context.reports and not (
+                state_context.active_agents and state_context.active_agents.is_fast_path
+            ):
+                try:
+                    import json as _json
+                    from chemconsensus.agents.inconsistency_checker import InconsistencyCheckerAgent
+                    checker = InconsistencyCheckerAgent(protocol_context.config)
+                    reports_json = _json.dumps(
+                        [r.model_dump(exclude={"raw_response", "sub_reports"}) for r in state_context.reports],
+                        indent=2,
+                    )
+                    inconsistency_report = await checker.arun(
+                        state_context.plan,
+                        state_context.environment,
+                        previous_reports_json=reports_json,
+                    )
+                    state_context.reports.append(inconsistency_report)
+                except Exception as exc:
+                    await protocol_context.log(
+                        f"[dim]Inconsistency checker skipped: {exc}[/dim]"
+                    )
+
             # Cross-examination round: triggered only when agents disagree
             state_context.reports = await protocol_context._cross_examine(
                 state_context.reports,

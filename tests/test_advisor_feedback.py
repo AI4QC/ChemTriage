@@ -337,4 +337,5 @@ class TestAgentRegistry:
 
         assert "waste_disposal" in keys
         assert "scale_up_risk" in keys
-        assert len(keys) == 13  # 10 original + 2 safety refactor + 1 property predictor
+        assert len(keys) == 14  # 10 original + 2 safety refactor + 1 property predictor + 1 inconsistency checker
+        assert "inconsistency_checker" in keys
