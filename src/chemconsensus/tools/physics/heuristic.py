@@ -35,10 +35,13 @@ class HeuristicSolver(BasePhysicsSolver):
             return 1.0
 
         if not RDKIT_AVAILABLE:
-            return 1.0 # Default stability if RDKit is missing
-            
+            logger.warning("RDKit unavailable — returning conservative stability 0.5")
+            return 0.5
+
         mol = Chem.MolFromSmiles(smiles)
-        if not mol: return 1.0
+        if not mol:
+            logger.warning(f"Invalid SMILES '{smiles}' — returning conservative stability 0.5")
+            return 0.5
         num_atoms = mol.GetNumAtoms()
         min_atoms = int(sim_const.get("heuristic_min_atoms_for_penalty", 5))
         if num_atoms <= min_atoms: return 1.0
