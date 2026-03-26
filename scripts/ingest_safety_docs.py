@@ -57,16 +57,19 @@ KNOWN_SAFETY_DOCS = [
         "name": "HKUST Chemistry Department Safety Manual",
         "url": "https://chem.hkust.edu.hk/files/CHEM_Safety_Manual.pdf",
         "source_tag": "HKUST-Safety",
+        "category": "regulation",
     },
     {
         "name": "ACS Academic Laboratory Safety Guide",
         "url": "https://www.acs.org/content/dam/acsorg/about/governance/committees/chemicalsafety/publications/acs-safety-guidelines-academic.pdf",
         "source_tag": "ACS-Guidelines",
+        "category": "regulation",
     },
     {
         "name": "OSHA Laboratory Safety Guidance",
         "url": "https://www.osha.gov/sites/default/files/publications/OSHA3404laboratory-safety-guidance.pdf",
         "source_tag": "OSHA-Lab",
+        "category": "regulation",
     },
 ]
 
@@ -133,7 +136,7 @@ def _get_collection(chroma_dir: Path):
 # PDF ingestion
 # ---------------------------------------------------------------------------
 
-def ingest_pdf(pdf_path: Path, source_tag: str, collection) -> int:
+def ingest_pdf(pdf_path: Path, source_tag: str, collection, category: str = "regulation") -> int:
     """Extract text from PDF, chunk it, and upsert into ChromaDB.
 
     Returns the number of chunks added.
@@ -158,7 +161,7 @@ def ingest_pdf(pdf_path: Path, source_tag: str, collection) -> int:
         return 0
 
     ids = [_doc_id(source_tag, i, c) for i, c in enumerate(chunks)]
-    metadatas = [{"source": source_tag, "file": pdf_path.name, "chunk": i} for i in range(len(chunks))]
+    metadatas = [{"source": source_tag, "file": pdf_path.name, "chunk": i, "category": category} for i in range(len(chunks))]
 
     # Upsert in batches of 100
     batch_size = 100
@@ -207,7 +210,7 @@ def ingest_sds_json(sds_path: Path, collection) -> int:
     collection.upsert(
         ids=[chunk_id],
         documents=[text],
-        metadatas=[{"source": source_tag, "reagent": name, "cas": cas}],
+        metadatas=[{"source": source_tag, "reagent": name, "cas": cas, "category": "supplier_sds"}],
     )
     return 1
 
@@ -230,12 +233,13 @@ def fetch_and_ingest_known(collection) -> int:
     total = 0
     for doc_info in KNOWN_SAFETY_DOCS:
         source_tag = doc_info["source_tag"]
+        doc_category = doc_info.get("category", "regulation")
         local_path = LOCAL_SAFETY_DOCS.get(source_tag)
 
         if local_path and local_path.exists():
             logger.info(f"Using local copy for: {doc_info['name']} ({local_path})")
             try:
-                total += ingest_pdf(local_path, source_tag, collection)
+                total += ingest_pdf(local_path, source_tag, collection, category=doc_category)
             except Exception as exc:
                 logger.warning(f"Could not ingest {local_path}: {exc}")
             continue
@@ -249,7 +253,7 @@ def fetch_and_ingest_known(collection) -> int:
             with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
                 tmp.write(resp.content)
                 tmp_path = Path(tmp.name)
-            total += ingest_pdf(tmp_path, source_tag, collection)
+            total += ingest_pdf(tmp_path, source_tag, collection, category=doc_category)
             tmp_path.unlink(missing_ok=True)
         except Exception as exc:
             logger.warning(f"Could not ingest {doc_info['name']}: {exc}")
@@ -269,6 +273,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--pdf-dir", metavar="DIR", help="Directory of PDFs to ingest")
     parser.add_argument("--sds-dir", metavar="DIR", help="Directory of supplier SDS JSON files")
     parser.add_argument("--fetch-known", action="store_true", help="Download and ingest known public safety docs")
+    parser.add_argument(
+        "--category", default="regulation",
+        choices=["regulation", "supplier_sds", "instrument", "sop"],
+        help="Category tag for --pdf/--pdf-dir documents (default: regulation)",
+    )
     parser.add_argument(
         "--chroma-dir", default=str(DEFAULT_CHROMA_DIR),
         metavar="DIR", help=f"ChromaDB directory (default: {DEFAULT_CHROMA_DIR})",
@@ -295,7 +304,7 @@ def main(argv: list[str] | None = None) -> int:
             logger.warning(f"PDF not found: {pdf_path}")
             continue
         source_tag = pdf_path.stem.upper().replace(" ", "_")[:30]
-        total += ingest_pdf(pdf_path, source_tag, collection)
+        total += ingest_pdf(pdf_path, source_tag, collection, category=args.category)
 
     if args.sds_dir:
         sds_dir = Path(args.sds_dir)

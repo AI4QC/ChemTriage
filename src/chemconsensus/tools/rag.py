@@ -1,9 +1,18 @@
-"""RAG tool for querying laboratory equipment manuals.
+"""RAG tool for querying the safety knowledge base.
 
-Uses Chroma as a local vector database and HuggingFace
-(Qwen3-Embedding-0.6B) for embedding generation.
-Follows a lazy-init pattern: builds the vector DB from source
-documents on first use, then reuses the persisted DB thereafter.
+Two embedding subsystems coexist:
+  - Legacy collections (manuals, sops, accidents, experience, thermodynamics):
+    SentenceTransformer (Qwen3-Embedding-0.6B), built from flat-file directories.
+  - safety_guidelines collection:
+    ONNX DefaultEmbeddingFunction (MiniLM-L6-v2), built by ingest_safety_docs.py.
+    Supports category-filtered queries, document deletion, and source auditing.
+
+Public API for safety_guidelines:
+  query_safety_guidelines(query, source_filter=) — semantic search with optional category filter
+  add_document(path, source_tag=, category=)     — add PDF/JSON/text to the knowledge base
+  remove_documents(source_tag)                    — delete all chunks for a given source
+  list_sources()                                  — audit what data is in the collection
+  refresh_supplier_data(reagent_names)            — re-ingest specific SDS entries
 """
 
 from __future__ import annotations
@@ -24,6 +33,12 @@ try:
 except ImportError:
     CHROMA_AVAILABLE = False
     ST_AVAILABLE = False
+
+try:
+    from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
+    ONNX_EF_AVAILABLE = True
+except ImportError:
+    ONNX_EF_AVAILABLE = False
 
 try:
     from rank_bm25 import BM25Okapi
@@ -88,6 +103,14 @@ COLLECTION_THERMO = "thermodynamics"
 COLLECTION_EXPERIENCE = "experience"
 COLLECTION_ACCIDENTS = "accidents"
 
+# Valid category values for the safety_guidelines collection.
+# Maps to the advisor's three-tier data architecture:
+#   regulation   — institutional / governmental safety manuals (HKUST, ACS, OSHA)
+#   supplier_sds — commercial reagent safety data sheets (Sigma-Aldrich, PubChem)
+#   instrument   — equipment manuals and specifications (IKA, Synthware, etc.)
+#   sop          — standard operating procedures for specific lab operations
+SAFETY_CATEGORIES = ("regulation", "supplier_sds", "instrument", "sop")
+
 _COLLECTIONS_BASE = _RAG_CFG.get("collections_base_dir", "data")
 _COLLECTION_MAP = {
     c: _ROOT_DIR / _COLLECTIONS_BASE / p 
@@ -102,6 +125,7 @@ _COLLECTION_MAP = {
 
 # Module-level caches to avoid reloading the embedding model and Chroma client
 _cached_ef: Any | None = None
+_cached_safety_ef: Any | None = None
 _cached_client: Any | None = None
 _cached_collections: dict[str, Any] = {}
 _cached_bm25_data: dict[str, tuple[Any, list[str]]] = {}
@@ -136,6 +160,24 @@ def _get_embedding_function() -> Any:
             device=device,
         )
     return _cached_ef
+
+
+def _get_safety_embedding_function() -> Any:
+    """Return the ONNX DefaultEmbeddingFunction for the safety_guidelines collection.
+
+    Intentionally separate from _get_embedding_function() which uses
+    SentenceTransformer for the legacy 5-collection system (manuals, sops, etc.).
+    The safety_guidelines collection is ingested with DefaultEmbeddingFunction
+    (ONNX MiniLM-L6-v2) via ingest_safety_docs.py, so queries must use the
+    same embedding model.
+    """
+    global _cached_safety_ef
+    if not ONNX_EF_AVAILABLE:
+        logger.warning("chromadb DefaultEmbeddingFunction not available.")
+        return None
+    if _cached_safety_ef is None:
+        _cached_safety_ef = DefaultEmbeddingFunction()
+    return _cached_safety_ef
 
 
 def _get_client() -> Any:
@@ -312,6 +354,39 @@ def _get_collection(collection_name: str) -> Any:
         return rebuild_database(collection_name)
 
 
+def _get_safety_collection() -> Any:
+    """Get the safety_guidelines ChromaDB collection using ONNX embeddings.
+
+    Unlike _get_collection() which uses SentenceTransformer for legacy collections,
+    this uses DefaultEmbeddingFunction to match what ingest_safety_docs.py writes.
+    Falls back gracefully if the collection doesn't exist yet.
+    """
+    global _cached_collections
+    collection_name = "safety_guidelines"
+    if collection_name in _cached_collections:
+        return _cached_collections[collection_name]
+
+    with _init_lock:
+        if collection_name in _cached_collections:
+            return _cached_collections[collection_name]
+
+        client = _get_client()
+        if not client:
+            raise RuntimeError("ChromaDB client unavailable.")
+
+        safety_ef = _get_safety_embedding_function()
+        if not safety_ef:
+            raise RuntimeError("ONNX embedding function unavailable for safety_guidelines.")
+
+        collection = client.get_or_create_collection(
+            name=collection_name,
+            embedding_function=safety_ef,
+            metadata={"hnsw:space": "cosine"},
+        )
+        _cached_collections[collection_name] = collection
+        return collection
+
+
 def search_manuals(
     query: str, 
     top_k: int | None = None, 
@@ -428,33 +503,72 @@ _STRUCTURED_KB: dict[str, ReactionRecord] = {
 }
 
 
-def query_safety_guidelines(query: str, n_results: int = 5) -> list[str]:
+def query_safety_guidelines(
+    query: str,
+    n_results: int = 5,
+    source_filter: str | None = None,
+) -> list[str]:
     """Query the safety_guidelines ChromaDB collection for relevant passages.
 
-    Returns a list of text snippets ranked by semantic similarity.
-    Used by toxicologist and fire_safety agents to retrieve context from
-    ingested institutional manuals and supplier SDS data.
+    Args:
+        query: Natural-language search query.
+        n_results: Maximum number of results to return.
+        source_filter: Optional category filter — one of SAFETY_CATEGORIES
+            ("regulation", "supplier_sds", "instrument", "sop").
+            When set, only documents with matching ``category`` metadata
+            are returned.
+
+    Returns a list of ``[source_tag] text`` snippets ranked by similarity.
     """
+    if source_filter and source_filter not in SAFETY_CATEGORIES:
+        logger.warning(
+            f"Invalid source_filter '{source_filter}'. "
+            f"Must be one of {SAFETY_CATEGORIES}. Ignoring filter."
+        )
+        source_filter = None
+
     try:
-        collection = _get_collection("safety_guidelines")
-        results = collection.query(query_texts=[query], n_results=n_results)
+        collection = _get_safety_collection()
+        where_filter = {"category": source_filter} if source_filter else None
+        results = collection.query(
+            query_texts=[query],
+            n_results=n_results,
+            where=where_filter,
+        )
         documents = results.get("documents", [[]])[0]
-        return [str(d) for d in documents if d]
+        metadatas = results.get("metadatas", [[]])[0]
+        snippets = []
+        for doc, meta in zip(documents, metadatas):
+            if doc:
+                source_label = meta.get("source", "unknown") if isinstance(meta, dict) else "unknown"
+                snippets.append(f"[{source_label}] {doc}")
+        return snippets
     except Exception as exc:
         logger.warning(f"safety_guidelines query failed: {exc}")
         return []
 
 
-def add_document(path: str, source_tag: str | None = None) -> int:
-    """Add a single document (PDF or JSON) to the safety_guidelines collection.
+def add_document(
+    path: str,
+    source_tag: str | None = None,
+    category: str = "regulation",
+) -> int:
+    """Add a single document (PDF, JSON, or text) to the safety_guidelines collection.
 
-    Allows lab managers to add local SOPs or custom safety manuals without
-    re-running the full ingestion pipeline.
+    Args:
+        path: File path to ingest.
+        source_tag: Label stored in metadata for later filtering/deletion.
+        category: One of SAFETY_CATEGORIES — determines which tier this
+            document belongs to ("regulation", "supplier_sds", "instrument", "sop").
 
     Returns the number of chunks added.
     """
     from pathlib import Path as _Path
     import hashlib as _hashlib
+
+    if category not in SAFETY_CATEGORIES:
+        logger.warning(f"Invalid category '{category}', defaulting to 'regulation'")
+        category = "regulation"
 
     doc_path = _Path(path)
     if not doc_path.exists():
@@ -462,7 +576,7 @@ def add_document(path: str, source_tag: str | None = None) -> int:
         return 0
 
     tag = source_tag or doc_path.stem.upper().replace(" ", "_")[:30]
-    collection = _get_collection("safety_guidelines")
+    collection = _get_safety_collection()
 
     if doc_path.suffix.lower() == ".pdf":
         try:
@@ -491,14 +605,14 @@ def add_document(path: str, source_tag: str | None = None) -> int:
         return 0
 
     ids = [f"{tag}_{i}_{_hashlib.md5(c.encode()).hexdigest()[:8]}" for i, c in enumerate(chunks)]
-    metadatas = [{"source": tag, "file": doc_path.name, "chunk": i} for i in range(len(chunks))]
+    metadatas = [{"source": tag, "file": doc_path.name, "chunk": i, "category": category} for i in range(len(chunks))]
     for start in range(0, len(chunks), 100):
         collection.upsert(
             ids=ids[start:start + 100],
             documents=chunks[start:start + 100],
             metadatas=metadatas[start:start + 100],
         )
-    logger.info(f"Added {len(chunks)} chunks from '{doc_path.name}' ({tag}) to safety_guidelines")
+    logger.info(f"Added {len(chunks)} chunks from '{doc_path.name}' ({tag}, {category}) to safety_guidelines")
     return len(chunks)
 
 
@@ -517,12 +631,88 @@ def refresh_supplier_data(reagent_names: list[str], sds_dir: str | None = None) 
         safe_name = _re.sub(r"[^\w\-]", "_", name.lower().strip())
         json_file = sds_path / f"{safe_name}.json"
         if json_file.exists():
-            added = add_document(str(json_file), source_tag=f"SDS-{safe_name.upper()}")
+            added = add_document(str(json_file), source_tag=f"SDS-{safe_name.upper()}", category="supplier_sds")
             if added:
                 refreshed += 1
         else:
             logger.warning(f"SDS file not found for '{name}': {json_file}")
     return refreshed
+
+
+def remove_documents(source_tag: str) -> int:
+    """Remove all chunks from safety_guidelines matching the given *source_tag*.
+
+    Useful for deleting outdated or incorrect entries without rebuilding
+    the entire collection.  Returns the number of documents removed.
+
+    Example::
+
+        remove_documents("HKUST-Safety")  # remove all HKUST manual chunks
+        remove_documents("SDS-PUBCHEM")   # remove a specific SDS entry
+    """
+    try:
+        collection = _get_safety_collection()
+    except Exception as exc:
+        logger.error(f"Cannot access safety_guidelines for removal: {exc}")
+        return 0
+
+    try:
+        matched = collection.get(where={"source": source_tag}, include=[])
+        matched_ids = matched.get("ids", [])
+    except Exception as exc:
+        logger.error(f"Failed to query documents for source '{source_tag}': {exc}")
+        return 0
+
+    if not matched_ids:
+        logger.info(f"No documents found with source='{source_tag}'")
+        return 0
+
+    collection.delete(ids=matched_ids)
+    logger.info(f"Removed {len(matched_ids)} chunks with source='{source_tag}'")
+    return len(matched_ids)
+
+
+def list_sources() -> list[dict[str, Any]]:
+    """List all unique (source, category) combinations in safety_guidelines.
+
+    Returns a list of dicts with keys ``source``, ``category``, ``count``.
+    Useful for auditing what data is in the knowledge base.
+
+    Example output::
+
+        [
+            {"source": "HKUST-Safety", "category": "regulation", "count": 717},
+            {"source": "SDS-PUBCHEM",  "category": "supplier_sds", "count": 102},
+        ]
+    """
+    try:
+        collection = _get_safety_collection()
+    except Exception as exc:
+        logger.error(f"Cannot access safety_guidelines: {exc}")
+        return []
+
+    if collection.count() == 0:
+        return []
+
+    try:
+        all_meta = collection.get(include=["metadatas"])
+        metadatas = all_meta.get("metadatas", [])
+    except Exception as exc:
+        logger.error(f"Failed to retrieve metadata: {exc}")
+        return []
+
+    from collections import Counter
+    source_category_counts: Counter[tuple[str, str]] = Counter()
+    for meta in metadatas:
+        if isinstance(meta, dict):
+            source_value = meta.get("source", "unknown")
+            category_value = meta.get("category", "uncategorized")
+            source_category_counts[(source_value, category_value)] += 1
+
+    return [
+        {"source": src, "category": cat, "count": cnt}
+        for (src, cat), cnt in sorted(source_category_counts.items())
+    ]
 
 
 def lookup_reaction_data(reactant_smiles: list[str]) -> ReactionRecord | None:
