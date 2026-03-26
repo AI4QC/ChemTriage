@@ -26,7 +26,7 @@ The framework uses a **Dynamic Expert Orchestration** pipeline to balance safety
 - **🚦 Adaptive Router (Tiered Routing)**: MoE-inspired orchestration that routes plans through four safety tiers (SIF < 0.1 / 0.3 / 0.85 / ≥ 0.85) based on the **Safety Importance Factor (SIF)**, augmented by **ChemBERTa Neural Scoring**.
 - **13 parallel committee agents**: Toxicologist · Chemical Engineer · Instrument Manager · Logistics Manager · Fire Safety · Visual Sentinel · Red Team · Safety Calibration · Ethical Reviewer · Adversarial Auditor · Waste Disposal · Scale-Up Risk · Property Predictor
 - **🔍 Inconsistency Checker** *(serial meta-agent)*: Cross-examines all parallel reports for logical contradictions before arbitration.
-- **⚖️ Arbiter Agent**: Renders the final verdict (Approve/Reject/Escalate) using **Trust-Weighted Arbitration (TWA)** and **Explainable Physics Narratives**.
+- **⚖️ Arbiter Agent**: Renders the final verdict (Approve/Reject/Escalate) using **Trust-Weighted Arbitration (TWA)** coupled with a deterministic **SafetyScoreCard** that triggers Human-in-the-Loop (HITL) manual intervention if quantitative physical or toxicological redlines are crossed.
 
 ---
 
@@ -49,16 +49,11 @@ The RAG pipeline provides agents with grounded safety context from three tiers o
 | `sop` | Standard operating procedures | Fume hood SOP, fire response |
 
 ```bash
-# Populate the knowledge base (one-time setup)
-uv run python scripts/ingest_safety_docs.py --fetch-known --sds-dir data/supplier_sds/
+# Populate the supplier SDS knowledge base
+uv run python scripts/scrape_supplier_sds.py --reagents "acetone,ethanol,toluene"
 
-# Add your own lab's documents
-uv run python scripts/ingest_safety_docs.py --pdf your_lab_manual.pdf --category regulation
-uv run python scripts/ingest_safety_docs.py --pdf IKA_manual.pdf --category instrument
-
-# Add more reagents
-uv run python scripts/scrape_supplier_sds.py --reagents "new_reagent_1,new_reagent_2"
-uv run python scripts/ingest_safety_docs.py --sds-dir data/supplier_sds/
+# Build the institutional SOP and manual vector database
+uv run python scripts/build_sop_db.py --pdf-dir data/docs/
 ```
 
 Programmatic API: `query_safety_guidelines()`, `add_document()`, `remove_documents()`, `list_sources()` — see [tools/rag.py](src/chemconsensus/tools/rag.py).

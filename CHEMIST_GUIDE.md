@@ -39,8 +39,8 @@ The committee consists of specialized agents, each with a specific "doctorate" i
 
 **Verdict:**
 
-- **⚖️ The Arbiter**: The "Chief Safety Officer." Weighs all expert opinions using **Trust-Weighted Consensus** and renders the final Approve / Reject / Escalate verdict.
-
+- **⚖️ The Arbiter**: The "Chief Safety Officer." Weighs all expert opinions using **Trust-Weighted Consensus** and enforces hard safety redlines using a deterministic **SafetyScoreCard**. If mathematical thresholds (e.g., > 0 Critical Issues) are violated, it immediately triggers a **Human-In-The-Loop (HITL)** manual override, preventing LLM hallucinations from approving unsafe actions.
+ 
 ---
 
 ## 🚦 The Triage System: 4-Tier Routing
@@ -77,8 +77,8 @@ graph TD
 
 ChemConsensus doesn't just guess; it simulates. The **Chemical Engineer** agent uses a high-fidelity physics pipeline to understand your reaction:
 
-1. **3D Geometry Optimization (MMFF94)**: The system build a 3D model of your reagents to understand their spatial arrangement.
-2. **Quantum Calculations (xTB/ASE)**: It uses semi-empirical quantum mechanics or high-fidelity **ASE (Atomic Simulation Environment)** with **MACE/Uni-Mol** ML force fields to calculate the actual energy released (**ΔH**).
+1. **3D Geometry Optimization (MMFF94)**: The system build a 3D model of your reagents to understand their spatial arrangement. (The pipeline is fortified with optional RDKit isolation to prevent geometry failures from breaking the workflow).
+2. **Unified Quantum Calculations (ASE)**: A universal **ASE (Atomic Simulation Environment)** core orchestrates semi-empirical quantum mechanics (xTB), high-fidelity **MACE** ML force fields, or DFT to calculate the actual energy released (**ΔH**).
 3. **Power Density Tracking**: It monitors exactly how many **Watts per milliliter** your reaction will generate. If it exceeds your laboratory's cooling capacity (defined in `governance.json`), the plan is rejected.
 4. **Hazard Narratives**: Raw physics data is translated into human-readable insights. Instead of just seeing "T_rise: 150K," you will see: *"CRITICAL: Predicted temperature exceeds solvent boiling point, leading to overpressure."*
 5. **Literature Mining**: Automatically cross-references your plan against academic papers (arXiv, ChemRxiv) and accident reports to anchor critiques in experimental reality.
