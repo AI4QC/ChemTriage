@@ -1,23 +1,24 @@
-"""Scrape Safety Data Sheets (SDS) from major chemical suppliers.
+"""Fetch Safety Data Sheets (SDS) for common lab reagents.
 
-Supported suppliers:
-  - Sigma-Aldrich / MilliporeSigma (sigmaaldrich.com)
-  - Fisher Scientific (fishersci.com)
-  - Alfa Aesar (alfa.com / thermofisher.com)
+Data pipeline (per reagent):
+  1. Try Sigma-Aldrich product page via DuckDuckGo search (optional, often rate-limited)
+  2. Fall back to PubChem PUG REST (CID lookup) + PUG View (full compound record)
+     - Extracts: CAS number, GHS hazard codes, flash point, LD50, handling notes
 
 Output: data/supplier_sds/{reagent_name}.json with the schema:
   {
-    "name": "dimethyl sulfoxide",
-    "supplier": "sigma-aldrich",
-    "cas_number": "67-68-5",
-    "ghs_hazard_codes": ["H315", "H319", "H335"],
-    "signal_word": "Warning",
-    "flash_point_c": 87.0,
-    "ld50_oral_rat_mg_kg": 14500.0,
-    "storage_class": "Flammable liquids",
-    "handling_notes": ["...", "..."],
-    "url": "https://...",
-    "fetched_at": "2026-03-25T..."
+    "name": "acetone",
+    "supplier": "pubchem",
+    "cas_number": "67-64-1",
+    "cid": 180,
+    "ghs_hazard_codes": ["H225", "H319", "H336"],
+    "signal_word": "Danger",
+    "flash_point_c": -18.0,
+    "ld50_oral_rat_mg_kg": null,
+    "storage_class": null,
+    "handling_notes": ["Fireproof. Separated from ...", "..."],
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/180",
+    "fetched_at": "2026-03-26T..."
   }
 
 Usage:
@@ -25,7 +26,7 @@ Usage:
   uv run python scripts/scrape_supplier_sds.py --reagents-file data/reagent_list.txt --out data/supplier_sds/
   uv run python scripts/scrape_supplier_sds.py --top-100 --out data/supplier_sds/
 
-Requires ddgs (DuckDuckGo search) for product page discovery.
+Requires: httpx (for PubChem API); ddgs (optional, for Sigma-Aldrich search).
 """
 
 import argparse
@@ -71,57 +72,195 @@ TOP_100_REAGENTS = [
 
 
 # ---------------------------------------------------------------------------
-# PubChem fallback (always-available, no scraping needed)
+# PubChem PUG View — primary data source
 # ---------------------------------------------------------------------------
 
+def _extract_pug_view_strings(section: dict, *, depth: int = 0) -> list[str]:
+    """Recursively extract all StringWithMarkup values from a PUG View section."""
+    results: list[str] = []
+    if depth > 8:
+        return results
+    for info in section.get("Information", []):
+        value = info.get("Value", {})
+        for swm in value.get("StringWithMarkup", []):
+            text = swm.get("String", "")
+            if text:
+                results.append(text)
+        if "Number" in value:
+            for num in value["Number"]:
+                results.append(str(num))
+    for child in section.get("Section", []):
+        results.extend(_extract_pug_view_strings(child, depth=depth + 1))
+    return results
+
+
+def _find_section(sections: list[dict], heading: str) -> dict | None:
+    """Find a PUG View section by its TOCHeading (case-insensitive)."""
+    heading_lower = heading.lower()
+    for sec in sections:
+        if sec.get("TOCHeading", "").lower() == heading_lower:
+            return sec
+        found = _find_section(sec.get("Section", []), heading)
+        if found:
+            return found
+    return None
+
+
 def _fetch_from_pubchem(reagent_name: str) -> dict | None:
-    """Fetch basic safety data from PubChem as a reliable fallback."""
+    """Fetch comprehensive safety data from PubChem PUG REST + PUG View APIs.
+
+    Extracts CAS number, GHS codes, flash point, LD50, and handling notes
+    from the full compound record rather than just GHS classification.
+    """
     import httpx
 
-    name_enc = reagent_name.replace(" ", "+")
-    url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{name_enc}/JSON"
+    client = httpx.Client(timeout=20)
+
+    # Step 1: Resolve name → CID via PUG REST
+    # PubChem requires %20 encoding, not + for spaces
+    from urllib.parse import quote
+    name_enc = quote(reagent_name, safe="")
+    cid_url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{name_enc}/cids/JSON"
     try:
-        resp = httpx.get(url, timeout=15)
+        resp = client.get(cid_url)
         if resp.status_code != 200:
             return None
-        data = resp.json()
-        compounds = data.get("PC_Compounds", [])
-        if not compounds:
+        cids = resp.json().get("IdentifierList", {}).get("CID", [])
+        if not cids:
             return None
-        cid = compounds[0].get("id", {}).get("id", {}).get("cid")
-        if not cid:
-            return None
+        cid = cids[0]
+    except Exception as exc:
+        logger.warning(f"PubChem CID lookup failed for '{reagent_name}': {exc}")
+        return None
 
-        # Fetch GHS classification
-        ghs_url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/{cid}/JSON?heading=GHS+Classification"
-        ghs_resp = httpx.get(ghs_url, timeout=15)
+    # Step 2: Fetch full PUG View record (contains all safety data)
+    view_url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/{cid}/JSON"
+    try:
+        view_resp = client.get(view_url)
+        if view_resp.status_code != 200:
+            logger.warning(f"PUG View unavailable for CID {cid}")
+            # Fall back to minimal record
+            return {
+                "name": reagent_name.lower(),
+                "supplier": "pubchem",
+                "cas_number": None,
+                "cid": cid,
+                "ghs_hazard_codes": [],
+                "signal_word": "",
+                "flash_point_c": None,
+                "ld50_oral_rat_mg_kg": None,
+                "storage_class": None,
+                "handling_notes": [],
+                "url": f"https://pubchem.ncbi.nlm.nih.gov/compound/{cid}",
+                "fetched_at": datetime.now(timezone.utc).isoformat(),
+            }
+        view_data = view_resp.json()
+    except Exception as exc:
+        logger.warning(f"PUG View fetch failed for CID {cid}: {exc}")
+        return None
+
+    try:
+        top_sections = view_data.get("Record", {}).get("Section", [])
+
+        # --- CAS Number ---
+        cas_number = None
+        cas_sec = _find_section(top_sections, "CAS")
+        if cas_sec:
+            cas_strings = _extract_pug_view_strings(cas_sec)
+            for s in cas_strings:
+                cas_match = re.match(r"\d{2,7}-\d{2}-\d", s)
+                if cas_match:
+                    cas_number = cas_match.group(0)
+                    break
+
+        # --- GHS Classification ---
         hazard_codes: list[str] = []
         signal_word = ""
-        if ghs_resp.status_code == 200:
-            ghs_text = ghs_resp.text
-            hazard_codes = re.findall(r"H\d{3}", ghs_text)
-            hazard_codes = list(dict.fromkeys(hazard_codes))  # deduplicate preserving order
+        ghs_sec = _find_section(top_sections, "GHS Classification")
+        if ghs_sec:
+            ghs_text = json.dumps(ghs_sec)
+            hazard_codes = list(dict.fromkeys(re.findall(r"H\d{3}", ghs_text)))
             sw_match = re.search(r'"(Warning|Danger)"', ghs_text)
             if sw_match:
                 signal_word = sw_match.group(1)
 
-        return {
-            "name": reagent_name.lower(),
-            "supplier": "pubchem",
-            "cas_number": None,
-            "cid": cid,
-            "ghs_hazard_codes": hazard_codes[:10],
-            "signal_word": signal_word,
-            "flash_point_c": None,
-            "ld50_oral_rat_mg_kg": None,
-            "storage_class": None,
-            "handling_notes": [],
-            "url": f"https://pubchem.ncbi.nlm.nih.gov/compound/{cid}",
-            "fetched_at": datetime.now(timezone.utc).isoformat(),
-        }
+        # --- Flash Point ---
+        flash_point = None
+        fp_sec = _find_section(top_sections, "Flash Point")
+        if fp_sec:
+            fp_strings = _extract_pug_view_strings(fp_sec)
+            for s in fp_strings:
+                fp_match = re.search(r"(-?\d+\.?\d*)\s*°?\s*C", s)
+                if fp_match:
+                    flash_point = float(fp_match.group(1))
+                    break
+
+        # --- LD50 ---
+        ld50_oral_rat = None
+        tox_sec = _find_section(top_sections, "Toxicity")
+        if not tox_sec:
+            tox_sec = _find_section(top_sections, "Acute Effects")
+        if tox_sec:
+            tox_text = json.dumps(tox_sec)
+            ld50_matches = re.findall(
+                r"LD50[^:]*?(?:oral|Oral)[^:]*?(?:rat|Rat)[^\"]*?(\d+[\d.]*)\s*mg/kg",
+                tox_text,
+                re.IGNORECASE,
+            )
+            if ld50_matches:
+                ld50_oral_rat = float(ld50_matches[0])
+
+        # --- Storage / Handling ---
+        handling_notes: list[str] = []
+        storage_class = None
+        for heading in ("Storage", "Safe Storage", "Handling and Storage"):
+            store_sec = _find_section(top_sections, heading)
+            if store_sec:
+                store_strings = _extract_pug_view_strings(store_sec)
+                for s in store_strings:
+                    clean = s.strip()
+                    if 20 < len(clean) < 500 and clean not in handling_notes:
+                        handling_notes.append(clean)
+                break
+
+        for heading in ("Cleanup and Disposal", "First Aid Measures", "Fire Fighting Measures"):
+            aux_sec = _find_section(top_sections, heading)
+            if aux_sec:
+                aux_strings = _extract_pug_view_strings(aux_sec)
+                for s in aux_strings:
+                    clean = s.strip()
+                    if 20 < len(clean) < 500 and clean not in handling_notes:
+                        handling_notes.append(clean)
+
+        # Cap handling notes to avoid excessively large JSON files
+        handling_notes = handling_notes[:15]
+
     except Exception as exc:
-        logger.warning(f"PubChem fetch failed for '{reagent_name}': {exc}")
-        return None
+        logger.warning(f"PUG View parsing failed for CID {cid}: {exc}")
+        cas_number = None
+        hazard_codes = []
+        signal_word = ""
+        flash_point = None
+        ld50_oral_rat = None
+        handling_notes = []
+        storage_class = None
+
+    client.close()
+
+    return {
+        "name": reagent_name.lower(),
+        "supplier": "pubchem",
+        "cas_number": cas_number,
+        "cid": cid,
+        "ghs_hazard_codes": hazard_codes[:10],
+        "signal_word": signal_word,
+        "flash_point_c": flash_point,
+        "ld50_oral_rat_mg_kg": ld50_oral_rat,
+        "storage_class": storage_class,
+        "handling_notes": handling_notes,
+        "url": f"https://pubchem.ncbi.nlm.nih.gov/compound/{cid}",
+        "fetched_at": datetime.now(timezone.utc).isoformat(),
+    }
 
 
 # ---------------------------------------------------------------------------
