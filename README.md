@@ -51,9 +51,6 @@ The RAG pipeline provides agents with grounded safety context from three tiers o
 ```bash
 # Populate the supplier SDS knowledge base
 uv run python scripts/scrape_supplier_sds.py --reagents "acetone,ethanol,toluene"
-
-# Build the institutional SOP and manual vector database
-uv run python scripts/build_sop_db.py --pdf-dir data/docs/
 ```
 
 Programmatic API: `query_safety_guidelines()`, `add_document()`, `remove_documents()`, `list_sources()` — see [tools/rag.py](src/chemconsensus/tools/rag.py).
