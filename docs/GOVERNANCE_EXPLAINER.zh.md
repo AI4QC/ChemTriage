@@ -10,7 +10,7 @@
 
 ChemConsensus 遵循安全政策必须“人类可读”且“人类可编辑”的原则。我们避免在软件逻辑中硬编码安全阈值。相反，AI 委员会从外部配置文件中获取其“判断标准”。
 
-### 1. `governance.json`：政策层
+### 1. `governance.yaml`：政策层
 该文件定义了**实验室规则**。通过修改此文件可以调整 AI 智能体的严格程度。
 
 | 参数 | 类型 | 描述 |
@@ -20,10 +20,29 @@ ChemConsensus 遵循安全政策必须“人类可读”且“人类可编辑”
 | `safety_skepticism_level` | 0.0-1.0 | 仲裁员对 Critics（批评者）相对于 Planner（计划者）的信任程度。 |
 | `is_master_mode` | 布尔值 | 如果为 true，则为资深用户放宽一些“琐碎”的警告。 |
 
-### 2. `physics_engine.json`：科学层
+### 2. `governance.yaml` — 决策与声誉配置
+
+`decision_settings` 块将所有信任加权仲裁 (TWA) 阈值外部化：
+
+| 参数 | 默认值 | 描述 |
+|------|--------|------|
+| `twa_floor_confidence` | 0.4 | APPROVE 裁定所需的最低置信度。 |
+| `twa_skepticism_threshold` | 0.7 | 任何 agent 超过此风险阈值时，系统切换为保守模式。 |
+| `blindbox_penalty_factor` | 0.5 | 当 agent 无法审视子步骤时的置信度惩罚。 |
+| `physics_skepticism_trigger` | 0.6 | 触发额外物理怀疑的风险分值。 |
+| `physics_skepticism_boost` | 0.1 | 物理怀疑触发后所需的额外置信度。 |
+
+`reputation_settings` 块配置 agent 声誉追踪：
+
+| 参数 | 描述 |
+|------|------|
+| `initial_reputations` | 每个 agent 的初始声誉值（数据驱动型 agent 起始 110，纯 LLM 型起始 90）。 |
+| `slug_method` | `”hash”`（基于 MD5，防碰撞）或 `”truncate”`（旧版 8 字符截断）。 |
+
+### 3. `physics_engine.json`：科学层
 该文件定义了**物理现实**。它包含系统用于仿真的化学常数和危险基团。
 
-- **SMARTS 危险基团**：定义触发自动“机制性否决”的分子子结构。
+- **SMARTS 危险基团**：定义触发自动”机制性否决”的分子子结构。
 - **焓变基准**：用于反应热检查的参考数据。
 - **冷却系数**：定义您的特定反应釜散热的速度。
 
@@ -37,7 +56,7 @@ ChemConsensus 遵循安全政策必须“人类可读”且“人类可编辑”
 系统采用两者中的**最大值**（或触发“神经否决”）来决定审查层级。
 
 ### 如何调整 SIF 灵敏度
-在 `governance.json` 中，您可以修改不同危险类别 (GHS) 的 **SIF 权重**：
+在 `governance.yaml` 中，您可以修改不同危险类别 (GHS) 的 **SIF 权重**：
 
 - **增加“易燃性 (Flammability)”的权重**：会使系统更容易对涉及大量溶剂的反应触发 Tier 2（全委员会）审查。
 - **降低“复杂性 (Complexity)”的权重**：允许资深化学家对于常规的多步合成绕过全审计。

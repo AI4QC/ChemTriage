@@ -79,7 +79,7 @@ ChemConsensus doesn't just guess; it simulates. The **Chemical Engineer** agent 
 
 1. **3D Geometry Optimization (MMFF94)**: The system build a 3D model of your reagents to understand their spatial arrangement. (The pipeline is fortified with optional RDKit isolation to prevent geometry failures from breaking the workflow).
 2. **Unified Quantum Calculations (ASE)**: A universal **ASE (Atomic Simulation Environment)** core orchestrates semi-empirical quantum mechanics (xTB), high-fidelity **MACE** ML force fields, or DFT to calculate the actual energy released (**ΔH**).
-3. **Power Density Tracking**: It monitors exactly how many **Watts per milliliter** your reaction will generate. If it exceeds your laboratory's cooling capacity (defined in `governance.json`), the plan is rejected.
+3. **Power Density Tracking**: It monitors exactly how many **Watts per milliliter** your reaction will generate. If it exceeds your laboratory's cooling capacity (defined in `governance.yaml`), the plan is rejected.
 4. **Hazard Narratives**: Raw physics data is translated into human-readable insights. Instead of just seeing "T_rise: 150K," you will see: *"CRITICAL: Predicted temperature exceeds solvent boiling point, leading to overpressure."*
 5. **Literature Mining**: Automatically cross-references your plan against academic papers (arXiv, ChemRxiv) and accident reports to anchor critiques in experimental reality.
 
@@ -118,7 +118,7 @@ Think of this as your "Danger Meter":
 The defining feature of ChemConsensus is its **Transparent Governance**. We follow the **Absolute Zero** principle: **No safety rules are hidden in the code.**
 
 Everything the AI uses to judge you is stored in two human-readable files:
-1.  **`governance.json`**: Contains your lab's "Policy"—what temperature is too high, what toxicity level is forbidden, etc.
+1.  **`governance.yaml`**: Contains your lab's "Policy"—what temperature is too high, what toxicity level is forbidden, etc.
 2.  **`physics_engine.json`**: Contains the "Science"—boiling points, explosive motifs (SMARTS patterns), and chemical compatibility matrices.
 
 **You (the chemist) can audit these files at any time to see exactly why the system said "No."**

@@ -78,6 +78,18 @@ uv run streamlit run src/chemconsensus/gui/app.py
 
 # Run an Adversarial Audit
 uv run python -m chemconsensus.evaluate --adversarial
+
+# Run the full experiment suite (ablation, leave-one-out, sensitivity sweep)
+uv run python -m chemconsensus.experiments --demo --output-dir results/
+
+# Validate physics engine against NIST ground truth
+uv run python scripts/calibrate_physics.py --output results/calibration/
+
+# Run adversarial benchmark (50 scenarios)
+uv run python tests/adversarial/benchmark_suite.py --output results/adversarial.json
+
+# Generate publication figures from experiment results
+uv run python scripts/plot_results.py --input-dir results/ --output-dir results/figures/
 ```
 
 ---

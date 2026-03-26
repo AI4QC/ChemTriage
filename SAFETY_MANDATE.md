@@ -38,7 +38,7 @@ To ensure maximum transparency for chemists, we adhere to the **Absolute Zero** 
 > **NO hidden magic numbers.** All safety thresholds used by the AI are externalized into configuration files that YOU can audit.
 
 - **Transparency**: Every time the system flags a "High Risk" exotherm, it is comparing its simulation against the `max_allowed_exotherm_c` value in your lab config.
-- **Auditability**: Before starting a shift, a Safety Officer can review `data/physics/governance.json` to ensure the safety ceilings match the specific volatility of the day's reagents.
+- **Auditability**: Before starting a shift, a Safety Officer can review `data/physics/governance.yaml` to ensure the safety ceilings match the specific volatility of the day's reagents.
 
 ---
 

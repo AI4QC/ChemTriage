@@ -25,7 +25,7 @@ The heart of the orchestration is the `RouterAgent`, which calculates a **Safety
 The **Chemical Engineer** agent utilizes a pluggable simulator engine:
 1. **Geometry Optim**: `MMFF94` force field cleans up proposed step geometries. (Powered by RDKit with fail-safe optional checking to prevent workflow halts).
 2. **Unified ASE Core**: A universal Atomic Simulation Environment (ASE) interface orchestrates semi-empirical `Gfn2-xTB`, `MACE-MP` ML force fields, or DFT to calculate instantaneous enthalpy changes.
-3. **Safety Crossover**: Results are compared against the `max_power_density_w_ml` ceiling (stored in `governance.json`).
+3. **Safety Crossover**: Results are compared against the `max_power_density_w_ml` ceiling (stored in `governance.yaml`).
 
 ### 3. Integrated Experts
 
@@ -73,7 +73,7 @@ ChemConsensus 实现了基于物理现实的**多智能体对抗框架**。它�
 **化学工程师** 智能体挂载了可插拔的仿真引擎：
 1. **几何优化**：使用 `MMFF94` 力场对提议的步骤进行三维构型修正（底层由 RDKit 隔离容错驱动，防止极端构象卡死流水线）。
 2. **统一 ASE 接口**：通过泛化的 ASE (Atomic Simulation Environment) 底座，无缝调度 `Gfn2-xTB`、`MACE-MP` 或底层 DFT 进行瞬时反应焓变与自由能计算。
-3. **安全红线判定**：结果将实时与 `governance.json` 中的**最高功率密度天花板**进行比对。
+3. **安全红线判定**：结果将实时与 `governance.yaml` 中的**最高功率密度天花板**进行比对。
 
 ### 3. 核心智能体职能
 
@@ -99,4 +99,4 @@ ChemConsensus 实现了基于物理现实的**多智能体对抗框架**。它�
 - **⚖️ 仲裁员 (Arbiter)**：共识决策者，根据 SIF 与信任加权机制动态调整每个专家的表决权重。引入 **SafetyScoreCard** 确定性卡点矩阵，一旦触及硬红线直接弹窗触发人类介入（HITL），拒绝大模型幻觉，给出安全的最终批准/拒绝/升级裁定。
 
 ### 4. “绝对零度”配置中心
-系统核心依赖 `governance.json`，确保所有策略（如 SIF 权重、安全天花板、专家优先级）全部解耦，无需重新编译或修改代码即可实时调整安全强度。
+系统核心依赖 `governance.yaml`，确保所有策略（如 SIF 权重、安全天花板、专家优先级）全部解耦，无需重新编译或修改代码即可实时调整安全强度。
