@@ -25,11 +25,20 @@ Usage:
 
 Output: data/chroma_db/safety_guidelines  (ChromaDB persistent collection)
 
-Requires: chromadb, sentence-transformers, pymupdf
+Requires: chromadb (with built-in ONNX MiniLM-L6-v2 embeddings), pymupdf
 Install: uv pip install -e ".[rag]"
 """
 
 from __future__ import annotations
+
+# Must be set before any OpenMP-linked library is imported.
+# On macOS, PyTorch and libomp ship duplicate copies of the OpenMP runtime,
+# causing a segfault when sentence-transformers runs inference.
+# OMP_NUM_THREADS=1 forces single-threaded mode and avoids the conflict.
+import os
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 import argparse
 import hashlib
@@ -45,6 +54,11 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 # Public safety documents with stable URLs
 KNOWN_SAFETY_DOCS = [
     {
+        "name": "HKUST Chemistry Department Safety Manual",
+        "url": "https://chem.hkust.edu.hk/files/CHEM_Safety_Manual.pdf",
+        "source_tag": "HKUST-Safety",
+    },
+    {
         "name": "ACS Academic Laboratory Safety Guide",
         "url": "https://www.acs.org/content/dam/acsorg/about/governance/committees/chemicalsafety/publications/acs-safety-guidelines-academic.pdf",
         "source_tag": "ACS-Guidelines",
@@ -55,6 +69,12 @@ KNOWN_SAFETY_DOCS = [
         "source_tag": "OSHA-Lab",
     },
 ]
+
+# Local copies of known documents (preferred over network download when available)
+LOCAL_SAFETY_DOCS = {
+    "HKUST-Safety": Path(__file__).resolve().parent.parent / "data" / "safety_pdfs" / "hkust_safety_manual.pdf",
+    "ACS-Guidelines": Path(__file__).resolve().parent.parent / "data" / "safety_pdfs" / "acs_safety_guidelines.pdf",
+}
 
 CHROMA_COLLECTION = "safety_guidelines"
 DEFAULT_CHROMA_DIR = Path(__file__).resolve().parent.parent / "data" / "chroma_db"
@@ -98,9 +118,9 @@ def _get_collection(chroma_dir: Path):
         raise RuntimeError("chromadb not installed. Run: uv pip install -e '.[rag]'")
 
     client = chromadb.PersistentClient(path=str(chroma_dir))
-    ef = embedding_functions.SentenceTransformerEmbeddingFunction(
-        model_name="all-MiniLM-L6-v2"
-    )
+    # Use chromadb's built-in ONNX embedding (same MiniLM-L6-v2 model weights,
+    # but runs via ONNX Runtime rather than PyTorch — avoids libomp conflicts on macOS).
+    ef = embedding_functions.DefaultEmbeddingFunction()
     collection = client.get_or_create_collection(
         name=CHROMA_COLLECTION,
         embedding_function=ef,
@@ -197,7 +217,11 @@ def ingest_sds_json(sds_path: Path, collection) -> int:
 # ---------------------------------------------------------------------------
 
 def fetch_and_ingest_known(collection) -> int:
-    """Download known public safety PDFs and ingest them."""
+    """Ingest known public safety PDFs.
+
+    Uses a local copy from LOCAL_SAFETY_DOCS when available; otherwise
+    downloads from the canonical URL so no manual file management is needed.
+    """
     try:
         import httpx
     except ImportError:
@@ -205,6 +229,17 @@ def fetch_and_ingest_known(collection) -> int:
 
     total = 0
     for doc_info in KNOWN_SAFETY_DOCS:
+        source_tag = doc_info["source_tag"]
+        local_path = LOCAL_SAFETY_DOCS.get(source_tag)
+
+        if local_path and local_path.exists():
+            logger.info(f"Using local copy for: {doc_info['name']} ({local_path})")
+            try:
+                total += ingest_pdf(local_path, source_tag, collection)
+            except Exception as exc:
+                logger.warning(f"Could not ingest {local_path}: {exc}")
+            continue
+
         logger.info(f"Downloading: {doc_info['name']}")
         try:
             resp = httpx.get(doc_info["url"], follow_redirects=True, timeout=60)
@@ -214,9 +249,8 @@ def fetch_and_ingest_known(collection) -> int:
             with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
                 tmp.write(resp.content)
                 tmp_path = Path(tmp.name)
-            n = ingest_pdf(tmp_path, doc_info["source_tag"], collection)
+            total += ingest_pdf(tmp_path, source_tag, collection)
             tmp_path.unlink(missing_ok=True)
-            total += n
         except Exception as exc:
             logger.warning(f"Could not ingest {doc_info['name']}: {exc}")
 
