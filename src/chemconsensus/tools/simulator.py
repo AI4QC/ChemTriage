@@ -560,10 +560,14 @@ class ChemicalSimulator:
             for r in reagent_names:
                 smiles = self.parse_smiles(r)
                 if smiles:
-                    mol = Chem.MolFromSmiles(smiles)
-                    if mol:
-                        mols.append(mol)
-                    else:
+                    try:
+                        mol = Chem.MolFromSmiles(smiles)
+                        if mol:
+                            mols.append(mol)
+                        else:
+                            unparsed_reagents.append(r.upper())
+                    except Exception as exc:
+                        logger.warning("RDKit MolFromSmiles threw an exception for '%s': %s", r, exc)
                         unparsed_reagents.append(r.upper())
                 else:
                     unparsed_reagents.append(r.upper())

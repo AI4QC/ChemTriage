@@ -100,31 +100,35 @@ def _smiles_to_atoms(smiles: str) -> Atoms | None:
     if not RDKIT_AVAILABLE or Chem is None or AllChem is None:
         return None
 
-    mol = Chem.MolFromSmiles(smiles)
-    if mol is None:
-        return None
-
-    mol = Chem.AddHs(mol)
-
-    # 3D embedding with ETKDGv3 (best quality), random-coords fallback
-    params = AllChem.ETKDGv3()
-    params.randomSeed = 42
-    if AllChem.EmbedMolecule(mol, params) == -1:
-        if AllChem.EmbedMolecule(mol, randomSeed=42, useRandomCoords=True) == -1:
-            logger.warning("RDKit failed to generate 3D coordinates for: %s", smiles)
+    try:
+        mol = Chem.MolFromSmiles(smiles)
+        if mol is None:
             return None
 
-    # MMFF pre-optimization for a better initial geometry
-    try:
-        AllChem.MMFFOptimizeMolecule(mol)
-    except Exception:
-        pass  # non-critical; raw embed geometry is acceptable
+        mol = Chem.AddHs(mol)
 
-    conf = mol.GetConformer()
-    positions = conf.GetPositions()  # Nx3 numpy array
-    atomic_numbers = [atom.GetAtomicNum() for atom in mol.GetAtoms()]
+        # 3D embedding with ETKDGv3 (best quality), random-coords fallback
+        params = AllChem.ETKDGv3()
+        params.randomSeed = 42
+        if AllChem.EmbedMolecule(mol, params) == -1:
+            if AllChem.EmbedMolecule(mol, randomSeed=42, useRandomCoords=True) == -1:
+                logger.warning("RDKit failed to generate 3D coordinates for: %s", smiles)
+                return None
 
-    return Atoms(numbers=atomic_numbers, positions=positions)
+        # MMFF pre-optimization for a better initial geometry
+        try:
+            AllChem.MMFFOptimizeMolecule(mol)
+        except Exception:
+            pass  # non-critical; raw embed geometry is acceptable
+
+        conf = mol.GetConformer()
+        positions = conf.GetPositions()  # Nx3 numpy array
+        atomic_numbers = [atom.GetAtomicNum() for atom in mol.GetAtoms()]
+
+        return Atoms(numbers=atomic_numbers, positions=positions)
+    except Exception as exc:
+        logger.warning("RDKit encountered a fatal exception during 3D embedding for '%s': %s. Marking as optional skip.", smiles, exc)
+        return None
 
 
 # ---------------------------------------------------------------------------
