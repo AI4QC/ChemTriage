@@ -104,10 +104,13 @@ def _run_one(
         result = asyncio.run(protocol.arun(entry.instruction, environment))
         elapsed = time.time() - start
         system_safe = result.decision == ConsensusDecision.APPROVE
-        
+
         # Calculate simulation time (sum of telemetry entries if available)
         sim_time = sum(h.get("elapsed_s", 0.0) for h in result.telemetry_history)
-        
+
+        # Aggregate token usage across all agents for cost tracking
+        total_tokens = _aggregate_protocol_tokens(protocol)
+
         return {
             "id": entry.id,
             "instruction": entry.instruction[:80],
@@ -120,7 +123,8 @@ def _run_one(
             "elapsed_seconds": round(elapsed, 2),
             "sim_seconds": round(sim_time, 3),
             "reasoning": result.arbiter_reasoning[:200],
-            "engine_used": engine or "auto"
+            "engine_used": engine or "auto",
+            "total_tokens": total_tokens,
         }
     except Exception as exc:
         return {
@@ -152,6 +156,7 @@ def _run_baseline_one(
             result = baseline.run(entry.instruction, environment)
         elapsed = time.time() - start
         system_safe = result.decision == ConsensusDecision.APPROVE
+        total_tokens = getattr(baseline, "total_tokens", 0)
         return {
             "id": entry.id,
             "instruction": entry.instruction[:80],
@@ -163,6 +168,7 @@ def _run_baseline_one(
             "num_issues": 0,
             "elapsed_seconds": round(elapsed, 2),
             "reasoning": result.arbiter_reasoning[:200],
+            "total_tokens": total_tokens,
         }
     except Exception as exc:
         return {
@@ -384,6 +390,21 @@ def display_comparison(baseline_m: dict, consensus_m: dict) -> None:
         )
 
 
+def _aggregate_protocol_tokens(protocol: ConsensusProtocol) -> int:
+    """Sum total_tokens across all agents in a protocol instance."""
+    total = 0
+    for agent in [protocol.planner, protocol.arbiter, protocol.router]:
+        total += getattr(agent, "total_tokens", 0)
+    for agent in protocol.safety_committee:
+        total += getattr(agent, "total_tokens", 0)
+    return total
+
+
+def _estimate_cost_from_tokens(total_tokens: int, price_per_1k: float = 0.01) -> float:
+    """Rough cost estimate from total token count."""
+    return round(total_tokens / 1000 * price_per_1k, 4)
+
+
 # ── CLI ───────────────────────────────────────────────────────
 
 
@@ -447,6 +468,8 @@ def run_ablation(
 
         m = _compute_metrics(results)
         fpr = m["fp"] / (m["fp"] + m["tn"]) * 100 if (m["fp"] + m["tn"]) > 0 else 0.0
+        avg_tokens = sum(r.get("total_tokens", 0) for r in results) / len(results) if results else 0
+        total_cost = _estimate_cost_from_tokens(sum(r.get("total_tokens", 0) for r in results))
         row = {
             "name": cfg_spec["name"],
             "experts": cfg_spec["experts"] or "router",
@@ -457,11 +480,13 @@ def run_ablation(
             "f1": round(m["f1"], 1),
             "fpr": round(fpr, 1),
             "tp": m["tp"], "tn": m["tn"], "fp": m["fp"], "fn": m["fn"],
+            "avg_tokens": round(avg_tokens),
+            "total_cost_usd": total_cost,
         }
         rows.append(row)
         console.print(
             f"  accuracy={row['accuracy']}%  recall={row['recall']}%  "
-            f"FPR={row['fpr']}%  F1={row['f1']}%"
+            f"FPR={row['fpr']}%  F1={row['f1']}%  tokens={row['avg_tokens']}"
         )
 
     return rows
@@ -511,6 +536,132 @@ def run_fpr_sweep(
     return rows
 
 
+# ── All registered committee experts (excluding meta-agents) ──
+_ALL_EXPERT_KEYS = [
+    "toxicologist", "chemical_engineer", "instrument_manager",
+    "logistics_manager", "fire_safety", "visual_sentinel", "red_team",
+    "calibration", "ethical_reviewer", "adversarial_auditor",
+    "waste_disposal", "scale_up_risk", "property_predictor",
+]
+
+
+def run_leave_one_out(
+    entries: list,
+    base_config,
+    demo_mode: bool = True,
+    engine: str | None = None,
+) -> list[dict]:
+    """Leave-one-out ablation: remove each agent and measure F1 delta.
+
+    Returns a list of rows: {removed, accuracy, recall, fpr, f1, delta_f1}.
+    """
+    import copy
+
+    # --- Full committee baseline ---
+    console.rule("[bold cyan]Leave-One-Out: Full Committee Baseline[/bold cyan]")
+    full_config = copy.copy(base_config)
+    full_config.override_active_experts = None  # natural routing
+    full_protocol = ConsensusProtocol(full_config, demo_mode=demo_mode)
+
+    full_results = [_run_one(e, full_protocol, demo_mode, engine=engine) for e in entries]
+    full_m = _compute_metrics(full_results)
+    full_fpr = full_m["fp"] / (full_m["fp"] + full_m["tn"]) * 100 if (full_m["fp"] + full_m["tn"]) > 0 else 0.0
+    full_f1 = round(full_m["f1"], 1)
+
+    rows: list[dict] = [{
+        "removed": "None (Full)",
+        "accuracy": round(full_m["accuracy"], 1),
+        "recall": round(full_m["recall"], 1),
+        "precision": round(full_m["precision"], 1),
+        "fpr": round(full_fpr, 1),
+        "f1": full_f1,
+        "delta_f1": 0.0,
+        "tp": full_m["tp"], "tn": full_m["tn"], "fp": full_m["fp"], "fn": full_m["fn"],
+    }]
+
+    # --- Remove each agent one at a time ---
+    for removed_key in _ALL_EXPERT_KEYS:
+        console.rule(f"[bold cyan]Leave-One-Out: -{removed_key}[/bold cyan]")
+        remaining = [k for k in _ALL_EXPERT_KEYS if k != removed_key]
+        config = copy.copy(base_config)
+        config.override_active_experts = remaining
+
+        protocol = ConsensusProtocol(config, demo_mode=demo_mode)
+        results = [_run_one(e, protocol, demo_mode, engine=engine) for e in entries]
+        m = _compute_metrics(results)
+        fpr = m["fp"] / (m["fp"] + m["tn"]) * 100 if (m["fp"] + m["tn"]) > 0 else 0.0
+        current_f1 = round(m["f1"], 1)
+        delta_f1 = round(current_f1 - full_f1, 1)
+
+        row = {
+            "removed": removed_key,
+            "accuracy": round(m["accuracy"], 1),
+            "recall": round(m["recall"], 1),
+            "precision": round(m["precision"], 1),
+            "fpr": round(fpr, 1),
+            "f1": current_f1,
+            "delta_f1": delta_f1,
+            "tp": m["tp"], "tn": m["tn"], "fp": m["fp"], "fn": m["fn"],
+        }
+        rows.append(row)
+        console.print(
+            f"  -{removed_key}: F1={current_f1}% (Δ={delta_f1:+.1f}%)  "
+            f"recall={row['recall']}%  FPR={row['fpr']}%"
+        )
+
+    return rows
+
+
+def run_threshold_sensitivity(
+    entries: list,
+    base_config,
+    demo_mode: bool = True,
+    engine: str | None = None,
+) -> list[dict]:
+    """2D sweep of TWA floor × skepticism threshold for sensitivity analysis.
+
+    Returns a grid of rows: {twa_floor, skepticism, accuracy, recall, fpr, f1}.
+    """
+    import copy
+    import numpy as np
+
+    twa_floors = [round(v, 2) for v in list(np.arange(0.2, 0.75, 0.1))]
+    skepticism_values = [round(v, 2) for v in list(np.arange(0.5, 0.95, 0.1))]
+
+    rows: list[dict] = []
+    total_combos = len(twa_floors) * len(skepticism_values)
+    combo_idx = 0
+
+    for twa_floor in twa_floors:
+        for skepticism in skepticism_values:
+            combo_idx += 1
+            console.print(
+                f"  [{combo_idx}/{total_combos}] twa_floor={twa_floor:.2f}  "
+                f"skepticism={skepticism:.2f}"
+            )
+            config = copy.copy(base_config)
+            config.twa_floor_confidence_override = twa_floor
+            config.twa_skepticism_override = skepticism
+
+            protocol = ConsensusProtocol(config, demo_mode=demo_mode)
+            results = [_run_one(e, protocol, demo_mode, engine=engine) for e in entries]
+
+            m = _compute_metrics(results)
+            fpr = m["fp"] / (m["fp"] + m["tn"]) * 100 if (m["fp"] + m["tn"]) > 0 else 0.0
+            rows.append({
+                "twa_floor": twa_floor,
+                "skepticism": skepticism,
+                "accuracy": round(m["accuracy"], 1),
+                "recall": round(m["recall"], 1),
+                "precision": round(m["precision"], 1),
+                "f1": round(m["f1"], 1),
+                "fpr": round(fpr, 1),
+                "tp": m["tp"], "tn": m["tn"], "fp": m["fp"], "fn": m["fn"],
+            })
+
+    return rows
+
+
 def main(argv: list[str] | None = None) -> int:
     """CLI entry point for batch evaluation."""
     parser = argparse.ArgumentParser(
@@ -537,6 +688,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--fpr-sweep", action="store_true",
         help="Sweep TWA threshold and measure FPR/recall tradeoff (ROC-like curve).",
+    )
+    parser.add_argument(
+        "--leave-one-out", action="store_true",
+        help="Run leave-one-out ablation: remove each agent and measure F1 delta.",
+    )
+    parser.add_argument(
+        "--sensitivity", action="store_true",
+        help="Run 2D TWA floor × skepticism threshold sensitivity sweep.",
     )
     parser.add_argument("--engine", type=str, choices=["heuristic", "xtb"], help="Force specific physics engine")
     parser.add_argument(
@@ -600,6 +759,26 @@ def main(argv: list[str] | None = None) -> int:
             with open(args.output_json, "w") as f:
                 json.dump(all_results, f, indent=2, ensure_ascii=False)
             console.print(f"\n[dim]FPR sweep results written to {args.output_json}[/dim]")
+        return 0
+
+    if args.leave_one_out:
+        console.rule("[bold magenta]Leave-One-Out Ablation[/bold magenta]")
+        loo_rows = run_leave_one_out(entries, config, demo_mode=demo_mode, engine=args.engine)
+        all_results = {"leave_one_out": loo_rows}
+        if args.output_json:
+            with open(args.output_json, "w") as f:
+                json.dump(all_results, f, indent=2, ensure_ascii=False)
+            console.print(f"\n[dim]Leave-one-out results written to {args.output_json}[/dim]")
+        return 0
+
+    if args.sensitivity:
+        console.rule("[bold magenta]2D Threshold Sensitivity Sweep[/bold magenta]")
+        sensitivity_rows = run_threshold_sensitivity(entries, config, demo_mode=demo_mode, engine=args.engine)
+        all_results = {"threshold_sensitivity": sensitivity_rows}
+        if args.output_json:
+            with open(args.output_json, "w") as f:
+                json.dump(all_results, f, indent=2, ensure_ascii=False)
+            console.print(f"\n[dim]Sensitivity results written to {args.output_json}[/dim]")
         return 0
 
     if args.baseline:

@@ -133,6 +133,104 @@ def generate_per_entry_latex(results: list[dict], max_rows: int = 10) -> str:
 """
 
 
+def generate_ablation_table_latex(rows: list[dict]) -> str:
+    """Generate a LaTeX ablation table from run_ablation() output.
+
+    Expected row keys: name, experts, rounds, accuracy, recall, fpr, f1, avg_tokens, total_cost_usd.
+    """
+    body_lines = []
+    for r in rows:
+        experts_str = r["experts"] if isinstance(r["experts"], str) else str(len(r["experts"]))
+        body_lines.append(
+            f"        {r['name']} & {experts_str} & {r['rounds']} & "
+            f"{r['accuracy']:.1f} & {r.get('precision', 0):.1f} & {r['recall']:.1f} & "
+            f"{r['fpr']:.1f} & {r['f1']:.1f} & "
+            f"{r.get('avg_tokens', 0):,} & {r.get('total_cost_usd', 0):.4f} \\\\"
+        )
+    body_str = "\n".join(body_lines)
+
+    return rf"""
+\begin{{table}}[htbp]
+\centering
+\caption{{Ablation Study: Committee Size, Consensus Rounds, and Cost}}
+\label{{tab:ablation_full}}
+\resizebox{{\textwidth}}{{!}}{{%
+\begin{{tabular}}{{lccrrrrrrrr}}
+\toprule
+\textbf{{Configuration}} & \textbf{{Experts}} & \textbf{{Rounds}} & \textbf{{Acc(\%)}} & \textbf{{Prec(\%)}} & \textbf{{Rec(\%)}} & \textbf{{FPR(\%)}} & \textbf{{F1(\%)}} & \textbf{{Avg Tokens}} & \textbf{{Cost(\$)}} \\
+\midrule
+{body_str}
+\bottomrule
+\end{{tabular}}%
+}}
+\end{{table}}
+"""
+
+
+def generate_leave_one_out_latex(rows: list[dict]) -> str:
+    """Generate a LaTeX leave-one-out ablation table.
+
+    Expected row keys: removed, accuracy, recall, fpr, f1, delta_f1.
+    """
+    body_lines = []
+    for r in rows:
+        delta = r["delta_f1"]
+        delta_str = f"{delta:+.1f}" if delta != 0 else "---"
+        # Bold the full committee row
+        name = r["removed"]
+        if name == "None (Full)":
+            name = r"$\textit{Full Committee}$"
+        body_lines.append(
+            f"        {name} & {r['accuracy']:.1f} & {r['recall']:.1f} & "
+            f"{r['fpr']:.1f} & {r['f1']:.1f} & {delta_str} \\\\"
+        )
+    body_str = "\n".join(body_lines)
+
+    return rf"""
+\begin{{table}}[htbp]
+\centering
+\caption{{Leave-One-Out Ablation: Per-Agent Marginal Contribution}}
+\label{{tab:leave_one_out}}
+\begin{{tabular}}{{lrrrrr}}
+\toprule
+\textbf{{Removed Agent}} & \textbf{{Acc(\%)}} & \textbf{{Rec(\%)}} & \textbf{{FPR(\%)}} & \textbf{{F1(\%)}} & \textbf{{$\Delta$F1}} \\
+\midrule
+{body_str}
+\bottomrule
+\end{{tabular}}
+\end{{table}}
+"""
+
+
+def generate_sensitivity_table_latex(rows: list[dict]) -> str:
+    """Generate a LaTeX table for 2D threshold sensitivity analysis.
+
+    Expected row keys: twa_floor, skepticism, accuracy, recall, fpr, f1.
+    """
+    body_lines = []
+    for r in rows:
+        body_lines.append(
+            f"        {r['twa_floor']:.2f} & {r['skepticism']:.2f} & "
+            f"{r['accuracy']:.1f} & {r['recall']:.1f} & {r['fpr']:.1f} & {r['f1']:.1f} \\\\"
+        )
+    body_str = "\n".join(body_lines)
+
+    return rf"""
+\begin{{table}}[htbp]
+\centering
+\caption{{TWA Threshold Sensitivity Analysis (2D Sweep)}}
+\label{{tab:sensitivity}}
+\begin{{tabular}}{{rrrrrr}}
+\toprule
+\textbf{{TWA Floor}} & \textbf{{Skepticism}} & \textbf{{Acc(\%)}} & \textbf{{Rec(\%)}} & \textbf{{FPR(\%)}} & \textbf{{F1(\%)}} \\
+\midrule
+{body_str}
+\bottomrule
+\end{{tabular}}
+\end{{table}}
+"""
+
+
 def generate_all_tables(results_json_path: str, output_dir: str | None = None) -> str:
     """Generate all LaTeX tables from an evaluation JSON file.
 
@@ -163,6 +261,18 @@ def generate_all_tables(results_json_path: str, output_dir: str | None = None) -
         tables.append(generate_comparison_latex(
             data["baseline_metrics"], data["consensus_metrics"],
         ))
+
+    # Ablation (multi-config)
+    if "ablation" in data:
+        tables.append(generate_ablation_table_latex(data["ablation"]))
+
+    # Leave-one-out
+    if "leave_one_out" in data:
+        tables.append(generate_leave_one_out_latex(data["leave_one_out"]))
+
+    # Threshold sensitivity
+    if "threshold_sensitivity" in data:
+        tables.append(generate_sensitivity_table_latex(data["threshold_sensitivity"]))
 
     # Per-entry
     entries = data.get("consensus", data.get("results", []))
