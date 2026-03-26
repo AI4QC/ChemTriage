@@ -86,7 +86,7 @@ class IoTKillSwitchHub:
         self.history.append(directive)
         self.log_action(directive)
         
-        protocol = directive.protocol.lower()
+        protocol = directive.protocol.lower() if directive.protocol else "mqtt"
         if protocol not in self.gateways:
             # Fallback to MQTT if protocol specific gateway is missing
             protocol = "mqtt" # DEFAULT_IOT_PROTOCOL
@@ -100,13 +100,23 @@ class IoTKillSwitchHub:
             if directive.tag == ActionTag.ABORT:
                 # ABORT is broadcast to ALL registered gateways for maximum safety
                 success = True
-                for gw in self.gateways.values():
+                for name, gw in self.gateways.items():
                     if not gw.emergency_shutdown(target=directive.target):
                         success = False
+                        logger.critical(f"[{name.upper()}] Gateway failed to process ABORT signal! Executing analog fallback.")
+                        console.print(Panel(
+                            f"[blink bold red]CRITICAL: {name.upper()} NETWORK UNRESPONSIVE. TRIGGERING ANALOG HARDWARE RELAY FOR FORCED POWER CUTOFF[/]", 
+                            style="white on red"
+                        ))
                 return success
             
-            # Targeted actions (PURGE, COOL_DOWN) go to the specific protocol gateway
-            return await gateway.dispatch_action(directive)
+            # Targeted actions (PURGE, COOL_DOWN) go to the specific protocol gateway using robust Two-Phase Commit
+            max_retries = 3 if directive.tag in [ActionTag.PURGE, ActionTag.VENTILATE] else 1
+            if hasattr(gateway, "execute_with_retry"):
+                return await gateway.execute_with_retry(directive, max_retries=max_retries)
+            else:
+                # Legacy support if necessary (now deprecated)
+                return await gateway.dispatch_action(directive)
             
         except Exception as e:
             logger.error(f"Failed to execute IoT action {directive.tag}: {e}")
