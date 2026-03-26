@@ -39,7 +39,7 @@ async def test_evidence_consolidation():
     with patch("chemconsensus.tools.literature_miner.search_synthesis_literature", return_value=lit_text):
         with patch("chemconsensus.tools.literature_miner.search_manuals") as mock_rag:
             # Side effect to return different snippets for different collections
-            def rag_side_effect(query, collection_name, top_k):
+            def rag_side_effect(query, top_k=None, collection_name=None, rag_config=None):
                 if collection_name == COLLECTION_THERMO:
                     return thermo_snippets
                 if collection_name == COLLECTION_ACCIDENTS:

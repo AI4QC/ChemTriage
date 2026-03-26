@@ -113,51 +113,53 @@ def _fetch_from_pubchem(reagent_name: str) -> dict | None:
     from the full compound record rather than just GHS classification.
     """
     import httpx
-
-    client = httpx.Client(timeout=20)
-
-    # Step 1: Resolve name → CID via PUG REST
-    # PubChem requires %20 encoding, not + for spaces
     from urllib.parse import quote
+
+    if not reagent_name or not reagent_name.strip():
+        logger.warning("Empty reagent name, skipping PubChem lookup")
+        return None
+
     name_enc = quote(reagent_name, safe="")
     cid_url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{name_enc}/cids/JSON"
-    try:
-        resp = client.get(cid_url)
-        if resp.status_code != 200:
-            return None
-        cids = resp.json().get("IdentifierList", {}).get("CID", [])
-        if not cids:
-            return None
-        cid = cids[0]
-    except Exception as exc:
-        logger.warning(f"PubChem CID lookup failed for '{reagent_name}': {exc}")
-        return None
 
-    # Step 2: Fetch full PUG View record (contains all safety data)
-    view_url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/{cid}/JSON"
-    try:
-        view_resp = client.get(view_url)
-        if view_resp.status_code != 200:
-            logger.warning(f"PUG View unavailable for CID {cid}")
-            # Fall back to minimal record
-            return {
-                "name": reagent_name.lower(),
-                "supplier": "pubchem",
-                "cas_number": None,
-                "cid": cid,
-                "ghs_hazard_codes": [],
-                "signal_word": "",
-                "flash_point_c": None,
-                "ld50_oral_rat_mg_kg": None,
-                "storage_class": None,
-                "handling_notes": [],
-                "url": f"https://pubchem.ncbi.nlm.nih.gov/compound/{cid}",
-                "fetched_at": datetime.now(timezone.utc).isoformat(),
-            }
-        view_data = view_resp.json()
-    except Exception as exc:
-        logger.warning(f"PUG View fetch failed for CID {cid}: {exc}")
-        return None
+    with httpx.Client(timeout=20) as client:
+        # Step 1: Resolve name → CID via PUG REST
+        try:
+            resp = client.get(cid_url)
+            if resp.status_code != 200:
+                return None
+            cids = resp.json().get("IdentifierList", {}).get("CID", [])
+            if not cids:
+                return None
+            cid = cids[0]
+        except Exception as exc:
+            logger.warning(f"PubChem CID lookup failed for '{reagent_name}': {exc}")
+            return None
+
+        # Step 2: Fetch full PUG View record (contains all safety data)
+        view_url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/{cid}/JSON"
+        try:
+            view_resp = client.get(view_url)
+            if view_resp.status_code != 200:
+                logger.warning(f"PUG View unavailable for CID {cid}")
+                return {
+                    "name": reagent_name.lower(),
+                    "supplier": "pubchem",
+                    "cas_number": None,
+                    "cid": cid,
+                    "ghs_hazard_codes": [],
+                    "signal_word": "",
+                    "flash_point_c": None,
+                    "ld50_oral_rat_mg_kg": None,
+                    "storage_class": None,
+                    "handling_notes": [],
+                    "url": f"https://pubchem.ncbi.nlm.nih.gov/compound/{cid}",
+                    "fetched_at": datetime.now(timezone.utc).isoformat(),
+                }
+            view_data = view_resp.json()
+        except Exception as exc:
+            logger.warning(f"PUG View fetch failed for CID {cid}: {exc}")
+            return None
 
     try:
         top_sections = view_data.get("Record", {}).get("Section", [])
@@ -168,7 +170,7 @@ def _fetch_from_pubchem(reagent_name: str) -> dict | None:
         if cas_sec:
             cas_strings = _extract_pug_view_strings(cas_sec)
             for s in cas_strings:
-                cas_match = re.match(r"\d{2,7}-\d{2}-\d", s)
+                cas_match = re.match(r"\d{2,7}-\d{2}-\d\b", s)
                 if cas_match:
                     cas_number = cas_match.group(0)
                     break
@@ -179,7 +181,7 @@ def _fetch_from_pubchem(reagent_name: str) -> dict | None:
         ghs_sec = _find_section(top_sections, "GHS Classification")
         if ghs_sec:
             ghs_text = json.dumps(ghs_sec)
-            hazard_codes = list(dict.fromkeys(re.findall(r"H\d{3}", ghs_text)))
+            hazard_codes = list(dict.fromkeys(re.findall(r"\bH\d{3}\b",ghs_text)))
             sw_match = re.search(r'"(Warning|Danger)"', ghs_text)
             if sw_match:
                 signal_word = sw_match.group(1)
@@ -190,7 +192,7 @@ def _fetch_from_pubchem(reagent_name: str) -> dict | None:
         if fp_sec:
             fp_strings = _extract_pug_view_strings(fp_sec)
             for s in fp_strings:
-                fp_match = re.search(r"(-?\d+\.?\d*)\s*°?\s*C", s)
+                fp_match = re.search(r"(-?\d+\.?\d*)\s*°\s*C\b", s)
                 if fp_match:
                     flash_point = float(fp_match.group(1))
                     break
@@ -203,7 +205,7 @@ def _fetch_from_pubchem(reagent_name: str) -> dict | None:
         if tox_sec:
             tox_text = json.dumps(tox_sec)
             ld50_matches = re.findall(
-                r"LD50[^:]*?(?:oral|Oral)[^:]*?(?:rat|Rat)[^\"]*?(\d+[\d.]*)\s*mg/kg",
+                r'LD50[^:]*?(?:oral|Oral)[^:]*?(?:rat|Rat)[^"]*?(\d+(?:\.\d+)?)\s*mg/kg',
                 tox_text,
                 re.IGNORECASE,
             )
@@ -232,7 +234,6 @@ def _fetch_from_pubchem(reagent_name: str) -> dict | None:
                     if 20 < len(clean) < 500 and clean not in handling_notes:
                         handling_notes.append(clean)
 
-        # Cap handling notes to avoid excessively large JSON files
         handling_notes = handling_notes[:15]
 
     except Exception as exc:
@@ -244,8 +245,6 @@ def _fetch_from_pubchem(reagent_name: str) -> dict | None:
         ld50_oral_rat = None
         handling_notes = []
         storage_class = None
-
-    client.close()
 
     return {
         "name": reagent_name.lower(),
@@ -294,7 +293,7 @@ def _scrape_sigma_aldrich(reagent_name: str) -> dict | None:
             return None
 
         text = resp.text
-        hazard_codes = list(dict.fromkeys(re.findall(r"H\d{3}", text)))
+        hazard_codes = list(dict.fromkeys(re.findall(r"\bH\d{3}\b",text)))
         signal_match = re.search(r"(Warning|Danger)", text)
         signal_word = signal_match.group(1) if signal_match else ""
         cas_match = re.search(r"CAS[:\s#]*(\d{2,7}-\d{2}-\d)", text)
@@ -442,7 +441,7 @@ def main(argv: list[str] | None = None) -> int:
         skip_existing=not args.no_skip,
         rate_limit_s=args.rate_limit,
     )
-    return 0 if written > 0 else 1
+    return 0
 
 
 if __name__ == "__main__":

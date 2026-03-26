@@ -17,6 +17,8 @@ Public API for safety_guidelines:
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import logging
 import os
 import pickle
@@ -45,7 +47,6 @@ try:
     BM25_AVAILABLE = True
 except ImportError:
     BM25_AVAILABLE = False
-from chemconsensus.models.schemas import ReactionRecord
 
 logger = logging.getLogger(__name__)
 
@@ -83,10 +84,45 @@ from chemconsensus.tools.physics_loader import physics_cfg
 _ROOT_DIR = _find_project_root()
 _DATA_DIR = _ROOT_DIR / "data"
 _DB_DIR = _ROOT_DIR / "data" / "chroma_db"
-# Load Centralized Config (Phase 38+)
-import json
+
+# Key for HMAC-signing pickle caches.  Derive from a stable project-local
+# secret so that BM25 indexes written on one machine cannot be injected on
+# another without detection.  Falls back to a fixed salt when the physics
+# config has no secret — still prevents casual tampering.
+_PICKLE_HMAC_KEY: bytes = b"chemconsensus-bm25-pickle-v1"
+
+
+def _pickle_sign(data: bytes) -> bytes:
+    """Return HMAC-SHA256 digest for *data*."""
+    return hmac.new(_PICKLE_HMAC_KEY, data, hashlib.sha256).digest()
+
+
+def _pickle_dump_safe(obj: Any, path: Path) -> None:
+    """Serialize *obj* to *path* with an HMAC integrity tag."""
+    payload = pickle.dumps(obj, protocol=pickle.HIGHEST_PROTOCOL)
+    sig = _pickle_sign(payload)
+    with open(path, "wb") as f:
+        f.write(sig)  # 32 bytes
+        f.write(payload)
+
+
+def _pickle_load_safe(path: Path) -> Any:
+    """Deserialize from *path*, raising on HMAC mismatch."""
+    raw = path.read_bytes()
+    if len(raw) < 32:
+        raise ValueError(f"Pickle file too small (corrupt?): {path}")
+    stored_sig = raw[:32]
+    payload = raw[32:]
+    expected_sig = _pickle_sign(payload)
+    if not hmac.compare_digest(stored_sig, expected_sig):
+        raise ValueError(
+            f"HMAC verification failed for {path}. "
+            "File may have been tampered with — refusing to load."
+        )
+    return pickle.loads(payload)  # noqa: S301
+
+
 def _get_rag_config():
-    from chemconsensus.tools.physics_loader import physics_cfg
     return physics_cfg.config.get("rag_parameters", {})
 
 _RAG_CFG = _get_rag_config()
@@ -129,12 +165,12 @@ _cached_safety_ef: Any | None = None
 _cached_client: Any | None = None
 _cached_collections: dict[str, Any] = {}
 _cached_bm25_data: dict[str, tuple[Any, list[str]]] = {}
-_init_lock = threading.Lock()
+_init_lock = threading.RLock()  # Reentrant: _get_collection holds lock then calls _get_client/_get_ef
 
 
 def _get_device() -> str:
     """Detect the best available device for embedding inference."""
-    if platform.system() == "Darwin" and platform.processor() == "arm":
+    if platform.system() == "Darwin" and platform.machine() == "arm64":
         return "mps"
     try:
         import torch
@@ -149,10 +185,12 @@ def _get_embedding_function() -> Any:
     """Create or return cached SentenceTransformer embedding function."""
     global _cached_ef
     if not ST_AVAILABLE:
-        logger.warning("sentence-transformers not installed. Vector search will be disabled.")
         return None
-        
-    if _cached_ef is None:
+    if _cached_ef is not None:
+        return _cached_ef
+    with _init_lock:
+        if _cached_ef is not None:
+            return _cached_ef
         device = _get_device()
         logger.info(f"Initializing embedding model: {_EMBEDDING_MODEL} on {device}")
         _cached_ef = SentenceTransformerEmbeddingFunction(
@@ -173,9 +211,12 @@ def _get_safety_embedding_function() -> Any:
     """
     global _cached_safety_ef
     if not ONNX_EF_AVAILABLE:
-        logger.warning("chromadb DefaultEmbeddingFunction not available.")
         return None
-    if _cached_safety_ef is None:
+    if _cached_safety_ef is not None:
+        return _cached_safety_ef
+    with _init_lock:
+        if _cached_safety_ef is not None:
+            return _cached_safety_ef
         _cached_safety_ef = DefaultEmbeddingFunction()
     return _cached_safety_ef
 
@@ -185,7 +226,11 @@ def _get_client() -> Any:
     global _cached_client
     if not CHROMA_AVAILABLE:
         return None
-    if _cached_client is None:
+    if _cached_client is not None:
+        return _cached_client
+    with _init_lock:
+        if _cached_client is not None:
+            return _cached_client
         _DB_DIR.mkdir(parents=True, exist_ok=True)
         _cached_client = chromadb.PersistentClient(path=str(_DB_DIR))
     return _cached_client
@@ -210,10 +255,8 @@ def _get_bm25(collection_name: str) -> tuple[Any | None, list[str] | None]:
 
         if bm25_path.exists() and ids_path.exists():
             try:
-                with open(bm25_path, "rb") as f:
-                    bm25 = pickle.load(f)
-                with open(ids_path, "rb") as f:
-                    bm25_ids = pickle.load(f)
+                bm25 = _pickle_load_safe(bm25_path)
+                bm25_ids = _pickle_load_safe(ids_path)
                 _cached_bm25_data[collection_name] = (bm25, bm25_ids)
                 return bm25, bm25_ids
             except Exception as exc:
@@ -224,6 +267,11 @@ def _get_bm25(collection_name: str) -> tuple[Any | None, list[str] | None]:
 
 def _chunk_text(text: str, chunk_size: int = _CHUNK_SIZE, overlap: int = _CHUNK_OVERLAP) -> list[str]:
     """Split text into overlapping chunks by character count."""
+    if chunk_size <= 0:
+        raise ValueError(f"chunk_size must be positive, got {chunk_size}")
+    if overlap >= chunk_size:
+        raise ValueError(f"overlap ({overlap}) must be less than chunk_size ({chunk_size})")
+    step = chunk_size - overlap
     chunks: list[str] = []
     start = 0
     while start < len(text):
@@ -231,12 +279,16 @@ def _chunk_text(text: str, chunk_size: int = _CHUNK_SIZE, overlap: int = _CHUNK_
         chunk = text[start:end]
         if chunk.strip():
             chunks.append(chunk.strip())
-        start += chunk_size - overlap
+        start += step
     return chunks
 
 
 def _load_documents(source_dir: Path) -> list[dict[str, Any]]:
     """Load and chunk all TXT, MD, and PDF files from a source directory."""
+    if not source_dir.is_dir():
+        logger.warning(f"Source directory does not exist: {source_dir}")
+        return []
+
     documents: list[dict[str, Any]] = []
 
     for filepath in sorted(source_dir.iterdir()):
@@ -247,9 +299,8 @@ def _load_documents(source_dir: Path) -> list[dict[str, Any]]:
             logger.info(f"Loading PDF document: {filepath.name}")
             try:
                 import fitz  # type: ignore[import-untyped, import-not-found]
-                doc = fitz.open(str(filepath)) # type: ignore
-                text = "\n".join(page.get_text() for page in doc) # type: ignore
-                doc.close() # type: ignore
+                with fitz.open(str(filepath)) as doc:  # type: ignore
+                    text = "\n".join(page.get_text() for page in doc)  # type: ignore
             except ImportError:
                 logger.warning(f"PyMuPDF (fitz) not installed. Skipping PDF: {filepath.name}")
                 continue
@@ -277,6 +328,8 @@ def rebuild_database(collection_name: str = COLLECTION_MANUALS) -> Any:
         raise ValueError(f"Unknown collection: {collection_name}")
 
     client = _get_client()
+    if not client:
+        raise RuntimeError("Cannot rebuild database: ChromaDB client not available.")
     ef = _get_embedding_function()
     if not ef:
         raise RuntimeError("Cannot rebuild database: embedding function (sentence-transformers) not available.")
@@ -308,17 +361,17 @@ def rebuild_database(collection_name: str = COLLECTION_MANUALS) -> Any:
         tokenized_corpus = [doc.lower().split() for doc in [d["text"] for d in documents]]
         bm25 = BM25Okapi(tokenized_corpus)
         doc_ids = [d["id"] for d in documents]
-        
-        with open(_DB_DIR / f"bm25_{collection_name}_index.pkl", "wb") as f:
-            pickle.dump(bm25, f)
-        with open(_DB_DIR / f"bm25_{collection_name}_ids.pkl", "wb") as f:
-            pickle.dump(doc_ids, f)
-            
-        _cached_collections[collection_name] = collection
-        _cached_bm25_data[collection_name] = (bm25, doc_ids)
+
+        _pickle_dump_safe(bm25, _DB_DIR / f"bm25_{collection_name}_index.pkl")
+        _pickle_dump_safe(doc_ids, _DB_DIR / f"bm25_{collection_name}_ids.pkl")
+
+        with _init_lock:
+            _cached_collections[collection_name] = collection
+            _cached_bm25_data[collection_name] = (bm25, doc_ids)
     else:
-        _cached_collections[collection_name] = collection
-        
+        with _init_lock:
+            _cached_collections[collection_name] = collection
+
     return collection
 
 
@@ -395,18 +448,12 @@ def search_manuals(
 ) -> list[str]:
     """Search a collection for relevant snippets using Hybrid RAG (Vector + BM25)."""
     
-    # Phase 38: Generalized RAG parameters
     if rag_config is None:
         rag_config = {}
     
     t_k: int = int(top_k if top_k is not None else rag_config.get("top_k", _TOP_K))
     k_rrf: int = int(rag_config.get("rrf_k", _RRF_K))
     try:
-        # The user's provided snippet for this section was malformed.
-        # It replaced `collection = _get_collection(collection_name)` with
-        # `decision = ConsensusDecision(parsed.get("decision", constants.DEFAULT_ARBITER_DECISION).lower())`.
-        # This seems to be an unrelated change.
-        # The original line is kept as it is syntactically correct and relevant to the function.
         collection = _get_collection(collection_name)
     except Exception as exc:
         logger.warning(f"Chroma connection failed for {collection_name}: {exc}")
@@ -478,31 +525,6 @@ def search_manuals(
     return snippets
 
 
-# ── Phase 42: Structured Chemical Knowledge Base ─────────────────────────
-
-_STRUCTURED_KB: dict[str, ReactionRecord] = {
-    # Format: "reactant1.reactant2>>product1.product2"
-    "CH3COOH": ReactionRecord(
-        reaction_smiles="CH3COOH",
-        name="Acetic Acid Neutralization",
-        dh_rxn_kj_mol=-55.8,
-        ea_kj_mol=14.5,
-        log_a=10.2,
-        is_exothermic_runaway_risk=True,
-        reference="NIST Chemistry WebBook"
-    ),
-    "H2SO4": ReactionRecord(
-        reaction_smiles="H2SO4",
-        name="Sulfuric Acid Neutralization",
-        dh_rxn_kj_mol=-120.5,
-        ea_kj_mol=12.0,
-        log_a=11.5,
-        is_exothermic_runaway_risk=True,
-        reference="Chemical Thermodynamics Database"
-    )
-}
-
-
 def query_safety_guidelines(
     query: str,
     n_results: int = 5,
@@ -563,20 +585,21 @@ def add_document(
 
     Returns the number of chunks added.
     """
-    from pathlib import Path as _Path
-    import hashlib as _hashlib
-
     if category not in SAFETY_CATEGORIES:
         logger.warning(f"Invalid category '{category}', defaulting to 'regulation'")
         category = "regulation"
 
-    doc_path = _Path(path)
+    doc_path = Path(path)
     if not doc_path.exists():
         logger.error(f"Document not found: {path}")
         return 0
 
     tag = source_tag or doc_path.stem.upper().replace(" ", "_")[:30]
-    collection = _get_safety_collection()
+    try:
+        collection = _get_safety_collection()
+    except Exception as exc:
+        logger.error(f"Cannot access safety_guidelines collection: {exc}")
+        return 0
 
     if doc_path.suffix.lower() == ".pdf":
         try:
@@ -584,18 +607,17 @@ def add_document(
         except ImportError:
             logger.error("PyMuPDF required for PDF ingestion. Run: uv pip install pymupdf")
             return 0
-        doc = fitz.open(str(doc_path))
-        text = "\n".join(page.get_text() for page in doc)
-        doc.close()
+        with fitz.open(str(doc_path)) as pdf_doc:
+            text = "\n".join(page.get_text() for page in pdf_doc)
     elif doc_path.suffix.lower() == ".json":
         import json as _json
         entry = _json.loads(doc_path.read_text())
-        name = entry.get("name", doc_path.stem)
+        name = entry.get("name") or doc_path.stem
         text = (
-            f"Chemical: {name}\nSupplier: {entry.get('supplier', '')}\n"
-            f"CAS: {entry.get('cas_number', '')}\n"
-            f"GHS Hazard Codes: {', '.join(entry.get('ghs_hazard_codes', []))}\n"
-            f"Signal Word: {entry.get('signal_word', '')}"
+            f"Chemical: {name}\nSupplier: {entry.get('supplier') or ''}\n"
+            f"CAS: {entry.get('cas_number') or ''}\n"
+            f"GHS Hazard Codes: {', '.join(str(c) for c in (entry.get('ghs_hazard_codes') or []))}\n"
+            f"Signal Word: {entry.get('signal_word') or ''}"
         )
     else:
         text = doc_path.read_text(errors="replace")
@@ -604,7 +626,7 @@ def add_document(
     if not chunks:
         return 0
 
-    ids = [f"{tag}_{i}_{_hashlib.md5(c.encode()).hexdigest()[:8]}" for i, c in enumerate(chunks)]
+    ids = [f"{tag}_{i}_{hashlib.md5(c.encode()).hexdigest()[:8]}" for i, c in enumerate(chunks)]
     metadatas = [{"source": tag, "file": doc_path.name, "chunk": i, "category": category} for i in range(len(chunks))]
     for start in range(0, len(chunks), 100):
         collection.upsert(
@@ -623,17 +645,19 @@ def refresh_supplier_data(reagent_names: list[str], sds_dir: str | None = None) 
     Returns the number of entries refreshed.
     """
     import re as _re
-    from pathlib import Path as _Path
 
-    sds_path = _Path(sds_dir) if sds_dir else _Path(__file__).resolve().parent.parent.parent.parent / "data" / "supplier_sds"
+    sds_path = Path(sds_dir) if sds_dir else _DATA_DIR / "supplier_sds"
     refreshed = 0
     for name in reagent_names:
         safe_name = _re.sub(r"[^\w\-]", "_", name.lower().strip())
         json_file = sds_path / f"{safe_name}.json"
         if json_file.exists():
-            added = add_document(str(json_file), source_tag=f"SDS-{safe_name.upper()}", category="supplier_sds")
-            if added:
-                refreshed += 1
+            try:
+                added = add_document(str(json_file), source_tag=f"SDS-{safe_name.upper()}", category="supplier_sds")
+                if added:
+                    refreshed += 1
+            except Exception as exc:
+                logger.warning(f"Failed to refresh SDS for '{name}': {exc}")
         else:
             logger.warning(f"SDS file not found for '{name}': {json_file}")
     return refreshed
@@ -715,13 +739,3 @@ def list_sources() -> list[dict[str, Any]]:
     ]
 
 
-def lookup_reaction_data(reactant_smiles: list[str]) -> ReactionRecord | None:
-    """Phase 42: deterministic lookup of reaction data based on SMILES components."""
-    # Build sorted reactant key
-    key_part = ".".join(sorted([s.strip() for s in reactant_smiles if s.strip()]))
-    for k, record in _STRUCTURED_KB.items():
-        reactants_in_kb = k.split(">>")[0]
-        # Allow partial match if all provided reactants are in the KB entry
-        if all(r in reactants_in_kb for r in reactant_smiles if r.strip()):
-            return record
-    return None

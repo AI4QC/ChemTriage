@@ -91,6 +91,9 @@ CHUNK_OVERLAP = 100    # character overlap between chunks
 
 def _chunk_text(text: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[str]:
     """Split text into overlapping chunks for embedding."""
+    if chunk_size <= 0 or overlap >= chunk_size:
+        raise ValueError(f"Invalid chunking params: chunk_size={chunk_size}, overlap={overlap}")
+    step = chunk_size - overlap
     chunks: list[str] = []
     start = 0
     while start < len(text):
@@ -98,7 +101,7 @@ def _chunk_text(text: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OV
         chunk = text[start:end].strip()
         if len(chunk) > 50:  # Skip very short fragments
             chunks.append(chunk)
-        start += chunk_size - overlap
+        start += step
     return chunks
 
 
@@ -146,9 +149,8 @@ def ingest_pdf(pdf_path: Path, source_tag: str, collection, category: str = "reg
     except ImportError:
         raise RuntimeError("PyMuPDF not installed. Run: uv pip install pymupdf")
 
-    doc = fitz.open(str(pdf_path))
-    pages_text = [page.get_text() for page in doc]
-    doc.close()
+    with fitz.open(str(pdf_path)) as doc:
+        pages_text = [page.get_text() for page in doc]
 
     full_text = "\n".join(pages_text)
     # Normalise whitespace (PDFs often have fragmented lines)
@@ -185,14 +187,14 @@ def ingest_sds_json(sds_path: Path, collection) -> int:
     with open(sds_path) as fh:
         entry = json.load(fh)
 
-    name = entry.get("name", sds_path.stem)
-    supplier = entry.get("supplier", "unknown")
-    cas = entry.get("cas_number", "")
-    hazard_codes = ", ".join(entry.get("ghs_hazard_codes", []))
-    signal = entry.get("signal_word", "")
+    name = entry.get("name") or sds_path.stem
+    supplier = entry.get("supplier") or "unknown"
+    cas = entry.get("cas_number") or ""
+    hazard_codes = ", ".join(str(c) for c in (entry.get("ghs_hazard_codes") or []))
+    signal = entry.get("signal_word") or ""
     fp = entry.get("flash_point_c")
     ld50 = entry.get("ld50_oral_rat_mg_kg")
-    notes = " | ".join(entry.get("handling_notes", []))
+    notes = " | ".join(str(n) for n in (entry.get("handling_notes") or []))
 
     text = (
         f"Chemical: {name}\n"
@@ -200,8 +202,8 @@ def ingest_sds_json(sds_path: Path, collection) -> int:
         f"CAS: {cas}\n"
         f"GHS Hazard Codes: {hazard_codes}\n"
         f"Signal Word: {signal}\n"
-        + (f"Flash Point: {fp}°C\n" if fp else "")
-        + (f"LD50 (oral rat): {ld50} mg/kg\n" if ld50 else "")
+        + (f"Flash Point: {fp}°C\n" if fp is not None else "")
+        + (f"LD50 (oral rat): {ld50} mg/kg\n" if ld50 is not None else "")
         + f"Handling notes: {notes}"
     )
 
@@ -245,8 +247,10 @@ def fetch_and_ingest_known(collection) -> int:
             continue
 
         logger.info(f"Downloading: {doc_info['name']}")
+        tmp_path = None
         try:
-            resp = httpx.get(doc_info["url"], follow_redirects=True, timeout=60)
+            with httpx.Client(timeout=60, follow_redirects=True) as client:
+                resp = client.get(doc_info["url"])
             if resp.status_code != 200:
                 logger.warning(f"Failed to download {doc_info['url']} (HTTP {resp.status_code})")
                 continue
@@ -254,9 +258,11 @@ def fetch_and_ingest_known(collection) -> int:
                 tmp.write(resp.content)
                 tmp_path = Path(tmp.name)
             total += ingest_pdf(tmp_path, source_tag, collection, category=doc_category)
-            tmp_path.unlink(missing_ok=True)
         except Exception as exc:
             logger.warning(f"Could not ingest {doc_info['name']}: {exc}")
+        finally:
+            if tmp_path:
+                tmp_path.unlink(missing_ok=True)
 
     return total
 
@@ -309,7 +315,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.sds_dir:
         sds_dir = Path(args.sds_dir)
         for sds_path in sorted(sds_dir.glob("*.json")):
-            total += ingest_sds_json(sds_path, collection)
+            try:
+                total += ingest_sds_json(sds_path, collection)
+            except Exception as exc:
+                logger.warning(f"Failed to ingest {sds_path.name}: {exc}")
 
     logger.info(f"Total chunks ingested: {total}")
     existing = collection.count()

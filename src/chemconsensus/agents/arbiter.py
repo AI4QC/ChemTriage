@@ -196,7 +196,10 @@ If "Historical Accident Reports" are provided in the context:
         try:
             # Query for objective and reagents
             query = f"accidents and explosions involving {plan.objective}"
-            chunks = await asyncio.to_thread(search_manuals, query, 3, COLLECTION_ACCIDENTS, rag_cfg)
+            chunks = await asyncio.to_thread(
+                search_manuals, query, top_k=3,
+                collection_name=COLLECTION_ACCIDENTS, rag_config=rag_cfg,
+            )
             if chunks:
                 accident_context = "\n### Historical Accident Reports:\n" + "\n".join([f"- {c}" for c in chunks])
         except Exception as e:
