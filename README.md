@@ -37,6 +37,34 @@ The framework uses a **Dynamic Expert Orchestration** pipeline to balance safety
 
 ---
 
+## 📚 Three-Tier Safety Knowledge Base
+
+The RAG pipeline provides agents with grounded safety context from three tiers of data, stored in a persistent ChromaDB vector database (`data/chroma_db/`):
+
+| Category | Source | Examples |
+|----------|--------|----------|
+| `regulation` | Institutional / governmental safety manuals | HKUST Safety Manual, ACS Guidelines, OSHA |
+| `supplier_sds` | Commercial reagent safety data sheets | 102 reagents via PubChem PUG View API |
+| `instrument` | Equipment manuals and specifications | IKA C-MAG HS7, rotary evaporator |
+| `sop` | Standard operating procedures | Fume hood SOP, fire response |
+
+```bash
+# Populate the knowledge base (one-time setup)
+uv run python scripts/ingest_safety_docs.py --fetch-known --sds-dir data/supplier_sds/
+
+# Add your own lab's documents
+uv run python scripts/ingest_safety_docs.py --pdf your_lab_manual.pdf --category regulation
+uv run python scripts/ingest_safety_docs.py --pdf IKA_manual.pdf --category instrument
+
+# Add more reagents
+uv run python scripts/scrape_supplier_sds.py --reagents "new_reagent_1,new_reagent_2"
+uv run python scripts/ingest_safety_docs.py --sds-dir data/supplier_sds/
+```
+
+Programmatic API: `query_safety_guidelines()`, `add_document()`, `remove_documents()`, `list_sources()` — see [tools/rag.py](src/chemconsensus/tools/rag.py).
+
+---
+
 ## Quick Start
 
 ### Installation
@@ -50,6 +78,9 @@ uv pip install -e ".[dev]"
 ### Usage
 
 ```bash
+# Build the safety knowledge base
+uv run python scripts/ingest_safety_docs.py --fetch-known --sds-dir data/supplier_sds/
+
 # Start the Dashboard
 uv run streamlit run src/chemconsensus/gui/app.py
 
@@ -67,7 +98,17 @@ ChemConsensus 是一个面向自主化学实验室的**多智能体对抗式安�
 
 系统根据**安全重要性因子 (SIF)** 自动选择最经济、最安全的审查路径。详细说明请参考 [🧪 化学家指南](CHEMIST_GUIDE.zh.md)。
 
-### 🔬 高保真物理仿真与“绝对零度”治理
+### 📚 三层安全知识库 (Three-Tier RAG)
+
+系统通过持久化向量数据库 (`data/chroma_db/`) 为 agent 提供有据可依的安全上下文：
+
+- **法规层 (`regulation`)**：机构/政府安全手册（HKUST、ACS、OSHA）
+- **试剂层 (`supplier_sds`)**：102 种常用试剂的 SDS 数据（CAS、GHS、闪点、操作说明）
+- **仪器层 (`instrument`)** / **SOP 层 (`sop`)**：设备说明书与标准操作规程
+
+支持按类别过滤查询、按来源删除、动态添加新文档。详见 [tools/rag.py](src/chemconsensus/tools/rag.py)。
+
+### 🔬 高保真物理仿真与”绝对零度”治理
 
 - **可插拔物理后端**：MMFF94 几何优化 → 半经验 Gfn2-xTB 或 MACE-MP 机器学习力场（通过 ASE 统一接口），精准预测反应焓变与热力学风险，配合**可解释物理叙述 (Hazard Narratives)** 提供透明洞察。
 - **绝对零度 (Absolute Zero) 原则**：代码逻辑中**不包含任何硬编码的安全规则**。所有的安全天花板统一通过配置文件进行透明管理。详见 [👑 治理手册](docs/GOVERNANCE_EXPLAINER.zh.md)。

@@ -95,7 +95,22 @@ cp deployment/.env.example .env
 # 编辑 .env 根据需要修改
 ```
 
-### 5. 运行
+### 5. 初始化安全知识库
+
+```bash
+# 入库 HKUST/ACS/OSHA 安全手册 + 102 种常用试剂 SDS
+uv run python scripts/ingest_safety_docs.py --fetch-known --sds-dir data/supplier_sds/
+
+# 添加本实验室的安全手册（可选）
+uv run python scripts/ingest_safety_docs.py --pdf your_lab_manual.pdf --category regulation
+
+# 添加仪器说明书（可选）
+uv run python scripts/ingest_safety_docs.py --pdf IKA_manual.pdf --category instrument
+```
+
+知识库持久化在 `data/chroma_db/`，只需初始化一次。
+
+### 6. 运行
 
 ```bash
 # 确保 Ollama 正在运行
