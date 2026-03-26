@@ -437,9 +437,17 @@ class ArbitrationState(BaseState):
                 state_context.physics_confidence
             )
             
-            # Deterministic Guardrail: override LLM decisions for lethal risks
-            if decision == ConsensusDecision.APPROVE and state_context.combined_report.overall_risk == RiskLevel.CRITICAL:
-                await protocol_context.log("⚠ DETERMINISTIC GUARDRAIL TRIGGERED", style="bold red")
+            # Deterministic Guardrail: override LLM decisions for lethal risks using SafetyScoreCard
+            from chemconsensus.consensus.builder import SafetyScoreCard
+            scorecard = SafetyScoreCard(max_critical=0, max_high=1, max_total_score=5)
+            passed_scorecard, hitl_reason = scorecard.evaluate(state_context.combined_report)
+            
+            if decision == ConsensusDecision.APPROVE and not passed_scorecard:
+                await protocol_context.log(f"⚠ DETERMINISTIC GUARDRAIL TRIGGERED: {hitl_reason}", style="bold red blink")
+                decision = ConsensusDecision.ESCALATE
+                alert_msg = hitl_reason
+            elif decision == ConsensusDecision.APPROVE and state_context.combined_report.overall_risk == RiskLevel.CRITICAL:
+                await protocol_context.log("⚠ DETERMINISTIC GUARDRAIL TRIGGERED: OVERALL RISK CRITICAL", style="bold red")
                 decision = ConsensusDecision.ESCALATE
             
             # Initialize decision_result if not exists

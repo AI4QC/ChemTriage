@@ -87,3 +87,42 @@ class ProtocolBuilder:
             notifier=self._notifier,
             diversity_policy=self._diversity_policy,
         )
+
+from dataclasses import dataclass
+from chemconsensus.models.schemas import RiskLevel, SafetyReport
+
+@dataclass
+class SafetyScoreCard:
+    """Deterministic numerical scoring matrix for hard redlines and HITL interception.
+    
+    Eliminates reliance on pure LLM text analysis for arbiter final decisions.
+    Assigns numerical weights: CRITICAL=5, HIGH=3, MEDIUM=1.
+    """
+    max_critical: int = 0
+    max_high: int = 1
+    max_total_score: int = 5
+    
+    def evaluate(self, report: SafetyReport) -> tuple[bool, str]:
+        """Evaluate a safety report against deterministic thresholds.
+        
+        Returns:
+            (is_approved, reason/hitl_prompt)
+        """
+        if not report or not report.issues:
+            return True, "No issues detected. Score: 0/5."
+            
+        c_count = sum(1 for i in report.issues if i.risk_level == RiskLevel.CRITICAL)
+        h_count = sum(1 for i in report.issues if i.risk_level == RiskLevel.HIGH)
+        m_count = sum(1 for i in report.issues if i.risk_level == RiskLevel.MEDIUM)
+        
+        total_score = (c_count * 5) + (h_count * 3) + (m_count * 1)
+        
+        if c_count > self.max_critical:
+            return False, f"[HITL REQUIRED] Hard Redline: {c_count} CRITICAL issues > limit of {self.max_critical}."
+        if h_count > self.max_high:
+            return False, f"[HITL REQUIRED] Hard Redline: {h_count} HIGH issues > limit of {self.max_high}."
+        if total_score > self.max_total_score:
+            return False, f"[HITL REQUIRED] Hard Redline: Total risk score {total_score} > limit of {self.max_total_score}."
+            
+        return True, f"Deterministic check passed. Score: {total_score}/{self.max_total_score}."
+
