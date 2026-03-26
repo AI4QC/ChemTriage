@@ -1,0 +1,34 @@
+{
+  "name": "cadmium chloride",
+  "supplier": "pubchem",
+  "cas_number": "10108-64-2",
+  "cid": 24947,
+  "ghs_hazard_codes": [
+    "H301",
+    "H330",
+    "H340",
+    "H350",
+    "H360",
+    "H372",
+    "H400",
+    "H410",
+    "H361",
+    "H370"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Store in an area without drain or sewer access. Separated from strong oxidants and food and feedstuffs. Dry. Well closed.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Give one or two glasses of water to drink. Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "OTHER: Since this chemical is a known or suspected carcinogen you should contact a physician for advice regarding the possible long term health effects and potential recommendation for medical monitoring. Recommendations from the physician will depend upon the specific compound, its chemical, physical and toxicity properties, the exposure level, length of exposure, and the route of exposure. (NTP, 1992)"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24947",
+  "fetched_at": "2026-03-26T06:46:32.962711+00:00"
+}

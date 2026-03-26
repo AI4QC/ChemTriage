@@ -1,0 +1,41 @@
+{
+  "name": "lead nitrate",
+  "supplier": "pubchem",
+  "cas_number": "10099-74-8",
+  "cid": 24924,
+  "ghs_hazard_codes": [
+    "H272",
+    "H302",
+    "H332",
+    "H317",
+    "H318",
+    "H351",
+    "H360",
+    "H372",
+    "H373",
+    "H400"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from combustible substances, reducing agents and food and feedstuffs.",
+    "Fresh air, rest. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Refer for medical attention .",
+    "Remove at once all cases of lead intoxication from further exposure until the blood level is reduced to a safe value; immediately place the individual under medical care.",
+    "INGESTION: give gastric lavage using 1% solution of sodium or magnesium sulfate; leave 15-30 gm magnesium sulfate in 6-8 oz. of water in the stomach as antidote and cathartic; egg white, milk, and tannin are useful demulcents; atropine sulfate and other antispasmodics may relieve abdominal pain, but morphine may be necessary.",
+    "EYES or SKIN: flush with water. (USCG, 1999)",
+    "\u00b7 Call 911 or emergency medical service.",
+    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "\u00b7 Move victim to fresh air if it can be done safely.",
+    "\u00b7 Administer oxygen if breathing is difficult.",
+    "\u00b7 If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24924",
+  "fetched_at": "2026-03-26T06:46:01.762094+00:00"
+}

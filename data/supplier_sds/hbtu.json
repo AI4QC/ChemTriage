@@ -1,0 +1,14 @@
+{
+  "name": "hbtu",
+  "supplier": "pubchem",
+  "cas_number": null,
+  "cid": 2733084,
+  "ghs_hazard_codes": [],
+  "signal_word": "",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2733084",
+  "fetched_at": "2026-03-26T06:52:21.297490+00:00"
+}

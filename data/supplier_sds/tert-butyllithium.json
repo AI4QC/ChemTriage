@@ -1,0 +1,18 @@
+{
+  "name": "tert-butyllithium",
+  "supplier": "pubchem",
+  "cas_number": null,
+  "cid": 53628101,
+  "ghs_hazard_codes": [
+    "H250",
+    "H260",
+    "H314"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/53628101",
+  "fetched_at": "2026-03-26T06:46:04.694634+00:00"
+}

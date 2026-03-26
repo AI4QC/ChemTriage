@@ -1,0 +1,20 @@
+{
+  "name": "palladium on carbon",
+  "supplier": "pubchem",
+  "cas_number": "7440-05-3",
+  "cid": 23938,
+  "ghs_hazard_codes": [
+    "H228",
+    "H315",
+    "H319",
+    "H335",
+    "H413"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/23938",
+  "fetched_at": "2026-03-26T06:48:38.770096+00:00"
+}

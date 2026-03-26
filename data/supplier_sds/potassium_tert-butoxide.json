@@ -1,0 +1,20 @@
+{
+  "name": "potassium tert-butoxide",
+  "supplier": "pubchem",
+  "cas_number": "865-47-4",
+  "cid": 86639980,
+  "ghs_hazard_codes": [
+    "H228",
+    "H252",
+    "H302",
+    "H314",
+    "H318"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86639980",
+  "fetched_at": "2026-03-26T06:53:09.688965+00:00"
+}

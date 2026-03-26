@@ -1,0 +1,14 @@
+{
+  "name": "phenyl lithium",
+  "supplier": "pubchem",
+  "cas_number": "591-51-5",
+  "cid": 637932,
+  "ghs_hazard_codes": [],
+  "signal_word": "",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/637932",
+  "fetched_at": "2026-03-26T06:50:09.566772+00:00"
+}

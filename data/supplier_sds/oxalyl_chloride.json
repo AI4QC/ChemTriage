@@ -1,0 +1,21 @@
+{
+  "name": "oxalyl chloride",
+  "supplier": "pubchem",
+  "cas_number": "79-37-8",
+  "cid": 65578,
+  "ghs_hazard_codes": [
+    "H260",
+    "H301",
+    "H314",
+    "H318",
+    "H331",
+    "H335"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/65578",
+  "fetched_at": "2026-03-26T06:51:30.050621+00:00"
+}

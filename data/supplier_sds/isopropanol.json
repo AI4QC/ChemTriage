@@ -1,0 +1,25 @@
+{
+  "name": "isopropanol",
+  "supplier": "pubchem",
+  "cas_number": null,
+  "cid": 3776,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H336",
+    "H318",
+    "H373",
+    "H400",
+    "H410",
+    "H335",
+    "H361",
+    "H370"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3776",
+  "fetched_at": "2026-03-26T06:38:14.073606+00:00"
+}

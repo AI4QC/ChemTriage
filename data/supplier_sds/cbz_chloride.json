@@ -1,0 +1,37 @@
+{
+  "name": "cbz chloride",
+  "supplier": "pubchem",
+  "cas_number": "501-53-1",
+  "cid": 10387,
+  "ghs_hazard_codes": [
+    "H314",
+    "H400",
+    "H410",
+    "H318",
+    "H330",
+    "H227"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": 80.0,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from food and feedstuffs. Dry. Well closed.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Do NOT induce vomiting. Give one or two glasses of water to drink. Refer for medical attention .",
+    "INHALATION: remove from exposure; support respiration; call physician.",
+    "EYES: irrigate with copious amounts of water for 15 min.",
+    "SKIN: flush with large quantities of water; wash with soap and water.",
+    "INGESTION: give large amounts of water; do NOT induce vomiting. (USCG, 1999)",
+    "\u00b7 Call 911 or emergency medical service.",
+    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "\u00b7 Move victim to fresh air if it can be done safely.",
+    "\u00b7 Administer oxygen if breathing is difficult.",
+    "\u00b7 If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10387",
+  "fetched_at": "2026-03-26T06:54:24.929926+00:00"
+}

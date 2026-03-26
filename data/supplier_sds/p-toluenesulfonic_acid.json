@@ -1,0 +1,31 @@
+{
+  "name": "p-toluenesulfonic acid",
+  "supplier": "pubchem",
+  "cas_number": "104-15-4",
+  "cid": 6101,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H335",
+    "H314",
+    "H318",
+    "H302",
+    "H371"
+  ],
+  "signal_word": "Warning",
+  "flash_point_c": 184.0,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Dry. Separated from strong bases and food and feedstuffs.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer immediately for medical attention.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "EYES: wash thoroughly with copious amounts of water for at least 15 min.; call physician if irritation persists.",
+    "SKIN: wash thoroughly with large amounts of water for at least 15 min.",
+    "INGESTION: give large amount of water. (USCG, 1999)"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6101",
+  "fetched_at": "2026-03-26T06:52:51.073060+00:00"
+}

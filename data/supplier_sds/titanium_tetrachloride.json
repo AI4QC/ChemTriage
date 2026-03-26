@@ -1,0 +1,39 @@
+{
+  "name": "titanium tetrachloride",
+  "supplier": "pubchem",
+  "cas_number": "7550-45-0",
+  "cid": 24193,
+  "ghs_hazard_codes": [
+    "H314",
+    "H317",
+    "H318",
+    "H330",
+    "H335",
+    "H370",
+    "H372",
+    "H301"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from food and feedstuffs. Dry. Well closed.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer for medical attention .",
+    "Warning: Titanium tetrachloride is extremely corrosive. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to titanium tetrachloride exposure may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to titanium tetrachloride.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. RUSH to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self-exposure to titanium tetrachloride.",
+    "3. Remove contaminated clothing as soon as possible.",
+    "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes.",
+    "5. Wash exposed skin areas THOROUGHLY with soap and water."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24193",
+  "fetched_at": "2026-03-26T06:47:12.090912+00:00"
+}

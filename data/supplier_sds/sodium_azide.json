@@ -1,0 +1,40 @@
+{
+  "name": "sodium azide",
+  "supplier": "pubchem",
+  "cas_number": "26628-22-8",
+  "cid": 33557,
+  "ghs_hazard_codes": [
+    "H300",
+    "H400",
+    "H410",
+    "H310",
+    "H373",
+    "H314",
+    "H318",
+    "H370",
+    "H372"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from food and feedstuffs, acids and metals. See Chemical Dangers. Provision to contain effluent from fire extinguishing. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Refer immediately for medical attention.",
+    "Rinse skin with plenty of water or shower. Seek medical attention if you feel unwell.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Give one or two glasses of water to drink. Refer immediately for medical attention.",
+    "Warning: Effects may be delayed. Caution is advised. Vital signs should be monitored closely.",
+    "Signs and Symptoms of Sodium Azide (Na(N3)) Exposure: Ingestion or inhalation of sodium azide may cause dizziness, weakness, blurred vision, dyspnea (shortness of breath), hypotension (low blood pressure), slowed heart rate, and abdominal pain. Spasms, convulsions, and loss of consciousness may also occur. Dermal or eye exposure to sodium azide may result in pain and redness of exposed areas. Eye exposure may also lead to blurred vision.",
+    "Emergency Life-Support Procedures: Acute exposure to sodium azide (Na(N3)) may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to sodium azide (Na(N3)).",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. Transport to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self-exposure to sodium azide (Na(N3)).",
+    "3. Remove and isolate contaminated clothing as soon as possible.",
+    "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/33557",
+  "fetched_at": "2026-03-26T06:45:33.617034+00:00"
+}

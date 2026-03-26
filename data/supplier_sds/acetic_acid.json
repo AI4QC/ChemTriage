@@ -1,0 +1,39 @@
+{
+  "name": "acetic acid",
+  "supplier": "pubchem",
+  "cas_number": "64-19-7",
+  "cid": 176,
+  "ghs_hazard_codes": [
+    "H226",
+    "H314",
+    "H318",
+    "H312",
+    "H370",
+    "H303",
+    "H334",
+    "H371"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": 39.0,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Fireproof. Separated from food and feedstuffs, strong oxidants, strong acids and strong bases. Store only in original container. Well closed. Keep in a well-ventilated room. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Refer immediately for medical attention.",
+    "Remove contaminated clothes. Rinse and then wash skin with water and soap. Rinse skin with plenty of water or shower for at least 15 minutes. Refer immediately for medical attention.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. If within a few minutes after ingestion, one small glass of water may be given to drink. Refer immediately for medical attention.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. IMMEDIATELY call a hospital or poison control center even if no symptoms (such as redness or irritation) develop. IMMEDIATELY transport the victim to a hospital for treatment after washing the affected areas.",
+    "Excerpt from ERG Guide 153 [Substances - Toxic and/or Corrosive (Combustible)]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. Removal of solidified molten material from skin requires medical assistance. (ERG, 2024)",
+    "Excerpt from ERG Guide 132 [Flammable Liquids - Corrosive]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. In case of burns, immediately cool affected skin for as long as possible with cold water. Do not remove clothing if adhering to skin. (ERG, 2024)",
+    "\u00b7 Call 911 or emergency medical service.",
+    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "\u00b7 Move victim to fresh air if it can be done safely.",
+    "\u00b7 Administer oxygen if breathing is difficult."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/176",
+  "fetched_at": "2026-03-26T06:39:38.435307+00:00"
+}

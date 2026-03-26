@@ -1,0 +1,17 @@
+{
+  "name": "phenylmagnesium bromide",
+  "supplier": "pubchem",
+  "cas_number": "100-58-3",
+  "cid": 66852,
+  "ghs_hazard_codes": [
+    "H225",
+    "H314"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/66852",
+  "fetched_at": "2026-03-26T06:50:45.217547+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "sodium sulfate",
+  "supplier": "pubchem",
+  "cas_number": "7757-82-6",
+  "cid": 24436,
+  "ghs_hazard_codes": [
+    "H320",
+    "H370"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Keep container tightly closed in a dry and well-ventilated place. Hygroscopic. Storage class (TRGS 510): Non Combustible Solids.",
+    "Keep well closed in a cool place. /Decahydrate/",
+    "Rinse and then wash skin with water and soap.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Give one or two glasses of water to drink."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24436",
+  "fetched_at": "2026-03-26T06:44:05.774198+00:00"
+}

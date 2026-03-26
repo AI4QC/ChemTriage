@@ -1,0 +1,40 @@
+{
+  "name": "boron trifluoride",
+  "supplier": "pubchem",
+  "cas_number": "7637-07-2",
+  "cid": 6356,
+  "ghs_hazard_codes": [
+    "H314",
+    "H330",
+    "H280",
+    "H318",
+    "H335",
+    "H373",
+    "H371",
+    "H372",
+    "H336"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from alkali metals, alkaline earth metals, alkyl nitrates and lime. Cool.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "Wear protective gloves when administering first aid. Remove contaminated clothes. Rinse and then wash skin with water and soap. Refer immediately for medical attention.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Warning: Boron trifluoride is extremely corrosive. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to boron trifluoride may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to boron trifluoride.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. RUSH to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to boron trifluoride.",
+    "3. Remove contaminated clothing as soon as possible.",
+    "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes.",
+    "5. Wash exposed skin areas THOROUGHLY with soap and water.",
+    "6. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6356",
+  "fetched_at": "2026-03-26T06:47:03.687384+00:00"
+}

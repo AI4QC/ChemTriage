@@ -1,0 +1,39 @@
+{
+  "name": "bromine",
+  "supplier": "pubchem",
+  "cas_number": "7726-95-6",
+  "cid": 24408,
+  "ghs_hazard_codes": [
+    "H314",
+    "H330",
+    "H400",
+    "H318",
+    "H290",
+    "H370",
+    "H372",
+    "H301"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Provision to contain effluent from fire extinguishing. Separated from food and feedstuffs. See Chemical Dangers. Cool. Dry. Well closed. Keep in a well-ventilated room. Store only in original container. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Put clothes in sealable container. Refer immediately for medical attention.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "Warning: Effects may be delayed for several hours. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to bromine may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying and supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to bromine.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. Transport to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to bromine.",
+    "3. Remove contaminated clothing as soon as possible.",
+    "4. If eye exposure has occurred, eyes must be flushed IMMEDIATELY with lukewarm water for at least 15 minutes.",
+    "5. IMMEDIATELY wash exposed skin areas THOROUGHLY with soap and water."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24408",
+  "fetched_at": "2026-03-26T06:45:02.468945+00:00"
+}

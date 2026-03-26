@@ -1,0 +1,25 @@
+{
+  "name": "phenol",
+  "supplier": "pubchem",
+  "cas_number": null,
+  "cid": 996,
+  "ghs_hazard_codes": [
+    "H301",
+    "H311",
+    "H314",
+    "H331",
+    "H341",
+    "H373",
+    "H318",
+    "H411",
+    "H302",
+    "H360"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/996",
+  "fetched_at": "2026-03-26T06:41:27.247987+00:00"
+}

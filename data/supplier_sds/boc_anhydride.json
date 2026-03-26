@@ -1,0 +1,24 @@
+{
+  "name": "boc anhydride",
+  "supplier": "pubchem",
+  "cas_number": "24424-99-5",
+  "cid": 90495,
+  "ghs_hazard_codes": [
+    "H225",
+    "H226",
+    "H228",
+    "H315",
+    "H317",
+    "H318",
+    "H319",
+    "H330",
+    "H335"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/90495",
+  "fetched_at": "2026-03-26T06:54:12.607822+00:00"
+}

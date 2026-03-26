@@ -1,0 +1,23 @@
+{
+  "name": "diazomethane",
+  "supplier": "pubchem",
+  "cas_number": null,
+  "cid": 9550,
+  "ghs_hazard_codes": [
+    "H350",
+    "H220",
+    "H315",
+    "H317",
+    "H318",
+    "H334",
+    "H370",
+    "H371"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/9550",
+  "fetched_at": "2026-03-26T06:53:50.098146+00:00"
+}

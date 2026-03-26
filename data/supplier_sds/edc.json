@@ -1,0 +1,25 @@
+{
+  "name": "edc",
+  "supplier": "pubchem",
+  "cas_number": null,
+  "cid": 11,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302",
+    "H315",
+    "H319",
+    "H335",
+    "H350",
+    "H304",
+    "H331",
+    "H320",
+    "H336"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11",
+  "fetched_at": "2026-03-26T06:52:57.021864+00:00"
+}

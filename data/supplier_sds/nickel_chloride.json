@@ -1,0 +1,33 @@
+{
+  "name": "nickel chloride",
+  "supplier": "pubchem",
+  "cas_number": "7718-54-9",
+  "cid": 24385,
+  "ghs_hazard_codes": [
+    "H301",
+    "H315",
+    "H317",
+    "H331",
+    "H334",
+    "H341",
+    "H350",
+    "H360",
+    "H372",
+    "H400"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Excerpt from ERG Guide 151 [Substances - Toxic (Non-Combustible)]:",
+    "Do not touch damaged containers or spilled material unless wearing appropriate protective clothing. Stop leak if you can do it without risk. Prevent entry into waterways, sewers, basements or confined areas. Cover with plastic sheet to prevent spreading. Absorb or cover with dry earth, sand or other non-combustible material and transfer to containers. DO NOT GET WATER INSIDE CONTAINERS. For solids, prevent dust cloud and avoid inhalation of dust. (ERG, 2024)",
+    "Use ambient storage temp and open venting.",
+    "INHALATION: move to fresh air; get medical attention if exposure has been severe.",
+    "INGESTION: give large amount of water.",
+    "EYES: flush with plenty of water for at least 15 min.",
+    "SKIN: flush with water. (USCG, 1999)"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24385",
+  "fetched_at": "2026-03-26T06:48:49.385291+00:00"
+}

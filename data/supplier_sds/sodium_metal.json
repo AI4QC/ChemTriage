@@ -1,0 +1,34 @@
+{
+  "name": "sodium metal",
+  "supplier": "pubchem",
+  "cas_number": "7440-23-5",
+  "cid": 5360545,
+  "ghs_hazard_codes": [
+    "H260",
+    "H314",
+    "H318"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Fireproof. Keep under mineral oil. Dry. Well closed.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Refer for medical attention .",
+    "SKIN: brush off any metal, then flood with water for at least 15 min.; treat as heat or caustic burn; call a doctor. (USCG, 1999)",
+    "\u00b7 Call 911 or emergency medical service.",
+    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "\u00b7 Move victim to fresh air if it can be done safely.",
+    "\u00b7 Administer oxygen if breathing is difficult.",
+    "\u00b7 If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations.",
+    "\u00b7 Remove and isolate contaminated clothing and shoes."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5360545",
+  "fetched_at": "2026-03-26T06:49:15.875417+00:00"
+}

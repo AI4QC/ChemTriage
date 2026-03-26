@@ -1,0 +1,20 @@
+{
+  "name": "hatu",
+  "supplier": "pubchem",
+  "cas_number": null,
+  "cid": 6409673,
+  "ghs_hazard_codes": [
+    "H228",
+    "H315",
+    "H317",
+    "H319",
+    "H335"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6409673",
+  "fetched_at": "2026-03-26T06:52:11.482878+00:00"
+}

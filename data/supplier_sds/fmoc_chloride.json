@@ -1,0 +1,19 @@
+{
+  "name": "fmoc chloride",
+  "supplier": "pubchem",
+  "cas_number": "28920-43-6",
+  "cid": 34367,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H318",
+    "H332"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/34367",
+  "fetched_at": "2026-03-26T06:54:17.627858+00:00"
+}

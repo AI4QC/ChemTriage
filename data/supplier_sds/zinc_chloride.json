@@ -1,0 +1,41 @@
+{
+  "name": "zinc chloride",
+  "supplier": "pubchem",
+  "cas_number": "7646-85-7",
+  "cid": 5727,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H400",
+    "H410",
+    "H318",
+    "H335",
+    "H370",
+    "H310",
+    "H330",
+    "H341"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Store only in original container. Separated from strong bases, strong oxidants and food and feedstuffs. Dry. Well closed. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "Rinse skin with plenty of water or shower for at least 15 minutes. Refer for medical attention .",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Do NOT induce vomiting. Give one or two glasses of water to drink. Refer immediately for medical attention.",
+    "Excerpt from NIOSH Pocket Guide for Zinc chloride fume:",
+    "Breathing: RESPIRATORY SUPPORT - If a person breathes large amounts of this chemical, move the exposed person to fresh air at once. If breathing has stopped, perform artificial respiration. Keep the affected person warm and at rest. Get medical attention as soon as possible. (NIOSH, 2024)",
+    "INGESTION: give large volumes of water and induce vomiting; repeat process; call a doctor.",
+    "EYES: wash with water for at least 15 min. (USCG, 1999)",
+    "\u00b7 Call 911 or emergency medical service.",
+    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "\u00b7 Move victim to fresh air if it can be done safely.",
+    "\u00b7 Administer oxygen if breathing is difficult.",
+    "\u00b7 If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5727",
+  "fetched_at": "2026-03-26T06:47:37.555418+00:00"
+}

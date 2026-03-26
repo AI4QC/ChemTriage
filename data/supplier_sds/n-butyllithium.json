@@ -1,0 +1,23 @@
+{
+  "name": "n-butyllithium",
+  "supplier": "pubchem",
+  "cas_number": null,
+  "cid": 53627823,
+  "ghs_hazard_codes": [
+    "H250",
+    "H260",
+    "H302",
+    "H314",
+    "H317",
+    "H318",
+    "H225",
+    "H360"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/53627823",
+  "fetched_at": "2026-03-26T06:45:37.448983+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "magnesium sulfate",
+  "supplier": "pubchem",
+  "cas_number": "7487-88-9",
+  "cid": 24083,
+  "ghs_hazard_codes": [
+    "H302",
+    "H312",
+    "H332"
+  ],
+  "signal_word": "Warning",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Rinse skin with plenty of water or shower.",
+    "Rinse with plenty of water (remove contact lenses if easily possible).",
+    "Rinse mouth. Give one or two glasses of water to drink."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24083",
+  "fetched_at": "2026-03-26T06:43:32.244757+00:00"
+}

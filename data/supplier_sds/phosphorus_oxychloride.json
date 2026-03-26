@@ -1,0 +1,41 @@
+{
+  "name": "phosphorus oxychloride",
+  "supplier": "pubchem",
+  "cas_number": "10025-87-3",
+  "cid": 24813,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H330",
+    "H372",
+    "H290",
+    "H300",
+    "H311",
+    "H318",
+    "H370",
+    "H402"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "See Chemical Dangers. Cool. Dry. Well closed. Keep in a well-ventilated room.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer for medical attention .",
+    "Warning: Phosphorus oxychloride is a corrosive agent. Contact with eyes may result in severe damage to the cornea, conjunctiva, and blood vessels. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to phosphorus oxychloride may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to phosphorus oxychloride.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. Transport to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self-exposure to phosphorus oxychloride.",
+    "3. Remove and isolate contaminated clothing as soon as possible.",
+    "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 30 minutes.",
+    "5. Wash exposed skin areas thoroughly with water."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24813",
+  "fetched_at": "2026-03-26T06:52:29.167290+00:00"
+}

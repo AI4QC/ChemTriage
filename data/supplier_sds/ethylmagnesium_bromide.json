@@ -1,0 +1,14 @@
+{
+  "name": "ethylmagnesium bromide",
+  "supplier": "pubchem",
+  "cas_number": "925-90-6",
+  "cid": 101914,
+  "ghs_hazard_codes": [],
+  "signal_word": "",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/101914",
+  "fetched_at": "2026-03-26T06:50:38.106941+00:00"
+}

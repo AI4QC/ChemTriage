@@ -1,0 +1,25 @@
+{
+  "name": "n-butanol",
+  "supplier": "pubchem",
+  "cas_number": null,
+  "cid": 263,
+  "ghs_hazard_codes": [
+    "H226",
+    "H302",
+    "H315",
+    "H318",
+    "H335",
+    "H336",
+    "H319",
+    "H372",
+    "H305",
+    "H313"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/263",
+  "fetched_at": "2026-03-26T06:38:20.005254+00:00"
+}

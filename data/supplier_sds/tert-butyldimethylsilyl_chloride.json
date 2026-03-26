@@ -1,0 +1,20 @@
+{
+  "name": "tert-butyldimethylsilyl chloride",
+  "supplier": "pubchem",
+  "cas_number": "18162-48-6",
+  "cid": 28928,
+  "ghs_hazard_codes": [
+    "H228",
+    "H314",
+    "H318",
+    "H335",
+    "H411"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/28928",
+  "fetched_at": "2026-03-26T06:51:17.028636+00:00"
+}

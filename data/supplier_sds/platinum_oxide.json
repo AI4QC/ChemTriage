@@ -1,0 +1,14 @@
+{
+  "name": "platinum oxide",
+  "supplier": "pubchem",
+  "cas_number": "11129-89-8",
+  "cid": 73976,
+  "ghs_hazard_codes": [],
+  "signal_word": "",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/73976",
+  "fetched_at": "2026-03-26T06:48:44.437161+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "methanesulfonic acid",
+  "supplier": "pubchem",
+  "cas_number": "75-75-2",
+  "cid": 6395,
+  "ghs_hazard_codes": [
+    "H314",
+    "H290",
+    "H302",
+    "H312",
+    "H318",
+    "H335",
+    "H301",
+    "H332",
+    "H361"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": 110.0,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Store in cool place. Keep container tightly closed in a dry and well-ventilated place. Containers which are opened must be carefully resealed and kept upright to prevent leakage. Recommended storage temperature: 2 - 8 \u00b0C. Heat sensitive."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6395",
+  "fetched_at": "2026-03-26T06:52:47.461724+00:00"
+}

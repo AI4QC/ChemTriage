@@ -1,0 +1,39 @@
+{
+  "name": "ammonium chloride",
+  "supplier": "pubchem",
+  "cas_number": "12125-02-9",
+  "cid": 25517,
+  "ghs_hazard_codes": [
+    "H302",
+    "H319",
+    "H402",
+    "H320",
+    "H371",
+    "H372",
+    "H316",
+    "H335",
+    "H361",
+    "H401"
+  ],
+  "signal_word": "Warning",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from ammonium nitrate and potassium chlorate. Dry.",
+    "Fresh air, rest. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Give one or two glasses of water to drink. Rest. Refer for medical attention .",
+    "Excerpt from NIOSH Pocket Guide for Ammonium chloride fume:",
+    "Eye: IRRIGATE IMMEDIATELY - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "Skin: SOAP WASH IMMEDIATELY - If this chemical contacts the skin, immediately wash the contaminated skin with soap and water. If this chemical penetrates the clothing, immediately remove the clothing, wash the skin with soap and water, and get medical attention promptly.",
+    "Breathing: RESPIRATORY SUPPORT - If a person breathes large amounts of this chemical, move the exposed person to fresh air at once. If breathing has stopped, perform artificial respiration. Keep the affected person warm and at rest. Get medical attention as soon as possible. (NIOSH, 2024)",
+    "(General first aid procedures)",
+    "Eye: Irrigate immediately  - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "Skin: Soap wash immediately  - If this chemical contacts the skin, immediately wash the contaminated skin with soap and water. If this chemical penetrates the clothing, immediately remove the clothing, wash the skin with soap and water, and get medical attention promptly.",
+    "Breathing: Respiratory support"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/25517",
+  "fetched_at": "2026-03-26T06:43:39.796153+00:00"
+}

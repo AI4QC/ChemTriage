@@ -1,0 +1,40 @@
+{
+  "name": "potassium hydroxide",
+  "supplier": "pubchem",
+  "cas_number": "1310-58-3",
+  "cid": 14797,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H290",
+    "H318",
+    "H301",
+    "H304",
+    "H370",
+    "H372",
+    "H402"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": 235.0,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from food and feedstuffs, strong acids and metals. Store only in original container. Dry. Well closed. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Refer immediately for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower for at least 15 minutes. Refer immediately for medical attention.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. If within a few minutes after ingestion, one small glass of water may be given to drink. Refer immediately for medical attention.",
+    "EYES: flush with water for at least 15 min.",
+    "SKIN: flush with water, then rinse with dilute vinegar (acetic acid).",
+    "INGESTION: give water and milk. Do NOT induce vomiting. Call physician at once, even when injury seems to be slight. (USCG, 1999)",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. IMMEDIATELY call a hospital or poison control center even if no symptoms (such as redness or irritation) develop. IMMEDIATELY transport the victim to a hospital for treatment after washing the affected areas.",
+    "\u00b7 Call 911 or emergency medical service.",
+    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "\u00b7 Move victim to fresh air if it can be done safely.",
+    "\u00b7 Administer oxygen if breathing is difficult.",
+    "\u00b7 If victim is not breathing:"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14797",
+  "fetched_at": "2026-03-26T06:40:41.534410+00:00"
+}

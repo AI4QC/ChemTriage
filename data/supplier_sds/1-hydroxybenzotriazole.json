@@ -1,0 +1,18 @@
+{
+  "name": "1-hydroxybenzotriazole",
+  "supplier": "pubchem",
+  "cas_number": "2592-95-2",
+  "cid": 75771,
+  "ghs_hazard_codes": [
+    "H203",
+    "H319",
+    "H412"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/75771",
+  "fetched_at": "2026-03-26T06:53:44.394598+00:00"
+}

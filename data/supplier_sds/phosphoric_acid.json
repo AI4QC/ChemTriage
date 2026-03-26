@@ -1,0 +1,41 @@
+{
+  "name": "phosphoric acid",
+  "supplier": "pubchem",
+  "cas_number": "7664-38-2",
+  "cid": 1004,
+  "ghs_hazard_codes": [
+    "H314",
+    "H290",
+    "H302",
+    "H318",
+    "H331",
+    "H370",
+    "H402",
+    "H313",
+    "H335",
+    "H332"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Dry. Well closed. Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Store in an area without drain or sewer access.",
+    "Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Store only in original container. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "Wear protective gloves when administering first aid. Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer immediately for medical attention .",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Give nothing to drink. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "Wear protective gloves when administering first aid. Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer immediately for medical attention.",
+    "Excerpt from NIOSH Pocket Guide for Phosphoric acid:",
+    "Eye: IRRIGATE IMMEDIATELY - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "Skin: WATER FLUSH IMMEDIATELY - If this chemical contacts the skin, immediately flush the contaminated skin with water. If this chemical penetrates the clothing, immediately remove the clothing and flush the skin with water. Get medical attention promptly.",
+    "Breathing: RESPIRATORY SUPPORT - If a person breathes large amounts of this chemical, move the exposed person to fresh air at once. If breathing has stopped, perform artificial respiration. Keep the affected person warm and at rest. Get medical attention as soon as possible.",
+    "Swallow: MEDICAL ATTENTION IMMEDIATELY - If this chemical has been swallowed, get medical attention immediately. (NIOSH, 2024)",
+    "\u00b7 Call 911 or emergency medical service.",
+    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "\u00b7 Move victim to fresh air if it can be done safely."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1004",
+  "fetched_at": "2026-03-26T06:45:09.064448+00:00"
+}

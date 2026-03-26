@@ -1,0 +1,41 @@
+{
+  "name": "perchloric acid",
+  "supplier": "pubchem",
+  "cas_number": "7601-90-3",
+  "cid": 24247,
+  "ghs_hazard_codes": [
+    "H271",
+    "H314",
+    "H290",
+    "H302",
+    "H318",
+    "H335",
+    "H351",
+    "H361",
+    "H372",
+    "H371"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Fireproof. See Chemical Dangers. Well closed.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer for medical attention .",
+    "Get medical attention following all exposures to this compound.",
+    "INHALATION: move to fresh air; give oxygen if necessary.",
+    "INGESTION: give large amounts of water.",
+    "EYES: flush with water for at least 15 min.",
+    "SKIN: flush with water. (USCG, 1999)",
+    "Excerpt from ERG Guide 157 [Substances - Toxic and/or Corrosive (Non-Combustible / Water-Sensitive)]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. In case of skin contact with Hydrofluoric acid (UN1790), if calcium gluconate gel is available, rinse 5 minutes, then apply gel. Otherwise, continue rinsing until medical treatment is available. (ERG, 2024)",
+    "\u00b7 Call 911 or emergency medical service.",
+    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "\u00b7 Move victim to fresh air if it can be done safely."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24247",
+  "fetched_at": "2026-03-26T06:55:40.181868+00:00"
+}

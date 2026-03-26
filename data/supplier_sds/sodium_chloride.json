@@ -1,0 +1,21 @@
+{
+  "name": "sodium chloride",
+  "supplier": "pubchem",
+  "cas_number": "7647-14-5",
+  "cid": 5234,
+  "ghs_hazard_codes": [
+    "H318",
+    "H412",
+    "H319"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Bacteriostatic sodium chloride injections should be protected from freezing.",
+    "Keep container tightly closed in a dry and well-ventilated place."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5234",
+  "fetched_at": "2026-03-26T06:41:18.055730+00:00"
+}

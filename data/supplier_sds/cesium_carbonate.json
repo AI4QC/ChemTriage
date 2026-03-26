@@ -1,0 +1,21 @@
+{
+  "name": "cesium carbonate",
+  "supplier": "pubchem",
+  "cas_number": "534-17-8",
+  "cid": 10796,
+  "ghs_hazard_codes": [
+    "H315",
+    "H318",
+    "H319",
+    "H335",
+    "H361",
+    "H373"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10796",
+  "fetched_at": "2026-03-26T06:53:37.040218+00:00"
+}

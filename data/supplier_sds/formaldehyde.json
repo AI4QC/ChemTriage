@@ -1,0 +1,25 @@
+{
+  "name": "formaldehyde",
+  "supplier": "pubchem",
+  "cas_number": null,
+  "cid": 712,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H317",
+    "H330",
+    "H341",
+    "H350",
+    "H301",
+    "H311",
+    "H318",
+    "H331"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/712",
+  "fetched_at": "2026-03-26T06:38:31.909130+00:00"
+}

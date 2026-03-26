@@ -1,0 +1,40 @@
+{
+  "name": "pivaloyl chloride",
+  "supplier": "pubchem",
+  "cas_number": "3282-30-2",
+  "cid": 62493,
+  "ghs_hazard_codes": [
+    "H225",
+    "H290",
+    "H302",
+    "H314",
+    "H318",
+    "H330",
+    "H319",
+    "H370",
+    "H371"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Excerpt from ERG Guide 131 [Flammable Liquids - Toxic]:",
+    "ELIMINATE all ignition sources (no smoking, flares, sparks or flames) from immediate area. All equipment used when handling the product must be grounded. Do not touch or walk through spilled material. Stop leak if you can do it without risk. Prevent entry into waterways, sewers, basements or confined areas. A vapor-suppressing foam may be used to reduce vapors.",
+    "SMALL SPILL: Absorb with earth, sand or other non-combustible material and transfer to containers for later disposal. Use clean, non-sparking tools to collect absorbed material.",
+    "LARGE SPILL: Dike far ahead of liquid spill for later disposal. Water spray may reduce vapor, but may not prevent ignition in closed spaces. (ERG, 2024)",
+    "Refer to the \"General First Aid\" section. Specific First Aid: Wash skin with soap and water. In case of burns, immediately cool affected skin for as long as possible with cold water. Do not remove clothing if adhering to skin. (ERG, 2024)",
+    "\u00b7 Call 911 or emergency medical service.",
+    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "\u00b7 Move victim to fresh air if it can be done safely.",
+    "\u00b7 Administer oxygen if breathing is difficult.",
+    "\u00b7 If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations.",
+    "\u00b7 Remove and isolate contaminated clothing and shoes.",
+    "\u00b7 For minor skin contact, avoid spreading material on unaffected skin."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62493",
+  "fetched_at": "2026-03-26T06:51:24.968910+00:00"
+}

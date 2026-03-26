@@ -1,0 +1,41 @@
+{
+  "name": "potassium permanganate",
+  "supplier": "pubchem",
+  "cas_number": "7722-64-7",
+  "cid": 516875,
+  "ghs_hazard_codes": [
+    "H272",
+    "H302",
+    "H361",
+    "H400",
+    "H410",
+    "H314",
+    "H318",
+    "H373",
+    "H335",
+    "H341"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from combustible substances, reducing agents and powdered metals. Well closed. Provision to contain effluent from fire extinguishing. Store in an area without drain or sewer access.",
+    "Fresh air. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "Wear protective gloves when administering first aid. First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer for medical attention .",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. If within a few minutes after ingestion, one small glass of water may be given to drink. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "INGESTION: induce vomiting and follow with thorough gastric lavage, demulcents, glucose I.V., fluid therapy, and antibiotics. Tracheostomy may be lifesaving. (USCG, 1999)",
+    "\u00b7 Call 911 or emergency medical service.",
+    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "\u00b7 Move victim to fresh air if it can be done safely.",
+    "\u00b7 Administer oxygen if breathing is difficult.",
+    "\u00b7 If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations.",
+    "\u00b7 Remove and isolate contaminated clothing and shoes."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/516875",
+  "fetched_at": "2026-03-26T06:44:33.677987+00:00"
+}

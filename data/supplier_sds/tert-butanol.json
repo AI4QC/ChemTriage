@@ -1,0 +1,25 @@
+{
+  "name": "tert-butanol",
+  "supplier": "pubchem",
+  "cas_number": null,
+  "cid": 6386,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H332",
+    "H335",
+    "H351",
+    "H228",
+    "H336",
+    "H361",
+    "H303",
+    "H316"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6386",
+  "fetched_at": "2026-03-26T06:37:47.235213+00:00"
+}
