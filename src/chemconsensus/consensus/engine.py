@@ -203,11 +203,17 @@ class PlanningState(BaseState):
             if cache_instance.simulator is None:
                 cache_instance.simulator = protocol_context.simulator
                 
-            cached_result = cache_instance.get_result(state_context.plan)
+            cached_result = cache_instance.get_result(state_context.plan, state_context.environment)
             if cached_result:
-                await protocol_context.log(f"⚡ [Cache HIT] Skipping safety review for {state_context.plan.title}", style="bold green")
+                await protocol_context.log(f"⚡ [Cache HIT] Skipping safety review for {getattr(state_context.plan, 'title', 'Untitled Plan')}", style="bold green")
                 state_context.decision_result = cached_result
-                return ConsensusState.SUCCESS if cached_result.decision == ConsensusDecision.APPROVE else ConsensusState.ESCALATION
+                from chemconsensus.models.schemas import ConsensusDecision
+                if cached_result.decision == ConsensusDecision.APPROVE:
+                    return ConsensusState.SUCCESS
+                elif cached_result.decision == ConsensusDecision.REJECT:
+                    return ConsensusState.REVISION
+                else:
+                    return ConsensusState.ESCALATION
 
             return ConsensusState.REVIEW
         except Exception as e:
@@ -656,7 +662,7 @@ class SuccessState(BaseState):
 
         # --- Phase 1.9: Save to Semantic Cache ---
         if state_context.plan and state_context.decision_result:
-            cache_instance.set_result(state_context.plan, state_context.decision_result)
+            cache_instance.set_result(state_context.plan, state_context.environment, state_context.decision_result)
 
         protocol_context._display_decision(state_context.decision_result.decision, state_context.decision_result.arbiter_reasoning)
         return ConsensusState.SUCCESS

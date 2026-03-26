@@ -31,8 +31,8 @@ class SemanticCache:
         if cache_file:
             self.load()
 
-    def _generate_key(self, plan: SynthesisPlan) -> str:
-        """Generate a stable semantic hash for a synthesis plan."""
+    def _generate_key(self, plan: SynthesisPlan, environment: Any | None = None) -> str:
+        """Generate a stable semantic hash for a synthesis plan and environment."""
         # 1. Resolve all reagents to canonical molecular descriptors to follow "Absolute Zero" (name invariance)
         fingerprints = []
         try:
@@ -69,21 +69,30 @@ class SemanticCache:
         fingerprints.sort() # Ensure reagent order invariance
         
         identity = {
-            "objective": plan.objective.lower().strip(),
+            "objective": plan.objective.lower().strip() if plan.objective else "",
             "reagents_fingerprint": fingerprints,
-            "steps_count": len(plan.steps)
+            "steps_count": len(plan.steps),
+            "environment": {}
         }
+        
+        if environment:
+            identity["environment"] = {
+                "temperature": round(getattr(environment, "temperature_celsius", 22.0), 1),
+                "humidity": round(getattr(environment, "humidity_percent", 45.0), 1),
+                "fume_hood": getattr(environment, "fume_hood_status", "operational"),
+                "glovebox": getattr(environment, "glovebox_available", True),
+            }
         
         serialized = json.dumps(identity, sort_keys=True)
         return hashlib.sha256(serialized.encode()).hexdigest()
 
-    def get_result(self, plan: SynthesisPlan) -> Optional[ConsensusResult]:
+    def get_result(self, plan: SynthesisPlan, environment: Any | None = None) -> Optional[ConsensusResult]:
         """Retrieve a cached consensus result."""
         # Phase 43: Prevent cache interference in tests
         if os.environ.get("PYTEST_CURRENT_TEST"):
             return None
             
-        key = self._generate_key(plan)
+        key = self._generate_key(plan, environment)
         if key in self.cache:
             data = self.cache[key]
             if "decision_result" in data:
@@ -91,7 +100,7 @@ class SemanticCache:
                 return ConsensusResult.model_validate(data["decision_result"])
         return None
 
-    def set_result(self, plan: SynthesisPlan, result: ConsensusResult):
+    def set_result(self, plan: SynthesisPlan, environment: Any | None, result: ConsensusResult):
         """Store a consensus result in cache."""
         import datetime
         try:
@@ -101,7 +110,7 @@ class SemanticCache:
             import datetime as dt
             now = dt.datetime.now(dt.timezone.utc)
             
-        key = self._generate_key(plan)
+        key = self._generate_key(plan, environment)
         self.cache[key] = {
             "decision_result": result.model_dump(),
             "timestamp": now.isoformat()
