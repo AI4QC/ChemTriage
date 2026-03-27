@@ -259,10 +259,12 @@ class BaseAgent(ABC):
         target_model = model or override.model
         
         if not target_model:
-            if target_provider == LLMProvider.ANTHROPIC:
-                target_model = self.config.arbiter_model
-            else:
-                target_model = self.config.planner_model
+            # Prefer safety_model (the shared default for committee agents),
+            # then fall back to provider-specific models only as last resort.
+            target_model = (
+                self.config.safety_model
+                or (self.config.arbiter_model if target_provider == LLMProvider.ANTHROPIC else self.config.planner_model)
+            )
 
         target_temp = temperature if temperature is not None else (override.temperature or 0.7)
         target_url = override.base_url or self.config.base_url

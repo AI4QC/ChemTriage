@@ -75,7 +75,35 @@ Your ONLY concern is identifying risks that emerge or worsen when scaling the pr
             environment = EnvironmentContext()
 
         sys_prompt = self._build_system_prompt(environment)
+
+        # Retrieve per-reagent scale-up safety guidelines (parallel)
+        unique_reagent_names = list(dict.fromkeys(
+            r.name for r in plan.all_reagents if r.name
+        ))[:6]
+        guideline_tasks = [
+            self._query_safety_guidelines(
+                f"scale-up thermal runaway accumulation risk cooling capacity {name}",
+                n_results=2, source_filter="regulation",
+            )
+            for name in unique_reagent_names
+        ]
+        guideline_results = await asyncio.gather(*guideline_tasks) if guideline_tasks else []
+        seen_snippets: set[str] = set()
+        guideline_snippets: list[str] = []
+        for batch in guideline_results:
+            for snippet in batch:
+                if snippet not in seen_snippets:
+                    seen_snippets.add(snippet)
+                    guideline_snippets.append(snippet)
+        guideline_snippets = guideline_snippets[:5]
+
         user_msg = f"Synthesis Plan:\n{plan.model_dump_json(indent=2, exclude={'raw_response'})}"
+
+        if guideline_snippets:
+            user_msg += (
+                "\n\n## Institutional Safety Guidelines (RAG)\n"
+                + "\n".join(f"- {s}" for s in guideline_snippets)
+            )
 
         if previous_rejection_reasoning:
             user_msg += f"\n\nPrevious rejection: {previous_rejection_reasoning}"

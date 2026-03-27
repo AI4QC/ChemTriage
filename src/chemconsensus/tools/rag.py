@@ -451,9 +451,13 @@ def search_manuals(
 ) -> list[str]:
     """Search a collection for relevant snippets using Hybrid RAG (Vector + BM25)."""
     
+    if not query or not query.strip():
+        logger.warning("search_manuals called with empty query — returning [].")
+        return []
+
     if rag_config is None:
         rag_config = {}
-    
+
     t_k: int = int(top_k if top_k is not None else rag_config.get("top_k", _TOP_K))
     k_rrf: int = int(rag_config.get("rrf_k", _RRF_K))
     try:
@@ -545,6 +549,10 @@ def query_safety_guidelines(
 
     Returns a list of ``[source_tag] text`` snippets ranked by similarity.
     """
+    if not query or not query.strip():
+        logger.warning("query_safety_guidelines called with empty query — returning [].")
+        return []
+
     if source_filter and source_filter not in SAFETY_CATEGORIES:
         logger.warning(
             f"Invalid source_filter '{source_filter}'. "
