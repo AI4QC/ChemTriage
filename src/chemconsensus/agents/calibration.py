@@ -58,9 +58,13 @@ class SafetyCalibrationAgent(BaseAgent):
             baseline_score = 0.5
 
         for name in reagents:
+            # Suppress RDKit C++ warnings for speculative name→SMILES parses
+            from rdkit import RDLogger as _RDLogger
+            _RDLogger.DisableLog('rdApp.*')
             mol = Chem.MolFromSmiles(name)
             if not mol:
                 mol = Chem.MolFromSmiles(self._guess_smiles(name))
+            _RDLogger.EnableLog('rdApp.*')
             
             if mol:
                 hazard_scores.append(self._analyze_molecule(mol))

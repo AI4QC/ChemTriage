@@ -208,5 +208,8 @@ def verify(sig, sig_file):
     sys.argv = args
     gov_main()
 
+# Alias for pyproject.toml entry point (chemconsensus = "chemconsensus.main:main")
+main = cli
+
 if __name__ == "__main__":
     cli()

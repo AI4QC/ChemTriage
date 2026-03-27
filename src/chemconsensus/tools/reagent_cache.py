@@ -31,22 +31,45 @@ _reagent_cleaning_config: dict | None = None
 
 
 def _get_cleaning_config() -> dict:
-    """Load and cache the reagent_cleaning_parameters from physics_engine.json."""
+    """Load and cache the reagent_cleaning_parameters from governance config.
+
+    Resolution order:
+      1. data/physics/governance.yaml  (canonical source)
+      2. data/physics_engine.json      (legacy fallback)
+      3. Empty dict → uses hardcoded defaults in clean_reagent_name()
+    """
     global _reagent_cleaning_config
     if _reagent_cleaning_config is not None:
         return _reagent_cleaning_config
-    
+
     from pathlib import Path
     import json as _json
+
     root = Path(__file__).resolve().parent.parent.parent.parent
-    p_path = root / "data" / "physics_engine.json"
-    if p_path.exists():
+
+    # 1. Try governance.yaml (canonical)
+    governance_path = root / "data" / "physics" / "governance.yaml"
+    if governance_path.exists():
         try:
-            with open(p_path, "r") as f:
+            import yaml as _yaml
+            with open(governance_path, "r") as f:
+                governance_data = _yaml.safe_load(f) or {}
+            _reagent_cleaning_config = governance_data.get("reagent_cleaning_parameters", {})
+            if _reagent_cleaning_config:
+                return _reagent_cleaning_config
+        except Exception:
+            pass
+
+    # 2. Legacy fallback: physics_engine.json
+    legacy_path = root / "data" / "physics_engine.json"
+    if legacy_path.exists():
+        try:
+            with open(legacy_path, "r") as f:
                 _reagent_cleaning_config = _json.load(f).get("reagent_cleaning_parameters", {})
                 return _reagent_cleaning_config
         except Exception:
             pass
+
     _reagent_cleaning_config = {}
     return _reagent_cleaning_config
 

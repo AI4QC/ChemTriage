@@ -173,6 +173,11 @@ benign_smiles:
 benign_whitelist:
 - water
 - h2o
+- cold water
+- hot water
+- warm water
+- ice water
+- tap water
 - sodium chloride
 - nacl
 - sucrose
@@ -185,6 +190,8 @@ benign_whitelist:
 - nitrogen
 - argon
 - helium
+- air
+- oxygen
 classification_thresholds:
   low_concentration_keywords:
   - dilute
@@ -192,12 +199,19 @@ classification_thresholds:
   low_concentration_m: 0.1
   xlogp_organic_fallback: -2.5
 common_reagents_smiles:
+  acetic acid: CC(=O)O
+  acetic anhydride: CC(=O)OC(C)=O
+  aspirin: CC(=O)Oc1ccccc1C(=O)O
+  acetylsalicylic acid: CC(=O)Oc1ccccc1C(=O)O
   benzene: c1ccccc1
   ethanol: CCO
   h2o: O
   hydrochloric acid: Cl
   hydrogen peroxide: OO
   hydrogen sulfide: S
+  methanol: CO
+  phosphoric acid: OP(=O)(O)O
+  salicylic acid: OC(=O)c1ccccc1O
   lithium aluminum hydride: '[Al-]([H])([H])([H])[H].[Li+]'
   nitric acid: O[N+](=O)[O-]
   nitroglycerin: C(C(CO[N+](=O)[O-])O[N+](=O)[O-])O[N+](=O)[O-]
@@ -478,6 +492,10 @@ decision_settings:
   - failure
   physics_skepticism_trigger: 0.6
   physics_skepticism_boost: 0.1
+  # SafetyScoreCard deterministic guardrail thresholds
+  scorecard_max_critical: 0
+  scorecard_max_high: 3
+  scorecard_max_total_score: 12
 reagent_cleaning_parameters:
   adjectives:
   - ice-cold

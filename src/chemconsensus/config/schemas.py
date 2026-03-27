@@ -1,5 +1,5 @@
 from typing import Dict, List, Optional
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class LLMConfig(BaseModel):
@@ -72,14 +72,25 @@ class SimulationConfig(BaseModel):
 
 class AgentThresholds(BaseModel):
     """Thresholds and parameters for specific agents."""
+    model_config = ConfigDict(extra="allow")
+
     toxicologist_temperature: float = 0.2
+    chemical_engineer_temperature: float = 0.0
     expedited_review_max_steps: int = 5
     committee_weights: Dict[str, float] = Field(default_factory=lambda: {"toxicologist": 1.5, "default": 1.0})
     default_budget_usd: float = 1.0
     cost_precision: int = 4
-    # Added for Governance Alignment
+    # Chemical Engineer thresholds (from governance.yaml)
+    stability_detection_threshold: float = 0.3
+    rheo_risk_threshold_pa_s: float = 0.1
+    anomaly_threshold_w: float = 5.0
+    # SIF thresholds
+    sif_critical_threshold: float = 0.85
+    sif_high_threshold: float = 0.7
+    # Governance Alignment
     veto_score_physics: float = 85.0
     veto_score_redteam: float = 90.0
+    veto_score_synergy: float = 90.0
 
 
 class ReputationConfig(BaseModel):

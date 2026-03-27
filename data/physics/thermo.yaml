@@ -27,10 +27,25 @@ heuristic_stability_constants:
   no_rdkit_score: 0.8
   smarts_penalty: 0.5
 reagent_properties:
+  acetic acid:
+    cp_j_gk: 2.05
+    density: 1.049
+    flash_point: 39.0
+    mw: 60.05
+  acetic anhydride:
+    cp_j_gk: 1.80
+    density: 1.082
+    flash_point: 49.0
+    mw: 102.09
   acetone:
     cp_j_gk: 2.15
     density: 0.791
+    flash_point: -20.0
     mw: 58.08
+  dichloromethane:
+    cp_j_gk: 1.19
+    density: 1.326
+    mw: 84.93
   ethanol:
     autoignition: 363.0
     cp_j_gk: 2.44
@@ -41,6 +56,19 @@ reagent_properties:
     cp_j_gk: 2.4
     density: 1.18
     mw: 36.46
+  methanol:
+    cp_j_gk: 2.53
+    density: 0.792
+    flash_point: 11.0
+    mw: 32.04
+  phosphoric acid:
+    cp_j_gk: 1.43
+    density: 1.685
+    mw: 98.00
+  salicylic acid:
+    cp_j_gk: 1.30
+    density: 1.443
+    mw: 138.12
   sodium hydroxide:
     cp_j_gk: 3.2
     density: 2.13
@@ -49,6 +77,11 @@ reagent_properties:
     cp_j_gk: 1.4
     density: 1.84
     mw: 98.08
+  toluene:
+    cp_j_gk: 1.71
+    density: 0.867
+    flash_point: 4.0
+    mw: 92.14
   water:
     autoignition: 999.0
     cp_j_gk: 4.18

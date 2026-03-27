@@ -452,7 +452,12 @@ class ArbitrationState(BaseState):
             
             # Deterministic Guardrail: override LLM decisions for lethal risks using SafetyScoreCard
             from chemconsensus.consensus.builder import SafetyScoreCard
-            scorecard = SafetyScoreCard(max_critical=0, max_high=1, max_total_score=5)
+            d_cfg = protocol_context.config.physics_engine.get("decision_settings", {})
+            scorecard = SafetyScoreCard(
+                max_critical=int(d_cfg.get("scorecard_max_critical", 0)),
+                max_high=int(d_cfg.get("scorecard_max_high", 3)),
+                max_total_score=int(d_cfg.get("scorecard_max_total_score", 12)),
+            )
             passed_scorecard, hitl_reason = scorecard.evaluate(state_context.combined_report)
             
             if decision == ConsensusDecision.APPROVE and not passed_scorecard:
@@ -573,6 +578,7 @@ class RevisionState(BaseState):
                 decision=ConsensusDecision.REJECT,
                 rounds_taken=state_context.round_num,
                 arbiter_reasoning=state_context.error,
+                safety_reports=state_context.reports or [],
                 human_alert_message=(
                     f"TIER 3 AUTO-REJECT | SIF={sif:.2f} | "
                     f"Agreed risks: {disagreement_points[:2]} | "
@@ -592,9 +598,11 @@ class RevisionState(BaseState):
                 decision=ConsensusDecision.ESCALATE,
                 rounds_taken=state_context.round_num,
                 arbiter_reasoning=state_context.error,
+                safety_reports=state_context.reports or [],
                 human_alert_message=(
-                    f"TIER 2 ESCALATION | SIF={sif:.2f} | "
-                    f"Disputed points: {'; '.join(disagreement_points) or 'see reports'} | "
+                    f"ESCALATION | SIF={sif:.2f} | "
+                    f"{state_context.error} | "
+                    f"Disputed: {'; '.join(disagreement_points) or 'see reports'} | "
                     f"Data needed: {'; '.join(data_gaps) or 'none identified'}"
                 ),
                 disagreement_points=disagreement_points,
@@ -610,6 +618,7 @@ class RevisionState(BaseState):
                 f"Max rounds ({rounds}) exceeded for low-risk synthesis (SIF={sif:.2f}). "
                 "Approved with enhanced monitoring flag."
             ),
+            safety_reports=state_context.reports or [],
             human_alert_message=f"LOW-RISK AUTO-APPROVE | SIF={sif:.2f} | Enhanced monitoring recommended.",
             disagreement_points=disagreement_points,
             data_gaps=data_gaps,
@@ -678,7 +687,10 @@ class EscalationState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
         await protocol_context.log("🚨 Consensus Escalated", style="bold red")
         
-        if state_context.error or not state_context.decision_result:
+        if not state_context.decision_result:
+            # Only build a fresh result if none was set (e.g. unexpected error).
+            # _handle_max_rounds_exceeded already builds a complete result with
+            # safety_reports — don't overwrite it here.
             from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
             disagreement_points, data_gaps = RevisionState._build_escalation_summary(state_context.reports)
             sif = state_context.sif_score
@@ -692,6 +704,7 @@ class EscalationState(BaseState):
                 decision=ConsensusDecision.ESCALATE,
                 rounds_taken=state_context.round_num,
                 arbiter_reasoning=state_context.error or "Unknown error occurred.",
+                safety_reports=state_context.reports or [],
                 human_alert_message=alert,
                 physics_confidence=state_context.physics_confidence,
                 disagreement_points=disagreement_points,

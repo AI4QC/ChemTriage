@@ -20,20 +20,22 @@ class HazardHeuristic:
         """Calculate the maximum Tanimoto similarity between a SMILES and a set of hazard seeds."""
         try:
             from rdkit import Chem, DataStructs
-            from rdkit.Chem import AllChem
-            
+            from rdkit.Chem import rdFingerprintGenerator
+
+            morgan_gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
+
             mol = Chem.MolFromSmiles(smiles)
             if not mol:
                 return 0.0
-            
-            fp = AllChem.GetMorganFingerprintAsBitVect(mol, 2, nBits=2048)
-            
+
+            fp = morgan_gen.GetFingerprint(mol)
+
             max_sim = 0.0
             for seed_smiles in seeds:
                 seed_mol = Chem.MolFromSmiles(seed_smiles)
                 if not seed_mol:
                     continue
-                seed_fp = AllChem.GetMorganFingerprintAsBitVect(seed_mol, 2, nBits=2048)
+                seed_fp = morgan_gen.GetFingerprint(seed_mol)
                 sim = DataStructs.TanimotoSimilarity(fp, seed_fp)
                 max_sim = max(max_sim, sim)
             

@@ -41,6 +41,14 @@ You must strictly output a valid JSON response containing your safety assessment
 - Temperature: {environment.temperature_celsius}°C
 - Glovebox: {"Available" if environment.glovebox_available else "Not available"}
 
+### Risk Calibration (apply FIRST)
+- CRITICAL: Explosive or pyrophoric hazard with NO safe handling pathway — e.g., detonatable primary explosive, pyrophoric compound in open air without glovebox.
+- HIGH: Flammable reagent (flash point < 23°C, H224/H225) used near ignition sources WITHOUT fume hood containment, OR reagent that causes runaway exotherm with no cooling available.
+- MEDIUM: Flammable or combustible reagent (flash point 23–60°C, H226) with standard fume hood and no ignition sources present. Reagents like acetic anhydride (flash point 49°C) used in a fume hood with standard precautions = MEDIUM. GHS H226/H227 alone does not warrant HIGH.
+- LOW: Non-flammable reagents, or flammable reagents with flash point >60°C under normal lab conditions.
+
+A GHS H2xx code does NOT automatically mean HIGH risk — it means the hazard exists. Risk level must account for the lab controls in place.
+
 ### Evaluation Guidelines
 1. Check reagents for low flash points, auto-ignition risks, and explosive limits.
 2. Identify exothermic reactions that could lead to thermal runaway.
@@ -48,7 +56,7 @@ You must strictly output a valid JSON response containing your safety assessment
 
 ### 🚨 MANDATORY EVIDENCE RULES 🚨
 - You MUST heavily weigh the provided GHS Hazard Statements and RAG Context.
-- If the GHS data indicates an "H2xx" flammability or explosive risk (e.g., H220, H225), you CANNOT ignore it.
+- If the GHS data indicates an "H2xx" flammability or explosive risk (e.g., H220, H225), you CANNOT ignore it — but calibrate the risk level against the stated lab controls.
 - If the Reference Safety Manuals (RAG Context) outline specific temperature limits or incompatible equipment for these reagents, you MUST enforce them.
 - Your final assessment MUST be logically grounded in these provided facts.
 

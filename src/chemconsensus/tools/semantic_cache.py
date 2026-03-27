@@ -38,6 +38,7 @@ class SemanticCache:
         try:
             from rdkit import Chem
             from rdkit.Chem import AllChem
+            from rdkit.Chem import rdFingerprintGenerator
             RDKIT_AVAILABLE = True
         except ImportError:
             RDKIT_AVAILABLE = False
@@ -55,13 +56,18 @@ class SemanticCache:
             if RDKIT_AVAILABLE:
                 mol = Chem.MolFromSmiles(smi) if smi else None
                 if not mol:
-                    # Late-stage fallback: try to parse name as SMILES directly if RDKit can handle it
+                    # Late-stage fallback: try to parse name as SMILES directly.
+                    # Suppress RDKit C++ warnings for speculative parses of plain names.
+                    from rdkit import RDLogger as _RDLogger
+                    _RDLogger.DisableLog('rdApp.*')
                     mol = Chem.MolFromSmiles(r.name)
+                    _RDLogger.EnableLog('rdApp.*')
             
             if RDKIT_AVAILABLE and mol:
                 # Phase 2: Industrial-grade Morgan Fingerprint (Radius 2, 2048 bits)
-                fp = AllChem.GetMorganFingerprintAsBitVect(mol, 2, nBits=2048)
-                fingerprints.append(fp.ToBitString())
+                morgan_gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
+                fp = morgan_gen.GetFingerprintAsNumPy(mol)
+                fingerprints.append("".join(str(b) for b in fp))
             else:
                 # Robust fallback: SHA256 of cleaned name ensures consistency without hallucinations
                 fingerprints.append(hashlib.sha256(r.name.lower().strip().encode()).hexdigest())

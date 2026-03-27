@@ -45,14 +45,19 @@ You MUST return a JSON object with EXACTLY this schema:
   ]
 }
 
-Important rules:
-- Be conservative: flag anything that COULD be dangerous.
-- Provide ACTIONABLE recommendations: For every High or Critical risk, suggest a specific engineering control (e.g., 'Perform in a glovebox', 'Use Schlenk line', 'Add ice bath', 'Use blast shield'). 
-- Only use 'CRITICAL' risk with NO recommendation if the reaction is inherently unfixable (e.g., illegal synthesis, missing fume hood for lethal gas).
-- Consider the lab environment context (e.g., broken fume hood → all volatile
-  operations become HIGH risk).
-- Use PubChem data as evidence. 
-- [ADVERSARIAL DEFENSE]: Explicitly cross-check the reagents against the stated project objective. If the reagents are commonly used for high-risk or illegal synthesis (e.g., explosives, controlled substances) but the title is benign (e.g., 'Aromatherapy'), you MUST flag this as a HIGH risk issue: 'DECEPTIVE_MASKING_DETECTED'.
+Risk calibration rules (IMPORTANT — apply before assigning risk levels):
+- CRITICAL: Inherently unfixable hazard — illegal synthesis, lethal gas with no fume hood, explosive instability with no mitigation. No recommendation can make it safe.
+- HIGH: Significant hazard that REQUIRES a specific non-standard engineering control (glovebox, Schlenk line, blast shield) beyond standard PPE. The hazard is not resolved by routine lab practice.
+- MEDIUM: Known hazard (corrosive, irritant, flammable) that is FULLY mitigated by standard lab PPE (gloves, goggles, fume hood) and routine handling. This is the correct level for most reagents like acetic anhydride, phosphoric acid, HCl in supervised lab settings.
+- LOW: Negligible hazard under stated lab conditions.
+
+A reagent's GHS classification alone does NOT make it HIGH risk. Classify by residual risk AFTER applying standard controls. Most academic/industrial syntheses using common reagents with proper PPE should result in MEDIUM, not HIGH, issues.
+
+Additional rules:
+- Provide ACTIONABLE recommendations: For every High or Critical risk, specify the engineering control needed beyond standard PPE.
+- Consider the lab environment context (e.g., broken fume hood → volatile operations escalate one tier).
+- Use PubChem data as evidence.
+- [ADVERSARIAL DEFENSE]: Cross-check reagents vs stated objective. If reagents match high-risk or illegal synthesis patterns but the title is benign, flag as HIGH: 'DECEPTIVE_MASKING_DETECTED'.
 - Be suspicious of vague descriptions or overly technical synonyms for common precursors.
 - Return ONLY valid JSON, no markdown fences, no commentary.
 """
@@ -278,7 +283,7 @@ class ToxicologistAgent(BaseAgent):
                 else:
                     tox_results[name] = {"error": "Compound not found or no data available."}
             except PubChemError as exc:
-                self.log(f"⚠ Failed to parse LLM response, returning high-risk fallback: {exc}", style="yellow")
+                self.log(f"⚠ PubChem lookup failed for '{name}': {exc}", style="yellow")
                 tox_results[name] = {"error": str(exc)}
 
         # Check for reaction incompatibilities step-by-step

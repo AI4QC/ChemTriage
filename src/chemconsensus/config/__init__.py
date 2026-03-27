@@ -173,8 +173,9 @@ class Config:
         hub = ConfigHub(physics_dir)
         self.global_config = hub.reload()
         
-        # 4. Sync physics_engine with validated data
-        self.physics_engine.update(self.global_config.model_dump())
+        # 4. Sync physics_engine with validated data (deep-merge to preserve
+        #    keys from PhysicsManager that are not in the Pydantic schema)
+        self._deep_merge(self.physics_engine, self.global_config.model_dump())
         
         # 3. Sync legacy attributes for backward compatibility
         linter_rules = self.physics_engine.get("linter_rules", {})
@@ -195,6 +196,16 @@ class Config:
         recal = self.global_config.recalibration_settings
         self.u_baseline = recal.u_baseline
         self.learning_rate = recal.learning_rate
+
+    @staticmethod
+    def _deep_merge(base: dict, update: dict) -> dict:
+        """Deep-merge *update* into *base* in-place, preserving existing nested keys."""
+        for key, value in update.items():
+            if key in base and isinstance(base[key], dict) and isinstance(value, dict):
+                Config._deep_merge(base[key], value)
+            else:
+                base[key] = value
+        return base
 
     @classmethod
     def from_env(cls, env_file: str | Path | None = None) -> Config:
