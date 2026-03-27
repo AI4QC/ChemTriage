@@ -136,23 +136,18 @@ class AgentRegistry:
                 logger.warning(f"Skipping agent '{k}': failed to instantiate ({exc})")
         
         if diversity_policy == "ensemble":
-            # Provider Diversity Enforcement
-            # Ensure at least 30% of agents use a different provider than the main one (config.provider).
-            # Only runs when multiple providers appear to be configured (non-empty base_url or api_key
-            # suggests the operator has set up an alternative provider). Skip silently when only one
-            # provider is configured to avoid 404s from unset credentials.
-            main_provider = config.provider
-            configured_base_url = getattr(config, "base_url", "") or ""
-            configured_api_key = getattr(config, "api_key", "") or ""
-
-            from chemconsensus.config import LLMProvider, AgentConfig
-            # Only enforce diversity when the config explicitly names a non-default base URL,
-            # which is a reliable signal that the operator has configured multiple providers.
-            # Single-provider setups (openai-compatible pointing at one endpoint) are skipped.
-            if not configured_base_url or main_provider == LLMProvider.OPENAI_COMPATIBLE:
-                logger.debug("Diversity enforcement skipped: single provider configured.")
+            # Provider Diversity Enforcement — opt-in only.
+            # Requires PROVIDER_DIVERSITY_ENABLED=true in env to activate.
+            # Default is disabled: assigning random alternative providers to agents
+            # without confirming their credentials are configured causes API failures.
+            import os
+            diversity_enabled = os.getenv("PROVIDER_DIVERSITY_ENABLED", "false").lower() == "true"
+            if not diversity_enabled:
+                logger.debug("Diversity enforcement skipped: PROVIDER_DIVERSITY_ENABLED not set.")
                 return agents
 
+            from chemconsensus.config import LLMProvider, AgentConfig
+            main_provider = config.provider
             alternatives = [p for p in LLMProvider if p != main_provider and p != LLMProvider.OLLAMA]
             if not alternatives:
                 return agents

@@ -102,11 +102,23 @@ def clean_reagent_name(name: str) -> str:
 
     # Remove any empty parentheses left behind by adjective removal
     name = re.sub(empty_paren_re, '', name)
-    
+
+    # Strip trailing descriptive quantities such as "(5 drops (approx. 0.2 ml))",
+    # "(2 mL)", "(1.0 g, 98%)", "(approximately 5 mL)".
+    # Strategy: repeatedly find the outermost trailing parenthetical (including one
+    # level of nesting) that contains a digit; strip it until stable.
+    # Pattern allows: (text) or (text (inner) text) — one level deep.
+    trailing_qty_re = r'\s*\((?:[^()]*|\([^()]*\))*\d(?:[^()]*|\([^()]*\))*\)\s*$'
+    for _ in range(3):
+        prev = name
+        name = re.sub(trailing_qty_re, '', name, flags=re.IGNORECASE).strip()
+        if name == prev:
+            break
+
     # Clean up stray hyphens, commas, and excessive spaces
     name = re.sub(r'^[-\s,]+', '', name)
     name = re.sub(r'\s+', ' ', name)
-    
+
     return name.strip().lower()
 
 
