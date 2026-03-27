@@ -132,6 +132,7 @@ class TestEscalationStatePreservesReports:
         state_context = StateContext(instruction="Test", environment=MagicMock())
         state_context.error = "Max rounds exceeded"  # set by _handle_max_rounds_exceeded
         state_context.decision_result = pre_built_result  # also set by same handler
+        state_context.decision_is_final = True  # set by _handle_max_rounds_exceeded
 
         escalation = EscalationState()
         await escalation.execute(mock_protocol, state_context)

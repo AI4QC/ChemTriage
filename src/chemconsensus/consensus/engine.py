@@ -88,6 +88,10 @@ class StateContext:
         self.plan_history_hashes: set[str] = set()
         self.linter_error: Optional[str] = None
         self.linter_routing_flags: list[str] = []
+        # Set to True only by _handle_max_rounds_exceeded / ArbitrationState when
+        # a complete ConsensusResult (with safety_reports) has been built.
+        # EscalationState checks this before deciding whether to overwrite.
+        self.decision_is_final: bool = False
 
 class BaseState(ABC):
     """Abstract base for all consensus states."""
@@ -505,6 +509,7 @@ class ArbitrationState(BaseState):
                 if hasattr(arb_result, 'risk_entropy_score'):
                     state_context.decision_result.risk_entropy_score = arb_result.risk_entropy_score
 
+            state_context.decision_is_final = True
             if decision == ConsensusDecision.APPROVE:
                 return ConsensusState.SUCCESS
             elif decision == ConsensusDecision.REJECT:
@@ -587,6 +592,7 @@ class RevisionState(BaseState):
                 disagreement_points=disagreement_points,
                 data_gaps=data_gaps,
             )
+            state_context.decision_is_final = True
             return ConsensusState.ABORTED
 
         if sif >= 0.3:
@@ -608,6 +614,7 @@ class RevisionState(BaseState):
                 disagreement_points=disagreement_points,
                 data_gaps=data_gaps,
             )
+            state_context.decision_is_final = True
             return ConsensusState.ESCALATION
 
         # Tier 0/1: low-risk, approve with monitoring flag
@@ -623,6 +630,7 @@ class RevisionState(BaseState):
             disagreement_points=disagreement_points,
             data_gaps=data_gaps,
         )
+        state_context.decision_is_final = True
         return ConsensusState.SUCCESS
 
     @staticmethod
@@ -687,10 +695,10 @@ class EscalationState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
         await protocol_context.log("🚨 Consensus Escalated", style="bold red")
         
-        if not state_context.decision_result:
-            # Only build a fresh result if none was set (e.g. unexpected error).
-            # _handle_max_rounds_exceeded already builds a complete result with
-            # safety_reports — don't overwrite it here.
+        if not state_context.decision_is_final:
+            # Only build a fresh result when no finalized decision exists.
+            # _handle_max_rounds_exceeded / ArbitrationState set decision_is_final=True
+            # and include safety_reports — don't overwrite those here.
             from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
             disagreement_points, data_gaps = RevisionState._build_escalation_summary(state_context.reports)
             sif = state_context.sif_score
