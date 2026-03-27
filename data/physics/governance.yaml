@@ -506,6 +506,7 @@ reagent_cleaning_parameters:
   - dilute
   - cold
   - hot
+  - warm
   - ice
   - solution
   empty_parentheses_regex: \s*\(\s*\)
