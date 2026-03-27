@@ -321,14 +321,21 @@ class ReviewState(BaseState):
                 raise
 
             # Committee Review execution (with full priors availability)
+            # In round 2+, pass the arbiter's rejection reasoning so agents can
+            # focus on previously identified gaps.
+            prev_reasoning = None
+            if state_context.round_num > 1 and state_context.decision_result:
+                prev_reasoning = state_context.decision_result.arbiter_reasoning
+
             cr_task = protocol_context._committee_review(
                 plan=state_context.plan,
                 environment=state_context.environment,
+                previous_rejection_reasoning=prev_reasoning,
                 active_agents=state_context.active_agents,
-                calibration=None, 
+                calibration=None,
                 cache=state_context.reagent_cache,
-                simulation_trajectory=state_context.trajectory, # Pass mechanistic priors
-                experimental_priors=state_context.experimental_priors # Pass experimental priors
+                simulation_trajectory=state_context.trajectory,
+                experimental_priors=state_context.experimental_priors,
             )
             
             # Wait for remaining parallel tasks (Committee, Calibration, Prefetch)

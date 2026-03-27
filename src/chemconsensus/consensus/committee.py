@@ -252,7 +252,8 @@ class CommitteeOrchestrator:
 
         penalized_scores = []
         for r in reports:
-            w = weights.get(r.agent_name, def_w)
+            # Look up weight by display name first, then by agent_key for robustness
+            w = weights.get(r.agent_name) or weights.get(getattr(r, "agent_key", ""), def_w)
             penalized = 1.0 - w * (1.0 - r.confidence_score)
             penalized_scores.append(max(0.0, penalized))
         min_confidence = min(penalized_scores, default=1.0)

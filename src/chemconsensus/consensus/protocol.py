@@ -125,7 +125,7 @@ class ConsensusProtocol:
         self.reputation_manager.initialize_agents(agent_keys)
         
         # Resource Management
-        self.reagent_cache: ReagentCache | None = None
+        self.reagent_cache: ReagentCache = ReagentCache()
         self.simulator = ChemicalSimulator(config)
         self.evaluation_engine = EvaluationEngine(self)
         
@@ -360,7 +360,11 @@ class ConsensusProtocol:
     ) -> list[SafetyReport]:
         """Orchestrate parallel review by all active safety agents (delegates to CommitteeOrchestrator)."""
         if self.demo_mode:
-            return await self._mock_committee_review(plan, environment, active_agents)
+            return await self._mock_committee_review(
+                plan, environment,
+                previous_rejection_reasoning=previous_rejection_reasoning,
+                active_agents=active_agents,
+            )
         # Sync committee reference in case it was replaced after init (e.g. tests)
         self.committee_orchestrator.safety_committee = self.safety_committee
         return await self.committee_orchestrator.review(
