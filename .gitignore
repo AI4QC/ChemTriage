@@ -216,6 +216,7 @@ audit_report_*.json
 # These files are generated at runtime and must not pollute git history.
 .chemconsensus_cache.json
 data/chroma_db/
+data/cache/
 
 # Advisor reference images (WeChat screenshots, not code)
 Weixin Image_*
