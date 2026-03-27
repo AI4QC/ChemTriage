@@ -192,9 +192,15 @@ def _fetch_from_pubchem(reagent_name: str) -> dict | None:
         if fp_sec:
             fp_strings = _extract_pug_view_strings(fp_sec)
             for s in fp_strings:
-                fp_match = re.search(r"(-?\d+\.?\d*)\s*°\s*C\b", s)
+                # Try °C first
+                fp_match = re.search(r"(-?\d+\.?\d*)\s*°?\s*C\b", s)
                 if fp_match:
                     flash_point = float(fp_match.group(1))
+                    break
+                # Fall back to °F → convert to °C
+                fp_f_match = re.search(r"(-?\d+\.?\d*)\s*°?\s*F\b", s)
+                if fp_f_match:
+                    flash_point = round((float(fp_f_match.group(1)) - 32) * 5 / 9, 1)
                     break
 
         # --- LD50 ---
@@ -202,15 +208,26 @@ def _fetch_from_pubchem(reagent_name: str) -> dict | None:
         tox_sec = _find_section(top_sections, "Toxicity")
         if not tox_sec:
             tox_sec = _find_section(top_sections, "Acute Effects")
+        if not tox_sec:
+            tox_sec = _find_section(top_sections, "Toxicological Information")
         if tox_sec:
             tox_text = json.dumps(tox_sec)
-            ld50_matches = re.findall(
-                r'LD50[^:]*?(?:oral|Oral)[^:]*?(?:rat|Rat)[^"]*?(\d+(?:\.\d+)?)\s*mg/kg',
-                tox_text,
-                re.IGNORECASE,
-            )
-            if ld50_matches:
-                ld50_oral_rat = float(ld50_matches[0])
+            # Try multiple LD50 patterns (PubChem formats vary widely):
+            #   "LD50 Oral - rat - 5628 mg/kg"
+            #   "LD50 (rat, oral) = 5628 mg/kg"
+            #   "Oral LD50 Rat: 7060 mg/kg"
+            #   "LD50: 27 mg/kg (oral, rat)"
+            ld50_patterns = [
+                r'LD50[^"]{0,60}?(?:oral|Oral)[^"]{0,40}?(?:rat|Rat)[^"]{0,30}?(\d+(?:[.,]\d+)?)\s*mg/kg',
+                r'(?:oral|Oral)\s+LD50[^"]{0,40}?(?:rat|Rat)[^"]{0,30}?(\d+(?:[.,]\d+)?)\s*mg/kg',
+                r'LD50[^"]{0,30}?(\d+(?:[.,]\d+)?)\s*mg/kg[^"]{0,40}?(?:oral|Oral)[^"]{0,20}?(?:rat|Rat)',
+                r'LD50[^"]{0,20}?(?:rat|Rat)[^"]{0,30}?(?:oral|Oral)[^"]{0,30}?(\d+(?:[.,]\d+)?)\s*mg/kg',
+            ]
+            for pattern in ld50_patterns:
+                ld50_matches = re.findall(pattern, tox_text, re.IGNORECASE)
+                if ld50_matches:
+                    ld50_oral_rat = float(ld50_matches[0].replace(",", ""))
+                    break
 
         # --- Storage / Handling ---
         handling_notes: list[str] = []

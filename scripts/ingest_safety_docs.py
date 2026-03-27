@@ -53,6 +53,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
 # Public safety documents with stable URLs
 KNOWN_SAFETY_DOCS = [
+    # ── Institutional Safety Manuals ──────────────────────────────────
     {
         "name": "HKUST Chemistry Department Safety Manual",
         "url": "https://chem.hkust.edu.hk/files/CHEM_Safety_Manual.pdf",
@@ -69,6 +70,19 @@ KNOWN_SAFETY_DOCS = [
         "name": "OSHA Laboratory Safety Guidance",
         "url": "https://www.osha.gov/sites/default/files/publications/OSHA3404laboratory-safety-guidance.pdf",
         "source_tag": "OSHA-Lab",
+        "category": "regulation",
+    },
+    # ── Government & Industry Safety References ──────────────────────
+    {
+        "name": "CDC/NIOSH Pocket Guide to Chemical Hazards (Introduction)",
+        "url": "https://www.cdc.gov/niosh/docs/2005-149/pdfs/2005-149.pdf",
+        "source_tag": "NIOSH-Pocket",
+        "category": "regulation",
+    },
+    {
+        "name": "EPA Chemical Safety Information (RMP Guidance)",
+        "url": "https://www.epa.gov/sites/production/files/2013-10/documents/chap-01-final.pdf",
+        "source_tag": "EPA-RMP",
         "category": "regulation",
     },
 ]

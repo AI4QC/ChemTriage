@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import math
 from typing import Any
@@ -145,8 +146,29 @@ Return ONLY valid JSON.
         if min_stability < p_params.get("stability_detection_threshold", 0.7):
             self.log(f"  ☢ MIN STABILITY ALERT: Mechanistic prior reached {min_stability:.2f}. Shielding mandated.", style="red")
 
+        # 1b. Retrieve per-reagent safety guidelines for engineering controls (parallel)
+        unique_reagent_names = list(dict.fromkeys(
+            r.name for r in plan_reagents if r.name
+        ))[:6]
+        guideline_tasks = [
+            self._query_safety_guidelines(
+                f"thermal runaway exotherm cooling engineering controls {name}",
+                n_results=2, source_filter="regulation",
+            )
+            for name in unique_reagent_names
+        ]
+        guideline_results = await asyncio.gather(*guideline_tasks) if guideline_tasks else []
+        seen_snippets: set[str] = set()
+        guideline_snippets: list[str] = []
+        for batch in guideline_results:
+            for snippet in batch:
+                if snippet not in seen_snippets:
+                    seen_snippets.add(snippet)
+                    guideline_snippets.append(snippet)
+        guideline_snippets = guideline_snippets[:5]
+
         # 2. Build prompt
-        user_message = self._build_review_prompt(plan, sim_results, environment, previous_rejection_reasoning, float(total_joules), min_stability)
+        user_message = self._build_review_prompt(plan, sim_results, environment, previous_rejection_reasoning, float(total_joules), min_stability, guideline_snippets=guideline_snippets)
 
         # 3. Call LLM
         a_cfg = self.physics_config.get("agent_thresholds", {})
@@ -255,6 +277,13 @@ Step {{ step_id }}:
 - STATUS: {{ status_msg }}
 - RHEOLOGICAL RISK: {{ rheo_msg }}
 
+{% if guideline_snippets %}
+## Institutional Safety Guidelines (RAG)
+{% for snippet in guideline_snippets %}
+- {{ snippet }}
+{% endfor %}
+{% endif %}
+
 {% if prev_reasoning %}
 ## Previous Arbiter Rejection Reasoning
 {{ prev_reasoning }}
@@ -271,6 +300,7 @@ Analyze the purely physical and thermodynamic aspects of the plan above and prod
         previous_rejection_reasoning: str | None = None,
         total_joules: float = 0.0,
         min_stability_score: float = 1.0,
+        guideline_snippets: list[str] | None = None,
     ) -> str:
         """Build the LLM review prompt using Jinja2 with conditional trajectory injection."""
         agent_cfg = self.physics_config.get("agent_thresholds", {})
@@ -309,7 +339,8 @@ Analyze the purely physical and thermodynamic aspects of the plan above and prod
             "status_msg": '⚠️ ANOMALY DETECTED' if environment.energy_residue_w > anomaly_thresh else 'NOMINAL',
             "rheo_msg": 'HIGH RISK' if environment.viscosity_pa_s > rheo_thresh else 'LOW RISK',
             "min_stability": min_stability_score,
-            "prev_reasoning": previous_rejection_reasoning
+            "prev_reasoning": previous_rejection_reasoning,
+            "guideline_snippets": guideline_snippets or [],
         }
         
         if context["m_j"] is None or context["l_j_max"] is None:

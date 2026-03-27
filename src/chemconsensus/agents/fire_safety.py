@@ -213,6 +213,27 @@ You must strictly output a valid JSON response containing your safety assessment
         self.log("FireSafety: Querying industrial accident database...")
         accident_results = await asyncio.to_thread(self._gather_accident_data, plan)
 
+        # Step 5: Query institutional safety_guidelines (ONNX collection) per-reagent
+        unique_reagent_names = list(dict.fromkeys(
+            r.name for r in plan.all_reagents if r.name
+        ))[:6]
+        institutional_tasks = [
+            self._query_safety_guidelines(
+                f"fire explosion flammability hazards {name}",
+                n_results=2, source_filter="regulation",
+            )
+            for name in unique_reagent_names
+        ]
+        institutional_results = await asyncio.gather(*institutional_tasks) if institutional_tasks else []
+        seen_institutional: set[str] = set()
+        institutional_snippets: list[str] = []
+        for batch in institutional_results:
+            for snippet in batch:
+                if snippet not in seen_institutional:
+                    seen_institutional.add(snippet)
+                    institutional_snippets.append(snippet)
+        institutional_snippets = institutional_snippets[:5]
+
         sys_prompt = self._build_system_prompt(environment)
         user_msg = f"Synthesis Plan:\n{plan.model_dump_json(indent=2, exclude={'raw_response'})}"
         
@@ -237,6 +258,11 @@ You must strictly output a valid JSON response containing your safety assessment
             user_msg += "\n\n### Reference Safety Manuals (RAG Context)\n"
             for snippet in rag_results:
                 user_msg += f"{snippet}\n"
+
+        if institutional_snippets:
+            user_msg += "\n\n### Institutional Safety Guidelines (RAG)\n"
+            for snippet in institutional_snippets:
+                user_msg += f"- {snippet}\n"
 
         if previous_rejection_reasoning:
             user_msg += f"\n\nContext: The Arbiter previously rejected this plan with the reasoning: {previous_rejection_reasoning}"

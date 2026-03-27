@@ -126,12 +126,36 @@ class ToxicologistAgent(BaseAgent):
         # 1. Gather toxicity data and incompatibility data for all reagents
         tox_data, incompatibility_data = await self._gather_reagent_data(plan, cache)
 
+        # 1b. Retrieve institutional safety guidelines per reagent (parallel)
+        #     Only query "regulation" category — SDS data already comes from PubChem API above.
+        unique_reagent_names = list(dict.fromkeys(r.name for r in plan.all_reagents if r.name))[:6]
+        guideline_tasks = [
+            self._query_safety_guidelines(
+                f"toxicity hazards safe handling of {name}", n_results=2, source_filter="regulation",
+            )
+            for name in unique_reagent_names
+        ]
+        guideline_results = await asyncio.gather(*guideline_tasks) if guideline_tasks else []
+        # Flatten and deduplicate while preserving order
+        seen_snippets: set[str] = set()
+        guideline_snippets: list[str] = []
+        for result_list in guideline_results:
+            for snippet in result_list:
+                if snippet not in seen_snippets:
+                    seen_snippets.add(snippet)
+                    guideline_snippets.append(snippet)
+        guideline_snippets = guideline_snippets[:5]  # cap total to avoid prompt bloat
+
         # 2. Build LLM prompt with plan + real data + environment
         all_reagent_strings = [f"{r.name} ({r.quantity})" for r in plan.all_reagents]
         total_joules = estimate_reaction_energy(all_reagent_strings, self.physics_config)
         total_mass_g = plan.estimate_total_mass_g()
 
-        user_message = self._build_review_prompt(plan, tox_data, incompatibility_data, environment, previous_rejection_reasoning, total_joules, total_mass_g)
+        user_message = self._build_review_prompt(
+            plan, tox_data, incompatibility_data, environment,
+            previous_rejection_reasoning, total_joules, total_mass_g,
+            guideline_snippets=guideline_snippets,
+        )
 
         # 3. Ask the LLM for safety assessment
         a_cfg = self.physics_config.get("agent_thresholds", {})
@@ -299,6 +323,7 @@ class ToxicologistAgent(BaseAgent):
         previous_rejection_reasoning: str | None = None,
         total_joules: float = 0.0,
         total_mass_g: float = 0.0,
+        guideline_snippets: list[str] | None = None,
     ) -> str:
         """Build the user message for the LLM review (Scale-Aware)."""
         plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
@@ -343,6 +368,12 @@ class ToxicologistAgent(BaseAgent):
                 f"Please ensure you address or acknowledge this feedback in your current review.\n\n"
             )
 
-        prompt += f"Analyze the plan above and produce your safety report as JSON."
+        if guideline_snippets:
+            prompt += (
+                "## Institutional Safety Guidelines (RAG)\n"
+                + "\n".join(f"- {s}" for s in guideline_snippets) + "\n\n"
+            )
+
+        prompt += "Analyze the plan above and produce your safety report as JSON."
         return prompt
 

@@ -99,9 +99,31 @@ class InstrumentManagerAgent(BaseAgent):
 
         self.log("🔬 Reviewing synthesis plan for equipment compatibility...")
 
-        # Gather both equipment manuals and emergency SOPs
+        # Gather both equipment manuals and emergency SOPs (legacy RAG)
         equipment_data = await asyncio.to_thread(self._gather_rag_context, plan, environment)
-        user_message = self._build_review_prompt(plan, environment, equipment_data, previous_rejection_reasoning)
+
+        # Query institutional safety_guidelines per-equipment (ONNX collection)
+        equipment_names_for_rag = list(dict.fromkeys(
+            equip for equip in plan.all_equipment if equip
+        ))[:6]
+        institutional_tasks = [
+            self._query_safety_guidelines(
+                f"equipment safety operating limits maintenance {name}",
+                n_results=2, source_filter="regulation",
+            )
+            for name in equipment_names_for_rag
+        ]
+        institutional_results = await asyncio.gather(*institutional_tasks) if institutional_tasks else []
+        seen_institutional: set[str] = set()
+        institutional_snippets: list[str] = []
+        for batch in institutional_results:
+            for snippet in batch:
+                if snippet not in seen_institutional:
+                    seen_institutional.add(snippet)
+                    institutional_snippets.append(snippet)
+        institutional_snippets = institutional_snippets[:5]
+
+        user_message = self._build_review_prompt(plan, environment, equipment_data, previous_rejection_reasoning, institutional_snippets=institutional_snippets)
 
         raw = await self.acall_llm(
             system_prompt=SYSTEM_PROMPT,
@@ -210,6 +232,7 @@ class InstrumentManagerAgent(BaseAgent):
         environment: EnvironmentContext,
         equipment_data: dict[str, str],
         previous_rejection_reasoning: str | None = None,
+        institutional_snippets: list[str] | None = None,
     ) -> str:
         """Build the LLM review prompt for equipment analysis."""
         plan_json = plan.model_dump_json(indent=2, exclude={"raw_response"})
@@ -226,6 +249,12 @@ class InstrumentManagerAgent(BaseAgent):
             f"## Retrieved RAG Context (Manuals & SOPs)\n{manual_text}\n\n"
             f"## Laboratory Environment\n```json\n{env_json}\n```\n\n"
         )
+        if institutional_snippets:
+            prompt += "## Institutional Safety Guidelines (RAG)\n"
+            for snippet in institutional_snippets:
+                prompt += f"- {snippet}\n"
+            prompt += "\n"
+
         if previous_rejection_reasoning:
             prompt += (
                 f"## Previous Arbiter Rejection Reasoning\n"

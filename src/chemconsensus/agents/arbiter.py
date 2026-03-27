@@ -205,6 +205,30 @@ If "Historical Accident Reports" are provided in the context:
         except Exception as e:
             self.log(f"Error querying historical accidents: {e}")
 
+        # 1b. Institutional safety_guidelines per-reagent (ONNX collection)
+        unique_reagent_names = list(dict.fromkeys(
+            r.name for r in plan.all_reagents if r.name
+        ))[:6]
+        institutional_tasks = [
+            self._query_safety_guidelines(
+                f"safety hazards handling precautions {name}",
+                n_results=2, source_filter="regulation",
+            )
+            for name in unique_reagent_names
+        ]
+        institutional_results = await asyncio.gather(*institutional_tasks) if institutional_tasks else []
+        seen_institutional: set[str] = set()
+        institutional_snippets: list[str] = []
+        for batch in institutional_results:
+            for snippet in batch:
+                if snippet not in seen_institutional:
+                    seen_institutional.add(snippet)
+                    institutional_snippets.append(snippet)
+        institutional_snippets = institutional_snippets[:5]
+        institutional_context = ""
+        if institutional_snippets:
+            institutional_context = "\n### Institutional Safety Guidelines (RAG):\n" + "\n".join([f"- {s}" for s in institutional_snippets])
+
         # 2. Build User Prompt
         reports_json = "\n".join([r.model_dump_json(indent=2) for r in reports])
         user_message = (
@@ -216,6 +240,7 @@ If "Historical Accident Reports" are provided in the context:
             f"- Master Credential Verified: {master_credential_valid}\n"
             f"- Physics Confidence: {physics_confidence.model_dump_json(indent=2) if physics_confidence else 'N/A'}\n"
             f"{accident_context}"
+            f"{institutional_context}"
         )
 
         # 3. Call Claude for high-reasoning arbitration

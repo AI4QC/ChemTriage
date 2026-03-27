@@ -292,6 +292,9 @@ def _load_documents(source_dir: Path) -> list[dict[str, Any]]:
     documents: list[dict[str, Any]] = []
 
     for filepath in sorted(source_dir.iterdir()):
+        # Skip README and other non-content files
+        if filepath.name.upper().startswith("README"):
+            continue
         if filepath.suffix in [".txt", ".md"]:
             logger.info(f"Loading {filepath.suffix[1:].upper()} document: {filepath.name}")
             text = filepath.read_text(encoding="utf-8")
@@ -653,7 +656,12 @@ def refresh_supplier_data(reagent_names: list[str], sds_dir: str | None = None) 
         json_file = sds_path / f"{safe_name}.json"
         if json_file.exists():
             try:
-                added = add_document(str(json_file), source_tag=f"SDS-{safe_name.upper()}", category="supplier_sds")
+                # Use the same source_tag scheme as ingest_sds_json():
+                # SDS-{SUPPLIER} (e.g., SDS-PUBCHEM) for consistent deduplication.
+                import json as _json_mod
+                _entry = _json_mod.loads(json_file.read_text())
+                _supplier = (_entry.get("supplier") or "PUBCHEM").upper()
+                added = add_document(str(json_file), source_tag=f"SDS-{_supplier}", category="supplier_sds")
                 if added:
                     refreshed += 1
             except Exception as exc:

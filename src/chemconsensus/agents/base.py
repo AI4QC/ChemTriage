@@ -119,6 +119,28 @@ class BaseAgent(ABC):
         self.simulation_trajectory: list[dict[str, Any]] | None = None
         self.experimental_priors: dict[str, Any] | None = None
 
+    async def _query_safety_guidelines(
+        self,
+        query: str,
+        n_results: int = 3,
+        source_filter: str | None = None,
+    ) -> list[str]:
+        """Query the safety_guidelines RAG collection (async-safe).
+
+        This is a convenience wrapper around ``query_safety_guidelines`` that
+        runs the blocking ChromaDB call in a thread-pool so it can be awaited
+        from any agent's ``arun``.  Returns an empty list on import error or
+        query failure so callers never need to guard against exceptions.
+        """
+        try:
+            from chemconsensus.tools.rag import query_safety_guidelines
+            return await asyncio.to_thread(
+                query_safety_guidelines, query, n_results, source_filter,
+            )
+        except Exception as exc:
+            self.log(f"safety_guidelines query failed: {exc}")
+            return []
+
     async def health_check(self) -> dict[str, Any]:
         """Return agent readiness status. Override in subclasses for custom checks.
 
