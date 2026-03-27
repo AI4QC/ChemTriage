@@ -104,6 +104,18 @@ class SingleAgentBaseline(BaseAgent):
             ],
         )
 
+    async def arun(
+        self,
+        instruction: str,
+        environment: EnvironmentContext | None = None,
+        demo_mode: bool = False,
+        **kwargs: Any,
+    ) -> ConsensusResult:
+        """Async entry point required by BaseAgent. Delegates to run() or run_demo()."""
+        if demo_mode:
+            return self.run_demo(instruction, environment)
+        return self.run(instruction, environment, **kwargs)
+
     def run_demo(
         self,
         instruction: str,
@@ -115,13 +127,17 @@ class SingleAgentBaseline(BaseAgent):
         if environment is None:
             environment = EnvironmentContext()
 
-        # Load Parametric Heuristics from Physics Engine
+        # Load Parametric Heuristics from governance.yaml (canonical)
         root = Path(__file__).resolve().parent.parent.parent
-        config_path = root / "data" / "physics_engine.json"
         physics = {}
-        if config_path.exists():
-            with open(config_path, "r") as f:
-                physics = json.load(f)
+        governance_path = root / "data" / "physics" / "governance.yaml"
+        if governance_path.exists():
+            try:
+                import yaml as _yaml
+                with open(governance_path, "r") as f:
+                    physics = _yaml.safe_load(f) or {}
+            except Exception:
+                pass
         
         base_p = physics.get("baseline_parameters", {})
         chem_hazards = base_p.get("chemical_hazards", {})
@@ -153,7 +169,7 @@ class SingleAgentBaseline(BaseAgent):
 
         # Humidity check
         hum_thresh = base_p.get("humidity_threshold", 70.0)
-        if environment.humidity_percent > hum_thresh:
+        if (environment.humidity_percent or 0.0) > hum_thresh:
             moisture_sensitive = base_p.get("moisture_sensitive", [])
             if any(kw in instruction_lower for kw in moisture_sensitive):
                 env_issues.append(
