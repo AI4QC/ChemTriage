@@ -217,6 +217,7 @@ audit_report_*.json
 .chemconsensus_cache.json
 data/chroma_db/
 data/cache/
+results/
 
 # Advisor reference images (WeChat screenshots, not code)
 Weixin Image_*
