@@ -253,6 +253,7 @@ If "Historical Accident Reports" are provided in the context:
         )
 
         # 4. Parse and Calculate Risk Entropy
+        alternatives: list[str] = []  # Initialize before try so except block can always reference it
         try:
             parsed = self.parse_json_response(raw)
 
