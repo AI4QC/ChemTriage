@@ -111,7 +111,16 @@ Return ONLY valid JSON.
         if it_val is None:
              it_val = 10
              
-        sim_results, trajectory, physics_confidence = await run_simulation(steps_data, iterations=int(it_val))
+        try:
+            from chemconsensus.bridge.task_queue import run_simulation_task
+            t = run_simulation_task.delay(steps_data, m_total_g=1.0, iterations=int(it_val))
+            async def wait_celery(task):
+                while not task.ready(): await asyncio.sleep(0.5)
+                if task.failed(): raise Exception(str(task.result))
+                return task.result
+            sim_results, trajectory, physics_confidence = await wait_celery(t)
+        except Exception:
+            sim_results, trajectory, physics_confidence = await run_simulation(steps_data, iterations=int(it_val))
         
         # Scale-Awareness: Estimate total energy potential
         plan_reagents = plan.all_reagents

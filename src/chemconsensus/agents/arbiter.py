@@ -160,6 +160,32 @@ If "Historical Accident Reports" are provided in the context:
 - Use them as a justification for `reject` or `escalate` decisions if the plan replicates known failure modes (e.g., inadequate cooling, excessive batch size).
 """
 
+    def _summarize_reports(self, reports: list[Any]) -> str:
+        """Collapse reports to save context window and highlight critical facts."""
+        summary_lines = []
+        for r in reports:
+            agent = getattr(r, "agent_name", "UnknownAgent")
+            risk = getattr(r, "overall_risk", RiskLevel.LOW)
+            summary = str(getattr(r, "summary", "No summary provided."))
+            
+            risk_name = getattr(risk, "name", str(risk))
+            
+            if risk in [RiskLevel.HIGH, RiskLevel.CRITICAL]:
+                summary_lines.append(f"🚨 [{agent}] RISK: {risk_name}")
+                summary_lines.append(f"  Summary: {summary}")
+                for issue in getattr(r, "issues", []):
+                    issue_risk = getattr(issue, "risk_level", RiskLevel.LOW)
+                    ir_name = getattr(issue_risk, "name", str(issue_risk))
+                    summary_lines.append(f"  - ISSUE ({ir_name}): {getattr(issue, 'description', '')}")
+            else:
+                summary_lines.append(f"✅ [{agent}] RISK: {risk_name} - {summary[:100]}...")
+                for issue in getattr(r, "issues", []):
+                    issue_risk = getattr(issue, "risk_level", RiskLevel.LOW)
+                    if issue_risk != RiskLevel.LOW:
+                        ir_name = getattr(issue_risk, "name", str(issue_risk))
+                        summary_lines.append(f"  - NOTE ({ir_name}): {getattr(issue, 'description', '')}")
+        return "\n".join(summary_lines)
+
     async def arun(
         self,
         plan: Any,
@@ -230,7 +256,7 @@ If "Historical Accident Reports" are provided in the context:
             institutional_context = "\n### Institutional Safety Guidelines (RAG):\n" + "\n".join([f"- {s}" for s in institutional_snippets])
 
         # 2. Build User Prompt
-        reports_json = "\n".join([r.model_dump_json(indent=2) for r in reports])
+        reports_json = self._summarize_reports(reports)
         user_message = (
             f"## Synthesis Plan\n{plan.model_dump_json(indent=2)}\n\n"
             f"## Safety Committee Reports\n{reports_json}\n\n"
