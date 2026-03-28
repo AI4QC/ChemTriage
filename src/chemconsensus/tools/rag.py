@@ -205,6 +205,19 @@ _cached_bm25_data: dict[str, tuple[Any, list[str]]] = {}
 _init_lock = threading.RLock()  # Reentrant: _get_collection holds lock then calls _get_client/_get_ef
 
 
+def _coerce_positive_int(value: Any, default: int, *, name: str, minimum: int = 1) -> int:
+    """Normalize integer config knobs and fall back on invalid values."""
+    try:
+        coerced = int(value)
+    except (TypeError, ValueError):
+        logger.warning("%s must be an integer; got %r. Falling back to %d.", name, value, default)
+        return default
+    if coerced < minimum:
+        logger.warning("%s must be >= %d; got %d. Falling back to %d.", name, minimum, coerced, default)
+        return default
+    return coerced
+
+
 def _get_device() -> str:
     """Detect the best available device for embedding inference."""
     if platform.system() == "Darwin" and platform.machine() == "arm64":
@@ -332,19 +345,27 @@ def _load_documents(source_dir: Path) -> list[dict[str, Any]]:
         # Skip README and other non-content files
         if filepath.name.upper().startswith("README"):
             continue
-        if filepath.suffix in [".txt", ".md"]:
-            logger.info(f"Loading {filepath.suffix[1:].upper()} document: {filepath.name}")
-            text = filepath.read_text(encoding="utf-8")
-        elif filepath.suffix == ".pdf":
-            logger.info(f"Loading PDF document: {filepath.name}")
-            try:
-                import fitz  # type: ignore[import-untyped, import-not-found]
-                with fitz.open(str(filepath)) as doc:  # type: ignore
-                    text = "\n".join(page.get_text() for page in doc)  # type: ignore
-            except ImportError:
-                logger.warning(f"PyMuPDF (fitz) not installed. Skipping PDF: {filepath.name}")
+        try:
+            if filepath.suffix in [".txt", ".md"]:
+                logger.info(f"Loading {filepath.suffix[1:].upper()} document: {filepath.name}")
+                text = filepath.read_text(encoding="utf-8", errors="replace")
+            elif filepath.suffix == ".pdf":
+                logger.info(f"Loading PDF document: {filepath.name}")
+                try:
+                    import fitz  # type: ignore[import-untyped, import-not-found]
+                except ImportError:
+                    logger.warning(f"PyMuPDF (fitz) not installed. Skipping PDF: {filepath.name}")
+                    continue
+                try:
+                    with fitz.open(str(filepath)) as doc:  # type: ignore
+                        text = "\n".join(page.get_text() for page in doc)  # type: ignore
+                except Exception as exc:
+                    logger.warning(f"Failed to read PDF '{filepath.name}': {exc}")
+                    continue
+            else:
                 continue
-        else:
+        except OSError as exc:
+            logger.warning(f"Failed to read document '{filepath.name}': {exc}")
             continue
 
         chunks = _chunk_text(text)
@@ -513,8 +534,16 @@ def search_manuals(
         rag_config = {}
 
     degraded = False
-    t_k: int = int(top_k if top_k is not None else rag_config.get("top_k", _TOP_K))
-    k_rrf: int = int(rag_config.get("rrf_k", _RRF_K))
+    t_k = _coerce_positive_int(
+        top_k if top_k is not None else rag_config.get("top_k", _TOP_K),
+        _TOP_K,
+        name="top_k",
+    )
+    k_rrf = _coerce_positive_int(
+        rag_config.get("rrf_k", _RRF_K),
+        _RRF_K,
+        name="rrf_k",
+    )
     try:
         collection = _get_collection(collection_name)
     except Exception as exc:
@@ -650,6 +679,7 @@ def query_safety_guidelines(
             f"Must be one of {SAFETY_CATEGORIES}. Ignoring filter."
         )
         source_filter = None
+    n_results = _coerce_positive_int(n_results, 5, name="n_results")
 
     try:
         collection = _get_safety_collection()
@@ -862,5 +892,4 @@ def list_sources() -> list[dict[str, Any]]:
         {"source": src, "category": cat, "count": cnt}
         for (src, cat), cnt in sorted(source_category_counts.items())
     ]
-
 

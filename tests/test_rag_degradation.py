@@ -1,8 +1,16 @@
 """Tests for RAG pipeline degradation and RAGResult confidence scoring."""
 
 import pytest
+from pathlib import Path
 from unittest.mock import MagicMock, patch
-from chemconsensus.tools.rag import RAGResult, search_manuals, _MAX_QUERY_LEN, _MIN_QUERY_LEN
+from chemconsensus.tools.rag import (
+    RAGResult,
+    _MAX_QUERY_LEN,
+    _MIN_QUERY_LEN,
+    _load_documents,
+    query_safety_guidelines,
+    search_manuals,
+)
 
 
 class TestRAGResult:
@@ -122,3 +130,52 @@ class TestSearchManualsValidation:
         result = search_manuals("test query for safety")
         assert isinstance(result, RAGResult)
         # May be degraded depending on BM25 availability
+
+    @patch("chemconsensus.tools.rag._get_bm25", return_value=(None, None))
+    @patch("chemconsensus.tools.rag._get_collection")
+    def test_invalid_rrf_k_falls_back(self, mock_coll, mock_bm25):
+        mock_collection = MagicMock()
+        mock_collection.count.return_value = 10
+        mock_collection.query.return_value = {"ids": [["doc1"]]}
+        mock_collection.get.return_value = {
+            "ids": ["doc1"],
+            "documents": ["safe handling text"],
+            "metadatas": [{"source": "manual"}],
+        }
+        mock_coll.return_value = mock_collection
+
+        result = search_manuals("valid query for rag", rag_config={"rrf_k": -1})
+
+        assert isinstance(result, RAGResult)
+        assert result.snippets == ["[manual] safe handling text"]
+        assert result.confidence == 0.5
+
+
+class TestDocumentLoading:
+    def test_load_documents_tolerates_invalid_utf8(self, tmp_path: Path):
+        (tmp_path / "bad.txt").write_bytes(b"good\xffbad")
+
+        documents = _load_documents(tmp_path)
+
+        assert len(documents) == 1
+        assert "good" in documents[0]["text"]
+
+
+class TestSafetyGuidelinesValidation:
+    @patch("chemconsensus.tools.rag._get_safety_collection")
+    def test_non_positive_n_results_falls_back(self, mock_collection_factory):
+        mock_collection = MagicMock()
+        mock_collection.query.return_value = {
+            "documents": [["Wear goggles"]],
+            "metadatas": [[{"source": "HKUST"}]],
+        }
+        mock_collection_factory.return_value = mock_collection
+
+        results = query_safety_guidelines("lab PPE", n_results=0)
+
+        assert results == ["[HKUST] Wear goggles"]
+        mock_collection.query.assert_called_once_with(
+            query_texts=["lab PPE"],
+            n_results=5,
+            where=None,
+        )
