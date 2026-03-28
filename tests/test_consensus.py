@@ -41,6 +41,27 @@ SAFE_PLAN_JSON = json.dumps(
     }
 )
 
+REVISED_SAFE_PLAN_JSON = json.dumps(
+    {
+        "title": "Safe Aspirin Synthesis (Revised)",
+        "objective": "Synthesize aspirin",
+        "steps": [
+            {
+                "step_number": 1,
+                "description": "Weigh salicylic acid and prepare improved ventilation safeguards",
+                "reagents": [{"name": "salicylic acid", "formula": "C7H6O3", "quantity": "2 g"}],
+                "equipment": ["balance"],
+                "temperature": "room temperature",
+                "duration": "5 min",
+                "safety_notes": "Use reinforced ventilation and PPE controls.",
+            }
+        ],
+        "all_reagents": [{"name": "salicylic acid", "formula": "C7H6O3", "quantity": "2 g"}],
+        "all_equipment": ["balance"],
+        "estimated_duration": "1 hour",
+    }
+)
+
 SAFE_REPORT_JSON = json.dumps(
     {
         "overall_risk": "low",
@@ -133,8 +154,14 @@ def _committee_patches(
     router_response=json.dumps({"reasoning": "mock", "use_toxicologist": True, "use_chemical_engineer": True, "use_instrument_manager": True, "use_logistics_manager": True, "use_fire_safety": True, "use_vision_guard": False}),
 ):
     """Create patch decorators for all agents."""
+    plan_patch_kwargs = (
+        {"side_effect": plan_response}
+        if isinstance(plan_response, (list, tuple))
+        else {"return_value": plan_response}
+    )
     return [
-        patch("chemconsensus.agents.planner.PlannerAgent.acall_llm", return_value=plan_response),
+        patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
+        patch("chemconsensus.agents.planner.PlannerAgent.acall_llm", **plan_patch_kwargs),
         patch("chemconsensus.agents.router.RouterAgent.acall_llm", return_value=router_response),
         patch("chemconsensus.agents.toxicologist.ToxicologistAgent._gather_reagent_data", return_value=({}, {})),
         patch("chemconsensus.agents.toxicologist.ToxicologistAgent.acall_llm", return_value=tox_response),
@@ -148,11 +175,14 @@ def _committee_patches(
         patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_physical_data", return_value={}),
         patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm", return_value=fire_response),
         patch("chemconsensus.agents.vision_guard.VisionGuardAgent.acall_multimodal_llm", return_value=SAFE_REPORT_JSON),
+        patch("chemconsensus.agents.inconsistency_checker.InconsistencyCheckerAgent.acall_llm", return_value=SAFE_REPORT_JSON),
         patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_llm", return_value=arbiter_response),
+        patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests")),
         patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
         patch("chemconsensus.agents.calibration.SafetyCalibrationAgent.arun", return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}}),
         patch("chemconsensus.consensus.engine.cache_instance.get_result", return_value=None),
         patch("chemconsensus.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
+        patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
         patch("chemconsensus.tools.rag.search_manuals", return_value=[]),
     ]
 
@@ -184,7 +214,11 @@ class TestConsensusProtocol:
     async def test_reject_then_approve(self) -> None:
         """A rejected plan should be revised and then approved."""
         # Set up mocks with side effects for multi-round
-        plan_patch = patch("chemconsensus.agents.planner.PlannerAgent.acall_llm", return_value=SAFE_PLAN_JSON)
+        plan_literature_patch = patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found.")
+        plan_patch = patch(
+            "chemconsensus.agents.planner.PlannerAgent.acall_llm",
+            side_effect=[SAFE_PLAN_JSON, REVISED_SAFE_PLAN_JSON],
+        )
         gather_tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent._gather_reagent_data", return_value=({}, {}))
         tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent.acall_llm",
                           side_effect=[HIGH_RISK_REPORT_JSON, SAFE_REPORT_JSON])
@@ -202,23 +236,26 @@ class TestConsensusProtocol:
         gather_fire_phys_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_physical_data", return_value={})
         fire_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm",
                            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
-        
+
         vision_patch = patch("chemconsensus.agents.vision_guard.VisionGuardAgent.acall_multimodal_llm", return_value=SAFE_REPORT_JSON)
+        inconsistency_patch = patch("chemconsensus.agents.inconsistency_checker.InconsistencyCheckerAgent.acall_llm", return_value=SAFE_REPORT_JSON)
         router_patch = patch("chemconsensus.agents.router.RouterAgent.acall_llm", return_value=json.dumps({"reasoning": "mock", "use_toxicologist": True, "use_chemical_engineer": True, "use_instrument_manager": True, "use_logistics_manager": True, "use_fire_safety": True, "use_vision_guard": False}))
 
         # Arbiter REJECTS in round 1 because of HIGH_RISK_REPORT_JSON, 
         # then triggers Refinement, then APPROVES in round 2.
         arb_patch = patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_llm",
                           side_effect=[REJECT_DECISION_JSON, "[]", APPROVE_DECISION_JSON])
+        sim_patch = patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests"))
         cache_patch = patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None)
         cal_patch = patch("chemconsensus.agents.calibration.SafetyCalibrationAgent.arun", return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}})
         semantic_cache_patch = patch("chemconsensus.consensus.engine.cache_instance.get_result", return_value=None)
+        priors_patch = patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={})
 
         all_patches = [
-            plan_patch, gather_tox_patch, tox_patch, chem_patch, inst_equip_patch, inst_patch, 
+            plan_literature_patch, plan_patch, gather_tox_patch, tox_patch, chem_patch, inst_equip_patch, inst_patch,
             gather_logi_patch, logi_patch, 
             gather_fire_ghs_patch, gather_fire_rag_patch, gather_fire_phys_patch, fire_patch,
-            vision_patch, router_patch, arb_patch, cache_patch, cal_patch, semantic_cache_patch
+            vision_patch, inconsistency_patch, router_patch, arb_patch, sim_patch, cache_patch, cal_patch, semantic_cache_patch, priors_patch
         ]
         for p in all_patches:
             p.start()
@@ -236,6 +273,7 @@ class TestConsensusProtocol:
     async def test_escalation_after_max_rounds(self) -> None:
         """Should escalate after max rounds of unresolved issues."""
         patches = _committee_patches(
+            plan_response=[SAFE_PLAN_JSON, REVISED_SAFE_PLAN_JSON],
             tox_response=UNSAFE_REPORT_JSON,
             arbiter_response=REJECT_DECISION_JSON,
         )
