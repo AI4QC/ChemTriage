@@ -530,6 +530,16 @@ class ArbitrationState(BaseState):
                 state_context.decision_result.rounds_taken = state_context.round_num
                 state_context.decision_result.final_plan = state_context.plan
                 state_context.decision_result.safety_reports = state_context.reports
+                state_context.decision_result.overall_confidence = state_context.combined_report.confidence_score if state_context.combined_report else 1.0
+                state_context.decision_result.telemetry_history = state_context.trajectory
+                state_context.decision_result.metadata = {
+                    "priors": {
+                        "enthalpy_kcal_mol": state_context.trajectory[-1].get("enthalpy_kcal_mol", "N/A") if state_context.trajectory else "N/A",
+                        "radical_stability_score": state_context.trajectory[-1].get("radical_stability_score", "N/A") if state_context.trajectory else "N/A",
+                        "fidelity": "high" if state_context.physics_confidence and state_context.physics_confidence.overall_score > 0.7 else "low",
+                        "experimental": (state_context.experimental_priors.get("priors") or state_context.experimental_priors.get("extracted_parameters", {})) if state_context.experimental_priors else {}
+                    }
+                }
                 if hasattr(arb_result, 'safety_scorecard'):
                     state_context.decision_result.safety_scorecard = arb_result.safety_scorecard
                 if hasattr(arb_result, 'risk_entropy_score'):
@@ -743,6 +753,7 @@ class EscalationState(BaseState):
                 physics_confidence=state_context.physics_confidence,
                 disagreement_points=disagreement_points,
                 data_gaps=data_gaps,
+                telemetry_history=state_context.trajectory,
             )
 
         # Update reputations (even for escalation, we align based on caught risks)
