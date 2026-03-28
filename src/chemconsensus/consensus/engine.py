@@ -596,12 +596,17 @@ class RevisionState(BaseState):
                     safety_report=state_context.combined_report,
                     revision_directive=state_context.decision_result.revision_directives if state_context.decision_result else None
                 )
+            previous_plan = state_context.plan
             state_context.plan = revised_plan
             import hashlib
             plan_str = state_context.plan.model_dump_json() if hasattr(state_context.plan, "model_dump_json") else str(state_context.plan)
             plan_hash = hashlib.sha256(plan_str.encode()).hexdigest()
+            previous_plan_str = previous_plan.model_dump_json() if hasattr(previous_plan, "model_dump_json") else str(previous_plan)
+            previous_plan_hash = hashlib.sha256(str(previous_plan_str).encode()).hexdigest()
             
             if hasattr(state_context, "plan_history_hashes"):
+                if previous_plan_str:
+                    state_context.plan_history_hashes.add(previous_plan_hash)
                 if plan_hash in state_context.plan_history_hashes:
                     await protocol_context.log("⚠️ DEADLOCK DETECTED: Plan hash repeated. Escalating to prevent infinite loop.", style="bold red")
                     state_context.error = "Consensus deadlock: same plan generated twice."
