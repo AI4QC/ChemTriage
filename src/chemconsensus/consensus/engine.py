@@ -107,7 +107,7 @@ class PlanningState(BaseState):
         try:
             if state_context.round_num == 1:
                 # Local Linter Retries (Self-Correction without Arbitration Overhead)
-                max_linter_retries = getattr(protocol_context.config, "max_linter_retries", 2)
+                max_linter_retries = int(getattr(protocol_context.config, "max_linter_retries", 2))
                 linter_attempts = 0
                 
                 while linter_attempts <= max_linter_retries:
@@ -131,7 +131,7 @@ class PlanningState(BaseState):
                     if not is_valid:
                         await protocol_context.log(f"🚫 Sanity Linter Veto: {error_reason}", style="bold red blink")
                         state_context.linter_error = error_reason
-                        linter_attempts += 1
+                        linter_attempts = int(linter_attempts) + 1
                         
                         if linter_attempts > max_linter_retries:
                             state_context.error = f"Sanity Linter Hard Abort: LLM failed to generate a chemically valid plan after {max_linter_retries} retries. Last error: {error_reason}"
@@ -297,12 +297,32 @@ class ReviewState(BaseState):
             s_iterations = 1 if is_fast_path else protocol_context.config.monte_carlo_iterations
             s_engine = "heuristic" if is_fast_path else engine_override
 
-            s_task = run_simulation(
-                steps_data, 
-                m_total_g=plan_mass_g, 
-                iterations=s_iterations,
-                engine=s_engine
-            )
+            # Using Celery Background Task
+            try:
+                from chemconsensus.bridge.task_queue import run_simulation_task
+                s_celery_task = run_simulation_task.delay(
+                    steps_data, 
+                    m_total_g=plan_mass_g, 
+                    iterations=s_iterations,
+                    engine=s_engine
+                )
+                async def wait_sim(t):
+                    import asyncio
+                    while not t.ready():
+                        await asyncio.sleep(0.5)
+                    if t.failed():
+                        raise Exception(f"Celery Simulation Task Failed: {t.result}")
+                    return t.result
+                s_task = wait_sim(s_celery_task)
+            except Exception as e:
+                # Fallback to local asyncio if Celery not fully set up
+                from chemconsensus.tools.simulator import run_simulation
+                s_task = run_simulation(
+                    steps_data, 
+                    m_total_g=plan_mass_g, 
+                    iterations=s_iterations,
+                    engine=s_engine
+                )
 
             try:
                 # --- SERIAL STEP: Wait for Simulation results first for mechanistic priors ---
@@ -765,7 +785,7 @@ class EscalationState(BaseState):
 
         # Hardware Handshake & Notification: send results to IoT/notifier
         await protocol_context.log("Phase 6: Hardware Handshake & Notification", style="bold cyan")
-        protocol_context.iot_orchestrator.emergency_shutdown()
+        await protocol_context.iot_orchestrator.emergency_shutdown()
         await protocol_context.comms_manager.dispatch_escalation(state_context.decision_result)
         
         return ConsensusState.ESCALATION
@@ -793,14 +813,106 @@ class ConsensusEngine:
 
     async def run(self, context: StateContext) -> ConsensusState:
         self.state_context = context
-        current_state_key = ConsensusState.PLANNING
         
         from chemconsensus.consensus.orchestrator import IoTSession
         from chemconsensus.consensus.finance import FinanceSession
         
-        # Resource & Hardware Lifecycle Management
+        import asyncio
+        from langgraph.graph import StateGraph, END
+        from typing import TypedDict
+
+        class GraphState(TypedDict):
+            ctx: StateContext
+            next_step: ConsensusState
+            
+        workflow = StateGraph(GraphState)
+        
+        async def node_planning(state: GraphState):
+            ns = await PlanningState().execute(self.protocol, state["ctx"])
+            return {"next_step": ns}
+            
+        async def node_review(state: GraphState):
+            ns = await ReviewState().execute(self.protocol, state["ctx"])
+            return {"next_step": ns}
+            
+        async def node_arbitration(state: GraphState):
+            ns = await ArbitrationState().execute(self.protocol, state["ctx"])
+            return {"next_step": ns}
+            
+        async def node_revision(state: GraphState):
+            # Semantic Circuit Breaker
+            ctx = state["ctx"]
+            round_num = int(getattr(ctx, "round_num", 1))
+            if round_num >= 3 and getattr(ctx, "plan", None) is not None:
+                plan_obj = getattr(ctx, "plan")
+                if hasattr(plan_obj, "model_dump_json"):
+                    plan_json = plan_obj.model_dump_json()
+                else:
+                    plan_json = str(plan_obj)
+                pl = len(plan_json)
+                prev_lens = getattr(ctx, "plan_length_history") if hasattr(ctx, "plan_length_history") else []
+                if prev_lens and all(abs(pl - x) < 20 for x in prev_lens):
+                    await self.protocol.log("⚠️ SEMANTIC DEADLOCK DETECTED: Plan modifications are too small. Escalating.", style="bold red")
+                    ctx.error = "Consensus deadlock: Semantic circuit breaker tripped."
+                    return {"next_step": ConsensusState.ESCALATION}
+                prev_lens_copy = list(prev_lens)
+                prev_lens_copy.append(pl)
+                setattr(ctx, "plan_length_history", prev_lens_copy)
+                
+            ns = await RevisionState().execute(self.protocol, ctx)
+            return {"next_step": ns}
+
+        async def node_escalation(state: GraphState):
+            await EscalationState().execute(self.protocol, state["ctx"])
+            return {"next_step": ConsensusState.ESCALATION}
+
+        async def node_success(state: GraphState):
+            await SuccessState().execute(self.protocol, state["ctx"])
+            return {"next_step": ConsensusState.SUCCESS}
+            
+        async def node_aborted(state: GraphState):
+            await AbortedState().execute(self.protocol, state["ctx"])
+            return {"next_step": ConsensusState.ABORTED}
+
+        # Declare nodes
+        workflow.add_node("planning", node_planning)
+        workflow.add_node("review", node_review)
+        workflow.add_node("arbitration", node_arbitration)
+        workflow.add_node("revision", node_revision)
+        workflow.add_node("escalation", node_escalation)
+        workflow.add_node("success", node_success)
+        workflow.add_node("aborted", node_aborted)
+        
+        # Router
+        def route(state: GraphState):
+            mapping = {
+                ConsensusState.PLANNING: "planning",
+                ConsensusState.REVIEW: "review",
+                ConsensusState.ARBITRATION: "arbitration",
+                ConsensusState.REVISION: "revision",
+                ConsensusState.ESCALATION: "escalation",
+                ConsensusState.SUCCESS: "success",
+                ConsensusState.ABORTED: "aborted"
+            }
+            return mapping.get(state["next_step"], "escalation")
+            
+        workflow.set_entry_point("planning")
+        workflow.add_conditional_edges("planning", route)
+        workflow.add_conditional_edges("review", route)
+        workflow.add_conditional_edges("arbitration", route)
+        workflow.add_conditional_edges("revision", route)
+        
+        # Terminal endpoints
+        workflow.add_edge("escalation", END)
+        workflow.add_edge("success", END)
+        workflow.add_edge("aborted", END)
+
+        # 挂载状态检查点实现持久化与人工介入
+        from langgraph.checkpoint.memory import MemorySaver
+        checkpointer = MemorySaver()
+        app = workflow.compile(checkpointer=checkpointer)
+
         async with IoTSession(self.protocol.iot_orchestrator):
-            # Track all agents for budget calculation
             agents_to_track = [
                 self.protocol.planner, 
                 self.protocol.arbiter, 
@@ -809,28 +921,14 @@ class ConsensusEngine:
             ] + self.protocol.safety_committee
             
             with FinanceSession(self.protocol.finance_manager, agents_to_track):
-                while True:
-                    state_impl = self.states.get(current_state_key)
-                    if not state_impl:
-                        raise RuntimeError(f"No implementation for state {current_state_key}")
+                try:
+                    # Run LangGraph workflow with thread id for persistence tracing
+                    thread_config = {"configurable": {"thread_id": getattr(context, "run_id", "default_run")}}
+                    out = await app.ainvoke({"ctx": context, "next_step": ConsensusState.PLANNING}, config=thread_config)
+                    return out.get("next_step", ConsensusState.ESCALATION)
+                except Exception as e:
+                    await self.protocol.log(f"Fatal Engine Error: {e}", style="bold red")
+                    await node_escalation({"ctx": context, "next_step": ConsensusState.ESCALATION})
+                    return ConsensusState.ESCALATION
                     
-                    try:
-                        current_state_key = await state_impl.execute(self.protocol, context)
-                    except Exception as e:
-                        if current_state_key == ConsensusState.ESCALATION:
-                            # If escalating itself fails, we must abort
-                            context.error = f"Fatal escalation error: {e}"
-                            current_state_key = ConsensusState.ABORTED
-                        else:
-                            context.error = f"Unhandled state error: {e}"
-                            current_state_key = ConsensusState.ESCALATION
-                    
-                    # Check if we've reached a terminal state
-                    if current_state_key in [ConsensusState.SUCCESS, ConsensusState.ESCALATION, ConsensusState.ABORTED]:
-                        # Execute the terminal state logic exactly once
-                        terminal_impl = self.states.get(current_state_key)
-                        if terminal_impl:
-                            await terminal_impl.execute(self.protocol, context)
-                        break
-            
-        return current_state_key
+        return ConsensusState.ESCALATION

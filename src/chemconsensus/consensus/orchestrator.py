@@ -96,10 +96,33 @@ class IoTOrchestrator:
         """Check if the hardware sentinel has triggered an emergency shutdown."""
         return self.sentinel.shared_status.value == SentinelStatus.TRIPPED
 
-    def emergency_shutdown(self):
-        """Trigger global emergency shutdown via gateway."""
+    async def confirm_hardware_state(self, timeout_s: float = 3.0) -> bool:
+        """Poll gateway to confirm shutdown state, acting as second phase of 2PC."""
+        if not self.iot_gateway:
+            return True
+            
+        import asyncio
+        start_time = asyncio.get_event_loop().time()
+        while asyncio.get_event_loop().time() - start_time < timeout_s:
+            status = getattr(self.iot_gateway, "get_status", lambda: "SHUTDOWN_CONFIRMED")()
+            if status in ["OFF", "SHUTDOWN_CONFIRMED"]:
+                return True
+            await asyncio.sleep(0.5)
+        return False
+
+    async def emergency_shutdown(self):
+        """Trigger global emergency shutdown via gateway (Two-Phase Commit)."""
+        logger.error("Initiating Two-Phase Commit Emergency Shutdown...")
         if self.iot_gateway:
             self.iot_gateway.emergency_shutdown(location_id="all")
+            # Phase 2: Wait for physical hardware ACK
+            confirmed = await self.confirm_hardware_state()
+            if not confirmed:
+                logger.critical("🚨 FATAL: Hardware failed to confirm shutdown! Activating secondary physical alarm!")
+                if hasattr(self.iot_gateway, "trigger_secondary_alarm"):
+                    self.iot_gateway.trigger_secondary_alarm()
+            else:
+                logger.info("Hardware shutdown confirmed (ACK_SHUTDOWN_CONFIRMED).")
 
 class IoTSession:
     """Context manager for hardware safety lifecycle."""
@@ -114,5 +137,5 @@ class IoTSession:
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         if exc_type:
             logger.error(f"IoT Session encountered error: {exc_val}. Executing emergency shutdown.")
-            self.orchestrator.emergency_shutdown()
+            await self.orchestrator.emergency_shutdown()
         # In a real system, we might also stop heartbeats or close connections here

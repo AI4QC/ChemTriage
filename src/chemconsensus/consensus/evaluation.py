@@ -91,9 +91,18 @@ class EvaluationEngine:
             }
             for s in plan.steps
         ]
-        from chemconsensus.tools.simulator import run_simulation
-
-        _, trajectory = await run_simulation(steps_data, m_total_g=plan_mass_g)
+        try:
+            from chemconsensus.bridge.task_queue import run_simulation_task
+            t = run_simulation_task.delay(steps_data, m_total_g=plan_mass_g, iterations=1)
+            async def wait_t(task):
+                import asyncio
+                while not task.ready(): await asyncio.sleep(0.5)
+                if task.failed(): raise Exception(str(task.result))
+                return task.result
+            _, trajectory, _ = await wait_t(t)
+        except Exception:
+            from chemconsensus.tools.simulator import run_simulation
+            _, trajectory, _ = await run_simulation(steps_data, m_total_g=plan_mass_g)
 
         p_params = self.protocol.arbiter.physics_config.get(
             "protocol_parameters", {}
