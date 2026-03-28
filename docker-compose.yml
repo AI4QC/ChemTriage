@@ -1,4 +1,10 @@
 services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
   chemconsensus:
     build: .
     env_file: .env
@@ -38,3 +44,6 @@ services:
     build: .
     entrypoint: ["pytest"]
     command: ["tests/", "-v"]
+
+volumes:
+  redis_data:
