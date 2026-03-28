@@ -7,6 +7,19 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+import chemconsensus.consensus.protocol as protocol_module
+import chemconsensus.agents.registry as registry_module
+from chemconsensus.agents import arbiter as arbiter_module
+from chemconsensus.agents import calibration as calibration_module
+from chemconsensus.agents import chemical_engineer as chemical_engineer_module
+from chemconsensus.agents import fire_safety as fire_safety_module
+from chemconsensus.agents import inconsistency_checker as inconsistency_checker_module
+from chemconsensus.agents import instrument_manager as instrument_manager_module
+from chemconsensus.agents import logistics_manager as logistics_manager_module
+from chemconsensus.agents import planner as planner_module
+from chemconsensus.agents import router as router_module
+from chemconsensus.agents import toxicologist as toxicologist_module
+from chemconsensus.agents import vision_guard as vision_guard_module
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.tools.linter import RDKIT_AVAILABLE
@@ -143,6 +156,18 @@ def _make_config() -> Config:
     )
 
 
+def _patch_class_attr(classes, attr_name: str, **kwargs):
+    patchers = []
+    seen: set[tuple[int, str]] = set()
+    for cls in classes:
+        key = (id(cls), attr_name)
+        if key in seen:
+            continue
+        seen.add(key)
+        patchers.append(patch.object(cls, attr_name, **kwargs))
+    return patchers
+
+
 # Common patches for all three committee members + arbiter + planner
 def _committee_patches(
     plan_response=SAFE_PLAN_JSON,
@@ -159,32 +184,101 @@ def _committee_patches(
         if isinstance(plan_response, (list, tuple))
         else {"return_value": plan_response}
     )
-    return [
+    patchers = [
         patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
-        patch("chemconsensus.agents.planner.PlannerAgent.acall_llm", **plan_patch_kwargs),
-        patch("chemconsensus.agents.router.RouterAgent.acall_llm", return_value=router_response),
-        patch("chemconsensus.agents.toxicologist.ToxicologistAgent._gather_reagent_data", return_value=({}, {})),
-        patch("chemconsensus.agents.toxicologist.ToxicologistAgent.acall_llm", return_value=tox_response),
-        patch("chemconsensus.agents.chemical_engineer.ChemicalEngineerAgent.acall_llm", return_value=tox_response),
-        patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_rag_context", return_value={}),
-        patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.acall_llm", return_value=inst_response),
-        patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_reagent_data", return_value={}),
-        patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_llm", return_value=logi_response),
-        patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_ghs_data", return_value={}),
-        patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_rag_data", return_value=[]),
-        patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_physical_data", return_value={}),
-        patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm", return_value=fire_response),
-        patch("chemconsensus.agents.vision_guard.VisionGuardAgent.acall_multimodal_llm", return_value=SAFE_REPORT_JSON),
-        patch("chemconsensus.agents.inconsistency_checker.InconsistencyCheckerAgent.acall_llm", return_value=SAFE_REPORT_JSON),
-        patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_llm", return_value=arbiter_response),
         patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests")),
         patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
-        patch("chemconsensus.agents.calibration.SafetyCalibrationAgent.arun", return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}}),
         patch("chemconsensus.consensus.engine.cache_instance.get_result", return_value=None),
         patch("chemconsensus.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
         patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
         patch("chemconsensus.tools.rag.search_manuals", return_value=[]),
     ]
+    patchers.extend(_patch_class_attr(
+        [planner_module.PlannerAgent, protocol_module.PlannerAgent],
+        "acall_llm",
+        **plan_patch_kwargs,
+    ))
+    patchers.extend(_patch_class_attr(
+        [router_module.RouterAgent, protocol_module.RouterAgent],
+        "acall_llm",
+        return_value=router_response,
+    ))
+    patchers.extend(_patch_class_attr(
+        [toxicologist_module.ToxicologistAgent, registry_module.ToxicologistAgent],
+        "_gather_reagent_data",
+        return_value=({}, {}),
+    ))
+    patchers.extend(_patch_class_attr(
+        [toxicologist_module.ToxicologistAgent, registry_module.ToxicologistAgent],
+        "acall_llm",
+        return_value=tox_response,
+    ))
+    patchers.extend(_patch_class_attr(
+        [chemical_engineer_module.ChemicalEngineerAgent, registry_module.ChemicalEngineerAgent],
+        "acall_llm",
+        return_value=tox_response,
+    ))
+    patchers.extend(_patch_class_attr(
+        [instrument_manager_module.InstrumentManagerAgent, registry_module.InstrumentManagerAgent],
+        "_gather_rag_context",
+        return_value={},
+    ))
+    patchers.extend(_patch_class_attr(
+        [instrument_manager_module.InstrumentManagerAgent, registry_module.InstrumentManagerAgent],
+        "acall_llm",
+        return_value=inst_response,
+    ))
+    patchers.extend(_patch_class_attr(
+        [logistics_manager_module.LogisticsManagerAgent, registry_module.LogisticsManagerAgent],
+        "_gather_reagent_data",
+        return_value={},
+    ))
+    patchers.extend(_patch_class_attr(
+        [logistics_manager_module.LogisticsManagerAgent, registry_module.LogisticsManagerAgent],
+        "acall_llm",
+        return_value=logi_response,
+    ))
+    patchers.extend(_patch_class_attr(
+        [fire_safety_module.FireSafetyAgent, registry_module.FireSafetyAgent],
+        "_gather_ghs_data",
+        return_value={},
+    ))
+    patchers.extend(_patch_class_attr(
+        [fire_safety_module.FireSafetyAgent, registry_module.FireSafetyAgent],
+        "_gather_rag_data",
+        return_value=[],
+    ))
+    patchers.extend(_patch_class_attr(
+        [fire_safety_module.FireSafetyAgent, registry_module.FireSafetyAgent],
+        "_gather_physical_data",
+        return_value={},
+    ))
+    patchers.extend(_patch_class_attr(
+        [fire_safety_module.FireSafetyAgent, registry_module.FireSafetyAgent],
+        "acall_llm",
+        return_value=fire_response,
+    ))
+    patchers.extend(_patch_class_attr(
+        [vision_guard_module.VisionGuardAgent, registry_module.VisionGuardAgent],
+        "acall_multimodal_llm",
+        return_value=SAFE_REPORT_JSON,
+    ))
+    patchers.extend(_patch_class_attr(
+        [inconsistency_checker_module.InconsistencyCheckerAgent, registry_module.InconsistencyCheckerAgent],
+        "acall_llm",
+        return_value=SAFE_REPORT_JSON,
+    ))
+    patchers.extend(_patch_class_attr(
+        [arbiter_module.ArbiterAgent, protocol_module.ArbiterAgent],
+        "acall_llm",
+        return_value=arbiter_response,
+    ))
+    patchers.extend(_patch_class_attr(
+        [calibration_module.SafetyCalibrationAgent, protocol_module.SafetyCalibrationAgent, registry_module.SafetyCalibrationAgent],
+        "arun",
+        return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}},
+    ))
+    return patchers
 
 
 @pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
@@ -215,48 +309,121 @@ class TestConsensusProtocol:
         """A rejected plan should be revised and then approved."""
         # Set up mocks with side effects for multi-round
         plan_literature_patch = patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found.")
-        plan_patch = patch(
-            "chemconsensus.agents.planner.PlannerAgent.acall_llm",
+        plan_patchers = _patch_class_attr(
+            [planner_module.PlannerAgent, protocol_module.PlannerAgent],
+            "acall_llm",
             side_effect=[SAFE_PLAN_JSON, REVISED_SAFE_PLAN_JSON],
         )
-        gather_tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent._gather_reagent_data", return_value=({}, {}))
-        tox_patch = patch("chemconsensus.agents.toxicologist.ToxicologistAgent.acall_llm",
-                          side_effect=[HIGH_RISK_REPORT_JSON, SAFE_REPORT_JSON])
-        chem_patch = patch("chemconsensus.agents.chemical_engineer.ChemicalEngineerAgent.acall_llm",
-                           side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
-        inst_equip_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent._gather_rag_context", return_value={})
-        inst_patch = patch("chemconsensus.agents.instrument_manager.InstrumentManagerAgent.acall_llm",
-                           side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
-        gather_logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent._gather_reagent_data", return_value={})
-        logi_patch = patch("chemconsensus.agents.logistics_manager.LogisticsManagerAgent.acall_llm",
-                           side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
-                           
-        gather_fire_ghs_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_ghs_data", return_value={})
-        gather_fire_rag_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_rag_data", return_value=[])
-        gather_fire_phys_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent._gather_physical_data", return_value={})
-        fire_patch = patch("chemconsensus.agents.fire_safety.FireSafetyAgent.acall_llm",
-                           side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON])
+        gather_tox_patchers = _patch_class_attr(
+            [toxicologist_module.ToxicologistAgent, registry_module.ToxicologistAgent],
+            "_gather_reagent_data",
+            return_value=({}, {}),
+        )
+        tox_patchers = _patch_class_attr(
+            [toxicologist_module.ToxicologistAgent, registry_module.ToxicologistAgent],
+            "acall_llm",
+            side_effect=[HIGH_RISK_REPORT_JSON, SAFE_REPORT_JSON],
+        )
+        chem_patchers = _patch_class_attr(
+            [chemical_engineer_module.ChemicalEngineerAgent, registry_module.ChemicalEngineerAgent],
+            "acall_llm",
+            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON],
+        )
+        inst_equip_patchers = _patch_class_attr(
+            [instrument_manager_module.InstrumentManagerAgent, registry_module.InstrumentManagerAgent],
+            "_gather_rag_context",
+            return_value={},
+        )
+        inst_patchers = _patch_class_attr(
+            [instrument_manager_module.InstrumentManagerAgent, registry_module.InstrumentManagerAgent],
+            "acall_llm",
+            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON],
+        )
+        gather_logi_patchers = _patch_class_attr(
+            [logistics_manager_module.LogisticsManagerAgent, registry_module.LogisticsManagerAgent],
+            "_gather_reagent_data",
+            return_value={},
+        )
+        logi_patchers = _patch_class_attr(
+            [logistics_manager_module.LogisticsManagerAgent, registry_module.LogisticsManagerAgent],
+            "acall_llm",
+            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON],
+        )
+        gather_fire_ghs_patchers = _patch_class_attr(
+            [fire_safety_module.FireSafetyAgent, registry_module.FireSafetyAgent],
+            "_gather_ghs_data",
+            return_value={},
+        )
+        gather_fire_rag_patchers = _patch_class_attr(
+            [fire_safety_module.FireSafetyAgent, registry_module.FireSafetyAgent],
+            "_gather_rag_data",
+            return_value=[],
+        )
+        gather_fire_phys_patchers = _patch_class_attr(
+            [fire_safety_module.FireSafetyAgent, registry_module.FireSafetyAgent],
+            "_gather_physical_data",
+            return_value={},
+        )
+        fire_patchers = _patch_class_attr(
+            [fire_safety_module.FireSafetyAgent, registry_module.FireSafetyAgent],
+            "acall_llm",
+            side_effect=[SAFE_REPORT_JSON, SAFE_REPORT_JSON],
+        )
+        vision_patchers = _patch_class_attr(
+            [vision_guard_module.VisionGuardAgent, registry_module.VisionGuardAgent],
+            "acall_multimodal_llm",
+            return_value=SAFE_REPORT_JSON,
+        )
+        inconsistency_patchers = _patch_class_attr(
+            [inconsistency_checker_module.InconsistencyCheckerAgent, registry_module.InconsistencyCheckerAgent],
+            "acall_llm",
+            return_value=SAFE_REPORT_JSON,
+        )
+        router_patchers = _patch_class_attr(
+            [router_module.RouterAgent, protocol_module.RouterAgent],
+            "acall_llm",
+            return_value=json.dumps({"reasoning": "mock", "use_toxicologist": True, "use_chemical_engineer": True, "use_instrument_manager": True, "use_logistics_manager": True, "use_fire_safety": True, "use_vision_guard": False}),
+        )
 
-        vision_patch = patch("chemconsensus.agents.vision_guard.VisionGuardAgent.acall_multimodal_llm", return_value=SAFE_REPORT_JSON)
-        inconsistency_patch = patch("chemconsensus.agents.inconsistency_checker.InconsistencyCheckerAgent.acall_llm", return_value=SAFE_REPORT_JSON)
-        router_patch = patch("chemconsensus.agents.router.RouterAgent.acall_llm", return_value=json.dumps({"reasoning": "mock", "use_toxicologist": True, "use_chemical_engineer": True, "use_instrument_manager": True, "use_logistics_manager": True, "use_fire_safety": True, "use_vision_guard": False}))
-
-        # Arbiter REJECTS in round 1 because of HIGH_RISK_REPORT_JSON, 
+        # Arbiter REJECTS in round 1 because of HIGH_RISK_REPORT_JSON,
         # then triggers Refinement, then APPROVES in round 2.
-        arb_patch = patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_llm",
-                          side_effect=[REJECT_DECISION_JSON, "[]", APPROVE_DECISION_JSON])
+        arb_patchers = _patch_class_attr(
+            [arbiter_module.ArbiterAgent, protocol_module.ArbiterAgent],
+            "acall_llm",
+            side_effect=[REJECT_DECISION_JSON, "[]", APPROVE_DECISION_JSON],
+        )
         sim_patch = patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests"))
         cache_patch = patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None)
-        cal_patch = patch("chemconsensus.agents.calibration.SafetyCalibrationAgent.arun", return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}})
+        cal_patchers = _patch_class_attr(
+            [calibration_module.SafetyCalibrationAgent, protocol_module.SafetyCalibrationAgent, registry_module.SafetyCalibrationAgent],
+            "arun",
+            return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}},
+        )
         semantic_cache_patch = patch("chemconsensus.consensus.engine.cache_instance.get_result", return_value=None)
         priors_patch = patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={})
 
-        all_patches = [
-            plan_literature_patch, plan_patch, gather_tox_patch, tox_patch, chem_patch, inst_equip_patch, inst_patch,
-            gather_logi_patch, logi_patch, 
-            gather_fire_ghs_patch, gather_fire_rag_patch, gather_fire_phys_patch, fire_patch,
-            vision_patch, inconsistency_patch, router_patch, arb_patch, sim_patch, cache_patch, cal_patch, semantic_cache_patch, priors_patch
-        ]
+        all_patches = [plan_literature_patch]
+        all_patches.extend(plan_patchers)
+        all_patches.extend(gather_tox_patchers)
+        all_patches.extend(tox_patchers)
+        all_patches.extend(chem_patchers)
+        all_patches.extend(inst_equip_patchers)
+        all_patches.extend(inst_patchers)
+        all_patches.extend(gather_logi_patchers)
+        all_patches.extend(logi_patchers)
+        all_patches.extend(gather_fire_ghs_patchers)
+        all_patches.extend(gather_fire_rag_patchers)
+        all_patches.extend(gather_fire_phys_patchers)
+        all_patches.extend(fire_patchers)
+        all_patches.extend(vision_patchers)
+        all_patches.extend(inconsistency_patchers)
+        all_patches.extend(router_patchers)
+        all_patches.extend(arb_patchers)
+        all_patches.append(sim_patch)
+        all_patches.append(cache_patch)
+        all_patches.extend(cal_patchers)
+        all_patches.append(semantic_cache_patch)
+        all_patches.append(priors_patch)
         for p in all_patches:
             p.start()
         try:
