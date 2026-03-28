@@ -131,6 +131,8 @@ class InstrumentManagerAgent(BaseAgent):
             model=kwargs.get("model") or self.config.instrument_manager_model or self.config.safety_model,
             provider=kwargs.get("provider"),
             temperature=self.config.instrument_manager_temperature,
+            simulation_trajectory=kwargs.get("simulation_trajectory"),
+            experimental_priors=kwargs.get("experimental_priors"),
         )
 
         try:

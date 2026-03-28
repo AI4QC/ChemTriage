@@ -356,7 +356,7 @@ class ConsensusProtocol:
         parallel: bool = True,
         calibration: dict[str, Any] | None = None,
         simulation_trajectory: list[dict[str, Any]] | None = None,
-        experimental_priors: list[dict] | None = None,
+        experimental_priors: dict[str, Any] | None = None,
     ) -> list[SafetyReport]:
         """Orchestrate parallel review by all active safety agents (delegates to CommitteeOrchestrator)."""
         if self.demo_mode:
@@ -409,9 +409,11 @@ class ConsensusProtocol:
         reports: list[SafetyReport],
         plan: Any,
         environment: Any,
+        simulation_trajectory: list[Any] | None = None,
+        experimental_priors: dict[str, Any] | None = None,
     ) -> list[SafetyReport]:
         """Run a cross-examination round (delegates to CommitteeOrchestrator)."""
-        return await self.committee_orchestrator.cross_examine(reports, plan, environment)
+        return await self.committee_orchestrator.cross_examine(reports, plan, environment, simulation_trajectory=simulation_trajectory, experimental_priors=experimental_priors)
 
     def _update_reputations(self, reports: list[SafetyReport], final_decision: ConsensusDecision, physics_confidence: Optional[PhysicsConfidence] = None):
         """Update agent reputation (Delegated to ReputationManager)."""

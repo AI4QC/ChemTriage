@@ -79,7 +79,7 @@ class CalibrationTuner:
             
         # Compare peaks
         iot_temps = [h.get("temp", 0) for h in telemetry_history if "temp" in h]
-        sim_temps = [h.get("temperature_c", 0) for h in simulation_trajectory]
+        sim_temps = [h.get("temperature_c", h.get("temp", 0.0)) for h in simulation_trajectory]
         
         if not iot_temps or not sim_temps:
             return

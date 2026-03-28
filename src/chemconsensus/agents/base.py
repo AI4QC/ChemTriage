@@ -199,12 +199,12 @@ class BaseAgent(ABC):
             context_parts.append("\n### Mechanistic Priors (Physics Simulation Results)")
             for i, step in enumerate(simulation_trajectory):
                 temp = step.get("temperature_c", "N/A")
-                q_gen = step.get("q_gen_W", "N/A")
+                q_gen = step.get("q_gen_w", step.get("q_gen_W", "N/A"))
                 context_parts.append(f"- Step {i+1}: Max Temp: {temp}°C, Heat Gen: {q_gen}W")
         
         if experimental_priors:
             context_parts.append("\n### Experimental Priors (Literature Mining)")
-            params = experimental_priors.get("extracted_parameters", {})
+            params = experimental_priors.get("priors") or experimental_priors.get("extracted_parameters", {})
             for key, val in params.items():
                 context_parts.append(f"- {key.replace('_', ' ').title()}: {val}")
             
@@ -327,6 +327,12 @@ class BaseAgent(ABC):
             try:
                 self.log(f"Calling {model} via {provider.value}...")
                 response = await client.chat.completions.create(**kwargs)
+                if not response.choices:
+                    finish_reason = "no_choices"
+                    raise AgentError(
+                        f"LLM returned empty choices (finish_reason={finish_reason!r}) — "
+                        "request may have been refused by the model or proxy"
+                    )
                 result = response.choices[0].message.content or ""
 
                 if hasattr(response, 'usage') and response.usage:
@@ -379,7 +385,13 @@ class BaseAgent(ABC):
                     messages=[{"role": "user", "content": user_message}],
                     temperature=temperature,
                 )
-                result = response.content[0].text
+                if not response.content:
+                    stop_reason = getattr(response, 'stop_reason', 'unknown')
+                    raise AgentError(
+                        f"LLM returned empty content (stop_reason={stop_reason!r}) — "
+                        "request may have been refused by the model or proxy"
+                    )
+                result = response.content[0].text or ""
 
                 if hasattr(response, 'usage') and response.usage:
                     pt = response.usage.input_tokens or 0
@@ -394,6 +406,10 @@ class BaseAgent(ABC):
                     self.log(f"Response received ({len(result)} chars).")
                 return result
             except Exception as exc:
+                # AgentError is already a descriptive permanent failure — never retry
+                if isinstance(exc, AgentError):
+                    raise
+
                 if anthropic and isinstance(exc, (anthropic.APIConnectionError, anthropic.RateLimitError)):
                     last_error = exc
                     if attempt < max_retries:
@@ -401,11 +417,11 @@ class BaseAgent(ABC):
                         self.log(f"Transient error. Retrying in {wait:.1f}s... ({type(exc).__name__})")
                         await asyncio.sleep(wait)
                         continue
-                
+
                 # If not a recognized transient error or no more retries
                 if attempt >= max_retries:
                     raise AgentError(f"Anthropic API call failed after {max_retries + 1} attempts: {exc}") from exc
-                
+
                 # Check for other transient errors (generic)
                 last_error = exc
                 wait = self.config.llm_retry_backoff * (2 ** attempt)
@@ -518,10 +534,6 @@ class BaseAgent(ABC):
         if priors_context:
             system_prompt = f"{system_prompt}\n\n{priors_context}"
 
-        system_prompt = self.render_prompt(
-            self.config.prompts.get(f"{self.agent_key}_system", "You are a chemical safety expert."),
-            {"priors_context": priors_context}
-        )
         target_provider = provider or self.config.provider
         target_model = model or getattr(self.config, "vision_model", None)
         target_retries = max_retries if max_retries is not None else self.config.llm_max_retries
@@ -564,6 +576,8 @@ class BaseAgent(ABC):
             try:
                 self.log(f"Calling Vision Model {model}...")
                 response = await client.chat.completions.create(**kwargs)
+                if not response.choices:
+                    raise AgentError("Vision model returned empty choices — request may have been refused")
                 result = response.choices[0].message.content or ""
                 return result
             except (APIConnectionError, APITimeoutError, RateLimitError) as exc:

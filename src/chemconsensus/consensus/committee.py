@@ -72,7 +72,7 @@ class CommitteeOrchestrator:
         parallel: bool = True,
         calibration: dict[str, Any] | None = None,
         simulation_trajectory: list[dict[str, Any]] | None = None,
-        experimental_priors: list[dict] | None = None,
+        experimental_priors: dict[str, Any] | None = None,
     ) -> list[SafetyReport]:
         """Orchestrate parallel review by all active safety agents."""
 
@@ -109,10 +109,13 @@ class CommitteeOrchestrator:
                     ))
             agents = filtered_agents
 
-        # Literature Mining Prior Injection
-        miner = LiteratureMiner(self.config)
-        objective = getattr(plan, "objective", None) or "Untitled Plan"
-        experimental_priors = await miner.get_reaction_priors(objective)
+        # Literature Mining Prior Injection — use caller-supplied priors if available
+        # (ReviewState mines via mine_for_plan which is richer; only fall back to
+        # get_reaction_priors when no priors were passed in from the engine.)
+        if experimental_priors is None:
+            miner = LiteratureMiner(self.config)
+            objective = getattr(plan, "objective", None) or "Untitled Plan"
+            experimental_priors = await miner.get_reaction_priors(objective)
 
         async def _run_agent(label: str, agent: Any) -> SafetyReport:
             # Pre-flight: check agent readiness
@@ -285,6 +288,8 @@ class CommitteeOrchestrator:
         reports: list[SafetyReport],
         plan: Any,
         environment: Any,
+        simulation_trajectory: list[Any] | None = None,
+        experimental_priors: dict[str, Any] | None = None,
     ) -> list[SafetyReport]:
         """Run a cross-examination round when committee members disagree.
 
@@ -336,6 +341,8 @@ class CommitteeOrchestrator:
                     synthesis_plan_json=plan_json,
                     previous_reports_json=reports_json,
                     environment_context=env_str,
+                    simulation_trajectory=simulation_trajectory,
+                    experimental_priors=experimental_priors,
                 )
                 reports.append(auditor_report)
                 await self.log(

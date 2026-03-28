@@ -50,7 +50,7 @@ class ExperienceExtractor:
         env = self.physics_config.get("environment_physics", {})
         dt_def = self.physics_config.get("digital_twin_defaults", {})
         
-        temps = [s["temperature_c"] for s in history]
+        temps = [s.get("temperature_c", s.get("temp", 22.0)) for s in history]
         max_temp = max(temps)
         t_rise = max_temp - temps[0]
         

@@ -71,14 +71,6 @@ class PhysicsValidator(ArbiterValidator):
         physics_issues = []
         
         for rep in reports:
-            if rep.agent_key == "chemical_engineer":
-                # Extract simulation insights
-                try:
-                    raw = json.loads(rep.raw_response) if isinstance(rep.raw_response, str) else rep.raw_response
-                    pass
-                except (json.JSONDecodeError, ValueError, KeyError, TypeError):
-                    pass
-            
             # Aggregate critical issues
             physics_issues.extend([i for i in rep.issues if i.risk_level == RiskLevel.CRITICAL])
 

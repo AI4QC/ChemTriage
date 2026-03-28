@@ -188,7 +188,7 @@ class VisionGuardAgent(BaseAgent):
             zone_confidences.append(rm.get_sensor_integrity(zone))
 
         # Use minimum integrity among all active zones
-        confidence = min(zone_confidences) if zone_confidences else a_cfg.get("vision_confidence_default", 0.95)
+        confidence = min(zone_confidences) if zone_confidences else 0.95
         if confidence is None:
              confidence = 0.95
         

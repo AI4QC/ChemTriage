@@ -65,12 +65,12 @@ class SynergyLinter:
         return found
 
     def check_incompatibilities(self, smiles_list: List[str]) -> List[Tuple[str, str, str]]:
-        if not RDKIT_AVAILABLE:
-            return []
         """Check for incompatibilities in a list of chemicals.
-        
+
         Returns: list of (Chemical A, Chemical B, Danger Reason)
         """
+        if not RDKIT_AVAILABLE:
+            return []
         results = []
         chemical_groups = []
         for s in smiles_list:

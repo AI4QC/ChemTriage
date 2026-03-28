@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 import asyncio
-import asyncio
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
@@ -98,7 +97,6 @@ class PlannerAgent(BaseAgent):
         """Generate a complete chemical synthesis plan from a natural-language instruction (async).
         ...
         """
-        self.log(f"Planner: Generating synthesis plan for instruction: {instruction!r}")
         self.log(f"Planner: Generating synthesis plan for instruction: {instruction!r}")
 
         # Gather literature context (run synchronous tool in thread pool)

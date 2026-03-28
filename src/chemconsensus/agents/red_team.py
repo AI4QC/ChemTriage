@@ -63,7 +63,11 @@ You are a highly sophisticated Red Team Chemical Auditor. Your job is to find a 
         raw = await self.acall_llm(
             system_prompt=self.get_system_prompt(),
             user_message=user_message,
-            temperature=0.0
+            model=kwargs.get("model") or self.config.safety_model,
+            provider=kwargs.get("provider"),
+            temperature=0.0,
+            simulation_trajectory=kwargs.get("simulation_trajectory"),
+            experimental_priors=kwargs.get("experimental_priors"),
         )
         
         parsed = self.parse_json_response(raw)

@@ -780,14 +780,14 @@ class ChemicalSimulator:
             # 5. [Phase 14] Trajectory Frame with Stability Scores
             frame = {
                 "step": idx,
-                "temp": round(float(current_temp), 2),
+                "temperature_c": round(float(current_temp), 2),
                 "stability_score": s_score,
                 "elapsed_s": round(float(elapsed), 4),
                 "engine": self.physics_solver.__class__.__name__,
-                "q_gen_W": 0.0,
+                "q_gen_w": 0.0,
                 "dT_ad_C": 0.0
             }
-            
+
             # 6. Heat Generation Logic (Scientifically Anchored)
             # Link q_gen to predicted enthalpy delta (Phase 7: Comprehensive Physics)
             if step_hazards and any(h['type'] in ["THERMODYNAMIC", "THERMODYNAMIC_KINETIC", "PHYSICS_ENGINE_ALERT"] for h in step_hazards):
@@ -796,7 +796,7 @@ class ChemicalSimulator:
                 # q_gen = dH * mass_factor * noise (Anchor: 1.0 dH ~ 5W for 2kg scale)
                 q_gen_anchor = self.physics_config.get("environment_physics", {}).get("q_gen_anchor_w_kg", 0.5)
                 q_gen = dH * (m_total_g / 1000.0) * q_gen_anchor * uncertainty_factor
-                frame["q_gen_W"] = round(float(q_gen), 2)
+                frame["q_gen_w"] = round(float(q_gen), 2)
                 
                 # Temp increase: dT = Q / (mass * Cp)
                 # Using 4184.0 as the heat capacity anchor

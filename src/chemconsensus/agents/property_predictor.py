@@ -98,6 +98,9 @@ Return ONLY valid JSON.
             system_prompt=self.get_system_prompt(environment),
             user_message=user_message,
             model=kwargs.get("model") or self.config.safety_model,
+            provider=kwargs.get("provider"),
+            simulation_trajectory=kwargs.get("simulation_trajectory"),
+            experimental_priors=kwargs.get("experimental_priors"),
         )
 
         try:

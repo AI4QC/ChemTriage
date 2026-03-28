@@ -281,11 +281,13 @@ A GHS H2xx code does NOT automatically mean HIGH risk — it means the hazard ex
             model=kwargs.get("model") or self.config.safety_model,
             provider=kwargs.get("provider"),
             temperature=0.0,
+            simulation_trajectory=kwargs.get("simulation_trajectory"),
+            experimental_priors=kwargs.get("experimental_priors"),
         )
 
         try:
             parsed = self.parse_json_response(raw_response)
-            
+
             # Ensure robust RiskLevel mapping
             try:
                 overall_risk = RiskLevel(parsed.get("overall_risk", "high").lower())

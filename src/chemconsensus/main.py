@@ -155,7 +155,7 @@ def run(instruction, **kwargs):
             f"[bold]Rounds:[/bold] {result.rounds_taken}\n"
             f"[bold]Safety Reports:[/bold] {len(result.safety_reports)}\n"
             f"[bold]Total Issues:[/bold] {sum(len(r.issues) for r in result.safety_reports)}\n"
-            f"\n[bold]Arbiter Reasoning:[/bold]\n{result.arbiter_reasoning[:500]}",
+            f"\n[bold]Arbiter Reasoning:[/bold]\n{result.arbiter_reasoning[:1000]}",
             title="📊 Final Consensus Result",
             border_style="cyan",
         )

@@ -174,6 +174,8 @@ class ToxicologistAgent(BaseAgent):
             model=kwargs.get("model") or self.config.toxicologist_model or self.config.safety_model,
             provider=kwargs.get("provider"),
             temperature=float(tox_temp),
+            simulation_trajectory=kwargs.get("simulation_trajectory"),
+            experimental_priors=kwargs.get("experimental_priors"),
         )
 
 

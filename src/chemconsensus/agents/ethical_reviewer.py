@@ -73,7 +73,14 @@ class EthicalReviewerAgent(BaseAgent):
                 + "\n".join(f"- {s}" for s in guideline_snippets)
             )
         
-        response_text = await self.acall_llm(system_prompt, user_message)
+        response_text = await self.acall_llm(
+            system_prompt=system_prompt,
+            user_message=user_message,
+            model=kwargs.get("model") or self.config.safety_model,
+            provider=kwargs.get("provider"),
+            simulation_trajectory=kwargs.get("simulation_trajectory"),
+            experimental_priors=kwargs.get("experimental_priors"),
+        )
         parsed = self.parse_json_response(response_text)
         
         issues = []

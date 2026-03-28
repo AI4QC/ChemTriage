@@ -182,6 +182,8 @@ Return ONLY valid JSON.
             model=kwargs.get("model") or self.config.chemical_engineer_model or self.config.safety_model,
             provider=kwargs.get("provider"),
             temperature=float(ce_temp),
+            simulation_trajectory=kwargs.get("simulation_trajectory"),
+            experimental_priors=kwargs.get("experimental_priors"),
         )
 
         # 4. Parse response

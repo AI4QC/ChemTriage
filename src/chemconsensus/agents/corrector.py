@@ -49,14 +49,14 @@ class SelfCorrectionAgent(BaseAgent):
         if not trajectory:
             return {"status": "NO_TRAJECTORY"}
 
-        max_temp = max([s.get("temperature_c", 0) for s in trajectory])
+        max_temp = max([s.get("temperature_c", s.get("temp", 0.0)) for s in trajectory])
         # Determine 'Ground Truth' risk based on physics simulation
         audit_cfg = physics_cfg.get("audit_parameters", {})
         initial_temp_default = audit_cfg.get("initial_temp_default_c", 25.0)
         risk_high = audit_cfg.get("risk_high_threshold_k", 50.0)
         risk_medium = audit_cfg.get("risk_medium_threshold_k", 20.0)
 
-        initial_temp = trajectory[0].get("temperature_c", initial_temp_default)
+        initial_temp = trajectory[0].get("temperature_c", trajectory[0].get("temp", initial_temp_default))
         observed_rise = max_temp - initial_temp
         
         physics_risk = RiskLevel.LOW

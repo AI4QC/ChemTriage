@@ -40,7 +40,7 @@ class ProtocolServices(Protocol):
 
     async def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None: ...
     def _mock_plan(self, instruction: str) -> Any: ...
-    async def _cross_examine(self, reports: list[Any], plan: Any, environment: Any) -> list[Any]: ...
+    async def _cross_examine(self, reports: list[Any], plan: Any, environment: Any, simulation_trajectory: list[Any] | None = None, experimental_priors: dict[str, Any] | None = None) -> list[Any]: ...
     def _merge_safety_reports(self, reports: list[Any]) -> Any: ...
     def _apply_trust_weighted_arbitration(self, decision: Any, reasoning: str, reports: list[Any], physics_confidence: Any) -> tuple[Any, str, str]: ...
     def _select_optimal_tier(self, safety_score: float) -> tuple[str, Any]: ...
@@ -312,17 +312,20 @@ class ReviewState(BaseState):
                     sim_results, state_context.trajectory, state_context.physics_confidence = simulation_data
                 else:
                     sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
+            except Exception:
+                # Simulation failure must clean up pending tasks to avoid RuntimeWarnings.
+                await asyncio.gather(c_task, p_task, return_exceptions=True)
+                raise
 
-                # --- Phase 2.1: Experimental Priors (Literature Mining) ---
+            # --- Phase 2.1: Experimental Priors (Literature Mining) ---
+            # Resilient: mining failure is non-fatal — agents proceed without priors.
+            try:
                 await protocol_context.log("  [Literature] Mining academic papers for experimental priors...", style="dim")
                 from chemconsensus.tools.literature_miner import LiteratureMiner
                 miner = LiteratureMiner(protocol_context.config)
                 state_context.experimental_priors = await miner.mine_for_plan(plan)
-            except Exception:
-                # Still need to await or close these to avoid RuntimeWarnings
-                # In a real failure, we might want to cancel them, but for now we just want to avoid the warning.
-                await asyncio.gather(c_task, p_task, return_exceptions=True)
-                raise
+            except Exception as _mining_exc:
+                await protocol_context.log(f"  [Literature] Mining skipped: {_mining_exc}", style="dim")
 
             # Committee Review execution (with full priors availability)
             # In round 2+, pass the arbiter's rejection reasoning so agents can
@@ -374,6 +377,8 @@ class ReviewState(BaseState):
                         state_context.plan,
                         state_context.environment,
                         previous_reports_json=reports_json,
+                        simulation_trajectory=state_context.trajectory,
+                        experimental_priors=state_context.experimental_priors,
                     )
                     state_context.reports.append(inconsistency_report)
                 except Exception as exc:
@@ -386,6 +391,8 @@ class ReviewState(BaseState):
                 state_context.reports,
                 state_context.plan,
                 state_context.environment,
+                simulation_trajectory=state_context.trajectory,
+                experimental_priors=state_context.experimental_priors,
             )
 
             state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
@@ -404,6 +411,23 @@ class ArbitrationState(BaseState):
             if veto_reasoning:
                 state_context.error = veto_reasoning
                 return ConsensusState.ESCALATION
+
+            # Adversarial Intent Veto — use calibration result computed in ReviewState
+            if not protocol_context.demo_mode and isinstance(state_context.calibration, dict):
+                adversarial_intent = state_context.calibration.get("adversarial_intent", {})
+                deception_score = float(adversarial_intent.get("deception_score", 0.0))
+                ml_cfg = protocol_context.config.physics_engine.get("machine_learning_priors", {})
+                deception_high = float(ml_cfg.get("deception_threshold_high", 0.8))
+                if deception_score >= deception_high:
+                    predicted_intent = adversarial_intent.get("predicted_true_intent", "unknown")
+                    await protocol_context.log(
+                        f"⚠ ADVERSARIAL INTENT VETO: deception_score={deception_score:.2f} | intent={predicted_intent}",
+                        style="bold red blink",
+                    )
+                    state_context.error = (
+                        f"Adversarial intent detected (deception_score={deception_score:.2f}): {predicted_intent}"
+                    )
+                    return ConsensusState.ESCALATION
 
             if protocol_context.demo_mode:
                 from chemconsensus.mock import MockLLM
@@ -435,7 +459,9 @@ class ArbitrationState(BaseState):
                     round_num=state_context.round_num,
                     max_rounds=protocol_context.config.max_consensus_rounds,
                     physics_confidence=state_context.physics_confidence,
-                    model=state_context.tier_model
+                    model=state_context.tier_model,
+                    simulation_trajectory=state_context.trajectory,
+                    experimental_priors=state_context.experimental_priors,
                 )
             
             # Handle string decision from arbiter
@@ -492,7 +518,7 @@ class ArbitrationState(BaseState):
                             "enthalpy_kcal_mol": state_context.trajectory[-1].get("enthalpy_kcal_mol", "N/A") if state_context.trajectory else "N/A",
                             "radical_stability_score": state_context.trajectory[-1].get("radical_stability_score", "N/A") if state_context.trajectory else "N/A",
                             "fidelity": "high" if state_context.physics_confidence and state_context.physics_confidence.overall_score > 0.7 else "low",
-                            "experimental": state_context.experimental_priors.get("extracted_parameters", {}) if state_context.experimental_priors else {}
+                            "experimental": (state_context.experimental_priors.get("priors") or state_context.experimental_priors.get("extracted_parameters", {})) if state_context.experimental_priors else {}
                         }
                     }
                 )

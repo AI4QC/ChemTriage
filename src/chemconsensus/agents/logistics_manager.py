@@ -80,7 +80,9 @@ Physical Data from PubChem:
             user_message=user_prompt,
             model=kwargs.get("model") or self.config.safety_model,
             provider=kwargs.get("provider"),
-            temperature=0.0
+            temperature=0.0,
+            simulation_trajectory=kwargs.get("simulation_trajectory"),
+            experimental_priors=kwargs.get("experimental_priors"),
         )
 
         try:

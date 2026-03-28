@@ -103,7 +103,7 @@ class EvaluationEngine:
 
         for t_step in trajectory:
             await self.protocol.iot_orchestrator.digital_twin.update_simulation(
-                q_gen_w=t_step.get("q_gen_W", 0.1),
+                q_gen_w=t_step.get("q_gen_w", t_step.get("q_gen_W", 0.1)),
                 cooling_w=default_cooling,
                 duration_s=t_step.get("duration_s", default_duration),
                 reagent_name=t_step.get("reagent_name"),
@@ -124,6 +124,7 @@ class EvaluationEngine:
                 status_callback=status_callback,
                 active_agents=active_agents,
                 calibration={"dynamic_sif": 0.5},  # Manual fallback for re-audit
+                simulation_trajectory=trajectory,
             )
 
         merged_report = self.protocol._merge_safety_reports(reports)
