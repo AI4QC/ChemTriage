@@ -210,9 +210,13 @@ class DigitalTwin:
         noise = random.uniform(-self.current_state.sensor_variance, self.current_state.sensor_variance)
         
         # Apply manual calibration bias
+        temp = round(self.current_state.temperature_c + base_drift + noise + self.manual_bias_c, 2)
+        pressure = round(self.current_state.pressure_bar + (noise * 0.01), 2)
         return {
-            "temp": round(self.current_state.temperature_c + base_drift + noise + self.manual_bias_c, 2),
-            "pressure": round(self.current_state.pressure_bar + (noise * 0.01), 2),
+            "temp": temp,
+            "temperature_c": temp,
+            "pressure": pressure,
+            "pressure_bar": pressure,
             "status": "RUNNING" if self.current_state.is_active else "EMERGENCY_SHUTDOWN",
             "spatial_status": self.current_state.spatial_status,
             "sensor_entropy": round(self.current_state.sensor_variance, 3)
