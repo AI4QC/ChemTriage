@@ -37,6 +37,7 @@ except ImportError:
     null_space = None
 
 from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, ActionDirective, ActionTag, PhysicsConfidence
+from chemconsensus.callbacks import dispatch_status_callback_async
 from chemconsensus.config import Config
 from chemconsensus.tools.qspr_engine import QSPREngine
 from chemconsensus.tools.physics_loader import physics_cfg
@@ -416,12 +417,17 @@ class ChemicalSimulator:
             # Phase 6: Real-time Telemetry Hook
             if self.status_callback:
                 try:
-                    self.status_callback({
-                        "type": "SIMULATION_STEP",
-                        "message": f"Step {idx} Physics: {round(float(current_temp), 1)}°C | Latency: {round(elapsed, 4)}s",
-                        "agent": "ChemicalSimulator",
-                        "payload": {"temperature_c": float(current_temp), "step": idx, "elapsed_s": elapsed}
-                    })
+                    message = f"Step {idx} Physics: {round(float(current_temp), 1)}°C | Latency: {round(elapsed, 4)}s"
+                    await dispatch_status_callback_async(
+                        self.status_callback,
+                        {
+                            "type": "SIMULATION_STEP",
+                            "message": message,
+                            "agent": "ChemicalSimulator",
+                            "payload": {"temperature_c": float(current_temp), "step": idx, "elapsed_s": elapsed},
+                        },
+                        fallback_payload=message,
+                    )
                 except Exception:
                     pass
             

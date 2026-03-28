@@ -15,6 +15,7 @@ from rich.console import Console
 
 from pathlib import Path
 from jinja2 import Template
+from chemconsensus.callbacks import dispatch_status_callback
 from chemconsensus.config import Config, LLMProvider, AgentConfig
 from chemconsensus.models.schemas import RiskLevel, SafetyTier, EnvironmentContext
 from chemconsensus.errors import (
@@ -174,10 +175,11 @@ class BaseAgent(ABC):
         log_text.append(message)
         console.print(log_text)
         if event_type and hasattr(self, '_status_callback') and self._status_callback:
-            try:
-                self._status_callback({"type": event_type, "message": message, "agent": self.name, "payload": payload or {}})
-            except (TypeError, AttributeError):
-                self._status_callback(message) # Fallback to string if callback is old-style
+            dispatch_status_callback(
+                self._status_callback,
+                {"type": event_type, "message": message, "agent": self.name, "payload": payload or {}},
+                fallback_payload=message,
+            )
 
     def _to_str(self, val: Any) -> str:
         """Robustly convert a value to a string, handling MagicMock and PathLike objects."""
