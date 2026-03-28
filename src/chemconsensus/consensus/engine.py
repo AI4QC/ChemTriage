@@ -790,8 +790,15 @@ class EscalationState(BaseState):
 
         # Hardware Handshake & Notification: send results to IoT/notifier
         await protocol_context.log("Phase 6: Hardware Handshake & Notification", style="bold cyan")
-        await protocol_context.iot_orchestrator.emergency_shutdown()
-        await protocol_context.comms_manager.dispatch_escalation(state_context.decision_result)
+        import inspect
+
+        shutdown_result = protocol_context.iot_orchestrator.emergency_shutdown()
+        if inspect.isawaitable(shutdown_result):
+            await shutdown_result
+
+        dispatch_result = protocol_context.comms_manager.dispatch_escalation(state_context.decision_result)
+        if inspect.isawaitable(dispatch_result):
+            await dispatch_result
         
         return ConsensusState.ESCALATION
 

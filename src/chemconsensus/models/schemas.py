@@ -6,7 +6,7 @@ import time
 from enum import Enum
 from typing import Any, Dict, List, Optional, Union
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 try:
     from rdkit import Chem
@@ -224,6 +224,14 @@ class EnvironmentContext(BaseModel):
     manual_calibration_bias_c: float = Field(default=0.0, description="Manual offset to override or correct raw sensor drift (°C)")
     credential_token: Optional[str] = Field(default=None, description="Authentication token for external services")
     additional_constraints: list[str] = Field(default_factory=list, description="Other constraints")
+
+    @field_validator("vision_video_frames_b64", mode="before")
+    @classmethod
+    def _normalize_vision_video_frames(cls, value: Any) -> list[str]:
+        """Treat explicit null legacy input the same as an omitted frame list."""
+        if value is None:
+            return []
+        return value
 
 
 class ActiveAgents(BaseModel):

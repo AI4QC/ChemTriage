@@ -114,7 +114,7 @@ class IoTOrchestrator:
         """Trigger global emergency shutdown via gateway (Two-Phase Commit)."""
         logger.error("Initiating Two-Phase Commit Emergency Shutdown...")
         if self.iot_gateway:
-            self.iot_gateway.emergency_shutdown(location_id="all")
+            self.iot_gateway.emergency_shutdown(target="all")
             # Phase 2: Wait for physical hardware ACK
             confirmed = await self.confirm_hardware_state()
             if not confirmed:

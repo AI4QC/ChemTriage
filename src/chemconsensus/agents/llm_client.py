@@ -37,6 +37,7 @@ except ImportError:
     types = None
 
 from chemconsensus.config import Config, LLMProvider
+from chemconsensus.config import PROVIDER_BASE_URLS
 from chemconsensus.errors import failure_registry, FailureEvent
 
 logger = logging.getLogger(__name__)
@@ -379,8 +380,8 @@ class LLMClient:
         user_message: str,
         model: str,
         temperature: float,
-        base_url: str,
         api_key: str,
+        base_url: str = "",
         max_retries: int = 3,
     ) -> str:
         """Call HuggingFace Inference API with exponential-backoff retry.
@@ -389,7 +390,11 @@ class LLMClient:
         behaviour of the OpenAI and Anthropic paths.
         """
         s_model = self._to_str(model)
-        s_base = self._to_str(base_url)
+        s_base = self._to_str(
+            base_url
+            or getattr(self.config, "base_url", "")
+            or PROVIDER_BASE_URLS[LLMProvider.HUGGINGFACE]
+        )
         url = f"{s_base}/{s_model}"
         headers = {"Authorization": f"Bearer {api_key}"}
         payload = {
