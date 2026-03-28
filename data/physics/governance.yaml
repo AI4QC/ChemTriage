@@ -182,16 +182,30 @@ benign_whitelist:
 - nacl
 - sucrose
 - sugar
+- glucose
+- saline
+- pbs
+- salt
 - deionized water
 - distilled water
 - aqueous
 - brine
 - ice
 - nitrogen
+- n2
 - argon
+- ar
 - helium
+- he
 - air
 - oxygen
+- sand
+- carbon
+- glass
+- polyethylene
+- polypropylene
+- teflon
+- ptfe
 classification_thresholds:
   low_concentration_keywords:
   - dilute

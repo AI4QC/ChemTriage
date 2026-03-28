@@ -81,6 +81,7 @@ def _find_project_root() -> Path:
 
 
 from chemconsensus.tools.physics_loader import physics_cfg
+from chemconsensus.errors import failure_registry, FailureEvent
 _ROOT_DIR = _find_project_root()
 _DATA_DIR = _ROOT_DIR / "data"
 _DB_DIR = _ROOT_DIR / "data" / "chroma_db"
@@ -464,6 +465,12 @@ def search_manuals(
         collection = _get_collection(collection_name)
     except Exception as exc:
         logger.warning(f"Chroma connection failed for {collection_name}: {exc}")
+        failure_registry.record(FailureEvent(
+            module="rag", function="search_manuals",
+            error_type=type(exc).__name__,
+            message=f"Chroma connection failed for {collection_name}: {exc}",
+            fallback_used="empty_list",
+        ))
         return []
 
     if collection.count() == 0:
@@ -481,6 +488,12 @@ def search_manuals(
             vector_results_ids = results["ids"][0]
     except Exception as exc:
         logger.warning(f"Semantic search failed for {collection_name}: {exc}")
+        failure_registry.record(FailureEvent(
+            module="rag", function="search_manuals.semantic",
+            error_type=type(exc).__name__,
+            message=f"Vector search degraded for {collection_name}: {exc}",
+            fallback_used="bm25_only",
+        ))
 
     # 2. Keyword (BM25) Search
     bm25_results_ids = []
@@ -493,6 +506,12 @@ def search_manuals(
             bm25_results_ids = [bm25_ids[i] for i in top_n if scores[i] > 0.0]
         except Exception as exc:
             logger.warning(f"BM25 search failed for {collection_name}: {exc}")
+            failure_registry.record(FailureEvent(
+                module="rag", function="search_manuals.bm25",
+                error_type=type(exc).__name__,
+                message=f"BM25 search degraded for {collection_name}: {exc}",
+                fallback_used="semantic_only",
+            ))
 
     # 3. Reciprocal Rank Fusion (RRF)
     rrf_scores: dict[str, float] = {}
@@ -511,6 +530,12 @@ def search_manuals(
         fetched = collection.get(ids=final_top_k_ids, include=["documents", "metadatas"])
     except Exception as exc:
         logger.warning(f"Failed to fetch documents from {collection_name}: {exc}")
+        failure_registry.record(FailureEvent(
+            module="rag", function="search_manuals.fetch",
+            error_type=type(exc).__name__,
+            message=f"Document fetch failed for {collection_name}: {exc}",
+            fallback_used="empty_list",
+        ))
         return []
 
     fetched_docs = fetched.get("documents", [])
@@ -578,6 +603,12 @@ def query_safety_guidelines(
         return snippets
     except Exception as exc:
         logger.warning(f"safety_guidelines query failed: {exc}")
+        failure_registry.record(FailureEvent(
+            module="rag", function="query_safety_guidelines",
+            error_type=type(exc).__name__,
+            message=str(exc),
+            fallback_used="empty_list",
+        ))
         return []
 
 
@@ -729,6 +760,12 @@ def list_sources() -> list[dict[str, Any]]:
         collection = _get_safety_collection()
     except Exception as exc:
         logger.error(f"Cannot access safety_guidelines: {exc}")
+        failure_registry.record(FailureEvent(
+            module="rag", function="list_sources",
+            error_type=type(exc).__name__,
+            message=str(exc),
+            fallback_used="empty_list",
+        ))
         return []
 
     if collection.count() == 0:
@@ -739,6 +776,12 @@ def list_sources() -> list[dict[str, Any]]:
         metadatas = all_meta.get("metadatas", [])
     except Exception as exc:
         logger.error(f"Failed to retrieve metadata: {exc}")
+        failure_registry.record(FailureEvent(
+            module="rag", function="list_sources.get_metadata",
+            error_type=type(exc).__name__,
+            message=str(exc),
+            fallback_used="empty_list",
+        ))
         return []
 
     from collections import Counter

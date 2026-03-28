@@ -11,14 +11,26 @@ try:
 except (RuntimeError, AttributeError):
     pass
 
-@pytest.fixture(autouse=True)
+
+@pytest.fixture
 def mock_rag_search():
-    """Globally mock RAG search to prevent networking/model-loading during tests."""
+    """Mock RAG search to prevent networking/model-loading during unit tests."""
     with patch("chemconsensus.tools.rag.search_manuals", return_value=[]):
         yield
 
-@pytest.fixture(autouse=True)
+
+@pytest.fixture
 def mock_chroma_client():
-    """Globally mock ChromaDB client to prevent persistence issues in CI."""
+    """Mock ChromaDB client to prevent persistence issues in CI."""
     with patch("chromadb.PersistentClient", return_value=MagicMock()):
         yield
+
+
+def pytest_collection_modifyitems(config, items):
+    """Auto-inject RAG/Chroma mocks for tests not marked as integration or rag_live."""
+    for item in items:
+        if "integration" not in item.keywords and "rag_live" not in item.keywords:
+            if "mock_rag_search" not in item.fixturenames:
+                item.fixturenames.append("mock_rag_search")
+            if "mock_chroma_client" not in item.fixturenames:
+                item.fixturenames.append("mock_chroma_client")

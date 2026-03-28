@@ -106,12 +106,13 @@ class BaseAgent(ABC):
                     try:
                         if hasattr(raw_physics, 'items') or (hasattr(raw_physics, '__dict__') and raw_physics.__dict__):
                             merged_data = raw_physics
-                    except Exception:
-                        pass
-                
+                    except Exception as probe_exc:
+                        logger.debug("Physics config mock probe failed (expected in tests): %s", probe_exc)
+
                 if merged_data:
                     self.physics_config.update(merged_data)
-            except Exception:
+            except Exception as cfg_exc:
+                logger.debug("PhysicsManager init failed, using empty config: %s", cfg_exc)
                 self.physics_config = {}
         else:
             self.physics_config = raw_physics
@@ -587,15 +588,15 @@ class BaseAgent(ABC):
             repaired = repair_json(cleaned, return_objects=True)
             if isinstance(repaired, dict):
                 return repaired
-        except Exception:
-            pass
+        except Exception as repair_exc:
+            logger.debug("repair_json(cleaned) failed, trying full text: %s", repair_exc)
 
         try:
             repaired = repair_json(text.strip(), return_objects=True)
             if isinstance(repaired, dict):
                 return repaired
-        except Exception:
-            pass
+        except Exception as repair_exc:
+            logger.debug("repair_json(text) failed, all JSON parse attempts exhausted: %s", repair_exc)
 
         raise AgentError(f"Failed to parse JSON from LLM response. Text: {text[:500]}")
 

@@ -16,6 +16,7 @@ import tempfile
 from typing import Any
 
 from chemconsensus.tools.physics.base import BasePhysicsSolver
+from chemconsensus.errors import failure_registry, FailureEvent
 
 try:
     from rdkit import Chem
@@ -61,6 +62,11 @@ def _resolve_calculator(name: str, kwargs: dict[str, Any] | None = None):
             return mace_mp(**kwargs)
         except Exception as exc:
             logger.warning("MACE calculator requested but import failed: %s", exc)
+            failure_registry.record(FailureEvent(
+                module="ase", function="_resolve_calculator[mace_mp]",
+                error_type=type(exc).__name__, message=str(exc),
+                fallback_used="return None",
+            ))
             return None
 
     if name_lower == "ani2x":
@@ -69,6 +75,11 @@ def _resolve_calculator(name: str, kwargs: dict[str, Any] | None = None):
             return torchani.models.ANI2x().ase()
         except Exception as exc:
             logger.warning("ANI-2x calculator requested but import failed: %s", exc)
+            failure_registry.record(FailureEvent(
+                module="ase", function="_resolve_calculator[ani2x]",
+                error_type=type(exc).__name__, message=str(exc),
+                fallback_used="return None",
+            ))
             return None
 
     if name_lower == "xtb":
@@ -77,6 +88,11 @@ def _resolve_calculator(name: str, kwargs: dict[str, Any] | None = None):
             return XTB(**kwargs)
         except Exception as exc:
             logger.warning("xTB-python calculator requested but import failed: %s", exc)
+            failure_registry.record(FailureEvent(
+                module="ase", function="_resolve_calculator[xtb]",
+                error_type=type(exc).__name__, message=str(exc),
+                fallback_used="return None",
+            ))
             return None
 
     if name_lower == "emt":
@@ -85,6 +101,11 @@ def _resolve_calculator(name: str, kwargs: dict[str, Any] | None = None):
             return EMT()
         except Exception as exc:
             logger.warning("EMT calculator import failed: %s", exc)
+            failure_registry.record(FailureEvent(
+                module="ase", function="_resolve_calculator[emt]",
+                error_type=type(exc).__name__, message=str(exc),
+                fallback_used="return None",
+            ))
             return None
 
     logger.warning("Unknown ASE calculator name: '%s'", name)
@@ -128,6 +149,11 @@ def _smiles_to_atoms(smiles: str) -> Atoms | None:
         return Atoms(numbers=atomic_numbers, positions=positions)
     except Exception as exc:
         logger.warning("RDKit encountered a fatal exception during 3D embedding for '%s': %s. Marking as optional skip.", smiles, exc)
+        failure_registry.record(FailureEvent(
+            module="ase", function="_smiles_to_atoms",
+            error_type=type(exc).__name__, message=str(exc),
+            fallback_used="return None",
+        ))
         return None
 
 
@@ -219,6 +245,11 @@ class ASESolver:
             return atoms.get_potential_energy()  # eV
         except Exception as exc:
             logger.warning("ASE geometry optimisation failed for %s: %s", smiles, exc)
+            failure_registry.record(FailureEvent(
+                module="ase", function="_get_optimized_energy",
+                error_type=type(exc).__name__, message=str(exc),
+                fallback_used="return None",
+            ))
             return None
 
     # -- BasePhysicsSolver protocol -------------------------------------

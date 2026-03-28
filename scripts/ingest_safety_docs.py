@@ -95,8 +95,16 @@ LOCAL_SAFETY_DOCS = {
 
 CHROMA_COLLECTION = "safety_guidelines"
 DEFAULT_CHROMA_DIR = Path(__file__).resolve().parent.parent / "data" / "chroma_db"
-CHUNK_SIZE = 600       # characters per chunk
-CHUNK_OVERLAP = 100    # character overlap between chunks
+# Load chunk parameters from physics config (single source of truth with rag.py).
+# Defaults mirror rag.py defaults: chunk_size=800, chunk_overlap=150.
+try:
+    from chemconsensus.tools.physics_loader import physics_cfg as _physics_cfg
+    _rag_params = _physics_cfg.config.get("rag_parameters", {})
+    CHUNK_SIZE = _rag_params.get("chunk_size", 800)
+    CHUNK_OVERLAP = _rag_params.get("chunk_overlap", 150)
+except Exception:
+    CHUNK_SIZE = 800
+    CHUNK_OVERLAP = 150
 
 
 # ---------------------------------------------------------------------------
