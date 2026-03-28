@@ -1,4 +1,14 @@
 services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: chemconsensus
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
   redis:
     image: redis:7-alpine
     ports:
@@ -47,3 +57,4 @@ services:
 
 volumes:
   redis_data:
+  pgdata:

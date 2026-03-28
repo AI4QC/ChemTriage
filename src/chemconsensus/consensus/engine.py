@@ -924,7 +924,14 @@ class ConsensusEngine:
                 try:
                     # Run LangGraph workflow with thread id for persistence tracing
                     thread_config = {"configurable": {"thread_id": getattr(context, "run_id", "default_run")}}
-                    out = await app.ainvoke({"ctx": context, "next_step": ConsensusState.PLANNING}, config=thread_config)
+                    
+                    from chemconsensus.telemetry import get_tracer
+                    tracer = get_tracer("chemconsensus.engine")
+                    
+                    with tracer.start_as_current_span("ConsensusEngine.run") as span:
+                        span.set_attribute("thread_id", thread_config["configurable"]["thread_id"])
+                        out = await app.ainvoke({"ctx": context, "next_step": ConsensusState.PLANNING}, config=thread_config)
+                        
                     return out.get("next_step", ConsensusState.ESCALATION)
                 except Exception as e:
                     await self.protocol.log(f"Fatal Engine Error: {e}", style="bold red")

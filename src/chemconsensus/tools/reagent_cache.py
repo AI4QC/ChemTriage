@@ -161,11 +161,18 @@ class ReagentCache:
             except Exception:
                 pass
 
-        # Persistent Offline Cache
-        from pathlib import Path
-        self.cache_dir = Path(__file__).resolve().parent.parent.parent.parent / "data" / "cache"
-        self.cache_dir.mkdir(parents=True, exist_ok=True)
-        self._load_persistent_cache()
+        # Persistent Offline Cache (PostgreSQL Connection Pool)
+        import os
+        try:
+            from psycopg2.pool import ThreadedConnectionPool
+            db_url = os.getenv("DATABASE_URL", "postgresql://user:password@localhost/chemconsensus")
+            self.pool = ThreadedConnectionPool(1, 20, dsn=db_url)
+            self._init_db()
+            self._load_persistent_cache()
+            logger.info("ReagentCache successfully connected to PostgreSQL")
+        except Exception as e:
+            logger.warning(f"Failed to connect to Postgres for ReagentCache (fallback to pure memory cache): {e}")
+            self.pool = None
 
     def _is_expired(self, entry: ReagentEntry) -> bool:
         """Check if a cache entry has exceeded the TTL."""
@@ -174,44 +181,76 @@ class ReagentCache:
             return False  # Legacy entries without timestamp are never expired
         return (_time.time() - entry.cached_at) > self._ttl_seconds
 
+    def _init_db(self):
+        query = '''
+            CREATE TABLE IF NOT EXISTS reagent_cache (
+                name VARCHAR(255) PRIMARY KEY,
+                data JSONB,
+                cached_at FLOAT
+            )
+        '''
+        conn = self.pool.getconn()
+        try:
+            with conn.cursor() as cur:
+                cur.execute(query)
+            conn.commit()
+        finally:
+            self.pool.putconn(conn)
+
     def _load_persistent_cache(self):
         """Load reagents from the persistent local storage."""
         import json
         from chemconsensus.tools.pubchem import CompoundInfo, PhysicalProperties, ToxicityData
         
-        for p in self.cache_dir.glob("*.json"):
-            try:
-                with open(p, "r") as f:
-                    data = json.load(f)
+        if not self.pool: return
+        conn = self.pool.getconn()
+        try:
+            with conn.cursor() as cur:
+                cur.execute("SELECT name, data, cached_at FROM reagent_cache")
+                for row in cur.fetchall():
+                    name, data_json, cached_at = row
+                    data = data_json if isinstance(data_json, dict) else json.loads(data_json)
                     entry = ReagentEntry(
                         compound=CompoundInfo(**data["compound"]) if data.get("compound") else None,
                         toxicity=ToxicityData(**data["toxicity"]) if data.get("toxicity") else None,
                         physical=PhysicalProperties(**data["physical"]) if data.get("physical") else None,
                         error=data.get("error"),
-                        cached_at=data.get("cached_at", 0.0),
+                        cached_at=cached_at,
                     )
-                    self._data[p.stem] = entry
-            except Exception as e:
-                logger.debug(f"Failed to load cache for {p.stem}: {e}")
+                    self._data[name] = entry
+        except Exception as e:
+            logger.debug(f"Failed to load cache from Postgres: {e}")
+        finally:
+            self.pool.putconn(conn)
 
     def _save_persistent_entry(self, key: str, entry: ReagentEntry):
         """Save a single reagent entry to disk."""
         import json
         import dataclasses
-        path = self.cache_dir / f"{key}.json"
+        if not self.pool: return
         try:
-            # Simple recursive dataclass to dict conversion
             data = {
                 "compound": dataclasses.asdict(entry.compound) if entry.compound else None,
                 "toxicity": dataclasses.asdict(entry.toxicity) if entry.toxicity else None,
                 "physical": dataclasses.asdict(entry.physical) if entry.physical else None,
                 "error": entry.error,
-                "cached_at": entry.cached_at,
             }
-            with open(path, "w") as f:
-                json.dump(data, f, indent=4)
+            conn = self.pool.getconn()
+            try:
+                with conn.cursor() as cur:
+                    cur.execute(
+                        '''
+                        INSERT INTO reagent_cache (name, data, cached_at) 
+                        VALUES (%s, %s, %s)
+                        ON CONFLICT (name) DO UPDATE SET data = EXCLUDED.data, cached_at = EXCLUDED.cached_at
+                        ''',
+                        (key, json.dumps(data), entry.cached_at)
+                    )
+                conn.commit()
+            finally:
+                self.pool.putconn(conn)
         except Exception as e:
-            logger.debug(f"Failed to save cache for {key}: {e}")
+            logger.debug(f"Failed to save cache for {key} to Postgres: {e}")
 
     def get_or_fetch(self, reagent_name: str) -> ReagentEntry:
         """Get cached data or fetch from PubChem.

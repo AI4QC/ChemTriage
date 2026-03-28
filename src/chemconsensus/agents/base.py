@@ -270,6 +270,65 @@ class BaseAgent(ABC):
         target_url = override.base_url or self.config.base_url
         target_key = override.api_key or self.config.api_key
 
+        try:
+            import litellm
+            from chemconsensus.telemetry import get_tracer
+            
+            tracer = get_tracer("chemconsensus.agent")
+            
+            if target_provider == LLMProvider.ANTHROPIC:
+                litellm_model = f"anthropic/{target_model}"
+            elif target_provider == LLMProvider.HUGGINGFACE:
+                litellm_model = f"huggingface/{target_model}"
+            else:
+                litellm_model = target_model
+                
+            fallbacks = ["gpt-4-turbo", "claude-3-5-sonnet-20240620", "gemini/gemini-1.5-pro"]
+            if litellm_model in fallbacks: fallbacks.remove(litellm_model)
+
+            with tracer.start_as_current_span(f"acall_llm.{self.agent_key}") as span:
+                span.set_attribute("target_model", litellm_model)
+                self.log(f"Calling {litellm_model} via LiteLLM Gateway (HA fallbacks)...")
+                
+                litellm.telemetry = False 
+                
+                response = await litellm.acompletion(
+                    model=litellm_model,
+                    fallbacks=fallbacks,
+                    messages=[
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": user_message}
+                    ],
+                    temperature=target_temp,
+                    api_key=target_key,
+                    base_url=target_url if target_url else None,
+                    # litellm handles tenacity/retries internally if fallback fails
+                    num_retries=max_retries if max_retries is not None else self.config.llm_max_retries,
+                    timeout=60.0
+                )
+                
+                result = response.choices[0].message.content or ""
+                
+                if hasattr(response, 'usage') and response.usage:
+                    pt = response.usage.prompt_tokens or 0
+                    ct = response.usage.completion_tokens or 0
+                    self.total_prompt_tokens += pt
+                    self.total_completion_tokens += ct
+                    self.total_tokens += pt + ct
+                    self.api_calls += 1
+                    span.set_attribute("tokens.prompt", pt)
+                    span.set_attribute("tokens.completion", ct)
+                    self.log(f"Response via LiteLLM ({len(result)} chars). Tokens: {pt} prompt, {ct} completion.")
+                else:
+                    self.api_calls += 1
+                    self.log(f"Response via LiteLLM ({len(result)} chars).")
+                
+                return result
+
+        except ImportError:
+            self.log("[AUDIT] LiteLLM gateway not fully initialized. Falling back to native isolated SDKs.", style="yellow")
+            # Proceed with existing _acall_* logic...
+
         if target_provider == LLMProvider.ANTHROPIC:
             return await self._acall_anthropic_instance(
                 system_prompt, user_message,
