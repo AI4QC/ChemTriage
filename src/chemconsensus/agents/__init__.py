@@ -29,6 +29,10 @@ _EXPORTS = {
     "PropertyPredictorAgent": "chemconsensus.agents.property_predictor",
     "InconsistencyCheckerAgent": "chemconsensus.agents.inconsistency_checker",
 }
+_SUBMODULES = {
+    module_name.rsplit(".", 1)[-1]: module_name
+    for module_name in set(_EXPORTS.values()) | {"chemconsensus.agents.router"}
+}
 
 if TYPE_CHECKING:
     from chemconsensus.agents.base import BaseAgent
@@ -52,17 +56,23 @@ if TYPE_CHECKING:
 
 def __getattr__(name: str) -> Any:
     module_name = _EXPORTS.get(name)
-    if module_name is None:
-        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    if module_name is not None:
+        module = import_module(module_name)
+        value = getattr(module, name)
+        globals()[name] = value
+        return value
 
-    module = import_module(module_name)
-    value = getattr(module, name)
-    globals()[name] = value
-    return value
+    submodule_name = _SUBMODULES.get(name)
+    if submodule_name is not None:
+        module = import_module(submodule_name)
+        globals()[name] = module
+        return module
+
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def __dir__() -> list[str]:
-    return sorted(list(globals().keys()) + list(_EXPORTS.keys()))
+    return sorted(list(globals().keys()) + list(_EXPORTS.keys()) + list(_SUBMODULES.keys()))
 
 __all__ = [
     # Infrastructure
