@@ -85,11 +85,11 @@ class Config:
     ethical_reviewer_temperature: float = 0.7
     adversarial_auditor_model: str = "gpt-4-turbo"
     adversarial_auditor_temperature: float = 0.7
-    vision_model: str = "gpt-4o"
+    vision_model: str = "claude-sonnet-4-6"
     vision_provider: LLMProvider | None = None
     
     # Hybrid Routing (Phase 7)
-    lite_model: str = "gpt-4o-mini"
+    lite_model: str = "claude-haiku-4-5-20251001"
     lite_model_provider: LLMProvider | None = None
 
     # Notifier Config (Phase 31: Absolute Zero)
@@ -254,7 +254,7 @@ class Config:
             wecom_push_url=os.getenv("WECOM_PUSH_URL", "https://qyapi.weixin.qq.com/cgi-bin/message/send"),
             pushplus_url=os.getenv("PUSHPLUS_URL", "http://www.pushplus.plus/send"),
             lite_mode=os.getenv("LITE_MODE", "false").lower() == "true",
-            lite_model=os.getenv("LITE_MODEL", "gpt-4o-mini"),
+            lite_model=os.getenv("LITE_MODEL", "claude-haiku-4-5-20251001"),
             lite_model_provider=LLMProvider.from_string(os.getenv("LITE_MODEL_PROVIDER", provider_str)) if os.getenv("LITE_MODEL_PROVIDER") else None,
             physics_fidelity=os.getenv("PHYSICS_FIDELITY", "heuristic"),
             llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "3")),

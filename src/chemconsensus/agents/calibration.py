@@ -251,8 +251,8 @@ class SafetyCalibrationAgent(BaseAgent):
         
         name = name.lower()
         if any(kw in name for kw in high_kws):
-            return r_cfg.get("weight_high")
+            return r_cfg.get("weight_high", 0.9)
         if any(kw in name for kw in mod_kws):
-            return r_cfg.get("weight_medium")
-        
-        return r_cfg.get("weight_low")
+            return r_cfg.get("weight_medium", 0.5)
+
+        return r_cfg.get("weight_low", 0.2)

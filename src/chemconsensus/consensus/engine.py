@@ -707,7 +707,7 @@ class SuccessState(BaseState):
             from chemconsensus.models.schemas import ConsensusDecision
             if state_context.decision_result.decision == ConsensusDecision.APPROVE:
                 await protocol_context.log("Extracting experience for successful run...")
-                equation = state_context.instruction.title if hasattr(state_context.instruction, "title") else str(state_context.instruction)
+                equation = state_context.instruction.title if not isinstance(state_context.instruction, str) and hasattr(state_context.instruction, "title") else str(state_context.instruction)
                 if state_context.trajectory:
                     protocol_context.extractor.extract_from_history(equation, state_context.trajectory)
             

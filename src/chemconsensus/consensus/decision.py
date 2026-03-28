@@ -24,7 +24,7 @@ class DecisionEngine:
         self.twa_floor = float(d_cfg.get("twa_floor_confidence", 0.4))
         self.twa_skeptic = float(d_cfg.get("twa_skepticism_threshold", 0.7))
         self.blind_penalty = float(d_cfg.get("blindbox_penalty_factor", 0.5))
-        self.blind_keywords = d_cfg.get("blind_keywords", ["blind", "blocked", "compromised", "degraded", "failure"])
+        self.blind_keywords = d_cfg.get("blind_keywords", ["sensor blind", "camera blind", "sensor blocked", "vision compromised", "infrastructure degraded", "sensor failure"])
         
         # Phase 50: Absolute Zero Skepticism
         self.physics_skeptic_trigger = float(d_cfg.get("physics_skepticism_trigger", 0.6))

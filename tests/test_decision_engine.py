@@ -32,7 +32,7 @@ def test_twa_infrastructure_blindness():
     config = {"decision_settings": {"blindbox_penalty_factor": 0.5}}
     engine = DecisionEngine(config)
     
-    issue = SafetyIssue(description="Testing with blocked sensor", risk_level=RiskLevel.LOW, recommendation="")
+    issue = SafetyIssue(description="Testing with sensor blocked during operation", risk_level=RiskLevel.LOW, recommendation="")
     report = SafetyReport(agent_name="Merged", agent_key="merged", overall_risk=RiskLevel.LOW, issues=[issue], is_safe=True)
     report.confidence_score = 0.7
     
