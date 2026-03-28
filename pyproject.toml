@@ -86,6 +86,7 @@ dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
     "respx>=0.21.0",
+    "hypothesis>=6.151.9",
 ]
 # Full install: everything
 full = [
