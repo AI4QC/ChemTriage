@@ -145,6 +145,9 @@ class Config:
     rag_enabled: bool = False
     physics_fidelity: str = "heuristic" # or "xtb"
     agent_overrides: dict[str, Any] = field(default_factory=dict)
+    
+    # Infrastructure (Phase 32: Absolute Zero)
+    database_url: str = "postgresql://user:password@localhost/chemconsensus"
 
     # Agent system-prompt overrides: map agent_key → system prompt string.
     # Loaded from AGENT_PROMPTS_* env vars or left empty to use built-in defaults.
@@ -258,7 +261,8 @@ class Config:
             lite_model_provider=LLMProvider.from_string(os.getenv("LITE_MODEL_PROVIDER", provider_str)) if os.getenv("LITE_MODEL_PROVIDER") else None,
             physics_fidelity=os.getenv("PHYSICS_FIDELITY", "heuristic"),
             llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "3")),
-            llm_retry_backoff=float(os.getenv("LLM_RETRY_BACKOFF", "2.0"))
+            llm_retry_backoff=float(os.getenv("LLM_RETRY_BACKOFF", "2.0")),
+            database_url=os.getenv("DATABASE_URL", "postgresql://user:password@localhost/chemconsensus")
         )
 
     @property

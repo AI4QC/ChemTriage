@@ -22,16 +22,23 @@ celery_app.conf.update(
 )
 
 @celery_app.task(bind=True, name="run_simulation_task", max_retries=3)
-def run_simulation_task(self, steps_data: list[dict], m_total_g: float, iterations: int = 100, engine: str | None = None):
+def run_simulation_task(self, steps_data: list[dict], m_total_g: float, iterations: int = 100, engine: str | None = None, span_context: dict | None = None):
     """Run simulation in a background Celery worker instead of the main asyncio loop."""
     from chemconsensus.tools.simulator import run_simulation
-    try:
-        return asyncio.run(
-            run_simulation(steps_data=steps_data, m_total_g=m_total_g, iterations=iterations, engine=engine)
-        )
-    except Exception as exc:
-        self.retry(exc=exc, countdown=5)
-        raise
+    from chemconsensus.telemetry import get_tracer
+    tracer = get_tracer("chemconsensus.tasks")
+    
+    # Trace propagation (simple manual pass)
+    with tracer.start_as_current_span("run_simulation_task", context=span_context) as span:
+        span.set_attribute("iterations", iterations)
+        try:
+            return asyncio.run(
+                run_simulation(steps_data=steps_data, m_total_g=m_total_g, iterations=iterations, engine=engine)
+            )
+        except Exception as exc:
+            span.record_exception(exc)
+            self.retry(exc=exc, countdown=5)
+            raise
 
 @celery_app.task(bind=True, name="prefetch_reagents_task", max_retries=1)
 def prefetch_reagents_task(self, reagent_names: list[str]):

@@ -13,6 +13,8 @@ import threading
 from concurrent.futures import Future
 from dataclasses import dataclass, field
 from typing import Any
+from chemconsensus.errors import failure_registry, FailureEvent
+from chemconsensus.config import Config
 
 from chemconsensus.tools.pubchem import (
     CompoundInfo,
@@ -165,12 +167,26 @@ class ReagentCache:
         import os
         try:
             from psycopg2.pool import ThreadedConnectionPool
-            db_url = os.getenv("DATABASE_URL", "postgresql://user:password@localhost/chemconsensus")
+            # Attempt to use specific Config if provided, else fallback to global env
+            from chemconsensus.config import Config
+            try:
+                _cfg = Config.from_env()
+                db_url = _cfg.database_url
+            except Exception:
+                db_url = os.getenv("DATABASE_URL", "postgresql://user:password@localhost/chemconsensus")
+            
             self.pool = ThreadedConnectionPool(1, 20, dsn=db_url)
             self._init_db()
             self._load_persistent_cache()
             logger.info("ReagentCache successfully connected to PostgreSQL")
         except Exception as e:
+            failure_registry.record(FailureEvent(
+                module="tools.reagent_cache",
+                function="__init__",
+                error_type=type(e).__name__,
+                message=f"Postgres Connection Failed: {e}",
+                fallback_used="Local Memory Cache"
+            ))
             logger.warning(f"Failed to connect to Postgres for ReagentCache (fallback to pure memory cache): {e}")
             self.pool = None
 

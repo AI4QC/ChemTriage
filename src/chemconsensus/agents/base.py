@@ -38,6 +38,12 @@ from pathlib import Path
 from jinja2 import Template
 from chemconsensus.config import Config, LLMProvider, AgentConfig
 from chemconsensus.models.schemas import RiskLevel, SafetyTier, EnvironmentContext
+from chemconsensus.errors import (
+    ChemConsensusError, 
+    LLMProviderError, 
+    failure_registry, 
+    FailureEvent
+)
 
 
 console = Console()
@@ -328,6 +334,16 @@ class BaseAgent(ABC):
         except ImportError:
             self.log("[AUDIT] LiteLLM gateway not fully initialized. Falling back to native isolated SDKs.", style="yellow")
             # Proceed with existing _acall_* logic...
+        except Exception as exc:
+            failure_registry.record(FailureEvent(
+                module="agent", function="acall_llm",
+                error_type=type(exc).__name__,
+                message=str(exc),
+                fallback_used=" SDK-native (if retryable) or None"
+            ))
+            # If it's a fatal LiteLLM error, we might still want to try native SDKs as last-last resort 
+            # or just raise if it already exhausted LiteLLM fallbacks.
+            pass
 
         if target_provider == LLMProvider.ANTHROPIC:
             return await self._acall_anthropic_instance(
@@ -415,9 +431,15 @@ class BaseAgent(ABC):
                 else:
                     break
             except Exception as exc:
-                raise AgentError(f"{provider.value} API call failed: {exc}") from exc
+                failure_registry.record(FailureEvent(
+                    module="agent", function="_acall_openai_instance",
+                    error_type=type(exc).__name__,
+                    message=str(exc),
+                    fallback_used="None (Fatal)"
+                ))
+                raise LLMProviderError(f"{provider.value} API call failed: {exc}") from exc
 
-        raise AgentError(f"API call failed after {max_retries + 1} attempts. Last error: {last_error}")
+        raise LLMProviderError(f"API call failed after {max_retries + 1} attempts. Last error: {last_error}")
 
     async def _acall_anthropic_instance(
         self,
