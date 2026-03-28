@@ -159,7 +159,36 @@ def build_consensus_result(
     from chemconsensus.models.schemas import SynthesisPlan
 
     combined = getattr(state_context, "combined_report", None)
-    plan = state_context.plan if isinstance(state_context.plan, (dict, SynthesisPlan)) else None
+    raw_plan = state_context.plan
+    plan: SynthesisPlan | None
+    if isinstance(raw_plan, SynthesisPlan):
+        plan = raw_plan
+    else:
+        candidate = raw_plan
+        if raw_plan is not None and hasattr(raw_plan, "model_dump"):
+            try:
+                candidate = raw_plan.model_dump(exclude={"raw_response"})
+            except TypeError:
+                candidate = raw_plan.model_dump()
+            except Exception:
+                candidate = raw_plan
+
+        if isinstance(candidate, dict):
+            try:
+                plan = SynthesisPlan.model_validate(candidate)
+            except Exception:
+                logger.warning(
+                    "build_consensus_result: failed to coerce plan from %s, passing None",
+                    type(raw_plan).__name__,
+                )
+                plan = None
+        else:
+            if raw_plan is not None:
+                logger.warning(
+                    "build_consensus_result: plan has unexpected type %s, passing None",
+                    type(raw_plan).__name__,
+                )
+            plan = None
     return ConsensusResult(
         decision=decision,
         arbiter_reasoning=reasoning,

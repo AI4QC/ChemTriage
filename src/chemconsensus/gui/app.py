@@ -319,7 +319,7 @@ if st.session_state.consensus_result:
     with v_col1:
         st.subheader("🧬 3D Molecular Insight")
         # Show first reagent in 3D as a demonstration
-        if res.final_plan.all_reagents:
+        if res.final_plan and res.final_plan.all_reagents:
             reagent = res.final_plan.all_reagents[0].name
             st.caption(f"Visualizing structural manifold for: {reagent}")
             xyzview = py3Dmol.view(query=f'compound:{reagent}')
@@ -432,21 +432,26 @@ if st.session_state.consensus_result:
             
             loop = asyncio.new_event_loop()
             asyncio.set_event_loop(loop)
-            whatif_traj = loop.run_until_complete(protocol.get_whatif_trajectory(
-                res.final_plan, 
-                ambient_temp_override=config.ambient_temp + ambient_offset,
-                u_multiplier=u_mult
-            ))
-            
-            w_df = pd.DataFrame(whatif_traj)
-            if not w_df.empty:
-                df["what_if_temp"] = w_df["t_final_C"]
+            plot_columns = ["temperature_c", "actual_temp", "temp_upper", "temp_lower"]
+            if res.final_plan is None:
+                st.warning("No finalized synthesis plan is available for What-If simulation.")
+            else:
+                whatif_traj = loop.run_until_complete(protocol.get_whatif_trajectory(
+                    res.final_plan,
+                    ambient_temp_override=config.ambient_temp + ambient_offset,
+                    u_multiplier=u_mult
+                ))
+                
+                w_df = pd.DataFrame(whatif_traj)
+                if not w_df.empty:
+                    df["what_if_temp"] = w_df["t_final_C"]
+                    plot_columns.insert(2, "what_if_temp")
             
             # High-Grade Trajectory Plot with Uncertainty Bands (Phase 4)
             df["temp_upper"] = df["temperature_c"] + df["sensor_entropy"] * 2
             df["temp_lower"] = df["temperature_c"] - df["sensor_entropy"] * 2
             
-            st.line_chart(df, y=["temperature_c", "actual_temp", "what_if_temp", "temp_upper", "temp_lower"], 
+            st.line_chart(df, y=plot_columns,
                          x="timestamp", 
                          color=gui_p.get("chart_colors", ["#00ff00", "#ff0000", "#ffaa00", "#333333", "#333333"]))
             
