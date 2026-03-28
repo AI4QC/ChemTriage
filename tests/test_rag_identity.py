@@ -15,7 +15,7 @@ def mock_config():
 @pytest.mark.asyncio
 async def test_resolve_unknown_reagents_rag(mock_config):
     # Mock search_manuals to return a snippet containing a SMILES
-    with patch("chemconsensus.tools.simulator.search_manuals") as mock_search, \
+    with patch("chemconsensus.tools.smiles_resolver.search_manuals") as mock_search, \
          patch("chemconsensus.tools.simulator.StoichiometrySolver"), \
          patch("chemconsensus.tools.simulator.EngineRegistry") as mock_registry:
         
@@ -25,9 +25,9 @@ async def test_resolve_unknown_reagents_rag(mock_config):
         # Initialize simulator with mock config
         simulator = ChemicalSimulator(config=mock_config)
         
-        # Mock the LLM client call
-        simulator.client = AsyncMock()
-        simulator.client.chat.completions.create.return_value.choices = [
+        # Mock the LLM client call on the smiles resolver
+        simulator._smiles_resolver.client = AsyncMock()
+        simulator._smiles_resolver.client.chat.completions.create.return_value.choices = [
             MagicMock(message=MagicMock(content="[Na+].[Cl-]"))
         ]
         
@@ -46,7 +46,7 @@ async def test_resolve_unknown_reagents_no_rag(mock_config):
     mock_config.rag_enabled = False
     simulator = ChemicalSimulator(config=mock_config)
     
-    with patch("chemconsensus.tools.simulator.search_manuals") as mock_search:
+    with patch("chemconsensus.tools.smiles_resolver.search_manuals") as mock_search:
         # simulate_step should not call _resolve_unknown_reagents if rag_enabled is False
         await simulator.simulate_step([{"name": "unknown_chem", "quantity": "1g"}])
         mock_search.assert_not_called()

@@ -8,12 +8,10 @@ and potential runaway conditions.
 from __future__ import annotations
 
 import asyncio
-import json
 import logging
 import math
 import random
-import re
-from pathlib import Path
+import time
 from typing import Any
 try:
     import numpy as np
@@ -39,14 +37,14 @@ except ImportError:
     null_space = None
 
 from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, ActionDirective, ActionTag, PhysicsConfidence
-from chemconsensus.tools.physics.narrative_registry import NarrativeHazardRegistry
 from chemconsensus.config import Config
-from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
 from chemconsensus.tools.qspr_engine import QSPREngine
-from chemconsensus.tools.rag import search_manuals, COLLECTION_THERMO
 from chemconsensus.tools.physics_loader import physics_cfg
 from chemconsensus.tools.physics.registry import PhysicsRegistry
 from chemconsensus.tools.physics.base import BasePhysicsSolver
+from chemconsensus.tools.smiles_resolver import SmilesResolver
+from chemconsensus.tools.radical_analyzer import RadicalAnalyzer
+from chemconsensus.tools.thermodynamic_engine import ThermodynamicEngine
 
 # Decoupled Physics Modules
 from chemconsensus.tools.physics import thermo, kinetics, mechanics
@@ -91,16 +89,16 @@ class ChemicalSimulator:
         self.physics_registry = PhysicsRegistry(config, physics_config=self.physics_config)
         self.physics_solver: BasePhysicsSolver = self.physics_registry.get_solver(fidelity=engine_override)
         self.status_callback = status_callback
-        
+
         from chemconsensus.tools.synergy_linter import SynergyLinter
         self.synergy_linter = SynergyLinter(config)
-        
+
         # Initialize LLM client for RAG-driven discovery (optional)
         try:
             from openai import AsyncOpenAI
         except ImportError:
             AsyncOpenAI = None
-        
+
         from chemconsensus.utils import to_str as _to_str
 
         if AsyncOpenAI is not None:
@@ -111,11 +109,11 @@ class ChemicalSimulator:
         else:
             self.client = None
             logger.info("openai not installed — LLM-assisted simulation disabled.")
-        
+
         if Chem is None:
             logger.warning("RDKit is not installed. Simulation will fallback to basic rules.")
             self._patterns = {}
-            self._rad_patterns = {}
+            rad_patterns_dict: dict[str, Any] = {}
         else:
             self._patterns = {
                 "STRONG_ACID": Chem.MolFromSmarts(self.SMARTS_STRONG_ACID),
@@ -123,34 +121,24 @@ class ChemicalSimulator:
                 "CYANIDE": Chem.MolFromSmarts(self.SMARTS_CYANIDE),
                 "SULFIDE": Chem.MolFromSmarts(self.SMARTS_SULFIDE),
             }
-            # Initialize radical stability patterns from Config (Phase 38/Absolute Zero)
             radical_patterns = self.physics_config.get("radical_stability_patterns", {})
-            self._rad_patterns = {
-                name: Chem.MolFromSmarts(smarts) 
+            rad_patterns_dict = {
+                name: Chem.MolFromSmarts(smarts)
                 for name, smarts in radical_patterns.items()
             }
-        self._parsed_cache: dict[str, Any] = {}
+
+        # Wire up extracted sub-engines (Phase 2A)
+        self._smiles_resolver = SmilesResolver(self.physics_config, self.config, self.client)
+        self._radical_analyzer = RadicalAnalyzer(self.physics_config, rad_patterns_dict)
+        self._thermo_engine = ThermodynamicEngine(
+            self.physics_config, self.solver, self.physics_solver,
+            self.config, self._smiles_resolver.parse_smiles,
+        )
+        # Keep _parsed_cache as a backward-compatible attribute
+        self._parsed_cache: dict[str, Any] = self._smiles_resolver._parsed_cache
 
     def parse_smiles(self, smiles_or_name: str) -> str | None:
-        name_lower = smiles_or_name.strip().lower()
-        common_smiles = self.physics_config.get("common_reagents_smiles", {})
-        if name_lower in common_smiles:
-            return common_smiles[name_lower]
-        
-        # Check if it looks like a crude SMILES (no spaces, contains standard atoms)
-        # We avoid returning lowercase names like 'salt' by ensuring some SMILES-specific criteria
-        has_atoms = any(c in smiles_or_name for c in "CONSHPFcBrClI")
-        has_struct = any(c in smiles_or_name for c in "=-#+()[]123456789")
-        
-        if " " not in smiles_or_name:
-            # If it has structural chars (brackets, bonds, rings), it's likely SMILES
-            if has_struct:
-                return smiles_or_name
-            # If it only has atoms, require at least one Uppercase char (SMILES atoms are usually Uppercase)
-            if has_atoms and any(c.isupper() for c in smiles_or_name):
-                return smiles_or_name
-                
-        return None
+        return self._smiles_resolver.parse_smiles(smiles_or_name)
 
     def _parse_quantity(self, qty_str: str) -> tuple[float, str]:
         """Parse quantity string like '10 mL' or '5 g' into (value, unit)."""
@@ -161,377 +149,44 @@ class ChemicalSimulator:
         return await thermo.resolve_step_moles(reagents, self.physics_config, self.parse_smiles)
 
     async def calculate_adiabatic_temp_rise(
-        self, 
-        step_reagents_full: list[dict[str, Any]], 
-        t_initial: float, 
+        self,
+        step_reagents_full: list[dict[str, Any]],
+        t_initial: float,
         m_total_g_override: float | None = None,
-        flow_rate_ml_min: float = 0.0, # 0.0 means bulk addition
+        flow_rate_ml_min: float = 0.0,
         active_interventions: list[ActionDirective] | None = None,
         ambient_temp_override: float | None = None,
         u_multiplier: float = 1.0,
-        ea_uncertainty: float = 1.0, # Phase 36: Stochastic perturbation factor
-        environment: EnvironmentContext | None = None, # Phase 49: Context awareness
-        num_mc_samples: int = 5 # Phase 52: Active UQ samples
+        ea_uncertainty: float = 1.0,
+        environment: EnvironmentContext | None = None,
+        num_mc_samples: int = 5,
     ) -> dict[str, Any] | None:
-        """Deep thermodynamics & kinetics calculation using the solver and remote fetcher."""
-        
-        reagent_names = [(r.get("name", "") if isinstance(r, dict) else r) for r in step_reagents_full]
-        
-        # Phase 42: Structured KB Lookup (Deterministic Path)
-        reagent_smiles = [s for s in [self.parse_smiles(r) for r in reagent_names] if s]
-        structured_rxn = None
-        if structured_rxn:
-             logger.info(f"Structured KB Hit: {structured_rxn.name}")
-             rag_dH_rxn_per_mol = structured_rxn.dh_rxn_kj_mol
-             ea_override = structured_rxn.ea_kj_mol
-             log_a_override = structured_rxn.log_a
-             # Provide a dummy rxn_data to bypass solver
-             rxn_data = {
-                 "reaction_occurs": True,
-                 "equation": structured_rxn.reaction_smiles,
-                 "arrhenius_rate": "fast",
-                 "gas_moles_evolved_per_mol": structured_rxn.gas_moles_per_mol
-             }
-        else:
-             rxn_data = await self.solver.solve(reagent_names, environment=environment)
-             if not rxn_data.get("reaction_occurs"):
-                 return None
-             ea_override = None
-             log_a_override = None
-             
-        rate_str = rxn_data.get("arrhenius_rate", "fast")
-
-        # 0. RAG-based dH_rxn retrieval
-        equation = rxn_data.get("equation", "")
-        rag_dH_rxn_per_mol = rag_dH_rxn_per_mol if structured_rxn else None
-        
-        if equation and not structured_rxn:
-            rag_dH_rxn_per_mol = await thermo.get_rag_enthalpy(equation, self.config)
-            
-        # 1. Gathering thermodynamic data in parallel via the fetcher
-        async def fetch_for_species(name_and_coeff: dict[str, Any]) -> tuple[float, float]:
-            smi = self.parse_smiles(name_and_coeff["name"]) or name_and_coeff["name"]
-            props = await default_thermo_fetcher.fetch_props(smi, is_aqueous=True)
-            if props:
-                return props.dH_f_298, name_and_coeff["coefficient"]
-            return 0.0, 0.0
-
-        reactants = rxn_data.get("reactants", [])
-        products = rxn_data.get("products", [])
-        
-        r_tasks = [fetch_for_species(r) for r in reactants]
-        p_tasks = [fetch_for_species(p) for p in products]
-        
-        all_res = await asyncio.gather(*r_tasks, *p_tasks)
-        r_res = all_res[:len(reactants)]
-        p_res = all_res[len(reactants):]
-        
-        # --- Quantity-Aware Molar Resolution ---
-        calc_mass, calc_moles = await self._resolve_step_moles(step_reagents_full)
-        m_total_g = m_total_g_override if m_total_g_override is not None else max(10.0, calc_mass)
-        n_moles = max(0.001, calc_moles)
-             
-        if rag_dH_rxn_per_mol is not None:
-            dH_rxn = rag_dH_rxn_per_mol * n_moles
-        else:
-            total_dH_reactants = sum(dh * cf * n_moles for dh, cf in r_res)
-            total_dH_products = sum(dh * cf * n_moles for dh, cf in p_res)
-            dH_rxn = total_dH_products - total_dH_reactants # kJ
-        
-        if dH_rxn >= 0.0 or dH_rxn == 0.0:
-            return None # Endothermic or no data
-            
-        # Convert kJ to J
-        q_released_J = abs(dH_rxn) * 1000.0
-        
-        # Thermal mass properties (Phase 35/38: Generalization)
-        env_props = self.physics_config.get("environment_physics", {})
-        Cp_avg = env_props.get("thermal_mass_water_equiv", 4184.0) / 1000.0 # J/g to kJ/kg equivalent
-        
-        # --- Phase 31: Non-adiabatic Prediction ---
-        u_baseline = float(env_props.get("u_val_baseline", 5.0))
-        u_eff = u_baseline * u_multiplier
-        
-        # 4. Power Output & Kinetics
-        ea, log_a = kinetics.predict_kinetics_arrhenius(reagent_names, self.physics_config)
-        
-        # Apply Structured KB overrides if present
-        if structured_rxn:
-            if structured_rxn.ea_kj_mol is not None: ea = structured_rxn.ea_kj_mol
-            if structured_rxn.log_a is not None: log_a = structured_rxn.log_a
-        
-        ea *= ea_uncertainty 
-        a_factor = 10.0**log_a
-        r_gas_kj = 0.00831446 # SI Gas constant in kJ/(K*mol)
-        
-        # Absolute Zero: Base temp from config
-        t_kelvin_initial = t_initial + float(env_props.get("kelvin_offset", 273.15))
-        
-        # Rate constant k = A * exp(-Ea / RT)
-        k_val = a_factor * math.exp(-(ea) / (r_gas_kj * t_kelvin_initial))
-        
-        # --- Trommsdorff Effect (Auto-acceleration) ---
-        viscosity = kinetics.predict_viscosity_increase(reagent_names, self.physics_config)
-        visc_threshold = self.config.auto_acceleration_threshold_pa_s if (self.config and hasattr(self.config, "auto_acceleration_threshold_pa_s")) else 1.0
-        
-        kin_cfg = self.physics_config.get("kinetics_settings", {})
-        accel_cap = kin_cfg.get("auto_acceleration_cap")
-        if accel_cap is None: raise ValueError("Absolute Zero Failure: 'auto_acceleration_cap' missing.")
-        
-        # Determine catalytic status for rate adjustment
-        heuris_cfg = self.physics_config.get("simulation_heuristics", {})
-        is_autocatalytic = any(kw in "".join(reagent_names).lower() for kw in heuris_cfg.get("autocatalytic_keywords", []))
-        has_explosive_motif = any(kw in "".join(reagent_names).lower() for kw in heuris_cfg.get("explosive_keywords", []))
-
-        k_val = kinetics.calculate_trommsdorff_acceleration(
-            k_val, viscosity, visc_threshold, is_autocatalytic, has_explosive_motif, float(accel_cap)
+        """Deep thermodynamics & kinetics calculation — delegates to ThermodynamicEngine."""
+        return await self._thermo_engine.calculate_adiabatic_temp_rise(
+            step_reagents_full=step_reagents_full,
+            t_initial=t_initial,
+            m_total_g_override=m_total_g_override,
+            flow_rate_ml_min=flow_rate_ml_min,
+            active_interventions=active_interventions,
+            ambient_temp_override=ambient_temp_override,
+            u_multiplier=u_multiplier,
+            ea_uncertainty=ea_uncertainty,
+            environment=environment,
+            num_mc_samples=num_mc_samples,
         )
-            
-        target_conv = float(kin_cfg.get("target_conversion_standard", 0.99))
-        duration_s = min(3600.0, max(1.0, -math.log(1.0 - target_conv) / max(k_val, 1e-6)))
-        
-        # Power calculation
-        q_gen_W = q_released_J / duration_s
-
-        # Fallback to qualitative if flow rate is active (Phase 24 legacy)
-        if flow_rate_ml_min > 0.0:
-            dh_kJ_mol = dH_rxn / n_moles
-            moles_per_sec = (flow_rate_ml_min / 60.0) * 0.001 
-            q_gen_W = abs(dh_kJ_mol) * 1000.0 * moles_per_sec
-            duration_s = (n_moles * 1000.0) / (flow_rate_ml_min / 60.0)
-            
-        power_density_w_ml = q_gen_W / (m_total_g / 1.00)
-        
-        viscosity = kinetics.predict_viscosity_increase(reagent_names, self.physics_config)
-        kin_cfg = self.physics_config.get("kinetics_settings", {})
-        eta_ref = self.config.viscosity_ref_pa_s if (self.config and hasattr(self.config, 'viscosity_ref_pa_s')) else 0.001
-        visc_pow = kin_cfg.get("viscosity_power_law_index", 0.14)
-        u_eff *= ( (eta_ref / max(1e-9, viscosity)) ** visc_pow )
-        
-        # 4. Integrate Geometry and Multiphase Heat Transfer factors
-        geometry = self.physics_config.get("environment_physics", {}).get("geometry_adjustment_factors", {}).get("round_bottom", 1.0)
-        # Attempt to detect geometry from additional_constraints
-        for constraint in environment.additional_constraints if environment else []:
-             if "GEOMETRY:" in constraint:
-                 geom_key = constraint.split(":")[1].lower()
-                 geometry = self.physics_config.get("environment_physics", {}).get("geometry_adjustment_factors", {}).get(geom_key, 1.0)
-                 break
-        
-        u_eff *= geometry
-        
-        # --- Phase 52: Local Shear Correction for Polymers ---
-        polymer_keywords = self.physics_config.get("simulation_heuristics", {}).get("polymer_keywords", [])
-        if any(kw in "".join(reagent_names).lower() for kw in polymer_keywords):
-            if viscosity > 1.0: # Highly viscous resin/polymer
-                penalty = kin_cfg.get("mixing_efficiency_penalty", 0.5)
-                u_eff *= penalty
-                logger.info(f"Phase 52: High-viscosity polymer detected (visc={viscosity:.2f}). Applying {penalty}x heat transfer penalty.")
-
-        env_props = self.physics_config.get("environment_physics", {})
-        amb_def = float(env_props.get("ambient_temp_c", 25.0))
-        
-        ambient_t = ambient_temp_override if ambient_temp_override is not None else (self.config.ambient_temp if (self.config and hasattr(self.config, 'ambient_temp')) else amb_def)
-        
-        # --- Phase 49: Phase-Change Energy Sink Model ---
-        # Predict boiling point and latent heat
-        from chemconsensus.tools.physics.mechanics import predict_boiling_point
-        bp_c = predict_boiling_point(reagent_names, self.physics_config, self.parse_smiles)
-        
-        # Determine solvent key for latent heat lookup
-        solvent_key = "organic"
-        if any("water" in r.lower() for r in reagent_names):
-            solvent_key = "water"
-
-        latent_heat_j_g = self.physics_config.get("environment_physics", {}).get("solvent_params", {}).get("organic_latent_heat_j_g", 300.0)
-        if "water" in solvent_key:
-            latent_heat_j_g = self.physics_config.get("environment_physics", {}).get("solvent_params", {}).get("water_latent_heat_j_g", 2260.0)
-
-        # Use average temperature for cooling estimate
-        # T_avg approx T_initial + dT_ad/2
-        dT_ad_pure = q_released_J / (m_total_g * Cp_avg)
-        t_mid = t_initial + (dT_ad_pure / 2)
-        
-        # Iterative cooling/phase-change check
-        q_leak_J = u_eff * 0.05 * (t_mid - ambient_t) * duration_s
-        q_net_J = max(0.0, q_released_J - q_leak_J)
-        
-        temp_rise_potential = q_net_J / (m_total_g * Cp_avg)
-        t_final_unconstrained = t_initial + temp_rise_potential
-        
-        t_final = t_final_unconstrained
-        phase_change_mass_g = 0.0
-        
-        if t_final_unconstrained > bp_c:
-            # Clamp temp to b.p. and use excess energy for evaporation
-            t_final = bp_c
-            excess_energy_J = (t_final_unconstrained - bp_c) * (m_total_g * Cp_avg)
-            phase_change_mass_g = min(m_total_g, excess_energy_J / max(1.0, latent_heat_j_g))
-            logger.info(f"Phase 49: Phase change detected. Temperature clamped at {bp_c}°C. {phase_change_mass_g:.2f}g evaporated.")
-        
-        # 5. Pressure Calculation
-        gas_moles = 0.0
-        for p in products:
-            if isinstance(p, dict) and p.get("is_gas"):
-                gas_moles += p.get("coefficient", 1.0) * n_moles
-        
-        V = self.physics_config.get("environment_physics", {}).get("default_vessel_volume_L", 2.0)
-        
-        # Absolute Zero: Kelvin conversion handled in mechanics
-        kelvin_offset = self.physics_config.get("environment_physics", {}).get("kelvin_offset", 273.15)
-        t_kelvin = t_final + kelvin_offset
-        p_final = mechanics.calculate_pressure(gas_moles, t_kelvin, V, self.physics_config)
-
-        # --- Phase 52: Active Uncertainty Quantification (Monte Carlo Loop) ---
-        mc_results = []
-        mc_cfg = kin_cfg.get("monte_carlo_settings", {})
-        ea_uncertainty = mc_cfg.get("ea_uncertainty_factor", 0.1)
-        dh_uncertainty = mc_cfg.get("dh_uncertainty_factor", 0.05)
-        
-        for _ in range(num_mc_samples):
-            # Perturb Ea by +/- ea_uncertainty and dH_rxn by +/- dh_uncertainty
-            ea_perturbed = ea * (1.0 + random.uniform(-1.0, 1.0) * ea_uncertainty)
-            dH_perturbed = dH_rxn * (1.0 + random.uniform(-0.05, 0.05))
-            
-            # Re-calculate k_val and duration
-            k_mc = a_factor * math.exp(-(ea_perturbed) / (r_gas_kj * t_kelvin_initial))
-            dur_mc = min(3600.0, max(1.0, -math.log(1.0 - target_conv) / max(k_mc, 1e-6)))
-            
-            q_rel_mc = abs(dH_perturbed) * 1000.0
-            q_leak_mc = u_eff * 0.05 * ((t_initial + 0.5) - ambient_t) * dur_mc
-            q_net_mc = max(0.0, q_rel_mc - q_leak_mc)
-            
-            tr_mc = q_net_mc / (m_total_g * Cp_avg)
-            tf_mc = min(t_initial + tr_mc, bp_c)
-            mc_results.append(tf_mc)
-            
-        if NUMPY_AVAILABLE:
-            temp_std_dev = np.std(mc_results)
-        else:
-            # Fallback to simple mean deviation or 0 if numpy missing
-            avg = sum(mc_results) / len(mc_results)
-            temp_std_dev = (sum((x - avg)**2 for x in mc_results) / len(mc_results))**0.5
-        
-        conf_scale = kin_cfg.get("confidence_variance_scale", 5.0)
-        confidence = max(0.0, 1.0 - (temp_std_dev / conf_scale))
-        
-        return {
-            "t_final_c": round(t_final, 1),
-            "temp_rise_c": round(t_final - t_initial, 1),
-            "p_final_bar": round(p_final, 2),
-            "gas_moles": round(gas_moles, 4),
-            "is_runaway": t_final > bp_c or (t_final - t_initial) > env_props.get("max_allowed_exotherm_c", 80.0),
-            "duration_s": round(duration_s, 1),
-            "q_gen_w": round(q_gen_W, 2),
-            "power_density_w_ml": round(power_density_w_ml, 4),
-            "viscosity_pa_s": round(viscosity, 4),
-            "u_eff": round(u_eff, 3),
-            "phase_change_mass_g": round(phase_change_mass_g, 2),
-            "confidence_score": round(confidence, 2),
-            "uncertainty_sigma": round(temp_std_dev, 2),
-            "equation": equation,
-            "dH_rxn_kj": round(dH_rxn, 1),
-            "dT_ad_c": round(dT_ad_pure, 1),
-            "addition_mode": "dynamic" if flow_rate_ml_min > 0.0 else "bulk",
-            "n_moles": round(n_moles, 4),
-            "m_total_g": round(m_total_g, 1),
-            "narratives": NarrativeHazardRegistry.get_narratives({
-                "temp_rise_c": t_final - t_initial,
-                "p_final_bar": p_final,
-                "viscosity_pa_s": viscosity,
-                "power_density_w_ml": power_density_w_ml,
-                "is_runaway": t_final > bp_c or (t_final - t_initial) > env_props.get("max_allowed_exotherm_c", 80.0)
-            })
-        }
 
 
 
 
-    def check_radical_stability(self, mols: list[Any]) -> tuple[list[dict[str, Any]], float]:
-        """Identify structurally unstable or explosive intermediates via SMARTS pattern matching.
-        
-        This method anchors the safety review in physical stability by detecting 
-        known high-energy structural motifs that pose an explosion risk.
-        
-        Args:
-            mols: A list of RDKit molecule objects representing the reagents/intermediates.
-            
-        Returns:
-            A tuple of (hazards list, numerical stability_score [0.0 - 1.0]).
-        """
-        hazards = []
-        score = 1.0
-        
-        # Absolute Zero: Base penalties from config
-        p_cfg = self.physics_config.get("agent_thresholds", {})
-        penalty_step = p_cfg.get("stability_penalty_per_motif", 0.2)
-        
-        for mol in mols:
-            matched_motifs = []
-            for name, pat in self._rad_patterns.items():
-                if pat and mol.HasSubstructMatch(pat):
-                    matched_motifs.append(name)
-                    score = max(0.0, score - float(penalty_step))
-            
-            if matched_motifs:
-                hazards.append({
-                    "type": "MECHANISTIC_INSTABILITY",
-                    "severity": "CRITICAL",
-                    "description": f"MECHANISTIC PRIOR ALERT: Detected explosive or radically unstable structural motifs {matched_motifs}. These intermediates represent significant high-energy potential unintended by textual heuristics.",
-                    "recommendation": "Perform micro-scale synthesis OR use extreme safety shielding. Radical inhibitors must be present if applicable."
-                })
+    def check_radical_stability(
+        self, mols: list[Any]
+    ) -> tuple[list[dict[str, Any]], float]:
+        """Identify structurally unstable or explosive intermediates — delegates to RadicalAnalyzer."""
+        return self._radical_analyzer.check_radical_stability(mols)
 
-        # 3. Bond-based Energetics Proxy (Reaction Exothermicity)
-        total_bde_penalty = sum(thermo.estimate_bde_enthalpy(m, self.physics_config) for m in mols)
-        bde_thresh = p_cfg.get("bde_hazard_threshold", 500.0)
-        
-        if total_bde_penalty > bde_thresh:
-            score = max(0.0, score - 0.3)
-            hazards.append({
-                "type": "ENERGETIC_UNSTABLE",
-                "severity": "HIGH",
-                "description": f"ENERGETICS ALERT: Highly unstable bond configuration detected (BDE Penalty Sum: {total_bde_penalty}). This suggests an energetically unstable intermediate or high-energy reaction manifold.",
-                "recommendation": f"Use blast shielding and restrict scale to < {p_cfg.get('master_researcher_micro_mg', 50.0)}mg."
-            })
-
-        return hazards, round(score, 3)
-
-    async def _resolve_unknown_reagents(self, reagent_names: list[str]):
-        """Phase 24: Use Hybrid RAG to discover SMILES of unknown reagents.
-        
-        Attempts to find SMILES in specialized knowledge base (reaction_enthalpies)
-        if common_reagents_smiles dictionary lookup fails.
-        """
-        for r in reagent_names:
-            if not self.parse_smiles(r):
-                rag_cfg = self.physics_config.get("rag_parameters", {})
-                top_k = rag_cfg.get("top_k", 3)
-                snippets = search_manuals(
-                    query=f"SMILES string for {r}",
-                    collection_name=COLLECTION_THERMO,
-                    top_k=top_k
-                )
-                if snippets:
-                    # Use LLM to fish out the SMILES from snippets
-                    prompt = f"Extract the SMILES string for '{r}' from these snippets:\n\n" + "\n---\n".join(snippets)
-                    try:
-                        resp = await self.client.chat.completions.create(
-                            model=self.config.planner_model,
-                            messages=[
-                                {"role": "system", "content": "You are a chemical data extractor. Respond ONLY with the SMILES string or 'NONE'."},
-                                {"role": "user", "content": prompt}
-                            ],
-                            temperature=0.0
-                        )
-                        raw_smi = resp.choices[0].message.content or ""
-                        smi_found = str(raw_smi).strip()
-                        if smi_found and smi_found != "NONE" and " " not in smi_found:
-                            logger.info(f"RAG successfully discovered SMILES for '{r}': {smi_found}")
-                            # Dynamically update the local session dictionary
-                            common_smiles = self.physics_config.get("common_reagents_smiles", {})
-                            common_smiles[r.lower()] = smi_found
-                            self.physics_config["common_reagents_smiles"] = common_smiles
-                    except Exception as e:
-                        logger.error(f"RAG SMILES extraction failed for '{r}': {e}")
+    async def _resolve_unknown_reagents(self, reagent_names: list[str]) -> None:
+        """Phase 24: Use Hybrid RAG to discover SMILES of unknown reagents — delegates to SmilesResolver."""
+        await self._smiles_resolver.resolve_unknown_reagents(reagent_names)
 
     async def simulate_step(self, step_reagents_full: list[dict[str, Any]], temperature_celsius: float = 25.0, active_interventions: list[ActionDirective] | None = None, ambient_temp_override: float | None = None, u_multiplier: float = 1.0, environment: EnvironmentContext | None = None, **kwargs: Any) -> tuple[list[dict[str, Any]], float]:
         hazards = []
@@ -731,8 +386,6 @@ class ChemicalSimulator:
         u_multiplier: float = 1.0
     ) -> tuple[dict[int, list[dict[str, Any]]], list[dict[str, Any]]]:
         """Simulate a multi-step synthesis plan with cross-engine benchmarking support."""
-        import time
-        import random
         results = {}
         trajectory = []
         

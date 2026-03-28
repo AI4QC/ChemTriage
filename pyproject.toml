@@ -111,3 +111,8 @@ markers = [
     "llm_live: tests that require a real LLM API key",
     "slow: tests that take more than 10 seconds",
 ]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.151.9",
+]
