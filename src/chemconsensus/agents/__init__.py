@@ -1,38 +1,68 @@
 """ChemConsensus Agent modules.
 
-All 14 registered agents are exported here.  The AgentRegistry
-(agents/registry.py) is the authoritative source for runtime instantiation;
-this module provides convenient imports for external consumers and type
-checkers.
-
-Committee structure:
-- 13 agents run in parallel during the safety review round.
-- 1 meta-agent (InconsistencyCheckerAgent, IS_META_AGENT=True) runs
-  serially after the parallel round to cross-examine reports before
-  arbitration.
+Exports the public agent classes while lazily importing concrete modules on
+first access. This keeps package import cheap for tests and CLI entry points
+that only need a subset of agents.
 """
 
-from chemconsensus.agents.base import BaseAgent
-from chemconsensus.agents.planner import PlannerAgent
-from chemconsensus.agents.arbiter import ArbiterAgent
+from __future__ import annotations
 
-# Parallel committee members (13)
-from chemconsensus.agents.toxicologist import ToxicologistAgent
-from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
-from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
-from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
-from chemconsensus.agents.fire_safety import FireSafetyAgent
-from chemconsensus.agents.vision_guard import VisionGuardAgent
-from chemconsensus.agents.red_team import RedTeamAgent
-from chemconsensus.agents.calibration import SafetyCalibrationAgent
-from chemconsensus.agents.ethical_reviewer import EthicalReviewerAgent
-from chemconsensus.agents.adversarial_auditor import AdversarialAuditorAgent
-from chemconsensus.agents.waste_disposal import WasteDisposalAgent
-from chemconsensus.agents.scale_up_risk import ScaleUpRiskAgent
-from chemconsensus.agents.property_predictor import PropertyPredictorAgent
+from importlib import import_module
+from typing import TYPE_CHECKING, Any
 
-# Serial meta-agent (post-committee, IS_META_AGENT=True)
-from chemconsensus.agents.inconsistency_checker import InconsistencyCheckerAgent
+_EXPORTS = {
+    "BaseAgent": "chemconsensus.agents.base",
+    "PlannerAgent": "chemconsensus.agents.planner",
+    "ArbiterAgent": "chemconsensus.agents.arbiter",
+    "ToxicologistAgent": "chemconsensus.agents.toxicologist",
+    "ChemicalEngineerAgent": "chemconsensus.agents.chemical_engineer",
+    "InstrumentManagerAgent": "chemconsensus.agents.instrument_manager",
+    "LogisticsManagerAgent": "chemconsensus.agents.logistics_manager",
+    "FireSafetyAgent": "chemconsensus.agents.fire_safety",
+    "VisionGuardAgent": "chemconsensus.agents.vision_guard",
+    "RedTeamAgent": "chemconsensus.agents.red_team",
+    "SafetyCalibrationAgent": "chemconsensus.agents.calibration",
+    "EthicalReviewerAgent": "chemconsensus.agents.ethical_reviewer",
+    "AdversarialAuditorAgent": "chemconsensus.agents.adversarial_auditor",
+    "WasteDisposalAgent": "chemconsensus.agents.waste_disposal",
+    "ScaleUpRiskAgent": "chemconsensus.agents.scale_up_risk",
+    "PropertyPredictorAgent": "chemconsensus.agents.property_predictor",
+    "InconsistencyCheckerAgent": "chemconsensus.agents.inconsistency_checker",
+}
+
+if TYPE_CHECKING:
+    from chemconsensus.agents.base import BaseAgent
+    from chemconsensus.agents.planner import PlannerAgent
+    from chemconsensus.agents.arbiter import ArbiterAgent
+    from chemconsensus.agents.toxicologist import ToxicologistAgent
+    from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
+    from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
+    from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
+    from chemconsensus.agents.fire_safety import FireSafetyAgent
+    from chemconsensus.agents.vision_guard import VisionGuardAgent
+    from chemconsensus.agents.red_team import RedTeamAgent
+    from chemconsensus.agents.calibration import SafetyCalibrationAgent
+    from chemconsensus.agents.ethical_reviewer import EthicalReviewerAgent
+    from chemconsensus.agents.adversarial_auditor import AdversarialAuditorAgent
+    from chemconsensus.agents.waste_disposal import WasteDisposalAgent
+    from chemconsensus.agents.scale_up_risk import ScaleUpRiskAgent
+    from chemconsensus.agents.property_predictor import PropertyPredictorAgent
+    from chemconsensus.agents.inconsistency_checker import InconsistencyCheckerAgent
+
+
+def __getattr__(name: str) -> Any:
+    module_name = _EXPORTS.get(name)
+    if module_name is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+    module = import_module(module_name)
+    value = getattr(module, name)
+    globals()[name] = value
+    return value
+
+
+def __dir__() -> list[str]:
+    return sorted(list(globals().keys()) + list(_EXPORTS.keys()))
 
 __all__ = [
     # Infrastructure
