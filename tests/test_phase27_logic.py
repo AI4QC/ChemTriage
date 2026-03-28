@@ -29,7 +29,7 @@ async def test_modulation_physics():
             return MockProps(dH_f_298=-300.0) # highly negative for products
         return MockProps(dH_f_298=-100.0) # less negative for reactants
         
-    from chemconsensus.tools.simulator import default_thermo_fetcher
+    from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
     default_thermo_fetcher.fetch_props = mock_fetch_props
     
     # 1. Baseline: No intervention (Bulk addition)

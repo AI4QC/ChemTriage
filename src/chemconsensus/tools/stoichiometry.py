@@ -257,7 +257,14 @@ class StoichiometrySolver:
             
         except Exception as e:
             logger.warning(f"Hybrid stoichiometry solver failed: {e}")
-            return {"reaction_occurs": False, "reactants": [], "products": [], "confidence": 0.0}
+            from chemconsensus.errors import failure_registry, FailureEvent
+            failure_registry.record(FailureEvent(
+                module="stoichiometry", function="solve",
+                error_type=type(e).__name__,
+                message=str(e),
+                fallback_used="reaction_occurs=False",
+            ))
+            return {"reaction_occurs": False, "reactants": [], "products": [], "confidence": 0.0, "degraded": True, "error": str(e)}
 
     async def _solve_with_llm_fallback(self, reactants: list[str]) -> dict[str, Any]:
         """Legacy full-LLM balancing as a last resort."""
@@ -294,4 +301,11 @@ Respond strictly with a JSON object matching this schema, nothing else:
             return json.loads(content)
         except Exception as e:
             logger.warning(f"Stoichiometry fallback solver failed: {e}")
-            return {"reaction_occurs": False, "reactants": [], "products": []}
+            from chemconsensus.errors import failure_registry, FailureEvent
+            failure_registry.record(FailureEvent(
+                module="stoichiometry", function="_solve_with_llm_fallback",
+                error_type=type(e).__name__,
+                message=str(e),
+                fallback_used="reaction_occurs=False",
+            ))
+            return {"reaction_occurs": False, "reactants": [], "products": [], "degraded": True, "error": str(e)}

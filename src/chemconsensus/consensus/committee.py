@@ -2,12 +2,12 @@
 
 import logging
 import asyncio
-import inspect
 from typing import Any, Optional
 
 from rich.console import Console
 
 from chemconsensus.agents.base import BaseAgent
+from chemconsensus.callbacks import dispatch_status_callback_async
 from chemconsensus.config import Config, LLMProvider
 from chemconsensus.models.schemas import (
     ActiveAgents,
@@ -79,7 +79,16 @@ class CommitteeOrchestrator:
         # Defend against Cache Stampede Rate Limits
         if cache and plan.all_reagents and (not active_agents or "toxicologist" in active_agents.activated_experts):
             if status_callback:
-                status_callback("Prefetching PubChem data to prevent cache stampede...")
+                await dispatch_status_callback_async(
+                    status_callback,
+                    {
+                        "type": "CACHE_PREFETCH",
+                        "message": "Prefetching PubChem data to prevent cache stampede...",
+                        "agent": "CommitteeOrchestrator",
+                        "payload": {"reagent_count": len(plan.all_reagents)},
+                    },
+                    fallback_payload="Prefetching PubChem data to prevent cache stampede...",
+                )
             console.print("  [dim]Prefetching ReagentCache to prevent concurrent API stampede...[/dim]")
             reagent_names = [r.name for r in plan.all_reagents]
             await asyncio.to_thread(cache.prefetch, reagent_names)

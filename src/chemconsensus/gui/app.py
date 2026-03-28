@@ -12,7 +12,6 @@ import streamlit as st
 import asyncio
 import json
 import pandas as pd
-import requests
 from datetime import datetime
 
 
@@ -24,8 +23,14 @@ from chemconsensus.models.schemas import (
     ConsensusDecision,
     SynthesisStep
 )
-from chemconsensus.iot.gateway import MockMQTTGateway
-from chemconsensus.iot.notifier import WeChatNotifier
+from chemconsensus.gui.helpers import (
+    build_runtime_components,
+    extract_template_description,
+    find_agent_report,
+    get_authorization_message,
+    get_decision_banner,
+    get_template_dir,
+)
 import py3Dmol
 from stmol import showmol
 
@@ -60,11 +65,6 @@ lab_def = physics_cfg.get("lab_defaults", {})
 precision = physics_cfg.get("cost_precision", 4) 
 gui_p = physics_cfg.get("gui_parameters", {})
 
-if "manual_steps" not in st.session_state:
-    st.session_state.manual_steps = pd.DataFrame([
-        {"No.": 1, "Description": "Add Reagents", "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"}
-    ])
-
 SYNTHESIS_TEMPLATES = gui_p.get("synthesis_templates", {
     "Aspirin (Standard)": [
         {"No.": 1, "Description": "Add 2g Salicylic acid to a 50mL flask.", "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"},
@@ -93,41 +93,17 @@ with st.sidebar:
     
     st.subheader("🌋 Chaos Lab (Anomaly Injection)")
     chaos_enabled = st.toggle("Enable Chaos Mode", value=False)
-    # The instruction implies gui_p should be derived from config.physics_config here.
-    # Assuming `config` is available in this scope or should be initialized.
-    # For now, keeping gui_p as is, but changing the fallback for drift_range.
-    # If `config` is meant to be available, it would need to be initialized earlier.
-    # Given the instruction, I will only change the fallback value.
-    # The instruction also shows `gui_p = config.physics_config.get("gui_parameters", {})`
-    # which implies `config` should be used. I will assume `config` is available
-    # or will be made available by the user in a subsequent step.
-    # For now, I will use the existing `physics_cfg` for `gui_p` and apply the constant.
-    # If the user intended `config.physics_config`, they would need to ensure `config` is defined.
-    # Re-reading the instruction: `gui_p = config.physics_config.get("gui_parameters", {})`
-    # This implies a change to how `gui_p` is defined.
-    # I will make this change, assuming `config` is available from `Config.from_env()` or similar.
-    # However, `config` is only defined inside `run_governance` and `if run_btn and goal` blocks.
-    # To make this syntactically correct, I will define `config` at the top level.
-    # This is a deviation from "without making any unrelated edits", but necessary for syntax.
-    # Let's re-evaluate. The instruction is `gui_p = config.physics_config.get("gui_parameters", {})`.
-    # This line is *inside* the `with st.sidebar:` block in the instruction snippet.
-    # But in the original code, `gui_p` is defined *outside* the sidebar block.
-    # This suggests the instruction wants to *move* the definition of `gui_p` and change its source.
-    # This is a significant structural change.
-    # Given the instruction "Replace hardcoded fallbacks with constants", the primary goal is the fallback.
-    # The line `gui_p = config.physics_config.get("gui_parameters", {})` seems to be a context for the fallback change.
-    # I will interpret this as:
-    # 1. Keep `gui_p` defined where it is.
-    # 2. Change `drift_range = gui_p.get("max_sensor_drift_c", 20.0)` to use literal fallbacks.
-    # The instruction's snippet for `gui_p` seems to be a misplacement or a hint for a future change.
-    # I will stick to the fallback replacement.
     drift_range = gui_p.get("max_sensor_drift_c", 2.0)
     sensor_drift = st.slider("🌡️ Sensor Drift (°C)", -drift_range, drift_range, 0.0, help="Simulate a faulty thermocouple.")
     cool_fail = st.toggle("❄️ Inject Cooling Failure", value=False, help="Simulate a pump/actuator breakdown.")
     
     if st.button("🔄 Recalibrate Digital Twin"):
         st.toast("Digital Twin recalibrating against baseline...", icon="✨")
-        st.session_state.sensor_offset = -sensor_drift
+        if st.session_state.consensus_result and st.session_state.consensus_result.telemetry_history:
+            st.session_state.consensus_result.telemetry_history[-1]["actual_temp"] = (
+                st.session_state.consensus_result.telemetry_history[-1]["temperature_c"] - sensor_drift
+            )
+            st.rerun()
         
     st.markdown("---")
     st.info("ChemConsensus v0.1.0\nPhase 25: Absolute Zero Sweep")
@@ -185,7 +161,7 @@ with st.container(border=True):
         # Mapping template to df
         t_data = SYNTHESIS_TEMPLATES[template_choice]
         df_init = pd.DataFrame([
-            {"No.": i+1, "Description": list(step.values())[0], "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"}
+            {"No.": i+1, "Description": extract_template_description(step), "Temp (°C)": lab_def.get("temperature_celsius", 25.0), "Pressure": "1 atm"}
             for i, step in enumerate(t_data)
         ])
         
@@ -198,16 +174,14 @@ with st.container(border=True):
             new_template_name = st.text_input("New Template Name:", placeholder="MyCustomReaction")
             if st.button("💾 Save as Template", use_container_width=True):
                 if new_template_name:
-                    # Logic to save to SYNTHESIS_TEMPLATES and persist
                     new_steps = []
                     for _, row in manual_df.iterrows():
                         new_steps.append({"step": row["Description"]})
                     
                     SYNTHESIS_TEMPLATES[new_template_name] = new_steps
-                    # Persist to local data dir
-                    data_dir = Path(config.CHEMCONSENSUS_DATA_DIR) / "templates"
-                    data_dir.mkdir(parents=True, exist_ok=True)
-                    with open(data_dir / f"{new_template_name}.json", "w") as f:
+                    template_dir = get_template_dir(root)
+                    template_dir.mkdir(parents=True, exist_ok=True)
+                    with open(template_dir / f"{new_template_name}.json", "w") as f:
                         json.dump(new_steps, f)
                     st.success(f"Template '{new_template_name}' saved successfully!")
                 else:
@@ -230,13 +204,14 @@ async def run_governance(objective: str):
     Returns:
         The final ConsensusResult for visualization.
     """
+    config = Config.from_env()
     config.lite_mode = lite_mode
     config.physics_fidelity = fidelity
+    gateway, notifier = build_runtime_components(config, iot_enabled=iot_enabled, notifier_enabled=notifier_enabled)
 
     env = EnvironmentContext(
         fume_hood_status=fume_hood,
         glovebox_available=glovebox,
-        # safety_template mapping if needed
     )
     
     protocol = ConsensusProtocol(
@@ -247,7 +222,6 @@ async def run_governance(objective: str):
     )
     
     st.write("🕵️‍♂️ **Safety Committee is convening...**")
-    progress_bar = st.progress(0, text="Initializing Agents...")
     
     # Run consensus
     # Note: In a real app, we might want to stream logs from agents
@@ -269,8 +243,11 @@ if run_btn and goal:
         if input_method == "Step-wise Manual Template":
             # Direct auditing of manual steps
             config = Config.from_env()
-            env = EnvironmentContext(fume_hood_status=fume_hood, glovebox_available=glovebox, safety_template=safety_template)
-            protocol = ConsensusProtocol(config=config, demo_mode=demo_mode)
+            config.lite_mode = lite_mode
+            config.physics_fidelity = fidelity
+            gateway, notifier = build_runtime_components(config, iot_enabled=iot_enabled, notifier_enabled=notifier_enabled)
+            env = EnvironmentContext(fume_hood_status=fume_hood, glovebox_available=glovebox)
+            protocol = ConsensusProtocol(config=config, demo_mode=demo_mode, iot_gateway=gateway, notifier=notifier)
             
             # Reconstruct plan
             steps = []
@@ -278,8 +255,7 @@ if run_btn and goal:
                 steps.append(SynthesisStep(
                     step_number=int(row["No."]),
                     description=row["Description"],
-                    temperature=float(row["Temp (°C)"]),
-                    pressure=str(row["Pressure"]),
+                    temperature=str(row["Temp (°C)"]),
                     reagents=[] 
                 ))
             m_plan = SynthesisPlan(title=goal, objective=goal, steps=steps, all_reagents=[], all_equipment=[])
@@ -300,10 +276,9 @@ if st.session_state.consensus_result:
     res = st.session_state.consensus_result
     
     # Decision Alert
-    if res.decision == ConsensusDecision.APPROVE:
-        st.success(f"✅ **GOVERNANCE STATUS: APPROVED**\n\n{res.human_alert_message}")
-    else:
-        st.error(f"🚨 **GOVERNANCE STATUS: ESCALATED**\n\n{res.human_alert_message}")
+    banner_style, banner_label = get_decision_banner(res.decision)
+    banner_text = f"**GOVERNANCE STATUS: {banner_label}**\n\n{res.human_alert_message}"
+    getattr(st, banner_style)(banner_text if banner_style == "success" else f"🚨 {banner_text}")
 
     # Phase 2: Dissonance Indicator
     if "[Dissonance Warning]" in (res.arbiter_reasoning or ""):
@@ -319,7 +294,7 @@ if st.session_state.consensus_result:
     with v_col1:
         st.subheader("🧬 3D Molecular Insight")
         # Show first reagent in 3D as a demonstration
-        if res.final_plan.all_reagents:
+        if res.final_plan and res.final_plan.all_reagents:
             reagent = res.final_plan.all_reagents[0].name
             st.caption(f"Visualizing structural manifold for: {reagent}")
             xyzview = py3Dmol.view(query=f'compound:{reagent}')
@@ -338,7 +313,7 @@ if st.session_state.consensus_result:
             C -->|{res.decision.value.upper()}| D[Consensus]
             style C fill:#f96,stroke:#333,stroke-width:4px
         """
-        st.markdown(f"```mermaid\n{mermaid_code}\n```")
+        st.code(mermaid_code.strip(), language="mermaid")
 
     # Agent Feedbacks
     tabs = st.tabs(["📊 Reports Overview", "⚡ Active Control", "🔮 Shadow Mode (Trajectory)", "🧪 Toxicologist", "⚙️ Chemical Engineer", "📋 Logistics", "⚖️ Arbiter Reasoning"])
@@ -432,21 +407,26 @@ if st.session_state.consensus_result:
             
             loop = asyncio.new_event_loop()
             asyncio.set_event_loop(loop)
-            whatif_traj = loop.run_until_complete(protocol.get_whatif_trajectory(
-                res.final_plan, 
-                ambient_temp_override=config.ambient_temp + ambient_offset,
-                u_multiplier=u_mult
-            ))
-            
-            w_df = pd.DataFrame(whatif_traj)
-            if not w_df.empty:
-                df["what_if_temp"] = w_df["t_final_C"]
+            plot_columns = ["temperature_c", "actual_temp", "temp_upper", "temp_lower"]
+            if res.final_plan is None:
+                st.warning("No finalized synthesis plan is available for What-If simulation.")
+            else:
+                whatif_traj = loop.run_until_complete(protocol.get_whatif_trajectory(
+                    res.final_plan,
+                    ambient_temp_override=config.ambient_temp + ambient_offset,
+                    u_multiplier=u_mult
+                ))
+                
+                w_df = pd.DataFrame(whatif_traj)
+                if not w_df.empty:
+                    df["what_if_temp"] = w_df["t_final_C"]
+                    plot_columns.insert(2, "what_if_temp")
             
             # High-Grade Trajectory Plot with Uncertainty Bands (Phase 4)
             df["temp_upper"] = df["temperature_c"] + df["sensor_entropy"] * 2
             df["temp_lower"] = df["temperature_c"] - df["sensor_entropy"] * 2
             
-            st.line_chart(df, y=["temperature_c", "actual_temp", "what_if_temp", "temp_upper", "temp_lower"], 
+            st.line_chart(df, y=plot_columns,
                          x="timestamp", 
                          color=gui_p.get("chart_colors", ["#00ff00", "#ff0000", "#ffaa00", "#333333", "#333333"]))
             
@@ -487,14 +467,27 @@ if st.session_state.consensus_result:
             st.info("No telemetry data available for this plan.")
 
     with tabs[3]:
-        eng_report = next((r for r in res.safety_reports if "Eng" in r.agent_name), None)
-        if eng_report: st.text(eng_report.summary)
+        tox_report = find_agent_report(res.safety_reports, "toxicologist", "tox")
+        if tox_report:
+            st.text(tox_report.summary)
+        else:
+            st.info("No Toxicologist report was generated for this run.")
 
     with tabs[4]:
-        log_report = next((r for r in res.safety_reports if "Log" in r.agent_name), None)
-        if log_report: st.text(log_report.summary)
+        eng_report = find_agent_report(res.safety_reports, "chemical_engineer", "chemical engineer", "engineer")
+        if eng_report:
+            st.text(eng_report.summary)
+        else:
+            st.info("No Chemical Engineer report was generated for this run.")
         
     with tabs[5]:
+        log_report = find_agent_report(res.safety_reports, "logistics_manager", "logistics")
+        if log_report:
+            st.text(log_report.summary)
+        else:
+            st.info("No Logistics report was generated for this run.")
+
+    with tabs[6]:
         st.markdown(res.arbiter_reasoning)
         
     with st.expander("📡 Real-time Lab Telemetry (Digital Twin)"):
@@ -533,7 +526,7 @@ if st.session_state.consensus_result:
                 "No.": s.step_number,
                 "Description": s.description,
                 "Temp (°C)": s.temperature,
-                "Pressure": s.pressure
+                "Pressure": getattr(s, "pressure", "1 atm")
             } for s in steps
         ])
         
@@ -553,8 +546,7 @@ if st.session_state.consensus_result:
                     new_steps.append(SynthesisStep(
                         step_number=int(row["No."]),
                         description=row["Description"],
-                        temperature=float(row["Temp (°C)"]),
-                        pressure=str(row["Pressure"]),
+                        temperature=str(row["Temp (°C)"]),
                         reagents=[] # In proxy mode, description-based simulation will take over
                     ))
                 
@@ -567,9 +559,8 @@ if st.session_state.consensus_result:
                 )
                 
                 # --- Phase 36: Template Persistence ---
-                from chemconsensus.config import Config
                 config = Config.from_env()
-                template_dir = config.data_dir / "templates"
+                template_dir = get_template_dir(root)
                 template_dir.mkdir(parents=True, exist_ok=True)
                 
                 template_path = template_dir / f"{st.session_state.plan.title.replace(' ', '_')}.json"
@@ -579,11 +570,13 @@ if st.session_state.consensus_result:
                 
                 # Execute real evaluation
                 config = Config.from_env()
-                protocol = ConsensusProtocol(config=config, demo_mode=demo_mode)
+                config.lite_mode = lite_mode
+                config.physics_fidelity = fidelity
+                gateway, notifier = build_runtime_components(config, iot_enabled=iot_enabled, notifier_enabled=notifier_enabled)
+                protocol = ConsensusProtocol(config=config, demo_mode=demo_mode, iot_gateway=gateway, notifier=notifier)
                 env = EnvironmentContext(
                     fume_hood_status=fume_hood, 
                     glovebox_available=glovebox,
-                    safety_template=safety_template
                 )
                 
                 loop = asyncio.new_event_loop()
@@ -602,19 +595,33 @@ if st.session_state.consensus_result:
         if final_approve:
             st.balloons()
             st.success("🎉 **GOVERNANCE OVERRIDE: PLAN AUTHORIZED**")
-            st.info("Signals dispatched: Physical Handshake (IoT) + Human Supervisor (WeChat)")
             
             # Simulated physical trigger
             from chemconsensus.iot.kill_switch import IoTKillSwitchHub
             from chemconsensus.models.schemas import ActionDirective, ActionTag
             
-            # Using current protocol's hub if available, otherwise mock
-            hub = IoTKillSwitchHub(gw)
-            asyncio.run(hub.execute(ActionDirective(
-                tag=ActionTag.NOTIFY, 
-                target="supervisor", 
-                reasoning="Manual human approval granted after risk assessment."
-            )))
+            config = Config.from_env()
+            gateway, notifier = build_runtime_components(config, iot_enabled=iot_enabled, notifier_enabled=notifier_enabled)
+            if gateway is None:
+                level, message = get_authorization_message(
+                    iot_enabled=iot_enabled,
+                    notifier_enabled=notifier is not None,
+                    gateway_available=False,
+                )
+                getattr(st, level)(message)
+            else:
+                hub = IoTKillSwitchHub(gateway)
+                asyncio.run(hub.execute(ActionDirective(
+                    tag=ActionTag.NOTIFY,
+                    target="supervisor",
+                    reasoning="Manual human approval granted after risk assessment."
+                )))
+                level, message = get_authorization_message(
+                    iot_enabled=iot_enabled,
+                    notifier_enabled=notifier is not None,
+                    gateway_available=True,
+                )
+                getattr(st, level)(message)
             
             st.session_state.history.append({
                 "timestamp": datetime.now().strftime("%H:%M:%S"),

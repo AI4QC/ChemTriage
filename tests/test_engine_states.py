@@ -1,8 +1,9 @@
 import pytest
 from unittest.mock import AsyncMock, patch, MagicMock
 from chemconsensus.consensus.engine import PlanningState, ReviewState, ArbitrationState, RevisionState, EscalationState, ConsensusState
-from chemconsensus.consensus.protocol import StateContext
-from chemconsensus.models.schemas import ConsensusDecision, RiskLevel
+from chemconsensus.consensus.protocol import StateContext, ConsensusProtocol
+from chemconsensus.config import Config
+from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult, RiskLevel
 
 @pytest.fixture
 def mock_protocol():
@@ -105,13 +106,129 @@ async def test_arbitration_approve(mock_protocol, state_context):
 async def test_revision_returns_to_review(mock_protocol, state_context):
     state = RevisionState()
     
-    state_context.plan = MagicMock()
+    original_plan = MagicMock()
+    original_plan.model_dump_json.return_value = '{"foo": "bar1"}'
+    state_context.plan = original_plan
     
     new_plan = MagicMock()
     new_plan.model_dump_json.return_value = '{"foo": "bar2"}'
     mock_protocol._mock_revised_plan = MagicMock(return_value=new_plan)
     
     next_state = await state.execute(mock_protocol, state_context)
-    
+
     assert next_state == ConsensusState.REVIEW
     assert state_context.round_num == 2
+
+
+@pytest.mark.asyncio
+async def test_revision_detects_repeat_of_original_plan(mock_protocol, state_context):
+    state = RevisionState()
+
+    original_plan = MagicMock()
+    original_plan.model_dump_json.return_value = '{"foo": "same"}'
+    state_context.plan = original_plan
+    state_context.combined_report = MagicMock()
+    state_context.decision_result = MagicMock(revision_directives=None)
+
+    repeated_plan = MagicMock()
+    repeated_plan.model_dump_json.return_value = '{"foo": "same"}'
+    mock_protocol._mock_revised_plan = MagicMock(return_value=repeated_plan)
+
+    next_state = await state.execute(mock_protocol, state_context)
+
+    assert next_state == ConsensusState.ESCALATION
+    assert state_context.error == "Consensus deadlock: same plan generated twice."
+
+
+@pytest.mark.asyncio
+async def test_round_exhaustion_high_sif_rejects(mock_protocol, state_context):
+    """max_rounds=1 with SIF>=0.85 → ABORTED (auto-reject)."""
+    state = RevisionState()
+    mock_protocol.config.max_consensus_rounds = 1
+    state_context.round_num = 2  # past max
+    state_context.sif_score = 0.9
+    state_context.plan = MagicMock()
+    state_context.reports = []
+
+    next_state = await state.execute(mock_protocol, state_context)
+
+    assert next_state == ConsensusState.ABORTED
+    assert state_context.decision_is_final is True
+    assert state_context.decision_result.decision == ConsensusDecision.REJECT
+    assert "Max rounds" in state_context.error
+
+
+@pytest.mark.asyncio
+async def test_round_exhaustion_moderate_sif_escalates(mock_protocol, state_context):
+    """max_rounds=1 with 0.3<=SIF<0.85 → ESCALATION."""
+    state = RevisionState()
+    mock_protocol.config.max_consensus_rounds = 1
+    state_context.round_num = 2
+    state_context.sif_score = 0.5
+    state_context.plan = MagicMock()
+    state_context.reports = []
+
+    next_state = await state.execute(mock_protocol, state_context)
+
+    assert next_state == ConsensusState.ESCALATION
+    assert state_context.decision_is_final is True
+    assert state_context.decision_result.decision == ConsensusDecision.ESCALATE
+
+
+@pytest.mark.asyncio
+async def test_round_exhaustion_low_sif_approves_with_monitoring(mock_protocol, state_context):
+    """max_rounds=1 with SIF<0.3 → SUCCESS (auto-approve with monitoring flag)."""
+    state = RevisionState()
+    mock_protocol.config.max_consensus_rounds = 1
+    state_context.round_num = 2
+    state_context.sif_score = 0.1
+    state_context.plan = MagicMock()
+    state_context.reports = []
+
+    next_state = await state.execute(mock_protocol, state_context)
+
+    assert next_state == ConsensusState.SUCCESS
+    assert state_context.decision_is_final is True
+    assert state_context.decision_result.decision == ConsensusDecision.APPROVE
+    assert "monitoring" in state_context.decision_result.arbiter_reasoning.lower()
+
+
+@pytest.mark.asyncio
+async def test_escalation_does_not_overwrite_final_decision(mock_protocol, state_context):
+    """EscalationState should NOT overwrite decision_result when decision_is_final=True."""
+    state = EscalationState()
+    state_context.decision_is_final = True
+    state_context.decision_result = ConsensusResult(
+        decision=ConsensusDecision.REJECT,
+        rounds_taken=2,
+        arbiter_reasoning="Max rounds exceeded",
+        human_alert_message="AUTO-REJECT",
+    )
+
+    next_state = await state.execute(mock_protocol, state_context)
+
+    assert next_state == ConsensusState.ESCALATION
+    # Decision should NOT have been overwritten
+    assert state_context.decision_result.decision == ConsensusDecision.REJECT
+    assert state_context.decision_result.arbiter_reasoning == "Max rounds exceeded"
+
+
+@pytest.mark.asyncio
+async def test_protocol_returns_prebuilt_result_for_aborted_terminal_state():
+    protocol = ConsensusProtocol(Config())
+
+    async def fake_run(ctx):
+        ctx.decision_result = ConsensusResult(
+            decision=ConsensusDecision.REJECT,
+            rounds_taken=3,
+            arbiter_reasoning="Max rounds exceeded for Tier 3.",
+            human_alert_message="AUTO-REJECT",
+        )
+        return ConsensusState.ABORTED
+
+    protocol.engine.run = fake_run
+
+    result = await protocol.arun("Test Synthesis")
+
+    assert result.decision == ConsensusDecision.REJECT
+    assert result.arbiter_reasoning == "Max rounds exceeded for Tier 3."

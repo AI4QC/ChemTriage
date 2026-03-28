@@ -45,12 +45,11 @@ class TestAnthropicTokenTracking:
         mock_client = AsyncMock()
         mock_client.messages.create = AsyncMock(return_value=mock_response)
 
-        with patch.object(agent, '_get_async_anthropic_client', return_value=mock_client):
-            with patch.object(agent, 'log'):
-                import asyncio
-                result = asyncio.run(agent._acall_anthropic_instance(
-                    "system", "user", "claude-3", 0.0, "fake-key"
-                ))
+        with patch.object(agent._llm, '_get_async_anthropic_client', return_value=mock_client):
+            import asyncio
+            result = asyncio.run(agent._llm._acall_anthropic_instance(
+                "system", "user", "claude-3", 0.0, "fake-key"
+            ))
 
         assert result == "test response"
         assert agent.total_prompt_tokens == 100

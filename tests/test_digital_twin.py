@@ -1,6 +1,9 @@
 import pytest
 import asyncio
 from chemconsensus.iot.digital_twin import DigitalTwin, LabState
+from chemconsensus.consensus.orchestrator import IoTOrchestrator
+from chemconsensus.config import Config
+from chemconsensus.models.schemas import EnvironmentContext
 from chemconsensus.models.schemas import SynthesisPlan, Reagent
 
 @pytest.mark.asyncio
@@ -34,6 +37,32 @@ async def test_dynamic_mass_influence():
     assert dt_small.current_state.temperature_c > dt_large.current_state.temperature_c
     print(f"Small mass T: {dt_small.current_state.temperature_c:.2f}")
     print(f"Large mass T: {dt_large.current_state.temperature_c:.2f}")
+
+@pytest.mark.asyncio
+async def test_latest_telemetry_exposes_legacy_and_normalized_keys():
+    dt = DigitalTwin()
+    telemetry = dt.get_latest_telemetry()
+
+    assert "temp" in telemetry
+    assert "temperature_c" in telemetry
+    assert telemetry["temp"] == telemetry["temperature_c"]
+    assert "pressure" in telemetry
+    assert "pressure_bar" in telemetry
+    assert telemetry["pressure"] == telemetry["pressure_bar"]
+
+
+@pytest.mark.asyncio
+async def test_iot_orchestrator_sync_state_accepts_digital_twin_telemetry():
+    orchestrator = IoTOrchestrator(Config())
+    environment = EnvironmentContext(temperature_celsius=25.0)
+
+    latest = await orchestrator.sync_state(environment, [])
+
+    assert "temperature_c" in latest
+    assert "pressure_bar" in latest
+    assert environment.temperature_celsius == latest["temperature_c"]
+    assert environment.pressure_bar == latest["pressure_bar"]
+    assert orchestrator.vitals.history
 
 @pytest.mark.asyncio
 async def test_mass_estimation_logic():

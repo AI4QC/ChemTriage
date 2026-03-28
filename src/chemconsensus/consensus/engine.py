@@ -57,41 +57,60 @@ class ConsensusState(Enum):
     ABORTED = auto()
 
 class StateContext:
-    """Shared context maintained during the consensus lifecycle."""
+    """Shared context maintained during the consensus lifecycle.
+
+    Fields are grouped by lifecycle phase:
+      Input       — immutable problem definition
+      Planning    — synthesis plan and agent selection
+      Review      — safety reports and physics evidence
+      Decision    — arbiter output and final result
+      Control     — round tracking and cost accounting
+      Linter      — plan-validation feedback loop
+    """
+
     def __init__(self, instruction: str, environment: Any, tier_model: str | None = None, tier_provider: Any | None = None):
+        # ── Input ───────────────────────────────────────────────
         self.instruction = instruction
         self.environment = environment
         self.tier_model = tier_model
         self.tier_provider = tier_provider
+
+        # ── Planning ────────────────────────────────────────────
         self.plan: Optional[Any] = None
         self.active_agents: Optional[Any] = None
         self.calibration: Optional[dict[str, Any]] = None
         self.reagent_cache: Optional[Any] = None
+
+        # ── Review ──────────────────────────────────────────────
         self.trajectory: list[dict[str, Any]] = []
         self.experimental_priors: dict[str, Any] | None = None
         self.reports: list[Any] = []
         self.combined_report: Optional[Any] = None
-        
+        self.physics_confidence: Optional[Any] = None
+        self.sif_score: float = 0.0
+
+        # ── Decision ────────────────────────────────────────────
         self.decision_result: Optional[ConsensusResult] = ConsensusResult(
             decision=ConsensusDecision.ESCALATE,
             rounds_taken=1,
             arbiter_reasoning="Consensus process initialized.",
             human_alert_message="Consensus loop started but no decision rendered yet."
         )
-        
-        self.round_num: int = 1
-        self.history: list[Any] = []
-        self.error: Optional[str] = None
-        self.sif_score: float = 0.0
-        self.actual_cost_usd: float = 0.0
-        self.physics_confidence: Optional[Any] = None
-        self.plan_history_hashes: set[str] = set()
-        self.linter_error: Optional[str] = None
-        self.linter_routing_flags: list[str] = []
         # Set to True only by _handle_max_rounds_exceeded / ArbitrationState when
         # a complete ConsensusResult (with safety_reports) has been built.
         # EscalationState checks this before deciding whether to overwrite.
         self.decision_is_final: bool = False
+        self.error: Optional[str] = None
+
+        # ── Control ─────────────────────────────────────────────
+        self.round_num: int = 1
+        self.history: list[Any] = []
+        self.actual_cost_usd: float = 0.0
+        self.plan_history_hashes: set[str] = set()
+
+        # ── Linter ──────────────────────────────────────────────
+        self.linter_error: Optional[str] = None
+        self.linter_routing_flags: list[str] = []
 
 class BaseState(ABC):
     """Abstract base for all consensus states."""
@@ -533,52 +552,15 @@ class ArbitrationState(BaseState):
                 await protocol_context.log("⚠ DETERMINISTIC GUARDRAIL TRIGGERED: OVERALL RISK CRITICAL", style="bold red")
                 decision = ConsensusDecision.ESCALATE
             
-            # Initialize decision_result if not exists
-            if state_context.decision_result is None:
-                from chemconsensus.models.schemas import ConsensusResult
-                state_context.decision_result = ConsensusResult(
-                    decision=decision,
-                    arbiter_reasoning=reasoning,
-                    human_alert_message=alert_msg,
-                    rounds_taken=state_context.round_num,
-                    physics_confidence=state_context.physics_confidence,
-                    final_plan=state_context.plan,
-                    safety_reports=state_context.reports,
-                    safety_scorecard=arb_result.safety_scorecard if hasattr(arb_result, 'safety_scorecard') else {},
-                    risk_entropy_score=arb_result.risk_entropy_score if hasattr(arb_result, 'risk_entropy_score') else 0.0,
-                    overall_confidence=state_context.combined_report.confidence_score if state_context.combined_report else 1.0,
-                    telemetry_history=state_context.trajectory,
-                    metadata={
-                        "priors": {
-                            "enthalpy_kcal_mol": state_context.trajectory[-1].get("enthalpy_kcal_mol", "N/A") if state_context.trajectory else "N/A",
-                            "radical_stability_score": state_context.trajectory[-1].get("radical_stability_score", "N/A") if state_context.trajectory else "N/A",
-                            "fidelity": "high" if state_context.physics_confidence and state_context.physics_confidence.overall_score > 0.7 else "low",
-                            "experimental": (state_context.experimental_priors.get("priors") or state_context.experimental_priors.get("extracted_parameters", {})) if state_context.experimental_priors else {}
-                        }
-                    }
-                )
-            else:
-                state_context.decision_result.decision = decision
-                state_context.decision_result.arbiter_reasoning = reasoning
-                state_context.decision_result.human_alert_message = alert_msg
-                state_context.decision_result.physics_confidence = state_context.physics_confidence
-                state_context.decision_result.rounds_taken = state_context.round_num
-                state_context.decision_result.final_plan = state_context.plan
-                state_context.decision_result.safety_reports = state_context.reports
-                state_context.decision_result.overall_confidence = state_context.combined_report.confidence_score if state_context.combined_report else 1.0
-                state_context.decision_result.telemetry_history = state_context.trajectory
-                state_context.decision_result.metadata = {
-                    "priors": {
-                        "enthalpy_kcal_mol": state_context.trajectory[-1].get("enthalpy_kcal_mol", "N/A") if state_context.trajectory else "N/A",
-                        "radical_stability_score": state_context.trajectory[-1].get("radical_stability_score", "N/A") if state_context.trajectory else "N/A",
-                        "fidelity": "high" if state_context.physics_confidence and state_context.physics_confidence.overall_score > 0.7 else "low",
-                        "experimental": (state_context.experimental_priors.get("priors") or state_context.experimental_priors.get("extracted_parameters", {})) if state_context.experimental_priors else {}
-                    }
-                }
-                if hasattr(arb_result, 'safety_scorecard'):
-                    state_context.decision_result.safety_scorecard = arb_result.safety_scorecard
-                if hasattr(arb_result, 'risk_entropy_score'):
-                    state_context.decision_result.risk_entropy_score = arb_result.risk_entropy_score
+            # Build (or overwrite) decision_result from shared builder
+            from chemconsensus.consensus.builder import build_consensus_result
+            state_context.decision_result = build_consensus_result(
+                decision=decision,
+                reasoning=reasoning,
+                alert_msg=alert_msg,
+                state_context=state_context,
+                arb_result=arb_result,
+            )
 
             state_context.decision_is_final = True
             if decision == ConsensusDecision.APPROVE:
@@ -614,12 +596,17 @@ class RevisionState(BaseState):
                     safety_report=state_context.combined_report,
                     revision_directive=state_context.decision_result.revision_directives if state_context.decision_result else None
                 )
+            previous_plan = state_context.plan
             state_context.plan = revised_plan
             import hashlib
             plan_str = state_context.plan.model_dump_json() if hasattr(state_context.plan, "model_dump_json") else str(state_context.plan)
             plan_hash = hashlib.sha256(plan_str.encode()).hexdigest()
+            previous_plan_str = previous_plan.model_dump_json() if hasattr(previous_plan, "model_dump_json") else str(previous_plan)
+            previous_plan_hash = hashlib.sha256(str(previous_plan_str).encode()).hexdigest()
             
             if hasattr(state_context, "plan_history_hashes"):
+                if previous_plan_str:
+                    state_context.plan_history_hashes.add(previous_plan_hash)
                 if plan_hash in state_context.plan_history_hashes:
                     await protocol_context.log("⚠️ DEADLOCK DETECTED: Plan hash repeated. Escalating to prevent infinite loop.", style="bold red")
                     state_context.error = "Consensus deadlock: same plan generated twice."
@@ -808,8 +795,15 @@ class EscalationState(BaseState):
 
         # Hardware Handshake & Notification: send results to IoT/notifier
         await protocol_context.log("Phase 6: Hardware Handshake & Notification", style="bold cyan")
-        await protocol_context.iot_orchestrator.emergency_shutdown()
-        await protocol_context.comms_manager.dispatch_escalation(state_context.decision_result)
+        import inspect
+
+        shutdown_result = protocol_context.iot_orchestrator.emergency_shutdown()
+        if inspect.isawaitable(shutdown_result):
+            await shutdown_result
+
+        dispatch_result = protocol_context.comms_manager.dispatch_escalation(state_context.decision_result)
+        if inspect.isawaitable(dispatch_result):
+            await dispatch_result
         
         return ConsensusState.ESCALATION
 

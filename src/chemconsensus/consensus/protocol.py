@@ -287,7 +287,7 @@ class ConsensusProtocol:
         state_context = StateContext(instruction, environment, tier_model=tier_model, tier_provider=tier_provider)
         final_state = await self.engine.run(state_context)
         
-        if final_state in [ConsensusState.SUCCESS, ConsensusState.ESCALATION]:
+        if final_state in [ConsensusState.SUCCESS, ConsensusState.ESCALATION, ConsensusState.ABORTED]:
             return state_context.decision_result
         
         return ConsensusResult(
@@ -471,4 +471,3 @@ class ConsensusProtocol:
 
 # Backward-compatible re-export
 from chemconsensus.consensus.evaluation import EvaluationEngine  # noqa: F401, E402
-

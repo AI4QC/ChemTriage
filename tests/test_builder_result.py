@@ -1,0 +1,59 @@
+from unittest.mock import MagicMock
+
+from chemconsensus.consensus.builder import build_consensus_result
+from chemconsensus.models.schemas import ConsensusDecision, PhysicsConfidence, RiskLevel
+
+
+def _make_state_context():
+    ctx = MagicMock()
+    ctx.round_num = 1
+    ctx.physics_confidence = PhysicsConfidence(overall_score=0.9)
+    ctx.reports = []
+    ctx.trajectory = []
+    ctx.experimental_priors = None
+    ctx.combined_report = MagicMock(confidence_score=0.8)
+    return ctx
+
+
+def test_build_consensus_result_coerces_dict_plan():
+    ctx = _make_state_context()
+    ctx.plan = {
+        "title": "Plan",
+        "objective": "Objective",
+        "steps": [],
+        "all_reagents": [],
+        "all_equipment": [],
+    }
+
+    result = build_consensus_result(
+        decision=ConsensusDecision.APPROVE,
+        reasoning="ok",
+        alert_msg="",
+        state_context=ctx,
+    )
+
+    assert result.final_plan is not None
+    assert result.final_plan.title == "Plan"
+
+
+def test_build_consensus_result_coerces_model_dump_plan():
+    ctx = _make_state_context()
+    plan_like = MagicMock()
+    plan_like.model_dump.return_value = {
+        "title": "Plan-like",
+        "objective": "Wrapped",
+        "steps": [],
+        "all_reagents": [],
+        "all_equipment": [],
+    }
+    ctx.plan = plan_like
+
+    result = build_consensus_result(
+        decision=ConsensusDecision.ESCALATE,
+        reasoning="wrapped",
+        alert_msg="alert",
+        state_context=ctx,
+    )
+
+    assert result.final_plan is not None
+    assert result.final_plan.title == "Plan-like"

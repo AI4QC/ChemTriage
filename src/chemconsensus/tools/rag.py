@@ -7,6 +7,10 @@ Two embedding subsystems coexist:
     ONNX DefaultEmbeddingFunction (MiniLM-L6-v2), built by ingest_safety_docs.py.
     Supports category-filtered queries, document deletion, and source auditing.
 
+**Embedding-space warning**: Legacy collections and safety_guidelines use
+different embedding models.  Cross-collection similarity scores are NOT
+directly comparable.  Always compare within the same embedding space.
+
 Public API for safety_guidelines:
   query_safety_guidelines(query, source_filter=) — semantic search with optional category filter
   add_document(path, source_tag=, category=)     — add PDF/JSON/text to the knowledge base
@@ -24,8 +28,9 @@ import os
 import pickle
 import platform
 import threading
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 try:
     import chromadb
@@ -49,6 +54,37 @@ except ImportError:
     BM25_AVAILABLE = False
 
 logger = logging.getLogger(__name__)
+
+_MAX_QUERY_LEN = 2000
+_MIN_QUERY_LEN = 3
+
+
+@dataclass
+class RAGResult:
+    """Structured return type for RAG retrieval with confidence metadata.
+
+    Backward-compatible with ``list[str]``: supports iteration, len(), bool(),
+    and indexing so existing callers (``for snippet in results``) keep working.
+    """
+
+    snippets: list[str] = field(default_factory=list)
+    confidence: float = 0.0
+    source_collection: str = ""
+    degraded: bool = False
+
+    # ── list-like protocol ──────────────────────────────────────
+    def __iter__(self) -> Iterator[str]:
+        return iter(self.snippets)
+
+    def __len__(self) -> int:
+        return len(self.snippets)
+
+    def __bool__(self) -> bool:
+        return bool(self.snippets)
+
+    def __getitem__(self, index: int | slice) -> str | list[str]:
+        return self.snippets[index]
+
 
 # ── Configuration ────────────────────────────────────────────────
 
@@ -81,6 +117,7 @@ def _find_project_root() -> Path:
 
 
 from chemconsensus.tools.physics_loader import physics_cfg
+from chemconsensus.errors import failure_registry, FailureEvent
 _ROOT_DIR = _find_project_root()
 _DATA_DIR = _ROOT_DIR / "data"
 _DB_DIR = _ROOT_DIR / "data" / "chroma_db"
@@ -166,6 +203,19 @@ _cached_client: Any | None = None
 _cached_collections: dict[str, Any] = {}
 _cached_bm25_data: dict[str, tuple[Any, list[str]]] = {}
 _init_lock = threading.RLock()  # Reentrant: _get_collection holds lock then calls _get_client/_get_ef
+
+
+def _coerce_positive_int(value: Any, default: int, *, name: str, minimum: int = 1) -> int:
+    """Normalize integer config knobs and fall back on invalid values."""
+    try:
+        coerced = int(value)
+    except (TypeError, ValueError):
+        logger.warning("%s must be an integer; got %r. Falling back to %d.", name, value, default)
+        return default
+    if coerced < minimum:
+        logger.warning("%s must be >= %d; got %d. Falling back to %d.", name, minimum, coerced, default)
+        return default
+    return coerced
 
 
 def _get_device() -> str:
@@ -295,19 +345,27 @@ def _load_documents(source_dir: Path) -> list[dict[str, Any]]:
         # Skip README and other non-content files
         if filepath.name.upper().startswith("README"):
             continue
-        if filepath.suffix in [".txt", ".md"]:
-            logger.info(f"Loading {filepath.suffix[1:].upper()} document: {filepath.name}")
-            text = filepath.read_text(encoding="utf-8")
-        elif filepath.suffix == ".pdf":
-            logger.info(f"Loading PDF document: {filepath.name}")
-            try:
-                import fitz  # type: ignore[import-untyped, import-not-found]
-                with fitz.open(str(filepath)) as doc:  # type: ignore
-                    text = "\n".join(page.get_text() for page in doc)  # type: ignore
-            except ImportError:
-                logger.warning(f"PyMuPDF (fitz) not installed. Skipping PDF: {filepath.name}")
+        try:
+            if filepath.suffix in [".txt", ".md"]:
+                logger.info(f"Loading {filepath.suffix[1:].upper()} document: {filepath.name}")
+                text = filepath.read_text(encoding="utf-8", errors="replace")
+            elif filepath.suffix == ".pdf":
+                logger.info(f"Loading PDF document: {filepath.name}")
+                try:
+                    import fitz  # type: ignore[import-untyped, import-not-found]
+                except ImportError:
+                    logger.warning(f"PyMuPDF (fitz) not installed. Skipping PDF: {filepath.name}")
+                    continue
+                try:
+                    with fitz.open(str(filepath)) as doc:  # type: ignore
+                        text = "\n".join(page.get_text() for page in doc)  # type: ignore
+                except Exception as exc:
+                    logger.warning(f"Failed to read PDF '{filepath.name}': {exc}")
+                    continue
+            else:
                 continue
-        else:
+        except OSError as exc:
+            logger.warning(f"Failed to read document '{filepath.name}': {exc}")
             continue
 
         chunks = _chunk_text(text)
@@ -439,36 +497,68 @@ def _get_safety_collection() -> Any:
             embedding_function=safety_ef,
             metadata={"hnsw:space": "cosine"},
         )
+        if collection.count() == 0:
+            logger.warning(
+                "safety_guidelines collection is empty. "
+                "Run `python scripts/ingest_safety_docs.py` to populate it."
+            )
         _cached_collections[collection_name] = collection
         return collection
 
 
 def search_manuals(
-    query: str, 
-    top_k: int | None = None, 
+    query: str,
+    top_k: int | None = None,
     collection_name: str = COLLECTION_MANUALS,
     rag_config: dict[str, Any] | None = None
-) -> list[str]:
-    """Search a collection for relevant snippets using Hybrid RAG (Vector + BM25)."""
-    
+) -> RAGResult:
+    """Search a collection for relevant snippets using Hybrid RAG (Vector + BM25).
+
+    Returns a :class:`RAGResult` with confidence scoring.  The result is
+    backward-compatible with ``list[str]`` (supports iteration, len, bool).
+    """
+    empty = RAGResult(source_collection=collection_name)
+
     if not query or not query.strip():
         logger.warning("search_manuals called with empty query — returning [].")
-        return []
+        return empty
+
+    query = query.strip()
+    if len(query) < _MIN_QUERY_LEN:
+        return empty
+    if len(query) > _MAX_QUERY_LEN:
+        logger.warning("search_manuals query truncated from %d to %d chars.", len(query), _MAX_QUERY_LEN)
+        query = query[:_MAX_QUERY_LEN]
 
     if rag_config is None:
         rag_config = {}
 
-    t_k: int = int(top_k if top_k is not None else rag_config.get("top_k", _TOP_K))
-    k_rrf: int = int(rag_config.get("rrf_k", _RRF_K))
+    degraded = False
+    t_k = _coerce_positive_int(
+        top_k if top_k is not None else rag_config.get("top_k", _TOP_K),
+        _TOP_K,
+        name="top_k",
+    )
+    k_rrf = _coerce_positive_int(
+        rag_config.get("rrf_k", _RRF_K),
+        _RRF_K,
+        name="rrf_k",
+    )
     try:
         collection = _get_collection(collection_name)
     except Exception as exc:
         logger.warning(f"Chroma connection failed for {collection_name}: {exc}")
-        return []
+        failure_registry.record(FailureEvent(
+            module="rag", function="search_manuals",
+            error_type=type(exc).__name__,
+            message=f"Chroma connection failed for {collection_name}: {exc}",
+            fallback_used="empty_list",
+        ))
+        return RAGResult(source_collection=collection_name, degraded=True)
 
     if collection.count() == 0:
         logger.warning(f"Chroma collection '{collection_name}' is empty.")
-        return []
+        return empty
 
     # 1. Semantic (Vector) Search
     vector_results_ids = []
@@ -480,7 +570,14 @@ def search_manuals(
         if results and "ids" in results and results["ids"]:
             vector_results_ids = results["ids"][0]
     except Exception as exc:
+        degraded = True
         logger.warning(f"Semantic search failed for {collection_name}: {exc}")
+        failure_registry.record(FailureEvent(
+            module="rag", function="search_manuals.semantic",
+            error_type=type(exc).__name__,
+            message=f"Vector search degraded for {collection_name}: {exc}",
+            fallback_used="bm25_only",
+        ))
 
     # 2. Keyword (BM25) Search
     bm25_results_ids = []
@@ -492,7 +589,14 @@ def search_manuals(
             top_n = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:t_k * 2]
             bm25_results_ids = [bm25_ids[i] for i in top_n if scores[i] > 0.0]
         except Exception as exc:
+            degraded = True
             logger.warning(f"BM25 search failed for {collection_name}: {exc}")
+            failure_registry.record(FailureEvent(
+                module="rag", function="search_manuals.bm25",
+                error_type=type(exc).__name__,
+                message=f"BM25 search degraded for {collection_name}: {exc}",
+                fallback_used="semantic_only",
+            ))
 
     # 3. Reciprocal Rank Fusion (RRF)
     rrf_scores: dict[str, float] = {}
@@ -504,19 +608,30 @@ def search_manuals(
     final_top_k_ids = sorted_ids[:t_k]
 
     if not final_top_k_ids:
-        return []
+        return RAGResult(source_collection=collection_name, degraded=degraded)
+
+    # Confidence: normalize top RRF score against theoretical max (rank-1 in both lists)
+    max_possible_rrf = 2.0 / (k_rrf + 1)
+    top_rrf_score = rrf_scores[final_top_k_ids[0]]
+    confidence = min(1.0, top_rrf_score / max_possible_rrf) if max_possible_rrf > 0 else 0.0
 
     # 4. Fetch documents
     try:
         fetched = collection.get(ids=final_top_k_ids, include=["documents", "metadatas"])
     except Exception as exc:
         logger.warning(f"Failed to fetch documents from {collection_name}: {exc}")
-        return []
+        failure_registry.record(FailureEvent(
+            module="rag", function="search_manuals.fetch",
+            error_type=type(exc).__name__,
+            message=f"Document fetch failed for {collection_name}: {exc}",
+            fallback_used="empty_list",
+        ))
+        return RAGResult(source_collection=collection_name, degraded=True)
 
     fetched_docs = fetched.get("documents", [])
     fetched_metas = fetched.get("metadatas", [])
     if not fetched_docs:
-        return []
+        return RAGResult(source_collection=collection_name, degraded=degraded)
 
     id_to_doc = {doc_id: doc for doc_id, doc in zip(fetched.get("ids", []), fetched_docs)}
     id_to_meta = {doc_id: meta for doc_id, meta in zip(fetched.get("ids", []), fetched_metas)}
@@ -529,7 +644,12 @@ def search_manuals(
             source = meta.get("source", "unknown") if isinstance(meta, dict) else "unknown"
             snippets.append(f"[{source}] {doc}")
 
-    return snippets
+    return RAGResult(
+        snippets=snippets,
+        confidence=round(confidence, 3),
+        source_collection=collection_name,
+        degraded=degraded,
+    )
 
 
 def query_safety_guidelines(
@@ -559,6 +679,7 @@ def query_safety_guidelines(
             f"Must be one of {SAFETY_CATEGORIES}. Ignoring filter."
         )
         source_filter = None
+    n_results = _coerce_positive_int(n_results, 5, name="n_results")
 
     try:
         collection = _get_safety_collection()
@@ -578,6 +699,12 @@ def query_safety_guidelines(
         return snippets
     except Exception as exc:
         logger.warning(f"safety_guidelines query failed: {exc}")
+        failure_registry.record(FailureEvent(
+            module="rag", function="query_safety_guidelines",
+            error_type=type(exc).__name__,
+            message=str(exc),
+            fallback_used="empty_list",
+        ))
         return []
 
 
@@ -729,6 +856,12 @@ def list_sources() -> list[dict[str, Any]]:
         collection = _get_safety_collection()
     except Exception as exc:
         logger.error(f"Cannot access safety_guidelines: {exc}")
+        failure_registry.record(FailureEvent(
+            module="rag", function="list_sources",
+            error_type=type(exc).__name__,
+            message=str(exc),
+            fallback_used="empty_list",
+        ))
         return []
 
     if collection.count() == 0:
@@ -739,6 +872,12 @@ def list_sources() -> list[dict[str, Any]]:
         metadatas = all_meta.get("metadatas", [])
     except Exception as exc:
         logger.error(f"Failed to retrieve metadata: {exc}")
+        failure_registry.record(FailureEvent(
+            module="rag", function="list_sources.get_metadata",
+            error_type=type(exc).__name__,
+            message=str(exc),
+            fallback_used="empty_list",
+        ))
         return []
 
     from collections import Counter
@@ -753,5 +892,4 @@ def list_sources() -> list[dict[str, Any]]:
         {"source": src, "category": cat, "count": cnt}
         for (src, cat), cnt in sorted(source_category_counts.items())
     ]
-
 

@@ -55,16 +55,21 @@ class IoTOrchestrator:
             actual_temp=environment.temperature_celsius,
             dt_seconds=1.0
         )
+
+        latest_temp = latest.get("temperature_c", latest.get("temp"))
+        latest_pressure = latest.get("pressure_bar", latest.get("pressure"))
+        if latest_temp is None or latest_pressure is None:
+            raise KeyError("DigitalTwin telemetry missing temperature/pressure fields")
         
         # Update environment context with latest simulated/sensed values
         environment.spatial_status = latest.get("spatial_status", environment.spatial_status)
-        environment.temperature_celsius = latest["temperature_c"]
-        environment.pressure_bar = latest["pressure_bar"]
+        environment.temperature_celsius = latest_temp
+        environment.pressure_bar = latest_pressure
         
         # Phase 4: Hardware Health Sentinel Cross-Validation
         telemetry_obj = Telemetry(
-            temperature_c=latest["temperature_c"],
-            pressure_bar=latest["pressure_bar"],
+            temperature_c=latest_temp,
+            pressure_bar=latest_pressure,
             status=latest["status"],
             sensor_entropy=latest.get("sensor_entropy", 0.0),
             spatial_status=latest.get("spatial_status", {}),
@@ -114,7 +119,7 @@ class IoTOrchestrator:
         """Trigger global emergency shutdown via gateway (Two-Phase Commit)."""
         logger.error("Initiating Two-Phase Commit Emergency Shutdown...")
         if self.iot_gateway:
-            self.iot_gateway.emergency_shutdown(location_id="all")
+            self.iot_gateway.emergency_shutdown(target="all")
             # Phase 2: Wait for physical hardware ACK
             confirmed = await self.confirm_hardware_state()
             if not confirmed:

@@ -89,7 +89,8 @@ class ProtocolBuilder:
         )
 
 from dataclasses import dataclass
-from chemconsensus.models.schemas import RiskLevel, SafetyReport
+from typing import Optional
+from chemconsensus.models.schemas import RiskLevel, SafetyReport, ConsensusResult, ConsensusDecision
 
 @dataclass
 class SafetyScoreCard:
@@ -126,3 +127,79 @@ class SafetyScoreCard:
             
         return True, f"Deterministic check passed. Score: {total_score}/{self.max_total_score}."
 
+
+def _build_priors_metadata(state_context: Any) -> dict[str, Any]:
+    """Extract physics/experimental priors from StateContext into metadata dict."""
+    trajectory = getattr(state_context, "trajectory", None) or []
+    physics_confidence = getattr(state_context, "physics_confidence", None)
+    experimental_priors = getattr(state_context, "experimental_priors", None)
+
+    last_step = trajectory[-1] if trajectory else {}
+    return {
+        "priors": {
+            "enthalpy_kcal_mol": last_step.get("enthalpy_kcal_mol", "N/A"),
+            "radical_stability_score": last_step.get("radical_stability_score", "N/A"),
+            "fidelity": "high" if physics_confidence and physics_confidence.overall_score > 0.7 else "low",
+            "experimental": (
+                (experimental_priors.get("priors") or experimental_priors.get("extracted_parameters", {}))
+                if experimental_priors else {}
+            ),
+        }
+    }
+
+
+def build_consensus_result(
+    decision: ConsensusDecision,
+    reasoning: str,
+    alert_msg: str,
+    state_context: Any,
+    arb_result: Optional[ConsensusResult] = None,
+) -> ConsensusResult:
+    """Build a ConsensusResult from ArbitrationState context, eliminating duplication."""
+    from chemconsensus.models.schemas import SynthesisPlan
+
+    combined = getattr(state_context, "combined_report", None)
+    raw_plan = state_context.plan
+    plan: SynthesisPlan | None
+    if isinstance(raw_plan, SynthesisPlan):
+        plan = raw_plan
+    else:
+        candidate = raw_plan
+        if raw_plan is not None and hasattr(raw_plan, "model_dump"):
+            try:
+                candidate = raw_plan.model_dump(exclude={"raw_response"})
+            except TypeError:
+                candidate = raw_plan.model_dump()
+            except Exception:
+                candidate = raw_plan
+
+        if isinstance(candidate, dict):
+            try:
+                plan = SynthesisPlan.model_validate(candidate)
+            except Exception:
+                logger.warning(
+                    "build_consensus_result: failed to coerce plan from %s, passing None",
+                    type(raw_plan).__name__,
+                )
+                plan = None
+        else:
+            if raw_plan is not None:
+                logger.warning(
+                    "build_consensus_result: plan has unexpected type %s, passing None",
+                    type(raw_plan).__name__,
+                )
+            plan = None
+    return ConsensusResult(
+        decision=decision,
+        arbiter_reasoning=reasoning,
+        human_alert_message=alert_msg,
+        rounds_taken=state_context.round_num,
+        physics_confidence=state_context.physics_confidence,
+        final_plan=plan,
+        safety_reports=state_context.reports,
+        safety_scorecard=getattr(arb_result, "safety_scorecard", {}) if arb_result else {},
+        risk_entropy_score=getattr(arb_result, "risk_entropy_score", 0.0) if arb_result else 0.0,
+        overall_confidence=combined.confidence_score if combined else 1.0,
+        telemetry_history=state_context.trajectory,
+        metadata=_build_priors_metadata(state_context),
+    )

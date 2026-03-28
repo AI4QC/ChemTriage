@@ -70,11 +70,16 @@ class ConfigHub:
         return self.validated_config
 
     def _deep_merge(self, base: Dict[str, Any], update: Dict[str, Any]) -> None:
-        """Deeply merge update dict into base dict."""
+        """Deeply merge update dict into base dict, logging scalar overrides."""
         for key, value in update.items():
             if key in base and isinstance(base[key], dict) and isinstance(value, dict):
                 self._deep_merge(base[key], value)
             else:
+                if key in base and base[key] != value and not isinstance(base[key], dict):
+                    logger.info(
+                        "Config override: '%s' changed from %r to %r",
+                        key, base[key], value,
+                    )
                 base[key] = value
 
     def export_to_yaml(self, target_file: Path) -> None:
