@@ -123,3 +123,23 @@ class TestPlannerAgent:
 
         assert isinstance(plan, SynthesisPlan)
         assert plan.title == "Synthesis of Aspirin"
+
+
+# ── Parametrized scenario tests ──────────────────────────────────
+
+from tests.fixtures.chemical_scenarios import SCENARIOS, SCENARIO_IDS
+
+
+@pytest.mark.parametrize("scenario", SCENARIOS, ids=SCENARIO_IDS)
+class TestPlannerScenarios:
+    """Verify PlannerAgent can generate plans for diverse risk-tier scenarios."""
+
+    @patch.object(PlannerAgent, "acall_llm", return_value=MOCK_PLAN_JSON)
+    @pytest.mark.asyncio
+    async def test_generates_plan_for_scenario(self, mock_call: MagicMock, scenario) -> None:
+        config = Config(api_key="test-key", planner_model="gpt-4o")
+        agent = PlannerAgent(config)
+        plan = await agent.arun(scenario.instruction)
+        assert isinstance(plan, SynthesisPlan)
+        assert plan.title  # non-empty title
+        assert len(plan.steps) > 0

@@ -3,7 +3,7 @@ from unittest.mock import AsyncMock, patch, MagicMock
 from chemconsensus.consensus.engine import PlanningState, ReviewState, ArbitrationState, RevisionState, EscalationState, ConsensusState
 from chemconsensus.consensus.protocol import StateContext, ConsensusProtocol
 from chemconsensus.config import Config
-from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult, RiskLevel
+from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult, RiskLevel, SafetyReport, SafetyIssue
 
 @pytest.fixture
 def mock_protocol():
@@ -232,3 +232,136 @@ async def test_protocol_returns_prebuilt_result_for_aborted_terminal_state():
 
     assert result.decision == ConsensusDecision.REJECT
     assert result.arbiter_reasoning == "Max rounds exceeded for Tier 3."
+
+
+# ── Decision normalization tests ─────────────────────────────────
+
+
+@pytest.mark.asyncio
+async def test_arbitration_invalid_string_decision_defaults_to_escalate(mock_protocol, state_context):
+    """When arbiter returns an invalid string decision, it should default to ESCALATE."""
+    state = ArbitrationState()
+
+    state_context.combined_report = MagicMock()
+    state_context.combined_report.overall_risk = RiskLevel.LOW
+    state_context.plan = MagicMock()
+
+    mock_protocol._check_hard_constraints.return_value = None
+
+    with patch("chemconsensus.mock.MockLLM") as mock_llm:
+        mock_llm.generate_arbiter_decision.return_value = "{}"
+        mock_protocol.arbiter.parse_json_response.return_value = {
+            "decision": "maybe_approve",  # Invalid enum value
+            "arbiter_reasoning": "Looks okay",
+            "human_alert_message": "Alert"
+        }
+        mock_protocol._apply_trust_weighted_arbitration.return_value = (
+            ConsensusDecision.ESCALATE, "Invalid decision normalized", "Alert"
+        )
+
+        next_state = await state.execute(mock_protocol, state_context)
+
+    assert next_state == ConsensusState.ESCALATION
+
+
+@pytest.mark.asyncio
+async def test_arbitration_none_decision_defaults_to_escalate(mock_protocol, state_context):
+    """When arbiter returns None as decision, it should default to ESCALATE."""
+    state = ArbitrationState()
+
+    state_context.combined_report = MagicMock()
+    state_context.combined_report.overall_risk = RiskLevel.LOW
+    state_context.plan = MagicMock()
+
+    mock_protocol._check_hard_constraints.return_value = None
+
+    with patch("chemconsensus.mock.MockLLM") as mock_llm:
+        mock_llm.generate_arbiter_decision.return_value = "{}"
+        mock_protocol.arbiter.parse_json_response.return_value = {
+            "decision": None,  # None — not string, not ConsensusDecision
+            "arbiter_reasoning": "Looks okay",
+            "human_alert_message": "Alert"
+        }
+        mock_protocol._apply_trust_weighted_arbitration.return_value = (
+            ConsensusDecision.ESCALATE, "Invalid decision normalized", "Alert"
+        )
+
+        next_state = await state.execute(mock_protocol, state_context)
+
+    assert next_state == ConsensusState.ESCALATION
+
+
+# ── DecisionEngine agent_name=None test ──────────────────────────
+
+
+def test_decision_engine_handles_none_agent_name():
+    """DecisionEngine should not crash when sub_report.agent_name is None.
+
+    Pydantic SafetyReport enforces agent_name as str, but external or mocked
+    sub-reports (e.g. from plugins) could bypass validation.
+    """
+    from chemconsensus.consensus.decision import DecisionEngine
+
+    engine = DecisionEngine(physics_config={})
+
+    # Use MagicMock to bypass Pydantic validation and simulate a malformed sub_report
+    sub_report = MagicMock()
+    sub_report.agent_name = None
+    sub_report.agent_key = None  # also unset
+    sub_report.overall_risk = RiskLevel.CRITICAL
+
+    merged = MagicMock()
+    merged.sub_reports = [sub_report]
+    merged.confidence_score = 0.9
+    merged.overall_risk = RiskLevel.LOW
+    merged.issues = []
+
+    # Should not raise AttributeError
+    decision, reasoning, alert = engine.apply_twa(
+        decision=ConsensusDecision.APPROVE,
+        reasoning="Looks good",
+        alert_msg="No alert",
+        merged_report=merged,
+        weighted_confidence=0.9,
+    )
+    # agent_name is None → normalizes to "unknown", doesn't match redline experts
+    assert decision == ConsensusDecision.APPROVE
+
+
+# ── Round exhaustion with non-empty reports ──────────────────────
+
+
+@pytest.mark.asyncio
+async def test_round_exhaustion_populates_disagreement_points(mock_protocol, state_context):
+    """Round exhaustion should extract disagreement points from actual reports."""
+    from chemconsensus.models.schemas import SafetyIssue
+
+    state = RevisionState()
+    mock_protocol.config.max_consensus_rounds = 1
+    state_context.round_num = 2
+    state_context.sif_score = 0.5  # moderate → ESCALATE
+    state_context.plan = MagicMock()
+
+    # Provide real reports with issues
+    real_report = SafetyReport(
+        agent_name="toxicologist",
+        overall_risk=RiskLevel.HIGH,
+        is_safe=False,
+        summary="Toxic reagent detected",
+        issues=[
+            SafetyIssue(
+                description="Acute toxicity risk from reagent X",
+                risk_level=RiskLevel.HIGH,
+                recommendation="Use lower concentration",
+                agent_source="toxicologist",
+            )
+        ]
+    )
+    state_context.reports = [real_report]
+
+    next_state = await state.execute(mock_protocol, state_context)
+
+    assert next_state == ConsensusState.ESCALATION
+    result = state_context.decision_result
+    assert len(result.disagreement_points) > 0
+    assert "toxicologist" in result.disagreement_points[0]

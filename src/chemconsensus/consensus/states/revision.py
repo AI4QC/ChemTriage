@@ -1,0 +1,152 @@
+"""RevisionState — Phase 4 plan revision with deadlock detection."""
+
+import hashlib
+import logging
+from typing import Any
+
+from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult, RiskLevel
+from chemconsensus.consensus.states.base import BaseState, ConsensusState, StateContext
+
+logger = logging.getLogger(__name__)
+
+
+class RevisionState(BaseState):
+    async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
+        from chemconsensus.telemetry import get_tracer
+        tracer = get_tracer("chemconsensus.engine")
+
+        with tracer.start_as_current_span("RevisionState.execute") as span:
+            span.set_attribute("round", state_context.round_num)
+            await protocol_context.log(f"Phase 4: Plan Revision (Round {state_context.round_num})", style="bold yellow")
+        try:
+            state_context.round_num += 1
+            if state_context.round_num > protocol_context.config.max_consensus_rounds:
+                return self._handle_max_rounds_exceeded(state_context, protocol_context)
+
+            # Revision logic
+            if protocol_context.demo_mode:
+                revised_plan = protocol_context._mock_revised_plan(state_context.instruction)
+            else:
+                revised_plan = await protocol_context.planner.arevise(
+                    previous_plan=state_context.plan,
+                    safety_report=state_context.combined_report,
+                    revision_directive=state_context.decision_result.revision_directives if state_context.decision_result else None
+                )
+            previous_plan = state_context.plan
+            state_context.plan = revised_plan
+            plan_str = state_context.plan.model_dump_json() if hasattr(state_context.plan, "model_dump_json") else str(state_context.plan)
+            plan_hash = hashlib.sha256(plan_str.encode()).hexdigest()
+            previous_plan_str = previous_plan.model_dump_json() if hasattr(previous_plan, "model_dump_json") else str(previous_plan)
+            previous_plan_hash = hashlib.sha256(str(previous_plan_str).encode()).hexdigest()
+
+            if hasattr(state_context, "plan_history_hashes"):
+                if previous_plan_str:
+                    state_context.plan_history_hashes.add(previous_plan_hash)
+                if plan_hash in state_context.plan_history_hashes:
+                    await protocol_context.log("DEADLOCK DETECTED: Plan hash repeated. Escalating to prevent infinite loop.", style="bold red")
+                    state_context.error = "Consensus deadlock: same plan generated twice."
+                    return ConsensusState.ESCALATION
+                state_context.plan_history_hashes.add(plan_hash)
+            else:
+                state_context.plan_history_hashes = {plan_hash}
+
+            return ConsensusState.REVIEW
+        except Exception as e:
+            logger.exception("Plan revision failed")
+            state_context.error = f"Revision failed: {e}"
+            return ConsensusState.ESCALATION
+
+    def _handle_max_rounds_exceeded(self, state_context: StateContext, protocol_context: Any) -> ConsensusState:
+        """Risk-stratified response when consensus fails to converge within max rounds.
+
+        Tier 3 (SIF >= 0.85): auto-reject — missing consensus on high-risk synthesis is itself
+        a danger signal. Type II error (missing a hazard) outweighs Type I (blocking a safe run).
+
+        Tier 2 (0.3 <= SIF < 0.85): escalate to human with a structured disagreement summary so
+        reviewers can make an informed decision quickly.
+
+        Tier 1/0 (SIF < 0.3): approve with a monitoring flag — over-blocking benign experiments
+        destroys usability without meaningful safety gain.
+        """
+        sif = state_context.sif_score
+        rounds = protocol_context.config.max_consensus_rounds
+        disagreement_points, data_gaps = self._build_escalation_summary(state_context.reports)
+
+        if sif >= 0.85:
+            state_context.error = (
+                f"Max rounds ({rounds}) exceeded for high-risk synthesis (SIF={sif:.2f}). "
+                "Auto-rejecting: unresolved consensus on Tier 3 plan is itself a safety signal."
+            )
+            state_context.decision_result = ConsensusResult(
+                decision=ConsensusDecision.REJECT,
+                rounds_taken=state_context.round_num,
+                arbiter_reasoning=state_context.error,
+                safety_reports=state_context.reports or [],
+                human_alert_message=(
+                    f"TIER 3 AUTO-REJECT | SIF={sif:.2f} | "
+                    f"Agreed risks: {disagreement_points[:2]} | "
+                    f"Missing data: {data_gaps[:2]}"
+                ),
+                disagreement_points=disagreement_points,
+                data_gaps=data_gaps,
+            )
+            state_context.decision_is_final = True
+            return ConsensusState.ABORTED
+
+        if sif >= 0.3:
+            state_context.error = (
+                f"Max rounds ({rounds}) exceeded for moderate-risk synthesis (SIF={sif:.2f}). "
+                "Escalating to human with structured disagreement summary."
+            )
+            state_context.decision_result = ConsensusResult(
+                decision=ConsensusDecision.ESCALATE,
+                rounds_taken=state_context.round_num,
+                arbiter_reasoning=state_context.error,
+                safety_reports=state_context.reports or [],
+                human_alert_message=(
+                    f"ESCALATION | SIF={sif:.2f} | "
+                    f"{state_context.error} | "
+                    f"Disputed: {'; '.join(disagreement_points) or 'see reports'} | "
+                    f"Data needed: {'; '.join(data_gaps) or 'none identified'}"
+                ),
+                disagreement_points=disagreement_points,
+                data_gaps=data_gaps,
+            )
+            state_context.decision_is_final = True
+            return ConsensusState.ESCALATION
+
+        # Tier 0/1: low-risk, approve with monitoring flag
+        state_context.decision_result = ConsensusResult(
+            decision=ConsensusDecision.APPROVE,
+            rounds_taken=state_context.round_num,
+            arbiter_reasoning=(
+                f"Max rounds ({rounds}) exceeded for low-risk synthesis (SIF={sif:.2f}). "
+                "Approved with enhanced monitoring flag."
+            ),
+            safety_reports=state_context.reports or [],
+            human_alert_message=f"LOW-RISK AUTO-APPROVE | SIF={sif:.2f} | Enhanced monitoring recommended.",
+            disagreement_points=disagreement_points,
+            data_gaps=data_gaps,
+        )
+        state_context.decision_is_final = True
+        return ConsensusState.SUCCESS
+
+    @staticmethod
+    def _build_escalation_summary(reports: list) -> tuple[list[str], list[str]]:
+        """Extract disagreement points and data gaps from agent safety reports."""
+        disagreement_points: list[str] = []
+        data_gaps: list[str] = []
+
+        risk_votes: dict[str, list[str]] = {}
+        for report in reports:
+            risk_key = getattr(report, "overall_risk", RiskLevel.LOW)
+            agent_name = getattr(report, "agent_name", "unknown")
+            risk_votes.setdefault(str(risk_key), []).append(agent_name)
+            for issue in getattr(report, "issues", []):
+                desc = getattr(issue, "description", "")
+                if "not found" in desc.lower() or "unavailable" in desc.lower() or "missing" in desc.lower():
+                    data_gaps.append(desc[:120])
+                elif getattr(issue, "risk_level", None) in (RiskLevel.HIGH, RiskLevel.CRITICAL):
+                    disagreement_points.append(f"{agent_name}: {desc[:100]}")
+
+        return disagreement_points[:5], data_gaps[:5]

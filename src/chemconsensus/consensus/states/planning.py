@@ -1,0 +1,136 @@
+"""PlanningState — Phase 1 of the consensus cycle."""
+
+import asyncio
+import logging
+from typing import Any
+
+from chemconsensus.tools.semantic_cache import cache_instance
+from chemconsensus.consensus.states.base import BaseState, ConsensusState, StateContext
+
+logger = logging.getLogger(__name__)
+
+
+class PlanningState(BaseState):
+    async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
+        from chemconsensus.telemetry import get_tracer
+        tracer = get_tracer("chemconsensus.engine")
+
+        with tracer.start_as_current_span("PlanningState.execute") as span:
+            span.set_attribute("round", state_context.round_num)
+            await protocol_context.log("Phase 1: Planning & Dynamic Routing", style="bold cyan")
+        try:
+            if state_context.round_num == 1:
+                # Local Linter Retries (Self-Correction without Arbitration Overhead)
+                max_linter_retries = int(getattr(protocol_context.config, "max_linter_retries", 2))
+                linter_attempts = 0
+
+                while linter_attempts <= max_linter_retries:
+                    if protocol_context.demo_mode:
+                        state_context.plan = protocol_context._mock_plan(state_context.instruction)
+                    else:
+                        if isinstance(state_context.instruction, str):
+                            # Pass linter feedback if we are retrying
+                            prompt = state_context.instruction
+                            if linter_attempts > 0 and getattr(state_context, 'linter_error', None):
+                                prompt += f"\n\n[SYSTEM REJECTION: Your previous plan failed chemical sanity checks. You MUST fix this error: {state_context.linter_error}]"
+                            state_context.plan = await protocol_context.planner.arun(prompt, model=state_context.tier_model)
+                        else:
+                            state_context.plan = state_context.instruction
+
+                    # --- Pre-Review Fast Fail (Sanity Linter) ---
+                    from chemconsensus.tools.linter import SanityLinter
+                    linter = SanityLinter(protocol_context.config)
+                    is_valid, error_reason, routing_flags = linter.validate_plan(state_context.plan)
+
+                    if not is_valid:
+                        await protocol_context.log(f"Sanity Linter Veto: {error_reason}", style="bold red blink")
+                        state_context.linter_error = error_reason
+                        linter_attempts = int(linter_attempts) + 1
+
+                        if linter_attempts > max_linter_retries:
+                            state_context.error = f"Sanity Linter Hard Abort: LLM failed to generate a chemically valid plan after {max_linter_retries} retries. Last error: {error_reason}"
+                            return ConsensusState.ESCALATION
+                        else:
+                            await protocol_context.log("Fast-Fail triggered. Forcing Planner Self-Correction...", style="bold yellow")
+                            continue  # Retry planner generation immediately
+
+                    # Store any hard-routing flags for the Router
+                    state_context.linter_routing_flags = routing_flags
+                    break  # Linter passed, exit the retry loop
+
+            # Dynamic orchestration: route to available agents and activate committee
+            await protocol_context.log("Phase 1.5: IoT & Hardware Orchestration", style="bold cyan")
+            if protocol_context.demo_mode:
+                from chemconsensus.models.schemas import ActiveAgents
+                state_context.active_agents = ActiveAgents(
+                    activated_experts=[
+                        "toxicologist",
+                        "fire_safety",
+                        "chemical_engineer",
+                        "logistics_manager"
+                    ],
+                    reasoning="DEMO MODE: Activating full standard safety committee."
+                )
+            else:
+                # Add linter flags into environment so router can use them
+                if getattr(state_context, 'linter_routing_flags', None):
+                    if not hasattr(state_context.environment, "additional_constraints"):
+                        state_context.environment.additional_constraints = []
+                    for flag in state_context.linter_routing_flags:
+                        flag_constraint = f"LINTER_HARD_ROUTE:{flag}"
+                        if flag_constraint not in state_context.environment.additional_constraints:
+                            state_context.environment.additional_constraints.append(flag_constraint)
+                override_experts = getattr(protocol_context.config, "override_active_experts", None)
+                if override_experts is not None:
+                    from chemconsensus.models.schemas import ActiveAgents as _ActiveAgents
+                    state_context.active_agents = _ActiveAgents(
+                        activated_experts=list(override_experts),
+                        is_fast_path=False,
+                        sif_score=0.5,
+                        reasoning=f"Ablation override: forced experts {override_experts}",
+                    )
+                    state_context.sif_score = 0.5
+                else:
+                    state_context.active_agents = await protocol_context.router.arun(state_context.plan, state_context.environment, model=state_context.tier_model)
+                    state_context.sif_score = state_context.active_agents.sif_score
+
+                # Unknown-reagent conservative override
+                if state_context.plan and state_context.plan.all_reagents and protocol_context.reagent_cache:
+                    reagent_names_for_check = [r.name for r in state_context.plan.all_reagents]
+                    await asyncio.to_thread(protocol_context.reagent_cache.prefetch, reagent_names_for_check)
+                    state_context.reagent_cache = protocol_context.reagent_cache
+                    unknown_reagents = [
+                        name for name in reagent_names_for_check
+                        if (cached := protocol_context.reagent_cache.get_cached(name)) is not None
+                        and cached.search_chain_exhausted
+                    ]
+                    if unknown_reagents:
+                        state_context.sif_score = max(state_context.sif_score, 0.85)
+                        state_context.active_agents.sif_score = state_context.sif_score
+                        await protocol_context.log(
+                            f"Unknown reagents (all PubChem variants failed): {unknown_reagents}. "
+                            f"SIF overridden to {state_context.sif_score:.2f} (Tier 3 conservative default).",
+                            style="bold yellow"
+                        )
+
+            # --- Phase 1.9: Semantic Cache Check ---
+            if cache_instance.simulator is None:
+                cache_instance.simulator = protocol_context.simulator
+
+            cached_result = cache_instance.get_result(state_context.plan, state_context.environment)
+            if cached_result:
+                await protocol_context.log(f"[Cache HIT] Skipping safety review for {getattr(state_context.plan, 'title', 'Untitled Plan')}", style="bold green")
+                state_context.decision_result = cached_result
+                from chemconsensus.models.schemas import ConsensusDecision
+                if cached_result.decision == ConsensusDecision.APPROVE:
+                    return ConsensusState.SUCCESS
+                elif cached_result.decision == ConsensusDecision.REJECT:
+                    return ConsensusState.REVISION
+                else:
+                    return ConsensusState.ESCALATION
+
+            return ConsensusState.REVIEW
+        except Exception as e:
+            await protocol_context.log(f"DEBUG: Planning failed: {e}", style="red")
+            state_context.error = f"Planning failed: {e}"
+            return ConsensusState.ESCALATION

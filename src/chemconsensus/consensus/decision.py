@@ -53,11 +53,15 @@ class DecisionEngine:
         # Check sub-reports for critical risks from redline experts
         if hasattr(merged_report, 'sub_reports') and merged_report.sub_reports:
             for sub in merged_report.sub_reports:
-                # Normalize agent key for comparison
-                agent_key = getattr(sub, 'agent_key', sub.agent_name.lower().replace(" ", "_"))
+                # Normalize agent key for comparison; guard against None/non-string values
+                agent_name = getattr(sub, 'agent_name', None)
+                if not isinstance(agent_name, str):
+                    agent_name = "unknown"
+                raw_key = getattr(sub, 'agent_key', None)
+                agent_key = raw_key if isinstance(raw_key, str) else agent_name.lower().replace(" ", "_")
                 if any(rl in agent_key for rl in redline_experts) and sub.overall_risk == RiskLevel.CRITICAL:
                     veto_triggered = True
-                    veto_reason = f"REDLINE VETO: {sub.agent_name} reported CRITICAL risk. Arbiter decision overridden."
+                    veto_reason = f"REDLINE VETO: {agent_name} reported CRITICAL risk. Arbiter decision overridden."
                     break
         
         if veto_triggered:

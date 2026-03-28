@@ -90,7 +90,7 @@ class BaseAgent(ABC):
                 if merged_data:
                     self.physics_config.update(merged_data)
             except Exception as cfg_exc:
-                logger.debug("PhysicsManager init failed, using empty config: %s", cfg_exc)
+                logger.warning("PhysicsManager init failed, using empty config: %s", cfg_exc)
                 self.physics_config = {}
         else:
             self.physics_config = raw_physics
