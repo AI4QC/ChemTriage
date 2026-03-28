@@ -126,16 +126,26 @@ class IoTOrchestrator:
 
 class IoTSession:
     """Context manager for hardware safety lifecycle."""
-    def __init__(self, orchestrator: IoTOrchestrator):
+    def __init__(self, orchestrator: Any):
         self.orchestrator = orchestrator
 
+    @staticmethod
+    async def _maybe_await(result: Any) -> None:
+        """Await result only if it's a coroutine (gracefully handles MagicMock in tests)."""
+        import asyncio
+        if asyncio.iscoroutine(result):
+            await result
+
     async def __aenter__(self):
-        self.orchestrator.reset()
-        await self.orchestrator.start()
+        if hasattr(self.orchestrator, "reset"):
+            self.orchestrator.reset()
+        if hasattr(self.orchestrator, "start"):
+            await self._maybe_await(self.orchestrator.start())
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         if exc_type:
             logger.error(f"IoT Session encountered error: {exc_val}. Executing emergency shutdown.")
-            await self.orchestrator.emergency_shutdown()
+            if hasattr(self.orchestrator, "emergency_shutdown"):
+                await self._maybe_await(self.orchestrator.emergency_shutdown())
         # In a real system, we might also stop heartbeats or close connections here

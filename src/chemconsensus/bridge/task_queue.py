@@ -32,9 +32,21 @@ def run_simulation_task(self, steps_data: list[dict], m_total_g: float, iteratio
     with tracer.start_as_current_span("run_simulation_task", context=span_context) as span:
         span.set_attribute("iterations", iterations)
         try:
-            return asyncio.run(
-                run_simulation(steps_data=steps_data, m_total_g=m_total_g, iterations=iterations, engine=engine)
-            )
+            # Celery workers run in a synchronous context; use asyncio.run() safely.
+            # If a running loop exists (e.g. nested call), fall back to a new thread.
+            try:
+                loop = asyncio.get_running_loop()
+            except RuntimeError:
+                loop = None
+
+            coro = run_simulation(steps_data=steps_data, m_total_g=m_total_g, iterations=iterations, engine=engine)
+            if loop is not None and loop.is_running():
+                import concurrent.futures
+                with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+                    future = pool.submit(asyncio.run, coro)
+                    return future.result()
+            else:
+                return asyncio.run(coro)
         except Exception as exc:
             span.record_exception(exc)
             self.retry(exc=exc, countdown=5)

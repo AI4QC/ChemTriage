@@ -111,6 +111,7 @@ class TestEscalationStatePreservesReports:
         mock_protocol = MagicMock()
         mock_protocol.log = AsyncMock()
         mock_protocol.comms_manager.dispatch_escalation = AsyncMock()
+        mock_protocol.iot_orchestrator.emergency_shutdown = AsyncMock()
         mock_protocol._display_decision = MagicMock()
 
         # Simulate what _handle_max_rounds_exceeded builds
@@ -151,6 +152,7 @@ class TestEscalationStatePreservesReports:
         mock_protocol = MagicMock()
         mock_protocol.log = AsyncMock()
         mock_protocol.comms_manager.dispatch_escalation = AsyncMock()
+        mock_protocol.iot_orchestrator.emergency_shutdown = AsyncMock()
         mock_protocol._display_decision = MagicMock()
         mock_protocol.config.max_consensus_rounds = 3
 

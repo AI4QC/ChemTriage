@@ -289,8 +289,13 @@ class BaseAgent(ABC):
             else:
                 litellm_model = target_model
                 
-            fallbacks = ["gpt-4-turbo", "claude-3-5-sonnet-20240620", "gemini/gemini-1.5-pro"]
-            if litellm_model in fallbacks: fallbacks.remove(litellm_model)
+            # AICodeMirror proxy only supports Claude family — fallbacks must stay Claude
+            fallbacks = [
+                "anthropic/claude-sonnet-4-6",
+                "anthropic/claude-haiku-4-5-20251001",
+            ]
+            if litellm_model in fallbacks:
+                fallbacks.remove(litellm_model)
 
             with tracer.start_as_current_span(f"acall_llm.{self.agent_key}") as span:
                 span.set_attribute("target_model", litellm_model)
