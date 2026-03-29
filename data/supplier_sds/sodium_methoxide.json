@@ -1,0 +1,39 @@
+{
+  "name": "sodium methoxide",
+  "supplier": "pubchem",
+  "cas_number": "124-41-4",
+  "cid": 10942334,
+  "ghs_hazard_codes": [
+    "H251",
+    "H314",
+    "H228",
+    "H290",
+    "H302",
+    "H318",
+    "H336"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": 800.0,
+  "storage_class": null,
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidants, acids, metals and food and feedstuffs. Dry. Cool. Well closed. Store in an area having corrosion resistant concrete floor. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer immediately for medical attention.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "Get medical attention at once following all exposures to this compound.",
+    "INHALATION: remove victim from contamination and keep him quiet and warm. Rest is essential. Hot tea or coffee may be given as a stimulant if patient is conscious. If breathing has apparently ceased, give artificial respiration. If available, oxygen should be administered by experienced personnel.",
+    "EYES: wash well with water, then with 3% boric acid solution and additional water washes.",
+    "SKIN: wash well with water, then with dilute vinegar.",
+    "INGESTION: if victim is conscious, induce vomiting by administering a glassful of warm water containing a teaspoon full of salt; repeat until vomit is clear, then give two teaspoons of baking soda every 15 min.; keep victim's eyes covered until all visual and retinal changes have disappeared; alert physician to possibility of methyl alcohol poisoning. (USCG, 1999)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10942334",
+  "fetched_at": "2026-03-29T09:10:47.277152+00:00",
+  "commercially_available": true
+}

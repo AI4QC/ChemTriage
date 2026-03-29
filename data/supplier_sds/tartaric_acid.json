@@ -1,0 +1,28 @@
+{
+  "name": "tartaric acid",
+  "supplier": "pubchem",
+  "cas_number": "133-37-9",
+  "cid": 444305,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H317",
+    "H318",
+    "H319",
+    "H335"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": 210.0,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Store only in original packaging.",
+    "Fresh air, rest. Seek medical attention if you feel unwell.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Give one or two glasses of water to drink. Seek medical attention if you feel unwell."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/444305",
+  "fetched_at": "2026-03-29T09:21:21.741247+00:00",
+  "commercially_available": true
+}

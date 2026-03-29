@@ -1,0 +1,34 @@
+{
+  "name": "potassium dichromate",
+  "supplier": "pubchem",
+  "cas_number": "7778-50-9",
+  "cid": 24502,
+  "ghs_hazard_codes": [
+    "H272",
+    "H301",
+    "H312",
+    "H314",
+    "H317",
+    "H330",
+    "H334",
+    "H340",
+    "H350",
+    "H372"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": 403.0,
+  "storage_class": null,
+  "handling_notes": [
+    "Provision to contain effluent from fire extinguishing. Separated from combustible substances, reducing agents and food and feedstuffs. Well closed. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Give one or two glasses of water to drink. Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. IMMEDIATELY call a hospital or poison control center even if no symptoms (such as redness or irritation) develop. IMMEDIATELY transport the victim to a hospital for treatment after washing the affected areas."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24502",
+  "fetched_at": "2026-03-29T09:23:19.559387+00:00",
+  "commercially_available": true
+}

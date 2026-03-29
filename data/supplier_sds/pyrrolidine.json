@@ -1,0 +1,40 @@
+{
+  "name": "pyrrolidine",
+  "supplier": "pubchem",
+  "cas_number": "123-75-1",
+  "cid": 31268,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302",
+    "H314",
+    "H318",
+    "H332",
+    "H301",
+    "H330",
+    "H370"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": 2.8,
+  "ld50_oral_rat_mg_kg": 300.0,
+  "storage_class": null,
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidants and acids. Well closed.",
+    "Fresh air, rest. Refer for medical attention.",
+    "Rinse skin with plenty of water or shower. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Refer for medical attention .",
+    "Excerpt from ERG Guide 132 [Flammable Liquids - Corrosive]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. In case of burns, immediately cool affected skin for as long as possible with cold water. Do not remove clothing if adhering to skin. (ERG, 2024)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/31268",
+  "fetched_at": "2026-03-29T09:24:54.738266+00:00",
+  "commercially_available": true
+}

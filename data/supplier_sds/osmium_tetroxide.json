@@ -1,0 +1,42 @@
+{
+  "name": "osmium tetroxide",
+  "supplier": "pubchem",
+  "cas_number": "20816-12-0",
+  "cid": 30318,
+  "ghs_hazard_codes": [
+    "H300",
+    "H310",
+    "H314",
+    "H330",
+    "H334",
+    "H301",
+    "H318",
+    "H370",
+    "H372",
+    "H373"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from combustible substances, reducing agents and food and feedstuffs. Ventilation along the floor.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Give nothing to drink. Rest. Refer for medical attention .",
+    "Excerpt from NIOSH Pocket Guide for Osmium tetroxide:",
+    "Eye: IRRIGATE IMMEDIATELY - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "Skin: SOAP WASH IMMEDIATELY - If this chemical contacts the skin, immediately wash the contaminated skin with soap and water. If this chemical penetrates the clothing, immediately remove the clothing, wash the skin with soap and water, and get medical attention promptly.",
+    "Breathing: RESPIRATORY SUPPORT - If a person breathes large amounts of this chemical, move the exposed person to fresh air at once. If breathing has stopped, perform artificial respiration. Keep the affected person warm and at rest. Get medical attention as soon as possible.",
+    "Swallow: MEDICAL ATTENTION IMMEDIATELY - If this chemical has been swallowed, get medical attention immediately. (NIOSH, 2024)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/30318",
+  "fetched_at": "2026-03-29T09:13:58.587142+00:00",
+  "commercially_available": true
+}

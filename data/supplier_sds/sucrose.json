@@ -1,0 +1,23 @@
+{
+  "name": "sucrose",
+  "supplier": "pubchem",
+  "cas_number": "57-50-1",
+  "cid": 5988,
+  "ghs_hazard_codes": [],
+  "signal_word": "",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": 29700.0,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from strong oxidants.",
+    "Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. If symptoms (such as redness or irritation) develop, immediately transport the victim to a hospital.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "(General first aid procedures)",
+    "Eye: Irrigate immediately  - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5988",
+  "fetched_at": "2026-03-29T09:20:31.452092+00:00",
+  "commercially_available": true
+}

@@ -1,0 +1,28 @@
+{
+  "name": "glycerol",
+  "supplier": "pubchem",
+  "cas_number": "56-81-5",
+  "cid": 753,
+  "ghs_hazard_codes": [],
+  "signal_word": "",
+  "flash_point_c": 160.0,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from strong oxidants.",
+    "Rinse skin with plenty of water or shower. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Rinse mouth.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "(General first aid procedures)",
+    "Eye: Irrigate immediately  - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "Skin: Water wash  - If this chemical contacts the skin, wash the contaminated skin with water."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/753",
+  "fetched_at": "2026-03-29T09:20:03.895863+00:00",
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "10 mg/cu m"
+  }
+}

@@ -17,7 +17,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 28000.0,
   "storage_class": null,
   "handling_notes": [
     "Separated from strong bases and incompatible materials. See Chemical Dangers. Dry. Well closed.",

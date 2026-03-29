@@ -1,0 +1,42 @@
+{
+  "name": "acrylonitrile",
+  "supplier": "pubchem",
+  "cas_number": "107-13-1",
+  "cid": 7855,
+  "ghs_hazard_codes": [
+    "H225",
+    "H301",
+    "H311",
+    "H315",
+    "H317",
+    "H318",
+    "H331",
+    "H335",
+    "H350",
+    "H411"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": 0.0,
+  "ld50_oral_rat_mg_kg": 78.0,
+  "storage_class": null,
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidants, strong bases and food and feedstuffs. Cool. Keep in the dark. Ventilation along the floor. Store only if stabilized.",
+    "Fresh air, rest. Refer for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Give a slurry of activated charcoal in water to drink. Induce vomiting (ONLY IN CONSCIOUS PERSONS!). Refer for medical attention .",
+    "Warning: Effects, including skin reactions, may be delayed. Caution is advised. Vital signs should be monitored closely. Heart palpitation may begin within minutes after exposure.",
+    "Note: Acrylonitrile is very readily absorbed through the skin.",
+    "Emergency Life-Support Procedures: Acute exposure to acrylonitrile may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to acrylonitrile.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. IMMEDIATELY begin administering 100% oxygen to all victims. Monitor victims for respiratory distress.Warning: To prevent self-poisoning, avoid mouth-to-mouth breathing; use a forced-oxygen mask. Direct oral contact with acrylonitrile-contaminated persons or their gastric contents may result in self-poisoning.",
+    "3. RUSH to a health care facility!",
+    "4. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self-exposure to acrylonitrile.",
+    "4. Remove contaminated clothing as soon as possible.",
+    "5. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7855",
+  "fetched_at": "2026-03-29T09:25:27.356352+00:00",
+  "commercially_available": true
+}

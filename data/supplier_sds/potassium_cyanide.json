@@ -17,7 +17,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 5000.0,
   "storage_class": null,
   "handling_notes": [
     "Separated from strong oxidants, acids, food and feedstuffs, carbon dioxide and products containing water. Dry. Well closed. Keep in a well-ventilated room. Store in an area without drain or sewer access.",

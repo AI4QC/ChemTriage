@@ -1,0 +1,32 @@
+{
+  "name": "m-cpba",
+  "supplier": "pubchem",
+  "cas_number": "937-14-4",
+  "cid": 70297,
+  "ghs_hazard_codes": [
+    "H226",
+    "H242",
+    "H271",
+    "H302",
+    "H314",
+    "H315",
+    "H317",
+    "H318",
+    "H319",
+    "H335"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Excerpt from ERG Guide 145 [Organic Peroxides (Heat and Contamination Sensitive)]:",
+    "ELIMINATE all ignition sources (no smoking, flares, sparks or flames) from immediate area. Keep combustibles (wood, paper, oil, etc.) away from spilled material. Do not touch damaged containers or spilled material unless wearing appropriate protective clothing. Keep substance wet using water spray. Stop leak if you can do it without risk.",
+    "SMALL SPILL: Pick up with inert, damp, non-combustible material using clean, non-sparking tools and place into loosely covered plastic containers for later disposal.",
+    "LARGE SPILL: Wet down with water and dike for later disposal. Prevent entry into waterways, sewers, basements or confined areas. DO NOT CLEAN-UP OR DISPOSE OF, EXCEPT UNDER SUPERVISION OF A SPECIALIST. (ERG, 2024)",
+    "Refer to the \"General First Aid\" section. Specific First Aid: Contaminated clothing may be a fire risk when dry. (ERG, 2024)"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/70297",
+  "fetched_at": "2026-03-29T09:13:05.537858+00:00",
+  "commercially_available": true
+}

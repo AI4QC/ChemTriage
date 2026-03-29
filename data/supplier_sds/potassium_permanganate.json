@@ -17,7 +17,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 750000.0,
   "storage_class": null,
   "handling_notes": [
     "Separated from combustible substances, reducing agents and powdered metals. Well closed. Provision to contain effluent from fire extinguishing. Store in an area without drain or sewer access.",

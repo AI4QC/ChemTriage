@@ -1,0 +1,19 @@
+{
+  "name": "molecular sieves",
+  "supplier": "pubchem",
+  "cas_number": "70955-01-0",
+  "cid": 73906282,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H335"
+  ],
+  "signal_word": "Warning",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/73906282",
+  "fetched_at": "2026-03-29T09:22:54.196399+00:00",
+  "commercially_available": true
+}

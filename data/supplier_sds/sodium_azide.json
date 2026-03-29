@@ -16,7 +16,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 45000.0,
   "storage_class": null,
   "handling_notes": [
     "Separated from food and feedstuffs, acids and metals. See Chemical Dangers. Provision to contain effluent from fire extinguishing. Store in an area without drain or sewer access.",

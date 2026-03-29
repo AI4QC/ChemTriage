@@ -17,7 +17,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": 4.4,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 5000000.0,
   "storage_class": null,
   "handling_notes": [
     "Well closed. Fireproof. Separated from strong oxidants. Store in an area without drain or sewer access. Store only in original container.",

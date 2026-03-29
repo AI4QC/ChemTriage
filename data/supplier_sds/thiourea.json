@@ -1,0 +1,35 @@
+{
+  "name": "thiourea",
+  "supplier": "pubchem",
+  "cas_number": "62-56-6",
+  "cid": 2723790,
+  "ghs_hazard_codes": [
+    "H302",
+    "H351",
+    "H411",
+    "H361",
+    "H317",
+    "H320",
+    "H335",
+    "H372",
+    "H373",
+    "H401"
+  ],
+  "signal_word": "Warning",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": 20.0,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from acids, food and feedstuffs, acrolein and oxidants. Cool. Well closed. Keep in a well-ventilated room.",
+    "Fresh air, rest. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse and then wash skin with water and soap. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Induce vomiting (ONLY IN CONSCIOUS PERSONS!). Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "OTHER: Since this chemical is a known or suspected carcinogen you should contact a physician for advice regarding the possible long term health effects and potential recommendation for medical monitoring. Recommendations from the physician will depend upon the specific compound, its chemical, physical and toxicity properties, the exposure level, length of exposure, and the route of exposure. (NTP, 1992)"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2723790",
+  "fetched_at": "2026-03-29T09:21:30.047252+00:00",
+  "commercially_available": true
+}

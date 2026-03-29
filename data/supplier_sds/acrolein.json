@@ -1,0 +1,45 @@
+{
+  "name": "acrolein",
+  "supplier": "pubchem",
+  "cas_number": "107-02-8",
+  "cid": 7847,
+  "ghs_hazard_codes": [
+    "H225",
+    "H300",
+    "H311",
+    "H314",
+    "H330",
+    "H400",
+    "H410",
+    "H301",
+    "H318",
+    "H336"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": -26.1,
+  "ld50_oral_rat_mg_kg": 30.0,
+  "storage_class": null,
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidants, strong bases, strong acids and food and feedstuffs. Cool. Ventilation along the floor. Store only if stabilized. Provision to contain effluent from fire extinguishing.",
+    "Fresh air, rest. Half-upright position. Refer for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer for medical attention .",
+    "Warning: Acrolein is highly irritating to skin and mucous membranes. Caution is advised.",
+    "Signs and Symptoms of Acute Acrolein Exposure: Signs and symptoms of acute exposure to acrolein may be severe and include shortness of breath, tightness in the chest, pulmonary edema, and coma. Lacrimation (tearing), nausea, vomiting, and diarrhea may also occur. Acrolein will irritate or burn the skin and mucous membranes. Eye contact may cause irritation, swelling, discharge, and/or corneal injury.",
+    "Emergency Life-Support Procedures: Acute exposure to acrolein may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to acrolein.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. RUSH to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to acrolein.",
+    "3. Remove contaminated clothing as soon as possible (and place in plastic bag).",
+    "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7847",
+  "fetched_at": "2026-03-29T09:25:20.428572+00:00",
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "0.1 ppm"
+  }
+}

@@ -10,7 +10,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 3000000.0,
   "storage_class": null,
   "handling_notes": [
     "Bacteriostatic sodium chloride injections should be protected from freezing.",

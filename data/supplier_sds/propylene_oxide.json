@@ -1,0 +1,45 @@
+{
+  "name": "propylene oxide",
+  "supplier": "pubchem",
+  "cas_number": "75-56-9",
+  "cid": 6378,
+  "ghs_hazard_codes": [
+    "H224",
+    "H302",
+    "H311",
+    "H319",
+    "H331",
+    "H335",
+    "H340",
+    "H350",
+    "H312",
+    "H315"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": -37.2,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Fireproof. Separated from acids, bases and strong oxidants. Dry. Cool. Well closed. Keep in the dark.",
+    "Fresh air, rest. Seek medical attention if you feel unwell.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer for medical attention if breathing difficulties and/or fever develop.",
+    "Signs and Symptoms of Acute Propylene Oxide Exposure: Propylene oxide may irritate or burn the skin, eyes, and respiratory tract. Pulmonary edema may occur up to 2 weeks after exposure. Dermatitis (red, inflamed skin) is common. Other signs and symptoms of acute exposure may include headache, nausea, vomiting, and unconsciousness. Victims may appear as if they are in a drunken stupor.",
+    "Emergency Life-Support Procedures: Acute exposure to propylene oxide may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to propylene oxide.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. Transport to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to propylene oxide.",
+    "3. Remove contaminated clothing as soon as possible.",
+    "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes.",
+    "5. Wash exposed skin areas THOROUGHLY with soap and water."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6378",
+  "fetched_at": "2026-03-29T09:25:43.894482+00:00",
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "20 ppm"
+  }
+}

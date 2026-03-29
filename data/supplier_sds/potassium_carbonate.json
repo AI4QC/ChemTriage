@@ -1,0 +1,28 @@
+{
+  "name": "potassium carbonate",
+  "supplier": "pubchem",
+  "cas_number": "584-08-7",
+  "cid": 11430,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H319",
+    "H335",
+    "H318",
+    "H402",
+    "H412"
+  ],
+  "signal_word": "Warning",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": 2000.0,
+  "storage_class": null,
+  "handling_notes": [
+    "Dry. Separated from strong acids.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Give one or two glasses of water to drink. Refer for medical attention ."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11430",
+  "fetched_at": "2026-03-29T09:10:50.974369+00:00",
+  "commercially_available": true
+}

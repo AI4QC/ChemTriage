@@ -14,7 +14,7 @@
   ],
   "signal_word": "Warning",
   "flash_point_c": 184.0,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 400000.0,
   "storage_class": null,
   "handling_notes": [
     "Dry. Separated from strong bases and food and feedstuffs.",

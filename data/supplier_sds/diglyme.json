@@ -1,0 +1,32 @@
+{
+  "name": "diglyme",
+  "supplier": "pubchem",
+  "cas_number": "111-96-6",
+  "cid": 8150,
+  "ghs_hazard_codes": [
+    "H226",
+    "H360",
+    "H320",
+    "H361",
+    "H303",
+    "H316",
+    "H335",
+    "H336",
+    "H373"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": 70.0,
+  "ld50_oral_rat_mg_kg": 4760.0,
+  "storage_class": null,
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidants.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Give one or two glasses of water to drink.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8150",
+  "fetched_at": "2026-03-29T09:07:39.606045+00:00",
+  "commercially_available": true
+}

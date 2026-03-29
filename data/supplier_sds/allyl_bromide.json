@@ -17,7 +17,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": -1.0,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 30000.0,
   "storage_class": null,
   "handling_notes": [
     "Excerpt from ERG Guide 131  [Flammable Liquids - Toxic; polymerization hazard]:",

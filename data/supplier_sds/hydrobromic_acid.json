@@ -1,0 +1,39 @@
+{
+  "name": "hydrobromic acid",
+  "supplier": "pubchem",
+  "cas_number": "10035-10-6",
+  "cid": 260,
+  "ghs_hazard_codes": [
+    "H314",
+    "H335",
+    "H280",
+    "H318",
+    "H331",
+    "H370",
+    "H372"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [
+    "Separated from incompatible materials. See Chemical Dangers. Cool. Dry. Ventilation along the floor.",
+    "Fresh air, rest. Half-upright position. Refer for medical attention.",
+    "ON FROSTBITE: rinse with plenty of water, do NOT remove clothes. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Excerpt from ERG Guide 154 [Substances - Toxic and/or Corrosive (Non-Combustible)]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. (ERG, 2024)",
+    "Excerpt from NIOSH Pocket Guide for Hydrogen bromide:",
+    "â¢ IRRIGATE IMMEDIATELY (SOLUTION) - If this chemical in solution contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "â¢ FROSTBITE - If eye tissue is frozen, seek medical attention immediately; if tissue is not frozen, immediately and thoroughly flush the eyes with large amounts of water for at least 15 minutes, occasionally lifting the lower and upper eyelids. If irritation, pain, swelling, lacrimation, or photophobia persist, get medical attention as soon as possible.",
+    "â¢ WATER FLUSH IMMEDIATELY (SOLUTION) - If this chemical in solution contacts the skin, immediately flush the contaminated skin with water. If this chemical penetrates the clothing, immediately remove the clothing and flush the skin with water. Get medical attention promptly.",
+    "â¢ FROSTBITE - If frostbite has occurred, seek medical attention immediately; do NOT rub the affected areas or flush them with water. In order to prevent further tissue damage, do NOT attempt to remove frozen clothing from frostbitten areas. If frostbite has NOT occurred, immediately and thoroughly wash contaminated skin with soap and water.",
+    "Breathing: RESPIRATORY SUPPORT - If a person breathes large amounts of this chemical, move the exposed person to fresh air at once. If breathing has stopped, perform artificial respiration. Keep the affected person warm and at rest. Get medical attention as soon as possible.",
+    "Swallow: MEDICAL ATTENTION IMMEDIATELY (SOLUTION) - If this chemical in solution has been swallowed, get medical attention immediately. (NIOSH, 2024)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/260",
+  "fetched_at": "2026-03-29T09:10:10.520380+00:00",
+  "commercially_available": true
+}

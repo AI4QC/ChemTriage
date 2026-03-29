@@ -1,0 +1,40 @@
+{
+  "name": "methyl tert-butyl ether",
+  "supplier": "pubchem",
+  "cas_number": "1634-04-4",
+  "cid": 15413,
+  "ghs_hazard_codes": [
+    "H225",
+    "H315",
+    "H320",
+    "H335",
+    "H336",
+    "H303",
+    "H304",
+    "H351"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": -25.6,
+  "ld50_oral_rat_mg_kg": 4000.0,
+  "storage_class": null,
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidants and strong acids.",
+    "Fresh air, rest. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse and then wash skin with water and soap.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Give a slurry of activated charcoal in water to drink. Do NOT induce vomiting. Refer for medical attention .",
+    "INHALATION: Move victim to fresh air; call emergency medical care. If not breathing, give artificial respiration. If breathing is difficult, give oxygen.",
+    "EYES OR SKIN: Flush with running water for at least 15 minutes; hold eyelids open if necessary. Remove and isolate contaminated clothing and shoes at the site. Keep victim quiet and maintain normal body temperature.",
+    "INGESTION: If victim is unconscious or having convulsions, do nothing except keep victim warm. (USCG, 1999)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/15413",
+  "fetched_at": "2026-03-29T09:07:15.403959+00:00",
+  "commercially_available": true
+}

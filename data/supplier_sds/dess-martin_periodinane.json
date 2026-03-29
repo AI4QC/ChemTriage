@@ -1,0 +1,23 @@
+{
+  "name": "dess-martin periodinane",
+  "supplier": "pubchem",
+  "cas_number": "87413-09-0",
+  "cid": 159087,
+  "ghs_hazard_codes": [
+    "H272",
+    "H302",
+    "H312",
+    "H315",
+    "H319",
+    "H332",
+    "H335"
+  ],
+  "signal_word": "Danger",
+  "flash_point_c": null,
+  "ld50_oral_rat_mg_kg": null,
+  "storage_class": null,
+  "handling_notes": [],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/159087",
+  "fetched_at": "2026-03-29T09:13:29.839784+00:00",
+  "commercially_available": true
+}

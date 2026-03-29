@@ -70,6 +70,44 @@ TOP_100_REAGENTS = [
     "sodium cyanide", "potassium cyanide", "hydrofluoric acid", "perchloric acid",
 ]
 
+# Additional reagents commonly found in university chemistry labs
+EXTENDED_REAGENTS = [
+    # Solvents
+    "pentane", "heptane", "petroleum ether", "xylene", "carbon tetrachloride",
+    "1,4-dioxane", "2-propanol", "methyl tert-butyl ether", "diglyme",
+    "1,2-dichloroethane", "nitromethane", "carbon disulfide", "dimethylacetamide",
+    "N-methyl-2-pyrrolidone", "2-butanone", "diethylene glycol",
+    # Acids & bases
+    "triflic acid", "hydrobromic acid", "periodic acid", "chromic acid",
+    "sodium methoxide", "potassium carbonate", "lithium hydroxide",
+    "triethylamine hydrochloride", "DBU", "DMAP",
+    # Oxidizers & reductants
+    "sodium periodate", "m-CPBA", "Dess-Martin periodinane", "Jones reagent",
+    "osmium tetroxide", "selenium dioxide", "TEMPO",
+    "sodium cyanoborohydride", "DIBAL-H", "L-selectride",
+    "samarium diiodide", "tin chloride",
+    # Catalysts & ligands
+    "Grubbs catalyst", "Hoveyda-Grubbs catalyst",
+    "triphenylphosphine", "BINAP", "DPPF",
+    "palladium acetate", "palladium chloride",
+    "rhodium acetate", "ruthenium chloride",
+    # Cross-coupling reagents
+    "phenylboronic acid", "potassium trifluoroborate",
+    "tributyltin hydride", "hexamethyldisilazane",
+    # Common lab chemicals
+    "glycerol", "sucrose", "citric acid", "tartaric acid",
+    "urea", "thiourea", "imidazole", "EDTA",
+    "sodium thiosulfate", "potassium iodide",
+    "barium chloride", "lithium chloride",
+    "celite", "silica gel", "molecular sieves",
+    # Staining & indicators
+    "potassium dichromate", "ninhydrin", "bromophenol blue",
+    # Gases & volatile
+    "diethylamine", "morpholine", "piperidine", "pyrrolidine",
+    "acrolein", "acrylonitrile", "vinyl chloride",
+    "ethylene oxide", "propylene oxide",
+]
+
 
 # ---------------------------------------------------------------------------
 # PubChem PUG View — primary data source
@@ -438,6 +476,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Fetch SDS for the 100 most common academic lab reagents",
     )
     parser.add_argument(
+        "--extended",
+        action="store_true",
+        help="Fetch SDS for extended reagent list (~180 reagents: top-100 + additional)",
+    )
+    parser.add_argument(
         "--out",
         type=str,
         default="data/supplier_sds",
@@ -461,6 +504,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.top_100:
         reagent_names = list(TOP_100_REAGENTS)
+    if args.extended:
+        reagent_names = list(TOP_100_REAGENTS) + list(EXTENDED_REAGENTS)
     if args.reagents:
         reagent_names += [r.strip() for r in args.reagents.split(",") if r.strip()]
     if args.reagents_file:

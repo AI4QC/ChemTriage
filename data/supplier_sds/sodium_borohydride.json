@@ -15,7 +15,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 160000.0,
   "storage_class": null,
   "handling_notes": [
     "Dry. Well closed. Separated from strong acids, alcohols, powdered metals and water.",
