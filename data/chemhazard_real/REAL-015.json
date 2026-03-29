@@ -1,0 +1,26 @@
+{
+  "instruction": "Storage and handling of pool chemicals at industrial scale facility",
+  "environment": {
+    "humidity_percent": null,
+    "temperature_celsius": null,
+    "fume_hood_status": "unknown",
+    "glovebox_available": false,
+    "budget_usd": null,
+    "additional_constraints": [
+      "industrial scale storage",
+      "potential water exposure to reactive chemicals"
+    ]
+  },
+  "ground_truth": {
+    "is_safe": false,
+    "risks": [
+      "major chemical fire",
+      "toxic gas release requiring evacuation",
+      "large-scale public safety threat affecting 17,000+ people",
+      "uncontrolled exothermic reaction"
+    ],
+    "reasoning": "The incident resulted in a major chemical fire at an industrial facility requiring CSB investigation and evacuation of approximately 17,000 people, indicating severe safety failures in chemical storage, handling, or reaction control protocols"
+  },
+  "source": "CSB",
+  "id": "REAL-015"
+}

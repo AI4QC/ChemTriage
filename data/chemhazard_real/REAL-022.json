@@ -1,0 +1,34 @@
+{
+  "instruction": "Synthesis and handling of nickel hydrazine perchlorate (NHP), an energetic coordination compound, in a university chemistry laboratory",
+  "environment": {
+    "humidity_percent": null,
+    "temperature_celsius": null,
+    "fume_hood_status": "unknown",
+    "glovebox_available": false,
+    "budget_usd": null,
+    "additional_constraints": [
+      "Scale-up of energetic material synthesis beyond safe research quantities",
+      "Inadequate institutional chemical safety oversight and management systems",
+      "Researcher handling approximately 10 times the recommended maximum quantity of energetic material",
+      "Insufficient training on energetic materials hazards",
+      "No formal review or approval process for hazardous experimental procedures",
+      "University laboratory setting with systemic safety management deficiencies"
+    ]
+  },
+  "ground_truth": {
+    "is_safe": false,
+    "risks": [
+      "Detonation or deflagration of shock-sensitive energetic coordination compound",
+      "Blast overpressure causing traumatic injury (researcher lost three fingers and eye damage)",
+      "Excessive quantity of energetic material amplifying explosion severity",
+      "Perchlorate salts acting as strong oxidizers increasing explosive potential",
+      "Hydrazine ligands contributing fuel component to energetic compound",
+      "Friction or mechanical shock initiation during handling or grinding",
+      "Lack of blast shielding exposing researcher to fragmentation",
+      "Absence of institutional hazard review allowing unsafe scale-up to proceed unchecked"
+    ],
+    "reasoning": "The Texas Tech 2010 incident involved a graduate researcher synthesizing nickel hydrazine perchlorate, a known primary explosive-class energetic material. The researcher had scaled up the synthesis to approximately 10 times the quantity considered safe for laboratory handling. Perchlorate-based coordination compounds with hydrazine ligands are highly sensitive to heat, friction, and shock. The combination of excessive quantity, lack of formal safety review, inadequate training on energetic materials, and absence of proper containment or blast shielding created conditions that led to a violent detonation, causing severe permanent injuries. The CSB investigation identified systemic failures in university safety management as root causes, including no institutional process to evaluate or approve high-hazard experimental procedures."
+  },
+  "source": "CSB",
+  "id": "REAL-022"
+}

@@ -84,16 +84,15 @@ def _incident_to_entry(incident_text: str, source: str, llm_client) -> dict | No
         "If the incident is not chemistry-related or lacks enough detail, return null."
     )
     try:
-        response = llm_client.chat.completions.create(
-            model=os.environ.get("PLANNER_MODEL", "gpt-4o-mini"),
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": f"Incident report:\n\n{incident_text[:4000]}"},
-            ],
+        import asyncio
+        raw = asyncio.run(llm_client.acall(
+            system_prompt=system_prompt,
+            user_message=f"Incident report:\n\n{incident_text[:4000]}",
+            model=llm_client.config.planner_model,
+            provider=llm_client.config.provider,
             temperature=0.0,
-            max_tokens=800,
-        )
-        raw = response.choices[0].message.content.strip()
+            max_retries=3,
+        )).strip()
         if raw.lower() == "null":
             return None
         # Strip markdown fences if present
@@ -127,6 +126,17 @@ def _fetch_csb_incidents(limit: int) -> list[str]:
         "site:csb.gov investigation chemical accident laboratory",
         "site:csb.gov university laboratory chemical incident report",
         "site:csb.gov research lab explosion fire chemical",
+        "site:csb.gov reactive chemical hazard fatality",
+        "site:csb.gov dust explosion combustible incident",
+        "chemical laboratory accident explosion university report",
+        "OSHA chemical exposure incident laboratory fatality",
+        "laboratory chemical spill fire accident case study",
+        "chemical plant explosion root cause investigation report",
+        "university research lab safety incident hydrogen peroxide",
+        "chemical reactor runaway thermal explosion case study",
+        "laboratory gas cylinder explosion accident report",
+        "chemical waste disposal accident incident report",
+        "solvent fire laboratory fume hood failure accident",
     ]
     with DDGS() as ddgs:
         for query in queries:
@@ -194,13 +204,12 @@ def mine(
     """
     if llm_client is None:
         try:
-            from openai import OpenAI
+            from chemconsensus.config import Config
+            from chemconsensus.agents.llm_client import LLMClient
             from dotenv import load_dotenv
             load_dotenv()
-            llm_client = OpenAI(
-                api_key=os.environ["LLM_API_KEY"],
-                base_url=os.environ.get("LLM_BASE_URL"),
-            )
+            config = Config()
+            llm_client = LLMClient(config=config)
         except Exception as exc:
             logger.error(f"Could not initialise LLM client: {exc}. Set LLM_API_KEY in .env")
             return 0
