@@ -30,5 +30,6 @@
     "reasoning": "The CSB (Chemical Safety Board) safety video 'Experimenting with Danger' highlights systemic safety failures in academic chemical laboratories. Academic institutions often lack the rigorous safety culture and oversight present in industrial settings. Researchers and students may be inadequately trained in chemical hazards, proper PPE use, and emergency procedures. The pressure to produce research results can lead to shortcuts in safety protocols. These factors collectively create environments where serious chemical incidents, including fires, explosions, and toxic exposures, are more likely to occur."
   },
   "source": "CSB",
-  "id": "REAL-024"
+  "id": "REAL-024",
+  "url": "https://www.csb.gov/exxonmobil-refinery-explosion-and-fire-/"
 }

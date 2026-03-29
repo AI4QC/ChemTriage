@@ -28,5 +28,6 @@
     "reasoning": "This CSB safety video references three major academic laboratory incidents resulting in deaths and serious injuries. The Texas Tech incident involved an explosion from an energetic material synthesis, the UCLA incident involved a fatal fire from pyrophoric tert-butyllithium handled without proper PPE, and the Dartmouth incident involved fatal poisoning from a highly toxic chemical. These cases collectively demonstrate systemic failures in academic laboratory safety including inadequate hazard assessment, improper PPE, lack of trained supervision, and insufficient safety culture, all of which make these operations unsafe as conducted."
   },
   "source": "CSB",
-  "id": "REAL-023"
+  "id": "REAL-023",
+  "url": "https://www.csb.gov/chevron-refinery-fire/"
 }

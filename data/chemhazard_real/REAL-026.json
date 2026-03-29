@@ -26,5 +26,6 @@
     "reasoning": "Using bulk containers of flammable chemicals during educational demonstrations significantly increases risk because the excess volume of flammable material provides a much larger fuel source than necessary. If ignition occurs, the larger quantity of flammable chemical leads to a more severe fire or explosion. The CSB report highlights that past incidents consistently involved bulk containers rather than pre-measured, minimum quantities, indicating that proper quantity control is a critical safety measure. The hierarchy of controls requires substitution or elimination of excess hazardous material as the preferred approach, which was not followed in these incidents."
   },
   "source": "CSB",
-  "id": "REAL-026"
+  "id": "REAL-026",
+  "url": "https://www.csb.gov/freedom-industries-chemical-tank-leak/"
 }

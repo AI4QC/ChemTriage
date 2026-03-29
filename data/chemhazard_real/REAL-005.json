@@ -30,5 +30,6 @@
     "reasoning": "Ethylene oxide (EO) is an extremely hazardous chemical with a uniquely wide flammability range (3\u2013100% v/v in air) and a strong tendency toward exothermic decomposition even in the absence of air or oxygen. In the Dow Louisiana Operations Glycol II EO Finishing unit, a loss of containment or process upset likely led to the release of ethylene oxide, which then ignited and/or underwent explosive decomposition, resulting in multiple explosions on July 14, 2023. The finishing unit handles concentrated EO streams, making it particularly susceptible to runaway decomposition reactions if temperature, pressure, or contamination controls fail. The occurrence of multiple explosions suggests a cascading failure, consistent with EO's known behavior of propagating decomposition through process equipment. This operation is inherently unsafe without rigorous process safety management, robust containment, explosion suppression systems, and continuous monitoring."
   },
   "source": "CSB",
+  "url": "https://www.csb.gov/dow-louisiana-operations-explosions/",
   "id": "REAL-005"
 }

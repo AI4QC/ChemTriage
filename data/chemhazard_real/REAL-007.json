@@ -26,5 +26,6 @@
     "reasoning": "The BP-Husky Oregon incident, as investigated by the CSB, involved a chemical release that subsequently resulted in a fire, indicating a failure of containment systems and/or process controls. The CSB specifically noted that consequences escalated following the initial loss of containment, suggesting inadequate emergency shutdown procedures, insufficient secondary containment, or delayed response. Such industrial chemical release and fire events are inherently unsafe and represent multiple layers of safety system failure."
   },
   "source": "CSB",
-  "id": "REAL-007"
+  "id": "REAL-007",
+  "url": "https://www.csb.gov/accurate-energetic-systems-fatal-explosion/"
 }

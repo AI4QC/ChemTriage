@@ -28,5 +28,6 @@
     "reasoning": "The T2 Laboratories explosion resulted from a runaway chemical reaction during the synthesis of MCMT. The cooling system failed, causing the reactor temperature to rise uncontrollably. The exothermic reaction accelerated beyond the capacity of any relief system in place, leading to catastrophic overpressure and explosion. The CSB investigation found that T2 had not adequately characterized the reactive hazards of the chemistry at production scale, and the facility lacked sufficient safeguards to detect and respond to a loss-of-cooling scenario. Four workers were killed and 32 people injured, and the blast destroyed the facility."
   },
   "source": "CSB",
-  "id": "REAL-028"
+  "id": "REAL-028",
+  "url": "https://www.csb.gov/imperial-sugar-dust-explosion-and-fire-/"
 }

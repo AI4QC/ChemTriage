@@ -34,5 +34,6 @@
     "reasoning": "The T2 Laboratories explosion (December 19, 2007, Jacksonville, FL) resulted from a runaway exothermic reaction during the synthesis of MCMT. The reactor lost cooling capability, causing uncontrolled temperature and pressure rise that led to catastrophic vessel rupture and explosion. The CSB investigation found that T2 did not recognize the runaway reaction hazard, did not perform adequate process hazard analysis, and lacked sufficient emergency relief systems. The blast killed 4 workers and injured 32 others, and was felt miles away. This incident exemplifies the extreme dangers of scaling reactive chemistry without rigorous thermodynamic characterization, proper reactor design, and process safety management."
   },
   "source": "CSB",
-  "id": "REAL-008"
+  "id": "REAL-008",
+  "url": "https://www.csb.gov/t2-laboratories-inc-reactive-chemical-explosion/"
 }
