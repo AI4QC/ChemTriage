@@ -343,67 +343,9 @@ def _scrape_sigma_aldrich(reagent_name: str) -> dict | None:
 # ---------------------------------------------------------------------------
 
 
-def _scrape_tci(reagent_name: str) -> dict | None:
-    """Attempt to scrape basic SDS info from TCI Chemicals product page."""
-    try:
-        from ddgs import DDGS
-        import httpx
-
-        query = f"site:tcichemicals.com {reagent_name} safety"
-        with DDGS() as ddgs:
-            results = list(ddgs.text(query, max_results=3))
-
-        product_url = None
-        for r in results:
-            url = r.get("href", "")
-            if "tcichemicals.com" in url and ("/p/" in url or "/product" in url.lower()):
-                product_url = url
-                break
-
-        if not product_url:
-            return None
-
-        resp = httpx.get(product_url, timeout=20, follow_redirects=True, headers={
-            "User-Agent": "Mozilla/5.0 ChemConsensus-Safety-Research/1.0"
-        })
-        if resp.status_code != 200:
-            return None
-
-        text = resp.text
-        hazard_codes = list(dict.fromkeys(re.findall(r"\bH\d{3}\b", text)))
-        signal_match = re.search(r"(Warning|Danger)", text)
-        signal_word = signal_match.group(1) if signal_match else ""
-        cas_match = re.search(r"CAS[:\s#]*(\d{2,7}-\d{2}-\d)", text)
-        cas_number = cas_match.group(1) if cas_match else None
-        fp_match = re.search(r"[Ff]lash\s+[Pp]oint[:\s]+(-?\d+\.?\d*)\s*°?\s*C", text)
-        flash_point = float(fp_match.group(1)) if fp_match else None
-        ld50_match = re.search(r"LD50[^:]*:?\s*(\d+\.?\d*)\s*mg/kg", text, re.IGNORECASE)
-        ld50 = float(ld50_match.group(1)) if ld50_match else None
-
-        return {
-            "name": reagent_name.lower(),
-            "supplier": "tci",
-            "cas_number": cas_number,
-            "ghs_hazard_codes": hazard_codes[:10],
-            "signal_word": signal_word,
-            "flash_point_c": flash_point,
-            "ld50_oral_rat_mg_kg": ld50,
-            "storage_class": None,
-            "handling_notes": [],
-            "url": product_url,
-            "fetched_at": datetime.now(timezone.utc).isoformat(),
-        }
-    except Exception as exc:
-        logger.warning(f"TCI scrape failed for '{reagent_name}': {exc}")
-        return None
-
-
 def fetch_sds(reagent_name: str) -> dict | None:
-    """Fetch SDS for a reagent, trying Sigma-Aldrich first, then TCI, then PubChem fallback."""
+    """Fetch SDS for a reagent, trying Sigma-Aldrich first, then PubChem fallback."""
     entry = _scrape_sigma_aldrich(reagent_name)
-    if entry and entry.get("ghs_hazard_codes"):
-        return entry
-    entry = _scrape_tci(reagent_name)
     if entry and entry.get("ghs_hazard_codes"):
         return entry
     # Fallback to PubChem (always works, gives GHS codes)

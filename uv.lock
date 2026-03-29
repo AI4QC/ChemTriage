@@ -737,7 +737,6 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "pyyaml" },
     { name = "rank-bm25" },
-    { name = "rdkit" },
     { name = "redis" },
     { name = "requests" },
     { name = "rich" },
@@ -747,6 +746,9 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+chemistry = [
+    { name = "rdkit" },
+]
 dev = [
     { name = "hypothesis" },
     { name = "pytest" },
@@ -840,7 +842,7 @@ requires-dist = [
     { name = "python-dotenv", specifier = ">=1.0.0" },
     { name = "pyyaml", specifier = ">=6.0.0" },
     { name = "rank-bm25", specifier = ">=0.2.2" },
-    { name = "rdkit", specifier = ">=2025.9.6" },
+    { name = "rdkit", marker = "extra == 'chemistry'", specifier = ">=2025.9.6" },
     { name = "redis", specifier = ">=5.0.0" },
     { name = "requests", specifier = ">=2.31.0" },
     { name = "respx", marker = "extra == 'dev'", specifier = ">=0.21.0" },
@@ -855,7 +857,7 @@ requires-dist = [
     { name = "transformers", marker = "extra == 'ml'", specifier = ">=4.30.0" },
     { name = "xtb", marker = "extra == 'physics'", specifier = ">=22.1" },
 ]
-provides-extras = ["llm", "ui", "rag", "ml", "physics", "lab", "offline", "dev", "full"]
+provides-extras = ["llm", "ui", "rag", "ml", "physics", "chemistry", "lab", "offline", "dev", "full"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "hypothesis", specifier = ">=6.151.9" }]
