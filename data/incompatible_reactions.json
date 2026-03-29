@@ -1,0 +1,92 @@
+[
+  {
+    "reactant_1": "water",
+    "reactant_2": "sodium",
+    "hazard": "violent_reaction",
+    "description": "Sodium reacts violently with water, producing hydrogen gas and heat",
+    "products": ["sodium hydroxide", "hydrogen"],
+    "severity": "critical"
+  },
+  {
+    "reactant_1": "water",
+    "reactant_2": "potassium",
+    "hazard": "violent_reaction",
+    "description": "Potassium reacts explosively with water",
+    "products": ["potassium hydroxide", "hydrogen"],
+    "severity": "critical"
+  },
+  {
+    "reactant_1": "acid",
+    "reactant_2": "cyanide",
+    "hazard": "toxic_gas",
+    "description": "Acids react with cyanides to release hydrogen cyanide gas",
+    "products": ["hydrogen cyanide"],
+    "severity": "critical"
+  },
+  {
+    "reactant_1": "acid",
+    "reactant_2": "azide",
+    "hazard": "explosive",
+    "description": "Acids react with azides to form explosive hydrazoic acid",
+    "products": ["hydrazoic acid"],
+    "severity": "critical"
+  },
+  {
+    "reactant_1": "oxidizer",
+    "reactant_2": "organic_solvent",
+    "hazard": "fire_explosion",
+    "description": "Strong oxidizers with organic solvents can cause fire or explosion",
+    "severity": "high"
+  },
+  {
+    "reactant_1": "peroxide",
+    "reactant_2": "metal",
+    "hazard": "explosive",
+    "description": "Peroxides can form explosive metal peroxides",
+    "severity": "high"
+  },
+  {
+    "reactant_1": "ammonia",
+    "reactant_2": "bleach",
+    "hazard": "toxic_gas",
+    "description": "Ammonia and bleach produce toxic chloramine gas",
+    "products": ["chloramine"],
+    "severity": "high"
+  },
+  {
+    "reactant_1": "acid",
+    "reactant_2": "base",
+    "hazard": "heat_generation",
+    "description": "Strong acids and bases react exothermically",
+    "severity": "medium"
+  },
+  {
+    "reactant_1": "chromium_trioxide",
+    "reactant_2": "organic_solvent",
+    "hazard": "fire_explosion",
+    "description": "Chromium trioxide is a strong oxidizer incompatible with organics",
+    "severity": "critical"
+  },
+  {
+    "reactant_1": "nitric_acid",
+    "reactant_2": "organic_solvent",
+    "hazard": "fire_explosion",
+    "description": "Concentrated nitric acid can ignite organic materials",
+    "severity": "high"
+  },
+  {
+    "reactant_1": "acetone",
+    "reactant_2": "chloroform",
+    "hazard": "violent_reaction",
+    "description": "Acetone and chloroform with base form explosive chloroform",
+    "severity": "high"
+  },
+  {
+    "reactant_1": "aluminum",
+    "reactant_2": "strong_base",
+    "hazard": "hydrogen_generation",
+    "description": "Aluminum reacts with strong bases producing hydrogen gas",
+    "products": ["hydrogen"],
+    "severity": "medium"
+  }
+]

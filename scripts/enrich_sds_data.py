@@ -69,22 +69,25 @@ def _find_section(sections: list[dict], heading: str) -> dict | None:
 # ---------------------------------------------------------------------------
 
 LD50_PATTERNS_ORAL_RAT = [
-    # "LD50 Oral - rat - 5628 mg/kg"
     r'LD50[^"]{0,60}?(?:oral|Oral|ORAL)[^"]{0,40}?(?:rat|Rat|RAT)[^"]{0,30}?(\d[\d,]*(?:\.\d+)?)\s*mg/kg',
-    # "Oral LD50 Rat: 7060 mg/kg"
     r'(?:oral|Oral)\s+LD50[^"]{0,40}?(?:rat|Rat)[^"]{0,30}?(\d[\d,]*(?:\.\d+)?)\s*mg/kg',
-    # "LD50: 27 mg/kg (oral, rat)"
     r'LD50[^"]{0,30}?(\d[\d,]*(?:\.\d+)?)\s*mg/kg[^"]{0,40}?(?:oral|Oral)[^"]{0,20}?(?:rat|Rat)',
-    # "LD50 rat oral 5628 mg/kg"
     r'LD50[^"]{0,20}?(?:rat|Rat)[^"]{0,30}?(?:oral|Oral)[^"]{0,30}?(\d[\d,]*(?:\.\d+)?)\s*mg/kg',
-    # "Rat oral LD50: 5628 mg/kg"
     r'(?:rat|Rat)[^"]{0,20}?(?:oral|Oral)[^"]{0,20}?LD50[^"]{0,20}?(\d[\d,]*(?:\.\d+)?)\s*mg/kg',
-    # "LD50/LC50.*Oral.*rat.*mg/kg"
     r'LD50/LC50[^"]{0,80}?(?:oral|Oral)[^"]{0,40}?(?:rat|Rat)[^"]{0,30}?(\d[\d,]*(?:\.\d+)?)\s*mg/kg',
-    # "oral rat LD50 = 5628 mg/kg"
     r'(?:oral|Oral)[^"]{0,20}?(?:rat|Rat)[^"]{0,20}?LD50[^"]{0,20}?=?\s*(\d[\d,]*(?:\.\d+)?)\s*mg/kg',
-    # Broad: "LD50" ... "oral" ... number mg/kg (within 120 chars)
     r'LD50[^"]{0,120}?(?:oral|Oral)[^"]{0,60}?(\d[\d,]*(?:\.\d+)?)\s*mg/kg',
+]
+
+LD50_PATTERNS_DERMAL_RAT = [
+    r'LD50[^"]{0,60}?(?:dermal|Dermal|skin)[^"]{0,40}?(?:rat|Rat|rabbit|Rabbit)[^"]{0,30}?(\d[\d,]*(?:\.\d+)?)\s*mg/kg',
+    r'(?:dermal|Dermal)\s+LD50[^"]{0,40}?(?:rat|Rat|rabbit)[^"]{0,30}?(\d[\d,]*(?:\.\d+)?)\s*mg/kg',
+    r'LD50[^"]{0,30}?(\d[\d,]*(?:\.\d+)?)\s*mg/kg[^"]{0,40}?(?:dermal|Dermal)',
+]
+
+LC50_PATTERNS_INHALATION = [
+    r'LC50[^"]{0,60}?(?:inhal|Inhal)[^"]{0,40}?(?:rat|Rat)[^"]{0,30}?(\d[\d,]*(?:\.\d+)?)\s*(?:mg/L|ppm)',
+    r'(?:inhal|Inhal)[^"]{0,40}?LC50[^"]{0,40}?(?:rat|Rat)[^"]{0,30}?(\d[\d,]*(?:\.\d+)?)\s*(?:mg/L|ppm)',
 ]
 
 LD50_PATTERNS_ORAL_MOUSE = [
@@ -94,20 +97,28 @@ LD50_PATTERNS_ORAL_MOUSE = [
 ]
 
 LD50_PATTERNS_ORAL_ANY = [
-    # "LD50 (oral) = 5628 mg/kg" (no species)
     r'LD50[^"]{0,30}?(?:oral|Oral)[^"]{0,30}?(\d[\d,]*(?:\.\d+)?)\s*mg/kg',
-    # "Oral LD50: 5628 mg/kg"
     r'(?:oral|Oral)\s+LD50[^"]{0,30}?(\d[\d,]*(?:\.\d+)?)\s*mg/kg',
 ]
 
 
 def _extract_ld50_from_text(text: str) -> tuple[float | None, str]:
-    """Extract LD50 from text, returning (value, source_note)."""
-    # Priority: oral rat > oral mouse > oral any species
+    """Extract LD50/LC50 from text, returning (value, source_note)."""
+    # Priority: oral rat > dermal rat > inhalation > oral mouse > oral any
     for pattern in LD50_PATTERNS_ORAL_RAT:
         matches = re.findall(pattern, text, re.IGNORECASE)
         if matches:
             return float(matches[0].replace(",", "")), "oral_rat"
+
+    for pattern in LD50_PATTERNS_DERMAL_RAT:
+        matches = re.findall(pattern, text, re.IGNORECASE)
+        if matches:
+            return float(matches[0].replace(",", "")), "dermal_rat"
+
+    for pattern in LC50_PATTERNS_INHALATION:
+        matches = re.findall(pattern, text, re.IGNORECASE)
+        if matches:
+            return float(matches[0].replace(",", "")), "inhalation_rat_lc50"
 
     for pattern in LD50_PATTERNS_ORAL_MOUSE:
         matches = re.findall(pattern, text, re.IGNORECASE)
