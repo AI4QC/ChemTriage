@@ -42,5 +42,6 @@
   "exposure_limits": {
     "osha_pel": "See Annotated Z-2",
     "osha_pel_ceiling": "See Annotated Z-2"
-  }
+  },
+  "boiling_point_c": 39.75
 }

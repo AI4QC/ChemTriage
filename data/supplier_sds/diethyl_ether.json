@@ -40,5 +40,7 @@
   "exposure_limits": {
     "osha_pel": "400 ppm"
   },
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": 34.6,
+  "density_g_ml": 0.7
 }

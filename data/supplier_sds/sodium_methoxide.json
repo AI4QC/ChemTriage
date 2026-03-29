@@ -35,5 +35,6 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10942334",
   "fetched_at": "2026-03-29T09:10:47.277152+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "density_g_ml": 0.45
 }

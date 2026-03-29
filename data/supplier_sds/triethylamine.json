@@ -25,5 +25,6 @@
   "exposure_limits": {
     "osha_pel": "10 ppm"
   },
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": 88.8
 }

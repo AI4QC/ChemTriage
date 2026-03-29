@@ -43,5 +43,6 @@
     "osha_pel": "5",
     "osha_pel_ceiling": "9"
   },
-  "ld50_source": "oral_rat"
+  "ld50_source": "oral_rat",
+  "boiling_point_c": 101.0
 }

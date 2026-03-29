@@ -31,5 +31,7 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5360545",
   "fetched_at": "2026-03-26T06:49:15.875417+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": 881.4,
+  "density_g_ml": 0.97
 }

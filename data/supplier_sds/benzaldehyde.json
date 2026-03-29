@@ -22,5 +22,6 @@
   "handling_notes": [],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/240",
   "fetched_at": "2026-03-26T06:40:24.214844+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": 178.7
 }

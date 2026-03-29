@@ -29,5 +29,6 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/13387",
   "fetched_at": "2026-03-29T09:09:09.185356+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": 202.0
 }

@@ -20,5 +20,6 @@
   "handling_notes": [],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/9550",
   "fetched_at": "2026-03-26T06:53:50.098146+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": -23.0
 }

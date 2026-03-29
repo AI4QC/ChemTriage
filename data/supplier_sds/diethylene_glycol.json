@@ -22,5 +22,6 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8117",
   "fetched_at": "2026-03-29T09:09:40.634111+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": 245.8
 }

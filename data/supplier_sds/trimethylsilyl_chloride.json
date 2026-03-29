@@ -36,5 +36,6 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6397",
   "fetched_at": "2026-03-26T06:50:53.323745+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": 57.0
 }

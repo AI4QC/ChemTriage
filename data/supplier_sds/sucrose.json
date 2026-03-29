@@ -23,5 +23,6 @@
   "exposure_limits": {
     "osha_pel": "&nbsp;",
     "osha_pel_ceiling": "&nbsp;"
-  }
+  },
+  "density_g_ml": 1.6
 }

@@ -36,5 +36,6 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6422",
   "fetched_at": "2026-03-26T06:52:40.451726+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": 72.4
 }

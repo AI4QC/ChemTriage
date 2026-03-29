@@ -25,5 +25,7 @@
   "commercially_available": true,
   "exposure_limits": {
     "osha_pel": "2 mg/cu m"
-  }
+  },
+  "boiling_point_c": 105.0,
+  "density_g_ml": 0.798
 }

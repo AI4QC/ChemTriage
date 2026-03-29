@@ -42,5 +42,6 @@
   "exposure_limits": {
     "osha_pel": "50",
     "osha_pel_ceiling": "35"
-  }
+  },
+  "boiling_point_c": -33.35
 }

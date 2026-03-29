@@ -38,5 +38,7 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/9032",
   "fetched_at": "2026-03-26T06:55:07.749457+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": 1625.0,
+  "density_g_ml": 1.52
 }

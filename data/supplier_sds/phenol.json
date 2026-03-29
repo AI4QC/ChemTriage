@@ -22,5 +22,7 @@
   "handling_notes": [],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/996",
   "fetched_at": "2026-03-26T06:41:27.247987+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": 181.75,
+  "density_g_ml": 1.06
 }

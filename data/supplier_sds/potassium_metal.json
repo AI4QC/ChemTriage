@@ -31,5 +31,7 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5462222",
   "fetched_at": "2026-03-26T06:49:43.005447+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": 759.0,
+  "density_g_ml": 0.856
 }

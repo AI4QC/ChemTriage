@@ -24,5 +24,6 @@
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6395",
   "fetched_at": "2026-03-26T06:52:47.461724+00:00",
   "commercially_available": true,
-  "ld50_source": "oral_rat"
+  "ld50_source": "oral_rat",
+  "boiling_point_c": 167.0
 }

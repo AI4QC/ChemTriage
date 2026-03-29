@@ -26,5 +26,6 @@
     "osha_pel": "100 ppm"
   },
   "commercially_available": true,
-  "ld50_source": "oral_rat"
+  "ld50_source": "oral_rat",
+  "boiling_point_c": 82.3
 }

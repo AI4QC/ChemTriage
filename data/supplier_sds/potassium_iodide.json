@@ -25,5 +25,6 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4875",
   "fetched_at": "2026-03-29T09:22:11.252033+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "boiling_point_c": 1323.0
 }

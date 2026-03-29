@@ -36,5 +36,6 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4311764",
   "fetched_at": "2026-03-26T06:45:23.810483+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "density_g_ml": 1.07
 }
