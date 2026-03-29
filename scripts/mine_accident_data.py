@@ -85,14 +85,26 @@ def _incident_to_entry(incident_text: str, source: str, llm_client) -> dict | No
     )
     try:
         import asyncio
-        raw = asyncio.run(llm_client.acall(
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            loop = None
+
+        coro = llm_client.acall(
             system_prompt=system_prompt,
             user_message=f"Incident report:\n\n{incident_text[:4000]}",
             model=llm_client.config.planner_model,
             provider=llm_client.config.provider,
             temperature=0.0,
             max_retries=3,
-        )).strip()
+        )
+        if loop and loop.is_running():
+            import concurrent.futures
+            with concurrent.futures.ThreadPoolExecutor() as pool:
+                raw = pool.submit(asyncio.run, coro).result(timeout=60)
+        else:
+            raw = asyncio.run(coro)
+        raw = raw.strip()
         if raw.lower() == "null":
             return None
         # Strip markdown fences if present
