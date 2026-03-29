@@ -1,14 +1,79 @@
 import logging
+import multiprocessing as mp
+import queue
 
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 from typing import Any
-
-from ddgs import DDGS
 
 logger = logging.getLogger(__name__)
 
 # Timeout for each search query (seconds)
 _SEARCH_TIMEOUT = 10.0
+
+
+def _ddgs_search_worker(query: str, max_results: int, conn: Any) -> None:
+    """Run DDGS inside a child process so native aborts do not kill the parent."""
+    try:
+        from ddgs import DDGS
+
+        results = []
+        with DDGS() as ddgs:
+            for result in ddgs.text(query, max_results=max_results):
+                results.append(result)
+        conn.send(("ok", results))
+    except BaseException as exc:
+        try:
+            conn.send(("error", f"{type(exc).__name__}: {exc}"))
+        except Exception:
+            pass
+    finally:
+        try:
+            conn.close()
+        except Exception:
+            pass
+
+
+def _search_web_isolated(query: str, max_results: int) -> list[dict[str, Any]]:
+    """Execute DDGS in a spawned subprocess and return [] on any crash/timeout."""
+    ctx = mp.get_context("spawn")
+    parent_conn, child_conn = ctx.Pipe(duplex=False)
+    process = ctx.Process(
+        target=_ddgs_search_worker,
+        args=(query, max_results, child_conn),
+    )
+
+    try:
+        process.start()
+        child_conn.close()
+        process.join(_SEARCH_TIMEOUT)
+
+        if process.is_alive():
+            process.terminate()
+            process.join(timeout=1.0)
+            logger.warning(f"Search timed out after {_SEARCH_TIMEOUT}s for query: {query}")
+            return []
+
+        if process.exitcode not in (0, None):
+            logger.warning(
+                "Search subprocess exited abnormally with code %s for query: %s",
+                process.exitcode,
+                query,
+            )
+            return []
+
+        if not parent_conn.poll():
+            logger.warning(f"Search subprocess returned no payload for query: {query}")
+            return []
+
+        status, payload = parent_conn.recv()
+        if status != "ok":
+            logger.warning(f"Search failed for query: {query}. Error: {payload}")
+            return []
+        return payload
+    finally:
+        try:
+            parent_conn.close()
+        except Exception:
+            pass
 
 
 def search_web(query: str, max_results: int = 2) -> list[dict[str, Any]]:
@@ -21,20 +86,13 @@ def search_web(query: str, max_results: int = 2) -> list[dict[str, Any]]:
     Returns:
         A list of dictionaries containing 'title', 'href', and 'body' (snippet).
     """
-    def _do_search() -> list[dict[str, Any]]:
-        results = []
-        with DDGS() as ddgs:
-            for r in ddgs.text(query, max_results=max_results):
-                results.append(r)
-        return results
+    try:
+        max_results = max(1, int(max_results))
+    except (TypeError, ValueError):
+        max_results = 2
 
     try:
-        with ThreadPoolExecutor(max_workers=5) as pool:
-            future = pool.submit(_do_search)
-            return future.result(timeout=_SEARCH_TIMEOUT)
-    except FuturesTimeoutError:
-        logger.warning(f"Search timed out after {_SEARCH_TIMEOUT}s for query: {query}")
-        return []
+        return _search_web_isolated(query, max_results)
     except Exception as exc:
         logger.warning(f"Search failed for query: {query}. Error: {exc}")
         return []

@@ -88,11 +88,11 @@ class MockLLM:
             "evidence": "Demo incident heuristic: T2/MCMT/MMT process signature detected.",
         },
         {
-            "pattern": r"runaway|exothermic|loss of cooling|jacketed reactor|pressure vessel|overpressure",
+            "pattern": r"runaway|thermal runaway|loss of cooling|overpressure|pressure rise",
             "risk": "high",
-            "description": "Runaway exotherm and pressure-vessel language indicates a thermal runaway scenario.",
+            "description": "Runaway and overpressure language indicates a thermal runaway scenario.",
             "recommendation": "Add calorimetry, redundant cooling, automatic feed cutoff, and pressure relief validation.",
-            "evidence": "Demo incident heuristic: runaway/exotherm/pressure keywords detected.",
+            "evidence": "Demo incident heuristic: runaway/overpressure keywords detected.",
         },
         {
             "pattern": r"methanol.*(demonstration|flame|fire tornado)|boric acid.*(flame|fire)|fire tornado",

@@ -38,6 +38,19 @@ def test_mock_llm_flags_real_incident_patterns(objective: str, expected_risk: st
     assert report["issues"], "Expected at least one heuristic issue to be raised."
 
 
+def test_mock_llm_does_not_flag_neutral_equipment_terms() -> None:
+    report = json.loads(
+        MockLLM.generate_safety_report(
+            _plan_payload(
+                "Charge water into a jacketed reactor and monitor temperature in a pressure vessel test rig"
+            )
+        )
+    )
+
+    assert report["is_safe"] is True
+    assert report["overall_risk"] == "low"
+
+
 @pytest.mark.asyncio
 @patch("chemconsensus.tools.linter.SanityLinter")
 @patch("chemconsensus.consensus.states.planning.cache_instance")

@@ -118,6 +118,7 @@ def _find_project_root() -> Path:
 
 from chemconsensus.tools.physics_loader import physics_cfg
 from chemconsensus.errors import failure_registry, FailureEvent
+from chemconsensus.tools.sds_formatter import format_sds_entry_text
 _ROOT_DIR = _find_project_root()
 _DATA_DIR = _ROOT_DIR / "data"
 _DB_DIR = _ROOT_DIR / "data" / "chroma_db"
@@ -751,12 +752,7 @@ def add_document(
         import json as _json
         entry = _json.loads(doc_path.read_text())
         name = entry.get("name") or doc_path.stem
-        text = (
-            f"Chemical: {name}\nSupplier: {entry.get('supplier') or ''}\n"
-            f"CAS: {entry.get('cas_number') or ''}\n"
-            f"GHS Hazard Codes: {', '.join(str(c) for c in (entry.get('ghs_hazard_codes') or []))}\n"
-            f"Signal Word: {entry.get('signal_word') or ''}"
-        )
+        text = format_sds_entry_text(entry, default_name=name)
     else:
         text = doc_path.read_text(errors="replace")
 
@@ -892,4 +888,3 @@ def list_sources() -> list[dict[str, Any]]:
         {"source": src, "category": cat, "count": cnt}
         for (src, cat), cnt in sorted(source_category_counts.items())
     ]
-
