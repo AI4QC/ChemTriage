@@ -106,13 +106,15 @@ class InstrumentManagerAgent(BaseAgent):
         equipment_names_for_rag = list(dict.fromkeys(
             equip for equip in plan.all_equipment if equip
         ))[:6]
-        institutional_tasks = [
-            self._query_safety_guidelines(
-                f"equipment safety operating limits maintenance {name}",
-                n_results=2, source_filter="regulation",
+        institutional_tasks = []
+        for name in equipment_names_for_rag:
+            query = f"equipment safety operating limits maintenance {name}"
+            institutional_tasks.append(
+                self._query_safety_guidelines(query, n_results=2, source_filter="instrument")
             )
-            for name in equipment_names_for_rag
-        ]
+            institutional_tasks.append(
+                self._query_safety_guidelines(query, n_results=2, source_filter="regulation")
+            )
         institutional_results = await asyncio.gather(*institutional_tasks) if institutional_tasks else []
         seen_institutional: set[str] = set()
         institutional_snippets: list[str] = []

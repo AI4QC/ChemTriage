@@ -14,8 +14,12 @@ Usage:
   # Ingest all PDFs in a directory
   uv run python scripts/ingest_safety_docs.py --pdf-dir data/safety_pdfs/
 
-  # Ingest supplier SDS JSON files
-  uv run python scripts/ingest_safety_docs.py --sds-dir data/supplier_sds/
+  # Ingest supplier/product JSON files
+  uv run python scripts/ingest_safety_docs.py --supplier-dir data/supplier_sds/
+  uv run python scripts/ingest_safety_docs.py --supplier-dir data/supplier_sds/ --supplier-dir data/supplier_sds_sigma/
+
+  # Ingest instrument specifications
+  uv run python scripts/ingest_safety_docs.py --instrument-dir data/instrument_specs/
 
   # Ingest everything
   uv run python scripts/ingest_safety_docs.py --pdf-dir data/safety_pdfs/ --sds-dir data/supplier_sds/
@@ -48,6 +52,7 @@ import re
 import tempfile
 from pathlib import Path
 
+from chemconsensus.tools.instrument_formatter import format_instrument_entry_text
 from chemconsensus.tools.sds_formatter import format_sds_entry_text
 
 logger = logging.getLogger(__name__)
@@ -106,6 +111,10 @@ LOCAL_SAFETY_DOCS = {
 
 CHROMA_COLLECTION = "safety_guidelines"
 DEFAULT_CHROMA_DIR = Path(__file__).resolve().parent.parent / "data" / "chroma_db"
+DEFAULT_SUPPLIER_DIRS = [
+    Path(__file__).resolve().parent.parent / "data" / "supplier_sds",
+    Path(__file__).resolve().parent.parent / "data" / "supplier_sds_sigma",
+]
 # Load chunk parameters from physics config (single source of truth with rag.py).
 # Defaults mirror rag.py defaults: chunk_size=800, chunk_overlap=150.
 try:
@@ -235,6 +244,45 @@ def ingest_sds_json(sds_path: Path, collection) -> int:
     return 1
 
 
+def ingest_instrument_record(record_path: Path, collection) -> int:
+    """Convert an instrument JSON/YAML entry to text and ingest into ChromaDB."""
+    suffix = record_path.suffix.lower()
+    if suffix == ".json":
+        with open(record_path) as fh:
+            entry = json.load(fh)
+    elif suffix in {".yaml", ".yml"}:
+        try:
+            import yaml  # type: ignore[import-not-found]
+        except ImportError as exc:
+            raise RuntimeError("PyYAML not installed. Run: uv pip install pyyaml") from exc
+        entry = yaml.safe_load(record_path.read_text()) or {}
+    else:
+        raise ValueError(f"Unsupported instrument record type: {record_path.suffix}")
+
+    if not isinstance(entry, dict):
+        raise ValueError(f"Instrument record must be a mapping: {record_path}")
+
+    name = entry.get("name") or record_path.stem
+    manufacturer = entry.get("manufacturer") or entry.get("vendor") or ""
+    model = entry.get("model") or entry.get("model_number") or ""
+    text = format_instrument_entry_text(entry, default_name=name)
+    source_tag = f"INSTRUMENT-{manufacturer or 'LOCAL'}".upper().replace(" ", "_")
+    chunk_id = _doc_id(source_tag, 0, text)
+    collection.upsert(
+        ids=[chunk_id],
+        documents=[text],
+        metadatas=[{
+            "source": source_tag,
+            "instrument": name,
+            "manufacturer": manufacturer,
+            "model": model,
+            "file": record_path.name,
+            "category": "instrument",
+        }],
+    )
+    return 1
+
+
 # ---------------------------------------------------------------------------
 # Download-and-ingest known public PDFs
 # ---------------------------------------------------------------------------
@@ -295,7 +343,27 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--pdf", nargs="*", metavar="FILE", help="PDF file(s) to ingest")
     parser.add_argument("--pdf-dir", metavar="DIR", help="Directory of PDFs to ingest")
-    parser.add_argument("--sds-dir", metavar="DIR", help="Directory of supplier SDS JSON files")
+    parser.add_argument(
+        "--supplier-dir",
+        dest="supplier_dirs",
+        action="append",
+        metavar="DIR",
+        help="Directory of supplier/product JSON files to ingest. Repeatable.",
+    )
+    parser.add_argument(
+        "--sds-dir",
+        dest="supplier_dirs",
+        action="append",
+        metavar="DIR",
+        help="Backward-compatible alias for --supplier-dir.",
+    )
+    parser.add_argument(
+        "--instrument-dir",
+        dest="instrument_dirs",
+        action="append",
+        metavar="DIR",
+        help="Directory of instrument spec files (.json/.yaml/.yml/.txt/.md/.pdf). Repeatable.",
+    )
     parser.add_argument("--fetch-known", action="store_true", help="Download and ingest known public safety docs")
     parser.add_argument(
         "--category", default="regulation",
@@ -308,8 +376,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    if not any([args.pdf, args.pdf_dir, args.sds_dir, args.fetch_known]):
-        parser.error("Specify at least one of --pdf, --pdf-dir, --sds-dir, or --fetch-known")
+    if not any([args.pdf, args.pdf_dir, args.supplier_dirs, args.instrument_dirs, args.fetch_known]):
+        parser.error("Specify at least one of --pdf, --pdf-dir, --supplier-dir/--sds-dir, --instrument-dir, or --fetch-known")
 
     collection = _get_collection(Path(args.chroma_dir))
     total = 0
@@ -330,13 +398,35 @@ def main(argv: list[str] | None = None) -> int:
         source_tag = pdf_path.stem.upper().replace(" ", "_")[:30]
         total += ingest_pdf(pdf_path, source_tag, collection, category=args.category)
 
-    if args.sds_dir:
-        sds_dir = Path(args.sds_dir)
-        for sds_path in sorted(sds_dir.glob("*.json")):
+    for supplier_dir_arg in args.supplier_dirs or []:
+        supplier_dir = Path(supplier_dir_arg)
+        for sds_path in sorted(supplier_dir.glob("*.json")):
             try:
                 total += ingest_sds_json(sds_path, collection)
             except Exception as exc:
                 logger.warning(f"Failed to ingest {sds_path.name}: {exc}")
+
+    for instrument_dir_arg in args.instrument_dirs or []:
+        instrument_dir = Path(instrument_dir_arg)
+        for pattern in ("*.json", "*.yaml", "*.yml", "*.txt", "*.md", "*.pdf"):
+            for instrument_path in sorted(instrument_dir.glob(pattern)):
+                try:
+                    if instrument_path.suffix.lower() in {".json", ".yaml", ".yml"}:
+                        total += ingest_instrument_record(instrument_path, collection)
+                    else:
+                        source_tag = instrument_path.stem.upper().replace(" ", "_")[:30]
+                        total += ingest_pdf(instrument_path, source_tag, collection, category="instrument") if instrument_path.suffix.lower() == ".pdf" else 0
+                        if instrument_path.suffix.lower() in {".txt", ".md"}:
+                            text = instrument_path.read_text(encoding="utf-8", errors="replace")
+                            chunks = _chunk_text(text)
+                            if not chunks:
+                                continue
+                            ids = [_doc_id(source_tag, i, c) for i, c in enumerate(chunks)]
+                            metadatas = [{"source": source_tag, "file": instrument_path.name, "chunk": i, "category": "instrument"} for i in range(len(chunks))]
+                            collection.upsert(ids=ids, documents=chunks, metadatas=metadatas)
+                            total += len(chunks)
+                except Exception as exc:
+                    logger.warning(f"Failed to ingest {instrument_path.name}: {exc}")
 
     logger.info(f"Total chunks ingested: {total}")
     existing = collection.count()

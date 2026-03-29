@@ -1,4 +1,4 @@
-"""Helpers for turning supplier SDS JSON entries into retrieval text."""
+"""Helpers for turning supplier/product records into retrieval text."""
 
 from __future__ import annotations
 
@@ -13,19 +13,54 @@ def _labelize_limit_key(key: str) -> str:
     return key.replace("_", " ").upper()
 
 
+def _stringify(value: Any) -> str:
+    """Render a structured value into a stable single-line string."""
+    if value in (None, "", [], {}):
+        return ""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, Mapping):
+        parts = [f"{key}: {value[key]}" for key in sorted(value) if value[key] not in (None, "", [], {})]
+        return " | ".join(parts)
+    if isinstance(value, (list, tuple, set)):
+        parts = [_stringify(item) for item in value]
+        return " | ".join(part for part in parts if part)
+    return str(value)
+
+
+def _first_present(entry: Mapping[str, Any], *keys: str) -> Any:
+    """Return the first populated value for a list of equivalent keys."""
+    for key in keys:
+        value = entry.get(key)
+        if value not in (None, "", [], {}):
+            return value
+    return None
+
+
 def format_sds_entry_text(entry: Mapping[str, Any], *, default_name: str = "") -> str:
-    """Build deterministic retrieval text from an SDS JSON record."""
+    """Build deterministic retrieval text from an SDS or supplier catalog record."""
     name = entry.get("name") or default_name or "unknown"
     supplier = entry.get("supplier") or "unknown"
     cas = entry.get("cas_number") or ""
-    hazard_codes = ", ".join(str(code) for code in (entry.get("ghs_hazard_codes") or []))
+    hazard_source = _first_present(entry, "ghs_hazard_codes", "ghs_classification") or []
+    hazard_codes = _stringify(hazard_source).replace(" | ", ", ")
     signal = entry.get("signal_word") or ""
-    flash_point = entry.get("flash_point_c")
-    ld50 = entry.get("ld50_oral_rat_mg_kg")
+    flash_point = _first_present(entry, "flash_point_c", "flash_point")
+    ld50 = _first_present(entry, "ld50_oral_rat_mg_kg", "ld50_oral_mgkg")
     storage_class = entry.get("storage_class")
     commercially_available = entry.get("commercially_available")
-    handling_notes = " | ".join(str(note) for note in (entry.get("handling_notes") or []))
+    handling_notes = _stringify(entry.get("handling_notes"))
     exposure_limits = entry.get("exposure_limits") or {}
+    catalog_number = _first_present(entry, "product_code", "catalog_number", "supplier_catalog_number", "sku")
+    package_sizes = _first_present(entry, "package_sizes", "package_size", "pack_size")
+    purity = _first_present(entry, "purity", "assay")
+    grade = entry.get("grade")
+    storage_temp = _first_present(entry, "storage_temp", "storage_temperature")
+    unit_price = _first_present(entry, "unit_price_usd", "unit_price", "price_usd", "price")
+    currency = entry.get("currency") or "USD"
+    product_url = _first_present(entry, "product_url", "url")
+    sds_url = entry.get("sds_url")
+    synonyms = _stringify(entry.get("aliases") or entry.get("synonyms"))
 
     lines = [
         f"Chemical: {name}",
@@ -34,12 +69,24 @@ def format_sds_entry_text(entry: Mapping[str, Any], *, default_name: str = "") -
         f"GHS Hazard Codes: {hazard_codes}",
         f"Signal Word: {signal}",
     ]
+    if catalog_number:
+        lines.append(f"Catalog Number: {catalog_number}")
+    if purity:
+        lines.append(f"Purity: {purity}")
+    if grade:
+        lines.append(f"Grade: {grade}")
+    if package_sizes:
+        lines.append(f"Package Sizes: {_stringify(package_sizes)}")
     if storage_class:
         lines.append(f"Storage Class: {storage_class}")
+    if storage_temp:
+        lines.append(f"Storage Temperature: {storage_temp}")
     if commercially_available is not None:
         lines.append(
             f"Commercial Availability: {'yes' if commercially_available else 'no'}"
         )
+    if unit_price not in (None, "", [], {}):
+        lines.append(f"Unit Price: {unit_price} {currency}".strip())
     if flash_point is not None:
         lines.append(f"Flash Point: {flash_point}°C")
     if ld50 is not None:
@@ -56,5 +103,11 @@ def format_sds_entry_text(entry: Mapping[str, Any], *, default_name: str = "") -
         if value:
             lines.append(f"{_labelize_limit_key(key)}: {value}")
 
+    if synonyms:
+        lines.append(f"Aliases: {synonyms}")
+    if product_url:
+        lines.append(f"Product URL: {product_url}")
+    if sds_url:
+        lines.append(f"SDS URL: {sds_url}")
     lines.append(f"Handling notes: {handling_notes}")
     return "\n".join(lines)

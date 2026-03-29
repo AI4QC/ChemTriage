@@ -118,10 +118,12 @@ def _find_project_root() -> Path:
 
 from chemconsensus.tools.physics_loader import physics_cfg
 from chemconsensus.errors import failure_registry, FailureEvent
+from chemconsensus.tools.instrument_formatter import format_instrument_entry_text
 from chemconsensus.tools.sds_formatter import format_sds_entry_text
 _ROOT_DIR = _find_project_root()
 _DATA_DIR = _ROOT_DIR / "data"
 _DB_DIR = _ROOT_DIR / "data" / "chroma_db"
+_DEFAULT_SUPPLIER_DIR_NAMES = ("supplier_sds", "supplier_sds_sigma")
 
 # Key for HMAC-signing pickle caches.  Derive from a stable project-local
 # secret so that BM25 indexes written on one machine cannot be injected on
@@ -332,6 +334,67 @@ def _chunk_text(text: str, chunk_size: int = _CHUNK_SIZE, overlap: int = _CHUNK_
             chunks.append(chunk.strip())
         start += step
     return chunks
+
+
+def _load_mapping_file(doc_path: Path) -> dict[str, Any]:
+    """Load a JSON or YAML mapping from disk."""
+    suffix = doc_path.suffix.lower()
+    if suffix == ".json":
+        import json as _json
+
+        data = _json.loads(doc_path.read_text(encoding="utf-8"))
+    elif suffix in {".yaml", ".yml"}:
+        try:
+            import yaml  # type: ignore[import-not-found]
+        except ImportError as exc:
+            raise RuntimeError("PyYAML is required to ingest YAML structured records.") from exc
+        data = yaml.safe_load(doc_path.read_text(encoding="utf-8")) or {}
+    else:
+        raise ValueError(f"Unsupported structured document type: {doc_path.suffix}")
+
+    if not isinstance(data, dict):
+        raise ValueError(f"Structured document must contain a top-level mapping: {doc_path}")
+    return data
+
+
+def _build_structured_text(
+    doc_path: Path,
+    *,
+    category: str,
+) -> tuple[str, dict[str, Any]]:
+    """Convert a structured JSON/YAML record into retrieval text plus metadata."""
+    entry = _load_mapping_file(doc_path)
+    default_name = str(entry.get("name") or doc_path.stem)
+
+    if category == "supplier_sds":
+        text = format_sds_entry_text(entry, default_name=default_name)
+        metadata = {
+            "reagent": default_name,
+            "cas": entry.get("cas_number") or "",
+            "supplier": entry.get("supplier") or "unknown",
+            "product_code": entry.get("product_code") or entry.get("catalog_number") or "",
+        }
+        return text, metadata
+
+    if category == "instrument":
+        text = format_instrument_entry_text(entry, default_name=default_name)
+        metadata = {
+            "instrument": default_name,
+            "manufacturer": entry.get("manufacturer") or entry.get("vendor") or "",
+            "model": entry.get("model") or entry.get("model_number") or "",
+        }
+        return text, metadata
+
+    import json as _json
+
+    return _json.dumps(entry, ensure_ascii=False, sort_keys=True, indent=2), {}
+
+
+def _get_supplier_record_dirs(sds_dir: str | None = None) -> list[Path]:
+    """Return supplier-record directories in search order."""
+    if sds_dir:
+        return [Path(sds_dir)]
+    return [(_DATA_DIR / dirname) for dirname in _DEFAULT_SUPPLIER_DIR_NAMES if (_DATA_DIR / dirname).exists()]
 
 
 def _load_documents(source_dir: Path) -> list[dict[str, Any]]:
@@ -740,6 +803,7 @@ def add_document(
         logger.error(f"Cannot access safety_guidelines collection: {exc}")
         return 0
 
+    metadata_extra: dict[str, Any] = {}
     if doc_path.suffix.lower() == ".pdf":
         try:
             import fitz
@@ -748,11 +812,8 @@ def add_document(
             return 0
         with fitz.open(str(doc_path)) as pdf_doc:
             text = "\n".join(page.get_text() for page in pdf_doc)
-    elif doc_path.suffix.lower() == ".json":
-        import json as _json
-        entry = _json.loads(doc_path.read_text())
-        name = entry.get("name") or doc_path.stem
-        text = format_sds_entry_text(entry, default_name=name)
+    elif doc_path.suffix.lower() in {".json", ".yaml", ".yml"}:
+        text, metadata_extra = _build_structured_text(doc_path, category=category)
     else:
         text = doc_path.read_text(errors="replace")
 
@@ -761,7 +822,10 @@ def add_document(
         return 0
 
     ids = [f"{tag}_{i}_{hashlib.md5(c.encode()).hexdigest()[:8]}" for i, c in enumerate(chunks)]
-    metadatas = [{"source": tag, "file": doc_path.name, "chunk": i, "category": category} for i in range(len(chunks))]
+    metadatas = [
+        {"source": tag, "file": doc_path.name, "chunk": i, "category": category, **metadata_extra}
+        for i in range(len(chunks))
+    ]
     for start in range(0, len(chunks), 100):
         collection.upsert(
             ids=ids[start:start + 100],
@@ -780,25 +844,25 @@ def refresh_supplier_data(reagent_names: list[str], sds_dir: str | None = None) 
     """
     import re as _re
 
-    sds_path = Path(sds_dir) if sds_dir else _DATA_DIR / "supplier_sds"
     refreshed = 0
     for name in reagent_names:
         safe_name = _re.sub(r"[^\w\-]", "_", name.lower().strip())
-        json_file = sds_path / f"{safe_name}.json"
-        if json_file.exists():
+        found = False
+        for supplier_dir in _get_supplier_record_dirs(sds_dir):
+            json_file = supplier_dir / f"{safe_name}.json"
+            if not json_file.exists():
+                continue
+            found = True
             try:
-                # Use the same source_tag scheme as ingest_sds_json():
-                # SDS-{SUPPLIER} (e.g., SDS-PUBCHEM) for consistent deduplication.
-                import json as _json_mod
-                _entry = _json_mod.loads(json_file.read_text())
-                _supplier = (_entry.get("supplier") or "PUBCHEM").upper()
+                _entry = _load_mapping_file(json_file)
+                _supplier = str(_entry.get("supplier") or "PUBCHEM").upper()
                 added = add_document(str(json_file), source_tag=f"SDS-{_supplier}", category="supplier_sds")
                 if added:
                     refreshed += 1
             except Exception as exc:
-                logger.warning(f"Failed to refresh SDS for '{name}': {exc}")
-        else:
-            logger.warning(f"SDS file not found for '{name}': {json_file}")
+                logger.warning(f"Failed to refresh SDS for '{name}' from {json_file}: {exc}")
+        if not found:
+            logger.warning(f"SDS file not found for '{name}' in supplier record directories.")
     return refreshed
 
 
