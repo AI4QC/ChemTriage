@@ -53,6 +53,7 @@ def format_sds_entry_text(entry: Mapping[str, Any], *, default_name: str = "") -
     exposure_limits = entry.get("exposure_limits") or {}
     catalog_number = _first_present(entry, "product_code", "catalog_number", "supplier_catalog_number", "sku")
     package_sizes = _first_present(entry, "package_sizes", "package_size", "pack_size")
+    offers = entry.get("offers")
     purity = _first_present(entry, "purity", "assay")
     grade = entry.get("grade")
     storage_temp = _first_present(entry, "storage_temp", "storage_temperature")
@@ -61,6 +62,14 @@ def format_sds_entry_text(entry: Mapping[str, Any], *, default_name: str = "") -
     product_url = _first_present(entry, "product_url", "url")
     sds_url = entry.get("sds_url")
     synonyms = _stringify(entry.get("aliases") or entry.get("synonyms"))
+    query_name = entry.get("query_name")
+    product_title = entry.get("product_title")
+    needs_review = entry.get("needs_review")
+    capture_confidence = entry.get("capture_confidence")
+    evidence_text = entry.get("evidence_text")
+    evidence_url = entry.get("evidence_url")
+    captured_at = entry.get("captured_at")
+    source_capture_method = entry.get("source_capture_method")
 
     lines = [
         f"Chemical: {name}",
@@ -69,6 +78,10 @@ def format_sds_entry_text(entry: Mapping[str, Any], *, default_name: str = "") -
         f"GHS Hazard Codes: {hazard_codes}",
         f"Signal Word: {signal}",
     ]
+    if query_name:
+        lines.append(f"Search Query: {query_name}")
+    if product_title:
+        lines.append(f"Product Title: {product_title}")
     if catalog_number:
         lines.append(f"Catalog Number: {catalog_number}")
     if purity:
@@ -77,6 +90,8 @@ def format_sds_entry_text(entry: Mapping[str, Any], *, default_name: str = "") -
         lines.append(f"Grade: {grade}")
     if package_sizes:
         lines.append(f"Package Sizes: {_stringify(package_sizes)}")
+    if offers:
+        lines.append(f"Offers: {_stringify(offers)}")
     if storage_class:
         lines.append(f"Storage Class: {storage_class}")
     if storage_temp:
@@ -109,5 +124,17 @@ def format_sds_entry_text(entry: Mapping[str, Any], *, default_name: str = "") -
         lines.append(f"Product URL: {product_url}")
     if sds_url:
         lines.append(f"SDS URL: {sds_url}")
+    if source_capture_method:
+        lines.append(f"Capture Method: {source_capture_method}")
+    if capture_confidence is not None:
+        lines.append(f"Capture Confidence: {capture_confidence}")
+    if needs_review is not None:
+        lines.append(f"Needs Review: {'yes' if needs_review else 'no'}")
+    if evidence_text:
+        lines.append(f"Evidence Summary: {evidence_text}")
+    if evidence_url:
+        lines.append(f"Evidence URL: {evidence_url}")
+    if captured_at:
+        lines.append(f"Captured At: {captured_at}")
     lines.append(f"Handling notes: {handling_notes}")
     return "\n".join(lines)

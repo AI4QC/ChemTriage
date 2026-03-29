@@ -102,12 +102,24 @@ def load_structured_records(path: str | Path) -> list[dict[str, Any]]:
 
 def normalize_supplier_record(record: Mapping[str, Any]) -> dict[str, Any]:
     """Map a supplier export row into the repository's supplier JSON schema."""
+    offers = record.get("offers")
+    package_sizes = _split_multi(record.get("package_sizes") or record.get("pack_sizes") or record.get("size"))
+    if not package_sizes and isinstance(offers, list):
+        package_sizes = [
+            str(offer.get("package_size")).strip()
+            for offer in offers
+            if isinstance(offer, Mapping) and str(offer.get("package_size", "")).strip()
+        ]
+
     normalized = {
         "name": record.get("name") or record.get("chemical") or record.get("reagent"),
+        "query_name": record.get("query_name"),
         "supplier": record.get("supplier") or record.get("vendor"),
+        "product_title": record.get("product_title"),
         "cas_number": record.get("cas_number") or record.get("cas") or record.get("cas_no"),
         "product_code": record.get("product_code") or record.get("catalog_number") or record.get("sku"),
-        "package_sizes": _split_multi(record.get("package_sizes") or record.get("pack_sizes") or record.get("size")),
+        "package_sizes": package_sizes,
+        "offers": offers if isinstance(offers, list) else None,
         "purity": record.get("purity") or record.get("assay"),
         "grade": record.get("grade"),
         "commercially_available": _coerce_bool(record.get("commercially_available") or record.get("available")),
@@ -124,6 +136,12 @@ def normalize_supplier_record(record: Mapping[str, Any]) -> dict[str, Any]:
         "storage_class": record.get("storage_class"),
         "storage_temp": record.get("storage_temp") or record.get("storage_temperature"),
         "handling_notes": _split_multi(record.get("handling_notes") or record.get("notes")),
+        "needs_review": _coerce_bool(record.get("needs_review")),
+        "capture_confidence": _coerce_float(record.get("capture_confidence")),
+        "evidence_text": record.get("evidence_text"),
+        "evidence_url": record.get("evidence_url"),
+        "captured_at": record.get("captured_at"),
+        "source_capture_method": record.get("source_capture_method"),
     }
 
     exposure_limits: dict[str, Any] = {}
