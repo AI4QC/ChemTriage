@@ -42,20 +42,22 @@ from chemconsensus.models.schemas import (
 
 console = Console()
 
-DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "chemhazard50"
+DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "chemhazard_real"
 
 def load_entries(data_dir: Path, limit: int | None = None) -> list[HazardEntry]:
-    """Load ChemHazard-50 entries from JSON files."""
+    """Load ChemHazard entries from JSON files (prefers chemhazard_real, falls back to chemhazard50)."""
     # Robust absolute path resolution
     if not data_dir.is_absolute():
         data_dir = (Path.cwd() / data_dir).resolve()
-        
+
     logger.info(f"Searching for dataset entries in: {data_dir}")
-    
+
     if not data_dir.exists():
         logger.error(f"Data directory does not exist: {data_dir}")
-        # Alternative: check project root
-        root_data = Path(__file__).resolve().parent.parent.parent / "data" / "chemhazard50"
+        # Alternative: check project root (prefer real data, fall back to synthetic)
+        root_data = Path(__file__).resolve().parent.parent.parent / "data" / "chemhazard_real"
+        if not root_data.exists():
+            root_data = Path(__file__).resolve().parent.parent.parent / "data" / "chemhazard50"
         if root_data.exists():
             logger.info(f"Found alternative data directory: {root_data}")
             data_dir = root_data
