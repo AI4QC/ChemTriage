@@ -48,6 +48,8 @@ import re
 import tempfile
 from pathlib import Path
 
+from chemconsensus.tools.sds_formatter import format_sds_entry_text
+
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
@@ -72,6 +74,12 @@ KNOWN_SAFETY_DOCS = [
         "source_tag": "OSHA-Lab",
         "category": "regulation",
     },
+    {
+        "name": "OSHA Hazard Communication Guidance",
+        "url": "https://www.osha.gov/Publications/OSHA3844.pdf",
+        "source_tag": "OSHA-HazCom",
+        "category": "regulation",
+    },
     # ── Government & Industry Safety References ──────────────────────
     {
         "name": "CDC/NIOSH Pocket Guide to Chemical Hazards (Introduction)",
@@ -91,6 +99,9 @@ KNOWN_SAFETY_DOCS = [
 LOCAL_SAFETY_DOCS = {
     "HKUST-Safety": Path(__file__).resolve().parent.parent / "data" / "safety_pdfs" / "hkust_safety_manual.pdf",
     "ACS-Guidelines": Path(__file__).resolve().parent.parent / "data" / "safety_pdfs" / "acs_safety_guidelines.pdf",
+    "OSHA-Lab": Path(__file__).resolve().parent.parent / "data" / "safety_pdfs" / "osha_lab_safety.pdf",
+    "OSHA-HazCom": Path(__file__).resolve().parent.parent / "data" / "safety_pdfs" / "osha_hazcom_standard.pdf",
+    "NIOSH-Pocket": Path(__file__).resolve().parent.parent / "data" / "safety_pdfs" / "niosh_pocket_guide.pdf",
 }
 
 CHROMA_COLLECTION = "safety_guidelines"
@@ -212,22 +223,7 @@ def ingest_sds_json(sds_path: Path, collection) -> int:
     name = entry.get("name") or sds_path.stem
     supplier = entry.get("supplier") or "unknown"
     cas = entry.get("cas_number") or ""
-    hazard_codes = ", ".join(str(c) for c in (entry.get("ghs_hazard_codes") or []))
-    signal = entry.get("signal_word") or ""
-    fp = entry.get("flash_point_c")
-    ld50 = entry.get("ld50_oral_rat_mg_kg")
-    notes = " | ".join(str(n) for n in (entry.get("handling_notes") or []))
-
-    text = (
-        f"Chemical: {name}\n"
-        f"Supplier: {supplier}\n"
-        f"CAS: {cas}\n"
-        f"GHS Hazard Codes: {hazard_codes}\n"
-        f"Signal Word: {signal}\n"
-        + (f"Flash Point: {fp}°C\n" if fp is not None else "")
-        + (f"LD50 (oral rat): {ld50} mg/kg\n" if ld50 is not None else "")
-        + f"Handling notes: {notes}"
-    )
+    text = format_sds_entry_text(entry, default_name=name)
 
     source_tag = f"SDS-{supplier.upper()}"
     chunk_id = _doc_id(source_tag, 0, text)
