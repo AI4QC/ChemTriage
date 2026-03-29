@@ -1,0 +1,10 @@
+acetone
+ethanol
+acetonitrile
+dichloromethane
+acetic anhydride
+hydrochloric acid
+sulfuric acid
+hydrogen peroxide
+sodium hydroxide
+piperidine
