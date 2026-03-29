@@ -225,3 +225,5 @@ Weixin Image_*
 
 # AI assistant
 memory/
+# ChromaDB database (regenerable via ingest_safety_docs.py)
+data/db/
