@@ -35,5 +35,25 @@
   },
   "source": "CSB",
   "id": "REAL-008",
-  "url": "https://www.csb.gov/t2-laboratories-inc-reactive-chemical-explosion/"
+  "url": "https://www.csb.gov/t2-laboratories-inc-reactive-chemical-explosion/",
+  "structured_analysis": {
+    "chemicals_involved": [
+      {
+        "name": "sodium metal",
+        "cas": "7440-23-5",
+        "ghs_codes": [
+          "H260",
+          "H314",
+          "H318"
+        ],
+        "signal_word": "Danger"
+      }
+    ],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "hazard_analysis_gap"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "explosion"
+  }
 }

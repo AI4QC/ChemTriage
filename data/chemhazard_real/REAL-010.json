@@ -28,5 +28,38 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/reactive-hazards-incidents-overview/",
-  "id": "REAL-010"
+  "id": "REAL-010",
+  "structured_analysis": {
+    "chemicals_involved": [
+      {
+        "name": "hydrofluoric acid",
+        "cas": "7664-39-3",
+        "ghs_codes": [
+          "H300",
+          "H310",
+          "H314",
+          "H330",
+          "H318",
+          "H280",
+          "H370",
+          "H372",
+          "H290",
+          "H311"
+        ],
+        "signal_word": "Danger"
+      }
+    ],
+    "root_cause_categories": [
+      "inadequate_procedures"
+    ],
+    "failed_safety_barriers": {
+      "engineering": [
+        "Glove breakthrough can occur without detection"
+      ],
+      "ppe": [
+        "Glove breakthrough can occur without detection"
+      ]
+    },
+    "incident_type": "toxic_release"
+  }
 }

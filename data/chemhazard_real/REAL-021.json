@@ -27,5 +27,30 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/bayer-cropscience-pesticide-chemical-runaway-reaction-pressure-vessel-explosion/",
-  "id": "REAL-021"
+  "id": "REAL-021",
+  "structured_analysis": {
+    "chemicals_involved": [
+      {
+        "name": "sulfuric acid",
+        "cas": "7664-93-9",
+        "ghs_codes": [
+          "H314",
+          "H290",
+          "H318",
+          "H330",
+          "H370",
+          "H372",
+          "H402",
+          "H410",
+          "H303"
+        ],
+        "signal_word": "Danger"
+      }
+    ],
+    "root_cause_categories": [
+      "inadequate_procedures"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "explosion"
+  }
 }

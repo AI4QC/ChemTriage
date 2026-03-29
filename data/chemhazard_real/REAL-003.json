@@ -28,5 +28,14 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/texas-tech-university-chemistry-lab-explosion/",
-  "id": "REAL-003"
+  "id": "REAL-003",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "training_deficiency"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "explosion"
+  }
 }

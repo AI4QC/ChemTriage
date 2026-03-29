@@ -27,5 +27,31 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/ts-usa-molten-salt-eruption/",
-  "id": "REAL-001"
+  "id": "REAL-001",
+  "structured_analysis": {
+    "chemicals_involved": [
+      {
+        "name": "ammonia",
+        "cas": "7664-41-7",
+        "ghs_codes": [
+          "H221",
+          "H314",
+          "H331",
+          "H400",
+          "H280",
+          "H332",
+          "H335",
+          "H411",
+          "H402",
+          "H220"
+        ],
+        "signal_word": "Danger"
+      }
+    ],
+    "root_cause_categories": [
+      "other"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "explosion"
+  }
 }

@@ -27,5 +27,18 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/williams-olefins-plant-explosion-and-fire-/",
-  "id": "REAL-019"
+  "id": "REAL-019",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "equipment_failure"
+    ],
+    "failed_safety_barriers": {
+      "administrative": [
+        "Equipment operated beyond design life without adequate inspection"
+      ]
+    },
+    "incident_type": "explosion"
+  }
 }

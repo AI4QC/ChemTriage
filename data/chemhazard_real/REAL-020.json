@@ -28,5 +28,17 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/freedom-industries-chemical-tank-leak/",
-  "id": "REAL-020"
+  "id": "REAL-020",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures"
+    ],
+    "failed_safety_barriers": {
+      "engineering": [
+        "Inadequate secondary containment allowing chemical to reach waterway"
+      ]
+    },
+    "incident_type": "toxic_release"
+  }
 }

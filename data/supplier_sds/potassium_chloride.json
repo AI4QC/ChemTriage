@@ -6,7 +6,7 @@
   "ghs_hazard_codes": [],
   "signal_word": "",
   "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 2500.0,
   "storage_class": null,
   "handling_notes": [
     "Rinse skin with plenty of water or shower.",
@@ -17,5 +17,6 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4873",
   "fetched_at": "2026-03-26T06:41:44.403565+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "ld50_source": "oral_rat"
 }

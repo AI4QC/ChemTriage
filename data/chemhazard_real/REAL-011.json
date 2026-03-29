@@ -27,5 +27,19 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/dupont-la-porte-chemical-facility-toxic-chemical-release-/",
-  "id": "REAL-011"
+  "id": "REAL-011",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "management_of_change"
+    ],
+    "failed_safety_barriers": {
+      "engineering": [
+        "Inadequate gas detection and alarm systems",
+        "Insufficient ventilation in enclosed process building"
+      ]
+    },
+    "incident_type": "toxic_release"
+  }
 }

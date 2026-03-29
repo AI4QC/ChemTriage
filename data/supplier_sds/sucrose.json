@@ -19,5 +19,9 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5988",
   "fetched_at": "2026-03-29T09:20:31.452092+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "&nbsp;"
+  }
 }

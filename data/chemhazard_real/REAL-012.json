@@ -23,5 +23,13 @@
   },
   "source": "CSB",
   "id": "REAL-012",
-  "url": "https://www.csb.gov/shell-polymers-monaca-chemical-release-/"
+  "url": "https://www.csb.gov/shell-polymers-monaca-chemical-release-/",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "hazard_analysis_gap"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "explosion"
+  }
 }

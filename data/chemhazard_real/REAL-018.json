@@ -28,5 +28,32 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/csb-safety-video-after-the-rainbow/",
-  "id": "REAL-018"
+  "id": "REAL-018",
+  "structured_analysis": {
+    "chemicals_involved": [
+      {
+        "name": "methanol",
+        "cas": "67-56-1",
+        "ghs_codes": [
+          "H225",
+          "H301",
+          "H311",
+          "H331",
+          "H370",
+          "H351",
+          "H360",
+          "H302",
+          "H319",
+          "H336"
+        ],
+        "signal_word": "Danger"
+      }
+    ],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "equipment_failure"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "fire"
+  }
 }

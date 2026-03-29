@@ -28,5 +28,15 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/caribbean-petroleum-refining-tank-explosion-and-fire-/",
-  "id": "REAL-025"
+  "id": "REAL-025",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "training_deficiency",
+      "human_error"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "explosion"
+  }
 }

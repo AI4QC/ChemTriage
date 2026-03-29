@@ -20,5 +20,14 @@
   },
   "source": "CSB",
   "id": "REAL-013",
-  "url": "https://www.csb.gov/woodland-pulp-llc/"
+  "url": "https://www.csb.gov/woodland-pulp-llc/",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "management_of_change"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "explosion"
+  }
 }

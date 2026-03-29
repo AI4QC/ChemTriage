@@ -29,5 +29,24 @@
   },
   "source": "CSB",
   "id": "REAL-028",
-  "url": "https://www.csb.gov/imperial-sugar-dust-explosion-and-fire-/"
+  "url": "https://www.csb.gov/imperial-sugar-dust-explosion-and-fire-/",
+  "structured_analysis": {
+    "chemicals_involved": [
+      {
+        "name": "diethylene glycol",
+        "cas": "111-46-6",
+        "ghs_codes": [
+          "H302",
+          "H361",
+          "H372"
+        ],
+        "signal_word": "Warning"
+      }
+    ],
+    "root_cause_categories": [
+      "inadequate_procedures"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "explosion"
+  }
 }

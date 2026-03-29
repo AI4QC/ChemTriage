@@ -27,5 +27,19 @@
   },
   "source": "CSB",
   "id": "REAL-007",
-  "url": "https://www.csb.gov/accurate-energetic-systems-fatal-explosion/"
+  "url": "https://www.csb.gov/accurate-energetic-systems-fatal-explosion/",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "management_of_change"
+    ],
+    "failed_safety_barriers": {
+      "engineering": [
+        "Escalation of consequences following initial containment failure",
+        "Inadequate emergency response or containment protocols"
+      ]
+    },
+    "incident_type": "fire"
+  }
 }

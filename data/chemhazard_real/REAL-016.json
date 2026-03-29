@@ -21,5 +21,17 @@
   },
   "source": "CSB",
   "id": "REAL-016",
-  "url": "https://www.csb.gov/austin-powder--us-nitrogen---nitrogen-oxides-releases-/"
+  "url": "https://www.csb.gov/austin-powder--us-nitrogen---nitrogen-oxides-releases-/",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures"
+    ],
+    "failed_safety_barriers": {
+      "engineering": [
+        "Inadequate gas containment or monitoring systems"
+      ]
+    },
+    "incident_type": "toxic_release"
+  }
 }

@@ -38,5 +38,9 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24819",
   "fetched_at": "2026-03-26T06:52:02.299144+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "1"
+  }
 }

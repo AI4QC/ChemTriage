@@ -38,5 +38,9 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6354",
   "fetched_at": "2026-03-29T09:25:39.308646+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "&nbsp;"
+  }
 }

@@ -27,5 +27,14 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/chevron-refinery-fire/",
-  "id": "REAL-015"
+  "id": "REAL-015",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "equipment_failure"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "fire"
+  }
 }

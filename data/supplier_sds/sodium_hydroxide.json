@@ -14,7 +14,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 340.0,
   "storage_class": null,
   "handling_notes": [
     "Separated from food and feedstuffs, strong acids and metals. Store only in original container. Dry. Well closed. Store in an area without drain or sewer access.",
@@ -35,5 +35,10 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798",
   "fetched_at": "2026-03-26T06:40:16.342398+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "2"
+  },
+  "ld50_source": "oral_rat"
 }

@@ -17,7 +17,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": -22.0,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 710.0,
   "storage_class": null,
   "handling_notes": [
     "Store only in original container. Fireproof. Separated from strong oxidants. Well closed. Ventilation along the floor. Provision to contain effluent from fire extinguishing. Store in an area without drain or sewer access.",
@@ -41,5 +41,6 @@
   "exposure_limits": {
     "osha_pel": "50 ppm"
   },
-  "commercially_available": true
+  "commercially_available": true,
+  "ld50_source": "oral_rat"
 }

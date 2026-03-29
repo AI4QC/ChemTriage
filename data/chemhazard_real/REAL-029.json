@@ -26,5 +26,14 @@
     "reasoning": "On December 19, 2007, a runaway exothermic reaction during MMT synthesis at T2 Laboratories killed 4 workers and injured 32. The cooling water system failed with no backup, and the relief system was undersized for the rapid pressure rise. The CSB investigation found no redundant cooling, no automatic feed shutoff on high temperature, and inadequate hazard analysis for the metalation step. This is a textbook case of inadequate engineering controls for highly exothermic batch chemistry."
   },
   "source": "CSB",
-  "url": "https://www.csb.gov/bp-texas-city-refinery-explosion/"
+  "url": "https://www.csb.gov/bp-texas-city-refinery-explosion/",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "hazard_analysis_gap"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "explosion"
+  }
 }

@@ -29,5 +29,25 @@
   },
   "source": "CSB",
   "id": "REAL-009",
-  "url": "https://www.csb.gov/cuisine-solutions-ammonia-release/"
+  "url": "https://www.csb.gov/cuisine-solutions-ammonia-release/",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "equipment_failure",
+      "hazard_analysis_gap"
+    ],
+    "failed_safety_barriers": {
+      "engineering": [
+        "Lack of proper containment or blast shielding during energetic material manipulation"
+      ],
+      "administrative": [
+        "Insufficient training or supervision in handling high-energy compounds"
+      ],
+      "ppe": [
+        "Inadequate personal protective equipment (PPE) use during handling of shock-sensitive materials"
+      ]
+    },
+    "incident_type": "explosion"
+  }
 }

@@ -33,5 +33,18 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/arkema-inc-chemical-plant-fire/",
-  "id": "REAL-002"
+  "id": "REAL-002",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures"
+    ],
+    "failed_safety_barriers": {
+      "engineering": [
+        "Incompatible chemical mixing due to loss of containment during flooding",
+        "Loss of secondary containment systems due to hurricane damage"
+      ]
+    },
+    "incident_type": "fire"
+  }
 }

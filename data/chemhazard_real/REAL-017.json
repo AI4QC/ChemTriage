@@ -26,5 +26,35 @@
   },
   "source": "CSB",
   "id": "REAL-017",
-  "url": "https://www.csb.gov/united-states-steel-corporation-clairton-plant-coke-oven-explosion-/"
+  "url": "https://www.csb.gov/united-states-steel-corporation-clairton-plant-coke-oven-explosion-/",
+  "structured_analysis": {
+    "chemicals_involved": [
+      {
+        "name": "methanol",
+        "cas": "67-56-1",
+        "ghs_codes": [
+          "H225",
+          "H301",
+          "H311",
+          "H331",
+          "H370",
+          "H351",
+          "H360",
+          "H302",
+          "H319",
+          "H336"
+        ],
+        "signal_word": "Danger"
+      }
+    ],
+    "root_cause_categories": [
+      "inadequate_procedures"
+    ],
+    "failed_safety_barriers": {
+      "engineering": [
+        "Inadequate containment for demonstration-scale fire"
+      ]
+    },
+    "incident_type": "fire"
+  }
 }

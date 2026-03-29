@@ -17,7 +17,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": 69.0,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 4000.0,
   "storage_class": null,
   "handling_notes": [
     "Fireproof. Store only in original container. Well closed. Separated from strong oxidants, strong bases, strong acids and food and feedstuffs. See Chemical Dangers. Keep in a well-ventilated room. Store in an area without drain or sewer access.",
@@ -38,5 +38,10 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/284",
   "fetched_at": "2026-03-26T06:45:16.223706+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "5",
+    "osha_pel_ceiling": "9"
+  },
+  "ld50_source": "oral_rat"
 }

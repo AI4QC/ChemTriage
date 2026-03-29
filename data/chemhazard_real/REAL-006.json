@@ -28,5 +28,29 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/ucla-laboratory-fire/",
-  "id": "REAL-006"
+  "id": "REAL-006",
+  "structured_analysis": {
+    "chemicals_involved": [
+      {
+        "name": "tert-butyllithium",
+        "cas": null,
+        "ghs_codes": [
+          "H250",
+          "H260",
+          "H314"
+        ],
+        "signal_word": "Danger"
+      }
+    ],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "training_deficiency"
+    ],
+    "failed_safety_barriers": {
+      "ppe": [
+        "Inadequate personal protective equipment for pyrophoric chemical handling"
+      ]
+    },
+    "incident_type": "fire"
+  }
 }

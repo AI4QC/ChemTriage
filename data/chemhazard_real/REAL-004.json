@@ -26,5 +26,22 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/honeywell-geismar-chlorine-and-hydrogen-fluoride-releases/",
-  "id": "REAL-004"
+  "id": "REAL-004",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "management_of_change",
+      "hazard_analysis_gap"
+    ],
+    "failed_safety_barriers": {
+      "administrative": [
+        "Inadequate isolation procedures during maintenance"
+      ],
+      "ppe": [
+        "Corrosive attack on respiratory system and skin"
+      ]
+    },
+    "incident_type": "toxic_release"
+  }
 }

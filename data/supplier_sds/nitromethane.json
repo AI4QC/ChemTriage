@@ -38,5 +38,9 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6375",
   "fetched_at": "2026-03-29T09:08:11.829366+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "100",
+    "osha_pel_ceiling": "250"
+  }
 }

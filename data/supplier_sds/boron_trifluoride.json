@@ -37,5 +37,9 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6356",
   "fetched_at": "2026-03-26T06:47:03.687384+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "(C) 1",
+    "osha_pel_ceiling": "(C) 3"
+  }
 }

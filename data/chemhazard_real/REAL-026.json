@@ -27,5 +27,13 @@
   },
   "source": "CSB",
   "id": "REAL-026",
-  "url": "https://www.csb.gov/freedom-industries-chemical-tank-leak/"
+  "url": "https://www.csb.gov/freedom-industries-chemical-tank-leak/",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "explosion"
+  }
 }

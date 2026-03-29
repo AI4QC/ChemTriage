@@ -9,7 +9,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 5989.0,
   "storage_class": null,
   "handling_notes": [
     "Keep container tightly closed in a dry and well-ventilated place. Hygroscopic. Storage class (TRGS 510): Non Combustible Solids.",
@@ -20,5 +20,6 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24436",
   "fetched_at": "2026-03-26T06:44:05.774198+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "ld50_source": "oral_rat"
 }

@@ -15,7 +15,7 @@
   ],
   "signal_word": "Danger",
   "flash_point_c": 16.1,
-  "ld50_oral_rat_mg_kg": null,
+  "ld50_oral_rat_mg_kg": 536.0,
   "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from strong oxidants, acids and incompatible materials. See Chemical Dangers.",
@@ -36,5 +36,6 @@
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8082",
   "fetched_at": "2026-03-29T09:24:30.120489+00:00",
-  "commercially_available": true
+  "commercially_available": true,
+  "ld50_source": "oral_rat"
 }

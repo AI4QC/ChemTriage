@@ -28,5 +28,17 @@
   },
   "source": "CSB",
   "url": "https://www.csb.gov/bp-texas-city-refinery-explosion/",
-  "id": "REAL-027"
+  "id": "REAL-027",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "other"
+    ],
+    "failed_safety_barriers": {
+      "administrative": [
+        "Inadequate startup procedures and operator training"
+      ]
+    },
+    "incident_type": "explosion"
+  }
 }

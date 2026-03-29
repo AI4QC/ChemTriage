@@ -27,5 +27,14 @@
     "reasoning": "On January 31, 2006, a runaway reaction at Synthron Inc. destroyed the facility when an acrylic polymerization batch exceeded the reactor's cooling capacity. The CSB found the batch size had been scaled up without re-evaluating thermal safety margins. Monomer was added too quickly for heat removal, viscosity increase during polymerization reduced the heat transfer coefficient, and solvent boiling caused catastrophic pressure rise. This demonstrates the critical importance of scale-up hazard analysis and real-time monitoring of heat generation vs. removal capacity."
   },
   "source": "CSB",
-  "url": "https://www.csb.gov/reactive-hazards-incidents-overview/"
+  "url": "https://www.csb.gov/reactive-hazards-incidents-overview/",
+  "structured_analysis": {
+    "chemicals_involved": [],
+    "root_cause_categories": [
+      "inadequate_procedures",
+      "hazard_analysis_gap"
+    ],
+    "failed_safety_barriers": {},
+    "incident_type": "explosion"
+  }
 }

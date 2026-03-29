@@ -29,5 +29,31 @@
   },
   "source": "CSB",
   "id": "REAL-023",
-  "url": "https://www.csb.gov/chevron-refinery-fire/"
+  "url": "https://www.csb.gov/chevron-refinery-fire/",
+  "structured_analysis": {
+    "chemicals_involved": [
+      {
+        "name": "tert-butyllithium",
+        "cas": null,
+        "ghs_codes": [
+          "H250",
+          "H260",
+          "H314"
+        ],
+        "signal_word": "Danger"
+      }
+    ],
+    "root_cause_categories": [
+      "inadequate_procedures"
+    ],
+    "failed_safety_barriers": {
+      "administrative": [
+        "Insufficient training of graduate students and researchers on chemical hazards"
+      ],
+      "ppe": [
+        "Lack of proper PPE including fire-resistant lab coats and face shields"
+      ]
+    },
+    "incident_type": "explosion"
+  }
 }
