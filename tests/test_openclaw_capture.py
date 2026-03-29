@@ -5,6 +5,9 @@ from unittest.mock import patch
 from chemconsensus.tools.openclaw_capture import OpenClawSupplierCapture, validate_capture_records
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
 def test_openclaw_capture_normalizes_offers_and_review_flag() -> None:
     capture = OpenClawSupplierCapture.model_validate(
         {
@@ -98,7 +101,7 @@ def test_process_openclaw_capture_script_writes_and_ingests(tmp_path: Path) -> N
     ), patch("chemconsensus.tools.rag.add_document", return_value=1) as add_document:
         try:
             runpy.run_path(
-                str(Path("/Users/nagato/workspace/ChemConsensus/scripts/process_openclaw_capture.py")),
+                str(ROOT / "scripts" / "process_openclaw_capture.py"),
                 run_name="__main__",
             )
         except SystemExit as exc:

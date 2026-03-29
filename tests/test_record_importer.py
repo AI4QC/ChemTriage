@@ -11,6 +11,9 @@ from chemconsensus.tools.record_importer import (
 )
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
 def test_normalize_supplier_record_maps_product_fields() -> None:
     normalized = normalize_supplier_record(
         {
@@ -104,7 +107,7 @@ def test_import_script_can_ingest_written_records(tmp_path: Path) -> None:
     ), patch("chemconsensus.tools.rag.add_document", return_value=1) as add_document:
         try:
             runpy.run_path(
-                str(Path("/Users/nagato/workspace/ChemConsensus/scripts/import_structured_records.py")),
+                str(ROOT / "scripts" / "import_structured_records.py"),
                 run_name="__main__",
             )
         except SystemExit as exc:
