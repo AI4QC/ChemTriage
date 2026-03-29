@@ -24,17 +24,18 @@
     "SMALL SPILL: Absorb with earth, sand or other non-combustible material and transfer to containers for later disposal. Use clean, non-sparking tools to collect absorbed material.",
     "LARGE SPILL: Dike far ahead of liquid spill for later disposal. Water spray may reduce vapor, but may not prevent ignition in closed spaces. (ERG, 2024)",
     "Refer to the \"General First Aid\" section. Specific First Aid: Wash skin with soap and water. In case of burns, immediately cool affected skin for as long as possible with cold water. Do not remove clothing if adhering to skin. (ERG, 2024)",
-    "\u00b7 Call 911 or emergency medical service.",
-    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
-    "\u00b7 Move victim to fresh air if it can be done safely.",
-    "\u00b7 Administer oxygen if breathing is difficult.",
-    "\u00b7 If victim is not breathing:",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations.",
-    "\u00b7 Remove and isolate contaminated clothing and shoes.",
-    "\u00b7 For minor skin contact, avoid spreading material on unaffected skin."
+    "· Remove and isolate contaminated clothing and shoes.",
+    "· For minor skin contact, avoid spreading material on unaffected skin."
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62493",
-  "fetched_at": "2026-03-26T06:51:24.968910+00:00"
+  "fetched_at": "2026-03-26T06:51:24.968910+00:00",
+  "commercially_available": true
 }

@@ -19,8 +19,9 @@
   "ld50_oral_rat_mg_kg": null,
   "storage_class": null,
   "handling_notes": [
-    "Store in cool place. Keep container tightly closed in a dry and well-ventilated place. Containers which are opened must be carefully resealed and kept upright to prevent leakage. Recommended storage temperature: 2 - 8 \u00b0C. Heat sensitive."
+    "Store in cool place. Keep container tightly closed in a dry and well-ventilated place. Containers which are opened must be carefully resealed and kept upright to prevent leakage. Recommended storage temperature: 2 - 8 °C. Heat sensitive."
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6395",
-  "fetched_at": "2026-03-26T06:52:47.461724+00:00"
+  "fetched_at": "2026-03-26T06:52:47.461724+00:00",
+  "commercially_available": true
 }

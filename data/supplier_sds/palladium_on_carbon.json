@@ -16,5 +16,6 @@
   "storage_class": null,
   "handling_notes": [],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/23938",
-  "fetched_at": "2026-03-26T06:48:38.770096+00:00"
+  "fetched_at": "2026-03-26T06:48:38.770096+00:00",
+  "commercially_available": true
 }

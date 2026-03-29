@@ -21,5 +21,9 @@
   "storage_class": null,
   "handling_notes": [],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6386",
-  "fetched_at": "2026-03-26T06:37:47.235213+00:00"
+  "fetched_at": "2026-03-26T06:37:47.235213+00:00",
+  "exposure_limits": {
+    "osha_pel": "100 ppm"
+  },
+  "commercially_available": true
 }

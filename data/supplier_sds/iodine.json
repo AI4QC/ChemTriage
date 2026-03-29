@@ -30,12 +30,13 @@
     "Skin: SOAP WASH IMMEDIATELY - If this chemical contacts the skin, immediately wash the contaminated skin with soap and water. If this chemical penetrates the clothing, immediately remove the clothing, wash the skin with soap and water, and get medical attention promptly.",
     "Breathing: RESPIRATORY SUPPORT - If a person breathes large amounts of this chemical, move the exposed person to fresh air at once. If breathing has stopped, perform artificial respiration. Keep the affected person warm and at rest. Get medical attention as soon as possible.",
     "Swallow: MEDICAL ATTENTION IMMEDIATELY - If this chemical has been swallowed, get medical attention immediately. (NIOSH, 2024)",
-    "\u00b7 Call 911 or emergency medical service.",
-    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
-    "\u00b7 Move victim to fresh air if it can be done safely.",
-    "\u00b7 Administer oxygen if breathing is difficult.",
-    "\u00b7 If victim is not breathing:"
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:"
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/807",
-  "fetched_at": "2026-03-26T06:44:37.753271+00:00"
+  "fetched_at": "2026-03-26T06:44:37.753271+00:00",
+  "commercially_available": true
 }

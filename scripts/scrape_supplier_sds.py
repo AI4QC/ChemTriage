@@ -310,25 +310,46 @@ def _scrape_sigma_aldrich(reagent_name: str) -> dict | None:
             return None
 
         text = resp.text
+
+        # Try JSON-LD structured data first
+        cas_number = None
+        product_name = reagent_name
+        jsonld_match = re.search(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', text, re.DOTALL)
+        if jsonld_match:
+            try:
+                jsonld = json.loads(jsonld_match.group(1))
+                if isinstance(jsonld, dict):
+                    for prop in jsonld.get("additionalProperty", []):
+                        if prop.get("name") == "CAS Number":
+                            cas_number = prop.get("value")
+                    product_name = jsonld.get("name", product_name)
+            except:
+                pass
+
+        # Fallback to regex
+        if not cas_number:
+            cas_match = re.search(r"CAS[:\s#]*(\d{2,7}-\d{2}-\d)", text)
+            cas_number = cas_match.group(1) if cas_match else None
+
         hazard_codes = list(dict.fromkeys(re.findall(r"\bH\d{3}\b",text)))
         signal_match = re.search(r"(Warning|Danger)", text)
         signal_word = signal_match.group(1) if signal_match else ""
-        cas_match = re.search(r"CAS[:\s#]*(\d{2,7}-\d{2}-\d)", text)
-        cas_number = cas_match.group(1) if cas_match else None
         fp_match = re.search(r"[Ff]lash\s+[Pp]oint[:\s]+(-?\d+\.?\d*)\s*°?\s*C", text)
         flash_point = float(fp_match.group(1)) if fp_match else None
         ld50_match = re.search(r"LD50[^:]*:?\s*(\d+\.?\d*)\s*mg/kg", text, re.IGNORECASE)
         ld50 = float(ld50_match.group(1)) if ld50_match else None
+        storage_match = re.search(r"Storage\s+[Cc]lass[:\s]+(\d+\.?\d*[A-Z]?)", text)
+        storage_class = storage_match.group(1) if storage_match else None
 
         return {
-            "name": reagent_name.lower(),
+            "name": product_name.lower(),
             "supplier": "sigma-aldrich",
             "cas_number": cas_number,
             "ghs_hazard_codes": hazard_codes[:10],
             "signal_word": signal_word,
             "flash_point_c": flash_point,
             "ld50_oral_rat_mg_kg": ld50,
-            "storage_class": None,
+            "storage_class": storage_class,
             "handling_notes": [],
             "url": product_url,
             "fetched_at": datetime.now(timezone.utc).isoformat(),

@@ -32,10 +32,11 @@
     "SKIN: flush with water. (USCG, 1999)",
     "Excerpt from ERG Guide 157 [Substances - Toxic and/or Corrosive (Non-Combustible / Water-Sensitive)]:",
     "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. In case of skin contact with Hydrofluoric acid (UN1790), if calcium gluconate gel is available, rinse 5 minutes, then apply gel. Otherwise, continue rinsing until medical treatment is available. (ERG, 2024)",
-    "\u00b7 Call 911 or emergency medical service.",
-    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
-    "\u00b7 Move victim to fresh air if it can be done safely."
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely."
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24247",
-  "fetched_at": "2026-03-26T06:55:40.181868+00:00"
+  "fetched_at": "2026-03-26T06:55:40.181868+00:00",
+  "commercially_available": true
 }

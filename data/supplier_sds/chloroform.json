@@ -37,5 +37,9 @@
     "6. Obtain authorization and/or further instructions from the local hospital for performance of other invasive procedures."
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6212",
-  "fetched_at": "2026-03-26T06:37:12.348744+00:00"
+  "fetched_at": "2026-03-26T06:37:12.348744+00:00",
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "commercially_available": true
 }

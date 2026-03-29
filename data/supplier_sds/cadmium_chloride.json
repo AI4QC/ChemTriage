@@ -30,5 +30,6 @@
     "OTHER: Since this chemical is a known or suspected carcinogen you should contact a physician for advice regarding the possible long term health effects and potential recommendation for medical monitoring. Recommendations from the physician will depend upon the specific compound, its chemical, physical and toxicity properties, the exposure level, length of exposure, and the route of exposure. (NTP, 1992)"
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24947",
-  "fetched_at": "2026-03-26T06:46:32.962711+00:00"
+  "fetched_at": "2026-03-26T06:46:32.962711+00:00",
+  "commercially_available": true
 }

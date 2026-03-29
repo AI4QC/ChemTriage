@@ -34,5 +34,9 @@
     "Swallow: Medical attention immediately  - If this chemical has been swallowed, get medical attention immediately."
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/971",
-  "fetched_at": "2026-03-26T06:45:20.132577+00:00"
+  "fetched_at": "2026-03-26T06:45:20.132577+00:00",
+  "exposure_limits": {
+    "osha_pel": "1 mg/cu m"
+  },
+  "commercially_available": true
 }

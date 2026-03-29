@@ -21,5 +21,6 @@
   "storage_class": null,
   "handling_notes": [],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/712",
-  "fetched_at": "2026-03-26T06:38:31.909130+00:00"
+  "fetched_at": "2026-03-26T06:38:31.909130+00:00",
+  "commercially_available": true
 }

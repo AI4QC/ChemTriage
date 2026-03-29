@@ -37,5 +37,9 @@
     "4. Transport to a health care facility."
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14917",
-  "fetched_at": "2026-03-26T06:55:34.470953+00:00"
+  "fetched_at": "2026-03-26T06:55:34.470953+00:00",
+  "exposure_limits": {
+    "osha_pel": "3 ppm"
+  },
+  "commercially_available": true
 }

@@ -14,5 +14,6 @@
   "storage_class": null,
   "handling_notes": [],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/75771",
-  "fetched_at": "2026-03-26T06:53:44.394598+00:00"
+  "fetched_at": "2026-03-26T06:53:44.394598+00:00",
+  "commercially_available": true
 }

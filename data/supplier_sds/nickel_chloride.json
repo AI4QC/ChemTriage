@@ -29,5 +29,9 @@
     "SKIN: flush with water. (USCG, 1999)"
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24385",
-  "fetched_at": "2026-03-26T06:48:49.385291+00:00"
+  "fetched_at": "2026-03-26T06:48:49.385291+00:00",
+  "exposure_limits": {
+    "osha_pel": "0.1 mg/cu m"
+  },
+  "commercially_available": true
 }

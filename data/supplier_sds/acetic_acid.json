@@ -29,11 +29,12 @@
     "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. Removal of solidified molten material from skin requires medical assistance. (ERG, 2024)",
     "Excerpt from ERG Guide 132 [Flammable Liquids - Corrosive]:",
     "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. In case of burns, immediately cool affected skin for as long as possible with cold water. Do not remove clothing if adhering to skin. (ERG, 2024)",
-    "\u00b7 Call 911 or emergency medical service.",
-    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
-    "\u00b7 Move victim to fresh air if it can be done safely.",
-    "\u00b7 Administer oxygen if breathing is difficult."
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult."
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/176",
-  "fetched_at": "2026-03-26T06:39:38.435307+00:00"
+  "fetched_at": "2026-03-26T06:39:38.435307+00:00",
+  "commercially_available": true
 }

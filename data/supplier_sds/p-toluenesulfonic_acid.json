@@ -27,5 +27,6 @@
     "INGESTION: give large amount of water. (USCG, 1999)"
   ],
   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6101",
-  "fetched_at": "2026-03-26T06:52:51.073060+00:00"
+  "fetched_at": "2026-03-26T06:52:51.073060+00:00",
+  "commercially_available": true
 }
