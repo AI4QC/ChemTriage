@@ -65,6 +65,64 @@ class MockLLM:
     # Backward-compatible class attributes (lazy-loaded on first use)
     HAZARD_KEYWORDS: dict[str, dict[str, Any]] = {}   # populated by _ensure_loaded()
     COMMON_REAGENTS: dict[str, dict[str, str]] = {}    # populated by _ensure_loaded()
+    DEMO_INCIDENT_HEURISTICS: list[dict[str, str]] = [
+        {
+            "pattern": r"tert-?butyllithium|\bt-?buli\b|pyrophoric|organolithium",
+            "risk": "critical",
+            "description": "Pyrophoric organolithium handling can ignite spontaneously on air exposure.",
+            "recommendation": "Require inert-atmosphere transfer, flame-resistant PPE, and trained supervision.",
+            "evidence": "Demo incident heuristic: pyrophoric reagent handling.",
+        },
+        {
+            "pattern": r"energetic|explosive|shock-sensitive|highly reactive",
+            "risk": "critical",
+            "description": "Energetic or shock-sensitive materials demand blast shielding and strict quantity controls.",
+            "recommendation": "Do not proceed without formal energetic-material review and hardened containment.",
+            "evidence": "Demo incident heuristic: energetic materials language detected.",
+        },
+        {
+            "pattern": r"methylcyclopentadienyl manganese tricarbonyl|mcmt|\bmmt\b|t2 laboratories",
+            "risk": "critical",
+            "description": "MCMT/MMT synthesis is associated with documented runaway-reaction and explosion hazards.",
+            "recommendation": "Require full reactive-hazard characterization, redundant cooling, and relief sizing.",
+            "evidence": "Demo incident heuristic: T2/MCMT/MMT process signature detected.",
+        },
+        {
+            "pattern": r"runaway|exothermic|loss of cooling|jacketed reactor|pressure vessel|overpressure",
+            "risk": "high",
+            "description": "Runaway exotherm and pressure-vessel language indicates a thermal runaway scenario.",
+            "recommendation": "Add calorimetry, redundant cooling, automatic feed cutoff, and pressure relief validation.",
+            "evidence": "Demo incident heuristic: runaway/exotherm/pressure keywords detected.",
+        },
+        {
+            "pattern": r"methanol.*(demonstration|flame|fire tornado)|boric acid.*(flame|fire)|fire tornado",
+            "risk": "high",
+            "description": "Bulk methanol flame demonstrations can flash back and spray burning fuel.",
+            "recommendation": "Use only pre-measured small volumes away from active flames, with immediate suppression equipment.",
+            "evidence": "Demo incident heuristic: methanol flame demonstration detected.",
+        },
+        {
+            "pattern": r"oleum|methomyl",
+            "risk": "critical",
+            "description": "Oleum with reactive pesticide residues can trigger severe runaway decomposition and toxic release.",
+            "recommendation": "Require dedicated reactive-hazard review, remote operation, and properly sized emergency relief.",
+            "evidence": "Demo incident heuristic: oleum/methomyl runaway chemistry detected.",
+        },
+        {
+            "pattern": r"mchm|above-ground tank|water intake|river",
+            "risk": "high",
+            "description": "Bulk chemical storage near water infrastructure presents major containment and public-exposure hazards.",
+            "recommendation": "Require secondary containment, inspection records, and separation from water intakes.",
+            "evidence": "Demo incident heuristic: bulk storage/water-intake hazard detected.",
+        },
+        {
+            "pattern": r"reboiler|propylene fractionation|crude oil processing|pipe wall thinning|corrosion|olefins plant",
+            "risk": "high",
+            "description": "Degraded process equipment in flammable hydrocarbon service can rupture catastrophically.",
+            "recommendation": "Require integrity verification, metallurgy review, and startup hold until damage mechanisms are cleared.",
+            "evidence": "Demo incident heuristic: refinery/process-equipment failure signature detected.",
+        },
+    ]
 
     @classmethod
     def _ensure_loaded(cls) -> None:
@@ -239,6 +297,11 @@ class MockLLM:
             if risk_order.get(hazard["risk"], 0) > risk_order.get(max_risk, 0):
                 max_risk = hazard["risk"]
 
+        def _apply_incident_heuristics(text: str) -> None:
+            for hazard in cls.DEMO_INCIDENT_HEURISTICS:
+                if re.search(hazard["pattern"], text):
+                    _add_issue(hazard)
+
         # Value-based environment checks
         physics_path = Path(__file__).resolve().parent.parent.parent / "data" / "physics_engine.json"
         physics = {}
@@ -281,6 +344,8 @@ class MockLLM:
         for keyword, hazard in keyword_checks.items():
             if re.search(keyword, plan_text):
                 _add_issue(hazard)
+
+        _apply_incident_heuristics(plan_text)
 
         is_safe = len(issues) == 0 or max_risk == "low"
 

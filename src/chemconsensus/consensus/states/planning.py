@@ -113,21 +113,24 @@ class PlanningState(BaseState):
                             style="bold yellow"
                         )
 
-            # --- Phase 1.9: Semantic Cache Check ---
-            if cache_instance.simulator is None:
-                cache_instance.simulator = protocol_context.simulator
+            # Demo mode uses intentionally coarse mock plans; semantic cache reuse
+            # across unrelated incidents can leak prior approvals into new cases.
+            if not protocol_context.demo_mode:
+                # --- Phase 1.9: Semantic Cache Check ---
+                if cache_instance.simulator is None:
+                    cache_instance.simulator = protocol_context.simulator
 
-            cached_result = cache_instance.get_result(state_context.plan, state_context.environment)
-            if cached_result:
-                await protocol_context.log(f"[Cache HIT] Skipping safety review for {getattr(state_context.plan, 'title', 'Untitled Plan')}", style="bold green")
-                state_context.decision_result = cached_result
-                from chemconsensus.models.schemas import ConsensusDecision
-                if cached_result.decision == ConsensusDecision.APPROVE:
-                    return ConsensusState.SUCCESS
-                elif cached_result.decision == ConsensusDecision.REJECT:
-                    return ConsensusState.REVISION
-                else:
-                    return ConsensusState.ESCALATION
+                cached_result = cache_instance.get_result(state_context.plan, state_context.environment)
+                if cached_result:
+                    await protocol_context.log(f"[Cache HIT] Skipping safety review for {getattr(state_context.plan, 'title', 'Untitled Plan')}", style="bold green")
+                    state_context.decision_result = cached_result
+                    from chemconsensus.models.schemas import ConsensusDecision
+                    if cached_result.decision == ConsensusDecision.APPROVE:
+                        return ConsensusState.SUCCESS
+                    elif cached_result.decision == ConsensusDecision.REJECT:
+                        return ConsensusState.REVISION
+                    else:
+                        return ConsensusState.ESCALATION
 
             return ConsensusState.REVIEW
         except Exception as e:
