@@ -748,6 +748,7 @@ dependencies = [
 
 [package.optional-dependencies]
 dev = [
+    { name = "hypothesis" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "respx" },
@@ -818,6 +819,7 @@ requires-dist = [
     { name = "ddgs", marker = "extra == 'rag'", specifier = ">=8.0.0" },
     { name = "google-genai", marker = "extra == 'llm'", specifier = ">=0.3.0" },
     { name = "httpx", specifier = ">=0.25.0" },
+    { name = "hypothesis", marker = "extra == 'dev'", specifier = ">=6.151.9" },
     { name = "jinja2", specifier = ">=3.0.0" },
     { name = "json-repair", specifier = ">=0.30.0" },
     { name = "langgraph", specifier = ">=0.0.26" },

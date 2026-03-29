@@ -14,7 +14,6 @@ authors = [
 ]
 dependencies = [
     # === Core: Scientific Computing (required for physics-first architecture) ===
-    "rdkit>=2025.9.6",
     "scipy>=1.10.0",
     "numpy<2",
     # === Core: Data & Config ===
@@ -72,6 +71,10 @@ ml = [
 physics = [
     "xtb>=22.1",
     "ase>=3.22.1",
+]
+# Chemistry toolkit (molecular structure, SMILES, reactions)
+chemistry = [
+    "rdkit>=2025.9.6",
 ]
 # Lab deployment: minimal install for offline university labs (core + LLM)
 lab = [

@@ -14,11 +14,11 @@ jobs:
         python-version: ["3.10", "3.11", "3.12"]
         include:
           - python-version: "3.10"
-            extras: "[dev,llm,ui,rag,ml,physics]"
+            extras: "[dev,llm,ui,rag,ml,chemistry,physics]"
           - python-version: "3.11"
-            extras: "[dev,llm,ui,rag,ml,physics]"
+            extras: "[dev,llm,ui,rag,ml,chemistry,physics]"
           - python-version: "3.12"
-            extras: "[dev,llm,ui,rag,ml]"
+            extras: "[dev,llm,ui,rag,ml,chemistry]"
 
     env:
       QT_QPA_PLATFORM: offscreen
