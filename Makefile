@@ -1,4 +1,4 @@
-.PHONY: help setup pull-models start stop logs test clean
+.PHONY: help setup pull-models start stop logs test clean supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
 
 # ─── ChemConsensus 高校实验室部署 Makefile ─────────────────────
 
@@ -65,6 +65,21 @@ test-golden: ## 仅运行确定性黄金测试 (无需 LLM)
 
 test-fast: ## 快速冒烟测试
 	uv run pytest tests/deterministic/ tests/test_stoichiometry.py tests/test_reaction.py -v --tb=short
+
+supplier-health: ## 生成供应商爬虫健康报告到 docs/ 和 results/
+	PYTHONPATH=src python3 scripts/audit_supplier_health_report.py --publish
+
+supplier-name-hints: ## 生成 PubChem/name-hint 覆盖报告到 docs/ 和 results/
+	PYTHONPATH=src python3 scripts/audit_supplier_name_hint_coverage.py --publish
+
+supplier-tool-example: ## 生成统一供应商工具契约示例 JSON
+	PYTHONPATH=src python3 scripts/run_supplier_pipeline.py ethanol --format tool --output-json results/supplier_pipeline_tool_example_ethanol.json
+
+supplier-refresh-stale: ## 增量刷新过期/稀疏的注册表条目 (不重爬全量)
+	PYTHONPATH=src python3 -c "from chemconsensus.tools.supplier_pipeline import run_incremental_refresh; import json; r = run_incremental_refresh(); print(json.dumps(r, indent=2, ensure_ascii=False))"
+
+supplier-refresh-dry-run: ## 预览哪些条目需要刷新 (不实际爬取)
+	PYTHONPATH=src python3 -c "from chemconsensus.tools.supplier_pipeline import run_incremental_refresh; import json; r = run_incremental_refresh(dry_run=True); print(json.dumps(r, indent=2, ensure_ascii=False))"
 
 # ─── 清理 ──────────────────────────────────────────────────
 

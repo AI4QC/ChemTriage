@@ -1002,3 +1002,186 @@ def run_multi_supplier_pipeline(
         )
         for supplier in suppliers
     ]
+
+
+# ── Incremental update: refresh stale / missed entries ────────────
+
+
+_DEFAULT_SUPPLIERS = ("sigma-aldrich", "fisher-scientific", "tci", "acros-organics", "alfa-aesar")
+
+
+def find_stale_registry_entries(
+    *,
+    registry_path: str | Path | None = None,
+    max_age_days: float = 30.0,
+    include_misses: bool = True,
+    include_sparse: bool = True,
+    suppliers: Iterable[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Scan the URL registry for entries that need refreshing.
+
+    Returns a list of ``{supplier, reagent_slug, reagent_name, reason}``
+    dicts for entries that are:
+      - older than *max_age_days*
+      - recorded as ``discover_miss`` with expired TTL
+      - marked as ``sparse`` completeness
+
+    This drives the incremental update: instead of re-crawling all 176
+    reagents across all suppliers, only the stale subset is refreshed.
+    """
+    resolved_path = Path(registry_path) if registry_path else _default_registry_path()
+    registry = _load_url_registry(resolved_path)
+    supplier_filter = set(suppliers) if suppliers else None
+    stale: list[dict[str, Any]] = []
+    now = datetime.now(UTC)
+    max_age_seconds = max_age_days * 86400
+
+    suppliers_data = registry.get("suppliers")
+    if not isinstance(suppliers_data, dict):
+        return stale
+
+    for supplier_name, entries in suppliers_data.items():
+        if supplier_filter and supplier_name not in supplier_filter:
+            continue
+        if not isinstance(entries, dict):
+            continue
+        for reagent_slug, entry in entries.items():
+            if not isinstance(entry, dict):
+                continue
+            reagent_name = str(entry.get("reagent_name") or reagent_slug)
+            updated_at = _parse_registry_timestamp(entry.get("updated_at"))
+            age_seconds = (now - updated_at).total_seconds() if updated_at else float("inf")
+
+            # Case 1: expired miss — TTL passed, worth retrying.
+            last_status = str(entry.get("last_status") or "").strip().lower()
+            if include_misses and last_status == "discover_miss":
+                if age_seconds > _REGISTRY_MISS_TTL_HOURS * 3600:
+                    stale.append({
+                        "supplier": supplier_name,
+                        "reagent_slug": reagent_slug,
+                        "reagent_name": reagent_name,
+                        "reason": "expired_miss",
+                        "age_days": round(age_seconds / 86400, 1),
+                        "miss_count": entry.get("miss_count", 0),
+                    })
+                continue
+
+            # Case 2: stale successful entry — older than max_age_days.
+            if age_seconds > max_age_seconds:
+                stale.append({
+                    "supplier": supplier_name,
+                    "reagent_slug": reagent_slug,
+                    "reagent_name": reagent_name,
+                    "reason": "stale",
+                    "age_days": round(age_seconds / 86400, 1),
+                })
+                continue
+
+            # Case 3: sparse completeness — worth re-parsing.
+            if include_sparse:
+                completeness = entry.get("completeness")
+                if isinstance(completeness, dict):
+                    status = str(completeness.get("status") or "").strip().lower()
+                    if status == "sparse":
+                        stale.append({
+                            "supplier": supplier_name,
+                            "reagent_slug": reagent_slug,
+                            "reagent_name": reagent_name,
+                            "reason": "sparse_completeness",
+                            "age_days": round(age_seconds / 86400, 1),
+                        })
+
+    return stale
+
+
+def run_incremental_refresh(
+    *,
+    max_age_days: float = 30.0,
+    include_misses: bool = True,
+    include_sparse: bool = True,
+    suppliers: Iterable[str] | None = None,
+    registry_path: str | Path | None = None,
+    fallback_dir: str | Path = "data/supplier_sds",
+    snapshot_dir: str | Path | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Incrementally refresh only stale/missed/sparse registry entries.
+
+    This is much faster than a full re-crawl because it skips entries
+    that are still fresh and complete.
+
+    Args:
+        max_age_days: Re-crawl entries older than this many days.
+        include_misses: Also retry expired discover_miss entries.
+        include_sparse: Also retry entries with sparse completeness.
+        suppliers: Limit to these suppliers (default: all).
+        dry_run: If True, only report what would be refreshed.
+
+    Returns a summary dict with counts and per-entry results.
+    """
+    stale_entries = find_stale_registry_entries(
+        registry_path=registry_path,
+        max_age_days=max_age_days,
+        include_misses=include_misses,
+        include_sparse=include_sparse,
+        suppliers=suppliers,
+    )
+
+    summary = {
+        "total_stale": len(stale_entries),
+        "by_reason": {},
+        "by_supplier": {},
+        "dry_run": dry_run,
+        "results": [],
+    }
+
+    for entry in stale_entries:
+        reason = entry["reason"]
+        supplier = entry["supplier"]
+        summary["by_reason"][reason] = summary["by_reason"].get(reason, 0) + 1
+        summary["by_supplier"][supplier] = summary["by_supplier"].get(supplier, 0) + 1
+
+    if dry_run:
+        summary["stale_entries"] = stale_entries
+        return summary
+
+    refreshed = 0
+    failed = 0
+    for entry in stale_entries:
+        try:
+            result = run_supplier_pipeline(
+                entry["supplier"],
+                entry["reagent_name"],
+                fallback_dir=fallback_dir,
+                snapshot_dir=snapshot_dir,
+                registry_path=registry_path,
+                prefer_registry=False,  # Force re-discovery.
+                prefer_snapshot=False,  # Force live fetch.
+            )
+            status = result.get("pipeline_status", "unknown")
+            summary["results"].append({
+                "supplier": entry["supplier"],
+                "reagent_name": entry["reagent_name"],
+                "reason": entry["reason"],
+                "new_status": status,
+            })
+            if status.startswith("parsed_"):
+                refreshed += 1
+            else:
+                failed += 1
+        except Exception as exc:
+            logger.warning(
+                "Incremental refresh failed for %s/%s: %s",
+                entry["supplier"], entry["reagent_name"], exc,
+            )
+            failed += 1
+            summary["results"].append({
+                "supplier": entry["supplier"],
+                "reagent_name": entry["reagent_name"],
+                "reason": entry["reason"],
+                "new_status": f"error: {exc}",
+            })
+
+    summary["refreshed"] = refreshed
+    summary["failed"] = failed
+    return summary

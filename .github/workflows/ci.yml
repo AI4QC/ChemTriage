@@ -60,3 +60,17 @@ jobs:
           assert metrics['recall'] >= 95.0, f'Recall {metrics[\"recall\"]}% below threshold'
           print(f'✅ Demo evaluation passed: accuracy={metrics[\"accuracy\"]}%, recall={metrics[\"recall\"]}%')
           "
+
+      - name: Generate supplier crawler health report
+        if: matrix.python-version == '3.11'
+        run: |
+          PYTHONPATH=src python scripts/audit_supplier_health_report.py --publish
+
+      - name: Upload supplier crawler health report
+        if: matrix.python-version == '3.11'
+        uses: actions/upload-artifact@v4
+        with:
+          name: supplier-crawler-health
+          path: |
+            docs/SUPPLIER_CRAWLER_HEALTH.md
+            results/supplier_crawler_health.json

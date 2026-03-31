@@ -107,8 +107,8 @@ class IoTKillSwitchHub:
                         ))
                 return success
             
-            # Targeted actions (PURGE, COOL_DOWN) go to the specific protocol gateway using robust Two-Phase Commit
-            max_retries = 3 if directive.tag in [ActionTag.PURGE, ActionTag.VENTILATE] else 1
+            # Targeted actions (PURGE, VENT) go to the specific protocol gateway using robust Two-Phase Commit
+            max_retries = 3 if directive.tag in [ActionTag.PURGE, ActionTag.VENT] else 1
             if hasattr(gateway, "execute_with_retry"):
                 return await gateway.execute_with_retry(directive, max_retries=max_retries)
             else:
