@@ -155,6 +155,94 @@ class CommercialReagentDB:
             "indexed_cas": len(self._by_cas),
         }
 
+    def query_by_cas(self, cas_number: str) -> list[dict[str, Any]]:
+        """Return all supplier records for a CAS number."""
+        cas = cas_number.strip()
+        return list(self._by_cas.get(cas, []))
+
+    def query_by_supplier(self, supplier: str) -> list[dict[str, Any]]:
+        """Return all records from a specific supplier."""
+        supplier_lower = supplier.strip().lower()
+        return [
+            r for r in self._all_records
+            if str(r.get("supplier") or r.get("_source_dir") or "").strip().lower() == supplier_lower
+        ]
+
+    def query_by_hazard(self, signal_word: str | None = None, ghs_code: str | None = None) -> list[dict[str, Any]]:
+        """Filter records by safety hazard criteria.
+
+        Args:
+            signal_word: Filter by signal word (e.g. "DANGER", "WARNING").
+            ghs_code: Filter by GHS hazard code (e.g. "H225", "H301").
+        """
+        results: list[dict[str, Any]] = []
+        for record in self._all_records:
+            if signal_word:
+                rec_sw = str(record.get("signal_word") or "").strip().upper()
+                if rec_sw != signal_word.strip().upper():
+                    continue
+            if ghs_code:
+                rec_codes = record.get("ghs_hazard_codes") or []
+                if not isinstance(rec_codes, list):
+                    rec_codes = [str(rec_codes)]
+                if ghs_code.strip().upper() not in [c.strip().upper() for c in rec_codes]:
+                    continue
+            results.append(record)
+        return results
+
+    def search(self, query: str) -> list[dict[str, Any]]:
+        """Fuzzy search across name, CAS, and product title fields.
+
+        Matches any record where the query appears as a substring in
+        the reagent name, CAS number, product title, or synonyms.
+        """
+        q = query.strip().lower()
+        if not q:
+            return []
+        results: list[dict[str, Any]] = []
+        seen_ids: set[int] = set()
+        for record in self._all_records:
+            rid = id(record)
+            if rid in seen_ids:
+                continue
+            searchable = " ".join([
+                str(record.get("name") or ""),
+                str(record.get("cas_number") or ""),
+                str(record.get("product_title") or ""),
+                " ".join(record.get("synonyms") or []),
+            ]).lower()
+            if q in searchable:
+                results.append(record)
+                seen_ids.add(rid)
+        return results
+
+    def compare_suppliers(self, name_or_cas: str) -> list[dict[str, Any]]:
+        """Compare offers from all suppliers for a given reagent.
+
+        Returns a list of supplier-specific summaries sorted by
+        completeness score descending.
+        """
+        records = self.get_suppliers(name_or_cas)
+        comparisons: list[dict[str, Any]] = []
+        for r in records:
+            comparisons.append({
+                "supplier": r.get("supplier") or r.get("_source_dir"),
+                "name": r.get("name"),
+                "cas_number": r.get("cas_number"),
+                "product_code": r.get("product_code"),
+                "purity": r.get("purity"),
+                "grade": r.get("grade"),
+                "signal_word": r.get("signal_word"),
+                "ghs_hazard_codes": r.get("ghs_hazard_codes"),
+                "package_sizes": r.get("package_sizes"),
+                "unit_price": r.get("unit_price"),
+                "currency": r.get("currency"),
+                "completeness_score": r.get("crawl_completeness_score", 0.0),
+                "commercially_available": r.get("commercially_available", True),
+            })
+        comparisons.sort(key=lambda x: float(x.get("completeness_score") or 0), reverse=True)
+        return comparisons
+
     def export_index(self, output_path: Path | str | None = None) -> Path:
         """Write a lightweight reagent availability index to JSON."""
         if output_path is None:

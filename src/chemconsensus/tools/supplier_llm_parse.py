@@ -9,6 +9,10 @@ regex extraction yields sparse results.  It includes an anti-hallucination
 consistency checker that runs the model multiple times and only keeps
 fields that are identical across all rounds.
 
+Audit trail: all raw SLM outputs are logged to
+``data/cache/slm_audit_log.jsonl`` for offline review and quality
+control.
+
 Configuration via environment variables:
   CHEMCONSENSUS_SUPPLIER_LLM_PARSE=1         # enable SLM fallback
   CHEMCONSENSUS_SLM_BACKEND=ollama            # "ollama" | "openai"
@@ -16,6 +20,7 @@ Configuration via environment variables:
   CHEMCONSENSUS_SLM_BASE_URL=http://...       # API base (for openai backend)
   CHEMCONSENSUS_SLM_API_KEY=...               # API key  (for openai backend)
   CHEMCONSENSUS_SLM_CONSISTENCY_ROUNDS=3      # number of runs for checker
+  CHEMCONSENSUS_SLM_AUDIT_LOG=1               # enable audit trail
 """
 
 from __future__ import annotations
@@ -24,6 +29,9 @@ import json
 import logging
 import os
 import re
+import tempfile
+from datetime import datetime, UTC
+from pathlib import Path
 from typing import Any, Mapping
 
 logger = logging.getLogger(__name__)
@@ -178,6 +186,33 @@ def _get_slm_config() -> dict[str, str]:
     }
 
 
+def _default_audit_log_path() -> Path:
+    return Path(__file__).resolve().parent.parent.parent.parent / "data" / "cache" / "slm_audit_log.jsonl"
+
+
+def _audit_log_enabled() -> bool:
+    """Return True when SLM audit logging is enabled."""
+    val = os.environ.get("CHEMCONSENSUS_SLM_AUDIT_LOG", "").strip().lower()
+    # Default to enabled when SLM parse is enabled.
+    if val in _ENABLED_VALUES:
+        return True
+    if val in {"0", "false", "no", "off"}:
+        return False
+    return llm_parse_enabled()
+
+
+def _append_audit_entry(entry: dict[str, Any]) -> None:
+    """Append a single JSON-lines entry to the audit log."""
+    path = _default_audit_log_path()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        line = json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n"
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(line)
+    except Exception as exc:
+        logger.debug("Audit log write failed: %s", exc)
+
+
 def _call_slm(prompt: str, *, model: str, temperature: float = 0.0) -> dict[str, Any] | None:
     """Dispatch to the configured SLM backend and parse JSON from the response."""
     config = _get_slm_config()
@@ -283,16 +318,30 @@ def llm_parse_supplier_html(
     )
 
     results: list[dict[str, Any]] = []
+    raw_outputs: list[str | None] = []
     for i in range(rounds):
         result = _call_slm(prompt, model=resolved_model, temperature=0.0)
         if result:
             results.append(result)
+            raw_outputs.append(json.dumps(result, ensure_ascii=False, sort_keys=True))
             logger.debug("SLM round %d/%d: %d fields", i + 1, rounds, len(result))
         else:
+            raw_outputs.append(None)
             logger.debug("SLM round %d/%d: no result", i + 1, rounds)
 
     if not results:
         logger.info("SLM parse for %s: all rounds failed", reagent_name)
+        if _audit_log_enabled():
+            _append_audit_entry({
+                "timestamp": datetime.now(UTC).isoformat(),
+                "supplier": supplier,
+                "reagent_name": reagent_name,
+                "product_url": product_url,
+                "model": resolved_model,
+                "rounds_attempted": rounds,
+                "rounds_succeeded": 0,
+                "status": "all_rounds_failed",
+            })
         return None
 
     consistent = _intersect_consistent_fields(results)
@@ -303,10 +352,41 @@ def llm_parse_supplier_html(
         if value not in (None, "", [], {})
     }
 
+    # Identify fields where rounds disagreed (potential hallucinations).
+    inconsistent_fields: list[str] = []
+    if len(results) > 1:
+        all_keys = set()
+        for r in results:
+            all_keys.update(r.keys())
+        for key in all_keys:
+            if key not in filtered:
+                values = [r.get(key) for r in results if key in r]
+                non_empty = [v for v in values if v not in (None, "", [], {})]
+                if non_empty:
+                    inconsistent_fields.append(key)
+
+    # Audit trail: log every SLM invocation for quality review.
+    if _audit_log_enabled():
+        _append_audit_entry({
+            "timestamp": datetime.now(UTC).isoformat(),
+            "supplier": supplier,
+            "reagent_name": reagent_name,
+            "product_url": product_url,
+            "model": resolved_model,
+            "rounds_attempted": rounds,
+            "rounds_succeeded": len(results),
+            "consistent_field_count": len(filtered),
+            "inconsistent_fields": inconsistent_fields,
+            "status": "ok" if filtered else "no_consistent_fields",
+            "raw_outputs": raw_outputs,
+        })
+
     if filtered:
         logger.info(
-            "SLM parse for %s: %d consistent fields from %d/%d rounds",
+            "SLM parse for %s: %d consistent fields from %d/%d rounds "
+            "(%d inconsistent fields discarded)",
             reagent_name, len(filtered), len(results), rounds,
+            len(inconsistent_fields),
         )
     else:
         logger.info("SLM parse for %s: no consistent non-empty fields", reagent_name)
@@ -326,13 +406,57 @@ def merge_llm_parsed_fields(
     LLM output never overwrites existing (regex-extracted) values — it
     only fills in gaps.  This ensures deterministic regex results always
     take priority.
+
+    When a conflict is detected (SLM and regex both have values for the
+    same field, but they differ), the regex value is kept and the conflict
+    is logged to the audit trail for human review.
     """
     merged = dict(record)
-    for key, value in llm_result.items():
-        if value in (None, "", [], {}):
+    slm_filled_fields: list[str] = []
+    conflict_fields: list[dict[str, Any]] = []
+
+    for key, slm_value in llm_result.items():
+        if slm_value in (None, "", [], {}):
             continue
-        if merged.get(key) in (None, "", [], {}):
-            merged[key] = value
+        existing_value = merged.get(key)
+        if existing_value in (None, "", [], {}):
+            # SLM fills a gap — accepted.
+            merged[key] = slm_value
+            slm_filled_fields.append(key)
+        else:
+            # Both regex and SLM have values — check for conflict.
+            existing_ser = json.dumps(existing_value, sort_keys=True, ensure_ascii=False)
+            slm_ser = json.dumps(slm_value, sort_keys=True, ensure_ascii=False)
+            if existing_ser != slm_ser:
+                conflict_fields.append({
+                    "field": key,
+                    "regex_value": existing_value,
+                    "slm_value": slm_value,
+                    "kept": "regex",
+                })
+                # Regex always wins — do NOT overwrite.
+
+    if conflict_fields:
+        logger.info(
+            "SLM merge: %d field conflicts detected (regex kept): %s",
+            len(conflict_fields),
+            ", ".join(c["field"] for c in conflict_fields),
+        )
+        # Log conflicts to audit trail for human review.
+        if _audit_log_enabled():
+            _append_audit_entry({
+                "timestamp": datetime.now(UTC).isoformat(),
+                "event": "merge_conflicts",
+                "supplier": str(record.get("supplier") or ""),
+                "reagent_name": str(record.get("name") or ""),
+                "slm_filled_fields": slm_filled_fields,
+                "conflicts": conflict_fields,
+            })
+
+    # Tag fields that came from SLM for traceability.
+    if slm_filled_fields:
+        merged["_slm_filled_fields"] = slm_filled_fields
+
     # Mark the record so auditors know SLM was involved.
     methods = str(merged.get("source_capture_method") or "").strip()
     if methods and "slm-" not in methods:
@@ -345,6 +469,13 @@ def merge_llm_parsed_fields(
 def describe_llm_parse_hook() -> Mapping[str, Any]:
     """Describe the current SLM parse configuration for diagnostics."""
     config = _get_slm_config()
+    audit_path = _default_audit_log_path()
+    audit_entries = 0
+    if audit_path.exists():
+        try:
+            audit_entries = sum(1 for _ in open(audit_path, encoding="utf-8"))
+        except Exception:
+            pass
     return {
         "enabled": llm_parse_enabled(),
         "backend": config["backend"],
@@ -352,4 +483,7 @@ def describe_llm_parse_hook() -> Mapping[str, Any]:
         "consistency_rounds": int(config.get("rounds", "3")),
         "mode": "regex-fallback",
         "intended_use": "sparse_or_partial_page_gap_filling",
+        "audit_log_enabled": _audit_log_enabled(),
+        "audit_log_path": str(audit_path),
+        "audit_log_entries": audit_entries,
     }

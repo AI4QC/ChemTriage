@@ -1,4 +1,11 @@
-"""Search-based supplier adapter framework for catalog enrichment."""
+"""Search-based supplier adapter framework for catalog enrichment.
+
+Adapter Extension Guide
+-----------------------
+To add a new supplier, implement the ``SupplierAdapterProtocol`` and
+register it in ``SUPPLIER_ADAPTERS``.  See ``ExampleCustomAdapter`` at
+the bottom of this file for a complete template.
+"""
 
 from __future__ import annotations
 
@@ -8,7 +15,7 @@ import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, Protocol, runtime_checkable
 
 from chemconsensus.tools.record_importer import slugify_record_name
 from chemconsensus.tools.fisher_adapter import enrich_fisher_candidate, search_fisher_catalog
@@ -867,6 +874,60 @@ def _search_supplier_query(query: str, *, max_results: int) -> list[dict[str, An
 
 
 @dataclass(slots=True)
+@runtime_checkable
+class SupplierAdapterProtocol(Protocol):
+    """Protocol that all supplier adapters must satisfy.
+
+    Implement this protocol to add a new supplier to ChemConsensus.
+    See ``ExampleCustomAdapter`` at the bottom of this file for a
+    complete working template.
+
+    Required attributes:
+        supplier:  Canonical lowercase supplier name (e.g. "my-supplier").
+
+    Required methods:
+        discover:  Given a reagent name + fallback record, return a
+                   candidate dict with at minimum {product_url, supplier,
+                   product_title} or None if not found.
+        generate_name_variants:  Return alternative names for search.
+        accepts_url:  Return True if a URL belongs to this supplier.
+    """
+
+    supplier: str
+
+    def discover(
+        self,
+        reagent_name: str,
+        fallback_record: Mapping[str, Any],
+        *,
+        max_results: int = 8,
+    ) -> dict[str, Any] | None:
+        """Discover a product URL for the given reagent.
+
+        Returns a candidate dict with keys:
+          - supplier (str): canonical supplier name
+          - product_url (str): full product page URL
+          - product_title (str): human-readable title
+          - product_code (str | None): supplier SKU
+          - cas_number (str | None): CAS registry number
+          - capture_confidence (float): 0.0 – 1.0
+        Or None if not found.
+        """
+        ...
+
+    def generate_name_variants(
+        self,
+        reagent_name: str,
+        fallback_record: Mapping[str, Any] | None = None,
+    ) -> list[str]:
+        """Return a list of name variants to search for."""
+        ...
+
+    def accepts_url(self, url: str) -> bool:
+        """Return True if the URL belongs to this supplier's domain."""
+        ...
+
+
 class SupplierSearchAdapter:
     supplier: str
     domains: tuple[str, ...]
@@ -1888,3 +1949,102 @@ def refresh_supplier_candidate_from_existing_record(
         fallback_record,
         refreshed,
     )
+
+
+# ── Adapter registration helper ─────────────────────────────────
+
+
+def register_supplier_adapter(name: str, adapter: object) -> None:
+    """Register a custom supplier adapter at runtime.
+
+    The adapter must satisfy ``SupplierAdapterProtocol`` — i.e., have a
+    ``supplier`` attribute and ``discover``, ``generate_name_variants``,
+    and ``accepts_url`` methods.
+
+    Example::
+
+        adapter = ExampleCustomAdapter()
+        register_supplier_adapter("my-supplier", adapter)
+        register_supplier_adapter("my", adapter)  # short alias
+    """
+    if not isinstance(adapter, SupplierAdapterProtocol):
+        raise TypeError(
+            f"Adapter must implement SupplierAdapterProtocol. "
+            f"Missing methods or attributes on {type(adapter).__name__}."
+        )
+    SUPPLIER_ADAPTERS[name.strip().lower()] = adapter
+
+
+# ── Example custom adapter (template for user extension) ─────────
+
+
+class ExampleCustomAdapter:
+    """Template adapter for adding a new chemical supplier.
+
+    Copy this class and modify it to support your supplier.  Then
+    register it with ``register_supplier_adapter()``.
+
+    Minimum required:
+      1. Set ``supplier`` to your supplier's canonical name.
+      2. Set ``domains`` to the supplier's website domain(s).
+      3. Implement ``discover()`` to search and return a product URL.
+      4. Implement ``generate_name_variants()`` for name alternatives.
+      5. Implement ``accepts_url()`` to identify your supplier's URLs.
+
+    Optional:
+      - Implement ``parse_page()`` for HTML → JSON extraction.
+      - Add to ``_parse_raw_supplier_html()`` in supplier_pipeline.py.
+
+    Usage::
+
+        from chemconsensus.tools.supplier_adapters import (
+            ExampleCustomAdapter,
+            register_supplier_adapter,
+        )
+
+        class MyLabSupplier(ExampleCustomAdapter):
+            supplier = "my-lab-supplier"
+            domains = ("mylabsupplier.com",)
+
+            def discover(self, reagent_name, fallback_record, *, max_results=8):
+                # Your search logic here.
+                ...
+
+        register_supplier_adapter("my-lab-supplier", MyLabSupplier())
+    """
+
+    supplier: str = "example-supplier"
+    domains: tuple[str, ...] = ("example-supplier.com",)
+
+    def discover(
+        self,
+        reagent_name: str,
+        fallback_record: Mapping[str, Any],
+        *,
+        max_results: int = 8,
+    ) -> dict[str, Any] | None:
+        """Search the supplier catalog for the reagent.
+
+        Replace this with your actual search logic (HTTP request,
+        Playwright scraping, API call, etc.).
+        """
+        # Example: return None to indicate the reagent was not found.
+        # In a real implementation, you would:
+        # 1. Build a search query from reagent_name
+        # 2. Send an HTTP request to the supplier's search endpoint
+        # 3. Parse the response and extract the product URL
+        # 4. Return a candidate dict
+        return None
+
+    def generate_name_variants(
+        self,
+        reagent_name: str,
+        fallback_record: Mapping[str, Any] | None = None,
+    ) -> list[str]:
+        """Return alternative names that may match the supplier's catalog."""
+        return [reagent_name.strip()]
+
+    def accepts_url(self, url: str) -> bool:
+        """Return True if the URL belongs to this supplier."""
+        lowered = url.lower()
+        return any(domain in lowered for domain in self.domains)
