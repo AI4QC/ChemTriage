@@ -72,12 +72,14 @@ class LabInventory:
     def __init__(self, path: Path | str | None = None) -> None:
         self._path = Path(path) if path else _default_inventory_path()
         self._items: dict[str, dict[str, Any]] = {}
+        self._by_cas: dict[str, str] = {}  # CAS → item key
         self._consumption_log: list[dict[str, Any]] = []
         self._load()
 
     def _load(self) -> None:
         if not self._path.exists():
             self._items = {}
+            self._by_cas = {}
             self._consumption_log = []
             return
         try:
@@ -88,6 +90,15 @@ class LabInventory:
             logger.warning("Failed to load inventory from %s: %s", self._path, exc)
             self._items = {}
             self._consumption_log = []
+        self._rebuild_cas_index()
+
+    def _rebuild_cas_index(self) -> None:
+        """Rebuild the CAS → item-key lookup index."""
+        self._by_cas = {}
+        for key, item in self._items.items():
+            cas = str(item.get("cas_number") or "").strip()
+            if cas:
+                self._by_cas[cas] = key
 
     def _save(self) -> None:
         _atomic_write_json(self._path, {
@@ -130,6 +141,9 @@ class LabInventory:
             updated_at=now,
         )
         self._items[key] = item.model_dump()
+        cas = cas_number.strip()
+        if cas:
+            self._by_cas[cas] = key
         self._save()
         logger.info("Inventory: added/updated '%s' (%sg at %s)", name, quantity_g, location)
         return self._items[key]
@@ -138,7 +152,10 @@ class LabInventory:
         """Remove an item from the inventory. Returns True if found."""
         key = self._key(name)
         if key in self._items:
+            cas = str(self._items[key].get("cas_number") or "").strip()
             del self._items[key]
+            if cas and self._by_cas.get(cas) == key:
+                del self._by_cas[cas]
             self._save()
             logger.info("Inventory: removed '%s'", name)
             return True
@@ -190,13 +207,21 @@ class LabInventory:
         )
         return item
 
-    def check(self, name: str) -> dict[str, Any] | None:
-        """Check if a chemical is available in inventory."""
-        key = self._key(name)
+    def check(self, name_or_cas: str) -> dict[str, Any] | None:
+        """Check if a chemical is available in inventory (by name or CAS)."""
+        query = name_or_cas.strip()
+        key = self._key(query)
+        # Exact name match.
         item = self._items.get(key)
         if item and item.get("quantity_g", 0) > 0:
             return item
-        # Partial match fallback.
+        # CAS index lookup.
+        cas_key = self._by_cas.get(query)
+        if cas_key:
+            item = self._items.get(cas_key)
+            if item and item.get("quantity_g", 0) > 0:
+                return item
+        # Partial name match fallback.
         for k, v in self._items.items():
             if key in k or k in key:
                 if v.get("quantity_g", 0) > 0:
@@ -238,12 +263,23 @@ class LabInventory:
 
 # ── Backwards-compatible API ─────────────────────────────────────
 
+_DEFAULT_INVENTORY: LabInventory | None = None
+
+
+def _get_default_inventory() -> LabInventory:
+    """Return a cached default LabInventory singleton."""
+    global _DEFAULT_INVENTORY  # noqa: PLW0603
+    if _DEFAULT_INVENTORY is None:
+        _DEFAULT_INVENTORY = LabInventory()
+    return _DEFAULT_INVENTORY
+
 
 def check_local_inventory(chemical_name: str) -> dict | None:
     """Check if a chemical is available in the lab inventory.
 
     This is the original API used by agents.  It now delegates to the
-    persistent LabInventory.
+    persistent LabInventory via a cached singleton (avoids re-reading
+    disk on every call).
 
     Args:
         chemical_name: The name of the chemical to search for.
@@ -251,5 +287,4 @@ def check_local_inventory(chemical_name: str) -> dict | None:
     Returns:
         A dictionary containing inventory details if found, or None.
     """
-    inv = LabInventory()
-    return inv.check(chemical_name)
+    return _get_default_inventory().check(chemical_name)

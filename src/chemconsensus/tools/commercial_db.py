@@ -191,7 +191,7 @@ class CommercialReagentDB:
         return results
 
     def search(self, query: str) -> list[dict[str, Any]]:
-        """Fuzzy search across name, CAS, and product title fields.
+        """Substring search across name, CAS, and product title fields.
 
         Matches any record where the query appears as a substring in
         the reagent name, CAS number, product title, or synonyms.

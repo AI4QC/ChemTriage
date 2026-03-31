@@ -201,11 +201,32 @@ def _audit_log_enabled() -> bool:
     return llm_parse_enabled()
 
 
+_AUDIT_LOG_MAX_BYTES = 10 * 1024 * 1024  # 10 MB
+
+
+def _rotate_audit_log_if_needed(path: Path) -> None:
+    """Rotate the audit log when it exceeds the size limit.
+
+    Renames the current log to ``<name>.1.jsonl`` (overwriting any
+    previous rotation) and starts a fresh file.  This keeps at most
+    two generations on disk.
+    """
+    try:
+        if not path.exists() or path.stat().st_size < _AUDIT_LOG_MAX_BYTES:
+            return
+        rotated = path.with_suffix(".1.jsonl")
+        path.rename(rotated)
+        logger.info("Rotated SLM audit log → %s", rotated)
+    except Exception as exc:
+        logger.debug("Audit log rotation failed: %s", exc)
+
+
 def _append_audit_entry(entry: dict[str, Any]) -> None:
     """Append a single JSON-lines entry to the audit log."""
     path = _default_audit_log_path()
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
+        _rotate_audit_log_if_needed(path)
         line = json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n"
         with open(path, "a", encoding="utf-8") as f:
             f.write(line)

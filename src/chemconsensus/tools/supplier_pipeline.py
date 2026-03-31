@@ -17,6 +17,7 @@ from chemconsensus.tools.locale_config import normalize_product_url_locale
 from chemconsensus.tools.record_importer import slugify_record_name
 from chemconsensus.tools.sigma_enrichment import _fetch_sigma_page_html, _parse_sigma_product_page_html
 from chemconsensus.tools.supplier_adapters import (
+    SUPPLIER_ADAPTERS,
     build_search_supplier_record,
     discover_supplier_candidate,
     get_supplier_canonical_name,
@@ -333,6 +334,15 @@ def _upsert_registry_miss_entry(
 
 def _fetch_raw_supplier_html(supplier: str, product_url: str) -> str | None:
     canonical = get_supplier_canonical_name(supplier)
+
+    # Check if the registered adapter provides a custom fetch_html method.
+    adapter = SUPPLIER_ADAPTERS.get(canonical)
+    if adapter is not None and hasattr(adapter, "fetch_html"):
+        result = adapter.fetch_html(product_url)
+        if result is not None:
+            return result
+
+    # Built-in fetch dispatch for known suppliers.
     if canonical in {"fisher-scientific", "acros-organics", "alfa-aesar"}:
         return fetch_fisher_page_html(product_url)
     if canonical == "tci":
@@ -344,6 +354,15 @@ def _fetch_raw_supplier_html(supplier: str, product_url: str) -> str | None:
 
 def _parse_raw_supplier_html(supplier: str, html_content: str, *, product_url: str) -> dict[str, Any]:
     canonical = get_supplier_canonical_name(supplier)
+
+    # Check if the registered adapter provides a custom parse_html method.
+    adapter = SUPPLIER_ADAPTERS.get(canonical)
+    if adapter is not None and hasattr(adapter, "parse_html"):
+        result = adapter.parse_html(html_content, product_url=product_url)
+        if result:
+            return result
+
+    # Built-in parse dispatch for known suppliers.
     if canonical in {"fisher-scientific", "acros-organics", "alfa-aesar"}:
         return parse_fisher_product_page_html(html_content, product_url=product_url)
     if canonical == "tci":
@@ -1104,6 +1123,7 @@ def run_incremental_refresh(
     fallback_dir: str | Path = "data/supplier_sds",
     snapshot_dir: str | Path | None = None,
     dry_run: bool = False,
+    max_items: int | None = None,
 ) -> dict[str, Any]:
     """Incrementally refresh only stale/missed/sparse registry entries.
 
@@ -1116,6 +1136,9 @@ def run_incremental_refresh(
         include_sparse: Also retry entries with sparse completeness.
         suppliers: Limit to these suppliers (default: all).
         dry_run: If True, only report what would be refreshed.
+        max_items: Cap the number of entries to refresh per invocation.
+            Prevents unbounded network requests on large registries.
+            None means no limit.
 
     Returns a summary dict with counts and per-entry results.
     """
@@ -1127,8 +1150,13 @@ def run_incremental_refresh(
         suppliers=suppliers,
     )
 
+    total_stale = len(stale_entries)
+    if max_items is not None and len(stale_entries) > max_items:
+        stale_entries = stale_entries[:max_items]
+
     summary = {
-        "total_stale": len(stale_entries),
+        "total_stale": total_stale,
+        "capped_to": len(stale_entries),
         "by_reason": {},
         "by_supplier": {},
         "dry_run": dry_run,

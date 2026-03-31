@@ -873,7 +873,6 @@ def _search_supplier_query(query: str, *, max_results: int) -> list[dict[str, An
     return combined
 
 
-@dataclass(slots=True)
 @runtime_checkable
 class SupplierAdapterProtocol(Protocol):
     """Protocol that all supplier adapters must satisfy.
@@ -891,6 +890,10 @@ class SupplierAdapterProtocol(Protocol):
                    product_title} or None if not found.
         generate_name_variants:  Return alternative names for search.
         accepts_url:  Return True if a URL belongs to this supplier.
+
+    Optional methods (checked via ``hasattr`` in the pipeline):
+        fetch_html:  Fetch raw HTML from a product URL.
+        parse_html:  Parse raw HTML into a structured record dict.
     """
 
     supplier: str
@@ -928,6 +931,7 @@ class SupplierAdapterProtocol(Protocol):
         ...
 
 
+@dataclass(slots=True)
 class SupplierSearchAdapter:
     supplier: str
     domains: tuple[str, ...]
@@ -1992,8 +1996,11 @@ class ExampleCustomAdapter:
       5. Implement ``accepts_url()`` to identify your supplier's URLs.
 
     Optional:
-      - Implement ``parse_page()`` for HTML → JSON extraction.
-      - Add to ``_parse_raw_supplier_html()`` in supplier_pipeline.py.
+      6. Implement ``fetch_html(product_url)`` for custom HTML fetching.
+      7. Implement ``parse_html(html_content, *, product_url)`` for
+         HTML → JSON extraction.
+      The pipeline auto-detects these methods via ``hasattr`` — no need
+      to edit ``supplier_pipeline.py``.
 
     Usage::
 
@@ -2048,3 +2055,19 @@ class ExampleCustomAdapter:
         """Return True if the URL belongs to this supplier."""
         lowered = url.lower()
         return any(domain in lowered for domain in self.domains)
+
+    def fetch_html(self, product_url: str) -> str | None:
+        """Fetch raw HTML from a product page URL.
+
+        Optional: if not implemented (returns None), the pipeline falls
+        back to its built-in fetch logic.
+        """
+        return None
+
+    def parse_html(self, html_content: str, *, product_url: str) -> dict[str, Any]:
+        """Parse raw HTML into a structured record dict.
+
+        Optional: if not implemented (returns empty dict), the pipeline
+        falls back to its built-in parse logic.
+        """
+        return {}
