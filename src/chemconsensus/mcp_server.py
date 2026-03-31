@@ -143,6 +143,107 @@ def check_commercial_availability(reagent_name: str) -> str:
 
 
 @mcp.tool()
+def search_commercial_database(
+    query: str,
+    supplier: str | None = None,
+    signal_word: str | None = None,
+    ghs_code: str | None = None,
+) -> str:
+    """Search the commercial reagent database with flexible filters.
+
+    Supports searching by name, CAS number, supplier, hazard class,
+    or free-text across all fields.  Returns matching supplier records
+    with safety and commercial metadata.
+
+    Args:
+        query: Search term — reagent name, CAS number, or keyword.
+        supplier: Filter by supplier name (e.g. "sigma-aldrich", "tci").
+        signal_word: Filter by GHS signal word ("DANGER" or "WARNING").
+        ghs_code: Filter by GHS hazard code (e.g. "H225", "H301").
+    """
+    import json as _json
+    from chemconsensus.tools.commercial_db import CommercialReagentDB
+
+    db = CommercialReagentDB()
+
+    # Apply the most specific query available.
+    if supplier and not query:
+        records = db.query_by_supplier(supplier)
+    elif signal_word or ghs_code:
+        records = db.query_by_hazard(signal_word=signal_word, ghs_code=ghs_code)
+        if query:
+            q_lower = query.strip().lower()
+            records = [
+                r for r in records
+                if q_lower in str(r.get("name") or "").lower()
+                or q_lower in str(r.get("cas_number") or "").lower()
+            ]
+    else:
+        records = db.search(query)
+
+    if supplier and records:
+        s_lower = supplier.strip().lower()
+        records = [
+            r for r in records
+            if str(r.get("supplier") or r.get("_source_dir") or "").strip().lower() == s_lower
+        ]
+
+    return _json.dumps(
+        {
+            "query": query,
+            "filters": {
+                "supplier": supplier,
+                "signal_word": signal_word,
+                "ghs_code": ghs_code,
+            },
+            "result_count": len(records),
+            "results": [
+                {
+                    "name": r.get("name"),
+                    "supplier": r.get("supplier"),
+                    "cas_number": r.get("cas_number"),
+                    "product_code": r.get("product_code"),
+                    "purity": r.get("purity"),
+                    "grade": r.get("grade"),
+                    "signal_word": r.get("signal_word"),
+                    "ghs_hazard_codes": r.get("ghs_hazard_codes"),
+                    "commercially_available": r.get("commercially_available", True),
+                }
+                for r in records[:50]  # Cap at 50 results.
+            ],
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+
+
+@mcp.tool()
+def compare_supplier_offers(reagent_name: str) -> str:
+    """Compare commercial offers from all suppliers for a specific reagent.
+
+    Returns a side-by-side comparison of purity, grade, pricing,
+    safety classification, and completeness score across suppliers.
+
+    Args:
+        reagent_name: Name or CAS number of the reagent to compare.
+    """
+    import json as _json
+    from chemconsensus.tools.commercial_db import CommercialReagentDB
+
+    db = CommercialReagentDB()
+    comparisons = db.compare_suppliers(reagent_name)
+    return _json.dumps(
+        {
+            "reagent": reagent_name,
+            "supplier_count": len(comparisons),
+            "comparisons": comparisons,
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+
+
+@mcp.tool()
 async def crawl_safety_documents(
     extra_chemicals: list[str] | None = None,
     include_institutional_pdfs: bool = True,
@@ -163,6 +264,182 @@ async def crawl_safety_documents(
         include_institutional_pdfs=include_institutional_pdfs,
     )
     return "Safety document crawl complete. RAG database updated."
+
+
+@mcp.tool()
+def manage_lab_inventory(
+    action: str,
+    name: str = "",
+    quantity_g: float = 0.0,
+    location: str = "",
+    purity: str = "",
+    hazard_class: str | None = None,
+    supplier: str | None = None,
+    purpose: str = "",
+) -> str:
+    """Manage the lab reagent inventory (add, remove, consume, check, list).
+
+    Actions:
+      - "add": Add or update an item. Requires name, quantity_g, location, purity.
+      - "remove": Remove an item by name.
+      - "check": Check if a reagent is in stock.
+      - "consume": Record usage of a reagent. Requires name and quantity_g.
+      - "list": List all inventory items.
+      - "low_stock": List items running low (< 10g).
+      - "summary": Show inventory statistics.
+
+    Args:
+        action: One of "add", "remove", "check", "consume", "list", "low_stock", "summary".
+        name: Reagent name (required for add/remove/check/consume).
+        quantity_g: Amount in grams (for add/consume).
+        location: Storage location (for add).
+        purity: Purity grade (for add).
+        hazard_class: Hazard classification (for add).
+        supplier: Supplier name (for add).
+        purpose: Reason for consumption (for consume).
+    """
+    import json as _json
+    from chemconsensus.tools.inventory import LabInventory
+
+    inv = LabInventory()
+
+    if action == "add":
+        result = inv.add_item(
+            name, quantity_g=quantity_g, location=location,
+            purity=purity, hazard_class=hazard_class, supplier=supplier,
+        )
+        return _json.dumps({"action": "add", "item": result}, ensure_ascii=False, indent=2)
+    elif action == "remove":
+        removed = inv.remove_item(name)
+        return _json.dumps({"action": "remove", "name": name, "removed": removed})
+    elif action == "check":
+        item = inv.check(name)
+        return _json.dumps({"action": "check", "name": name, "in_stock": item is not None, "item": item}, ensure_ascii=False, indent=2)
+    elif action == "consume":
+        item = inv.consume(name, quantity_g, purpose=purpose)
+        return _json.dumps({"action": "consume", "name": name, "amount_g": quantity_g, "item": item}, ensure_ascii=False, indent=2)
+    elif action == "list":
+        items = inv.list_all()
+        return _json.dumps({"action": "list", "count": len(items), "items": items}, ensure_ascii=False, indent=2)
+    elif action == "low_stock":
+        items = inv.list_low_stock()
+        return _json.dumps({"action": "low_stock", "count": len(items), "items": items}, ensure_ascii=False, indent=2)
+    elif action == "summary":
+        return _json.dumps({"action": "summary", **inv.summary()}, ensure_ascii=False, indent=2)
+    else:
+        return _json.dumps({"error": f"Unknown action: {action}. Use add/remove/check/consume/list/low_stock/summary."})
+
+
+@mcp.tool()
+async def decision_cache_stats() -> str:
+    """View Decision Memory Cache statistics.
+
+    Returns counts of total, active, and expired cached committee decisions,
+    broken down by decision type (approve/reject).  Useful for monitoring
+    cache effectiveness and determining when to prune.
+    """
+    import json as _json
+    from chemconsensus.consensus.decision_memory import DecisionMemoryCache
+
+    config = Config()
+    cache = DecisionMemoryCache(
+        memory_dir=config.decision_memory_dir,
+        enabled=config.decision_memory_enabled,
+        ttl_days=config.decision_memory_ttl_days,
+    )
+    stats = cache.stats()
+    return _json.dumps(stats, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+async def decision_cache_invalidate(
+    plan_title: str,
+    reagent_names: list[str],
+    reagent_quantities: list[str],
+    objective: str = "",
+    safety_tier: str = "industrial",
+) -> str:
+    """Invalidate (remove) a specific cached committee decision.
+
+    Use this when a previously cached decision should be re-evaluated,
+    e.g. after updating safety guidelines or discovering new hazard data.
+
+    Args:
+        plan_title: Title of the synthesis plan (for logging only).
+        reagent_names: List of reagent names in the plan.
+        reagent_quantities: List of corresponding quantities (e.g. ["10 g", "5 mL"]).
+        objective: Synthesis objective text.
+        safety_tier: Safety tier used ("industrial", "academic", "research").
+    """
+    import json as _json
+    from chemconsensus.consensus.decision_memory import DecisionMemoryCache
+    from chemconsensus.models.schemas import (
+        Reagent,
+        SafetyTier,
+        SynthesisPlan,
+        SynthesisStep,
+    )
+
+    config = Config()
+    cache = DecisionMemoryCache(
+        memory_dir=config.decision_memory_dir,
+        enabled=config.decision_memory_enabled,
+        ttl_days=config.decision_memory_ttl_days,
+    )
+
+    reagents = [
+        Reagent(name=n, quantity=q)
+        for n, q in zip(reagent_names, reagent_quantities)
+    ]
+    plan = SynthesisPlan(
+        title=plan_title,
+        objective=objective,
+        steps=[SynthesisStep(step_number=1, description="(reconstructed for invalidation)", reagents=reagents)],
+        all_reagents=reagents,
+    )
+    env = EnvironmentContext(safety_tier=SafetyTier(safety_tier))
+
+    found = await cache.invalidate(plan, env)
+    return _json.dumps(
+        {
+            "invalidated": found,
+            "plan_title": plan_title,
+            "reagent_count": len(reagent_names),
+            "safety_tier": safety_tier,
+        },
+        indent=2,
+    )
+
+
+@mcp.tool()
+async def decision_cache_prune(max_age_days: int | None = None) -> str:
+    """Remove expired entries from the Decision Memory Cache.
+
+    Frees disk space and keeps the cache lean.  By default uses the
+    configured TTL; pass max_age_days to override.
+
+    Args:
+        max_age_days: Remove entries older than this many days. Defaults to config TTL.
+    """
+    import json as _json
+    from chemconsensus.consensus.decision_memory import DecisionMemoryCache
+
+    config = Config()
+    cache = DecisionMemoryCache(
+        memory_dir=config.decision_memory_dir,
+        enabled=config.decision_memory_enabled,
+        ttl_days=config.decision_memory_ttl_days,
+    )
+    removed = await cache.prune(max_age_days=max_age_days)
+    stats = cache.stats()
+    return _json.dumps(
+        {
+            "pruned_entries": removed,
+            "remaining": stats,
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
 
 
 def main():

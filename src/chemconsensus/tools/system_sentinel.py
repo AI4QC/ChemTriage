@@ -50,6 +50,28 @@ class SystemSentinel:
         total, used, free = shutil.disk_usage("/")
         self.health_record["disk_space_ok"] = (free > 1024 * 1024 * 500) # > 500MB
 
+        # 6. Decision Memory Cache — prune expired entries on startup
+        try:
+            from chemconsensus.consensus.decision_memory import DecisionMemoryCache
+            cache_dir = getattr(self.config, "decision_memory_dir", "memory/decisions")
+            cache_ttl = getattr(self.config, "decision_memory_ttl_days", 30)
+            cache_enabled = getattr(self.config, "decision_memory_enabled", True)
+            if cache_enabled:
+                cache = DecisionMemoryCache(
+                    memory_dir=cache_dir,
+                    ttl_days=cache_ttl,
+                    enabled=True,
+                )
+                pruned = await cache.prune()
+                self.health_record["decision_cache_pruned"] = True
+                if pruned > 0:
+                    logger.info("🗑 Decision cache: pruned %d expired entries on startup.", pruned)
+            else:
+                self.health_record["decision_cache_pruned"] = True
+        except Exception as exc:
+            self.health_record["decision_cache_pruned"] = False
+            logger.warning("⚠️ Decision cache prune failed: %s", exc)
+
         return self.health_record
 
     def get_health_report(self) -> str:

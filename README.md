@@ -27,6 +27,7 @@ The framework uses a **Dynamic Expert Orchestration** pipeline to balance safety
 - **13 parallel committee agents**: Toxicologist · Chemical Engineer · Instrument Manager · Logistics Manager · Fire Safety · Visual Sentinel · Red Team · Safety Calibration · Ethical Reviewer · Adversarial Auditor · Waste Disposal · Scale-Up Risk · Property Predictor
 - **🔍 Inconsistency Checker** *(serial meta-agent)*: Cross-examines all parallel reports for logical contradictions before arbitration.
 - **⚖️ Arbiter Agent**: Renders the final verdict (Approve/Reject/Escalate) using **Trust-Weighted Arbitration (TWA)** coupled with a deterministic **SafetyScoreCard** that triggers Human-in-the-Loop (HITL) manual intervention if quantitative physical or toxicological redlines are crossed.
+- **⚡ Decision Memory Cache**: Deterministic, zero-dependency caching of committee conclusions using reagent-quantity sensitive hashing. Eliminates redundant LLM inference for recurring plans.
 
 ---
 
@@ -54,6 +55,63 @@ uv run python scripts/scrape_supplier_sds.py --reagents "acetone,ethanol,toluene
 ```
 
 Programmatic API: `query_safety_guidelines()`, `add_document()`, `remove_documents()`, `list_sources()` — see [tools/rag.py](src/chemconsensus/tools/rag.py).
+
+---
+
+## Supplier Crawler Health
+
+Supplier crawling is tracked by a unified health report that combines:
+
+- target coverage
+- PubChem/name-hint readiness for discovery
+- replayability and raw snapshot coverage
+- fixed live-smoke checks
+
+Generate and publish the current report locally:
+
+```bash
+make supplier-health
+```
+
+Generate and publish the fallback name-hint coverage report:
+
+```bash
+make supplier-name-hints
+```
+
+Published outputs:
+
+- `docs/SUPPLIER_CRAWLER_HEALTH.md`
+- `results/supplier_crawler_health.json`
+- `docs/SUPPLIER_NAME_HINT_COVERAGE.md`
+- `results/supplier_name_hint_coverage.json`
+
+Run the unified multi-supplier crawler tool contract for one reagent:
+
+```bash
+PYTHONPATH=src python3 scripts/run_supplier_pipeline.py ethanol --format tool
+```
+
+Publish the reference example used by the docs:
+
+```bash
+make supplier-tool-example
+```
+
+This emits a stable agent-friendly JSON contract with:
+
+- per-supplier `status` (`hit`, `blocked`, `miss`, `error`)
+- per-supplier `completeness`
+- `summary.overall_status`
+- `summary.recommended_action`
+- `summary.suggested_exit_code`
+- `best_hit`
+- replayable snapshot availability
+
+Contract details:
+
+- `docs/SUPPLIER_PIPELINE_TOOL_CONTRACT.md`
+- `results/supplier_pipeline_tool_example_ethanol.json`
 
 ---
 
@@ -101,6 +159,10 @@ ChemConsensus 是一个面向自主化学实验室的**多智能体对抗式安�
 ### 🚀 核心特性：分层安全路由 (4-Tier Routing)
 
 系统根据**安全重要性因子 (SIF)** 自动选择最经济、最安全的审查路径。详细说明请参考 [🧪 化学家指南](CHEMIST_GUIDE.zh.md)。
+
+### ⚡ 决策记忆缓存 (Decision Memory Cache)
+
+确定性、零依赖的委员会结论缓存系统。使用试剂用量敏感的哈希机制，消除重复方案的冗余 LLM 推理，确保实验室环境下的高效响应。
 
 ### 📚 三层安全知识库 (Three-Tier RAG)
 

@@ -158,6 +158,11 @@ class Config:
     twa_floor_confidence_override: float | None = None   # Override TWA floor for FPR sweep
     twa_skepticism_override: float | None = None         # Override TWA skepticism for FPR sweep
 
+    # Decision Memory Cache (Auto-extract committee conclusions for fast replay)
+    decision_memory_enabled: bool = True
+    decision_memory_ttl_days: int = 30
+    decision_memory_dir: str = "memory/decisions"
+
     def __post_init__(self):
         # 1. Initialize PhysicsManager (Singleton)
         from chemconsensus.tools.physics_manager import PhysicsManager
@@ -262,7 +267,10 @@ class Config:
             physics_fidelity=os.getenv("PHYSICS_FIDELITY", "heuristic"),
             llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "3")),
             llm_retry_backoff=float(os.getenv("LLM_RETRY_BACKOFF", "2.0")),
-            database_url=os.getenv("DATABASE_URL", "postgresql://user:password@localhost/chemconsensus")
+            database_url=os.getenv("DATABASE_URL", "postgresql://user:password@localhost/chemconsensus"),
+            decision_memory_enabled=os.getenv("DECISION_MEMORY_ENABLED", "true").lower() == "true",
+            decision_memory_ttl_days=int(os.getenv("DECISION_MEMORY_TTL_DAYS", "30")),
+            decision_memory_dir=os.getenv("DECISION_MEMORY_DIR", "memory/decisions"),
         )
 
     @property
