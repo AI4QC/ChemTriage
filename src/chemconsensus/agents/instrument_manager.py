@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import asyncio
 from typing import Any
 
@@ -15,7 +14,6 @@ from chemconsensus.models.schemas import (
     SafetyReport,
     SynthesisPlan,
     ZoneStatus,
-    SpatialZone,
 )
 from chemconsensus.tools.rag import search_manuals, COLLECTION_MANUALS, COLLECTION_SOPS
 
@@ -267,7 +265,7 @@ class InstrumentManagerAgent(BaseAgent):
                 f"Please ensure you address or acknowledge this feedback in your current review.\n\n"
             )
         prompt += (
-            f"Check all equipment requirements against the manual excerpts and lab environment. "
-            f"Produce your equipment safety report as JSON."
+            "Check all equipment requirements against the manual excerpts and lab environment. "
+            "Produce your equipment safety report as JSON."
         )
         return prompt

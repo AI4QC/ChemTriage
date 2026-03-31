@@ -2,12 +2,10 @@ import logging
 import asyncio
 import socket
 import json
-from typing import Any, Dict
 from rich.console import Console
 from rich.panel import Panel
 
 from chemconsensus.models.schemas import ActionDirective, ActionTag
-from chemconsensus.iot.gateway import BaseIoTGateway
 from chemconsensus.iot.gateway import BaseIoTGateway
 
 logger = logging.getLogger(__name__)
@@ -19,7 +17,6 @@ class HeartbeatSender:
     def __init__(self, socket_path: str | None = None, interval: float | None = None):
         # Load Centralized Physics Config
         from pathlib import Path
-        import json
         root = Path(__file__).resolve().parent.parent.parent.parent
         config_path = root / "data" / "physics_engine.json"
         config_data = {}

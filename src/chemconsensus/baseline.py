@@ -6,7 +6,6 @@ multi-agent consensus protocol.
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any
 
@@ -85,7 +84,7 @@ class SingleAgentBaseline(BaseAgent):
             )
 
         decision = ConsensusDecision(parsed.get("decision", "reject").lower())
-        round_num = kwargs.get("round_num", 1)
+        kwargs.get("round_num", 1)
         reasoning = parsed.get("reasoning", "")
 
         return ConsensusResult(

@@ -69,7 +69,7 @@ class DecisionEngine:
             return (
                 ConsensusDecision.ESCALATE,
                 f"[{veto_reason}] {reasoning}",
-                f"SAFETY REDLINE BREACH: A critical expert warning was detected. Automatic escalation to human supervisor required."
+                "SAFETY REDLINE BREACH: A critical expert warning was detected. Automatic escalation to human supervisor required."
             )
         
         # Check for Infrastructure Blindness / Degradation

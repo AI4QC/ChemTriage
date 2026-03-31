@@ -188,7 +188,7 @@ def _committee_patches(
         patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
         patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests")),
         patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
-        patch("chemconsensus.consensus.engine.cache_instance.get_result", return_value=None),
+        patch("chemconsensus.tools.semantic_cache.cache_instance.get_result", return_value=None),
         patch("chemconsensus.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
         patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
         patch("chemconsensus.tools.rag.search_manuals", return_value=[]),
@@ -399,7 +399,7 @@ class TestConsensusProtocol:
             "arun",
             return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}},
         )
-        semantic_cache_patch = patch("chemconsensus.consensus.engine.cache_instance.get_result", return_value=None)
+        semantic_cache_patch = patch("chemconsensus.tools.semantic_cache.cache_instance.get_result", return_value=None)
         priors_patch = patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={})
 
         all_patches = [plan_literature_patch]

@@ -4,7 +4,6 @@ The SelfCorrectionAgent compares Safety Reports against Digital Twin trajectorie
 to identify false positives or missed hazards, suggesting updates to physics_engine.json.
 """
 
-import json
 import logging
 from typing import Any, Dict, List
 from chemconsensus.agents.base import BaseAgent

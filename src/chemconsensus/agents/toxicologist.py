@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import asyncio
-from pathlib import Path
 from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent

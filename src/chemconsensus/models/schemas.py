@@ -343,7 +343,7 @@ class ConsensusResult(BaseModel):
             md += "\n"
         
         if detailed:
-            md += f"## 💰 Transaction Details\n"
+            md += "## 💰 Transaction Details\n"
             md += f"- **Estimated Cost:** ${self.estimated_cost_usd:.4f}\n"
             md += f"- **Actual Cost:** ${self.actual_cost_usd:.4f}\n"
             md += f"- **Rounds:** {self.rounds_taken}\n\n"

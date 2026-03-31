@@ -18,12 +18,6 @@ def mock_config():
 @pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 @pytest.mark.asyncio
 async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
-    # Monkeypatch BudgetManager to bypass cost calculation
-    from chemconsensus.consensus.budget import BudgetManager
-    def mock_update_usage(self, agents):
-        self.total_spent_usd = 0.0
-        return 0.0
-    monkeypatch.setattr(BudgetManager, "update_usage", mock_update_usage)
 
     # Initialize protocol with mock components
     protocol = ConsensusProtocol(mock_config)

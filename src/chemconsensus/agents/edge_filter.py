@@ -66,7 +66,7 @@ class ActivityDetector:
         time.sleep(1) # simulate OpenCV/HEVC hardware acceleration time
         
         # Simulate that the edge model found a burst of activity
-        self.logger.info(f"Local CV detected sudden structural similarity drop. Activity found!")
+        self.logger.info("Local CV detected sudden structural similarity drop. Activity found!")
         self.logger.info("EdgeFilter: Extracting activity-dense clip...")
         
         # We simply copy the mock file to simulate the extraction of the clip.
@@ -79,6 +79,6 @@ class ActivityDetector:
             
         shutil.copy2(raw_long_video_path, clip_path)
         self.logger.info(f"Edge extraction complete. Clip size: {os.path.getsize(clip_path)} bytes.")
-        self.logger.info(f"Bandwidth saved: ~92% (compared to sending raw continuous stream).")
+        self.logger.info("Bandwidth saved: ~92% (compared to sending raw continuous stream).")
         
         return clip_path

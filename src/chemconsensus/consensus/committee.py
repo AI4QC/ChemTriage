@@ -2,13 +2,13 @@
 
 import logging
 import asyncio
-from typing import Any, Optional
+from typing import Any
 
 from rich.console import Console
 
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.callbacks import dispatch_status_callback_async
-from chemconsensus.config import Config, LLMProvider
+from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
     ActiveAgents,
     RiskLevel,

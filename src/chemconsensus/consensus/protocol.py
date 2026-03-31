@@ -5,13 +5,11 @@
 # This file retains backward-compatible delegation wrappers.
 
 import logging
-import asyncio
 import inspect
 from typing import Any, Optional
 
 from rich.console import Console
 from rich.panel import Panel
-from rich.table import Table
 
 from chemconsensus.consensus.finance import FinanceManager
 from chemconsensus.consensus.orchestrator import IoTOrchestrator
@@ -19,11 +17,10 @@ from chemconsensus.consensus.comms import CommsManager
 from chemconsensus.agents.planner import PlannerAgent
 from chemconsensus.agents.router import RouterAgent
 from chemconsensus.agents.arbiter import ArbiterAgent
-from chemconsensus.agents.base import AgentError, BaseAgent
+from chemconsensus.agents.base import BaseAgent
 from chemconsensus.agents.calibration import SafetyCalibrationAgent
 from chemconsensus.agents.corrector import SelfCorrectionAgent
 from chemconsensus.agents.registry import AgentRegistry
-from chemconsensus.tools.literature_miner import LiteratureMiner
 from chemconsensus.consensus.committee import CommitteeOrchestrator
 from chemconsensus.consensus.demo import DemoProtocol
 from chemconsensus.consensus.engine import ConsensusEngine, StateContext, ConsensusState
@@ -31,29 +28,20 @@ from chemconsensus.consensus.reputation import ReputationManager
 from chemconsensus.consensus.decision import DecisionEngine
 from chemconsensus.config import Config, LLMProvider
 from chemconsensus.models.schemas import (
-    ActionDirective,
-    ActionTag,
-    Telemetry,
     ConsensusDecision,
     ConsensusResult,
     EnvironmentContext,
     RevisionDirective,
-    RiskLevel,
-    SafetyIssue,
     SafetyReport,
     SynthesisPlan,
-    SpatialZone,
-    ZoneStatus,
-    SentinelStatus,
     PhysicsConfidence,
     ActiveAgents,
 )
 from chemconsensus.tools.reagent_cache import ReagentCache
-from chemconsensus.tools.simulator import run_simulation, ChemicalSimulator
+from chemconsensus.tools.simulator import ChemicalSimulator
 from chemconsensus.iot.gateway import BaseIoTGateway
 from chemconsensus.iot.notifier import WeChatNotifier
 from chemconsensus.tools.recalibrator import RealTimeRecalibrator
-from chemconsensus.cost_estimator import get_pricing
 from chemconsensus.tools.experience_extractor import ExperienceExtractor
 
 console = Console()
@@ -244,7 +232,7 @@ class ConsensusProtocol:
         self._current_status_callback = status_callback
         
         # 0. Startup Health Check
-        health = await self.sentinel.run_startup_checks()
+        await self.sentinel.run_startup_checks()
         if self.sentinel.is_degraded():
             await self.log("⚠️ System is running in DEGRADED mode.", style="bold yellow")
             await self.log(self.sentinel.get_health_report())

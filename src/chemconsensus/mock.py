@@ -281,7 +281,6 @@ class MockLLM:
 
         issues = []
         max_risk = "low"
-        risk_order = {"low": 0, "medium": 1, "high": 2, "critical": 3}
 
         def _add_issue(hazard: dict[str, Any]) -> None:
             nonlocal max_risk

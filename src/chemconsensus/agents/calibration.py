@@ -8,7 +8,7 @@ try:
 except ImportError:
     RDKIT_AVAILABLE = False
     Chem = None
-from chemconsensus.models.schemas import SynthesisPlan, SynthesisStep, SafetyReport, RiskLevel, SafetyIssue, EnvironmentContext
+from chemconsensus.models.schemas import SynthesisPlan, SafetyReport, RiskLevel, SafetyIssue, EnvironmentContext
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.tools import pubchem

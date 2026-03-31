@@ -66,10 +66,11 @@ def test_search_web_returns_results_from_isolated_worker(monkeypatch) -> None:
     context = _FakeContext(behavior="ok")
 
     monkeypatch.setattr(search.mp, "get_context", lambda *_: context)
+    monkeypatch.setattr(search, "_search_web_duckduckgo_html", lambda *args, **kwargs: [])
     monkeypatch.setattr(
         search,
         "_ddgs_search_worker",
-        lambda query, max_results, conn: conn.send(("ok", [{"title": "hit", "href": "u", "body": "b"}])),
+        lambda query, max_results, backend, conn: conn.send(("ok", [{"title": "hit", "href": "u", "body": "b"}])),
     )
 
     results = search.search_web("acetone")
@@ -81,6 +82,7 @@ def test_search_web_returns_empty_when_subprocess_crashes(monkeypatch) -> None:
     context = _FakeContext(behavior="crash")
 
     monkeypatch.setattr(search.mp, "get_context", lambda *_: context)
+    monkeypatch.setattr(search, "_search_web_duckduckgo_html", lambda *args, **kwargs: [])
 
     results = search.search_web("acetone")
 
@@ -91,7 +93,50 @@ def test_search_web_returns_empty_when_subprocess_times_out(monkeypatch) -> None
     context = _FakeContext(behavior="timeout")
 
     monkeypatch.setattr(search.mp, "get_context", lambda *_: context)
+    monkeypatch.setattr(search, "_search_web_duckduckgo_html", lambda *args, **kwargs: [])
 
     results = search.search_web("acetone")
 
     assert results == []
+
+
+def test_search_web_falls_back_to_duckduckgo_html(monkeypatch) -> None:
+    context = _FakeContext(behavior="crash")
+
+    monkeypatch.setattr(search.mp, "get_context", lambda *_: context)
+    monkeypatch.setattr(
+        search,
+        "_search_web_duckduckgo_html",
+        lambda *args, **kwargs: [{"title": "fallback", "href": "https://example.com", "body": "snippet"}],
+    )
+
+    results = search.search_web("acetone")
+
+    assert results == [{"title": "fallback", "href": "https://example.com", "body": "snippet"}]
+
+
+def test_duckduckgo_html_unwraps_redirect_links(monkeypatch) -> None:
+    html = """
+    <html><body>
+      <div class="result">
+        <a class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.tcichemicals.com%2FUS%2Fen%2Fp%2FA0054">Acetone | TCI AMERICA</a>
+        <a class="result__snippet">Product Number A0054 CAS RN 67-64-1 Purity / Analysis Method: &gt;99.5%</a>
+      </div>
+    </body></html>
+    """
+
+    class _Response:
+        ok = True
+        text = html
+
+    monkeypatch.setattr(search.requests, "get", lambda *args, **kwargs: _Response())
+
+    results = search._search_web_duckduckgo_html("acetone TCI", max_results=3, timeout_s=5.0)
+
+    assert results == [
+        {
+            "title": "Acetone | TCI AMERICA",
+            "href": "https://www.tcichemicals.com/US/en/p/A0054",
+            "body": "Product Number A0054 CAS RN 67-64-1 Purity / Analysis Method: >99.5%",
+        }
+    ]

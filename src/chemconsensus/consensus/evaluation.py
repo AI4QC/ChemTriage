@@ -16,7 +16,6 @@ from chemconsensus.models.schemas import (
     ConsensusResult,
     EnvironmentContext,
     RiskLevel,
-    SafetyReport,
     SynthesisPlan,
 )
 from chemconsensus.tools.reagent_cache import ReagentCache
@@ -184,7 +183,7 @@ class EvaluationEngine:
                 "Vetoed by deterministic safety logic."
             )
             decision = ConsensusDecision.ESCALATE
-            reasoning = f"[STEEL-CORE GUARDRAIL] " + reasoning
+            reasoning = "[STEEL-CORE GUARDRAIL] " + reasoning
             alert_msg = (
                 "SAFETY PROTOCOL BREACH: Arbiter overrode a critical expert risk. "
                 "Escalating to human authority."

@@ -35,13 +35,13 @@ def main(argv: list[str] | None = None) -> int:
     subparsers.required = True
 
     # "build" command
-    build_parser = subparsers.add_parser(
+    subparsers.add_parser(
         "build",
         help="Rebuild the vector database from manuals",
     )
 
     # "crawl" command
-    crawl_parser = subparsers.add_parser(
+    subparsers.add_parser(
         "crawl",
         help="Crawl external safety bulletins and silent-rebuild DB",
     )
@@ -64,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
             with console.status("[bold green]Absorbing PDF and TXT laboratory manuals...[/bold green]"):
                 collection = rebuild_database()
                 chunk_count = collection.count()
-            console.print(f"[bold green]✓ Success![/bold green] Vector database rebuilt successfully.")
+            console.print("[bold green]✓ Success![/bold green] Vector database rebuilt successfully.")
             console.print(f"Total knowledge chunks indexed: [bold cyan]{chunk_count}[/bold cyan]")
             return 0
         except Exception as e:
@@ -78,12 +78,12 @@ def main(argv: list[str] | None = None) -> int:
             with console.status("[bold blue]Crawling OSHA and PubChem for latest safety alerts...[/bold blue]"):
                 asyncio.run(run_crawler_pipeline())
             
-            console.print(f"[bold green]✓ Crawl Complete.[/bold green] Silent re-indexing started.")
+            console.print("[bold green]✓ Crawl Complete.[/bold green] Silent re-indexing started.")
             with console.status("[bold yellow]Silent indexing of new bulletins...[/bold yellow]"):
                 collection = rebuild_database()
                 chunk_count = collection.count()
             
-            console.print(f"[bold green]✓ Database Synchronized.[/bold green]")
+            console.print("[bold green]✓ Database Synchronized.[/bold green]")
             console.print(f"Total knowledge chunks at edge: [bold cyan]{chunk_count}[/bold cyan]")
             return 0
         except Exception as e:

@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-import json
 import asyncio
 
-from chemconsensus.agents.base import AgentError, BaseAgent
+from chemconsensus.agents.base import BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
     EnvironmentContext,

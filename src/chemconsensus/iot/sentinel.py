@@ -8,16 +8,13 @@ import asyncio
 import logging
 import multiprocessing
 import time
-import signal
 import gc
-from dataclasses import dataclass
-from typing import Any, Optional
+from typing import Optional
 
 
-from chemconsensus.models.schemas import ActionDirective, ActionTag, RiskLevel, SentinelStatus
+from chemconsensus.models.schemas import ActionDirective, ActionTag, SentinelStatus
 from chemconsensus.iot.kill_switch import IoTKillSwitchHub
 from chemconsensus.iot.digital_twin import DigitalTwin
-from chemconsensus.config import Config
 
 
 logger = logging.getLogger(__name__)

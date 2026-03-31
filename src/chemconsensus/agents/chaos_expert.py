@@ -9,7 +9,7 @@ from enum import Enum
 
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.config import Config
-from chemconsensus.models.schemas import RiskLevel, SafetyReport, SafetyIssue
+from chemconsensus.models.schemas import RiskLevel, SafetyReport
 
 class FailureMode(str, Enum):
     OK = "ok"

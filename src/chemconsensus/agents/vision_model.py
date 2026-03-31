@@ -1,7 +1,6 @@
 """Vision Model Service - Lightweight classification for laboratory hazards."""
 
 import logging
-import base64
 from typing import Dict, List, Any
 
 

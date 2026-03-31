@@ -77,7 +77,7 @@ class PhysicsValidator(ArbiterValidator):
         # Power Density Guard (Standardized)
         pd_limit = self.agent.physics_config.get("safety_ceilings", {}).get("max_power_density_w_ml", 25.0)
         
-        limit_check = any(rep.metadata.get("power_density_w_ml", 0) > pd_limit for rep in reports)
+        any(rep.metadata.get("power_density_w_ml", 0) > pd_limit for rep in reports)
         
         return {
             "critical_issues": len(physics_issues),

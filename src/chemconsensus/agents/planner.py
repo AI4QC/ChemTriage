@@ -7,9 +7,9 @@ import asyncio
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
-from chemconsensus.models.schemas import SynthesisPlan, RevisionDirective
+from chemconsensus.models.schemas import SynthesisPlan
 from chemconsensus.tools.literature import (
-    search_synthesis_literature, COLLECTION_SYNTHESIS
+    search_synthesis_literature
 )
 
 SYSTEM_PROMPT = """\

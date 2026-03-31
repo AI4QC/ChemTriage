@@ -2,26 +2,20 @@
 
 from __future__ import annotations
 
-import json
 import asyncio
-from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
-    ConsensusDecision,
     ConsensusResult,
     EnvironmentContext,
     RiskLevel,
-    SafetyReport,
-    SynthesisPlan,
     RevisionDirective,
     ActionDirective,
     ActionTag,
 )
-from chemconsensus.tools.rag import search_manuals, COLLECTION_SOPS, COLLECTION_ACCIDENTS
-from chemconsensus.tools.reagent_cache import ReagentCache, clean_reagent_name
+from chemconsensus.tools.rag import search_manuals, COLLECTION_ACCIDENTS
 from chemconsensus.tools.synergy_linter import SynergyLinter
 from chemconsensus.agents.arbiter_logic import IntentValidator, PhysicsValidator, ConsensusAggregator
 
@@ -286,8 +280,8 @@ If "Historical Accident Reports" are provided in the context:
             parsed = self.parse_json_response(raw)
 
             # 1. Run Modular Validations
-            intent_result = await self.intent_validator.validate(plan, reports)
-            physics_result = await self.physics_validator.validate(plan, reports, physics_confidence)
+            await self.intent_validator.validate(plan, reports)
+            await self.physics_validator.validate(plan, reports, physics_confidence)
             scorecard = self.aggregator.aggregate(reports)
             
             # Weights from config
@@ -497,7 +491,6 @@ If "Historical Accident Reports" are provided in the context:
 
     async def _trigger_proactive_refinement(self, plan: Any, reports: list[Any]) -> list[str]:
         """Suggest safer alternatives based on rejection reasons."""
-        from chemconsensus.agents.base import AgentError
         
         # Analyze critical reasons
         reasons = []

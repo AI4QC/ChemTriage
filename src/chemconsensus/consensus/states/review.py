@@ -21,7 +21,6 @@ class ReviewState(BaseState):
             await protocol_context.log(f"Phase 2: Safety Committee Review (Round {state_context.round_num})", style="bold cyan")
         try:
             from chemconsensus.tools.simulator import run_simulation
-            from chemconsensus.tools.reagent_cache import ReagentCache
 
             if protocol_context.demo_mode:
                 state_context.reports = await protocol_context._mock_committee_review(
@@ -124,7 +123,7 @@ class ReviewState(BaseState):
                 if isinstance(simulation_data, tuple) and len(simulation_data) == 3:
                     sim_results, state_context.trajectory, state_context.physics_confidence = simulation_data
                 else:
-                    sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
+                    _sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
             except Exception:
                 # Simulation failure: cancel the already-scheduled tasks
                 c_task.cancel()

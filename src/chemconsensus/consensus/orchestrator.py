@@ -12,7 +12,7 @@ from chemconsensus.iot.kill_switch import IoTKillSwitchHub
 from chemconsensus.iot.digital_twin import DigitalTwin
 from chemconsensus.iot.sentinel import Sentinel
 from chemconsensus.iot.hardware_vitals import HardwareVitals
-from chemconsensus.models.schemas import ActionDirective, ActionTag, SentinelStatus, SpatialZone, ZoneStatus, Telemetry
+from chemconsensus.models.schemas import ActionDirective, ActionTag, SentinelStatus, Telemetry
 
 logger = logging.getLogger(__name__)
 

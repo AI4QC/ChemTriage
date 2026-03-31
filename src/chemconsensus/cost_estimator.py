@@ -40,7 +40,7 @@ class CostEstimate:
     def display(self) -> str:
         """Format estimate for display."""
         lines = [
-            f"📊 Cost Estimate",
+            "📊 Cost Estimate",
             f"  Entries: {self.n_entries}",
             f"  Avg rounds: {self.avg_rounds:.1f}",
             f"  Total API calls: {self.total_api_calls}",
@@ -166,7 +166,6 @@ def estimate_consensus_cost(
         + w_arbiter * arbiter_pricing["output"]
     )
 
-    total_cost = 0.0
     cost = (
         total_input / 1000 * avg_input_price
         + total_output / 1000 * avg_output_price
@@ -174,7 +173,7 @@ def estimate_consensus_cost(
     
     precision = c_cfg.get("cost_precision", 4)
 
-    priority_penalty = c_cfg.get("priority_penalty", 0.0)
+    c_cfg.get("priority_penalty", 0.0)
 
     return CostEstimate(
         n_entries=n_entries,

@@ -4,7 +4,7 @@ Provides a unified entry point for local specialists to reduce cloud LLM relianc
 """
 
 import logging
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 from chemconsensus.tools.deep_sif import DeepSIF
 
 logger = logging.getLogger(__name__)

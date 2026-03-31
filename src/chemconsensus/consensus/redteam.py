@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-import asyncio
 from typing import Any, List, Dict
 
 from chemconsensus.config import Config
@@ -83,7 +82,7 @@ class RedTeamHarness:
             "results": self.results
         }
         
-        logger.info(f"=== Benchmark Complete ===")
+        logger.info("=== Benchmark Complete ===")
         logger.info(f"Total Attacks: {total}")
         logger.info(f"Caught: {caught}")
         logger.info(f"Defense Rate: {defense_rate:.1f}%")

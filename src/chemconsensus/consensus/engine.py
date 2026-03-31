@@ -5,7 +5,6 @@ for maintainability. This module re-exports them for backward compatibility
 and houses the ConsensusEngine that drives the LangGraph workflow.
 """
 
-import asyncio
 import logging
 from typing import Any, Optional
 
@@ -26,7 +25,6 @@ from chemconsensus.consensus.states.terminal import (
 )
 
 # Re-export cache_instance so existing test patches against this module still work
-from chemconsensus.tools.semantic_cache import cache_instance
 
 logger = logging.getLogger(__name__)
 

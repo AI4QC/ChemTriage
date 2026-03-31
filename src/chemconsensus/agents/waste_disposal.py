@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import asyncio
-import json
 
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.config import Config

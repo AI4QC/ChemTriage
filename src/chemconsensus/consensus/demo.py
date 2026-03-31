@@ -1,7 +1,7 @@
 """Demo/Mock protocol logic — extracted from ConsensusProtocol."""
 
 import logging
-from typing import Any, Optional
+from typing import Any
 
 from rich.console import Console
 

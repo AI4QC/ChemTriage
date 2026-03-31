@@ -20,7 +20,6 @@ from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import (
     SynthesisPlan, 
     EnvironmentContext, 
-    ConsensusDecision,
     SynthesisStep
 )
 from chemconsensus.gui.helpers import (
@@ -49,7 +48,6 @@ if "consensus_result" not in st.session_state:
 if "history" not in st.session_state:
     st.session_state.history = []
 # Load Centralized Physics Config (Phase 25)
-import os
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent.parent
 config_path = root / "data" / "physics_engine.json"

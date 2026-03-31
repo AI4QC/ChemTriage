@@ -26,7 +26,6 @@ from chemconsensus.evaluate import (
     run_fpr_sweep,
     run_leave_one_out,
     run_threshold_sensitivity,
-    display_report,
     display_comparison,
     _compute_metrics,
     DEFAULT_DATA_DIR,

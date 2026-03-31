@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 import logging
-from typing import Any, Dict, Type, TYPE_CHECKING
+from typing import Any, Type, TYPE_CHECKING
  
 from chemconsensus.agents.toxicologist import ToxicologistAgent
 from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent

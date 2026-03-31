@@ -1,7 +1,7 @@
 """RedTeamAgent — specialized expert for adversarial safety testing."""
 
 import logging
-from typing import Any, List, Dict
+from typing import Any
 
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.config import Config

@@ -4,8 +4,7 @@ import inspect
 import logging
 from typing import Any
 
-from chemconsensus.callbacks import dispatch_status_callback
-from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult, RiskLevel
+from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult
 from chemconsensus.tools.semantic_cache import cache_instance
 from chemconsensus.consensus.states.base import BaseState, ConsensusState, StateContext
 from chemconsensus.consensus.states.revision import RevisionState

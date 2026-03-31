@@ -6,7 +6,6 @@ from pathlib import Path
 from rich.console import Console
 from rich.table import Table
 
-from chemconsensus.tools.governance import SchemaGuardian
 from chemconsensus.tools.gov_validator import GovernanceValidator
 
 console = Console()
@@ -57,7 +56,7 @@ def main():
             console.print("  - [blue]Weight Normalization:[/] OK")
             console.print("  - [blue]Routing SIF Monotonicity:[/] OK")
         except Exception as e:
-            console.print(f"❌ [red]Physical consistency check failed:[/]")
+            console.print("❌ [red]Physical consistency check failed:[/]")
             console.print(f"  [bold yellow]{e}[/]")
             sys.exit(1)
 

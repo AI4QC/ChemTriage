@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import json
 import logging
 from typing import Any
 
-from chemconsensus.agents.base import AgentError, BaseAgent
-from chemconsensus.config import Config
+from chemconsensus.agents.base import BaseAgent
 from chemconsensus.models.schemas import ActiveAgents, SynthesisPlan, EnvironmentContext
 from chemconsensus.agents.registry import AgentRegistry
 from chemconsensus.agents.router_heuristics import HazardHeuristic
@@ -108,7 +106,7 @@ Valid expert keys: {list(self.experts.keys())}
                     activated_experts=["toxicologist"],
                     is_fast_path=False,
                     sif_score=sif,
-                    reasoning=f"Tier 1 (Local-First): Low-risk synthesis verified by local SLM. Only Toxicologist required."
+                    reasoning="Tier 1 (Local-First): Low-risk synthesis verified by local SLM. Only Toxicologist required."
                 )
             else:
                 self.log(f"Tier 1 (Lite-Path) local veto: {l_check.get('reasoning')}. Escalating to Standard Path.", style="bold yellow")

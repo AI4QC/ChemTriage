@@ -1,14 +1,13 @@
 """Digital Twin for Laboratory State Simulation."""
 
-import time
 import asyncio
 import logging
 import random
 import json
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any, List, Dict
-from chemconsensus.models.schemas import SpatialZone, ZoneStatus, ActionDirective, ActionTag
+from typing import Any, Dict
+from chemconsensus.models.schemas import SpatialZone, ZoneStatus
 
 logger = logging.getLogger(__name__)
 
@@ -114,7 +113,7 @@ class DigitalTwin:
             if abs(discrepancy) > max_jump:
                   return
 
-            lr = getattr(self.config, 'calibration_learning_rate', iot.get("drift_compensation_factor", 0.01))
+            getattr(self.config, 'calibration_learning_rate', iot.get("drift_compensation_factor", 0.01))
             
             # Use the new Bayesian Recalibrator tool
             new_u = self.recalibrator.update(

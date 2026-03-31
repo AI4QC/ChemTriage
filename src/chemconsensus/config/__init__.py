@@ -169,7 +169,7 @@ class Config:
         
         # 3. Initialize ConfigHub for high-level schema validation/hot-reloading
         # Robust discovery of physics directory
-        current = Path(__file__).resolve().parent
+        Path(__file__).resolve().parent
         physics_dir = pm.config_dir # Trust the singleton's discovery
         
         from chemconsensus.config.hub import ConfigHub

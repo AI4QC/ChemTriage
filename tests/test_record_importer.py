@@ -26,6 +26,7 @@ def test_normalize_supplier_record_maps_product_fields() -> None:
             "price_usd": "42.00",
             "available": "yes",
             "ghs_codes": "H225|H319",
+            "form": "Liquid",
             "notes": "keep away from heat; use fume hood",
             "osha_pel": "1000 ppm",
         }
@@ -36,7 +37,72 @@ def test_normalize_supplier_record_maps_product_fields() -> None:
     assert normalized["package_sizes"] == ["100 mL", "1 L"]
     assert normalized["commercially_available"] is True
     assert normalized["ghs_hazard_codes"] == ["H225", "H319"]
+    assert normalized["physical_form"] == "Liquid"
     assert normalized["exposure_limits"]["osha_pel"] == "1000 ppm"
+
+
+def test_normalize_supplier_record_preserves_transport_fields() -> None:
+    normalized = normalize_supplier_record(
+        {
+            "name": "Phosphoric Acid",
+            "vendor": "Fisher Scientific",
+            "transport_hazard_class": "8",
+            "transport_hazard_name": "Corrosive",
+            "transport_packing_group": "III",
+            "transport_shipping_name": "PHOSPHORIC ACID SOLUTION",
+        }
+    )
+
+    assert normalized["transport_hazard_class"] == "8"
+    assert normalized["transport_hazard_name"] == "Corrosive"
+    assert normalized["transport_packing_group"] == "III"
+    assert normalized["transport_shipping_name"] == "PHOSPHORIC ACID SOLUTION"
+
+
+def test_normalize_supplier_record_preserves_extended_tci_metadata() -> None:
+    normalized = normalize_supplier_record(
+        {
+            "name": "DMAP",
+            "vendor": "TCI",
+            "synonyms": ["4-(Dimethylamino)pyridine"],
+            "molecular_formula": "C7H10N2",
+            "molecular_weight": "122.17",
+            "reaxys_registry_number": "605332",
+            "pubchem_substance_id": "87574652",
+            "mdl_number": "MFCD00006371",
+            "product_documents": {"sds": "/US/en/msds/D1450"},
+        }
+    )
+
+    assert normalized["synonyms"] == ["4-(Dimethylamino)pyridine"]
+    assert normalized["molecular_formula"] == "C7H10N2"
+    assert normalized["molecular_weight"] == 122.17
+    assert normalized["reaxys_registry_number"] == "605332"
+    assert normalized["pubchem_substance_id"] == "87574652"
+    assert normalized["mdl_number"] == "MFCD00006371"
+    assert normalized["product_documents"]["sds"] == "/US/en/msds/D1450"
+
+
+def test_normalize_supplier_record_preserves_structured_catalyst_fields() -> None:
+    normalized = normalize_supplier_record(
+        {
+            "name": "Palladium on Carbon",
+            "vendor": "Alfa Aesar",
+            "catalog_number": "AAA1201209",
+            "purity": "10%",
+            "purity_basis": "supported catalyst loading",
+            "active_metal": "palladium",
+            "metal_content_percent": "10%",
+            "support_material": "carbon",
+            "supported_catalyst": "yes",
+        }
+    )
+
+    assert normalized["purity_basis"] == "supported catalyst loading"
+    assert normalized["active_metal"] == "palladium"
+    assert normalized["metal_content_percent"] == "10%"
+    assert normalized["support_material"] == "carbon"
+    assert normalized["supported_catalyst"] is True
 
 
 def test_normalize_instrument_record_maps_limits() -> None:

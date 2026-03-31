@@ -1,7 +1,6 @@
 """Hardware Vitals — Physics-aware sensor cross-validation and drift detection."""
 
 import logging
-import time
 from typing import Any, Dict, List
 import numpy as np
 from chemconsensus.models.schemas import ActionDirective, ActionTag, Telemetry

@@ -150,7 +150,7 @@ class LLMClient:
             if litellm_model in fallbacks:
                 fallbacks.remove(litellm_model)
 
-            with tracer.start_as_current_span(f"llm_client.acall") as span:
+            with tracer.start_as_current_span("llm_client.acall") as span:
                 span.set_attribute("target_model", litellm_model)
                 self._log(f"Calling {litellm_model} via LiteLLM Gateway (HA fallbacks)...")
 
