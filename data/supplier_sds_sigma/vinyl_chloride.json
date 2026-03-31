@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": -13.4,
+  "capture_confidence": 0.99,
+  "cas_number": "75-01-4",
+  "cid": 6338,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T17:13:09Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.911,
+  "evidence_text": "Sigma search matched \"Vinyl chloride = 99.95 75-01-4\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/744484",
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "&nbsp;"
+  },
+  "fetched_at": "2026-03-29T09:25:32.914609+00:00",
+  "flash_point_c": -62.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS04",
+    "GHS08"
+  ],
+  "handling_notes": [
+    "Fireproof. Separated from : see Chemical Dangers. Cool. Store only if stabilized. Well closed. Keep in a well-ventilated room. Separated from oxidizing materials.",
+    "Fresh air, rest. Refer immediately for medical attention.",
+    "ON FROSTBITE: rinse with plenty of water, do NOT remove clothes. Refer immediately for medical attention.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer for medical attention.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: CAUTION: Exposure of skin to compressed gases may result in freezing of the skin. Treatment for frostbite may be necessary. Remove the victim from the source of contamination. IMMEDIATELY wash affected areas gently with COLD water (and soap, if necessary) while removing and isolating all contaminated clothing. Dry carefully with clean, soft towels. If symptoms such as inflammation or irritation develop, IMMEDIATELY call a physician or go to a hospital for treatment.",
+    "INGESTION: This compound is a gas, therefore inhalation is the first route of exposure.",
+    "OTHER: Since this chemical is a known or suspected carcinogen you should contact a physician for advice regarding the possible long term health effects and potential recommendation for medical monitoring. Recommendations from the physician will depend upon the specific compound, its chemical, physical and toxicity properties, the exposure level, length of exposure, and the route of exposure. (NTP, 1992)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
+  ],
+  "ld50_oral_rat_mg_kg": 500.0,
+  "molecular_formula": "C2H3Cl",
+  "molecular_weight": 62.5,
+  "name": "vinyl chloride",
+  "needs_review": false,
+  "package_sizes": [
+    "400 g",
+    "500 mL"
+  ],
+  "physical_form": "gas",
+  "product_code": "744484",
+  "product_title": "Vinyl chloride = 99.95 75-01-4",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/744484",
+  "purity": "≥99.95%",
+  "raw_html_snapshot_meta_path": "/Users/nagato/workspace/ChemConsensus/data/cache/supplier_raw_pages/sigma-aldrich/744484.json",
+  "raw_html_snapshot_path": "/Users/nagato/workspace/ChemConsensus/data/cache/supplier_raw_pages/sigma-aldrich/744484.html",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "2A - Gases",
+  "supplier": "sigma-aldrich",
+  "supplier_search_query": "vinyl chloride Sigma-Aldrich 75-01-4 site:sigmaaldrich.com",
+  "supplier_search_variant": "vinyl chloride",
+  "supplier_sku_variants": [
+    "744484-400G-EU",
+    "744484-400G"
+  ],
+  "synonyms": [
+    "Chloroethylene"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6338"
+}

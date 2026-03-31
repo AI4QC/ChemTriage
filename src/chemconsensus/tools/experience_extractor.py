@@ -4,12 +4,10 @@ Analyzes Digital Twin simulation history to extract high-fidelity thermal
 profiles and saves them as Markdown summaries for RAG archival.
 """
 
-import json
 import os
 import logging
 from datetime import datetime
 from typing import Any, List, Dict
-from pathlib import Path
 
 
 logger = logging.getLogger(__name__)

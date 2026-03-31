@@ -1,0 +1,86 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "57-13-6",
+  "cid": 1176,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:37Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 1.335,
+  "evidence_text": "Fisher direct search matched \"Urea, 99.5%, for analysis\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/urea-99-5-analysis-thermo-scientific/AC140750010",
+  "fetched_at": "2026-03-29T09:21:25.569372+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "grade": "Analysis",
+  "handling_notes": [
+    "Separated from incompatible materials. See Chemical Dangers.",
+    "Rinse and then wash skin with water and soap.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Give one or two glasses of water to drink. Rest.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment."
+  ],
+  "ld50_oral_rat_mg_kg": 8471.0,
+  "molecular_formula": "H 2 NCONH 2",
+  "molecular_weight": 60.06,
+  "name": "urea",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC140750010"
+    },
+    {
+      "package_size": "5 kg",
+      "packaging": "Plastic drum",
+      "product_code": "AC140750050"
+    },
+    {
+      "package_size": "25 kg",
+      "packaging": "Plastic bag in resealable cardbox",
+      "product_code": "AC140750250"
+    }
+  ],
+  "package_sizes": [
+    "1 kg",
+    "5 kg",
+    "25 kg"
+  ],
+  "physical_form": "Fine Crystals",
+  "product_code": "AC140750010",
+  "product_title": "Urea, 99.5%, for analysis",
+  "product_url": "https://www.fishersci.com/shop/products/urea-99-5-analysis-thermo-scientific/AC140750010",
+  "purity": "99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac140750010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac140750010.html",
+  "signal_word": "",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:urea",
+  "supplier_search_variant": "urea",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1176"
+}

@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 184.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7553-56-2",
+  "cid": 807,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:06Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 4.93,
+  "evidence_text": "Fisher direct search matched \"Iodine (Resublimed Crystals/USP), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/iodine-resublimed-crystals-usp-fisher-chemical-2/I35500",
+  "exposure_limits": {
+    "osha_pel": "(C) 0.1",
+    "osha_pel_ceiling": "(C) 1"
+  },
+  "fetched_at": "2026-03-26T06:44:37.753271+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H312",
+    "H332",
+    "H400",
+    "H302",
+    "H315",
+    "H319",
+    "H335",
+    "H372",
+    "H410",
+    "H317"
+  ],
+  "grade": "USP",
+  "handling_notes": [
+    "DOT Class 8, : Corrosive"
+  ],
+  "ld50_oral_rat_mg_kg": 14000.0,
+  "molecular_weight": 253.81,
+  "name": "iodine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Glass Bottle",
+      "product_code": "I35-500"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Glass Bottle",
+      "product_code": "I35-100"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "100 g"
+  ],
+  "physical_form": "Solid",
+  "product_code": "I35-500",
+  "product_title": "Iodine (Resublimed Crystals/USP), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/iodine-resublimed-crystals-usp-fisher-chemical-2/I35500",
+  "purity": "100.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/i35-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/i35-500.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert White",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:iodine",
+  "supplier_search_variant": "iodine",
+  "transport_hazard_class": "8",
+  "transport_hazard_name": "Corrosive",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/807"
+}

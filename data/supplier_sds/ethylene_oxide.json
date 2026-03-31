@@ -1,8 +1,14 @@
 {
-  "name": "ethylene oxide",
-  "supplier": "pubchem",
+  "boiling_point_c": 10.6,
   "cas_number": "75-21-8",
   "cid": 6354,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "&nbsp;"
+  },
+  "fetched_at": "2026-03-29T09:25:39.308646+00:00",
+  "flash_point_c": -17.8,
   "ghs_hazard_codes": [
     "H220",
     "H301",
@@ -15,10 +21,6 @@
     "H350",
     "H372"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -17.8,
-  "ld50_oral_rat_mg_kg": 330.0,
-  "storage_class": null,
   "handling_notes": [
     "Fresh air, rest. Refer for medical attention.",
     "Remove contaminated clothes. ON FROSTBITE: rinse with plenty of water, do NOT remove clothes. Rinse skin with plenty of water or shower. Refer for medical attention .",
@@ -36,12 +38,50 @@
     "6. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
     "7. Transport to a health care facility."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6354",
-  "fetched_at": "2026-03-29T09:25:39.308646+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "&nbsp;",
-    "osha_pel_ceiling": "&nbsp;"
-  },
-  "boiling_point_c": 10.6
+  "iupac_name": "oxirane",
+  "ld50_oral_rat_mg_kg": 330.0,
+  "name": "ethylene oxide",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "oxirane",
+    "Epoxyethane",
+    "1,2-Epoxyethane",
+    "Oxacyclopropane",
+    "Dihydrooxirene",
+    "Anprolene",
+    "Oxidoethane",
+    "Oxyfume",
+    "Ethene oxide",
+    "Dimethylene oxide",
+    "Amprolene",
+    "Anproline"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Oxirane",
+    "Epoxyethane",
+    "1,2-Epoxyethane",
+    "Oxacyclopropane",
+    "Dihydrooxirene",
+    "Anprolene",
+    "Oxidoethane",
+    "Oxyfume",
+    "Ethene oxide",
+    "Dimethylene oxide",
+    "Amprolene",
+    "Anproline",
+    "Aethylenoxid",
+    "Merpol",
+    "Oxiran",
+    "1,2-Epoxyaethan",
+    "Oxyfume 12",
+    "T-Gas",
+    "Oxirene, Dihydro-",
+    "Ethyleenoxide"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6354"
 }

@@ -1,0 +1,89 @@
+{
+  "boiling_point_c": 1935.0,
+  "capture_confidence": 0.82,
+  "cas_number": "10035-04-8",
+  "cid": 5284359,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:14Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 2.2,
+  "evidence_text": "Fisher direct search matched \"Calcium chloride dihydrate, 99+%, ACS reagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/calcium-chloride-dihydrate-99-acs-reagent-thermo-scientific/AC423520025",
+  "fetched_at": "2026-03-26T06:43:05.391292+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H319",
+    "H302",
+    "H318",
+    "H335",
+    "H373"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement: Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. WARNING: The information provided on this web site was developed in compliance with European Union (EU) regulations and is correct to the best of our knowledge, information and belief at the date of its publication. The information given is designed only as a guide for safe handling and use. It is not to be considered as either a warranty or quality specification."
+  ],
+  "ld50_oral_rat_mg_kg": 755.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "CaCl 2 ·2H 2 O",
+  "molecular_weight": 147.02,
+  "name": "calcium chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC423520025"
+    },
+    {
+      "package_size": "25 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC423520250"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC423525000"
+    }
+  ],
+  "package_sizes": [
+    "2.5 kg",
+    "25 g",
+    "500 g"
+  ],
+  "physical_form": "Crystalline Powder and/or Crystals",
+  "product_code": "AC423520025",
+  "product_title": "Calcium chloride dihydrate, 99+%, ACS reagent",
+  "product_url": "https://www.fishersci.com/shop/products/calcium-chloride-dihydrate-99-acs-reagent-thermo-scientific/AC423520025",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac423520025.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac423520025.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:calcium chloride",
+  "supplier_search_variant": "calcium chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5284359"
+}

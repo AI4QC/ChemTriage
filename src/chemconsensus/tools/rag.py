@@ -123,7 +123,14 @@ from chemconsensus.tools.sds_formatter import format_sds_entry_text
 _ROOT_DIR = _find_project_root()
 _DATA_DIR = _ROOT_DIR / "data"
 _DB_DIR = _ROOT_DIR / "data" / "chroma_db"
-_DEFAULT_SUPPLIER_DIR_NAMES = ("supplier_sds", "supplier_sds_sigma")
+_DEFAULT_SUPPLIER_DIR_NAMES = (
+    "supplier_sds",
+    "supplier_sds_sigma",
+    "supplier_sds_tci",
+    "supplier_sds_acros",
+    "supplier_sds_alfa",
+    "supplier_sds_fisher",
+)
 
 # Key for HMAC-signing pickle caches.  Derive from a stable project-local
 # secret so that BM25 indexes written on one machine cannot be injected on

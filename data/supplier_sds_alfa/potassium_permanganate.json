@@ -1,0 +1,99 @@
+{
+  "capture_confidence": 0.667,
+  "cas_number": "7722-64-7",
+  "cid": 516875,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 2.7,
+  "evidence_text": "Fisher direct search matched \"Potassium permanganate, 0.1N Standardized Solution\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/potassium-permanganate-0-1n-standardized-solution-thermo-scientific/AA35590K2",
+  "fetched_at": "2026-03-26T06:44:33.677987+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H272",
+    "H302",
+    "H361",
+    "H400",
+    "H410",
+    "H314",
+    "H318",
+    "H373",
+    "H335",
+    "H341"
+  ],
+  "handling_notes": [
+    "Separated from combustible substances, reducing agents and powdered metals. Well closed. Provision to contain effluent from fire extinguishing. Store in an area without drain or sewer access.",
+    "Fresh air. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "Wear protective gloves when administering first aid. First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer for medical attention .",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. If within a few minutes after ingestion, one small glass of water may be given to drink. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "INGESTION: induce vomiting and follow with thorough gastric lavage, demulcents, glucose I.V., fluid therapy, and antibiotics. Tracheostomy may be lifesaving. (USCG, 1999)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations.",
+    "· Remove and isolate contaminated clothing and shoes."
+  ],
+  "ld50_oral_rat_mg_kg": 750000.0,
+  "molecular_formula": "KMnO4",
+  "molecular_weight": 158.032,
+  "name": "potassium permanganate",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "product_code": "AA35590K2"
+    },
+    {
+      "package_size": "4 L",
+      "product_code": "AA35590K7"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "4 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA35590K2",
+  "product_title": "Potassium permanganate, 0.1N Standardized Solution",
+  "product_url": "https://www.fishersci.com/shop/products/potassium-permanganate-0-1n-standardized-solution-thermo-scientific/AA35590K2",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa35590k2.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa35590k2.html",
+  "review_reasons": [
+    "product title indicates a prepared solution"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:potassium permanganate",
+  "supplier_search_variant": "potassium permanganate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/516875"
+}

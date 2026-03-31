@@ -1,0 +1,82 @@
+{
+  "boiling_point_c": 189.0,
+  "capture_confidence": 0.82,
+  "cas_number": "67-68-5",
+  "cid": 679,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:58Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 1.101,
+  "evidence_text": "Sigma search index matched Dimethyl sulfoxide, for analysis EMPARTA ACS",
+  "evidence_url": "https://b2b.sigmaaldrich.com/US/en/product/mm/107046",
+  "fetched_at": "2026-03-26T06:38:44.661310+00:00",
+  "flash_point_c": 87.0,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H335",
+    "H227",
+    "H371"
+  ],
+  "grade": "ACS reagent",
+  "handling_notes": [
+    "Separated from incompatible materials and : see Chemical Dangers. Well closed. Cool. Dry. Keep in the dark. Keep in a well-ventilated room.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible).",
+    "Rinse mouth. Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment."
+  ],
+  "ld50_oral_rat_mg_kg": 14500000.0,
+  "molecular_formula": "C2H6OS",
+  "molecular_weight": 78.13,
+  "name": "dimethyl sulfoxide",
+  "needs_review": false,
+  "product_code": "107046",
+  "product_title": "Dimethyl sulfoxide, for analysis EMPARTA ACS",
+  "product_url": "https://b2b.sigmaaldrich.com/US/en/product/mm/107046",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/107046.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/107046.html",
+  "sds_url": "https://b2b.sigmaaldrich.com/US/en/sds/mm/107046",
+  "sigma_search_query": "dimethyl sulfoxide sigma aldrich 67-68-5 site:sigimaaldrich.com",
+  "signal_word": "Warning",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "10 - Combustible liquids",
+  "storage_temp": "20-25°C",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "000000001070460501",
+    "000000001070460521",
+    "IN2RCMD107046",
+    "000000001070462521",
+    "000000001070462501",
+    "1.07046.2501MS",
+    "1.07046.0501MS"
+  ],
+  "synonyms": [
+    "Dimethyl sulfoxide",
+    "DMSO"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/679"
+}

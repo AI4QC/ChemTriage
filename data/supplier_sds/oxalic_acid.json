@@ -1,8 +1,13 @@
 {
-  "name": "oxalic acid",
-  "supplier": "pubchem",
   "cas_number": "144-62-7",
   "cid": 971,
+  "commercially_available": true,
+  "density_g_ml": 1.9,
+  "exposure_limits": {
+    "osha_pel": "1 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:45:20.132577+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H302",
     "H312",
@@ -15,10 +20,6 @@
     "H402",
     "H412"
   ],
-  "signal_word": "Warning",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Separated from strong oxidants and food and feedstuffs. Dry. Well closed.",
     "Fresh air, rest. Half-upright position. Refer immediately for medical attention.",
@@ -33,11 +34,50 @@
     "Breathing: Respiratory support",
     "Swallow: Medical attention immediately  - If this chemical has been swallowed, get medical attention immediately."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/971",
-  "fetched_at": "2026-03-26T06:45:20.132577+00:00",
-  "exposure_limits": {
-    "osha_pel": "1 mg/cu m"
-  },
-  "commercially_available": true,
-  "density_g_ml": 1.9
+  "iupac_name": "oxalic acid",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "oxalic acid",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "ethanedioic acid",
+    "Aktisal",
+    "Aquisal",
+    "Oxiric acid",
+    "Oxaalzuur",
+    "Oxalsaeure",
+    "Kyselina stavelova",
+    "Acidum oxalicum",
+    "Acide oxalique",
+    "Acido ossalico",
+    "Ethanedionic acid",
+    "NCI-C55209"
+  ],
+  "signal_word": "Warning",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "ethanedioic acid",
+    "Aktisal",
+    "Aquisal",
+    "Oxiric acid",
+    "Oxaalzuur",
+    "Oxalsaeure",
+    "Kyselina stavelova",
+    "Acidum oxalicum",
+    "Acide oxalique",
+    "Acido ossalico",
+    "Ethanedionic acid",
+    "NCI-C55209",
+    "Ethane-1,2-dioic acid",
+    "NSC-62774",
+    "Oxalic acid, anhydrous",
+    "9E7R5L6H31",
+    "CHEBI:16995",
+    "Acid, Oxalic",
+    "hydron;oxalate",
+    "2-oxo-2-oxonioacetate"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/971"
 }

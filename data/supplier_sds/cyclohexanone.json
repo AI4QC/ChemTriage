@@ -1,8 +1,13 @@
 {
-  "name": "cyclohexanone",
-  "supplier": "pubchem",
+  "boiling_point_c": 155.6,
   "cas_number": null,
   "cid": 7967,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "25 ppm"
+  },
+  "fetched_at": "2026-03-26T06:41:33.990037+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H226",
     "H332",
@@ -15,16 +20,51 @@
     "H319",
     "H331"
   ],
-  "signal_word": "Warning",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7967",
-  "fetched_at": "2026-03-26T06:41:33.990037+00:00",
-  "exposure_limits": {
-    "osha_pel": "25 ppm"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 155.6
+  "iupac_name": "cyclohexanone",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "cyclohexanone",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "Ketohexamethylene",
+    "Pimelic ketone",
+    "Sextone",
+    "Nadone",
+    "Anone",
+    "Anon",
+    "Hytrol O",
+    "Cyclohexanon",
+    "Hexanon",
+    "ketocyclohexane",
+    "Pimelin ketone",
+    "oxocyclohexane"
+  ],
+  "signal_word": "Warning",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Ketohexamethylene",
+    "Pimelic ketone",
+    "Sextone",
+    "Nadone",
+    "Anone",
+    "Anon",
+    "Hytrol O",
+    "Cyclohexanon",
+    "Hexanon",
+    "ketocyclohexane",
+    "Pimelin ketone",
+    "oxocyclohexane",
+    "Cicloesanone",
+    "Cykloheksanon",
+    "NCI-C55005",
+    "RCRA waste number U057",
+    "EPA Pesticide Chemical Code 025902",
+    "5QOR3YM052",
+    "NSC-5711",
+    "CHEBI:17854"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7967"
 }

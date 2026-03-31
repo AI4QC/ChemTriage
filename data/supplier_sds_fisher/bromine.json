@@ -1,0 +1,95 @@
+{
+  "boiling_point_c": 58.8,
+  "capture_confidence": 0.708,
+  "cas_number": "7726-95-6",
+  "cid": 24408,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 1.009,
+  "evidence_text": "Fisher direct search matched \"Bromine Water (Saturated at 20°C/Reagent), Fisher Chemical\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/bromine-water-saturated-at-20-c-reagent-fisher-chemical/SB84I500",
+  "exposure_limits": {
+    "osha_pel": "0.1 ppm"
+  },
+  "fetched_at": "2026-03-26T06:45:02.468945+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H314",
+    "H330",
+    "H400",
+    "H318",
+    "H290",
+    "H370",
+    "H372",
+    "H301"
+  ],
+  "grade": "Reagent",
+  "handling_notes": [
+    "Provision to contain effluent from fire extinguishing. Separated from food and feedstuffs. See Chemical Dangers. Cool. Dry. Well closed. Keep in a well-ventilated room. Store only in original container. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Put clothes in sealable container. Refer immediately for medical attention.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "Warning: Effects may be delayed for several hours. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to bromine may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying and supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to bromine.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. Transport to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to bromine.",
+    "3. Remove contaminated clothing as soon as possible.",
+    "4. If eye exposure has occurred, eyes must be flushed IMMEDIATELY with lukewarm water for at least 15 minutes.",
+    "5. IMMEDIATELY wash exposed skin areas THOROUGHLY with soap and water."
+  ],
+  "ld50_oral_rat_mg_kg": 2600000.0,
+  "name": "bromine",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "SB84I-500"
+    }
+  ],
+  "package_sizes": [
+    "500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "SB84I-500",
+  "product_title": "Bromine Water (Saturated at 20°C/Reagent), Fisher Chemical",
+  "product_url": "https://www.fishersci.com/shop/products/bromine-water-saturated-at-20-c-reagent-fisher-chemical/SB84I500",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/sb84i-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/sb84i-500.html",
+  "review_reasons": [
+    "product title indicates a solvent-borne formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert White",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:bromine",
+  "supplier_search_variant": "bromine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24408"
+}

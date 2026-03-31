@@ -1,0 +1,90 @@
+{
+  "boiling_point_c": 80.0,
+  "capture_confidence": 0.82,
+  "cas_number": "78-93-3",
+  "cid": 6569,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:57:57Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.806,
+  "evidence_text": "Fisher direct search matched \"2-Butanone, 99.5%, Extra Dry, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/2-butanone-99-5-extra-dry-acroseal-thermo-scientific/AC396950010",
+  "exposure_limits": {
+    "osha_pel": "200 ppm"
+  },
+  "fetched_at": "2026-03-29T09:09:14.872325+00:00",
+  "flash_point_c": 7.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H336",
+    "H315",
+    "H332",
+    "H335",
+    "H371",
+    "H372",
+    "H303",
+    "H305"
+  ],
+  "grade": "Extra Dry",
+  "handling_notes": [
+    "GHS P Statement: Avoid breathing dust/fume/gas/mist/vapors/spray. Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Keep away from heat/sparks/open flames/hot surfaces. - No smoking. Ground/Bond container and receiving equipment. WARNING: The information provided on this web site was developed in compliance with European Union (EU) regulations and is correct to the best of our knowledge, information and belief at the date of its publication. The information given is designed only as a guide for safe handling and use. It is not to be considered as either a warranty or quality specification."
+  ],
+  "ld50_oral_rat_mg_kg": 3400.0,
+  "molecular_formula": "C 2 H 5 COCH 3",
+  "molecular_weight": 72.11,
+  "name": "2-butanone",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC396950010"
+    },
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC396951000"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "100 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC396950010",
+  "product_title": "2-Butanone, 99.5%, Extra Dry, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/2-butanone-99-5-extra-dry-acroseal-thermo-scientific/AC396950010",
+  "purity": "99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac396950010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac396950010.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:2-butanone",
+  "supplier_search_variant": "2-butanone",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6569"
+}

@@ -1,0 +1,81 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "77-92-9",
+  "cid": 311,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.665,
+  "evidence_text": "Fisher direct search matched \"Citric acid, anhydrous, ACS, 99.5+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/citric-acid-anhydrous-acs-99-5-thermo-scientific/AA3666436",
+  "fetched_at": "2026-03-29T09:20:57.486484+00:00",
+  "flash_point_c": 100.0,
+  "ghs_hazard_codes": [
+    "H319",
+    "H335",
+    "H500"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "P261-P264b-P271-P280i-P304+P340-P305+P351+P338-P312-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": 3000.0,
+  "molecular_weight": 192.13,
+  "name": "citric acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "AA3666436"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AA3666422"
+    },
+    {
+      "package_size": "2 kg",
+      "product_code": "AA36664A3"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "100 g",
+    "2 kg"
+  ],
+  "physical_form": "Crystalline",
+  "product_code": "AA3666436",
+  "product_title": "Citric acid, anhydrous, ACS, 99.5+%",
+  "product_url": "https://www.fishersci.com/shop/products/citric-acid-anhydrous-acs-99-5-thermo-scientific/AA3666436",
+  "purity": ">99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa3666436.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa3666436.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:citric acid",
+  "supplier_search_variant": "citric acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/311"
+}

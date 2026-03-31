@@ -1,0 +1,84 @@
+{
+  "boiling_point_c": 960.0,
+  "capture_confidence": 0.375,
+  "cas_number": "10108-64-2",
+  "cid": 24947,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:56Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 3.33,
+  "evidence_text": "Sigma search matched \"Cadmiumchloride99.99 trace metals10108-64-2\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/202908",
+  "fetched_at": "2026-03-26T06:46:32.962711+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS06",
+    "GHS08",
+    "GHS09"
+  ],
+  "grade": "trace metals basis",
+  "handling_notes": [
+    "Store in an area without drain or sewer access. Separated from strong oxidants and food and feedstuffs. Dry. Well closed.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Give one or two glasses of water to drink. Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "OTHER: Since this chemical is a known or suspected carcinogen you should contact a physician for advice regarding the possible long term health effects and potential recommendation for medical monitoring. Recommendations from the physician will depend upon the specific compound, its chemical, physical and toxicity properties, the exposure level, length of exposure, and the route of exposure. (NTP, 1992)"
+  ],
+  "ld50_oral_rat_mg_kg": 88000.0,
+  "molecular_formula": "CdCl2",
+  "molecular_weight": 183.32,
+  "name": "cadmium chloride",
+  "needs_review": true,
+  "package_sizes": [
+    "10 g",
+    "50 g",
+    "250 g"
+  ],
+  "physical_form": "solid",
+  "product_code": "202908",
+  "product_title": "Cadmiumchloride99.99 trace metals10108-64-2",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/202908",
+  "purity": "99.99% trace metals basis",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/202908.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/202908.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/202908",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ \"cadmium chloride\" \"10108-64-2\"",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "6.1B - Non-combustible acute toxic Cat. 1 and 2 / very toxic hazardous materials",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "202908-10G",
+    "202908-50G",
+    "202908-250G"
+  ],
+  "synonyms": [
+    "Cadmium dichloride",
+    "Dichlorocadmium"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24947"
+}

@@ -1,8 +1,15 @@
 {
-  "name": "sodium hydroxide",
-  "supplier": "pubchem",
+  "boiling_point_c": 1388.0,
   "cas_number": "1310-73-2",
   "cid": 14798,
+  "commercially_available": true,
+  "density_g_ml": 2.1,
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "2"
+  },
+  "fetched_at": "2026-03-26T06:40:16.342398+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H314",
     "H290",
@@ -12,10 +19,6 @@
     "H370",
     "H335"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 340.0,
-  "storage_class": null,
   "handling_notes": [
     "Separated from food and feedstuffs, strong acids and metals. Store only in original container. Dry. Well closed. Store in an area without drain or sewer access.",
     "Fresh air, rest. Refer immediately for medical attention.",
@@ -33,14 +36,51 @@
     "· Call 911 or emergency medical service.",
     "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798",
-  "fetched_at": "2026-03-26T06:40:16.342398+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "&nbsp;",
-    "osha_pel_ceiling": "2"
-  },
+  "iupac_name": "sodium hydroxide",
+  "ld50_oral_rat_mg_kg": 340.0,
   "ld50_source": "oral_rat",
-  "boiling_point_c": 1388.0,
-  "density_g_ml": 2.1
+  "name": "sodium hydroxide",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:30Z",
+  "name_hints": [
+    "Caustic soda",
+    "Sodium hydrate",
+    "Aetznatron",
+    "Soda lye",
+    "White caustic",
+    "Soda, caustic",
+    "Natriumhydroxid",
+    "Rohrputz",
+    "Plung",
+    "Collo-Grillrein",
+    "Collo-Tapetta",
+    "Sodium hydroxide (Na(OH))"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Caustic soda",
+    "Sodium hydrate",
+    "Aetznatron",
+    "Soda lye",
+    "White caustic",
+    "Soda, caustic",
+    "Natriumhydroxid",
+    "Rohrputz",
+    "Plung",
+    "Collo-Grillrein",
+    "Collo-Tapetta",
+    "Sodium hydroxide (Na(OH))",
+    "Fuers Rohr",
+    "Rohrreiniger Rofix",
+    "Hydroxyde de sodium",
+    "Natriumhydroxyde",
+    "Soda, hydrate",
+    "Sodium hydroxide dimer",
+    "Natrium causticum",
+    "Soda, kaustische"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798"
 }

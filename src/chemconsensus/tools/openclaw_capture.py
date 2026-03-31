@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from typing import Literal
 from typing import Any
 
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -25,6 +26,7 @@ class OpenClawSupplierCapture(BaseModel):
 
     query_name: str = Field(min_length=1)
     supplier: str = Field(min_length=1)
+    capture_status: Literal["success", "not_found", "blocked", "unreachable", "error"] = "success"
     product_title: str | None = None
     product_code: str | None = None
     cas_number: str | None = None
@@ -34,7 +36,7 @@ class OpenClawSupplierCapture(BaseModel):
     offers: list[SupplierOffer] = Field(default_factory=list)
     unit_price: str | None = None
     currency: str | None = None
-    product_url: str = Field(min_length=1)
+    product_url: str | None = None
     sds_url: str | None = None
     ghs_hazard_codes: list[str] = Field(default_factory=list)
     signal_word: str | None = None
@@ -94,8 +96,13 @@ class OpenClawSupplierCapture(BaseModel):
 
     @model_validator(mode="after")
     def _validate_and_fill(self) -> "OpenClawSupplierCapture":
-        if not any([self.product_title, self.product_code, self.cas_number]):
-            raise ValueError("At least one of product_title, product_code, or cas_number is required.")
+        if self.capture_status == "success":
+            if not any([self.product_title, self.product_code, self.cas_number]):
+                raise ValueError("Successful captures require at least one of product_title, product_code, or cas_number.")
+            if not self.product_url:
+                raise ValueError("Successful captures require product_url.")
+        else:
+            self.needs_review = True
 
         if not self.package_sizes and self.offers:
             self.package_sizes = [offer.package_size for offer in self.offers]
@@ -109,10 +116,10 @@ class OpenClawSupplierCapture(BaseModel):
 
     def to_import_record(self, *, min_confidence: float = 0.75) -> dict[str, Any]:
         """Convert the validated capture into a supplier record import dict."""
-        needs_review = self.needs_review
+        needs_review = self.needs_review or self.capture_status != "success"
         if self.capture_confidence is not None and self.capture_confidence < min_confidence:
             needs_review = True
-        if not self.product_code or not self.cas_number:
+        if self.capture_status == "success" and (not self.product_code or not self.cas_number):
             needs_review = True
 
         offers = [
@@ -128,6 +135,7 @@ class OpenClawSupplierCapture(BaseModel):
             "name": self.product_title or self.query_name,
             "query_name": self.query_name,
             "supplier": self.supplier,
+            "capture_status": self.capture_status,
             "product_title": self.product_title,
             "product_code": self.product_code,
             "cas_number": self.cas_number,

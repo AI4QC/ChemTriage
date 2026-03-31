@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 181.0,
+  "capture_confidence": 0.82,
+  "cas_number": "108-95-2",
+  "cid": 996,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.071,
+  "evidence_text": "Fisher direct search matched \"Phenol, ACS, 99+%, stab.\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/phenol-acs-99-stab-thermo-scientific/AA3321322",
+  "fetched_at": "2026-03-26T06:41:27.247987+00:00",
+  "flash_point_c": 79.0,
+  "ghs_hazard_codes": [
+    "H301+H311",
+    "H331",
+    "H314",
+    "H335",
+    "H341",
+    "H373",
+    "H301",
+    "H311"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P201-P202-P260-P264b-P270-P271-P281-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P501c",
+    "Transport Hazard Class: 6.1; Packing Group: II; Proper Shipping Name: PHENOL, SOLID"
+  ],
+  "ld50_oral_rat_mg_kg": 530000.0,
+  "molecular_weight": 94.11,
+  "name": "phenol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "product_code": "AA3321322"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AA3321336"
+    },
+    {
+      "package_size": "2 kg",
+      "product_code": "AA33213A3"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "500 g",
+    "2 kg"
+  ],
+  "physical_form": "Crystalline",
+  "product_code": "AA3321322",
+  "product_title": "Phenol, ACS, 99+%, stab.",
+  "product_url": "https://www.fishersci.com/shop/products/phenol-acs-99-stab-thermo-scientific/AA3321322",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa3321322.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa3321322.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:phenol",
+  "supplier_search_variant": "phenol",
+  "transport_hazard_class": "6.1",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "PHENOL, SOLID",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/996"
+}

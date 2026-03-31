@@ -1,8 +1,14 @@
 {
-  "name": "ammonia",
-  "supplier": "pubchem",
+  "boiling_point_c": -33.35,
   "cas_number": "7664-41-7",
   "cid": 222,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "50",
+    "osha_pel_ceiling": "35"
+  },
+  "fetched_at": "2026-03-26T06:40:45.867939+00:00",
+  "flash_point_c": 132.0,
   "ghs_hazard_codes": [
     "H221",
     "H314",
@@ -15,10 +21,6 @@
     "H402",
     "H220"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 132.0,
-  "ld50_oral_rat_mg_kg": 350000.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from oxidants, acids and halogens. Cool. Keep in a well-ventilated room.",
     "Fresh air, rest. Half-upright position. Administration of oxygen may be needed. Refer immediately for medical attention.",
@@ -36,12 +38,50 @@
     "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.Warning: Do not attempt to neutralize with an acid wash; excessive liberation of heat may result.",
     "3. If eye exposure has occurred, eyes must IMMEDIATELY be flushed with lukewarm water for at least 15 minutes."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/222",
-  "fetched_at": "2026-03-26T06:40:45.867939+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "50",
-    "osha_pel_ceiling": "35"
-  },
-  "boiling_point_c": -33.35
+  "iupac_name": "azane",
+  "ld50_oral_rat_mg_kg": 350000.0,
+  "name": "ammonia",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "azane",
+    "Ammonia gas",
+    "Nitro-sil",
+    "Ammonia anhydrous",
+    "Ammonia, anhydrous",
+    "Anhydrous ammonia",
+    "Ammoniak",
+    "Liquid Ammonia",
+    "AM-Fol",
+    "ammoniac",
+    "Aqueous ammonia",
+    "Refrigerent R717"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "azane",
+    "Ammonia gas",
+    "Nitro-sil",
+    "Ammonia anhydrous",
+    "Ammonia, anhydrous",
+    "Anhydrous ammonia",
+    "Ammoniak",
+    "Liquid Ammonia",
+    "AM-Fol",
+    "ammoniac",
+    "Aqueous ammonia",
+    "Refrigerent R717",
+    "amoniaco",
+    "Ammoniaca",
+    "Amoniak",
+    "R 717",
+    "R 717 (ammonia)",
+    "Aqua ammonia",
+    "Ammonia inhalant",
+    "Ammonium causticum"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/222"
 }

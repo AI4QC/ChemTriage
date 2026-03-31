@@ -1,0 +1,119 @@
+{
+  "capture_confidence": null,
+  "cas_number": "80029-43-2",
+  "cid": 75771,
+  "commercially_available": true,
+  "condition_to_avoid": "Light Sensitive",
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:35Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "evidence_text": null,
+  "evidence_url": null,
+  "fetched_at": "2026-03-26T06:53:44.394598+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H320",
+    "H412",
+    "H228"
+  ],
+  "handling_notes": [],
+  "hs_number": "2933.99.9701",
+  "ld50_oral_rat_mg_kg": null,
+  "mdl_number": "MFCD00065690",
+  "molecular_formula": "C6H5N3O·H2O",
+  "molecular_weight": 153.15,
+  "name": "1-hydroxybenzotriazole",
+  "needs_review": false,
+  "offers": [
+    {
+      "availability_by_location": {
+        "Japan": "≥100",
+        "Philadelphia, PA": "25",
+        "Portland, OR": "16"
+      },
+      "currency": "USD",
+      "package_size": "25G",
+      "price": "56.00"
+    },
+    {
+      "availability_by_location": {
+        "Japan": "≥100",
+        "Philadelphia, PA": "6",
+        "Portland, OR": "3"
+      },
+      "currency": "USD",
+      "package_size": "200G",
+      "price": "210.00"
+    }
+  ],
+  "package_sizes": [
+    "25G",
+    "200G"
+  ],
+  "physical_form": "Solid",
+  "product_categories": [
+    "Chemicals by Class",
+    "5-Membered Heterocyclic Compounds [Chemical Structural Class]",
+    "Triazoles [Chemical Structural Class]",
+    "1,2,3-Triazoles [Chemical Structural Class]",
+    "Chemistry",
+    "Synthetic Reagents",
+    "Coupling [Synthetic Reagents]",
+    "Active Esters, Additives [Coupling Reagents]",
+    "Chemical Biology",
+    "Glycoscience",
+    "Reagents for Oligosaccharide Synthesis [Glycoscience]",
+    "Life Science"
+  ],
+  "product_code": "H0468",
+  "product_documents": {
+    "analytical_charts": "https://www.tcichemicals.com/US/en/p/H0468#docomentsSectionPDP",
+    "coa": "https://www.tcichemicals.com/US/en/p/H0468#docomentsSectionPDP",
+    "sds": "https://www.tcichemicals.com/US/en/p/H0468#docomentsSectionPDP",
+    "specifications": "https://www.tcichemicals.com/US/en/p/H0468#docomentsSectionPDP"
+  },
+  "product_title": "1-Hydroxybenzotriazole Monohydrate",
+  "product_url": "https://www.tcichemicals.com/US/en/p/H0468",
+  "pubchem_substance_id": "125309491",
+  "purity": ">97.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/tci/h0468.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/tci/h0468.html",
+  "reaxys_registry_number": "5627231",
+  "signal_word": "Warning",
+  "source_capture_method": "tci-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Room Temperature (Recommended in a cool and dark place,<15°C)",
+  "supplier": "tci",
+  "supplier_search_query": null,
+  "supplier_search_variant": null,
+  "synonyms": [
+    "1,2,3-Benzotriazol-1-ol Monohydrate",
+    "HOBt Monohydrate"
+  ],
+  "transport_hazard_class": "4.1",
+  "transport_packing_group": "I",
+  "transport_un_number": "UN3474",
+  "unit_price": "56.00",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/75771"
+}

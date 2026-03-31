@@ -8,10 +8,26 @@ document pool.  Designed to be run periodically or on-demand via the
 import asyncio
 import logging
 from pathlib import Path
-from typing import Any
+
+import httpx
 
 from chemconsensus.tools.pubchem import get_compound_by_name, get_toxicity
 from chemconsensus.tools.rag import _find_project_root
+
+# ── Institutional safety PDF sources ───────────────────────────────
+# These are high-quality, professionally curated handling guidelines
+# from universities and professional bodies (advisor request).
+INSTITUTIONAL_SAFETY_SOURCES: list[tuple[str, str]] = [
+    (
+        "https://chem.hkust.edu.hk/files/CHEM_Safety_Manual.pdf",
+        "HKUST Chemistry Department Safety Manual",
+    ),
+    (
+        "https://www.acs.org/content/dam/acsorg/about/governance/"
+        "committees/chemicalsafety/publications/acs-safety-guidelines-academic.pdf",
+        "ACS Safety Guidelines for Academic Institutions",
+    ),
+]
 
 logger = logging.getLogger(__name__)
 
@@ -159,6 +175,82 @@ class SafetyCrawler:
 
         return len(alerts)
 
+    async def crawl_institutional_safety_pdfs(
+        self,
+        sources: list[tuple[str, str]] | None = None,
+    ) -> int:
+        """Download institutional safety PDFs and extract plain-text content.
+
+        Each source is a ``(url, label)`` pair.  The PDF is downloaded,
+        text is extracted via PyMuPDF (if available) or stored as-is,
+        and the resulting ``.txt`` is written to ``data/manuals/``.
+
+        Returns the number of bulletins successfully written.
+        """
+        if sources is None:
+            sources = list(INSTITUTIONAL_SAFETY_SOURCES)
+
+        written = 0
+        for url, label in sources:
+            safe_name = label.lower().replace(" ", "_").replace("/", "_")[:60]
+            pdf_path = self.manuals_dir / f"{safe_name}.pdf"
+            txt_path = self.manuals_dir / f"{safe_name}.txt"
+
+            # Skip if we already have the text version.
+            if txt_path.exists():
+                logger.info("Skipping %s — already extracted.", label)
+                written += 1
+                continue
+
+            # Download the PDF.
+            try:
+                logger.info("Downloading %s from %s", label, url)
+                async with httpx.AsyncClient(
+                    timeout=120.0, follow_redirects=True,
+                ) as client:
+                    resp = await client.get(url)
+                    resp.raise_for_status()
+                pdf_path.write_bytes(resp.content)
+                logger.info("  Saved PDF (%d KB)", len(resp.content) // 1024)
+            except Exception as exc:
+                logger.error("  Failed to download %s: %s", label, exc)
+                continue
+
+            # Extract text with PyMuPDF if available.
+            text_content: str | None = None
+            try:
+                import fitz  # PyMuPDF
+
+                doc = fitz.open(str(pdf_path))
+                pages: list[str] = []
+                for page in doc:
+                    pages.append(page.get_text())
+                doc.close()
+                text_content = "\n\n".join(pages).strip()
+            except ImportError:
+                logger.warning(
+                    "  PyMuPDF not installed — PDF stored but not extracted. "
+                    "Install with: uv pip install pymupdf"
+                )
+            except Exception as exc:
+                logger.warning("  PDF text extraction failed: %s", exc)
+
+            if text_content:
+                header = (
+                    f"--- Institutional Safety Document ---\n"
+                    f"Source: {label}\n"
+                    f"URL: {url}\n"
+                    f"---\n\n"
+                )
+                txt_path.write_text(header + text_content, encoding="utf-8")
+                logger.info("  Extracted %d chars of text.", len(text_content))
+                written += 1
+            else:
+                # Keep the PDF for manual review / future extraction.
+                logger.info("  PDF saved at %s (text extraction pending).", pdf_path)
+
+        return written
+
     async def ingest_user_documents(self, source_dir: str | Path) -> int:
         """Copy user-provided safety documents into the manuals directory.
 
@@ -183,12 +275,18 @@ class SafetyCrawler:
         return count
 
 
-async def run_crawler_pipeline(extra_chemicals: list[str] | None = None):
+async def run_crawler_pipeline(
+    extra_chemicals: list[str] | None = None,
+    *,
+    include_institutional_pdfs: bool = True,
+):
     """Main entry point for the crawler pipeline.
 
     Args:
         extra_chemicals: Additional chemical names to crawl beyond the
             default high-risk list.
+        include_institutional_pdfs: If True, also download and extract
+            institutional safety PDFs (ACS, HKUST, etc.).
     """
     crawler = SafetyCrawler()
     chemicals = list(DEFAULT_HIGH_RISK_CHEMICALS)
@@ -198,9 +296,14 @@ async def run_crawler_pipeline(extra_chemicals: list[str] | None = None):
     pubchem_count = await crawler.crawl_pubchem_safety_data(chemicals)
     osha_count = await crawler.crawl_osha_alerts()
 
+    pdf_count = 0
+    if include_institutional_pdfs:
+        pdf_count = await crawler.crawl_institutional_safety_pdfs()
+
     logger.info(
-        "Crawler pipeline complete: %d PubChem bulletins, %d OSHA alerts written.",
-        pubchem_count, osha_count,
+        "Crawler pipeline complete: %d PubChem bulletins, %d OSHA alerts, "
+        "%d institutional PDFs written.",
+        pubchem_count, osha_count, pdf_count,
     )
 
     # Trigger RAG rebuild so new documents are indexed

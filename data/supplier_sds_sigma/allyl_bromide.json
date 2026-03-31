@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 70.0,
+  "capture_confidence": 0.375,
+  "cas_number": "106-95-6",
+  "cid": 7841,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:55Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.398,
+  "evidence_text": "Sigma search matched \"Allylbromide|Sigma-Aldrich\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigma/a8892",
+  "fetched_at": "2026-03-26T06:54:44.522743+00:00",
+  "flash_point_c": -1.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS06",
+    "GHS05",
+    "GHS09"
+  ],
+  "handling_notes": [
+    "Excerpt from ERG Guide 131  [Flammable Liquids - Toxic; polymerization hazard]:",
+    "ELIMINATE all ignition sources (no smoking, flares, sparks or flames) from immediate area. All equipment used when handling the product must be grounded. Do not touch or walk through spilled material. Stop leak if you can do it without risk. Prevent entry into waterways, sewers, basements or confined areas. A vapor-suppressing foam may be used to reduce vapors.",
+    "SMALL SPILL: Absorb with earth, sand or other non-combustible material and transfer to containers for later disposal. Use clean, non-sparking tools to collect absorbed material.",
+    "LARGE SPILL: Dike far ahead of liquid spill for later disposal. Water spray may reduce vapor, but may not prevent ignition in closed spaces. (ERG, 2024)",
+    "Separate from oxidizing materials, alkalies. Store in cool, dry, well-ventilated location.",
+    "INHALATION: remove from exposure; if not breathing, give artificial respiration; if breathing is difficult, give oxygen; call physician.",
+    "EYES: flush with water for at least 15 min. and call physician.",
+    "SKIN: flush with water; get medical attention for skin irritation.",
+    "INGESTION: do NOT induce vomiting; get medical attention. (USCG, 1999)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance."
+  ],
+  "ld50_oral_rat_mg_kg": 30000.0,
+  "molecular_formula": "C3H5Br",
+  "molecular_weight": 120.98,
+  "name": "allyl bromide",
+  "needs_review": true,
+  "package_sizes": [
+    "250 mL",
+    "100 mL"
+  ],
+  "product_code": "a8892",
+  "product_title": "Allylbromide",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigma/a8892",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/a8892.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/a8892.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigma/a8892",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ \"allyl bromide\" \"Sigma-Aldrich\"",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "A8892-250ML",
+    "A8892-100ML"
+  ],
+  "synonyms": [
+    "3-Bromo-1-propene"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7841"
+}

@@ -1,0 +1,94 @@
+{
+  "boiling_point_c": 52.3,
+  "capture_confidence": 0.99,
+  "cas_number": "259824-62-9",
+  "cid": 7847,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:55Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 0.852,
+  "evidence_text": "Sigma search matched \"Acrolein2,4-dinitrophenylhydrazone-3,5,6-d3 | 259824-62-9\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aablocksinc/aabh97d3ba9d",
+  "exposure_limits": {
+    "osha_pel": "0.1 ppm"
+  },
+  "fetched_at": "2026-03-29T09:25:20.428572+00:00",
+  "flash_point_c": -26.1,
+  "ghs_hazard_codes": [
+    "H225",
+    "H300",
+    "H311",
+    "H314",
+    "H330",
+    "H400",
+    "H410",
+    "H301",
+    "H318",
+    "H336"
+  ],
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidants, strong bases, strong acids and food and feedstuffs. Cool. Ventilation along the floor. Store only if stabilized. Provision to contain effluent from fire extinguishing.",
+    "Fresh air, rest. Half-upright position. Refer for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer for medical attention .",
+    "Warning: Acrolein is highly irritating to skin and mucous membranes. Caution is advised.",
+    "Signs and Symptoms of Acute Acrolein Exposure: Signs and symptoms of acute exposure to acrolein may be severe and include shortness of breath, tightness in the chest, pulmonary edema, and coma. Lacrimation (tearing), nausea, vomiting, and diarrhea may also occur. Acrolein will irritate or burn the skin and mucous membranes. Eye contact may cause irritation, swelling, discharge, and/or corneal injury.",
+    "Emergency Life-Support Procedures: Acute exposure to acrolein may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to acrolein.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. RUSH to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to acrolein.",
+    "3. Remove contaminated clothing as soon as possible (and place in plastic bag).",
+    "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes."
+  ],
+  "ld50_oral_rat_mg_kg": 30.0,
+  "molecular_weight": 239.21,
+  "name": "acrolein",
+  "needs_review": false,
+  "package_sizes": [
+    "1 mg"
+  ],
+  "product_code": "aabh97d3ba9d",
+  "product_title": "Acrolein2,4-dinitrophenylhydrazone-3,5,6-d3 | 259824-62-9",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aablocksinc/aabh97d3ba9d",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/aabh97d3ba9d.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/aabh97d3ba9d.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aablocksinc/aabh97d3ba9d",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ \"acrolein\" \"Sigma-Aldrich\"",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "2-8C",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "AABH97D3BA9D-1MG"
+  ],
+  "synonyms": [
+    "(Z)-1-allylidene-2-(2,4-dinitrophenyl-3,5,6-d3)hydrazine"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7847"
+}

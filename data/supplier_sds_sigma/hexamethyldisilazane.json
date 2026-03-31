@@ -1,0 +1,76 @@
+{
+  "boiling_point_c": 125.0,
+  "capture_confidence": 0.938,
+  "cas_number": "999-97-3",
+  "cid": 13838,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:59Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.774,
+  "evidence_text": "Sigma search matched \"HexamethyldisilazaneReagentPlus...\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/379212",
+  "fetched_at": "2026-03-29T09:19:38.020482+00:00",
+  "flash_point_c": 11.4,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS06"
+  ],
+  "grade": "ReagentPlus",
+  "handling_notes": [
+    "Excerpt from ERG Guide 132 [Flammable Liquids - Corrosive]:",
+    "LARGE SPILL: Dike far ahead of liquid spill for later disposal. Water spray may reduce vapor, but may not prevent ignition in closed spaces. (ERG, 2024)",
+    "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. In case of burns, immediately cool affected skin for as long as possible with cold water. Do not remove clothing if adhering to skin. (ERG, 2024)"
+  ],
+  "ld50_oral_rat_mg_kg": 847.0,
+  "molecular_formula": "C6H19NSi2",
+  "molecular_weight": 161.39,
+  "name": "hexamethyldisilazane",
+  "needs_review": false,
+  "package_sizes": [
+    "25 mL",
+    "100 mL"
+  ],
+  "physical_form": "liquid",
+  "product_code": "379212",
+  "product_title": "HexamethyldisilazaneReagentPlus...",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/379212",
+  "purity": "99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/379212.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/379212.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/379212",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ hexamethyldisilazane Sigma-Aldrich CAS",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "379212-25ML",
+    "379212-100ML"
+  ],
+  "synonyms": [
+    "1,1,1,3,3,3-Hexamethyldisilazane",
+    "HMDS"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/13838"
+}

@@ -1,8 +1,13 @@
 {
-  "name": "toluene",
-  "supplier": "pubchem",
+  "boiling_point_c": 110.6,
   "cas_number": "108-88-3",
   "cid": 1140,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "100 ppm"
+  },
+  "fetched_at": "2026-03-26T06:38:12.960652+00:00",
+  "flash_point_c": 4.4,
   "ghs_hazard_codes": [
     "H225",
     "H304",
@@ -15,10 +20,6 @@
     "H332",
     "H335"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 4.4,
-  "ld50_oral_rat_mg_kg": 5000000.0,
-  "storage_class": null,
   "handling_notes": [
     "Well closed. Fireproof. Separated from strong oxidants. Store in an area without drain or sewer access. Store only in original container.",
     "Fresh air, rest. Refer immediately for medical attention.",
@@ -36,11 +37,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1140",
-  "fetched_at": "2026-03-26T06:38:12.960652+00:00",
-  "exposure_limits": {
-    "osha_pel": "100 ppm"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 110.6
+  "iupac_name": "toluene",
+  "ld50_oral_rat_mg_kg": 5000000.0,
+  "name": "toluene",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:33Z",
+  "name_hints": [
+    "methylbenzene",
+    "toluol",
+    "Phenylmethane",
+    "methacide",
+    "methylbenzol",
+    "antisal 1a",
+    "Benzene, methyl-",
+    "Toluen",
+    "tolu-sol",
+    "monomethyl benzene",
+    "Methane, phenyl-",
+    "Tolueen"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "methylbenzene",
+    "toluol",
+    "Phenylmethane",
+    "methacide",
+    "methylbenzol",
+    "antisal 1a",
+    "Benzene, methyl-",
+    "Toluen",
+    "tolu-sol",
+    "monomethyl benzene",
+    "Methane, phenyl-",
+    "Tolueen",
+    "Toluolo",
+    "phenyl methane",
+    "1-Methylbenzene",
+    "RCRA waste number U220",
+    "Tolueno",
+    "methyl benzene",
+    "Caswell No. 859",
+    "NCI-C07272"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1140"
 }

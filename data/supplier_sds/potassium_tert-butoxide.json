@@ -1,8 +1,9 @@
 {
-  "name": "potassium tert-butoxide",
-  "supplier": "pubchem",
   "cas_number": "865-47-4",
   "cid": 86639980,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:53:09.688965+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H228",
     "H252",
@@ -10,12 +11,38 @@
     "H314",
     "H318"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86639980",
-  "fetched_at": "2026-03-26T06:53:09.688965+00:00",
-  "commercially_available": true
+  "ld50_oral_rat_mg_kg": null,
+  "name": "potassium tert-butoxide",
+  "name_hint_source": "pubchem",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:29Z",
+  "name_hints": [
+    "tert-Butoxide, potassium",
+    "RefChem:929910",
+    "2-methyl-2-propanol potassium salt",
+    "potassium tert-butanol",
+    "tert-butanol potassium",
+    "Potassium t-Butyl alcohol",
+    "2-Methyl-propan-2-ol potassium",
+    "XAEBTCPOZVEMHR-UHFFFAOYSA-N",
+    "Potassium tert-butoxide, reagent grade, >=98%",
+    "Potassium tert-butoxide, sublimed grade, 99.99% trace metals basis"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "tert-Butoxide, potassium",
+    "RefChem:929910",
+    "2-methyl-2-propanol potassium salt",
+    "potassium tert-butanol",
+    "tert-butanol potassium",
+    "Potassium t-Butyl alcohol",
+    "2-Methyl-propan-2-ol potassium",
+    "XAEBTCPOZVEMHR-UHFFFAOYSA-N",
+    "Potassium tert-butoxide, reagent grade, >=98%",
+    "Potassium tert-butoxide, sublimed grade, 99.99% trace metals basis"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86639980"
 }

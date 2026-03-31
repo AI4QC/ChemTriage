@@ -1,8 +1,14 @@
 {
-  "name": "hydrofluoric acid",
-  "supplier": "pubchem",
+  "boiling_point_c": 19.51,
   "cas_number": "7664-39-3",
   "cid": 14917,
+  "commercially_available": true,
+  "density_g_ml": 0.29,
+  "exposure_limits": {
+    "osha_pel": "3 ppm"
+  },
+  "fetched_at": "2026-03-26T06:55:34.470953+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H300",
     "H310",
@@ -15,10 +21,6 @@
     "H290",
     "H311"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Cool. Well closed. Fireproof if in building. Ventilation along the floor. Separated from food and feedstuffs and incompatible materials. Store in an area without drain or sewer access. See Chemical Dangers.",
     "Store only in original container. Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Cool. Ventilation along the floor. Store in an area without drain or sewer access.",
@@ -36,12 +38,50 @@
     "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
     "4. Transport to a health care facility."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14917",
-  "fetched_at": "2026-03-26T06:55:34.470953+00:00",
-  "exposure_limits": {
-    "osha_pel": "3 ppm"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 19.51,
-  "density_g_ml": 0.29
+  "iupac_name": "fluorane",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "hydrofluoric acid",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "fluorane",
+    "Hydrogen fluoride",
+    "Fluorhydric acid",
+    "Hydrofluoride",
+    "Rubigine",
+    "Fluorwasserstoff",
+    "Antisal 2B",
+    "Hydrofluoricum acidum",
+    "Fluorowodor",
+    "Fluorwaterstof",
+    "Acido fluoridrico",
+    "Acide fluorhydrique"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Hydrogen fluoride",
+    "Fluorhydric acid",
+    "Hydrofluoride",
+    "Rubigine",
+    "Fluorwasserstoff",
+    "Antisal 2B",
+    "Hydrofluoricum acidum",
+    "Fluorowodor",
+    "Fluorwaterstof",
+    "Acido fluoridrico",
+    "Acide fluorhydrique",
+    "RCRA waste number U134",
+    "fluoridohydrogen",
+    "CHEBI:29228",
+    "fluoric acid",
+    "NSC-750679",
+    "Fluohydric Acid",
+    "Acid, Fluohydric",
+    "Acid, Fluorhydric",
+    "Acid, Hydrofluoric"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14917"
 }

@@ -1,0 +1,84 @@
+{
+  "boiling_point_c": 154.0,
+  "capture_confidence": 0.82,
+  "cas_number": "538-75-0",
+  "cid": 10868,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "evidence_text": "Fisher direct search matched \"N,N'-Dicyclohexylcarbodiimide, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/n-n-dicyclohexylcarbodiimide-99-thermo-scientific-1/AAA1097336",
+  "fetched_at": "2026-03-26T06:52:27.368769+00:00",
+  "flash_point_c": 138.0,
+  "ghs_hazard_codes": [
+    "H302",
+    "H311",
+    "H317",
+    "H318"
+  ],
+  "handling_notes": [
+    "P261-P264b-P270-P272-P280-P301+P312-P302+P352-P305+P351+P338-P310-P312-P330-P333+P313-P361-P363-P501c",
+    "Transport Hazard Class: 6.1; Packing Group: III; Proper Shipping Name: TOXIC SOLIDS, ORGANIC, N.O.S."
+  ],
+  "ld50_oral_rat_mg_kg": 400000.0,
+  "molecular_weight": 206.33,
+  "name": "dcc",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "AAA1097336"
+    },
+    {
+      "package_size": "25 g",
+      "product_code": "AAA1097314"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AAA1097322"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "25 g",
+    "100 g"
+  ],
+  "product_code": "AAA1097336",
+  "product_title": "N,N'-Dicyclohexylcarbodiimide, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/n-n-dicyclohexylcarbodiimide-99-thermo-scientific-1/AAA1097336",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1097336.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1097336.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Nitrogen",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:N,N'-dicyclohexylcarbodiimide",
+  "supplier_search_variant": "N,N'-dicyclohexylcarbodiimide",
+  "transport_hazard_class": "6.1",
+  "transport_packing_group": "III",
+  "transport_shipping_name": "TOXIC SOLIDS, ORGANIC, N.O.S",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10868"
+}

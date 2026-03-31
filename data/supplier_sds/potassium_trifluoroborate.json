@@ -1,15 +1,22 @@
 {
-  "name": "potassium trifluoroborate",
-  "supplier": "pubchem",
   "cas_number": null,
   "cid": 139216607,
-  "ghs_hazard_codes": [],
-  "signal_word": "",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
-  "handling_notes": [],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/139216607",
+  "commercially_available": false,
   "fetched_at": "2026-03-29T09:19:10.844037+00:00",
-  "commercially_available": false
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "handling_notes": [],
+  "iupac_name": "tripotassium;tritetrafluoroborate",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "potassium trifluoroborate",
+  "name_hint_source": "pubchem",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:30Z",
+  "name_hints": [
+    "tripotassium;tritetrafluoroborate"
+  ],
+  "signal_word": "",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/139216607"
 }

@@ -1,0 +1,95 @@
+{
+  "boiling_point_c": 60.0,
+  "capture_confidence": 0.792,
+  "cas_number": "109-72-8, 110-54-3",
+  "cid": 53627823,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:51Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.68,
+  "evidence_text": "Fisher direct search matched \"n-Butyllithium, 1.6M solution in hexanes, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/n-butyllithium-1-6m-solution-hexanes-acroseal-thermo-scientific/AC181278000",
+  "fetched_at": "2026-03-26T06:45:37.448983+00:00",
+  "flash_point_c": 18.0,
+  "ghs_hazard_codes": [
+    "H250",
+    "H260",
+    "H302",
+    "H314",
+    "H317",
+    "H318",
+    "H225",
+    "H360"
+  ],
+  "handling_notes": [
+    "GHS P Statement Immediately call a POISON CENTER or doctor/physician.  Wear eye protection/face protection.  IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing.  Avoid release to the environment.  Do not breathe dust/fume/gas/mist/vapors/spray.  Keep away from heat/sparks/open flames/hot surfaces. - No smoking."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "CH 3 (CH 2 ) 3 Li",
+  "molecular_weight": 64.06,
+  "name": "n-butyllithium",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "800 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC181278000"
+    },
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC181271000"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC181275000"
+    }
+  ],
+  "package_sizes": [
+    "800 mL",
+    "100 mL",
+    "500 mL"
+  ],
+  "physical_form": "Powder or Flakes",
+  "product_code": "AC181278000",
+  "product_title": "n-Butyllithium, 1.6M solution in hexanes, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/n-butyllithium-1-6m-solution-hexanes-acroseal-thermo-scientific/AC181278000",
+  "purity": "16.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac181278000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac181278000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a molar formulation",
+    "product title indicates a solvent-borne formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:n-butyllithium",
+  "supplier_search_variant": "n-butyllithium",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/53627823"
+}

@@ -1,0 +1,115 @@
+{
+  "boiling_point_c": 81.0,
+  "capture_confidence": 0.82,
+  "cas_number": "75-05-8",
+  "cid": 6342,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.781,
+  "evidence_text": "Fisher direct search matched \"Acetonitrile (HPLC), Fisher Chemical\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/acetonitrile-hplc-fisher-chemical-10/A9981",
+  "exposure_limits": {
+    "osha_pel": "40",
+    "osha_pel_ceiling": "70"
+  },
+  "fetched_at": "2026-03-26T06:38:38.341170+00:00",
+  "flash_point_c": 12.8,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302",
+    "H312",
+    "H319",
+    "H332",
+    "H311",
+    "H370",
+    "H373",
+    "H303",
+    "H341"
+  ],
+  "grade": "Mobile phase for HPLC applications",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. Irritating to eyes. May cause skin and respiratory tract irritation. May cause central nervous system effects. Liver and kidney injuries may occur. Use personal protective equipment. Use only under a chemical fume hood. Keep away from open flames, hot surfaces and sources of ignition. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Immediate medical attention is required. Immediate medical attention is required. Move to fresh air. NFPA Health: 2 Flammability: 3 Instability: 0",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 175000.0,
+  "molecular_formula": "CH 3 CN",
+  "molecular_weight": 41.05,
+  "name": "acetonitrile",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "packaging": "Wide Neck Amber Bottle",
+      "product_code": "A998-1"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Safe-Cote™ Amber Glass Bottle",
+      "product_code": "A998SK-1"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Amber Glass Bottle",
+      "product_code": "A998-4"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "Safe-Cote™ Amber Glass Bottle",
+      "product_code": "A998SK-4"
+    },
+    {
+      "package_size": "19 L",
+      "packaging": "NOWPak™ I",
+      "product_code": "A998N1-19"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Amber Glass",
+      "product_code": "A998-212"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "4 L",
+    "19 L",
+    "2.5 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A998-1",
+  "product_title": "Acetonitrile (HPLC), Fisher Chemical",
+  "product_url": "https://www.fishersci.com/shop/products/acetonitrile-hplc-fisher-chemical-10/A9981",
+  "purity": "≥99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a998-1.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a998-1.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:acetonitrile",
+  "supplier_search_variant": "acetonitrile",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6342"
+}

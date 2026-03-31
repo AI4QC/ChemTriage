@@ -1,0 +1,87 @@
+{
+  "boiling_point_c": 65.0,
+  "capture_confidence": 0.792,
+  "cas_number": "124-41-4, 67-56-1",
+  "cid": 10942334,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:23Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.45,
+  "evidence_text": "Fisher direct search matched \"Sodium methoxide, 0.5M solution in methanol, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-methoxide-0-5m-solution-methanol-acroseal-thermo-scientific/AC427228000",
+  "fetched_at": "2026-03-29T09:10:47.277152+00:00",
+  "flash_point_c": 11.0,
+  "ghs_hazard_codes": [
+    "H251",
+    "H314",
+    "H228",
+    "H290",
+    "H302",
+    "H318",
+    "H336"
+  ],
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF SWALLOWED: Immediately call a POISON CENTER or doctor/physician. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact"
+  ],
+  "ld50_oral_rat_mg_kg": 800.0,
+  "molecular_formula": "CH 3 ONa",
+  "molecular_weight": 54.02,
+  "name": "sodium methoxide",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "800 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC427228000"
+    },
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC427221000"
+    }
+  ],
+  "package_sizes": [
+    "800 mL",
+    "100 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC427228000",
+  "product_title": "Sodium methoxide, 0.5M solution in methanol, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-methoxide-0-5m-solution-methanol-acroseal-thermo-scientific/AC427228000",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac427228000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac427228000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a molar formulation",
+    "product title indicates a solvent-borne formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:sodium methoxide",
+  "supplier_search_variant": "sodium methoxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10942334"
+}

@@ -1,0 +1,102 @@
+{
+  "boiling_point_c": 77.3,
+  "capture_confidence": 0.82,
+  "cas_number": "107-13-1",
+  "cid": 7855,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:02Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.8,
+  "evidence_text": "Fisher direct search matched \"Acrylonitrile, 99+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/acrylonitrile-99-thermo-scientific/AC149631000",
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "&nbsp;"
+  },
+  "fetched_at": "2026-03-29T09:25:27.356352+00:00",
+  "flash_point_c": 0.2,
+  "ghs_hazard_codes": [
+    "H225",
+    "H301",
+    "H311",
+    "H315",
+    "H317",
+    "H318",
+    "H331",
+    "H335",
+    "H350",
+    "H411"
+  ],
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with water/shower. IF INHALED: Remove to fresh air and keep at"
+  ],
+  "ld50_oral_rat_mg_kg": 78.0,
+  "molecular_formula": "H 2 C=CHCN",
+  "molecular_weight": 53.06,
+  "name": "acrylonitrile",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC149631000"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Glass bottle",
+      "product_code": "AC149630010"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Glass bottle",
+      "product_code": "AC149630025"
+    },
+    {
+      "package_size": "10 L",
+      "packaging": "Plastic drum",
+      "product_code": "AC149630100"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "1 L",
+    "2.5 L",
+    "10 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC149631000",
+  "product_title": "Acrylonitrile, 99+%",
+  "product_url": "https://www.fishersci.com/shop/products/acrylonitrile-99-thermo-scientific/AC149631000",
+  "purity": ">99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac149631000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac149631000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:acrylonitrile",
+  "supplier_search_variant": "acrylonitrile",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7855"
+}

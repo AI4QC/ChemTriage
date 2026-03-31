@@ -1,0 +1,81 @@
+{
+  "capture_confidence": 0.667,
+  "cas_number": "7772-98-7",
+  "cid": 24477,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": false,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:49Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 1.7,
+  "evidence_text": "Fisher direct search matched \"Sodium thiosulfate, 0.1N Standardized Solution\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-thiosulfate-0-1n-standardized-solution-thermo-scientific/AA35645K7",
+  "fetched_at": "2026-03-29T09:22:05.159094+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "handling_notes": [
+    "Separated from strong oxidants.",
+    "Rinse and then wash skin with water and soap.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible)."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 158.1,
+  "name": "sodium thiosulfate",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "product_code": "AA35645K7"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AA35645K2"
+    },
+    {
+      "package_size": "20 L",
+      "product_code": "AA35645M4"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "1 L",
+    "20 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA35645K7",
+  "product_title": "Sodium thiosulfate, 0.1N Standardized Solution",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-thiosulfate-0-1n-standardized-solution-thermo-scientific/AA35645K7",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa35645k7.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa35645k7.html",
+  "review_reasons": [
+    "product title indicates a prepared solution"
+  ],
+  "signal_word": "",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:sodium thiosulfate",
+  "supplier_search_variant": "sodium thiosulfate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24477"
+}

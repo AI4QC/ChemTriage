@@ -1,0 +1,98 @@
+{
+  "boiling_point_c": 68.0,
+  "capture_confidence": 0.833,
+  "cas_number": "688-73-3",
+  "cid": 5948,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:56:11Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.098,
+  "evidence_text": "Fisher direct search matched \"Tri-n-butyltin hydride, 97%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/tri-n-butyltin-hydride-97-thermo-scientific-1/AAA1329818",
+  "fetched_at": "2026-03-29T09:19:14.163346+00:00",
+  "flash_point_c": 40.0,
+  "ghs_hazard_codes": [
+    "H301",
+    "H312",
+    "H315",
+    "H317",
+    "H319",
+    "H372",
+    "H226"
+  ],
+  "handling_notes": [
+    "P201-P202-P260-P264b-P270-P271-P272-P280-P281-P301+P310-P302+P352-P304+P340-P305+P351+P338-P308+P313-P312-P330-P333+P313-P362-P501c",
+    "Transport Hazard Class: 6.1; Packing Group: II; Proper Shipping Name: TOXIC LIQUIDS, FLAMMABLE, ORGANIC, N.O.S."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 291.07,
+  "name": "tributyltin hydride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "50 g",
+      "product_code": "AAA1329818"
+    },
+    {
+      "package_size": "10 g",
+      "product_code": "AAA1329809"
+    },
+    {
+      "package_size": "25 g",
+      "product_code": "AAA1329814"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AAA1329822"
+    },
+    {
+      "package_size": "250 g",
+      "product_code": "AAA1329830"
+    }
+  ],
+  "package_sizes": [
+    "50 g",
+    "10 g",
+    "25 g",
+    "100 g",
+    "250 g"
+  ],
+  "product_code": "AAA1329818",
+  "product_title": "Tri-n-butyltin hydride, 97%",
+  "product_url": "https://www.fishersci.com/shop/products/tri-n-butyltin-hydride-97-thermo-scientific-1/AAA1329818",
+  "purity": "97%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa1329818.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa1329818.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Keep cold; Store under Argon",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:tri-n-butyltin hydride",
+  "supplier_search_variant": "tri-n-butyltin hydride",
+  "transport_hazard_class": "6.1",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "TOXIC LIQUIDS, FLAMMABLE, ORGANIC, N.O.S",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5948"
+}

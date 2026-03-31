@@ -1,0 +1,87 @@
+{
+  "boiling_point_c": 650.0,
+  "capture_confidence": 0.792,
+  "cas_number": "7758-98-7",
+  "cid": 24462,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:38Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 3.6,
+  "evidence_text": "Fisher direct search matched \"Copper Sulfate Solution (For AOAC Method 948.10), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/copper-sulfate-solution-for-aoac-method-948-10-fisher-chemical/SC92031",
+  "fetched_at": "2026-03-29T09:05:01.655739+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H319",
+    "H400",
+    "H410",
+    "H318",
+    "H301",
+    "H314",
+    "H317",
+    "H335"
+  ],
+  "grade": "Laboratory",
+  "handling_notes": [
+    "Well closed. Dry. Store only in original container. Store in an area without drain or sewer access.",
+    "Rinse skin with plenty of water or shower. Refer for medical attention if skin irritation occurs.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Do NOT induce vomiting. Give one or two glasses of water to drink. Refer for medical attention .",
+    "INGESTION: induce vomiting and administer gastric lavage; give a saline cathartic, fluid therapy, and transfusions if required; calcium disodium EDTA has been found moderately effective.",
+    "SKIN AND EYES: wash affected tissues with water. (USCG, 1999)"
+  ],
+  "ld50_oral_rat_mg_kg": 20.0,
+  "molecular_formula": "CuH10O9S",
+  "molecular_weight": 249.68,
+  "name": "copper sulfate",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "product_code": "SC92031"
+    }
+  ],
+  "package_sizes": [
+    "1 L"
+  ],
+  "product_code": "SC92031",
+  "product_title": "Copper Sulfate Solution (For AOAC Method 948.10), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/copper-sulfate-solution-for-aoac-method-948-10-fisher-chemical/SC92031",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/sc92031.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/sc92031.html",
+  "review_reasons": [
+    "product title indicates a method-specific formulation",
+    "product title indicates a prepared solution"
+  ],
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:copper sulfate",
+  "supplier_search_variant": "copper sulfate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24462"
+}

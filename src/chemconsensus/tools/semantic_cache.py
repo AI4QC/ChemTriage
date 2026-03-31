@@ -13,7 +13,7 @@ import os
 import datetime
 from typing import Any, Dict, Optional
 
-from chemconsensus.models.schemas import ConsensusResult, SafetyReport, SynthesisPlan
+from chemconsensus.models.schemas import ConsensusResult, SynthesisPlan
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +43,6 @@ class SemanticCache:
         except ImportError:
             RDKIT_AVAILABLE = False
             Chem = None
-            AllChem = None
         
         for r in plan.all_reagents:
             # Try to get SMILES via simulator
@@ -108,7 +107,6 @@ class SemanticCache:
 
     def set_result(self, plan: SynthesisPlan, environment: Any | None, result: ConsensusResult):
         """Store a consensus result in cache."""
-        import datetime
         try:
             from datetime import UTC
             now = datetime.datetime.now(UTC)

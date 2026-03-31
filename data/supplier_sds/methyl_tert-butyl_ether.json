@@ -1,8 +1,10 @@
 {
-  "name": "methyl tert-butyl ether",
-  "supplier": "pubchem",
+  "boiling_point_c": 55.1,
   "cas_number": "1634-04-4",
   "cid": 15413,
+  "commercially_available": true,
+  "fetched_at": "2026-03-29T09:07:15.403959+00:00",
+  "flash_point_c": -25.6,
   "ghs_hazard_codes": [
     "H225",
     "H315",
@@ -13,10 +15,6 @@
     "H304",
     "H351"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -25.6,
-  "ld50_oral_rat_mg_kg": 4000.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from strong oxidants and strong acids.",
     "Fresh air, rest. Artificial respiration may be needed. Refer for medical attention.",
@@ -34,8 +32,50 @@
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/15413",
-  "fetched_at": "2026-03-29T09:07:15.403959+00:00",
-  "commercially_available": true,
-  "boiling_point_c": 55.1
+  "iupac_name": "2-methoxy-2-methylpropane",
+  "ld50_oral_rat_mg_kg": 4000.0,
+  "name": "methyl tert-butyl ether",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:26Z",
+  "name_hints": [
+    "2-methoxy-2-methylpropane",
+    "tert-Butyl methyl ether",
+    "Methyl t-butyl ether",
+    "Propane, 2-methoxy-2-methyl-",
+    "T-BUTYL METHYL ETHER",
+    "2-Methyl-2-methoxypropane",
+    "Methyl tertiary-butyl ether",
+    "Ether, tert-butyl methyl",
+    "Methyl 1,1-dimethylethyl ether",
+    "1,1-dimethylethyl methyl ether",
+    "CHEBI:27642",
+    "29I4YB3S89"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "tert-Butyl methyl ether",
+    "2-Methoxy-2-methylpropane",
+    "Methyl t-butyl ether",
+    "Propane, 2-methoxy-2-methyl-",
+    "T-BUTYL METHYL ETHER",
+    "2-Methyl-2-methoxypropane",
+    "Methyl tertiary-butyl ether",
+    "Ether, tert-butyl methyl",
+    "Methyl 1,1-dimethylethyl ether",
+    "1,1-dimethylethyl methyl ether",
+    "CHEBI:27642",
+    "29I4YB3S89",
+    "TERT-BUTOXYMETHANE",
+    "methyl tert-butyl ether (mtbe)",
+    "RefChem:818082",
+    "2-methoxy-2-methyl propane",
+    "Methyl-tert-butyl ether",
+    "Methyl-t-butyl ether",
+    "tert-Butylmethyl ether",
+    "tert-butylmethylether"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/15413"
 }

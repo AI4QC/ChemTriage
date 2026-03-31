@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 280.0,
+  "capture_confidence": 0.82,
+  "cas_number": "10025-77-1",
+  "cid": 24380,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:54Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.82,
+  "evidence_text": "Fisher direct search matched \"Ferric Chloride Hexahydrate (Lumps/Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ferric-chloride-hexahydrate-lumps-certified-acs-fisher-chemical-2/I88500",
+  "exposure_limits": {
+    "osha_pel": "1 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:47:45.047248+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H315",
+    "H318",
+    "H412",
+    "H335",
+    "H370",
+    "H402",
+    "H371",
+    "H304"
+  ],
+  "grade": "Certified ACS",
+  "handling_notes": [
+    "Emergency Overview Causes burns by all exposure routes. Hygroscopic. Use personal protective equipment. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Immediate medical attention is required. Move to fresh air. If breathing is difficult, give oxygen. Do not use mouth-to-mouth resuscitation if victim ingested or inhaled the substance; induce artifici. Immediate medical attention is required. Immediate medical attention is required. Do not induce vomiting. NFPA Health: 3 Flammability: 0 Instability: 1",
+    "DOT Class 8, : Corrosive"
+  ],
+  "ld50_oral_rat_mg_kg": 28000.0,
+  "molecular_weight": 270.3,
+  "name": "ferric chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Poly Bottle",
+      "product_code": "I88-500"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Poly Bottle",
+      "product_code": "I88-100"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "100 g"
+  ],
+  "physical_form": "Solid",
+  "product_code": "I88-500",
+  "product_title": "Ferric Chloride Hexahydrate (Lumps/Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/ferric-chloride-hexahydrate-lumps-certified-acs-fisher-chemical-2/I88500",
+  "purity": "102%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/i88-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/i88-500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert White",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:ferric chloride",
+  "supplier_search_variant": "ferric chloride",
+  "transport_hazard_class": "8",
+  "transport_hazard_name": "Corrosive",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24380"
+}

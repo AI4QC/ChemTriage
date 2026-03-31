@@ -1,0 +1,95 @@
+{
+  "boiling_point_c": 115.0,
+  "capture_confidence": 0.82,
+  "cas_number": "110-86-1",
+  "cid": 1049,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:48Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.978,
+  "evidence_text": "Fisher direct search matched \"Pyridine (Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/pyridine-certified-acs-fisher-chemical-4/P3684",
+  "fetched_at": "2026-03-26T06:37:14.517674+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302",
+    "H312",
+    "H332",
+    "H315",
+    "H319",
+    "H304",
+    "H314",
+    "H318",
+    "H335"
+  ],
+  "grade": "Suitable for Karl Fischer reagent",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. Harmful by inhalation, in contact with skin and if swallowed. May cause skin, eye, and respiratory tract irritation. Use personal protective equipment. Keep away from open flames, hot surfaces and sources of ignition. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Immediate medical attention is required. Move to fresh air. If breathing is difficult, give oxygen. If breathing is difficult, give oxygen. Do not use mouth-to-mouth resuscitation if victim ingested or inhaled the substance; induce artifici. NFPA Health: 2 Flammability: 3 Instability: 0",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 1580.0,
+  "molecular_formula": "N:CHCH:CHCH:CH",
+  "molecular_weight": 79.1,
+  "name": "pyridine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "P368-4"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "P368-500"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Glass Bottle",
+      "product_code": "P368-1"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "500 mL",
+    "1 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "P368-4",
+  "product_title": "Pyridine (Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/pyridine-certified-acs-fisher-chemical-4/P3684",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/p368-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/p368-4.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:pyridine",
+  "supplier_search_variant": "pyridine",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1049"
+}

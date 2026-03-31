@@ -1,8 +1,13 @@
 {
-  "name": "methanol",
-  "supplier": "pubchem",
+  "boiling_point_c": 64.7,
   "cas_number": "67-56-1",
   "cid": 887,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "200 ppm"
+  },
+  "fetched_at": "2026-03-26T06:35:51.630691+00:00",
+  "flash_point_c": 9.7,
   "ghs_hazard_codes": [
     "H225",
     "H301",
@@ -15,10 +20,6 @@
     "H319",
     "H336"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 9.7,
-  "ld50_oral_rat_mg_kg": 5628000.0,
-  "storage_class": null,
   "handling_notes": [
     "Separated from incompatible materials. Cool. Fireproof. Keep in a well-ventilated room.",
     "Fresh air, rest. Refer for medical attention.",
@@ -36,11 +37,50 @@
     "· If victim is not breathing:",
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/887",
-  "fetched_at": "2026-03-26T06:35:51.630691+00:00",
-  "exposure_limits": {
-    "osha_pel": "200 ppm"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 64.7
+  "iupac_name": "methanol",
+  "ld50_oral_rat_mg_kg": 5628000.0,
+  "name": "methanol",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:26Z",
+  "name_hints": [
+    "methyl alcohol",
+    "wood alcohol",
+    "Methylol",
+    "Wood naphtha",
+    "Methyl hydroxide",
+    "Monohydroxymethane",
+    "Methylalkohol",
+    "Alcool methylique",
+    "Methyl hydrate",
+    "Alcohol, methyl",
+    "Metanolo",
+    "Alcool metilico"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "methyl alcohol",
+    "wood alcohol",
+    "Methylol",
+    "Wood naphtha",
+    "Methyl hydroxide",
+    "Monohydroxymethane",
+    "Methylalkohol",
+    "Alcool methylique",
+    "Methyl hydrate",
+    "Alcohol, methyl",
+    "Metanolo",
+    "Alcool metilico",
+    "Metylowy alkohol",
+    "Rcra waste number U154",
+    "Metanol",
+    "Alcohol,methyl",
+    "NSC-85232",
+    "CHEBI:17790",
+    "Alcohol, Wood",
+    "Methoxide, Sodium"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/887"
 }

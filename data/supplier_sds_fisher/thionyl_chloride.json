@@ -1,0 +1,84 @@
+{
+  "boiling_point_c": 76.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7719-09-7",
+  "cid": 24386,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:56:08Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.638,
+  "evidence_text": "Fisher direct search matched \"Thionyl chloride, 99%, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/thionyl-chloride-99-thermo-scientific/AA4186818",
+  "fetched_at": "2026-03-26T06:51:37.102440+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H331",
+    "H335"
+  ],
+  "handling_notes": [
+    "P260-P264b-P270-P271-P280-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P501c",
+    "Hazard Class: 8; Packaging Group: I"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 118.97,
+  "name": "thionyl chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "50 g",
+      "product_code": "AA4186818"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AA4186836"
+    },
+    {
+      "package_size": "2 x 1 kg",
+      "product_code": "AA41868D3"
+    }
+  ],
+  "package_sizes": [
+    "50 g",
+    "500 g",
+    "2 x 1 kg"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA4186818",
+  "product_title": "Thionyl chloride, 99%, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/thionyl-chloride-99-thermo-scientific/AA4186818",
+  "purity": ">99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aa4186818.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aa4186818.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:thionyl chloride",
+  "supplier_search_variant": "thionyl chloride",
+  "transport_packing_group": "I",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24386"
+}

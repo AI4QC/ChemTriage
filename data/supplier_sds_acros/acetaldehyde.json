@@ -1,0 +1,90 @@
+{
+  "boiling_point_c": 21.0,
+  "capture_confidence": 0.82,
+  "cas_number": "75-07-0",
+  "cid": 177,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:57:58Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.785,
+  "evidence_text": "Fisher direct search matched \"Acetaldehyde, 99.5%, extra pure, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/acetaldehyde-99-5-extra-pure-acroseal-thermo-scientific/AC427178000",
+  "exposure_limits": {
+    "osha_pel": "100 ppm"
+  },
+  "fetched_at": "2026-03-26T06:38:26.973259+00:00",
+  "flash_point_c": 27.0,
+  "ghs_hazard_codes": [
+    "H224",
+    "H319",
+    "H335",
+    "H341",
+    "H350",
+    "H302",
+    "H311",
+    "H317",
+    "H351",
+    "H332"
+  ],
+  "grade": "Extra Pure",
+  "handling_notes": [
+    "GHS P Statement Avoid breathing dust/fume/gas/mist/vapors/spray. Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses,if present"
+  ],
+  "ld50_oral_rat_mg_kg": 1930000.0,
+  "molecular_formula": "CH 3 CHO",
+  "molecular_weight": 44.04,
+  "name": "acetaldehyde",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "800 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC427178000"
+    },
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC427171000"
+    }
+  ],
+  "package_sizes": [
+    "800 mL",
+    "100 mL"
+  ],
+  "physical_form": "Solid",
+  "product_code": "AC427178000",
+  "product_title": "Acetaldehyde, 99.5%, extra pure, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/acetaldehyde-99-5-extra-pure-acroseal-thermo-scientific/AC427178000",
+  "purity": "99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac427178000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac427178000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:acetaldehyde",
+  "supplier_search_variant": "acetaldehyde",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/177"
+}

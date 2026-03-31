@@ -1,0 +1,87 @@
+{
+  "boiling_point_c": -100.0,
+  "capture_confidence": 0.469,
+  "cas_number": "7637-07-2",
+  "cid": 6356,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:56Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 3.076,
+  "evidence_text": "Sigma search matched \"Borontrifluoride= 99.57637-07-2\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/295027",
+  "exposure_limits": {
+    "osha_pel": "(C) 1",
+    "osha_pel_ceiling": "(C) 3"
+  },
+  "fetched_at": "2026-03-26T06:47:03.687384+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS04",
+    "GHS06",
+    "GHS05"
+  ],
+  "handling_notes": [
+    "Separated from alkali metals, alkaline earth metals, alkyl nitrates and lime. Cool.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "Wear protective gloves when administering first aid. Remove contaminated clothes. Rinse and then wash skin with water and soap. Refer immediately for medical attention.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Warning: Boron trifluoride is extremely corrosive. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to boron trifluoride may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to boron trifluoride.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. RUSH to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to boron trifluoride.",
+    "3. Remove contaminated clothing as soon as possible.",
+    "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes.",
+    "5. Wash exposed skin areas THOROUGHLY with soap and water.",
+    "6. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "BF3",
+  "molecular_weight": 67.81,
+  "name": "boron trifluoride",
+  "needs_review": true,
+  "package_sizes": [
+    "170 g"
+  ],
+  "physical_form": "gas",
+  "product_code": "295027",
+  "product_title": "Borontrifluoride= 99.57637-07-2",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/295027",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/295027.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/295027.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/295027",
+  "sigma_search_query": "boron trifluoride Sigma-Aldrich 7637-07-2 site:sigmaaldrich.com",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "2A - Gases",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "295027-170G-PW",
+    "295027-170G"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6356"
+}

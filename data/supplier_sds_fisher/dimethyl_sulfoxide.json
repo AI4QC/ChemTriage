@@ -1,0 +1,87 @@
+{
+  "boiling_point_c": 189.0,
+  "capture_confidence": 0.82,
+  "cas_number": "67-68-5",
+  "cid": 679,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:47Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.1,
+  "evidence_text": "Fisher direct search matched \"Dimethyl Sulfoxide (Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/dimethyl-sulfoxide-certified-acs-fisher-chemical-4/D1284",
+  "fetched_at": "2026-03-26T06:38:44.661310+00:00",
+  "flash_point_c": 87.0,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H335",
+    "H227",
+    "H371"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "Emergency Overview Combustible liquid. DMSO readily penetrates skin and may carry other dissolved chemicals into the body. Hygroscopic. Use personal protective equipment. Keep away from open flames, hot surfaces and sources of ignition. Ensure adequate ventilation. Wash off immediately with plenty of water for at least 15 minutes. Get medical attention immediately if symptoms occur. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Obtain medical attention. Move to fresh air. If breathing is difficult, give oxygen. If breathing is difficult, give oxygen. Get medical attention immediately if symptoms occur. NFPA Health: 2 Flammability: 2 Instability: 0"
+  ],
+  "ld50_oral_rat_mg_kg": 14500000.0,
+  "molecular_formula": "(CH 3 ) 2 SO",
+  "molecular_weight": 78.13,
+  "name": "dimethyl sulfoxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "HDPE Bottle",
+      "product_code": "D128-4"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "HDPE Bottle",
+      "product_code": "D128-1"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "HDPE Bottle",
+      "product_code": "D128-500"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "1 L",
+    "500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "D128-4",
+  "product_title": "Dimethyl Sulfoxide (Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/dimethyl-sulfoxide-certified-acs-fisher-chemical-4/D1284",
+  "purity": "≥99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/d128-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/d128-4.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "Gray",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:dimethyl sulfoxide",
+  "supplier_search_variant": "dimethyl sulfoxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/679"
+}

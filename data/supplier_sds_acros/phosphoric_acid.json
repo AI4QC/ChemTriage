@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 407.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7664-38-2",
+  "cid": 1004,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:05Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.7,
+  "evidence_text": "Fisher direct search matched \"Phosphoric acid, for HPLC\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/phosphoric-acid-hplc-thermo-scientific/AC463861000",
+  "exposure_limits": {
+    "osha_pel": "1 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:45:09.064448+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H314",
+    "H290",
+    "H302",
+    "H318",
+    "H331",
+    "H370",
+    "H402",
+    "H313",
+    "H335",
+    "H332"
+  ],
+  "grade": "HPLC",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing."
+  ],
+  "ld50_oral_rat_mg_kg": 1530000.0,
+  "molecular_formula": "H 3 PO 4",
+  "molecular_weight": 98.0,
+  "name": "phosphoric acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "product_code": "AC463861000"
+    },
+    {
+      "package_size": "500 mL",
+      "product_code": "AC463865000"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "500 mL"
+  ],
+  "product_code": "AC463861000",
+  "product_title": "Phosphoric acid, for HPLC",
+  "product_url": "https://www.fishersci.com/shop/products/phosphoric-acid-hplc-thermo-scientific/AC463861000",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac463861000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac463861000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:phosphoric acid",
+  "supplier_search_variant": "phosphoric acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1004"
+}

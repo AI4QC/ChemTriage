@@ -1,0 +1,95 @@
+{
+  "active_metal": "ruthenium",
+  "capture_confidence": 0.82,
+  "cas_number": "14898-67-0",
+  "cid": 61850,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:15Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "evidence_text": "Fisher direct search matched \"Ruthenium(III) chloride hydrate, 35 - 40% Ru\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ruthenium-iii-chloride-hydrate-35-40-ru-thermo-scientific/AC195480050",
+  "fetched_at": "2026-03-29T09:18:17.311481+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H290",
+    "H302",
+    "H314",
+    "H318",
+    "H411",
+    "H412"
+  ],
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF SWALLOWED: Rinse mouth. Do NOT induce vomiting. IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with wat"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "metal_content_percent": "40%",
+  "molecular_formula": "RuCl 3 ·xH 2 O",
+  "molecular_weight": 207.42,
+  "name": "ruthenium chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "5 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC195480050"
+    },
+    {
+      "package_size": "1 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC195480010"
+    },
+    {
+      "package_size": "25 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC195480250"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC195481000"
+    }
+  ],
+  "package_sizes": [
+    "5 g",
+    "1 g",
+    "25 g",
+    "100 g"
+  ],
+  "physical_form": "Powder",
+  "product_code": "AC195480050",
+  "product_title": "Ruthenium(III) chloride hydrate, 35 - 40% Ru",
+  "product_url": "https://www.fishersci.com/shop/products/ruthenium-iii-chloride-hydrate-35-40-ru-thermo-scientific/AC195480050",
+  "purity": "40%",
+  "purity_basis": "metal content",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac195480050.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac195480050.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:ruthenium chloride",
+  "supplier_search_variant": "ruthenium chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/61850"
+}

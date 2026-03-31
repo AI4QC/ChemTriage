@@ -1,0 +1,143 @@
+{
+  "boiling_point_c": 55.0,
+  "capture_confidence": null,
+  "cas_number": "109-89-7",
+  "cid": 8021,
+  "commercially_available": true,
+  "condition_to_avoid": "Air Sensitive",
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:14Z",
+  "crawl_unavailable_sections": [],
+  "currency": "JPY",
+  "density_g_ml": 0.7,
+  "evidence_text": null,
+  "evidence_url": null,
+  "exposure_limits": {
+    "osha_pel": "10 ppm"
+  },
+  "fetched_at": "2026-03-29T09:23:58.024474+00:00",
+  "flash_point_c": -17.0,
+  "ghs_hazard_codes": [
+    "H311",
+    "H302+H332",
+    "H314",
+    "H371",
+    "H372",
+    "H402",
+    "H225"
+  ],
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidizers, strong acids, organic compounds and food and feedstuffs. Cool. Well closed. Store only in original container. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Refer immediately for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer immediately for medical attention.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. IMMEDIATELY call a hospital or poison control center even if no symptoms (such as redness or irritation) develop. IMMEDIATELY transport the victim to a hospital for treatment after washing the affected areas.",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
+  ],
+  "ld50_oral_rat_mg_kg": 540.0,
+  "mdl_number": "MFCD00009032",
+  "molecular_formula": "C4H11N",
+  "molecular_weight": 73.14,
+  "name": "diethylamine",
+  "needs_review": false,
+  "offers": [
+    {
+      "availability_by_location": {
+        "Hyogo (Amagasaki)": "34",
+        "Saitama (Kawaguchi)": "8",
+        "Stock in other WH": "≥100"
+      },
+      "currency": "JPY",
+      "package_size": "25mL",
+      "price": "1900"
+    },
+    {
+      "availability_by_location": {
+        "Hyogo (Amagasaki)": "5",
+        "Saitama (Kawaguchi)": "5",
+        "Stock in other WH": "24"
+      },
+      "currency": "JPY",
+      "package_size": "100mL",
+      "price": "2100"
+    },
+    {
+      "availability_by_location": {
+        "Hyogo (Amagasaki)": "14",
+        "Saitama (Kawaguchi)": "16",
+        "Stock in other WH": "It can be shipped in about 2 weeks after ordering"
+      },
+      "currency": "JPY",
+      "package_size": "500mL",
+      "price": "2500"
+    }
+  ],
+  "package_sizes": [
+    "25mL",
+    "100mL",
+    "500mL"
+  ],
+  "physical_form": "Liquid",
+  "product_categories": [
+    "Chemistry",
+    "Synthetic Reagents",
+    "Acids, Bases [Synthetic Reagents]",
+    "Bases [Synthetic Reagents]",
+    "Organic Bases [Synthetic Reagents]"
+  ],
+  "product_code": "D0462",
+  "product_documents": {
+    "analytical_charts": "https://www.tcichemicals.com/JP/en/p/D0462#docomentsSectionPDP",
+    "coa": "https://www.tcichemicals.com/JP/en/p/D0462#docomentsSectionPDP",
+    "sds": "https://www.tcichemicals.com/JP/en/p/D0462#docomentsSectionPDP",
+    "specifications": "https://www.tcichemicals.com/JP/en/p/D0462#docomentsSectionPDP"
+  },
+  "product_title": "Diethylamine",
+  "product_url": "https://www.tcichemicals.com/JP/en/p/D0462",
+  "pubchem_substance_id": "87567136",
+  "purity": ">99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/tci/d0462.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/tci/d0462.html",
+  "reaxys_registry_number": "605268",
+  "signal_word": "Danger",
+  "source_capture_method": "tci-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Room Temperature (Recommended in a cool and dark place,<15°C)",
+  "supplier": "tci",
+  "supplier_search_query": null,
+  "supplier_search_variant": null,
+  "transport_hazard_class": "3 / 8",
+  "transport_packing_group": "II",
+  "transport_un_number": "UN1154",
+  "unit_price": "1900",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8021"
+}

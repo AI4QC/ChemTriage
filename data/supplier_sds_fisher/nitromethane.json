@@ -1,0 +1,97 @@
+{
+  "boiling_point_c": 100.0,
+  "capture_confidence": 0.82,
+  "cas_number": "75-52-5",
+  "cid": 6375,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:26Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.12,
+  "evidence_text": "Fisher direct search matched \"Nitromethane, 99+%, for analysis\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/nitromethane-99-analysis-thermo-scientific/AC213375000",
+  "exposure_limits": {
+    "osha_pel": "100",
+    "osha_pel_ceiling": "250"
+  },
+  "fetched_at": "2026-03-29T09:08:11.829366+00:00",
+  "flash_point_c": 35.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H302",
+    "H332",
+    "H351",
+    "H319",
+    "H335",
+    "H336",
+    "H370",
+    "H371",
+    "H372"
+  ],
+  "grade": "Analysis",
+  "handling_notes": [
+    "GHS P Statement Keep away from heat/sparks/open flames/hot surfaces. - No smoking. IF SWALLOWED: rinse mouth. Do NOT induce vomiting. Wash face,hands and any exposed skin thoroughly after handling. IF INHALED: Remove to fresh"
+  ],
+  "ld50_oral_rat_mg_kg": 940.0,
+  "molecular_formula": "CH 3 NO 2",
+  "molecular_weight": 61.04,
+  "name": "nitromethane",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC213375000"
+    },
+    {
+      "package_size": "100 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC213371000"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Glass bottle",
+      "product_code": "AC213370025"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "100 mL",
+    "2.5 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC213375000",
+  "product_title": "Nitromethane, 99+%, for analysis",
+  "product_url": "https://www.fishersci.com/shop/products/nitromethane-99-analysis-thermo-scientific/AC213375000",
+  "purity": ">99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac213375000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac213375000.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:nitromethane",
+  "supplier_search_variant": "nitromethane",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6375"
+}

@@ -1,0 +1,93 @@
+{
+  "active_metal": "silver",
+  "boiling_point_c": 440.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7761-88-8",
+  "cid": 24470,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:45Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 4.352,
+  "evidence_text": "Fisher direct search matched \"Silver nitrate, ACS, 99.9+% (metals basis)\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/silver-nitrate-acs-99-9-metals-basis-thermo-scientific/AA1141414",
+  "fetched_at": "2026-03-26T06:48:14.343716+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H272",
+    "H290",
+    "H314",
+    "H335",
+    "H373"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "P220-P221-P234-P260-P262-P264b-P271-P280-P301+P330+P331-P303+P361+P353-P304+P340-P305+P351+P338-P310-P363-P370+P378q-P501c",
+    "Hazard Class: 5.1; Packaging Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": 50000.0,
+  "molecular_weight": 169.87,
+  "name": "silver nitrate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "25 g",
+      "product_code": "AA1141414"
+    },
+    {
+      "package_size": "5 g",
+      "product_code": "AA1141406"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AA1141422"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AA1141436"
+    }
+  ],
+  "package_sizes": [
+    "25 g",
+    "5 g",
+    "100 g",
+    "500 g"
+  ],
+  "physical_form": "Crystalline",
+  "product_code": "AA1141414",
+  "product_title": "Silver nitrate, ACS, 99.9+% (metals basis)",
+  "product_url": "https://www.fishersci.com/shop/products/silver-nitrate-acs-99-9-metals-basis-thermo-scientific/AA1141414",
+  "purity": ">99.9%",
+  "purity_basis": "metals basis",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1141414.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1141414.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:silver nitrate",
+  "supplier_search_variant": "silver nitrate",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24470"
+}

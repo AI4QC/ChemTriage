@@ -1,0 +1,89 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "10099-74-8",
+  "cid": 24924,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 4.53,
+  "evidence_text": "Fisher direct search matched \"Lead(II) nitrate, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/lead-ii-nitrate-99-thermo-scientific-1/AAA1634536",
+  "fetched_at": "2026-03-26T06:46:01.762094+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H272",
+    "H302+H332",
+    "H318",
+    "H336",
+    "H350",
+    "H373",
+    "H360",
+    "H302",
+    "H332"
+  ],
+  "handling_notes": [
+    "P201-P202-P210-P220-P221-P260-P264b-P270-P271-P281-P301+P312-P304+P340-P305+P351+P338-P308+P313-P310-P330-P370+P378q-P501c",
+    "Transport Hazard Class: 5.1; Packing Group: II; Proper Shipping Name: LEAD NITRATE"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 331.2,
+  "name": "lead nitrate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "AAA1634536"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AAA1634522"
+    },
+    {
+      "package_size": "2500 g",
+      "product_code": "AAA163450E"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "100 g",
+    "2500 g"
+  ],
+  "product_code": "AAA1634536",
+  "product_title": "Lead(II) nitrate, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/lead-ii-nitrate-99-thermo-scientific-1/AAA1634536",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1634536.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1634536.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:lead(II) nitrate",
+  "supplier_search_variant": "lead(II) nitrate",
+  "transport_hazard_class": "5.1",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "LEAD NITRATE",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24924"
+}

@@ -1,0 +1,105 @@
+{
+  "boiling_point_c": 72.0,
+  "capture_confidence": 0.82,
+  "cas_number": "76-05-1",
+  "cid": 6422,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:56:14Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.535,
+  "evidence_text": "Fisher direct search matched \"Trifluoroacetic Acid, Optima™ LC/MS Grade, Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/trifluoroacetic-acid-optima-lc-ms-grade-fisher-chemical/A11610X1AMP",
+  "fetched_at": "2026-03-26T06:52:40.451726+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H314",
+    "H332",
+    "H412",
+    "H290",
+    "H302",
+    "H318",
+    "H301",
+    "H331"
+  ],
+  "grade": "OPTIMA™ LC-MS",
+  "handling_notes": [
+    "Emergency Overview Causes severe burns by all exposure routes. Inhalation may cause central nervous system effects. Harmful to aquatic organisms, may cause long-term adverse effects in the aquatic environment. Hygroscopic. Use personal protective equipment. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Immediate medical attention is required. Move to fresh air. If breathing is difficult, give oxygen. If breathing is difficult, give oxygen. Do not use mouth-to-mouth resuscitation if victim ingested or inhaled the substance; induce artifici. NFPA Health: 3 Flammability: 0 Instability: 0",
+    "DOT Class 8, : Corrosive"
+  ],
+  "ld50_oral_rat_mg_kg": 200.0,
+  "molecular_formula": "CF 3 COOH",
+  "molecular_weight": 114.02,
+  "name": "trifluoroacetic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "10 mL",
+      "packaging": "Ampules",
+      "product_code": "A116-10X1AMP"
+    },
+    {
+      "package_size": "0.5 mL",
+      "packaging": "Ampule",
+      "product_code": "A116-05AMP"
+    },
+    {
+      "package_size": "1 mL",
+      "packaging": "Ampule",
+      "product_code": "A116-1AMP"
+    },
+    {
+      "package_size": "2 mL",
+      "packaging": "Ampule",
+      "product_code": "A116-2AMP"
+    },
+    {
+      "package_size": "50 mL",
+      "packaging": "Amber Glass",
+      "product_code": "A116-50"
+    }
+  ],
+  "package_sizes": [
+    "10 mL",
+    "0.5 mL",
+    "1 mL",
+    "2 mL",
+    "50 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A116-10X1AMP",
+  "product_title": "Trifluoroacetic Acid, Optima™ LC/MS Grade, Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/trifluoroacetic-acid-optima-lc-ms-grade-fisher-chemical/A11610X1AMP",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a116-10x1amp.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a116-10x1amp.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert White",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:trifluoroacetic acid",
+  "supplier_search_variant": "trifluoroacetic acid",
+  "transport_hazard_class": "8",
+  "transport_hazard_name": "Corrosive",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6422"
+}

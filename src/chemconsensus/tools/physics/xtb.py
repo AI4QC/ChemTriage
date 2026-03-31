@@ -222,7 +222,7 @@ class XTBSolver(BasePhysicsSolver):
     def get_detailed_failure_context(self, smiles: str) -> dict[str, Any]:
         """Provides context for the CorrectorAgent to suggest fixes."""
         p_cfg = self.physics_config
-        sim_const = p_cfg.get("simulation_constants", p_cfg)
+        p_cfg.get("simulation_constants", p_cfg)
         
         ctx = {"smiles": smiles, "failure_mode": "unknown"}
         

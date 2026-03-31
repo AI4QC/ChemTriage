@@ -1,8 +1,13 @@
 {
-  "name": "phosphorus oxychloride",
-  "supplier": "pubchem",
+  "boiling_point_c": 105.8,
   "cas_number": "10025-87-3",
   "cid": 24813,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "0.1 ppm"
+  },
+  "fetched_at": "2026-03-26T06:52:29.167290+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H302",
     "H314",
@@ -15,10 +20,6 @@
     "H370",
     "H402"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 380000.0,
-  "storage_class": null,
   "handling_notes": [
     "See Chemical Dangers. Cool. Dry. Well closed. Keep in a well-ventilated room.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
@@ -36,11 +37,50 @@
     "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 30 minutes.",
     "5. Wash exposed skin areas thoroughly with water."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24813",
-  "fetched_at": "2026-03-26T06:52:29.167290+00:00",
-  "exposure_limits": {
-    "osha_pel": "0.1 ppm"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 105.8
+  "iupac_name": "phosphoryl trichloride",
+  "ld50_oral_rat_mg_kg": 380000.0,
+  "name": "phosphorus oxychloride",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "phosphoryl trichloride",
+    "Phosphoryl chloride",
+    "Phosphoric trichloride",
+    "Phosphorous oxychloride",
+    "Trichlorophosphine oxide",
+    "Phosphorus oxytrichloride",
+    "Phosphoroxychloride",
+    "Fosforoxychlorid",
+    "Trichlorophosphorus oxide",
+    "Oxychlorid fosforecny",
+    "Phosphorus oxide trichloride",
+    "Phosphorus chloride oxide (POCl3)"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Phosphoryl chloride",
+    "Phosphoryl trichloride",
+    "Phosphoric trichloride",
+    "Phosphorous oxychloride",
+    "Trichlorophosphine oxide",
+    "Phosphorus oxytrichloride",
+    "Phosphoroxychloride",
+    "Fosforoxychlorid",
+    "Trichlorophosphorus oxide",
+    "Oxychlorid fosforecny",
+    "Phosphorus oxide trichloride",
+    "Phosphorus chloride oxide (POCl3)",
+    "9XM78OL22K",
+    "CHEBI:30336",
+    "RefChem:862976",
+    "Phosphorylchlorid",
+    "Phosphoroxychlorid",
+    "Phosphorus(V) oxychloride",
+    "Phosphoroxidchlorid",
+    "Phosphorus (V) oxychloride"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24813"
 }

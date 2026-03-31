@@ -1,8 +1,14 @@
 {
-  "name": "phosphoric acid",
-  "supplier": "pubchem",
+  "boiling_point_c": 407.0,
   "cas_number": "7664-38-2",
   "cid": 1004,
+  "commercially_available": true,
+  "density_g_ml": 1.9,
+  "exposure_limits": {
+    "osha_pel": "1 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:45:09.064448+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H314",
     "H290",
@@ -15,10 +21,6 @@
     "H335",
     "H332"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 1530000.0,
-  "storage_class": null,
   "handling_notes": [
     "Dry. Well closed. Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Store in an area without drain or sewer access.",
     "Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Store only in original container. Store in an area without drain or sewer access.",
@@ -36,12 +38,50 @@
     "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
     "· Move victim to fresh air if it can be done safely."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1004",
-  "fetched_at": "2026-03-26T06:45:09.064448+00:00",
-  "exposure_limits": {
-    "osha_pel": "1 mg/cu m"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 407.0,
-  "density_g_ml": 1.9
+  "iupac_name": "phosphoric acid",
+  "ld50_oral_rat_mg_kg": 1530000.0,
+  "name": "phosphoric acid",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "ORTHOPHOSPHORIC ACID",
+    "o-Phosphoric acid",
+    "Wc-reiniger",
+    "Acidum phosphoricum",
+    "Sonac",
+    "Phosphorsaeure",
+    "Evits",
+    "Acide phosphorique",
+    "Phosphoricum acidum",
+    "Acido fosforico",
+    "Phosphorsaeureloesungen",
+    "FEMA No. 2900"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "ORTHOPHOSPHORIC ACID",
+    "o-Phosphoric acid",
+    "Wc-reiniger",
+    "Acidum phosphoricum",
+    "Sonac",
+    "Phosphorsaeure",
+    "Evits",
+    "Acide phosphorique",
+    "Phosphoricum acidum",
+    "Acido fosforico",
+    "Phosphorsaeureloesungen",
+    "FEMA No. 2900",
+    "Fosforzuuroplossingen",
+    "Vococid",
+    "White phosphoric acid",
+    "Amberphos 54",
+    "NSC-80804",
+    "INS NO.338",
+    "INS-338",
+    "Y-11A06"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1004"
 }

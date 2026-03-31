@@ -1,0 +1,79 @@
+{
+  "capture_confidence": 0.833,
+  "cas_number": "87413-09-0",
+  "cid": 159087,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.362,
+  "evidence_text": "Fisher direct search matched \"Dess-Martin periodinane\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/dess-martin-periodinane-thermo-scientific-1/AAL1577906",
+  "fetched_at": "2026-03-29T09:13:29.839784+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H272",
+    "H315",
+    "H319",
+    "H335"
+  ],
+  "handling_notes": [
+    "P210-P220-P221-P261-P264b-P271-P280-P302+P352-P304+P340-P305+P351+P338-P312-P332+P313-P362-P370+P378q-P501c",
+    "Transport Hazard Class: 5.1; Packing Group: III; Proper Shipping Name: OXIDIZING SOLID, N.O.S."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 424.15,
+  "name": "dess-martin periodinane",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "5 g",
+      "product_code": "AAL1577906"
+    },
+    {
+      "package_size": "1 g",
+      "product_code": "AAL1577903"
+    }
+  ],
+  "package_sizes": [
+    "5 g",
+    "1 g"
+  ],
+  "product_code": "AAL1577906",
+  "product_title": "Dess-Martin periodinane",
+  "product_url": "https://www.fishersci.com/shop/products/dess-martin-periodinane-thermo-scientific-1/AAL1577906",
+  "purity": "≥95%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aal1577906.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aal1577906.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Store at -20°C; Store under Argon",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:dess-martin periodinane",
+  "supplier_search_variant": "dess-martin periodinane",
+  "transport_hazard_class": "5.1",
+  "transport_packing_group": "III",
+  "transport_shipping_name": "OXIDIZING SOLID, N.O.S",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/159087"
+}

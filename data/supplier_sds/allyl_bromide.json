@@ -1,8 +1,10 @@
 {
-  "name": "allyl bromide",
-  "supplier": "pubchem",
+  "boiling_point_c": 71.3,
   "cas_number": "106-95-6",
   "cid": 7841,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:54:44.522743+00:00",
+  "flash_point_c": -1.0,
   "ghs_hazard_codes": [
     "H225",
     "H300",
@@ -15,10 +17,6 @@
     "H331",
     "H335"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -1.0,
-  "ld50_oral_rat_mg_kg": 30000.0,
-  "storage_class": null,
   "handling_notes": [
     "Excerpt from ERG Guide 131  [Flammable Liquids - Toxic; polymerization hazard]:",
     "ELIMINATE all ignition sources (no smoking, flares, sparks or flames) from immediate area. All equipment used when handling the product must be grounded. Do not touch or walk through spilled material. Stop leak if you can do it without risk. Prevent entry into waterways, sewers, basements or confined areas. A vapor-suppressing foam may be used to reduce vapors.",
@@ -36,8 +34,50 @@
     "· If victim is not breathing:",
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7841",
-  "fetched_at": "2026-03-26T06:54:44.522743+00:00",
-  "commercially_available": true,
-  "boiling_point_c": 71.3
+  "iupac_name": "3-bromoprop-1-ene",
+  "ld50_oral_rat_mg_kg": 30000.0,
+  "name": "allyl bromide",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "3-bromoprop-1-ene",
+    "3-Bromopropene",
+    "3-Bromo-1-propene",
+    "1-Propene, 3-bromo-",
+    "3-Bromopropylene",
+    "2-Propenyl bromide",
+    "Bromallylene",
+    "1-Bromo-2-propene",
+    "Propene, 3-bromo-",
+    "NSC-7596",
+    "RefChem:5525",
+    "allylbromide"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "3-bromoprop-1-ene",
+    "3-Bromopropene",
+    "3-Bromo-1-propene",
+    "1-Propene, 3-bromo-",
+    "3-Bromopropylene",
+    "2-Propenyl bromide",
+    "Bromallylene",
+    "1-Bromo-2-propene",
+    "Propene, 3-bromo-",
+    "NSC-7596",
+    "RefChem:5525",
+    "allylbromide",
+    "NSC 7596",
+    "Allyl Bromide (Stabilized with Propylene Oxide)",
+    "CCRIS 9049",
+    "HSDB 622",
+    "EINECS 203-446-6",
+    "UNII-FXQ8X2F74Z",
+    "allylbromid",
+    "BRN 0605308"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7841"
 }

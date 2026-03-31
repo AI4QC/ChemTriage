@@ -1,0 +1,81 @@
+{
+  "boiling_point_c": 162.0,
+  "capture_confidence": 0.98,
+  "cas_number": "111-96-6",
+  "cid": 8150,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:58Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "density_g_ml": 0.944,
+  "evidence_text": "Manual seed from Sigma product page for diglyme 32208.",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sial/32208",
+  "fetched_at": "2026-03-29T09:07:39.606045+00:00",
+  "flash_point_c": 57.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS08"
+  ],
+  "grade": "absolute, puriss.",
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidants.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Give one or two glasses of water to drink.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment."
+  ],
+  "ld50_oral_rat_mg_kg": 4760.0,
+  "molecular_formula": "C6H14O3",
+  "molecular_weight": 134.17,
+  "name": "diglyme",
+  "needs_review": false,
+  "package_sizes": [
+    "250 mL",
+    "1 L"
+  ],
+  "product_code": "32208",
+  "product_title": "Diethylene glycol dimethyl ether, puriss., absolute, over molecular sieve (H2O ≤0.005%), ≥99.5% (GC)",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sial/32208",
+  "purity": "≥99.5% (GC)",
+  "query_name": "diglyme",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/32208.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/32208.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sial/32208",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "32208-250ML",
+    "32208-1L"
+  ],
+  "synonyms": [
+    "2-Methoxyethyl ether",
+    "Bis(2-methoxyethyl) ether",
+    "Dimethyldiglycol",
+    "Diglyme"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8150"
+}

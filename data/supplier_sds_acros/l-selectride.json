@@ -1,0 +1,79 @@
+{
+  "capture_confidence": 0.95,
+  "cas_number": "38721-52-7, 109-99-9, 1113-78-6",
+  "cid": 23664288,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:42Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.89,
+  "evidence_text": "Fisher direct search matched \"Lithium tri-sec-butylborohydride, 1M solution in THF, AcroSeal™, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/lithium-tri-sec-butylborohydride-1m-solution-thf-acroseal-thermo-scientific/AC176458000",
+  "fetched_at": "2026-03-29T09:15:39.461776+00:00",
+  "flash_point_c": 17.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H250",
+    "H260",
+    "H314",
+    "H318",
+    "H335"
+  ],
+  "handling_notes": [
+    "GHS P Statement Keep away from heat/sparks/open flames/hot surfaces. - No smoking. IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with water/shower. Handle under inert gas. Protect from moisture"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "LiB[CH(CH 3 )C 2 H 5 ] 3 H",
+  "molecular_weight": 190.11,
+  "name": "l-selectride",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "800 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC176458000"
+    }
+  ],
+  "package_sizes": [
+    "800 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC176458000",
+  "product_title": "Lithium tri-sec-butylborohydride, 1M solution in THF, AcroSeal™, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/lithium-tri-sec-butylborohydride-1m-solution-thf-acroseal-thermo-scientific/AC176458000",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac176458000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac176458000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a molar formulation",
+    "product title indicates a solvent-borne formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:lithium tri-sec-butylborohydride",
+  "supplier_search_variant": "lithium tri-sec-butylborohydride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/23664288"
+}

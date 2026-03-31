@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 153.0,
+  "capture_confidence": 0.82,
+  "cas_number": "68-12-2",
+  "cid": 6228,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.944,
+  "evidence_text": "Fisher direct search matched \"N,N-Dimethylformamide, ACS, 99.8+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/n-n-dimethylformamide-acs-99-8-thermo-scientific-1/AA39117M6",
+  "exposure_limits": {
+    "osha_pel": "10",
+    "osha_pel_ceiling": "30"
+  },
+  "fetched_at": "2026-03-26T06:39:10.121301+00:00",
+  "flash_point_c": 57.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H312+H332",
+    "H319",
+    "H335",
+    "H336",
+    "H350",
+    "H360D",
+    "H360",
+    "H312",
+    "H332"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P201-P202-P210-P233-P235-P240-P241-P242-P243-P260-P264b-P271-P280-P281-P303+P361+P353-P304+P340-P305+P351+P338-P308+P313-P312-P363-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: III; Proper Shipping Name: N,N-DIMETHYLFORMAMIDE"
+  ],
+  "ld50_oral_rat_mg_kg": 2800000.0,
+  "molecular_weight": 73.09,
+  "name": "dimethylformamide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 x 4 L",
+      "product_code": "AA39117M6"
+    },
+    {
+      "package_size": "4 L",
+      "product_code": "AA39117K7"
+    }
+  ],
+  "package_sizes": [
+    "4 x 4 L",
+    "4 L"
+  ],
+  "product_code": "AA39117M6",
+  "product_title": "N,N-Dimethylformamide, ACS, 99.8+%",
+  "product_url": "https://www.fishersci.com/shop/products/n-n-dimethylformamide-acs-99-8-thermo-scientific-1/AA39117M6",
+  "purity": "≥99.8%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa39117m6.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa39117m6.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:N,N-dimethylformamide",
+  "supplier_search_variant": "N,N-dimethylformamide",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "III",
+  "transport_shipping_name": "N,N-DIMETHYLFORMAMIDE",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6228"
+}

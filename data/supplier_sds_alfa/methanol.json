@@ -1,0 +1,88 @@
+{
+  "boiling_point_c": 64.7,
+  "capture_confidence": 0.82,
+  "cas_number": "67-56-1",
+  "cid": 887,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.791,
+  "evidence_text": "Fisher direct search matched \"Methanol, anhydrous, 99.9%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/methanol-anhydrous-99-9-thermo-scientific/AA41467K7",
+  "exposure_limits": {
+    "osha_pel": "200 ppm"
+  },
+  "fetched_at": "2026-03-26T06:35:51.630691+00:00",
+  "flash_point_c": 11.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H301+H311",
+    "H331",
+    "H370",
+    "H372"
+  ],
+  "handling_notes": [
+    "P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280-P301+P310-P303+P361+P353-P304+P340-P307+P311-P311-P312-P330-P363-P370+P378q-P501c",
+    "Hazard Class: 3; Packaging Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": 5628000.0,
+  "molecular_weight": 32.04,
+  "name": "methanol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "product_code": "AA41467K7"
+    },
+    {
+      "package_size": "250 mL",
+      "product_code": "AA41467AK"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AA41467K2"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "250 mL",
+    "1 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA41467K7",
+  "product_title": "Methanol, anhydrous, 99.9%",
+  "product_url": "https://www.fishersci.com/shop/products/methanol-anhydrous-99-9-thermo-scientific/AA41467K7",
+  "purity": "99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa41467k7.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa41467k7.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:methanol",
+  "supplier_search_variant": "methanol",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/887"
+}

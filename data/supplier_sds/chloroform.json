@@ -1,8 +1,13 @@
 {
-  "name": "chloroform",
-  "supplier": "pubchem",
+  "boiling_point_c": 61.12,
   "cas_number": "67-66-3",
   "cid": 6212,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "fetched_at": "2026-03-26T06:37:12.348744+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H302",
     "H315",
@@ -15,10 +20,6 @@
     "H373",
     "H318"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 2180000.0,
-  "storage_class": null,
   "handling_notes": [
     "Store only in original container. Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Ventilation along the floor. Store in an area without drain or sewer access.",
     "Fresh air, rest. Artificial respiration may be needed. Refer for medical attention.",
@@ -36,11 +37,50 @@
     "5. Wash exposed skin areas thoroughly with water.",
     "6. Obtain authorization and/or further instructions from the local hospital for performance of other invasive procedures."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6212",
-  "fetched_at": "2026-03-26T06:37:12.348744+00:00",
-  "exposure_limits": {
-    "osha_pel": "2 ppm"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 61.12
+  "iupac_name": "chloroform",
+  "ld50_oral_rat_mg_kg": 2180000.0,
+  "name": "chloroform",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "Trichloromethane",
+    "Trichlormethan",
+    "Trichloroform",
+    "Formyl trichloride",
+    "Methane, trichloro-",
+    "Methenyl trichloride",
+    "Methyl trichloride",
+    "Methane trichloride",
+    "Chloroforme",
+    "R 20 (Refrigerant)",
+    "Triclorometano",
+    "Cloroformio"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Trichloromethane",
+    "Trichlormethan",
+    "Trichloroform",
+    "Formyl trichloride",
+    "Methane, trichloro-",
+    "Methenyl trichloride",
+    "Methyl trichloride",
+    "Methane trichloride",
+    "Chloroforme",
+    "R 20 (Refrigerant)",
+    "Triclorometano",
+    "Cloroformio",
+    "Trichloormethaan",
+    "Freon 20",
+    "1,1,1-Trichloromethane",
+    "Methenyl chloride",
+    "RCRA waste number U044",
+    "NCI-C02686",
+    "Chloroformum",
+    "Chloroform bp"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6212"
 }

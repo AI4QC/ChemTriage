@@ -1,0 +1,95 @@
+{
+  "boiling_point_c": 117.9,
+  "capture_confidence": 0.82,
+  "cas_number": "64-19-7",
+  "cid": 176,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:57:59Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.048,
+  "evidence_text": "Fisher direct search matched \"Acetic acid, 99.7+%, ACS reagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/acetic-acid-99-7-acs-reagent-thermo-scientific/AC423220025",
+  "exposure_limits": {
+    "osha_pel": "10",
+    "osha_pel_ceiling": "25"
+  },
+  "fetched_at": "2026-03-26T06:39:38.435307+00:00",
+  "flash_point_c": 39.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H314",
+    "H318",
+    "H312",
+    "H370",
+    "H303",
+    "H334",
+    "H371"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. Immediately call a POISON CENTER or doctor/physician. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing."
+  ],
+  "ld50_oral_rat_mg_kg": 3530.0,
+  "molecular_formula": "CH 3 COOH",
+  "molecular_weight": 60.05,
+  "name": "acetic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "2.5 L",
+      "packaging": "Glass Bottle",
+      "product_code": "AC423220025"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "AC423225000"
+    },
+    {
+      "package_size": "10 L",
+      "packaging": "Plastic drum",
+      "product_code": "AC423220100"
+    }
+  ],
+  "package_sizes": [
+    "2.5 L",
+    "500 mL",
+    "10 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC423220025",
+  "product_title": "Acetic acid, 99.7+%, ACS reagent",
+  "product_url": "https://www.fishersci.com/shop/products/acetic-acid-99-7-acs-reagent-thermo-scientific/AC423220025",
+  "purity": "≥99.70%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac423220025.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac423220025.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:acetic acid",
+  "supplier_search_variant": "acetic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/176"
+}

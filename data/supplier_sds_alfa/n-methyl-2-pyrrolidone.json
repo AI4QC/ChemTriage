@@ -1,0 +1,95 @@
+{
+  "boiling_point_c": 204.0,
+  "capture_confidence": 0.833,
+  "cas_number": "872-50-4",
+  "cid": 13387,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.033,
+  "evidence_text": "Fisher direct search matched \"1-Methyl-2-pyrrolidinone, ACS grade, 99.0+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/1-methyl-2-pyrrolidinone-acs-grade-99-0-thermo-scientific/AA43894K2",
+  "fetched_at": "2026-03-29T09:09:09.185356+00:00",
+  "flash_point_c": 86.0,
+  "ghs_hazard_codes": [
+    "H227",
+    "H315",
+    "H319",
+    "H335",
+    "H360D",
+    "H373"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P201-P202-P210-P235-P260-P264b-P271-P280i-P281-P302+P352-P304+P340-P305+P351+P338-P308+P313-P332+P313-P362-P370+P378q-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": 3914.0,
+  "molecular_weight": 99.13,
+  "name": "n-methyl-2-pyrrolidone",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "product_code": "AA43894K2"
+    },
+    {
+      "package_size": "500 mL",
+      "product_code": "AA43894AP"
+    },
+    {
+      "package_size": "4 x 1 L",
+      "product_code": "AA43894M1"
+    },
+    {
+      "package_size": "4 L",
+      "product_code": "AA43894K7"
+    },
+    {
+      "package_size": "4 x 4 L",
+      "product_code": "AA43894M6"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "500 mL",
+    "4 x 1 L",
+    "4 L",
+    "4 x 4 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA43894K2",
+  "product_title": "1-Methyl-2-pyrrolidinone, ACS grade, 99.0+%",
+  "product_url": "https://www.fishersci.com/shop/products/1-methyl-2-pyrrolidinone-acs-grade-99-0-thermo-scientific/AA43894K2",
+  "purity": ">99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa43894k2.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa43894k2.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Nitrogen",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:1-methyl-2-pyrrolidinone",
+  "supplier_search_variant": "1-methyl-2-pyrrolidinone",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/13387"
+}

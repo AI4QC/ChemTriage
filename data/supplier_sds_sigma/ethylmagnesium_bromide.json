@@ -1,0 +1,81 @@
+{
+  "capture_confidence": 0.469,
+  "cas_number": "925-90-6",
+  "cid": 101914,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:58Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.01,
+  "evidence_text": "Sigma search matched \"Ethylmagnesiumbromide 1.0 M tetrahydrofuran 925-90-6\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/364673",
+  "fetched_at": "2026-03-26T06:50:38.106941+00:00",
+  "flash_point_c": -5.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS08",
+    "GHS05",
+    "GHS07"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C2H5BrMg",
+  "molecular_weight": 133.27,
+  "name": "ethylmagnesium bromide",
+  "needs_review": true,
+  "package_sizes": [
+    "800 mL",
+    "4 x 25 mL",
+    "100 mL",
+    "8 L",
+    "18 L"
+  ],
+  "physical_form": "liquid",
+  "product_code": "364673",
+  "product_title": "Ethylmagnesiumbromide 1.0 M tetrahydrofuran 925-90-6",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/364673",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/364673.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/364673.html",
+  "review_reasons": [
+    "product title indicates a molar formulation"
+  ],
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/364673",
+  "sigma_search_query": "ethylmagnesium bromide Sigma-Aldrich site:sigmaaldrich.com",
+  "sigma_search_variant": "ethylmagnesium bromide",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "4.3 - Hazardous materials which set free flammable gases upon contact with water",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "364673-800ML",
+    "364673-4X25ML",
+    "364673-100ML",
+    "364673-8L",
+    "364673-18L",
+    "364673-18L-C"
+  ],
+  "synonyms": [
+    "EtMgBr solution"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/101914"
+}

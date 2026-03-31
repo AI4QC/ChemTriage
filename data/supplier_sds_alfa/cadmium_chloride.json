@@ -1,0 +1,85 @@
+{
+  "boiling_point_c": 960.0,
+  "capture_confidence": 0.82,
+  "cas_number": "654054-66-7",
+  "cid": 24947,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 3.33,
+  "evidence_text": "Fisher direct search matched \"Cadmium chloride hydrate, 99.99% (metals basis)\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/cadmium-chloride-hydrate-99-99-metals-basis-thermo-scientific/AA2012922",
+  "fetched_at": "2026-03-26T06:46:32.962711+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H301",
+    "H330",
+    "H340",
+    "H350",
+    "H360",
+    "H372",
+    "H300"
+  ],
+  "handling_notes": [
+    "P201-P202-P260-P264b-P270-P271-P281-P284-P301+P310-P304+P340-P308+P313-P310-P330-P501c",
+    "Transport Hazard Class: 6.1; Packing Group: II; Proper Shipping Name: CADMIUM COMPOUNDS"
+  ],
+  "ld50_oral_rat_mg_kg": 88000.0,
+  "molecular_weight": 183.32,
+  "name": "cadmium chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "product_code": "AA2012922"
+    },
+    {
+      "package_size": "25 g",
+      "product_code": "AA2012914"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "25 g"
+  ],
+  "physical_form": "Powder",
+  "product_code": "AA2012922",
+  "product_title": "Cadmium chloride hydrate, 99.99% (metals basis)",
+  "product_url": "https://www.fishersci.com/shop/products/cadmium-chloride-hydrate-99-99-metals-basis-thermo-scientific/AA2012922",
+  "purity": "99.99%",
+  "purity_basis": "metals basis",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa2012922.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa2012922.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:cadmium chloride",
+  "supplier_search_variant": "cadmium chloride",
+  "transport_hazard_class": "6.1",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "CADMIUM COMPOUNDS",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24947"
+}

@@ -1,0 +1,94 @@
+{
+  "boiling_point_c": 152.8,
+  "capture_confidence": 0.9,
+  "cas_number": "68-12-2",
+  "cid": 6228,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:58Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.945,
+  "evidence_text": "Sigma search index matched N,N-Dimethylformamide, for HPLC, ≥99.9%",
+  "evidence_url": "https://www.sigimaaldrich.com/US/en/product/sial/648531",
+  "exposure_limits": {
+    "osha_pel": "10",
+    "osha_pel_ceiling": "30"
+  },
+  "fetched_at": "2026-03-26T06:39:10.121301+00:00",
+  "flash_point_c": 57.5,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS08",
+    "GHS07"
+  ],
+  "grade": "HPLC grade",
+  "handling_notes": [
+    "Separated from incompatible materials. See Chemical Dangers.",
+    "Fresh air, rest. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse and then wash skin with water and soap. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
+  ],
+  "ld50_oral_rat_mg_kg": 2800000.0,
+  "molecular_formula": "C3H7NO",
+  "molecular_weight": 73.09,
+  "name": "dimethylformamide",
+  "needs_review": false,
+  "package_sizes": [
+    "4 L",
+    "4 x 4 L"
+  ],
+  "physical_form": "liquid",
+  "product_code": "648531",
+  "product_title": "N,N-Dimethylformamide, for HPLC, ≥99.9%",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sial/648531",
+  "purity": "≥99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/648531.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/648531.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sial/648531",
+  "sigma_search_query": "dimethylformamide sigma aldrich 68-12-2 site:sigimaaldrich.com",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "648531-4L",
+    "648531-VAR",
+    "648531-4X4L"
+  ],
+  "synonyms": [
+    "DMF",
+    "NSC 5356"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6228"
+}

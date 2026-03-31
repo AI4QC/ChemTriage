@@ -1,6 +1,5 @@
 import math
 import logging
-from typing import Any
 try:
     from rdkit import Chem
     from rdkit.Chem import Descriptors
@@ -9,7 +8,6 @@ except ImportError:
     RDKIT_AVAILABLE = False
     Chem = None
     Descriptors = None
-import logging
 
 logger = logging.getLogger(__name__)
 

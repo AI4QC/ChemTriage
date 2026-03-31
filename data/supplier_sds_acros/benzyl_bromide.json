@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 198.0,
+  "capture_confidence": 0.82,
+  "cas_number": "100-39-0",
+  "cid": 7498,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:07Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.43,
+  "evidence_text": "Fisher direct search matched \"Benzyl bromide, 98%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/benzyl-bromide-98-thermo-scientific/AC105871000",
+  "fetched_at": "2026-03-26T06:54:52.364955+00:00",
+  "flash_point_c": 86.0,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H335",
+    "H227"
+  ],
+  "handling_notes": [
+    "GHS P Statement IF INHALED: Remove to fresh air and keep at rest in a position comfortable for breathing. IF ON SKIN: Wash with plenty of soap and water. Wear protective gloves/protective clothing/eye protection/face protection. IF"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C 7 H 7 Br",
+  "molecular_weight": 171.04,
+  "name": "benzyl bromide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC105871000"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC105875000"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Glass bottle",
+      "product_code": "AC105870010"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "500 mL",
+    "1 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC105871000",
+  "product_title": "Benzyl bromide, 98%",
+  "product_url": "https://www.fishersci.com/shop/products/benzyl-bromide-98-thermo-scientific/AC105871000",
+  "purity": "98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac105871000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac105871000.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:benzyl bromide",
+  "supplier_search_variant": "benzyl bromide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7498"
+}

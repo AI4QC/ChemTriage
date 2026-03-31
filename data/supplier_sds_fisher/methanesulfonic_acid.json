@@ -1,0 +1,85 @@
+{
+  "boiling_point_c": 166.0,
+  "capture_confidence": 0.82,
+  "cas_number": "75-75-2",
+  "cid": 6395,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:14Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.481,
+  "evidence_text": "Fisher direct search matched \"Methanesulfonic acid, 98+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/methanesulfonic-acid-98-thermo-scientific-1/AAA1356522",
+  "fetched_at": "2026-03-26T06:52:47.461724+00:00",
+  "flash_point_c": 156.0,
+  "ghs_hazard_codes": [
+    "H290",
+    "H302+H312",
+    "H314",
+    "H335"
+  ],
+  "handling_notes": [
+    "P234-P260-P264b-P270-P271-P280-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P390-P501c",
+    "Hazard Class: 8; Packaging Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": 400.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "CH 3 SO 3 H",
+  "molecular_weight": 96.1,
+  "name": "methanesulfonic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "product_code": "AAA1356522"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AAA1356536"
+    },
+    {
+      "package_size": "2500 g",
+      "product_code": "AAA135650E"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "500 g",
+    "2500 g"
+  ],
+  "product_code": "AAA1356522",
+  "product_title": "Methanesulfonic acid, 98+%",
+  "product_url": "https://www.fishersci.com/shop/products/methanesulfonic-acid-98-thermo-scientific-1/AAA1356522",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa1356522.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa1356522.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Nitrogen",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:methanesulfonic acid",
+  "supplier_search_variant": "methanesulfonic acid",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6395"
+}

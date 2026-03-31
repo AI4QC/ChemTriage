@@ -1,0 +1,84 @@
+{
+  "boiling_point_c": 117.6,
+  "capture_confidence": 0.792,
+  "cas_number": "71-36-3, 7732-18-5, 497-19-8, 144-55-8",
+  "cid": 263,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:21Z",
+  "crawl_unavailable_sections": [
+    "safety",
+    "physchem"
+  ],
+  "density_g_ml": 0.81,
+  "evidence_text": "Fisher direct search matched \"n-Butanol, 7.5% v/v, Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/n-butanol-7-5-v-v-fisher-chemical-2/SB95754",
+  "fetched_at": "2026-03-26T06:38:20.005254+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H226",
+    "H302",
+    "H315",
+    "H318",
+    "H335",
+    "H336",
+    "H319",
+    "H372",
+    "H305",
+    "H313"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "name": "n-butanol",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Amber Glass Bottle",
+      "product_code": "SB9575-4"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Amber Glass Bottle",
+      "product_code": "SB95751"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "1 L"
+  ],
+  "product_code": "SB9575-4",
+  "product_title": "n-Butanol, 7.5% v/v, Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/n-butanol-7-5-v-v-fisher-chemical-2/SB95754",
+  "purity": "7.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/sb9575-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/sb9575-4.html",
+  "review_reasons": [
+    "listed concentration is dilute (7.5%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "Gray",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:n-butanol",
+  "supplier_search_variant": "n-butanol",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/263"
+}

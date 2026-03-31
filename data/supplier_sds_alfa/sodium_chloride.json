@@ -1,0 +1,84 @@
+{
+  "boiling_point_c": 1413.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7647-14-5",
+  "cid": 5234,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:45Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 2.165,
+  "evidence_text": "Fisher direct search matched \"Sodium chloride, ACS, 99.0% min\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-chloride-acs-99-0-min-thermo-scientific/AA12314A3",
+  "fetched_at": "2026-03-26T06:41:18.055730+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H318",
+    "H412",
+    "H319"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "Bacteriostatic sodium chloride injections should be protected from freezing.",
+    "Keep container tightly closed in a dry and well-ventilated place."
+  ],
+  "ld50_oral_rat_mg_kg": 3000000.0,
+  "molecular_weight": 58.44,
+  "name": "sodium chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "2 kg",
+      "product_code": "AA12314A3"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AA1231436"
+    },
+    {
+      "package_size": "10 kg",
+      "product_code": "AA12314A9"
+    }
+  ],
+  "package_sizes": [
+    "2 kg",
+    "500 g",
+    "10 kg"
+  ],
+  "physical_form": "Crystalline",
+  "product_code": "AA12314A3",
+  "product_title": "Sodium chloride, ACS, 99.0% min",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-chloride-acs-99-0-min-thermo-scientific/AA12314A3",
+  "purity": "≥99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa12314a3.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa12314a3.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Nitrogen",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:sodium chloride",
+  "supplier_search_variant": "sodium chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5234"
+}

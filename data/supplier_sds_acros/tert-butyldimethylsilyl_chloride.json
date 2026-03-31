@@ -1,0 +1,78 @@
+{
+  "boiling_point_c": 110.0,
+  "capture_confidence": 0.875,
+  "cas_number": "18162-48-6",
+  "cid": 28928,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:28Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 0.866,
+  "evidence_text": "Fisher direct search matched \"tert-Butyldimethylsilyl chloride, 50 wt.% solution in toluene, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/tert-butyldimethylsilyl-chloride-50-wt-solution-toluene-acroseal-thermo-scientific/AC433111000",
+  "fetched_at": "2026-03-26T06:51:17.028636+00:00",
+  "flash_point_c": 4.0,
+  "ghs_hazard_codes": [
+    "H228",
+    "H314",
+    "H318",
+    "H335",
+    "H411"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C 6 H 15 ClSi",
+  "molecular_weight": 150.72,
+  "name": "tert-butyldimethylsilyl chloride",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC433111000"
+    }
+  ],
+  "package_sizes": [
+    "100 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC433111000",
+  "product_title": "tert-Butyldimethylsilyl chloride, 50 wt.% solution in toluene, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/tert-butyldimethylsilyl-chloride-50-wt-solution-toluene-acroseal-thermo-scientific/AC433111000",
+  "purity": "50%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac433111000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac433111000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a solvent-borne formulation",
+    "listed concentration is a concentration-specific formulation (50%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:tert-butyldimethylsilyl chloride",
+  "supplier_search_variant": "tert-butyldimethylsilyl chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/28928"
+}

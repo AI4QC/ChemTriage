@@ -1,0 +1,87 @@
+{
+  "capture_confidence": 0.469,
+  "cas_number": "937-14-4",
+  "cid": 70297,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:00Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.56,
+  "evidence_text": "Sigma search matched \"3-Chloroperbenzoic acid MCPBA\"",
+  "evidence_url": "https://www.sigmaaldrich.com/RU/en/product/aldrich/273031",
+  "fetched_at": "2026-03-29T09:13:05.537858+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS05",
+    "GHS07",
+    "GHS09"
+  ],
+  "handling_notes": [
+    "Excerpt from ERG Guide 145 [Organic Peroxides (Heat and Contamination Sensitive)]:",
+    "ELIMINATE all ignition sources (no smoking, flares, sparks or flames) from immediate area. Keep combustibles (wood, paper, oil, etc.) away from spilled material. Do not touch damaged containers or spilled material unless wearing appropriate protective clothing. Keep substance wet using water spray. Stop leak if you can do it without risk.",
+    "SMALL SPILL: Pick up with inert, damp, non-combustible material using clean, non-sparking tools and place into loosely covered plastic containers for later disposal.",
+    "LARGE SPILL: Wet down with water and dike for later disposal. Prevent entry into waterways, sewers, basements or confined areas. DO NOT CLEAN-UP OR DISPOSE OF, EXCEPT UNDER SUPERVISION OF A SPECIALIST. (ERG, 2024)",
+    "Refer to the \"General First Aid\" section. Specific First Aid: Contaminated clothing may be a fire risk when dry. (ERG, 2024)"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C7H5ClO3",
+  "molecular_weight": 172.57,
+  "name": "m-cpba",
+  "needs_review": true,
+  "package_sizes": [
+    "100 g",
+    "10 kg",
+    "500 g",
+    "25 g",
+    "1 kg"
+  ],
+  "physical_form": "solid",
+  "product_code": "273031",
+  "product_title": "3-Chloroperbenzoic acid MCPBA",
+  "product_url": "https://www.sigmaaldrich.com/RU/en/product/aldrich/273031",
+  "purity": "≤77%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/273031.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/273031.html",
+  "sds_url": "https://www.sigmaaldrich.com/RU/en/sds/aldrich/273031",
+  "sigma_search_query": "mCPBA Sigma-Aldrich site:sigmaaldrich.com",
+  "sigma_search_variant": "mCPBA",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "5.2 - Organic peroxides and self-reacting hazardous materials",
+  "storage_temp": "2-8°C",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "273031-100G",
+    "273031-10KG",
+    "273031-500G",
+    "273031-25G",
+    "273031-1KG"
+  ],
+  "synonyms": [
+    "meta -Chloroperbenzoic acid",
+    "3-Chloroperoxybenzoic acid",
+    "MCPBA"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/70297"
+}

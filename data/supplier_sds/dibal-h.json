@@ -1,18 +1,20 @@
 {
-  "name": "dibal-h",
-  "supplier": "pubchem",
+  "boiling_point_c": 105.0,
   "cas_number": "1191-15-7",
   "cid": 14487,
+  "commercially_available": true,
+  "density_g_ml": 0.798,
+  "exposure_limits": {
+    "osha_pel": "2 mg/cu m"
+  },
+  "fetched_at": "2026-03-29T09:15:15.548828+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H250",
     "H260",
     "H314",
     "H318"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Extremely reactive with air, moisture and compounds containing active hydrogen and therefore must be kept under a blanket of inert gas. /Aluminum alkyls/",
     "In general, materials ... toxic as stored or which can decompose into toxic components ... Should be stored in cool ... ventilated place, out of ... sun, away from ... fire hazard ... be periodically inspected and monitored. Incompatible materials should be isolated ...",
@@ -20,12 +22,50 @@
     "Must be stored in an inert atmosphere; sensitive to oxidation and hydrolysis in air. /Trialkylaluminums/",
     "Separate from air, water, halocarbons, alcohols. Store in a cool, dry, well-ventilated location. Outside or detached storage is preferred. Inside storage should be in a standard flammable liquid storage warehouse, room, or cabinet. /Aluminum alkyls/"
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14487",
-  "fetched_at": "2026-03-29T09:15:15.548828+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "2 mg/cu m"
-  },
-  "boiling_point_c": 105.0,
-  "density_g_ml": 0.798
+  "iupac_name": "bis(2-methylpropyl)alumane",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "dibal-h",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "bis(2-methylpropyl)alumane",
+    "Diisobutylhydroaluminum",
+    "Al-Diisobutyl",
+    "Al-Alchili",
+    "Diisobutylaluminum",
+    "Hydrodiisobutylaluminum",
+    "Bis(isobutyl)hydroaluminum",
+    "Aluminum, diisobutylhydro-",
+    "Aluminum, hydrodiisobutyl-",
+    "Hydrobis(2-methylpropyl)aluminum",
+    "DIBALH cpd",
+    "RefChem:134038"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "bis(2-methylpropyl)alumane",
+    "Diisobutylhydroaluminum",
+    "Al-Diisobutyl",
+    "Al-Alchili",
+    "Diisobutylaluminum",
+    "Hydrodiisobutylaluminum",
+    "Bis(isobutyl)hydroaluminum",
+    "Aluminum, diisobutylhydro-",
+    "Aluminum, hydrodiisobutyl-",
+    "Hydrobis(2-methylpropyl)aluminum",
+    "DIBALH cpd",
+    "RefChem:134038",
+    "Aluminium, hydrobis(2-methylpropyl)-",
+    "Aluminum, hydrobis(2-methylpropyl)-",
+    "DIIsobutylaluminium hydride",
+    "Diisobutylaluminum hydride",
+    "iBu2AlH",
+    "(iBu)2AlH",
+    "Al-Alchili [Italian]",
+    "hydrido(diisobutyl)aluminum"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14487"
 }

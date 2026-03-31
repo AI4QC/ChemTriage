@@ -11,15 +11,12 @@ from __future__ import annotations
 import logging
 import threading
 from concurrent.futures import Future
-from dataclasses import dataclass, field
-from typing import Any
+from dataclasses import dataclass
 from chemconsensus.errors import failure_registry, FailureEvent
-from chemconsensus.config import Config
 
 from chemconsensus.tools.pubchem import (
     CompoundInfo,
     PhysicalProperties,
-    PubChemError,
     ToxicityData,
     get_compound_by_name,
     get_physical_properties,

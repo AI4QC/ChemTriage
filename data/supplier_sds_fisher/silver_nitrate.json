@@ -1,0 +1,94 @@
+{
+  "active_metal": "silver",
+  "boiling_point_c": 444.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7761-88-8",
+  "cid": 24470,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:52Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 4.352,
+  "evidence_text": "Fisher direct search matched \"Silver Nitrate (Crystalline/Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/silver-nitrate-crystalline-certified-acs-fisher-chemical-3/S181500",
+  "fetched_at": "2026-03-26T06:48:14.343716+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H272",
+    "H314",
+    "H400",
+    "H410",
+    "H290",
+    "H318",
+    "H360",
+    "H300",
+    "H302",
+    "H335"
+  ],
+  "grade": "Certified ACS",
+  "handling_notes": [
+    "DOT Class 5.1: Oxidizer"
+  ],
+  "ld50_oral_rat_mg_kg": 50000.0,
+  "molecular_weight": 169.87,
+  "name": "silver nitrate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Glass Bottle",
+      "product_code": "S181-500"
+    },
+    {
+      "package_size": "25 g",
+      "packaging": "Glass Bottle",
+      "product_code": "S181-25"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Glass Bottle",
+      "product_code": "S181-100"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "25 g",
+    "100 g"
+  ],
+  "physical_form": "Solid",
+  "product_code": "S181-500",
+  "product_title": "Silver Nitrate (Crystalline/Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/silver-nitrate-crystalline-certified-acs-fisher-chemical-3/S181500",
+  "purity": "≥99.7%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/s181-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/s181-500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Yellow",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:silver nitrate",
+  "supplier_search_variant": "silver nitrate",
+  "transport_hazard_class": "5.1",
+  "transport_hazard_name": "Oxidizer",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24470"
+}

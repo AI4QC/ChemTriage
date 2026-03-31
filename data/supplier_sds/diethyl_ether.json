@@ -1,8 +1,14 @@
 {
-  "name": "diethyl ether",
-  "supplier": "pubchem",
+  "boiling_point_c": 34.6,
   "cas_number": "60-29-7",
   "cid": 3283,
+  "commercially_available": true,
+  "density_g_ml": 0.7,
+  "exposure_limits": {
+    "osha_pel": "400 ppm"
+  },
+  "fetched_at": "2026-03-26T06:37:16.135396+00:00",
+  "flash_point_c": -45.0,
   "ghs_hazard_codes": [
     "H224",
     "H302",
@@ -14,10 +20,6 @@
     "H305",
     "H316"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -45.0,
-  "ld50_oral_rat_mg_kg": 1213000.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from oxidants and other incompatible materials. See Chemical Dangers. Cool. Keep in the dark. Store only if stabilized.  Ventilation along the floor.",
     "Fresh air, rest. Artificial respiration may be needed. Refer immediately for medical attention.",
@@ -35,12 +37,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3283",
-  "fetched_at": "2026-03-26T06:37:16.135396+00:00",
-  "exposure_limits": {
-    "osha_pel": "400 ppm"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 34.6,
-  "density_g_ml": 0.7
+  "iupac_name": "ethoxyethane",
+  "ld50_oral_rat_mg_kg": 1213000.0,
+  "name": "diethyl ether",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "ethoxyethane",
+    "ether",
+    "Ethyl ether",
+    "Ethyl oxide",
+    "Pronarcol",
+    "Diethyl oxide",
+    "Aether",
+    "Anesthetic ether",
+    "Anaesthetic ether",
+    "Solvent ether",
+    "3-Oxapentane",
+    "Ether, ethyl"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "ether",
+    "Ethyl ether",
+    "Ethoxyethane",
+    "Ethyl oxide",
+    "Pronarcol",
+    "Diethyl oxide",
+    "Aether",
+    "Anesthetic ether",
+    "Anaesthetic ether",
+    "Solvent ether",
+    "3-Oxapentane",
+    "Ether, ethyl",
+    "Diaethylaether",
+    "Dwuetylowy eter",
+    "Etere etilico",
+    "Ether ethylique",
+    "Anesthesia ether",
+    "Oxyde d'ethyle",
+    "1,1'-Oxybisethane",
+    "Ethane, 1,1'-oxybis-"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3283"
 }

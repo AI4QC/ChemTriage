@@ -1,0 +1,92 @@
+{
+  "boiling_point_c": 129.0,
+  "capture_confidence": 0.82,
+  "cas_number": "110-91-8",
+  "cid": 8083,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:20Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.007,
+  "evidence_text": "Fisher direct search matched \"Morpholine, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/morpholine-99-thermo-scientific/AAA1035522",
+  "exposure_limits": {
+    "osha_pel": "20 ppm"
+  },
+  "fetched_at": "2026-03-29T09:24:05.682676+00:00",
+  "flash_point_c": 35.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H302",
+    "H311+H331",
+    "H314",
+    "H335",
+    "H373",
+    "H312",
+    "H332"
+  ],
+  "handling_notes": [
+    "P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P370+P378q-P501c",
+    "Transport Hazard Class: 8; Packing Group: I; Proper Shipping Name: MORPHOLINE"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 87.12,
+  "name": "morpholine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "product_code": "AAA1035522"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AAA1035536"
+    },
+    {
+      "package_size": "2500 g",
+      "product_code": "AAA103550E"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "500 g",
+    "2500 g"
+  ],
+  "product_code": "AAA1035522",
+  "product_title": "Morpholine, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/morpholine-99-thermo-scientific/AAA1035522",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa1035522.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa1035522.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:morpholine",
+  "supplier_search_variant": "morpholine",
+  "transport_hazard_class": "8",
+  "transport_packing_group": "I",
+  "transport_shipping_name": "MORPHOLINE",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8083"
+}

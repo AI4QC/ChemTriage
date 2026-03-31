@@ -1,0 +1,87 @@
+{
+  "boiling_point_c": 1497.0,
+  "capture_confidence": 0.82,
+  "cas_number": "143-33-9",
+  "cid": 8929,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:20Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.6,
+  "evidence_text": "Fisher direct search matched \"Sodium cyanide, 98+%, extra pure, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-cyanide-98-extra-pure-thermo-scientific/AC370310050",
+  "fetched_at": "2026-03-26T06:54:59.933344+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H290",
+    "H300",
+    "H310",
+    "H330",
+    "H315",
+    "H318",
+    "H319",
+    "H372",
+    "H400",
+    "H410"
+  ],
+  "grade": "Extra Pure",
+  "handling_notes": [
+    "GHS P Statement Absorb spillage to prevent material damage. Wear protective gloves/protective clothing. Rinse mouth. IF ON SKIN: Gently wash with plenty of soap and water. IF INHALED: Remove to fresh air and keep at rest in a p"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "NaCN",
+  "molecular_weight": 49.0,
+  "name": "sodium cyanide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "5 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC370310050"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC370310010"
+    }
+  ],
+  "package_sizes": [
+    "5 g",
+    "1 kg"
+  ],
+  "physical_form": "Crystals",
+  "product_code": "AC370310050",
+  "product_title": "Sodium cyanide, 98+%, extra pure, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-cyanide-98-extra-pure-thermo-scientific/AC370310050",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac370310050.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac370310050.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Poison Room",
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:sodium cyanide",
+  "supplier_search_variant": "sodium cyanide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8929"
+}

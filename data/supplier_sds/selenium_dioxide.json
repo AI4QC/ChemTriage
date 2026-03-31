@@ -1,8 +1,10 @@
 {
-  "name": "selenium dioxide",
-  "supplier": "pubchem",
   "cas_number": "7446-08-4",
   "cid": 24007,
+  "commercially_available": true,
+  "density_g_ml": 3.95,
+  "fetched_at": "2026-03-29T09:14:23.190942+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H301",
     "H314",
@@ -15,10 +17,6 @@
     "H370",
     "H372"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 48.0,
-  "storage_class": null,
   "handling_notes": [
     "Separated from food and feedstuffs. Dry.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
@@ -31,8 +29,50 @@
     "EYES: flush immediately and thoroughly with water.",
     "SKIN: flush with water. (USCG, 1999)"
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24007",
-  "fetched_at": "2026-03-29T09:14:23.190942+00:00",
-  "commercially_available": true,
-  "density_g_ml": 3.95
+  "iupac_name": "selenium dioxide",
+  "ld50_oral_rat_mg_kg": 48.0,
+  "name": "selenium dioxide",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:30Z",
+  "name_hints": [
+    "Selenious anhydride",
+    "Selenium oxide (SeO2)",
+    "Selenium dioxide dimer",
+    "Selenous acid anhydride",
+    "Selenium(IV) dioxide (1:2)",
+    "Selenium oxide (Se2O4)",
+    "Selenium oxide (1:2)",
+    "9N3UK29E57",
+    "NSC-56753",
+    "Oxide, Selenium",
+    "(oxo-lambda4-selanylidene)oxidane",
+    "RefChem:389275"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Selenious anhydride",
+    "Selenium oxide (SeO2)",
+    "Selenium dioxide dimer",
+    "Selenous acid anhydride",
+    "Selenium(IV) dioxide (1:2)",
+    "Selenium oxide (Se2O4)",
+    "Selenium oxide (1:2)",
+    "9N3UK29E57",
+    "NSC-56753",
+    "Oxide, Selenium",
+    "(oxo-lambda4-selanylidene)oxidane",
+    "RefChem:389275",
+    "Dioxide, Selenium",
+    "Selenium(IV) oxide",
+    "Selenium oxide",
+    "Oxoselane oxide",
+    "RCRA waste number U204",
+    "NSC 56753",
+    "SELENIUM (IV) OXIDE",
+    "Seleniumdioxide"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24007"
 }

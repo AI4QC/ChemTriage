@@ -1,0 +1,86 @@
+{
+  "active_metal": "palladium",
+  "boiling_point_c": 2963.0,
+  "capture_confidence": 0.82,
+  "cas_number": "5-3-7440",
+  "cid": 23938,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [
+    "physchem"
+  ],
+  "evidence_text": "Fisher direct search matched \"Palladium, 10% on carbon, Type 487, dry\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/palladium-10-carbon-type-487-dry-thermo-scientific/AAA1201209",
+  "fetched_at": "2026-03-26T06:48:38.770096+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H228"
+  ],
+  "handling_notes": [
+    "P210-P240-P241-P280-P370+P378q",
+    "Transport Hazard Class: 4.1; Packing Group: III; Proper Shipping Name: FLAMMABLE SOLIDS, ORGANIC, N.O.S."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "metal_content_percent": "10%",
+  "name": "palladium on carbon",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "10 g",
+      "product_code": "AAA1201209"
+    },
+    {
+      "package_size": "2 g",
+      "product_code": "AAA1201204"
+    },
+    {
+      "package_size": "50 g",
+      "product_code": "AAA1201218"
+    }
+  ],
+  "package_sizes": [
+    "10 g",
+    "2 g",
+    "50 g"
+  ],
+  "product_code": "AAA1201209",
+  "product_title": "Palladium, 10% on carbon, Type 487, dry",
+  "product_url": "https://www.fishersci.com/shop/products/palladium-10-carbon-type-487-dry-thermo-scientific/AAA1201209",
+  "purity": "10%",
+  "purity_basis": "supported catalyst loading",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1201209.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1201209.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:palladium, 10% on carbon",
+  "supplier_search_variant": "palladium, 10% on carbon",
+  "support_material": "carbon",
+  "supported_catalyst": true,
+  "transport_hazard_class": "4.1",
+  "transport_packing_group": "III",
+  "transport_shipping_name": "FLAMMABLE SOLIDS, ORGANIC, N.O.S",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/23938"
+}

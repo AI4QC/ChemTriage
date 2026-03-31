@@ -1,0 +1,99 @@
+{
+  "boiling_point_c": 167.0,
+  "capture_confidence": 0.82,
+  "cas_number": "75-75-2",
+  "cid": 6395,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:47Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.481,
+  "evidence_text": "Fisher direct search matched \"Methanesulfonic acid, 99%, extra pure\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/methanesulfonic-acid-99-extra-pure-thermo-scientific/AC125612500",
+  "fetched_at": "2026-03-26T06:52:47.461724+00:00",
+  "flash_point_c": 189.0,
+  "ghs_hazard_codes": [
+    "H314",
+    "H290",
+    "H302",
+    "H312",
+    "H318",
+    "H335",
+    "H301",
+    "H332",
+    "H361"
+  ],
+  "grade": "Extra Pure",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. Remove/Take off immediately all contaminated clothing. IF ON SKIN: Gently wash with plenty of soap and water. IF SWALLOWED: rinse mouth. D"
+  ],
+  "ld50_oral_rat_mg_kg": 400.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "CH 3 SO 3 H",
+  "molecular_weight": 96.1,
+  "name": "methanesulfonic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "250 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC125612500"
+    },
+    {
+      "package_size": "5 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC125610050"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Glass bottle",
+      "product_code": "AC125610010"
+    },
+    {
+      "package_size": "5 L",
+      "packaging": "Plastic drum",
+      "product_code": "AC125610051"
+    }
+  ],
+  "package_sizes": [
+    "250 mL",
+    "5 mL",
+    "1 L",
+    "5 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC125612500",
+  "product_title": "Methanesulfonic acid, 99%, extra pure",
+  "product_url": "https://www.fishersci.com/shop/products/methanesulfonic-acid-99-extra-pure-thermo-scientific/AC125612500",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac125612500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac125612500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:methanesulfonic acid",
+  "supplier_search_variant": "methanesulfonic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6395"
+}

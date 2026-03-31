@@ -1,8 +1,14 @@
 {
-  "name": "hydrogen peroxide",
-  "supplier": "pubchem",
+  "boiling_point_c": 150.2,
   "cas_number": "7722-84-1",
   "cid": 784,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "1",
+    "osha_pel_ceiling": "1.4"
+  },
+  "fetched_at": "2026-03-26T06:40:50.312758+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H271",
     "H302",
@@ -15,10 +21,6 @@
     "H330",
     "H331"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 1049.0,
-  "storage_class": null,
   "handling_notes": [
     "Store in an area without drain or sewer access. Separated from food and feedstuffs. See Chemical Dangers. Cool. Keep in the dark. Store in vented containers. Store only if stabilized.",
     "Fresh air, rest. Half-upright position. Refer immediately for medical attention.",
@@ -36,13 +38,51 @@
     "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
     "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/784",
-  "fetched_at": "2026-03-26T06:40:50.312758+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "1",
-    "osha_pel_ceiling": "1.4"
-  },
+  "iupac_name": "hydrogen peroxide",
+  "ld50_oral_rat_mg_kg": 1049.0,
   "ld50_source": "oral_rat",
-  "boiling_point_c": 150.2
+  "name": "hydrogen peroxide",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "oxydol",
+    "perhydrol",
+    "Superoxol",
+    "Interox",
+    "Hydrogen dioxide",
+    "Inhibine",
+    "Peroxaan",
+    "Albone",
+    "Hioxyl",
+    "Kastone",
+    "Albone 35",
+    "Albone DS"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "oxydol",
+    "perhydrol",
+    "Superoxol",
+    "Interox",
+    "Hydrogen dioxide",
+    "Inhibine",
+    "Peroxaan",
+    "Albone",
+    "Hioxyl",
+    "Kastone",
+    "Albone 35",
+    "Albone DS",
+    "Dihydrogen dioxide",
+    "T-Stuff",
+    "Elawox",
+    "Lensept",
+    "Perone",
+    "Albone 35CG",
+    "Albone 50",
+    "Albone 50CG"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/784"
 }

@@ -1,8 +1,14 @@
 {
-  "name": "pentane",
-  "supplier": "pubchem",
+  "boiling_point_c": 36.06,
   "cas_number": "109-66-0",
   "cid": 8003,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "1000",
+    "osha_pel_ceiling": "2950"
+  },
+  "fetched_at": "2026-03-29T09:05:56.736261+00:00",
+  "flash_point_c": -49.4,
   "ghs_hazard_codes": [
     "H225",
     "H304",
@@ -13,10 +19,6 @@
     "H335",
     "H401"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -49.4,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from strong oxidants. Cool. Well closed. Store in an area without drain or sewer access. Provision to contain effluent from fire extinguishing.",
     "Fresh air, rest. Refer for medical attention.",
@@ -34,12 +36,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8003",
-  "fetched_at": "2026-03-29T09:05:56.736261+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "1000",
-    "osha_pel_ceiling": "2950"
-  },
-  "boiling_point_c": 36.06
+  "iupac_name": "pentane",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "pentane",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "n-Pentane",
+    "Pentan",
+    "Skellysolve A",
+    "Pentanen",
+    "Pentani",
+    "Amyl hydride",
+    "Tetrafume",
+    "Tetrakil",
+    "Tetraspot",
+    "4FEX897A91",
+    "NSC-72415",
+    "CHEBI:37830"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "n-Pentane",
+    "Pentan",
+    "Skellysolve A",
+    "Pentanen",
+    "Pentani",
+    "Amyl hydride",
+    "Tetrafume",
+    "Tetrakil",
+    "Tetraspot",
+    "4FEX897A91",
+    "NSC-72415",
+    "CHEBI:37830",
+    "RefChem:6667",
+    "NSC 72415",
+    "NCGC00091116-01",
+    "Pentanes",
+    "Pentan [Polish]",
+    "Pentanen [Dutch]",
+    "Pentani [Italian]",
+    "Caswell No. 642AA"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8003"
 }

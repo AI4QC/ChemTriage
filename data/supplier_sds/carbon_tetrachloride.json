@@ -1,8 +1,13 @@
 {
-  "name": "carbon tetrachloride",
-  "supplier": "pubchem",
+  "boiling_point_c": 76.7,
   "cas_number": "56-23-5",
   "cid": 5943,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "fetched_at": "2026-03-29T09:06:36.371282+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H301",
     "H311",
@@ -15,10 +20,6 @@
     "H332",
     "H350"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 2800.0,
-  "storage_class": null,
   "handling_notes": [
     "Well closed. Cool. Separated from food and feedstuffs and metals. See Chemical Dangers. Ventilation along the floor. Store in an area without drain or sewer access.",
     "Remove immediately from exposure. Fresh air, rest. Artificial respiration may be needed. Refer immediately for medical attention.",
@@ -36,11 +37,50 @@
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5943",
-  "fetched_at": "2026-03-29T09:06:36.371282+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "2 ppm"
-  },
-  "boiling_point_c": 76.7
+  "iupac_name": "tetrachloromethane",
+  "ld50_oral_rat_mg_kg": 2800.0,
+  "name": "carbon tetrachloride",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "tetrachloromethane",
+    "Perchloromethane",
+    "Tetrasol",
+    "Benzinoform",
+    "Necatorine",
+    "Tetrafinol",
+    "Vermoestricid",
+    "Carbona",
+    "Univerm",
+    "Carbon tet",
+    "Methane, tetrachloro-",
+    "Methane tetrachloride"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Tetrachloromethane",
+    "Perchloromethane",
+    "Tetrasol",
+    "Benzinoform",
+    "Necatorine",
+    "Tetrafinol",
+    "Vermoestricid",
+    "Carbona",
+    "Univerm",
+    "Carbon tet",
+    "Methane, tetrachloro-",
+    "Methane tetrachloride",
+    "Flukoids",
+    "Necatorina",
+    "Tetraform",
+    "Carbon chloride",
+    "Tetrachlormethan",
+    "Tetrachloormetaan",
+    "Tetrachlorocarbon",
+    "Freon 10"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5943"
 }

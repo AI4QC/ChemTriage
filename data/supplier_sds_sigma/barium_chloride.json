@@ -1,0 +1,85 @@
+{
+  "boiling_point_c": 1560.0,
+  "capture_confidence": 0.375,
+  "cas_number": "10361-37-2",
+  "cid": 25204,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:56Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 3.856,
+  "evidence_text": "Sigma search matched \"Bariumchloride99.9 trace metals10361-37-2\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/342920",
+  "fetched_at": "2026-03-29T09:22:17.008375+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS06"
+  ],
+  "grade": "trace metals basis",
+  "handling_notes": [
+    "Separated from food and feedstuffs.",
+    "Fresh air, rest. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Induce vomiting (ONLY IN CONSCIOUS PERSONS!). Rest. Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "(General first aid procedures)",
+    "Eye: Irrigate immediately  - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "Skin: Water flush immediately  - If this chemical contacts the skin, immediately flush the contaminated skin with water. If this chemical penetrates the clothing, immediately remove the clothing and flush the skin with water. Get medical attention promptly.",
+    "Breathing: Respiratory support",
+    "Swallow: Medical attention immediately  - If this chemical has been swallowed, get medical attention immediately."
+  ],
+  "ld50_oral_rat_mg_kg": 178.0,
+  "molecular_formula": "BaCl2",
+  "molecular_weight": 208.23,
+  "name": "barium chloride",
+  "needs_review": true,
+  "package_sizes": [
+    "10 g",
+    "50 g",
+    "250 g"
+  ],
+  "physical_form": "powder",
+  "product_code": "342920",
+  "product_title": "Bariumchloride99.9 trace metals10361-37-2",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/342920",
+  "purity": "99.9% trace metals basis",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/342920.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/342920.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/342920",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ \"barium chloride\" \"10361-37-2\"",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "6.1C - Combustible acute toxic Cat.3 / toxic compounds or compounds which causing chronic effects",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "342920-10G",
+    "342920-50G",
+    "342920-250G"
+  ],
+  "synonyms": [
+    "Dichlorobarium"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/25204"
+}

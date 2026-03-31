@@ -1,0 +1,93 @@
+{
+  "boiling_point_c": 46.2,
+  "capture_confidence": 0.375,
+  "cas_number": "75-15-0",
+  "cid": 6348,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:56Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.2632,
+  "evidence_text": "Sigma search matched \"CarbondisulfideACS reagent, = 99.9 75-15-0\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigald/180173",
+  "exposure_limits": {
+    "osha_pel": "4 ppm"
+  },
+  "fetched_at": "2026-03-29T09:08:37.320217+00:00",
+  "flash_point_c": -30.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS08",
+    "GHS07"
+  ],
+  "grade": "ACS reagent",
+  "handling_notes": [
+    "Fireproof. Separated from oxidants and food and feedstuffs. Cool. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Refer for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Give nothing to drink. Refer for medical attention .",
+    "Warning: Effects may be delayed. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to carbon disulfide may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to carbon disulfide.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. Transport to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to carbon disulfide.",
+    "3. Remove contaminated clothing as soon as possible.",
+    "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes.",
+    "5. Wash exposed skin areas three times. Wash initially with soap and water follow with an alcohol wash, then wash again with soap and water."
+  ],
+  "ld50_oral_rat_mg_kg": 3188.0,
+  "molecular_formula": "CS2",
+  "molecular_weight": 76.14,
+  "name": "carbon disulfide",
+  "needs_review": true,
+  "package_sizes": [
+    "18 L",
+    "1 L",
+    "500 mL",
+    "2 L"
+  ],
+  "physical_form": "liquid",
+  "product_code": "180173",
+  "product_title": "CarbondisulfideACS reagent, = 99.9 75-15-0",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigald/180173",
+  "purity": "≥99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/180173.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/180173.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigald/180173",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ carbon disulfide Sigma-Aldrich CAS",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "180173-18L-KL",
+    "180173-1L",
+    "180173-500ML",
+    "180173-2L-PW",
+    "180173-2L"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6348"
+}

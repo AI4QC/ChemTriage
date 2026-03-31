@@ -1,0 +1,117 @@
+{
+  "boiling_point_c": 20.8,
+  "capture_confidence": null,
+  "cas_number": "75-07-0",
+  "cid": 177,
+  "commercially_available": true,
+  "condition_to_avoid": "Air Sensitive,Heat Sensitive",
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "density_g_ml": 0.78,
+  "evidence_text": null,
+  "evidence_url": null,
+  "exposure_limits": {
+    "osha_pel": "100 ppm"
+  },
+  "fetched_at": "2026-03-26T06:38:26.973259+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H331",
+    "H302",
+    "H318",
+    "H360",
+    "H371",
+    "H370",
+    "H372",
+    "H373",
+    "H317",
+    "H341",
+    "H350",
+    "H226"
+  ],
+  "handling_notes": [],
+  "hs_number": "2912.12.0000",
+  "ld50_oral_rat_mg_kg": 1930000.0,
+  "mdl_number": "MFCD00006991",
+  "molecular_formula": "C2H4O",
+  "molecular_weight": 44.05,
+  "name": "acetaldehyde",
+  "needs_review": true,
+  "offers": [
+    {
+      "availability_by_location": {
+        "Japan": "≥60",
+        "Philadelphia, PA": "2",
+        "Portland, OR": "2"
+      },
+      "currency": "USD",
+      "package_size": "10mL",
+      "price": "68.00"
+    }
+  ],
+  "package_sizes": [
+    "10mL"
+  ],
+  "physical_form": "Liquid",
+  "product_categories": [
+    "Chemistry",
+    "Synthetic Reagents",
+    "Specialty Gases [Synthetic Reagents]",
+    "Volatile Solutions",
+    "Building Blocks",
+    "Non-Heterocyclic Building Blocks",
+    "Carbonyl Compounds [Non-Heterocyclic Building Blocks]",
+    "Aldehydes [Non-Heterocyclic Building Blocks]",
+    "Aldehydes_C1-C7 [Non-Heterocyclic Building Blocks]"
+  ],
+  "product_code": "A1640",
+  "product_documents": {
+    "analytical_charts": "https://www.tcichemicals.com/US/en/p/A1640#docomentsSectionPDP",
+    "coa": "https://www.tcichemicals.com/US/en/p/A1640#docomentsSectionPDP",
+    "sds": "https://www.tcichemicals.com/US/en/p/A1640#docomentsSectionPDP",
+    "specifications": "https://www.tcichemicals.com/US/en/p/A1640#docomentsSectionPDP"
+  },
+  "product_title": "Acetaldehyde (ca . 2% in N,N-Dimethylformamide) [for Detection of Primary and Secondary Amines]",
+  "product_url": "https://www.tcichemicals.com/US/en/p/A1640",
+  "pubchem_substance_id": "87563068",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/tci/a1640.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/tci/a1640.html",
+  "reaxys_registry_number": "505984",
+  "review_reasons": [
+    "listed concentration is dilute (2%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "tci-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Refrigerated (0-10°C)",
+  "supplier": "tci",
+  "supplier_search_query": null,
+  "supplier_search_variant": null,
+  "transport_hazard_class": "3/6.1",
+  "transport_packing_group": "III",
+  "transport_un_number": "UN1992",
+  "unit_price": "68.00",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/177"
+}

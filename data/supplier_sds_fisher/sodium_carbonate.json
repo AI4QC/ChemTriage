@@ -1,0 +1,98 @@
+{
+  "boiling_point_c": 1600.0,
+  "capture_confidence": 0.82,
+  "cas_number": "497-19-8",
+  "cid": 10340,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:56Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.04,
+  "evidence_text": "Fisher direct search matched \"Sodium Carbonate Anhydrous (Powder/Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-carbonate-anhydrous-powder-certified-acs-fisher-chemical-5/S263500",
+  "fetched_at": "2026-03-26T06:42:12.112635+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H319",
+    "H318",
+    "H332",
+    "H335",
+    "H336"
+  ],
+  "grade": "Certified ACS",
+  "handling_notes": [
+    "Emergency Overview Irritating to eyes and skin. May cause central nervous system effects. Hygroscopic. Wear personal protective equipment. Ensure adequate ventilation. Do not get in eyes, on skin, or on clothing. Use personal protective equipment. Do not breathe dust. Wash off immediately with plenty of water for at least 15 minutes. Obtain medical attention. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Obtain medical attention. Obtain medical attention. Move to fresh air. NFPA Health: 2 Flammability: 0 Instability: 1"
+  ],
+  "ld50_oral_rat_mg_kg": 4090000.0,
+  "molecular_weight": 105.99,
+  "name": "sodium carbonate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Poly Bottle",
+      "product_code": "S263-500"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Poly Bottle",
+      "product_code": "S263-1"
+    },
+    {
+      "package_size": "3 kg",
+      "packaging": "Poly Bottle",
+      "product_code": "S263-3"
+    },
+    {
+      "package_size": "10 kg",
+      "packaging": "Poly Pail",
+      "product_code": "S263-10"
+    },
+    {
+      "package_size": "50 kg",
+      "packaging": "Fiber Drum",
+      "product_code": "S263-50"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "1 kg",
+    "3 kg",
+    "10 kg",
+    "50 kg"
+  ],
+  "physical_form": "Solid",
+  "product_code": "S263-500",
+  "product_title": "Sodium Carbonate Anhydrous (Powder/Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-carbonate-anhydrous-powder-certified-acs-fisher-chemical-5/S263500",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/s263-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/s263-500.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "Gray",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:sodium carbonate",
+  "supplier_search_variant": "sodium carbonate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10340"
+}

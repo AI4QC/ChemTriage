@@ -1,8 +1,14 @@
 {
-  "name": "vinyl chloride",
-  "supplier": "pubchem",
+  "boiling_point_c": -13.8,
   "cas_number": "75-01-4",
   "cid": 6338,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "&nbsp;"
+  },
+  "fetched_at": "2026-03-29T09:25:32.914609+00:00",
+  "flash_point_c": -78.9,
   "ghs_hazard_codes": [
     "H220",
     "H350",
@@ -15,10 +21,6 @@
     "H372",
     "H315"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -78.9,
-  "ld50_oral_rat_mg_kg": 500.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from : see Chemical Dangers. Cool. Store only if stabilized. Well closed. Keep in a well-ventilated room. Separated from oxidizing materials.",
     "Fresh air, rest. Refer immediately for medical attention.",
@@ -36,12 +38,50 @@
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6338",
-  "fetched_at": "2026-03-29T09:25:32.914609+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "&nbsp;",
-    "osha_pel_ceiling": "&nbsp;"
-  },
-  "boiling_point_c": -13.8
+  "iupac_name": "chloroethene",
+  "ld50_oral_rat_mg_kg": 500.0,
+  "name": "vinyl chloride",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:33Z",
+  "name_hints": [
+    "chloroethene",
+    "Chloroethylene",
+    "Ethene, chloro-",
+    "Monochloroethylene",
+    "Monochloroethene",
+    "Vinylchloride",
+    "Ethylene monochloride",
+    "Chlorethylene",
+    "Vinylchlorid",
+    "Monovinyl chloride",
+    "Vinyl chloride monomer",
+    "Chlorethene"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Chloroethene",
+    "Chloroethylene",
+    "Ethene, chloro-",
+    "Monochloroethylene",
+    "Monochloroethene",
+    "Vinylchloride",
+    "Ethylene monochloride",
+    "Chlorethylene",
+    "Vinylchlorid",
+    "Monovinyl chloride",
+    "Vinyl chloride monomer",
+    "Chlorethene",
+    "Chlorure de vinyle",
+    "Ethylene, chloro-",
+    "Trovidur",
+    "Vinyl C monomer",
+    "Vinyl chlorine",
+    "Winylu chlorek",
+    "Cloruro di vinile",
+    "Vinyle(chlorure de)"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6338"
 }

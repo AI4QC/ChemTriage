@@ -1,0 +1,92 @@
+{
+  "boiling_point_c": 107.0,
+  "capture_confidence": 0.667,
+  "cas_number": "7722-84-1",
+  "cid": 784,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.13,
+  "evidence_text": "Fisher direct search matched \"Hydrogen peroxide, 35% w/w aq. soln., stab.\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/hydrogen-peroxide-35-w-w-aq-soln-stab-thermo-scientific/AAL14000AP",
+  "exposure_limits": {
+    "osha_pel": "1",
+    "osha_pel_ceiling": "1.4"
+  },
+  "fetched_at": "2026-03-26T06:40:50.312758+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H270",
+    "H302",
+    "H314",
+    "H332",
+    "H335",
+    "H272",
+    "H318"
+  ],
+  "handling_notes": [
+    "P210-P220-P221-P261-P264b-P270-P271-P280-P301+P312-P303+P361+P353-P304+P340-P305+P351+P338-P310-P312-P330-P362-P370+P378q-P501c",
+    "Transport Hazard Class: 5.1; Packing Group: II; Proper Shipping Name: HYDROGEN PEROXIDE, AQUEOUS SOLUTIONS"
+  ],
+  "ld50_oral_rat_mg_kg": 1049.0,
+  "ld50_source": "oral_rat",
+  "molecular_weight": 34.014,
+  "name": "hydrogen peroxide",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "AAL14000AP"
+    },
+    {
+      "package_size": "2 x 50 mL",
+      "product_code": "AAL14000BEX"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "2 x 50 mL"
+  ],
+  "product_code": "AAL14000AP",
+  "product_title": "Hydrogen peroxide, 35% w/w aq. soln., stab.",
+  "product_url": "https://www.fishersci.com/shop/products/hydrogen-peroxide-35-w-w-aq-soln-stab-thermo-scientific/AAL14000AP",
+  "purity": "35%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aal14000ap.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aal14000ap.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "listed concentration is a concentration-specific formulation (35%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:hydrogen peroxide",
+  "supplier_search_variant": "hydrogen peroxide",
+  "transport_hazard_class": "5.1",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "HYDROGEN PEROXIDE, AQUEOUS SOLUTIONS",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/784"
+}

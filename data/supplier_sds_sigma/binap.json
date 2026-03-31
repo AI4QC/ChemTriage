@@ -1,0 +1,77 @@
+{
+  "capture_confidence": 0.531,
+  "cas_number": "76189-55-4",
+  "cid": 634876,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:56Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "evidence_text": "Sigma search matched \"(R)-BINAP76189-55-4\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/693065",
+  "fetched_at": "2026-03-29T09:17:08.711342+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H335",
+    "H413"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C44H32P2",
+  "molecular_weight": 622.67,
+  "name": "binap",
+  "needs_review": true,
+  "package_sizes": [
+    "500 mg",
+    "100 mg"
+  ],
+  "physical_form": "crystals",
+  "product_code": "693065",
+  "product_title": "(R)-BINAP76189-55-4",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/693065",
+  "purity": "≥0.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/693065.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/693065.html",
+  "review_reasons": [
+    "listed concentration is dilute (0.5%)"
+  ],
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/693065",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ binap Sigma-Aldrich CAS",
+  "signal_word": "Warning",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "11 - Combustible Solids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "693065-500MG",
+    "693065-100MG"
+  ],
+  "synonyms": [
+    "( R )-(+)-2,2′-Bis(diphenylphosphino)-1,1′-binaphthalene",
+    "( R )-(+)-2,2′-Bis(diphenylphosphino)-1,1′-binaphthyl",
+    "( R )-(+)-(1,1′-Binaphthalene-2,2′-diyl)bis(diphenylphosphine)",
+    "( R )-(+)-BINAP"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/634876"
+}

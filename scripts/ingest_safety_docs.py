@@ -114,6 +114,10 @@ DEFAULT_CHROMA_DIR = Path(__file__).resolve().parent.parent / "data" / "chroma_d
 DEFAULT_SUPPLIER_DIRS = [
     Path(__file__).resolve().parent.parent / "data" / "supplier_sds",
     Path(__file__).resolve().parent.parent / "data" / "supplier_sds_sigma",
+    Path(__file__).resolve().parent.parent / "data" / "supplier_sds_tci",
+    Path(__file__).resolve().parent.parent / "data" / "supplier_sds_acros",
+    Path(__file__).resolve().parent.parent / "data" / "supplier_sds_alfa",
+    Path(__file__).resolve().parent.parent / "data" / "supplier_sds_fisher",
 ]
 # Load chunk parameters from physics config (single source of truth with rag.py).
 # Defaults mirror rag.py defaults: chunk_size=800, chunk_overlap=150.

@@ -1,0 +1,96 @@
+{
+  "boiling_point_c": 34.6,
+  "capture_confidence": 0.82,
+  "cas_number": "60-29-7",
+  "cid": 3283,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:23Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.714,
+  "evidence_text": "Fisher direct search matched \"Diethyl ether, ACS reagent, anhydrous, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/diethyl-ether-acs-reagent-anhydrous-thermo-scientific/AC615085000",
+  "exposure_limits": {
+    "osha_pel": "400 ppm"
+  },
+  "fetched_at": "2026-03-26T06:37:16.135396+00:00",
+  "flash_point_c": -45.0,
+  "ghs_hazard_codes": [
+    "H224",
+    "H302",
+    "H336",
+    "H320",
+    "H335",
+    "H361",
+    "H372",
+    "H305",
+    "H316"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "Emergency Overview Extremely flammable liquid and vapor. Vapor may cause flash fire. May form explosive peroxides. Harmful if swallowed. Irritating to eyes and skin. Vapors may cause drowsiness and dizziness. Aspir"
+  ],
+  "ld50_oral_rat_mg_kg": 1213000.0,
+  "molecular_formula": "(CH 3 CH 2 ) 2 O",
+  "molecular_weight": 74.12,
+  "name": "diethyl ether",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "AC615085000"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AC615080010"
+    },
+    {
+      "package_size": "4 L",
+      "product_code": "AC615080040"
+    },
+    {
+      "package_size": "20 L",
+      "product_code": "AC615080200"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "1 L",
+    "4 L",
+    "20 L"
+  ],
+  "product_code": "AC615085000",
+  "product_title": "Diethyl ether, ACS reagent, anhydrous, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/diethyl-ether-acs-reagent-anhydrous-thermo-scientific/AC615085000",
+  "purity": "≥99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac615085000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac615085000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:diethyl ether",
+  "supplier_search_variant": "diethyl ether",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3283"
+}

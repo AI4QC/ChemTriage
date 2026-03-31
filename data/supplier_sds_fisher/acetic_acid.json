@@ -1,0 +1,95 @@
+{
+  "boiling_point_c": 117.0,
+  "capture_confidence": 0.82,
+  "cas_number": "64-19-7",
+  "cid": 176,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.048,
+  "evidence_text": "Fisher direct search matched \"Acetic Acid, Optima™ LC/MS, Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/acetic-acid-optima-lc-ms-fisher-chemical-3/A11310X1AMP",
+  "exposure_limits": {
+    "osha_pel": "10",
+    "osha_pel_ceiling": "25"
+  },
+  "fetched_at": "2026-03-26T06:39:38.435307+00:00",
+  "flash_point_c": 40.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H314",
+    "H318",
+    "H312",
+    "H370",
+    "H303",
+    "H334",
+    "H371"
+  ],
+  "grade": "OPTIMA™ LC-MS",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. Use personal protective equipment. Keep away from open flames, hot surfaces and sources of ignition. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Immediate medical attention is required. Move to fresh air. If breathing is difficult, give oxygen. Do not use mouth-to-mouth resuscitation if victim ingested or inhaled the substance; induce artifici. Immediate medical attention is required. Immediate medical attention is required. Do not induce vomiting. NFPA Health: 3 Flammability: 2 Instability: 0"
+  ],
+  "ld50_oral_rat_mg_kg": 3530.0,
+  "molecular_formula": "CH 3 COOH",
+  "molecular_weight": 60.05,
+  "name": "acetic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "10 x 1 mL",
+      "packaging": "Ampoule",
+      "product_code": "A11310X1AMP"
+    },
+    {
+      "package_size": "1 mL",
+      "packaging": "Ampoule",
+      "product_code": "A1131AMP"
+    },
+    {
+      "package_size": "50 mL",
+      "packaging": "Nalgene™ Poly Bottle",
+      "product_code": "A11350"
+    }
+  ],
+  "package_sizes": [
+    "10 x 1 mL",
+    "1 mL",
+    "50 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A11310X1AMP",
+  "product_title": "Acetic Acid, Optima™ LC/MS, Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/acetic-acid-optima-lc-ms-fisher-chemical-3/A11310X1AMP",
+  "purity": "≥99.7%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a11310x1amp.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a11310x1amp.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:acetic acid",
+  "supplier_search_variant": "acetic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/176"
+}

@@ -1,0 +1,100 @@
+{
+  "boiling_point_c": 82.3,
+  "capture_confidence": 0.99,
+  "cas_number": "67-63-0",
+  "cid": 3776,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:55Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.785,
+  "evidence_text": "Sigma search matched \"2-Propanol,67-63-0, BioUltra, 59304, Sigma-Aldrich\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigma/59304",
+  "exposure_limits": {
+    "osha_pel": "400 ppm"
+  },
+  "fetched_at": "2026-03-29T09:07:09.596017+00:00",
+  "flash_point_c": 12.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS07"
+  ],
+  "grade": "Molecular Biology",
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidants. Cool. Well closed.",
+    "Fresh air, rest. Refer for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Give nothing to drink. Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
+  ],
+  "ld50_oral_rat_mg_kg": 300.0,
+  "molecular_formula": "C3H8O",
+  "molecular_weight": 60.1,
+  "name": "2-propanol",
+  "needs_review": false,
+  "package_sizes": [
+    "100 mL",
+    "1 L",
+    "500 mL",
+    "6 x 1 L",
+    "6 x 500 mL"
+  ],
+  "physical_form": "liquid",
+  "product_code": "59304",
+  "product_title": "2-Propanol,67-63-0, BioUltra, 59304,",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigma/59304",
+  "purity": "≥99.5% (GC)",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/59304.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/59304.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigma/59304",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ \"2-propanol\" \"67-63-0\"",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "59304-100ML-F",
+    "59304-100ML-KC-F",
+    "59304-1L-F",
+    "59304-500ML-F",
+    "59304-6X1L-F",
+    "59304-6X500ML-F"
+  ],
+  "synonyms": [
+    "sec -Propyl alcohol",
+    "IPA",
+    "Isopropanol",
+    "Isopropyl alcohol"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3776"
+}

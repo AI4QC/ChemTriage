@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 46.0,
+  "capture_confidence": 0.82,
+  "cas_number": "75-15-0",
+  "cid": 6348,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.2632,
+  "evidence_text": "Fisher direct search matched \"Carbon Disulfide (Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/carbon-disulfide-certified-acs-fisher-chemical-2/C184500",
+  "exposure_limits": {
+    "osha_pel": "4 ppm"
+  },
+  "fetched_at": "2026-03-29T09:08:37.320217+00:00",
+  "flash_point_c": 35.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H315",
+    "H319",
+    "H372",
+    "H332",
+    "H361",
+    "H224",
+    "H335",
+    "H336",
+    "H360"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "Emergency Overview Harmful by inhalation, in contact with skin and if swallowed. Keep container tightly closed. Ensure adequate ventilation. . . . . . NFPA Health: 3 Flammability: 4 Instability: 0",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 3188.0,
+  "molecular_weight": 76.14,
+  "name": "carbon disulfide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "packaging": "Amber Glass Bottle",
+      "product_code": "C184-500"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Glass Bottle",
+      "product_code": "C184-212"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "2.5 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "C184-500",
+  "product_title": "Carbon Disulfide (Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/carbon-disulfide-certified-acs-fisher-chemical-2/C184500",
+  "purity": "≥99.9%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/c184-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/c184-500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:carbon disulfide",
+  "supplier_search_variant": "carbon disulfide",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6348"
+}

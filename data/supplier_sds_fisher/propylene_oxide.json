@@ -1,0 +1,95 @@
+{
+  "boiling_point_c": 34.0,
+  "capture_confidence": 0.82,
+  "cas_number": "75-56-9",
+  "cid": 6378,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:47Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.83,
+  "evidence_text": "Fisher direct search matched \"(±)-Propylene oxide, 99.5%, extra pure\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/propylene-oxide-99-5-extra-pure-thermo-scientific/AC220160025",
+  "exposure_limits": {
+    "osha_pel": "20 ppm"
+  },
+  "fetched_at": "2026-03-29T09:25:43.894482+00:00",
+  "flash_point_c": 37.0,
+  "ghs_hazard_codes": [
+    "H224",
+    "H302",
+    "H311",
+    "H319",
+    "H331",
+    "H335",
+    "H340",
+    "H350",
+    "H312",
+    "H315"
+  ],
+  "grade": "Extra Pure",
+  "handling_notes": [
+    "GHS P Statement IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with water/shower. Keep away from heat/sparks/open flames/hot surfaces. - No smoking. IF SWALLOWED: rinse mouth. Do NOT induce vomi"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 58.08,
+  "name": "propylene oxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "2.5 L",
+      "packaging": "Glass bottle",
+      "product_code": "AC220160025"
+    },
+    {
+      "package_size": "5 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC220160050"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "Glass bottle",
+      "product_code": "AC220160010"
+    }
+  ],
+  "package_sizes": [
+    "2.5 L",
+    "5 mL",
+    "1 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC220160025",
+  "product_title": "(±)-Propylene oxide, 99.5%, extra pure",
+  "product_url": "https://www.fishersci.com/shop/products/propylene-oxide-99-5-extra-pure-thermo-scientific/AC220160025",
+  "purity": "99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac220160025.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac220160025.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:propylene oxide",
+  "supplier_search_variant": "propylene oxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6378"
+}

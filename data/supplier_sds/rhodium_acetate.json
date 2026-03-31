@@ -1,8 +1,9 @@
 {
-  "name": "rhodium acetate",
-  "supplier": "pubchem",
   "cas_number": "26105-49-7",
   "cid": 168478,
+  "commercially_available": true,
+  "fetched_at": "2026-03-29T09:17:51.472737+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H319",
     "H341",
@@ -12,12 +13,41 @@
     "H318",
     "H411"
   ],
-  "signal_word": "Warning",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/168478",
-  "fetched_at": "2026-03-29T09:17:51.472737+00:00",
-  "commercially_available": true
+  "iupac_name": "rhodium(3+) triacetate",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "rhodium acetate",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:30Z",
+  "name_hints": [
+    "rhodium(3+) triacetate",
+    "Rhodium(3+) acetate",
+    "Acetic acid, rhodium(3+) salt (3:1)",
+    "EINECS 247-460-0",
+    "EINECS 255-707-9",
+    "RefChem:883003",
+    "RHODIUM(III) ACETATE",
+    "rhodium(3+);triacetate",
+    "Acetic acid, rhodium(3+) salt",
+    "rhodium(iii)acetate",
+    "F82329"
+  ],
+  "signal_word": "Warning",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Rhodium(3+) acetate",
+    "Acetic acid, rhodium(3+) salt (3:1)",
+    "EINECS 247-460-0",
+    "EINECS 255-707-9",
+    "RefChem:883003",
+    "RHODIUM(III) ACETATE",
+    "rhodium(3+) triacetate",
+    "rhodium(3+);triacetate",
+    "Acetic acid, rhodium(3+) salt",
+    "rhodium(iii)acetate",
+    "F82329"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/168478"
 }

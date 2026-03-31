@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 56.0,
+  "capture_confidence": 0.833,
+  "cas_number": "24424-99-5",
+  "cid": 90495,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.95,
+  "evidence_text": "Fisher direct search matched \"Di-tert-butyl dicarbonate, 97+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/di-tert-butyl-dicarbonate-97-thermo-scientific-1/AAA1470814",
+  "fetched_at": "2026-03-26T06:54:12.607822+00:00",
+  "flash_point_c": 37.0,
+  "ghs_hazard_codes": [
+    "H228",
+    "H315",
+    "H317",
+    "H318",
+    "H330",
+    "H335",
+    "H500"
+  ],
+  "handling_notes": [
+    "P210-P240-P241-P260-P264b-P271-P272-P280-P284-P302+P352-P304+P340-P305+P351+P338-P310-P312-P333+P313-P362-P370+P378q-P501c",
+    "Hazard Class: 6.1; Packaging Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 218.25,
+  "name": "boc anhydride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "25 g",
+      "product_code": "AAA1470814"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AAA1470822"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AAA1470836"
+    }
+  ],
+  "package_sizes": [
+    "25 g",
+    "100 g",
+    "500 g"
+  ],
+  "product_code": "AAA1470814",
+  "product_title": "Di-tert-butyl dicarbonate, 97+%",
+  "product_url": "https://www.fishersci.com/shop/products/di-tert-butyl-dicarbonate-97-thermo-scientific-1/AAA1470814",
+  "purity": "≥97%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa1470814.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa1470814.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Keep cold; Store under Nitrogen",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:di-tert-butyl dicarbonate",
+  "supplier_search_variant": "di-tert-butyl dicarbonate",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/90495"
+}

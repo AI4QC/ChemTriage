@@ -7,10 +7,7 @@ simulation and actual sensor data.
 
 from __future__ import annotations
 import logging
-import json
-import math
 from typing import Any
-from pathlib import Path
 
 logger = logging.getLogger(__name__)
 

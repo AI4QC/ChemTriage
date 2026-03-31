@@ -1,8 +1,14 @@
 {
-  "name": "potassium hydroxide",
-  "supplier": "pubchem",
+  "boiling_point_c": 1327.0,
   "cas_number": "1310-58-3",
   "cid": 14797,
+  "commercially_available": true,
+  "density_g_ml": 2.04,
+  "exposure_limits": {
+    "osha_pel": "2 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:40:41.534410+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H302",
     "H314",
@@ -14,10 +20,6 @@
     "H372",
     "H402"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 235.0,
-  "storage_class": null,
   "handling_notes": [
     "Separated from food and feedstuffs, strong acids and metals. Store only in original container. Dry. Well closed. Store in an area without drain or sewer access.",
     "Fresh air, rest. Refer immediately for medical attention.",
@@ -35,12 +37,50 @@
     "· Administer oxygen if breathing is difficult.",
     "· If victim is not breathing:"
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14797",
-  "fetched_at": "2026-03-26T06:40:41.534410+00:00",
-  "exposure_limits": {
-    "osha_pel": "2 mg/cu m"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 1327.0,
-  "density_g_ml": 2.04
+  "iupac_name": "potassium hydroxide",
+  "ld50_oral_rat_mg_kg": 235.0,
+  "name": "potassium hydroxide",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "Caustic potash",
+    "Potash lye",
+    "Potassium hydrate",
+    "Potassium hydroxide (K(OH))",
+    "Hydroxyde de potassium",
+    "Potassa",
+    "Potasse caustique",
+    "Caustic-potash",
+    "Kali causticum",
+    "Caswell No. 693",
+    "Cyantek CC 723",
+    "Kaliumhydroxid"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Caustic potash",
+    "Potash lye",
+    "Potassium hydrate",
+    "Potassium hydroxide (K(OH))",
+    "Hydroxyde de potassium",
+    "Potassa",
+    "Potasse caustique",
+    "Caustic-potash",
+    "Kali causticum",
+    "Caswell No. 693",
+    "Cyantek CC 723",
+    "Kaliumhydroxid",
+    "CCRIS 6569",
+    "Potassio (idrossido di)",
+    "Potassium (hydroxyde de)",
+    "EPA Pesticide Chemical Code 075602",
+    "INS NO.525",
+    "INS-525",
+    "E-525",
+    "CHEBI:32035"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14797"
 }

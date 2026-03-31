@@ -1,0 +1,81 @@
+{
+  "boiling_point_c": 88.8,
+  "capture_confidence": 0.82,
+  "cas_number": "121-44-8",
+  "cid": 8471,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:56:11Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "density_g_ml": 0.728,
+  "evidence_text": "Fisher direct search matched \"Triethylamine (HPLC), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/triethylamine-hplc-fisher-chemical-1/O4884100",
+  "exposure_limits": {
+    "osha_pel": "10 ppm"
+  },
+  "fetched_at": "2026-03-26T06:36:47.266105+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H225",
+    "H301",
+    "H311",
+    "H314",
+    "H318",
+    "H331",
+    "H302",
+    "H312",
+    "H332",
+    "H335"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": 460000.0,
+  "name": "triethylamine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "product_code": "O4884-100"
+    },
+    {
+      "package_size": "500 mL",
+      "product_code": "O4884500"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "500 mL"
+  ],
+  "product_code": "O4884-100",
+  "product_title": "Triethylamine (HPLC), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/triethylamine-hplc-fisher-chemical-1/O4884100",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/o4884-100.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/o4884-100.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:triethylamine",
+  "supplier_search_variant": "triethylamine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8471"
+}

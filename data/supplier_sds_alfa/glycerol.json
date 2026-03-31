@@ -1,0 +1,82 @@
+{
+  "boiling_point_c": 182.0,
+  "capture_confidence": 0.82,
+  "cas_number": "56-81-5",
+  "cid": 753,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.26,
+  "evidence_text": "Fisher direct search matched \"Glycerol, 99+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/glycerol-99-thermo-scientific/AAA16205AP",
+  "exposure_limits": {
+    "osha_pel": "10 mg/cu m"
+  },
+  "fetched_at": "2026-03-29T09:20:03.895863+00:00",
+  "flash_point_c": 160.0,
+  "ghs_hazard_codes": [
+    "H319"
+  ],
+  "handling_notes": [
+    "GHS P Statement P280-P264-P305+P351+P338-P337+P313"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "HOCH 2 CH(OH)CH 2 OH",
+  "molecular_weight": 92.09,
+  "name": "glycerol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "AAA16205AP"
+    },
+    {
+      "package_size": "2500 mL",
+      "product_code": "AAA162050F"
+    },
+    {
+      "package_size": "10,000 mL",
+      "product_code": "AAA162050D"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "2500 mL",
+    "10,000 mL"
+  ],
+  "product_code": "AAA16205AP",
+  "product_title": "Glycerol, 99+%",
+  "product_url": "https://www.fishersci.com/shop/products/glycerol-99-thermo-scientific/AAA16205AP",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa16205ap.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa16205ap.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:glycerol",
+  "supplier_search_variant": "glycerol",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/753"
+}

@@ -1,23 +1,35 @@
 import logging
 import multiprocessing as mp
-import queue
-
+import os
 from typing import Any
+from urllib.parse import parse_qs, quote_plus, urlparse
+
+import requests
+from bs4 import BeautifulSoup
 
 logger = logging.getLogger(__name__)
 
 # Timeout for each search query (seconds)
 _SEARCH_TIMEOUT = 10.0
+_HTML_FALLBACK_URL = "https://html.duckduckgo.com/html/"
+_SEARCH_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/122.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "en-US,en;q=0.9",
+}
 
 
-def _ddgs_search_worker(query: str, max_results: int, conn: Any) -> None:
+def _ddgs_search_worker(query: str, max_results: int, backend: str, conn: Any) -> None:
     """Run DDGS inside a child process so native aborts do not kill the parent."""
     try:
         from ddgs import DDGS
 
         results = []
         with DDGS() as ddgs:
-            for result in ddgs.text(query, max_results=max_results):
+            for result in ddgs.text(query, max_results=max_results, backend=backend):
                 results.append(result)
         conn.send(("ok", results))
     except BaseException as exc:
@@ -32,24 +44,78 @@ def _ddgs_search_worker(query: str, max_results: int, conn: Any) -> None:
             pass
 
 
-def _search_web_isolated(query: str, max_results: int) -> list[dict[str, Any]]:
+def _isolated_start_method() -> str:
+    """Use fork on POSIX so search works in REPL/stdin/non-guarded scripts."""
+    if os.name != "nt":
+        return "fork"
+    return "spawn"
+
+
+def _unwrap_duckduckgo_href(href: str) -> str:
+    if not href:
+        return href
+    if href.startswith("//"):
+        href = f"https:{href}"
+    parsed = urlparse(href)
+    if parsed.netloc.endswith("duckduckgo.com") and parsed.path.startswith("/l/"):
+        uddg = parse_qs(parsed.query).get("uddg", [])
+        if uddg:
+            return uddg[0]
+    return href
+
+
+def _search_web_duckduckgo_html(query: str, max_results: int, timeout_s: float) -> list[dict[str, Any]]:
+    """Fallback HTML search that works when DDGS returns no results."""
+    try:
+        response = requests.get(
+            f"{_HTML_FALLBACK_URL}?q={quote_plus(query)}",
+            headers=_SEARCH_HEADERS,
+            timeout=timeout_s,
+        )
+    except Exception as exc:
+        logger.warning("DuckDuckGo HTML fallback failed for query %s. Error: %s", query, exc)
+        return []
+    if not response.ok:
+        return []
+
+    soup = BeautifulSoup(response.text, "html.parser")
+    results: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for node in soup.select(".result"):
+        anchor = node.select_one(".result__a")
+        if anchor is None:
+            continue
+        href = _unwrap_duckduckgo_href(anchor.get("href", "").strip())
+        title = anchor.get_text(" ", strip=True)
+        body_node = node.select_one(".result__snippet")
+        body = body_node.get_text(" ", strip=True) if body_node else ""
+        if not href or href in seen:
+            continue
+        seen.add(href)
+        results.append({"title": title, "href": href, "body": body})
+        if len(results) >= max_results:
+            break
+    return results
+
+
+def _search_web_isolated(query: str, max_results: int, timeout_s: float, backend: str) -> list[dict[str, Any]]:
     """Execute DDGS in a spawned subprocess and return [] on any crash/timeout."""
-    ctx = mp.get_context("spawn")
+    ctx = mp.get_context(_isolated_start_method())
     parent_conn, child_conn = ctx.Pipe(duplex=False)
     process = ctx.Process(
         target=_ddgs_search_worker,
-        args=(query, max_results, child_conn),
+        args=(query, max_results, backend, child_conn),
     )
 
     try:
         process.start()
         child_conn.close()
-        process.join(_SEARCH_TIMEOUT)
+        process.join(timeout_s)
 
         if process.is_alive():
             process.terminate()
             process.join(timeout=1.0)
-            logger.warning(f"Search timed out after {_SEARCH_TIMEOUT}s for query: {query}")
+            logger.warning(f"Search timed out after {timeout_s}s for query: {query}")
             return []
 
         if process.exitcode not in (0, None):
@@ -76,7 +142,12 @@ def _search_web_isolated(query: str, max_results: int) -> list[dict[str, Any]]:
             pass
 
 
-def search_web(query: str, max_results: int = 2) -> list[dict[str, Any]]:
+def search_web(
+    query: str,
+    max_results: int = 2,
+    timeout: float | None = None,
+    backend: str = "auto",
+) -> list[dict[str, Any]]:
     """Perform a web search using DuckDuckGo with a timeout.
 
     Args:
@@ -90,12 +161,21 @@ def search_web(query: str, max_results: int = 2) -> list[dict[str, Any]]:
         max_results = max(1, int(max_results))
     except (TypeError, ValueError):
         max_results = 2
+    try:
+        timeout_s = float(timeout) if timeout is not None else _SEARCH_TIMEOUT
+    except (TypeError, ValueError):
+        timeout_s = _SEARCH_TIMEOUT
+    if timeout_s <= 0:
+        timeout_s = _SEARCH_TIMEOUT
 
     try:
-        return _search_web_isolated(query, max_results)
+        results = _search_web_isolated(query, max_results, timeout_s, backend)
     except Exception as exc:
         logger.warning(f"Search failed for query: {query}. Error: {exc}")
-        return []
+        results = []
+    if results:
+        return results
+    return _search_web_duckduckgo_html(query, max_results, timeout_s)
 
 
 def search_reagent_price(reagent_name: str) -> str:

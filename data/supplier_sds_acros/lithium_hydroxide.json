@@ -1,0 +1,90 @@
+{
+  "boiling_point_c": 920.0,
+  "capture_confidence": 0.82,
+  "cas_number": "1310-66-3",
+  "cid": 3939,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:45Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 2.54,
+  "evidence_text": "Fisher direct search matched \"Lithium hydroxide monohydrate, 98+%, ACS reagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/lithium-hydroxide-monohydrate-98-acs-reagent-thermo-scientific/AC413321000",
+  "fetched_at": "2026-03-29T09:11:19.095355+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H301",
+    "H302",
+    "H311",
+    "H314",
+    "H318",
+    "H331",
+    "H360",
+    "H370"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement IF SWALLOWED: rinse mouth. Do NOT induce vomiting. Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses,if pre"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "LiOH·H 2 O",
+  "molecular_weight": 41.95,
+  "name": "lithium hydroxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC413321000"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC413325000"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC413320025"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "500 g",
+    "2.5 kg"
+  ],
+  "product_code": "AC413321000",
+  "product_title": "Lithium hydroxide monohydrate, 98+%, ACS reagent",
+  "product_url": "https://www.fishersci.com/shop/products/lithium-hydroxide-monohydrate-98-acs-reagent-thermo-scientific/AC413321000",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac413321000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac413321000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:lithium hydroxide",
+  "supplier_search_variant": "lithium hydroxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3939"
+}

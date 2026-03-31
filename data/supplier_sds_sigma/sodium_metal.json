@@ -1,0 +1,89 @@
+{
+  "boiling_point_c": 883.0,
+  "capture_confidence": 0.531,
+  "cas_number": "7440-23-5",
+  "cid": 5360545,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T17:11:59Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.97,
+  "evidence_text": "Sigma search matched \"Sodium ACS reagent, dry 7440-23-5\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sial/282065",
+  "fetched_at": "2026-03-26T06:49:15.875417+00:00",
+  "flash_point_c": 82.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS05"
+  ],
+  "grade": "ACS reagent",
+  "handling_notes": [
+    "Fireproof. Keep under mineral oil. Dry. Well closed.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Refer for medical attention .",
+    "SKIN: brush off any metal, then flood with water for at least 15 min.; treat as heat or caustic burn; call a doctor. (USCG, 1999)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations.",
+    "· Remove and isolate contaminated clothing and shoes."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "Na",
+  "molecular_weight": 22.99,
+  "name": "sodium metal",
+  "needs_review": true,
+  "package_sizes": [
+    "450 g",
+    "50 g"
+  ],
+  "physical_form": "solid",
+  "product_code": "282065",
+  "product_title": "Sodium ACS reagent, dry 7440-23-5",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sial/282065",
+  "raw_html_snapshot_meta_path": "/Users/nagato/workspace/ChemConsensus/data/cache/supplier_raw_pages/sigma-aldrich/282065.json",
+  "raw_html_snapshot_path": "/Users/nagato/workspace/ChemConsensus/data/cache/supplier_raw_pages/sigma-aldrich/282065.html",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "4.3 - Hazardous materials which set free flammable gases upon contact with water",
+  "supplier": "sigma-aldrich",
+  "supplier_search_query": "sodium metal Sigma-Aldrich 7440-23-5 site:sigmaaldrich.com",
+  "supplier_search_variant": "sodium metal",
+  "supplier_sku_variants": [
+    "282065-450G",
+    "282065-450G-PW",
+    "282065-VAR",
+    "282065-50G-PW",
+    "282065-50G"
+  ],
+  "synonyms": [
+    "Sodium metal"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5360545"
+}

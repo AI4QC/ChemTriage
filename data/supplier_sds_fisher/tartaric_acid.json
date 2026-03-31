@@ -1,0 +1,82 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "87-69-4",
+  "cid": 444305,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:56:06Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "evidence_text": "Fisher direct search matched \"Tartaric Acid, ACS Reagent Grade, Ricca Chemical\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/tartaric-acid-acs-reagent-grade-ricca-chemical/RDCT0030500",
+  "fetched_at": "2026-03-29T09:21:21.741247+00:00",
+  "flash_point_c": 210.0,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H317",
+    "H318",
+    "H319",
+    "H335"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "Store only in original packaging.",
+    "Fresh air, rest. Seek medical attention if you feel unwell.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Give one or two glasses of water to drink. Seek medical attention if you feel unwell."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "name": "tartaric acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "White Poly Wide Mouth Bottle",
+      "product_code": "RDCT0030500"
+    },
+    {
+      "package_size": "125 g",
+      "packaging": "White Poly Wide Mouth Bottle",
+      "product_code": "RDCT0030125"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "125 g"
+  ],
+  "product_code": "RDCT0030500",
+  "product_title": "Tartaric Acid, ACS Reagent Grade, Ricca Chemical",
+  "product_url": "https://www.fishersci.com/shop/products/tartaric-acid-acs-reagent-grade-ricca-chemical/RDCT0030500",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/rdct0030500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/rdct0030500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:tartaric acid",
+  "supplier_search_variant": "tartaric acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/444305"
+}

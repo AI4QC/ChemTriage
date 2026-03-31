@@ -1,0 +1,86 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "485-47-2",
+  "cid": 10236,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:24Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.81,
+  "evidence_text": "Fisher direct search matched \"Ninhydrin, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ninhydrin-99-thermo-scientific/AAA1040914",
+  "fetched_at": "2026-03-29T09:23:43.741182+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H319",
+    "H335"
+  ],
+  "handling_notes": [
+    "P261-P264b-P270-P271-P280-P301+P312-P302+P352-P304+P340-P305+P351+P338-P312-P330-P332+P313-P362-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 178.14,
+  "name": "ninhydrin",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "25 g",
+      "product_code": "AAA1040914"
+    },
+    {
+      "package_size": "10 g",
+      "product_code": "AAA1040909"
+    },
+    {
+      "package_size": "50 g",
+      "product_code": "AAA1040918"
+    },
+    {
+      "package_size": "250 g",
+      "product_code": "AAA1040930"
+    }
+  ],
+  "package_sizes": [
+    "25 g",
+    "10 g",
+    "50 g",
+    "250 g"
+  ],
+  "physical_form": "Powder",
+  "product_code": "AAA1040914",
+  "product_title": "Ninhydrin, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/ninhydrin-99-thermo-scientific/AAA1040914",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa1040914.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aaa1040914.html",
+  "signal_word": "",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:ninhydrin",
+  "supplier_search_variant": "ninhydrin",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10236"
+}

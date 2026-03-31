@@ -1,0 +1,101 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "7757-82-6",
+  "cid": 24436,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:56:02Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 2.68,
+  "evidence_text": "Fisher direct search matched \"Sodium Sulfate Anhydrous (Granular/Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-sulfate-anhydrous-granular-certified-acs-fisher-chemical-6/S421500",
+  "fetched_at": "2026-03-26T06:44:05.774198+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H320",
+    "H370"
+  ],
+  "grade": "Certified ACS",
+  "handling_notes": [
+    "Emergency Overview May cause skin, eye, and respiratory tract irritation. The toxicological properties have not been fully investigated. Hygroscopic. NFPA Health: 1 Flammability: 1 Instability: 0"
+  ],
+  "ld50_oral_rat_mg_kg": 5989.0,
+  "ld50_source": "oral_rat",
+  "molecular_weight": 142.04,
+  "name": "sodium sulfate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Glass Bottle",
+      "product_code": "S421-500"
+    },
+    {
+      "package_size": "300 lb.",
+      "packaging": "Fiber Drum",
+      "product_code": "S421-300LB"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Poly Bottle",
+      "product_code": "S421-1"
+    },
+    {
+      "package_size": "3 kg",
+      "packaging": "Glass Bottle",
+      "product_code": "S421-3"
+    },
+    {
+      "package_size": "10 kg",
+      "packaging": "Poly Pail",
+      "product_code": "S421-10"
+    },
+    {
+      "package_size": "50 kg",
+      "packaging": "Fiber Drum",
+      "product_code": "S421-50"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "300 lb.",
+    "1 kg",
+    "3 kg",
+    "10 kg",
+    "50 kg"
+  ],
+  "physical_form": "Solid",
+  "product_code": "S421-500",
+  "product_title": "Sodium Sulfate Anhydrous (Granular/Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-sulfate-anhydrous-granular-certified-acs-fisher-chemical-6/S421500",
+  "purity": "≥99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/s421-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/s421-500.html",
+  "signal_word": "Caution",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "Gray",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:sodium sulfate",
+  "supplier_search_variant": "sodium sulfate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24436"
+}

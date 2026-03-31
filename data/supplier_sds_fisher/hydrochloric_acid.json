@@ -1,0 +1,96 @@
+{
+  "boiling_point_c": 57.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7647-01-0",
+  "cid": 313,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:02Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.18,
+  "evidence_text": "Fisher direct search matched \"Hydrochloric Acid (TraceMetal™ Grade), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/hydrochloric-acid-tracemetal-grade-fisher-chemical-6/A508P500",
+  "exposure_limits": {
+    "osha_pel": "(C) 5",
+    "osha_pel_ceiling": "(C) 7"
+  },
+  "fetched_at": "2026-03-26T06:39:42.930015+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H314",
+    "H331",
+    "H280",
+    "H290",
+    "H318",
+    "H335",
+    "H400",
+    "H301",
+    "H330",
+    "H334"
+  ],
+  "grade": "TraceMetal",
+  "handling_notes": [
+    "DOT Class 8, : Corrosive"
+  ],
+  "ld50_oral_rat_mg_kg": 700.0,
+  "molecular_weight": 36.46,
+  "name": "hydrochloric acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "packaging": "HDPE Bottle",
+      "product_code": "A508-P500"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "HDPE Bottle",
+      "product_code": "A508-P212"
+    },
+    {
+      "package_size": "4 L",
+      "packaging": "HDPE Bottle",
+      "product_code": "A508-4"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "2.5 L",
+    "4 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A508-P500",
+  "product_title": "Hydrochloric Acid (TraceMetal™ Grade), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/hydrochloric-acid-tracemetal-grade-fisher-chemical-6/A508P500",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a508-p500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a508-p500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert White",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:hydrochloric acid",
+  "supplier_search_variant": "hydrochloric acid",
+  "transport_hazard_class": "8",
+  "transport_hazard_name": "Corrosive",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313"
+}

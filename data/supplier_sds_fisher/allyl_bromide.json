@@ -1,0 +1,104 @@
+{
+  "boiling_point_c": 70.0,
+  "capture_confidence": 0.82,
+  "cas_number": "106-95-6, 75-56-9",
+  "cid": 7841,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.39,
+  "evidence_text": "Fisher direct search matched \"Allyl bromide, 99%, stabilized\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/allyl-bromide-99-stabilized-thermo-scientific/AC102902500",
+  "fetched_at": "2026-03-26T06:54:44.522743+00:00",
+  "flash_point_c": 1.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H300",
+    "H301",
+    "H310",
+    "H314",
+    "H315",
+    "H319",
+    "H330",
+    "H331",
+    "H335"
+  ],
+  "handling_notes": [
+    "GHS P Statement Keep away from heat/sparks/open flames/hot surfaces. - No smoking. IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with water/shower. Wear protective gloves/protective clothing/eye p"
+  ],
+  "ld50_oral_rat_mg_kg": 30000.0,
+  "molecular_formula": "H 2 C=CHCH 2 Br",
+  "molecular_weight": 120.98,
+  "name": "allyl bromide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "250 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC102902500"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC102905000"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Glass bottle",
+      "product_code": "AC102900025"
+    },
+    {
+      "package_size": "5 L",
+      "packaging": "Metal Can",
+      "product_code": "AC102900050"
+    },
+    {
+      "package_size": "10 L",
+      "packaging": "Plastic drum",
+      "product_code": "AC102900100"
+    }
+  ],
+  "package_sizes": [
+    "250 mL",
+    "500 mL",
+    "2.5 L",
+    "5 L",
+    "10 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AC102902500",
+  "product_title": "Allyl bromide, 99%, stabilized",
+  "product_url": "https://www.fishersci.com/shop/products/allyl-bromide-99-stabilized-thermo-scientific/AC102902500",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac102902500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac102902500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:allyl bromide",
+  "supplier_search_variant": "allyl bromide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7841"
+}

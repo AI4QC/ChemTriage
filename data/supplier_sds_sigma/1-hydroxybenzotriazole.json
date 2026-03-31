@@ -1,0 +1,69 @@
+{
+  "capture_confidence": 0.99,
+  "cas_number": "2592-95-2",
+  "cid": 75771,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:55Z",
+  "crawl_unavailable_sections": [],
+  "evidence_text": "Sigma search matched \"1-Hydroxybenzotriazole<5% in H2O | Sigma-Aldrich\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/362441",
+  "fetched_at": "2026-03-26T06:53:44.394598+00:00",
+  "flash_point_c": 145.0,
+  "ghs_hazard_codes": [
+    "GHS01",
+    "GHS07"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C6H5N3O",
+  "molecular_weight": 135.12,
+  "name": "1-hydroxybenzotriazole",
+  "needs_review": true,
+  "package_sizes": [
+    "10 g",
+    "50 g",
+    "250 g"
+  ],
+  "product_code": "362441",
+  "product_title": "1-Hydroxybenzotriazole<5% in H2O",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/362441",
+  "purity": "<5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/362441.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/362441.html",
+  "review_reasons": [
+    "listed concentration is dilute (5%)"
+  ],
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/362441",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ \"1-hydroxybenzotriazole\" \"2592-95-2\"",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "1 - Explosive hazardous materials",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "362441-10G",
+    "362441-50G",
+    "362441-250G"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/75771"
+}

@@ -1,0 +1,140 @@
+{
+  "boiling_point_c": 80.0,
+  "capture_confidence": null,
+  "cas_number": "78-93-3",
+  "cid": 6569,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "density_g_ml": 0.81,
+  "evidence_text": null,
+  "evidence_url": null,
+  "exposure_limits": {
+    "osha_pel": "200 ppm"
+  },
+  "fetched_at": "2026-03-29T09:09:14.872325+00:00",
+  "flash_point_c": -9.0,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H371",
+    "H370",
+    "H372",
+    "H335",
+    "H225"
+  ],
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidants and strong acids. Cool. Well closed. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Give nothing to drink. Refer for medical attention .",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
+  ],
+  "hs_number": "2914.12.0000",
+  "ld50_oral_rat_mg_kg": 3400.0,
+  "mdl_number": "MFCD00011648",
+  "molecular_formula": "C4H8O",
+  "molecular_weight": 72.11,
+  "name": "2-butanone",
+  "needs_review": false,
+  "offers": [
+    {
+      "availability_by_location": {
+        "Japan": "Contact Us",
+        "Philadelphia, PA": "5",
+        "Portland, OR": "3"
+      },
+      "currency": "USD",
+      "package_size": "25mL",
+      "price": "36.00"
+    },
+    {
+      "availability_by_location": {
+        "Japan": "Contact Us",
+        "Philadelphia, PA": "7",
+        "Portland, OR": "Ships from Philadelphia the same day*"
+      },
+      "currency": "USD",
+      "package_size": "500mL",
+      "price": "65.00"
+    }
+  ],
+  "package_sizes": [
+    "25mL",
+    "500mL"
+  ],
+  "physical_form": "Liquid",
+  "product_categories": [
+    "Analytical Chemistry",
+    "Analytical Reagents",
+    "Spectroscopy Reagents",
+    "UV/VIS Measuring Reagents",
+    "Solvents for Spectrophotometry",
+    "Chemistry",
+    "Solvents",
+    "Ketone Solvents"
+  ],
+  "product_code": "E0140",
+  "product_documents": {
+    "analytical_charts": "https://www.tcichemicals.com/US/en/p/E0140#docomentsSectionPDP",
+    "coa": "https://www.tcichemicals.com/US/en/p/E0140#docomentsSectionPDP",
+    "sds": "https://www.tcichemicals.com/US/en/p/E0140#docomentsSectionPDP",
+    "specifications": "https://www.tcichemicals.com/US/en/p/E0140#docomentsSectionPDP"
+  },
+  "product_title": "2-Butanone [for Spectrophotometry]",
+  "product_url": "https://www.tcichemicals.com/US/en/p/E0140",
+  "pubchem_substance_id": "87569436",
+  "purity": ">99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/tci/e0140.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/tci/e0140.html",
+  "reaxys_registry_number": "741880",
+  "signal_word": "Danger",
+  "source_capture_method": "tci-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Room Temperature (Recommended in a cool and dark place,<15°C)",
+  "supplier": "tci",
+  "supplier_search_query": null,
+  "supplier_search_variant": null,
+  "synonyms": [
+    "Ethyl Methyl Ketone",
+    "Methyl Ethyl Ketone",
+    "MEK"
+  ],
+  "transport_hazard_class": "3",
+  "transport_packing_group": "II",
+  "transport_un_number": "UN1193",
+  "unit_price": "36.00",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6569"
+}

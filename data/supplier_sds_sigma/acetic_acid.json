@@ -1,0 +1,92 @@
+{
+  "boiling_point_c": 117.9,
+  "capture_confidence": 0.375,
+  "cas_number": "64-19-7",
+  "cid": 176,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:55Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 1.049,
+  "evidence_text": "Sigma search matched \"Aceticacidsolution 1 N, 1 M;CASNumber: 64-19-7; Linear Formula...\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/saj/010350",
+  "exposure_limits": {
+    "osha_pel": "10",
+    "osha_pel_ceiling": "25"
+  },
+  "fetched_at": "2026-03-26T06:39:38.435307+00:00",
+  "flash_point_c": 39.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H314",
+    "H318",
+    "H312",
+    "H370",
+    "H303",
+    "H334",
+    "H371"
+  ],
+  "handling_notes": [
+    "Fireproof. Separated from food and feedstuffs, strong oxidants, strong acids and strong bases. Store only in original container. Well closed. Keep in a well-ventilated room. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Refer immediately for medical attention.",
+    "Remove contaminated clothes. Rinse and then wash skin with water and soap. Rinse skin with plenty of water or shower for at least 15 minutes. Refer immediately for medical attention.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. If within a few minutes after ingestion, one small glass of water may be given to drink. Refer immediately for medical attention.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. IMMEDIATELY call a hospital or poison control center even if no symptoms (such as redness or irritation) develop. IMMEDIATELY transport the victim to a hospital for treatment after washing the affected areas.",
+    "Excerpt from ERG Guide 153 [Substances - Toxic and/or Corrosive (Combustible)]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. Removal of solidified molten material from skin requires medical assistance. (ERG, 2024)",
+    "Excerpt from ERG Guide 132 [Flammable Liquids - Corrosive]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. In case of burns, immediately cool affected skin for as long as possible with cold water. Do not remove clothing if adhering to skin. (ERG, 2024)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult."
+  ],
+  "ld50_oral_rat_mg_kg": 3530.0,
+  "molecular_formula": "C2H4O2",
+  "molecular_weight": 60.05,
+  "name": "acetic acid",
+  "needs_review": true,
+  "physical_form": "liquid",
+  "product_code": "010350",
+  "product_title": "Aceticacidsolution 1 N, 1 M;CASNumber: 64-19-7; Linear Formula...",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/saj/010350",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/010350.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/010350.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a molar formulation"
+  ],
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/saj/010350",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ acetic acid Sigma-Aldrich CAS",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "12 - Non Combustible Liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "01-0350-5-500ML-J"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/176"
+}

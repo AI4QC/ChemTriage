@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": -66.38,
+  "capture_confidence": 0.667,
+  "cas_number": "10035-10-6, 7732-18-5",
+  "cid": 260,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.49,
+  "evidence_text": "Fisher direct search matched \"Hydrobromic acid, ACS, 47.0-49.0%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/hydrobromic-acid-acs-47-0-49-0-thermo-scientific/AA36694AK",
+  "exposure_limits": {
+    "osha_pel": "3",
+    "osha_pel_ceiling": "10"
+  },
+  "fetched_at": "2026-03-29T09:10:10.520380+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H290",
+    "H314",
+    "H335"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P234-P260-P264b-P271-P280-P301+P330+P331-P303+P361+P353-P304+P340-P305+P351+P338-P310-P363-P390-P501c",
+    "Hazard Class: 8, Packing Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 80.92,
+  "name": "hydrobromic acid",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "250 mL",
+      "product_code": "AA36694AK"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AA36694K2"
+    },
+    {
+      "package_size": "4 x 1 L",
+      "product_code": "AA36694M1"
+    }
+  ],
+  "package_sizes": [
+    "250 mL",
+    "1 L",
+    "4 x 1 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA36694AK",
+  "product_title": "Hydrobromic acid, ACS, 47.0-49.0%",
+  "product_url": "https://www.fishersci.com/shop/products/hydrobromic-acid-acs-47-0-49-0-thermo-scientific/AA36694AK",
+  "purity": "47.0-49.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa36694ak.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa36694ak.html",
+  "review_reasons": [
+    "listed concentration is a concentration-specific formulation (47%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:hydrobromic acid",
+  "supplier_search_variant": "hydrobromic acid",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/260"
+}

@@ -1,8 +1,13 @@
 {
-  "name": "2-butanone",
-  "supplier": "pubchem",
+  "boiling_point_c": 79.59,
   "cas_number": "78-93-3",
   "cid": 6569,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "200 ppm"
+  },
+  "fetched_at": "2026-03-29T09:09:14.872325+00:00",
+  "flash_point_c": -3.3,
   "ghs_hazard_codes": [
     "H225",
     "H319",
@@ -15,10 +20,6 @@
     "H303",
     "H305"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -3.3,
-  "ld50_oral_rat_mg_kg": 3400.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from strong oxidants and strong acids. Cool. Well closed. Store in an area without drain or sewer access.",
     "Fresh air, rest. Refer for medical attention.",
@@ -36,11 +37,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6569",
-  "fetched_at": "2026-03-29T09:09:14.872325+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "200 ppm"
-  },
-  "boiling_point_c": 79.59
+  "iupac_name": "butan-2-one",
+  "ld50_oral_rat_mg_kg": 3400.0,
+  "name": "2-butanone",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "butan-2-one",
+    "METHYL ETHYL KETONE",
+    "Butanone",
+    "Ethyl methyl ketone",
+    "Methylethyl ketone",
+    "Meetco",
+    "Methyl acetone",
+    "Methylethylketone",
+    "3-Butanone",
+    "Ethylmethylketon",
+    "Aethylmethylketon",
+    "Butanone 2"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "METHYL ETHYL KETONE",
+    "Butan-2-one",
+    "Butanone",
+    "Ethyl methyl ketone",
+    "Methylethyl ketone",
+    "Meetco",
+    "Methyl acetone",
+    "Methylethylketone",
+    "3-Butanone",
+    "Ethylmethylketon",
+    "Aethylmethylketon",
+    "Butanone 2",
+    "Acetone, methyl-",
+    "Ethyl methyl cetone",
+    "Metiletilchetone",
+    "Metyloetyloketon",
+    "Ketone, ethyl methyl",
+    "Metyl ethyl ketone",
+    "Metiletilcetona",
+    "RCRA waste number U159"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6569"
 }

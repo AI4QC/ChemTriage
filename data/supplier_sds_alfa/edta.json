@@ -1,0 +1,78 @@
+{
+  "capture_confidence": 0.375,
+  "cas_number": "6381-92-6",
+  "cid": 6049,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "evidence_text": "Fisher direct search matched \"Ethylenediaminetetraacetic acid, (EDTA), 0.5M Solution, Molecular Biology Grade, Ultrapure\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ethylenediaminetetraacetic-acid-edta-0-5m-solution-molecular-biology-grade-ultrapure-thermo-scientific/AAJ15694AE",
+  "fetched_at": "2026-03-29T09:21:59.204412+00:00",
+  "flash_point_c": 100.0,
+  "ghs_hazard_codes": [
+    "H373"
+  ],
+  "grade": "Molecular Biology, Ultrapure",
+  "handling_notes": [
+    "P260-P314-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": 30.0,
+  "ld50_source": "oral_rat",
+  "name": "edta",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "Nalgene bottle",
+      "product_code": "AAJ15694AE"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "Nalgene bottle",
+      "product_code": "AAJ15694AP"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "500 mL"
+  ],
+  "physical_form": "Solution",
+  "product_code": "AAJ15694AE",
+  "product_title": "Ethylenediaminetetraacetic acid, (EDTA), 0.5M Solution, Molecular Biology Grade, Ultrapure",
+  "product_url": "https://www.fishersci.com/shop/products/ethylenediaminetetraacetic-acid-edta-0-5m-solution-molecular-biology-grade-ultrapure-thermo-scientific/AAJ15694AE",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaj15694ae.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaj15694ae.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a molar formulation"
+  ],
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:ethylenediaminetetraacetic acid",
+  "supplier_search_variant": "ethylenediaminetetraacetic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6049"
+}

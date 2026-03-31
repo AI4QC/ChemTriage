@@ -1,8 +1,13 @@
 {
-  "name": "propylene oxide",
-  "supplier": "pubchem",
+  "boiling_point_c": 34.23,
   "cas_number": "75-56-9",
   "cid": 6378,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "20 ppm"
+  },
+  "fetched_at": "2026-03-29T09:25:43.894482+00:00",
+  "flash_point_c": -37.2,
   "ghs_hazard_codes": [
     "H224",
     "H302",
@@ -15,10 +20,6 @@
     "H312",
     "H315"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -37.2,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from acids, bases and strong oxidants. Dry. Cool. Well closed. Keep in the dark.",
     "Fresh air, rest. Seek medical attention if you feel unwell.",
@@ -36,11 +37,50 @@
     "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes.",
     "5. Wash exposed skin areas THOROUGHLY with soap and water."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6378",
-  "fetched_at": "2026-03-29T09:25:43.894482+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "20 ppm"
-  },
-  "boiling_point_c": 34.23
+  "iupac_name": "2-methyloxirane",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "propylene oxide",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:30Z",
+  "name_hints": [
+    "2-methyloxirane",
+    "1,2-Epoxypropane",
+    "Methyloxirane",
+    "Propene oxide",
+    "Epoxypropane",
+    "Propyleneoxide",
+    "Oxirane, methyl-",
+    "1,2-PROPYLENE OXIDE",
+    "Propylene epoxide",
+    "Methyl oxirane",
+    "2,3-Epoxypropane",
+    "Methyloxacyclopropane"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "1,2-Epoxypropane",
+    "Methyloxirane",
+    "Propene oxide",
+    "Epoxypropane",
+    "Propyleneoxide",
+    "Oxirane, methyl-",
+    "1,2-PROPYLENE OXIDE",
+    "Propylene epoxide",
+    "Methyl oxirane",
+    "2,3-Epoxypropane",
+    "Methyloxacyclopropane",
+    "Methyl ethylene oxide",
+    "Propane, epoxy-",
+    "Oxyde de propylene",
+    "Epihydrin",
+    "AD 6 (suspending agent)",
+    "Ethylene oxide, methyl-",
+    "Propane, 1,2-epoxy-",
+    "Methylethylene oxide",
+    "NCI-C50099"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6378"
 }

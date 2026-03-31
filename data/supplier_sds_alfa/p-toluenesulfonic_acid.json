@@ -1,0 +1,85 @@
+{
+  "boiling_point_c": 140.0,
+  "capture_confidence": 0.875,
+  "cas_number": "6192-52-5",
+  "cid": 6101,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.24,
+  "evidence_text": "Fisher direct search matched \"p-Toluenesulfonic acid monohydrate, 97%, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/p-toluenesulfonic-acid-monohydrate-97-thermo-scientific/AAA1411936",
+  "fetched_at": "2026-03-26T06:52:51.073060+00:00",
+  "flash_point_c": 150.0,
+  "ghs_hazard_codes": [
+    "H314",
+    "H335",
+    "H373",
+    "H319"
+  ],
+  "handling_notes": [
+    "P260-P264b-P271-P280-P301+P330+P331-P303+P361+P353-P304+P340-P305+P351+P338-P310-P363-P501c",
+    "Transport Hazard Class: 8; Packing Group: III; Proper Shipping Name: ARYL SULFONIC ACIDS, SOLID"
+  ],
+  "ld50_oral_rat_mg_kg": 400000.0,
+  "molecular_weight": 190.22,
+  "name": "p-toluenesulfonic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "product_code": "AAA1411936"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AAA1411922"
+    },
+    {
+      "package_size": "5000 g",
+      "product_code": "AAA141190I"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "100 g",
+    "5000 g"
+  ],
+  "product_code": "AAA1411936",
+  "product_title": "p-Toluenesulfonic acid monohydrate, 97%, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/p-toluenesulfonic-acid-monohydrate-97-thermo-scientific/AAA1411936",
+  "purity": "98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1411936.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1411936.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Argon",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:p-toluenesulfonic acid",
+  "supplier_search_variant": "p-toluenesulfonic acid",
+  "transport_hazard_class": "8",
+  "transport_packing_group": "III",
+  "transport_shipping_name": "ARYL SULFONIC ACIDS, SOLID",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6101"
+}

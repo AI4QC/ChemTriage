@@ -1,0 +1,95 @@
+{
+  "boiling_point_c": 19.51,
+  "capture_confidence": 0.438,
+  "cas_number": "7664-39-3",
+  "cid": 14917,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:59Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.15,
+  "evidence_text": "Sigma search matched \"Hydrofluoricacid 48wt. water, 99.99+ trace metals 7664-39-3\"",
+  "evidence_url": "https://www.sigmaaldrich.com/AN/en/product/sigald/339261",
+  "exposure_limits": {
+    "osha_pel": "3 ppm"
+  },
+  "fetched_at": "2026-03-26T06:55:34.470953+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS06",
+    "GHS05"
+  ],
+  "grade": "trace metals basis",
+  "handling_notes": [
+    "Cool. Well closed. Fireproof if in building. Ventilation along the floor. Separated from food and feedstuffs and incompatible materials. Store in an area without drain or sewer access. See Chemical Dangers.",
+    "Store only in original container. Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Cool. Ventilation along the floor. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
+    "Wear protective gloves when administering first aid. Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer immediately for medical attention.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Give nothing to drink. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "Excerpt from ERG Guide 157 [Substances - Toxic and/or Corrosive (Non-Combustible / Water-Sensitive)]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. In case of skin contact with Hydrofluoric acid (UN1790), if calcium gluconate gel is available, rinse 5 minutes, then apply gel. Otherwise, continue rinsing until medical treatment is available. (ERG, 2024)",
+    "Warning: Hydrogen fluoride is highly corrosive. Effects may be delayed from 1 to 24 hours. Caution is advised.",
+    "Signs and Symptoms of Acute Hydrogen Fluoride Exposure: Acute exposure to hydrogen fluoride will result in irritation, burns, ulcerous lesions, and necrosis of the eyes, skin, and mucous membranes. Total destruction of the eyes is possible. Other effects include nausea, vomiting, diarrhea, pneumonitis (inflammation of the lungs), and circulatory collapse.",
+    "Emergency Life-Support Procedures: Acute exposure to hydrogen fluoride may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as hydrogen fluoride-resistant plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to hydrogen fluoride.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support. Humidified oxygen is preferred.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. Transport to a health care facility."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "HF",
+  "molecular_weight": 20.01,
+  "name": "hydrofluoric acid",
+  "needs_review": true,
+  "package_sizes": [
+    "100 mL",
+    "800 mL",
+    "4 x 100 mL"
+  ],
+  "physical_form": "liquid",
+  "product_code": "339261",
+  "product_title": "Hydrofluoricacid 48wt. water, 99.99+ trace metals 7664-39-3",
+  "product_url": "https://www.sigmaaldrich.com/AN/en/product/sigald/339261",
+  "purity": "≥99.99% trace metals basis",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/339261.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/339261.html",
+  "sds_url": "https://www.sigmaaldrich.com/AN/en/sds/sigald/339261",
+  "sigma_search_query": "hydrofluoric acid Sigma-Aldrich 7664-39-3",
+  "sigma_search_variant": "hydrofluoric acid",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "6.1B - Non-combustible acute toxic Cat. 1 and 2 / very toxic hazardous materials",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "339261-100ML",
+    "339261-100ML-PW",
+    "339261-800ML-PW",
+    "339261-800ML",
+    "339261-4X100ML"
+  ],
+  "synonyms": [
+    "HF"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14917"
+}

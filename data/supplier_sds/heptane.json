@@ -1,8 +1,13 @@
 {
-  "name": "heptane",
-  "supplier": "pubchem",
+  "boiling_point_c": 98.38,
   "cas_number": "142-82-5",
   "cid": 8900,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "400 ppm"
+  },
+  "fetched_at": "2026-03-29T09:06:01.541226+00:00",
+  "flash_point_c": -3.9,
   "ghs_hazard_codes": [
     "H225",
     "H304",
@@ -15,10 +20,6 @@
     "H372",
     "H320"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -3.9,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from strong oxidants. Store in an area without drain or sewer access. Provision to contain effluent from fire extinguishing.",
     "Fresh air, rest. Refer for medical attention.",
@@ -36,11 +37,50 @@
     "· Administer oxygen if breathing is difficult.",
     "· If victim is not breathing:"
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8900",
-  "fetched_at": "2026-03-29T09:06:01.541226+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "400 ppm"
-  },
-  "boiling_point_c": 98.38
+  "iupac_name": "heptane",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "heptane",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "n-Heptane",
+    "Heptan",
+    "Heptyl hydride",
+    "Dipropyl methane",
+    "Dipropylmethane",
+    "Gettysolve-C",
+    "Skellysolve C",
+    "Heptanen",
+    "Eptani",
+    "456148SDMJ",
+    "NSC-62784",
+    "CHEBI:43098"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "n-Heptane",
+    "Heptan",
+    "Heptyl hydride",
+    "Dipropyl methane",
+    "Dipropylmethane",
+    "Gettysolve-C",
+    "Skellysolve C",
+    "Heptanen",
+    "Eptani",
+    "456148SDMJ",
+    "NSC-62784",
+    "CHEBI:43098",
+    "normal-Heptane",
+    "RefChem:6645",
+    "NSC 62784",
+    "Pentane, ethyl-",
+    "Heptan [Polish]",
+    "Eptani [Italian]",
+    "Heptanen [Dutch]",
+    "HSDB 90"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8900"
 }

@@ -1,0 +1,78 @@
+{
+  "capture_confidence": 0.792,
+  "cas_number": "925-90-6, 109-99-9",
+  "cid": 101914,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:31Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.01,
+  "evidence_text": "Fisher direct search matched \"Ethylmagnesium bromide, 0.9M solution in THF, AcroSeal™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ethylmagnesium-bromide-0-9m-solution-thf-acroseal-thermo-scientific/AC210471000",
+  "fetched_at": "2026-03-26T06:50:38.106941+00:00",
+  "flash_point_c": 17.0,
+  "ghs_hazard_codes": [],
+  "handling_notes": [
+    "GHS P Statement Keep away from heat/sparks/open flames/hot surfaces. - No smoking.  IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with water/shower.  Immediately call a POISON CENTER or doctor/physician.  Wear protective gloves/protective clothing/eye protection/face protection.  IF SWALLOWED: rinse mouth. Do NOT induce vomiting.  IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C 2 H 5 MgBr",
+  "molecular_weight": 133.27,
+  "name": "ethylmagnesium bromide",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "AcroSeal™ Glass bottle",
+      "product_code": "AC210471000"
+    },
+    {
+      "package_size": "800 mL",
+      "packaging": "AcroSeal™ Glass Bottle",
+      "product_code": "AC210478000"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "800 mL"
+  ],
+  "physical_form": "Solution",
+  "product_code": "AC210471000",
+  "product_title": "Ethylmagnesium bromide, 0.9M solution in THF, AcroSeal™",
+  "product_url": "https://www.fishersci.com/shop/products/ethylmagnesium-bromide-0-9m-solution-thf-acroseal-thermo-scientific/AC210471000",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac210471000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac210471000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a molar formulation",
+    "product title indicates a solvent-borne formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:ethylmagnesium bromide",
+  "supplier_search_variant": "ethylmagnesium bromide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/101914"
+}

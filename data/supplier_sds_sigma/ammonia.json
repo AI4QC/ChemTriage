@@ -1,0 +1,96 @@
+{
+  "boiling_point_c": -33.35,
+  "capture_confidence": 0.99,
+  "cas_number": "7664-41-7",
+  "cid": 222,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:55Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.77,
+  "evidence_text": "Sigma search matched \"Ammoniaanhydrous, = 99.987664-41-7\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/294993",
+  "exposure_limits": {
+    "osha_pel": "50",
+    "osha_pel_ceiling": "35"
+  },
+  "fetched_at": "2026-03-26T06:40:45.867939+00:00",
+  "flash_point_c": 132.0,
+  "ghs_hazard_codes": [
+    "GHS04",
+    "GHS06",
+    "GHS05",
+    "GHS09"
+  ],
+  "grade": "anhydrous",
+  "handling_notes": [
+    "Fireproof. Separated from oxidants, acids and halogens. Cool. Keep in a well-ventilated room.",
+    "Fresh air, rest. Half-upright position. Administration of oxygen may be needed. Refer immediately for medical attention.",
+    "Rinse skin with plenty of water or shower for at least 15 minutes. ON FROSTBITE: rinse with plenty of water, do NOT remove clothes. Refer immediately for medical attention .",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Excerpt from ERG Guide 125 [Gases - Toxic and/or Corrosive]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: In case of contact with liquefied gas, only medical personnel should attempt thawing frosted parts. In case of skin contact with hydrogen fluoride, anhydrous (UN1052), if calcium gluconate gel is available, rinse 5 minutes, then apply gel. Otherwise, continue rinsing until medical treatment is available. (ERG, 2024)",
+    "Warning: Ammonia is extremely corrosive to the skin, eyes, and mucous membranes. Contact with the liquified gas may cause frostbite. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to ammonia may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to ammonia.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. Transport to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to ammonia.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.Warning: Do not attempt to neutralize with an acid wash; excessive liberation of heat may result.",
+    "3. If eye exposure has occurred, eyes must IMMEDIATELY be flushed with lukewarm water for at least 15 minutes."
+  ],
+  "ld50_oral_rat_mg_kg": 350000.0,
+  "molecular_formula": "H3N",
+  "molecular_weight": 17.03,
+  "name": "ammonia",
+  "needs_review": false,
+  "package_sizes": [
+    "170 g",
+    "230 g"
+  ],
+  "physical_form": "liquefied gas",
+  "product_code": "294993",
+  "product_title": "Ammoniaanhydrous, = 99.987664-41-7",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/294993",
+  "purity": "≥99.98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/294993.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/294993.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/294993",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ \"ammonia\" \"7664-41-7\"",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "2A - Gases",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "294993-170G",
+    "294993-170G-PW",
+    "294993-PZ",
+    "294993-230G",
+    "294993-230G-EU"
+  ],
+  "synonyms": [
+    "Ammonia gas"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/222"
+}

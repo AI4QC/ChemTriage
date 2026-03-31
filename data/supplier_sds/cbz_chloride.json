@@ -1,8 +1,10 @@
 {
-  "name": "cbz chloride",
-  "supplier": "pubchem",
+  "boiling_point_c": 152.0,
   "cas_number": "501-53-1",
   "cid": 10387,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:54:24.929926+00:00",
+  "flash_point_c": 80.0,
   "ghs_hazard_codes": [
     "H314",
     "H400",
@@ -11,10 +13,6 @@
     "H330",
     "H227"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 80.0,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Separated from food and feedstuffs. Dry. Well closed.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
@@ -32,8 +30,50 @@
     "· If victim is not breathing:",
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10387",
-  "fetched_at": "2026-03-26T06:54:24.929926+00:00",
-  "commercially_available": true,
-  "boiling_point_c": 152.0
+  "iupac_name": "benzyl carbonochloridate",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "cbz chloride",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "benzyl carbonochloridate",
+    "BENZYL CHLOROFORMATE",
+    "Carbobenzoxy chloride",
+    "Benzyl chlorocarbonate",
+    "Benzylcarbonyl chloride",
+    "Benzyloxycarbonyl chloride",
+    "Carbobenzyloxy chloride",
+    "Carbonochloridic acid, phenylmethyl ester",
+    "Chloroformic Acid Benzyl Ester",
+    "Chloroformic acid, benzyl ester",
+    "Benzylcarbonochloridate",
+    "Formic acid, chloro-, benzyl ester"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "BENZYL CHLOROFORMATE",
+    "Benzyl carbonochloridate",
+    "Carbobenzoxy chloride",
+    "Benzyl chlorocarbonate",
+    "Benzylcarbonyl chloride",
+    "Benzyloxycarbonyl chloride",
+    "Carbobenzyloxy chloride",
+    "Carbonochloridic acid, phenylmethyl ester",
+    "Chloroformic Acid Benzyl Ester",
+    "Chloroformic acid, benzyl ester",
+    "Benzylcarbonochloridate",
+    "Formic acid, chloro-, benzyl ester",
+    "170BP0DD31",
+    "NSC-83466",
+    "RefChem:118863",
+    "Cbz-Cl",
+    "Z-Cl",
+    "Z-chloride",
+    "NSC 83466",
+    "phenylmethyl chloroformate"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10387"
 }

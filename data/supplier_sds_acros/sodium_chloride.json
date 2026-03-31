@@ -1,0 +1,87 @@
+{
+  "boiling_point_c": 1461.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7647-14-5",
+  "cid": 5234,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:20Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 2.165,
+  "evidence_text": "Fisher direct search matched \"Sodium chloride, 99.5%, for analysis\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-chloride-99-5-analysis-thermo-scientific/AC207790050",
+  "fetched_at": "2026-03-26T06:41:18.055730+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H318",
+    "H412",
+    "H319"
+  ],
+  "grade": "Analytical",
+  "handling_notes": [
+    "Bacteriostatic sodium chloride injections should be protected from freezing.",
+    "Keep container tightly closed in a dry and well-ventilated place."
+  ],
+  "ld50_oral_rat_mg_kg": 3000000.0,
+  "molecular_formula": "NaCl",
+  "molecular_weight": 58.44,
+  "name": "sodium chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "5 kg",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC207790050"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC207790010"
+    },
+    {
+      "package_size": "25 kg",
+      "packaging": "Plastic Drum",
+      "product_code": "AC207790250"
+    }
+  ],
+  "package_sizes": [
+    "5 kg",
+    "1 kg",
+    "25 kg"
+  ],
+  "physical_form": "Fine Crystalline Powder",
+  "product_code": "AC207790050",
+  "product_title": "Sodium chloride, 99.5%, for analysis",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-chloride-99-5-analysis-thermo-scientific/AC207790050",
+  "purity": "99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac207790050.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac207790050.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:sodium chloride",
+  "supplier_search_variant": "sodium chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5234"
+}

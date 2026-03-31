@@ -1,13 +1,14 @@
 {
-  "name": "glycerol",
-  "supplier": "pubchem",
+  "boiling_point_c": 290.0,
   "cas_number": "56-81-5",
   "cid": 753,
-  "ghs_hazard_codes": [],
-  "signal_word": "",
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "10 mg/cu m"
+  },
+  "fetched_at": "2026-03-29T09:20:03.895863+00:00",
   "flash_point_c": 160.0,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
+  "ghs_hazard_codes": [],
   "handling_notes": [
     "Separated from strong oxidants.",
     "Rinse skin with plenty of water or shower. Rinse skin with plenty of water or shower.",
@@ -19,11 +20,50 @@
     "Eye: Irrigate immediately  - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
     "Skin: Water wash  - If this chemical contacts the skin, wash the contaminated skin with water."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/753",
-  "fetched_at": "2026-03-29T09:20:03.895863+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "10 mg/cu m"
-  },
-  "boiling_point_c": 290.0
+  "iupac_name": "propane-1,2,3-triol",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "glycerol",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "propane-1,2,3-triol",
+    "glycerin",
+    "Glycerine",
+    "1,2,3-Propanetriol",
+    "Glycyl alcohol",
+    "Trihydroxypropane",
+    "Glyceritol",
+    "Osmoglyn",
+    "1,2,3-trihydroxypropane",
+    "Glyrol",
+    "Glysanin",
+    "Grocolene"
+  ],
+  "signal_word": "",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "glycerin",
+    "Glycerine",
+    "1,2,3-Propanetriol",
+    "Glycyl alcohol",
+    "Trihydroxypropane",
+    "Glyceritol",
+    "Osmoglyn",
+    "1,2,3-trihydroxypropane",
+    "Glyrol",
+    "Glysanin",
+    "Grocolene",
+    "Ophthalgan",
+    "Glycerinum",
+    "Vitrosupos",
+    "Dagralax",
+    "Glycerin, anhydrous",
+    "Synthetic glycerin",
+    "Optim",
+    "Moon",
+    "Synthetic glycerine"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/753"
 }

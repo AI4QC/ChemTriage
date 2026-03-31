@@ -1,0 +1,76 @@
+{
+  "capture_confidence": 0.75,
+  "cas_number": "87413-09-0",
+  "cid": 159087,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:22Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 1.362,
+  "evidence_text": "Fisher direct search matched \"Dess-Martin periodinane, 15 wt.% solution in dichloromethane\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/dess-martin-periodinane-15-wt-solution-dichloromethane-thermo-scientific-1/AC333110100",
+  "fetched_at": "2026-03-29T09:13:29.839784+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H272",
+    "H302",
+    "H312",
+    "H315",
+    "H319",
+    "H332",
+    "H335"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C13H13IO8",
+  "molecular_weight": 424.14,
+  "name": "dess-martin periodinane",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "10 mL",
+      "product_code": "AC333110100"
+    }
+  ],
+  "package_sizes": [
+    "10 mL"
+  ],
+  "product_code": "AC333110100",
+  "product_title": "Dess-Martin periodinane, 15 wt.% solution in dichloromethane",
+  "product_url": "https://www.fishersci.com/shop/products/dess-martin-periodinane-15-wt-solution-dichloromethane-thermo-scientific-1/AC333110100",
+  "purity": "15%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac333110100.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac333110100.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "listed concentration is dilute (15%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:dess-martin periodinane",
+  "supplier_search_variant": "dess-martin periodinane",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/159087"
+}

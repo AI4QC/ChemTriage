@@ -1,8 +1,9 @@
 {
-  "name": "sodium azide",
-  "supplier": "pubchem",
   "cas_number": "26628-22-8",
   "cid": 33557,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:45:33.617034+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H300",
     "H400",
@@ -14,10 +15,6 @@
     "H370",
     "H372"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 45000.0,
-  "storage_class": null,
   "handling_notes": [
     "Separated from food and feedstuffs, acids and metals. See Chemical Dangers. Provision to contain effluent from fire extinguishing. Store in an area without drain or sewer access.",
     "Fresh air, rest. Half-upright position. Refer immediately for medical attention.",
@@ -35,7 +32,50 @@
     "3. Remove and isolate contaminated clothing as soon as possible.",
     "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/33557",
-  "fetched_at": "2026-03-26T06:45:33.617034+00:00",
-  "commercially_available": true
+  "iupac_name": "sodium azide",
+  "ld50_oral_rat_mg_kg": 45000.0,
+  "name": "sodium azide",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:30Z",
+  "name_hints": [
+    "Azide, sodium",
+    "Natriumazid",
+    "Hydrazoic acid sodium salt",
+    "Azoture de sodium",
+    "Nemazyd",
+    "Kazoe",
+    "Sodium, azoture de",
+    "Natriummazide",
+    "hydrazoic acid, sodium salt",
+    "Azydek sodu",
+    "Sodium, azoturo di",
+    "RCRA waste number P105"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Azide, sodium",
+    "Natriumazid",
+    "Hydrazoic acid sodium salt",
+    "Azoture de sodium",
+    "Nemazyd",
+    "Kazoe",
+    "Sodium, azoture de",
+    "Natriummazide",
+    "hydrazoic acid, sodium salt",
+    "Azydek sodu",
+    "Sodium, azoturo di",
+    "RCRA waste number P105",
+    "NSC 3072",
+    "NCI-C06462",
+    "968JJ8C9DV",
+    "U-3886",
+    "CHEBI:278547",
+    "NSC-3072",
+    "Sodium salt of hydrazoic acid",
+    "RefChem:887283"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/33557"
 }

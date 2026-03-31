@@ -1,8 +1,9 @@
 {
-  "name": "pivaloyl chloride",
-  "supplier": "pubchem",
   "cas_number": "3282-30-2",
   "cid": 62493,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:51:24.968910+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H225",
     "H290",
@@ -14,10 +15,6 @@
     "H370",
     "H371"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Excerpt from ERG Guide 131 [Flammable Liquids - Toxic]:",
     "ELIMINATE all ignition sources (no smoking, flares, sparks or flames) from immediate area. All equipment used when handling the product must be grounded. Do not touch or walk through spilled material. Stop leak if you can do it without risk. Prevent entry into waterways, sewers, basements or confined areas. A vapor-suppressing foam may be used to reduce vapors.",
@@ -35,7 +32,50 @@
     "· Remove and isolate contaminated clothing and shoes.",
     "· For minor skin contact, avoid spreading material on unaffected skin."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62493",
-  "fetched_at": "2026-03-26T06:51:24.968910+00:00",
-  "commercially_available": true
+  "iupac_name": "2,2-dimethylpropanoyl chloride",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "pivaloyl chloride",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "2,2-dimethylpropanoyl chloride",
+    "Trimethylacetyl chloride",
+    "Propanoyl chloride, 2,2-dimethyl-",
+    "Pivalyl chloride",
+    "2,2-Dimethylpropionyl chloride",
+    "Pivalolyl chloride",
+    "Pivalic acid chloride",
+    "Neopentanoyl chloride",
+    "2,2-dimethylpropionic acid chloride",
+    "TERT-BUTYL CHLORO KETONE",
+    "1,1-DIMETHYLETHANECARBONYL CHLORIDE",
+    "RefChem:174625"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "2,2-DIMETHYLPROPANOYL CHLORIDE",
+    "Trimethylacetyl chloride",
+    "Propanoyl chloride, 2,2-dimethyl-",
+    "Pivalyl chloride",
+    "2,2-Dimethylpropionyl chloride",
+    "Pivalolyl chloride",
+    "Pivalic acid chloride",
+    "Neopentanoyl chloride",
+    "2,2-dimethylpropionic acid chloride",
+    "TERT-BUTYL CHLORO KETONE",
+    "1,1-DIMETHYLETHANECARBONYL CHLORIDE",
+    "RefChem:174625",
+    "pivalic chloride",
+    "2,2-dimethyl-propionyl chloride",
+    "2,2,2-trimethylacetyl chloride",
+    "pivaloylchloride",
+    "trimethylacetylchloride",
+    "pivaloylchlorid",
+    "UNII-JQ82J0O21T",
+    "PivCl"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62493"
 }

@@ -1,0 +1,85 @@
+{
+  "boiling_point_c": 184.4,
+  "capture_confidence": 0.82,
+  "cas_number": "7553-56-2",
+  "cid": 807,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 4.93,
+  "evidence_text": "Fisher direct search matched \"Iodine, crystalline, 99.5%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/iodine-crystalline-99-5-thermo-scientific/AA1424830",
+  "exposure_limits": {
+    "osha_pel": "(C) 0.1",
+    "osha_pel_ceiling": "(C) 1"
+  },
+  "fetched_at": "2026-03-26T06:44:37.753271+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302+H312",
+    "H332",
+    "H315",
+    "H319",
+    "H335",
+    "H372"
+  ],
+  "handling_notes": [
+    "P260-P264b-P270-P271-P280-P301+P312-P302+P352-P304+P340-P305+P351+P338-P312-P314-P330-P332+P313-P362-P501c",
+    "Hazard Class: 8; Packaging Group: III"
+  ],
+  "ld50_oral_rat_mg_kg": 14000.0,
+  "molecular_weight": 253.81,
+  "name": "iodine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "250 g",
+      "product_code": "AA1424830"
+    },
+    {
+      "package_size": "25 g",
+      "product_code": "AA1424814"
+    }
+  ],
+  "package_sizes": [
+    "250 g",
+    "25 g"
+  ],
+  "physical_form": "Solid",
+  "product_code": "AA1424830",
+  "product_title": "Iodine, crystalline, 99.5%",
+  "product_url": "https://www.fishersci.com/shop/products/iodine-crystalline-99-5-thermo-scientific/AA1424830",
+  "purity": "99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1424830.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1424830.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:iodine",
+  "supplier_search_variant": "iodine",
+  "transport_packing_group": "III",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/807"
+}

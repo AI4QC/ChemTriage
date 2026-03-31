@@ -1,0 +1,83 @@
+{
+  "boiling_point_c": 193.0,
+  "capture_confidence": 0.82,
+  "cas_number": "2564-83-2",
+  "cid": 2724126,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:54Z",
+  "crawl_unavailable_sections": [],
+  "evidence_text": "Fisher direct search matched \"TEMPO, free radical, 98+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/tempo-free-radical-98-thermo-scientific/AAA1273303",
+  "fetched_at": "2026-03-29T09:14:47.411396+00:00",
+  "flash_point_c": 67.0,
+  "ghs_hazard_codes": [
+    "H314",
+    "H335",
+    "H318"
+  ],
+  "handling_notes": [
+    "P260-P264b-P271-P280-P301+P330+P331-P303+P361+P353-P304+P340-P305+P351+P338-P310-P363-P501c",
+    "Transport Hazard Class: 8; Packing Group: III; Proper Shipping Name: CORROSIVE SOLID, BASIC, ORGANIC, N.O.S."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 156.25,
+  "name": "tempo",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 g",
+      "product_code": "AAA1273303"
+    },
+    {
+      "package_size": "5 g",
+      "product_code": "AAA1273306"
+    },
+    {
+      "package_size": "25 g",
+      "product_code": "AAA1273314"
+    }
+  ],
+  "package_sizes": [
+    "1 g",
+    "5 g",
+    "25 g"
+  ],
+  "product_code": "AAA1273303",
+  "product_title": "TEMPO, free radical, 98+%",
+  "product_url": "https://www.fishersci.com/shop/products/tempo-free-radical-98-thermo-scientific/AAA1273303",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1273303.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1273303.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Keep cold",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:tempo",
+  "supplier_search_variant": "tempo",
+  "transport_hazard_class": "8",
+  "transport_packing_group": "III",
+  "transport_shipping_name": "CORROSIVE SOLID, BASIC, ORGANIC, N.O.S",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2724126"
+}

@@ -1,8 +1,14 @@
 {
-  "name": "dimethylformamide",
-  "supplier": "pubchem",
+  "boiling_point_c": 152.8,
   "cas_number": "68-12-2",
   "cid": 6228,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "10",
+    "osha_pel_ceiling": "30"
+  },
+  "fetched_at": "2026-03-26T06:39:10.121301+00:00",
+  "flash_point_c": 58.0,
   "ghs_hazard_codes": [
     "H312",
     "H319",
@@ -15,10 +21,6 @@
     "H370",
     "H372"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 58.0,
-  "ld50_oral_rat_mg_kg": 2800000.0,
-  "storage_class": null,
   "handling_notes": [
     "Separated from incompatible materials. See Chemical Dangers.",
     "Fresh air, rest. Refer for medical attention.",
@@ -36,12 +38,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6228",
-  "fetched_at": "2026-03-26T06:39:10.121301+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "10",
-    "osha_pel_ceiling": "30"
-  },
-  "boiling_point_c": 152.8
+  "iupac_name": "N,N-dimethylformamide",
+  "ld50_oral_rat_mg_kg": 2800000.0,
+  "name": "dimethylformamide",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "N,N-dimethylformamide",
+    "Dimethyl formamide",
+    "N-Formyldimethylamine",
+    "Formamide, N,N-dimethyl-",
+    "Dimethylformamid",
+    "N,N-Dimethyl formamide",
+    "Formyldimethylamine",
+    "Dimetilformamide",
+    "Dwumetyloformamid",
+    "Dimetylformamidu",
+    "DMF (amide)",
+    "NCI-C60913"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "N,N-DIMETHYLFORMAMIDE",
+    "Dimethyl formamide",
+    "N-Formyldimethylamine",
+    "Formamide, N,N-dimethyl-",
+    "Dimethylformamid",
+    "N,N-Dimethyl formamide",
+    "Formyldimethylamine",
+    "Dimetilformamide",
+    "Dwumetyloformamid",
+    "Dimetylformamidu",
+    "DMF (amide)",
+    "NCI-C60913",
+    "N,N Dimethylformamide",
+    "Dimethylamid kyseliny mravenci",
+    "N,N-Dimetilformamida",
+    "U-4224",
+    "NSC 5356",
+    "NSC-5356",
+    "Formic acid, amide, N,N-dimethyl-",
+    "EPA Pesticide Chemical Code 366200"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6228"
 }

@@ -1,0 +1,86 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "62-56-6",
+  "cid": 2723790,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:30Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.405,
+  "evidence_text": "Fisher direct search matched \"Thiourea, 99+%, ACS reagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/thiourea-99-acs-reagent-thermo-scientific/AC424540010",
+  "fetched_at": "2026-03-29T09:21:30.047252+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H351",
+    "H411",
+    "H361",
+    "H317",
+    "H320",
+    "H335",
+    "H372",
+    "H373",
+    "H401"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement IF SWALLOWED: Immediately call a POISON CENTER or doctor/physician. Immediately call a POISON CENTER or doctor/physician. Use personal protective equipment as required. IF INHALED: Remove victim to fresh air and keep"
+  ],
+  "ld50_oral_rat_mg_kg": 20.0,
+  "molecular_formula": "H 2 NCSNH 2",
+  "molecular_weight": 76.12,
+  "name": "thiourea",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC424540010"
+    },
+    {
+      "package_size": "250 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC424542500"
+    }
+  ],
+  "package_sizes": [
+    "1 kg",
+    "250 g"
+  ],
+  "physical_form": "Crystalline Powder",
+  "product_code": "AC424540010",
+  "product_title": "Thiourea, 99+%, ACS reagent",
+  "product_url": "https://www.fishersci.com/shop/products/thiourea-99-acs-reagent-thermo-scientific/AC424540010",
+  "purity": ">99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac424540010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac424540010.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:thiourea",
+  "supplier_search_variant": "thiourea",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2723790"
+}

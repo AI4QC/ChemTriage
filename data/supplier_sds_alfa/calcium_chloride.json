@@ -1,0 +1,81 @@
+{
+  "boiling_point_c": 1600.0,
+  "capture_confidence": 0.82,
+  "cas_number": "10043-52-4",
+  "cid": 5284359,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 2.2,
+  "evidence_text": "Fisher direct search matched \"Calcium chloride, dried, powder, 97%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/calcium-chloride-dried-powder-97-thermo-scientific/AAL131910B",
+  "fetched_at": "2026-03-26T06:43:05.391292+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H319",
+    "H500"
+  ],
+  "handling_notes": [
+    "P264b-P280i-P305+P351+P338-P312-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": 755.0,
+  "ld50_source": "oral_rat",
+  "molecular_weight": 110.99,
+  "name": "calcium chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1000 g",
+      "product_code": "AAL131910B"
+    },
+    {
+      "package_size": "250 g",
+      "product_code": "AAL1319130"
+    },
+    {
+      "package_size": "5000 g",
+      "product_code": "AAL131910I"
+    }
+  ],
+  "package_sizes": [
+    "1000 g",
+    "250 g",
+    "5000 g"
+  ],
+  "physical_form": "Powder",
+  "product_code": "AAL131910B",
+  "product_title": "Calcium chloride, dried, powder, 97%",
+  "product_url": "https://www.fishersci.com/shop/products/calcium-chloride-dried-powder-97-thermo-scientific/AAL131910B",
+  "purity": "97%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aal131910b.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aal131910b.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:calcium chloride",
+  "supplier_search_variant": "calcium chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5284359"
+}

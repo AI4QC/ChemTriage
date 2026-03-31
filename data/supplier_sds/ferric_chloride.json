@@ -1,8 +1,14 @@
 {
-  "name": "ferric chloride",
-  "supplier": "pubchem",
+  "boiling_point_c": 316.0,
   "cas_number": "7705-08-0",
   "cid": 24380,
+  "commercially_available": true,
+  "density_g_ml": 2.9,
+  "exposure_limits": {
+    "osha_pel": "1 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:47:45.047248+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H302",
     "H314",
@@ -15,10 +21,6 @@
     "H371",
     "H304"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 28000.0,
-  "storage_class": null,
   "handling_notes": [
     "Separated from strong bases and incompatible materials. See Chemical Dangers. Dry. Well closed.",
     "Fresh air, rest. Refer for medical attention.",
@@ -36,12 +38,50 @@
     "· If victim is not breathing:",
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24380",
-  "fetched_at": "2026-03-26T06:47:45.047248+00:00",
-  "exposure_limits": {
-    "osha_pel": "1 mg/cu m"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 316.0,
-  "density_g_ml": 2.9
+  "iupac_name": "trichloroiron",
+  "ld50_oral_rat_mg_kg": 28000.0,
+  "name": "ferric chloride",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "trichloroiron",
+    "Iron trichloride",
+    "Iron chloride",
+    "Flores martis",
+    "Iron perchloride",
+    "Chlorure perrique",
+    "Perchlorure de fer",
+    "Iron chloride (FeCl3)",
+    "Natural molysite",
+    "FERRIC CHLORIDE, ANHYDROUS",
+    "Chlorure ferrique",
+    "Iron sesquichloride (DOT)"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Iron trichloride",
+    "Iron chloride",
+    "Flores martis",
+    "Iron perchloride",
+    "Chlorure perrique",
+    "Perchlorure de fer",
+    "Iron chloride (FeCl3)",
+    "Natural molysite",
+    "FERRIC CHLORIDE, ANHYDROUS",
+    "Chlorure ferrique",
+    "Iron sesquichloride (DOT)",
+    "Iron sesquichloride",
+    "CHEBI:30808",
+    "NSC-51150",
+    "NSC-135798",
+    "Ferric trichloride",
+    "RefChem:6640",
+    "Ferric chloride, hexahydrate",
+    "Iron (III), chloride, hexahydrate",
+    "Iron(3+) chloride, hexahydrate"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24380"
 }

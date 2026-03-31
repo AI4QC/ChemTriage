@@ -1,8 +1,10 @@
 {
-  "name": "sodium methoxide",
-  "supplier": "pubchem",
   "cas_number": "124-41-4",
   "cid": 10942334,
+  "commercially_available": true,
+  "density_g_ml": 0.45,
+  "fetched_at": "2026-03-29T09:10:47.277152+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H251",
     "H314",
@@ -12,10 +14,6 @@
     "H318",
     "H336"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 800.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from strong oxidants, acids, metals and food and feedstuffs. Dry. Cool. Well closed. Store in an area having corrosion resistant concrete floor. Store in an area without drain or sewer access.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
@@ -33,8 +31,50 @@
     "· Administer oxygen if breathing is difficult.",
     "· If victim is not breathing:"
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10942334",
-  "fetched_at": "2026-03-29T09:10:47.277152+00:00",
-  "commercially_available": true,
-  "density_g_ml": 0.45
+  "iupac_name": "sodium methanolate",
+  "ld50_oral_rat_mg_kg": 800.0,
+  "name": "sodium methoxide",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:30Z",
+  "name_hints": [
+    "sodium methanolate",
+    "Sodium methylate",
+    "Methoxysodium",
+    "Methanol, sodium salt",
+    "Feldalat NM",
+    "Metilato sodico",
+    "Methylate de sodium",
+    "RefChem:6240",
+    "SODIUM METHYLATE, DRY",
+    "Methanol, sodium salt (1:1)",
+    "sodium;methanolate",
+    "Sodium methoxide, 25% in methanol"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Sodium methanolate",
+    "Sodium methylate",
+    "Methoxysodium",
+    "Methanol, sodium salt",
+    "Feldalat NM",
+    "Metilato sodico",
+    "Methylate de sodium",
+    "RefChem:6240",
+    "SODIUM METHYLATE, DRY",
+    "Methanol, sodium salt (1:1)",
+    "sodium;methanolate",
+    "Sodium methoxide, 25% in methanol",
+    "sodiummethanolate",
+    "Metilato sodico [Spanish]",
+    "Sodium Methoxide [5M(28%) in MeOH]",
+    "Methylate de sodium [French]",
+    "HSDB 755",
+    "EINECS 204-699-5",
+    "UNII-IG663U5EMC",
+    "sodiummethoxide"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10942334"
 }

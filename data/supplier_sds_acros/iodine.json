@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 185.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7553-56-2",
+  "cid": 807,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:40Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 4.93,
+  "evidence_text": "Fisher direct search matched \"Iodine, 99.8+%, ACS reagent\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/iodine-reagent-acs-99-8-thermo-scientific/AC423825000",
+  "exposure_limits": {
+    "osha_pel": "(C) 0.1",
+    "osha_pel_ceiling": "(C) 1"
+  },
+  "fetched_at": "2026-03-26T06:44:37.753271+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H312",
+    "H332",
+    "H400",
+    "H302",
+    "H315",
+    "H319",
+    "H335",
+    "H372",
+    "H410",
+    "H317"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. IF ON SKIN: Wash with plenty of soap and water. Avoid release to the environment. IF INHALED: Remove to fresh and keep confortable for several minutes."
+  ],
+  "ld50_oral_rat_mg_kg": 14000.0,
+  "molecular_formula": "I 2",
+  "molecular_weight": 253.81,
+  "name": "iodine",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Glass Bottle",
+      "product_code": "AC423825000"
+    },
+    {
+      "package_size": "5 g",
+      "packaging": "Glass Bottle",
+      "product_code": "AC423820050"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "5 g"
+  ],
+  "physical_form": "Prills",
+  "product_code": "AC423825000",
+  "product_title": "Iodine, 99.8+%, ACS reagent",
+  "product_url": "https://www.fishersci.com/shop/products/iodine-reagent-acs-99-8-thermo-scientific/AC423825000",
+  "purity": "≥99.80%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac423825000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac423825000.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:iodine",
+  "supplier_search_variant": "iodine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/807"
+}

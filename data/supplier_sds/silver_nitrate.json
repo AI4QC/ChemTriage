@@ -1,8 +1,10 @@
 {
-  "name": "silver nitrate",
-  "supplier": "pubchem",
+  "boiling_point_c": 440.0,
   "cas_number": "7761-88-8",
   "cid": 24470,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:48:14.343716+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H272",
     "H314",
@@ -15,10 +17,6 @@
     "H302",
     "H335"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 50000.0,
-  "storage_class": null,
   "handling_notes": [
     "Separated from combustible substances, reducing agents and incompatible materials. See Chemical Dangers. Well closed. Store only in original container. Store in an area without drain or sewer access. Provision to contain effluent from fire extinguishing.",
     "Fresh air, rest. Artificial respiration may be needed. Refer for medical attention.",
@@ -36,8 +34,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24470",
-  "fetched_at": "2026-03-26T06:48:14.343716+00:00",
-  "commercially_available": true,
-  "boiling_point_c": 440.0
+  "iupac_name": "silver nitrate",
+  "ld50_oral_rat_mg_kg": 50000.0,
+  "name": "silver nitrate",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:30Z",
+  "name_hints": [
+    "Argenti nitras",
+    "Lunar caustic",
+    "Nitrate d'argent",
+    "Silver mononitrate",
+    "Silver(1+) nitrate",
+    "Silbernitrat",
+    "Nitric acid silver(I) salt",
+    "Argerol",
+    "Nitric acid silver(1+) salt",
+    "Nitrato de plata",
+    "Silver nitrate(DOT)",
+    "Caswell No. 737"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Argenti nitras",
+    "Lunar caustic",
+    "Nitrate d'argent",
+    "Silver mononitrate",
+    "Silver(1+) nitrate",
+    "Silbernitrat",
+    "Nitric acid silver(I) salt",
+    "Argerol",
+    "Nitric acid silver(1+) salt",
+    "Nitrato de plata",
+    "Silver nitrate(DOT)",
+    "Caswell No. 737",
+    "Argentum nitricum",
+    "Silver(I) nitrate (1:1)",
+    "UTS Silverator Water Treatment Unit",
+    "95IT3W8JZE",
+    "EPA Pesticide Chemical Code 072503",
+    "NSC-135800",
+    "CHEBI:32130",
+    "Silver Nitrate, Alcoholic"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24470"
 }

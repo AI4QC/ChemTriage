@@ -1,0 +1,90 @@
+{
+  "boiling_point_c": 250.0,
+  "capture_confidence": 0.281,
+  "cas_number": "65272-70-0",
+  "cid": 24425,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:57Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.298,
+  "evidence_text": "Sigma search matched \"Jones reagent 65272-70-0\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/758035",
+  "fetched_at": "2026-03-29T09:10:43.848657+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS03",
+    "GHS06",
+    "GHS08",
+    "GHS05",
+    "GHS09"
+  ],
+  "handling_notes": [
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations.",
+    "· Remove and isolate contaminated clothing and shoes.",
+    "· For minor skin contact, avoid spreading material on unaffected skin.",
+    "· In case of contact with substance, remove immediately by flushing skin or eyes with running water for at least 20 minutes.",
+    "· For severe burns, immediate medical attention is required.",
+    "· Effects of exposure (inhalation, ingestion, or skin contact) to substance may be delayed.",
+    "· Keep victim calm and warm.",
+    "· Keep victim under observation."
+  ],
+  "ld50_oral_rat_mg_kg": 330.0,
+  "name": "chromic acid",
+  "needs_review": true,
+  "package_sizes": [
+    "25 mL",
+    "100 mL"
+  ],
+  "physical_form": "liquid",
+  "product_code": "758035",
+  "product_title": "Jones reagent 65272-70-0",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/758035",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/758035.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/758035.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/758035",
+  "sigma_search_query": "chromic acid Sigma-Aldrich site:sigmaaldrich.com",
+  "sigma_search_variant": "chromic acid",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "758035-25ML",
+    "758035-100ML"
+  ],
+  "synonyms": [
+    "Jone′s reagent",
+    "Chromium trioxide solution in sulfuric acid",
+    "Sulfuric acid-chromium trioxide mixture"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24425"
+}

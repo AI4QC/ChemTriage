@@ -1,8 +1,13 @@
 {
-  "name": "dimethyl sulfate",
-  "supplier": "pubchem",
+  "boiling_point_c": 188.0,
   "cas_number": "77-78-1",
   "cid": 6497,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "0.1 ppm"
+  },
+  "fetched_at": "2026-03-26T06:54:32.346916+00:00",
+  "flash_point_c": 83.0,
   "ghs_hazard_codes": [
     "H301",
     "H314",
@@ -15,10 +20,6 @@
     "H319",
     "H335"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 83.0,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Cool. Dry. Well closed. Ventilation along the floor. Store in an area without drain or sewer access.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
@@ -36,11 +37,50 @@
     "3. Remove contaminated clothing as soon as possible.",
     "4. If eye exposure has occurred, eyes must be flushed with copious amounts of lukewarm water for at least 15 minutes."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6497",
-  "fetched_at": "2026-03-26T06:54:32.346916+00:00",
-  "exposure_limits": {
-    "osha_pel": "0.1 ppm"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 188.0
+  "iupac_name": "dimethyl sulfate",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "dimethyl sulfate",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "dimethylsulfate",
+    "Dimethyl sulphate",
+    "Dimethyl monosulfate",
+    "Sulfuric acid, dimethyl ester",
+    "Dimethylsulfat",
+    "Sulfuric acid dimethyl ester",
+    "Sulfate dimethylique",
+    "Dimethylsulfaat",
+    "Dimetilsolfato",
+    "DMS (methyl sulfate)",
+    "Dwumetylowy siarczan",
+    "Sulfato de dimetilo"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "dimethylsulfate",
+    "Dimethyl sulphate",
+    "Dimethyl monosulfate",
+    "Sulfuric acid, dimethyl ester",
+    "Dimethylsulfat",
+    "Sulfuric acid dimethyl ester",
+    "Sulfate dimethylique",
+    "Dimethylsulfaat",
+    "Dimetilsolfato",
+    "DMS (methyl sulfate)",
+    "Dwumetylowy siarczan",
+    "Sulfato de dimetilo",
+    "Methyle (sulfate de)",
+    "Sulfate de dimethyle",
+    "RCRA waste number U103",
+    "Dimethylester kyseliny sirove",
+    "Sulfate de methyle",
+    "AI3-52118",
+    "NSC-56194",
+    "CHEBI:59050"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6497"
 }

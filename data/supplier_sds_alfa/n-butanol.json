@@ -1,0 +1,98 @@
+{
+  "boiling_point_c": 117.0,
+  "capture_confidence": 0.82,
+  "cas_number": "71-36-3",
+  "cid": 263,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.81,
+  "evidence_text": "Fisher direct search matched \"1-Butanol, ACS, 99.4+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/1-butanol-acs-99-4-thermo-scientific/AA31068AP",
+  "fetched_at": "2026-03-26T06:38:20.005254+00:00",
+  "flash_point_c": 35.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H302",
+    "H315",
+    "H318",
+    "H335",
+    "H336"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280-P301+P312-P303+P361+P353-P304+P340-P305+P351+P338-P310-P312-P314-P330-P332+P313-P363-P370+P378q-P501c",
+    "DOT Class: 3, Packaging Group: III"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 74.12,
+  "name": "n-butanol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "AA31068AP"
+    },
+    {
+      "package_size": "1 L",
+      "product_code": "AA31068K2"
+    },
+    {
+      "package_size": "4 x 1 L",
+      "product_code": "AA31068M1"
+    },
+    {
+      "package_size": "4 L",
+      "product_code": "AA31068K7"
+    },
+    {
+      "package_size": "4 x 4 L",
+      "product_code": "AA31068M6"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "1 L",
+    "4 x 1 L",
+    "4 L",
+    "4 x 4 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA31068AP",
+  "product_title": "1-Butanol, ACS, 99.4+%",
+  "product_url": "https://www.fishersci.com/shop/products/1-butanol-acs-99-4-thermo-scientific/AA31068AP",
+  "purity": ">99.4%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa31068ap.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa31068ap.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:1-butanol",
+  "supplier_search_variant": "1-butanol",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "III",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/263"
+}

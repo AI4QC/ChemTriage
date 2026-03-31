@@ -1,7 +1,6 @@
 """Base Interface for Physics Solvers in ChemConsensus."""
 
 from __future__ import annotations
-import asyncio
 from typing import Any, Protocol, runtime_checkable
 
 @runtime_checkable

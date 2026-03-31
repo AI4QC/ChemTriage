@@ -15,7 +15,6 @@ import logging
 import tempfile
 from typing import Any
 
-from chemconsensus.tools.physics.base import BasePhysicsSolver
 from chemconsensus.errors import failure_registry, FailureEvent
 
 try:

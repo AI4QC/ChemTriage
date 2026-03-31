@@ -1,8 +1,9 @@
 {
-  "name": "hatu",
-  "supplier": "pubchem",
   "cas_number": null,
   "cid": 6409673,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:52:11.482878+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H228",
     "H315",
@@ -10,12 +11,39 @@
     "H319",
     "H335"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6409673",
-  "fetched_at": "2026-03-26T06:52:11.482878+00:00",
-  "commercially_available": true
+  "iupac_name": "[dimethylamino-(3-oxidotriazolo[4,5-b]pyridin-3-ium-1-yl)methylidene]-dimethylazanium hexafluorophosphate",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "hatu",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "N-HATU",
+    "UNII-B93RIH1T7E",
+    "RefChem:6076",
+    "HATU [MI]",
+    "HATU, 97%",
+    "FKBFHOSFPRWJNV-UHFFFAOYSA-N",
+    "HATU, >=98.0% (CHN)",
+    "O-(7-Azabenzotriazol-1-yl)-N,N,N',N'-",
+    "P17135",
+    "o-(7-azabenzotriazol-1-yl)-n,n,n,n-tetramethyluroniumhexafluorophosphate"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "N-HATU",
+    "UNII-B93RIH1T7E",
+    "RefChem:6076",
+    "HATU [MI]",
+    "HATU, 97%",
+    "FKBFHOSFPRWJNV-UHFFFAOYSA-N",
+    "HATU, >=98.0% (CHN)",
+    "O-(7-Azabenzotriazol-1-yl)-N,N,N',N'-",
+    "P17135",
+    "o-(7-azabenzotriazol-1-yl)-n,n,n,n-tetramethyluroniumhexafluorophosphate"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6409673"
 }

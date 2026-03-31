@@ -1,8 +1,10 @@
 {
-  "name": "titanium tetrachloride",
-  "supplier": "pubchem",
+  "boiling_point_c": 136.4,
   "cas_number": "7550-45-0",
   "cid": 24193,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:47:12.090912+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H314",
     "H317",
@@ -13,10 +15,6 @@
     "H372",
     "H301"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Separated from food and feedstuffs. Dry. Well closed.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
@@ -34,8 +32,50 @@
     "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes.",
     "5. Wash exposed skin areas THOROUGHLY with soap and water."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24193",
-  "fetched_at": "2026-03-26T06:47:12.090912+00:00",
-  "commercially_available": true,
-  "boiling_point_c": 136.4
+  "iupac_name": "tetrachlorotitanium",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "titanium tetrachloride",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:33Z",
+  "name_hints": [
+    "tetrachlorotitanium",
+    "Titanic chloride",
+    "Titanium chloride (TiCl4)",
+    "Titantetrachlorid",
+    "Titaantetrachloride",
+    "Tetrachlorure de titane",
+    "Titanium chloride (TiCl4) (T-4)-",
+    "Titanium chloride (TiCl4), (T-4)-",
+    "Titane (tetrachlorure de)",
+    "Titanio (tetracloruro di)",
+    "8O3PJE5T7Q",
+    "RefChem:6311"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Tetrachlorotitanium",
+    "Titanic chloride",
+    "Titanium chloride (TiCl4)",
+    "Titantetrachlorid",
+    "Titaantetrachloride",
+    "Tetrachlorure de titane",
+    "Titanium chloride (TiCl4) (T-4)-",
+    "Titanium chloride (TiCl4), (T-4)-",
+    "Titane (tetrachlorure de)",
+    "Titanio (tetracloruro di)",
+    "8O3PJE5T7Q",
+    "RefChem:6311",
+    "Titanium chloride",
+    "Titanium(IV)tetrachloride",
+    "Titanium(IV) tetrachloride",
+    "titanium(4+) tetrachloride",
+    "Titantetrachlorid [German]",
+    "Titaantetrachloride [Dutch]",
+    "Titanium chloride, (T-4)-",
+    "HSDB 870"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24193"
 }

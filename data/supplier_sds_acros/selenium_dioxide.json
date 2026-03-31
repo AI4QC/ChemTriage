@@ -1,0 +1,107 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "7446-08-4",
+  "cid": 24007,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:15Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 3.95,
+  "evidence_text": "Fisher direct search matched \"Selenium(IV) oxide, 99.8%, (trace metal basis)\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/selenium-iv-oxide-99-8-trace-metal-basis-thermo-scientific/AC200001000",
+  "fetched_at": "2026-03-29T09:14:23.190942+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H301",
+    "H314",
+    "H318",
+    "H331",
+    "H373",
+    "H400",
+    "H410",
+    "H319",
+    "H370",
+    "H372"
+  ],
+  "grade": "Trace Metal Basis",
+  "handling_notes": [
+    "Separated from food and feedstuffs. Dry.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer for medical attention .",
+    "Consult physician after all exposures to this compound.",
+    "INHALATION: remove victim to fresh air; give oxygen if needed.",
+    "INGESTION: induce vomiting; follow with gastric lavage and saline cathartics.",
+    "EYES: flush immediately and thoroughly with water.",
+    "SKIN: flush with water. (USCG, 1999)"
+  ],
+  "ld50_oral_rat_mg_kg": 48.0,
+  "molecular_formula": "SeO 2",
+  "molecular_weight": 110.96,
+  "name": "selenium dioxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC200001000"
+    },
+    {
+      "package_size": "10 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC200000100"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC200005000"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC200000025"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "10 g",
+    "500 g",
+    "2.5 kg"
+  ],
+  "physical_form": "Powder",
+  "product_code": "AC200001000",
+  "product_title": "Selenium(IV) oxide, 99.8%, (trace metal basis)",
+  "product_url": "https://www.fishersci.com/shop/products/selenium-iv-oxide-99-8-trace-metal-basis-thermo-scientific/AC200001000",
+  "purity": "99.8%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac200001000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac200001000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:selenium(IV) oxide",
+  "supplier_search_variant": "selenium(IV) oxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24007"
+}

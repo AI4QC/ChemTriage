@@ -1,8 +1,10 @@
 {
-  "name": "p-toluenesulfonic acid",
-  "supplier": "pubchem",
+  "boiling_point_c": 140.0,
   "cas_number": "104-15-4",
   "cid": 6101,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:52:51.073060+00:00",
+  "flash_point_c": 184.0,
   "ghs_hazard_codes": [
     "H315",
     "H319",
@@ -12,10 +14,6 @@
     "H302",
     "H371"
   ],
-  "signal_word": "Warning",
-  "flash_point_c": 184.0,
-  "ld50_oral_rat_mg_kg": 400000.0,
-  "storage_class": null,
   "handling_notes": [
     "Dry. Separated from strong bases and food and feedstuffs.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
@@ -26,8 +24,50 @@
     "SKIN: wash thoroughly with large amounts of water for at least 15 min.",
     "INGESTION: give large amount of water. (USCG, 1999)"
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6101",
-  "fetched_at": "2026-03-26T06:52:51.073060+00:00",
-  "commercially_available": true,
-  "boiling_point_c": 140.0
+  "iupac_name": "4-methylbenzenesulfonic acid",
+  "ld50_oral_rat_mg_kg": 400000.0,
+  "name": "p-toluenesulfonic acid",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "4-methylbenzenesulfonic acid",
+    "4-Toluenesulfonic acid",
+    "p-Toluenesulphonic acid",
+    "Tosic acid",
+    "Toluene-4-sulfonic acid",
+    "p-Tolylsulfonic acid",
+    "Tosylic acid",
+    "Toluenesulfonic acid",
+    "Benzenesulfonic acid, 4-methyl-",
+    "p-Methylbenzenesulfonic acid",
+    "p-Methylphenylsulfonic acid",
+    "Eltesol"
+  ],
+  "signal_word": "Warning",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "4-Methylbenzenesulfonic acid",
+    "4-Toluenesulfonic acid",
+    "p-Toluenesulphonic acid",
+    "Tosic acid",
+    "Toluene-4-sulfonic acid",
+    "p-Tolylsulfonic acid",
+    "Tosylic acid",
+    "Toluenesulfonic acid",
+    "Benzenesulfonic acid, 4-methyl-",
+    "p-Methylbenzenesulfonic acid",
+    "p-Methylphenylsulfonic acid",
+    "Eltesol",
+    "Methylbenzenesulfonic acid",
+    "Cyclophil P T S A",
+    "Nacure 1040",
+    "Cyzac 4040",
+    "Kyselina p-toluenesulfonova",
+    "Manro PTSA 65 E",
+    "Manro PTSA 65 H",
+    "Manro PTSA 65 LS"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6101"
 }

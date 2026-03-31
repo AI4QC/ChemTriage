@@ -1,0 +1,83 @@
+{
+  "boiling_point_c": 80.0,
+  "capture_confidence": 0.469,
+  "cas_number": "688-73-3",
+  "cid": 5948,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:02Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.082,
+  "evidence_text": "Sigma search matched \"Tributyltinhydride BHT 0.05 stabilizer, 97 688-73-3\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/234788",
+  "fetched_at": "2026-03-29T09:19:14.163346+00:00",
+  "flash_point_c": 40.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS06",
+    "GHS08",
+    "GHS09"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C12H28Sn",
+  "molecular_weight": 291.06,
+  "name": "tributyltin hydride",
+  "needs_review": true,
+  "package_sizes": [
+    "500 g",
+    "10 g",
+    "50 g",
+    "20 kg",
+    "2 kg"
+  ],
+  "physical_form": "liquid",
+  "product_code": "234788",
+  "product_title": "Tributyltinhydride BHT 0.05 stabilizer, 97 688-73-3",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/234788",
+  "purity": "97%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/234788.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/234788.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/234788",
+  "sigma_search_query": "tributyltin hydride Sigma-Aldrich site:sigmaaldrich.com",
+  "sigma_search_variant": "tributyltin hydride",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "storage_temp": "2-8°C",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "234788-500G",
+    "234788-10G",
+    "234788-50G",
+    "234788-20KG",
+    "234788-2KG"
+  ],
+  "synonyms": [
+    "TBTH",
+    "Tri- n -butylstannane",
+    "Tri- n -butyltin hydride",
+    "Tributylstannane"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5948"
+}

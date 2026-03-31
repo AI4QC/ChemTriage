@@ -1,0 +1,83 @@
+{
+  "boiling_point_c": 42.5,
+  "capture_confidence": 0.82,
+  "cas_number": "74-88-4",
+  "cid": 6328,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:17Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 2.28,
+  "evidence_text": "Fisher direct search matched \"Methyl Iodide (Certified), Fisher Chemical\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/methyl-iodide-certified-fisher-chemical/M212I100",
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "fetched_at": "2026-03-26T06:54:36.171899+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H301",
+    "H312",
+    "H315",
+    "H331",
+    "H335",
+    "H351",
+    "H226",
+    "H317",
+    "H319",
+    "H334"
+  ],
+  "grade": "Certified",
+  "handling_notes": [
+    "Emergency Overview Limited evidence of a carcinogenic effect. Harmful in contact with skin. Irritating to eyes, respiratory system and skin. Use personal protective equipment. Use only under a chemical fume hood. Immediate medical attention is required. Wash off immediately with plenty of water for at least 15 minutes. Immediate medical attention is required. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Move to fresh air. If breathing is difficult, give oxygen. Do not use mouth-to-mouth resuscitation if victim ingested or inhaled the substance; induce artifici. Do not use mouth-to-mouth resuscitation if victim ingested or inhaled the substance; induce artifici. Immediate medical attention is required. NFPA Health: 3 Flammability: 1 Instability: 1"
+  ],
+  "ld50_oral_rat_mg_kg": 76.0,
+  "ld50_source": "oral_rat",
+  "molecular_weight": 141.94,
+  "name": "methyl iodide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "M212I-100"
+    }
+  ],
+  "package_sizes": [
+    "100 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "M212I-100",
+  "product_title": "Methyl Iodide (Certified), Fisher Chemical",
+  "product_url": "https://www.fishersci.com/shop/products/methyl-iodide-certified-fisher-chemical/M212I100",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/m212i-100.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/m212i-100.html",
+  "signal_word": "Warning",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Blue",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:methyl iodide 74-88-4",
+  "supplier_search_variant": "methyl iodide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6328"
+}

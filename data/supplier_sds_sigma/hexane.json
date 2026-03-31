@@ -1,24 +1,48 @@
 {
-  "name": "hexane",
-  "supplier": "pubchem",
+  "boiling_point_c": 69.0,
+  "capture_confidence": 0.95,
+  "captured_at": "2026-03-29T12:52:29Z",
   "cas_number": "110-54-3",
   "cid": 8058,
-  "ghs_hazard_codes": [
-    "H225",
-    "H304",
-    "H315",
-    "H336",
-    "H372",
-    "H411",
-    "H319",
-    "H361",
-    "H373",
-    "H317"
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -23.0,
-  "ld50_oral_rat_mg_kg": 710.0,
-  "storage_class": null,
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:59Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.659,
+  "evidence_text": "Verified against the live Sigma product page for catalog 6.17691 / URL code 617691.",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/mm/617691",
+  "exposure_limits": {
+    "osha_pel": "50 ppm"
+  },
+  "fetched_at": "2026-03-26T06:36:22.177049+00:00",
+  "flash_point_c": -22.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS08",
+    "GHS07",
+    "GHS09"
+  ],
+  "grade": "suitable for chromatography",
   "handling_notes": [
     "Store only in original container. Fireproof. Separated from strong oxidants. Well closed. Ventilation along the floor. Provision to contain effluent from fire extinguishing. Store in an area without drain or sewer access.",
     "Fresh air, rest. Refer for medical attention.",
@@ -27,15 +51,39 @@
     "Rinse mouth. Do NOT induce vomiting. Rest. Refer immediately for medical attention.",
     "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
     "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
-    "\u00b7 Call 911 or emergency medical service.",
-    "\u00b7 Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
-    "\u00b7 Move victim to fresh air if it can be done safely.",
-    "\u00b7 Administer oxygen if breathing is difficult.",
-    "\u00b7 If victim is not breathing:",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8058",
-  "fetched_at": "2026-03-29T08:45:44.558410+00:00"
+  "ld50_oral_rat_mg_kg": 710.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "C6H14",
+  "molecular_weight": 86.18,
+  "name": "hexane",
+  "needs_review": false,
+  "product_code": "6.17691",
+  "product_title": "n-Hexane, suitable for chromatography",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/mm/617691",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/6_17691.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/6_17691.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/mm/617691",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "IN26176911000",
+    "IN2RCMH117691",
+    "IN26176912500"
+  ],
+  "synonyms": [
+    "Hexane",
+    "n -Hexane"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8058"
 }

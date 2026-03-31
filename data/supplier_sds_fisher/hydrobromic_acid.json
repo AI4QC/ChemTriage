@@ -1,0 +1,112 @@
+{
+  "boiling_point_c": 126.0,
+  "capture_confidence": 0.82,
+  "cas_number": "10035-10-6, 7732-18-5",
+  "cid": 260,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:01Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 1.48,
+  "evidence_text": "Fisher direct search matched \"Hydrobromic Acid (OPTIMA™), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/hydrobromic-acid-optima-fisher-chemical-4/A471500",
+  "exposure_limits": {
+    "osha_pel": "3",
+    "osha_pel_ceiling": "10"
+  },
+  "fetched_at": "2026-03-29T09:10:10.520380+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H314",
+    "H335",
+    "H280",
+    "H318",
+    "H331",
+    "H370",
+    "H372"
+  ],
+  "grade": "OPTIMA",
+  "handling_notes": [
+    "Separated from incompatible materials. See Chemical Dangers. Cool. Dry. Ventilation along the floor.",
+    "Fresh air, rest. Half-upright position. Refer for medical attention.",
+    "ON FROSTBITE: rinse with plenty of water, do NOT remove clothes. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Excerpt from ERG Guide 154 [Substances - Toxic and/or Corrosive (Non-Combustible)]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: For corrosives, in case of contact, immediately flush skin or eyes with running water for at least 30 minutes. Additional flushing may be required. (ERG, 2024)",
+    "Excerpt from NIOSH Pocket Guide for Hydrogen bromide:",
+    "â¢ IRRIGATE IMMEDIATELY (SOLUTION) - If this chemical in solution contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "â¢ FROSTBITE - If eye tissue is frozen, seek medical attention immediately; if tissue is not frozen, immediately and thoroughly flush the eyes with large amounts of water for at least 15 minutes, occasionally lifting the lower and upper eyelids. If irritation, pain, swelling, lacrimation, or photophobia persist, get medical attention as soon as possible.",
+    "â¢ WATER FLUSH IMMEDIATELY (SOLUTION) - If this chemical in solution contacts the skin, immediately flush the contaminated skin with water. If this chemical penetrates the clothing, immediately remove the clothing and flush the skin with water. Get medical attention promptly.",
+    "â¢ FROSTBITE - If frostbite has occurred, seek medical attention immediately; do NOT rub the affected areas or flush them with water. In order to prevent further tissue damage, do NOT attempt to remove frozen clothing from frostbitten areas. If frostbite has NOT occurred, immediately and thoroughly wash contaminated skin with soap and water.",
+    "Breathing: RESPIRATORY SUPPORT - If a person breathes large amounts of this chemical, move the exposed person to fresh air at once. If breathing has stopped, perform artificial respiration. Keep the affected person warm and at rest. Get medical attention as soon as possible.",
+    "Swallow: MEDICAL ATTENTION IMMEDIATELY (SOLUTION) - If this chemical in solution has been swallowed, get medical attention immediately. (NIOSH, 2024)",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 80.91,
+  "name": "hydrobromic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "packaging": "FEP bottle",
+      "product_code": "A471-500"
+    },
+    {
+      "package_size": "250 mL",
+      "packaging": "FEP bottle",
+      "product_code": "A471-250"
+    },
+    {
+      "package_size": "1 L",
+      "packaging": "FEP bottle",
+      "product_code": "A471-1"
+    },
+    {
+      "package_size": "2 L",
+      "packaging": "FEP bottle",
+      "product_code": "A471-2"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "250 mL",
+    "1 L",
+    "2 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A471-500",
+  "product_title": "Hydrobromic Acid (OPTIMA™), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/hydrobromic-acid-optima-fisher-chemical-4/A471500",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a471-500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a471-500.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:hydrobromic acid",
+  "supplier_search_variant": "hydrobromic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/260"
+}

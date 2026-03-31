@@ -1,0 +1,100 @@
+{
+  "boiling_point_c": 255.0,
+  "capture_confidence": 0.82,
+  "cas_number": "288-32-4",
+  "cid": 795,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:40Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.03,
+  "evidence_text": "Fisher direct search matched \"Imidazole, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/imidazole-99-thermo-scientific-1/AC122021000",
+  "fetched_at": "2026-03-29T09:21:54.881521+00:00",
+  "flash_point_c": 145.0,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H318",
+    "H360",
+    "H361",
+    "H319",
+    "H371"
+  ],
+  "handling_notes": [
+    "Emergency Overview Causes burns by all exposure routes. Harmful if swallowed. Possible risk of harm to the unborn child. NFPA Health: 3 Flammability: 1 Instability: 0"
+  ],
+  "ld50_oral_rat_mg_kg": 970.0,
+  "molecular_weight": 68.08,
+  "name": "imidazole",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC122021000"
+    },
+    {
+      "package_size": "5 g",
+      "packaging": "Glass Bottle",
+      "product_code": "AC122020050"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC122025000"
+    },
+    {
+      "package_size": "2 kg",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC122020020"
+    },
+    {
+      "package_size": "10 kg",
+      "packaging": "Plastic drum",
+      "product_code": "AC122020100"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "5 g",
+    "500 g",
+    "2 kg",
+    "10 kg"
+  ],
+  "physical_form": "Flakes",
+  "product_code": "AC122021000",
+  "product_title": "Imidazole, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/imidazole-99-thermo-scientific-1/AC122021000",
+  "purity": "≥98.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac122021000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac122021000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:imidazole",
+  "supplier_search_variant": "imidazole",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/795"
+}

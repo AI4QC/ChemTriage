@@ -14,8 +14,11 @@ All documents are bilingual (English/Chinese).
 ## Data | 数据相关
 
 - [Data Collection](DATA_COLLECTION.md) — Supplier data acquisition strategy | 供应商数据采集策略
-- [OpenClaw Guide](OPENCLAW_GUIDE.md) — Browser agent for Sigma-Aldrich | Sigma-Aldrich 浏览器代理
+- [OpenClaw Guide](OPENCLAW_GUIDE.md) — Browser-assisted supplier capture pilot | 浏览器辅助供应商采集试点
 - [Data Quality Report](database_improvements_2026-03-29.md) — Enrichment results | 数据富化结果
+- [Supplier Crawler Health](SUPPLIER_CRAWLER_HEALTH.md) — Unified crawler coverage, replayability, and smoke status | 爬虫覆盖率、可重放性与冒烟结果
+- [Supplier Name Hint Coverage](SUPPLIER_NAME_HINT_COVERAGE.md) — PubChem/fallback synonym readiness for discovery | PubChem/回退同义名覆盖率
+- [Supplier Pipeline Tool Contract](SUPPLIER_PIPELINE_TOOL_CONTRACT.md) — Stable machine-friendly crawler contract for agents and workflows | 面向 agent/workflow 的稳定爬虫契约
 
 ## Reference | 参考
 

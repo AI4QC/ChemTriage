@@ -1,0 +1,75 @@
+{
+  "capture_confidence": 0.5,
+  "cas_number": "87413-09-0",
+  "cid": 159087,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:57Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.362,
+  "evidence_text": "Sigma search matched \"Dess-Martinperiodinane 97 87413-09-0\"",
+  "evidence_url": "https://www.sigmaaldrich.com/DE/en/product/aldrich/274623",
+  "fetched_at": "2026-03-29T09:13:29.839784+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS07"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C13H13IO8",
+  "molecular_weight": 424.14,
+  "name": "dess-martin periodinane",
+  "needs_review": true,
+  "package_sizes": [
+    "25 g",
+    "250 g",
+    "5 g",
+    "50 g",
+    "1 g"
+  ],
+  "product_code": "274623",
+  "product_title": "Dess-Martinperiodinane 97 87413-09-0",
+  "product_url": "https://www.sigmaaldrich.com/DE/en/product/aldrich/274623",
+  "purity": "97%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/274623.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/274623.html",
+  "sds_url": "https://www.sigmaaldrich.com/DE/en/sds/aldrich/274623",
+  "sigma_search_query": "dess-martin periodinane Sigma-Aldrich site:sigmaaldrich.com",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "5.2 - Organic peroxides and self-reacting hazardous materials",
+  "storage_temp": "−20°C",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "274623-25G",
+    "274623-250G",
+    "274623-5G",
+    "274623-50G",
+    "274623-1G"
+  ],
+  "synonyms": [
+    "1,1,1-Tris(acetyloxy)-1,1-dihydro-1,2-benziodoxol-3-(1 H )-one"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/159087"
+}

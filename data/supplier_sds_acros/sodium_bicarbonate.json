@@ -1,0 +1,78 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "144-55-8",
+  "cid": 516892,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:17Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 2.1,
+  "evidence_text": "Fisher direct search matched \"Sodium bicarbonate, 99+%, for HPLC\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-bicarbonate-99-hplc-thermo-scientific/AC446230010",
+  "fetched_at": "2026-03-26T06:42:38.296022+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "grade": "HPLC",
+  "handling_notes": [
+    "Separated from incompatible materials. See Chemical Dangers.",
+    "Rinse with plenty of water (remove contact lenses if easily possible).",
+    "Give one or two glasses of water to drink.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment."
+  ],
+  "ld50_oral_rat_mg_kg": 4220000.0,
+  "molecular_formula": "NaHCO 3",
+  "molecular_weight": 84.01,
+  "name": "sodium bicarbonate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC446230010"
+    },
+    {
+      "package_size": "250 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC446232500"
+    }
+  ],
+  "package_sizes": [
+    "1 kg",
+    "250 g"
+  ],
+  "product_code": "AC446230010",
+  "product_title": "Sodium bicarbonate, 99+%, for HPLC",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-bicarbonate-99-hplc-thermo-scientific/AC446230010",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac446230010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac446230010.html",
+  "signal_word": "",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:sodium bicarbonate",
+  "supplier_search_variant": "sodium bicarbonate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/516892"
+}

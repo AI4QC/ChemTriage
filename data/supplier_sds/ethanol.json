@@ -1,8 +1,14 @@
 {
-  "name": "ethanol",
-  "supplier": "pubchem",
+  "boiling_point_c": 78.24,
   "cas_number": "64-17-5",
   "cid": 702,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "1000",
+    "osha_pel_ceiling": "1900"
+  },
+  "fetched_at": "2026-03-26T06:35:46.161649+00:00",
+  "flash_point_c": 14.0,
   "ghs_hazard_codes": [
     "H225",
     "H319",
@@ -15,10 +21,6 @@
     "H360",
     "H372"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 14.0,
-  "ld50_oral_rat_mg_kg": 5628000.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from : see Chemical Dangers.",
     "Remove contaminated clothes. Rinse skin with plenty of water or shower.",
@@ -36,12 +38,50 @@
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/702",
-  "fetched_at": "2026-03-26T06:35:46.161649+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "1000",
-    "osha_pel_ceiling": "1900"
-  },
-  "boiling_point_c": 78.24
+  "iupac_name": "ethanol",
+  "ld50_oral_rat_mg_kg": 5628000.0,
+  "name": "ethanol",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "ethyl alcohol",
+    "alcohol",
+    "grain alcohol",
+    "Methylcarbinol",
+    "Ethyl hydroxide",
+    "Ethyl hydrate",
+    "Tecsol",
+    "Algrain",
+    "Anhydrol",
+    "Hydroxyethane",
+    "Alkohol",
+    "Jaysol S"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "ethyl alcohol",
+    "alcohol",
+    "grain alcohol",
+    "Methylcarbinol",
+    "Ethyl hydroxide",
+    "Ethyl hydrate",
+    "Tecsol",
+    "Algrain",
+    "Anhydrol",
+    "Hydroxyethane",
+    "Alkohol",
+    "Jaysol S",
+    "Potato alcohol",
+    "Absolute ethanol",
+    "1-Hydroxyethane",
+    "Ethanol 200 proof",
+    "Aethylalkohol",
+    "Denatured ethanol",
+    "Aethanol",
+    "Dehydrated ethanol"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/702"
 }

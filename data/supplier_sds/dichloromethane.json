@@ -1,8 +1,14 @@
 {
-  "name": "dichloromethane",
-  "supplier": "pubchem",
+  "boiling_point_c": 39.75,
   "cas_number": "75-09-2",
   "cid": 6344,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "See Annotated Z-2",
+    "osha_pel_ceiling": "See Annotated Z-2"
+  },
+  "fetched_at": "2026-03-26T06:36:47.353806+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H351",
     "H302",
@@ -15,10 +21,6 @@
     "H350",
     "H361"
   ],
-  "signal_word": "Warning",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 1600000.0,
-  "storage_class": null,
   "handling_notes": [
     "Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Well closed. Cool. Ventilation along the floor.",
     "Fresh air, rest. Administration of oxygen may be needed. Artificial respiration may be needed. Refer immediately for medical attention.",
@@ -36,12 +38,50 @@
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6344",
-  "fetched_at": "2026-03-26T06:36:47.353806+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "See Annotated Z-2",
-    "osha_pel_ceiling": "See Annotated Z-2"
-  },
-  "boiling_point_c": 39.75
+  "iupac_name": "dichloromethane",
+  "ld50_oral_rat_mg_kg": 1600000.0,
+  "name": "dichloromethane",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "Methylene chloride",
+    "Methylene dichloride",
+    "Methane, dichloro-",
+    "Methylene bichloride",
+    "Methane dichloride",
+    "Solaesthin",
+    "Solmethine",
+    "Narkotil",
+    "Aerothene MM",
+    "Freon 30",
+    "Metylenu chlorek",
+    "Chlorure de methylene"
+  ],
+  "signal_word": "Warning",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Methylene chloride",
+    "Methylene dichloride",
+    "Methane, dichloro-",
+    "Methylene bichloride",
+    "Methane dichloride",
+    "Solaesthin",
+    "Solmethine",
+    "Narkotil",
+    "Aerothene MM",
+    "Freon 30",
+    "Metylenu chlorek",
+    "Chlorure de methylene",
+    "Metaclen",
+    "Soleana VDA",
+    "Khladon 30",
+    "F 30 (chlorocarbon)",
+    "Methylenum chloratum",
+    "R30 (refrigerant)",
+    "RCRA waste number U080",
+    "Caswell No. 568"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6344"
 }

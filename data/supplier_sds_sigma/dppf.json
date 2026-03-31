@@ -1,0 +1,85 @@
+{
+  "capture_confidence": 0.99,
+  "cas_number": "12150-46-8",
+  "cid": 15182658,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:58Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "evidence_text": "Sigma search matched \"DPPF9712150-46-8\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/177261",
+  "fetched_at": "2026-03-29T09:17:34.067078+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H301",
+    "H302",
+    "H312",
+    "H315",
+    "H319",
+    "H332",
+    "H335",
+    "H413"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C34H28FeP2",
+  "molecular_weight": 554.38,
+  "name": "dppf",
+  "needs_review": false,
+  "package_sizes": [
+    "1 g",
+    "25 g",
+    "10 g",
+    "500 g",
+    "250 g",
+    "100 g"
+  ],
+  "physical_form": "powder",
+  "product_code": "177261",
+  "product_title": "DPPF9712150-46-8",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/177261",
+  "purity": "97%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/177261.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/177261.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/177261",
+  "sigma_search_query": "dppf Sigma-Aldrich 12150-46-8 site:sigmaaldrich.com",
+  "sigma_search_variant": "dppf",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "11 - Combustible Solids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "177261-1G",
+    "177261-25G",
+    "177261-10G",
+    "177261-500G",
+    "177261-250G",
+    "177261-100G"
+  ],
+  "synonyms": [
+    "1,1′-Ferrocenediyl-bis(diphenylphosphine)",
+    "dppf"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/15182658"
+}

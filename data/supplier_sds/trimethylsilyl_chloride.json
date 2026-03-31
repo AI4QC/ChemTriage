@@ -1,8 +1,10 @@
 {
-  "name": "trimethylsilyl chloride",
-  "supplier": "pubchem",
+  "boiling_point_c": 57.0,
   "cas_number": "75-77-4",
   "cid": 6397,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:50:53.323745+00:00",
+  "flash_point_c": -28.0,
   "ghs_hazard_codes": [
     "H225",
     "H301",
@@ -13,10 +15,6 @@
     "H318",
     "H371"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -28.0,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from food and feedstuffs and other compounds. Cool. Dry. Well closed.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
@@ -34,8 +32,50 @@
     "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes.",
     "5. Wash exposed skin areas THOROUGHLY with soap and water."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6397",
-  "fetched_at": "2026-03-26T06:50:53.323745+00:00",
-  "commercially_available": true,
-  "boiling_point_c": 57.0
+  "iupac_name": "chloro(trimethyl)silane",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "trimethylsilyl chloride",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:33Z",
+  "name_hints": [
+    "chloro(trimethyl)silane",
+    "Chlorotrimethylsilane",
+    "Silane, chlorotrimethyl-",
+    "Trimethyl chlorosilane",
+    "Monochlorotrimethylsilicon",
+    "Silane, trimethylchloro-",
+    "Silicane, chlorotrimethyl-",
+    "Silylium, trimethyl-, chloride",
+    "TL 1163",
+    "trimethylsilane chloride",
+    "monochlorotrimethylsilane",
+    "trimethyl silyl chloride"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Chlorotrimethylsilane",
+    "Silane, chlorotrimethyl-",
+    "Trimethyl chlorosilane",
+    "Monochlorotrimethylsilicon",
+    "Silane, trimethylchloro-",
+    "Silicane, chlorotrimethyl-",
+    "Silylium, trimethyl-, chloride",
+    "TL 1163",
+    "trimethylsilane chloride",
+    "monochlorotrimethylsilane",
+    "trimethyl silyl chloride",
+    "NSC-15750",
+    "62UO4690X6",
+    "CHEBI:85069",
+    "Chlorotrimethylsilicane",
+    "RefChem:9353",
+    "SILICANE, CHLOROTRIMETHYL",
+    "chloro(trimethyl)silane",
+    "(CH3)3SiCl",
+    "NSC 15750"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6397"
 }

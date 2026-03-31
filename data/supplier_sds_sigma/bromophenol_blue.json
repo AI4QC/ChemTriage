@@ -1,0 +1,80 @@
+{
+  "capture_confidence": 0.375,
+  "cas_number": "115-39-9",
+  "cid": 8272,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": false,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:56Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 1.0,
+  "evidence_text": "Sigma search matched \"BromophenolBlue115-39-9\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sial/b0126",
+  "fetched_at": "2026-03-29T09:23:51.785404+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "handling_notes": [
+    "Keep container tightly closed in a dry and well-ventilated place. Keep in dry place.."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C19H10Br4O5S",
+  "molecular_weight": 669.96,
+  "name": "bromophenol blue",
+  "needs_review": true,
+  "package_sizes": [
+    "25 g",
+    "1 g",
+    "5 g",
+    "50 g",
+    "10 x 1 g",
+    "10 g"
+  ],
+  "physical_form": "powder",
+  "product_code": "b0126",
+  "product_title": "BromophenolBlue115-39-9",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sial/b0126",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/b0126.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/b0126.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sial/b0126",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ \"bromophenol blue\" \"Sigma-Aldrich\"",
+  "signal_word": "",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "11 - Combustible Solids",
+  "storage_temp": "room temp",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "B0126-25G",
+    "B0126-VAR",
+    "B0126-1G",
+    "B0126-5G",
+    "B0126-50G",
+    "B0126-10X1G",
+    "B0126-10G"
+  ],
+  "synonyms": [
+    "3′,3′′,5′,5′′-Tetrabromophenolsulfonephthalein",
+    "Bromophenol Blue (BPB)",
+    "Bromphenol Blue Sultone Form"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8272"
+}

@@ -1,0 +1,92 @@
+{
+  "boiling_point_c": 20.8,
+  "capture_confidence": 0.82,
+  "cas_number": "75-07-0",
+  "cid": 177,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.78,
+  "evidence_text": "Fisher direct search matched \"Acetaldehyde, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/acetaldehyde-99-thermo-scientific-4/AA33244AE",
+  "exposure_limits": {
+    "osha_pel": "100 ppm"
+  },
+  "fetched_at": "2026-03-26T06:38:26.973259+00:00",
+  "flash_point_c": -27.0,
+  "ghs_hazard_codes": [
+    "H224",
+    "H319",
+    "H335",
+    "H341",
+    "H350",
+    "H351",
+    "H302"
+  ],
+  "handling_notes": [
+    "P201-P202-P210-P233-P235-P240-P241-P242-P243-P261-P264b-P271-P280i-P281-P303+P361+P353-P304+P340-P305+P351+P338-P308+P313-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: I; Proper Shipping Name: ACETALDEHYDE"
+  ],
+  "ld50_oral_rat_mg_kg": 1930000.0,
+  "molecular_weight": 44.06,
+  "name": "acetaldehyde",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "product_code": "AA33244AE"
+    },
+    {
+      "package_size": "500 mL",
+      "product_code": "AA33244AP"
+    },
+    {
+      "package_size": "4 x 500 mL",
+      "product_code": "AA33244AY"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "500 mL",
+    "4 x 500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA33244AE",
+  "product_title": "Acetaldehyde, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/acetaldehyde-99-thermo-scientific-4/AA33244AE",
+  "purity": "98.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aa33244ae.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aa33244ae.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Argon",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:acetaldehyde",
+  "supplier_search_variant": "acetaldehyde",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "I",
+  "transport_shipping_name": "ACETALDEHYDE",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/177"
+}

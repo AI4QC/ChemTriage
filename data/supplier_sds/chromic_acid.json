@@ -1,8 +1,10 @@
 {
-  "name": "chromic acid",
-  "supplier": "pubchem",
+  "boiling_point_c": 250.0,
   "cas_number": "7738-94-5",
   "cid": 24425,
+  "commercially_available": true,
+  "fetched_at": "2026-03-29T09:10:43.848657+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H271",
     "H300",
@@ -15,10 +17,6 @@
     "H334",
     "H340"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 330.0,
-  "storage_class": null,
   "handling_notes": [
     "· Call 911 or emergency medical service.",
     "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
@@ -36,8 +34,50 @@
     "· Keep victim calm and warm.",
     "· Keep victim under observation."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24425",
-  "fetched_at": "2026-03-29T09:10:43.848657+00:00",
-  "commercially_available": true,
-  "boiling_point_c": 250.0
+  "iupac_name": "dihydroxy(dioxo)chromium",
+  "ld50_oral_rat_mg_kg": 330.0,
+  "name": "chromic acid",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "dihydroxy(dioxo)chromium",
+    "Chromic(VI) acid",
+    "Chromic acid (H2CrO4)",
+    "Acide chromique",
+    "tetraoxochromic acid",
+    "dihydroxidodioxidochromium",
+    "dihydrogen(tetraaoxidochromate)",
+    "CHEBI:33143",
+    "J34.508C",
+    "(CrO2(OH)2)",
+    "[CrO2(OH)2]",
+    "dioxochromiumdiol"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Chromic(VI) acid",
+    "Chromic acid (H2CrO4)",
+    "Acide chromique",
+    "tetraoxochromic acid",
+    "dihydroxidodioxidochromium",
+    "dihydrogen(tetraaoxidochromate)",
+    "CHEBI:33143",
+    "J34.508C",
+    "(CrO2(OH)2)",
+    "[CrO2(OH)2]",
+    "dioxochromiumdiol",
+    "Chromium hydrogen oxide",
+    "RefChem:5682",
+    "Caswell No. 221",
+    "Acide chromique [French]",
+    "CCRIS 8994",
+    "HSDB 6769",
+    "EINECS 231-801-5",
+    "UNII-SA8VOV0V7Q",
+    "EPA Pesticide Chemical Code 021101"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24425"
 }

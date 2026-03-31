@@ -1,0 +1,74 @@
+{
+  "capture_confidence": 0.99,
+  "cas_number": "94790-37-1",
+  "cid": 2733084,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:59Z",
+  "crawl_unavailable_sections": [],
+  "evidence_text": "Sigma search matched \"HBTU= 98.0 T 94790-37-1\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/12804",
+  "fetched_at": "2026-03-26T06:52:21.297490+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS07"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C11H16F6N5OP",
+  "molecular_weight": 379.24,
+  "name": "hbtu",
+  "needs_review": false,
+  "package_sizes": [
+    "1 g",
+    "25 g",
+    "5 g"
+  ],
+  "physical_form": "solid",
+  "product_code": "12804",
+  "product_title": "HBTU= 98.0 T 94790-37-1",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/12804",
+  "purity": "≥98.0% (T)",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/12804.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/12804.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/12804",
+  "sigma_search_query": "hbtu Sigma-Aldrich site:sigmaaldrich.com",
+  "sigma_search_variant": "hbtu",
+  "signal_word": "Warning",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "11 - Combustible Solids",
+  "storage_temp": "2-8°C",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "12804-1G-F",
+    "12804-25G",
+    "12804-5G-F",
+    "12804-5G",
+    "12804-25G-F"
+  ],
+  "synonyms": [
+    "N,N,N′,N′ -Tetramethyl- O- (1 H -benzotriazol-1-yl)uronium hexafluorophosphate",
+    "O -(Benzotriazol-1-yl)- N,N,N′,N′ -tetramethyluronium hexafluorophosphate"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2733084"
+}

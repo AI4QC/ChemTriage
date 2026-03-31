@@ -1,0 +1,101 @@
+{
+  "boiling_point_c": 77.0,
+  "capture_confidence": 0.82,
+  "cas_number": "141-78-6",
+  "cid": 8857,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.902,
+  "evidence_text": "Fisher direct search matched \"Ethyl acetate, ACS, 99.5+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ethyl-acetate-acs-99-5-thermo-scientific/AA31344K2",
+  "exposure_limits": {
+    "osha_pel": "400",
+    "osha_pel_ceiling": "1400"
+  },
+  "fetched_at": "2026-03-26T06:37:42.284260+00:00",
+  "flash_point_c": -3.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H336"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P210-P233-P235-P240-P241-P242-P243-P260-P264b-P271-P280-P303+P361+P353-P304+P340-P305+P351+P338-P312-P314-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: II; Proper Shipping Name: ETHYL ACETATE"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "CH 3 CO 2 CH 2 CH 3",
+  "molecular_weight": 88.11,
+  "name": "ethyl acetate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "product_code": "AA31344K2"
+    },
+    {
+      "package_size": "500 mL",
+      "product_code": "AA31344AP"
+    },
+    {
+      "package_size": "4 x 1 L",
+      "product_code": "AA31344M1"
+    },
+    {
+      "package_size": "4 L",
+      "product_code": "AA31344K7"
+    },
+    {
+      "package_size": "20 L",
+      "product_code": "AA31344M4"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "500 mL",
+    "4 x 1 L",
+    "4 L",
+    "20 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA31344K2",
+  "product_title": "Ethyl acetate, ACS, 99.5+%",
+  "product_url": "https://www.fishersci.com/shop/products/ethyl-acetate-acs-99-5-thermo-scientific/AA31344K2",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa31344k2.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa31344k2.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:ethyl acetate",
+  "supplier_search_variant": "ethyl acetate",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "ETHYL ACETATE",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8857"
+}

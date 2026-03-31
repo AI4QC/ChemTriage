@@ -9,13 +9,13 @@
 
 ### Overview
 
-Use OpenClaw (browser agent) to collect real supplier product data from Sigma-Aldrich, bypassing anti-bot protection.
+Use OpenClaw (browser agent) to collect real supplier product data from Sigma-Aldrich through visible browser navigation.
 
 ### Why OpenClaw?
 
-- **Real browser environment** - Bypasses Cloudflare fingerprinting
+- **Real browser environment** - Handles JavaScript-heavy pages better than plain HTTP
 - **Visual navigation** - Can "see" and interact with dynamic pages
-- **Natural behavior** - Mimics human browsing patterns
+- **Discovery-first navigation** - Works from visible page state instead of hard-coded product URLs
 - **No installation required** - Works out of the box
 
 ### Pilot Scope
@@ -45,14 +45,17 @@ Input: {{REAGENT_NAME}}
 
 Steps:
 1. Visit https://www.sigmaaldrich.com/
-2. Search for the reagent name
-3. Select the most relevant product (prefer ACS grade, high purity)
-4. Extract visible fields from product page and SDS
+2. If the homepage loads, use the visible site search or category navigation. Do not manually construct Sigma search URLs.
+3. If the homepage redirects to a locale selector, pick the locale shown in the browser and continue from the visible page.
+4. Search for the reagent name and select the most relevant product (prefer ACS grade, high purity).
+5. If the product flow is blocked, redirected to an error page, or returns no usable result, stop and return a failure record instead of guessing.
+6. Only extract fields that are visibly present on the page or linked SDS.
 
 Output JSON format:
 {
   "query_name": "acetone",
   "supplier": "sigma-aldrich",
+  "capture_status": "success",
   "product_title": "Acetone, ACS reagent, >=99.5%",
   "product_code": "270725",
   "cas_number": "67-64-1",
@@ -75,10 +78,27 @@ Output JSON format:
 }
 
 Rules:
-- If product not found, set needs_review=true
-- If page blocked, return error object
+- If product not found, return a JSON record with "capture_status": "not_found" and needs_review=true
+- If the page is blocked, returns 403/404, or the site is unreachable, return a JSON record with capture_status set to "blocked" or "unreachable"
+- Do not invent product codes, CAS numbers, prices, or SDS links
 - Output one JSON per line (JSONL format)
 - Save to: captures/sigma_pilot.jsonl
+```
+
+Failure record example:
+
+```json
+{
+  "query_name": "acetone",
+  "supplier": "sigma-aldrich",
+  "capture_status": "blocked",
+  "product_url": "https://www.sigmaaldrich.com/",
+  "needs_review": true,
+  "capture_confidence": 0.1,
+  "evidence_text": "Homepage loaded, but product search was redirected to an error page.",
+  "evidence_url": "https://www.sigmaaldrich.com/",
+  "captured_at": "2026-03-29T10:46:00Z"
+}
 ```
 
 ### Processing Captured Data
@@ -95,7 +115,7 @@ uv run python scripts/process_openclaw_capture.py \
 
 ### Success Criteria
 
-- ✅ At least 8/10 reagents successfully captured
+- ✅ At least 8/10 reagents successfully captured, or failure records explain why capture was blocked
 - ✅ Each record has product_code and cas_number
 - ✅ capture_confidence >= 0.75
 - ✅ needs_review flags are accurate
@@ -107,13 +127,13 @@ uv run python scripts/process_openclaw_capture.py \
 
 ### 概述
 
-使用 OpenClaw（浏览器代理）从 Sigma-Aldrich 采集真实供应商产品数据，绕过反爬虫保护。
+使用 OpenClaw（浏览器代理）通过浏览器可见导航从 Sigma-Aldrich 采集真实供应商产品数据。
 
 ### 为什么用 OpenClaw？
 
-- **真实浏览器环境** - 绕过 Cloudflare 指纹识别
+- **真实浏览器环境** - 比纯 HTTP 更适合处理重 JavaScript 页面
 - **视觉导航** - 可以"看到"并与动态页面交互
-- **自然行为** - 模拟人类浏览模式
+- **发现式导航** - 基于可见页面状态操作，不依赖写死的产品 URL
 - **无需安装** - 开箱即用
 
 ### 试点范围
@@ -143,14 +163,17 @@ piperidine（哌啶）
 
 步骤：
 1. 访问 https://www.sigmaaldrich.com/
-2. 搜索试剂名称
-3. 选择最相关的产品（优先 ACS 级别、高纯度）
-4. 从产品页面和 SDS 提取可见字段
+2. 如果首页能打开，使用页面可见的站内搜索或分类导航，不要手工拼接 Sigma 搜索 URL。
+3. 如果首页跳到地区选择页，就按浏览器中可见的地区入口继续。
+4. 搜索试剂名称并选择最相关的产品（优先 ACS 级别、高纯度）。
+5. 如果产品流程被拦截、跳到错误页，或没有可用结果，直接返回失败记录，不要猜字段。
+6. 只提取页面或 SDS 中肉眼可见的字段。
 
 输出 JSON 格式：
 {
   "query_name": "acetone",
   "supplier": "sigma-aldrich",
+  "capture_status": "success",
   "product_title": "Acetone, ACS reagent, >=99.5%",
   "product_code": "270725",
   "cas_number": "67-64-1",
@@ -173,10 +196,27 @@ piperidine（哌啶）
 }
 
 规则：
-- 如果找不到产品，设置 needs_review=true
-- 如果页面被阻止，返回错误对象
+- 如果找不到产品，返回带 "capture_status": "not_found" 的 JSON 记录，并设置 needs_review=true
+- 如果页面被拦截、返回 403/404，或者站点不可达，返回 capture_status 为 "blocked" 或 "unreachable" 的 JSON 记录
+- 不要虚构产品编号、CAS 号、价格或 SDS 链接
 - 每行输出一个 JSON（JSONL 格式）
 - 保存到：captures/sigma_pilot.jsonl
+```
+
+失败记录示例：
+
+```json
+{
+  "query_name": "acetone",
+  "supplier": "sigma-aldrich",
+  "capture_status": "blocked",
+  "product_url": "https://www.sigmaaldrich.com/",
+  "needs_review": true,
+  "capture_confidence": 0.1,
+  "evidence_text": "首页可达，但产品搜索流程被重定向到错误页。",
+  "evidence_url": "https://www.sigmaaldrich.com/",
+  "captured_at": "2026-03-29T10:46:00Z"
+}
 ```
 
 ### 处理采集数据
@@ -193,7 +233,7 @@ uv run python scripts/process_openclaw_capture.py \
 
 ### 成功标准
 
-- ✅ 至少 8/10 试剂成功采集
+- ✅ 至少 8/10 试剂成功采集，或者失败记录能说明被拦截的原因
 - ✅ 每条记录包含 product_code 和 cas_number
 - ✅ capture_confidence >= 0.75
 - ✅ needs_review 标记准确

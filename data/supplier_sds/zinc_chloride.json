@@ -1,8 +1,14 @@
 {
-  "name": "zinc chloride",
-  "supplier": "pubchem",
+  "boiling_point_c": 732.0,
   "cas_number": "7646-85-7",
   "cid": 5727,
+  "commercially_available": true,
+  "density_g_ml": 2.9,
+  "exposure_limits": {
+    "osha_pel": "1 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:47:37.555418+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H302",
     "H314",
@@ -15,10 +21,6 @@
     "H330",
     "H341"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 350000.0,
-  "storage_class": null,
   "handling_notes": [
     "Store only in original container. Separated from strong bases, strong oxidants and food and feedstuffs. Dry. Well closed. Store in an area without drain or sewer access.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
@@ -36,12 +38,50 @@
     "· If victim is not breathing:",
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5727",
-  "fetched_at": "2026-03-26T06:47:37.555418+00:00",
-  "exposure_limits": {
-    "osha_pel": "1 mg/cu m"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 732.0,
-  "density_g_ml": 2.9
+  "iupac_name": "dichlorozinc",
+  "ld50_oral_rat_mg_kg": 350000.0,
+  "name": "zinc chloride",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:33Z",
+  "name_hints": [
+    "dichlorozinc",
+    "Zinkchloride",
+    "Zinc(II) chloride",
+    "Zintrace",
+    "Zinc chloride fume",
+    "Zinc chloride (ZnCl2)",
+    "Zinkchlorid",
+    "Zine dichloride",
+    "Chlorure de zinc",
+    "Zinc chloride, anhydrous",
+    "Zinc (chlorure de)",
+    "Zinco (cloruro di)"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Dichlorozinc",
+    "Zinkchloride",
+    "Zinc(II) chloride",
+    "Zintrace",
+    "Zinc chloride fume",
+    "Zinc chloride (ZnCl2)",
+    "Zinkchlorid",
+    "Zine dichloride",
+    "Chlorure de zinc",
+    "Zinc chloride, anhydrous",
+    "Zinc (chlorure de)",
+    "Zinco (cloruro di)",
+    "EPA Pesticide Chemical Code 087801",
+    "AI3-04470",
+    "CHEBI:49976",
+    "Zinc chloride in plastic container",
+    "86Q357L16B",
+    "Zinc dichloride fume",
+    "RefChem:6360",
+    "zinc(2+) ion dichloride"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5727"
 }

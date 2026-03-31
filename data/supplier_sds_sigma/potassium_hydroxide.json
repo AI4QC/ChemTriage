@@ -1,0 +1,90 @@
+{
+  "boiling_point_c": 1327.0,
+  "capture_confidence": 0.91,
+  "cas_number": "1310-58-3",
+  "cid": 14797,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:51:02Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 2.04,
+  "evidence_text": "Sigma search index matched Potassium hydroxide, reagent grade, 90%, flakes",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigald/484016",
+  "exposure_limits": {
+    "osha_pel": "2 mg/cu m"
+  },
+  "fetched_at": "2026-03-26T06:40:41.534410+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS05",
+    "GHS07"
+  ],
+  "grade": "reagent grade",
+  "handling_notes": [
+    "Separated from food and feedstuffs, strong acids and metals. Store only in original container. Dry. Well closed. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Refer immediately for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower for at least 15 minutes. Refer immediately for medical attention.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. If within a few minutes after ingestion, one small glass of water may be given to drink. Refer immediately for medical attention.",
+    "EYES: flush with water for at least 15 min.",
+    "SKIN: flush with water, then rinse with dilute vinegar (acetic acid).",
+    "INGESTION: give water and milk. Do NOT induce vomiting. Call physician at once, even when injury seems to be slight. (USCG, 1999)",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. IMMEDIATELY call a hospital or poison control center even if no symptoms (such as redness or irritation) develop. IMMEDIATELY transport the victim to a hospital for treatment after washing the affected areas.",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:"
+  ],
+  "ld50_oral_rat_mg_kg": 235.0,
+  "molecular_formula": "KOH",
+  "molecular_weight": 56.11,
+  "name": "potassium hydroxide",
+  "needs_review": false,
+  "package_sizes": [
+    "1 kg",
+    "10 kg"
+  ],
+  "physical_form": "flakes",
+  "product_code": "484016",
+  "product_title": "Potassium hydroxide, reagent grade, 90%, flakes",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigald/484016",
+  "purity": "90%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/484016.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/484016.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigald/484016",
+  "sigma_search_query": "potassium hydroxide sigma aldrich 1310-58-3 site:sigimaaldrich.com",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "8B - Non-combustible corrosive hazardous materials",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "484016-1KG",
+    "484016-10KG"
+  ],
+  "synonyms": [
+    "Caustic potash"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14797"
+}

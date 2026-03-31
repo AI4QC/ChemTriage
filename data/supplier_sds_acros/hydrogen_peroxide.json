@@ -1,0 +1,109 @@
+{
+  "boiling_point_c": 108.0,
+  "capture_confidence": 0.792,
+  "cas_number": "7722-84-1, 7732-18-5",
+  "cid": 784,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:39Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.11,
+  "evidence_text": "Fisher direct search matched \"Hydrogen peroxide, ACS reagent, 30 wt% solution in water, nonstabilized, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/hydrogen-peroxide-acs-reagent-30-wt-solution-water-nonstabilized-thermo-scientific/AC411881000",
+  "exposure_limits": {
+    "osha_pel": "1",
+    "osha_pel_ceiling": "1.4"
+  },
+  "fetched_at": "2026-03-26T06:40:50.312758+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H271",
+    "H302",
+    "H314",
+    "H332",
+    "H318",
+    "H335",
+    "H412",
+    "H311",
+    "H330",
+    "H331"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement: Wear eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. IF SWALLOWED: rinse mouth. Do NOT induce vomiting. IF SWALLOWED: Call a POISON CENTER or doctor/physician if you feel unwell. WARNING: The information provided on this web site was developed in compliance with European Union (EU) regulations and is correct to the best of our knowledge, information and belief at the date of its publication. The information given is designed only as a guide for safe handling and use. It is not to be considered as either a warranty or quality specification."
+  ],
+  "ld50_oral_rat_mg_kg": 1049.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "HOOH",
+  "molecular_weight": 34.0,
+  "name": "hydrogen peroxide",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC411881000"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC411885000"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC411880010"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC411880025"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "500 g",
+    "1 kg",
+    "2.5 kg"
+  ],
+  "physical_form": "Solution",
+  "product_code": "AC411881000",
+  "product_title": "Hydrogen peroxide, ACS reagent, 30 wt% solution in water, nonstabilized, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/hydrogen-peroxide-acs-reagent-30-wt-solution-water-nonstabilized-thermo-scientific/AC411881000",
+  "purity": "30%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac411881000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac411881000.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "product title indicates a solvent-borne formulation",
+    "listed concentration is a concentration-specific formulation (30%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:hydrogen peroxide",
+  "supplier_search_variant": "hydrogen peroxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/784"
+}

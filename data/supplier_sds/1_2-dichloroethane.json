@@ -1,8 +1,14 @@
 {
-  "name": "1,2-dichloroethane",
-  "supplier": "pubchem",
+  "boiling_point_c": 83.4,
   "cas_number": "107-06-2",
   "cid": 11,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "See Annotated Z-2",
+    "osha_pel_ceiling": "See Annotated Z-2"
+  },
+  "fetched_at": "2026-03-29T09:07:44.377965+00:00",
+  "flash_point_c": 13.3,
   "ghs_hazard_codes": [
     "H225",
     "H302",
@@ -15,10 +21,6 @@
     "H320",
     "H336"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 13.3,
-  "ld50_oral_rat_mg_kg": 413.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Cool. Dry. Well closed. Store in an area without drain or sewer access.",
     "Fresh air, rest. Half-upright position. Administration of oxygen may be needed. Artificial respiration may be needed. Refer immediately for medical attention.",
@@ -36,12 +38,50 @@
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11",
-  "fetched_at": "2026-03-29T09:07:44.377965+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "See Annotated Z-2",
-    "osha_pel_ceiling": "See Annotated Z-2"
-  },
-  "boiling_point_c": 83.4
+  "iupac_name": "1,2-dichloroethane",
+  "ld50_oral_rat_mg_kg": 413.0,
+  "name": "1,2-dichloroethane",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "Ethylene dichloride",
+    "Ethylene chloride",
+    "Glycol dichloride",
+    "Dutch liquid",
+    "Ethane, 1,2-dichloro-",
+    "Ethane dichloride",
+    "sym-Dichloroethane",
+    "Aethylenchlorid",
+    "Brocide",
+    "Dichlor-Mulsion",
+    "1,2-Dichlorethane",
+    "Dichloro-1,2-ethane"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Ethylene dichloride",
+    "Ethylene chloride",
+    "Glycol dichloride",
+    "Dutch liquid",
+    "Ethane, 1,2-dichloro-",
+    "Ethane dichloride",
+    "sym-Dichloroethane",
+    "Aethylenchlorid",
+    "Brocide",
+    "Dichlor-Mulsion",
+    "1,2-Dichlorethane",
+    "Dichloro-1,2-ethane",
+    "Dichloremulsion",
+    "alpha,beta-Dichloroethane",
+    "1,2-Bichloroethane",
+    "Borer sol",
+    "Bichlorure D'ethylene",
+    "Di-chlor-mulsion",
+    "Freon 150",
+    "Destruxol borer-sol"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11"
 }

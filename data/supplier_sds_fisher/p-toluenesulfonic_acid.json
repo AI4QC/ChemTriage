@@ -1,0 +1,101 @@
+{
+  "boiling_point_c": 140.0,
+  "capture_confidence": 0.833,
+  "cas_number": "6192-52-5",
+  "cid": 6101,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:29Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.24,
+  "evidence_text": "Fisher direct search matched \"p-Toluenesulfonic acid monohydrate, 99%, extra pure\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/p-toluenesulfonic-acid-monohydrate-99-extra-pure-thermo-scientific/AC139025000",
+  "fetched_at": "2026-03-26T06:52:51.073060+00:00",
+  "flash_point_c": 180.0,
+  "ghs_hazard_codes": [
+    "H315",
+    "H319",
+    "H335",
+    "H314",
+    "H318",
+    "H302",
+    "H371"
+  ],
+  "grade": "Extra Pure",
+  "handling_notes": [
+    "GHS P Statement: Avoid breathing dust/fume/gas/mist/vapors/spray. IF ON SKIN: Wash with plenty of soap and water. Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. WARNING: The information provided on this web site was developed in compliance with European Union (EU) regulations and is correct to the best of our knowledge, information and belief at the date of its publication. The information given is designed only as a guide for safe handling and use. It is not to be considered as either a warranty or quality specification."
+  ],
+  "ld50_oral_rat_mg_kg": 400000.0,
+  "molecular_formula": "CH 3 C 6 H 4 SO 3 H·H 2 O",
+  "molecular_weight": 190.22,
+  "name": "p-toluenesulfonic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC139025000"
+    },
+    {
+      "package_size": "5 g",
+      "packaging": "Glass Bottle",
+      "product_code": "AC139020050"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC139021000"
+    },
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Plastic bottle",
+      "product_code": "AC139020025"
+    },
+    {
+      "package_size": "10 kg",
+      "packaging": "Plastic drum",
+      "product_code": "AC139020100"
+    }
+  ],
+  "package_sizes": [
+    "500 g",
+    "5 g",
+    "100 g",
+    "2.5 kg",
+    "10 kg"
+  ],
+  "product_code": "AC139025000",
+  "product_title": "p-Toluenesulfonic acid monohydrate, 99%, extra pure",
+  "product_url": "https://www.fishersci.com/shop/products/p-toluenesulfonic-acid-monohydrate-99-extra-pure-thermo-scientific/AC139025000",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/ac139025000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/ac139025000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:p-toluenesulfonic acid monohydrate",
+  "supplier_search_variant": "p-toluenesulfonic acid monohydrate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6101"
+}

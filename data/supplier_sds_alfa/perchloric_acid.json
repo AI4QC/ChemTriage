@@ -1,0 +1,90 @@
+{
+  "boiling_point_c": 203.0,
+  "capture_confidence": 0.792,
+  "cas_number": "7601-90-3",
+  "cid": 24247,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.54,
+  "evidence_text": "Fisher direct search matched \"Perchloric Acid, ACS, 60-62%, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/perchloric-acid-acs-60-62-thermo-scientific/AA33263AP",
+  "fetched_at": "2026-03-26T06:55:40.181868+00:00",
+  "flash_point_c": 113.0,
+  "ghs_hazard_codes": [
+    "H271",
+    "H290",
+    "H302",
+    "H314",
+    "H335",
+    "H373"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "P210-P220-P221-P234-P260-P264b-P270-P271-P280-P283-P304+P340-P305+P351+P338-P306+P360-P310-P330-P331-P353-P363-P370+P378q-P371+P380+P375-P390-P501c",
+    "Hazard Class: 5.1; Packaging Group: I"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 100.46,
+  "name": "perchloric acid",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "product_code": "AA33263AP"
+    },
+    {
+      "package_size": "100 mL",
+      "product_code": "AA33263AE"
+    },
+    {
+      "package_size": "2 L",
+      "product_code": "AA33263K3"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "100 mL",
+    "2 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA33263AP",
+  "product_title": "Perchloric Acid, ACS, 60-62%, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/perchloric-acid-acs-60-62-thermo-scientific/AA33263AP",
+  "purity": "60-62%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa33263ap.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa33263ap.html",
+  "review_reasons": [
+    "listed concentration is a concentration-specific formulation (60%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:perchloric acid",
+  "supplier_search_variant": "perchloric acid",
+  "transport_packing_group": "I",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24247"
+}

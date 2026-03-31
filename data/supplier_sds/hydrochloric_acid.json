@@ -1,8 +1,14 @@
 {
-  "name": "hydrochloric acid",
-  "supplier": "pubchem",
+  "boiling_point_c": -85.05,
   "cas_number": "7647-01-0",
   "cid": 313,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "(C) 5",
+    "osha_pel_ceiling": "(C) 7"
+  },
+  "fetched_at": "2026-03-26T06:39:42.930015+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H314",
     "H331",
@@ -15,10 +21,6 @@
     "H330",
     "H334"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 700.0,
-  "storage_class": null,
   "handling_notes": [
     "Cool. Fireproof if in building. Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Keep in a well-ventilated room.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
@@ -36,12 +38,50 @@
     "4. RUSH to a health care facility.",
     "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to hydrogen chloride."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313",
-  "fetched_at": "2026-03-26T06:39:42.930015+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "(C) 5",
-    "osha_pel_ceiling": "(C) 7"
-  },
-  "boiling_point_c": -85.05
+  "iupac_name": "chlorane",
+  "ld50_oral_rat_mg_kg": 700.0,
+  "name": "hydrochloric acid",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "chlorane",
+    "hydrogen chloride",
+    "Muriatic acid",
+    "Chlorohydric acid",
+    "Anhydrous hydrochloric acid",
+    "Acide chlorhydrique",
+    "Chlorwasserstoff",
+    "Muriaticum acidum",
+    "Chloorwaterstof",
+    "Chlorowodor",
+    "Hydrogen chloride (HCl)",
+    "Acido cloridrico"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "hydrogen chloride",
+    "Muriatic acid",
+    "chlorane",
+    "Chlorohydric acid",
+    "Anhydrous hydrochloric acid",
+    "Acide chlorhydrique",
+    "Chlorwasserstoff",
+    "Muriaticum acidum",
+    "Chloorwaterstof",
+    "Chlorowodor",
+    "Hydrogen chloride (HCl)",
+    "Acido cloridrico",
+    "Aqueous hydrogen chloride",
+    "chlorure d'hydrogene",
+    "Baume hcl",
+    "Icon etch",
+    "Acido clorhidrico",
+    "Enplate po 236",
+    "Anhydrous hydrogen chloride",
+    "Chlorure d'hydrogene anhydre"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313"
 }

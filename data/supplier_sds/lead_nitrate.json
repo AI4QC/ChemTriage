@@ -1,8 +1,9 @@
 {
-  "name": "lead nitrate",
-  "supplier": "pubchem",
   "cas_number": "10099-74-8",
   "cid": 24924,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:46:01.762094+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H272",
     "H302",
@@ -15,10 +16,6 @@
     "H373",
     "H400"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Separated from combustible substances, reducing agents and food and feedstuffs.",
     "Fresh air, rest. Refer for medical attention.",
@@ -36,7 +33,50 @@
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24924",
-  "fetched_at": "2026-03-26T06:46:01.762094+00:00",
-  "commercially_available": true
+  "iupac_name": "lead(2+) dinitrate",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "lead nitrate",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:25Z",
+  "name_hints": [
+    "lead(2+) dinitrate",
+    "Lead dinitrate",
+    "Lead(II) nitrate",
+    "Plumbous nitrate",
+    "Lead(2+) nitrate",
+    "Lead nitrate (Pb(NO3)2)",
+    "Nitrate de plomb",
+    "Lead(II) nitrate (1:2)",
+    "Nitric acid, lead(2+) salt",
+    "6E5P1699FI",
+    "Nitric Acid, Lead (2+) Salt",
+    "(nitrooxy)plumbyl nitrate"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Lead dinitrate",
+    "Lead(II) nitrate",
+    "Plumbous nitrate",
+    "Lead(2+) nitrate",
+    "Lead nitrate (Pb(NO3)2)",
+    "Nitrate de plomb",
+    "Lead(II) nitrate (1:2)",
+    "Nitric acid, lead(2+) salt",
+    "6E5P1699FI",
+    "Nitric Acid, Lead (2+) Salt",
+    "(nitrooxy)plumbyl nitrate",
+    "RefChem:152643",
+    "LEAD(2+) BIS(NITRATE)",
+    "(Pb(NO3)2)",
+    "CHEBI:37187",
+    "Lead (II) nitrate",
+    "Nitric acid, lead(2+) salt (2:1)",
+    "Lead(II)nitrate",
+    "Nitrate de plomb [French]",
+    "CCRIS 1945"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24924"
 }

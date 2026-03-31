@@ -1,0 +1,84 @@
+{
+  "boiling_point_c": 1935.0,
+  "capture_confidence": 0.72,
+  "cas_number": "10043-52-4",
+  "cid": 5284359,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:56Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 2.2,
+  "evidence_text": "Sigma search index matched Calcium chloride anhydrous, powder, 99.99% trace metals basis",
+  "evidence_url": "https://www.sigmaaldrich.com/SC/en/product/aldrich/499609",
+  "fetched_at": "2026-03-26T06:43:05.391292+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS07"
+  ],
+  "grade": "anhydrous",
+  "handling_notes": [
+    "Separated from zinc. Dry. Well closed.",
+    "Fresh air, rest. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer immediately for medical attention.",
+    "Rinse with plenty of water for several minutes (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Give one or two glasses of water to drink. Refer immediately for medical attention.",
+    "INHALATION: move to fresh air; if discomfort persists, get medical attention.",
+    "INGESTION: give large amounts of water.",
+    "EYES: promptly flood with water and continue washing for at least 15 min.; consult an ophthalmologist.",
+    "SKIN: flush with water. (USCG, 1999)"
+  ],
+  "ld50_oral_rat_mg_kg": 755.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "CaCl2",
+  "molecular_weight": 110.98,
+  "name": "calcium chloride",
+  "needs_review": true,
+  "package_sizes": [
+    "10 g",
+    "1 g"
+  ],
+  "physical_form": "powder",
+  "product_code": "499609",
+  "product_title": "Calcium chloride anhydrous, powder, 99.99% trace metals basis",
+  "product_url": "https://www.sigmaaldrich.com/SC/en/product/aldrich/499609",
+  "purity": "99.99% trace metals basis",
+  "purity_basis": "metals basis",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/499609.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/499609.html",
+  "sds_url": "https://www.sigmaaldrich.com/SC/en/sds/aldrich/499609",
+  "sigma_search_query": "calcium chloride sigma aldrich 10043-52-4 site:sigmaaldrich.com",
+  "signal_word": "Warning",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "13 - Non Combustible Solids",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "499609-10G",
+    "499609-1G-PW",
+    "499609-1G",
+    "499609-10G-PW"
+  ],
+  "synonyms": [
+    "Calcium dichloride"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5284359"
+}

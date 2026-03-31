@@ -1,0 +1,81 @@
+{
+  "boiling_point_c": 1325.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7447-41-8",
+  "cid": 433294,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 2.068,
+  "evidence_text": "Fisher direct search matched \"Lithium chloride, anhydrous, 98+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/lithium-chloride-anhydrous-98-thermo-scientific/AAA1053122",
+  "fetched_at": "2026-03-29T09:22:20.649762+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H315",
+    "H319",
+    "H335"
+  ],
+  "handling_notes": [
+    "P260-P264b-P270-P271-P280-P301+P312-P302+P352-P304+P340-P305+P351+P338-P312-P314-P330-P332+P313-P362-P501c"
+  ],
+  "ld50_oral_rat_mg_kg": 840.0,
+  "molecular_weight": 42.39,
+  "name": "lithium chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "product_code": "AAA1053122"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AAA1053136"
+    },
+    {
+      "package_size": "2500 g",
+      "product_code": "AAA105310E"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "500 g",
+    "2500 g"
+  ],
+  "product_code": "AAA1053122",
+  "product_title": "Lithium chloride, anhydrous, 98+%",
+  "product_url": "https://www.fishersci.com/shop/products/lithium-chloride-anhydrous-98-thermo-scientific/AAA1053122",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1053122.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1053122.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:lithium chloride",
+  "supplier_search_variant": "lithium chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/433294"
+}

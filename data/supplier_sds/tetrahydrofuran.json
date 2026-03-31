@@ -1,8 +1,13 @@
 {
-  "name": "tetrahydrofuran",
-  "supplier": "pubchem",
+  "boiling_point_c": 65.0,
   "cas_number": "109-99-9",
   "cid": 8028,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "200 ppm"
+  },
+  "fetched_at": "2026-03-26T06:37:46.386994+00:00",
+  "flash_point_c": -14.0,
   "ghs_hazard_codes": [
     "H225",
     "H319",
@@ -15,10 +20,6 @@
     "H361",
     "H370"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -14.0,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Well closed. Separated from : see Chemical Dangers.",
     "Fresh air, rest. Refer immediately for medical attention.",
@@ -36,11 +37,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8028",
-  "fetched_at": "2026-03-26T06:37:46.386994+00:00",
-  "exposure_limits": {
-    "osha_pel": "200 ppm"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 65.0
+  "iupac_name": "oxolane",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "tetrahydrofuran",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:33Z",
+  "name_hints": [
+    "oxolane",
+    "Furanidine",
+    "Furan, tetrahydro-",
+    "Tetramethylene oxide",
+    "Hydrofuran",
+    "Oxacyclopentane",
+    "1,4-Epoxybutane",
+    "Tetrahydrofuranne",
+    "Tetraidrofurano",
+    "Tetrahydrofuraan",
+    "Cyclotetramethylene oxide",
+    "Agrisynth THF"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Oxolane",
+    "Furanidine",
+    "Furan, tetrahydro-",
+    "Tetramethylene oxide",
+    "Hydrofuran",
+    "Oxacyclopentane",
+    "1,4-Epoxybutane",
+    "Tetrahydrofuranne",
+    "Tetraidrofurano",
+    "Tetrahydrofuraan",
+    "Cyclotetramethylene oxide",
+    "Agrisynth THF",
+    "Butane, 1,4-epoxy-",
+    "RCRA waste number U213",
+    "Butane, alpha,delta-oxide",
+    "NCI-C60560",
+    "Butane alpha,delta-oxide",
+    "3N8FZZ6PY4",
+    "NSC-57858",
+    "CHEBI:26911"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8028"
 }

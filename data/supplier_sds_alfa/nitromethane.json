@@ -1,0 +1,84 @@
+{
+  "boiling_point_c": 100.0,
+  "capture_confidence": 0.708,
+  "cas_number": "13031-32-8",
+  "cid": 6375,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.183,
+  "evidence_text": "Fisher direct search matched \"Nitromethane-d{3}, 99%(Isotopic), Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/nitromethane-d-3-99-isotopic-thermo-scientific/AA4233806",
+  "exposure_limits": {
+    "osha_pel": "100",
+    "osha_pel_ceiling": "250"
+  },
+  "fetched_at": "2026-03-29T09:08:11.829366+00:00",
+  "flash_point_c": 35.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H302+H332",
+    "H351",
+    "H361",
+    "H302"
+  ],
+  "handling_notes": [
+    "P201-P202-P210-P233-P240-P241-P242-P243-P261-P264b-P270-P271-P281-P301+P312-P303+P361+P353-P304+P340-P308+P313-P330-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: II; Proper Shipping Name: NITROMETHANE"
+  ],
+  "ld50_oral_rat_mg_kg": 940.0,
+  "molecular_weight": 64.06,
+  "name": "nitromethane",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "5 g",
+      "product_code": "AA4233806"
+    }
+  ],
+  "package_sizes": [
+    "5 g"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA4233806",
+  "product_title": "Nitromethane-d{3}, 99%(Isotopic), Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/nitromethane-d-3-99-isotopic-thermo-scientific/AA4233806",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa4233806.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa4233806.html",
+  "review_reasons": [
+    "product title indicates an isotopically labeled formulation"
+  ],
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:nitromethane",
+  "supplier_search_variant": "nitromethane",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "II",
+  "transport_shipping_name": "NITROMETHANE",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6375"
+}

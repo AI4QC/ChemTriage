@@ -1,0 +1,94 @@
+{
+  "boiling_point_c": 10.7,
+  "capture_confidence": 0.469,
+  "cas_number": "75-21-8",
+  "cid": 6354,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:58Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.882,
+  "evidence_text": "Sigma search matched \"Ethyleneoxide= 99.575-21-8\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/387614",
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "&nbsp;"
+  },
+  "fetched_at": "2026-03-29T09:25:39.308646+00:00",
+  "flash_point_c": -20.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS04",
+    "GHS06",
+    "GHS08",
+    "GHS05"
+  ],
+  "handling_notes": [
+    "Fresh air, rest. Refer for medical attention.",
+    "Remove contaminated clothes. ON FROSTBITE: rinse with plenty of water, do NOT remove clothes. Rinse skin with plenty of water or shower. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Warning: Ethylene oxide is corrosive to moist tissues. Caution is advised.",
+    "Emergency Life-Support Procedures: Acute exposure to ethylene oxide may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to ethylene oxide.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "4. Transport to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self- exposure to ethylene oxide.",
+    "3. Remove contaminated clothing as soon as possible.",
+    "4. If eye exposure has occurred, eyes must be IMMEDIATELY flushed with lukewarm water for AT LEAST 15 minutes.",
+    "5. If liquid is spilled on the skin, allow ethylene oxide to vaporize before washing THOROUGHLY with soap and water.",
+    "6. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures.",
+    "7. Transport to a health care facility."
+  ],
+  "ld50_oral_rat_mg_kg": 330.0,
+  "molecular_formula": "C2H4O",
+  "molecular_weight": 44.05,
+  "name": "ethylene oxide",
+  "needs_review": true,
+  "package_sizes": [
+    "227 g"
+  ],
+  "product_code": "387614",
+  "product_title": "Ethyleneoxide= 99.575-21-8",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/387614",
+  "purity": "≥99.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/387614.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/387614.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/aldrich/387614",
+  "sigma_search_query": "ethylene oxide Sigma-Aldrich 75-21-8 site:sigmaaldrich.com",
+  "sigma_search_variant": "ethylene oxide",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "2A - Gases",
+  "storage_temp": "2-8°C",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "387614-227G",
+    "387614-PZ",
+    "387614-227G-PW"
+  ],
+  "synonyms": [
+    "Oxirane"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6354"
+}

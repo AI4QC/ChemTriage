@@ -1,0 +1,98 @@
+{
+  "boiling_point_c": 81.0,
+  "capture_confidence": 0.875,
+  "cas_number": "107-06-2",
+  "cid": 11,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:35Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.25,
+  "evidence_text": "Fisher direct search matched \"1,2-Dichloroethane (Certified ACS), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/1-2-dichloroethane-certified-acs-fisher-chemical-3/E1754",
+  "exposure_limits": {
+    "osha_pel": "See Annotated Z-2",
+    "osha_pel_ceiling": "See Annotated Z-2"
+  },
+  "fetched_at": "2026-03-29T09:07:44.377965+00:00",
+  "flash_point_c": 13.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H302",
+    "H315",
+    "H319",
+    "H335",
+    "H350",
+    "H304",
+    "H331",
+    "H320",
+    "H336"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. Harmful if swallowed. Irritating to eyes, respiratory system and skin. May cause central nervous system effects. May cause adverse liver effects. Use personal protective equipment. Keep away from open flames, hot surfaces and sources of ignition. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. Obtain medical attention. Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Obtain medical attention. Obtain medical attention. Move to fresh air. NFPA Health: 2 Flammability: 3 Instability: 0",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 413.0,
+  "molecular_weight": 98.96,
+  "name": "1,2-dichloroethane",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "E175-4"
+    },
+    {
+      "package_size": "500 mL",
+      "packaging": "Glass Bottle",
+      "product_code": "E175-500"
+    },
+    {
+      "package_size": "20 L",
+      "packaging": "Steel Pail",
+      "product_code": "E175-20"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "500 mL",
+    "20 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "E175-4",
+  "product_title": "1,2-Dichloroethane (Certified ACS), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/1-2-dichloroethane-certified-acs-fisher-chemical-3/E1754",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/e175-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/e175-4.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:1,2-dichloroethane",
+  "supplier_search_variant": "1,2-dichloroethane",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11"
+}

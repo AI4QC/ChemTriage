@@ -69,7 +69,7 @@ class HeuristicSolver(BasePhysicsSolver):
         p_cfg = physics_config or self.physics_config
         sim_const = p_cfg.get("simulation_constants", p_cfg)
         
-        complexity = len(equation.split("+"))
+        len(equation.split("+"))
         base_dh = float(sim_const.get("heuristic_base_enthalpy_kj_mol", 0.0))
         high_energy_keywords = sim_const.get("heuristic_high_energy_keywords", [])
         penalty = float(sim_const.get("heuristic_keyword_penalty_kj_mol", 100.0))

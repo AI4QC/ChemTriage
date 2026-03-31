@@ -1,0 +1,93 @@
+{
+  "boiling_point_c": 960.0,
+  "capture_confidence": 0.82,
+  "cas_number": "10108-64-2",
+  "cid": 24947,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:13Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 3.33,
+  "evidence_text": "Fisher direct search matched \"Cadmium chloride, ACS reagent, anhydrous\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/cadmium-chloride-acs-reagent-anhydrous-thermo-scientific/AC315270050",
+  "fetched_at": "2026-03-26T06:46:32.962711+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H301",
+    "H330",
+    "H340",
+    "H350",
+    "H360",
+    "H372",
+    "H400",
+    "H410",
+    "H361",
+    "H370"
+  ],
+  "grade": "ACS Reagent",
+  "handling_notes": [
+    "GHS P Statement Wear protective gloves/protective clothing/eye protection/face protection. Obtain special instructions before use. IF INHALED: Remove victim to fresh air and keep at rest in a position comfortable for breathing. IF S"
+  ],
+  "ld50_oral_rat_mg_kg": 88000.0,
+  "molecular_formula": "CdCl 2",
+  "molecular_weight": 183.31,
+  "name": "cadmium chloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "5 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC315270050"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC315271000"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Plastic bottle",
+      "product_code": "AC315275000"
+    }
+  ],
+  "package_sizes": [
+    "5 g",
+    "100 g",
+    "500 g"
+  ],
+  "physical_form": "Powder",
+  "product_code": "AC315270050",
+  "product_title": "Cadmium chloride, ACS reagent, anhydrous",
+  "product_url": "https://www.fishersci.com/shop/products/cadmium-chloride-acs-reagent-anhydrous-thermo-scientific/AC315270050",
+  "purity": "≥99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac315270050.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac315270050.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:cadmium chloride",
+  "supplier_search_variant": "cadmium chloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24947"
+}

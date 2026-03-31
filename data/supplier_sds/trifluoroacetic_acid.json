@@ -1,8 +1,10 @@
 {
-  "name": "trifluoroacetic acid",
-  "supplier": "pubchem",
+  "boiling_point_c": 72.4,
   "cas_number": "76-05-1",
   "cid": 6422,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:52:40.451726+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H314",
     "H332",
@@ -13,10 +15,6 @@
     "H301",
     "H331"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 200.0,
-  "storage_class": null,
   "handling_notes": [
     "Separated from strong bases, metals, oxidants and food and feedstuffs. Keep in a well-ventilated room. Store in an area without drain or sewer access.",
     "Fresh air, rest. Half-upright position. Refer immediately for medical attention.",
@@ -34,8 +32,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6422",
-  "fetched_at": "2026-03-26T06:52:40.451726+00:00",
-  "commercially_available": true,
-  "boiling_point_c": 72.4
+  "iupac_name": "2,2,2-trifluoroacetic acid",
+  "ld50_oral_rat_mg_kg": 200.0,
+  "name": "trifluoroacetic acid",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:33Z",
+  "name_hints": [
+    "2,2,2-trifluoroacetic acid",
+    "Perfluoroacetic acid",
+    "Trifluoracetic acid",
+    "Trifluoroethanoic acid",
+    "Acetic acid, trifluoro-",
+    "Kyselina trifluoroctova",
+    "Acetic acid, 2,2,2-trifluoro-",
+    "NSC-77366",
+    "CHEBI:45892",
+    "Acid, Trifluoroacetic",
+    "RefChem:6326",
+    "Trifluoroacetate, Cesium"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Perfluoroacetic acid",
+    "Trifluoracetic acid",
+    "Trifluoroethanoic acid",
+    "2,2,2-trifluoroacetic acid",
+    "Acetic acid, trifluoro-",
+    "Kyselina trifluoroctova",
+    "Acetic acid, 2,2,2-trifluoro-",
+    "NSC-77366",
+    "CHEBI:45892",
+    "Acid, Trifluoroacetic",
+    "RefChem:6326",
+    "Trifluoroacetate, Cesium",
+    "trifluoroaceticacid",
+    "trifluoro-acetic acid",
+    "trifluoro acetic acid",
+    "trifluroacetic acid",
+    "NSC 77366",
+    "triflouroacetic acid",
+    "triflouro acetic acid",
+    "Acetic acid-d, trifluoro-"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6422"
 }

@@ -1,8 +1,10 @@
 {
-  "name": "pyrrolidine",
-  "supplier": "pubchem",
+  "boiling_point_c": 86.56,
   "cas_number": "123-75-1",
   "cid": 31268,
+  "commercially_available": true,
+  "fetched_at": "2026-03-29T09:24:54.738266+00:00",
+  "flash_point_c": 2.8,
   "ghs_hazard_codes": [
     "H225",
     "H302",
@@ -13,10 +15,6 @@
     "H330",
     "H370"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 2.8,
-  "ld50_oral_rat_mg_kg": 300.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from strong oxidants and acids. Well closed.",
     "Fresh air, rest. Refer for medical attention.",
@@ -34,8 +32,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/31268",
-  "fetched_at": "2026-03-29T09:24:54.738266+00:00",
-  "commercially_available": true,
-  "boiling_point_c": 86.56
+  "iupac_name": "pyrrolidine",
+  "ld50_oral_rat_mg_kg": 300.0,
+  "name": "pyrrolidine",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:30Z",
+  "name_hints": [
+    "Tetrahydropyrrole",
+    "Azacyclopentane",
+    "Azolidine",
+    "Tetramethylenimine",
+    "Butylenimine",
+    "Prolamine",
+    "Perhydropyrrole",
+    "1-Azacyclopentane",
+    "Pyrrolidine ring",
+    "Pyrrole, tetrahydro-",
+    "FEMA No. 3523",
+    "NSC-62781"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Tetrahydropyrrole",
+    "Azacyclopentane",
+    "Azolidine",
+    "Tetramethylenimine",
+    "Butylenimine",
+    "Prolamine",
+    "Perhydropyrrole",
+    "1-Azacyclopentane",
+    "Pyrrolidine ring",
+    "Pyrrole, tetrahydro-",
+    "FEMA No. 3523",
+    "NSC-62781",
+    "CHEBI:33135",
+    "Pyrrole, tetrahydro",
+    "RefChem:6189",
+    "Tetrahydro pyrrole",
+    "Tetramethyleneimine",
+    "NSC 62781",
+    "pyrrolidin",
+    "CCRIS 6688"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/31268"
 }

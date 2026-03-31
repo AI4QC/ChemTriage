@@ -8,7 +8,7 @@ Used as a fallback when the xTB binary is unavailable.
 from __future__ import annotations
 
 import logging
-from typing import Any, Optional
+from typing import Any
 try:
     from rdkit import Chem
     from rdkit.Chem import Descriptors
@@ -37,7 +37,7 @@ class GNNEnthalpySurrogate:
         surr_cfg = p_cfg.get("surrogate_settings", p_cfg)
         
         mw = Descriptors.MolWt(mol)
-        num_heavy = mol.GetNumHeavyAtoms()
+        mol.GetNumHeavyAtoms()
         num_hetero = Descriptors.NumHeteroatoms(mol)
         
         # Absolute Zero: Coefficients from config

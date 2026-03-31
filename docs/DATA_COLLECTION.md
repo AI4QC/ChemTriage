@@ -42,12 +42,32 @@ PubChem covers all literature-reported molecules, but many are:
 
 ### Data Collection Methods
 
+#### Discovery Layer: PubChem Name Hints + Supplier Rules ✅ Current default
+
+**Status**: Implemented
+**Reason**: The main failure mode is usually discovery, not page parsing.
+
+Current strategy:
+- start from the fallback reagent record
+- use PubChem-derived `synonyms` and `iupac_name` as bounded search variants
+- combine them with supplier-specific aliases and title filters
+- keep parser logic deterministic and supplier-specific
+
+This improves cases like:
+- `ethanol` -> `ethyl alcohol`
+- `dmap` -> `4-dimethylaminopyridine`
+
+We explicitly filter noisy variants such as:
+- CAS numbers
+- molecular formulas
+- overlong descriptive strings
+
 #### Method 1: OpenClaw Browser Agent ✅ Recommended
 
 **Status**: Implemented
-**Success rate**: TBD (pilot in progress)
+**Success rate**: TBD (pilot in progress; blocked/error outcomes are recorded as failure captures)
 
-Use real browser automation to bypass anti-bot protection.
+Use browser-assisted navigation to capture visible product data when the supplier site is reachable. Do not assume fixed Sigma URLs will work.
 
 See: [OPENCLAW_GUIDE.md](OPENCLAW_GUIDE.md)
 
@@ -72,6 +92,23 @@ All httpx/requests attempts return 403 or challenge pages.
 **Potential**: High for academic use
 
 Contact suppliers for API access or data partnership.
+
+#### Method 5: LLM-Assisted Parsing ⚠ Experimental only
+
+**Status**: Not in the default pipeline
+**Reason**: Useful as a fallback for low-confidence partial pages, but unsafe as the primary parser.
+
+Policy:
+- default path remains `rule-based parser + supplier-specific field mapping`
+- LLM parsing may be added later only for:
+  - sparse or partial pages
+  - explicit review workflows
+  - schema-constrained JSON extraction
+
+LLM parsing is not used as the main path because:
+- hallucination risk is real
+- reproducibility is weaker
+- debugging parser regressions becomes harder
 
 ### Current Data Status
 
@@ -126,9 +163,9 @@ PubChem 覆盖所有文献报道的分子，但很多：
 #### 方法 1：OpenClaw 浏览器代理 ✅ 推荐
 
 **状态**：已实施
-**成功率**：待定（试点进行中）
+**成功率**：待定（试点进行中；被拦截/错误结果会记录为失败采集）
 
-使用真实浏览器自动化绕过反爬虫保护。
+使用浏览器辅助导航，在供应商站点可达时采集可见产品数据。不要假设写死的 Sigma URL 一定可用。
 
 参见：[OPENCLAW_GUIDE.md](OPENCLAW_GUIDE.md)
 
@@ -162,3 +199,40 @@ Sigma-Aldrich 在协议层面封锁无头浏览器。
 **试点目标**：通过 OpenClaw 采集 10 种试剂
 - 目标：Sigma-Aldrich
 - 预期：产品编号、价格、GHS 数据
+
+#### 发现层：PubChem 名称提示 + 供应商规则 ✅ 当前默认
+
+**状态**：已实施  
+**原因**：当前主要瓶颈通常不是页面解析，而是发现不到正确商品页。
+
+当前策略：
+- 从 fallback 试剂记录出发
+- 使用 PubChem 派生的 `synonyms` 和 `iupac_name` 作为受控搜索变体
+- 与供应商专属 alias 和标题过滤规则结合
+- 解析层继续保持确定性的 supplier-specific rule parser
+
+这类情况会明显改善：
+- `ethanol` -> `ethyl alcohol`
+- `dmap` -> `4-dimethylaminopyridine`
+
+同时会主动过滤掉会污染搜索的噪声变体：
+- CAS 号
+- 分子式
+- 过长的描述性字符串
+
+#### 方法 5：LLM 辅助解析 ⚠ 仅实验用途
+
+**状态**：不在默认主链路中  
+**原因**：它适合做低置信页面的兜底或人工审查辅助，但不适合作为主 parser。
+
+当前策略：
+- 默认路径保持 `rule-based parser + supplier-specific field mapping`
+- 未来只考虑把 LLM 用在：
+  - `partial/sparse` 页面
+  - 需要人工审查的流程
+  - 强 schema 约束的 JSON 提取
+
+目前不把 LLM 放进主链的原因：
+- 幻觉风险真实存在
+- 可重放性较差
+- parser 回归更难定位

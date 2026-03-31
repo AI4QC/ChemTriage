@@ -1,8 +1,13 @@
 {
-  "name": "morpholine",
-  "supplier": "pubchem",
+  "boiling_point_c": 128.0,
   "cas_number": "110-91-8",
   "cid": 8083,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "20 ppm"
+  },
+  "fetched_at": "2026-03-29T09:24:05.682676+00:00",
+  "flash_point_c": 37.8,
   "ghs_hazard_codes": [
     "H226",
     "H302",
@@ -15,10 +20,6 @@
     "H311",
     "H331"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 37.8,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from strong oxidants and acids. Dry.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
@@ -36,11 +37,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8083",
-  "fetched_at": "2026-03-29T09:24:05.682676+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "20 ppm"
-  },
-  "boiling_point_c": 128.0
+  "iupac_name": "morpholine",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "morpholine",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:26Z",
+  "name_hints": [
+    "1-Oxa-4-azacyclohexane",
+    "Diethylene oximide",
+    "Tetrahydro-1,4-oxazine",
+    "Diethylenimide oxide",
+    "Diethyleneimide oxide",
+    "Diethylene imidoxide",
+    "Drewamine",
+    "Tetrahydro-2H-1,4-oxazine",
+    "Tetrahydro-p-oxazine",
+    "p-Isoxazine, tetrahydro-",
+    "Tetrahydro-1,4-isoxazine",
+    "BASF 238"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "1-Oxa-4-azacyclohexane",
+    "Diethylene oximide",
+    "Tetrahydro-1,4-oxazine",
+    "Diethylenimide oxide",
+    "Diethyleneimide oxide",
+    "Diethylene imidoxide",
+    "Drewamine",
+    "Tetrahydro-2H-1,4-oxazine",
+    "Tetrahydro-p-oxazine",
+    "p-Isoxazine, tetrahydro-",
+    "Tetrahydro-1,4-isoxazine",
+    "BASF 238",
+    "2H-1,4-Oxazine, tetrahydro-",
+    "4H-1,4-Oxazine, tetrahydro-",
+    "8B2ZCK305O",
+    "NSC-9376",
+    "CHEBI:34856",
+    "RefChem:6042",
+    "NSC 9376",
+    "Tetrahydro-4H-1-4-oxazine"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8083"
 }

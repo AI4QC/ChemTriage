@@ -1,0 +1,92 @@
+{
+  "boiling_point_c": 154.0,
+  "capture_confidence": 0.82,
+  "cas_number": "108-94-1",
+  "cid": 7967,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.948,
+  "evidence_text": "Fisher direct search matched \"Cyclohexanone, 99+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/cyclohexanone-99-thermo-scientific/AAA15607AE",
+  "exposure_limits": {
+    "osha_pel": "25 ppm"
+  },
+  "fetched_at": "2026-03-26T06:41:33.990037+00:00",
+  "flash_point_c": 47.0,
+  "ghs_hazard_codes": [
+    "H226",
+    "H302+H312",
+    "H332",
+    "H315",
+    "H318",
+    "H335",
+    "H336"
+  ],
+  "handling_notes": [
+    "P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280-P301+P312-P303+P361+P353-P304+P340-P305+P351+P338-P310-P312-P314-P330-P332+P313-P363-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: III; Proper Shipping Name: CYCLOHEXANONE"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 98.15,
+  "name": "cyclohexanone",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 mL",
+      "product_code": "AAA15607AE"
+    },
+    {
+      "package_size": "500 mL",
+      "product_code": "AAA15607AP"
+    },
+    {
+      "package_size": "2500 mL",
+      "product_code": "AAA156070F"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "500 mL",
+    "2500 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AAA15607AE",
+  "product_title": "Cyclohexanone, 99+%",
+  "product_url": "https://www.fishersci.com/shop/products/cyclohexanone-99-thermo-scientific/AAA15607AE",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa15607ae.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa15607ae.html",
+  "signal_word": "Warning",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:cyclohexanone",
+  "supplier_search_variant": "cyclohexanone",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "III",
+  "transport_shipping_name": "CYCLOHEXANONE",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7967"
+}

@@ -1,0 +1,78 @@
+{
+  "boiling_point_c": -100.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7637-07-2",
+  "cid": 6356,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:41Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 3.076,
+  "evidence_text": "Fisher direct search matched \"Boron trifluoride, 99+%, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/boron-trifluoride-99-thermo-scientific/AA2287422",
+  "exposure_limits": {
+    "osha_pel": "(C) 1",
+    "osha_pel_ceiling": "(C) 3"
+  },
+  "fetched_at": "2026-03-26T06:47:03.687384+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H280",
+    "H314",
+    "H330",
+    "H373",
+    "H318"
+  ],
+  "handling_notes": [
+    "P260-P264b-P271-P280-P284-P301+P330+P331-P303+P361+P353-P304+P340-P305+P351+P338-P310-P363-P501c",
+    "Hazard Class: 2"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 67.81,
+  "name": "boron trifluoride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "product_code": "AA2287422"
+    }
+  ],
+  "package_sizes": [
+    "100 g"
+  ],
+  "physical_form": "Gas",
+  "product_code": "AA2287422",
+  "product_title": "Boron trifluoride, 99+%, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/boron-trifluoride-99-thermo-scientific/AA2287422",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa2287422.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa2287422.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:boron trifluoride",
+  "supplier_search_variant": "boron trifluoride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6356"
+}

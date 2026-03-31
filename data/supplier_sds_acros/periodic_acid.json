@@ -1,0 +1,82 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "10450-60-9",
+  "cid": 65185,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:01Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.4,
+  "evidence_text": "Fisher direct search matched \"Periodic acid, 99+%, extra pure\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/periodic-acid-99-extra-pure-thermo-scientific/AC198401000",
+  "fetched_at": "2026-03-29T09:10:39.172881+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H371"
+  ],
+  "grade": "Extra Pure",
+  "handling_notes": [
+    "GHS P Statement IF SWALLOWED: Rinse mouth. Do NOT induce vomiting. Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses,if pre"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "H 5 IO 6",
+  "molecular_weight": 227.94,
+  "name": "periodic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "product_code": "AC198401000"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AC198405000"
+    },
+    {
+      "package_size": "2.5 kg",
+      "product_code": "AC198400025"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "500 g",
+    "2.5 kg"
+  ],
+  "physical_form": "Crystals or Crystalline Powder",
+  "product_code": "AC198401000",
+  "product_title": "Periodic acid, 99+%, extra pure",
+  "product_url": "https://www.fishersci.com/shop/products/periodic-acid-99-extra-pure-thermo-scientific/AC198401000",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac198401000.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac198401000.html",
+  "signal_word": "Danger",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:periodic acid",
+  "supplier_search_variant": "periodic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/65185"
+}

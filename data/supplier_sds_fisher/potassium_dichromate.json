@@ -1,0 +1,91 @@
+{
+  "boiling_point_c": 500.0,
+  "capture_confidence": 0.82,
+  "cas_number": "7778-50-9",
+  "cid": 24502,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 2.676,
+  "evidence_text": "Fisher direct search matched \"Potassium dichromate, ACS, 99.0% min\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/potassium-dichromate-acs-99-0-min-thermo-scientific/AA1345022",
+  "fetched_at": "2026-03-29T09:23:19.559387+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H272",
+    "H301",
+    "H310+H330",
+    "H314",
+    "H317",
+    "H334",
+    "H335",
+    "H340",
+    "H350",
+    "H372"
+  ],
+  "grade": "ACS",
+  "handling_notes": [
+    "P201-P202-P210-P220-P221-P260-P262-P264b-P270-P271-P272-P280g-P281-P284-P285-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P333+P313-P363-P370+P378q-P501c",
+    "Hazard Class: 5.1, Packing Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": 403.0,
+  "molecular_weight": 294.18,
+  "name": "potassium dichromate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "100 g",
+      "product_code": "AA1345022"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AA1345036"
+    },
+    {
+      "package_size": "2.5 kg",
+      "product_code": "AA13450A4"
+    }
+  ],
+  "package_sizes": [
+    "100 g",
+    "500 g",
+    "2.5 kg"
+  ],
+  "physical_form": "Crystalline",
+  "product_code": "AA1345022",
+  "product_title": "Potassium dichromate, ACS, 99.0% min",
+  "product_url": "https://www.fishersci.com/shop/products/potassium-dichromate-acs-99-0-min-thermo-scientific/AA1345022",
+  "purity": "≥99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aa1345022.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aa1345022.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:potassium dichromate",
+  "supplier_search_variant": "potassium dichromate",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24502"
+}

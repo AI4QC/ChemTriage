@@ -1,0 +1,100 @@
+{
+  "boiling_point_c": 101.0,
+  "capture_confidence": 0.82,
+  "cas_number": "50-00-0, 67-56-1, 7732-18-5",
+  "cid": 712,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:55Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.083,
+  "evidence_text": "Fisher direct search matched \"Formaldehyde (USP), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/formaldehyde-usp-fisher-chemical-4/F77P4",
+  "fetched_at": "2026-03-26T06:38:31.909130+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H317",
+    "H330",
+    "H341",
+    "H350",
+    "H301",
+    "H311",
+    "H318",
+    "H331"
+  ],
+  "grade": "USP",
+  "handling_notes": [
+    "Emergency Overview Flammable liquid and vapor. Poison, may be fatal or cause blindness if swallowed. Cannot be made non-poisonous. Toxic by inhalation, in contact with skin and if swallowed. Causes burns by all exposure routes. Vapor harmful. May cause an allergic skin reaction. May cause central nervous system effects. WARNING! This product contains a chemical known in the State of California to cause birth defects or. Use personal protective equipment. Keep away from open flames, hot surfaces and sources of ignition. Use only under a chemical fume hood. Use only under a chemical fume hood. Wash off immediately with plenty of water for at least 15 minutes. NFPA Health: 3 Flammability: 2 Instability: 0",
+    "DOT Class 3, : Flammable Liquid"
+  ],
+  "ld50_oral_rat_mg_kg": 100000.0,
+  "molecular_formula": "HCHO",
+  "molecular_weight": 30.03,
+  "name": "formaldehyde",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Poly Bottle",
+      "product_code": "F77P-4"
+    },
+    {
+      "package_size": "20 L",
+      "packaging": "Poly Pail",
+      "product_code": "F77-20"
+    },
+    {
+      "package_size": "20 L",
+      "packaging": "PolyPac™",
+      "product_code": "F77P-20"
+    },
+    {
+      "package_size": "200 L",
+      "packaging": "Steel Drum",
+      "product_code": "F77-200"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "20 L",
+    "200 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "F77P-4",
+  "product_title": "Formaldehyde (USP), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/formaldehyde-usp-fisher-chemical-4/F77P4",
+  "purity": "≥34.5%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/f77p-4.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/f77p-4.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Red",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:formaldehyde",
+  "supplier_search_variant": "formaldehyde",
+  "transport_hazard_class": "3",
+  "transport_hazard_name": "Flammable Liquid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/712"
+}

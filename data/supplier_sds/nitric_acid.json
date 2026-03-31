@@ -1,8 +1,13 @@
 {
-  "name": "nitric acid",
-  "supplier": "pubchem",
+  "boiling_point_c": 83.0,
   "cas_number": "7697-37-2",
   "cid": 944,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "fetched_at": "2026-03-26T06:40:12.613519+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H272",
     "H314",
@@ -15,10 +20,6 @@
     "H372",
     "H402"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Separated from combustible substances, reducing agents, bases, organic chemicals and food and feedstuffs. Cool. Dry. Keep in a well-ventilated room. Store only in original container.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
@@ -36,11 +37,50 @@
     "· Administer oxygen if breathing is difficult.",
     "· If victim is not breathing:"
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/944",
-  "fetched_at": "2026-03-26T06:40:12.613519+00:00",
-  "exposure_limits": {
-    "osha_pel": "2 ppm"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 83.0
+  "iupac_name": "nitric acid",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "nitric acid",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "Azotic acid",
+    "Aqua fortis",
+    "Salpetersaeure",
+    "Nital",
+    "Acide nitrique",
+    "Acidum nitricum",
+    "Nitricum acidum",
+    "Nitrous fumes",
+    "Nitryl hydroxide",
+    "Engraver's acid",
+    "Salpetersaure",
+    "Acido nitrico"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Azotic acid",
+    "Aqua fortis",
+    "Salpetersaeure",
+    "Nital",
+    "Acide nitrique",
+    "Acidum nitricum",
+    "Nitricum acidum",
+    "Nitrous fumes",
+    "Nitryl hydroxide",
+    "Engraver's acid",
+    "Salpetersaure",
+    "Acido nitrico",
+    "Azotowy kwas",
+    "Kyselina dusicne",
+    "Salpeterzuuroplossingen",
+    "Nitric acid, anhydrous",
+    "acide azotique",
+    "trioxonitric acid",
+    "Nitric acid (red fuming)",
+    "411VRN1TV4"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/944"
 }

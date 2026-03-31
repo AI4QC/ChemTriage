@@ -1,0 +1,93 @@
+{
+  "boiling_point_c": 55.5,
+  "capture_confidence": 0.99,
+  "cas_number": "109-89-7",
+  "cid": 8021,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:58Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.706,
+  "evidence_text": "Sigma search matched \"Diethylamine109-89-7\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/mm/dx1045",
+  "exposure_limits": {
+    "osha_pel": "10 ppm"
+  },
+  "fetched_at": "2026-03-29T09:23:58.024474+00:00",
+  "flash_point_c": -26.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS06",
+    "GHS05"
+  ],
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidizers, strong acids, organic compounds and food and feedstuffs. Cool. Well closed. Store only in original container. Store in an area without drain or sewer access.",
+    "Fresh air, rest. Half-upright position. Refer immediately for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer immediately for medical attention.",
+    "Rinse with plenty of water (remove contact lenses if easily possible). Refer immediately for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. IMMEDIATELY call a hospital or poison control center even if no symptoms (such as redness or irritation) develop. IMMEDIATELY transport the victim to a hospital for treatment after washing the affected areas.",
+    "· Call 911 or emergency medical service.",
+    "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
+    "· Move victim to fresh air if it can be done safely.",
+    "· Administer oxygen if breathing is difficult.",
+    "· If victim is not breathing:",
+    "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
+    "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
+    "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
+  ],
+  "ld50_oral_rat_mg_kg": 540.0,
+  "molecular_formula": "(CH3CH2)2NH",
+  "name": "diethylamine",
+  "needs_review": false,
+  "physical_form": "liquid",
+  "product_code": "dx1045",
+  "product_title": "Diethylamine109-89-7",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/mm/dx1045",
+  "purity": "≥98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/dx1045.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/dx1045.html",
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/mm/dx1045",
+  "sigma_search_query": "site:sigmaaldrich.com/US/en/product/ \"diethylamine\" \"109-89-7\"",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "3 - Flammable liquids",
+  "storage_temp": "room temp",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "DX1045-5",
+    "DX1045AC-37",
+    "US1DX1045/5",
+    "DX1045GS-40S",
+    "DX1045-901",
+    "DX1045-902",
+    "DX1045AM-38",
+    "EMD_CHEM-DX1045-5"
+  ],
+  "synonyms": [
+    "Diethylamine",
+    "Diethamine"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8021"
+}

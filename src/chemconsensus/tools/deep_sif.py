@@ -1,7 +1,6 @@
 """DeepSIF - Neural SMILES Safety Importance Factor using ChemBERTa."""
 
 import logging
-from typing import Optional
 try:
     import numpy as np
     NUMPY_AVAILABLE = True
@@ -36,7 +35,6 @@ class DeepSIF:
 
         try:
             from transformers import AutoTokenizer, AutoModelForSequenceClassification
-            import torch
             
             # Using a very small, specialized model for efficiency
             # seyonec/ChemBERTa-zinc-base-v1 is standard but we'll use a classification version if available

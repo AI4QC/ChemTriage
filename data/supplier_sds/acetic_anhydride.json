@@ -1,8 +1,14 @@
 {
-  "name": "acetic anhydride",
-  "supplier": "pubchem",
+  "boiling_point_c": 139.5,
   "cas_number": "108-24-7",
   "cid": 7918,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "5",
+    "osha_pel_ceiling": "20"
+  },
+  "fetched_at": "2026-03-26T06:52:35.743080+00:00",
+  "flash_point_c": 49.0,
   "ghs_hazard_codes": [
     "H226",
     "H302",
@@ -15,10 +21,6 @@
     "H290",
     "H370"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 49.0,
-  "ld50_oral_rat_mg_kg": 1780000.0,
-  "storage_class": null,
   "handling_notes": [
     "Store only in original container. Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Fireproof. Dry.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
@@ -36,12 +38,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7918",
-  "fetched_at": "2026-03-26T06:52:35.743080+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "5",
-    "osha_pel_ceiling": "20"
-  },
-  "boiling_point_c": 139.5
+  "iupac_name": "acetyl acetate",
+  "ld50_oral_rat_mg_kg": 1780000.0,
+  "name": "acetic anhydride",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "acetyl acetate",
+    "Acetanhydride",
+    "Ethanoic anhydride",
+    "Acetyl oxide",
+    "Acetyl anhydride",
+    "Acetic oxide",
+    "Acetic acid, anhydride",
+    "acetic acid anhydride",
+    "Acetyl ether",
+    "Anhydride acetique",
+    "Anidride acetica",
+    "Octowy bezwodnik"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Acetyl acetate",
+    "Acetanhydride",
+    "Ethanoic anhydride",
+    "Acetyl oxide",
+    "Acetyl anhydride",
+    "Acetic oxide",
+    "Acetic acid, anhydride",
+    "acetic acid anhydride",
+    "Acetyl ether",
+    "Anhydride acetique",
+    "Anidride acetica",
+    "Octowy bezwodnik",
+    "Azijnzuuranhydride",
+    "Essigsaeureanhydrid",
+    "Ethanoic anhydrate",
+    "Anhydrid kyseliny octove",
+    "Acetic acid, 1,1'-anhydride",
+    "2E48G1QI9Q",
+    "CHEBI:36610",
+    "RefChem:6607"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7918"
 }

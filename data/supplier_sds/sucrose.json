@@ -1,13 +1,15 @@
 {
-  "name": "sucrose",
-  "supplier": "pubchem",
   "cas_number": "57-50-1",
   "cid": 5988,
-  "ghs_hazard_codes": [],
-  "signal_word": "",
+  "commercially_available": true,
+  "density_g_ml": 1.6,
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "&nbsp;"
+  },
+  "fetched_at": "2026-03-29T09:20:31.452092+00:00",
   "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 29700.0,
-  "storage_class": null,
+  "ghs_hazard_codes": [],
   "handling_notes": [
     "Separated from strong oxidants.",
     "Rinse skin with plenty of water or shower.",
@@ -17,12 +19,50 @@
     "(General first aid procedures)",
     "Eye: Irrigate immediately  - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5988",
-  "fetched_at": "2026-03-29T09:20:31.452092+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "&nbsp;",
-    "osha_pel_ceiling": "&nbsp;"
-  },
-  "density_g_ml": 1.6
+  "iupac_name": "(2R,3R,4S,5S,6R)-2-[(2S,3S,4S,5R)-3,4-dihydroxy-2,5-bis(hydroxymethyl)oxolan-2-yl]oxy-6-(hydroxymethyl)oxane-3,4,5-triol",
+  "ld50_oral_rat_mg_kg": 29700.0,
+  "name": "sucrose",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:30Z",
+  "name_hints": [
+    "saccharose",
+    "sugar",
+    "Table sugar",
+    "Cane sugar",
+    "White sugar",
+    "Saccharum",
+    "Microse",
+    "Rock candy",
+    "Amerfand",
+    "Amerfond",
+    "Confectioner's sugar",
+    "Sucraloxum"
+  ],
+  "signal_word": "",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "saccharose",
+    "sugar",
+    "Table sugar",
+    "Cane sugar",
+    "White sugar",
+    "Saccharum",
+    "Microse",
+    "Rock candy",
+    "Amerfand",
+    "Amerfond",
+    "Confectioner's sugar",
+    "Sucraloxum",
+    "beta-D-Fructofuranosyl-alpha-D-glucopyranoside",
+    "beta-D-Fructofuranosyl alpha-D-glucopyranoside",
+    "alpha-D-Glucopyranosyl beta-D-fructofuranoside",
+    "NCI-C56597",
+    "(+)-Sucrose",
+    "(alpha-D-Glucosido)-beta-D-fructofuranoside",
+    "alpha-D-Glucopyranoside, beta-D-fructofuranosyl",
+    "CHEBI:17992"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5988"
 }

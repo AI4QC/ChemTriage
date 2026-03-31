@@ -1,8 +1,13 @@
 {
-  "name": "diethylamine",
-  "supplier": "pubchem",
+  "boiling_point_c": 55.5,
   "cas_number": "109-89-7",
   "cid": 8021,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "10 ppm"
+  },
+  "fetched_at": "2026-03-29T09:23:58.024474+00:00",
+  "flash_point_c": -28.9,
   "ghs_hazard_codes": [
     "H225",
     "H302",
@@ -15,10 +20,6 @@
     "H318",
     "H335"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -28.9,
-  "ld50_oral_rat_mg_kg": 540.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from strong oxidizers, strong acids, organic compounds and food and feedstuffs. Cool. Well closed. Store only in original container. Store in an area without drain or sewer access.",
     "Fresh air, rest. Half-upright position. Refer immediately for medical attention.",
@@ -36,11 +37,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8021",
-  "fetched_at": "2026-03-29T09:23:58.024474+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "10 ppm"
-  },
-  "boiling_point_c": 55.5
+  "iupac_name": "N-ethylethanamine",
+  "ld50_oral_rat_mg_kg": 540.0,
+  "name": "diethylamine",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "N-ethylethanamine",
+    "N,N-Diethylamine",
+    "Ethanamine, N-ethyl-",
+    "Diaethylamin",
+    "Dietilamina",
+    "Dwuetyloamina",
+    "AI3-24215",
+    "CHEBI:85259",
+    "RefChem:5748",
+    "Diethamine",
+    "diethyl amine",
+    "Diethyl-amine"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "N-Ethylethanamine",
+    "N,N-Diethylamine",
+    "Ethanamine, N-ethyl-",
+    "Diaethylamin",
+    "Dietilamina",
+    "Dwuetyloamina",
+    "AI3-24215",
+    "CHEBI:85259",
+    "RefChem:5748",
+    "Diethamine",
+    "diethyl amine",
+    "Diethyl-amine",
+    "(C2H5)2NH",
+    "Melphalan EP Impurity K",
+    "ethane, ethylamino-",
+    "Diethylamin",
+    "N-Ethyl-Ethanamine",
+    "Diaethylamin [German]",
+    "Dietilamina [Italian]",
+    "Dwuetyloamina [Polish]"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8021"
 }

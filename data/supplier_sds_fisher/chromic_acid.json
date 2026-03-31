@@ -1,0 +1,80 @@
+{
+  "boiling_point_c": 250.0,
+  "capture_confidence": 0.82,
+  "cas_number": "1333-82-0",
+  "cid": 24425,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:36Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 2.0,
+  "evidence_text": "Fisher direct search matched \"Chromic Acid, Reagent Grade, LabChem™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/chromic-acid-reagent-grade-labchem/LC130901",
+  "fetched_at": "2026-03-29T09:10:43.848657+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H271",
+    "H300",
+    "H301",
+    "H310",
+    "H314",
+    "H317",
+    "H318",
+    "H330",
+    "H334",
+    "H340"
+  ],
+  "grade": "Reagent",
+  "handling_notes": [
+    "GHS P Statement Do not handle until all safety precautions have been read and understood. Keep away from heat, sparks, open flames. No smoking. Keep away from clothing, combustible materials. Take any precaution to avoid mixing with combustibles. Do not breathe dust. Wash exposed skin thoroughly after handling. Do not eat, drink or smoke when using this product. Use only outdoors or in a well-ventilated area. Contaminated work clothing must not be allowed out of the workplace. Avoid release to the environment. Wear protective gloves, flame resistant protective clothing, eye protection, face protection. Wear respiratory protection. If swallowed: Rinse mouth. Do not induce vomiting. Immediately call a poison center/doctor. If on skin, hair or clothing: Rinse immediately contaminated clothing and skin with plenty of water before removing clothes. Rinse skin with water/shower. Immediately call a poison center/doctor. If inhaled: Remove person to fresh air and keep comfortable for breathing. Immediately call a poison center/doctor. If in eyes: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call a poison center/doctor. In case of fire: Use carbon dioxide, powder, alcohol-resistant foam to extinguish. In case of major fire and large quantities: Evacuate area. Fight fire remotely due to the risk of explosion. Collect spillage. Store locked up in a well-ventilated place. Keep container tightly closed. Dispose of contents/container to comply with local, state and federal regulations."
+  ],
+  "ld50_oral_rat_mg_kg": 330.0,
+  "molecular_formula": "CrO 3",
+  "molecular_weight": 99.99,
+  "name": "chromic acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "500 g",
+      "packaging": "Poly Bottle",
+      "product_code": "LC130901"
+    }
+  ],
+  "package_sizes": [
+    "500 g"
+  ],
+  "physical_form": "Crystals",
+  "product_code": "LC130901",
+  "product_title": "Chromic Acid, Reagent Grade, LabChem™",
+  "product_url": "https://www.fishersci.com/shop/products/chromic-acid-reagent-grade-labchem/LC130901",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/lc130901.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/lc130901.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Room Temperature",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:chromic acid",
+  "supplier_search_variant": "chromic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24425"
+}

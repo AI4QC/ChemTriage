@@ -1,0 +1,139 @@
+{
+  "boiling_point_c": 106.0,
+  "capture_confidence": null,
+  "cas_number": "110-89-4",
+  "cid": 8082,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:46Z",
+  "crawl_unavailable_sections": [],
+  "currency": "JPY",
+  "density_g_ml": 0.86,
+  "evidence_text": null,
+  "evidence_url": null,
+  "fetched_at": "2026-03-29T09:24:30.120489+00:00",
+  "flash_point_c": 12.0,
+  "ghs_hazard_codes": [
+    "H311+H331",
+    "H302",
+    "H314",
+    "H402",
+    "H225"
+  ],
+  "handling_notes": [
+    "Fireproof. Separated from strong oxidants, acids and incompatible materials. See Chemical Dangers.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Give one or two glasses of water to drink. Refer for medical attention .",
+    "Warning: Piperidine is a basic irritant of skin and mucous membranes. May cause permanent injury after short exposure to small amounts.",
+    "Signs and Symptoms of Piperidine Exposure: Signs and symptoms of acute exposure to piperidine may include irritation and burning of skin and mucous membranes. It may cause respiratory tract, liver, gastrointestinal tract, kidney, and CNS damage. Respiratory distress, asthmatic breathing, nausea, vomiting, abdominal pain, anorexia, and diarrhea have been reported.",
+    "Emergency Life-Support Procedures: Acute exposure to piperidine may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to piperidine.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for performance of other invasive procedures.",
+    "4. Transport to a health care facility.",
+    "1. Remove victims from exposure. Emergency personnel should avoid self-exposure to piperidine.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer 100% humidified oxygen or other respiratory support.",
+    "3. Remove contaminated clothing as soon as possible."
+  ],
+  "ld50_oral_rat_mg_kg": 536.0,
+  "ld50_source": "oral_rat",
+  "mdl_number": "MFCD00005979",
+  "molecular_formula": "C5H11N",
+  "molecular_weight": 85.15,
+  "name": "piperidine",
+  "needs_review": false,
+  "offers": [
+    {
+      "availability_by_location": {
+        "Hyogo (Amagasaki)": "It can be shipped from Saitama warehouse on the same day*",
+        "Saitama (Kawaguchi)": "32",
+        "Stock in other WH": "It can be shipped in about 2 weeks after ordering"
+      },
+      "currency": "JPY",
+      "package_size": "25mL",
+      "price": "1800"
+    },
+    {
+      "availability_by_location": {
+        "Hyogo (Amagasaki)": "33",
+        "Saitama (Kawaguchi)": "20",
+        "Stock in other WH": "29"
+      },
+      "currency": "JPY",
+      "package_size": "500mL",
+      "price": "5800"
+    }
+  ],
+  "package_sizes": [
+    "25mL",
+    "500mL"
+  ],
+  "physical_form": "Liquid",
+  "product_categories": [
+    "Chemistry",
+    "Chemical Biology",
+    "Peptide Chemistry",
+    "Solvents and Mixtures for Peptide Synthesis",
+    "Pharmaceutical Development and Drug Discovery Research Reagents",
+    "Building Blocks",
+    "Heterocyclic Building Blocks",
+    "Non-Halogenated Heterocyclic Building Blocks",
+    "Piperidines [Non-Halogenated Heterocyclic Building Blocks]",
+    "Synthetic Reagents",
+    "Acids, Bases [Synthetic Reagents]",
+    "Bases [Synthetic Reagents]",
+    "Organic Bases [Synthetic Reagents]",
+    "Life Science",
+    "Pharmaceutical Development and Drug Discovery Research"
+  ],
+  "product_code": "P0453",
+  "product_documents": {
+    "analytical_charts": "https://www.tcichemicals.com/JP/en/p/P0453#docomentsSectionPDP",
+    "coa": "https://www.tcichemicals.com/JP/en/p/P0453#docomentsSectionPDP",
+    "sds": "https://www.tcichemicals.com/JP/en/p/P0453#docomentsSectionPDP",
+    "specifications": "https://www.tcichemicals.com/JP/en/p/P0453#docomentsSectionPDP"
+  },
+  "product_title": "Piperidine",
+  "product_url": "https://www.tcichemicals.com/JP/en/p/P0453",
+  "purity": ">99.0%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/tci/p0453.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/tci/p0453.html",
+  "reaxys_registry_number": "102438",
+  "signal_word": "Danger",
+  "source_capture_method": "tci-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Room Temperature (Recommended in a cool and dark place,<15°C)",
+  "supplier": "tci",
+  "supplier_search_query": null,
+  "supplier_search_variant": null,
+  "synonyms": [
+    "Pentamethyleneimine"
+  ],
+  "transport_hazard_class": "8 / 3",
+  "transport_packing_group": "I",
+  "transport_un_number": "UN2401",
+  "unit_price": "1800",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8082"
+}

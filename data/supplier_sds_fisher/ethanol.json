@@ -1,0 +1,90 @@
+{
+  "boiling_point_c": 78.0,
+  "capture_confidence": 0.82,
+  "cas_number": "64-17-5",
+  "cid": 702,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:50Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 0.789,
+  "evidence_text": "Fisher direct search matched \"Ethanol, 200 Proof (100%), USP/EP/ACS, Tax-Paid, Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ethanol-200-proof-100-usp-ep-acs-tax-paid-fisher-chemical-1/A4094",
+  "exposure_limits": {
+    "osha_pel": "1000",
+    "osha_pel_ceiling": "1900"
+  },
+  "fetched_at": "2026-03-26T06:35:46.161649+00:00",
+  "flash_point_c": 14.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H319",
+    "H412",
+    "H315",
+    "H320",
+    "H335",
+    "H336",
+    "H350",
+    "H360",
+    "H372"
+  ],
+  "grade": "ACS/EP/USP",
+  "handling_notes": [
+    "Note: Products are tested to meet the analytical requirements of the noted grade (USP, Ph. EUR or otherwise). Product test results are available on the Certificate of Analysis or upon request for the specific product. Products are for research use or further manufacturing. Products are not for direct administration to humans or animals. It is the responsibility of the final formulator and end-user to qualify, test and/or validate each product for its intended use as an ingredient in the end product and in accordance with applicable regulations (including without limitation WHO-recommended Hand Rub Formulations (Hand Sanitizers) and/or FDA Policy for Preparation of Certain Alcohol-based Hand Sanitizer Products, as updated). Thermo Fisher Scientific expressly disclaims all non-specified warranties, expressed or implied, including the implied warranties of merchantability and fitness for a particular use."
+  ],
+  "ld50_oral_rat_mg_kg": 5628000.0,
+  "molecular_weight": 46.07,
+  "name": "ethanol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 L",
+      "packaging": "Glass Bottle",
+      "product_code": "A4094"
+    },
+    {
+      "package_size": "20 L",
+      "packaging": "Steel Pail",
+      "product_code": "A40920"
+    }
+  ],
+  "package_sizes": [
+    "4 L",
+    "20 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A4094",
+  "product_title": "Ethanol, 200 Proof (100%), USP/EP/ACS, Tax-Paid, Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/ethanol-200-proof-100-usp-ep-acs-tax-paid-fisher-chemical-1/A4094",
+  "purity": "100%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a4094.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a4094.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:ethanol",
+  "supplier_search_variant": "ethanol",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/702"
+}

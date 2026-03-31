@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 34.6,
+  "capture_confidence": 0.667,
+  "cas_number": "925-90-6",
+  "cid": 101914,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:52Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.02,
+  "evidence_text": "Fisher direct search matched \"Ethylmagnesium bromide, 3M in ether\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/ethylmagnesium-bromide-3m-ether-thermo-scientific/AA87291JU",
+  "fetched_at": "2026-03-26T06:50:38.106941+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H224",
+    "H260",
+    "H302",
+    "H314",
+    "H336"
+  ],
+  "handling_notes": [
+    "P210-P223-P231+P232-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P280-P301+P330+P331-P303+P361+P353-P304+P340-P305+P351+P338-P310-P363-P370+P378q-P501c",
+    "Transport Hazard Class: 4.3; Packing Group: I; Proper Shipping Name: ORGANOMETALLIC SUBSTANCE, LIQUID, WATER-REACTIVE, FLAMMABLE"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C 2 H 5 MgBr",
+  "molecular_weight": 133.28,
+  "name": "ethylmagnesium bromide",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "1 mol",
+      "product_code": "AA87291JU"
+    },
+    {
+      "package_size": "0.5 mol",
+      "product_code": "AA87291JT"
+    }
+  ],
+  "package_sizes": [
+    "1 mol",
+    "0.5 mol"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AA87291JU",
+  "product_title": "Ethylmagnesium bromide, 3M in ether",
+  "product_url": "https://www.fishersci.com/shop/products/ethylmagnesium-bromide-3m-ether-thermo-scientific/AA87291JU",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/aa87291ju.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/aa87291ju.html",
+  "review_reasons": [
+    "product title indicates a molar formulation",
+    "product title indicates a solvent-borne formulation"
+  ],
+  "signal_word": "",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Argon",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:ethylmagnesium bromide",
+  "supplier_search_variant": "ethylmagnesium bromide",
+  "transport_hazard_class": "4.3",
+  "transport_packing_group": "I",
+  "transport_shipping_name": "ORGANOMETALLIC SUBSTANCE, LIQUID, WATER-REACTIVE, FLAMMABLE",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/101914"
+}

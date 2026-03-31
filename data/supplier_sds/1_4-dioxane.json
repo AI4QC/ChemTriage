@@ -1,8 +1,13 @@
 {
-  "name": "1,4-dioxane",
-  "supplier": "pubchem",
+  "boiling_point_c": 101.2,
   "cas_number": "123-91-1",
   "cid": 31275,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "25 ppm"
+  },
+  "fetched_at": "2026-03-29T09:06:40.261683+00:00",
+  "flash_point_c": 12.2,
   "ghs_hazard_codes": [
     "H225",
     "H319",
@@ -15,10 +20,6 @@
     "H315",
     "H370"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 12.2,
-  "ld50_oral_rat_mg_kg": 2100.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from strong oxidants, strong acids and incompatible materials. Cool. Dry. Well closed. Keep in the dark. Store only if stabilized. Store in an area without drain or sewer access.",
     "Fresh air, rest. Refer immediately for medical attention.",
@@ -36,11 +37,50 @@
     "-- DO NOT perform mouth-to-mouth resuscitation; the victim may have ingestedor inhaled the substance.",
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device)."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/31275",
-  "fetched_at": "2026-03-29T09:06:40.261683+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "25 ppm"
-  },
-  "boiling_point_c": 101.2
+  "iupac_name": "1,4-dioxane",
+  "ld50_oral_rat_mg_kg": 2100.0,
+  "name": "1,4-dioxane",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "Dioxane",
+    "p-Dioxane",
+    "Diethylene ether",
+    "1,4-Diethylene dioxide",
+    "1,4-Dioxacyclohexane",
+    "Dioxan",
+    "Tetrahydro-1,4-dioxin",
+    "Tetrahydro-p-dioxin",
+    "Di(ethylene oxide)",
+    "Diethylene dioxide",
+    "Dioxanne",
+    "Dioxane-1,4"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Dioxane",
+    "p-Dioxane",
+    "Diethylene ether",
+    "1,4-Diethylene dioxide",
+    "1,4-Dioxacyclohexane",
+    "Dioxan",
+    "Tetrahydro-1,4-dioxin",
+    "Tetrahydro-p-dioxin",
+    "Di(ethylene oxide)",
+    "Diethylene dioxide",
+    "Dioxanne",
+    "Dioxane-1,4",
+    "1,4-Dioxan",
+    "Glycol ethylene ether",
+    "Dioxan-1,4",
+    "p-Dioxan",
+    "Tetrahydro-para-dioxin",
+    "Dioxyethylene ether",
+    "Dioksan",
+    "Diokan"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/31275"
 }

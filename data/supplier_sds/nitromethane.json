@@ -1,8 +1,14 @@
 {
-  "name": "nitromethane",
-  "supplier": "pubchem",
+  "boiling_point_c": 101.1,
   "cas_number": "75-52-5",
   "cid": 6375,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "100",
+    "osha_pel_ceiling": "250"
+  },
+  "fetched_at": "2026-03-29T09:08:11.829366+00:00",
+  "flash_point_c": 35.0,
   "ghs_hazard_codes": [
     "H226",
     "H302",
@@ -15,10 +21,6 @@
     "H371",
     "H372"
   ],
-  "signal_word": "Warning",
-  "flash_point_c": 35.0,
-  "ld50_oral_rat_mg_kg": 940.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from incompatible materials. See Chemical Dangers.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
@@ -36,12 +38,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6375",
-  "fetched_at": "2026-03-29T09:08:11.829366+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "100",
-    "osha_pel_ceiling": "250"
-  },
-  "boiling_point_c": 101.1
+  "iupac_name": "nitromethane",
+  "ld50_oral_rat_mg_kg": 940.0,
+  "name": "nitromethane",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "Nitrocarbol",
+    "Methane, nitro-",
+    "Nitrometan",
+    "NSC-428",
+    "CHEBI:77701",
+    "RefChem:6070",
+    "NITROMETHANE (15N)",
+    "nitro methane",
+    "nitro-methane",
+    "NSC 428",
+    "Nitrometan [Polish]",
+    "CCRIS 1205"
+  ],
+  "signal_word": "Warning",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Nitrocarbol",
+    "Methane, nitro-",
+    "Nitrometan",
+    "NSC-428",
+    "CHEBI:77701",
+    "RefChem:6070",
+    "NITROMETHANE (15N)",
+    "nitro methane",
+    "nitro-methane",
+    "NSC 428",
+    "Nitrometan [Polish]",
+    "CCRIS 1205",
+    "HSDB 106",
+    "EINECS 200-876-6",
+    "UNII-RU5WG8C3F4",
+    "nitrometane",
+    "AI3-00111",
+    "nitro- methane",
+    "Nitromethane, ACS",
+    "Nitro fuel (Salt/Mix)"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6375"
 }

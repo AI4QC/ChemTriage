@@ -1,0 +1,80 @@
+{
+  "boiling_point_c": 245.0,
+  "capture_confidence": 0.82,
+  "cas_number": "554-68-7",
+  "cid": 11130,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:59:33Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.07,
+  "evidence_text": "Fisher direct search matched \"Triethylamine hydrochloride, 99+%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/triethylamine-hydrochloride-99-thermo-scientific/AC270672500",
+  "fetched_at": "2026-03-29T09:11:42.849991+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H314",
+    "H315",
+    "H319",
+    "H335"
+  ],
+  "handling_notes": [
+    "GHS P Statement: Wear protective gloves/protective clothing/eye protection/face protection. IF ON SKIN: Wash with plenty of soap and water. Avoid breathing dust/fume/gas/mist/vapors/spray. IF SWALLOWED: Call a POISON CENTER or doctor/physician if you feel unwell. IF INHALED: Remove victim to fresh air and keep at rest in a position comfortable for breathing. Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. WARNING: The information provided on this web site was developed in compliance with European Union (EU) regulations and is correct to the best of our knowledge, information and belief at the date of its publication. The information given is designed only as a guide for safe handling and use. It is not to be considered as either a warranty or quality specification."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "(C 2 H 5 ) 3 N·HCl",
+  "molecular_weight": 137.66,
+  "name": "triethylamine hydrochloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "250 g",
+      "packaging": "Glass bottle",
+      "product_code": "AC270672500"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Glass bottle",
+      "product_code": "AC270670010"
+    }
+  ],
+  "package_sizes": [
+    "250 g",
+    "1 kg"
+  ],
+  "physical_form": "Crystalline Powder",
+  "product_code": "AC270672500",
+  "product_title": "Triethylamine hydrochloride, 99+%",
+  "product_url": "https://www.fishersci.com/shop/products/triethylamine-hydrochloride-99-thermo-scientific/AC270672500",
+  "purity": ">99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac270672500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac270672500.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:triethylamine hydrochloride",
+  "supplier_search_variant": "triethylamine hydrochloride",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11130"
+}

@@ -1,0 +1,80 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "7757-82-6",
+  "cid": 24436,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:48Z",
+  "crawl_unavailable_sections": [
+    "safety"
+  ],
+  "density_g_ml": 2.68,
+  "evidence_text": "Fisher direct search matched \"Sodium sulfate, anhydrous, 99%\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/sodium-sulfate-anhydrous-99-thermo-scientific-1/AAA198900B",
+  "fetched_at": "2026-03-26T06:44:05.774198+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H320",
+    "H370"
+  ],
+  "handling_notes": [
+    "Keep container tightly closed in a dry and well-ventilated place. Hygroscopic. Storage class (TRGS 510): Non Combustible Solids.",
+    "Keep well closed in a cool place. /Decahydrate/",
+    "Rinse and then wash skin with water and soap.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Give one or two glasses of water to drink."
+  ],
+  "ld50_oral_rat_mg_kg": 5989.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "Na 2 SO 4",
+  "molecular_weight": 142.04,
+  "name": "sodium sulfate",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1000 g",
+      "product_code": "AAA198900B"
+    },
+    {
+      "package_size": "5000 g",
+      "product_code": "AAA198900I"
+    }
+  ],
+  "package_sizes": [
+    "1000 g",
+    "5000 g"
+  ],
+  "product_code": "AAA198900B",
+  "product_title": "Sodium sulfate, anhydrous, 99%",
+  "product_url": "https://www.fishersci.com/shop/products/sodium-sulfate-anhydrous-99-thermo-scientific-1/AAA198900B",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa198900b.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa198900b.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:sodium sulfate",
+  "supplier_search_variant": "sodium sulfate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24436"
+}

@@ -1,0 +1,89 @@
+{
+  "boiling_point_c": 159.0,
+  "capture_confidence": 0.875,
+  "cas_number": "10026-13-8",
+  "cid": 24819,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:44Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 2.114,
+  "evidence_text": "Fisher direct search matched \"Phosphorus(V) chloride, 98%, Thermo Scientific Chemicals\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/phosphorus-v-chloride-98-thermo-scientific/AA1052357",
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "1"
+  },
+  "fetched_at": "2026-03-26T06:52:02.299144+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H302",
+    "H314",
+    "H330",
+    "H373"
+  ],
+  "handling_notes": [
+    "P260-P264b-P270-P271-P280-P284-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P501c",
+    "DOT Class: 8, Packaging Group: II"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 208.24,
+  "name": "phosphorus pentachloride",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "4 x 500 g",
+      "product_code": "AA1052357"
+    },
+    {
+      "package_size": "100 g",
+      "product_code": "AA1052322"
+    },
+    {
+      "package_size": "500 g",
+      "product_code": "AA1052336"
+    }
+  ],
+  "package_sizes": [
+    "4 x 500 g",
+    "100 g",
+    "500 g"
+  ],
+  "physical_form": "Solid",
+  "product_code": "AA1052357",
+  "product_title": "Phosphorus(V) chloride, 98%, Thermo Scientific Chemicals",
+  "product_url": "https://www.fishersci.com/shop/products/phosphorus-v-chloride-98-thermo-scientific/AA1052357",
+  "purity": "98%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1052357.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aa1052357.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Nitrogen",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:phosphorus(V) chloride",
+  "supplier_search_variant": "phosphorus(V) chloride",
+  "transport_hazard_class": "8",
+  "transport_packing_group": "II",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24819"
+}

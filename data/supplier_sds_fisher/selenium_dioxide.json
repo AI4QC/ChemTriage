@@ -1,0 +1,110 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "7446-08-4",
+  "cid": 24007,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:52Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "density_g_ml": 3.95,
+  "evidence_text": "Fisher direct search matched \"Selenium Dioxide, Purified, Approx. 95%, Spectrum™ Chemical\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/selenium-dioxide-purified-approx-95-spectrum-chemical/18613096",
+  "fetched_at": "2026-03-29T09:14:23.190942+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H301",
+    "H314",
+    "H318",
+    "H331",
+    "H373",
+    "H400",
+    "H410",
+    "H319",
+    "H370",
+    "H372"
+  ],
+  "grade": "Purified",
+  "handling_notes": [
+    "Separated from food and feedstuffs. Dry.",
+    "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
+    "Remove contaminated clothes. Rinse skin with plenty of water or shower. Refer for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer for medical attention .",
+    "Consult physician after all exposures to this compound.",
+    "INHALATION: remove victim to fresh air; give oxygen if needed.",
+    "INGESTION: induce vomiting; follow with gastric lavage and saline cathartics.",
+    "EYES: flush immediately and thoroughly with water.",
+    "SKIN: flush with water. (USCG, 1999)"
+  ],
+  "ld50_oral_rat_mg_kg": 48.0,
+  "name": "selenium dioxide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "2.5 kg",
+      "packaging": "Amber Glass Bottle",
+      "product_code": "18-613-096"
+    },
+    {
+      "package_size": "100 g",
+      "packaging": "Amber Glass Bottle",
+      "product_code": "18-613-092"
+    },
+    {
+      "package_size": "500 g",
+      "packaging": "Amber Glass Bottle",
+      "product_code": "18-613-095"
+    },
+    {
+      "package_size": "12 kg",
+      "packaging": "Poly Pail",
+      "product_code": "18-613-093"
+    },
+    {
+      "package_size": "45 kg",
+      "packaging": "Fiber Drum",
+      "product_code": "18-613-094"
+    }
+  ],
+  "package_sizes": [
+    "2.5 kg",
+    "100 g",
+    "500 g",
+    "12 kg",
+    "45 kg"
+  ],
+  "product_code": "18-613-096",
+  "product_title": "Selenium Dioxide, Purified, Approx. 95%, Spectrum™ Chemical",
+  "product_url": "https://www.fishersci.com/shop/products/selenium-dioxide-purified-approx-95-spectrum-chemical/18613096",
+  "purity": "95%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/18-613-096.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/18-613-096.html",
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:selenium dioxide",
+  "supplier_search_variant": "selenium dioxide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24007"
+}

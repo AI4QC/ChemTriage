@@ -1,0 +1,105 @@
+{
+  "boiling_point_c": 290.0,
+  "capture_confidence": 0.82,
+  "cas_number": "56-81-5",
+  "cid": 753,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:34Z",
+  "crawl_unavailable_sections": [
+    "storage",
+    "safety"
+  ],
+  "density_g_ml": 1.261,
+  "evidence_text": "Fisher direct search matched \"Glycerol, 99+%, Extra Pure\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/glycerol-99-extra-pure-thermo-scientific/AC158920010",
+  "exposure_limits": {
+    "osha_pel": "10 mg/cu m"
+  },
+  "fetched_at": "2026-03-29T09:20:03.895863+00:00",
+  "flash_point_c": 160.0,
+  "ghs_hazard_codes": [],
+  "grade": "Extra Pure",
+  "handling_notes": [
+    "Separated from strong oxidants.",
+    "Rinse skin with plenty of water or shower. Rinse skin with plenty of water or shower.",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Rinse mouth.",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. If symptoms such as redness or irritation develop, IMMEDIATELY call a physician and be prepared to transport the victim to a hospital for treatment.",
+    "(General first aid procedures)",
+    "Eye: Irrigate immediately  - If this chemical contacts the eyes, immediately wash (irrigate) the eyes with large amounts of water, occasionally lifting the lower and upper lids. Get medical attention immediately.",
+    "Skin: Water wash  - If this chemical contacts the skin, wash the contaminated skin with water."
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "HOCH 2 CH(OH)CH 2 OH",
+  "molecular_weight": 92.09,
+  "name": "glycerol",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "1 L",
+      "packaging": "Glass Bottle",
+      "product_code": "AC158920010"
+    },
+    {
+      "package_size": "250 mL",
+      "packaging": "Glass bottle",
+      "product_code": "AC158922500"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "Glass Bottle",
+      "product_code": "AC158920025"
+    },
+    {
+      "package_size": "10 L",
+      "packaging": "Plastic drum",
+      "product_code": "AC158920100"
+    },
+    {
+      "package_size": "25 L",
+      "packaging": "Plastic Drum",
+      "product_code": "AC158920250"
+    }
+  ],
+  "package_sizes": [
+    "1 L",
+    "250 mL",
+    "2.5 L",
+    "10 L",
+    "25 L"
+  ],
+  "physical_form": "Viscous Liquid",
+  "product_code": "AC158920010",
+  "product_title": "Glycerol, 99+%, Extra Pure",
+  "product_url": "https://www.fishersci.com/shop/products/glycerol-99-extra-pure-thermo-scientific/AC158920010",
+  "purity": "≥99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac158920010.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac158920010.html",
+  "signal_word": "",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:glycerol",
+  "supplier_search_variant": "glycerol",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/753"
+}

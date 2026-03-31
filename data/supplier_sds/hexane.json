@@ -1,8 +1,13 @@
 {
-  "name": "hexane",
-  "supplier": "pubchem",
+  "boiling_point_c": 68.73,
   "cas_number": "110-54-3",
   "cid": 8058,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "50 ppm"
+  },
+  "fetched_at": "2026-03-26T06:36:22.177049+00:00",
+  "flash_point_c": -22.0,
   "ghs_hazard_codes": [
     "H225",
     "H304",
@@ -15,10 +20,6 @@
     "H373",
     "H317"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -22.0,
-  "ld50_oral_rat_mg_kg": 710.0,
-  "storage_class": null,
   "handling_notes": [
     "Store only in original container. Fireproof. Separated from strong oxidants. Well closed. Ventilation along the floor. Provision to contain effluent from fire extinguishing. Store in an area without drain or sewer access.",
     "Fresh air, rest. Refer for medical attention.",
@@ -36,12 +37,51 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8058",
-  "fetched_at": "2026-03-26T06:36:22.177049+00:00",
-  "exposure_limits": {
-    "osha_pel": "50 ppm"
-  },
-  "commercially_available": true,
+  "iupac_name": "hexane",
+  "ld50_oral_rat_mg_kg": 710.0,
   "ld50_source": "oral_rat",
-  "boiling_point_c": 68.73
+  "name": "hexane",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "n-Hexane",
+    "Skellysolve B",
+    "Esani",
+    "Gettysolve-B",
+    "Hexyl hydride",
+    "Dipropyl",
+    "Hexanen",
+    "Heksan",
+    "normal-hexane",
+    "NCI-C60571",
+    "2DDG612ED8",
+    "CHEBI:29021"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "n-Hexane",
+    "Skellysolve B",
+    "Esani",
+    "Gettysolve-B",
+    "Hexyl hydride",
+    "Dipropyl",
+    "Hexanen",
+    "Heksan",
+    "normal-hexane",
+    "NCI-C60571",
+    "2DDG612ED8",
+    "CHEBI:29021",
+    "NSC-68472",
+    "RefChem:6658",
+    "1S70G88A39",
+    "Hexanes",
+    "hexan",
+    "Normal hexane",
+    "NSC 68472",
+    "n-C6H14"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8058"
 }

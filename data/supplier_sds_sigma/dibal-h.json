@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 105.0,
+  "capture_confidence": 0.531,
+  "cas_number": "1191-15-7",
+  "cid": 14487,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:57Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.781,
+  "evidence_text": "Sigma search matched \"Diisobutylaluminum hydride solution DIBAL-H\"",
+  "evidence_url": "https://www.sigmaaldrich.com/JP/en/product/aldrich/214949",
+  "exposure_limits": {
+    "osha_pel": "2 mg/cu m"
+  },
+  "fetched_at": "2026-03-29T09:15:15.548828+00:00",
+  "flash_point_c": -17.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS08",
+    "GHS05",
+    "GHS07",
+    "GHS09"
+  ],
+  "handling_notes": [
+    "Extremely reactive with air, moisture and compounds containing active hydrogen and therefore must be kept under a blanket of inert gas. /Aluminum alkyls/",
+    "In general, materials ... toxic as stored or which can decompose into toxic components ... Should be stored in cool ... ventilated place, out of ... sun, away from ... fire hazard ... be periodically inspected and monitored. Incompatible materials should be isolated ...",
+    "All possibility of contact with water must be avoided. Solution containing not more than 20% of these compounds in non-reactive solvents, however, can be handled without risk of spontaneous ignition. /Aluminum alkyls/",
+    "Must be stored in an inert atmosphere; sensitive to oxidation and hydrolysis in air. /Trialkylaluminums/",
+    "Separate from air, water, halocarbons, alcohols. Store in a cool, dry, well-ventilated location. Outside or detached storage is preferred. Inside storage should be in a standard flammable liquid storage warehouse, room, or cabinet. /Aluminum alkyls/"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C8H19Al",
+  "molecular_weight": 142.22,
+  "name": "dibal-h",
+  "needs_review": true,
+  "package_sizes": [
+    "800 mL",
+    "100 mL"
+  ],
+  "physical_form": "liquid",
+  "product_code": "214949",
+  "product_title": "Diisobutylaluminum hydride solution DIBAL-H",
+  "product_url": "https://www.sigmaaldrich.com/JP/en/product/aldrich/214949",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/214949.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/214949.html",
+  "review_reasons": [
+    "product title indicates a prepared solution"
+  ],
+  "sds_url": "https://www.sigmaaldrich.com/JP/en/sds/aldrich/214949",
+  "sigma_search_query": "dibal h Sigma-Aldrich site:sigmaaldrich.com",
+  "sigma_search_variant": "dibal h",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "4.2 - Pyrophoric and self-heating hazardous materials",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "214949-800ML",
+    "214949-100ML"
+  ],
+  "synonyms": [
+    "DIBAL",
+    "DIBAL-H"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14487"
+}

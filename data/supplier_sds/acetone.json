@@ -1,8 +1,13 @@
 {
-  "name": "acetone",
-  "supplier": "pubchem",
+  "boiling_point_c": 56.08,
   "cas_number": "67-64-1",
   "cid": 180,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "750 ppm"
+  },
+  "fetched_at": "2026-03-26T06:35:55.655105+00:00",
+  "flash_point_c": -18.0,
   "ghs_hazard_codes": [
     "H225",
     "H319",
@@ -14,10 +19,6 @@
     "H305",
     "H373"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -18.0,
-  "ld50_oral_rat_mg_kg": 9800000.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from : see Chemical Dangers. Store in an area without drain or sewer access.",
     "Fresh air, rest. Refer for medical attention.",
@@ -35,11 +36,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/180",
-  "fetched_at": "2026-03-26T06:35:55.655105+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "750 ppm"
-  },
-  "boiling_point_c": 56.08
+  "iupac_name": "propan-2-one",
+  "ld50_oral_rat_mg_kg": 9800000.0,
+  "name": "acetone",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "propan-2-one",
+    "2-propanone",
+    "propanone",
+    "Dimethyl ketone",
+    "Pyroacetic ether",
+    "Methyl ketone",
+    "Dimethylformaldehyde",
+    "beta-Ketopropane",
+    "Dimethylketal",
+    "Chevron acetone",
+    "Ketone propane",
+    "Aceton"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "2-propanone",
+    "propanone",
+    "propan-2-one",
+    "Dimethyl ketone",
+    "Pyroacetic ether",
+    "Methyl ketone",
+    "Dimethylformaldehyde",
+    "beta-Ketopropane",
+    "Dimethylketal",
+    "Chevron acetone",
+    "Ketone propane",
+    "Aceton",
+    "Pyroacetic acid",
+    "Ketone, dimethyl",
+    "FEMA No. 3326",
+    "Dimethyl formaldehyde",
+    "RCRA waste number U002",
+    "Taimax",
+    "Caswell No. 004",
+    "NSC-135802"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/180"
 }

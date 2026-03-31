@@ -7,9 +7,7 @@ and potential runaway conditions.
 
 from __future__ import annotations
 
-import asyncio
 import logging
-import math
 import random
 import time
 from typing import Any
@@ -36,10 +34,9 @@ except ImportError:
     SCIPY_AVAILABLE = False
     null_space = None
 
-from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, ActionDirective, ActionTag, PhysicsConfidence
+from chemconsensus.models.schemas import EnvironmentContext, ActionDirective, ActionTag, PhysicsConfidence
 from chemconsensus.callbacks import dispatch_status_callback_async
 from chemconsensus.config import Config
-from chemconsensus.tools.qspr_engine import QSPREngine
 from chemconsensus.tools.physics_loader import physics_cfg
 from chemconsensus.tools.physics.registry import PhysicsRegistry
 from chemconsensus.tools.physics.base import BasePhysicsSolver
@@ -48,7 +45,7 @@ from chemconsensus.tools.radical_analyzer import RadicalAnalyzer
 from chemconsensus.tools.thermodynamic_engine import ThermodynamicEngine
 
 # Decoupled Physics Modules
-from chemconsensus.tools.physics import thermo, kinetics, mechanics
+from chemconsensus.tools.physics import thermo
 
 
 # Removed global heavy imports (RDKit, xTB) for Phase 3 modularity.
@@ -400,7 +397,7 @@ class ChemicalSimulator:
         
         for idx, step in enumerate(steps, 1):
             start_time = time.time()
-            reagents = [r.get("name", "") for r in step.get("reagents", [])]
+            [r.get("name", "") for r in step.get("reagents", [])]
             
             # Step simulation using the selected engine
             step_hazards, s_score = await self.simulate_step(

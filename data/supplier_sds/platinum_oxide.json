@@ -1,15 +1,38 @@
 {
-  "name": "platinum oxide",
-  "supplier": "pubchem",
   "cas_number": "11129-89-8",
   "cid": 73976,
-  "ghs_hazard_codes": [],
-  "signal_word": "",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
-  "handling_notes": [],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/73976",
+  "commercially_available": true,
   "fetched_at": "2026-03-26T06:48:44.437161+00:00",
-  "commercially_available": true
+  "flash_point_c": null,
+  "ghs_hazard_codes": [],
+  "handling_notes": [],
+  "iupac_name": "bis(oxygen(2-));platinum(4+)",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "platinum oxide",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "bis(oxygen(2-));platinum(4+)",
+    "RefChem:929414",
+    "EINECS 234-379-0",
+    "oxygen(2-);platinum(4+)",
+    "PLATINIC OXIDE [MI]",
+    "WNVYCMIJBVIKSY-UHFFFAOYSA-N",
+    "P1720",
+    "F322153"
+  ],
+  "signal_word": "",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "RefChem:929414",
+    "EINECS 234-379-0",
+    "oxygen(2-);platinum(4+)",
+    "PLATINIC OXIDE [MI]",
+    "WNVYCMIJBVIKSY-UHFFFAOYSA-N",
+    "P1720",
+    "F322153"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/73976"
 }

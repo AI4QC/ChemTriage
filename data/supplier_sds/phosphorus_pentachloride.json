@@ -1,8 +1,14 @@
 {
-  "name": "phosphorus pentachloride",
-  "supplier": "pubchem",
+  "boiling_point_c": 159.0,
   "cas_number": "10026-13-8",
   "cid": 24819,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "&nbsp;",
+    "osha_pel_ceiling": "1"
+  },
+  "fetched_at": "2026-03-26T06:52:02.299144+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H302",
     "H314",
@@ -15,10 +21,6 @@
     "H370",
     "H371"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Separated from food and feedstuffs and incompatible materials. See Chemical Dangers. Dry. Well closed.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
@@ -36,12 +38,50 @@
     "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 30 minutes.",
     "5. Wash exposed skin areas thoroughly with water."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24819",
-  "fetched_at": "2026-03-26T06:52:02.299144+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "&nbsp;",
-    "osha_pel_ceiling": "1"
-  },
-  "boiling_point_c": 159.0
+  "iupac_name": "pentachloro-lambda5-phosphane",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "phosphorus pentachloride",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "pentachloro-lambda5-phosphane",
+    "Phosphorus(V) chloride",
+    "Pentachlorophosphorane",
+    "Phosphorane, pentachloro-",
+    "Phosphoric chloride",
+    "Phosphorus perchloride",
+    "Phosphorous pentachloride",
+    "Phosphorpentachlorid",
+    "Phosphoric perchloride",
+    "Fosforpentachloride",
+    "Pieciochlorek fosforu",
+    "Phosphorus chloride (PCl5)"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Phosphorus(V) chloride",
+    "Pentachlorophosphorane",
+    "Phosphorane, pentachloro-",
+    "Phosphoric chloride",
+    "Phosphorus perchloride",
+    "Phosphorous pentachloride",
+    "Phosphorpentachlorid",
+    "Phosphoric perchloride",
+    "Fosforpentachloride",
+    "Pieciochlorek fosforu",
+    "Phosphorus chloride (PCl5)",
+    "Fosforo(pentacloruro di)",
+    "HSDB 1205",
+    "UNII-0EX753TYDU",
+    "Phosphore(pentachlorure de)",
+    "EINECS 233-060-3",
+    "0EX753TYDU",
+    "pentachloridophosphorus",
+    "pentachloro-lambda(5)-phosphane",
+    "CHEBI:30335"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24819"
 }

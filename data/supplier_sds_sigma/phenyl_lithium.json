@@ -1,0 +1,74 @@
+{
+  "capture_confidence": 0.469,
+  "cas_number": "591-51-5",
+  "cid": 637932,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T17:10:42Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.835,
+  "evidence_text": "Sigma search matched \"Phenyllithium 1.9 M dibutyl ether 591-51-5\"",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/593230",
+  "fetched_at": "2026-03-26T06:50:09.566772+00:00",
+  "flash_point_c": 25.0,
+  "ghs_hazard_codes": [
+    "GHS02",
+    "GHS05",
+    "GHS07"
+  ],
+  "handling_notes": [],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "C6H5Li",
+  "molecular_weight": 84.04,
+  "name": "phenyl lithium",
+  "needs_review": true,
+  "package_sizes": [
+    "100 mL",
+    "800 mL",
+    "50 mL"
+  ],
+  "product_code": "593230",
+  "product_title": "Phenyllithium 1.9 M dibutyl ether 591-51-5",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/593230",
+  "raw_html_snapshot_meta_path": "/Users/nagato/workspace/ChemConsensus/data/cache/supplier_raw_pages/sigma-aldrich/593230.json",
+  "raw_html_snapshot_path": "/Users/nagato/workspace/ChemConsensus/data/cache/supplier_raw_pages/sigma-aldrich/593230.html",
+  "review_reasons": [
+    "product title indicates a molar formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "4.2 - Pyrophoric and self-heating hazardous materials",
+  "storage_temp": "2-8°C",
+  "supplier": "sigma-aldrich",
+  "supplier_search_query": "phenyl lithium Sigma-Aldrich 591-51-5 site:sigmaaldrich.com",
+  "supplier_search_variant": "phenyl lithium",
+  "supplier_sku_variants": [
+    "593230-100ML",
+    "593230-800ML",
+    "593230-50ML"
+  ],
+  "synonyms": [
+    "PhLi"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/637932"
+}

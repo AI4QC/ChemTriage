@@ -1,8 +1,13 @@
 {
-  "name": "triethylamine",
-  "supplier": "pubchem",
+  "boiling_point_c": 88.8,
   "cas_number": null,
   "cid": 8471,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "10 ppm"
+  },
+  "fetched_at": "2026-03-26T06:36:47.266105+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H225",
     "H301",
@@ -15,16 +20,51 @@
     "H332",
     "H335"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 460000.0,
-  "storage_class": null,
   "handling_notes": [],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8471",
-  "fetched_at": "2026-03-26T06:36:47.266105+00:00",
-  "exposure_limits": {
-    "osha_pel": "10 ppm"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 88.8
+  "iupac_name": "N,N-diethylethanamine",
+  "ld50_oral_rat_mg_kg": 460000.0,
+  "name": "triethylamine",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:33Z",
+  "name_hints": [
+    "N,N-diethylethanamine",
+    "(Diethylamino)ethane",
+    "Ethanamine, N,N-diethyl-",
+    "Triaethylamin",
+    "Trietilamina",
+    "TEN [Base]",
+    "FEMA NO. 4246",
+    "CHEBI:35026",
+    "TEN (Base)",
+    "RefChem:899489",
+    "triethyl amine",
+    "Triethylamin"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "N,N-Diethylethanamine",
+    "(Diethylamino)ethane",
+    "Ethanamine, N,N-diethyl-",
+    "Triaethylamin",
+    "Trietilamina",
+    "TEN [Base]",
+    "FEMA NO. 4246",
+    "CHEBI:35026",
+    "TEN (Base)",
+    "RefChem:899489",
+    "triethyl amine",
+    "Triethylamin",
+    "N,N,N-Triethylamine",
+    "trietylamine",
+    "tri-ethyl amine",
+    "(C2H5)3N",
+    "N,N-diethyl-ethanamine",
+    "ethane, diethylamino-",
+    "Diethylaminoethane",
+    "Triethylamine, >=99.5%"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8471"
 }

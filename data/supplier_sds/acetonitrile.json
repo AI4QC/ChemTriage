@@ -1,8 +1,14 @@
 {
-  "name": "acetonitrile",
-  "supplier": "pubchem",
+  "boiling_point_c": 81.6,
   "cas_number": "75-05-8",
   "cid": 6342,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "40",
+    "osha_pel_ceiling": "70"
+  },
+  "fetched_at": "2026-03-26T06:38:38.341170+00:00",
+  "flash_point_c": 12.8,
   "ghs_hazard_codes": [
     "H225",
     "H302",
@@ -15,10 +21,6 @@
     "H303",
     "H341"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": 12.8,
-  "ld50_oral_rat_mg_kg": 175000.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Keep in a well-ventilated room. Separated from acids, bases, strong oxidants and food and feedstuffs. Well closed.",
     "Fresh air, rest. Artificial respiration may be needed. No mouth-to-mouth artificial respiration. Refer immediately for medical attention.",
@@ -36,12 +38,50 @@
     "-- If equipped and pulse detected, wash face and mouth, then give artificial respiration using a proper respiratory medical device (bag-valve mask, pocket mask equipped with a one-way valve or other device).",
     "-- If no pulse detected or no respiratory medical device available, provide continuouscompressions. Conduct a pulse check every two minutes or monitor for any signs of spontaneous respirations."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6342",
-  "fetched_at": "2026-03-26T06:38:38.341170+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "40",
-    "osha_pel_ceiling": "70"
-  },
-  "boiling_point_c": 81.6
+  "iupac_name": "acetonitrile",
+  "ld50_oral_rat_mg_kg": 175000.0,
+  "name": "acetonitrile",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "Methyl cyanide",
+    "Cyanomethane",
+    "Ethanenitrile",
+    "Ethyl nitrile",
+    "Methane, cyano-",
+    "Methanecarbonitrile",
+    "Acetonitril",
+    "Cyanure de methyl",
+    "Methylkyanid",
+    "USAF EK-488",
+    "RCRA waste number U003",
+    "NCI-C60822"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Methyl cyanide",
+    "Cyanomethane",
+    "Ethanenitrile",
+    "Ethyl nitrile",
+    "Methane, cyano-",
+    "Methanecarbonitrile",
+    "Acetonitril",
+    "Cyanure de methyl",
+    "Methylkyanid",
+    "USAF EK-488",
+    "RCRA waste number U003",
+    "NCI-C60822",
+    "AI3-00327",
+    "NSC-7593",
+    "CHEBI:38472",
+    "RefChem:6609",
+    "Methylkyanid [Czech]",
+    "Cyanure de methyl [French]",
+    "Acetonitril [German, Dutch]",
+    "Acetonitrile, anhydrous"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6342"
 }

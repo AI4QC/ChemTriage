@@ -1,0 +1,93 @@
+{
+  "boiling_point_c": 120.5,
+  "capture_confidence": 0.82,
+  "cas_number": "7697-37-2",
+  "cid": 944,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:55:25Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.4,
+  "evidence_text": "Fisher direct search matched \"Nitric Acid (TraceMetal™ Grade), Fisher Chemical™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/nitric-acid-tracemetal-grade-fisher-chemical-3/A509P500",
+  "exposure_limits": {
+    "osha_pel": "2 ppm"
+  },
+  "fetched_at": "2026-03-26T06:40:12.613519+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H272",
+    "H314",
+    "H330",
+    "H331",
+    "H290",
+    "H318",
+    "H302",
+    "H370",
+    "H372",
+    "H402"
+  ],
+  "grade": "TraceMetal",
+  "handling_notes": [
+    "DOT Class 8: Corrosive"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_weight": 63.01,
+  "name": "nitric acid",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "500 mL",
+      "packaging": "HDPE Bottle",
+      "product_code": "A509P500"
+    },
+    {
+      "package_size": "2.5 L",
+      "packaging": "HDPE Bottle",
+      "product_code": "A509P212"
+    }
+  ],
+  "package_sizes": [
+    "500 mL",
+    "2.5 L"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "A509P500",
+  "product_title": "Nitric Acid (TraceMetal™ Grade), Fisher Chemical™",
+  "product_url": "https://www.fishersci.com/shop/products/nitric-acid-tracemetal-grade-fisher-chemical-3/A509P500",
+  "purity": "70%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/fisher-scientific/a509p500.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/fisher-scientific/a509p500.html",
+  "review_reasons": [
+    "listed concentration is a concentration-specific formulation (70%)"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "fisher-scientific-page-extraction + pubchem-fallback",
+  "storage_class": "ChemAlert Yellow",
+  "supplier": "fisher-scientific",
+  "supplier_search_query": "fisher-search:nitric acid",
+  "supplier_search_variant": "nitric acid",
+  "transport_hazard_class": "8",
+  "transport_hazard_name": "Corrosive",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/944"
+}

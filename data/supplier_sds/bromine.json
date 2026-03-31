@@ -1,8 +1,13 @@
 {
-  "name": "bromine",
-  "supplier": "pubchem",
+  "boiling_point_c": 58.8,
   "cas_number": "7726-95-6",
   "cid": 24408,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "0.1 ppm"
+  },
+  "fetched_at": "2026-03-26T06:45:02.468945+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H314",
     "H330",
@@ -13,10 +18,6 @@
     "H372",
     "H301"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": 2600000.0,
-  "storage_class": null,
   "handling_notes": [
     "Provision to contain effluent from fire extinguishing. Separated from food and feedstuffs. See Chemical Dangers. Cool. Dry. Well closed. Keep in a well-ventilated room. Store only in original container. Store in an area without drain or sewer access.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer immediately for medical attention.",
@@ -34,11 +35,50 @@
     "4. If eye exposure has occurred, eyes must be flushed IMMEDIATELY with lukewarm water for at least 15 minutes.",
     "5. IMMEDIATELY wash exposed skin areas THOROUGHLY with soap and water."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24408",
-  "fetched_at": "2026-03-26T06:45:02.468945+00:00",
-  "exposure_limits": {
-    "osha_pel": "0.1 ppm"
-  },
-  "commercially_available": true,
-  "boiling_point_c": 58.8
+  "iupac_name": "molecular bromine",
+  "ld50_oral_rat_mg_kg": 2600000.0,
+  "name": "bromine",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "molecular bromine",
+    "Dibromine",
+    "Brom",
+    "Brome",
+    "Bromo",
+    "Broom",
+    "dibromane",
+    "CHEBI:29224",
+    "Bromine 79",
+    "Total Bromine",
+    "Bromium 6C",
+    "Bromium 30C"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Dibromine",
+    "molecular bromine",
+    "Brom",
+    "Brome",
+    "Bromo",
+    "Broom",
+    "dibromane",
+    "CHEBI:29224",
+    "Bromine 79",
+    "Total Bromine",
+    "Bromium 6C",
+    "Bromium 30C",
+    "RefChem:6397",
+    "Bromine-79",
+    "CHEBI:33117",
+    "D-149",
+    "Br2",
+    "Bromo [Italian]",
+    "Bromo [Spanish]",
+    "Brome [French]"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24408"
 }

@@ -1,8 +1,13 @@
 {
-  "name": "acrolein",
-  "supplier": "pubchem",
+  "boiling_point_c": 52.3,
   "cas_number": "107-02-8",
   "cid": 7847,
+  "commercially_available": true,
+  "exposure_limits": {
+    "osha_pel": "0.1 ppm"
+  },
+  "fetched_at": "2026-03-29T09:25:20.428572+00:00",
+  "flash_point_c": -26.1,
   "ghs_hazard_codes": [
     "H225",
     "H300",
@@ -15,10 +20,6 @@
     "H318",
     "H336"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": -26.1,
-  "ld50_oral_rat_mg_kg": 30.0,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. Separated from strong oxidants, strong bases, strong acids and food and feedstuffs. Cool. Ventilation along the floor. Store only if stabilized. Provision to contain effluent from fire extinguishing.",
     "Fresh air, rest. Half-upright position. Refer for medical attention.",
@@ -36,11 +37,50 @@
     "3. Remove contaminated clothing as soon as possible (and place in plastic bag).",
     "4. If eye exposure has occurred, eyes must be flushed with lukewarm water for at least 15 minutes."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7847",
-  "fetched_at": "2026-03-29T09:25:20.428572+00:00",
-  "commercially_available": true,
-  "exposure_limits": {
-    "osha_pel": "0.1 ppm"
-  },
-  "boiling_point_c": 52.3
+  "iupac_name": "prop-2-enal",
+  "ld50_oral_rat_mg_kg": 30.0,
+  "name": "acrolein",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:23Z",
+  "name_hints": [
+    "prop-2-enal",
+    "Acrylaldehyde",
+    "2-Propenal",
+    "Propenal",
+    "Acrylic aldehyde",
+    "Aqualin",
+    "Allyl aldehyde",
+    "Magnacide H",
+    "Acraldehyde",
+    "Ethylene aldehyde",
+    "Aqualine",
+    "2-Propen-1-one"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "Acrylaldehyde",
+    "2-Propenal",
+    "prop-2-enal",
+    "Propenal",
+    "Acrylic aldehyde",
+    "Aqualin",
+    "Allyl aldehyde",
+    "Magnacide H",
+    "Acraldehyde",
+    "Ethylene aldehyde",
+    "Aqualine",
+    "2-Propen-1-one",
+    "Slimicide",
+    "Crolean",
+    "Prop-2-en-1-al",
+    "Magnacide",
+    "Acrylaldehyd",
+    "Acroleina",
+    "Acroleine",
+    "Akrolein"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7847"
 }

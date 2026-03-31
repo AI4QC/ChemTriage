@@ -1,0 +1,86 @@
+{
+  "boiling_point_c": 70.0,
+  "capture_confidence": 0.82,
+  "cas_number": "106-95-6",
+  "cid": 7841,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:41Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 1.398,
+  "evidence_text": "Fisher direct search matched \"Allyl bromide, 99%, stab. with 300-1000ppm Propylene oxide\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/allyl-bromide-99-stab-300-1000ppm-propylene-oxide-thermo-scientific/AAA1176630",
+  "fetched_at": "2026-03-26T06:54:44.522743+00:00",
+  "flash_point_c": -2.0,
+  "ghs_hazard_codes": [
+    "H225",
+    "H301+H331",
+    "H314",
+    "H335",
+    "H340",
+    "H350",
+    "H301",
+    "H331"
+  ],
+  "handling_notes": [
+    "P201-P202-P210-P233-P235-P240-P241-P242-P243-P260-P264b-P270-P271-P281-P303+P361+P353-P304+P340-P305+P351+P338-P310-P330-P331-P363-P370+P378q-P501c",
+    "Transport Hazard Class: 3; Packing Group: I; Proper Shipping Name: ALLYL BROMIDE"
+  ],
+  "ld50_oral_rat_mg_kg": 30000.0,
+  "molecular_formula": "CH 2 =CHCH 2 Br",
+  "molecular_weight": 120.98,
+  "name": "allyl bromide",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "250 g",
+      "product_code": "AAA1176630"
+    },
+    {
+      "package_size": "1000 g",
+      "product_code": "AAA117660B"
+    }
+  ],
+  "package_sizes": [
+    "250 g",
+    "1000 g"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AAA1176630",
+  "product_title": "Allyl bromide, 99%, stab. with 300-1000ppm Propylene oxide",
+  "product_url": "https://www.fishersci.com/shop/products/allyl-bromide-99-stab-300-1000ppm-propylene-oxide-thermo-scientific/AAA1176630",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1176630.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aaa1176630.html",
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:allyl bromide",
+  "supplier_search_variant": "allyl bromide",
+  "transport_hazard_class": "3",
+  "transport_packing_group": "I",
+  "transport_shipping_name": "ALLYL BROMIDE",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7841"
+}

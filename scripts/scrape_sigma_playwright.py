@@ -25,10 +25,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
-from playwright.sync_api import (
-    sync_playwright,
-    TimeoutError as PlaywrightTimeoutError,
-)
+try:
+    from playwright.sync_api import (
+        sync_playwright,
+        TimeoutError as PlaywrightTimeoutError,
+    )
+except ImportError:  # pragma: no cover - exercised in environments without Playwright
+    sync_playwright = None
+
+    class PlaywrightTimeoutError(Exception):
+        """Fallback error class when Playwright is unavailable."""
+
+        pass
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(
@@ -133,6 +141,10 @@ def scrape_sigma_playwright(
         f"https://www.sigmaaldrich.com/US/en/search/"
         f"{quote(reagent_name)}?focus=products"
     )
+
+    if sync_playwright is None:
+        logger.warning("[Playwright] Playwright is not installed; skipping browser-assisted Sigma capture")
+        return None
 
     with sync_playwright() as playwright_instance:
         browser = playwright_instance.chromium.launch(

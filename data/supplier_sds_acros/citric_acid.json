@@ -1,0 +1,85 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "77-92-9",
+  "cid": 311,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": false
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "seed_hit",
+  "crawl_fetch_source": "live",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:58:18Z",
+  "crawl_unavailable_sections": [
+    "storage"
+  ],
+  "density_g_ml": 1.665,
+  "evidence_text": "Fisher direct search matched \"Citric acid, 99%, pure, anhydrous\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/citric-acid-anhydrous-99-pure-thermo-scientific/AC110450250",
+  "fetched_at": "2026-03-29T09:20:57.486484+00:00",
+  "flash_point_c": 100.0,
+  "ghs_hazard_codes": [
+    "H319",
+    "H335",
+    "H315"
+  ],
+  "grade": "Pure",
+  "handling_notes": [
+    "GHS P Statement: Wash face, hands and any exposed skin thoroughly after handling. Wear protective gloves/protective clothing/eye protection/face protection. IF IN EYES: Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists: Get medical advice/attention. WARNING: The information provided on this web site was developed in compliance with European Union (EU) regulations and is correct to the best of our knowledge, information and belief at the date of its publication. The information given is designed only as a guide for safe handling and use. It is not to be considered as either a warranty or quality specification."
+  ],
+  "ld50_oral_rat_mg_kg": 3000.0,
+  "molecular_formula": "HO 2 CCH 2 C(OH)(CO 2 H)CH 2 CO 2 H",
+  "molecular_weight": 192.13,
+  "name": "citric acid",
+  "needs_review": false,
+  "offers": [
+    {
+      "package_size": "25 kg",
+      "packaging": "Fibre drum",
+      "product_code": "AC110450250"
+    },
+    {
+      "package_size": "1 kg",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC110450010"
+    },
+    {
+      "package_size": "5 kg",
+      "packaging": "Plastic Bottle",
+      "product_code": "AC110450050"
+    }
+  ],
+  "package_sizes": [
+    "25 kg",
+    "1 kg",
+    "5 kg"
+  ],
+  "physical_form": "Crystalline",
+  "product_code": "AC110450250",
+  "product_title": "Citric acid, 99%, pure, anhydrous",
+  "product_url": "https://www.fishersci.com/shop/products/citric-acid-anhydrous-99-pure-thermo-scientific/AC110450250",
+  "purity": "99%",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/acros-organics/ac110450250.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/acros-organics/ac110450250.html",
+  "signal_word": "Warning",
+  "source_capture_method": "acros-organics-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "supplier": "acros-organics",
+  "supplier_search_query": "fisher-search:citric acid",
+  "supplier_search_variant": "citric acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/311"
+}

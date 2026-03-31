@@ -1,8 +1,10 @@
 {
-  "name": "perchloric acid",
-  "supplier": "pubchem",
+  "boiling_point_c": 19.0,
   "cas_number": "7601-90-3",
   "cid": 24247,
+  "commercially_available": true,
+  "fetched_at": "2026-03-26T06:55:40.181868+00:00",
+  "flash_point_c": null,
   "ghs_hazard_codes": [
     "H271",
     "H314",
@@ -15,10 +17,6 @@
     "H372",
     "H371"
   ],
-  "signal_word": "Danger",
-  "flash_point_c": null,
-  "ld50_oral_rat_mg_kg": null,
-  "storage_class": null,
   "handling_notes": [
     "Fireproof. See Chemical Dangers. Well closed.",
     "Fresh air, rest. Half-upright position. Artificial respiration may be needed. Refer for medical attention.",
@@ -36,8 +34,50 @@
     "· Ensure that medical personnel are aware of the material(s) involved, take precautions to protect themselves and avoid contamination.",
     "· Move victim to fresh air if it can be done safely."
   ],
-  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24247",
-  "fetched_at": "2026-03-26T06:55:40.181868+00:00",
-  "commercially_available": true,
-  "boiling_point_c": 19.0
+  "iupac_name": "perchloric acid",
+  "ld50_oral_rat_mg_kg": null,
+  "name": "perchloric acid",
+  "name_hint_source": "record_fields",
+  "name_hint_status": "variant_ready",
+  "name_hint_updated_at": "2026-03-31T08:05:27Z",
+  "name_hints": [
+    "CHEBI:29221",
+    "RefChem:6111",
+    "Dioxonium perchlorate solution",
+    "Perchloric Acid (70%)",
+    "0.5N Perchloric Acid",
+    "Perchloric Acid (60%)",
+    "Perchloric acid, ACS reagent, 70%",
+    "HSDB 1140",
+    "EINECS 231-512-4",
+    "Perchlorsaeure",
+    "perchioric acid",
+    "Perchloric acid (8CI, 9CI, ACI); Perchloric acid (HClO4)"
+  ],
+  "signal_word": "Danger",
+  "storage_class": null,
+  "supplier": "pubchem",
+  "synonyms": [
+    "CHEBI:29221",
+    "RefChem:6111",
+    "Dioxonium perchlorate solution",
+    "Perchloric Acid (70%)",
+    "0.5N Perchloric Acid",
+    "Perchloric Acid (60%)",
+    "Perchloric acid, ACS reagent, 70%",
+    "HSDB 1140",
+    "EINECS 231-512-4",
+    "Perchlorsaeure",
+    "perchioric acid",
+    "Perchloric acid (8CI, 9CI, ACI); Perchloric acid (HClO4)",
+    "Ueberchlorsaeure",
+    "UNII-V561V90BG2",
+    "hydroxidotrioxidochlorine",
+    "Perchloric acid, 0.1 M",
+    "EC 231-512-4",
+    "Perchloric acid, >72% acid by mass [Forbidden]",
+    "[ClO3(OH)]",
+    "PERCHLORIC ACID [MI]"
+  ],
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24247"
 }

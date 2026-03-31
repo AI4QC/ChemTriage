@@ -1,0 +1,117 @@
+{
+  "boiling_point_c": 150.2,
+  "capture_confidence": 0.98,
+  "captured_at": "2026-03-29T12:52:29Z",
+  "cas_number": "7722-84-1",
+  "cid": 784,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:50:59Z",
+  "crawl_unavailable_sections": [],
+  "currency": "USD",
+  "density_g_ml": 1.11,
+  "evidence_text": "Verified against the live Sigma product page for 216763 including sizes, prices, and safety data.",
+  "evidence_url": "https://www.sigmaaldrich.com/US/en/product/sigald/216763",
+  "exposure_limits": {
+    "osha_pel": "1",
+    "osha_pel_ceiling": "1.4"
+  },
+  "fetched_at": "2026-03-26T06:40:50.312758+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "GHS05"
+  ],
+  "grade": "ACS reagent",
+  "handling_notes": [
+    "Store in an area without drain or sewer access. Separated from food and feedstuffs. See Chemical Dangers. Cool. Keep in the dark. Store in vented containers. Store only if stabilized.",
+    "Fresh air, rest. Half-upright position. Refer immediately for medical attention.",
+    "First rinse with plenty of water for at least 15 minutes, then remove contaminated clothes and rinse again. Refer immediately for medical attention .",
+    "First rinse with plenty of water for several minutes (remove contact lenses if easily possible), then refer for medical attention.",
+    "Rinse mouth. Do NOT induce vomiting. Refer immediately for medical attention.",
+    "Excerpt from ERG Guide 143 [Oxidizers (Unstable)]:",
+    "Refer to the \"General First Aid\" section. Specific First Aid: Contaminated clothing may be a fire risk when dry. (ERG, 2024)",
+    "EYES: First check the victim for contact lenses and remove if present. Flush victim's eyes with water or normal saline solution for 20 to 30 minutes while simultaneously calling a hospital or poison control center. Do not put any ointments, oils, or medication in the victim's eyes without specific instructions from a physician. IMMEDIATELY transport the victim after flushing eyes to a hospital even if no symptoms (such as redness or irritation) develop.",
+    "SKIN: IMMEDIATELY flood affected skin with water while removing and isolating all contaminated clothing. Gently wash all affected skin areas thoroughly with soap and water. IMMEDIATELY call a hospital or poison control center even if no symptoms (such as redness or irritation) develop. IMMEDIATELY transport the victim to a hospital for treatment after washing the affected areas.",
+    "Excerpt from ERG Guide 140 [Oxidizers]:",
+    "Signs and Symptoms of Acute Hydrogen Peroxide Exposure: Signs and symptoms of acute exposure to hydrogen peroxide may be severe and include irritation or burns to the skin, eyes, respiratory tract, mouth, esophagus, stomach, and intestines. Distension or rupture of the stomach and other hollow viscera may occur; vomiting is common. Corneal ulceration may develop.",
+    "Emergency Life-Support Procedures: Acute exposure to hydrogen peroxide may require decontamination and life support for the victims. Emergency personnel should wear protective clothing appropriate to the type and degree of contamination. Air-purifying or supplied-air respiratory equipment should also be worn, as necessary. Rescue vehicles should carry supplies such as plastic sheeting and disposable plastic bags to assist in preventing spread of contamination.",
+    "1. Move victims to fresh air. Emergency personnel should avoid self-exposure to hydrogen peroxide.",
+    "2. Evaluate vital signs including pulse and respiratory rate, and note any trauma. If no pulse is detected, provide CPR. If not breathing, provide artificial respiration. If breathing is labored, administer oxygen or other respiratory support.",
+    "3. Obtain authorization and/or further instructions from the local hospital for administration of an antidote or performance of other invasive procedures."
+  ],
+  "ld50_oral_rat_mg_kg": 1049.0,
+  "ld50_source": "oral_rat",
+  "molecular_formula": "H2O2",
+  "molecular_weight": 34.01,
+  "name": "hydrogen peroxide",
+  "needs_review": true,
+  "offers": [
+    {
+      "currency": "USD",
+      "package_size": "100 mL",
+      "price": "61.90"
+    },
+    {
+      "currency": "USD",
+      "package_size": "500 mL",
+      "price": "142.00"
+    },
+    {
+      "currency": "USD",
+      "package_size": "4 L",
+      "price": "561.00"
+    }
+  ],
+  "package_sizes": [
+    "100 mL",
+    "500 mL",
+    "4 L"
+  ],
+  "physical_form": "liquid",
+  "product_code": "216763",
+  "product_title": "Hydrogen peroxide solution, contains inhibitor, 30 wt. % in H2O, ACS reagent",
+  "product_url": "https://www.sigmaaldrich.com/US/en/product/sigald/216763",
+  "purity": "29.0-32.0% (ACS specification)",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/sigma-aldrich/216763.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/sigma-aldrich/216763.html",
+  "review_reasons": [
+    "product title indicates a prepared solution",
+    "listed concentration is a concentration-specific formulation (30%)"
+  ],
+  "sds_url": "https://www.sigmaaldrich.com/US/en/sds/sigald/216763",
+  "signal_word": "Danger",
+  "source_capture_method": "sigma-aldrich-page-extraction + pubchem-fallback",
+  "storage_class": "5.1B - Oxidizing hazardous materials",
+  "storage_temp": "2-8°C",
+  "supplier": "sigma-aldrich",
+  "supplier_sku_variants": [
+    "216763-100ML",
+    "216763-100ML-PW",
+    "216763-500ML-PW",
+    "216763-4L-PW",
+    "216763-500ML",
+    "216763-4L"
+  ],
+  "unit_price": "61.90",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/784"
+}

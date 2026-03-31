@@ -19,7 +19,7 @@ except ImportError:
     NUMPY_AVAILABLE = False
     np = None
 
-from chemconsensus.models.schemas import ActionDirective, ActionTag, EnvironmentContext
+from chemconsensus.models.schemas import ActionDirective, EnvironmentContext
 from chemconsensus.tools.physics.narrative_registry import NarrativeHazardRegistry
 from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
 from chemconsensus.tools.physics import thermo, kinetics, mechanics

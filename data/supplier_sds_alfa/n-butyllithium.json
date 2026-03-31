@@ -1,0 +1,85 @@
+{
+  "capture_confidence": 0.82,
+  "cas_number": "109-72-8",
+  "cid": 53627823,
+  "commercially_available": true,
+  "crawl_available_sections": [
+    "identity",
+    "commercial",
+    "storage",
+    "safety",
+    "physchem"
+  ],
+  "crawl_completeness_score": 1.0,
+  "crawl_completeness_sections": {
+    "commercial": true,
+    "identity": true,
+    "physchem": true,
+    "safety": true,
+    "storage": true
+  },
+  "crawl_completeness_status": "complete",
+  "crawl_discovery_status": "registry_hit",
+  "crawl_fetch_source": "snapshot",
+  "crawl_missing_sections": [],
+  "crawl_pipeline_status": "parsed_complete",
+  "crawl_registry_replayable": true,
+  "crawl_registry_updated_at": "2026-03-30T16:54:43Z",
+  "crawl_unavailable_sections": [],
+  "density_g_ml": 0.693,
+  "evidence_text": "Fisher direct search matched \"n-Butyllithium, 2.5M in hexanes, packaged in resealable septum cap bottle, Thermo Scientific™\"",
+  "evidence_url": "https://www.fishersci.com/shop/products/n-butyllithium-2-5m-hexanes-packaged-resealable-septum-cap-bottle-thermo-scientific/AAH666889Z",
+  "fetched_at": "2026-03-26T06:45:37.448983+00:00",
+  "flash_point_c": null,
+  "ghs_hazard_codes": [
+    "H225",
+    "H250",
+    "H260",
+    "H304",
+    "H314",
+    "H335",
+    "H336",
+    "H373",
+    "H252",
+    "H361"
+  ],
+  "handling_notes": [
+    "P201-P202-P210-P222-P223-P231+P232-P233-P235-P240-P241-P242-P243-P260-P264b-P271-P281-P302+P334-P304+P340-P305+P351+P338-P310-P330-P331-P335+P334-P363-P370+P378q-P501c",
+    "Transport Hazard Class: 4.2; Packaging Group: I; Proper Shipping Name: ORGANOMETALLIC SUBSTANCE, LIQUID, PYROPHORIC, WATER-REACTIVE"
+  ],
+  "ld50_oral_rat_mg_kg": null,
+  "molecular_formula": "CH 3 (CH 2 ) 3 Li",
+  "molecular_weight": 64.06,
+  "name": "n-butyllithium",
+  "needs_review": true,
+  "offers": [
+    {
+      "package_size": "800 mL",
+      "product_code": "AAH666889Z"
+    }
+  ],
+  "package_sizes": [
+    "800 mL"
+  ],
+  "physical_form": "Liquid",
+  "product_code": "AAH666889Z",
+  "product_title": "n-Butyllithium, 2.5M in hexanes, packaged in resealable septum cap bottle, Thermo Scientific™",
+  "product_url": "https://www.fishersci.com/shop/products/n-butyllithium-2-5m-hexanes-packaged-resealable-septum-cap-bottle-thermo-scientific/AAH666889Z",
+  "raw_html_snapshot_meta_path": "data/cache/supplier_raw_pages/alfa-aesar/aah666889z.json",
+  "raw_html_snapshot_path": "data/cache/supplier_raw_pages/alfa-aesar/aah666889z.html",
+  "review_reasons": [
+    "product title indicates a molar formulation",
+    "product title indicates a solvent-borne formulation"
+  ],
+  "signal_word": "Danger",
+  "source_capture_method": "alfa-aesar-page-extraction + pubchem-fallback",
+  "storage_class": null,
+  "storage_temp": "Ambient temperatures; Store under Argon",
+  "supplier": "alfa-aesar",
+  "supplier_search_query": "fisher-search:n-butyllithium",
+  "supplier_search_variant": "n-butyllithium",
+  "transport_hazard_class": "4.2",
+  "transport_packing_group": "I",
+  "transport_shipping_name": "ORGANOMETALLIC SUBSTANCE, LIQUID, PYROPHORIC, WATER-REACTIVE",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/compound/53627823"
+}
