@@ -4,6 +4,7 @@
 # consensus.committee.CommitteeOrchestrator and consensus.demo.DemoProtocol.
 # This file retains backward-compatible delegation wrappers.
 
+import asyncio
 import logging
 import inspect
 from typing import Any, Optional
@@ -43,6 +44,7 @@ from chemconsensus.iot.gateway import BaseIoTGateway
 from chemconsensus.iot.notifier import WeChatNotifier
 from chemconsensus.tools.recalibrator import RealTimeRecalibrator
 from chemconsensus.tools.experience_extractor import ExperienceExtractor
+from chemconsensus.consensus.decision_memory import DecisionMemoryCache
 
 console = Console()
 logger = logging.getLogger(__name__)
@@ -116,6 +118,13 @@ class ConsensusProtocol:
         self.reagent_cache: ReagentCache = ReagentCache()
         self.simulator = ChemicalSimulator(config)
         self.evaluation_engine = EvaluationEngine(self)
+
+        # Decision Memory Cache — persists committee conclusions for fast replay
+        self.decision_memory = DecisionMemoryCache(
+            memory_dir=config.decision_memory_dir,
+            enabled=config.decision_memory_enabled,
+            ttl_days=config.decision_memory_ttl_days,
+        )
         
         # Extracted orchestrators (Phase 4 decomposition)
         self.committee_orchestrator = CommitteeOrchestrator(
@@ -268,15 +277,59 @@ class ConsensusProtocol:
         budget_msg = self.finance_manager.get_summary()
         console.print(f"  [green]{budget_msg}[/green]")
 
-        # Hybrid Routing - Initialize tier for the session
+        # 1. Decision Memory Cache — two-level fast-path lookup.
+        #    Level A: instruction-level key (string instructions — 90% case)
+        #    Level B: plan-level key (SynthesisPlan instructions — evaluate_plan path)
+        _instruction_text: str | None = None
+        if not self.demo_mode:
+            if isinstance(instruction, str):
+                _instruction_text = instruction
+                cached = await self.decision_memory.lookup_by_instruction(
+                    instruction, environment,
+                )
+            elif isinstance(instruction, SynthesisPlan):
+                cached = await self.decision_memory.lookup(
+                    instruction, environment,
+                )
+            else:
+                cached = None
+
+            if cached is not None:
+                await self._emit_event(
+                    "CACHE_HIT",
+                    "Decision Memory Cache hit — skipping full committee analysis.",
+                    payload={"decision": cached.decision.value, "from_cache": True},
+                    callback=status_callback,
+                )
+                await self.log(
+                    "⚡ [DecisionCache] Cache HIT — returning stored decision.",
+                    style="bold cyan",
+                )
+                return cached
+
+        # 2. Hybrid Routing - Initialize tier for the session
         tier_model, tier_provider = self._select_optimal_tier(environment)
         
-        # State Machine Execution
+        # 3. State Machine Execution
         state_context = StateContext(instruction, environment, tier_model=tier_model, tier_provider=tier_provider)
         final_state = await self.engine.run(state_context)
         
         if final_state in [ConsensusState.SUCCESS, ConsensusState.ESCALATION, ConsensusState.ABORTED]:
-            return state_context.decision_result
+            result = state_context.decision_result
+
+            # 4. Persist to Decision Memory Cache (tracked background task).
+            plan_for_cache = result.final_plan if result else None
+            if (
+                not self.demo_mode
+                and result is not None
+                and plan_for_cache is not None
+            ):
+                self.decision_memory.schedule_save(
+                    plan_for_cache, environment, result,
+                    instruction_text=_instruction_text,
+                )
+
+            return result
         
         return ConsensusResult(
             decision=ConsensusDecision.ESCALATE,
@@ -328,8 +381,41 @@ class ConsensusProtocol:
         environment: EnvironmentContext | None = None,
         status_callback: Any = None,
     ) -> ConsensusResult:
-        """Evaluate an existing synthesis plan (Delegated to EvaluationEngine)."""
-        return await self.evaluation_engine.evaluate(plan, environment, status_callback)
+        """Evaluate an existing synthesis plan.
+
+        Checks the Decision Memory Cache first; on a hit the full committee
+        analysis is skipped.  Successful evaluations are persisted to the
+        cache for future reuse.
+        """
+        _env = environment or EnvironmentContext(
+            humidity_percent=self.config.lab_humidity,
+            temperature_celsius=self.config.lab_temperature,
+            budget_usd=self.config.lab_budget,
+        )
+
+        # Cache lookup (plan-level key)
+        if not self.demo_mode:
+            cached = await self.decision_memory.lookup(plan, _env)
+            if cached is not None:
+                await self.log(
+                    "⚡ [DecisionCache] evaluate_plan HIT — returning stored result.",
+                    style="bold cyan",
+                )
+                return cached
+
+        result = await self.evaluation_engine.evaluate(plan, environment, status_callback)
+
+        # Cache save
+        if (
+            not self.demo_mode
+            and result is not None
+            and result.final_plan is not None
+        ):
+            self.decision_memory.schedule_save(
+                result.final_plan, _env, result,
+            )
+
+        return result
 
     # ── Safety Committee ──────────────────────────────────────────
 
