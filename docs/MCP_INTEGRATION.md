@@ -47,6 +47,38 @@ Returns a **Markdown formatted string** representing the `ConsensusResult`, whic
 *   `safety_report`: The combined risk assessments from the Safety Committee.
 *   `final_plan`: The step-by-step procedure (if approved).
 
+#### Tool: `decision_cache_stats`
+
+**Description:**
+Returns statistics about the Decision Memory Cache, including total entries, active vs. expired counts, and a breakdown by decision type (APPROVE/REJECT).
+
+**Returns:**
+JSON string with cache metrics.
+
+#### Tool: `decision_cache_invalidate`
+
+**Description:**
+Manually removes a specific entry from the cache. Use this to force a re-evaluation of a plan if safety guidelines or reagent data have changed.
+
+**Input Arguments:**
+| Argument | Type | Required | Description |
+| :--- | :--- | :---: | :--- |
+| `plan_title` | `string` | Yes | Title of the plan (for logging). |
+| `reagent_names` | `list[str]` | Yes | Names of reagents in the plan. |
+| `reagent_quantities`| `list[str]` | Yes | Quantities of reagents (e.g., ["10 g"]). |
+| `objective` | `string` | No | Synthesis objective. |
+| `safety_tier` | `string` | No | Safety tier used (default: "industrial"). |
+
+#### Tool: `decision_cache_prune`
+
+**Description:**
+Housekeeping tool that removes expired entries from the JSONL storage to save disk space.
+
+**Input Arguments:**
+| Argument | Type | Required | Description |
+| :--- | :--- | :---: | :--- |
+| `max_age_days` | `integer` | No | Overrides the default TTL. |
+
 ---
 
 ### Connecting to Claude Desktop (macOS Example)
@@ -122,6 +154,38 @@ ChemConsensus 目前通过 FastMCP 接口暴露了**唯一一个**大一统的�
 *   `decision` (裁决结论): APPROVE (批准) / REJECT (驳回修改) / ESCALATE (人工介入)
 *   `safety_report` (防线报告): 安全委员会生成的合并风险评估。
 *   `final_plan` (最终方案): 获批后的分步操作流程。
+
+#### 工具名称：`decision_cache_stats`
+
+**描述：**
+返回决策记忆缓存的统计数据，包括总条目数、活跃与过期计数，以及按决策类型（批准/驳回）的详细细分。
+
+**返回值：**
+包含缓存指标的 JSON 字符串。
+
+#### 工具名称：`decision_cache_invalidate`
+
+**描述：**
+从缓存中手动删除特定条目。如果安全指南或试剂数据已更新，可使用此工具强制对方案进行重新评估。
+
+**输入参数：**
+| 参数 | 类型 | 是否必填 | 描述 |
+| :--- | :--- | :---: | :--- |
+| `plan_title` | `string` | 是 | 方案标题（用于日志）。 |
+| `reagent_names` | `list[str]` | 是 | 方案中的试剂名称列表。 |
+| `reagent_quantities`| `list[str]` | 是 | 试剂用量列表（例如：["10 g"]）。 |
+| `objective` | `string` | 否 | 合成目标。 |
+| `safety_tier` | `string` | 否 | 使用的安全等级（默认："industrial"）。 |
+
+#### 工具名称：`decision_cache_prune`
+
+**描述：**
+维护工具，从 JSONL 存储中删除过期的条目以节省磁盘空间。
+
+**输入参数：**
+| 参数 | 类型 | 是否必填 | 描述 |
+| :--- | :--- | :---: | :--- |
+| `max_age_days` | `integer` | 否 | 覆盖默认的生存时间 (TTL)。 |
 
 ---
 

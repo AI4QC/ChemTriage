@@ -8,6 +8,7 @@ All documents are bilingual (English/Chinese).
 ## Core | 核心文档
 
 - [Architecture](ARCHITECTURE.md) — Multi-agent framework and SIF routing | 多智能体框架与 SIF 路由
+    - [Decision Memory Cache](ARCHITECTURE.md#5-decision-memory-cache) — Fast-replay mechanism for recurring plans | 决策记忆缓存：重复方案极速重放
 - [Governance](GOVERNANCE.md) — Safety thresholds, YAML config, audit trail | 安全阈值、YAML 配置、审计追踪
 - [MCP Integration](MCP_INTEGRATION.md) — Claude Desktop plugin interface | Claude Desktop 插件接口
 

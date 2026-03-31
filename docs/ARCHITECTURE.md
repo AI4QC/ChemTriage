@@ -52,6 +52,22 @@ The safety committee runs 13 agents in parallel, followed by 1 serial meta-agent
 **Arbiter (verdict)**
 - **⚖️ Arbiter**: Uses **Trust-Weighted Arbitration (TWA)** coupled with a deterministic **SafetyScoreCard**. If mathematical hard redlines are crossed (e.g., >0 Critical issues), the system forcefully triggers a Human-In-The-Loop (HITL) escalation, overriding any potential LLM hallucinations to render the final Approve/Reject/Escalate verdict.
 
+### 4. Decision Memory Cache
+
+The system automatically extracts and persists committee conclusions to JSONL files, allowing it to replay them on subsequent identical requests — eliminating redundant LLM calls.
+
+**Two-level keying:**
+| Level | Key Source | Example Use |
+|-------|-----------|-------------|
+| **Instruction key** | SHA-256 of raw instruction text + safety tier | `arun("synthesise aspirin")` — covers 90% of calls |
+| **Plan key** | SHA-256 of reagent `name:quantity` pairs + safety tier + objective | `evaluate_plan(plan)` — catches semantically-equivalent plans |
+
+**Safety guardrails:**
+- Reagent **quantities** are part of the plan key — "10 mL" and "10 L" produce different keys (prevents scale-up blindspot).
+- Only `APPROVE` / `REJECT` are cached. `ESCALATE` and `ACTIVE_PROBE` are never cached.
+- TTL enforcement (default 30 days). `SystemSentinel` auto-prunes expired entries on startup.
+- Configurable via `DECISION_MEMORY_ENABLED`, `DECISION_MEMORY_TTL_DAYS`, `DECISION_MEMORY_DIR` environment variables.
+
 ---
 
 <a id="中文"></a>
@@ -100,3 +116,19 @@ ChemConsensus 实现了基于物理现实的**多智能体对抗框架**。它�
 
 ### 4. “绝对零度”配置中心
 系统核心依赖 `governance.yaml`，确保所有策略（如 SIF 权重、安全天花板、专家优先级）全部解耦，无需重新编译或修改代码即可实时调整安全强度。
+
+### 5. 决策记忆缓存 (Decision Memory Cache)
+
+系统在委员会决策完成后将关键结论持久化到 JSONL 文件。下次遇到相同请求时，优先命中缓存直接返回，跳过全量 LLM 分析。
+
+**两级缓存键：**
+| 层级 | 键来源 | 典型场景 |
+|------|--------|---------|
+| **指令键** | SHA-256(原始指令文本 + 安全等级) | `arun("合成阿司匹林")` — 覆盖 90% 调用 |
+| **方案键** | SHA-256(试剂名:用量 + 安全等级 + 目标前缀) | `evaluate_plan(plan)` — 捕获语义等价方案 |
+
+**安全防护：**
+- 试剂**用量**参与哈希 — "10 mL" 与 "10 L" 产生不同键（防止放大盲区）。
+- 仅缓存 `APPROVE` / `REJECT`。`ESCALATE` 和 `ACTIVE_PROBE` 永不缓存。
+- TTL 过期机制（默认 30 天），`SystemSentinel` 在每次启动时自动清除过期条目。
+- 通过 `DECISION_MEMORY_ENABLED`、`DECISION_MEMORY_TTL_DAYS`、`DECISION_MEMORY_DIR` 环境变量配置。
