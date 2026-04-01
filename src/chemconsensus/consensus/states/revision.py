@@ -50,6 +50,54 @@ class RevisionState(BaseState):
             else:
                 state_context.plan_history_hashes = {plan_hash}
 
+            # ── Auto-Compact: compress context before next review round ──
+            if getattr(protocol_context.config, "auto_compact_enabled", False):
+                try:
+                    from chemconsensus.consensus.auto_compact import (
+                        ContextCompactor, AlertLevel,
+                    )
+                    compactor = ContextCompactor(protocol_context.config)
+                    target_model = (
+                        state_context.tier_model
+                        or protocol_context.config.safety_model
+                    )
+                    level = compactor.check_pressure(state_context, model=target_model)
+                    if level == AlertLevel.BLOCKING:
+                        await protocol_context.log(
+                            f"[AutoCompact] BLOCKING pressure ({level.value}) — "
+                            "compressing before next review round.",
+                            style="bold red",
+                        )
+                        result = await compactor.compact(
+                            state_context, model=target_model,
+                            round_num=state_context.round_num,
+                        )
+                        await protocol_context.log(
+                            f"[AutoCompact] {result.tokens_before} → {result.tokens_after} tokens "
+                            f"(saved ~{result.tokens_before - result.tokens_after}).",
+                            style="bold green",
+                        )
+                    elif level == AlertLevel.COMPRESS:
+                        await protocol_context.log(
+                            f"[AutoCompact] Context at {level.value} threshold — auto-summarising.",
+                            style="yellow",
+                        )
+                        result = await compactor.compact(
+                            state_context, model=target_model,
+                            round_num=state_context.round_num,
+                        )
+                        await protocol_context.log(
+                            f"[AutoCompact] {result.tokens_before} → {result.tokens_after} tokens.",
+                            style="green",
+                        )
+                    elif level == AlertLevel.WARNING:
+                        await protocol_context.log(
+                            f"[AutoCompact] Context pressure at WARNING level — monitoring.",
+                            style="dim",
+                        )
+                except Exception as compact_exc:
+                    logger.warning("Auto-compact skipped: %s", compact_exc)
+
             return ConsensusState.REVIEW
         except Exception as e:
             logger.exception("Plan revision failed")

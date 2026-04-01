@@ -163,6 +163,13 @@ class Config:
     decision_memory_ttl_days: int = 30
     decision_memory_dir: str = "memory/decisions"
 
+    # Auto-Compact: token-threshold-based context compression between rounds
+    auto_compact_enabled: bool = True
+    compact_warning_threshold: float = 0.70   # log warning
+    compact_compress_threshold: float = 0.85  # trigger auto-summarisation
+    compact_blocking_threshold: float = 0.95  # refuse new agent calls
+    compact_circuit_breaker_max: int = 3      # consecutive failures before tripping
+
     def __post_init__(self):
         # 1. Initialize PhysicsManager (Singleton)
         from chemconsensus.tools.physics_manager import PhysicsManager
@@ -271,6 +278,11 @@ class Config:
             decision_memory_enabled=os.getenv("DECISION_MEMORY_ENABLED", "true").lower() == "true",
             decision_memory_ttl_days=int(os.getenv("DECISION_MEMORY_TTL_DAYS", "30")),
             decision_memory_dir=os.getenv("DECISION_MEMORY_DIR", "memory/decisions"),
+            auto_compact_enabled=os.getenv("AUTO_COMPACT_ENABLED", "true").lower() == "true",
+            compact_warning_threshold=float(os.getenv("COMPACT_WARNING_THRESHOLD", "0.70")),
+            compact_compress_threshold=float(os.getenv("COMPACT_COMPRESS_THRESHOLD", "0.85")),
+            compact_blocking_threshold=float(os.getenv("COMPACT_BLOCKING_THRESHOLD", "0.95")),
+            compact_circuit_breaker_max=int(os.getenv("COMPACT_CIRCUIT_BREAKER_MAX", "3")),
         )
 
     @property
