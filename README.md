@@ -21,7 +21,7 @@ ChemConsensus provides a **Propose-Critique-Refine** loop to ensure chemical syn
 
 ### 🏛️ The Hierarchical Safety Committee
 
-The framework uses a **Dynamic Expert Orchestration** pipeline to balance safety with cost/latency performance:
+The framework uses a **Dynamic Expert Orchestration** pipeline featuring native support for OpenAI, Anthropic, Google Gemini, and **xAI Grok** to balance safety with cost/latency performance:
 
 - **🚦 Adaptive Router (Tiered Routing)**: MoE-inspired orchestration that routes plans through four safety tiers (SIF < 0.1 / 0.3 / 0.85 / ≥ 0.85) based on the **Safety Importance Factor (SIF)**, augmented by **ChemBERTa Neural Scoring**.
 - **13 parallel committee agents**: Toxicologist · Chemical Engineer · Instrument Manager · Logistics Manager · Fire Safety · Visual Sentinel · Red Team · Safety Calibration · Ethical Reviewer · Adversarial Auditor · Waste Disposal · Scale-Up Risk · Property Predictor
