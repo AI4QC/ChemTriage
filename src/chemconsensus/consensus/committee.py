@@ -153,7 +153,8 @@ class CommitteeOrchestrator:
             if calibration:
                 dynamic_sif = calibration.get("dynamic_sif", 0.5)
 
-            try:
+            # Prepare the agent invocation as a callable for the coordinator
+            async def _invoke(**kwargs: Any) -> SafetyReport:
                 if environment:
                     telemetry = self.iot_orchestrator.digital_twin.get_latest_telemetry()
                     t_status = telemetry.get("spatial_status", {})
@@ -168,25 +169,27 @@ class CommitteeOrchestrator:
                     previous_rejection_reasoning=previous_rejection_reasoning,
                     cache=cache,
                     sif=dynamic_sif,
-                    model=tier_model,
+                    model=kwargs.get("model", tier_model),
                     simulation_trajectory=simulation_trajectory,
                     experimental_priors=experimental_priors
                 )
-                await self._emit_event("AGENT_FINISH", f"{label} review complete.", payload={"agent_key": agent.agent_key, "is_safe": res.is_safe}, callback=status_callback)
                 return res
-            except Exception as exc:
-                console.print(f"  [FAILED] [red]{label}[/red] error: {exc}")
-                return SafetyReport(
-                    agent_name=label,
-                    overall_risk=RiskLevel.HIGH,
-                    issues=[SafetyIssue(
-                        description=f"Critical Error: {label} failed to process the request ({exc}).",
-                        risk_level=RiskLevel.HIGH,
-                        recommendation="Manual secondary review required for this component.",
-                    )],
-                    is_safe=False,
-                    summary=f"Agent execution failed: {exc}",
-                )
+
+            # Use Coordinator for smart retry instead of bare try/except
+            from chemconsensus.consensus.coordinator import coordinated_run_agent
+
+            res = await coordinated_run_agent(
+                agent=agent,
+                label=label,
+                run_fn=_invoke,
+                run_kwargs={"model": tier_model},
+                config=self.config,
+                max_retries=2,
+                current_model=tier_model,
+                log_fn=self.log,
+            )
+            await self._emit_event("AGENT_FINISH", f"{label} review complete.", payload={"agent_key": agent.agent_key, "is_safe": res.is_safe}, callback=status_callback)
+            return res
 
         if parallel:
             console.print("  [dim]Running committee in parallel (Interrupt-aware)...[/dim]")

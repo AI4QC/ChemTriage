@@ -89,7 +89,9 @@ class ReviewState(BaseState):
                 state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
                 return ConsensusState.ARBITRATION
 
-            # Parallel Pre-fetching, Calibration & Simulation
+            # ── Task-Classified Scheduling (Coordinator Phase 2) ──
+            from chemconsensus.consensus.coordinator import TaskScheduler, TaskCategory
+
             plan = state_context.plan
             assert plan is not None, "Plan must be generated before ReviewState"
 
@@ -97,79 +99,87 @@ class ReviewState(BaseState):
             steps_data = [{"reagents": [{"name": r.name} for r in s.reagents], "description": s.description} for s in plan.steps]
             engine_override = next((c.split(":")[1].lower() for c in state_context.environment.additional_constraints if c.startswith("FORCE_ENGINE:")), None)
 
-            # Initiate parallel tasks — promote to Task immediately so cancel() works
             if state_context.reagent_cache is None:
                 state_context.reagent_cache = protocol_context.reagent_cache
-
-            c_task = asyncio.ensure_future(protocol_context.calibrator.arun(plan, model=state_context.tier_model))
-            reagent_names = [r.name for r in plan.all_reagents]
-
-            p_task = asyncio.ensure_future(
-                asyncio.to_thread(state_context.reagent_cache.prefetch, reagent_names)
-                if state_context.reagent_cache else asyncio.sleep(0.0)
-            )
 
             is_fast_path = state_context.active_agents.is_fast_path if state_context.active_agents else False
             s_iterations = 1 if is_fast_path else protocol_context.config.monte_carlo_iterations
             s_engine = "heuristic" if is_fast_path else engine_override
 
-            # Using Celery Background Task
-            try:
-                from chemconsensus.bridge.task_queue import run_simulation_task
-                s_celery_task = run_simulation_task.delay(
-                    steps_data,
-                    m_total_g=plan_mass_g,
-                    iterations=s_iterations,
-                    engine=s_engine
-                )
+            # ── Phase A: READ tasks (parallel) — data fetching ──
+            read_scheduler = TaskScheduler(log_fn=protocol_context.log)
 
-                async def wait_sim(t):
-                    while not t.ready():
+            # Calibration
+            read_scheduler.add("calibration", TaskCategory.READ,
+                lambda: protocol_context.calibrator.arun(plan, model=state_context.tier_model))
+
+            # Reagent cache prefetch
+            reagent_names = [r.name for r in plan.all_reagents]
+            if state_context.reagent_cache:
+                read_scheduler.add("reagent_prefetch", TaskCategory.READ,
+                    lambda: asyncio.to_thread(state_context.reagent_cache.prefetch, reagent_names))
+
+            # Simulation (READ — pure computation, no mutation)
+            async def _run_simulation():
+                try:
+                    from chemconsensus.bridge.task_queue import run_simulation_task
+                    celery_task = run_simulation_task.delay(
+                        steps_data, m_total_g=plan_mass_g,
+                        iterations=s_iterations, engine=s_engine)
+                    while not celery_task.ready():
                         await asyncio.sleep(0.5)
-                    if t.failed():
-                        raise Exception(f"Celery Simulation Task Failed: {t.result}")
-                    return t.result
-                s_task = wait_sim(s_celery_task)
-            except Exception:
-                # Fallback to local asyncio if Celery not fully set up
-                from chemconsensus.tools.simulator import run_simulation
-                s_task = run_simulation(
-                    steps_data,
-                    m_total_g=plan_mass_g,
-                    iterations=s_iterations,
-                    engine=s_engine
-                )
+                    if celery_task.failed():
+                        raise Exception(f"Celery Simulation Failed: {celery_task.result}")
+                    return celery_task.result
+                except Exception:
+                    from chemconsensus.tools.simulator import run_simulation
+                    return await run_simulation(
+                        steps_data, m_total_g=plan_mass_g,
+                        iterations=s_iterations, engine=s_engine)
 
-            try:
-                # --- SERIAL STEP: Wait for Simulation results first for mechanistic priors ---
-                await protocol_context.log("  [Simulation] Running mechanistic priors analysis...", style="dim")
-                simulation_data = await s_task
-                if isinstance(simulation_data, tuple) and len(simulation_data) == 3:
-                    sim_results, state_context.trajectory, state_context.physics_confidence = simulation_data
-                else:
-                    _sim_results, state_context.trajectory, state_context.physics_confidence = {}, [], None
-            except Exception:
-                # Simulation failure: cancel the already-scheduled tasks
-                c_task.cancel()
-                p_task.cancel()
-                await asyncio.gather(c_task, p_task, return_exceptions=True)
-                raise
+            read_scheduler.add("simulation", TaskCategory.READ, _run_simulation)
 
-            # --- Phase 2.1: Experimental Priors (Literature Mining) ---
-            try:
-                await protocol_context.log("  [Literature] Mining academic papers for experimental priors...", style="dim")
+            # Literature mining
+            async def _mine_literature():
                 from chemconsensus.tools.literature_miner import LiteratureMiner
                 miner = LiteratureMiner(protocol_context.config)
-                state_context.experimental_priors = await miner.mine_for_plan(plan)
-            except Exception as _mining_exc:
-                await protocol_context.log(f"  [Literature] Mining skipped: {_mining_exc}", style="dim")
+                return await miner.mine_for_plan(plan)
 
-            # Committee Review execution
+            read_scheduler.add("literature_mining", TaskCategory.READ, _mine_literature)
+
+            await protocol_context.log("  [Scheduler] Dispatching READ phase (calibration + simulation + literature + prefetch)...", style="dim")
+            read_results = await read_scheduler.execute()
+
+            # Unpack READ results
+            state_context.calibration = read_results.get("calibration")
+
+            sim_data = read_results.get("simulation")
+            if isinstance(sim_data, tuple) and len(sim_data) == 3:
+                _sim_results, state_context.trajectory, state_context.physics_confidence = sim_data
+            else:
+                state_context.trajectory, state_context.physics_confidence = [], None
+
+            state_context.experimental_priors = read_results.get("literature_mining")
+
+            # Check for simulation failure (critical — abort if needed)
+            sim_task = next((t for t in read_scheduler._tasks if t.name == "simulation"), None)
+            if sim_task and sim_task.error:
+                raise sim_task.error
+
+            # Log non-critical READ failures
+            for task_info in read_scheduler.get_summary():
+                if not task_info["success"] and task_info["name"] != "simulation":
+                    await protocol_context.log(
+                        f"  [Scheduler] {task_info['name']} skipped: {task_info['error']}",
+                        style="dim",
+                    )
+
+            # ── Phase B: WRITE task (serial) — committee review ──
             prev_reasoning = None
             if state_context.round_num > 1 and state_context.decision_result:
                 prev_reasoning = state_context.decision_result.arbiter_reasoning
 
-            cr_task = protocol_context._committee_review(
+            state_context.reports = await protocol_context._committee_review(
                 plan=state_context.plan,
                 environment=state_context.environment,
                 previous_rejection_reasoning=prev_reasoning,
@@ -180,51 +190,63 @@ class ReviewState(BaseState):
                 experimental_priors=state_context.experimental_priors,
             )
 
-            # Wait for remaining parallel tasks (Committee, Calibration, Prefetch)
-            results = await asyncio.gather(c_task, p_task, cr_task)
-
-            state_context.calibration = results[0]
-            state_context.reports = results[2]
-
             # Tier 0 (Fast-Path) Bypass Check
             if state_context.active_agents and state_context.active_agents.is_fast_path:
                 await protocol_context.log("[Review] Fast-Path Bypass: Ensuring reports are clean.", style="green")
                 if not state_context.reports:
                     state_context.reports = []
 
-            # Inconsistency cross-check
+            # ── Phase C: VERIFY tasks (parallel) — independent validation ──
             if state_context.reports and not (
                 state_context.active_agents and state_context.active_agents.is_fast_path
             ):
-                try:
+                verify_scheduler = TaskScheduler(log_fn=protocol_context.log)
+
+                # Inconsistency check
+                async def _inconsistency_check():
                     from chemconsensus.agents.inconsistency_checker import InconsistencyCheckerAgent
                     checker = InconsistencyCheckerAgent(protocol_context.config)
                     reports_json = _json.dumps(
                         [r.model_dump(exclude={"raw_response", "sub_reports"}) for r in state_context.reports],
                         indent=2,
                     )
-                    inconsistency_report = await checker.arun(
+                    return await checker.arun(
                         state_context.plan,
                         state_context.environment,
                         previous_reports_json=reports_json,
                         simulation_trajectory=state_context.trajectory,
                         experimental_priors=state_context.experimental_priors,
                     )
-                    state_context.reports.append(inconsistency_report)
-                except Exception as exc:
-                    logger.warning("Inconsistency checker skipped: %s", exc)
-                    await protocol_context.log(
-                        f"Inconsistency checker skipped: {exc}", style="dim"
+
+                verify_scheduler.add("inconsistency_check", TaskCategory.VERIFY, _inconsistency_check)
+
+                # Cross-examination
+                async def _cross_examine():
+                    return await protocol_context._cross_examine(
+                        state_context.reports,
+                        state_context.plan,
+                        state_context.environment,
+                        simulation_trajectory=state_context.trajectory,
+                        experimental_priors=state_context.experimental_priors,
                     )
 
-            # Cross-examination round
-            state_context.reports = await protocol_context._cross_examine(
-                state_context.reports,
-                state_context.plan,
-                state_context.environment,
-                simulation_trajectory=state_context.trajectory,
-                experimental_priors=state_context.experimental_priors,
-            )
+                verify_scheduler.add("cross_examination", TaskCategory.VERIFY, _cross_examine)
+
+                await protocol_context.log("  [Scheduler] Dispatching VERIFY phase (inconsistency + cross-exam)...", style="dim")
+                verify_results = await verify_scheduler.execute()
+
+                # Apply VERIFY results
+                inconsistency_report = verify_results.get("inconsistency_check")
+                if inconsistency_report is not None:
+                    state_context.reports.append(inconsistency_report)
+                else:
+                    inc_task = next((t for t in verify_scheduler._tasks if t.name == "inconsistency_check"), None)
+                    if inc_task and inc_task.error:
+                        logger.warning("Inconsistency checker skipped: %s", inc_task.error)
+
+                cross_result = verify_results.get("cross_examination")
+                if cross_result is not None:
+                    state_context.reports = cross_result
 
             state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
 
