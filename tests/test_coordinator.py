@@ -56,6 +56,20 @@ class TestClassifyFailure:
         exc = Exception("BudgetExceededError: $10.00 limit reached")
         assert classify_failure(exc) == FailureCategory.BUDGET_EXCEEDED
 
+    def test_model_refusal_refused_keyword(self):
+        exc = Exception("Model refused to generate output")
+        assert classify_failure(exc) == FailureCategory.MODEL_REFUSAL
+
+    def test_no_false_positive_on_content_alone(self):
+        """'content' alone should NOT trigger MODEL_REFUSAL."""
+        exc = ValueError("invalid content-type header")
+        assert classify_failure(exc) != FailureCategory.MODEL_REFUSAL
+
+    def test_no_false_positive_on_empty_alone(self):
+        """'empty' alone should NOT trigger MODEL_REFUSAL."""
+        exc = ValueError("empty list provided")
+        assert classify_failure(exc) != FailureCategory.MODEL_REFUSAL
+
     def test_unknown(self):
         exc = ValueError("something unexpected")
         assert classify_failure(exc) == FailureCategory.UNKNOWN
@@ -205,6 +219,31 @@ class TestCoordinatedRunAgent:
         assert not result.is_safe
         assert result.overall_risk == RiskLevel.HIGH
         assert "coordinator_attempts" in result.metadata
+
+    @pytest.mark.asyncio
+    async def test_custom_degraded_factory(self):
+        """degraded_factory should be called instead of _degraded_report."""
+        agent = MagicMock()
+        agent.agent_key = "test"
+
+        async def always_fail(**kwargs):
+            raise TimeoutError("always fails")
+
+        custom_result = {"custom": True, "label": ""}
+
+        def my_factory(label, exc, attempts):
+            custom_result["label"] = label
+            return custom_result
+
+        result = await coordinated_run_agent(
+            agent=agent, label="TestAgent",
+            run_fn=always_fail, run_kwargs={},
+            max_retries=0,
+            log_fn=AsyncMock(),
+            degraded_factory=my_factory,
+        )
+        assert result is custom_result
+        assert result["label"] == "TestAgent"
 
     @pytest.mark.asyncio
     async def test_budget_error_escalates_immediately(self):

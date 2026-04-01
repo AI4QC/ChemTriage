@@ -23,10 +23,11 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import random
 import time
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Callable, Awaitable
+from typing import Any, Callable, Awaitable, TypeVar
 
 from chemconsensus.agents.base import AgentError
 from chemconsensus.agents.llm_client import LLMClientError
@@ -91,8 +92,11 @@ def classify_failure(exc: Exception) -> FailureCategory:
     if "json" in exc_msg and ("parse" in exc_msg or "decode" in exc_msg):
         return FailureCategory.PARSE_ERROR
 
-    # Model refusal (empty content, refused)
-    if "refused" in exc_msg or "empty" in exc_msg or "content" in exc_msg:
+    # Model refusal (empty content, refused) — require co-occurrence to avoid
+    # false positives on unrelated errors containing "empty" or "content" alone.
+    if "refused" in exc_msg or "refusal" in exc_msg:
+        return FailureCategory.MODEL_REFUSAL
+    if "empty" in exc_msg and "content" in exc_msg:
         return FailureCategory.MODEL_REFUSAL
 
     # Budget wall
@@ -194,16 +198,20 @@ def _get_fallback_model(current_model: str | None, config: Config | None) -> str
     return fallback_chain[0]
 
 
+T = TypeVar("T")
+
+
 async def coordinated_run_agent(
     agent: Any,
     label: str,
-    run_fn: Callable[..., Awaitable[SafetyReport]],
+    run_fn: Callable[..., Awaitable[T]],
     run_kwargs: dict[str, Any],
     config: Config | None = None,
     max_retries: int = 2,
     current_model: str | None = None,
     log_fn: Callable[..., Any] | None = None,
-) -> SafetyReport:
+    degraded_factory: Callable[[str, Exception, list[dict[str, Any]]], T] | None = None,
+) -> T:
     """Execute an agent with coordinator-managed retry logic.
 
     Args:
@@ -215,9 +223,12 @@ async def coordinated_run_agent(
         max_retries: Maximum retry attempts before escalation.
         current_model: The model currently assigned to this agent.
         log_fn: Optional async log function.
+        degraded_factory: Optional callable(label, exc, attempts) → T to build
+            a custom degraded response. Defaults to ``_degraded_report`` which
+            returns a SafetyReport.
 
     Returns:
-        A SafetyReport — either the agent's real output or a degraded report.
+        The agent's real output or a degraded fallback built by degraded_factory.
     """
     async def _log(msg: str, **kw: Any) -> None:
         if log_fn is not None:
@@ -264,10 +275,11 @@ async def coordinated_run_agent(
                     f"  [Coordinator] {label}: ESCALATE after {attempt + 1} attempts — {decision.reason}",
                     style="red",
                 )
-                return _degraded_report(label, exc, attempts)
+                _factory = degraded_factory or _degraded_report
+                return _factory(label, exc, attempts)
 
             if decision.action == RetryAction.CONTINUE:
-                wait = min(2.0 * (2 ** attempt), 10.0)
+                wait = min(2.0 * (2 ** attempt), 10.0) * (0.5 + random.random())
                 await _log(
                     f"  [Coordinator] {label}: CONTINUE in {wait:.1f}s — {decision.reason}",
                     style="yellow",
@@ -286,7 +298,8 @@ async def coordinated_run_agent(
                 continue
 
     # Should not reach here, but safety net
-    return _degraded_report(label, Exception("Max retries exhausted"), attempts)
+    _factory = degraded_factory or _degraded_report
+    return _factory(label, Exception("Max retries exhausted"), attempts)
 
 
 def _degraded_report(

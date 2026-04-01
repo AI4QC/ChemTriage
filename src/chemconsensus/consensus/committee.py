@@ -153,7 +153,9 @@ class CommitteeOrchestrator:
             if calibration:
                 dynamic_sif = calibration.get("dynamic_sif", 0.5)
 
-            # Prepare the agent invocation as a callable for the coordinator
+            # Prepare the agent invocation as a callable for the coordinator.
+            # The coordinator may inject "model" and "temperature" overrides
+            # via kwargs when it decides SPAWN_FRESH recovery.
             async def _invoke(**kwargs: Any) -> SafetyReport:
                 if environment:
                     telemetry = self.iot_orchestrator.digital_twin.get_latest_telemetry()
@@ -163,6 +165,9 @@ class CommitteeOrchestrator:
                             environment.spatial_status[zone] = status
 
                 agent._status_callback = status_callback
+                # Apply coordinator temperature override if present
+                if "temperature" in kwargs:
+                    agent.temperature = kwargs["temperature"]
                 res = await agent.arun(
                     plan,
                     environment,
