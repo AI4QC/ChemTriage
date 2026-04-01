@@ -23,6 +23,7 @@ class LLMProvider(str, Enum):
     OLLAMA = "ollama"
     HUGGINGFACE = "huggingface"
     GOOGLE = "google"
+    XAI = "xai"
 
     @classmethod
     def from_string(cls, value: str) -> LLMProvider:
@@ -44,6 +45,7 @@ PROVIDER_BASE_URLS: dict[LLMProvider, str] = {
     LLMProvider.ZHIPU: "https://open.bigmodel.cn/api/paas/v4",
     LLMProvider.OLLAMA: "http://localhost:11434/v1",
     LLMProvider.HUGGINGFACE: "https://api-inference.huggingface.co/models",
+    LLMProvider.XAI: "https://api.x.ai/v1",
 }
 
 @dataclass
