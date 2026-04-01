@@ -227,3 +227,4 @@ Weixin Image_*
 memory/
 # ChromaDB database (regenerable via ingest_safety_docs.py)
 data/db/
+.chemconsensus/sandboxes
