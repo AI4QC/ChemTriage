@@ -174,6 +174,9 @@ class Config:
     compact_compress_threshold: float = 0.85  # trigger auto-summarisation
     compact_blocking_threshold: float = 0.95  # refuse new agent calls
     compact_circuit_breaker_max: int = 3      # consecutive failures before tripping
+    
+    # Dynamic Crawler Plugins directory
+    plugins_crawlers_dir: str = "plugins/crawlers"
 
     def __post_init__(self):
         # 1. Initialize PhysicsManager (Singleton)
@@ -291,8 +294,9 @@ class Config:
             compact_compress_threshold=float(os.getenv("COMPACT_COMPRESS_THRESHOLD", "0.85")),
             compact_blocking_threshold=float(os.getenv("COMPACT_BLOCKING_THRESHOLD", "0.95")),
             compact_circuit_breaker_max=int(os.getenv("COMPACT_CIRCUIT_BREAKER_MAX", "3")),
+            plugins_crawlers_dir=os.getenv("PLUGINS_CRAWLERS_DIR", "plugins/crawlers"),
         )
-
+    
     @property
     def has_api_key(self) -> bool:
         if self.provider == LLMProvider.OLLAMA:

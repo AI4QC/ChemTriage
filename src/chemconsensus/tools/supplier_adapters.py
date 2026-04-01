@@ -2071,3 +2071,14 @@ class ExampleCustomAdapter:
         falls back to its built-in parse logic.
         """
         return {}
+
+
+# ── Dynamic Skills / Plugin Loader ───────────────────────────────
+
+try:
+    from chemconsensus.skills.loader import load_crawler_plugins
+    load_crawler_plugins()
+except ImportError as exc:
+    import logging
+    logging.getLogger(__name__).debug(f"Failed to load dynamic crawler plugins: {exc}")
+
