@@ -39,6 +39,7 @@ except ImportError:
 from chemconsensus.config import Config, LLMProvider
 from chemconsensus.config import PROVIDER_BASE_URLS
 from chemconsensus.errors import failure_registry, FailureEvent
+from chemconsensus.telemetry.cost_tracker import get_global_tracker, BudgetExceededError
 
 logger = logging.getLogger(__name__)
 
@@ -57,6 +58,7 @@ class LLMClient:
 
     def __init__(self, config: Config, log_fn: Callable[..., None] | None = None):
         self.config = config
+        self.cost_tracker = get_global_tracker(config)
         # Allow callers to inject their agent's log method for unified logging
         self._log: Callable[..., None] = log_fn or (lambda msg, **_: logger.info(msg))
         # Token counters
@@ -171,19 +173,47 @@ class LLMClient:
                 )
 
                 result = response.choices[0].message.content or ""
+                
+                # Intercept exact cost metrics from LiteLLM
+                cost = 0.0
+                try:
+                    cost = litellm.completion_cost(completion_response=response)
+                except Exception:
+                    pass
 
                 if hasattr(response, "usage") and response.usage:
                     pt = response.usage.prompt_tokens or 0
                     ct = response.usage.completion_tokens or 0
+                    
+                    # Extract caching if the backend provided it
+                    c_read = 0
+                    c_create = 0
+                    if getattr(response.usage, "prompt_tokens_details", None):
+                        c_read = response.usage.prompt_tokens_details.get("cached_tokens", 0)
+                    
                     self.total_prompt_tokens += pt
                     self.total_completion_tokens += ct
                     self.total_tokens += pt + ct
                     self.api_calls += 1
                     span.set_attribute("tokens.prompt", pt)
                     span.set_attribute("tokens.completion", ct)
+                    
+                    # Add usage to persistent enterprise tracker
+                    self.cost_tracker.add_usage(
+                        model=litellm_model,
+                        cost_usd=cost,
+                        input_tokens=pt,
+                        output_tokens=ct,
+                        cache_read_tokens=c_read,
+                        cache_creation_tokens=c_create
+                    )
+                    
+                    # Enforce the Budget Wall
+                    self.cost_tracker.check_budget()
+
                     self._log(
                         f"Response via LiteLLM ({len(result)} chars). "
-                        f"Tokens: {pt} prompt, {ct} completion."
+                        f"Tokens: {pt} prompt, {ct} completion. Cost: ${cost:.5f}"
                     )
                 else:
                     self.api_calls += 1
@@ -267,12 +297,16 @@ class LLMClient:
                     self.total_completion_tokens += ct
                     self.total_tokens += pt + ct
                     self.api_calls += 1
+                    self.cost_tracker.add_usage(model=model, cost_usd=0.0, input_tokens=pt, output_tokens=ct)
+                    self.cost_tracker.check_budget()
                     self._log(
                         f"Response received ({len(result)} chars). "
                         f"Tokens: {pt} prompt, {ct} completion."
                     )
                 else:
                     self.api_calls += 1
+                    self.cost_tracker.add_usage(model=model, cost_usd=0.0)
+                    self.cost_tracker.check_budget()
                     self._log(f"Response received ({len(result)} chars).")
                 return result
             except (APIConnectionError, APITimeoutError, RateLimitError) as exc:
@@ -338,12 +372,16 @@ class LLMClient:
                     self.total_completion_tokens += ct
                     self.total_tokens += pt + ct
                     self.api_calls += 1
+                    self.cost_tracker.add_usage(model=model, cost_usd=0.0, input_tokens=pt, output_tokens=ct)
+                    self.cost_tracker.check_budget()
                     self._log(
                         f"Response received ({len(result)} chars). "
                         f"Tokens: {pt} prompt, {ct} completion."
                     )
                 else:
                     self.api_calls += 1
+                    self.cost_tracker.add_usage(model=model, cost_usd=0.0)
+                    self.cost_tracker.check_budget()
                     self._log(f"Response received ({len(result)} chars).")
                 return result
             except LLMClientError:
@@ -419,6 +457,8 @@ class LLMClient:
                 else:
                     result = str(data)
                 self.api_calls += 1
+                self.cost_tracker.add_usage(model=model, cost_usd=0.0)
+                self.cost_tracker.check_budget()
                 self._log(f"Response received ({len(result)} chars).")
                 return result
             except (httpx.TransportError, httpx.TimeoutException) as exc:
@@ -503,6 +543,17 @@ class LLMClient:
                     raise LLMClientError(
                         "Vision model returned empty choices — request may have been refused"
                     )
+                
+                pt = response.usage.prompt_tokens if getattr(response, "usage", None) else 0
+                ct = response.usage.completion_tokens if getattr(response, "usage", None) else 0
+                self.total_prompt_tokens += pt
+                self.total_completion_tokens += ct
+                self.total_tokens += pt + ct
+                self.api_calls += 1
+                
+                self.cost_tracker.add_usage(model=model, cost_usd=0.0, input_tokens=pt, output_tokens=ct)
+                self.cost_tracker.check_budget()
+                
                 return response.choices[0].message.content or ""
             except (APIConnectionError, APITimeoutError, RateLimitError) as exc:
                 last_error = exc
@@ -567,6 +618,17 @@ class LLMClient:
                         temperature=temperature,
                     ),
                 )
+                
+                pt = response.usage_metadata.prompt_token_count if getattr(response, "usage_metadata", None) else 0
+                ct = response.usage_metadata.candidates_token_count if getattr(response, "usage_metadata", None) else 0
+                self.total_prompt_tokens += pt
+                self.total_completion_tokens += ct
+                self.total_tokens += pt + ct
+                self.api_calls += 1
+                
+                self.cost_tracker.add_usage(model=model, cost_usd=0.0, input_tokens=pt, output_tokens=ct)
+                self.cost_tracker.check_budget()
+                
                 return response.text or "{}"
             except Exception as exc:
                 last_error = exc
