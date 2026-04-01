@@ -441,6 +441,58 @@ async def decision_cache_prune(max_age_days: int | None = None) -> str:
         indent=2,
     )
 
+@mcp.tool()
+async def create_execution_sandbox(task_slug: str) -> str:
+    """Creates a temporary full-repository Git Worktree for executing code safely.
+    
+    Args:
+        task_slug: A unique identifier or name for the isolated execution task.
+    Returns:
+        The absolute path to the generated git worktree sandbox.
+    """
+    from chemconsensus.tools.sandbox_manager import SandboxManager, SandboxError
+    try:
+        manager = SandboxManager()
+        path = await manager.create_sandbox(task_slug)
+        return f"Sandbox created successfully at: {path}"
+    except SandboxError as e:
+        return f"Sandbox Creation Failed: {str(e)}"
+    except Exception as e:
+        return f"Error: {str(e)}"
+
+@mcp.tool()
+async def run_sandbox_script(task_slug: str, command: str, timeout: int = 30) -> str:
+    """Executes a bash or python command safely confined entirely inside the sandbox worktree.
+    
+    Env variables like DATABASE_URL are strictly mocked to an ephemeral SQLite database to prevent
+    corrupting the main pipeline workspace.
+    
+    Args:
+        task_slug: Identifier of the created sandbox.
+        command: The script or bash command to run (e.g., 'python tests/my_scraper.py').
+        timeout: Execution timeout in seconds.
+    """
+    import json
+    from chemconsensus.tools.sandbox_manager import SandboxManager, SandboxError
+    try:
+        manager = SandboxManager()
+        res = await manager.run_sandbox_script(task_slug, command, timeout)
+        return json.dumps(res, indent=2)
+    except SandboxError as e:
+        return f"Sandbox Execution Failed: {str(e)}"
+    except Exception as e:
+        return f"Error: {str(e)}"
+
+@mcp.tool()
+async def teardown_sandbox(task_slug: str) -> str:
+    """Forcefully destroys the indicated git worktree and deletes its branch."""
+    from chemconsensus.tools.sandbox_manager import SandboxManager
+    try:
+        manager = SandboxManager()
+        await manager.teardown_sandbox(task_slug)
+        return f"Sandbox '{task_slug}' destroyed successfully."
+    except Exception as e:
+        return f"Teardown Failed: {str(e)}"
 
 def main():
     """Run the MCP server (stdio transport)."""
