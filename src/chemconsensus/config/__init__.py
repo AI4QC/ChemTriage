@@ -163,6 +163,11 @@ class Config:
     decision_memory_ttl_days: int = 30
     decision_memory_dir: str = "memory/decisions"
 
+    # Cost Tracking & Budget Wall (Enterprise feature)
+    max_budget_usd: float = 0.5
+    cost_tracking_enabled: bool = True
+    cost_tracking_file: str = ".chemconsensus_costs.json"
+
     # Auto-Compact: token-threshold-based context compression between rounds
     auto_compact_enabled: bool = True
     compact_warning_threshold: float = 0.70   # log warning
@@ -278,6 +283,9 @@ class Config:
             decision_memory_enabled=os.getenv("DECISION_MEMORY_ENABLED", "true").lower() == "true",
             decision_memory_ttl_days=int(os.getenv("DECISION_MEMORY_TTL_DAYS", "30")),
             decision_memory_dir=os.getenv("DECISION_MEMORY_DIR", "memory/decisions"),
+            max_budget_usd=float(os.getenv("MAX_BUDGET_USD", "0.5")),
+            cost_tracking_enabled=os.getenv("COST_TRACKING_ENABLED", "true").lower() == "true",
+            cost_tracking_file=os.getenv("COST_TRACKING_FILE", ".chemconsensus_costs.json"),
             auto_compact_enabled=os.getenv("AUTO_COMPACT_ENABLED", "true").lower() == "true",
             compact_warning_threshold=float(os.getenv("COMPACT_WARNING_THRESHOLD", "0.70")),
             compact_compress_threshold=float(os.getenv("COMPACT_COMPRESS_THRESHOLD", "0.85")),
