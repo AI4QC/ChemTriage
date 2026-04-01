@@ -101,6 +101,9 @@ class StateContext:
         self.linter_error: Optional[str] = None
         self.linter_routing_flags: list[str] = []
 
+        # ── Auto-Compact ───────────────────────────────────────
+        self.round_digests: list[Any] = []
+
 
 class BaseState(ABC):
     """Abstract base for all consensus states."""

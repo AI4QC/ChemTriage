@@ -19,6 +19,30 @@ class ReviewState(BaseState):
         with tracer.start_as_current_span("ReviewState.execute") as span:
             span.set_attribute("round", state_context.round_num)
             await protocol_context.log(f"Phase 2: Safety Committee Review (Round {state_context.round_num})", style="bold cyan")
+
+        # ── Pre-review context pressure check (proactive, not just between rounds) ──
+        if getattr(protocol_context.config, "auto_compact_enabled", False) and state_context.round_num > 1:
+            try:
+                from chemconsensus.consensus.auto_compact import ContextCompactor, AlertLevel
+                compactor = ContextCompactor(protocol_context.config)
+                target_model = state_context.tier_model or protocol_context.config.safety_model
+                level = compactor.check_pressure(state_context, model=target_model)
+                if level in (AlertLevel.COMPRESS, AlertLevel.BLOCKING):
+                    await protocol_context.log(
+                        f"[AutoCompact] Pre-review pressure {level.value} — running pipeline before dispatching agents.",
+                        style="yellow",
+                    )
+                    result = await compactor.run_pipeline(
+                        state_context, model=target_model, round_num=state_context.round_num,
+                    )
+                    await protocol_context.log(
+                        f"[AutoCompact] {result.tokens_before} → {result.tokens_after} tokens. "
+                        f"Layers: {', '.join(result.layers_applied)}.",
+                        style="green",
+                    )
+            except Exception as compact_exc:
+                logger.warning("Pre-review auto-compact skipped: %s", compact_exc)
+
         try:
             from chemconsensus.tools.simulator import run_simulation
 

@@ -50,7 +50,7 @@ class RevisionState(BaseState):
             else:
                 state_context.plan_history_hashes = {plan_hash}
 
-            # ── Auto-Compact: compress context before next review round ──
+            # ── Auto-Compact: run full pipeline before next review round ──
             if getattr(protocol_context.config, "auto_compact_enabled", False):
                 try:
                     from chemconsensus.consensus.auto_compact import (
@@ -62,37 +62,24 @@ class RevisionState(BaseState):
                         or protocol_context.config.safety_model
                     )
                     level = compactor.check_pressure(state_context, model=target_model)
-                    if level == AlertLevel.BLOCKING:
+                    if level in (AlertLevel.COMPRESS, AlertLevel.BLOCKING):
+                        style = "bold red" if level == AlertLevel.BLOCKING else "yellow"
                         await protocol_context.log(
-                            f"[AutoCompact] BLOCKING pressure ({level.value}) — "
-                            "compressing before next review round.",
-                            style="bold red",
+                            f"[AutoCompact] Pressure {level.value} — running pipeline.",
+                            style=style,
                         )
-                        result = await compactor.compact(
+                        result = await compactor.run_pipeline(
                             state_context, model=target_model,
                             round_num=state_context.round_num,
                         )
                         await protocol_context.log(
-                            f"[AutoCompact] {result.tokens_before} → {result.tokens_after} tokens "
-                            f"(saved ~{result.tokens_before - result.tokens_after}).",
-                            style="bold green",
-                        )
-                    elif level == AlertLevel.COMPRESS:
-                        await protocol_context.log(
-                            f"[AutoCompact] Context at {level.value} threshold — auto-summarising.",
-                            style="yellow",
-                        )
-                        result = await compactor.compact(
-                            state_context, model=target_model,
-                            round_num=state_context.round_num,
-                        )
-                        await protocol_context.log(
-                            f"[AutoCompact] {result.tokens_before} → {result.tokens_after} tokens.",
+                            f"[AutoCompact] {result.tokens_before} → {result.tokens_after} tokens. "
+                            f"Layers: {', '.join(result.layers_applied)}.",
                             style="green",
                         )
                     elif level == AlertLevel.WARNING:
                         await protocol_context.log(
-                            f"[AutoCompact] Context pressure at WARNING level — monitoring.",
+                            "[AutoCompact] Context pressure at WARNING level — monitoring.",
                             style="dim",
                         )
                 except Exception as compact_exc:
