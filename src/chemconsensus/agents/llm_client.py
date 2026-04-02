@@ -15,6 +15,7 @@ from typing import Any, Callable
 from chemconsensus.config import Config, LLMProvider
 from chemconsensus.errors import failure_registry, FailureEvent
 from chemconsensus.telemetry.cost_tracker import get_global_tracker
+from chemconsensus.agents.prompt_cache import PromptCacheManager
 from chemconsensus.agents.adapters import (
     OpenAIAdapter,
     AnthropicAdapter,
@@ -42,7 +43,10 @@ class LLMClient:
         self.cost_tracker = get_global_tracker(config)
         # Allow callers to inject their agent's log method for unified logging
         self._log: Callable[..., None] = log_fn or (lambda msg, **_: logger.info(msg))
-        
+
+        # P2-C: Prompt caching for API-level cost reduction
+        self._cache_manager = PromptCacheManager(config)
+
         # Token counters
         self.total_prompt_tokens: int = 0
         self.total_completion_tokens: int = 0
@@ -106,18 +110,21 @@ class LLMClient:
 
                 litellm.telemetry = False
 
+                # P2-C: Build cache-optimized messages
+                messages, cache_kwargs = self._cache_manager.build_cached_messages(
+                    system_prompt, user_message, provider,
+                )
+
                 response = await litellm.acompletion(
                     model=litellm_model,
                     fallbacks=fallbacks,
-                    messages=[
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": user_message},
-                    ],
+                    messages=messages,
                     temperature=temperature,
                     api_key=api_key,
                     base_url=base_url if base_url else None,
                     num_retries=max_retries,
                     timeout=60.0,
+                    **cache_kwargs,
                 )
 
                 result = response.choices[0].message.content or ""

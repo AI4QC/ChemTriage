@@ -6,6 +6,7 @@ and houses the ConsensusEngine that drives the LangGraph workflow.
 """
 
 import logging
+from contextlib import contextmanager, nullcontext
 from typing import Any, Optional
 
 from chemconsensus.consensus.states.base import (
@@ -63,11 +64,38 @@ class ConsensusEngine:
 
     async def run(self, context: StateContext) -> ConsensusState:
         self.state_context = context
+        config = self.protocol.config
 
         from chemconsensus.consensus.orchestrator import IoTSession
         from chemconsensus.consensus.finance import FinanceSession
         from langgraph.graph import StateGraph, END
         from typing import TypedDict
+
+        # P1-B: Initialize live dashboard if enabled
+        dashboard = None
+        if getattr(config, "live_dashboard_enabled", False):
+            try:
+                from chemconsensus.consensus.live_dashboard import ConsensusDashboard
+                dashboard = ConsensusDashboard(config)
+                context.dashboard = dashboard
+            except Exception as dash_exc:
+                logger.warning("Dashboard init failed: %s", dash_exc)
+
+        # P3-B: Initialize persistent REPL manager
+        try:
+            from chemconsensus.tools.persistent_repl import REPLManager
+            context.repl_manager = REPLManager(max_sessions=5)
+        except Exception as repl_exc:
+            logger.warning("REPLManager init failed: %s", repl_exc)
+
+        # P2-A: Initialize tool approval gate
+        try:
+            from chemconsensus.tools.approval_gate import ToolApprovalGate, ApprovalMode
+            mode_str = getattr(config, "tool_approval_mode", "auto_safe")
+            mode = ApprovalMode(mode_str) if mode_str != "bypass" else ApprovalMode.BYPASS
+            context.approval_gate = ToolApprovalGate(mode=mode)
+        except Exception as gate_exc:
+            logger.warning("ApprovalGate init failed: %s", gate_exc)
 
         class GraphState(TypedDict):
             ctx: StateContext
@@ -157,6 +185,9 @@ class ConsensusEngine:
 
         app = workflow.compile()
 
+        # P1-B: Dashboard context manager (no-op if dashboard is None)
+        dashboard_ctx = dashboard.start() if dashboard else nullcontext()
+
         async with IoTSession(self.protocol.iot_orchestrator):
             agents_to_track = [
                 self.protocol.planner,
@@ -166,27 +197,35 @@ class ConsensusEngine:
             ] + self.protocol.safety_committee
 
             with FinanceSession(self.protocol.finance_manager, agents_to_track):
-                try:
-                    thread_config = {"configurable": {}}
+                with dashboard_ctx:
+                    try:
+                        thread_config = {"configurable": {}}
 
-                    from chemconsensus.telemetry import get_tracer
-                    tracer = get_tracer("chemconsensus.engine")
+                        from chemconsensus.telemetry import get_tracer
+                        tracer = get_tracer("chemconsensus.engine")
 
-                    with tracer.start_as_current_span("ConsensusEngine.run") as span:
-                        span.set_attribute("thread_id", thread_config.get("configurable", {}).get("thread_id", "none"))
-                        out = await app.ainvoke({"ctx": context, "next_step": ConsensusState.PLANNING}, config=thread_config)
+                        with tracer.start_as_current_span("ConsensusEngine.run") as span:
+                            span.set_attribute("thread_id", thread_config.get("configurable", {}).get("thread_id", "none"))
+                            out = await app.ainvoke({"ctx": context, "next_step": ConsensusState.PLANNING}, config=thread_config)
 
-                    return out.get("next_step", ConsensusState.ESCALATION)
-                except Exception as e:
-                    await self.protocol.log(f"Fatal Engine Error: {e}", style="bold red")
-                    from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
-                    if not context.decision_result:
-                        context.decision_result = ConsensusResult(
-                            decision=ConsensusDecision.ESCALATE,
-                            rounds_taken=1,
-                            arbiter_reasoning=f"Fatal Engine Error: {e}",
-                            human_alert_message=f"FATAL: {e}"
-                        )
-                    return ConsensusState.ESCALATION
+                        return out.get("next_step", ConsensusState.ESCALATION)
+                    except Exception as e:
+                        await self.protocol.log(f"Fatal Engine Error: {e}", style="bold red")
+                        from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
+                        if not context.decision_result:
+                            context.decision_result = ConsensusResult(
+                                decision=ConsensusDecision.ESCALATE,
+                                rounds_taken=1,
+                                arbiter_reasoning=f"Fatal Engine Error: {e}",
+                                human_alert_message=f"FATAL: {e}"
+                            )
+                        return ConsensusState.ESCALATION
+                    finally:
+                        # P3-B: Shutdown persistent REPL sessions
+                        if context.repl_manager is not None:
+                            try:
+                                await context.repl_manager.shutdown_all()
+                            except Exception as repl_shutdown_exc:
+                                logger.warning("REPLManager shutdown failed: %s", repl_shutdown_exc)
 
         return ConsensusState.ESCALATION

@@ -779,6 +779,60 @@ def query_safety_guidelines(
         return []
 
 
+def reranked_query(
+    query: str,
+    n_results: int = 5,
+    source_filter: str | None = None,
+    *,
+    rerank: bool = True,
+    expand_synonyms: bool = True,
+) -> list[str]:
+    """Enhanced RAG query with synonym expansion and cross-encoder reranking (P3-C).
+
+    1. Expand query with chemical synonyms (IUPAC, CAS, SMILES)
+    2. Run each expanded query against safety_guidelines
+    3. Deduplicate and rerank results with a cross-encoder
+    4. Return top-K snippets
+
+    Falls back to standard ``query_safety_guidelines`` if reranking is unavailable.
+    """
+    # Step 1: Synonym expansion
+    queries = [query]
+    if expand_synonyms:
+        try:
+            from chemconsensus.tools.chemical_synonyms import ChemicalSynonymExpander
+            expander = ChemicalSynonymExpander()
+            queries = expander.expand(query)
+        except Exception as syn_exc:
+            logger.debug("Synonym expansion failed: %s", syn_exc)
+
+    # Step 2: Retrieve with all expanded queries
+    all_snippets: list[str] = []
+    seen: set[str] = set()
+    # Fetch more candidates than needed for reranking
+    fetch_n = max(n_results * 2, 10)
+    for q in queries[:5]:  # Limit expansion to 5 variants
+        for snippet in query_safety_guidelines(q, n_results=fetch_n, source_filter=source_filter):
+            if snippet not in seen:
+                seen.add(snippet)
+                all_snippets.append(snippet)
+
+    if not all_snippets:
+        return []
+
+    # Step 3: Rerank
+    if rerank and len(all_snippets) > n_results:
+        try:
+            from chemconsensus.tools.rag_reranker import CrossEncoderReranker
+            reranker = CrossEncoderReranker()
+            ranked = reranker.rerank(query, all_snippets, top_k=n_results)
+            return [doc.text for doc in ranked]
+        except Exception as rerank_exc:
+            logger.debug("Reranking failed, returning raw results: %s", rerank_exc)
+
+    return all_snippets[:n_results]
+
+
 def add_document(
     path: str,
     source_tag: str | None = None,

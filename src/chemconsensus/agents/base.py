@@ -18,6 +18,15 @@ from chemconsensus.callbacks import dispatch_status_callback
 from chemconsensus.config import Config, LLMProvider, AgentConfig
 from chemconsensus.models.schemas import SafetyTier, EnvironmentContext
 from chemconsensus.agents.llm_client import LLMClient
+from chemconsensus.agents.prompt_cache import DYNAMIC_BOUNDARY
+
+# Injected into every agent system prompt so LLMs fill the reasoning field first
+_COT_INSTRUCTION = (
+    "\n\nIMPORTANT: When producing JSON output, you MUST fill the 'reasoning' "
+    "field FIRST, before any other field. Your reasoning should address: "
+    "(1) what evidence you have, (2) what risks or uncertainties exist, "
+    "(3) why your conclusion follows from the evidence."
+)
 
 
 console = Console()
@@ -142,8 +151,22 @@ class BaseAgent(ABC):
         runs the blocking ChromaDB call in a thread-pool so it can be awaited
         from any agent's ``arun``.  Returns an empty list on import error or
         query failure so callers never need to guard against exceptions.
+
+        P3-C: Uses ``reranked_query`` with synonym expansion and cross-encoder
+        reranking when ``rag_synonym_expansion`` or ``rag_reranking_enabled``
+        are set in config.
         """
         try:
+            use_reranking = getattr(self.config, "rag_reranking_enabled", False)
+            use_synonyms = getattr(self.config, "rag_synonym_expansion", True)
+
+            if use_reranking or use_synonyms:
+                from chemconsensus.tools.rag import reranked_query
+                return await asyncio.to_thread(
+                    reranked_query, query, n_results, source_filter,
+                    rerank=use_reranking, expand_synonyms=use_synonyms,
+                )
+
             from chemconsensus.tools.rag import query_safety_guidelines
             return await asyncio.to_thread(
                 query_safety_guidelines, query, n_results, source_filter,
@@ -235,9 +258,15 @@ class BaseAgent(ABC):
         sim_traj = simulation_trajectory or kwargs.get("simulation_trajectory") or self.simulation_trajectory
         exp_pri = experimental_priors or kwargs.get("experimental_priors") or self.experimental_priors
 
+        # P1-A: Inject CoT instruction so LLMs fill reasoning first
+        system_prompt = f"{system_prompt}{_COT_INSTRUCTION}"
+
+        # P2-C: Insert dynamic boundary between static prompt and per-request context
         priors_context = self._format_priors(sim_traj, exp_pri)
         if priors_context:
-            system_prompt = f"{system_prompt}\n\n{priors_context}"
+            system_prompt = f"{system_prompt}\n{DYNAMIC_BOUNDARY}\n{priors_context}"
+        else:
+            system_prompt = f"{system_prompt}\n{DYNAMIC_BOUNDARY}"
 
         override = self._get_agent_config()
         target_provider = provider or override.provider or self.config.provider

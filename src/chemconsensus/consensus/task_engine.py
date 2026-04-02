@@ -29,6 +29,9 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Awaitable, Callable, Generic, TypeVar
 
+from chemconsensus.consensus.retry_policy import RetryPolicy, execute_with_retry, get_diagnostic_registry
+from chemconsensus.consensus.process_governor import StallDetector
+
 logger = logging.getLogger(__name__)
 
 T = TypeVar("T")
@@ -157,9 +160,18 @@ class AsyncTaskEngine:
         lit_data = await engine.wait(h2.task_id, timeout=60)
     """
 
-    def __init__(self, max_concurrent: int = 10) -> None:
+    def __init__(
+        self,
+        max_concurrent: int = 10,
+        retry_policy: RetryPolicy | None = None,
+        stall_threshold_s: float = 45.0,
+    ) -> None:
         self._tasks: dict[str, TaskHandle] = {}
         self._semaphore = asyncio.Semaphore(max_concurrent)
+        # P2-B: Default retry policy for all tasks
+        self._default_retry_policy = retry_policy
+        # P3-A: Stall detector shared across all tasks
+        self._stall_detector = StallDetector(threshold_s=stall_threshold_s)
 
     # ── Submission ────────────────────────────────────────────────
 
@@ -171,6 +183,7 @@ class AsyncTaskEngine:
         timeout: float | None = None,
         on_complete: Callable[[TaskHandle], Any] | None = None,
         on_fail: Callable[[TaskHandle], Any] | None = None,
+        retry_policy: RetryPolicy | None = None,
     ) -> TaskHandle:
         """Submit an async task for background execution.
 
@@ -194,9 +207,10 @@ class AsyncTaskEngine:
         )
         self._tasks[task_id] = handle
 
+        effective_retry = retry_policy or self._default_retry_policy
         loop = asyncio.get_running_loop()
         handle._future = loop.create_task(
-            self._execute(handle, coro_fn, timeout=timeout),
+            self._execute(handle, coro_fn, timeout=timeout, retry_policy=effective_retry),
         )
         return handle
 
@@ -389,25 +403,50 @@ class AsyncTaskEngine:
         coro_fn: TaskFn,
         *,
         timeout: float | None = None,
+        retry_policy: RetryPolicy | None = None,
     ) -> None:
         """Run the task coroutine, managing lifecycle transitions.
 
         This is the single authority for all status transitions — cancel()
         only requests cancellation via future.cancel(); the actual CANCELLED
         status is set here when CancelledError is caught.
+
+        P2-B: Wraps execution with retry logic when a RetryPolicy is provided.
+        P3-A: Spawns a stall detector watcher alongside the main task.
         """
         async with self._semaphore:
             handle.status = TaskStatus.RUNNING
             handle.started_at = time.monotonic()
             reporter = ProgressReporter(handle)
 
+            # P3-A: Spawn stall detector alongside main work
+            stall_task: asyncio.Task | None = None
             try:
-                if timeout:
-                    handle.result = await asyncio.wait_for(
-                        coro_fn(reporter), timeout=timeout,
+                stall_task = asyncio.get_running_loop().create_task(
+                    self._stall_detector.watch(
+                        handle.task_id,
+                        lambda: handle.progress.completed,
+                    ),
+                )
+            except Exception:
+                pass  # Non-critical — proceed without stall detection
+
+            try:
+                async def _run_once() -> Any:
+                    if timeout:
+                        return await asyncio.wait_for(coro_fn(reporter), timeout=timeout)
+                    return await coro_fn(reporter)
+
+                # P2-B: Retry wrapper if policy is provided
+                if retry_policy:
+                    registry = get_diagnostic_registry()
+                    handle.result = await execute_with_retry(
+                        _run_once, retry_policy,
+                        registry=registry, tool_name=handle.name,
                     )
                 else:
-                    handle.result = await coro_fn(reporter)
+                    handle.result = await _run_once()
+
                 handle.status = TaskStatus.COMPLETED
                 _fire_hook(handle.on_complete, handle)
             except asyncio.CancelledError:
@@ -420,6 +459,10 @@ class AsyncTaskEngine:
                 _fire_hook(handle.on_fail, handle)
             finally:
                 handle.finished_at = time.monotonic()
+                # Clean up stall detector
+                if stall_task and not stall_task.done():
+                    stall_task.cancel()
+                self._stall_detector.clear(handle.task_id)
 
     @staticmethod
     def _unwrap(handle: TaskHandle) -> Any:
