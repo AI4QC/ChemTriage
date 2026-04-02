@@ -57,5 +57,4 @@ class AdversarialAuditorAgent(BaseAgent):
             agent_name=self.name,
             summary=parsed.get("summary", "No hidden adversarial risks found."),
             issues=issues,
-            is_deterministic=False
         )

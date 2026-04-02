@@ -97,5 +97,4 @@ class EthicalReviewerAgent(BaseAgent):
             agent_name=self.name,
             summary=parsed.get("summary", "No significant ethical issues identified."),
             issues=issues,
-            is_deterministic=False
         )

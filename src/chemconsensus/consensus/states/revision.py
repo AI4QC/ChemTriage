@@ -23,15 +23,27 @@ class RevisionState(BaseState):
             if state_context.round_num > protocol_context.config.max_consensus_rounds:
                 return self._handle_max_rounds_exceeded(state_context, protocol_context)
 
+            # P2-B: Inject diagnostic context from prior tool failures
+            diagnostic_context = ""
+            try:
+                from chemconsensus.consensus.retry_policy import get_diagnostic_registry
+                registry = get_diagnostic_registry()
+                diagnostic_context = registry.format_for_prompt()
+            except Exception:
+                pass  # Non-critical
+
             # Revision logic
             if protocol_context.demo_mode:
                 revised_plan = protocol_context._mock_revised_plan(state_context.instruction)
             else:
-                revised_plan = await protocol_context.planner.arevise(
-                    previous_plan=state_context.plan,
-                    safety_report=state_context.combined_report,
-                    revision_directive=state_context.decision_result.revision_directives if state_context.decision_result else None
-                )
+                revision_kwargs: dict = {
+                    "previous_plan": state_context.plan,
+                    "safety_report": state_context.combined_report,
+                    "revision_directive": state_context.decision_result.revision_directives if state_context.decision_result else None,
+                }
+                if diagnostic_context:
+                    revision_kwargs["diagnostic_context"] = diagnostic_context
+                revised_plan = await protocol_context.planner.arevise(**revision_kwargs)
             previous_plan = state_context.plan
             state_context.plan = revised_plan
             plan_str = state_context.plan.model_dump_json() if hasattr(state_context.plan, "model_dump_json") else str(state_context.plan)

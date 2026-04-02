@@ -306,6 +306,18 @@ class ReviewState(BaseState):
 
             state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
 
+            # P1-B: Update dashboard with review completion
+            if state_context.dashboard is not None:
+                try:
+                    state_context.dashboard.update_state(ConsensusState.REVIEW, state_context.round_num)
+                    for report in state_context.reports:
+                        agent_name = getattr(report, "agent_name", "unknown")
+                        state_context.dashboard.update_agent_progress(agent_name, "complete", 0.0)
+                    if state_context.task_engine:
+                        state_context.dashboard.update_tasks(state_context.task_engine.get_summary())
+                except Exception:
+                    pass  # Dashboard errors are non-critical
+
             return ConsensusState.ARBITRATION
         except Exception as e:
             logger.exception("Safety review process halted")

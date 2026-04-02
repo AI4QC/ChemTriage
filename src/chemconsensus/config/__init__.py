@@ -180,6 +180,23 @@ class Config:
     # Dynamic Crawler Plugins directory
     plugins_crawlers_dir: str = "plugins/crawlers"
 
+    # Live Dashboard (P1-B): real-time Rich Live consensus monitoring
+    live_dashboard_enabled: bool = True
+
+    # Tool Approval Gate (P2-A): pre-execution safety gating
+    tool_approval_mode: str = "auto_safe"  # "interactive", "auto_safe", "bypass"
+
+    # Prompt Caching (P2-C): maximize API cache hits via frozen prefix
+    prompt_cache_enabled: bool = True
+
+    # Process Governance (P3-A): stall detection and auto-backgrounding
+    stall_detection_threshold_s: float = 45.0
+    auto_background_budget_ms: int = 15000
+
+    # RAG Enhancement (P3-C): cross-encoder reranking and synonym expansion
+    rag_reranking_enabled: bool = False
+    rag_synonym_expansion: bool = True
+
     def __post_init__(self):
         # 1. Initialize PhysicsManager (Singleton)
         from chemconsensus.tools.physics_manager import PhysicsManager

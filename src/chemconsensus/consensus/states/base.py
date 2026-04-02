@@ -110,6 +110,20 @@ class StateContext:
         # and collected in a later round.
         self.task_engine: Optional[Any] = None
 
+        # ── Live Dashboard (P1-B) ─────────────────────────────
+        # Optional real-time Rich Live dashboard for observability.
+        # Set by ConsensusEngine when config.live_dashboard_enabled.
+        self.dashboard: Optional[Any] = None
+
+        # ── Persistent REPL (P3-B) ───────────────────────────
+        # REPLManager for long-lived Python sessions (RDKit caching, etc.)
+        # Initialized by ConsensusEngine, shutdown in finally block.
+        self.repl_manager: Optional[Any] = None
+
+        # ── Tool Approval Gate (P2-A) ────────────────────────
+        # Pre-execution safety gate for tools.
+        self.approval_gate: Optional[Any] = None
+
 
 class BaseState(ABC):
     """Abstract base for all consensus states."""

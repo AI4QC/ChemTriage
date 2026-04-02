@@ -4,6 +4,9 @@ import os
 import shutil
 import uuid
 from pathlib import Path
+from typing import Any, Optional
+
+from chemconsensus.tools.risk_classifier import ToolRiskClassifier
 
 logger = logging.getLogger(__name__)
 
@@ -18,14 +21,22 @@ class SandboxManager:
     polluting the primary workspace or the production databases.
     """
 
-    def __init__(self, root_dir: Path | None = None):
+    def __init__(self, root_dir: Path | None = None, approval_gate: Optional[Any] = None):
         if root_dir is None:
             # Predict ChemConsensus root assuming this is inside src/chemconsensus/tools/
             self.root_dir = Path(__file__).resolve().parent.parent.parent.parent
         else:
             self.root_dir = Path(root_dir).resolve()
-            
+
         self.sandboxes_dir = self.root_dir / ".chemconsensus" / "sandboxes"
+
+        # P2-A: Optional tool approval gate for pre-execution safety checks
+        self._approval_gate = approval_gate
+        self._risk_classifier = ToolRiskClassifier()
+
+        # P3-D: Precision patcher for safe file edits within sandboxes
+        from chemconsensus.tools.precision_patcher import PrecisionPatcher
+        self.patcher = PrecisionPatcher()
 
     def _get_sandbox_path(self, task_slug: str) -> Path:
         """Returns the absolute path to a specific sandbox worktree."""
@@ -81,11 +92,20 @@ class SandboxManager:
         if not sandbox_path.exists():
             raise SandboxError(f"Sandbox '{task_slug}' does not exist.")
 
+        # P2-A: Pre-execution approval gate check
+        if self._approval_gate is not None:
+            risk_level = self._risk_classifier.classify_sandbox_command(command)
+            decision = await self._approval_gate.check(
+                "sandbox_run", risk_level, {"command": command, "task_slug": task_slug},
+            )
+            if not decision.allowed:
+                raise SandboxError(f"Tool approval denied: {decision.reason}")
+
         # Completely isolate the execution environment.
         # Ensure that no production DATABASE_URL or sensitive secrets leak via env.
         env = os.environ.copy()
         
-        # Inject DUMMY safe-execution database exactly like AI assistant's "Damage Control" mitigations.
+        # Inject DUMMY safe-execution database for environment isolation.
         # This prevents the Agent's code from executing `db.drop_all()` on the main pipeline DB.
         db_path = sandbox_path / ".temp_sandbox_db.sqlite"
         env["DATABASE_URL"] = f"sqlite:///{db_path}"
@@ -117,11 +137,17 @@ class SandboxManager:
             }
             
         except asyncio.TimeoutError:
-            # Terminate the rogue script if it hangs
+            # P3-A: Use ProcessTreeKiller for robust child process cleanup
             try:
-                proc.terminate()
-            except ProcessLookupError:
-                pass
+                from chemconsensus.consensus.process_governor import ProcessTreeKiller
+                killer = ProcessTreeKiller(grace_period_s=2.0)
+                await killer.kill_tree(proc.pid)
+            except Exception:
+                # Fallback to basic terminate
+                try:
+                    proc.terminate()
+                except ProcessLookupError:
+                    pass
             raise SandboxError(f"Execution timed out after {timeout_seconds}s")
         except Exception as e:
             raise SandboxError(f"Shell execution failed: {str(e)}")
@@ -162,3 +188,36 @@ class SandboxManager:
             stderr=asyncio.subprocess.PIPE
         )
         await cleanup_proc.communicate()
+
+    # ── P3-D: Semantic file patching within sandboxes ──────────────
+
+    def patch_file(
+        self,
+        task_slug: str,
+        file_name: str,
+        old_string: str,
+        new_string: str,
+        *,
+        fuzzy: bool = True,
+    ) -> Any:
+        """Apply a precision text patch to a file within a sandbox.
+
+        Uses PrecisionPatcher for fuzzy matching instead of full file rewrites.
+        """
+        sandbox_path = self._get_sandbox_path(task_slug)
+        if not sandbox_path.exists():
+            raise SandboxError(f"Sandbox '{task_slug}' does not exist.")
+        target = sandbox_path / file_name
+        if not target.exists():
+            raise SandboxError(f"File '{file_name}' not found in sandbox '{task_slug}'.")
+        return self.patcher.patch_text(target, old_string, new_string, fuzzy=fuzzy)
+
+    def patch_json(self, task_slug: str, file_name: str, json_path: str, new_value: Any) -> Any:
+        """Apply a JSON path patch to a file within a sandbox."""
+        sandbox_path = self._get_sandbox_path(task_slug)
+        if not sandbox_path.exists():
+            raise SandboxError(f"Sandbox '{task_slug}' does not exist.")
+        target = sandbox_path / file_name
+        if not target.exists():
+            raise SandboxError(f"File '{file_name}' not found in sandbox '{task_slug}'.")
+        return self.patcher.patch_json(target, json_path, new_value)
