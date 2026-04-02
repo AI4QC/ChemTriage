@@ -91,6 +91,9 @@ class ReviewState(BaseState):
 
             # ── Task-Classified Scheduling (Coordinator Phase 2) ──
             from chemconsensus.consensus.coordinator import TaskScheduler, TaskCategory
+            from chemconsensus.consensus.task_engine import (
+                AsyncTaskEngine, pubchem_batch_prefetch, literature_mining_task,
+            )
 
             plan = state_context.plan
             assert plan is not None, "Plan must be generated before ReviewState"
@@ -106,18 +109,42 @@ class ReviewState(BaseState):
             s_iterations = 1 if is_fast_path else protocol_context.config.monte_carlo_iterations
             s_engine = "heuristic" if is_fast_path else engine_override
 
-            # ── Phase A: READ tasks (parallel) — data fetching ──
+            # ── Early-submit long-running I/O via AsyncTaskEngine ──
+            # The engine is persisted on StateContext so tasks submitted in
+            # one round can be collected in a later round.
+            if state_context.task_engine is None:
+                state_context.task_engine = AsyncTaskEngine(max_concurrent=8)
+            task_engine = state_context.task_engine
+
+            reagent_names = [r.name for r in plan.all_reagents]
+            prefetch_handle = None
+            if state_context.reagent_cache and reagent_names:
+                prefetch_handle = pubchem_batch_prefetch(
+                    reagent_names, task_engine,
+                    cache=state_context.reagent_cache,
+                    batch_size=5, timeout=180.0,
+                )
+                await protocol_context.log(
+                    f"  [TaskEngine] Submitted pubchem_prefetch ({len(reagent_names)} reagents)",
+                    style="dim",
+                )
+
+            lit_handle = literature_mining_task(
+                plan, protocol_context.config, task_engine, timeout=60.0,
+            )
+            await protocol_context.log(
+                "  [TaskEngine] Submitted literature_mining", style="dim",
+            )
+
+            # ── Phase A: READ tasks (parallel) — calibration + simulation ──
+            # PubChem prefetch and literature mining are already running via
+            # the task engine above; only calibration and simulation go
+            # through the TaskScheduler.
             read_scheduler = TaskScheduler(log_fn=protocol_context.log)
 
             # Calibration
             read_scheduler.add("calibration", TaskCategory.READ,
                 lambda: protocol_context.calibrator.arun(plan, model=state_context.tier_model))
-
-            # Reagent cache prefetch
-            reagent_names = [r.name for r in plan.all_reagents]
-            if state_context.reagent_cache:
-                read_scheduler.add("reagent_prefetch", TaskCategory.READ,
-                    lambda: asyncio.to_thread(state_context.reagent_cache.prefetch, reagent_names))
 
             # Simulation (READ — pure computation, no mutation)
             async def _run_simulation():
@@ -139,15 +166,7 @@ class ReviewState(BaseState):
 
             read_scheduler.add("simulation", TaskCategory.READ, _run_simulation)
 
-            # Literature mining
-            async def _mine_literature():
-                from chemconsensus.tools.literature_miner import LiteratureMiner
-                miner = LiteratureMiner(protocol_context.config)
-                return await miner.mine_for_plan(plan)
-
-            read_scheduler.add("literature_mining", TaskCategory.READ, _mine_literature)
-
-            await protocol_context.log("  [Scheduler] Dispatching READ phase (calibration + simulation + literature + prefetch)...", style="dim")
+            await protocol_context.log("  [Scheduler] Dispatching READ phase (calibration + simulation)...", style="dim")
             read_results = await read_scheduler.execute()
 
             # Unpack READ results
@@ -158,8 +177,6 @@ class ReviewState(BaseState):
                 _sim_results, state_context.trajectory, state_context.physics_confidence = sim_data
             else:
                 state_context.trajectory, state_context.physics_confidence = [], None
-
-            state_context.experimental_priors = read_results.get("literature_mining")
 
             # Check for simulation failure (critical — abort if needed)
             sim_task = next((t for t in read_scheduler._tasks if t.name == "simulation"), None)
@@ -173,6 +190,45 @@ class ReviewState(BaseState):
                         f"  [Scheduler] {task_info['name']} skipped: {task_info['error']}",
                         style="dim",
                     )
+
+            # ── Collect AsyncTaskEngine results (submitted earlier) ──
+            # By now, calibration + simulation have completed, giving the
+            # I/O tasks maximum overlap time.
+            if prefetch_handle:
+                try:
+                    await task_engine.wait(prefetch_handle.task_id, timeout=120.0)
+                    await protocol_context.log(
+                        f"  [TaskEngine] pubchem_prefetch complete "
+                        f"({prefetch_handle.progress.completed}/{prefetch_handle.progress.total})",
+                        style="dim",
+                    )
+                except Exception as pf_exc:
+                    logger.warning("PubChem prefetch task failed: %s", pf_exc)
+                    await protocol_context.log(
+                        f"  [TaskEngine] pubchem_prefetch skipped: {pf_exc}",
+                        style="dim",
+                    )
+
+            try:
+                state_context.experimental_priors = await task_engine.wait(
+                    lit_handle.task_id, timeout=60.0,
+                )
+            except Exception as lit_exc:
+                logger.warning("Literature mining task failed: %s", lit_exc)
+                state_context.experimental_priors = None
+                await protocol_context.log(
+                    f"  [TaskEngine] literature_mining skipped: {lit_exc}",
+                    style="dim",
+                )
+
+            # Log task engine summary for observability
+            for ts in task_engine.get_summary():
+                logger.debug(
+                    "TaskEngine: %s status=%s elapsed=%.1fs progress=%s%%",
+                    ts["name"], ts["status"], ts["elapsed_s"], ts["progress_pct"],
+                )
+            # Clean only terminal tasks; engine persists for future rounds
+            task_engine.cleanup()
 
             # ── Phase B: WRITE task (serial) — committee review ──
             prev_reasoning = None
