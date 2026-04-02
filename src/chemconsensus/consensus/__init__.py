@@ -13,3 +13,12 @@ from chemconsensus.consensus.auto_compact import (  # noqa: F401
     micro_compact,
     context_collapse,
 )
+from chemconsensus.consensus.task_engine import (  # noqa: F401
+    AsyncTaskEngine,
+    TaskStatus,
+    TaskHandle,
+    TaskProgress,
+    ProgressReporter,
+    pubchem_batch_prefetch,
+    literature_mining_task,
+)
