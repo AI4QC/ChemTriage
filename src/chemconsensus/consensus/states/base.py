@@ -104,6 +104,12 @@ class StateContext:
         # ── Auto-Compact ───────────────────────────────────────
         self.round_digests: list[Any] = []
 
+        # ── Async Task Engine ──────────────────────────────────
+        # Persisted across rounds so long-running I/O tasks (PubChem
+        # crawls, literature mining) can be submitted in one round
+        # and collected in a later round.
+        self.task_engine: Optional[Any] = None
+
 
 class BaseState(ABC):
     """Abstract base for all consensus states."""
