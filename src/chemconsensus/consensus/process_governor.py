@@ -1,7 +1,7 @@
 """Background Process Governance (P3-A).
 
-Borrowed from AI assistant's ``LocalShellTask.tsx`` stall watchdog,
-``ShellCommand.ts`` auto-backgrounding, and ``killShellTasks.ts``
+Implements process monitoring and governance patterns, including 
+a stall watchdog, auto-backgrounding for long-running commands, and 
 process tree cleanup.
 
 Provides:
@@ -26,9 +26,8 @@ class StallDetector:
     """Monitors task progress and detects stalls.
 
     A task is considered stalled if its progress counter has not advanced
-    for ``threshold_s`` seconds. Based on AI assistant's
-    ``startStallWatchdog()`` which checks output growth every 5 seconds
-    and fires a notification after 45 seconds of no growth.
+    for ``threshold_s`` seconds. The watchdog checks output growth every 
+    5 seconds and fires a notification after 45 seconds of no growth.
     """
 
     def __init__(
@@ -80,9 +79,8 @@ class StallDetector:
 class ProcessTreeKiller:
     """Kills a process and all its descendant processes.
 
-    Inspired by AI assistant's ``treeKill`` utility which ensures no orphan
-    processes survive after task cancellation. Sends SIGTERM first, then
-    SIGKILL after a grace period.
+    Ensures no orphan processes survive after task cancellation. 
+    Sends SIGTERM first, then SIGKILL after a grace period.
     """
 
     def __init__(self, grace_period_s: float = 3.0) -> None:
@@ -148,8 +146,8 @@ class ProcessTreeKiller:
 class AutoBackgrounder:
     """Promotes long-running tasks to background execution.
 
-    Based on AI assistant's ``ASSISTANT_BLOCKING_BUDGET_MS = 15_000``
-    which auto-backgrounds tasks after 15 seconds of blocking.
+    Auto-backgrounds tasks after a specified blocking budget (default 15s)
+    is exceeded.
     """
 
     budget_ms: int = 15000

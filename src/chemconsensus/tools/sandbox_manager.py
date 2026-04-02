@@ -105,7 +105,7 @@ class SandboxManager:
         # Ensure that no production DATABASE_URL or sensitive secrets leak via env.
         env = os.environ.copy()
         
-        # Inject DUMMY safe-execution database exactly like AI assistant's "Damage Control" mitigations.
+        # Inject DUMMY safe-execution database for environment isolation.
         # This prevents the Agent's code from executing `db.drop_all()` on the main pipeline DB.
         db_path = sandbox_path / ".temp_sandbox_db.sqlite"
         env["DATABASE_URL"] = f"sqlite:///{db_path}"

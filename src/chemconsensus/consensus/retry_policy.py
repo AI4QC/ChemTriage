@@ -1,7 +1,6 @@
 """Auto-Diagnostics & Self-Repair (P2-B).
 
-Borrowed from AI assistant's ``LSPDiagnosticRegistry`` and
-``PostToolUseFailureHookInput`` patterns: tool-call-level retry with
+Implements diagnostic and self-repair patterns: tool-call-level retry with
 exponential backoff plus a bounded diagnostic registry that records
 failures for injection into subsequent LLM prompts.
 
@@ -71,8 +70,8 @@ class DiagnosticRegistry:
     Records recent failures and provides formatted output suitable for
     injection into LLM prompts so agents can learn from prior errors.
 
-    Inspired by AI assistant's ``LSPDiagnosticRegistry`` which uses an
-    LRU cache (max 500 files) for cross-turn deduplication.
+    Uses an LRU cache (max 500 entries) for cross-turn error tracking 
+    and deduplication.
     """
 
     def __init__(self, max_entries: int = 500) -> None:

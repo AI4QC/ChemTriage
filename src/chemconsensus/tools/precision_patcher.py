@@ -1,6 +1,6 @@
 """Semantic File Patching (P3-D).
 
-Borrowed from AI assistant's ``FileEditTool/utils.ts``:
+Implements semantic file patching with the following features:
 - Exact string matching with fuzzy fallback (quote normalization, whitespace)
 - JSON/YAML path-based edits
 - Conflict detection for ambiguous matches
@@ -162,7 +162,7 @@ class PrecisionPatcher:
     ) -> PatchResult:
         """Replace a text substring in a file.
 
-        Uses AI assistant's matching algorithm:
+        Uses a multi-stage matching algorithm:
         1. Exact match (fast path)
         2. Quote normalization (curly → straight)
         3. Whitespace normalization (trailing spaces)
@@ -214,7 +214,7 @@ class PrecisionPatcher:
     def _find_actual_string(self, content: str, target: str, *, fuzzy: bool = True) -> str | None:
         """Find the actual string in content, with optional fuzzy matching.
 
-        Algorithm from AI assistant's ``findActualString()`` in FileEditTool/utils.ts.
+        Algorithm stages:
         """
         # Step 1: Exact match
         if target in content:

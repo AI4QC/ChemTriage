@@ -1,6 +1,6 @@
 """Real-time consensus monitoring dashboard using Rich Live.
 
-Borrowed from AI assistant's React Ink streaming TUI concept, adapted for
+Inspired by modern streaming terminal UI concepts, adapted for
 Python using Rich's Live display, Layout, and Progress widgets.
 
 Usage::

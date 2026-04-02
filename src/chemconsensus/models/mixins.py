@@ -1,6 +1,6 @@
 """Pydantic mixins for enforced Chain-of-Thought contracts.
 
-Borrowed from AI assistant's tool schema pattern: by placing a required
+Implements a structured tool schema pattern: by placing a required
 ``reasoning`` field as the FIRST property in the JSON schema, the LLM is
 forced to articulate its thought process before emitting structured output.
 This significantly reduces hallucination in safety-critical chemical

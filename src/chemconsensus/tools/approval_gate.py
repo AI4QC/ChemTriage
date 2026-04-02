@@ -1,6 +1,6 @@
 """Human-in-the-Loop Tool Approval Gate (P2-A).
 
-Borrowed from AI assistant's multi-layer permission system: tools declare a
+Implements a multi-layer permission system: tools declare a
 risk level, and a gate intercepts calls based on an ``ApprovalMode`` policy.
 
 Modes:

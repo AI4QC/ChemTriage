@@ -1,7 +1,6 @@
 """Prompt Caching State Machine (P2-C).
 
-Borrowed from AI assistant's ``splitSysPromptPrefix()`` and
-``getCacheControl()`` patterns: maximize API-level prompt cache hits by
+Implements prompt structure patterns to maximize API-level prompt cache hits by
 separating system prompts into a frozen prefix (cacheable) and a dynamic
 suffix (per-request priors, trajectory data).
 
@@ -42,7 +41,7 @@ _CACHE_TTL_SECONDS = 300.0
 class PromptCacheManager:
     """Manages prompt construction for optimal API cache utilization.
 
-    The key insight from AI assistant: by keeping the system prompt prefix
+    The core strategy: by keeping the system prompt prefix
     byte-identical across requests, the API can cache the KV computation
     for that prefix. This manager:
 

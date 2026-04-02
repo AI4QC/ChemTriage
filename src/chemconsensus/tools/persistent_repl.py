@@ -1,7 +1,7 @@
 """Persistent REPL Sessions (P3-B).
 
-Borrowed from AI assistant's ``ShellCommand`` and ``LocalShellTask``
-patterns: long-lived Python interpreter processes that retain state
+Implements persistent execution patterns: long-lived Python interpreter 
+processes that retain state
 across multiple ``execute()`` calls, enabling exploratory chemistry
 computation (RDKit molecule caching, iterative descriptor computation).
 
@@ -180,8 +180,7 @@ class REPLSession:
 class REPLManager:
     """Manages named REPL sessions with auto-cleanup.
 
-    Based on AI assistant's task management patterns — sessions persist
-    across consensus rounds via ``StateContext``.
+    Sessions persist across consensus rounds via ``StateContext``.
     """
 
     def __init__(self, max_sessions: int = 5) -> None:

@@ -1,7 +1,7 @@
 """Tool Risk Classifier (P2-A).
 
-Static and pattern-based risk classification for tool calls, inspired by
-AI assistant's ``bashSecurity.ts`` AST-based command validation.
+Static and pattern-based risk classification for tool calls, utilizing
+AST-style command validation rules.
 
 The classifier provides:
   - A static risk map for known tools
