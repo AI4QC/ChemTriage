@@ -221,33 +221,49 @@ class CommitteeOrchestrator:
                     for label, agent in agents
                 ]
                 partitioner = ConcurrencyPartitioner()
-                completed_calls = await asyncio.wait_for(
-                    partitioner.execute(agent_calls),
-                    timeout=agent_timeout_s,
-                )
+                batches = partitioner.partition(agent_calls)
                 reports: list[SafetyReport] = []
-                for call in completed_calls:
-                    if call.error:
-                        logger.warning("Agent %s failed: %s", call.agent_key, call.error)
-                        reports.append(SafetyReport(
-                            agent_name=call.agent_key,
-                            overall_risk=RiskLevel.HIGH,
-                            issues=[SafetyIssue(
-                                description=f"Agent {call.agent_key} failed: {call.error}",
-                                risk_level=RiskLevel.HIGH,
-                                recommendation="Manual review required for this domain.",
-                            )],
-                            is_safe=False,
-                            summary=f"Agent failed: {call.error}",
-                        ))
-                    elif call.result is not None:
-                        reports.append(call.result)
-                        if getattr(call.result, "emergency_shutdown_triggered", False) is True:
-                            await self.log(f"🚨 EMERGENCY INTERRUPT TRIGGERED BY {call.result.agent_name.upper()} 🚨", style="red bold blink")
-                            await self.iot_orchestrator.kill_switch_hub.execute(ActionDirective(
-                                tag=ActionTag.ABORT,
-                                reasoning=f"Sentinel Shutdown: {call.result.agent_name} detected {call.result.summary}"
+                emergency_triggered = False
+
+                for batch in batches:
+                    if emergency_triggered:
+                        break
+                    if batch.parallel and len(batch.calls) > 1:
+                        await asyncio.wait_for(
+                            partitioner._run_parallel(batch),
+                            timeout=agent_timeout_s,
+                        )
+                    else:
+                        await asyncio.wait_for(
+                            partitioner._run_serial(batch),
+                            timeout=agent_timeout_s,
+                        )
+
+                    # Check results after each batch — emergency shutdown
+                    # must not wait for subsequent batches.
+                    for call in batch.calls:
+                        if call.error:
+                            logger.warning("Agent %s failed: %s", call.agent_key, call.error)
+                            reports.append(SafetyReport(
+                                agent_name=call.agent_key,
+                                overall_risk=RiskLevel.HIGH,
+                                issues=[SafetyIssue(
+                                    description=f"Agent {call.agent_key} failed: {call.error}",
+                                    risk_level=RiskLevel.HIGH,
+                                    recommendation="Manual review required for this domain.",
+                                )],
+                                is_safe=False,
+                                summary=f"Agent failed: {call.error}",
                             ))
+                        elif call.result is not None:
+                            reports.append(call.result)
+                            if getattr(call.result, "emergency_shutdown_triggered", False) is True:
+                                await self.log(f"🚨 EMERGENCY INTERRUPT TRIGGERED BY {call.result.agent_name.upper()} 🚨", style="red bold blink")
+                                await self.iot_orchestrator.kill_switch_hub.execute(ActionDirective(
+                                    tag=ActionTag.ABORT,
+                                    reasoning=f"Sentinel Shutdown: {call.result.agent_name} detected {call.result.summary}"
+                                ))
+                                emergency_triggered = True
             except asyncio.TimeoutError:
                 logger.warning("Committee review: agents exceeded the %ss deadline.", agent_timeout_s)
                 reports = [SafetyReport(

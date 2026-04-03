@@ -166,8 +166,26 @@ class SandboxManager:
                     proc.terminate()
                 except ProcessLookupError:
                     pass
+            # Notify post-hooks of timeout for audit trail
+            try:
+                await hook_registry.run_post_hooks(
+                    "sandbox_run",
+                    {"command": command, "task_slug": task_slug},
+                    tool_output={"error": "timeout", "timeout_seconds": timeout_seconds},
+                )
+            except Exception:
+                pass
             raise SandboxError(f"Execution timed out after {timeout_seconds}s")
         except Exception as e:
+            # Notify post-hooks of failure for audit trail
+            try:
+                await hook_registry.run_post_hooks(
+                    "sandbox_run",
+                    {"command": command, "task_slug": task_slug},
+                    tool_output={"error": str(e)},
+                )
+            except Exception:
+                pass
             raise SandboxError(f"Shell execution failed: {str(e)}")
 
     async def teardown_sandbox(self, task_slug: str, force: bool = True) -> None:
