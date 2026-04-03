@@ -20,6 +20,20 @@ class ReviewState(BaseState):
             span.set_attribute("round", state_context.round_num)
             await protocol_context.log(f"Phase 2: Safety Committee Review (Round {state_context.round_num})", style="bold cyan")
 
+        # ── Micro-compaction: incremental cleanup of large tool results ──
+        if state_context.round_num > 1 and getattr(protocol_context.config, "micro_compact_enabled", True):
+            try:
+                from chemconsensus.consensus.micro_compact import run_micro_compact
+                mc_result = run_micro_compact(state_context)
+                if mc_result.fields_compacted:
+                    await protocol_context.log(
+                        f"  [MicroCompact] {mc_result.tokens_before}→{mc_result.tokens_after} tokens "
+                        f"({', '.join(mc_result.fields_compacted)})",
+                        style="dim",
+                    )
+            except Exception as mc_exc:
+                logger.debug("Micro-compact skipped: %s", mc_exc)
+
         # ── Pre-review context pressure check (proactive, not just between rounds) ──
         if getattr(protocol_context.config, "auto_compact_enabled", False) and state_context.round_num > 1:
             try:
@@ -231,6 +245,14 @@ class ReviewState(BaseState):
             task_engine.cleanup()
 
             # ── Phase B: WRITE task (serial) — committee review ──
+            # Start agent summariser tracking for active committee members
+            if state_context.agent_summariser is not None and getattr(protocol_context.config, "agent_summariser_enabled", True):
+                try:
+                    for agent in protocol_context.safety_committee:
+                        state_context.agent_summariser.start_tracking(agent.agent_key)
+                except Exception:
+                    pass  # Non-critical
+
             prev_reasoning = None
             if state_context.round_num > 1 and state_context.decision_result:
                 prev_reasoning = state_context.decision_result.arbiter_reasoning
@@ -305,6 +327,15 @@ class ReviewState(BaseState):
                     state_context.reports = cross_result
 
             state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
+
+            # Stop agent summariser tracking and push final summaries to dashboard
+            if state_context.agent_summariser is not None:
+                try:
+                    summaries = state_context.agent_summariser.get_all_summaries()
+                    for agent_key in list(summaries):
+                        state_context.agent_summariser.stop_tracking(agent_key)
+                except Exception:
+                    pass
 
             # P1-B: Update dashboard with review completion
             if state_context.dashboard is not None:

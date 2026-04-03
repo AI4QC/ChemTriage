@@ -197,6 +197,31 @@ class Config:
     rag_reranking_enabled: bool = False
     rag_synonym_expansion: bool = True
 
+    # Micro-Compaction: incremental trimming of large tool results between rounds
+    micro_compact_enabled: bool = True
+
+    # Memory Extraction: post-consensus safety knowledge extraction to RAG
+    memory_extraction_enabled: bool = True
+
+    # Tool Hooks: pre/post execution hook system for sandbox commands
+    tool_hooks_enabled: bool = True
+
+    # Concurrency Partitioning: auto-classify agents as read-only vs mutating
+    concurrency_partition_enabled: bool = True
+
+    # Agent Summariser: periodic 3-5 word status labels for dashboard
+    agent_summariser_enabled: bool = True
+    agent_summariser_interval_s: float = 30.0
+
+    # Magic Docs: auto-update files marked with MAGIC DOC headers
+    magic_docs_enabled: bool = True
+
+    # Forked Agent: cache-sharing sub-agent pattern for parallel sub-queries
+    forked_agent_enabled: bool = True
+
+    # Post-Compact Cleanup: cache invalidation after compaction events
+    post_compact_cleanup_enabled: bool = True
+
     def __post_init__(self):
         # 1. Initialize PhysicsManager (Singleton)
         from chemconsensus.tools.physics_manager import PhysicsManager
@@ -314,6 +339,16 @@ class Config:
             compact_blocking_threshold=float(os.getenv("COMPACT_BLOCKING_THRESHOLD", "0.95")),
             compact_circuit_breaker_max=int(os.getenv("COMPACT_CIRCUIT_BREAKER_MAX", "3")),
             plugins_crawlers_dir=os.getenv("PLUGINS_CRAWLERS_DIR", "plugins/crawlers"),
+            # Advanced consensus patterns
+            micro_compact_enabled=os.getenv("MICRO_COMPACT_ENABLED", "true").lower() == "true",
+            memory_extraction_enabled=os.getenv("MEMORY_EXTRACTION_ENABLED", "true").lower() == "true",
+            tool_hooks_enabled=os.getenv("TOOL_HOOKS_ENABLED", "true").lower() == "true",
+            concurrency_partition_enabled=os.getenv("CONCURRENCY_PARTITION_ENABLED", "true").lower() == "true",
+            agent_summariser_enabled=os.getenv("AGENT_SUMMARISER_ENABLED", "true").lower() == "true",
+            agent_summariser_interval_s=float(os.getenv("AGENT_SUMMARISER_INTERVAL_S", "30.0")),
+            magic_docs_enabled=os.getenv("MAGIC_DOCS_ENABLED", "true").lower() == "true",
+            forked_agent_enabled=os.getenv("FORKED_AGENT_ENABLED", "true").lower() == "true",
+            post_compact_cleanup_enabled=os.getenv("POST_COMPACT_CLEANUP_ENABLED", "true").lower() == "true",
         )
     
     @property

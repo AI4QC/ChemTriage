@@ -124,6 +124,10 @@ class StateContext:
         # Pre-execution safety gate for tools.
         self.approval_gate: Optional[Any] = None
 
+        # ── Agent Summariser ─────────────────────────────────
+        # Periodic 3-5 word status labels for dashboard display.
+        self.agent_summariser: Optional[Any] = None
+
 
 class BaseState(ABC):
     """Abstract base for all consensus states."""

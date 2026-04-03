@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from chemconsensus.tools.risk_classifier import ToolRiskClassifier
+from chemconsensus.tools.tool_hooks import get_hook_registry
 
 logger = logging.getLogger(__name__)
 
@@ -101,6 +102,14 @@ class SandboxManager:
             if not decision.allowed:
                 raise SandboxError(f"Tool approval denied: {decision.reason}")
 
+        # Pre-execution hooks
+        hook_registry = get_hook_registry()
+        pre_result = await hook_registry.run_pre_hooks(
+            "sandbox_run", {"command": command, "task_slug": task_slug},
+        )
+        if pre_result.blocked:
+            raise SandboxError(f"Pre-hook blocked execution: {pre_result.reason}")
+
         # Completely isolate the execution environment.
         # Ensure that no production DATABASE_URL or sensitive secrets leak via env.
         env = os.environ.copy()
@@ -129,13 +138,22 @@ class SandboxManager:
                 timeout=timeout_seconds
             )
             
-            return {
+            result = {
                 "exit_code": proc.returncode if proc.returncode is not None else -1,
                 "stdout": stdout.decode("utf-8"),
                 "stderr": stderr.decode("utf-8"),
                 "sandbox_db_injected": env["DATABASE_URL"]
             }
-            
+
+            # Post-execution hooks
+            await hook_registry.run_post_hooks(
+                "sandbox_run",
+                {"command": command, "task_slug": task_slug},
+                tool_output=result,
+            )
+
+            return result
+
         except asyncio.TimeoutError:
             # P3-A: Use ProcessTreeKiller for robust child process cleanup
             try:
@@ -148,8 +166,26 @@ class SandboxManager:
                     proc.terminate()
                 except ProcessLookupError:
                     pass
+            # Notify post-hooks of timeout for audit trail
+            try:
+                await hook_registry.run_post_hooks(
+                    "sandbox_run",
+                    {"command": command, "task_slug": task_slug},
+                    tool_output={"error": "timeout", "timeout_seconds": timeout_seconds},
+                )
+            except Exception:
+                pass
             raise SandboxError(f"Execution timed out after {timeout_seconds}s")
         except Exception as e:
+            # Notify post-hooks of failure for audit trail
+            try:
+                await hook_registry.run_post_hooks(
+                    "sandbox_run",
+                    {"command": command, "task_slug": task_slug},
+                    tool_output={"error": str(e)},
+                )
+            except Exception:
+                pass
             raise SandboxError(f"Shell execution failed: {str(e)}")
 
     async def teardown_sandbox(self, task_slug: str, force: bool = True) -> None:

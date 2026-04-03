@@ -89,6 +89,18 @@ class RevisionState(BaseState):
                             f"Layers: {', '.join(result.layers_applied)}.",
                             style="green",
                         )
+                        # Post-compact cleanup: invalidate stale caches
+                        if getattr(protocol_context.config, "post_compact_cleanup_enabled", True):
+                            try:
+                                from chemconsensus.consensus.post_compact_cleanup import run_post_compact_cleanup
+                                cleaned = run_post_compact_cleanup(state_context, is_full_compact=True)
+                                if cleaned:
+                                    await protocol_context.log(
+                                        f"[PostCompact] Cleared: {', '.join(cleaned)}",
+                                        style="dim",
+                                    )
+                            except Exception:
+                                pass
                     elif level == AlertLevel.WARNING:
                         await protocol_context.log(
                             "[AutoCompact] Context pressure at WARNING level — monitoring.",

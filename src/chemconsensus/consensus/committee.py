@@ -198,41 +198,106 @@ class CommitteeOrchestrator:
 
         if parallel:
             console.print("  [dim]Running committee in parallel (Interrupt-aware)...[/dim]")
-            tasks = [_run_agent(label, agent) for label, agent in agents]
 
             try:
-                agent_timeout_s: float = self.config.physics_engine.get(
+                agent_timeout_s = float(self.config.physics_engine.get(
                     "protocol_parameters", {}
-                ).get("agent_timeout_s", 120)
-            except (AttributeError, TypeError):
-                agent_timeout_s = 120
+                ).get("agent_timeout_s", 120))
+            except (AttributeError, TypeError, ValueError):
+                agent_timeout_s = 120.0
 
-            reports: list[SafetyReport] = []
-            for completed_task in asyncio.as_completed(tasks, timeout=agent_timeout_s):
-                try:
-                    report = await completed_task
-                except asyncio.TimeoutError:
-                    logger.warning(f"Committee review: one or more agents exceeded the {agent_timeout_s}s deadline.")
-                    reports.append(SafetyReport(
-                        agent_name="TimedOutAgent",
-                        overall_risk=RiskLevel.HIGH,
-                        issues=[SafetyIssue(
-                            description=f"Agent timed out after {agent_timeout_s}s. Its safety assessment is UNAVAILABLE.",
-                            risk_level=RiskLevel.HIGH,
-                            recommendation="Manual review required for the timed-out domain.",
-                        )],
-                        is_safe=False,
-                        summary=f"Agent exceeded {agent_timeout_s}s timeout deadline.",
-                    ))
-                    continue
-                reports.append(report)
+            # Concurrency Partitioning: batch read-only agents for parallel
+            # execution; mutating agents force a serial barrier.
+            try:
+                from chemconsensus.consensus.concurrency_partition import (
+                    ConcurrencyPartitioner, AgentCall, classify_agent,
+                )
+                agent_calls = [
+                    AgentCall(
+                        agent_key=agent.agent_key,
+                        coro_factory=lambda l=label, a=agent: _run_agent(l, a),
+                        is_read_only=classify_agent(agent.agent_key),
+                    )
+                    for label, agent in agents
+                ]
+                partitioner = ConcurrencyPartitioner()
+                batches = partitioner.partition(agent_calls)
+                reports: list[SafetyReport] = []
+                emergency_triggered = False
 
-                if getattr(report, "emergency_shutdown_triggered", False) is True:
-                    await self.log(f"🚨 EMERGENCY INTERRUPT TRIGGERED BY {report.agent_name.upper()} 🚨", style="red bold blink")
-                    await self.iot_orchestrator.kill_switch_hub.execute(ActionDirective(
-                        tag=ActionTag.ABORT,
-                        reasoning=f"Sentinel Shutdown: {report.agent_name} detected {report.summary}"
-                    ))
+                for batch in batches:
+                    if emergency_triggered:
+                        break
+                    if batch.parallel and len(batch.calls) > 1:
+                        await asyncio.wait_for(
+                            partitioner._run_parallel(batch),
+                            timeout=agent_timeout_s,
+                        )
+                    else:
+                        await asyncio.wait_for(
+                            partitioner._run_serial(batch),
+                            timeout=agent_timeout_s,
+                        )
+
+                    # Check results after each batch — emergency shutdown
+                    # must not wait for subsequent batches.
+                    for call in batch.calls:
+                        if call.error:
+                            logger.warning("Agent %s failed: %s", call.agent_key, call.error)
+                            reports.append(SafetyReport(
+                                agent_name=call.agent_key,
+                                overall_risk=RiskLevel.HIGH,
+                                issues=[SafetyIssue(
+                                    description=f"Agent {call.agent_key} failed: {call.error}",
+                                    risk_level=RiskLevel.HIGH,
+                                    recommendation="Manual review required for this domain.",
+                                )],
+                                is_safe=False,
+                                summary=f"Agent failed: {call.error}",
+                            ))
+                        elif call.result is not None:
+                            reports.append(call.result)
+                            if getattr(call.result, "emergency_shutdown_triggered", False) is True:
+                                await self.log(f"🚨 EMERGENCY INTERRUPT TRIGGERED BY {call.result.agent_name.upper()} 🚨", style="red bold blink")
+                                await self.iot_orchestrator.kill_switch_hub.execute(ActionDirective(
+                                    tag=ActionTag.ABORT,
+                                    reasoning=f"Sentinel Shutdown: {call.result.agent_name} detected {call.result.summary}"
+                                ))
+                                emergency_triggered = True
+            except asyncio.TimeoutError:
+                logger.warning("Committee review: agents exceeded the %ss deadline.", agent_timeout_s)
+                reports = [SafetyReport(
+                    agent_name="TimedOutAgent",
+                    overall_risk=RiskLevel.HIGH,
+                    issues=[SafetyIssue(
+                        description=f"Committee timed out after {agent_timeout_s}s.",
+                        risk_level=RiskLevel.HIGH,
+                        recommendation="Manual review required for timed-out domains.",
+                    )],
+                    is_safe=False,
+                    summary=f"Committee exceeded {agent_timeout_s}s timeout deadline.",
+                )]
+            except ImportError:
+                # Fallback: run all agents concurrently without partitioning
+                tasks = [_run_agent(label, agent) for label, agent in agents]
+                reports = []
+                for completed_task in asyncio.as_completed(tasks, timeout=agent_timeout_s):
+                    try:
+                        report = await completed_task
+                    except asyncio.TimeoutError:
+                        reports.append(SafetyReport(
+                            agent_name="TimedOutAgent",
+                            overall_risk=RiskLevel.HIGH,
+                            issues=[SafetyIssue(
+                                description=f"Agent timed out after {agent_timeout_s}s.",
+                                risk_level=RiskLevel.HIGH,
+                                recommendation="Manual review required.",
+                            )],
+                            is_safe=False,
+                            summary=f"Agent exceeded {agent_timeout_s}s timeout.",
+                        ))
+                        continue
+                    reports.append(report)
 
             return reports + skipped_reports
         else:
