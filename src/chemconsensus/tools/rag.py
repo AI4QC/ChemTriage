@@ -833,6 +833,31 @@ def reranked_query(
     return all_snippets[:n_results]
 
 
+def add_safety_fact(
+    fact: str,
+    source_tag: str = "auto_extracted",
+    category: str = "regulation",
+) -> None:
+    """Add a single safety fact string to the safety_guidelines collection.
+
+    Used by the memory extractor to persist discovered safety knowledge.
+    """
+    if not fact or not fact.strip():
+        return
+
+    try:
+        import hashlib
+        collection = _get_safety_collection()
+        doc_id = hashlib.sha256(fact.encode()).hexdigest()[:16]
+        collection.upsert(
+            ids=[f"fact_{doc_id}"],
+            documents=[fact],
+            metadatas=[{"source": source_tag, "category": category, "type": "extracted_fact"}],
+        )
+    except Exception as exc:
+        logger.warning("Failed to add safety fact: %s", exc)
+
+
 def add_document(
     path: str,
     source_tag: str | None = None,
