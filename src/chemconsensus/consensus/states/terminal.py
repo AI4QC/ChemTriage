@@ -49,7 +49,48 @@ class SuccessState(BaseState):
             cache_instance.set_result(state_context.plan, state_context.environment, state_context.decision_result)
 
         protocol_context._display_decision(state_context.decision_result.decision, state_context.decision_result.arbiter_reasoning)
+
+        # ── Background: extract safety knowledge and update magic docs ──
+        if not protocol_context.demo_mode:
+            try:
+                import asyncio
+                asyncio.get_event_loop().create_task(
+                    _run_post_consensus_background(state_context, protocol_context.config)
+                )
+            except Exception:
+                pass
+
         return ConsensusState.SUCCESS
+
+
+async def _run_post_consensus_background(state_context: Any, config: Any) -> None:
+    """Background task: memory extraction + magic docs update after consensus."""
+    # Memory extraction
+    if getattr(config, "memory_extraction_enabled", True):
+        try:
+            from chemconsensus.consensus.memory_extractor import (
+                extract_safety_knowledge, persist_extracted_knowledge,
+            )
+            facts = await extract_safety_knowledge(state_context, config)
+            if facts:
+                persisted = await persist_extracted_knowledge(facts)
+                logger.info("Extracted %d safety facts, persisted %d", len(facts), persisted)
+        except Exception as exc:
+            logger.debug("Memory extraction failed: %s", exc)
+
+    # Magic docs update
+    if getattr(config, "magic_docs_enabled", True):
+        try:
+            from chemconsensus.tools.magic_docs import MagicDocManager
+            manager = MagicDocManager()
+            updated = await manager.update_all(
+                state_context, config,
+                round_num=getattr(state_context, "round_num", 0),
+            )
+            if updated:
+                logger.info("Updated %d magic docs", updated)
+        except Exception as exc:
+            logger.debug("Magic docs update failed: %s", exc)
 
 
 class EscalationState(BaseState):
