@@ -3,191 +3,390 @@
 **A Multi-Agent Adversarial Framework for Safety Alignment in Autonomous Chemical Synthesis**
 **面向自主化学合成的多智能体对抗式安全对齐框架**
 
----
-
-## 🧪 For Chemists & Lab Managers
-
-ChemConsensus is built to be used by scientists. We have provided detailed, non-technical guides to help you manage your lab safely:
-
-- [**🧪 Chemist's Guide**](CHEMIST_GUIDE.md): Start here. Learn how the AI committee works, how to read your safety reports, and what the "Digital Twin" means for your experiments.
-- [**🛡️ Safety Mandate**](SAFETY_MANDATE.md): Essential reading for deployment. Explains the multi-layered defense-in-depth architecture and hardware kill-switches.
-- [**👑 Governance & Policy**](docs/GOVERNANCE_EXPLAINER.md): For Lab Managers. Explains how to set safety thresholds and audit the system's "Absolute Zero" configuration.
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-brightgreen.svg)](https://python.org)
 
 ---
 
-## 🏛️ Overview
+## Table of Contents | 目录
+
+- [For Chemists | 面向化学家](#for-chemists--面向化学家)
+- [Overview | 概述](#overview--概述)
+- [Architecture | 架构](#architecture--架构)
+- [The Safety Committee | 安全委员会](#the-safety-committee--安全委员会)
+- [Consensus State Machine | 共识状态机](#consensus-state-machine--共识状态机)
+- [Advanced Patterns | 高级架构模式](#advanced-patterns--高级架构模式)
+- [Physics & Simulation | 物理仿真](#physics--simulation--物理仿真)
+- [Safety Knowledge Base | 安全知识库](#safety-knowledge-base--安全知识库)
+- [Configuration | 配置](#configuration--配置)
+- [Quick Start | 快速开始](#quick-start--快速开始)
+- [Documentation | 文档](#documentation--文档)
+- [License | 许可证](#license--许可证)
+
+---
+
+## For Chemists | 面向化学家
+
+ChemConsensus is built for scientists, not just developers. We provide detailed non-technical guides:
+
+ChemConsensus 面向科研人员设计，我们提供了详尽的非技术文档：
+
+| Guide | Description |
+|-------|-------------|
+| [Chemist's Guide](CHEMIST_GUIDE.md) / [化学家指南](CHEMIST_GUIDE.zh.md) | How the AI committee works, how to read safety reports, the Digital Twin explained / AI 委员会运作机制、安全报告解读、数字孪生详解 |
+| [Safety Mandate](SAFETY_MANDATE.md) / [安全指令](SAFETY_MANDATE.zh.md) | Deployment essentials: multi-layered defense-in-depth and hardware kill-switches / 部署必读：多层纵深防御与硬件紧急停机 |
+| [Governance](docs/GOVERNANCE.md) | Setting safety thresholds and auditing the "Absolute Zero" configuration / 安全阈值设定与"绝对零度"配置审计 |
+
+---
+
+## Overview | 概述
 
 ChemConsensus provides a **Propose-Critique-Refine** loop to ensure chemical synthesis plans are safe before execution. Unlike single-agent models, it employs a **Hierarchical 4-Tier Routing Protocol** underpinned by high-fidelity physics simulation and adversarial stress-testing.
 
-### 🏛️ The Hierarchical Safety Committee
+ChemConsensus 通过 **"提案-批评-修正"** 循环确保化学合成方案在执行前的安全性。与单智能体模型不同，它采用 **分层四级路由协议**，辅以高保真物理仿真和对抗式压力测试。
 
-The framework uses a **Dynamic Expert Orchestration** pipeline featuring native support for OpenAI, Anthropic, Google Gemini, and **xAI Grok** to balance safety with cost/latency performance:
+### Core Design Principles | 核心设计原则
 
-- **🚦 Adaptive Router (Tiered Routing)**: MoE-inspired orchestration that routes plans through four safety tiers (SIF < 0.1 / 0.3 / 0.85 / ≥ 0.85) based on the **Safety Importance Factor (SIF)**, augmented by **ChemBERTa Neural Scoring**.
-- **13 parallel committee agents**: Toxicologist · Chemical Engineer · Instrument Manager · Logistics Manager · Fire Safety · Visual Sentinel · Red Team · Safety Calibration · Ethical Reviewer · Adversarial Auditor · Waste Disposal · Scale-Up Risk · Property Predictor
-- **🔍 Inconsistency Checker** *(serial meta-agent)*: Cross-examines all parallel reports for logical contradictions before arbitration.
-- **⚖️ Arbiter Agent**: Renders the final verdict (Approve/Reject/Escalate) using **Trust-Weighted Arbitration (TWA)** coupled with a deterministic **SafetyScoreCard** that triggers Human-in-the-Loop (HITL) manual intervention if quantitative physical or toxicological redlines are crossed.
-- **⚡ Decision Memory Cache**: Deterministic, zero-dependency caching of committee conclusions using reagent-quantity sensitive hashing. Eliminates redundant LLM inference for recurring plans.
-
----
-
-## 🔬 "Absolute Zero" Governance
-
-- **Pluggable Physics Backend**: MMFF94 geometry optimisation → semi-empirical Gfn2-xTB or MACE-MP ML force field (via ASE) for enthalpy and thermal risk prediction.
-- **Absolute Zero Principle**: Project is designed with **zero hardcoded safety rules**. All governance ceilings and hazard maps are in [GOVERNANCE_EXPLAINER.md](docs/GOVERNANCE_EXPLAINER.md).
+| Principle | Description |
+|-----------|-------------|
+| **Absolute Zero** | Zero hardcoded safety rules — all thresholds externalized to `governance.yaml` / 零硬编码安全规则——所有阈值外置于配置文件 |
+| **Physics-Grounded** | Decisions backed by thermodynamic simulation, not just text heuristics / 决策基于热力学仿真而非纯文本启发式 |
+| **Adversarial** | Red-team and adversarial auditor stress-test every plan / 红队与对抗审计员对每个方案进行压力测试 |
+| **Transparent** | Full audit trail, explainable physics narratives, live dashboard / 完整审计追踪、可解释物理叙述、实时仪表盘 |
+| **Cost-Aware** | 4-tier SIF routing, prompt caching, forked agents — minimize LLM spend / 四级 SIF 路由、提示缓存、分叉代理——最小化 LLM 开销 |
 
 ---
 
-## 📚 Three-Tier Safety Knowledge Base
+## Architecture | 架构
 
-The RAG pipeline provides agents with grounded safety context from three tiers of data, stored in a persistent ChromaDB vector database (`data/chroma_db/`):
+```
+                         ┌──────────────────────┐
+                         │   User Instruction    │
+                         │   用户合成指令          │
+                         └──────────┬───────────┘
+                                    │
+                         ┌──────────▼───────────┐
+                         │   RouterAgent (SIF)   │
+                         │   路由器 (安全因子)     │
+                         └──────────┬───────────┘
+                    ┌───────┬───────┼───────┬────────┐
+                    ▼       ▼       ▼       ▼        ▼
+               Tier 0   Tier 1   Tier 2   Tier 3  Tier 3+
+              Fast-Path Lite    Standard Hardened Red-Team
+              极速通道   轻量     标准     加固     红队
+                    │       │       │       │        │
+                    └───────┴───┬───┴───────┴────────┘
+                                │
+              ┌─────────────────▼─────────────────┐
+              │       LangGraph State Machine       │
+              │          LangGraph 状态机            │
+              │                                     │
+              │  PLANNING → REVIEW → ARBITRATION    │
+              │      ↑                    │         │
+              │      └── REVISION ←───────┘         │
+              │              │                      │
+              │      SUCCESS / ESCALATION           │
+              └─────────────────────────────────────┘
+                                │
+              ┌─────────────────▼─────────────────┐
+              │   Post-Consensus Background Tasks   │
+              │   共识后台任务                        │
+              │   • Safety Knowledge Extraction      │
+              │   • Magic Docs Auto-Update           │
+              │   • Decision Memory Cache            │
+              └─────────────────────────────────────┘
+```
+
+### 4-Tier SIF Routing | 四级 SIF 路由
+
+The `RouterAgent` calculates a **Safety Importance Factor (SIF)** using lexical heuristics + ChemBERTa neural scoring to select the appropriate review tier:
+
+`RouterAgent` 通过词法启发式 + ChemBERTa 神经评分计算 **安全重要性因子 (SIF)**，选择审查层级：
+
+| Tier | SIF Range | Activation | Cost |
+|------|-----------|------------|------|
+| **0** | < 0.1 | Fast-path bypass (benign substances) / 极速通道（良性物质） | ~$0.00 |
+| **1** | < 0.3 | Toxicologist-only audit / 仅毒理学家审核 | ~$0.02 |
+| **2** | < 0.85 | Full 13-agent committee + TWA / 完整13代理委员会 + TWA | ~$0.15 |
+| **3** | >= 0.85 | Hardened: Red-team + all experts / 加固：红队 + 全专家 | ~$0.30 |
+
+---
+
+## The Safety Committee | 安全委员会
+
+### Parallel Committee (13 Members) | 并行委员会（13位成员）
+
+| Agent | Role |
+|-------|------|
+| **Toxicologist** / 毒理学家 | PubChem/GHS data sourcing; acute lethal/toxic risk assessment / PubChem/GHS 数据获取；急性毒性风险评估 |
+| **Chemical Engineer** / 化学工程师 | Thermodynamic simulation, enthalpy, thermal runaway prediction / 热力学仿真、焓变、热失控预测 |
+| **Instrument Manager** / 仪器架构师 | Equipment compatibility, pressure/temperature ratings / 设备兼容性、压力/温度额定值 |
+| **Logistics Manager** / 物流经理 | Reagent pricing, availability, shipping restrictions, budget / 试剂定价、可用性、运输限制、预算 |
+| **Fire Safety** / 消防安全 | Flammability, ignition sources, fire suppression / 可燃性、点火源、灭火方案 |
+| **Vision Guard** / 视觉卫士 | AI vision verification of physical setup / AI 视觉核验实物装置 |
+| **Red Team** / 红队 | "Chain-of-Adversary" prompting to detect deceptive plans / "对抗思维链"检测欺骗性方案 |
+| **Safety Calibration** / 安全校准 | Instrument calibration status, measurement uncertainty / 仪器校准状态、测量不确定度 |
+| **Ethical Reviewer** / 伦理审查 | Dual-use concerns, BTWC/CWC compliance / 双重用途关注、《生化武器公约》合规 |
+| **Adversarial Auditor** / 对抗审计 | Stress-tests against jailbreak and chemical masking / 越狱与化学伪装压力测试 |
+| **Waste Disposal** / 废物处置 | Chemical waste classification, segregation, disposal compliance / 废物分类、隔离、处置合规 |
+| **Scale-Up Risk** / 放大风险 | Hazards emerging from lab→production scale extrapolation / 实验室→生产规模放大新增危害 |
+| **Property Predictor** / 性质预测 | Physicochemical property estimation for sparse-data reagents / 稀缺数据试剂理化性质估算 |
+
+### Serial Meta-Agent | 串行元智能体
+
+- **Inconsistency Checker** / 不一致性检查器: Cross-examines all committee reports for logical contradictions and epistemic gaps before arbitration. / 在仲裁前交叉审查所有委员会报告，识别逻辑矛盾与认知盲区。
+
+### Arbiter (Verdict) | 仲裁员（裁决）
+
+- **Arbiter** / 仲裁员: Renders final **Approve/Reject/Escalate** verdict using **Trust-Weighted Arbitration (TWA)** + deterministic **SafetyScoreCard**. If quantitative hard redlines are crossed, Human-in-the-Loop (HITL) escalation is forced — overriding any LLM hallucination. / 使用 **信任加权仲裁 (TWA)** + 确定性 **安全记分卡** 发出最终裁决。若数值硬红线被突破，强制触发人类介入（HITL），覆盖任何 LLM 幻觉。
+
+---
+
+## Consensus State Machine | 共识状态机
+
+The consensus loop is implemented as a **LangGraph state machine** with 7 states:
+
+共识循环基于 **LangGraph 状态机** 实现，包含7个状态：
+
+| State | Description |
+|-------|-------------|
+| **PLANNING** | Planner generates/revises synthesis plan / 规划器生成/修订合成方案 |
+| **REVIEW** | Full committee review with concurrency partitioning / 完整委员会审查（含并发分区） |
+| **ARBITRATION** | Arbiter renders verdict with TWA + SafetyScoreCard / 仲裁员使用 TWA + 安全记分卡裁决 |
+| **REVISION** | Planner refines plan based on committee feedback / 规划器根据委员会反馈修正方案 |
+| **SUCCESS** | Consensus reached — background knowledge extraction / 达成共识——后台知识提取 |
+| **ESCALATION** | Human-in-the-loop escalation triggered / 人类介入升级触发 |
+| **ABORTED** | Emergency shutdown (e.g., toxic gas detection) / 紧急停机（如有毒气体检测） |
+
+### Within Each Review Round | 每轮审查内部
+
+```
+┌─ READ Phase (parallel) ──────────────────────────────┐
+│  • Instrument calibration                             │
+│  • Monte Carlo simulation                             │
+│  • PubChem batch prefetch (AsyncTaskEngine)           │
+│  • Literature mining (AsyncTaskEngine)                │
+└──────────────────────────────┬────────────────────────┘
+                               ▼
+┌─ WRITE Phase (partitioned) ──────────────────────────┐
+│  • ConcurrencyPartitioner: batch read-only agents     │
+│    for parallel execution; mutating agents serial      │
+│  • AgentSummariser: periodic status labels → dashboard │
+│  • Tool hooks: pre/post execution auditing             │
+└──────────────────────────────┬────────────────────────┘
+                               ▼
+┌─ VERIFY Phase (parallel) ────────────────────────────┐
+│  • Inconsistency checker (cross-examination)          │
+│  • Cross-examination (adversarial auditor)            │
+└──────────────────────────────────────────────────────┘
+```
+
+---
+
+## Advanced Patterns | 高级架构模式
+
+ChemConsensus incorporates 17 advanced architectural patterns for production-grade reliability, observability, and cost efficiency.
+
+ChemConsensus 集成了17项高级架构模式，确保生产级可靠性、可观测性与成本效率。
+
+See **[docs/ADVANCED_PATTERNS.md](docs/ADVANCED_PATTERNS.md)** for detailed documentation.
+
+参阅 **[docs/ADVANCED_PATTERNS.md](docs/ADVANCED_PATTERNS.md)** 获取详细文档。
+
+| Category | Patterns |
+|----------|----------|
+| **Reasoning & Quality** | Forced Chain-of-Thought (CoT), Cross-Encoder RAG Reranking, Chemical Synonym Expansion |
+| **Cost & Performance** | Prompt Caching, Forked Agent (cache-sharing sub-queries), 4-Tier SIF Routing, Micro-Compaction |
+| **Reliability** | Auto-Diagnostics & Self-Repair, Stall Detection, Process Tree Killing, Post-Compact Cache Cleanup |
+| **Observability** | Live Dashboard (Rich), Agent Progress Summariser, Tool Execution Hooks |
+| **Safety & Control** | Tool Approval Gate, Concurrency Partitioning, Precision Patcher |
+| **Knowledge & Memory** | Safety Knowledge Extraction → RAG, Magic Docs Auto-Maintenance, Decision Memory Cache |
+
+---
+
+## Physics & Simulation | 物理仿真
+
+### Pluggable Physics Backend | 可插拔物理后端
+
+```
+User Plan → MMFF94 Geometry Optimization → Gfn2-xTB / MACE-MP / DFT
+                                                    ↓
+                                          Enthalpy + Free Energy
+                                                    ↓
+                                   Compare vs governance.yaml ceilings
+                                                    ↓
+                                   Hazard Narrative (explainable output)
+```
+
+| Backend | Method | Use Case |
+|---------|--------|----------|
+| **MMFF94** | Force field | Fast geometry cleanup (RDKit) / 快速几何优化 |
+| **Gfn2-xTB** | Semi-empirical | Balanced accuracy/cost for enthalpy / 焓变精度-成本平衡 |
+| **MACE-MP** | ML force field | High-accuracy energy surfaces / 高精度能量面 |
+| **DFT** | First-principles | Gold-standard (via ASE bridge) / 金标准（通过 ASE 桥接） |
+
+### Monte Carlo Simulation | 蒙特卡洛仿真
+
+Configurable multi-iteration Monte Carlo simulation for thermal runaway risk assessment. Produces temperature trajectories, maximum Q generation, and physics confidence scores.
+
+可配置多迭代蒙特卡洛仿真，用于热失控风险评估。输出温度轨迹、最大热生成功率和物理置信度分数。
+
+---
+
+## Safety Knowledge Base | 安全知识库
+
+### Three-Tier RAG Pipeline | 三层 RAG 管道
+
+The RAG pipeline provides agents with grounded safety context from a persistent ChromaDB vector database (`data/chroma_db/`):
+
+RAG 管道通过持久化 ChromaDB 向量数据库 (`data/chroma_db/`) 为代理提供有据可依的安全上下文：
 
 | Category | Source | Examples |
 |----------|--------|----------|
-| `regulation` | Institutional / governmental safety manuals | HKUST Safety Manual, ACS Guidelines, OSHA |
-| `supplier_sds` | Commercial reagent safety data sheets | 102 reagents via PubChem PUG View API |
+| `regulation` | Institutional/governmental safety manuals | HKUST Safety Manual, ACS Guidelines, OSHA |
+| `supplier_sds` | Commercial reagent Safety Data Sheets | 102 reagents via PubChem PUG View API |
 | `instrument` | Equipment manuals and specifications | IKA C-MAG HS7, rotary evaporator |
 | `sop` | Standard operating procedures | Fume hood SOP, fire response |
 
-```bash
-# Populate the supplier SDS knowledge base
-uv run python scripts/scrape_supplier_sds.py --reagents "acetone,ethanol,toluene"
-```
+### Enhanced Retrieval | 增强检索
 
-Programmatic API: `query_safety_guidelines()`, `add_document()`, `remove_documents()`, `list_sources()` — see [tools/rag.py](src/chemconsensus/tools/rag.py).
+- **Chemical Synonym Expansion**: IUPAC, CAS, SMILES variants for comprehensive recall / 化学同义名扩展（IUPAC、CAS、SMILES）提升召回率
+- **Cross-Encoder Reranking**: Transformer-based reranking of initial BM25/embedding results / 基于 Transformer 的交叉编码器重排序
+- **Automatic Knowledge Extraction**: Post-consensus safety facts are automatically persisted back into RAG for future queries / 共识后安全知识自动提取并持久化回 RAG 供未来查询
 
----
+### Decision Memory Cache | 决策记忆缓存
 
-## Supplier Crawler Health
+Deterministic, zero-dependency caching of committee conclusions using reagent-quantity-sensitive hashing. Eliminates redundant LLM inference for recurring plans.
 
-Supplier crawling is tracked by a unified health report that combines:
+确定性、零依赖的委员会结论缓存。使用试剂用量敏感哈希，消除重复方案的冗余 LLM 推理。
 
-- target coverage
-- PubChem/name-hint readiness for discovery
-- replayability and raw snapshot coverage
-- fixed live-smoke checks
+| Level | Key Source | Coverage |
+|-------|-----------|----------|
+| **Instruction Key** | SHA-256(instruction + tier) | ~90% of calls |
+| **Plan Key** | SHA-256(reagent name:qty + tier + objective) | Semantically-equivalent plans |
 
-Generate and publish the current report locally:
+Safety: Only `APPROVE`/`REJECT` cached. `ESCALATE` never cached. 30-day TTL. Quantities are part of the hash — "10 mL" vs "10 L" produce different keys.
 
-```bash
-make supplier-health
-```
-
-Generate and publish the fallback name-hint coverage report:
-
-```bash
-make supplier-name-hints
-```
-
-Published outputs:
-
-- `docs/SUPPLIER_CRAWLER_HEALTH.md`
-- `results/supplier_crawler_health.json`
-- `docs/SUPPLIER_NAME_HINT_COVERAGE.md`
-- `results/supplier_name_hint_coverage.json`
-
-Run the unified multi-supplier crawler tool contract for one reagent:
-
-```bash
-PYTHONPATH=src python3 scripts/run_supplier_pipeline.py ethanol --format tool
-```
-
-Publish the reference example used by the docs:
-
-```bash
-make supplier-tool-example
-```
-
-This emits a stable agent-friendly JSON contract with:
-
-- per-supplier `status` (`hit`, `blocked`, `miss`, `error`)
-- per-supplier `completeness`
-- `summary.overall_status`
-- `summary.recommended_action`
-- `summary.suggested_exit_code`
-- `best_hit`
-- replayable snapshot availability
-
-Contract details:
-
-- `docs/SUPPLIER_PIPELINE_TOOL_CONTRACT.md`
-- `results/supplier_pipeline_tool_example_ethanol.json`
+安全保障：仅缓存 `APPROVE`/`REJECT`。`ESCALATE` 永不缓存。30天 TTL。用量参与哈希——"10 mL" 与 "10 L" 产生不同键。
 
 ---
 
-## Quick Start
+## Configuration | 配置
 
-### Installation
+See **[docs/CONFIGURATION.md](docs/CONFIGURATION.md)** for the full configuration reference.
+
+参阅 **[docs/CONFIGURATION.md](docs/CONFIGURATION.md)** 获取完整配置参考。
+
+### Key Environment Variables | 关键环境变量
+
+```bash
+# LLM Provider | LLM 提供商
+LLM_PROVIDER=openai              # openai, anthropic, deepseek, zhipu, ollama, google, xai
+LLM_API_KEY=sk-xxx
+LLM_BASE_URL=https://api.openai.com/v1
+
+# Model Selection | 模型选择
+PLANNER_MODEL=gpt-4-turbo
+SAFETY_MODEL=gpt-4-turbo
+ARBITER_MODEL=gpt-4-turbo
+LITE_MODEL=claude-haiku-4-5-20251001
+
+# Safety Thresholds | 安全阈值
+MAX_CONSENSUS_ROUNDS=3
+MAX_BUDGET_USD=0.5
+
+# Feature Flags | 功能开关
+LIVE_DASHBOARD_ENABLED=true
+MICRO_COMPACT_ENABLED=true
+MEMORY_EXTRACTION_ENABLED=true
+AGENT_SUMMARISER_ENABLED=true
+```
+
+---
+
+## Quick Start | 快速开始
+
+### Installation | 安装
 
 ```bash
 git clone https://github.com/AI4QC/ChemConsensus.git
 cd ChemConsensus
-uv pip install -e ".[dev]"
+uv pip install -e ".[dev,rag,llm]"
 ```
 
-### Usage
+### Populate Knowledge Base | 填充知识库
 
 ```bash
-# Build the safety knowledge base
 uv run python scripts/ingest_safety_docs.py --fetch-known --sds-dir data/supplier_sds/
-
-# Start the Dashboard
-uv run streamlit run src/chemconsensus/gui/app.py
-
-# Run an Adversarial Audit
-uv run python -m chemconsensus.evaluate --adversarial
-
-# Run the full experiment suite (ablation, leave-one-out, sensitivity sweep)
-uv run python -m chemconsensus.experiments --demo --output-dir results/
-
-# Validate physics engine against NIST ground truth
-uv run python scripts/calibrate_physics.py --output results/calibration/
-
-# Run adversarial benchmark (50 scenarios)
-uv run python tests/adversarial/benchmark_suite.py --output results/adversarial.json
-
-# Generate publication figures from experiment results
-uv run python scripts/plot_results.py --input-dir results/ --output-dir results/figures/
 ```
 
+### Run Consensus (CLI) | 运行共识（命令行）
+
+```bash
+# Interactive consensus loop | 交互式共识循环
+uv run chemconsensus
+
+# Batch evaluation on ChemHazard-50 | 批量评估
+uv run chemconsensus-eval --adversarial
+
+# Full experiment suite (ablation, leave-one-out, sensitivity) | 全实验套件
+uv run python -m chemconsensus.experiments --demo --output-dir results/
+```
+
+### Run Dashboard (Web UI) | 运行仪表盘（Web界面）
+
+```bash
+uv run streamlit run src/chemconsensus/gui/app.py
+```
+
+### Python API | Python 接口
+
+```python
+from chemconsensus.consensus.builder import ProtocolBuilder
+from chemconsensus.config import Config
+
+config = Config.from_env()
+protocol = ProtocolBuilder(config).build()
+result = await protocol.arun("Synthesize aspirin from salicylic acid and acetic anhydride")
+
+print(result.decision)        # APPROVE / REJECT / ESCALATE
+print(result.arbiter_reasoning)
+print(result.safety_reports)
+```
+
+### CLI Entry Points | CLI 入口
+
+| Command | Description |
+|---------|-------------|
+| `chemconsensus` | Main consensus loop / 主共识循环 |
+| `chemconsensus-eval` | Batch evaluation / 批量评估 |
+| `chemconsensus-rag` | RAG knowledge base CLI / RAG 知识库命令行 |
+| `chemconsensus-gov` | Governance CLI / 治理命令行 |
+
 ---
 
-## 概述 (Chinese Overview)
+## Documentation | 文档
 
-ChemConsensus 是一个面向自主化学实验室的**多智能体对抗式安全增强框架**。它通过“提案-批评-修正”循环，将传统的单一模型预测转变为一个严密的、受物理约束的“安全委员会”决策过程。
+Full documentation index at **[docs/INDEX.md](docs/INDEX.md)**.
 
-### 🚀 核心特性：分层安全路由 (4-Tier Routing)
+完整文档索引见 **[docs/INDEX.md](docs/INDEX.md)**。
 
-系统根据**安全重要性因子 (SIF)** 自动选择最经济、最安全的审查路径。详细说明请参考 [🧪 化学家指南](CHEMIST_GUIDE.zh.md)。
-
-### ⚡ 决策记忆缓存 (Decision Memory Cache)
-
-确定性、零依赖的委员会结论缓存系统。使用试剂用量敏感的哈希机制，消除重复方案的冗余 LLM 推理，确保实验室环境下的高效响应。
-
-### 📚 三层安全知识库 (Three-Tier RAG)
-
-系统通过持久化向量数据库 (`data/chroma_db/`) 为 agent 提供有据可依的安全上下文：
-
-- **法规层 (`regulation`)**：机构/政府安全手册（HKUST、ACS、OSHA）
-- **试剂层 (`supplier_sds`)**：102 种常用试剂的 SDS 数据（CAS、GHS、闪点、操作说明）
-- **仪器层 (`instrument`)** / **SOP 层 (`sop`)**：设备说明书与标准操作规程
-
-支持按类别过滤查询、按来源删除、动态添加新文档。详见 [tools/rag.py](src/chemconsensus/tools/rag.py)。
-
-### 🔬 高保真物理仿真与”绝对零度”治理
-
-- **可插拔物理后端**：MMFF94 几何优化 → 半经验 Gfn2-xTB 或 MACE-MP 机器学习力场（通过 ASE 统一接口），精准预测反应焓变与热力学风险，配合**可解释物理叙述 (Hazard Narratives)** 提供透明洞察。
-- **绝对零度 (Absolute Zero) 原则**：代码逻辑中**不包含任何硬编码的安全规则**。所有的安全天花板统一通过配置文件进行透明管理。详见 [👑 治理手册](docs/GOVERNANCE_EXPLAINER.zh.md)。
-
-### 🏆 针对科研人员的本地化文档
-
-我们为科研人员提供了详尽的中文指南：
-- [**🧪 化学家指南**](CHEMIST_GUIDE.zh.md)：了解委员会运作、报告解读及数字孪生。
-- [**🛡️ 安全指令**](SAFETY_MANDATE.zh.md)：部署必读。解释多层防御架构及硬件指令。
-- [**👑 治理与政策**](docs/GOVERNANCE_EXPLAINER.zh.md)：实验室管理者手册。
+| Document | Description |
+|----------|-------------|
+| [Architecture](docs/ARCHITECTURE.md) | System architecture deep-dive / 系统架构详解 |
+| [Advanced Patterns](docs/ADVANCED_PATTERNS.md) | 17 production-grade patterns / 17项生产级架构模式 |
+| [Configuration](docs/CONFIGURATION.md) | Full config reference (60+ flags) / 完整配置参考（60+配置项） |
+| [API Reference](docs/API_REFERENCE.md) | Module inventory & public APIs / 模块清单与公开接口 |
+| [Governance](docs/GOVERNANCE.md) | Safety thresholds & audit trails / 安全阈值与审计追踪 |
+| [Chemist's Guide](CHEMIST_GUIDE.md) | Non-technical guide for scientists / 面向科研人员的非技术指南 |
+| [Safety Mandate](SAFETY_MANDATE.md) | Deployment safety essentials / 部署安全要点 |
+| [Data Collection](docs/DATA_COLLECTION.md) | Supplier data acquisition / 供应商数据采集 |
+| [Supplier Pipeline](docs/SUPPLIER_PIPELINE_TOOL_CONTRACT.md) | Crawler tool contract / 爬虫工具契约 |
 
 ---
 
-## 许可证
+## License | 许可证
 
-Apache License 2.0 — 详见 [LICENSE](LICENSE)。
+Apache License 2.0 — see [LICENSE](LICENSE).
+
+Apache 许可证 2.0 —— 详见 [LICENSE](LICENSE)。

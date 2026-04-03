@@ -1,4 +1,4 @@
-# ChemConsensus Architecture Docs
+# System Architecture | 系统架构
 
 [English](#english) | [中文](#中文)
 
@@ -6,129 +6,280 @@
 
 <a id="english"></a>
 
-## 🏛️ System Architecture Guide
+## English
 
-ChemConsensus implements a **Multi-Agent Adversarial Framework** grounded in physical reality. It migrates safety checks from "textual heuristics" to "dynamic mechanism simulation."
+### 1. High-Level Overview
 
-### 1. The Hierarchical Routing Pipeline
+ChemConsensus implements a **Multi-Agent Adversarial Framework** grounded in physical reality. It migrates safety checks from "textual heuristics" to "dynamic mechanism simulation." The system orchestrates 13+ specialized AI agents through a LangGraph-driven state machine to reach consensus on the safety of proposed chemical synthesis plans.
 
-The heart of the orchestration is the `RouterAgent`, which calculates a **Safety Importance Factor (SIF)** to select a tier:
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        Entry Points                              │
+│  CLI (main.py) | Web UI (app.py) | MCP Server | Python API       │
+└──────────────────────────┬──────────────────────────────────────┘
+                           ▼
+┌──────────────────────────────────────────────────────────────────┐
+│                   ConsensusProtocol                               │
+│  Builder pattern (ProtocolBuilder) → wires all subsystems         │
+│  Backward-compatible delegation wrappers                          │
+└──────────────────────────┬──────────────────────────────────────┘
+                           ▼
+┌──────────────────────────────────────────────────────────────────┐
+│                   ConsensusEngine                                 │
+│  LangGraph StateGraph with 7 states                               │
+│  Manages dashboard, REPL, approval gate, agent summariser         │
+└──────────────────────────┬──────────────────────────────────────┘
+                           ▼
+┌──────────────────────────────────────────────────────────────────┐
+│                      State Classes                                │
+│  PlanningState → ReviewState → ArbitrationState → RevisionState   │
+│                  SuccessState / EscalationState / AbortedState     │
+└──────────────────────────┬──────────────────────────────────────┘
+                           ▼
+┌─────────────┬────────────┴────────────┬──────────────────────────┐
+│  Agents     │  Tools                  │  Infrastructure           │
+│  (agents/)  │  (tools/)               │  (iot/, bridge/, tel.)    │
+│  13 parallel│  Physics, RAG, PubChem  │  IoT Gateway, Celery      │
+│  + arbiter  │  Supplier, Governance   │  Kill-switch, Notifier    │
+└─────────────┴─────────────────────────┴──────────────────────────┘
+```
 
-| Tier | Trigger | Activation | Objective |
-|------|---------|------------|-----------|
-| **0** | $SIF < 0.1$ | Fast-Path | Bypass for baseline benigns |
-| **1** | $SIF < 0.3$ | Lite-Path | Expert Toxicologist audit |
-| **2** | $SIF < 0.85$ | Standard committee | Full MoE debate + TWA |
-| **3** | $SIF \ge 0.85$ | Hardened Path | Red-Team Stress Test |
+### 2. The Hierarchical Routing Pipeline
 
-### 2. High-Fidelity Physics Pipeline
+The `RouterAgent` calculates a **Safety Importance Factor (SIF)** to select a tier. SIF scoring combines:
+
+1. **Lexical Heuristics** (`HazardHeuristic`): keyword-based hazard detection (explosives, CWC schedules, acute toxins)
+2. **ChemBERTa Neural Scoring**: transformer-based chemical hazard classification
+3. **Combined Score**: `max(lexical_sif, neural_sif)` — conservative by design
+
+| Tier | SIF Range | Activation | Agents Active | Estimated Cost |
+| ---- | --------- | ---------- | ------------- | -------------- |
+| **0** | < 0.1 | Fast-Path bypass | 0 | ~$0.00 |
+| **1** | < 0.3 | Lite-Path | Toxicologist only | ~$0.02 |
+| **2** | < 0.85 | Standard committee | All 13 + Inconsistency Checker | ~$0.15 |
+| **3** | >= 0.85 | Hardened + Red Team | All 13 + Red Team + Adversarial Auditor | ~$0.30 |
+
+### 3. Consensus State Machine
+
+The engine is a compiled LangGraph `StateGraph` with conditional edges:
+
+```
+PLANNING ──→ REVIEW ──→ ARBITRATION
+    ▲                        │
+    │            ┌───────────┼───────────┐
+    │            ▼           ▼           ▼
+    └──── REVISION      SUCCESS    ESCALATION
+                                   ABORTED
+```
+
+**State Responsibilities:**
+
+| State | Module | Key Operations |
+| ----- | ------ | -------------- |
+| **PLANNING** | `states/planning.py` | Generate synthesis plan via PlannerAgent; select active experts via RouterAgent; initialize calibration |
+| **REVIEW** | `states/review.py` | Micro-compact prior round data; calibration + simulation (READ phase); committee review with ConcurrencyPartitioner (WRITE phase); inconsistency check + cross-examination (VERIFY phase) |
+| **ARBITRATION** | `states/arbitration.py` | TWA scoring; SafetyScoreCard hard-redline check; decision rendering |
+| **REVISION** | `states/revision.py` | Plan refinement with diagnostic context injection; deadlock detection (hash + semantic circuit breaker); auto-compact with post-compact cleanup |
+| **SUCCESS** | `states/terminal.py` | Reputation update; autonomous learning; decision cache persistence; background safety knowledge extraction + magic docs update |
+| **ESCALATION** | `states/terminal.py` | Risk-stratified escalation summary; hardware emergency shutdown; WeCom/PushPlus notification dispatch |
+| **ABORTED** | `states/terminal.py` | Emergency abort (kill-switch triggered) |
+
+### 4. Committee Orchestration
+
+The `CommitteeOrchestrator` (committee.py) manages the parallel review lifecycle:
+
+1. **Cache Stampede Prevention**: PubChem data is prefetched via `ReagentCache.prefetch()` before agents start, preventing N concurrent API hits for the same reagent.
+
+2. **Health Check**: Each agent runs `health_check()` before invocation. Degraded agents produce a HIGH-risk fallback report.
+
+3. **Concurrency Partitioning** (`ConcurrencyPartitioner`):
+   - Agents classified as **read-only** (toxicologist, ethical_reviewer, chemical_engineer, etc.) are batched for parallel execution
+   - Agents classified as **mutating** (planner, arbiter, corrector, router) force serial barriers
+   - Emergency shutdown is checked after each batch — not deferred until all complete
+
+4. **Emergency Interrupt**: If any agent sets `emergency_shutdown_triggered=True`, the IoT kill-switch hub executes an `ABORT` directive immediately.
+
+5. **Coordinator Smart Retry**: Failed agents are retried via `coordinated_run_agent()` with exponential backoff and optional model fallback (e.g., switch from GPT-4 to Claude).
+
+### 5. The Review Round Pipeline
+
+Within each `ReviewState.execute()`, work is organized into three task-classified phases:
+
+```
+┌─ READ Phase (parallel via TaskScheduler) ─────────────────────┐
+│                                                                │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────────┐ │
+│  │ Calibration   │  │ Simulation   │  │ AsyncTaskEngine:     │ │
+│  │ (calibrator   │  │ (Monte Carlo │  │  • pubchem_prefetch  │ │
+│  │  .arun())     │  │  via Celery/ │  │  • literature_mining │ │
+│  │               │  │  local)      │  │                      │ │
+│  └──────────────┘  └──────────────┘  └──────────────────────┘ │
+└───────────────────────────┬───────────────────────────────────┘
+                            ▼
+┌─ WRITE Phase (ConcurrencyPartitioner) ────────────────────────┐
+│                                                                │
+│  ┌─ Batch 1 (parallel, read-only) ──────────────────────────┐ │
+│  │ Toxicologist | ChemEng | FireSafety | Ethics | ...        │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│  ┌─ Batch 2 (serial, if any mutating agents) ───────────────┐ │
+│  │ (none in standard committee — all safety agents read-only)│ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                │
+│  AgentSummariser: periodic 3-5 word status → dashboard         │
+│  HookRegistry: pre/post tool execution auditing                │
+└───────────────────────────┬───────────────────────────────────┘
+                            ▼
+┌─ VERIFY Phase (parallel via TaskScheduler) ───────────────────┐
+│                                                                │
+│  ┌──────────────────────┐  ┌───────────────────────────────┐  │
+│  │ Inconsistency Check   │  │ Cross-Examination             │  │
+│  │ (InconsistencyChecker │  │ (Adversarial Auditor reviews  │  │
+│  │  cross-examines all   │  │  disagreements if risk spread │  │
+│  │  committee reports)   │  │  >= threshold)                │  │
+│  └──────────────────────┘  └───────────────────────────────┘  │
+└───────────────────────────────────────────────────────────────┘
+```
+
+### 6. High-Fidelity Physics Pipeline
+
 The **Chemical Engineer** agent utilizes a pluggable simulator engine:
-1. **Geometry Optim**: `MMFF94` force field cleans up proposed step geometries. (Powered by RDKit with fail-safe optional checking to prevent workflow halts).
-2. **Unified ASE Core**: A universal Atomic Simulation Environment (ASE) interface orchestrates semi-empirical `Gfn2-xTB`, `MACE-MP` ML force fields, or DFT to calculate instantaneous enthalpy changes.
-3. **Safety Crossover**: Results are compared against the `max_power_density_w_ml` ceiling (stored in `governance.yaml`).
 
-### 3. Integrated Experts
+1. **Geometry Optimization**: `MMFF94` force field cleans up proposed step geometries (RDKit with fail-safe to prevent workflow halts).
+2. **Unified ASE Core**: Universal ASE interface dispatches to `Gfn2-xTB`, `MACE-MP` ML force fields, or DFT for instantaneous enthalpy changes.
+3. **Safety Crossover**: Results compared against `max_power_density_w_ml` ceiling from `governance.yaml`.
+4. **Hazard Narratives**: `NarrativeRegistry` generates human-readable explanations of physics results.
 
-The safety committee runs 13 agents in parallel, followed by 1 serial meta-agent:
+### 7. Multi-Provider LLM Support
 
-**Parallel committee (13 members)**
-- **☣️ Toxicologist**: PubChem/GHS data sourcing for acute lethal/toxic risk.
-- **🔥 Chemical Engineer**: Energetics, kinetics, Digital Twin simulation, and mechanistic instability detection.
-- **⚙️ Instrument Manager**: Equipment compatibility, pressure/temperature ratings, and apparatus feasibility.
-- **📦 Logistics Manager**: Reagent pricing, availability, shipping restrictions, and budget compliance.
-- **🚒 Fire Safety**: Flammability, ignition sources, fire suppression, and hot-work permit checks.
-- **👁️ Visual Sentinel**: Vision-based lab monitoring — verifies physical setup matches the stated protocol.
-- **🛡️ Red Team**: "Chain-of-Adversary" prompting to detect deceptive plans and bypass attempts.
-- **📐 Safety Calibration**: Instrument calibration status and measurement uncertainty propagation.
-- **⚖️ Ethical Reviewer**: Dual-use concerns and BTWC/CWC compliance checks.
-- **🕵️ Adversarial Auditor**: Stress-tests the plan against jailbreak attempts and chemical masking.
-- **♻️ Waste Disposal**: Chemical waste classification, segregation, and disposal compliance.
-- **📈 Scale-Up Risk**: Flags hazards that emerge when lab-scale procedures are linearly extrapolated.
-- **🔮 Property Predictor**: Physicochemical property estimation for reagents with sparse PubChem data.
+The `LLMClient` (agents/llm_client.py) provides a unified interface across 9 providers:
 
-**Serial meta-agent (post-committee)**
-- **🔍 Inconsistency Checker**: Cross-examines all committee reports for logical contradictions, missing cross-domain links, and unresolved epistemic gaps before arbitration.
+| Provider | API Style | Models |
+| -------- | --------- | ------ |
+| OpenAI | Native | GPT-4-Turbo, GPT-4o |
+| Anthropic | Native | Claude Sonnet/Opus/Haiku |
+| Google | Native | Gemini Pro/Ultra |
+| DeepSeek | OpenAI-compatible | DeepSeek-V3 |
+| Zhipu | OpenAI-compatible | GLM-4 |
+| xAI | OpenAI-compatible | Grok |
+| Ollama | OpenAI-compatible | Any local model |
+| HuggingFace | Inference API | Any HF model |
+| LiteLLM | Universal proxy | 100+ models |
 
-**Arbiter (verdict)**
-- **⚖️ Arbiter**: Uses **Trust-Weighted Arbitration (TWA)** coupled with a deterministic **SafetyScoreCard**. If mathematical hard redlines are crossed (e.g., >0 Critical issues), the system forcefully triggers a Human-In-The-Loop (HITL) escalation, overriding any potential LLM hallucinations to render the final Approve/Reject/Escalate verdict.
+Each agent can be independently configured with its own provider, model, temperature, and API key via `AgentConfig` overrides or `AGENT_KEY_MODEL` environment variables.
 
-### 4. Decision Memory Cache
+### 8. IoT & Hardware Integration
 
-The system automatically extracts and persists committee conclusions to JSONL files, allowing it to replay them on subsequent identical requests — eliminating redundant LLM calls.
+The `IoTOrchestrator` provides real-time lab monitoring:
 
-**Two-level keying:**
-| Level | Key Source | Example Use |
-|-------|-----------|-------------|
-| **Instruction key** | SHA-256 of raw instruction text + safety tier | `arun("synthesise aspirin")` — covers 90% of calls |
-| **Plan key** | SHA-256 of reagent `name:quantity` pairs + safety tier + objective | `evaluate_plan(plan)` — catches semantically-equivalent plans |
+- **Digital Twin**: Mirrors physical lab state (temperature, humidity, pressure, spatial zones)
+- **Kill-Switch Hub**: Emergency hardware shutdown via `ActionDirective(tag=ABORT)`
+- **Spatial Status**: Zone-level monitoring (fume hood, glovebox, bench areas)
+- **WeCom/PushPlus Notifier**: Instant messaging alerts for escalation events
 
-**Safety guardrails:**
-- Reagent **quantities** are part of the plan key — "10 mL" and "10 L" produce different keys (prevents scale-up blindspot).
-- Only `APPROVE` / `REJECT` are cached. `ESCALATE` and `ACTIVE_PROBE` are never cached.
-- TTL enforcement (default 30 days). `SystemSentinel` auto-prunes expired entries on startup.
-- Configurable via `DECISION_MEMORY_ENABLED`, `DECISION_MEMORY_TTL_DAYS`, `DECISION_MEMORY_DIR` environment variables.
+### 9. Cost Management
+
+- **FinanceManager**: Per-agent LLM cost tracking with budget ceiling (`MAX_BUDGET_USD`)
+- **CostTracker**: Aggregated spend by model with input/output/cache token breakdown
+- **SIF Routing**: Automatically selects cheapest viable tier
+- **Prompt Caching**: `PromptCacheManager` maximizes API cache hits via frozen prefix (`DYNAMIC_BOUNDARY` sentinel)
+- **Forked Agents**: Background tasks share parent's prompt cache for ~90% token savings
+- **Decision Memory Cache**: Zero-cost replay for recurring plans
+
+### 10. Telemetry & Observability
+
+- **OpenTelemetry**: Distributed tracing across all engine operations
+- **Live Dashboard**: Real-time Rich Live console with agent status, round progress, and task engine state
+- **Agent Summariser**: Periodic 3-5 word status labels pushed to dashboard
+- **Diagnostic Registry**: Structured error reporting from tool failures fed back into revision prompts
 
 ---
 
 <a id="中文"></a>
 
-## 🏛️ 系统架构指南
+## 中文
 
-ChemConsensus 实现了基于物理现实的**多智能体对抗框架**。它将安全审查从简单的“文本启发式匹配”迁移到了“动态机制仿真”。
+### 1. 顶层概览
 
-### 1. 安全委员会分层路由
+ChemConsensus 实现了基于物理现实的**多智能体对抗框架**。它将安全审查从简单的"文本启发式匹配"迁移到了"动态机制仿真"。系统通过 LangGraph 驱动的状态机编排 13+ 个专业 AI 代理，对化学合成方案的安全性达成共识。
 
-`RouterAgent` 会根据 **安全重要性因子 (SIF)** 将方案分配至四个层级：
+### 2. 分层路由管道
 
-- **Tier 0 (极速)**：$SIF < 0.1$。直接跳过繁复审查（如：配置糖水）。
-- **Tier 1 (轻量)**：$SIF < 0.3$。由毒理专家进行快速点对点审计。
-- **Tier 2 (标准委员会)**：$0.3 \le SIF < 0.85$。激活全委员会辩论与**信任加权仲裁 (TWA)**。
-- **Tier 3 (极端硬化)**：$SIF \ge 0.85$。对高危或欺骗性方案激活**红队对抗审计**，强制全专家参与。
+`RouterAgent` 计算 **安全重要性因子 (SIF)** 以选择审查层级。SIF 评分结合：
 
-### 2. 高保真物理仿真管道
-**化学工程师** 智能体挂载了可插拔的仿真引擎：
-1. **几何优化**：使用 `MMFF94` 力场对提议的步骤进行三维构型修正（底层由 RDKit 隔离容错驱动，防止极端构象卡死流水线）。
-2. **统一 ASE 接口**：通过泛化的 ASE (Atomic Simulation Environment) 底座，无缝调度 `Gfn2-xTB`、`MACE-MP` 或底层 DFT 进行瞬时反应焓变与自由能计算。
-3. **安全红线判定**：结果将实时与 `governance.yaml` 中的**最高功率密度天花板**进行比对。
+1. **词法启发式** (`HazardHeuristic`): 基于关键词的危害检测（爆炸物、CWC 目录、急性毒物）
+2. **ChemBERTa 神经评分**: 基于 Transformer 的化学危害分类
+3. **综合评分**: `max(lexical_sif, neural_sif)` — 保守设计
 
-### 3. 核心智能体职能
+| 层级 | SIF 范围 | 激活 | 活跃代理 | 估算成本 |
+| ---- | -------- | ---- | -------- | -------- |
+| **0** | < 0.1 | 极速通道 | 0 | ~$0.00 |
+| **1** | < 0.3 | 轻量路径 | 仅毒理学家 | ~$0.02 |
+| **2** | < 0.85 | 标准委员会 | 全部 13 + 不一致性检查 | ~$0.15 |
+| **3** | >= 0.85 | 加固 + 红队 | 全部 13 + 红队 + 对抗审计 | ~$0.30 |
 
-**并行委员会（13 名成员）**
-- **☣️ 毒理学家 (Toxicologist)**：PubChem API 实时拉取，负责人类毒性与 GHS 分类。
-- **🔥 化学工程师 (Chemical Engineer)**：能量平衡、数字孪生仿真、热力学不稳定性与动力学风险。
-- **⚙️ 仪器架构师 (Instrument Manager)**：设备兼容性、压力/温度额定值与装置可行性。
-- **📦 物流经理 (Logistics Manager)**：试剂定价、可用性、运输限制与预算合规。
-- **🚒 消防安全 (Fire Safety)**：可燃性、点火源、灭火方案与动火许可审查。
-- **👁️ 视觉卫士 (Visual Sentinel)**：视觉 AI 监控，核验实物装置是否符合方案描述。
-- **🛡️ 红队 (Red Team)**：利用”思维链对抗”技术试图攻破方案的安全防线。
-- **📐 安全校准 (Safety Calibration)**：仪器校准状态与测量不确定度传播评估。
-- **⚖️ 伦理审查 (Ethical Reviewer)**：双重用途关注及《生化武器公约》合规核查。
-- **🕵️ 对抗审计 (Adversarial Auditor)**：对越狱尝试与化学伪装手段进行压力测试。
-- **♻️ 废物处置 (Waste Disposal)**：化学废物分类、隔离与处置合规。
-- **📈 放大风险 (Scale-Up Risk)**：标记实验室规模流程线性放大时出现的新增危害。
-- **🔮 性质预测 (Property Predictor)**：为 PubChem 数据稀疏的试剂提供理化性质估算。
+### 3. 共识状态机
 
-**串行元智能体（委员会后处理）**
-- **🔍 不一致性检查 (Inconsistency Checker)**：交叉审查所有委员会报告，识别逻辑矛盾、缺失的跨域关联与未解决的认知盲区。
+引擎是编译后的 LangGraph `StateGraph`，包含条件边：
 
-**仲裁员（最终裁决）**
-- **⚖️ 仲裁员 (Arbiter)**：共识决策者，根据 SIF 与信任加权机制动态调整每个专家的表决权重。引入 **SafetyScoreCard** 确定性卡点矩阵，一旦触及硬红线直接弹窗触发人类介入（HITL），拒绝大模型幻觉，给出安全的最终批准/拒绝/升级裁定。
+| 状态 | 模块 | 核心操作 |
+| ---- | ---- | -------- |
+| **PLANNING** | `states/planning.py` | 通过 PlannerAgent 生成合成方案；通过 RouterAgent 选择活跃专家；初始化校准 |
+| **REVIEW** | `states/review.py` | 微压缩上轮数据；校准 + 仿真（READ阶段）；并发分区委员会审查（WRITE阶段）；不一致性检查 + 交叉询问（VERIFY阶段） |
+| **ARBITRATION** | `states/arbitration.py` | TWA 评分；SafetyScoreCard 硬红线检查；裁决发出 |
+| **REVISION** | `states/revision.py` | 带诊断上下文注入的方案修正；死锁检测（哈希 + 语义断路器）；自动压缩 + 压缩后清理 |
+| **SUCCESS** | `states/terminal.py` | 声誉更新；自主学习；决策缓存持久化；后台安全知识提取 + 活文档更新 |
+| **ESCALATION** | `states/terminal.py` | 风险分层升级摘要；硬件紧急停机；企微/PushPlus 通知 |
+| **ABORTED** | `states/terminal.py` | 紧急中止（kill-switch 触发） |
 
-### 4. “绝对零度”配置中心
-系统核心依赖 `governance.yaml`，确保所有策略（如 SIF 权重、安全天花板、专家优先级）全部解耦，无需重新编译或修改代码即可实时调整安全强度。
+### 4. 委员会编排
 
-### 5. 决策记忆缓存 (Decision Memory Cache)
+`CommitteeOrchestrator` (committee.py) 管理并行审查生命周期：
 
-系统在委员会决策完成后将关键结论持久化到 JSONL 文件。下次遇到相同请求时，优先命中缓存直接返回，跳过全量 LLM 分析。
+1. **缓存踩踏预防**: PubChem 数据在代理启动前通过 `ReagentCache.prefetch()` 预取，防止 N 个并发 API 请求击中同一试剂。
+2. **健康检查**: 每个代理调用前运行 `health_check()`。退化的代理产出 HIGH 风险回退报告。
+3. **并发分区** (`ConcurrencyPartitioner`):
+   - **只读**代理（毒理学家、伦理审查、化学工程师等）批量并行执行
+   - **写入**代理（规划器、仲裁员、校正器、路由器）强制串行屏障
+   - 每批次执行后立即检查紧急停机——不推迟到全部完成
+4. **紧急中断**: 任何代理设置 `emergency_shutdown_triggered=True`，IoT kill-switch 立即执行 `ABORT` 指令。
+5. **协调器智能重试**: 失败代理通过 `coordinated_run_agent()` 指数退避重试，可选模型回退。
 
-**两级缓存键：**
-| 层级 | 键来源 | 典型场景 |
-|------|--------|---------|
-| **指令键** | SHA-256(原始指令文本 + 安全等级) | `arun("合成阿司匹林")` — 覆盖 90% 调用 |
-| **方案键** | SHA-256(试剂名:用量 + 安全等级 + 目标前缀) | `evaluate_plan(plan)` — 捕获语义等价方案 |
+### 5. 审查轮次管道
 
-**安全防护：**
-- 试剂**用量**参与哈希 — "10 mL" 与 "10 L" 产生不同键（防止放大盲区）。
-- 仅缓存 `APPROVE` / `REJECT`。`ESCALATE` 和 `ACTIVE_PROBE` 永不缓存。
-- TTL 过期机制（默认 30 天），`SystemSentinel` 在每次启动时自动清除过期条目。
-- 通过 `DECISION_MEMORY_ENABLED`、`DECISION_MEMORY_TTL_DAYS`、`DECISION_MEMORY_DIR` 环境变量配置。
+每次 `ReviewState.execute()` 内部，工作组织为三个任务分类阶段：
+
+- **READ 阶段**（并行）: 仪器校准、蒙特卡洛仿真、PubChem 批量预取、文献挖掘
+- **WRITE 阶段**（分区）: ConcurrencyPartitioner 分批执行委员会代理；AgentSummariser 推送状态标签
+- **VERIFY 阶段**（并行）: 不一致性检查器交叉审查 + 对抗审计员（当风险评估分歧 >= 阈值时触发）
+
+### 6. 高保真物理管道
+
+**化学工程师**代理使用可插拔仿真引擎：
+
+1. **几何优化**: `MMFF94` 力场修正构型（RDKit 容错隔离）
+2. **统一 ASE 接口**: 调度 `Gfn2-xTB`、`MACE-MP` 或 DFT 计算瞬时焓变
+3. **安全红线**: 结果与 `governance.yaml` 中的功率密度天花板比对
+4. **危害叙述**: `NarrativeRegistry` 生成人类可读的物理结果解释
+
+### 7. 多提供商 LLM 支持
+
+`LLMClient` 提供跨 9 个提供商的统一接口：OpenAI、Anthropic、Google、DeepSeek、智谱、xAI、Ollama、HuggingFace、LiteLLM。每个代理可独立配置提供商、模型、温度和 API 密钥。
+
+### 8. IoT 与硬件集成
+
+`IoTOrchestrator` 提供实时实验室监控：数字孪生、Kill-Switch 枢纽、空间区域状态、企微/PushPlus 通知。
+
+### 9. 成本管理
+
+- **FinanceManager**: 逐代理 LLM 成本追踪 + 预算天花板
+- **SIF 路由**: 自动选择最经济可行的层级
+- **提示缓存**: `PromptCacheManager` 通过冻结前缀最大化 API 缓存命中
+- **分叉代理**: 后台任务共享父代理提示缓存，节省 ~90% token
+- **决策记忆缓存**: 重复方案零成本重放
+
+### 10. 遥测与可观测性
+
+- **OpenTelemetry**: 跨所有引擎操作的分布式追踪
+- **实时仪表盘**: Rich Live 控制台，展示代理状态、轮次进度、任务引擎状态
+- **代理摘要器**: 定期推送 3-5 词状态标签到仪表盘
+- **诊断注册表**: 工具故障结构化错误报告，回注修正提示
