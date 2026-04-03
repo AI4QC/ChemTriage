@@ -197,6 +197,31 @@ class Config:
     rag_reranking_enabled: bool = False
     rag_synonym_expansion: bool = True
 
+    # Micro-Compaction: incremental trimming of large tool results between rounds
+    micro_compact_enabled: bool = True
+
+    # Memory Extraction: post-consensus safety knowledge extraction to RAG
+    memory_extraction_enabled: bool = True
+
+    # Tool Hooks: pre/post execution hook system for sandbox commands
+    tool_hooks_enabled: bool = True
+
+    # Concurrency Partitioning: auto-classify agents as read-only vs mutating
+    concurrency_partition_enabled: bool = True
+
+    # Agent Summariser: periodic 3-5 word status labels for dashboard
+    agent_summariser_enabled: bool = True
+    agent_summariser_interval_s: float = 30.0
+
+    # Magic Docs: auto-update files marked with MAGIC DOC headers
+    magic_docs_enabled: bool = True
+
+    # Forked Agent: cache-sharing sub-agent pattern for parallel sub-queries
+    forked_agent_enabled: bool = True
+
+    # Post-Compact Cleanup: cache invalidation after compaction events
+    post_compact_cleanup_enabled: bool = True
+
     def __post_init__(self):
         # 1. Initialize PhysicsManager (Singleton)
         from chemconsensus.tools.physics_manager import PhysicsManager
