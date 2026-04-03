@@ -97,6 +97,16 @@ class ConsensusEngine:
         except Exception as gate_exc:
             logger.warning("ApprovalGate init failed: %s", gate_exc)
 
+        # Agent Summariser: periodic 3-5 word status labels for dashboard
+        agent_summariser = None
+        if dashboard:
+            try:
+                from chemconsensus.consensus.agent_summary import AgentSummariser
+                agent_summariser = AgentSummariser(config)
+                context.agent_summariser = agent_summariser
+            except Exception as sum_exc:
+                logger.warning("AgentSummariser init failed: %s", sum_exc)
+
         class GraphState(TypedDict):
             ctx: StateContext
             next_step: ConsensusState
@@ -221,6 +231,12 @@ class ConsensusEngine:
                             )
                         return ConsensusState.ESCALATION
                     finally:
+                        # Stop agent summariser background tasks
+                        if agent_summariser is not None:
+                            try:
+                                await agent_summariser.stop_all()
+                            except Exception as sum_stop_exc:
+                                logger.warning("AgentSummariser shutdown failed: %s", sum_stop_exc)
                         # P3-B: Shutdown persistent REPL sessions
                         if context.repl_manager is not None:
                             try:
