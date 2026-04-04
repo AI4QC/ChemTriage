@@ -31,6 +31,12 @@ All documents are bilingual (English / Chinese).
 - [Supplier Crawler Health](SUPPLIER_CRAWLER_HEALTH.md) — Coverage, replayability, smoke status | 覆盖率、可重放性、冒烟状态
 - [Supplier Name Hints](SUPPLIER_NAME_HINT_COVERAGE.md) — PubChem/fallback synonym readiness | PubChem/回退同义名覆盖率
 
+## Testing & CI | 测试与持续集成
+
+- Testing & CI details are documented in [Architecture § 11](ARCHITECTURE.md#11-testing--ci) | 测试与CI详情见 [架构文档 § 11](ARCHITECTURE.md#11-测试与持续集成)
+- CI config: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) — 3 Python versions, dry-run, coverage, demo eval, supplier audit | 3个Python版本、干跑、覆盖率、演示评估、供应商审计
+- Integration tests: [`tests/integration/`](../tests/integration/) — E2E consensus cycle + RAG pipeline | 端到端共识循环 + RAG管道
+
 ## Development | 开发
 
 - [Cost Tracking](COST_TRACKING.md) — LLM cost estimation and budget wall | LLM成本估算与预算墙

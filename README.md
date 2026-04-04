@@ -365,6 +365,44 @@ print(result.safety_reports)
 
 ---
 
+## Testing & CI | 测试与持续集成
+
+ChemConsensus maintains a comprehensive test suite with **754+ tests** across unit, integration, and advanced pattern coverage.
+
+ChemConsensus 维护着一套包含 **754+ 测试** 的全面测试体系，覆盖单元测试、集成测试和高级模式测试。
+
+### Test Structure | 测试结构
+
+| Directory | Description |
+|-----------|-------------|
+| `tests/` | Unit tests for all modules (agents, tools, consensus, config) / 所有模块的单元测试 |
+| `tests/integration/` | End-to-end tests: RAG pipeline, full consensus cycle with all 9 patterns / 端到端测试：RAG 管道、全 9 模式共识循环 |
+| `tests/test_advanced_patterns.py` | 29 tests covering micro-compaction, concurrency partition, tool hooks, etc. / 29 项测试覆盖微压缩、并发分区、工具钩子等 |
+
+### CI Pipeline | CI 流水线
+
+GitHub Actions runs on every push/PR to `main` across Python 3.10/3.11/3.12:
+
+每次推送/PR 到 `main` 时，GitHub Actions 在 Python 3.10/3.11/3.12 上运行：
+
+1. **Dry-run collection** (`pytest --co --strict-markers`) — catches import errors early / 干跑收集——提前捕获导入错误
+2. **Full test suite** with coverage reporting (`pytest-cov`) / 带覆盖率报告的完整测试
+3. **Demo evaluation** — verifies accuracy >= 95%, recall >= 95% / 验证准确率 >= 95%、召回率 >= 95%
+4. **Supplier crawler health audit** — automated crawler regression / 供应商爬虫健康审计
+
+```bash
+# Run tests locally / 本地运行测试
+uv run pytest tests/ -v --tb=short
+
+# Run only integration tests / 仅运行集成测试
+uv run pytest tests/integration/ -v -m integration
+
+# Run with coverage / 带覆盖率运行
+uv run pytest tests/ --cov=chemconsensus --cov-report=term-missing
+```
+
+---
+
 ## Documentation | 文档
 
 Full documentation index at **[docs/INDEX.md](docs/INDEX.md)**.
