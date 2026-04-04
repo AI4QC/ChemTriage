@@ -192,6 +192,25 @@ The `IoTOrchestrator` provides real-time lab monitoring:
 - **Agent Summariser**: Periodic 3-5 word status labels pushed to dashboard
 - **Diagnostic Registry**: Structured error reporting from tool failures fed back into revision prompts
 
+### 11. Testing & CI
+
+The project maintains **754+ tests** organized into three layers:
+
+| Layer | Location | Scope |
+| ----- | -------- | ----- |
+| **Unit** | `tests/test_*.py` | Individual modules: agents, tools, config, cost tracking, routing |
+| **Pattern** | `tests/test_advanced_patterns.py` | 29 tests for all 8 Phase-C modules (micro-compact, partitioner, hooks, etc.) |
+| **Integration** | `tests/integration/` | End-to-end consensus cycles through the full LangGraph state machine |
+
+**CI Pipeline** (`.github/workflows/ci.yml`):
+
+1. **Dry-run** (`pytest --co --strict-markers`): catches import errors before running tests
+2. **Full suite** with `pytest-cov`: coverage reports uploaded as artifacts
+3. **Demo evaluation**: verifies accuracy >= 95% and recall >= 95% on ChemHazard50
+4. **Supplier crawler health**: automated regression for 5-supplier pipeline
+
+Integration tests verify all 9 advanced patterns compose correctly in a single consensus cycle, plus graceful degradation when individual patterns are disabled via feature flags.
+
 ---
 
 <a id="中文"></a>
@@ -283,3 +302,22 @@ ChemConsensus 实现了基于物理现实的**多智能体对抗框架**。它�
 - **实时仪表盘**: Rich Live 控制台，展示代理状态、轮次进度、任务引擎状态
 - **代理摘要器**: 定期推送 3-5 词状态标签到仪表盘
 - **诊断注册表**: 工具故障结构化错误报告，回注修正提示
+
+### 11. 测试与持续集成
+
+项目维护 **754+ 测试**，组织为三层：
+
+| 层级 | 位置 | 范围 |
+| ---- | ---- | ---- |
+| **单元测试** | `tests/test_*.py` | 各独立模块：代理、工具、配置、成本追踪、路由 |
+| **模式测试** | `tests/test_advanced_patterns.py` | 29 项测试覆盖全部 8 个 Phase-C 模块（微压缩、分区器、钩子等） |
+| **集成测试** | `tests/integration/` | 通过完整 LangGraph 状态机的端到端共识循环 |
+
+**CI 流水线** (`.github/workflows/ci.yml`)：
+
+1. **干跑** (`pytest --co --strict-markers`)：在正式运行前捕获导入错误
+2. **完整测试** + `pytest-cov`：覆盖率报告上传为 artifact
+3. **演示评估**：验证 ChemHazard50 准确率 >= 95%、召回率 >= 95%
+4. **供应商爬虫健康检查**：五供应商管道自动回归
+
+集成测试验证全部 9 个高级模式在单次共识循环中正确组合，并验证通过特性标志禁用单个模式时的优雅降级。

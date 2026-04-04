@@ -35,15 +35,42 @@ jobs:
 
       - name: Install uv
         uses: astral-sh/setup-uv@v4
+        with:
+          version: "0.6.14"
+
+      - name: Cache uv/pip packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+          key: ${{ runner.os }}-py${{ matrix.python-version }}-uv-${{ hashFiles('pyproject.toml', 'requirements*.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-py${{ matrix.python-version }}-uv-
 
       - name: Install dependencies
         run: |
           uv pip install --system -e ".${{ matrix.extras }}"
-          uv pip install --system pytest-asyncio anyio respx
+          uv pip install --system pytest-asyncio anyio respx pytest-cov
+
+      - name: Collect tests (dry-run)
+        run: |
+          pytest tests/ --co --strict-markers -q
 
       - name: Run tests
         run: |
-          pytest tests/ -v --tb=short
+          pytest tests/ -v --tb=short --strict-markers \
+            --cov=chemconsensus --cov-report=term-missing \
+            --cov-report=html:htmlcov --cov-report=xml:coverage.xml
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-py${{ matrix.python-version }}
+          path: |
+            htmlcov/
+            coverage.xml
 
       - name: Run demo evaluation
         run: |
