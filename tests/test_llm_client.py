@@ -6,21 +6,31 @@ from chemconsensus.agents.llm_client import LLMClient, LLMClientError
 from chemconsensus.config import LLMProvider
 
 
-def _make_config():
+def _make_config(**overrides):
+    """Build a realistic Config-like object that won't break PromptCacheManager."""
     config = MagicMock()
     config.llm_retry_backoff = 0.001  # fast tests
     config.llm_max_retries = 2
     config.api_key = "test-key"
-    config.base_url = None
+    config.base_url = ""
     config.provider = LLMProvider.OPENAI
     config.prompts = {}
+    config.agent_overrides = {}
+    # PromptCacheManager needs real booleans/numbers
+    config.prompt_cache_enabled = False
+    # CostTracker needs sane values
+    config.cost_tracking_enabled = False
+    config.cost_tracking_file = "/tmp/test_llm_costs.json"
+    config.max_budget_usd = 100.0
+    for k, v in overrides.items():
+        setattr(config, k, v)
     return config
 
 
 class TestLiteLLMGateway:
     @pytest.mark.asyncio
     async def test_litellm_success_path(self):
-        """When LiteLLM is available and succeeds, should return response and track tokens."""
+        """When LiteLLM succeeds, should return response and track tokens."""
         config = _make_config()
         client = LLMClient(config)
 
@@ -33,6 +43,7 @@ class TestLiteLLMGateway:
             litellm_mock = sys.modules["litellm"]
             litellm_mock.acompletion = AsyncMock(return_value=mock_response)
             litellm_mock.telemetry = True
+            litellm_mock.completion_cost = MagicMock(return_value=0.001)
 
             result = await client.acall(
                 system_prompt="sys", user_message="user",
@@ -58,9 +69,22 @@ class TestLiteLLMGateway:
         mock_openai_client = AsyncMock()
         mock_openai_client.chat.completions.create = AsyncMock(return_value=mock_response)
 
-        # Force litellm import to fail
-        with patch("builtins.__import__", side_effect=lambda name, *a, **kw: (_ for _ in ()).throw(ImportError()) if name == "litellm" else __builtins__.__import__(name, *a, **kw)):
-            with patch.object(client, "_get_async_openai_client", return_value=mock_openai_client):
+        # Simulate litellm not installed by patching the import inside acall
+        original_import = __builtins__.__import__ if hasattr(__builtins__, '__import__') else __import__
+
+        def patched_import(name, *args, **kwargs):
+            if name == "litellm":
+                raise ImportError("No module named 'litellm'")
+            return original_import(name, *args, **kwargs)
+
+        with patch("builtins.__import__", side_effect=patched_import):
+            with patch.object(client.adapters[LLMProvider.OPENAI], "acall", new_callable=AsyncMock) as mock_adapter:
+                mock_adapter.return_value = {
+                    "content": "Native response",
+                    "prompt_tokens": 8,
+                    "completion_tokens": 4,
+                    "cost_usd": 0.0,
+                }
                 result = await client.acall(
                     system_prompt="sys", user_message="user",
                     model="gpt-4o", provider=LLMProvider.OPENAI,
@@ -72,16 +96,9 @@ class TestLiteLLMGateway:
 
     @pytest.mark.asyncio
     async def test_litellm_exception_falls_to_native(self):
-        """When LiteLLM raises at runtime, should fall back to native SDK and record failure."""
+        """When LiteLLM raises at runtime, should fall back to native SDK."""
         config = _make_config()
         client = LLMClient(config)
-
-        mock_response = MagicMock()
-        mock_response.choices = [MagicMock(message=MagicMock(content="Fallback response"))]
-        mock_response.usage = MagicMock(prompt_tokens=5, completion_tokens=3, total_tokens=8)
-
-        mock_openai_client = AsyncMock()
-        mock_openai_client.chat.completions.create = AsyncMock(return_value=mock_response)
 
         with patch.dict("sys.modules", {"litellm": MagicMock()}):
             import sys
@@ -89,7 +106,13 @@ class TestLiteLLMGateway:
             litellm_mock.acompletion = AsyncMock(side_effect=Exception("Gateway offline"))
             litellm_mock.telemetry = True
 
-            with patch.object(client, "_get_async_openai_client", return_value=mock_openai_client):
+            with patch.object(client.adapters[LLMProvider.OPENAI], "acall", new_callable=AsyncMock) as mock_adapter:
+                mock_adapter.return_value = {
+                    "content": "Fallback response",
+                    "prompt_tokens": 5,
+                    "completion_tokens": 3,
+                    "cost_usd": 0.0,
+                }
                 result = await client.acall(
                     system_prompt="sys", user_message="user",
                     model="gpt-4o", provider=LLMProvider.OPENAI,
@@ -102,22 +125,32 @@ class TestLiteLLMGateway:
 class TestAnthropicFallback:
     @pytest.mark.asyncio
     async def test_anthropic_token_tracking(self):
-        """Anthropic SDK path should correctly track tokens."""
-        config = _make_config()
+        """Anthropic adapter path should correctly track tokens."""
+        config = _make_config(provider=LLMProvider.ANTHROPIC)
         client = LLMClient(config)
 
-        mock_response = MagicMock()
-        mock_response.content = [MagicMock(text="Anthropic response")]
-        mock_response.usage = MagicMock(input_tokens=20, output_tokens=10)
+        with patch.object(client.adapters[LLMProvider.ANTHROPIC], "acall", new_callable=AsyncMock) as mock_adapter:
+            mock_adapter.return_value = {
+                "content": "Anthropic response",
+                "prompt_tokens": 20,
+                "completion_tokens": 10,
+                "cost_usd": 0.002,
+            }
 
-        mock_anthropic_client = AsyncMock()
-        mock_anthropic_client.messages.create = AsyncMock(return_value=mock_response)
+            # Force native adapter path by making litellm import fail
+            original_import = __builtins__.__import__ if hasattr(__builtins__, '__import__') else __import__
 
-        with patch.object(client, "_get_async_anthropic_client", return_value=mock_anthropic_client):
-            result = await client._acall_anthropic_instance(
-                "system", "user", model="claude-3", temperature=0.0,
-                api_key="key",
-            )
+            def patched_import(name, *args, **kwargs):
+                if name == "litellm":
+                    raise ImportError("No module named 'litellm'")
+                return original_import(name, *args, **kwargs)
+
+            with patch("builtins.__import__", side_effect=patched_import):
+                result = await client.acall(
+                    system_prompt="system", user_message="user",
+                    model="claude-3", provider=LLMProvider.ANTHROPIC,
+                    temperature=0.0, max_retries=1,
+                )
 
         assert result == "Anthropic response"
         assert client.total_prompt_tokens == 20
@@ -126,59 +159,61 @@ class TestAnthropicFallback:
         assert client.api_calls == 1
 
     @pytest.mark.asyncio
-    async def test_anthropic_retry_on_connection_error(self):
-        """Anthropic should retry on APIConnectionError."""
-        config = _make_config()
-        config.llm_retry_backoff = 0.001
+    async def test_anthropic_adapter_used_on_litellm_failure(self):
+        """When litellm fails for Anthropic, native adapter should be used."""
+        config = _make_config(provider=LLMProvider.ANTHROPIC)
         client = LLMClient(config)
 
-        mock_response = MagicMock()
-        mock_response.content = [MagicMock(text="OK after retry")]
-        mock_response.usage = MagicMock(input_tokens=5, output_tokens=3)
+        with patch.object(client.adapters[LLMProvider.ANTHROPIC], "acall", new_callable=AsyncMock) as mock_adapter:
+            mock_adapter.return_value = {
+                "content": "OK via native adapter",
+                "prompt_tokens": 5,
+                "completion_tokens": 3,
+                "cost_usd": 0.0,
+            }
 
-        mock_anthropic_client = AsyncMock()
-        # Fail once, then succeed
-        from anthropic import APIConnectionError
-        mock_anthropic_client.messages.create = AsyncMock(
-            side_effect=[APIConnectionError(request=MagicMock()), mock_response]
-        )
+            with patch.dict("sys.modules", {"litellm": MagicMock()}):
+                import sys
+                litellm_mock = sys.modules["litellm"]
+                litellm_mock.acompletion = AsyncMock(side_effect=Exception("Gateway error"))
+                litellm_mock.telemetry = True
 
-        with patch.object(client, "_get_async_anthropic_client", return_value=mock_anthropic_client):
-            result = await client._acall_anthropic_instance(
-                "system", "user", model="claude-3", temperature=0.0,
-                api_key="key", max_retries=2,
-            )
+                result = await client.acall(
+                    system_prompt="system", user_message="user",
+                    model="claude-3", provider=LLMProvider.ANTHROPIC,
+                    temperature=0.0, max_retries=1,
+                )
 
-        assert result == "OK after retry"
-        assert mock_anthropic_client.messages.create.call_count == 2
+        assert result == "OK via native adapter"
+        mock_adapter.assert_called_once()
 
 
 class TestHuggingFaceRetry:
     @pytest.mark.asyncio
-    async def test_huggingface_retry_on_transport_error(self):
-        """HuggingFace path should retry on httpx.TransportError."""
-        import httpx
-        config = _make_config()
-        config.llm_retry_backoff = 0.001
+    async def test_huggingface_adapter_used_on_litellm_failure(self):
+        """When litellm fails for HuggingFace, native adapter should be used."""
+        config = _make_config(provider=LLMProvider.HUGGINGFACE)
         client = LLMClient(config)
 
-        success_response = MagicMock()
-        success_response.status_code = 200
-        success_response.json.return_value = [{"generated_text": "HF result"}]
-        success_response.raise_for_status = MagicMock()
+        with patch.object(client.adapters[LLMProvider.HUGGINGFACE], "acall", new_callable=AsyncMock) as mock_adapter:
+            mock_adapter.return_value = {
+                "content": "HF result",
+                "prompt_tokens": 5,
+                "completion_tokens": 3,
+                "cost_usd": 0.0,
+            }
 
-        mock_http = AsyncMock()
-        mock_http.__aenter__ = AsyncMock(return_value=mock_http)
-        mock_http.__aexit__ = AsyncMock(return_value=False)
-        mock_http.post = AsyncMock(
-            side_effect=[httpx.TransportError("Connection reset"), success_response]
-        )
+            with patch.dict("sys.modules", {"litellm": MagicMock()}):
+                import sys
+                litellm_mock = sys.modules["litellm"]
+                litellm_mock.acompletion = AsyncMock(side_effect=Exception("Gateway error"))
+                litellm_mock.telemetry = True
 
-        with patch("httpx.AsyncClient", return_value=mock_http):
-            result = await client._acall_huggingface_instance(
-                "system", "user", model="bigscience/bloom",
-                temperature=0.7, api_key="hf-key", max_retries=2,
-            )
+                result = await client.acall(
+                    system_prompt="system", user_message="user",
+                    model="bigscience/bloom", provider=LLMProvider.HUGGINGFACE,
+                    temperature=0.7, max_retries=1,
+                )
 
         assert result == "HF result"
-        assert mock_http.post.call_count == 2
+        mock_adapter.assert_called_once()

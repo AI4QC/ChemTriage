@@ -37,11 +37,13 @@ assert abs(tracker2.total_cost_usd - 0.3) < 0.001
 print("Test 3 Passed: Persistence logic OK")
 
 # Test 4
+# tracker3 loads accumulated state from Test 3 (10 input, 10 output, $0.30)
+# then adds 1000 input, 500 output, $0.30 → totals: 1,010 input, 510 output, $0.60
 tracker3 = CostTracker(max_budget_usd=1.0, tracking_file=temp_tracker_file, enabled=True)
 tracker3.add_usage(model="gpt-4", cost_usd=0.3, input_tokens=1000, output_tokens=500, cache_read_tokens=100, cache_creation_tokens=50, is_helper=False)
 out = tracker3.format_total_cost()
-assert "1,000 input" in out
-assert "$0.60" in out  # 0.3 + 0.3 from previous persistence
+assert "1,010 input" in out
+assert "$0.6000" in out  # 0.3 + 0.3 from previous persistence
 print("Test 4 Passed: Formatting output OK")
 
 print("All tasks completed successfully!")

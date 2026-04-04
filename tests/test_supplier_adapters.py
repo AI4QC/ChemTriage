@@ -1,4 +1,5 @@
 import json
+import pytest
 import runpy
 import sys
 from pathlib import Path
@@ -2496,6 +2497,10 @@ def test_enrich_supplier_catalog_auto_batch_skips_target_policy_blocked_records(
     assert report["blocked"] == 0
 
 
+@pytest.mark.skipif(
+    not (Path(__file__).resolve().parent.parent / "scripts" / "scrape_tci_alfa.py").exists(),
+    reason="Legacy script scrape_tci_alfa.py removed — replaced by scrape_supplier_sds.py",
+)
 def test_legacy_scrape_tci_alfa_script_uses_unified_adapters(tmp_path: Path) -> None:
     sds_dir = tmp_path / "supplier_sds"
     sds_dir.mkdir()
