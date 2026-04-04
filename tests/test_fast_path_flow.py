@@ -13,9 +13,22 @@ def mock_config():
     config.provider = LLMProvider.OPENAI
     config.monte_carlo_iterations = 5
     config.max_consensus_rounds = 3
+    config.decision_memory_enabled = False
+    config.live_dashboard_enabled = False
     return config
 
+def _celery_available() -> bool:
+    try:
+        import redis
+        r = redis.Redis(host="localhost", port=6379, socket_connect_timeout=1)
+        r.ping()
+        return True
+    except Exception:
+        return False
+
+
 @pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
+@pytest.mark.skipif(not _celery_available(), reason="Redis/Celery not available")
 @pytest.mark.asyncio
 async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
 
