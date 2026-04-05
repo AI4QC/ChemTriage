@@ -107,12 +107,7 @@ class SemanticCache:
 
     def set_result(self, plan: SynthesisPlan, environment: Any | None, result: ConsensusResult):
         """Store a consensus result in cache."""
-        try:
-            from datetime import UTC
-            now = datetime.datetime.now(UTC)
-        except ImportError:
-            import datetime as dt
-            now = dt.datetime.now(dt.timezone.utc)
+        now = datetime.datetime.now(datetime.timezone.utc)
             
         key = self._generate_key(plan, environment)
         self.cache[key] = {

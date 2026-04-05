@@ -1,2 +1,26 @@
 {
-  "total_cost_usd": 
+  "total_cost_usd": 0.0344789,
+  "model_usage": {
+    "xai/grok-4-1-fast-reasoning": {
+      "input_tokens": 13787,
+      "output_tokens": 4570,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "cost_usd": 0.0081929
+    },
+    "grok-4-1-fast-reasoning": {
+      "input_tokens": 2667,
+      "output_tokens": 42,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "xai/grok-4": {
+      "input_tokens": 3330,
+      "output_tokens": 443,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "cost_usd": 0.026285999999999997
+    }
+  }
+}
