@@ -30,7 +30,7 @@ import logging
 import os
 import re
 import tempfile
-from datetime import datetime, UTC
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -354,7 +354,7 @@ def llm_parse_supplier_html(
         logger.info("SLM parse for %s: all rounds failed", reagent_name)
         if _audit_log_enabled():
             _append_audit_entry({
-                "timestamp": datetime.now(UTC).isoformat(),
+                "timestamp": datetime.now(timezone.utc).isoformat(),
                 "supplier": supplier,
                 "reagent_name": reagent_name,
                 "product_url": product_url,
@@ -389,7 +389,7 @@ def llm_parse_supplier_html(
     # Audit trail: log every SLM invocation for quality review.
     if _audit_log_enabled():
         _append_audit_entry({
-            "timestamp": datetime.now(UTC).isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "supplier": supplier,
             "reagent_name": reagent_name,
             "product_url": product_url,
@@ -466,7 +466,7 @@ def merge_llm_parsed_fields(
         # Log conflicts to audit trail for human review.
         if _audit_log_enabled():
             _append_audit_entry({
-                "timestamp": datetime.now(UTC).isoformat(),
+                "timestamp": datetime.now(timezone.utc).isoformat(),
                 "event": "merge_conflicts",
                 "supplier": str(record.get("supplier") or ""),
                 "reagent_name": str(record.get("name") or ""),

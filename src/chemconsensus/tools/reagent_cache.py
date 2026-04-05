@@ -51,7 +51,7 @@ def _get_cleaning_config() -> dict:
     if governance_path.exists():
         try:
             import yaml as _yaml
-            with open(governance_path, "r") as f:
+            with open(governance_path, "r", encoding="utf-8-sig") as f:
                 governance_data = _yaml.safe_load(f) or {}
             _reagent_cleaning_config = governance_data.get("reagent_cleaning_parameters", {})
             if _reagent_cleaning_config:
@@ -63,7 +63,7 @@ def _get_cleaning_config() -> dict:
     legacy_path = root / "data" / "physics_engine.json"
     if legacy_path.exists():
         try:
-            with open(legacy_path, "r") as f:
+            with open(legacy_path, "r", encoding="utf-8-sig") as f:
                 _reagent_cleaning_config = _json.load(f).get("reagent_cleaning_parameters", {})
                 return _reagent_cleaning_config
         except Exception:
@@ -154,7 +154,7 @@ class ReagentCache:
         self._ttl_seconds: float = 3600.0
         if _ppath.exists():
             try:
-                with open(_ppath, "r") as _f:
+                with open(_ppath, "r", encoding="utf-8-sig") as _f:
                     _cfg = _json.load(_f).get("reagent_cache", {})
                     self._ttl_seconds = float(_cfg.get("ttl_seconds", 3600.0))
             except Exception:

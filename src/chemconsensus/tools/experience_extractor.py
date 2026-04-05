@@ -82,7 +82,7 @@ REACTION: {equation}
 ENTHALPY_PROXY_RISE: {t_rise:.2f} K
 OBSERVED_AT_SCALE: {history[0].get('reactor_volume_ml', default_vol)} mL
 """
-        with open(filepath, "w") as f:
+        with open(filepath, "w", encoding="utf-8") as f:
             f.write(content)
             
         logger.info(f"Experience extracted: {filepath}")

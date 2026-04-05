@@ -40,6 +40,6 @@ def generate_signature_file(file_path: Path, secret: str, output_path: Optional[
     """Generate a .sig file containing the HMAC of the config."""
     sig = calculate_hmac(file_path, secret)
     out = output_path or file_path.with_suffix(file_path.suffix + ".sig")
-    with open(out, "w") as f:
+    with open(out, "w", encoding="utf-8") as f:
         f.write(sig)
     return out

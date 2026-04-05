@@ -7,7 +7,7 @@ import logging
 import os
 import tempfile
 from copy import deepcopy
-from datetime import datetime, UTC
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -140,7 +140,7 @@ def _default_registry_path() -> Path:
 
 
 def _now_iso() -> str:
-    return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def _load_optional_fallback_record(base_dir: str | Path, reagent_name: str) -> dict[str, Any]:
@@ -297,7 +297,7 @@ def _is_recent_registry_miss(entry: Mapping[str, Any], *, ttl_hours: int = _REGI
     updated_at = _parse_registry_timestamp(entry.get("updated_at"))
     if updated_at is None:
         return False
-    age_hours = (datetime.now(UTC) - updated_at).total_seconds() / 3600.0
+    age_hours = (datetime.now(timezone.utc) - updated_at).total_seconds() / 3600.0
     return age_hours <= ttl_hours
 
 
@@ -1052,7 +1052,7 @@ def find_stale_registry_entries(
     registry = _load_url_registry(resolved_path)
     supplier_filter = set(suppliers) if suppliers else None
     stale: list[dict[str, Any]] = []
-    now = datetime.now(UTC)
+    now = datetime.now(timezone.utc)
     max_age_seconds = max_age_days * 86400
 
     suppliers_data = registry.get("suppliers")
