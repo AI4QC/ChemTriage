@@ -8,7 +8,7 @@ PubChem lookups during every crawl.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, UTC
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 from typing import Any
@@ -23,7 +23,7 @@ def _repo_root() -> Path:
 
 
 def _now_iso() -> str:
-    return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def _iter_paths(output_dir: Path) -> list[Path]:
