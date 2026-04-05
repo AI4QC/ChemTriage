@@ -40,7 +40,7 @@ def _get_pubchem_config():
     p_path = root / "data" / "physics_engine.json"
     if p_path.exists():
         try:
-            with open(p_path, "r") as f:
+            with open(p_path, "r", encoding="utf-8-sig") as f:
                 return json.load(f).get("pubchem_parameters", {})
         except (json.JSONDecodeError, OSError):
             return {}

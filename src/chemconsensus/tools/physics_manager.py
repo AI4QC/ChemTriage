@@ -237,7 +237,7 @@ class PhysicsManager:
             for ext in ["*.json", "*.yaml", "*.yml"]:
                 for config_file in self.config_dir.glob(ext):
                     try:
-                        with open(config_file, "r") as f:
+                        with open(config_file, "r", encoding="utf-8") as f:
                             if config_file.suffix in [".yaml", ".yml"]:
                                 module_data = yaml.safe_load(f)
                             else:

@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import threading
+import tempfile
 from dataclasses import dataclass, field, asdict
 from typing import Dict, Optional
 
@@ -88,8 +89,17 @@ class CostTracker:
         }
         try:
             with self._lock:
-                with open(self.tracking_file, 'w', encoding='utf-8') as f:
+                tracking_dir = os.path.dirname(self.tracking_file) or "."
+                os.makedirs(tracking_dir, exist_ok=True)
+                with tempfile.NamedTemporaryFile(
+                    "w",
+                    encoding="utf-8",
+                    dir=tracking_dir,
+                    delete=False,
+                ) as f:
                     json.dump(data, f, indent=2)
+                    temp_path = f.name
+                os.replace(temp_path, self.tracking_file)
         except Exception as e:
             logger.warning(f"Failed to save cost tracking file {self.tracking_file}: {e}")
 

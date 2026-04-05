@@ -33,7 +33,7 @@ class ReactionEngine:
     def _load_rules(self):
         rule_path = Path(__file__).resolve().parent.parent.parent.parent / "data" / "reaction_rules.json"
         if rule_path.exists():
-            with open(rule_path, "r") as f:
+            with open(rule_path, "r", encoding="utf-8-sig") as f:
                 self.rules = json.load(f)
 
     def match_reaction(self, reagents: list[str]) -> dict[str, Any] | None:
@@ -84,7 +84,7 @@ class ReactionEngine:
             db_path = Path(__file__).resolve().parent.parent.parent.parent / "data" / "reagent_smiles.json"
             if db_path.exists():
                 try:
-                    with open(db_path, "r") as f:
+                    with open(db_path, "r", encoding="utf-8-sig") as f:
                         data = json.load(f)
                     for entry in data.get("reagents", []):
                         smi = entry.get("smiles", "")

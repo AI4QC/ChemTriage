@@ -126,7 +126,7 @@ class SemanticCache:
         """Load cache from disk."""
         try:
             if self.cache_file and os.path.exists(self.cache_file):
-                with open(self.cache_file, "r") as f:
+                with open(self.cache_file, "r", encoding="utf-8-sig") as f:
                     self.cache = json.load(f)
         except Exception as e:
             logger.error(f"Failed to load semantic cache: {e}")
@@ -134,7 +134,7 @@ class SemanticCache:
     def save(self):
         """Save cache to disk."""
         try:
-            with open(self.cache_file, "w") as f:
+            with open(self.cache_file, "w", encoding="utf-8") as f:
                 json.dump(self.cache, f, indent=2)
         except Exception as e:
             logger.error(f"Failed to save semantic cache: {e}")

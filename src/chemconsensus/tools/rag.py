@@ -901,7 +901,7 @@ def add_document(
     elif doc_path.suffix.lower() in {".json", ".yaml", ".yml"}:
         text, metadata_extra = _build_structured_text(doc_path, category=category)
     else:
-        text = doc_path.read_text(errors="replace")
+        text = doc_path.read_text(encoding="utf-8-sig", errors="replace")
 
     chunks = _chunk_text(text)
     if not chunks:

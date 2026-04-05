@@ -25,7 +25,7 @@ class NarrativeHazardRegistry:
             data_file = Path(__file__).parent.parent.parent / "data" / "physics_data.json"
             if data_file.exists():
                 try:
-                    data = json.loads(data_file.read_text())
+                    data = json.loads(data_file.read_text(encoding="utf-8-sig"))
                     thresholds = data.get("narrative_thresholds", {
                         "power_density_high": 10.0,
                         "temp_rise_caution": 20.0,

@@ -31,14 +31,14 @@ class CalibrationTuner:
         if not path.exists():
             return {}
             
-        with open(path, "r") as f:
+        with open(path, "r", encoding="utf-8-sig") as f:
             data = json.load(f)
             self._cache[name] = data
             return data
 
     def _save_json(self, name: str, data: dict[str, Any]):
         path = self.data_dir / f"{name}.json"
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=4)
         self._cache[name] = data
 
