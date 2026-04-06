@@ -168,6 +168,49 @@ def _patch_class_attr(classes, attr_name: str, **kwargs):
     return patchers
 
 
+def _offline_fast_patches():
+    """Disable non-essential external I/O for E2E protocol tests.
+
+    These tests validate consensus-state composition, not network-backed RAG,
+    background memory extraction, or startup dependency probes. Stubbing them
+    keeps CI deterministic and prevents offline retries against Hugging Face
+    and LiteLLM metadata endpoints.
+    """
+    return [
+        patch(
+            "chemconsensus.agents.base.BaseAgent._query_safety_guidelines",
+            new=AsyncMock(return_value=[]),
+        ),
+        patch.object(
+            fire_safety_module.FireSafetyAgent,
+            "_gather_accident_data",
+            return_value=[],
+        ),
+        patch("chemconsensus.agents.arbiter.search_manuals", return_value=[]),
+        patch("chemconsensus.tools.rag.search_manuals", return_value=[]),
+        patch(
+            "chemconsensus.consensus.memory_extractor.extract_safety_knowledge",
+            new=AsyncMock(return_value=[]),
+        ),
+        patch(
+            "chemconsensus.consensus.memory_extractor.persist_extracted_knowledge",
+            new=AsyncMock(return_value=0),
+        ),
+        patch(
+            "chemconsensus.tools.magic_docs.MagicDocManager.update_all",
+            new=AsyncMock(return_value=0),
+        ),
+        patch(
+            "chemconsensus.tools.system_sentinel.SystemSentinel.run_startup_checks",
+            new=AsyncMock(return_value={"rdkit": True, "llm_api_key": True, "physics_config_loaded": True}),
+        ),
+        patch(
+            "chemconsensus.tools.system_sentinel.SystemSentinel.is_degraded",
+            return_value=False,
+        ),
+    ]
+
+
 def _committee_patches(
     plan_response=SAFE_PLAN_JSON,
     tox_response=SAFE_REPORT_JSON,
@@ -183,7 +226,8 @@ def _committee_patches(
         if isinstance(plan_response, (list, tuple))
         else {"return_value": plan_response}
     )
-    patchers = [
+    patchers = _offline_fast_patches()
+    patchers.extend([
         patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
         patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests")),
         patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
@@ -191,7 +235,7 @@ def _committee_patches(
         patch("chemconsensus.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
         patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
         patch("chemconsensus.tools.rag.search_manuals", return_value=[]),
-    ]
+    ])
     patchers.extend(_patch_class_attr(
         [planner_module.PlannerAgent, protocol_module.PlannerAgent],
         "acall_llm", **plan_patch_kwargs,
@@ -335,7 +379,8 @@ class TestE2EConsensusAllPatterns:
             "acall_llm", side_effect=[REJECT_DECISION_JSON, "[]", APPROVE_DECISION_JSON],
         )
 
-        all_patches = [
+        all_patches = _offline_fast_patches()
+        all_patches.extend([
             patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
             patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests")),
             patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
@@ -343,7 +388,7 @@ class TestE2EConsensusAllPatterns:
             patch("chemconsensus.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
             patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
             patch("chemconsensus.tools.rag.search_manuals", return_value=[]),
-        ]
+        ])
         all_patches.extend(plan_patchers)
         all_patches.extend(_patch_class_attr(
             [toxicologist_module.ToxicologistAgent, registry_module.ToxicologistAgent],
@@ -653,7 +698,8 @@ class TestE2EConsensusAllPatterns:
 
         cleanup_spy = MagicMock(return_value=["plan_history_hashes", "linter_state"])
 
-        all_patches = [
+        all_patches = _offline_fast_patches()
+        all_patches.extend([
             patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
             patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled")),
             patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
@@ -666,7 +712,7 @@ class TestE2EConsensusAllPatterns:
             patch("chemconsensus.consensus.auto_compact.ContextCompactor", return_value=mock_compactor),
             # Post-compact cleanup spy (also lazy-imported from source module)
             patch("chemconsensus.consensus.post_compact_cleanup.run_post_compact_cleanup", cleanup_spy),
-        ]
+        ])
         all_patches.extend(plan_patchers)
         all_patches.extend(_patch_class_attr(
             [toxicologist_module.ToxicologistAgent, registry_module.ToxicologistAgent],
