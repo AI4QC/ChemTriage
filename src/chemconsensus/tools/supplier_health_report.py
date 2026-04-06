@@ -37,6 +37,10 @@ def build_supplier_health_report(
     smoke_summary = live_smoke_payload.get("summary") if isinstance(live_smoke_payload, Mapping) else {}
     if not isinstance(smoke_summary, Mapping):
         smoke_summary = {}
+    smoke_available = bool(live_smoke_payload.get("available", True)) if isinstance(live_smoke_payload, Mapping) else True
+    smoke_reason = ""
+    if isinstance(live_smoke_payload, Mapping):
+        smoke_reason = str(live_smoke_payload.get("reason") or "").strip()
     suppliers = reproducibility_summary.get("suppliers") if isinstance(reproducibility_summary, Mapping) else {}
     if not isinstance(suppliers, Mapping):
         suppliers = {}
@@ -86,6 +90,8 @@ def build_supplier_health_report(
             "name_hint_total_records": int(name_hint_summary.get("total_records") or 0),
             "live_smoke_passed": int(smoke_summary.get("passed") or 0),
             "live_smoke_total": int(smoke_summary.get("total") or 0),
+            "live_smoke_available": smoke_available,
+            "live_smoke_reason": smoke_reason or None,
             "live_smoke_pass_rate": round(
                 (int(smoke_summary.get("passed") or 0) / int(smoke_summary.get("total") or 1)),
                 3,
@@ -122,18 +128,32 @@ def summarize_supplier_health_report(
     coverage_summary = summarize_supplier_target_coverage(resolved_data_root)
     name_hint_summary = summarize_supplier_name_hint_coverage(resolved_data_root)
     reproducibility_summary = summarize_supplier_reproducibility(resolved_data_root)
-    smoke_cases = load_live_smoke_cases(resolved_baseline)
-    smoke_results = run_live_smoke_cases(
-        smoke_cases,
-        base_dir=resolved_fallback_dir,
-        existing_data_root=resolved_existing_data_root,
-    )
-    smoke_summary = summarize_live_smoke_results(smoke_results)
+    live_smoke_payload: dict[str, Any]
+    try:
+        smoke_cases = load_live_smoke_cases(resolved_baseline)
+    except FileNotFoundError:
+        live_smoke_payload = {
+            "summary": summarize_live_smoke_results([]),
+            "results": [],
+            "available": False,
+            "reason": f"baseline not found: {resolved_baseline}",
+        }
+    else:
+        smoke_results = run_live_smoke_cases(
+            smoke_cases,
+            base_dir=resolved_fallback_dir,
+            existing_data_root=resolved_existing_data_root,
+        )
+        live_smoke_payload = {
+            "summary": summarize_live_smoke_results(smoke_results),
+            "results": smoke_results,
+            "available": True,
+        }
     return build_supplier_health_report(
         coverage_summary=coverage_summary,
         name_hint_summary=name_hint_summary,
         reproducibility_summary=reproducibility_summary,
-        live_smoke_payload={"summary": smoke_summary, "results": smoke_results},
+        live_smoke_payload=live_smoke_payload,
     )
 
 
@@ -150,18 +170,28 @@ def render_supplier_health_report_markdown(report: Mapping[str, Any]) -> str:
     smoke_summary = smoke.get("summary")
     if not isinstance(smoke_summary, Mapping):
         smoke_summary = {}
+    smoke_available = bool(smoke.get("available", headline.get("live_smoke_available", True)))
+    smoke_reason = str(smoke.get("reason") or headline.get("live_smoke_reason") or "").strip()
 
     lines = [
         "# Supplier Crawler Health",
         "",
         f"- Resolved targets: {headline.get('resolved_targets', 0)}/{headline.get('total_targets', 0)}",
         f"- Name-hint ready fallback records: {headline.get('name_hint_ready_records', 0)}/{headline.get('name_hint_total_records', 0)}",
-        f"- Live smoke: {headline.get('live_smoke_passed', 0)}/{headline.get('live_smoke_total', 0)} passed",
         f"- Replayable suppliers: {headline.get('replayable_suppliers', 0)}/{headline.get('supplier_count', 0)}",
-        f"- False positives: {smoke_summary.get('false_positives', 0)}",
-        f"- False negatives: {smoke_summary.get('false_negatives', 0)}",
-        f"- False blocks: {smoke_summary.get('false_blocks', 0)}",
     ]
+    if smoke_available:
+        lines.extend(
+            [
+                f"- Live smoke: {headline.get('live_smoke_passed', 0)}/{headline.get('live_smoke_total', 0)} passed",
+                f"- False positives: {smoke_summary.get('false_positives', 0)}",
+                f"- False negatives: {smoke_summary.get('false_negatives', 0)}",
+                f"- False blocks: {smoke_summary.get('false_blocks', 0)}",
+            ]
+        )
+    else:
+        reason_suffix = f" ({smoke_reason})" if smoke_reason else ""
+        lines.append(f"- Live smoke: unavailable{reason_suffix}")
 
     blocked_targets = attention.get("blocked_targets")
     if isinstance(blocked_targets, list) and blocked_targets:
