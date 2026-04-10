@@ -81,6 +81,8 @@ class PlanningState(BaseState):
                         if flag_constraint not in state_context.environment.additional_constraints:
                             state_context.environment.additional_constraints.append(flag_constraint)
                 override_experts = getattr(protocol_context.config, "override_active_experts", None)
+                if getattr(protocol_context.config, "disable_router", False) and override_experts is None:
+                    override_experts = [agent.agent_key for agent in protocol_context.safety_committee]
                 if override_experts is not None:
                     from chemconsensus.models.schemas import ActiveAgents as _ActiveAgents
                     state_context.active_agents = _ActiveAgents(

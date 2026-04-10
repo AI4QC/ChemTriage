@@ -100,12 +100,16 @@ class PlannerAgent(BaseAgent):
         self.log(f"Planner: Generating synthesis plan for instruction: {instruction!r}")
 
         # Gather literature context (run synchronous tool in thread pool)
-        self.log("Planner: Searching academic literature...")
-        try:
-            literature_context = await asyncio.to_thread(search_synthesis_literature, instruction)
-        except Exception as exc:
-            self.log(f"Planner: Literature search failed: {exc}")
+        if getattr(self.config, "disable_external_search", False):
+            self.log("Planner: External literature search disabled by config.", style="dim")
             literature_context = "No relevant literature found."
+        else:
+            self.log("Planner: Searching academic literature...")
+            try:
+                literature_context = await asyncio.to_thread(search_synthesis_literature, instruction)
+            except Exception as exc:
+                self.log(f"Planner: Literature search failed: {exc}")
+                literature_context = "No relevant literature found."
 
         # Build prompt with literature
         user_message = instruction

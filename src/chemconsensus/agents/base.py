@@ -186,10 +186,23 @@ class BaseAgent(ABC):
     def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None:
         """Log a message with the agent's name."""
         from rich.text import Text
+
+        def _safe_console_print(text: Text) -> None:
+            import sys
+
+            encoding = (sys.stdout.encoding or "utf-8").lower()
+            if encoding.startswith("gbk"):
+                print(text.plain.encode("ascii", errors="replace").decode("ascii"))
+                return
+            try:
+                console.print(text)
+            except UnicodeEncodeError:
+                print(text.plain.encode("ascii", errors="replace").decode("ascii"))
+
         log_text = Text()
         log_text.append(f"{self.name} ", style=style)
         log_text.append(message)
-        console.print(log_text)
+        _safe_console_print(log_text)
         if event_type and hasattr(self, '_status_callback') and self._status_callback:
             dispatch_status_callback(
                 self._status_callback,
@@ -249,6 +262,7 @@ class BaseAgent(ABC):
         model: str | None = None,
         provider: Any | None = None,
         temperature: float | None = None,
+        top_p: float | None = None,
         max_retries: int | None = None,
         simulation_trajectory: list[dict[str, Any]] | None = None,
         experimental_priors: dict[str, Any] | None = None,
@@ -281,6 +295,7 @@ class BaseAgent(ABC):
                 )
             )
         target_temp = temperature if temperature is not None else (override.temperature or 0.7)
+        target_top_p = top_p if top_p is not None else (override.top_p if getattr(override, "top_p", None) is not None else getattr(self.config, "default_top_p", 1.0))
         target_url = self._to_str(override.base_url or self.config.base_url)
         target_key = self._to_str(override.api_key or self.config.api_key)
         resolved_retries = max_retries if max_retries is not None else self.config.llm_max_retries
@@ -291,6 +306,7 @@ class BaseAgent(ABC):
             model=target_model,
             provider=target_provider,
             temperature=target_temp,
+            top_p=target_top_p,
             max_retries=resolved_retries,
             base_url=target_url or None,
             api_key=target_key or None,
@@ -356,6 +372,7 @@ class BaseAgent(ABC):
         model: str | None = None,
         provider: LLMProvider | None = None,
         temperature: float = 0.0,
+        top_p: float | None = None,
         max_retries: int | None = None,
         sif: float = 0.5,
         simulation_trajectory: list[dict[str, Any]] | None = None,
@@ -376,6 +393,7 @@ class BaseAgent(ABC):
             provider=target_provider,
             model=target_model,
             temperature=temperature,
+            top_p=top_p if top_p is not None else getattr(self.config, "default_top_p", 1.0),
             max_retries=target_retries,
             frames_b64=frames_b64,
             video_path=video_path,

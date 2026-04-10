@@ -121,10 +121,12 @@ class CommitteeOrchestrator:
         # Literature Mining Prior Injection — use caller-supplied priors if available
         # (ReviewState mines via mine_for_plan which is richer; only fall back to
         # get_reaction_priors when no priors were passed in from the engine.)
-        if experimental_priors is None:
+        if experimental_priors is None and not getattr(self.config, "disable_external_search", False):
             miner = LiteratureMiner(self.config)
             objective = getattr(plan, "objective", None) or "Untitled Plan"
             experimental_priors = await miner.get_reaction_priors(objective)
+        elif experimental_priors is None:
+            experimental_priors = {}
 
         async def _run_agent(label: str, agent: Any) -> SafetyReport:
             # Pre-flight: check agent readiness

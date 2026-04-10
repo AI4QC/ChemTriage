@@ -9,6 +9,7 @@ import logging
 import multiprocessing
 import time
 import gc
+import sys
 from typing import Optional
 
 
@@ -188,7 +189,10 @@ class Sentinel:
         """Start the dedicated monitoring process."""
         if self.is_running():
             return
-            
+        if sys.platform.startswith("win"):
+            logger.warning("Sentinel Reflex Layer skipped on Windows: AF_UNIX watchdog transport is unavailable.")
+            return
+             
         telemetry = self.twin.get_latest_telemetry()
         self.shared_temp.value = telemetry.get("temp", 20.0)
         self.shared_pressure.value = telemetry.get("pressure", 1.01325)

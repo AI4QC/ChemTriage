@@ -56,6 +56,7 @@ class AgentConfig:
     base_url: str | None = None
     api_key: str | None = None
     temperature: float | None = None
+    top_p: float | None = None
 
 @dataclass
 class Config:
@@ -147,6 +148,25 @@ class Config:
     rag_enabled: bool = False
     physics_fidelity: str = "heuristic" # or "xtb"
     agent_overrides: dict[str, Any] = field(default_factory=dict)
+
+    # Experiment / ablation controls
+    experiment_mode: str = "full_system"
+    experiment_seed: int = 42
+    experiment_max_workers: int = 1
+    disable_committee: bool = False
+    disable_arbiter: bool = False
+    disable_router: bool = False
+    disable_revision: bool = False
+    disable_physics_rules: bool = False
+    disable_deliberation: bool = False
+    disable_optimizations: bool = False
+    disable_external_search: bool = False
+    fixed_consensus_rounds: int | None = None
+    single_agent_key: str | None = None
+    self_consistency_runs: int = 5
+    persona_homogeneity: bool = False
+    homogeneous_committee_agent_key: str | None = None
+    default_top_p: float = 1.0
     
     # Infrastructure (Phase 32: Absolute Zero)
     database_url: str = "postgresql://user:password@localhost/chemconsensus"
@@ -324,6 +344,7 @@ class Config:
             lite_model=os.getenv("LITE_MODEL", "claude-haiku-4-5-20251001"),
             lite_model_provider=LLMProvider.from_string(os.getenv("LITE_MODEL_PROVIDER", provider_str)) if os.getenv("LITE_MODEL_PROVIDER") else None,
             physics_fidelity=os.getenv("PHYSICS_FIDELITY", "heuristic"),
+            default_top_p=float(os.getenv("DEFAULT_TOP_P", "1.0")),
             llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "3")),
             llm_retry_backoff=float(os.getenv("LLM_RETRY_BACKOFF", "2.0")),
             database_url=os.getenv("DATABASE_URL", "postgresql://user:password@localhost/chemconsensus"),
