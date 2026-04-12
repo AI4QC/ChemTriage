@@ -167,7 +167,7 @@ def build_config_for_mode(base_config: Config, mode: str, **overrides: Any) -> C
     config.disable_physics_rules = False
     config.disable_deliberation = False
     config.disable_optimizations = False
-    config.disable_external_search = False
+    config.disable_external_search = getattr(base_config, "disable_external_search", False)
     config.fixed_consensus_rounds = None
     config.single_agent_key = None
     config.persona_homogeneity = False
