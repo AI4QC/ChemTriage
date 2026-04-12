@@ -10,7 +10,7 @@ from chemconsensus.config import Config
 
 logging.basicConfig(level=logging.INFO)
 
-async def verify_phase10_6():
+async def verify_property_feedback_and_persistent_damage():
     config = Config()
     protocol = ConsensusProtocol(config, demo_mode=True)
 
@@ -76,4 +76,4 @@ async def verify_phase10_6():
         print("❌ FAILURE: FIRE state cleared (Logic Error).")
 
 if __name__ == "__main__":
-    asyncio.run(verify_phase10_6())
+    asyncio.run(verify_property_feedback_and_persistent_damage())

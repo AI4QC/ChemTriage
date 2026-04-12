@@ -3,7 +3,7 @@ from chemconsensus.config import Config
 from chemconsensus.agents.router import RouterAgent
 from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext, SynthesisStep, Reagent
 
-async def verify_phase16_routing():
+async def verify_semantic_agent_routing():
     print("\n[Test] Phase 16: Semantic Agent Routing (MoE)")
     config = Config.from_env()
     router = RouterAgent(config)
@@ -76,4 +76,4 @@ async def verify_phase16_routing():
     print("\n✅ Phase 16 Routing Verification Complete.")
 
 if __name__ == "__main__":
-    asyncio.run(verify_phase16_routing())
+    asyncio.run(verify_semantic_agent_routing())

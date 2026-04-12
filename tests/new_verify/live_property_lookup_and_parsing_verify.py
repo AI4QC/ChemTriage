@@ -9,7 +9,7 @@ from chemconsensus.config import Config
 
 logging.basicConfig(level=logging.INFO)
 
-async def verify_phase10_7():
+async def verify_live_property_lookup_and_parsing():
     config = Config()
     protocol = ConsensusProtocol(config, demo_mode=True)
 
@@ -59,4 +59,4 @@ async def verify_phase10_7():
         print("❌ FAILURE: Temperature parsing logic error.")
 
 if __name__ == "__main__":
-    asyncio.run(verify_phase10_7())
+    asyncio.run(verify_live_property_lookup_and_parsing())

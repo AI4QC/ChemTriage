@@ -9,7 +9,7 @@ from chemconsensus.config import Config
 
 logging.basicConfig(level=logging.INFO)
 
-async def verify_phase11():
+async def verify_emergency_sop_retrieval():
     config = Config()
     agent = InstrumentManagerAgent(config)
     
@@ -69,4 +69,4 @@ async def verify_phase11():
         print("❌ FAILURE: Emergency SOP NOT retrieved for COMPROMISED hazard.")
 
 if __name__ == "__main__":
-    asyncio.run(verify_phase11())
+    asyncio.run(verify_emergency_sop_retrieval())

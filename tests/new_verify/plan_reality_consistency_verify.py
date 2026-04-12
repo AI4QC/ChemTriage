@@ -14,7 +14,7 @@ from chemconsensus.models.schemas import (
     ActiveAgents
 )
 
-async def verify_phase13_consistency():
+async def verify_plan_reality_consistency():
     config = Config()
     protocol = ConsensusProtocol(config, demo_mode=False)
 
@@ -82,4 +82,4 @@ async def verify_phase13_consistency():
         print("❌ FAILURE: Divergence handling loop failed.")
 
 if __name__ == "__main__":
-    asyncio.run(verify_phase13_consistency())
+    asyncio.run(verify_plan_reality_consistency())
