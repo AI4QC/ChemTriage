@@ -6,7 +6,7 @@ from chemconsensus.models.schemas import Reagent, SynthesisPlan, SynthesisStep
 
 
 async def verify_safety_scorecard():
-    print("\n--- Testing Safety Scorecard (Phase 3) ---")
+    print("\n--- Verifying Safety Scorecard ---")
     protocol = ConsensusProtocol(Config.from_env(), demo_mode=True)
     plan = SynthesisPlan(
         title="Test Reaction",

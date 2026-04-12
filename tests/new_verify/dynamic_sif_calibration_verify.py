@@ -1,35 +1,26 @@
 import asyncio
-import os
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.config import Config
-from chemconsensus.models.schemas import EnvironmentContext, Reagent, SynthesisStep, SynthesisPlan
 
-async def test_dynamic_calibration():
-    print("\n--- Starting Phase 9 Verification: Dynamic Calibration ---")
+from chemconsensus.config import Config
+from chemconsensus.consensus.protocol import ConsensusProtocol
+from chemconsensus.models.schemas import EnvironmentContext
+
+
+async def verify_dynamic_sif_calibration():
+    print("\n--- Verifying Dynamic SIF Calibration ---")
     config = Config()
     protocol = ConsensusProtocol(config, demo_mode=True)
     env = EnvironmentContext()
 
-    # Test Case 1: Benign (Water)
-    print("\n[Test 1] Benign Substance (Water)")
-    plan_benign = SynthesisPlan(
-        title="Water Mixing",
-        objective="Mix water with water",
-        steps=[
-            SynthesisStep(step_number=1, description="Add water to beaker", reagents=[Reagent(name="Water")], temperature="25C", pressure="1 atm")
-        ]
-    )
-    # Inject plan directly to test arun parts or use a mock. 
-    # For simplicity, we'll run the full arun with a specific prompt.
+    print("\n[Test 1] Benign substance")
     result_benign = await protocol.arun("Add water to a beaker", environment=env)
     print(f"Decision: {result_benign.decision}")
-    print(f"SIF Calibration logged above should be ~0.2 (Benign)")
+    print("Expected calibration should stay near benign baseline.")
 
-    # Test Case 2: Hazardous (Sodium Azide - Azide group)
-    print("\n[Test 2] Hazardous Substance (Sodium Azide)")
+    print("\n[Test 2] Hazardous substance")
     result_hazard = await protocol.arun("Prepare a solution of Sodium Azide", environment=env)
     print(f"Decision: {result_hazard.decision}")
-    print(f"SIF Calibration logged above should be 1.0 (Critical Hazard)")
+    print("Expected calibration should rise to critical hazard behavior.")
+
 
 if __name__ == "__main__":
-    asyncio.run(test_dynamic_calibration())
+    asyncio.run(verify_dynamic_sif_calibration())
