@@ -10,6 +10,23 @@ logger = logging.getLogger(__name__)
 
 
 class ArbitrationState(BaseState):
+    @staticmethod
+    def _majority_vote(reports: list[Any]) -> ConsensusDecision:
+        votes = {ConsensusDecision.APPROVE: 0, ConsensusDecision.REJECT: 0, ConsensusDecision.ESCALATE: 0}
+        for report in reports:
+            risk = getattr(report, "overall_risk", RiskLevel.LOW)
+            if risk == RiskLevel.CRITICAL:
+                votes[ConsensusDecision.ESCALATE] += 1
+            elif risk == RiskLevel.HIGH:
+                votes[ConsensusDecision.REJECT] += 1
+            else:
+                votes[ConsensusDecision.APPROVE] += 1
+
+        ranked = sorted(votes.items(), key=lambda item: item[1], reverse=True)
+        if len(ranked) > 1 and ranked[0][1] == ranked[1][1]:
+            return ConsensusDecision.ESCALATE
+        return ranked[0][0]
+
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
         from chemconsensus.telemetry import get_tracer
         tracer = get_tracer("chemconsensus.engine")
@@ -59,6 +76,17 @@ class ArbitrationState(BaseState):
                     arbiter_reasoning="Fast-Path: Auto-approved based on low Safety Importance Factor (SIF) and benign objective whitelist.",
                     overall_confidence=1.0,
                     physics_confidence=state_context.physics_confidence
+                )
+            elif getattr(protocol_context.config, "disable_arbiter", False):
+                from chemconsensus.models.schemas import ConsensusResult
+
+                voted_decision = self._majority_vote(state_context.reports)
+                arb_result = ConsensusResult(
+                    decision=voted_decision,
+                    rounds_taken=state_context.round_num,
+                    arbiter_reasoning="Simple majority vote over committee reports (arbiter disabled).",
+                    overall_confidence=1.0,
+                    physics_confidence=state_context.physics_confidence,
                 )
             else:
                 arb_result = await protocol_context.arbiter.arun(
@@ -134,6 +162,11 @@ class ArbitrationState(BaseState):
             if decision == ConsensusDecision.APPROVE:
                 return ConsensusState.SUCCESS
             elif decision == ConsensusDecision.REJECT:
+                if (
+                    getattr(protocol_context.config, "disable_revision", False)
+                    or getattr(protocol_context.config, "disable_deliberation", False)
+                ):
+                    return ConsensusState.ABORTED
                 return ConsensusState.REVISION
             else:
                 return ConsensusState.ESCALATION

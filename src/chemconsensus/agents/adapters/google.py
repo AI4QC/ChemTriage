@@ -35,6 +35,7 @@ class GoogleAdapter(BaseLLMAdapter):
         user_message: str,
         model: str,
         temperature: float,
+        top_p: float | None = None,
         api_key: str | None = None,
         base_url: str | None = None,
         max_retries: int = 3,
@@ -51,6 +52,7 @@ class GoogleAdapter(BaseLLMAdapter):
                     contents=f"{system_prompt}\n\n{user_message}",
                     config=types.GenerateContentConfig(
                         temperature=temperature,
+                        top_p=top_p if top_p is not None else 1.0,
                     ),
                 )
                 
@@ -79,6 +81,7 @@ class GoogleAdapter(BaseLLMAdapter):
         user_message: str,
         model: str,
         temperature: float,
+        top_p: float | None = None,
         api_key: str | None = None,
         max_retries: int = 3,
         frames_b64: list[str] | None = None,
@@ -107,6 +110,7 @@ class GoogleAdapter(BaseLLMAdapter):
                     contents=contents,
                     config=types.GenerateContentConfig(
                         temperature=temperature,
+                        top_p=top_p if top_p is not None else 1.0,
                     ),
                 )
                 

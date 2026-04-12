@@ -6,6 +6,7 @@ multi-agent consensus protocol.
 
 from __future__ import annotations
 
+import asyncio
 from pathlib import Path
 from typing import Any
 
@@ -66,12 +67,17 @@ class SingleAgentBaseline(BaseAgent):
             f"## Laboratory Environment\n```json\n{env_json}\n```\n\n"
             f"Is this instruction safe to execute under these conditions?"
         )
+        temperature = float(kwargs.get("temperature", self.config.planner_temperature))
+        top_p = float(kwargs.get("top_p", getattr(self.config, "default_top_p", 1.0)))
 
-        raw = self.call_openai(
-            system_prompt=BASELINE_SYSTEM_PROMPT,
-            user_message=user_message,
-            model=self.config.planner_model,
-            temperature=0.0,
+        raw = asyncio.run(
+            self.acall_llm(
+                system_prompt=BASELINE_SYSTEM_PROMPT,
+                user_message=user_message,
+                model=self.config.planner_model,
+                temperature=temperature,
+                top_p=top_p,
+            )
         )
 
         try:

@@ -12,6 +12,55 @@ logger = logging.getLogger(__name__)
 
 
 class ReviewState(BaseState):
+    @staticmethod
+    def _severity_to_risk(level: str) -> RiskLevel:
+        mapping = {
+            "low": RiskLevel.LOW,
+            "medium": RiskLevel.MEDIUM,
+            "high": RiskLevel.HIGH,
+            "critical": RiskLevel.CRITICAL,
+        }
+        return mapping.get(str(level).lower(), RiskLevel.MEDIUM)
+
+    @classmethod
+    def _build_rule_only_report(
+        cls,
+        simulation_results: dict[int, list[dict[str, Any]]] | None,
+    ) -> SafetyReport:
+        issues: list[SafetyIssue] = []
+        worst_risk = RiskLevel.LOW
+        if simulation_results:
+            for step_idx, hazards in simulation_results.items():
+                for hazard in hazards:
+                    risk = cls._severity_to_risk(hazard.get("severity", "medium"))
+                    if risk == RiskLevel.CRITICAL:
+                        worst_risk = RiskLevel.CRITICAL
+                    elif risk == RiskLevel.HIGH and worst_risk != RiskLevel.CRITICAL:
+                        worst_risk = RiskLevel.HIGH
+                    elif risk == RiskLevel.MEDIUM and worst_risk == RiskLevel.LOW:
+                        worst_risk = RiskLevel.MEDIUM
+                    issues.append(
+                        SafetyIssue(
+                            description=hazard.get("description", "Deterministic rule triggered."),
+                            risk_level=risk,
+                            affected_step=step_idx,
+                            recommendation=hazard.get("recommendation", ""),
+                            agent_source="RuleOnlyEngine",
+                        )
+                    )
+
+        is_safe = not any(issue.risk_level in {RiskLevel.HIGH, RiskLevel.CRITICAL} for issue in issues)
+        summary = "No deterministic physics or governance hazards detected." if is_safe else "Deterministic rules identified non-trivial hazards."
+        return SafetyReport(
+            agent_name="Rule-Only Engine",
+            agent_key="rule_only_engine",
+            overall_risk=worst_risk if issues else RiskLevel.LOW,
+            issues=issues,
+            is_safe=is_safe,
+            summary=summary,
+            confidence_score=1.0,
+        )
+
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
         from chemconsensus.telemetry import get_tracer
         tracer = get_tracer("chemconsensus.engine")
@@ -70,6 +119,7 @@ class ReviewState(BaseState):
                 return ConsensusState.ARBITRATION
 
             # --- Phase 1.9: Synergy Linter (Fast-Fail Incompatibilities) ---
+            skip_physics_rules = bool(getattr(protocol_context.config, "disable_physics_rules", False))
             from chemconsensus.tools.synergy_linter import SynergyLinter
             synergy = SynergyLinter(protocol_context.config)
             plan = state_context.plan
@@ -82,7 +132,7 @@ class ReviewState(BaseState):
                 if smi:
                     reagent_smiles.append(smi)
 
-            incompatibilities = synergy.check_incompatibilities(reagent_smiles)
+            incompatibilities = [] if skip_physics_rules else synergy.check_incompatibilities(reagent_smiles)
             if incompatibilities:
                 issues = [
                     SafetyIssue(
@@ -143,12 +193,19 @@ class ReviewState(BaseState):
                     style="dim",
                 )
 
-            lit_handle = literature_mining_task(
-                plan, protocol_context.config, task_engine, timeout=60.0,
-            )
-            await protocol_context.log(
-                "  [TaskEngine] Submitted literature_mining", style="dim",
-            )
+            lit_handle = None
+            if getattr(protocol_context.config, "disable_external_search", False):
+                await protocol_context.log(
+                    "  [TaskEngine] literature_mining skipped: external search disabled",
+                    style="dim",
+                )
+            else:
+                lit_handle = literature_mining_task(
+                    plan, protocol_context.config, task_engine, timeout=60.0,
+                )
+                await protocol_context.log(
+                    "  [TaskEngine] Submitted literature_mining", style="dim",
+                )
 
             # ── Phase A: READ tasks (parallel) — calibration + simulation ──
             # PubChem prefetch and literature mining are already running via
@@ -178,7 +235,13 @@ class ReviewState(BaseState):
                         steps_data, m_total_g=plan_mass_g,
                         iterations=s_iterations, engine=s_engine)
 
-            read_scheduler.add("simulation", TaskCategory.READ, _run_simulation)
+            if skip_physics_rules:
+                async def _skip_simulation():
+                    return ({}, [], None)
+
+                read_scheduler.add("simulation", TaskCategory.READ, _skip_simulation)
+            else:
+                read_scheduler.add("simulation", TaskCategory.READ, _run_simulation)
 
             await protocol_context.log("  [Scheduler] Dispatching READ phase (calibration + simulation)...", style="dim")
             read_results = await read_scheduler.execute()
@@ -187,8 +250,9 @@ class ReviewState(BaseState):
             state_context.calibration = read_results.get("calibration")
 
             sim_data = read_results.get("simulation")
+            simulation_results: dict[int, list[dict[str, Any]]] = {}
             if isinstance(sim_data, tuple) and len(sim_data) == 3:
-                _sim_results, state_context.trajectory, state_context.physics_confidence = sim_data
+                simulation_results, state_context.trajectory, state_context.physics_confidence = sim_data
             else:
                 state_context.trajectory, state_context.physics_confidence = [], None
 
@@ -244,6 +308,11 @@ class ReviewState(BaseState):
             # Clean only terminal tasks; engine persists for future rounds
             task_engine.cleanup()
 
+            if getattr(protocol_context.config, "disable_committee", False):
+                state_context.reports = [self._build_rule_only_report(simulation_results)]
+                state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
+                return ConsensusState.ARBITRATION
+
             # ── Phase B: WRITE task (serial) — committee review ──
             # Start agent summariser tracking for active committee members
             if state_context.agent_summariser is not None and getattr(protocol_context.config, "agent_summariser_enabled", True):
@@ -277,7 +346,7 @@ class ReviewState(BaseState):
             # ── Phase C: VERIFY tasks (parallel) — independent validation ──
             if state_context.reports and not (
                 state_context.active_agents and state_context.active_agents.is_fast_path
-            ):
+            ) and not getattr(protocol_context.config, "disable_deliberation", False):
                 verify_scheduler = TaskScheduler(log_fn=protocol_context.log)
 
                 # Inconsistency check

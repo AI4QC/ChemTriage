@@ -264,15 +264,44 @@ def generate_all_tables(results_json_path: str, output_dir: str | None = None) -
 
     # Ablation (multi-config)
     if "ablation" in data:
-        tables.append(generate_ablation_table_latex(data["ablation"]))
+        ablation_rows = data["ablation"]
+        if isinstance(ablation_rows, dict):
+            normalized_rows = []
+            for mode_key, payload in ablation_rows.items():
+                aggregate = payload.get("aggregate", {})
+                normalized_rows.append({
+                    "name": payload.get("label", mode_key),
+                    "experts": payload.get("experts", mode_key),
+                    "rounds": payload.get("rounds", 0),
+                    "accuracy": aggregate.get("accuracy", {}).get("mean", 0.0),
+                    "precision": aggregate.get("precision", {}).get("mean", 0.0),
+                    "recall": aggregate.get("recall", {}).get("mean", 0.0),
+                    "fpr": aggregate.get("fpr", {}).get("mean", 0.0),
+                    "f1": aggregate.get("f1", {}).get("mean", 0.0),
+                    "avg_tokens": aggregate.get("avg_tokens", {}).get("mean", 0.0),
+                    "total_cost_usd": aggregate.get("total_cost_usd", {}).get("mean", 0.0),
+                })
+            tables.append(generate_ablation_table_latex(normalized_rows))
+        else:
+            tables.append(generate_ablation_table_latex(ablation_rows))
 
     # Leave-one-out
     if "leave_one_out" in data:
-        tables.append(generate_leave_one_out_latex(data["leave_one_out"]))
+        loo_rows = data["leave_one_out"]
+        if isinstance(loo_rows, dict):
+            first_seed = sorted(loo_rows)[0]
+            tables.append(generate_leave_one_out_latex(loo_rows[first_seed]))
+        else:
+            tables.append(generate_leave_one_out_latex(loo_rows))
 
     # Threshold sensitivity
     if "threshold_sensitivity" in data:
-        tables.append(generate_sensitivity_table_latex(data["threshold_sensitivity"]))
+        sensitivity_rows = data["threshold_sensitivity"]
+        if isinstance(sensitivity_rows, dict):
+            first_seed = sorted(sensitivity_rows)[0]
+            tables.append(generate_sensitivity_table_latex(sensitivity_rows[first_seed]))
+        else:
+            tables.append(generate_sensitivity_table_latex(sensitivity_rows))
 
     # Per-entry
     entries = data.get("consensus", data.get("results", []))

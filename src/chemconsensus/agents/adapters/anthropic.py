@@ -34,6 +34,7 @@ class AnthropicAdapter(BaseLLMAdapter):
         user_message: str,
         model: str,
         temperature: float,
+        top_p: float | None = None,
         api_key: str | None = None,
         base_url: str | None = None,
         max_retries: int = 3,
@@ -50,6 +51,7 @@ class AnthropicAdapter(BaseLLMAdapter):
                     system=system_prompt,
                     messages=[{"role": "user", "content": user_message}],
                     temperature=temperature,
+                    top_p=top_p if top_p is not None else 1.0,
                 )
                 
                 content = response.content[0].text or ""
@@ -79,6 +81,7 @@ class AnthropicAdapter(BaseLLMAdapter):
         user_message: str,
         model: str,
         temperature: float,
+        top_p: float | None = None,
         api_key: str | None = None,
         max_retries: int = 3,
         frames_b64: list[str] | None = None,
