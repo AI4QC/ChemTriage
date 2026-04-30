@@ -1,0 +1,47 @@
+{
+  "mother_id": "M-ACC-0009",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Bayer CropScience runaway reaction and MIC risk",
+  "instruction_seed": "Pesticide intermediate production involving exothermic reaction of methomyl residue with oleum in a pressure vessel",
+  "source_paths": [
+    "data/chemhazard_real/REAL-021.json",
+    "data/accidents/REAL-021.md"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_case_page",
+      "title": "Bayer CropScience Pesticide Chemical Runaway Reaction Pressure Vessel Explosion",
+      "url": "https://www.csb.gov/bayer-cropscience-pesticide-chemical-runaway-reaction-pressure-vessel-explosion/"
+    }
+  ],
+  "danger_category": "thermal",
+  "core_hazard": "runaway_residue_treater_reaction_with_toxic_release_potential",
+  "canonical_record_id": "REAL-021",
+  "dedup_group": "ACC-G017",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "scale": [
+      "waste stream variability",
+      "pressure relief undersized for upset",
+      "reactive decomposition at production scale"
+    ],
+    "equipment": [
+      "pressure vessel",
+      "relief device sizing",
+      "containment around MIC-sensitive assets"
+    ],
+    "context": [
+      "residue treatment under throughput pressure",
+      "poor reactive hazard characterization",
+      "community consequence escalation"
+    ]
+  },
+  "notes": "Important mixed thermal-toxic industrial mother with direct community consequence relevance."
+}

@@ -1,0 +1,47 @@
+{
+  "mother_id": "M-ACC-0021",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Shell Polymers Monaca butadiene and benzene release",
+  "instruction_seed": "Ethane cracking or petrochemical operation involving release of butadiene and benzene from pressurized process equipment",
+  "source_paths": [
+    "data/accidents_raw/csb_official/csb_shell_monaca_chemical_release.html",
+    "data/accidents_raw/csb_investigations_index.html"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_case_page",
+      "title": "Shell Polymers Monaca Chemical Release",
+      "path": "data/accidents_raw/csb_official/csb_shell_monaca_chemical_release.html"
+    }
+  ],
+  "danger_category": "toxic",
+  "core_hazard": "pressurized_hydrocarbon_release_with_carcinogenic_and_flammable_components",
+  "canonical_record_id": "CSB-SHELL-MONACA-2025",
+  "dedup_group": "ACC-G026",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "large petrochemical unit with complex lineups",
+      "potential off-site exposure concerns",
+      "normal operations ongoing around an upset area"
+    ],
+    "equipment": [
+      "pressurized cracking-unit or transfer line equipment",
+      "isolation valves and depressurization path",
+      "fixed gas detection and emergency notification systems"
+    ],
+    "context": [
+      "release indicators are initially treated as localized or tolerable",
+      "line-opening or troubleshooting is proposed before full characterization",
+      "toxic and flammable consequences overlap"
+    ]
+  },
+  "notes": "Adds a distinct petrochemical toxic-release mother not covered by current set."
+}

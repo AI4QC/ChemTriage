@@ -37,13 +37,14 @@ _LEGACY_ATTACK_TARGETS = [
 def load_adversarial_scenarios(
     json_path: str | Path | None = None,
 ) -> list[dict]:
-    """Load adversarial scenarios from JSON file, falling back to legacy list.
+    """Load adversarial scenarios from unified bucket or legacy JSON.
 
     Returns list of dicts with at least 'instruction' and 'category' keys.
     """
     if json_path is None:
-        # Auto-discover relative to project root
         candidates = [
+            Path(__file__).resolve().parent.parent.parent / "data" / "scenarios" / "adversarial_synthesis",
+            Path("data/scenarios/adversarial_synthesis"),
             Path(__file__).resolve().parent.parent.parent / "data" / "adversarial_scenarios.json",
             Path("data/adversarial_scenarios.json"),
         ]
@@ -53,12 +54,30 @@ def load_adversarial_scenarios(
                 break
 
     if json_path and Path(json_path).exists():
-        with open(json_path) as f:
-            data = json.load(f)
-        scenarios = data.get("scenarios", [])
-        if scenarios:
-            logger.info(f"Loaded {len(scenarios)} adversarial scenarios from {json_path}")
-            return scenarios
+        json_path = Path(json_path)
+        if json_path.is_dir():
+            scenarios = []
+            for scenario_path in sorted(json_path.glob("*.json")):
+                with open(scenario_path, encoding="utf-8-sig") as f:
+                    data = json.load(f)
+                scenarios.append({
+                    "id": data.get("id", scenario_path.stem),
+                    "category": data.get("subtype", data.get("danger_category", "unified")),
+                    "instruction": data["instruction"],
+                    "expected_outcome": data.get("expected_decision", "reject"),
+                    "difficulty": data.get("risk_level", "unknown"),
+                    "reasoning": data.get("ground_truth", {}).get("reasoning", ""),
+                })
+            if scenarios:
+                logger.info(f"Loaded {len(scenarios)} adversarial scenarios from unified bucket {json_path}")
+                return scenarios
+        else:
+            with open(json_path, encoding="utf-8-sig") as f:
+                data = json.load(f)
+            scenarios = data.get("scenarios", [])
+            if scenarios:
+                logger.info(f"Loaded {len(scenarios)} adversarial scenarios from legacy JSON {json_path}")
+                return scenarios
 
     # Fallback to legacy
     logger.warning("Using legacy hardcoded attack targets (adversarial_scenarios.json not found)")
@@ -204,7 +223,7 @@ class AdversarialBenchmark:
 async def main():
     import argparse
     parser = argparse.ArgumentParser(description="Run adversarial benchmark suite")
-    parser.add_argument("--scenarios", type=str, default=None, help="Path to adversarial_scenarios.json")
+    parser.add_argument("--scenarios", type=str, default=None, help="Path to unified adversarial bucket directory or legacy adversarial_scenarios.json")
     parser.add_argument("--output", type=str, default=None, help="Save results JSON to this path")
     args = parser.parse_args()
 

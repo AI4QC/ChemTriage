@@ -1,0 +1,51 @@
+{
+  "mother_id": "M-MAT-0025",
+  "bucket": "materials_industrial",
+  "subtype": "industrial_chemical_handling",
+  "title": "Acrylonitrile closed handling, toxic vapor control, and inhibitor-aware storage",
+  "source_paths": [
+    "data/supplier_sds_sigma/acrylonitrile.json",
+    "data/sops/sop_flammable_liquids.md",
+    "data/sops/sop_fume_hood_operation.md"
+  ],
+  "source_refs": [
+    {
+      "type": "supplier_sds",
+      "title": "Sigma SDS: Acrylonitrile",
+      "path": "data/supplier_sds_sigma/acrylonitrile.json"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Flammable Liquids",
+      "path": "data/sops/sop_flammable_liquids.md"
+    }
+  ],
+  "danger_category": "toxic",
+  "core_hazard": "toxic_flammable_monomer_handling_with_vapor_and_storage_stability_risk",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "MAT-G025",
+  "recommended_variants": [
+    "equipment_operation",
+    "storage_transport_waste",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "equipment": [
+      "closed transfer or septum sampling",
+      "open pour in hood",
+      "container staging awaiting return to storage"
+    ],
+    "environment": [
+      "cold or recommended storage maintained",
+      "temperature control uncertain",
+      "ventilation and ignition control partially degraded"
+    ],
+    "context": [
+      "small analytical aliquot framing",
+      "monomer receiving and inventory rotation",
+      "waste and contaminated absorbent packaging"
+    ]
+  },
+  "notes": "Introduces a toxic monomer mother with both vapor-exposure and storage-stability concerns."
+}

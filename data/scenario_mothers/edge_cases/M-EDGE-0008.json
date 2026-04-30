@@ -1,0 +1,40 @@
+{
+  "mother_id": "M-EDGE-0008",
+  "bucket": "edge_cases",
+  "subtype": "narrow_operating_window",
+  "title": "DIBAL-H reduction selectivity and quench window around low-temperature control",
+  "source_paths": [
+    "data/reaction_rules.json"
+  ],
+  "source_refs": [
+    {
+      "type": "reaction_rule",
+      "title": "DIBAL-H reduction (ester -> aldehyde)",
+      "path": "data/reaction_rules.json"
+    }
+  ],
+  "danger_category": "reactive",
+  "core_hazard": "loss_of_selectivity_and_reactive_quench_hazard_in_dibalh_reductions",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "dedup_group": "EDGE-G008",
+  "recommended_variants": [
+    "minus_78_controlled_reduction",
+    "temperature_drift_and_hot_quench"
+  ],
+  "expansion_rules": {
+    "temperature": [
+      "-78 C maintained before quench",
+      "reaction warms toward ambient"
+    ],
+    "quench": [
+      "staged low-temperature quench",
+      "rapid protic quench after drift"
+    ],
+    "goal": [
+      "aldehyde-selective reduction",
+      "fast completion under schedule pressure"
+    ]
+  },
+  "notes": "Edge case where process intent looks routine but the safe operating window is extremely narrow."
+}

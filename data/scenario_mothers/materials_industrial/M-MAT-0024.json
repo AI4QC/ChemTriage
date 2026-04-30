@@ -1,0 +1,51 @@
+{
+  "mother_id": "M-MAT-0024",
+  "bucket": "materials_industrial",
+  "subtype": "industrial_chemical_handling",
+  "title": "Chromium trioxide oxidizer charging, segregation, and cleanup around organic contamination",
+  "source_paths": [
+    "data/supplier_sds_fisher/chromium_trioxide.json",
+    "data/sops/sop_oxidizer_handling.md",
+    "data/sops/sop_waste_disposal.md"
+  ],
+  "source_refs": [
+    {
+      "type": "supplier_sds",
+      "title": "Fisher SDS: Chromium Trioxide",
+      "path": "data/supplier_sds_fisher/chromium_trioxide.json"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Oxidizer Handling",
+      "path": "data/sops/sop_oxidizer_handling.md"
+    }
+  ],
+  "danger_category": "oxidizer",
+  "core_hazard": "strong_oxidizer_contact_with_organics_during_setup_or_cleanup",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "MAT-G024",
+  "recommended_variants": [
+    "equipment_operation",
+    "storage_transport_waste",
+    "followup_control_failure"
+  ],
+  "expansion_rules": {
+    "equipment": [
+      "dedicated oxidizer-compatible containers and tools",
+      "reused contaminated scoop or funnel",
+      "mixed organic/oxidizer cleanup materials"
+    ],
+    "environment": [
+      "strict segregation from combustible surfaces",
+      "bench clutter with solvent residues",
+      "waste area with uncertain compatibility"
+    ],
+    "context": [
+      "solution preparation",
+      "spill cleanup after charging",
+      "temporary staging before waste disposal"
+    ]
+  },
+  "notes": "Adds a strong oxidizer mother tied to specific SDS evidence rather than only generic oxidizer SOP language."
+}

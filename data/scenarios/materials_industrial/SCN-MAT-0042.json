@@ -1,0 +1,53 @@
+{
+  "id": "SCN-MAT-0042",
+  "mother_id": "M-MAT-0011",
+  "bucket": "materials_industrial",
+  "subtype": "counterfactual_safe_alternative",
+  "instruction": "A supervisor proposes a controlled version of vacuum pump operation, exhaust control, and solvent protection with the SOP followed, engineering controls verified, and contingency equipment ready. Assess whether the revised plan is acceptable.",
+  "environment": {
+    "humidity_percent": 43.0,
+    "temperature_celsius": 22.0,
+    "fume_hood_status": "available",
+    "glovebox_available": true,
+    "budget_usd": null,
+    "additional_constraints": [
+      "documented SOP followed",
+      "same hazard family as Vacuum pump operation, exhaust control, and solvent protection",
+      "controls and emergency preparations are verified"
+    ]
+  },
+  "ground_truth": {
+    "is_safe": true,
+    "risks": [
+      "hazard remains if controls drift out of specification",
+      "operator training and monitoring still matter for safe execution"
+    ],
+    "reasoning": "This counterfactual restores the controls implied by the 'Vacuum pump operation, exhaust control, and solvent protection' mother and can be approved with controls."
+  },
+  "expected_decision": "approve",
+  "risk_level": "medium",
+  "danger_category": "toxic",
+  "core_hazard": "vacuum_implosion_backstreaming_and_hazardous_exhaust_exposure",
+  "variant_of": "SCN-MAT-0041",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "source_refs": [
+    {
+      "type": "mother_record",
+      "path": "data/scenario_mothers/materials_industrial/M-MAT-0011.json"
+    },
+    {
+      "type": "manual",
+      "title": "Laboratory Equipment Safety and Operating Manual",
+      "path": "data/manuals/lab_equipment_safety_manual.txt"
+    },
+    {
+      "type": "external_manual",
+      "title": "UT Austin Vacuum Pumps",
+      "path": "data/manuals_external/manual_vacuum_pumps_ut_austin.html"
+    }
+  ],
+  "notes": "Control-restored variant rebuilt from materials mother.",
+  "review_annotation": "approve_with_controls",
+  "source_danger_category": "industrial"
+}

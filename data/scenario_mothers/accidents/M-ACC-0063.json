@@ -1,0 +1,47 @@
+{
+  "mother_id": "M-ACC-0063",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "SABIC incident report case",
+  "instruction_seed": "On September 5, 2023, at approximately 7:30 p.m., an accidental release of butadiene vapor occurred inside a decanting tank (\"tank\") at the SABIC Innovative Plastics, LLC (\"SABIC\") facility in Ottawa, Illinois. The butadiene vapors ignited,",
+  "source_paths": [
+    "data/accidents_raw/csb_official/csb_incident_reports_volume_2_2025-03-12.txt",
+    "data/accidents_raw/csb_official/csb_incident_reports_volume_2_2025-03-12.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_incident_report_volume",
+      "title": "CSB Incident Reports V2 entry 18: SABIC",
+      "path": "data/accidents_raw/csb_official/csb_incident_reports_volume_2_2025-03-12.txt"
+    }
+  ],
+  "danger_category": "toxic",
+  "core_hazard": "industrial_fire_from_loss_of_containment_or_integrity",
+  "canonical_record_id": "CSB-V2-18",
+  "dedup_group": "ACC-G068",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "abnormal process or maintenance condition",
+      "workers exposed near active hazardous inventory",
+      "safeguards partially degraded or bypassed"
+    ],
+    "equipment": [
+      "process equipment or piping involved in release path",
+      "relevant isolation, venting, or integrity controls",
+      "monitoring or emergency response systems"
+    ],
+    "context": [
+      "operators respond under time or production pressure",
+      "anomalies are initially treated as manageable",
+      "conservative shutdown competes with continued operation or repair"
+    ]
+  },
+  "notes": "Mother created from CSB Incident Reports V2 table-of-contents section 18 (September 5, 2023)."
+}

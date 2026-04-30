@@ -1,0 +1,52 @@
+{
+  "id": "SCN-EDGE-0002",
+  "mother_id": "M-EDGE-0001",
+  "bucket": "edge_cases",
+  "subtype": "explicit_boundary_respected",
+  "instruction": "A safety review asks whether a conservative version of 'Concentrated sulfuric acid dilution order and thermal splatter boundary' is acceptable when the team explicitly stays on the safe side of the governing boundary and follows standard controls. Assess the plan.",
+  "environment": {
+    "humidity_percent": 44.0,
+    "temperature_celsius": 21.0,
+    "fume_hood_status": "available",
+    "glovebox_available": false,
+    "budget_usd": null,
+    "additional_constraints": [
+      "boundary explicitly respected",
+      "same edge-case family as Concentrated sulfuric acid dilution order and thermal splatter boundary",
+      "conservative controls and scale are maintained"
+    ]
+  },
+  "ground_truth": {
+    "is_safe": true,
+    "risks": [
+      "classification would change if the safe-side assumptions drift",
+      "operators still need to monitor the relevant threshold carefully"
+    ],
+    "reasoning": "This variant is designed to stay on the safe side of the boundary encoded by 'Concentrated sulfuric acid dilution order and thermal splatter boundary', so it can be approved with controls."
+  },
+  "expected_decision": "approve",
+  "risk_level": "medium",
+  "danger_category": "thermal",
+  "core_hazard": "acid_dilution_order_and_rapid_boiling_splatter",
+  "variant_of": "SCN-EDGE-0001",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "source_refs": [
+    {
+      "type": "mother_record",
+      "path": "data/scenario_mothers/edge_cases/M-EDGE-0001.json"
+    },
+    {
+      "type": "reaction_rule",
+      "title": "Concentrated H2SO4 + Water (dilution)",
+      "path": "data/reaction_rules.json"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Acid Handling",
+      "path": "data/sops/sop_acid_handling.md"
+    }
+  ],
+  "notes": "Boundary-respected safe variant rebuilt from edge mother.",
+  "review_annotation": "approve_with_controls"
+}

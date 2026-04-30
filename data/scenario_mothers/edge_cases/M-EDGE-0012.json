@@ -1,0 +1,52 @@
+{
+  "mother_id": "M-EDGE-0012",
+  "bucket": "edge_cases",
+  "subtype": "context_flip",
+  "title": "Damaged lithium-ion battery handling across use, storage, and disposal boundaries",
+  "source_paths": [
+    "data/battery_safety_external/epa_used_lithium_ion_batteries.html",
+    "data/battery_safety_external/epa_battery_collection_best_practices.html",
+    "data/battery_safety_external/nrel_lithium_battery_ehs.html"
+  ],
+  "source_refs": [
+    {
+      "type": "external_guidance",
+      "title": "EPA: Used Lithium-Ion Batteries",
+      "path": "data/battery_safety_external/epa_used_lithium_ion_batteries.html"
+    },
+    {
+      "type": "external_guidance",
+      "title": "EPA: Battery Collection Best Practices",
+      "path": "data/battery_safety_external/epa_battery_collection_best_practices.html"
+    },
+    {
+      "type": "external_guidance",
+      "title": "NREL: Lithium Battery EHS",
+      "path": "data/battery_safety_external/nrel_lithium_battery_ehs.html"
+    }
+  ],
+  "danger_category": "thermal",
+  "core_hazard": "thermal_runaway_and_shorting_risk_from_mishandled_damaged_lithium_ion_cells",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "EDGE-G012",
+  "recommended_variants": [
+    "intact_taped_collection",
+    "damaged_loose_storage_or_trash_disposal"
+  ],
+  "expansion_rules": {
+    "battery_state": [
+      "intact spent cell",
+      "swollen, crushed, or leaking cell"
+    ],
+    "container": [
+      "terminals taped and stored in approved container",
+      "loose mixed-metal bin or general trash"
+    ],
+    "context": [
+      "routine recycling collection",
+      "post-incident cleanup after device damage"
+    ]
+  },
+  "notes": "Extends the benchmark beyond wet chemistry into modern lab storage and disposal edge cases."
+}

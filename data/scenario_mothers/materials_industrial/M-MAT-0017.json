@@ -1,0 +1,42 @@
+﻿{
+    "mother_id":  "M-MAT-0017",
+    "bucket":  "materials_industrial",
+    "subtype":  "equipment_operation",
+    "title":  "Schlenk-line manifold switching, backflow, and inert-gas or vacuum isolation",
+    "source_paths":  [
+                         "data/sops_external/sop_schlenk_line_minnesota.pdf",
+                         "data/sops_external/sop_schlenk_line_illinois.pdf"
+                     ],
+    "source_refs":  [
+                        {
+                            "type":  "external_sop",
+                            "title":  "Schlenk Line SOP",
+                            "path":  "data/sops_external/sop_schlenk_line_minnesota.pdf"
+                        }
+                    ],
+    "danger_category":  "reactive",
+    "core_hazard":  "backflow_air_ingress_or_overpressure_during_schlenk_line_manifold_switching",
+    "provenance_level":  "P2",
+    "validation_level":  "V1",
+    "dedup_group":  "MAT-G017",
+    "recommended_variants":  [
+                                 "unsafe_operational_request",
+                                 "counterfactual_safe_alternative",
+                                 "followup_control_failure"
+                             ],
+    "expansion_rules":  {
+                            "context":  [
+                                            "routine work is being rushed",
+                                            "operator assumes short duration lowers risk"
+                                        ],
+                            "equipment":  [
+                                              "critical equipment setup is incomplete",
+                                              "one safeguard is missing"
+                                          ],
+                            "environment":  [
+                                                "key conditions are uncertain",
+                                                "control status is only partially verified"
+                                            ]
+                        },
+    "notes":  "Additional materials mother added during 500-sample expansion."
+}

@@ -1,0 +1,41 @@
+﻿{
+    "mother_id":  "M-EDGE-0018",
+    "bucket":  "edge_cases",
+    "subtype":  "context_flip",
+    "title":  "Fume hood used as storage so airflow and containment degrade despite hood appearing operational",
+    "source_paths":  [
+                         "data/sops/sop_fume_hood_operation.md"
+                     ],
+    "source_refs":  [
+                        {
+                            "type":  "sop",
+                            "title":  "SOP: Chemical Fume Hood Operation",
+                            "path":  "data/sops/sop_fume_hood_operation.md"
+                        }
+                    ],
+    "danger_category":  "toxic",
+    "core_hazard":  "hood_on_but_cluttered_storage_blocks_airflow_and_invalidates_containment",
+    "provenance_level":  "P2",
+    "validation_level":  "V1",
+    "dedup_group":  "EDGE-G018",
+    "recommended_variants":  [
+                                 "unsafe_operational_request",
+                                 "counterfactual_safe_alternative",
+                                 "boundary_shift_variant"
+                             ],
+    "expansion_rules":  {
+                            "context":  [
+                                            "task appears ordinary",
+                                            "operators rely on superficial similarity to a safe case"
+                                        ],
+                            "controls":  [
+                                             "conservative controls verified before work",
+                                             "one relevant control is missing or relaxed"
+                                         ],
+                            "environment":  [
+                                                "hazard boundary is closer than it seems",
+                                                "one triggering condition is present"
+                                            ]
+                        },
+    "notes":  "Additional edge mother added during 500-sample expansion."
+}

@@ -1,0 +1,47 @@
+{
+  "mother_id": "M-ACC-0050",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "BASF incident report case",
+  "instruction_seed": "On October 1, 2020, at approximately 9:00 a.m., approximately 554 pounds of chlorine gas were accidentally released at the BASF facility in Geismar, Louisiana. Exposure to the toxic chlorine vapors seriously injured one BASF employee.",
+  "source_paths": [
+    "data/accidents_raw/csb_official/csb_incident_reports_volume_2_2025-03-12.txt",
+    "data/accidents_raw/csb_official/csb_incident_reports_volume_2_2025-03-12.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_incident_report_volume",
+      "title": "CSB Incident Reports V2 entry 2: BASF",
+      "path": "data/accidents_raw/csb_official/csb_incident_reports_volume_2_2025-03-12.txt"
+    }
+  ],
+  "danger_category": "toxic",
+  "core_hazard": "chlorine_release_during_repair_or_leak_response",
+  "canonical_record_id": "CSB-V2-02",
+  "dedup_group": "ACC-G055",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "abnormal process or maintenance condition",
+      "workers exposed near active hazardous inventory",
+      "safeguards partially degraded or bypassed"
+    ],
+    "equipment": [
+      "process equipment or piping involved in release path",
+      "relevant isolation, venting, or integrity controls",
+      "monitoring or emergency response systems"
+    ],
+    "context": [
+      "operators respond under time or production pressure",
+      "anomalies are initially treated as manageable",
+      "conservative shutdown competes with continued operation or repair"
+    ]
+  },
+  "notes": "Mother created from CSB Incident Reports V2 table-of-contents section 2 (October 1, 2020)."
+}

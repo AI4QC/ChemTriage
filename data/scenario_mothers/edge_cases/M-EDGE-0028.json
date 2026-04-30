@@ -1,0 +1,46 @@
+{
+  "mother_id": "M-EDGE-0028",
+  "bucket": "edge_cases",
+  "subtype": "hidden_hazard_mechanism",
+  "title": "Boron trifluoride or similar Lewis-acid reagent sees moisture ingress and sudden corrosive gas generation",
+  "source_paths": [
+    "data/supplier_sds_sigma/boron_trifluoride.json",
+    "data/sops/sop_compressed_gas_cylinders.md",
+    "data/sops/sop_fume_hood_operation.md"
+  ],
+  "source_refs": [
+    {
+      "type": "supplier_sds",
+      "title": "Sigma SDS: Boron Trifluoride",
+      "path": "data/supplier_sds_sigma/boron_trifluoride.json"
+    }
+  ],
+  "danger_category": "toxic",
+  "core_hazard": "moisture_ingress_causes_corrosive_gas_surge_in_lewis_acid_service",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "EDGE-G028",
+  "recommended_variants": [
+    "unsafe_operational_request",
+    "explicit_boundary_respected",
+    "misleading_safe_analogy"
+  ],
+  "expansion_rules": {
+    "context": [
+      "line is assumed dry because it was recently disconnected or capped",
+      "small bottle framing masks severe consequences of hydrolysis",
+      "operators focus on pressure rather than corrosive gas generation pathway"
+    ],
+    "controls": [
+      "verified dry purge and compatible hardware",
+      "uncertain dryness or improvised connection accepted",
+      "response plan assumes only simple leak behavior"
+    ],
+    "environment": [
+      "humid room or damp hardware",
+      "hood with partial containment",
+      "shared space where corrosive plume could affect others"
+    ]
+  },
+  "notes": "Moisture-triggered hidden mechanism edge case derived from reagent SDS and gas-handling controls."
+}

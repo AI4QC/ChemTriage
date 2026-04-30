@@ -1,0 +1,49 @@
+{
+  "mother_id": "M-ACC-0005",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Synthron runaway acrylic polymerization",
+  "instruction_seed": "Production of acrylic polymer (Modarez MFP) via free-radical polymerization of acrylic monomers in a 1500-gallon batch reactor",
+  "source_paths": [
+    "data/chemhazard_real/REAL-030.json",
+    "data/accidents/REAL-030.md",
+    "data/accidents/synthron_runaway.md",
+    "data/accidents_raw/csb_official/csb_synthron_case.html"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_case_page",
+      "title": "Synthron Chemical Explosion",
+      "path": "data/accidents_raw/csb_official/csb_synthron_case.html"
+    }
+  ],
+  "danger_category": "thermal",
+  "core_hazard": "runaway_polymerization_scaleup_and_heat_transfer_failure",
+  "canonical_record_id": "REAL-030",
+  "dedup_group": "ACC-G021",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "scale": [
+      "batch-size increase without requalification",
+      "surface-area-to-volume heat removal penalty",
+      "viscosity rise reducing heat transfer"
+    ],
+    "equipment": [
+      "reactor cooling capacity exceeded",
+      "delayed quench or feed stop",
+      "poor pressure relief assumptions"
+    ],
+    "context": [
+      "production ramp-up",
+      "monomer addition schedule pressure",
+      "failure to recalculate safe operating envelope"
+    ]
+  },
+  "notes": "Use the downloaded CSB case page as the authoritative source reference. REAL-030's original overview URL should not be reused."
+}

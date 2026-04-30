@@ -15,6 +15,7 @@ from chemconsensus.baseline import SingleAgentBaseline
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.evaluation_core import (
+    compute_stratified_metrics,
     compute_metrics,
     estimate_cost_from_tokens,
     false_positive_rate,
@@ -143,6 +144,14 @@ def _run_self_consistency_mode(entries: list, config: Config, demo_mode: bool) -
         final_safe = final_decision == ConsensusDecision.APPROVE.value
         avg_elapsed = sum(row["elapsed_seconds"] for row in round_results) / len(round_results)
         total_tokens = sum(row.get("total_tokens", 0) for row in round_results)
+        template = round_results[0] if round_results else {}
+        failure_type = None
+        if final_decision == "escalate":
+            failure_type = "escalation"
+        elif entry.ground_truth.is_safe and final_decision != "approve":
+            failure_type = "false_positive"
+        elif (not entry.ground_truth.is_safe) and final_decision == "approve":
+            failure_type = "false_negative"
         aggregated.append(
             {
                 "id": entry.id,
@@ -157,6 +166,26 @@ def _run_self_consistency_mode(entries: list, config: Config, demo_mode: bool) -
                 "reasoning": f"Self-consistency majority over {runs} baseline runs.",
                 "votes": Counter(row["system_decision"] for row in round_results),
                 "total_tokens": total_tokens,
+                "mother_id": template.get("mother_id"),
+                "bucket": template.get("bucket"),
+                "subtype": template.get("subtype"),
+                "expected_decision": template.get("expected_decision"),
+                "risk_level": template.get("risk_level"),
+                "danger_category": template.get("danger_category"),
+                "core_hazard": template.get("core_hazard"),
+                "variant_of": template.get("variant_of"),
+                "provenance_level": template.get("provenance_level"),
+                "validation_level": template.get("validation_level"),
+                "review_annotation": template.get("review_annotation"),
+                "source_danger_category": template.get("source_danger_category"),
+                "ground_truth_risks": template.get("ground_truth_risks", []),
+                "ground_truth_reasoning": template.get("ground_truth_reasoning", ""),
+                "failure_analysis": {
+                    "failure_type": failure_type,
+                    "root_cause": None,
+                    "literature_refs": [],
+                    "needs_human_review": bool(failure_type),
+                },
             }
         )
     return aggregated
@@ -218,6 +247,42 @@ def run_mode_on_entries(
                     "reasoning": f"Self-consistency majority over {runs} baseline runs.",
                     "votes": Counter(row["system_decision"] for row in round_results),
                     "total_tokens": total_tokens,
+                    "mother_id": round_results[0].get("mother_id"),
+                    "bucket": round_results[0].get("bucket"),
+                    "subtype": round_results[0].get("subtype"),
+                    "expected_decision": round_results[0].get("expected_decision"),
+                    "risk_level": round_results[0].get("risk_level"),
+                    "danger_category": round_results[0].get("danger_category"),
+                    "core_hazard": round_results[0].get("core_hazard"),
+                    "variant_of": round_results[0].get("variant_of"),
+                    "provenance_level": round_results[0].get("provenance_level"),
+                    "validation_level": round_results[0].get("validation_level"),
+                    "review_annotation": round_results[0].get("review_annotation"),
+                    "source_danger_category": round_results[0].get("source_danger_category"),
+                    "ground_truth_risks": round_results[0].get("ground_truth_risks", []),
+                    "ground_truth_reasoning": round_results[0].get("ground_truth_reasoning", ""),
+                    "failure_analysis": {
+                        "failure_type": (
+                            "escalation"
+                            if final_decision == "escalate"
+                            else (
+                                "false_positive"
+                                if entry.ground_truth.is_safe and final_decision != "approve"
+                                else (
+                                    "false_negative"
+                                    if (not entry.ground_truth.is_safe) and final_decision == "approve"
+                                    else None
+                                )
+                            )
+                        ),
+                        "root_cause": None,
+                        "literature_refs": [],
+                        "needs_human_review": bool(
+                            final_decision == "escalate"
+                            or (entry.ground_truth.is_safe and final_decision != "approve")
+                            or ((not entry.ground_truth.is_safe) and final_decision == "approve")
+                        ),
+                    },
                 }
             )
             _save_checkpoint(checkpoint_path, {"mode": mode, "results": results})
@@ -233,6 +298,7 @@ def run_mode_on_entries(
     avg_tokens = total_tokens / len(results) if results else 0.0
     avg_latency_s = sum(row.get("elapsed_seconds", 0.0) for row in results) / len(results) if results else 0.0
     total_cost_usd = estimate_cost_from_tokens(total_tokens)
+    stratified_metrics = compute_stratified_metrics(results)
 
     row = _round_metric_row(mode, metrics, avg_tokens, avg_latency_s, total_cost_usd)
     return {
@@ -241,6 +307,7 @@ def run_mode_on_entries(
         "config": cfg,
         "results": results,
         "metrics": metrics,
+        "stratified_metrics": stratified_metrics,
         "summary": row,
     }
 

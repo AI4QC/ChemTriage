@@ -1,0 +1,47 @@
+{
+  "mother_id": "M-EDGE-0013",
+  "bucket": "edge_cases",
+  "subtype": "narrow_operating_window",
+  "title": "Grignard formation across the dry-inert boundary and ambient humidity flip",
+  "source_paths": [
+    "data/reaction_rules.json",
+    "data/sops/sop_pyrophoric_handling.md"
+  ],
+  "source_refs": [
+    {
+      "type": "reaction_rule",
+      "title": "Grignard Formation (Mg + RBr in ether)",
+      "path": "data/reaction_rules.json"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Handling Pyrophoric Chemicals",
+      "path": "data/sops/sop_pyrophoric_handling.md"
+    }
+  ],
+  "danger_category": "reactive",
+  "core_hazard": "grignard_initiation_failure_and_runaway_reactivity_when_dryness_controls_are_lost",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "EDGE-G013",
+  "recommended_variants": [
+    "dry_inert_control_present",
+    "ambient_humidity_shortcut"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "fully dried glassware and inert gas purge",
+      "humid room with only brief flame-drying",
+      "ether solvent bottle of uncertain dryness"
+    ],
+    "scale": [
+      "millimole setup",
+      "multi-gram reagent charge"
+    ],
+    "controls": [
+      "slow initiation with cooling ready",
+      "bulk charge with no confirmed dryness"
+    ]
+  },
+  "notes": "High-value edge mother where a seemingly routine Grignard setup flips classification once moisture exclusion becomes ambiguous."
+}

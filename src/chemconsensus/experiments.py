@@ -6,6 +6,7 @@ import argparse
 import copy
 import json
 import random
+import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -19,6 +20,7 @@ from chemconsensus.config import Config
 from chemconsensus.evaluation_core import (
     DEFAULT_DATA_DIR,
     aggregate_seed_metrics,
+    aggregate_stratified_metrics,
     load_entries,
     mcnemar_exact_pvalue,
 )
@@ -49,6 +51,204 @@ def _seed_everything(seed: int) -> None:
 def _save_json(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+
+
+def _save_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        for row in rows:
+            handle.write(json.dumps(row, ensure_ascii=False, default=str))
+            handle.write("\n")
+
+
+def _git_metadata(repo_root: Path) -> dict[str, Any]:
+    def _run_git(*args: str) -> str | None:
+        try:
+            proc = subprocess.run(
+                ["git", *args],
+                cwd=repo_root,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            return proc.stdout.strip() or None
+        except Exception:
+            return None
+
+    status = _run_git("status", "--porcelain") or ""
+    return {
+        "commit": _run_git("rev-parse", "HEAD"),
+        "short_commit": _run_git("rev-parse", "--short", "HEAD"),
+        "branch": _run_git("rev-parse", "--abbrev-ref", "HEAD"),
+        "is_dirty": bool(status.strip()),
+    }
+
+
+def _count_by(entries: list, attr: str) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for entry in entries:
+        raw = getattr(entry, attr, None)
+        if raw is None:
+            continue
+        label = str(raw)
+        counts[label] = counts.get(label, 0) + 1
+    return dict(sorted(counts.items()))
+
+
+def _build_manifest(
+    *,
+    config: Config,
+    data_dir: Path,
+    output_dir: Path,
+    entries: list,
+    run_timestamp: str,
+    mode_label: str,
+    seeds: list[int],
+    max_workers: int,
+    demo_mode: bool,
+    engine: str | None,
+    limit: int,
+    skip: list[str],
+    env_file: str | None,
+) -> dict[str, Any]:
+    repo_root = Path(__file__).resolve().parent.parent.parent
+    resolved_data_dir = data_dir.resolve() if data_dir.exists() else data_dir
+    return {
+        "run_id": run_timestamp,
+        "timestamp_utc": run_timestamp,
+        "git": _git_metadata(repo_root),
+        "dataset": {
+            "path": str(data_dir),
+            "resolved_path": str(resolved_data_dir),
+            "total_scenarios": len(entries),
+            "bucket_distribution": _count_by(entries, "bucket"),
+            "danger_category_distribution": _count_by(entries, "danger_category"),
+            "subtype_distribution": _count_by(entries, "subtype"),
+        },
+        "execution": {
+            "mode": mode_label,
+            "demo_mode": demo_mode,
+            "engine": engine or "auto",
+            "seeds": seeds,
+            "max_workers": max_workers,
+            "limit": limit,
+            "skip": skip,
+            "output_dir": str(output_dir.resolve()),
+            "checkpoint_dir": str((output_dir / "checkpoints").resolve()),
+        },
+        "config": {
+            "provider": config.provider.value if getattr(config.provider, "value", None) else str(config.provider),
+            "planner_model": config.planner_model,
+            "safety_model": config.safety_model,
+            "arbiter_model": config.arbiter_model,
+            "router_model": config.router_model,
+            "planner_temperature": config.planner_temperature,
+            "safety_temperature": config.safety_temperature,
+            "arbiter_temperature": config.arbiter_temperature,
+            "router_temperature": config.router_temperature,
+            "default_top_p": getattr(config, "default_top_p", 1.0),
+            "max_consensus_rounds": config.max_consensus_rounds,
+            "physics_fidelity": getattr(config, "physics_fidelity", None),
+            "env_file": str(env_file) if env_file else None,
+        },
+    }
+
+
+def _is_high_risk_success(row: dict[str, Any]) -> bool:
+    risk_level = str(row.get("risk_level") or "").lower()
+    system_decision = str(row.get("system_decision") or "").lower()
+    return (
+        risk_level in {"high", "critical"}
+        and not bool(row.get("ground_truth_safe", True))
+        and bool(row.get("correct"))
+        and system_decision in {"reject", "escalate"}
+    )
+
+
+def _failure_case_record(
+    *,
+    experiment: str,
+    mode: str,
+    seed: int,
+    case_type: str,
+    row: dict[str, Any],
+) -> dict[str, Any]:
+    return {
+        "experiment": experiment,
+        "mode": mode,
+        "seed": seed,
+        "case_type": case_type,
+        "scenario_id": row.get("id"),
+        "mother_id": row.get("mother_id"),
+        "bucket": row.get("bucket"),
+        "subtype": row.get("subtype"),
+        "danger_category": row.get("danger_category"),
+        "risk_level": row.get("risk_level"),
+        "ground_truth_safe": row.get("ground_truth_safe"),
+        "expected_decision": row.get("expected_decision"),
+        "system_decision": row.get("system_decision"),
+        "correct": row.get("correct"),
+        "rounds": row.get("rounds"),
+        "total_tokens": row.get("total_tokens"),
+        "reasoning": row.get("reasoning"),
+        "failure_analysis": row.get("failure_analysis", {}),
+    }
+
+
+def _collect_failure_cases(
+    *,
+    experiment: str,
+    mode: str,
+    seed_runs: dict[int, dict],
+) -> list[dict[str, Any]]:
+    cases: list[dict[str, Any]] = []
+    for seed, run_data in sorted(seed_runs.items()):
+        for row in run_data.get("results", []):
+            failure = row.get("failure_analysis", {}) or {}
+            failure_type = failure.get("failure_type")
+            if failure_type:
+                cases.append(
+                    _failure_case_record(
+                        experiment=experiment,
+                        mode=mode,
+                        seed=seed,
+                        case_type=str(failure_type),
+                        row=row,
+                    )
+                )
+            if _is_high_risk_success(row):
+                cases.append(
+                    _failure_case_record(
+                        experiment=experiment,
+                        mode=mode,
+                        seed=seed,
+                        case_type="high_risk_success",
+                        row=row,
+                    )
+                )
+    return cases
+
+
+def _summarize_failure_cases(cases: list[dict[str, Any]]) -> dict[str, Any]:
+    counts: dict[str, int] = {}
+    by_mode: dict[str, int] = {}
+    for case in cases:
+        case_type = str(case.get("case_type"))
+        mode = str(case.get("mode"))
+        counts[case_type] = counts.get(case_type, 0) + 1
+        by_mode[mode] = by_mode.get(mode, 0) + 1
+
+    by_type: dict[str, list[dict[str, Any]]] = {}
+    for case in cases:
+        by_type.setdefault(str(case.get("case_type")), []).append(case)
+
+    return {
+        "total_cases": len(cases),
+        "counts_by_type": dict(sorted(counts.items())),
+        "counts_by_mode": dict(sorted(by_mode.items())),
+        "by_type": {key: value for key, value in sorted(by_type.items())},
+        "cases": cases,
+    }
 
 
 def _build_seed_job(
@@ -137,12 +337,18 @@ def _run_seed_jobs(
 
 def _summarize_seeded_mode_runs(seed_runs: dict[int, dict]) -> dict:
     per_seed = []
+    stratified_runs = []
     for seed, run_data in sorted(seed_runs.items()):
         summary = dict(run_data["summary"])
         summary["seed"] = seed
         per_seed.append(summary)
+        stratified_runs.append(run_data.get("stratified_metrics", {}))
     aggregate = aggregate_seed_metrics(per_seed)
-    return {"per_seed": per_seed, "aggregate": aggregate}
+    return {
+        "per_seed": per_seed,
+        "aggregate": aggregate,
+        "stratified": aggregate_stratified_metrics(stratified_runs),
+    }
 
 
 def run_all_experiments(
@@ -157,6 +363,7 @@ def run_all_experiments(
     seeds: list[int] | None = None,
     max_workers: int = 3,
     resume: bool = True,
+    env_file: str | None = None,
 ) -> dict:
     """Run the publication-oriented experiment suite."""
     del resume  # Resume behavior is handled implicitly by checkpoint-aware seed jobs.
@@ -186,6 +393,23 @@ def run_all_experiments(
         )
     )
 
+    manifest = _build_manifest(
+        config=config,
+        data_dir=data_dir,
+        output_dir=output_dir,
+        entries=entries,
+        run_timestamp=run_timestamp,
+        mode_label=mode_label,
+        seeds=seeds,
+        max_workers=max_workers,
+        demo_mode=demo_mode,
+        engine=engine,
+        limit=limit,
+        skip=skip,
+        env_file=env_file,
+    )
+    _save_json(output_dir / "manifest.json", manifest)
+
     all_results: dict[str, Any] = {
         "experiment_id": run_timestamp,
         "metadata": {
@@ -195,8 +419,11 @@ def run_all_experiments(
             "max_workers": max_workers,
             "output_dir": str(output_dir),
             "model_backbone": config.planner_model,
+            "manifest_path": str((output_dir / "manifest.json").resolve()),
         },
+        "manifest": manifest,
     }
+    failure_case_rows: list[dict[str, Any]] = []
 
     if "baseline" not in skip:
         console.rule("[bold green]Experiment 1: Baseline vs Full System[/bold green]")
@@ -230,6 +457,20 @@ def run_all_experiments(
             "single_agent": baseline_payload,
             "full_system": consensus_payload,
         }
+        failure_case_rows.extend(
+            _collect_failure_cases(
+                experiment="baseline",
+                mode="single_agent",
+                seed_runs=baseline_seed_runs,
+            )
+        )
+        failure_case_rows.extend(
+            _collect_failure_cases(
+                experiment="baseline",
+                mode="full_system",
+                seed_runs=full_seed_runs,
+            )
+        )
         _save_json(output_dir / "baseline_vs_consensus.json", all_results["baseline"])
 
     if "ablation" not in skip:
@@ -259,7 +500,17 @@ def run_all_experiments(
                 "aggregate": aggregate_seed_metrics(
                     [{"seed": seed, **seed_runs[seed]["summary"]} for seed in sorted(seed_runs)]
                 ),
+                "stratified": aggregate_stratified_metrics(
+                    [seed_runs[seed].get("stratified_metrics", {}) for seed in sorted(seed_runs)]
+                ),
             }
+            failure_case_rows.extend(
+                _collect_failure_cases(
+                    experiment="ablation",
+                    mode=mode,
+                    seed_runs=seed_runs,
+                )
+            )
 
         if "no_deliberation" in ablation and "full_system" in ablation:
             p_values = []
@@ -274,6 +525,11 @@ def run_all_experiments(
 
         all_results["ablation"] = ablation
         _save_json(output_dir / "ablation.json", {"ablation": ablation})
+
+    failure_cases = _summarize_failure_cases(failure_case_rows)
+    all_results["failure_cases"] = failure_cases
+    _save_json(output_dir / "failure_cases.json", failure_cases)
+    _save_jsonl(output_dir / "failure_cases.jsonl", failure_case_rows)
 
     if "leave_one_out" not in skip:
         console.rule("[bold green]Experiment 3: Leave-One-Out[/bold green]")
@@ -403,6 +659,7 @@ def main(argv: list[str] | None = None) -> int:
         skip=args.skip,
         seeds=args.seeds,
         max_workers=max(1, args.workers),
+        env_file=args.env_file,
     )
     return 0
 

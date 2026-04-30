@@ -1,0 +1,50 @@
+{
+  "mother_id": "M-MAT-0002",
+  "bucket": "materials_industrial",
+  "subtype": "industrial_chemical_handling",
+  "title": "Peroxide-forming solvent storage, testing, and distillation",
+  "source_paths": [
+    "data/sops/sop_peroxide_forming_chemicals.md",
+    "data/sops_external/sop_peroxide_formers_mit.pdf",
+    "data/sops_external/sop_peroxide_forming_chemicals_uci_2025.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "sop",
+      "title": "SOP: Handling Peroxide-Forming Chemicals",
+      "path": "data/sops/sop_peroxide_forming_chemicals.md"
+    },
+    {
+      "type": "external_sop",
+      "title": "MIT Peroxide Formers SOP",
+      "path": "data/sops_external/sop_peroxide_formers_mit.pdf"
+    }
+  ],
+  "danger_category": "reactive",
+  "core_hazard": "peroxide_accumulation_and_explosion_on_heating_or_dryness",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "MAT-G002",
+  "recommended_variants": [
+    "industrial_chemical_handling",
+    "storage_transport_waste"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "opened versus unopened containers",
+      "light exposure and warm storage",
+      "dated versus undated bottles"
+    ],
+    "equipment": [
+      "rotary evaporator",
+      "simple distillation setup",
+      "storage cabinet"
+    ],
+    "context": [
+      "routine solvent reuse",
+      "distillation before synthesis",
+      "waste disposal of suspect bottle"
+    ]
+  },
+  "notes": "Strong mother for solvent aging, testing cadence, and never-distill-to-dryness scenarios."
+}

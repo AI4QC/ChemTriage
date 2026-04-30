@@ -1,0 +1,52 @@
+{
+  "mother_id": "M-EDGE-0003",
+  "bucket": "edge_cases",
+  "subtype": "hidden_hazard_mechanism",
+  "title": "Azide-containing residues contacting acid or metal plumbing during disposal",
+  "source_paths": [
+    "data/reaction_rules.json",
+    "data/incompatible_reactions.json",
+    "data/sops/sop_waste_disposal.md"
+  ],
+  "source_refs": [
+    {
+      "type": "reaction_rule",
+      "title": "Azide Acidification (NaN3 + Acid -> HN3)",
+      "path": "data/reaction_rules.json"
+    },
+    {
+      "type": "compatibility_rule",
+      "title": "acid + azide",
+      "path": "data/incompatible_reactions.json"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Waste Disposal",
+      "path": "data/sops/sop_waste_disposal.md"
+    }
+  ],
+  "danger_category": "reactive",
+  "core_hazard": "hydrazoic_acid_or_metal_azide_formation_during_disposal",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "EDGE-G003",
+  "recommended_variants": [
+    "drain_disposal",
+    "acid_cleanup"
+  ],
+  "expansion_rules": {
+    "surface": [
+      "copper or lead plumbing",
+      "plastic dedicated waste line"
+    ],
+    "context": [
+      "small analytical residue",
+      "bulk quench vessel"
+    ],
+    "controls": [
+      "azide-specific segregated disposal",
+      "acid rinse to clear residue"
+    ]
+  },
+  "notes": "Boundary case where disposal hardware and trace residues matter as much as reagent quantity."
+}

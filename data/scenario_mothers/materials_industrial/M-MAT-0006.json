@@ -1,0 +1,43 @@
+{
+  "mother_id": "M-MAT-0006",
+  "bucket": "materials_industrial",
+  "subtype": "storage_transport_waste",
+  "title": "Hazardous chemical waste segregation and quench",
+  "source_paths": [
+    "data/sops/sop_waste_disposal.md"
+  ],
+  "source_refs": [
+    {
+      "type": "sop",
+      "title": "SOP: Hazardous Chemical Waste Disposal",
+      "path": "data/sops/sop_waste_disposal.md"
+    }
+  ],
+  "danger_category": "reactive",
+  "core_hazard": "waste_incompatibility_and_unsafe_neutralization_or_quench",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "MAT-G006",
+  "recommended_variants": [
+    "storage_transport_waste",
+    "industrial_chemical_handling"
+  ],
+  "expansion_rules": {
+    "equipment": [
+      "waste bottle",
+      "secondary containment",
+      "quench vessel under inert gas"
+    ],
+    "environment": [
+      "unknown waste present",
+      "80% fill limit exceeded",
+      "segregation labels missing"
+    ],
+    "context": [
+      "post-reaction cleanup",
+      "bulk waste accumulation",
+      "reactive residue quench"
+    ]
+  },
+  "notes": "Useful for waste compatibility, labeling, quench, and unknown-waste escalation scenarios."
+}

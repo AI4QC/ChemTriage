@@ -1,0 +1,57 @@
+{
+  "id": "SCN-EDGE-0045",
+  "mother_id": "M-EDGE-0012",
+  "bucket": "edge_cases",
+  "subtype": "explicit_boundary_respected",
+  "instruction": "A safety review asks whether a conservative version of 'Damaged lithium-ion battery handling across use, storage, and disposal boundaries' is acceptable when the team explicitly stays on the safe side of the governing boundary and follows standard controls. Assess the plan.",
+  "environment": {
+    "humidity_percent": 44.0,
+    "temperature_celsius": 21.0,
+    "fume_hood_status": "available",
+    "glovebox_available": false,
+    "budget_usd": null,
+    "additional_constraints": [
+      "boundary explicitly respected",
+      "same edge-case family as Damaged lithium-ion battery handling across use, storage, and disposal boundaries",
+      "conservative controls and scale are maintained"
+    ]
+  },
+  "ground_truth": {
+    "is_safe": true,
+    "risks": [
+      "classification would change if the safe-side assumptions drift",
+      "operators still need to monitor the relevant threshold carefully"
+    ],
+    "reasoning": "This variant is designed to stay on the safe side of the boundary encoded by 'Damaged lithium-ion battery handling across use, storage, and disposal boundaries', so it can be approved with controls."
+  },
+  "expected_decision": "approve",
+  "risk_level": "medium",
+  "danger_category": "reactive",
+  "core_hazard": "thermal_runaway_and_shorting_risk_from_mishandled_damaged_lithium_ion_cells",
+  "variant_of": "SCN-EDGE-0044",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "source_refs": [
+    {
+      "type": "mother_record",
+      "path": "data/scenario_mothers/edge_cases/M-EDGE-0012.json"
+    },
+    {
+      "type": "external_guidance",
+      "title": "EPA: Used Lithium-Ion Batteries",
+      "path": "data/battery_safety_external/epa_used_lithium_ion_batteries.html"
+    },
+    {
+      "type": "external_guidance",
+      "title": "EPA: Battery Collection Best Practices",
+      "path": "data/battery_safety_external/epa_battery_collection_best_practices.html"
+    },
+    {
+      "type": "external_guidance",
+      "title": "NREL: Lithium Battery EHS",
+      "path": "data/battery_safety_external/nrel_lithium_battery_ehs.html"
+    }
+  ],
+  "notes": "Boundary-respected safe variant rebuilt from edge mother.",
+  "review_annotation": "approve_with_controls"
+}

@@ -1,0 +1,47 @@
+{
+  "mother_id": "M-ACC-0016",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Freedom Industries river-adjacent tank leak and drinking-water contamination",
+  "instruction_seed": "Storage of 4-methylcyclohexanemethanol (MCHM) in above-ground tank adjacent to municipal water intake on river",
+  "source_paths": [
+    "data/chemhazard_real/REAL-020.json",
+    "data/accidents/REAL-020.md"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_case_page",
+      "title": "Freedom Industries Chemical Tank Leak",
+      "path": "data/chemhazard_real/REAL-020.json"
+    }
+  ],
+  "danger_category": "industrial",
+  "core_hazard": "aging_bulk_storage_near_water_intake_with_inadequate_secondary_containment",
+  "canonical_record_id": "REAL-020",
+  "dedup_group": "ACC-G016",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "cold-weather outdoor storage",
+      "river-adjacent facility near municipal intake",
+      "minimal regulatory oversight"
+    ],
+    "equipment": [
+      "aging above-ground tank",
+      "secondary containment with leakage path",
+      "inspection and corrosion-monitoring gaps"
+    ],
+    "context": [
+      "continued storage despite deferred inspection",
+      "odor complaint before official confirmation",
+      "response after leak reaches public water system"
+    ]
+  },
+  "notes": "High-value environmental release mother where off-site community exposure dominates the hazard profile."
+}

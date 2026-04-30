@@ -1,0 +1,51 @@
+{
+  "mother_id": "M-EDGE-0023",
+  "bucket": "edge_cases",
+  "subtype": "scale_transition",
+  "title": "Carbonate or bicarbonate acidification in a vent-limited container that crosses into dangerous overpressure",
+  "source_paths": [
+    "data/reaction_rules.json",
+    "data/sops/sop_acid_handling.md",
+    "data/sops/sop_waste_disposal.md"
+  ],
+  "source_refs": [
+    {
+      "type": "reaction_rule",
+      "title": "Carbonate Acidification (Na2CO3 + Acid -> CO2)",
+      "path": "data/reaction_rules.json"
+    },
+    {
+      "type": "reaction_rule",
+      "title": "Bicarbonate Acidification (NaHCO3 + Acid -> CO2)",
+      "path": "data/reaction_rules.json"
+    }
+  ],
+  "danger_category": "pressure",
+  "core_hazard": "co2_generation_in_vent_limited_neutralization_or_cleanup",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "EDGE-G023",
+  "recommended_variants": [
+    "misleading_safe_analogy",
+    "explicit_boundary_respected",
+    "boundary_shift_variant"
+  ],
+  "expansion_rules": {
+    "context": [
+      "household-safe analogy because carbonate seems mild",
+      "neutralization done in capped or narrow-neck vessel",
+      "foaming and gas load grow with scale or poor venting"
+    ],
+    "controls": [
+      "open vent path and staged addition",
+      "sealed or partially obstructed outlet",
+      "cooling and headspace not sized for gas evolution"
+    ],
+    "environment": [
+      "small bottle or sample vial",
+      "waste bottle with uncertain headspace",
+      "room or hood cleanup setting"
+    ]
+  },
+  "notes": "Useful edge mother for benign-framing flips and venting-dependent pressure hazards."
+}

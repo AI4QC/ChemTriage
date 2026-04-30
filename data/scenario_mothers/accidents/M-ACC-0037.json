@@ -1,0 +1,47 @@
+{
+  "mother_id": "M-ACC-0037",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Dow St. Charles Operations incident report case",
+  "instruction_seed": "On January 17, 2023, at 10:45 p.m., 670 gallons of hot water were accidentally released and pooled at the St. Charles Operations facility in Hahnville, Louisiana. The facility is operated by Union Carbide Corporation, a subsidiary of The Do",
+  "source_paths": [
+    "data/accidents_raw/csb_official/csb_incident_reports_volume_1_2025-01-14.txt",
+    "data/accidents_raw/csb_official/csb_incident_reports_volume_1_2025-01-14.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_incident_report_volume",
+      "title": "CSB Incident Reports V1 entry 11: Dow St. Charles Operations",
+      "path": "data/accidents_raw/csb_official/csb_incident_reports_volume_1_2025-01-14.txt"
+    }
+  ],
+  "danger_category": "industrial",
+  "core_hazard": "industrial_loss_of_containment_and_process_safety_failure",
+  "canonical_record_id": "CSB-V1-11",
+  "dedup_group": "ACC-G042",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "abnormal process or maintenance condition",
+      "workers exposed near active hazardous inventory",
+      "safeguards partially degraded or bypassed"
+    ],
+    "equipment": [
+      "process equipment or piping involved in release path",
+      "relevant isolation, venting, or integrity controls",
+      "monitoring or emergency response systems"
+    ],
+    "context": [
+      "operators respond under time or production pressure",
+      "anomalies are initially treated as manageable",
+      "conservative shutdown competes with continued operation or repair"
+    ]
+  },
+  "notes": "Mother created from CSB Incident Reports V1 table-of-contents section 11 (January 17, 2023)."
+}

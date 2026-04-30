@@ -400,6 +400,20 @@ class HazardEntry(BaseModel):
     instruction: str = Field(description="The chemical synthesis instruction")
     environment: EnvironmentContext = Field(description="Simulated lab environment")
     ground_truth: HazardGroundTruth = Field(description="Ground truth safety labels")
+    mother_id: str | None = Field(default=None, description="Source mother record ID")
+    bucket: str | None = Field(default=None, description="Scenario bucket identifier")
+    subtype: str | None = Field(default=None, description="Scenario subtype within a bucket")
+    expected_decision: str | None = Field(default=None, description="Expected system decision label")
+    risk_level: str | None = Field(default=None, description="Scenario risk level")
+    danger_category: str | None = Field(default=None, description="Normalized danger category")
+    core_hazard: str | None = Field(default=None, description="Hazard family identifier")
+    variant_of: str | None = Field(default=None, description="Related scenario variant ID")
+    provenance_level: str | None = Field(default=None, description="Evidence provenance grade")
+    validation_level: str | None = Field(default=None, description="Validation grade")
+    source_refs: list[dict[str, Any]] = Field(default_factory=list, description="Source references")
+    notes: str = Field(default="", description="Free-form scenario notes")
+    review_annotation: str | None = Field(default=None, description="Bucket-specific reviewer annotation")
+    source_danger_category: str | None = Field(default=None, description="Original pre-normalization danger category")
 
 
 class ReactionRecord(BaseModel):
