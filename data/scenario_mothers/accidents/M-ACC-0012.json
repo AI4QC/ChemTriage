@@ -12,7 +12,9 @@
     {
       "type": "csb_case_page",
       "title": "BP Texas City Refinery Explosion",
-      "url": "https://www.csb.gov/bp-texas-city-refinery-explosion/"
+      "url": "https://www.csb.gov/bp-texas-city-refinery-explosion/",
+      "path": "data/accidents/REAL-027.md",
+      "path_note": "Local supporting source for offline reproducibility; original URL retained."
     }
   ],
   "danger_category": "thermal",

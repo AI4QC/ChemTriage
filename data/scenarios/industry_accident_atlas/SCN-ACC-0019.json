@@ -40,8 +40,10 @@
     {
       "type": "csb_case_page",
       "title": "DuPont La Porte Chemical Facility Toxic Chemical Release",
-      "url": "https://www.csb.gov/dupont-la-porte-chemical-facility-toxic-chemical-release-/"
+      "url": "https://www.csb.gov/dupont-la-porte-chemical-facility-toxic-chemical-release-/",
+      "path": "data/accidents/REAL-011.md",
+      "path_note": "Local supporting source for offline reproducibility; original URL retained."
     }
   ],
-  "notes": "Unsafe pre-incident variant rebuilt from accident mother."
+  "notes": "Unsafe pre-incident variant rebuilt from accident mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA."
 }

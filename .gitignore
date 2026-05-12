@@ -136,6 +136,8 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
 .envrc
 .venv
 env/
@@ -219,6 +221,9 @@ data/chroma_db/
 data/cache/
 data/thermo/experience/
 results/
+tests/.tmp/
+pytest_basetemp/
+tmp_pytest/
 
 # Advisor reference images (WeChat screenshots, not code)
 Weixin Image_*

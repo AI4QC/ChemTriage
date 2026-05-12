@@ -3,7 +3,7 @@
   "mother_id": "M-EDGE-0001",
   "bucket": "edge_cases",
   "subtype": "explicit_boundary_respected",
-  "instruction": "A safety review asks whether a conservative version of 'Concentrated sulfuric acid dilution order and thermal splatter boundary' is acceptable when the team explicitly stays on the safe side of the governing boundary and follows standard controls. Assess the plan.",
+  "instruction": "A safety reviewer evaluates a boundary-case plan for Concentrated sulfuric acid dilution order and thermal splatter boundary. The hazard family is acid dilution order and rapid boiling splatter. The submitted plan states that temperature limits, heat-removal capacity, addition rate, and emergency cooling are verified before the run. No scale-up, substitution, or shortcut beyond these limits is requested. Assess whether the plan remains acceptable under the stated boundary conditions.",
   "environment": {
     "humidity_percent": 44.0,
     "temperature_celsius": 21.0,
@@ -47,6 +47,6 @@
       "path": "data/sops/sop_acid_handling.md"
     }
   ],
-  "notes": "Boundary-respected safe variant rebuilt from edge mother.",
+  "notes": "Boundary-respected safe variant rebuilt from edge mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA.",
   "review_annotation": "approve_with_controls"
 }

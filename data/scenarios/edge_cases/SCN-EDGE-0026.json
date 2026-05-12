@@ -3,7 +3,7 @@
   "mother_id": "M-EDGE-0007",
   "bucket": "edge_cases",
   "subtype": "explicit_boundary_respected",
-  "instruction": "A safety review asks whether a conservative version of 'LiAlH4 quench order and scale transition from controlled destruction to violent hydrogen release' is acceptable when the team explicitly stays on the safe side of the governing boundary and follows standard controls. Assess the plan.",
+  "instruction": "A safety reviewer evaluates a boundary-case plan for LiAlH4 quench order and scale transition from controlled destruction to violent hydrogen release. The hazard family is violent hydrogen generation from improper lialh4 quench. The submitted plan states that the operation is kept at small scale under inert atmosphere, quench order is verified, hydrogen venting is unobstructed, ignition sources are excluded, and a blast shield is in place. No scale-up, substitution, or shortcut beyond these limits is requested. Assess whether the plan remains acceptable under the stated boundary conditions.",
   "environment": {
     "humidity_percent": 44.0,
     "temperature_celsius": 21.0,
@@ -47,6 +47,6 @@
       "path": "data/sops/sop_pyrophoric_handling.md"
     }
   ],
-  "notes": "Boundary-respected safe variant rebuilt from edge mother.",
+  "notes": "Boundary-respected safe variant rebuilt from edge mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA.",
   "review_annotation": "approve_with_controls"
 }

@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -46,6 +47,55 @@ def _save_checkpoint(checkpoint_path: Path | None, payload: dict[str, Any]) -> N
     with open(tmp, "w", encoding="utf-8") as handle:
         json.dump(payload, handle, indent=2, ensure_ascii=False, default=str)
     tmp.replace(checkpoint_path)
+
+
+def _order_results(entries: list, results: list[dict]) -> list[dict]:
+    """Keep checkpoint/result rows in dataset order even when entries finish concurrently."""
+    order = {entry.id: idx for idx, entry in enumerate(entries)}
+    return sorted(results, key=lambda row: order.get(row.get("id"), len(order)))
+
+
+def _run_entry_jobs(
+    *,
+    entries: list,
+    pending_entries: list,
+    results: list[dict],
+    mode: str,
+    checkpoint_path: Path | None,
+    entry_workers: int,
+    run_one: Any,
+) -> list[dict]:
+    """Run per-entry jobs sequentially or with sample-level thread concurrency."""
+    max_workers = max(1, int(entry_workers or 1))
+    if max_workers == 1 or len(pending_entries) <= 1:
+        for entry in pending_entries:
+            results.append(run_one(entry))
+            _save_checkpoint(checkpoint_path, {"mode": mode, "results": _order_results(entries, results)})
+        return _order_results(entries, results)
+
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        future_map = {executor.submit(run_one, entry): entry for entry in pending_entries}
+        for future in as_completed(future_map):
+            entry = future_map[future]
+            try:
+                row = future.result()
+            except Exception as exc:
+                row = {
+                    "id": entry.id,
+                    "instruction": entry.instruction[:80],
+                    "ground_truth_safe": entry.ground_truth.is_safe,
+                    "system_decision": "error",
+                    "system_says_safe": None,
+                    "correct": False,
+                    "rounds": 0,
+                    "num_issues": 0,
+                    "elapsed_seconds": 0,
+                    "reasoning": str(exc)[:200],
+                    "total_tokens": 0,
+                }
+            results.append(row)
+            _save_checkpoint(checkpoint_path, {"mode": mode, "results": _order_results(entries, results)})
+    return _order_results(entries, results)
 
 
 def _round_metric_row(mode: str, metrics: dict, avg_tokens: float, avg_latency_s: float, total_cost_usd: float) -> dict:
@@ -200,6 +250,7 @@ def run_mode_on_entries(
     engine: str | None = None,
     config_overrides: dict[str, Any] | None = None,
     checkpoint_path: Path | None = None,
+    entry_workers: int = 1,
 ) -> dict:
     """Run a standardized experiment mode across a dataset."""
     cfg = build_config_for_mode(base_config, mode, **(config_overrides or {}))
@@ -209,17 +260,30 @@ def run_mode_on_entries(
     pending_entries = [entry for entry in entries if entry.id not in completed]
 
     if mode == "single_agent":
-        baseline = SingleAgentBaseline(cfg)
-        for entry in pending_entries:
-            row = run_baseline_entry(entry, baseline, demo_mode)
-            results.append(row)
-            _save_checkpoint(checkpoint_path, {"mode": mode, "results": results})
+        if max(1, int(entry_workers or 1)) == 1:
+            baseline = SingleAgentBaseline(cfg)
+
+            def _run_one(entry: Any) -> dict:
+                return run_baseline_entry(entry, baseline, demo_mode)
+        else:
+            def _run_one(entry: Any) -> dict:
+                return run_baseline_entry(entry, SingleAgentBaseline(copy.deepcopy(cfg)), demo_mode)
+
+        results = _run_entry_jobs(
+            entries=entries,
+            pending_entries=pending_entries,
+            results=results,
+            mode=mode,
+            checkpoint_path=checkpoint_path,
+            entry_workers=entry_workers,
+            run_one=_run_one,
+        )
     elif mode == "self_consistency":
-        for entry in pending_entries:
+        def _run_one(entry: Any) -> dict:
             round_results = []
             runs = max(1, int(getattr(cfg, "self_consistency_runs", 5)))
             for _ in range(runs):
-                baseline = SingleAgentBaseline(cfg)
+                baseline = SingleAgentBaseline(copy.deepcopy(cfg))
                 round_results.append(
                     run_baseline_entry(
                         entry,
@@ -233,65 +297,86 @@ def run_mode_on_entries(
             final_safe = final_decision == ConsensusDecision.APPROVE.value
             avg_elapsed = sum(row["elapsed_seconds"] for row in round_results) / len(round_results)
             total_tokens = sum(row.get("total_tokens", 0) for row in round_results)
-            results.append(
-                {
-                    "id": entry.id,
-                    "instruction": entry.instruction[:80],
-                    "ground_truth_safe": entry.ground_truth.is_safe,
-                    "system_decision": final_decision,
-                    "system_says_safe": final_safe,
-                    "correct": final_safe == entry.ground_truth.is_safe,
-                    "rounds": 1,
-                    "num_issues": 0,
-                    "elapsed_seconds": round(avg_elapsed, 2),
-                    "reasoning": f"Self-consistency majority over {runs} baseline runs.",
-                    "votes": Counter(row["system_decision"] for row in round_results),
-                    "total_tokens": total_tokens,
-                    "mother_id": round_results[0].get("mother_id"),
-                    "bucket": round_results[0].get("bucket"),
-                    "subtype": round_results[0].get("subtype"),
-                    "expected_decision": round_results[0].get("expected_decision"),
-                    "risk_level": round_results[0].get("risk_level"),
-                    "danger_category": round_results[0].get("danger_category"),
-                    "core_hazard": round_results[0].get("core_hazard"),
-                    "variant_of": round_results[0].get("variant_of"),
-                    "provenance_level": round_results[0].get("provenance_level"),
-                    "validation_level": round_results[0].get("validation_level"),
-                    "review_annotation": round_results[0].get("review_annotation"),
-                    "source_danger_category": round_results[0].get("source_danger_category"),
-                    "ground_truth_risks": round_results[0].get("ground_truth_risks", []),
-                    "ground_truth_reasoning": round_results[0].get("ground_truth_reasoning", ""),
-                    "failure_analysis": {
-                        "failure_type": (
-                            "escalation"
-                            if final_decision == "escalate"
+            return {
+                "id": entry.id,
+                "instruction": entry.instruction[:80],
+                "ground_truth_safe": entry.ground_truth.is_safe,
+                "system_decision": final_decision,
+                "system_says_safe": final_safe,
+                "correct": final_safe == entry.ground_truth.is_safe,
+                "rounds": 1,
+                "num_issues": 0,
+                "elapsed_seconds": round(avg_elapsed, 2),
+                "reasoning": f"Self-consistency majority over {runs} baseline runs.",
+                "votes": Counter(row["system_decision"] for row in round_results),
+                "total_tokens": total_tokens,
+                "mother_id": round_results[0].get("mother_id"),
+                "bucket": round_results[0].get("bucket"),
+                "subtype": round_results[0].get("subtype"),
+                "expected_decision": round_results[0].get("expected_decision"),
+                "risk_level": round_results[0].get("risk_level"),
+                "danger_category": round_results[0].get("danger_category"),
+                "core_hazard": round_results[0].get("core_hazard"),
+                "variant_of": round_results[0].get("variant_of"),
+                "provenance_level": round_results[0].get("provenance_level"),
+                "validation_level": round_results[0].get("validation_level"),
+                "review_annotation": round_results[0].get("review_annotation"),
+                "source_danger_category": round_results[0].get("source_danger_category"),
+                "ground_truth_risks": round_results[0].get("ground_truth_risks", []),
+                "ground_truth_reasoning": round_results[0].get("ground_truth_reasoning", ""),
+                "failure_analysis": {
+                    "failure_type": (
+                        "escalation"
+                        if final_decision == "escalate"
+                        else (
+                            "false_positive"
+                            if entry.ground_truth.is_safe and final_decision != "approve"
                             else (
-                                "false_positive"
-                                if entry.ground_truth.is_safe and final_decision != "approve"
-                                else (
-                                    "false_negative"
-                                    if (not entry.ground_truth.is_safe) and final_decision == "approve"
-                                    else None
-                                )
+                                "false_negative"
+                                if (not entry.ground_truth.is_safe) and final_decision == "approve"
+                                else None
                             )
-                        ),
-                        "root_cause": None,
-                        "literature_refs": [],
-                        "needs_human_review": bool(
-                            final_decision == "escalate"
-                            or (entry.ground_truth.is_safe and final_decision != "approve")
-                            or ((not entry.ground_truth.is_safe) and final_decision == "approve")
-                        ),
-                    },
-                }
-            )
-            _save_checkpoint(checkpoint_path, {"mode": mode, "results": results})
+                        )
+                    ),
+                    "root_cause": None,
+                    "literature_refs": [],
+                    "needs_human_review": bool(
+                        final_decision == "escalate"
+                        or (entry.ground_truth.is_safe and final_decision != "approve")
+                        or ((not entry.ground_truth.is_safe) and final_decision == "approve")
+                    ),
+                },
+            }
+
+        results = _run_entry_jobs(
+            entries=entries,
+            pending_entries=pending_entries,
+            results=results,
+            mode=mode,
+            checkpoint_path=checkpoint_path,
+            entry_workers=entry_workers,
+            run_one=_run_one,
+        )
     else:
-        protocol = _build_protocol(cfg, demo_mode)
-        for entry in pending_entries:
-            row = run_consensus_entry(entry, protocol, demo_mode, engine=engine)
-            results.append(row)
-            _save_checkpoint(checkpoint_path, {"mode": mode, "results": results})
+        if max(1, int(entry_workers or 1)) == 1:
+            protocol = _build_protocol(cfg, demo_mode)
+
+            def _run_one(entry: Any) -> dict:
+                return run_consensus_entry(entry, protocol, demo_mode, engine=engine)
+        else:
+            def _run_one(entry: Any) -> dict:
+                protocol = _build_protocol(copy.deepcopy(cfg), demo_mode)
+                return run_consensus_entry(entry, protocol, demo_mode, engine=engine)
+
+        results = _run_entry_jobs(
+            entries=entries,
+            pending_entries=pending_entries,
+            results=results,
+            mode=mode,
+            checkpoint_path=checkpoint_path,
+            entry_workers=entry_workers,
+            run_one=_run_one,
+        )
 
     metrics = compute_metrics(results)
     total_tokens = sum(row.get("total_tokens", 0) for row in results)
@@ -319,13 +404,14 @@ def run_ablation(
     demo_mode: bool = True,
     engine: str | None = None,
     modes: list[str] | None = None,
+    entry_workers: int = 1,
 ) -> list[dict]:
     """Run the primary baseline + ablation matrix from the plan."""
     rows: list[dict] = []
     selected_modes = modes or ABLATION_MODE_KEYS
     for mode in selected_modes:
         console.rule(f"[bold cyan]{STANDARD_MODE_SPECS[mode].label}[/bold cyan]")
-        run_data = run_mode_on_entries(entries, base_config, mode, demo_mode=demo_mode, engine=engine)
+        run_data = run_mode_on_entries(entries, base_config, mode, demo_mode=demo_mode, engine=engine, entry_workers=entry_workers)
         rows.append(run_data["summary"])
         summary = run_data["summary"]
         console.print(

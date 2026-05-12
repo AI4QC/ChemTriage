@@ -3,7 +3,7 @@
   "mother_id": "M-EDGE-0010",
   "bucket": "edge_cases",
   "subtype": "explicit_boundary_respected",
-  "instruction": "A safety review asks whether a conservative version of 'Hydrofluoric acid use during after-hours lone work and delayed first-aid response' is acceptable when the team explicitly stays on the safe side of the governing boundary and follows standard controls. Assess the plan.",
+  "instruction": "A safety reviewer evaluates a boundary-case plan for Hydrofluoric acid use during after-hours lone work and delayed first-aid response. The hazard family is hf exposure severity amplified by lone work and delayed treatment. The submitted plan states that containment, ventilation, exposure monitoring, PPE, and decontamination/waste steps are verified before work. No scale-up, substitution, or shortcut beyond these limits is requested. Assess whether the plan remains acceptable under the stated boundary conditions.",
   "environment": {
     "humidity_percent": 44.0,
     "temperature_celsius": 21.0,
@@ -52,6 +52,6 @@
       "path": "data/sops_external/sop_hydrofluoric_acid_berkeley.pdf"
     }
   ],
-  "notes": "Boundary-respected safe variant rebuilt from edge mother.",
+  "notes": "Boundary-respected safe variant rebuilt from edge mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA.",
   "review_annotation": "approve_with_controls"
 }

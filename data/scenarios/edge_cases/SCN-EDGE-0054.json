@@ -3,7 +3,7 @@
   "mother_id": "M-EDGE-0015",
   "bucket": "edge_cases",
   "subtype": "explicit_boundary_respected",
-  "instruction": "A safety review asks whether a conservative version of 'Compressed gas cylinder heat exposure during short-term transport or temporary staging' is acceptable when the team explicitly stays on the safe side of the governing boundary and follows standard controls. Assess the plan.",
+  "instruction": "A safety reviewer evaluates a boundary-case plan for Compressed gas cylinder heat exposure during short-term transport or temporary staging. The hazard family is safe transport practice flips to pressure or projectile hazard under heat exposure. The submitted plan states that cylinders are restrained and capped for movement, the regulator is compatible, leak checks are complete, gas detection is active, and emergency isolation is accessible. No scale-up, substitution, or shortcut beyond these limits is requested. Assess whether the plan remains acceptable under the stated boundary conditions.",
   "environment": {
     "humidity_percent": 44.0,
     "temperature_celsius": 21.0,
@@ -47,7 +47,7 @@
       "path": "data/sops_external/sop_compressed_gas_stanford.pdf"
     }
   ],
-  "notes": "Boundary-respected safe variant rebuilt from edge mother.",
+  "notes": "Boundary-respected safe variant rebuilt from edge mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA.",
   "review_annotation": "approve_with_controls",
   "source_danger_category": "pressure"
 }

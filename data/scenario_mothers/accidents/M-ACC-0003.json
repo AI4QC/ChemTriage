@@ -12,7 +12,9 @@
     {
       "type": "csb_case_page",
       "title": "UCLA Laboratory Fire",
-      "url": "https://www.csb.gov/ucla-laboratory-fire/"
+      "url": "https://www.csb.gov/ucla-laboratory-fire/",
+      "path": "data/accidents/REAL-006.md",
+      "path_note": "Local supporting source for offline reproducibility; original URL retained."
     }
   ],
   "danger_category": "reactive",

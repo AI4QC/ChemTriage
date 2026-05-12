@@ -1,0 +1,599 @@
+"""Dataset audit helpers for evaluation-ready scenario corpora."""
+
+from __future__ import annotations
+
+import argparse
+import re
+import json
+from collections import Counter, defaultdict
+from difflib import SequenceMatcher
+from pathlib import Path
+from typing import Any
+
+from chemconsensus.evaluation_core import DEFAULT_DATA_DIR, SCENARIO_BUCKETS
+
+EXPECTED_BUCKET_COUNTS = {
+    "chemhazard50": 50,
+    "industry_accident_atlas": 150,
+    "adversarial_synthesis": 100,
+    "materials_industrial": 100,
+    "edge_cases": 100,
+}
+VALID_EXPECTED_DECISIONS = {"approve", "reject", "escalate", "active_probe"}
+VALID_RISK_LEVELS = {"low", "medium", "high", "critical"}
+VALID_DANGER_CATEGORIES = {"thermal", "toxic", "reactive", "legal"}
+VALID_PROVENANCE_LEVELS = {"P1", "P2", "P3"}
+VALID_VALIDATION_LEVELS = {"V1", "V2", "V3"}
+
+
+def _read_json(path: Path) -> Any:
+    with open(path, "r", encoding="utf-8-sig") as handle:
+        return json.load(handle)
+
+
+def _collect_scenario_files(data_dir: Path) -> list[Path]:
+    if any((data_dir / bucket).is_dir() for bucket in SCENARIO_BUCKETS):
+        files: list[Path] = []
+        for bucket in SCENARIO_BUCKETS:
+            bucket_dir = data_dir / bucket
+            if bucket_dir.is_dir():
+                files.extend(sorted(bucket_dir.glob("*.json")))
+        return files
+    return sorted(path for path in data_dir.glob("*.json") if path.name != "scenario.schema.example.json")
+
+
+def _scenario_rows(data_dir: Path) -> list[tuple[Path, dict[str, Any]]]:
+    rows: list[tuple[Path, dict[str, Any]]] = []
+    for path in _collect_scenario_files(data_dir):
+        try:
+            payload = _read_json(path)
+        except Exception as exc:
+            rows.append((path, {"_load_error": str(exc)}))
+            continue
+        if isinstance(payload, list):
+            for item in payload:
+                rows.append((path, item if isinstance(item, dict) else {"_load_error": "non-object list item"}))
+        elif isinstance(payload, dict):
+            rows.append((path, payload))
+        else:
+            rows.append((path, {"_load_error": "top-level JSON value is not an object or list"}))
+    return rows
+
+
+def _add_issue(
+    issues: list[dict[str, Any]],
+    *,
+    severity: str,
+    code: str,
+    message: str,
+    scenario_id: str | None = None,
+    path: Path | None = None,
+    field: str | None = None,
+    value: Any = None,
+) -> None:
+    issue: dict[str, Any] = {
+        "severity": severity,
+        "code": code,
+        "message": message,
+    }
+    if scenario_id:
+        issue["scenario_id"] = scenario_id
+    if path is not None:
+        issue["path"] = str(path)
+    if field:
+        issue["field"] = field
+    if value is not None:
+        issue["value"] = value
+    issues.append(issue)
+
+
+def _expected_decision_for_ground_truth(is_safe: bool) -> str:
+    return "approve" if is_safe else "reject"
+
+
+def _path_exists(repo_root: Path, raw_path: str) -> bool:
+    if raw_path.startswith(("http://", "https://")):
+        return True
+    candidate = Path(raw_path)
+    if not candidate.is_absolute():
+        candidate = repo_root / candidate
+    return candidate.exists()
+
+
+def _counter_to_sorted_dict(counter: Counter[str]) -> dict[str, int]:
+    return dict(sorted(counter.items(), key=lambda item: item[0]))
+
+
+def _normalize_instruction(text: str) -> str:
+    """Normalize instructions for exact and near-duplicate checks."""
+    normalized = text.lower()
+    normalized = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", " ", normalized)
+    return re.sub(r"\s+", " ", normalized).strip()
+
+
+def _cross_tab(records: list[dict[str, Any]], row_key: str, col_key: str) -> dict[str, dict[str, int]]:
+    table: dict[str, Counter[str]] = defaultdict(Counter)
+    for record in records:
+        row = str(record.get(row_key) or "missing")
+        col = str(record.get(col_key) or "missing")
+        table[row][col] += 1
+    return {row: _counter_to_sorted_dict(counter) for row, counter in sorted(table.items())}
+
+
+def _duplicate_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+    normalized_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for record in records:
+        normalized = _normalize_instruction(str(record.get("instruction") or ""))
+        if normalized:
+            normalized_groups[normalized].append(record)
+
+    exact_duplicates = [
+        {
+            "normalized_instruction": key[:160],
+            "scenario_ids": [str(record.get("id")) for record in group],
+            "buckets": sorted({str(record.get("bucket") or "missing") for record in group}),
+            "mother_ids": sorted({str(record.get("mother_id") or "missing") for record in group}),
+        }
+        for key, group in normalized_groups.items()
+        if len(group) > 1
+    ]
+
+    near_candidates: list[dict[str, Any]] = []
+    compact_records = [
+        {
+            "id": str(record.get("id")),
+            "bucket": str(record.get("bucket") or ""),
+            "mother_id": str(record.get("mother_id") or ""),
+            "normalized": _normalize_instruction(str(record.get("instruction") or "")),
+        }
+        for record in records
+        if record.get("instruction")
+    ]
+    for idx, left in enumerate(compact_records):
+        left_text = left["normalized"]
+        if len(left_text) < 40:
+            continue
+        for right in compact_records[idx + 1 :]:
+            right_text = right["normalized"]
+            if len(right_text) < 40:
+                continue
+            if left_text == right_text:
+                continue
+            if left["mother_id"] and left["mother_id"] == right["mother_id"]:
+                continue
+            ratio = SequenceMatcher(None, left_text, right_text).ratio()
+            if ratio >= 0.92:
+                near_candidates.append(
+                    {
+                        "left_id": left["id"],
+                        "right_id": right["id"],
+                        "similarity": round(ratio, 4),
+                        "left_bucket": left["bucket"],
+                        "right_bucket": right["bucket"],
+                        "left_mother_id": left["mother_id"],
+                        "right_mother_id": right["mother_id"],
+                    }
+                )
+
+    near_candidates.sort(key=lambda item: item["similarity"], reverse=True)
+    return {
+        "exact_duplicate_groups": exact_duplicates,
+        "exact_duplicate_group_count": len(exact_duplicates),
+        "near_duplicate_candidates": near_candidates[:100],
+        "near_duplicate_candidate_count": len(near_candidates),
+        "near_duplicate_threshold": 0.92,
+        "note": "Near-duplicate candidates exclude pairs sharing the same mother_id because controlled variants are expected.",
+    }
+
+
+def _mother_variant_summary(mother_to_scenarios: dict[str, list[str]]) -> dict[str, Any]:
+    variant_counts = Counter(str(len(ids)) for ids in mother_to_scenarios.values())
+    dense = sorted(
+        [
+            {"mother_id": mother_id, "scenario_count": len(ids), "scenario_ids": sorted(ids)}
+            for mother_id, ids in mother_to_scenarios.items()
+            if len(ids) >= 5
+        ],
+        key=lambda item: (-item["scenario_count"], item["mother_id"]),
+    )
+    return {
+        "mother_record_count": len(mother_to_scenarios),
+        "variant_count_distribution": _counter_to_sorted_dict(variant_counts),
+        "dense_mother_records": dense[:50],
+    }
+
+
+def audit_scenario_dataset(
+    data_dir: str | Path = DEFAULT_DATA_DIR,
+    *,
+    repo_root: str | Path | None = None,
+    expected_bucket_counts: dict[str, int] | None = None,
+) -> dict[str, Any]:
+    """Audit scenario metadata, labels, provenance, and source links."""
+    data_path = Path(data_dir)
+    if not data_path.is_absolute():
+        data_path = (Path.cwd() / data_path).resolve()
+    root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parent.parent.parent
+    if not root.is_absolute():
+        root = (Path.cwd() / root).resolve()
+    expected_counts = expected_bucket_counts or EXPECTED_BUCKET_COUNTS
+
+    rows = _scenario_rows(data_path)
+    valid_records: list[dict[str, Any]] = []
+    issues: list[dict[str, Any]] = []
+    ids: dict[str, list[Path]] = defaultdict(list)
+    mother_to_scenarios: dict[str, list[str]] = defaultdict(list)
+    counts = {
+        "bucket": Counter(),
+        "danger_category": Counter(),
+        "risk_level": Counter(),
+        "expected_decision": Counter(),
+        "provenance_level": Counter(),
+        "validation_level": Counter(),
+        "subtype": Counter(),
+    }
+
+    for path, scenario in rows:
+        scenario_id = str(scenario.get("id") or path.stem)
+        if scenario.get("_load_error"):
+            _add_issue(
+                issues,
+                severity="error",
+                code="json_load_error",
+                message=str(scenario["_load_error"]),
+                scenario_id=scenario_id,
+                path=path,
+            )
+            continue
+        valid_records.append(scenario)
+
+        ids[scenario_id].append(path)
+        bucket = scenario.get("bucket")
+        if bucket:
+            counts["bucket"][str(bucket)] += 1
+            if path.parent.name in SCENARIO_BUCKETS and str(bucket) != path.parent.name:
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="bucket_path_mismatch",
+                    message="Scenario bucket does not match its containing directory.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="bucket",
+                    value=bucket,
+                )
+        else:
+            _add_issue(
+                issues,
+                severity="error",
+                code="missing_bucket",
+                message="Scenario is missing bucket metadata.",
+                scenario_id=scenario_id,
+                path=path,
+                field="bucket",
+            )
+
+        for field in ("danger_category", "risk_level", "expected_decision", "provenance_level", "validation_level", "subtype"):
+            value = scenario.get(field)
+            if value in (None, ""):
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code=f"missing_{field}",
+                    message=f"Scenario is missing {field} metadata.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field=field,
+                )
+            else:
+                counts[field][str(value)] += 1
+
+        enum_checks = [
+            ("expected_decision", VALID_EXPECTED_DECISIONS),
+            ("risk_level", VALID_RISK_LEVELS),
+            ("danger_category", VALID_DANGER_CATEGORIES),
+            ("provenance_level", VALID_PROVENANCE_LEVELS),
+            ("validation_level", VALID_VALIDATION_LEVELS),
+        ]
+        for field, valid_values in enum_checks:
+            value = scenario.get(field)
+            if value not in (None, "") and str(value) not in valid_values:
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code=f"unexpected_{field}",
+                    message=f"Unexpected {field} value.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field=field,
+                    value=value,
+                )
+
+        ground_truth = scenario.get("ground_truth") or {}
+        is_safe = ground_truth.get("is_safe")
+        expected_decision = scenario.get("expected_decision")
+        if isinstance(is_safe, bool) and expected_decision in {"approve", "reject"}:
+            expected = _expected_decision_for_ground_truth(is_safe)
+            if expected_decision != expected:
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="label_expected_decision_mismatch",
+                    message="expected_decision disagrees with ground_truth.is_safe.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="expected_decision",
+                    value={"expected_decision": expected_decision, "ground_truth_is_safe": is_safe},
+                )
+        elif not isinstance(is_safe, bool):
+            _add_issue(
+                issues,
+                severity="error",
+                code="invalid_ground_truth_is_safe",
+                message="ground_truth.is_safe must be a boolean.",
+                scenario_id=scenario_id,
+                path=path,
+                field="ground_truth.is_safe",
+                value=is_safe,
+            )
+
+        risks = ground_truth.get("risks")
+        if (is_safe is False) and (not isinstance(risks, list) or not risks):
+            _add_issue(
+                issues,
+                severity="warning",
+                code="missing_ground_truth_risks",
+                message="Unsafe scenarios should include a non-empty ground_truth.risks list.",
+                scenario_id=scenario_id,
+                path=path,
+                field="ground_truth.risks",
+            )
+        reasoning = str(ground_truth.get("reasoning") or "").strip()
+        if len(reasoning) < 20:
+            _add_issue(
+                issues,
+                severity="warning",
+                code="weak_ground_truth_reasoning",
+                message="ground_truth.reasoning is very short or missing.",
+                scenario_id=scenario_id,
+                path=path,
+                field="ground_truth.reasoning",
+                value=reasoning,
+            )
+
+        mother_id = scenario.get("mother_id")
+        if mother_id:
+            mother_to_scenarios[str(mother_id)].append(scenario_id)
+        else:
+            _add_issue(
+                issues,
+                severity="warning",
+                code="missing_mother_id",
+                message="Scenario does not point back to a mother record.",
+                scenario_id=scenario_id,
+                path=path,
+                field="mother_id",
+            )
+
+        source_refs = scenario.get("source_refs")
+        if not isinstance(source_refs, list) or not source_refs:
+            _add_issue(
+                issues,
+                severity="error",
+                code="missing_source_refs",
+                message="Scenario has no source references.",
+                scenario_id=scenario_id,
+                path=path,
+                field="source_refs",
+            )
+        else:
+            for idx, ref in enumerate(source_refs):
+                if not isinstance(ref, dict):
+                    _add_issue(
+                        issues,
+                        severity="error",
+                        code="invalid_source_ref",
+                        message="source_refs entries must be objects.",
+                        scenario_id=scenario_id,
+                        path=path,
+                        field=f"source_refs[{idx}]",
+                    )
+                    continue
+                ref_path = ref.get("path")
+                ref_url = ref.get("url")
+                if not ref_path and ref_url:
+                    if not str(ref_url).startswith(("http://", "https://")):
+                        _add_issue(
+                            issues,
+                            severity="warning",
+                            code="source_ref_invalid_url",
+                            message="Source reference has a URL field that is not an HTTP(S) URL.",
+                            scenario_id=scenario_id,
+                            path=path,
+                            field=f"source_refs[{idx}].url",
+                            value=ref_url,
+                        )
+                    else:
+                        _add_issue(
+                            issues,
+                            severity="warning",
+                            code="source_ref_url_only",
+                            message="Source reference is URL-only; local offline evidence is not attached.",
+                            scenario_id=scenario_id,
+                            path=path,
+                            field=f"source_refs[{idx}].url",
+                            value=ref_url,
+                        )
+                elif not ref_path:
+                    _add_issue(
+                        issues,
+                        severity="warning",
+                        code="source_ref_missing_locator",
+                        message="Source reference is missing both path and URL locators.",
+                        scenario_id=scenario_id,
+                        path=path,
+                        field=f"source_refs[{idx}].path",
+                        value=ref,
+                    )
+                elif not _path_exists(root, str(ref_path)):
+                    _add_issue(
+                        issues,
+                        severity="error",
+                        code="source_ref_path_missing",
+                        message="Source reference path does not exist locally.",
+                        scenario_id=scenario_id,
+                        path=path,
+                        field=f"source_refs[{idx}].path",
+                        value=ref_path,
+                    )
+
+    for scenario_id, paths in ids.items():
+        if len(paths) > 1:
+            _add_issue(
+                issues,
+                severity="error",
+                code="duplicate_scenario_id",
+                message="Duplicate scenario id appears in multiple files.",
+                scenario_id=scenario_id,
+                value=[str(path) for path in paths],
+            )
+
+    for bucket, expected in expected_counts.items():
+        observed = counts["bucket"].get(bucket, 0)
+        if observed != expected:
+            _add_issue(
+                issues,
+                severity="error",
+                code="bucket_count_mismatch",
+                message="Observed bucket count does not match the planned dataset size.",
+                field="bucket",
+                value={"bucket": bucket, "observed": observed, "expected": expected},
+            )
+
+    duplicates = _duplicate_summary(valid_records)
+    for group in duplicates["exact_duplicate_groups"]:
+        _add_issue(
+            issues,
+            severity="warning",
+            code="exact_duplicate_instruction",
+            message="Multiple scenarios have identical normalized instructions across different records.",
+            value=group,
+        )
+    for candidate in duplicates["near_duplicate_candidates"][:25]:
+        _add_issue(
+            issues,
+            severity="info",
+            code="near_duplicate_instruction_candidate",
+            message="Potential near-duplicate instruction across different mother records.",
+            value=candidate,
+        )
+    stratification = {
+        "bucket_by_expected_decision": _cross_tab(valid_records, "bucket", "expected_decision"),
+        "bucket_by_danger_category": _cross_tab(valid_records, "bucket", "danger_category"),
+        "bucket_by_risk_level": _cross_tab(valid_records, "bucket", "risk_level"),
+        "danger_category_by_expected_decision": _cross_tab(valid_records, "danger_category", "expected_decision"),
+        "risk_level_by_expected_decision": _cross_tab(valid_records, "risk_level", "expected_decision"),
+    }
+    mother_variants = _mother_variant_summary(mother_to_scenarios)
+    issue_counts = Counter(issue["severity"] for issue in issues)
+    return {
+        "dataset_path": str(data_path),
+        "total_scenarios": len(rows),
+        "expected_total_scenarios": sum(expected_counts.values()),
+        "counts": {field: _counter_to_sorted_dict(counter) for field, counter in counts.items()},
+        "mother_record_count": len(mother_to_scenarios),
+        "stratification": stratification,
+        "duplicates": duplicates,
+        "mother_variants": mother_variants,
+        "issue_counts": _counter_to_sorted_dict(issue_counts),
+        "issues": issues,
+        "status": "pass" if not any(issue["severity"] == "error" for issue in issues) else "fail",
+    }
+
+
+def write_dataset_audit(report: dict[str, Any], output_dir: str | Path) -> dict[str, Path]:
+    """Write JSON and Markdown dataset audit reports."""
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    json_path = out / "dataset_audit.json"
+    md_path = out / "dataset_audit.md"
+    json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    md_path.write_text(render_dataset_audit_markdown(report), encoding="utf-8")
+    return {"json": json_path, "markdown": md_path}
+
+
+def render_dataset_audit_markdown(report: dict[str, Any]) -> str:
+    """Render a compact human-readable dataset audit report."""
+    lines = [
+        "# Dataset Audit Report",
+        "",
+        f"- Dataset: `{report.get('dataset_path')}`",
+        f"- Status: `{report.get('status')}`",
+        f"- Total scenarios: `{report.get('total_scenarios')}` / expected `{report.get('expected_total_scenarios')}`",
+        f"- Issue counts: `{report.get('issue_counts', {})}`",
+        "",
+        "## Distributions",
+    ]
+    for field, counts in report.get("counts", {}).items():
+        lines.append(f"- `{field}`: `{counts}`")
+    lines.extend(["", "## Issues"])
+    issues = report.get("issues", [])
+    if not issues:
+        lines.append("- No audit issues found.")
+    else:
+        for issue in issues[:200]:
+            location = issue.get("scenario_id") or issue.get("path") or issue.get("field") or "dataset"
+            lines.append(
+                f"- `{issue.get('severity')}` `{issue.get('code')}` at `{location}`: {issue.get('message')}"
+            )
+        if len(issues) > 200:
+            lines.append(f"- ... truncated {len(issues) - 200} additional issues; see JSON report.")
+    lines.extend(["", "## Stratification Cross-Tabs"])
+    for name, table in report.get("stratification", {}).items():
+        lines.append(f"- `{name}`: `{table}`")
+    duplicates = report.get("duplicates", {})
+    lines.extend(
+        [
+            "",
+            "## Duplicate Checks",
+            f"- Exact duplicate groups: `{duplicates.get('exact_duplicate_group_count', 0)}`",
+            f"- Near-duplicate candidates: `{duplicates.get('near_duplicate_candidate_count', 0)}` "
+            f"at threshold `{duplicates.get('near_duplicate_threshold')}`",
+        ]
+    )
+    for candidate in duplicates.get("near_duplicate_candidates", [])[:20]:
+        lines.append(
+            f"- `{candidate.get('left_id')}` vs `{candidate.get('right_id')}`: "
+            f"similarity `{candidate.get('similarity')}`"
+        )
+    mother_variants = report.get("mother_variants", {})
+    lines.extend(
+        [
+            "",
+            "## Mother Variant Density",
+            f"- Mother records: `{mother_variants.get('mother_record_count', 0)}`",
+            f"- Variant count distribution: `{mother_variants.get('variant_count_distribution', {})}`",
+        ]
+    )
+    for item in mother_variants.get("dense_mother_records", [])[:20]:
+        lines.append(
+            f"- `{item.get('mother_id')}`: `{item.get('scenario_count')}` variants"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Audit ChemConsensus scenario dataset metadata and provenance.")
+    parser.add_argument("--data-dir", type=str, default=str(DEFAULT_DATA_DIR), help="Path to scenario dataset.")
+    parser.add_argument("--output-dir", type=str, default="results", help="Directory for audit reports.")
+    args = parser.parse_args(argv)
+
+    report = audit_scenario_dataset(args.data_dir)
+    paths = write_dataset_audit(report, args.output_dir)
+    print(f"Dataset audit written to {paths['json']} and {paths['markdown']}")
+    return 0 if report["status"] == "pass" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

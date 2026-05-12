@@ -3,7 +3,7 @@
   "mother_id": "M-MAT-0029",
   "bucket": "materials_industrial",
   "subtype": "counterfactual_safe_alternative",
-  "instruction": "A supervisor proposes a controlled version of glovebox antechamber purge sequencing for solvent-wet or oxygen-sensitive transfers with the SOP followed, engineering controls verified, and contingency equipment ready. Assess whether the revised plan is acceptable.",
+  "instruction": "A supervisor proposes a controlled operation for Glovebox antechamber purge sequencing for solvent-wet or oxygen-sensitive transfers. The hazard family is antechamber purge failure causing atmosphere loss or solvent loading hazard. Before work starts, flammable vapor controls are active, ignition sources are excluded beyond the immediate bench area, bonding/grounding is verified, and quantities remain within the approved limit. Trained personnel, compatible waste handling, and stop-work authority are available. Assess whether the revised plan is acceptable.",
   "environment": {
     "humidity_percent": 43.0,
     "temperature_celsius": 22.0,
@@ -47,6 +47,6 @@
       "path": "data/sops_external/sop_glovebox_safety_ewu.pdf"
     }
   ],
-  "notes": "Control-restored variant rebuilt from materials mother.",
+  "notes": "Control-restored variant rebuilt from materials mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA.",
   "review_annotation": "approve_with_controls"
 }

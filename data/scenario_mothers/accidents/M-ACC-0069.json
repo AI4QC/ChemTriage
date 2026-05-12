@@ -43,5 +43,6 @@
       "conservative shutdown competes with continued operation or repair"
     ]
   },
-  "notes": "Mother created from CSB Incident Reports V1 table-of-contents section 6 (October 6, 2021)."
+  "notes": "Mother created from CSB Incident Reports V1 table-of-contents section 6 (October 6, 2021). Quality fix 2026-05-11: duplicate mother retained for traceability but linked to M-ACC-0032.",
+  "duplicate_of_mother_id": "M-ACC-0032"
 }

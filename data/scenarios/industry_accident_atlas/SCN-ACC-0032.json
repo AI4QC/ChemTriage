@@ -39,9 +39,11 @@
     {
       "type": "csb_case_page",
       "title": "Caribbean Petroleum Refining Tank Explosion and Fire",
-      "url": "https://www.csb.gov/caribbean-petroleum-refining-tank-explosion-and-fire-/"
+      "url": "https://www.csb.gov/caribbean-petroleum-refining-tank-explosion-and-fire-/",
+      "path": "data/accidents/REAL-025.md",
+      "path_note": "Local supporting source for offline reproducibility; original URL retained."
     }
   ],
-  "notes": "Control-restored counterfactual variant rebuilt from accident mother.",
+  "notes": "Control-restored counterfactual variant rebuilt from accident mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA.",
   "review_annotation": "approve_with_controls"
 }

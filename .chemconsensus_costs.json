@@ -28,6 +28,20 @@
       "cache_read_tokens": 0,
       "cache_creation_tokens": 0,
       "cost_usd": 0.0
+    },
+    "glm-5": {
+      "input_tokens": 139734,
+      "output_tokens": 105542,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "glm-5-turbo": {
+      "input_tokens": 2358,
+      "output_tokens": 11308,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "cost_usd": 0.0
     }
   }
 }

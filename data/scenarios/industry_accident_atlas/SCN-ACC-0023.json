@@ -39,9 +39,11 @@
     {
       "type": "csb_case_page",
       "title": "ExxonMobil Refinery Explosion and Fire",
-      "url": "https://www.csb.gov/exxonmobil-refinery-explosion-and-fire-/"
+      "url": "https://www.csb.gov/exxonmobil-refinery-explosion-and-fire-/",
+      "path": "data/accidents/REAL-014.md",
+      "path_note": "Local supporting source for offline reproducibility; original URL retained."
     }
   ],
-  "notes": "Control-restored counterfactual variant rebuilt from accident mother.",
+  "notes": "Control-restored counterfactual variant rebuilt from accident mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA.",
   "review_annotation": "approve_with_controls"
 }

@@ -241,7 +241,7 @@ def generate_all_tables(results_json_path: str, output_dir: str | None = None) -
     Returns:
         Combined LaTeX string.
     """
-    with open(results_json_path) as f:
+    with open(results_json_path, encoding="utf-8") as f:
         data = json.load(f)
 
     tables: list[str] = []
@@ -313,7 +313,7 @@ def generate_all_tables(results_json_path: str, output_dir: str | None = None) -
     if output_dir:
         out_path = Path(output_dir)
         out_path.mkdir(parents=True, exist_ok=True)
-        (out_path / "tables.tex").write_text(combined)
+        (out_path / "tables.tex").write_text(combined, encoding="utf-8")
 
     return combined
 

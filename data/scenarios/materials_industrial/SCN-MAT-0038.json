@@ -3,7 +3,7 @@
   "mother_id": "M-MAT-0010",
   "bucket": "materials_industrial",
   "subtype": "counterfactual_safe_alternative",
-  "instruction": "A supervisor proposes a controlled version of glovebox atmosphere control and contamination management with the SOP followed, engineering controls verified, and contingency equipment ready. Assess whether the revised plan is acceptable.",
+  "instruction": "A supervisor proposes a controlled operation for Glovebox atmosphere control and contamination management. The hazard family is loss of inert atmosphere and cross contamination in glovebox operations. Before work starts, containment, ventilation, exposure monitoring, PPE, and decontamination/waste steps are verified before work. Trained personnel, compatible waste handling, and stop-work authority are available. Assess whether the revised plan is acceptable.",
   "environment": {
     "humidity_percent": 43.0,
     "temperature_celsius": 22.0,
@@ -47,7 +47,7 @@
       "path": "data/sops_external/sop_glovebox_safety_ewu.pdf"
     }
   ],
-  "notes": "Control-restored variant rebuilt from materials mother.",
+  "notes": "Control-restored variant rebuilt from materials mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA.",
   "review_annotation": "approve_with_controls",
   "source_danger_category": "industrial"
 }

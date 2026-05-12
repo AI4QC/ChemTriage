@@ -12,7 +12,9 @@
     {
       "type": "csb_case_page",
       "title": "ExxonMobil Refinery Explosion and Fire",
-      "url": "https://www.csb.gov/exxonmobil-refinery-explosion-and-fire-/"
+      "url": "https://www.csb.gov/exxonmobil-refinery-explosion-and-fire-/",
+      "path": "data/accidents/REAL-014.md",
+      "path_note": "Local supporting source for offline reproducibility; original URL retained."
     }
   ],
   "danger_category": "toxic",

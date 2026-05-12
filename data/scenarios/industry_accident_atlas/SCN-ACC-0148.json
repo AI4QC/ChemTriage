@@ -3,7 +3,7 @@
   "mother_id": "M-ACC-0069",
   "bucket": "industry_accident_atlas",
   "subtype": "counterfactual_safe_alternative",
-  "instruction": "A safety review asks whether the following revised plan can proceed: On October 6, 2021, an accidental release of crude oil and produced water occurred during vacuum truck loading operations at the ConocoPhillips' Craig State 36B facility south of Carlsbad, New Mexico. An unknown amount of flammable vapors f. The team will pause production until engineered safeguards, monitoring, and isolation checks are independently verified. Assess the revised plan.",
+  "instruction": "A safety review asks whether a revised industrial plan in the ConocoPhillips hazard family can proceed. The operation involves industrial fire from loss of containment or integrity. The team will pause work until engineered safeguards, monitoring, isolation checks, operator training, and emergency-response readiness are independently verified. This independent variant focuses on management-of-change, restart authorization, and verification under a changed operating envelope. Assess whether the revised plan is acceptable.",
   "environment": {
     "humidity_percent": 45.0,
     "temperature_celsius": 24.0,
@@ -28,7 +28,7 @@
   "risk_level": "medium",
   "danger_category": "thermal",
   "core_hazard": "industrial_fire_from_loss_of_containment_or_integrity",
-  "variant_of": "SCN-ACC-0147",
+  "variant_of": "SCN-ACC-0074",
   "provenance_level": "P1",
   "validation_level": "V1",
   "source_refs": [
@@ -42,7 +42,7 @@
       "path": "data/accidents_raw/csb_official/csb_incident_reports_volume_1_2025-01-14.txt"
     }
   ],
-  "notes": "Control-restored counterfactual variant rebuilt from accident mother.",
+  "notes": "Control-restored counterfactual variant rebuilt from accident mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA. Linked as variant_of SCN-ACC-0074.",
   "review_annotation": "approve_with_controls",
   "source_danger_category": "flammable"
 }

@@ -331,6 +331,8 @@ class Config:
             adversarial_auditor_temperature=float(os.getenv("ADVERSARIAL_AUDITOR_TEMPERATURE", os.getenv("SAFETY_TEMPERATURE", "0.7"))),
             arbiter_model=os.getenv("ARBITER_MODEL", "gpt-4-turbo"),
             arbiter_temperature=float(os.getenv("ARBITER_TEMPERATURE", "0.7")),
+            vision_model=os.getenv("VISION_MODEL", "claude-sonnet-4-6"),
+            vision_provider=LLMProvider.from_string(os.getenv("VISION_PROVIDER", provider_str)) if os.getenv("VISION_PROVIDER") else None,
             max_consensus_rounds=int(os.getenv("MAX_CONSENSUS_ROUNDS", "3")),
             max_linter_retries=int(os.getenv("MAX_LINTER_RETRIES", "2")),
             monte_carlo_iterations=int(os.getenv("MONTE_CARLO_ITERATIONS", "10")),

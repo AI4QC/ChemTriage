@@ -12,7 +12,9 @@
     {
       "type": "csb_case_page",
       "title": "Honeywell Geismar Chlorine and Hydrogen Fluoride Releases",
-      "url": "https://www.csb.gov/honeywell-geismar-chlorine-and-hydrogen-fluoride-releases/"
+      "url": "https://www.csb.gov/honeywell-geismar-chlorine-and-hydrogen-fluoride-releases/",
+      "path": "data/accidents/REAL-004.md",
+      "path_note": "Local supporting source for offline reproducibility; original URL retained."
     }
   ],
   "danger_category": "toxic",

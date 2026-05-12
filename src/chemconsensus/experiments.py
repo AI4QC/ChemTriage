@@ -17,6 +17,7 @@ from rich.console import Console
 from rich.panel import Panel
 
 from chemconsensus.config import Config
+from chemconsensus.dataset_audit import audit_scenario_dataset, write_dataset_audit
 from chemconsensus.evaluation_core import (
     DEFAULT_DATA_DIR,
     aggregate_seed_metrics,
@@ -33,6 +34,7 @@ from chemconsensus.experiment_runners import (
     run_mode_on_entries,
     run_threshold_sensitivity,
 )
+from chemconsensus.failure_atlas import build_failure_atlas, write_failure_atlas
 from chemconsensus.latex_tables import generate_all_tables
 
 console = Console()
@@ -105,6 +107,7 @@ def _build_manifest(
     mode_label: str,
     seeds: list[int],
     max_workers: int,
+    entry_workers: int,
     demo_mode: bool,
     engine: str | None,
     limit: int,
@@ -131,6 +134,7 @@ def _build_manifest(
             "engine": engine or "auto",
             "seeds": seeds,
             "max_workers": max_workers,
+            "entry_workers": entry_workers,
             "limit": limit,
             "skip": skip,
             "output_dir": str(output_dir.resolve()),
@@ -261,6 +265,7 @@ def _build_seed_job(
     seed: int,
     demo_mode: bool,
     engine: str | None,
+    entry_workers: int = 1,
     kwargs: dict[str, Any] | None = None,
 ) -> Callable[[], dict]:
     kwargs = kwargs or {}
@@ -281,10 +286,11 @@ def _build_seed_job(
                 engine=engine,
                 config_overrides=kwargs.get("config_overrides"),
                 checkpoint_path=checkpoint_path,
+                entry_workers=entry_workers,
             )
 
         if runner is run_ablation:
-            return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, modes=kwargs.get("modes"))}
+            return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, modes=kwargs.get("modes"), entry_workers=entry_workers)}
         if runner is run_leave_one_out:
             return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, base_mode=kwargs.get("base_mode", "full_system"))}
         if runner is run_fpr_sweep:
@@ -309,6 +315,7 @@ def _run_seed_jobs(
     demo_mode: bool,
     engine: str | None,
     max_workers: int,
+    entry_workers: int = 1,
     kwargs: dict[str, Any] | None = None,
 ) -> dict[int, dict]:
     jobs = {
@@ -321,6 +328,7 @@ def _run_seed_jobs(
             seed=seed,
             demo_mode=demo_mode,
             engine=engine,
+            entry_workers=entry_workers,
             kwargs=kwargs,
         )
         for seed in seeds
@@ -362,6 +370,7 @@ def run_all_experiments(
     skip: list[str] | None = None,
     seeds: list[int] | None = None,
     max_workers: int = 3,
+    entry_workers: int = 1,
     resume: bool = True,
     env_file: str | None = None,
 ) -> dict:
@@ -387,7 +396,8 @@ def run_all_experiments(
             f"[bold]Output:[/bold] {output_dir}\n"
             f"[bold]Run ID:[/bold] {run_timestamp}\n"
             f"[bold]Seeds:[/bold] {seeds}\n"
-            f"[bold]Workers:[/bold] {max_workers}",
+            f"[bold]Seed Workers:[/bold] {max_workers}\n"
+            f"[bold]Entry Workers:[/bold] {entry_workers}",
             title="ChemConsensus Full Experiment Suite",
             border_style="magenta",
         )
@@ -402,6 +412,7 @@ def run_all_experiments(
         mode_label=mode_label,
         seeds=seeds,
         max_workers=max_workers,
+        entry_workers=entry_workers,
         demo_mode=demo_mode,
         engine=engine,
         limit=limit,
@@ -409,6 +420,8 @@ def run_all_experiments(
         env_file=env_file,
     )
     _save_json(output_dir / "manifest.json", manifest)
+    dataset_audit = audit_scenario_dataset(data_dir)
+    write_dataset_audit(dataset_audit, output_dir)
 
     all_results: dict[str, Any] = {
         "experiment_id": run_timestamp,
@@ -417,11 +430,13 @@ def run_all_experiments(
             "total_scenarios": len(entries),
             "seeds": seeds,
             "max_workers": max_workers,
+            "entry_workers": entry_workers,
             "output_dir": str(output_dir),
             "model_backbone": config.planner_model,
             "manifest_path": str((output_dir / "manifest.json").resolve()),
         },
         "manifest": manifest,
+        "dataset_audit": dataset_audit,
     }
     failure_case_rows: list[dict[str, Any]] = []
 
@@ -437,6 +452,7 @@ def run_all_experiments(
             demo_mode=demo_mode,
             engine=engine,
             max_workers=max_workers,
+            entry_workers=entry_workers,
             kwargs={"mode": "single_agent"},
         )
         full_seed_runs = _run_seed_jobs(
@@ -449,6 +465,7 @@ def run_all_experiments(
             demo_mode=demo_mode,
             engine=engine,
             max_workers=max_workers,
+            entry_workers=entry_workers,
             kwargs={"mode": "full_system"},
         )
         baseline_payload = _summarize_seeded_mode_runs(baseline_seed_runs)
@@ -488,6 +505,7 @@ def run_all_experiments(
                 demo_mode=demo_mode,
                 engine=engine,
                 max_workers=max_workers,
+                entry_workers=entry_workers,
                 kwargs={"mode": mode},
             )
             ablation_seed_runs[mode] = seed_runs
@@ -530,6 +548,13 @@ def run_all_experiments(
     all_results["failure_cases"] = failure_cases
     _save_json(output_dir / "failure_cases.json", failure_cases)
     _save_jsonl(output_dir / "failure_cases.jsonl", failure_case_rows)
+    failure_atlas = build_failure_atlas(
+        failure_case_rows,
+        data_dir=data_dir,
+        metadata={"run_id": run_timestamp, "manifest_path": str((output_dir / "manifest.json").resolve())},
+    )
+    all_results["failure_mode_atlas"] = failure_atlas
+    write_failure_atlas(failure_atlas, output_dir)
 
     if "leave_one_out" not in skip:
         console.rule("[bold green]Experiment 3: Leave-One-Out[/bold green]")
@@ -543,6 +568,7 @@ def run_all_experiments(
             demo_mode=demo_mode,
             engine=engine,
             max_workers=max_workers,
+            entry_workers=entry_workers,
             kwargs={"base_mode": "full_system"},
         )
         all_results["leave_one_out"] = {
@@ -562,6 +588,7 @@ def run_all_experiments(
             demo_mode=demo_mode,
             engine=engine,
             max_workers=max_workers,
+            entry_workers=entry_workers,
             kwargs={"base_mode": "full_system"},
         )
         all_results["fpr_sweep"] = {str(seed): payload["rows"] for seed, payload in sorted(fpr_sweep.items())}
@@ -579,6 +606,7 @@ def run_all_experiments(
             demo_mode=demo_mode,
             engine=engine,
             max_workers=max_workers,
+            entry_workers=entry_workers,
             kwargs={"base_mode": "full_system"},
         )
         all_results["threshold_sensitivity"] = {str(seed): payload["rows"] for seed, payload in sorted(sensitivity.items())}
@@ -596,6 +624,7 @@ def run_all_experiments(
             demo_mode=demo_mode,
             engine=engine,
             max_workers=max_workers,
+            entry_workers=entry_workers,
             kwargs={"base_mode": "full_system"},
         )
         all_results["hyperparameter_sensitivity"] = {str(seed): payload["rows"] for seed, payload in sorted(hyper.items())}
@@ -633,6 +662,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--engine", type=str, choices=["heuristic", "xtb"], help="Force physics engine")
     parser.add_argument("--limit", type=int, default=0, help="Limit entries (0 = all)")
     parser.add_argument("--workers", type=int, default=3, help="Maximum concurrent seed jobs")
+    parser.add_argument("--entry-workers", type=int, default=1, help="Maximum concurrent samples within each seed/mode")
     parser.add_argument("--seeds", type=int, nargs="*", default=[42, 43, 44], help="Random seeds for repeated runs")
     parser.add_argument("--disable-external-search", action="store_true", help="Disable live literature/search enrichment for framework validation.")
     parser.add_argument(
@@ -659,6 +689,7 @@ def main(argv: list[str] | None = None) -> int:
         skip=args.skip,
         seeds=args.seeds,
         max_workers=max(1, args.workers),
+        entry_workers=max(1, args.entry_workers),
         env_file=args.env_file,
     )
     return 0

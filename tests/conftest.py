@@ -1,6 +1,7 @@
 import pytest
 import multiprocessing
 import sys
+import types
 from unittest.mock import patch, MagicMock
 
 # Phase 3.12 Compatibility: Set multiprocessing start method to 'spawn'
@@ -22,6 +23,12 @@ def mock_rag_search():
 @pytest.fixture
 def mock_chroma_client():
     """Mock ChromaDB client to prevent persistence issues in CI."""
+    if "chromadb" not in sys.modules:
+        chromadb_stub = types.ModuleType("chromadb")
+        chromadb_stub.PersistentClient = MagicMock()
+        with patch.dict(sys.modules, {"chromadb": chromadb_stub}):
+            yield
+        return
     with patch("chromadb.PersistentClient", return_value=MagicMock()):
         yield
 

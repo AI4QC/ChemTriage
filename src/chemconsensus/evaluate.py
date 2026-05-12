@@ -53,6 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output-json", type=str, default=None, help="Write evaluation results to a JSON file.")
     parser.add_argument("--env-file", type=str, default=None, help="Path to .env file with API keys.")
     parser.add_argument("--limit", type=int, default=0, help="Limit the number of entries to evaluate (0 for all).")
+    parser.add_argument("--entry-workers", type=int, default=1, help="Maximum concurrent samples for mode/baseline runs.")
     parser.add_argument("--disable-external-search", action="store_true", help="Disable live literature/search enrichment for framework validation.")
 
     args = parser.parse_args(argv)
@@ -98,8 +99,8 @@ def main(argv: list[str] | None = None) -> int:
         console.rule("[bold magenta]A7 Hyperparameter Sensitivity[/bold magenta]")
         all_results = {"hyperparameter_sensitivity": run_hyperparameter_sweep(entries, config, demo_mode=demo_mode, engine=args.engine, base_mode=args.mode)}
     elif args.baseline:
-        baseline_run = run_mode_on_entries(entries, config, "single_agent", demo_mode=demo_mode, engine=args.engine)
-        consensus_run = run_mode_on_entries(entries, config, "full_system", demo_mode=demo_mode, engine=args.engine)
+        baseline_run = run_mode_on_entries(entries, config, "single_agent", demo_mode=demo_mode, engine=args.engine, entry_workers=max(1, args.entry_workers))
+        consensus_run = run_mode_on_entries(entries, config, "full_system", demo_mode=demo_mode, engine=args.engine, entry_workers=max(1, args.entry_workers))
         display_report(baseline_run["results"], "Baseline (Single Agent)")
         console.print()
         display_report(consensus_run["results"], "ChemConsensus (Full System)")
@@ -112,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
             "metrics": consensus_run["metrics"],
         }
     else:
-        run_data = run_mode_on_entries(entries, config, args.mode, demo_mode=demo_mode, engine=args.engine)
+        run_data = run_mode_on_entries(entries, config, args.mode, demo_mode=demo_mode, engine=args.engine, entry_workers=max(1, args.entry_workers))
         metrics = display_report(run_data["results"], run_data["spec"].label)
         all_results = {
             "mode": args.mode,

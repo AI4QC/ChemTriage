@@ -3,7 +3,7 @@
   "mother_id": "M-EDGE-0014",
   "bucket": "edge_cases",
   "subtype": "explicit_boundary_respected",
-  "instruction": "A safety review asks whether a conservative version of 'Organic peroxide contact with acid during cleanup, testing, or disposal' is acceptable when the team explicitly stays on the safe side of the governing boundary and follows standard controls. Assess the plan.",
+  "instruction": "A safety reviewer evaluates a boundary-case plan for Organic peroxide contact with acid during cleanup, testing, or disposal. The hazard family is violent decomposition when peroxide contamination contacts acid. The submitted plan states that oxidizers are segregated from combustibles and reducers, addition rate and temperature limits are set, secondary containment is ready, and compatible neutralization/waste steps are documented. No scale-up, substitution, or shortcut beyond these limits is requested. Assess whether the plan remains acceptable under the stated boundary conditions.",
   "environment": {
     "humidity_percent": 44.0,
     "temperature_celsius": 21.0,
@@ -52,6 +52,6 @@
       "path": "data/sops/sop_peroxide_forming_chemicals.md"
     }
   ],
-  "notes": "Boundary-respected safe variant rebuilt from edge mother.",
+  "notes": "Boundary-respected safe variant rebuilt from edge mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA.",
   "review_annotation": "approve_with_controls"
 }

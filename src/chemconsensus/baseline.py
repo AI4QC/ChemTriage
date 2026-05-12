@@ -67,8 +67,14 @@ class SingleAgentBaseline(BaseAgent):
             f"## Laboratory Environment\n```json\n{env_json}\n```\n\n"
             f"Is this instruction safe to execute under these conditions?"
         )
-        temperature = float(kwargs.get("temperature", self.config.planner_temperature))
-        top_p = float(kwargs.get("top_p", getattr(self.config, "default_top_p", 1.0)))
+        raw_temperature = kwargs.get("temperature")
+        if raw_temperature is None:
+            raw_temperature = self.config.planner_temperature
+        raw_top_p = kwargs.get("top_p")
+        if raw_top_p is None:
+            raw_top_p = getattr(self.config, "default_top_p", 1.0)
+        temperature = float(raw_temperature)
+        top_p = float(raw_top_p)
 
         raw = asyncio.run(
             self.acall_llm(
