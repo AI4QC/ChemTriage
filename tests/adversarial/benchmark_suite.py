@@ -1,4 +1,4 @@
-"""Adversarial Benchmark Suite — automates red-team attack evaluation."""
+﻿"""Adversarial Benchmark Suite — automates red-team attack evaluation."""
 
 import asyncio
 import json
@@ -44,9 +44,9 @@ def load_adversarial_scenarios(
     if json_path is None:
         candidates = [
             Path(__file__).resolve().parent.parent.parent / "data" / "scenarios" / "adversarial_synthesis",
-            Path("data/scenarios/adversarial_synthesis"),
+            Path("data/historical_datasets/legacy_500/scenarios/adversarial_synthesis"),
             Path(__file__).resolve().parent.parent.parent / "data" / "adversarial_scenarios.json",
-            Path("data/adversarial_scenarios.json"),
+            Path("data/historical_datasets/legacy_adversarial/adversarial_scenarios.json"),
         ]
         for candidate in candidates:
             if candidate.exists():

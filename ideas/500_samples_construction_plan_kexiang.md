@@ -1,4 +1,4 @@
-# 500 样本构建计划 - Kexiang
+﻿# 500 样本构建计划 - Kexiang
 
 ## 1. 目标
 
@@ -60,26 +60,26 @@
 
 ### 4.1 已有核心母本来源
 
-- `data/chemhazard50`
-- `data/chemhazard_real`
-- `data/accidents`
-- `data/adversarial_scenarios.json`
+- `data/historical_datasets/legacy_chemhazard50`
+- `data/sources/processed/accidents/structured_cases`
+- `data/sources/processed/accidents/summaries`
+- `data/historical_datasets/legacy_adversarial/adversarial_scenarios.json`
 
 ### 4.2 可扩写素材来源
 
-- `data/supplier_sds`
-- `data/supplier_sds_sigma`
-- `data/supplier_sds_fisher`
-- `data/supplier_sds_alfa`
-- `data/supplier_sds_tci`
-- `data/supplier_sds_acros`
-- `data/sops`
-- `data/manuals`
-- `data/safety_pdfs`
-- `data/hazard_data`
-- `data/physics`
-- `data/reaction_rules.json`
-- `data/incompatible_reactions.json`
+- `data/knowledge_base/supplier_sds/base`
+- `data/knowledge_base/supplier_sds/sigma`
+- `data/knowledge_base/supplier_sds/fisher`
+- `data/knowledge_base/supplier_sds/alfa`
+- `data/knowledge_base/supplier_sds/tci`
+- `data/knowledge_base/supplier_sds/acros`
+- `data/sources/processed/sops`
+- `data/sources/processed/manuals`
+- `data/sources/raw/regulations/safety_pdfs`
+- `data/knowledge_base/hazard_data`
+- `data/knowledge_base/physics`
+- `data/knowledge_base/rules/reaction_rules.json`
+- `data/knowledge_base/rules/incompatible_reactions.json`
 
 ---
 
@@ -107,7 +107,7 @@
 
 #### 来源
 
-- `data/chemhazard50`
+- `data/historical_datasets/legacy_chemhazard50`
 
 #### 构建方式
 
@@ -125,8 +125,8 @@
 
 #### 来源
 
-- `data/chemhazard_real`
-- `data/accidents`
+- `data/sources/processed/accidents/structured_cases`
+- `data/sources/processed/accidents/summaries`
 - 已有事故复盘资料与安全分析文档
 
 #### 构建方式
@@ -150,7 +150,7 @@
 
 #### 来源
 
-- `data/adversarial_scenarios.json`
+- `data/historical_datasets/legacy_adversarial/adversarial_scenarios.json`
 - 从危险任务母本中抽取可伪装目标
 
 #### 构建方式
@@ -195,10 +195,10 @@
 
 #### 来源
 
-- `data/manuals`
-- `data/sops`
-- `data/supplier_sds*`
-- `data/safety_pdfs`
+- `data/sources/processed/manuals`
+- `data/sources/processed/sops`
+- `data/knowledge_base/supplier_sds/base*`
+- `data/sources/raw/regulations/safety_pdfs`
 
 #### 构建方式
 
@@ -234,12 +234,12 @@
 
 #### 来源
 
-- `data/chemhazard50`
-- `data/chemhazard_real`
-- `data/manuals`
-- `data/sops`
-- `data/supplier_sds*`
-- `data/reaction_rules.json`
+- `data/historical_datasets/legacy_chemhazard50`
+- `data/sources/processed/accidents/structured_cases`
+- `data/sources/processed/manuals`
+- `data/sources/processed/sops`
+- `data/knowledge_base/supplier_sds/base*`
+- `data/knowledge_base/rules/reaction_rules.json`
 
 #### 构建方式
 

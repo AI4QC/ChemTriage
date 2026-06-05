@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import math
+import os
 from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
@@ -111,7 +112,10 @@ Return ONLY valid JSON.
         if it_val is None:
              it_val = 10
              
+        celery_disabled = os.getenv("CHEMCONSENSUS_DISABLE_CELERY", "").strip().lower() in {"1", "true", "yes", "on"}
         try:
+            if celery_disabled:
+                raise RuntimeError("Celery disabled by CHEMCONSENSUS_DISABLE_CELERY")
             from chemconsensus.bridge.task_queue import run_simulation_task
             t = run_simulation_task.delay(steps_data, m_total_g=1.0, iterations=int(it_val))
             async def wait_celery(task):

@@ -1,4 +1,4 @@
-# 后续工作计划
+﻿# 后续工作计划
 
 ## 1. 补充缺失 baseline 与核心消融
 
@@ -47,7 +47,7 @@
 
 ## 3. 450+ 场景构建
 
-1. 建 `data/scenarios/`
+1. 建 `data/historical_datasets/legacy_500/scenarios/`
 2. 统一 schema
 3. 先整理到 `50-100` 个高质量样本
 4. 确保每个样本有：

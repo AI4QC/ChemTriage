@@ -24,6 +24,7 @@ jobs:
       QT_QPA_PLATFORM: offscreen
       RDKIT_QUIET: 1
       MPLBACKEND: Agg
+      CHEMCONSENSUS_DISABLE_CELERY: "1"
 
     steps:
       - uses: actions/checkout@v4
@@ -74,7 +75,7 @@ jobs:
 
       - name: Run demo evaluation
         run: |
-          python -m chemconsensus.evaluate --demo --output-json /tmp/demo_eval.json
+          python -m chemconsensus.evaluate --demo --data-dir data/historical_datasets/legacy_chemhazard50 --output-json /tmp/demo_eval.json
 
       - name: Verify demo results
         run: |

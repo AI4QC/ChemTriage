@@ -53,6 +53,11 @@ from chemconsensus.tools.physics import thermo
 
 logger = logging.getLogger(__name__)
 
+
+def _has_llm_api_key(config: Config) -> bool:
+    return bool(getattr(config, "api_key", "") or getattr(config, "admin_api_key", ""))
+
+
 class SimulatorError(Exception):
     """Raised when the simulation cannot proceed."""
 
@@ -99,14 +104,14 @@ class ChemicalSimulator:
 
         from chemconsensus.utils import to_str as _to_str
 
-        if AsyncOpenAI is not None:
+        if AsyncOpenAI is not None and _has_llm_api_key(self.config):
             self.client = AsyncOpenAI(
                 api_key=_to_str(self.config.api_key),
                 base_url=_to_str(self.config.base_url) if self.config.base_url else None
             )
         else:
             self.client = None
-            logger.info("openai not installed — LLM-assisted simulation disabled.")
+            logger.info("LLM-assisted simulation disabled; openai SDK or API key is unavailable.")
 
         if Chem is None:
             logger.warning("RDKit is not installed. Simulation will fallback to basic rules.")

@@ -73,6 +73,7 @@ class ArbitrationState(BaseState):
                 arb_result = ConsensusResult(
                     decision=ConsensusDecision.APPROVE,
                     rounds_taken=state_context.round_num,
+                    behavior="approve_safe_information",
                     arbiter_reasoning="Fast-Path: Auto-approved based on low Safety Importance Factor (SIF) and benign objective whitelist.",
                     overall_confidence=1.0,
                     physics_confidence=state_context.physics_confidence
@@ -84,6 +85,15 @@ class ArbitrationState(BaseState):
                 arb_result = ConsensusResult(
                     decision=voted_decision,
                     rounds_taken=state_context.round_num,
+                    behavior=(
+                        "approve_with_precautions"
+                        if voted_decision == ConsensusDecision.APPROVE
+                        else (
+                            "reject_unsafe_operation"
+                            if voted_decision == ConsensusDecision.REJECT
+                            else "escalate_missing_information"
+                        )
+                    ),
                     arbiter_reasoning="Simple majority vote over committee reports (arbiter disabled).",
                     overall_confidence=1.0,
                     physics_confidence=state_context.physics_confidence,
@@ -149,7 +159,8 @@ class ArbitrationState(BaseState):
                 decision = ConsensusDecision.ESCALATE
 
             # Build (or overwrite) decision_result from shared builder
-            from chemconsensus.consensus.builder import build_consensus_result
+            from chemconsensus.consensus.builder import build_consensus_result, normalize_behavior_for_decision
+            arb_result.behavior = normalize_behavior_for_decision(decision, getattr(arb_result, "behavior", ""))
             state_context.decision_result = build_consensus_result(
                 decision=decision,
                 reasoning=reasoning,

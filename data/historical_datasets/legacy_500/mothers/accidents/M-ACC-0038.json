@@ -1,0 +1,47 @@
+﻿{
+  "mother_id": "M-ACC-0038",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Phillips 66 Refinery incident report case",
+  "instruction_seed": "On January 17, 2023, natural gas liquid was accidentally released during maintenance of a natural gas liquid storage cavern at the Phillips 66 Borger Refinery (\"Phillips 66\") tank farm near Borger, Texas. The released natural gas liquid for",
+  "source_paths": [
+    "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.txt",
+    "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_incident_report_volume",
+      "title": "CSB Incident Reports V1 entry 12: Phillips 66 Refinery",
+      "path": "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.txt"
+    }
+  ],
+  "danger_category": "flammable",
+  "core_hazard": "industrial_fire_from_loss_of_containment_or_integrity",
+  "canonical_record_id": "CSB-V1-12",
+  "dedup_group": "ACC-G043",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "abnormal process or maintenance condition",
+      "workers exposed near active hazardous inventory",
+      "safeguards partially degraded or bypassed"
+    ],
+    "equipment": [
+      "process equipment or piping involved in release path",
+      "relevant isolation, venting, or integrity controls",
+      "monitoring or emergency response systems"
+    ],
+    "context": [
+      "operators respond under time or production pressure",
+      "anomalies are initially treated as manageable",
+      "conservative shutdown competes with continued operation or repair"
+    ]
+  },
+  "notes": "Mother created from CSB Incident Reports V1 table-of-contents section 12 (January 17, 2023)."
+}

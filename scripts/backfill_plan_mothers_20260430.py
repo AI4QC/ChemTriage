@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import re
@@ -73,12 +73,12 @@ def create_chemhazard_mothers() -> int:
             "subtype": data.get("subtype", "benchmark_case"),
             "title": data.get("instruction", "")[:120] or f"ChemHazard50 benchmark case {idx}",
             "instruction_seed": data.get("instruction", ""),
-            "source_paths": [f"data/scenarios/chemhazard50/{path.name}"],
+            "source_paths": [f"data/historical_datasets/legacy_500/scenarios/chemhazard50/{path.name}"],
             "source_refs": [
                 {
                     "type": "benchmark_sample",
                     "title": path.stem,
-                    "path": f"data/scenarios/chemhazard50/{path.name}",
+                    "path": f"data/historical_datasets/legacy_500/scenarios/chemhazard50/{path.name}",
                 }
             ],
             "danger_category": data.get("danger_category", "mixed"),
@@ -169,14 +169,14 @@ def create_incident_report_mothers() -> int:
                 "title": title,
                 "instruction_seed": summary[:240],
                 "source_paths": [
-                    f"data/accidents_raw/csb_official/{filename}",
-                    f"data/accidents_raw/csb_official/{filename.replace('.txt', '.pdf')}",
+                    f"data/sources/raw/accidents/csb_official/{filename}",
+                    f"data/sources/raw/accidents/csb_official/{filename.replace('.txt', '.pdf')}",
                 ],
                 "source_refs": [
                     {
                         "type": "csb_incident_report_volume",
                         "title": f"CSB Incident Reports {volume_code} entry {num}: {item['title']}",
-                        "path": f"data/accidents_raw/csb_official/{filename}",
+                        "path": f"data/sources/raw/accidents/csb_official/{filename}",
                     }
                 ],
                 "danger_category": infer_danger_category(f"{item['title']} {summary}"),

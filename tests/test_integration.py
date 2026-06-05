@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
 
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
+from chemconsensus.paths import LEGACY_CHEMHAZARD50_DIR
 from chemconsensus.tools.linter import RDKIT_AVAILABLE
 from chemconsensus.models.schemas import (
     ConsensusDecision,
@@ -18,7 +18,7 @@ from chemconsensus.models.schemas import (
     HazardEntry,
 )
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "chemhazard50"
+DATA_DIR = LEGACY_CHEMHAZARD50_DIR
 
 
 @pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")

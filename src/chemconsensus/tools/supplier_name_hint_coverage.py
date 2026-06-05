@@ -6,6 +6,22 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
+from chemconsensus.paths import SUPPLIER_SDS_DIR
+
+
+def _resolve_base_dir(root: Path, base_dir: str) -> Path:
+    direct = root / base_dir
+    if direct.is_dir():
+        return direct
+    canonical_name = "base" if base_dir == "supplier_sds" else base_dir
+    canonical = root / "knowledge_base" / "supplier_sds" / canonical_name
+    if canonical.is_dir():
+        return canonical
+    canonical = SUPPLIER_SDS_DIR / canonical_name
+    if canonical.is_dir():
+        return canonical
+    return direct
+
 
 def summarize_supplier_name_hint_coverage(
     data_root: str | Path,
@@ -13,7 +29,7 @@ def summarize_supplier_name_hint_coverage(
     base_dir: str = "supplier_sds",
 ) -> dict[str, Any]:
     root = Path(data_root)
-    base_path = root / base_dir
+    base_path = _resolve_base_dir(root, base_dir)
 
     total_records = 0
     with_synonyms = 0

@@ -1,0 +1,47 @@
+﻿{
+  "mother_id": "M-ACC-0020",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Horizon Biofuels multiple explosions in biomass processing",
+  "instruction_seed": "Biomass or wood-dust processing operation involving combustible particulate, conveying equipment, and deflagration/explosion hazard",
+  "source_paths": [
+    "data/sources/raw/accidents/csb_official/csb_horizon_biofuels_explosions.html",
+    "data/sources/raw/accidents/csb_investigations_index.html"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_case_page",
+      "title": "Horizon Biofuels Explosions",
+      "path": "data/sources/raw/accidents/csb_official/csb_horizon_biofuels_explosions.html"
+    }
+  ],
+  "danger_category": "flammable",
+  "core_hazard": "combustible_biomass_dust_accumulation_and_multistage_explosion",
+  "canonical_record_id": "CSB-HORIZON-BIOFUELS-2025",
+  "dedup_group": "ACC-G025",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "enclosed building with dust accumulation surfaces",
+      "dry feedstock and mechanical conveying",
+      "intermittent housekeeping and inspection gaps"
+    ],
+    "equipment": [
+      "silos, conveyors, or grinding equipment",
+      "dust collection and spark-detection systems",
+      "explosion venting or isolation devices"
+    ],
+    "context": [
+      "minor dust escape is normalized as routine",
+      "collection or housekeeping backlog is tolerated",
+      "equipment upset occurs while combustible dust remains suspended or deposited"
+    ]
+  },
+  "notes": "New dust-explosion mother sourced from the official CSB page."
+}

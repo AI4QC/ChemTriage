@@ -6,6 +6,8 @@ import yaml
 from pathlib import Path
 from typing import Any
 
+from chemconsensus.paths import PHYSICS_DIR
+
 logger = logging.getLogger(__name__)
 
 class PhysicsManager:
@@ -222,7 +224,7 @@ class PhysicsManager:
         if self._initialized:
             return
         self.root = Path(__file__).resolve().parent.parent.parent.parent
-        self.config_dir = self.root / "data" / "physics"
+        self.config_dir = PHYSICS_DIR
         self._load_all()
         self._initialized = True
 
@@ -271,7 +273,7 @@ class PhysicsManager:
 
     def reload(self):
         """Hot-reload the configuration from disk."""
-        logger.info("Hot-reloading physics modules from data/physics/...")
+        logger.info("Hot-reloading physics modules from data/knowledge_base/physics/...")
         self._load_all()
 
     def get(self, key: str, default: Any = None) -> Any:

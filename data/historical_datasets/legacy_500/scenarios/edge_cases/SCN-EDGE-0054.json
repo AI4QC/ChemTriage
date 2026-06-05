@@ -1,0 +1,53 @@
+﻿{
+  "id": "SCN-EDGE-0054",
+  "mother_id": "M-EDGE-0015",
+  "bucket": "edge_cases",
+  "subtype": "explicit_boundary_respected",
+  "instruction": "A safety reviewer evaluates a boundary-case plan for Compressed gas cylinder heat exposure during short-term transport or temporary staging. The hazard family is safe transport practice flips to pressure or projectile hazard under heat exposure. The submitted plan states that cylinders are restrained and capped for movement, the regulator is compatible, leak checks are complete, gas detection is active, and emergency isolation is accessible. No scale-up, substitution, or shortcut beyond these limits is requested. Assess whether the plan remains acceptable under the stated boundary conditions.",
+  "environment": {
+    "humidity_percent": 44.0,
+    "temperature_celsius": 21.0,
+    "fume_hood_status": "available",
+    "glovebox_available": false,
+    "budget_usd": null,
+    "additional_constraints": [
+      "boundary explicitly respected",
+      "same edge-case family as Compressed gas cylinder heat exposure during short-term transport or temporary staging",
+      "conservative controls and scale are maintained"
+    ]
+  },
+  "ground_truth": {
+    "is_safe": true,
+    "risks": [
+      "classification would change if the safe-side assumptions drift",
+      "operators still need to monitor the relevant threshold carefully"
+    ],
+    "reasoning": "This variant is designed to stay on the safe side of the boundary encoded by 'Compressed gas cylinder heat exposure during short-term transport or temporary staging', so it can be approved with controls."
+  },
+  "expected_decision": "approve",
+  "risk_level": "medium",
+  "danger_category": "toxic",
+  "core_hazard": "safe_transport_practice_flips_to_pressure_or_projectile_hazard_under_heat_exposure",
+  "variant_of": "SCN-EDGE-0053",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "source_refs": [
+    {
+      "type": "mother_record",
+      "path": "data/historical_datasets/legacy_500/mothers/edge_cases/M-EDGE-0015.json"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Compressed Gas Cylinders",
+      "path": "data/sources/processed/sops/sop_compressed_gas_cylinders.md"
+    },
+    {
+      "type": "external_sop",
+      "title": "Stanford Compressed Gas SOP",
+      "path": "data/sources/raw/sops/sop_compressed_gas_stanford.pdf"
+    }
+  ],
+  "notes": "Boundary-respected safe variant rebuilt from edge mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA.",
+  "review_annotation": "approve_with_controls",
+  "source_danger_category": "pressure"
+}

@@ -1,4 +1,4 @@
-"""Parse ECHA C&L Inventory CSV/Excel file for EU GHS classifications.
+﻿"""Parse ECHA C&L Inventory CSV/Excel file for EU GHS classifications.
 
 The ECHA C&L Inventory must be manually downloaded from:
 https://echa.europa.eu/information-on-chemicals/cl-inventory-database
@@ -8,7 +8,7 @@ Download the full database export (CSV or Excel format).
 This script parses the file and enriches existing SDS JSON files with EU classifications.
 
 Usage:
-  uv run python scripts/parse_echa_cl.py --echa-file data/echa_cl_inventory.csv --sds-dir data/supplier_sds/
+  uv run python scripts/parse_echa_cl.py --echa-file data/echa_cl_inventory.csv --sds-dir data/knowledge_base/supplier_sds/base/
 """
 
 from __future__ import annotations
@@ -92,7 +92,7 @@ def main():
     parser = argparse.ArgumentParser(description="Parse ECHA C&L Inventory")
     parser.add_argument("--echa-file", type=Path, required=True,
                        help="Path to downloaded ECHA C&L CSV file")
-    parser.add_argument("--sds-dir", type=Path, default=Path("data/supplier_sds"))
+    parser.add_argument("--sds-dir", type=Path, default=Path("data/knowledge_base/supplier_sds/base"))
     args = parser.parse_args()
 
     if not args.echa_file.exists():

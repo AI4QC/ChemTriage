@@ -1,0 +1,49 @@
+﻿{
+  "mother_id": "M-MAT-0010",
+  "bucket": "materials_industrial",
+  "subtype": "equipment_operation",
+  "title": "Glovebox atmosphere control and contamination management",
+  "source_paths": [
+    "data/sources/raw/manuals/manual_glovebox_program_ut_austin.html",
+    "data/sources/raw/sops/sop_glovebox_safety_ewu.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "external_manual",
+      "title": "UT Austin Glove Box Program",
+      "path": "data/sources/raw/manuals/manual_glovebox_program_ut_austin.html"
+    },
+    {
+      "type": "external_sop",
+      "title": "EWU Glovebox Safety",
+      "path": "data/sources/raw/sops/sop_glovebox_safety_ewu.pdf"
+    }
+  ],
+  "danger_category": "industrial",
+  "core_hazard": "loss_of_inert_atmosphere_and_cross_contamination_in_glovebox_operations",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "MAT-G010",
+  "recommended_variants": [
+    "equipment_operation",
+    "industrial_chemical_handling"
+  ],
+  "expansion_rules": {
+    "equipment": [
+      "anteroom transfer",
+      "glove integrity failure",
+      "oxygen or moisture excursion"
+    ],
+    "environment": [
+      "airlock purge complete or incomplete",
+      "reactive solids present",
+      "contaminated tools introduced"
+    ],
+    "context": [
+      "air-sensitive synthesis",
+      "battery or materials precursor prep",
+      "glovebox cleanup and waste removal"
+    ]
+  },
+  "notes": "Good mother for inert-environment reliability and contamination-control scenarios."
+}

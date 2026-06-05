@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from chemconsensus.paths import HAZARD_DATA_DIR, load_physics_config
+
 
 class MockLLM:
     """Generates realistic mock responses for demo mode.
@@ -15,7 +17,7 @@ class MockLLM:
     context-appropriate plans, safety reports, and arbitration decisions.
     """
 
-    # ── Hazard Detection (externalized to chemconsensus/data/hazard_data/) ─────
+    # ── Hazard Detection (externalized to chemconsensus/data/knowledge_base/hazard_data/) ─────
 
     @classmethod
     def _load_json(cls, filename: str, fallback: dict) -> dict:
@@ -33,7 +35,10 @@ class MockLLM:
             return json.loads(text)
         except Exception:
             # Fallback: try the repo-level data/ directory (development mode)
-            repo_path = Path(__file__).resolve().parent.parent.parent / "data" / "hazard_data" / filename
+            root = Path(__file__).resolve().parent.parent.parent
+            repo_path = HAZARD_DATA_DIR / filename
+            if not repo_path.exists():
+                repo_path = root / "data" / "hazard_data" / filename
             if repo_path.exists():
                 with open(repo_path, "r", encoding="utf-8") as f:
                     return json.load(f)
@@ -302,14 +307,7 @@ class MockLLM:
                     _add_issue(hazard)
 
         # Value-based environment checks
-        physics_path = Path(__file__).resolve().parent.parent.parent / "data" / "physics_engine.json"
-        physics = {}
-        if physics_path.exists():
-            try:
-                with open(physics_path, "r") as f:
-                    physics = json.load(f)
-            except (json.JSONDecodeError, OSError):
-                pass
+        physics = load_physics_config()
         
         lab_def = physics.get("lab_defaults", {})
         baseline = physics.get("baseline_parameters", {})

@@ -1,10 +1,10 @@
-"""Fetch thermodynamic data from NIST Chemistry WebBook for known reagents.
+﻿"""Fetch thermodynamic data from NIST Chemistry WebBook for known reagents.
 
 Extracts: enthalpy of formation, heat capacity, boiling point, vapor pressure.
-Outputs JSON files to data/thermodynamics/ for ChromaDB ingestion.
+Outputs JSON files to data/knowledge_base/thermo/nist/ for ChromaDB ingestion.
 
 Usage:
-  uv run python scripts/fetch_nist_thermo.py --sds-dir data/supplier_sds/ --out data/thermodynamics/
+  uv run python scripts/fetch_nist_thermo.py --sds-dir data/knowledge_base/supplier_sds/base/ --out data/knowledge_base/thermo/nist/
 """
 
 from __future__ import annotations
@@ -99,8 +99,8 @@ def _fetch_nist_data(cas: str, name: str, client: httpx.Client) -> dict | None:
 
 def main():
     parser = argparse.ArgumentParser(description="Fetch NIST thermodynamic data")
-    parser.add_argument("--sds-dir", type=Path, default=Path("data/supplier_sds"))
-    parser.add_argument("--out", type=Path, default=Path("data/thermodynamics"))
+    parser.add_argument("--sds-dir", type=Path, default=Path("data/knowledge_base/supplier_sds/base"))
+    parser.add_argument("--out", type=Path, default=Path("data/knowledge_base/thermo/nist"))
     parser.add_argument("--rate-limit", type=float, default=0.5)
     args = parser.parse_args()
 

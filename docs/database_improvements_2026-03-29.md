@@ -1,4 +1,4 @@
-# ChemConsensus Database Improvements Report
+﻿# ChemConsensus Database Improvements Report
 **Date**: 2026-03-29
 **Objective**: Address all identified database shortcomings
 
@@ -136,7 +136,7 @@ Implemented 9 improvement initiatives targeting LD50 coverage, exposure limits, 
 **Usage**:
 ```bash
 # After manual download:
-uv run python scripts/parse_echa_cl.py --echa-file data/echa_cl_inventory.csv --sds-dir data/supplier_sds/
+uv run python scripts/parse_echa_cl.py --echa-file data/echa_cl_inventory.csv --sds-dir data/knowledge_base/supplier_sds/base/
 ```
 
 ---

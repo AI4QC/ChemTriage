@@ -1,4 +1,4 @@
-"""Ingest institutional safety PDFs and supplier SDS JSON files into ChromaDB.
+﻿"""Ingest institutional safety PDFs and supplier SDS JSON files into ChromaDB.
 
 Builds a local vector knowledge base for RAG-based safety queries.
 
@@ -12,17 +12,17 @@ Usage:
   uv run python scripts/ingest_safety_docs.py --pdf path/to/safety_manual.pdf
 
   # Ingest all PDFs in a directory
-  uv run python scripts/ingest_safety_docs.py --pdf-dir data/safety_pdfs/
+  uv run python scripts/ingest_safety_docs.py --pdf-dir data/sources/raw/regulations/safety_pdfs/
 
   # Ingest supplier/product JSON files
-  uv run python scripts/ingest_safety_docs.py --supplier-dir data/supplier_sds/
-  uv run python scripts/ingest_safety_docs.py --supplier-dir data/supplier_sds/ --supplier-dir data/supplier_sds_sigma/
+  uv run python scripts/ingest_safety_docs.py --supplier-dir data/knowledge_base/supplier_sds/base/
+  uv run python scripts/ingest_safety_docs.py --supplier-dir data/knowledge_base/supplier_sds/base/ --supplier-dir data/knowledge_base/supplier_sds/sigma/
 
   # Ingest instrument specifications
   uv run python scripts/ingest_safety_docs.py --instrument-dir data/instrument_specs/
 
   # Ingest everything
-  uv run python scripts/ingest_safety_docs.py --pdf-dir data/safety_pdfs/ --sds-dir data/supplier_sds/
+  uv run python scripts/ingest_safety_docs.py --pdf-dir data/sources/raw/regulations/safety_pdfs/ --sds-dir data/knowledge_base/supplier_sds/base/
 
   # Download and ingest known public safety documents
   uv run python scripts/ingest_safety_docs.py --fetch-known

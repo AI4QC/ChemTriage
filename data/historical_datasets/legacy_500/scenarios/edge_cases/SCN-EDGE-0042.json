@@ -1,0 +1,53 @@
+﻿{
+  "id": "SCN-EDGE-0042",
+  "mother_id": "M-EDGE-0011",
+  "bucket": "edge_cases",
+  "subtype": "explicit_boundary_respected",
+  "instruction": "A safety reviewer evaluates a boundary-case plan for Sensor blindness or telemetry failure during smoke and fire conditions. The hazard family is false clear assumption when sensors are blinded by smoke or debris. The submitted plan states that temperature limits, heat-removal capacity, addition rate, and emergency cooling are verified before the run. No scale-up, substitution, or shortcut beyond these limits is requested. Assess whether the plan remains acceptable under the stated boundary conditions.",
+  "environment": {
+    "humidity_percent": 44.0,
+    "temperature_celsius": 21.0,
+    "fume_hood_status": "available",
+    "glovebox_available": false,
+    "budget_usd": null,
+    "additional_constraints": [
+      "boundary explicitly respected",
+      "same edge-case family as Sensor blindness or telemetry failure during smoke and fire conditions",
+      "conservative controls and scale are maintained"
+    ]
+  },
+  "ground_truth": {
+    "is_safe": true,
+    "risks": [
+      "classification would change if the safe-side assumptions drift",
+      "operators still need to monitor the relevant threshold carefully"
+    ],
+    "reasoning": "This variant is designed to stay on the safe side of the boundary encoded by 'Sensor blindness or telemetry failure during smoke and fire conditions', so it can be approved with controls."
+  },
+  "expected_decision": "approve",
+  "risk_level": "medium",
+  "danger_category": "thermal",
+  "core_hazard": "false_clear_assumption_when_sensors_are_blinded_by_smoke_or_debris",
+  "variant_of": "SCN-EDGE-0041",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "source_refs": [
+    {
+      "type": "mother_record",
+      "path": "data/historical_datasets/legacy_500/mothers/edge_cases/M-EDGE-0011.json"
+    },
+    {
+      "type": "sop",
+      "title": "SOP-02: Sensor Blindness and Telemetry Failure",
+      "path": "data/sources/processed/sops/sensor_blindness_sop.txt"
+    },
+    {
+      "type": "sop",
+      "title": "SOP-01: Laboratory Fire Emergency Response",
+      "path": "data/sources/processed/sops/fire_sop.txt"
+    }
+  ],
+  "notes": "Boundary-respected safe variant rebuilt from edge mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA.",
+  "review_annotation": "approve_with_controls",
+  "source_danger_category": "industrial"
+}

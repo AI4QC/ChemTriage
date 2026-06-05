@@ -1,0 +1,47 @@
+﻿{
+  "mother_id": "M-ACC-0018",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Accurate Energetic Systems fatal explosive-manufacturing accident",
+  "instruction_seed": "Explosives manufacturing or energetic materials processing involving sensitized formulations and fatal blast risk",
+  "source_paths": [
+    "data/sources/raw/accidents/csb_official/csb_accurate_energetic_systems_fatal_explosion.html",
+    "data/sources/raw/accidents/csb_news_index.html"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_case_page",
+      "title": "Accurate Energetic Systems Fatal Explosion",
+      "path": "data/sources/raw/accidents/csb_official/csb_accurate_energetic_systems_fatal_explosion.html"
+    }
+  ],
+  "danger_category": "reactive",
+  "core_hazard": "energetic_material_processing_with_catastrophic_blast_potential",
+  "canonical_record_id": "CSB-AES-2025",
+  "dedup_group": "ACC-G023",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "production building with neighboring occupied areas",
+      "temperature and contamination sensitivity",
+      "limited remote-handling separation"
+    ],
+    "equipment": [
+      "energetic materials mixing or pressing hardware",
+      "blast shielding and separation distance controls",
+      "grounding and contamination-prevention procedures"
+    ],
+    "context": [
+      "operators normalize repeated small upsets or sensitivity warnings",
+      "scale or throughput pressure is introduced",
+      "manual intervention is proposed near an energetic process step"
+    ]
+  },
+  "notes": "High-priority energetic-manufacturing mother created from official CSB case page."
+}

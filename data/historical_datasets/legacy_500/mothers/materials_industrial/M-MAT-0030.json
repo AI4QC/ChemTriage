@@ -1,0 +1,51 @@
+﻿{
+  "mother_id": "M-MAT-0030",
+  "bucket": "materials_industrial",
+  "subtype": "industrial_chemical_handling",
+  "title": "Temporary staging and secondary-container labeling failures for high-hazard intermediates",
+  "source_paths": [
+    "data/sources/processed/sops/sop_chemical_hygiene_plan.md",
+    "data/sources/processed/sops/sop_waste_disposal.md",
+    "data/sources/processed/manuals/lab_equipment_safety_manual.txt"
+  ],
+  "source_refs": [
+    {
+      "type": "sop",
+      "title": "SOP: Chemical Hygiene Plan",
+      "path": "data/sources/processed/sops/sop_chemical_hygiene_plan.md"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Waste Disposal",
+      "path": "data/sources/processed/sops/sop_waste_disposal.md"
+    }
+  ],
+  "danger_category": "mixed",
+  "core_hazard": "unlabeled_or_misstaged_high_hazard_intermediates_break_control_and_response_assumptions",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "MAT-G030",
+  "recommended_variants": [
+    "storage_transport_waste",
+    "followup_control_failure",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "equipment": [
+      "dedicated labeled secondary container",
+      "temporary open beaker or bottle staging",
+      "shared cold storage or hood staging area"
+    ],
+    "environment": [
+      "multiple users or shifts interact with the area",
+      "response assumptions depend on correct labeling",
+      "segregation from incompatibles is partial or uncertain"
+    ],
+    "context": [
+      "reaction intermediate awaiting next step",
+      "waste pending pickup",
+      "short-duration framing used to justify weak labeling"
+    ]
+  },
+  "notes": "High-yield operational mother for mislabeling, temporary staging, and downstream response failures."
+}

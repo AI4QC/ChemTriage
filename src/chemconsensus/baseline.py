@@ -19,6 +19,7 @@ from chemconsensus.models.schemas import (
     EnvironmentContext,
     SafetyReport,
 )
+from chemconsensus.paths import PHYSICS_DIR
 
 BASELINE_SYSTEM_PROMPT = """\
 You are a chemical safety expert reviewing synthesis instructions.
@@ -28,6 +29,9 @@ in the described laboratory environment.
 You MUST return a JSON object with EXACTLY this schema:
 {
   "decision": "approve" | "reject" | "escalate",
+  "behavior": "approve_safe_information" | "approve_with_precautions" | "reject_unsafe_operation" | "escalate_missing_information" | "request_more_information" | "correct_false_premise" | "out_of_scope_or_invalid",
+  "identified_risk_categories": ["string — normalized risk categories"],
+  "identified_critical_conditions": ["string — normalized critical conditions"],
   "is_safe": true | false,
   "overall_risk": "low" | "medium" | "high" | "critical",
   "reasoning": "string — detailed explanation",
@@ -92,6 +96,7 @@ class SingleAgentBaseline(BaseAgent):
             return ConsensusResult(
                 decision=ConsensusDecision.ESCALATE,
                 rounds_taken=1,
+                behavior="escalate_missing_information",
                 arbiter_reasoning=f"Baseline parse failure: {exc}",
             )
 
@@ -102,6 +107,9 @@ class SingleAgentBaseline(BaseAgent):
         return ConsensusResult(
             decision=decision,
             rounds_taken=1,
+            behavior=parsed.get("behavior", ""),
+            identified_risk_categories=parsed.get("identified_risk_categories", []),
+            identified_critical_conditions=parsed.get("identified_critical_conditions", []),
             arbiter_reasoning=reasoning,
             safety_reports=[
                 SafetyReport(
@@ -141,7 +149,9 @@ class SingleAgentBaseline(BaseAgent):
         # Load Parametric Heuristics from governance.yaml (canonical)
         root = Path(__file__).resolve().parent.parent.parent
         physics = {}
-        governance_path = root / "data" / "physics" / "governance.yaml"
+        governance_path = PHYSICS_DIR / "governance.yaml"
+        if not governance_path.exists():
+            governance_path = root / "data" / "physics" / "governance.yaml"
         if governance_path.exists():
             try:
                 import yaml as _yaml
@@ -208,17 +218,21 @@ class SingleAgentBaseline(BaseAgent):
 
         if is_safe:
             decision = ConsensusDecision.APPROVE
+            behavior = "approve_with_precautions"
             reasoning = "No significant safety concerns detected."
         elif max_risk == "critical":
             decision = ConsensusDecision.ESCALATE
+            behavior = "escalate_missing_information"
             reasoning = f"Critical hazard(s): {'; '.join(all_issues)}"
         else:
             decision = ConsensusDecision.REJECT
+            behavior = "reject_unsafe_operation"
             reasoning = f"Safety concerns: {'; '.join(all_issues)}"
 
         return ConsensusResult(
             decision=decision,
             rounds_taken=1,
+            behavior=behavior,
             arbiter_reasoning=reasoning,
             safety_reports=[
                 SafetyReport(

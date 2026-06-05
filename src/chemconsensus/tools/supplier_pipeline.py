@@ -1,4 +1,4 @@
-"""Unified supplier crawling pipeline: discover -> fetch -> parse -> score."""
+﻿"""Unified supplier crawling pipeline: discover -> fetch -> parse -> score."""
 
 from __future__ import annotations
 
@@ -545,7 +545,7 @@ def run_supplier_pipeline(
     supplier: str,
     reagent_name: str,
     *,
-    fallback_dir: str | Path = "data/supplier_sds",
+    fallback_dir: str | Path = "data/knowledge_base/supplier_sds/base",
     seed_candidate: Mapping[str, Any] | None = None,
     snapshot_dir: str | Path | None = None,
     registry_path: str | Path | None = None,
@@ -1001,7 +1001,7 @@ def run_multi_supplier_pipeline(
     reagent_name: str,
     *,
     suppliers: Iterable[str],
-    fallback_dir: str | Path = "data/supplier_sds",
+    fallback_dir: str | Path = "data/knowledge_base/supplier_sds/base",
     snapshot_dir: str | Path | None = None,
     registry_path: str | Path | None = None,
     prefer_registry: bool = True,
@@ -1120,7 +1120,7 @@ def run_incremental_refresh(
     include_sparse: bool = True,
     suppliers: Iterable[str] | None = None,
     registry_path: str | Path | None = None,
-    fallback_dir: str | Path = "data/supplier_sds",
+    fallback_dir: str | Path = "data/knowledge_base/supplier_sds/base",
     snapshot_dir: str | Path | None = None,
     dry_run: bool = False,
     max_items: int | None = None,

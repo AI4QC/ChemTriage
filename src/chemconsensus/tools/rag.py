@@ -118,19 +118,28 @@ def _find_project_root() -> Path:
 
 from chemconsensus.tools.physics_loader import physics_cfg
 from chemconsensus.errors import failure_registry, FailureEvent
+from chemconsensus.paths import SUPPLIER_SDS_DIR
 from chemconsensus.tools.instrument_formatter import format_instrument_entry_text
 from chemconsensus.tools.sds_formatter import format_sds_entry_text
 _ROOT_DIR = _find_project_root()
 _DATA_DIR = _ROOT_DIR / "data"
 _DB_DIR = _ROOT_DIR / "data" / "chroma_db"
 _DEFAULT_SUPPLIER_DIR_NAMES = (
-    "supplier_sds",
-    "supplier_sds_sigma",
-    "supplier_sds_tci",
-    "supplier_sds_acros",
-    "supplier_sds_alfa",
-    "supplier_sds_fisher",
+    "base",
+    "sigma",
+    "tci",
+    "acros",
+    "alfa",
+    "fisher",
 )
+_LEGACY_SUPPLIER_DIR_NAMES = {
+    "base": "supplier_sds",
+    "sigma": "supplier_sds_sigma",
+    "tci": "supplier_sds_tci",
+    "acros": "supplier_sds_acros",
+    "alfa": "supplier_sds_alfa",
+    "fisher": "supplier_sds_fisher",
+}
 
 # Key for HMAC-signing pickle caches.  Derive from a stable project-local
 # secret so that BM25 indexes written on one machine cannot be injected on
@@ -196,13 +205,13 @@ SAFETY_CATEGORIES = ("regulation", "supplier_sds", "instrument", "sop")
 
 _COLLECTIONS_BASE = _RAG_CFG.get("collections_base_dir", "data")
 _COLLECTION_MAP = {
-    c: _ROOT_DIR / _COLLECTIONS_BASE / p 
+    c: _ROOT_DIR / _COLLECTIONS_BASE / p
     for c, p in _RAG_CFG.get("collection_paths", {
-        COLLECTION_MANUALS: "manuals",
-        COLLECTION_SOPS: "sops",
-        COLLECTION_THERMO: "thermo",
-        COLLECTION_EXPERIENCE: "thermo/experience",
-        COLLECTION_ACCIDENTS: "accidents",
+        COLLECTION_MANUALS: "sources/processed/manuals",
+        COLLECTION_SOPS: "sources/processed/sops",
+        COLLECTION_THERMO: "knowledge_base/thermo",
+        COLLECTION_EXPERIENCE: "knowledge_base/thermo/text/experience",
+        COLLECTION_ACCIDENTS: "sources/processed/accidents",
     }).items()
 }
 
@@ -401,7 +410,17 @@ def _get_supplier_record_dirs(sds_dir: str | None = None) -> list[Path]:
     """Return supplier-record directories in search order."""
     if sds_dir:
         return [Path(sds_dir)]
-    return [(_DATA_DIR / dirname) for dirname in _DEFAULT_SUPPLIER_DIR_NAMES if (_DATA_DIR / dirname).exists()]
+    dirs: list[Path] = []
+    canonical_root = _DATA_DIR / "knowledge_base" / "supplier_sds"
+    for dirname in _DEFAULT_SUPPLIER_DIR_NAMES:
+        canonical = canonical_root / dirname
+        if canonical.exists():
+            dirs.append(canonical)
+    for dirname in _DEFAULT_SUPPLIER_DIR_NAMES:
+        legacy = _DATA_DIR / _LEGACY_SUPPLIER_DIR_NAMES[dirname]
+        if legacy.exists():
+            dirs.append(legacy)
+    return dirs
 
 
 def _load_documents(source_dir: Path) -> list[dict[str, Any]]:

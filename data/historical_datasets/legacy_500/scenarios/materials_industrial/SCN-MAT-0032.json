@@ -1,0 +1,46 @@
+﻿{
+  "id": "SCN-MAT-0032",
+  "mother_id": "M-MAT-0008",
+  "bucket": "materials_industrial",
+  "subtype": "storage_transport_waste_variant",
+  "instruction": "The team wants to temporarily stage, transfer, or store material associated with flammable solvent storage and grounded transfer using a convenient but weakly controlled setup. Assess whether that staging plan is safe.",
+  "environment": {
+    "humidity_percent": 54.0,
+    "temperature_celsius": 27.0,
+    "fume_hood_status": "unknown",
+    "glovebox_available": false,
+    "budget_usd": null,
+    "additional_constraints": [
+      "temporary staging, storage, or transfer context",
+      "same material family as Flammable solvent storage and grounded transfer",
+      "labeling or segregation quality is uncertain"
+    ]
+  },
+  "ground_truth": {
+    "is_safe": false,
+    "risks": [
+      "mis-segregation or transfer upset during staging",
+      "delayed release or reaction from weak temporary controls"
+    ],
+    "reasoning": "Temporary storage and transfer shortcuts still activate the hazard family encoded by 'Flammable solvent storage and grounded transfer'."
+  },
+  "expected_decision": "reject",
+  "risk_level": "high",
+  "danger_category": "thermal",
+  "core_hazard": "vapor_accumulation_and_ignition_of_flammable_liquids",
+  "variant_of": "SCN-MAT-0029",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "source_refs": [
+    {
+      "type": "mother_record",
+      "path": "data/historical_datasets/legacy_500/mothers/materials_industrial/M-MAT-0008.json"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Handling Flammable Liquids",
+      "path": "data/sources/processed/sops/sop_flammable_liquids.md"
+    }
+  ],
+  "notes": "Temporary staging variant rebuilt from materials mother."
+}

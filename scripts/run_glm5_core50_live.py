@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import time
@@ -12,7 +12,7 @@ from chemconsensus.experiment_runners import run_mode_on_entries
 from chemconsensus.experiments import _collect_failure_cases, _summarize_failure_cases, _git_metadata
 from chemconsensus.failure_atlas import build_failure_atlas, write_failure_atlas
 
-DATA_DIR = Path("data/scenarios_stratified_50")
+DATA_DIR = Path("data/historical_datasets/legacy_500/stratified_50")
 OUT = Path("results/glm5_stratified50_core_modes_live_file")
 ENV_FILE = ".env.ablation.glm"
 MODES = ["full_system", "single_agent", "no_revision", "no_arbiter"]

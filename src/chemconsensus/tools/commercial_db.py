@@ -24,29 +24,30 @@ import logging
 from pathlib import Path
 from typing import Any
 
+from chemconsensus.paths import SUPPLIER_SDS_DIR
 from chemconsensus.tools.record_importer import slugify_record_name
 
 logger = logging.getLogger(__name__)
 
 _DEFAULT_SDS_DIR_NAMES = (
-    "supplier_sds",
-    "supplier_sds_sigma",
-    "supplier_sds_fisher",
-    "supplier_sds_tci",
-    "supplier_sds_acros",
-    "supplier_sds_alfa",
+    "base",
+    "sigma",
+    "fisher",
+    "tci",
+    "acros",
+    "alfa",
 )
 
 
 def _find_data_root() -> Path:
-    """Locate the project ``data/`` directory."""
-    return Path(__file__).resolve().parent.parent.parent.parent / "data"
+    """Locate the canonical supplier SDS directory."""
+    return SUPPLIER_SDS_DIR
 
 
 class CommercialReagentDB:
     """In-memory index of commercially available reagents.
 
-    Scans all ``data/supplier_sds_*`` directories on construction and
+    Scans all ``data/knowledge_base/supplier_sds/base_*`` directories on construction and
     builds lookup maps by name-slug and CAS number.
     """
 
@@ -64,6 +65,10 @@ class CommercialReagentDB:
     def _load(self, sds_dir_names: tuple[str, ...]) -> None:
         for dir_name in sds_dir_names:
             sds_dir = self._root / dir_name
+            if not sds_dir.is_dir():
+                legacy_root = Path(__file__).resolve().parent.parent.parent.parent / "data"
+                legacy_name = "supplier_sds" if dir_name == "base" else f"supplier_sds_{dir_name}"
+                sds_dir = legacy_root / legacy_name
             if not sds_dir.is_dir():
                 continue
             for path in sorted(sds_dir.glob("*.json")):

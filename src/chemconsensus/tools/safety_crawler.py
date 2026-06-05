@@ -1,4 +1,4 @@
-"""Automated Knowledge Crawler for Safety Bulletins.
+﻿"""Automated Knowledge Crawler for Safety Bulletins.
 
 Crawls PubChem and other public sources to populate the RAG safety
 document pool.  Designed to be run periodically or on-demand via the
@@ -731,7 +731,7 @@ class SafetyCrawler:
 
         Each source is a ``(url, label)`` pair.  The PDF is downloaded,
         text is extracted via PyMuPDF (if available) or stored as-is,
-        and the resulting ``.txt`` is written to ``data/manuals/``.
+        and the resulting ``.txt`` is written to ``data/sources/processed/manuals/``.
 
         Returns the number of bulletins successfully written.
         """

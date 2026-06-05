@@ -1,7 +1,7 @@
-"""Backfill PubChem-derived name hints into local fallback supplier records.
+﻿"""Backfill PubChem-derived name hints into local fallback supplier records.
 
 This keeps supplier discovery deterministic by materializing synonyms and
-IUPAC names into ``data/supplier_sds/*.json`` instead of requiring live
+IUPAC names into ``data/knowledge_base/supplier_sds/base/*.json`` instead of requiring live
 PubChem lookups during every crawl.
 """
 

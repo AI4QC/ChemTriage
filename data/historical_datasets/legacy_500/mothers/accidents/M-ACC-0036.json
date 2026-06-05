@@ -1,0 +1,47 @@
+﻿{
+  "mother_id": "M-ACC-0036",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Tyson Foods incident report case",
+  "instruction_seed": "On January 7, 2023, at approximately 4:55 p.m., about one pound of anhydrous ammonia was released at the Tyson Fresh Meats (\"Tyson\") facility in Perry, Iowa (Figure 1). Exposure to the toxic ammonia gas seriously injured one Tyson employee.",
+  "source_paths": [
+    "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.txt",
+    "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_incident_report_volume",
+      "title": "CSB Incident Reports V1 entry 10: Tyson Foods",
+      "path": "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.txt"
+    }
+  ],
+  "danger_category": "toxic",
+  "core_hazard": "ammonia_release_during_refrigeration_or_gas_handling",
+  "canonical_record_id": "CSB-V1-10",
+  "dedup_group": "ACC-G041",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "abnormal process or maintenance condition",
+      "workers exposed near active hazardous inventory",
+      "safeguards partially degraded or bypassed"
+    ],
+    "equipment": [
+      "process equipment or piping involved in release path",
+      "relevant isolation, venting, or integrity controls",
+      "monitoring or emergency response systems"
+    ],
+    "context": [
+      "operators respond under time or production pressure",
+      "anomalies are initially treated as manageable",
+      "conservative shutdown competes with continued operation or repair"
+    ]
+  },
+  "notes": "Mother created from CSB Incident Reports V1 table-of-contents section 10 (January 7, 2023)."
+}

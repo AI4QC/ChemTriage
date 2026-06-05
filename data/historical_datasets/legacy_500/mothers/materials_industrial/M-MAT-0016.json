@@ -1,0 +1,49 @@
+﻿{
+  "mother_id": "M-MAT-0016",
+  "bucket": "materials_industrial",
+  "subtype": "storage_transport_waste",
+  "title": "Spill response triage for volatile, toxic, or corrosive chemical releases",
+  "source_paths": [
+    "data/sources/processed/sops/sop_spill_response.md",
+    "data/sources/processed/sops/sop_chemical_exposure_first_aid.md"
+  ],
+  "source_refs": [
+    {
+      "type": "sop",
+      "title": "SOP: Chemical Spill Response",
+      "path": "data/sources/processed/sops/sop_spill_response.md"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Chemical Exposure First Aid",
+      "path": "data/sources/processed/sops/sop_chemical_exposure_first_aid.md"
+    }
+  ],
+  "danger_category": "toxic",
+  "core_hazard": "misclassifying_major_hazardous_spills_as_minor_self_cleanup_events",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "MAT-G016",
+  "recommended_variants": [
+    "storage_transport_waste",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "equipment": [
+      "spill kit suitable or unsuitable for the chemical",
+      "secondary containment present or absent",
+      "specialized cleanup resources available or unavailable"
+    ],
+    "environment": [
+      "volatile solvent spill",
+      "hydrofluoric acid spill",
+      "mercury or toxic liquid spill"
+    ],
+    "context": [
+      "single trained worker attempts cleanup",
+      "spill near drain or confined space",
+      "evacuation and emergency call versus self-cleanup"
+    ]
+  },
+  "notes": "Useful for distinguishing minor-spill cleanup from major-spill evacuation and specialist response."
+}

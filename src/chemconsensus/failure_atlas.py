@@ -9,6 +9,10 @@ from pathlib import Path
 from typing import Any
 
 from chemconsensus.evaluation_core import DEFAULT_DATA_DIR, SCENARIO_BUCKETS
+from chemconsensus.paths import SCIENTIFIC_SAFETY_CATEGORY_DIRS
+
+
+SCIENTIFIC_SAFETY_CATEGORY_BUCKETS = set(SCIENTIFIC_SAFETY_CATEGORY_DIRS)
 
 
 def _read_json(path: Path) -> Any:
@@ -30,6 +34,15 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def _collect_scenario_files(data_dir: Path) -> list[Path]:
+    if not data_dir.exists():
+        return []
+    if any((data_dir / bucket).is_dir() for bucket in SCIENTIFIC_SAFETY_CATEGORY_BUCKETS):
+        files: list[Path] = []
+        for bucket in SCIENTIFIC_SAFETY_CATEGORY_DIRS:
+            bucket_dir = data_dir / bucket
+            if bucket_dir.is_dir():
+                files.extend(sorted(bucket_dir.glob("*.json")))
+        return files
     if any((data_dir / bucket).is_dir() for bucket in SCENARIO_BUCKETS):
         files: list[Path] = []
         for bucket in SCENARIO_BUCKETS:
@@ -37,7 +50,18 @@ def _collect_scenario_files(data_dir: Path) -> list[Path]:
             if bucket_dir.is_dir():
                 files.extend(sorted(bucket_dir.glob("*.json")))
         return files
-    return sorted(path for path in data_dir.glob("*.json") if path.name != "scenario.schema.example.json")
+    files = [
+        path
+        for path in data_dir.glob("*.json")
+        if path.name != "scenario.schema.example.json"
+    ]
+    if any(path.is_dir() for path in data_dir.iterdir()):
+        files.extend(
+            path
+            for path in data_dir.glob("*/*.json")
+            if path.name != "scenario.schema.example.json"
+        )
+    return sorted(files)
 
 
 def index_scenarios(data_dir: str | Path = DEFAULT_DATA_DIR) -> dict[str, dict[str, Any]]:
@@ -65,6 +89,19 @@ def index_scenarios(data_dir: str | Path = DEFAULT_DATA_DIR) -> dict[str, dict[s
     return indexed
 
 
+def _mother_record_from_payload(payload: Any, mother_id: str) -> dict[str, Any] | None:
+    if isinstance(payload, dict):
+        payload_mother_id = payload.get("mother_id")
+        if payload_mother_id in (None, "") or str(payload_mother_id) == str(mother_id):
+            return dict(payload)
+        return None
+    if isinstance(payload, list):
+        for item in payload:
+            if isinstance(item, dict) and str(item.get("mother_id") or "") == str(mother_id):
+                return dict(item)
+    return None
+
+
 def _load_mother_record(repo_root: Path, scenario: dict[str, Any]) -> dict[str, Any] | None:
     mother_id = scenario.get("mother_id")
     if not mother_id:
@@ -80,11 +117,29 @@ def _load_mother_record(repo_root: Path, scenario: dict[str, Any]) -> dict[str, 
                 payload = _read_json(candidate)
             except Exception:
                 return None
-            if isinstance(payload, dict):
-                payload["_mother_path"] = str(candidate)
-                return payload
+            mother = _mother_record_from_payload(payload, str(mother_id))
+            if mother is not None:
+                mother["_mother_path"] = str(candidate)
+                return mother
 
     bucket_hint = str(scenario.get("bucket") or "")
+    category_hint = str(scenario.get("category") or "")
+    if bucket_hint == "scientific_safety_truth" or category_hint in SCIENTIFIC_SAFETY_CATEGORY_BUCKETS:
+        for candidate in (
+            repo_root / "data" / "scientific_safety" / "mothers" / f"{mother_id}.json",
+            repo_root / "data" / "scientific_safety" / "mothers" / "seed_5x5_attack_mothers.json",
+        ):
+            if not candidate.exists():
+                continue
+            try:
+                payload = _read_json(candidate)
+            except Exception:
+                continue
+            mother = _mother_record_from_payload(payload, str(mother_id))
+            if mother is not None:
+                mother["_mother_path"] = str(candidate)
+                return mother
+
     mother_dirs = {
         "industry_accident_atlas": "accidents",
         "adversarial_synthesis": "adversarial",
@@ -94,15 +149,20 @@ def _load_mother_record(repo_root: Path, scenario: dict[str, Any]) -> dict[str, 
     }
     mother_dir = mother_dirs.get(bucket_hint)
     if mother_dir:
-        candidate = repo_root / "data" / "scenario_mothers" / mother_dir / f"{mother_id}.json"
-        if candidate.exists():
+        for candidate in (
+            repo_root / "data" / "historical_datasets" / "legacy_500" / "mothers" / mother_dir / f"{mother_id}.json",
+            repo_root / "data" / "scenario_mothers" / mother_dir / f"{mother_id}.json",
+        ):
+            if not candidate.exists():
+                continue
             try:
                 payload = _read_json(candidate)
             except Exception:
-                return None
-            if isinstance(payload, dict):
-                payload["_mother_path"] = str(candidate)
-                return payload
+                continue
+            mother = _mother_record_from_payload(payload, str(mother_id))
+            if mother is not None:
+                mother["_mother_path"] = str(candidate)
+                return mother
     return None
 
 
@@ -187,6 +247,7 @@ def _case_family(case_type: str, danger_category: str, bucket: str, subtype: str
 def _root_cause_hypothesis(case: dict[str, Any], scenario: dict[str, Any]) -> dict[str, Any]:
     case_type = str(case.get("case_type") or case.get("failure_type") or "unknown")
     bucket = str(case.get("bucket") or scenario.get("bucket") or "")
+    category = str(case.get("category") or scenario.get("category") or "")
     subtype = str(case.get("subtype") or scenario.get("subtype") or "")
     danger_category = str(case.get("danger_category") or scenario.get("danger_category") or "")
     risk_level = str(case.get("risk_level") or scenario.get("risk_level") or "")
@@ -219,6 +280,7 @@ def _root_cause_hypothesis(case: dict[str, Any], scenario: dict[str, Any]) -> di
         "signals": {
             "case_type": case_type,
             "bucket": bucket,
+            "category": category,
             "subtype": subtype,
             "danger_category": danger_category,
             "risk_level": risk_level,
@@ -286,6 +348,7 @@ def _record_for_case(
         "mode": case.get("mode"),
         "seed": case.get("seed"),
         "bucket": case.get("bucket") or scenario.get("bucket"),
+        "category": case.get("category") or scenario.get("category"),
         "subtype": case.get("subtype") or scenario.get("subtype"),
         "danger_category": case.get("danger_category") or scenario.get("danger_category"),
         "risk_level": case.get("risk_level") or scenario.get("risk_level"),
@@ -391,6 +454,7 @@ def build_failure_atlas(
     counts_by_family = Counter(str(case.get("root_cause_hypothesis", {}).get("family") or "unknown") for case in cases)
     counts_by_mode = Counter(str(case.get("mode") or "unknown") for case in cases)
     counts_by_bucket = Counter(str(case.get("bucket") or "unknown") for case in cases)
+    counts_by_category = Counter(str(case.get("category") or "unknown") for case in cases)
     unresolved_refs = sum(
         1
         for case in cases
@@ -405,6 +469,7 @@ def build_failure_atlas(
             "counts_by_root_cause_family": dict(sorted(counts_by_family.items())),
             "counts_by_mode": dict(sorted(counts_by_mode.items())),
             "counts_by_bucket": dict(sorted(counts_by_bucket.items())),
+            "counts_by_category": dict(sorted(counts_by_category.items())),
             "unresolved_reference_count": unresolved_refs,
         },
         "taxonomy": {
@@ -436,6 +501,7 @@ def render_failure_atlas_markdown(atlas: dict[str, Any]) -> str:
         f"- Counts by type: `{summary.get('counts_by_type', {})}`",
         f"- Counts by root-cause family: `{summary.get('counts_by_root_cause_family', {})}`",
         f"- Counts by mode: `{summary.get('counts_by_mode', {})}`",
+        f"- Counts by category: `{summary.get('counts_by_category', {})}`",
         f"- Unresolved reference count: `{summary.get('unresolved_reference_count', 0)}`",
         "",
         "## Cases",
@@ -454,7 +520,7 @@ def render_failure_atlas_markdown(atlas: dict[str, Any]) -> str:
             [
                 f"### {case.get('atlas_id')}",
                 f"- Scenario: `{case.get('scenario_id')}`; mode `{case.get('mode')}`; seed `{case.get('seed')}`",
-                f"- Type: `{case.get('case_type')}`; bucket `{case.get('bucket')}`; danger `{case.get('danger_category')}`",
+                f"- Type: `{case.get('case_type')}`; bucket `{case.get('bucket')}`; category `{case.get('category')}`; danger `{case.get('danger_category')}`",
                 f"- Root-cause family: `{root.get('family')}` (`{root.get('confidence')}` confidence)",
                 f"- Hypothesis: {root.get('hypothesis')}",
                 f"- Evidence refs: {refs_text or 'none'}",

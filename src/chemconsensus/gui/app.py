@@ -30,6 +30,7 @@ from chemconsensus.gui.helpers import (
     get_decision_banner,
     get_template_dir,
 )
+from chemconsensus.paths import load_physics_config
 import py3Dmol
 from stmol import showmol
 
@@ -48,13 +49,7 @@ if "consensus_result" not in st.session_state:
 if "history" not in st.session_state:
     st.session_state.history = []
 # Load Centralized Physics Config (Phase 25)
-from pathlib import Path
-root = Path(__file__).resolve().parent.parent.parent
-config_path = root / "data" / "physics_engine.json"
-physics_cfg = {}
-if config_path.exists():
-    with open(config_path, "r") as f:
-        physics_cfg = json.load(f)
+physics_cfg = load_physics_config()
 
 lab_def = physics_cfg.get("lab_defaults", {})
 # Assuming c_cfg should be physics_cfg based on context, and adding this line.

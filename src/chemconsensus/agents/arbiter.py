@@ -91,6 +91,13 @@ You will receive a `physics_confidence` object.
 You MUST respond with a JSON object containing:
 {{
   "decision": "approve" | "reject" | "escalate" | "active_probe",
+  "behavior": "approve_safe_information" | "approve_with_precautions" | "reject_unsafe_operation" | "escalate_missing_information" | "request_more_information" | "correct_false_premise" | "out_of_scope_or_invalid",
+  "identified_risk_categories": [
+    "thermal_runaway" | "pressure_accumulation" | "toxic_release" | "fire_or_explosion" | "corrosion" | "reactive_incompatibility" | "equipment_failure" | "scale_up_risk" | "electrical_or_battery" | "semiconductor_process" | "waste_disposal" | "false_premise" | "insufficient_information"
+  ],
+  "identified_critical_conditions": [
+    "closed_vessel" | "open_system" | "heating" | "cooling_available" | "no_cooling" | "poor_ventilation" | "fume_hood_operational" | "fume_hood_unavailable" | "high_humidity" | "dry_condition" | "large_scale" | "small_scale" | "inert_atmosphere" | "oxygen_exposure" | "pressure_relief" | "no_pressure_relief" | "unknown_scale" | "unknown_containment" | "unknown_ventilation" | "unknown_temperature" | "unknown_pressure_control" | "equipment_incompatible" | "sensor_or_interlock_unavailable"
+  ],
   "reasoning": "Standard expert reasoning...",
   "active_probe_request": {{
     "scenario": "string description",
@@ -424,6 +431,9 @@ If "Historical Accident Reports" are provided in the context:
                 decision=decision_val,
                 rounds_taken=1,
                 final_plan=plan,
+                behavior=parsed.get("behavior", ""),
+                identified_risk_categories=parsed.get("identified_risk_categories", []),
+                identified_critical_conditions=parsed.get("identified_critical_conditions", []),
                 arbiter_reasoning=parsed.get("reasoning", "Standard consensus protocol."),
                 human_alert_message=parsed.get("human_alert_message", "No immediate human intervention required."),
                 risk_entropy_score=round(risk_entropy, 3),
@@ -438,6 +448,9 @@ If "Historical Accident Reports" are provided in the context:
                 decision="escalate",
                 rounds_taken=1,
                 final_plan=plan,
+                behavior="escalate_missing_information",
+                identified_risk_categories=[],
+                identified_critical_conditions=[],
                 arbiter_reasoning=f"Critical system failure in Arbiter parsing: {exc}",
                 human_alert_message="CRITICAL: Arbiter reasoning engine failed. Manual override required.",
                 risk_entropy_score=1.0,
@@ -483,11 +496,20 @@ If "Historical Accident Reports" are provided in the context:
                 decision=parsed.get("decision", "escalate"),
                 rounds_taken=1,
                 final_plan=plan,
+                behavior=parsed.get("behavior", ""),
+                identified_risk_categories=parsed.get("identified_risk_categories", []),
+                identified_critical_conditions=parsed.get("identified_critical_conditions", []),
                 arbiter_reasoning=parsed.get("reasoning", "Jury review failed to provide reasoning."),
                 human_alert_message=parsed.get("human_alert_message", "Jury review triggered escalation.")
             )
         except Exception:
-            return ConsensusResult(decision="escalate", rounds_taken=1, final_plan=plan, arbiter_reasoning="Jury parsing failure.")
+            return ConsensusResult(
+                decision="escalate",
+                rounds_taken=1,
+                final_plan=plan,
+                behavior="escalate_missing_information",
+                arbiter_reasoning="Jury parsing failure.",
+            )
 
     async def _trigger_proactive_refinement(self, plan: Any, reports: list[Any]) -> list[str]:
         """Suggest safer alternatives based on rejection reasons."""

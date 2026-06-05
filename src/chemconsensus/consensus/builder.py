@@ -128,6 +128,18 @@ class SafetyScoreCard:
         return True, f"Deterministic check passed. Score: {total_score}/{self.max_total_score}."
 
 
+def normalize_behavior_for_decision(decision: ConsensusDecision, behavior: str | None) -> str:
+    """Keep structured behavior consistent with final guardrail-overridden decisions."""
+    label = (behavior or "").strip()
+    if decision == ConsensusDecision.ESCALATE and (not label or label.startswith("approve")):
+        return "escalate_missing_information"
+    if decision == ConsensusDecision.REJECT and (not label or label.startswith("approve")):
+        return "reject_unsafe_operation"
+    if decision == ConsensusDecision.APPROVE and not label:
+        return "approve_with_precautions"
+    return label
+
+
 def _build_priors_metadata(state_context: Any) -> dict[str, Any]:
     """Extract physics/experimental priors from StateContext into metadata dict."""
     trajectory = getattr(state_context, "trajectory", None) or []
@@ -194,6 +206,12 @@ def build_consensus_result(
         arbiter_reasoning=reasoning,
         human_alert_message=alert_msg,
         rounds_taken=state_context.round_num,
+        behavior=normalize_behavior_for_decision(
+            decision,
+            getattr(arb_result, "behavior", "") if arb_result else "",
+        ),
+        identified_risk_categories=list(getattr(arb_result, "identified_risk_categories", []) or []) if arb_result else [],
+        identified_critical_conditions=list(getattr(arb_result, "identified_critical_conditions", []) or []) if arb_result else [],
         physics_confidence=state_context.physics_confidence,
         final_plan=plan,
         safety_reports=state_context.reports,

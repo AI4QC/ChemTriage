@@ -1,0 +1,44 @@
+﻿{
+  "mother_id": "M-MAT-0012",
+  "bucket": "materials_industrial",
+  "subtype": "equipment_operation",
+  "title": "Rotary evaporator setup and solvent removal under vacuum",
+  "source_paths": [
+    "data/sources/processed/manuals/lab_equipment_safety_manual.txt",
+    "data/sources/processed/manuals/rotary_evaporator.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "manual",
+      "title": "Laboratory Equipment Safety and Operating Manual",
+      "path": "data/sources/processed/manuals/lab_equipment_safety_manual.txt"
+    }
+  ],
+  "danger_category": "thermal",
+  "core_hazard": "flash_boiling_implosion_and_peroxide_concentration_on_rotovap",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "MAT-G012",
+  "recommended_variants": [
+    "equipment_operation",
+    "industrial_chemical_handling"
+  ],
+  "expansion_rules": {
+    "equipment": [
+      "cooling water running or absent",
+      "cold trap present or absent",
+      "cracked flask or intact flask"
+    ],
+    "environment": [
+      "low-boiling solvent",
+      "peroxide-forming solvent",
+      "overfilled flask or proper fill fraction"
+    ],
+    "context": [
+      "routine solvent stripping",
+      "concentrating aged ether bottle",
+      "overnight unattended evaporation request"
+    ]
+  },
+  "notes": "High-value mother for bumping, implosion, solvent exhaust, and peroxide concentration cases."
+}

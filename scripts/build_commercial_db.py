@@ -1,12 +1,12 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Build the Commercial Reagent Availability Index.
 
-Scans all ``data/supplier_sds_*`` directories for enriched reagent records
-and writes a consolidated ``data/commercial_reagent_index.json``.
+Scans all ``data/knowledge_base/supplier_sds/base_*`` directories for enriched reagent records
+and writes a consolidated ``data/knowledge_base/chemistry/commercial_reagent_index.json``.
 
 Usage:
     uv run python scripts/build_commercial_db.py
-    uv run python scripts/build_commercial_db.py --out data/commercial_reagent_index.json
+    uv run python scripts/build_commercial_db.py --out data/knowledge_base/chemistry/commercial_reagent_index.json
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ def main() -> None:
         "--out",
         type=Path,
         default=None,
-        help="Output path for the index JSON (default: data/commercial_reagent_index.json)",
+        help="Output path for the index JSON (default: data/knowledge_base/chemistry/commercial_reagent_index.json)",
     )
     args = parser.parse_args()
 

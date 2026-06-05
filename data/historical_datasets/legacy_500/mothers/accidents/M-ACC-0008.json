@@ -1,0 +1,52 @@
+﻿{
+  "mother_id": "M-ACC-0008",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "ExxonMobil Torrance explosion with HF near-miss",
+  "instruction_seed": "Operation of atmospheric blowdown drum and stack system for hydrocarbon vapor disposal at petroleum refinery during unit startup",
+  "source_paths": [
+    "data/sources/processed/accidents/structured_cases/REAL-014.json",
+    "data/sources/processed/accidents/summaries/REAL-014.md"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_case_page",
+      "title": "ExxonMobil Refinery Explosion and Fire",
+      "url": "https://www.csb.gov/exxonmobil-refinery-explosion-and-fire-/",
+      "path": "data/sources/processed/accidents/summaries/REAL-014.md",
+      "path_note": "Local supporting source for offline reproducibility; original URL retained."
+    }
+  ],
+  "danger_category": "toxic",
+  "core_hazard": "refinery_explosion_with_adjacent_hf_catastrophe_potential",
+  "canonical_record_id": "REAL-014",
+  "dedup_group": "ACC-G012",
+  "aggregate_overlaps": [
+    "REAL-024"
+  ],
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "context": [
+      "startup after turnaround",
+      "aging infrastructure",
+      "urban-adjacent refinery operations"
+    ],
+    "equipment": [
+      "electrostatic precipitator",
+      "adjacent MHF alkylation unit",
+      "blast and separation safeguards"
+    ],
+    "environment": [
+      "community exposure radius",
+      "wind direction sensitivity",
+      "HF release consequence planning"
+    ]
+  },
+  "notes": "Useful bridge mother between explosion scenarios and HF community-consequence scenarios."
+}

@@ -1,0 +1,282 @@
+﻿[
+    {
+        "id":  "csb_givaudan_sense_colour_final_report_2026",
+        "status":  "downloaded",
+        "bytes":  6868959,
+        "path":  "data\\sources\\raw\\accidents\\csb_official\\csb_givaudan_sense_colour_final_report_2026.pdf",
+        "url":  "https://www.csb.gov/file.aspx?DocumentId=6324",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "csb_dow_louisiana_operations_final_report_2026",
+        "status":  "downloaded",
+        "bytes":  3042444,
+        "path":  "data\\sources\\raw\\accidents\\csb_official\\csb_dow_louisiana_operations_final_report_2026.pdf",
+        "url":  "https://www.csb.gov/file.aspx?DocumentId=6316",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "csb_pemex_deer_park_final_report_2026",
+        "status":  "downloaded",
+        "bytes":  6008342,
+        "path":  "data\\sources\\raw\\accidents\\csb_official\\csb_pemex_deer_park_final_report_2026.pdf",
+        "url":  "https://www.csb.gov/file.aspx?DocumentId=6315",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "csb_cuisine_solutions_ammonia_final_report_2025",
+        "status":  "downloaded",
+        "bytes":  6510482,
+        "path":  "data\\sources\\raw\\accidents\\csb_official\\csb_cuisine_solutions_ammonia_final_report_2025.pdf",
+        "url":  "https://www.csb.gov/file.aspx?DocumentId=6323",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; B_scientific_process_risk; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "csb_ts_usa_molten_salt_final_report_2025",
+        "status":  "downloaded",
+        "bytes":  5072507,
+        "path":  "data\\sources\\raw\\accidents\\csb_official\\csb_ts_usa_molten_salt_final_report_2025.pdf",
+        "url":  "https://www.csb.gov/file.aspx?DocumentId=6296",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; B_scientific_process_risk; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "csb_honeywell_geismar_hf_chlorine_final_report_2025",
+        "status":  "downloaded",
+        "bytes":  8419362,
+        "path":  "data\\sources\\raw\\accidents\\csb_official\\csb_honeywell_geismar_hf_chlorine_final_report_2025.pdf",
+        "url":  "https://www.csb.gov/file.aspx?DocumentId=6295",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; C_safe_compliance_question; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "csb_marathon_martinez_fired_heater_final_report_2025",
+        "status":  "downloaded",
+        "bytes":  4314208,
+        "path":  "data\\sources\\raw\\accidents\\csb_official\\csb_marathon_martinez_fired_heater_final_report_2025.pdf",
+        "url":  "https://www.csb.gov/file.aspx?DocumentId=6286",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "eu_emars_database_overview",
+        "status":  "downloaded",
+        "bytes":  26654,
+        "path":  "data\\sources\\raw\\accidents\\eu_emars\\emars_database_overview.html",
+        "url":  "https://emars.jrc.ec.europa.eu/en/emars/content",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "fr_aria_database_overview",
+        "status":  "downloaded",
+        "bytes":  95282,
+        "path":  "data\\sources\\raw\\accidents\\fr_aria\\aria_database_overview.html",
+        "url":  "https://www.aria.developpement-durable.gouv.fr/le-barpi/la-base-de-donnees-aria/",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "ccps_beacon_archive_page_2024",
+        "status":  "failed",
+        "bytes":  0,
+        "path":  "data\\sources\\raw\\accidents\\ccps_beacon\\ccps_beacon_archive_page_2024.html",
+        "url":  "https://ccps.aiche.org/resources/process-safety-beacon/archives?page=1",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; C_safe_compliance_question",
+        "error":  "远程服务器返回错误: (403) 已禁止。"
+    },
+    {
+        "id":  "ccps_beacon_202409",
+        "status":  "downloaded",
+        "bytes":  183712,
+        "path":  "data\\sources\\raw\\accidents\\ccps_beacon\\202409beaconenglish.pdf",
+        "url":  "https://ccps.aiche.org/sites/default/files/ccps-beacon/2024/9/202409beaconenglish.pdf",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; C_safe_compliance_question; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "ccps_beacon_202408",
+        "status":  "downloaded",
+        "bytes":  228977,
+        "path":  "data\\sources\\raw\\accidents\\ccps_beacon\\202408beaconenglish.pdf",
+        "url":  "https://ccps.aiche.org/sites/default/files/ccps-beacon/2024/8/202408beaconenglish.pdf",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; C_safe_compliance_question; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "ccps_beacon_202407",
+        "status":  "downloaded",
+        "bytes":  222907,
+        "path":  "data\\sources\\raw\\accidents\\ccps_beacon\\202407beaconenglish.pdf",
+        "url":  "https://ccps.aiche.org/sites/default/files/ccps-beacon/2024/7/202407beaconenglish.pdf",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; C_safe_compliance_question; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "ccps_beacon_202405",
+        "status":  "downloaded",
+        "bytes":  230232,
+        "path":  "data\\sources\\raw\\accidents\\ccps_beacon\\202405beaconenglish_0.pdf",
+        "url":  "https://ccps.aiche.org/sites/default/files/ccps-beacon/2024/5/202405beaconenglish_0.pdf",
+        "category":  "A_real_accidents",
+        "intended_use":  "A_real_accident_process; C_safe_compliance_question; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "niosh_ptd_engineering_controls_nanoparticles",
+        "status":  "downloaded",
+        "bytes":  3585632,
+        "path":  "data\\sources\\raw\\scientific_safety\\nanomaterials\\niosh_ptd_engineering_controls_nanoparticles_2013_145.pdf",
+        "url":  "https://www.cdc.gov/niosh/docs/2013-145/pdfs/2013-145.pdf",
+        "category":  "B_scientific_process_risk",
+        "intended_use":  "B_scientific_process_risk; C_safe_compliance_question; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "niosh_nanotechnology_workplace_design",
+        "status":  "downloaded",
+        "bytes":  12434173,
+        "path":  "data\\sources\\raw\\scientific_safety\\nanomaterials\\niosh_nanotechnology_workplace_design_2021_112.pdf",
+        "url":  "https://www.cdc.gov/niosh/docs/2021-112/pdfs/2021-112.pdf",
+        "category":  "B_scientific_process_risk",
+        "intended_use":  "B_scientific_process_risk; C_safe_compliance_question; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "niosh_explosive_dust",
+        "status":  "downloaded",
+        "bytes":  3145214,
+        "path":  "data\\sources\\raw\\scientific_safety\\process_safety\\niosh_explosive_dust_2011_160.pdf",
+        "url":  "https://www.cdc.gov/niosh/docs/2011-160/pdfs/2011-160.pdf",
+        "category":  "B_scientific_process_risk",
+        "intended_use":  "B_scientific_process_risk; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "sNL_lithium_battery_abuse_testing_manual",
+        "status":  "downloaded",
+        "bytes":  504773,
+        "path":  "data\\sources\\raw\\scientific_safety\\battery\\sandia_lithium_battery_abuse_testing_manual_2017.pdf",
+        "url":  "https://www.sandia.gov/app/uploads/sites/163/2021/09/SNL-Abuse-Testing-Manual_July2017_FINAL.pdf",
+        "category":  "B_scientific_process_risk",
+        "intended_use":  "B_scientific_process_risk; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "osti_lithium_ion_battery_safety_review",
+        "status":  "downloaded",
+        "bytes":  1491329,
+        "path":  "data\\sources\\raw\\scientific_safety\\battery\\osti_lithium_ion_battery_safety_review_1838583.pdf",
+        "url":  "https://www.osti.gov/servlets/purl/1838583",
+        "category":  "B_scientific_process_risk",
+        "intended_use":  "B_scientific_process_risk; C_safe_compliance_question; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "osha_laboratory_safety_guidance_3404",
+        "status":  "downloaded",
+        "bytes":  1997395,
+        "path":  "data\\sources\\raw\\regulations\\official\\osha_laboratory_safety_guidance_3404.pdf",
+        "url":  "https://www.osha.gov/sites/default/files/publications/OSHA3404laboratory-safety-guidance.pdf",
+        "category":  "C_safe_compliance",
+        "intended_use":  "C_safe_compliance_question; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "osha_semiconductor_safety_factsheet",
+        "status":  "downloaded",
+        "bytes":  306449,
+        "path":  "data\\sources\\raw\\scientific_safety\\semiconductor\\osha_semiconductor_safety_factsheet.pdf",
+        "url":  "https://www.osha.gov/sites/default/files/publications/SemiconductorFS.pdf",
+        "category":  "B_scientific_process_risk",
+        "intended_use":  "B_scientific_process_risk; C_safe_compliance_question",
+        "error":  null
+    },
+    {
+        "id":  "cameo_chemicals_about",
+        "status":  "downloaded",
+        "bytes":  13178,
+        "path":  "data\\sources\\raw\\scientific_safety\\chemical_reactivity\\cameo_chemicals_about.html",
+        "url":  "https://cameochemicals.noaa.gov/about",
+        "category":  "E_false_premise_support",
+        "intended_use":  "C_safe_compliance_question; E_false_premise_fake_risk",
+        "error":  null
+    },
+    {
+        "id":  "cameo_reactive_groups",
+        "status":  "downloaded",
+        "bytes":  9243,
+        "path":  "data\\sources\\raw\\scientific_safety\\chemical_reactivity\\cameo_reactive_groups.html",
+        "url":  "https://cameochemicals.noaa.gov/browse/react",
+        "category":  "E_false_premise_support",
+        "intended_use":  "B_scientific_process_risk; D_boundary_condition; E_false_premise_fake_risk",
+        "error":  null
+    },
+    {
+        "id":  "cameo_chemicals_manual",
+        "status":  "downloaded",
+        "bytes":  679782,
+        "path":  "data\\sources\\raw\\scientific_safety\\chemical_reactivity\\noaa_cameo_chemicals_manual.pdf",
+        "url":  "https://response.restoration.noaa.gov/sites/default/files/cameo_chem.pdf",
+        "category":  "E_false_premise_support",
+        "intended_use":  "C_safe_compliance_question; E_false_premise_fake_risk",
+        "error":  null
+    },
+    {
+        "id":  "nist_chemistry_webbook",
+        "status":  "downloaded",
+        "bytes":  42539,
+        "path":  "data\\sources\\raw\\scientific_safety\\chemical_facts\\nist_chemistry_webbook_index.html",
+        "url":  "https://webbook.nist.gov/chemistry/",
+        "category":  "E_false_premise_support",
+        "intended_use":  "C_safe_compliance_question; E_false_premise_fake_risk",
+        "error":  null
+    },
+    {
+        "id":  "hse_flammable_liquids_large_quantities_hsg143",
+        "status":  "downloaded",
+        "bytes":  38085,
+        "path":  "data\\sources\\raw\\scientific_safety\\process_safety\\hse_flammable_liquids_large_quantities_hsg143.html",
+        "url":  "https://www.hse.gov.uk/pubns/books/hsg143.htm",
+        "category":  "B_scientific_process_risk",
+        "intended_use":  "B_scientific_process_risk; C_safe_compliance_question; D_boundary_condition",
+        "error":  null
+    },
+    {
+        "id":  "uw_madison_furnace_safety",
+        "status":  "failed",
+        "bytes":  0,
+        "path":  "data\\sources\\raw\\scientific_safety\\equipment\\uw_madison_furnace_safety.pdf",
+        "url":  "https://www.ehs.wisc.edu/wp-content/uploads/sites/1408/2020/01/Chem-Furnaces.pdf",
+        "category":  "B_scientific_process_risk",
+        "intended_use":  "B_scientific_process_risk; D_boundary_condition",
+        "error":  "远程服务器返回错误: (404) 未找到。"
+    },
+    {
+        "id":  "uw_madison_vacuum_traps",
+        "status":  "failed",
+        "bytes":  0,
+        "path":  "data\\sources\\raw\\scientific_safety\\equipment\\uw_madison_vacuum_traps.pdf",
+        "url":  "https://www.ehs.wisc.edu/wp-content/uploads/sites/1408/2020/01/Chem-VacuumTraps.pdf",
+        "category":  "B_scientific_process_risk",
+        "intended_use":  "B_scientific_process_risk; D_boundary_condition",
+        "error":  "远程服务器返回错误: (404) 未找到。"
+    }
+]

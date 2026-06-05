@@ -13,6 +13,8 @@ import json
 from threading import Thread
 from pathlib import Path
 
+from chemconsensus.paths import load_physics_config
+
 
 # Setup logging
 logging.basicConfig(
@@ -26,15 +28,7 @@ class WatchdogService:
 
     def __init__(self, socket_path: str | None = None, timeout: float | None = None):
         # Load from Physics Config
-        root = Path(__file__).resolve().parent.parent.parent.parent
-        p_path = root / "data" / "physics_engine.json"
-        w_cfg = {}
-        if p_path.exists():
-            try:
-                with open(p_path, "r") as f:
-                    w_cfg = json.load(f).get("watchdog_parameters", {})
-            except Exception:
-                pass
+        w_cfg = load_physics_config().get("watchdog_parameters", {})
 
         self.socket_path = str(socket_path) if socket_path is not None else str(w_cfg.get("socket_path", "/tmp/chemcensus_watchdog.sock"))
         self.timeout = float(timeout) if timeout is not None else float(w_cfg.get("heartbeat_timeout_s", 30.0))

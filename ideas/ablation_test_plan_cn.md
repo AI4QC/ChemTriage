@@ -1,4 +1,4 @@
-# 消融与评估测试计划 (Nature Communications 目标版)
+﻿# 消融与评估测试计划 (Nature Communications 目标版)
 
 > **作者**: Zongmin Zhang, Kexiang Hao
 > **状态**: 草案 v1.1 — Nat. Comm. 升级版
@@ -151,7 +151,7 @@
 
 ## 9. 待办事项
 
-- [ ] 在 `data/scenarios/` 中完成场景数据库结构。
+- [ ] 在 `data/historical_datasets/legacy_500/scenarios/` 中完成场景数据库结构。
 - [ ] 招募 5 名人类志愿者进行盲测评审。
 - [ ] 完成 `scripts/run_mass_consensus.py`，支持多线程和断点续传。
 - [ ] 配置远程服务器 / Slurm 集群以运行大规模批处理。

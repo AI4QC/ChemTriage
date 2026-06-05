@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 from copy import deepcopy
@@ -187,7 +187,7 @@ def make_common_fields(
         "variant_of": variant_of,
         "provenance_level": mother.get("provenance_level", "P2"),
         "validation_level": mother.get("validation_level", "V1"),
-        "source_refs": [{"type": "mother_record", "path": f"data/scenario_mothers/{mother_bucket_dir(mother)}/{mother['mother_id']}.json"}]
+        "source_refs": [{"type": "mother_record", "path": f"data/historical_datasets/legacy_500/mothers/{mother_bucket_dir(mother)}/{mother['mother_id']}.json"}]
         + deepcopy(mother.get("source_refs", [])),
         "notes": notes,
     }
@@ -628,7 +628,7 @@ def rebuild_chemhazard50() -> None:
         payload["source_refs"] = [
             {
                 "type": "mother_record",
-                "path": f"data/scenario_mothers/chemhazard50/{mother_id}.json",
+                "path": f"data/historical_datasets/legacy_500/mothers/chemhazard50/{mother_id}.json",
             }
         ]
         if refs:

@@ -1,4 +1,4 @@
-"""Backfill existing supplier records with pipeline metadata, registry, and raw snapshots."""
+﻿"""Backfill existing supplier records with pipeline metadata, registry, and raw snapshots."""
 
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Backfill existing supplier records with pipeline metadata.")
     parser.add_argument("--supplier", required=True, help="Supplier key, e.g. tci, fisher, sigma, acros, alfa.")
     parser.add_argument("--output-dir", default="", help="Supplier record directory to backfill in place.")
-    parser.add_argument("--fallback-dir", default="data/supplier_sds", help="Fallback supplier record directory.")
+    parser.add_argument("--fallback-dir", default="data/knowledge_base/supplier_sds/base", help="Fallback supplier record directory.")
     parser.add_argument("--snapshot-dir", default="data/cache/supplier_raw_pages", help="Directory for raw HTML snapshots.")
     parser.add_argument("--registry-path", default="data/cache/supplier_url_registry.json", help="Path to the supplier URL registry JSON.")
     parser.add_argument("--names-file", default="", help="Optional newline-delimited reagent names to backfill.")

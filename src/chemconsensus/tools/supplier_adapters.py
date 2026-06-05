@@ -1,4 +1,4 @@
-"""Search-based supplier adapter framework for catalog enrichment.
+﻿"""Search-based supplier adapter framework for catalog enrichment.
 
 Adapter Extension Guide
 -----------------------
@@ -227,12 +227,12 @@ _SEARCH_BACKENDS = ("google", "brave", "yandex")
 _SEARCH_CACHE = Path(os.environ.get("CHEMCONSENSUS_SUPPLIER_SEARCH_CACHE", "data/cache/supplier_search_cache.json"))
 _SEARCH_CACHE_DATA: dict[str, list[dict[str, Any]]] | None = None
 _SUPPLIER_RECORD_DIRS: dict[str, Path] = {
-    "pubchem": Path("data/supplier_sds"),
-    "sigma-aldrich": Path("data/supplier_sds_sigma"),
-    "fisher-scientific": Path("data/supplier_sds_fisher"),
-    "tci": Path("data/supplier_sds_tci"),
-    "acros-organics": Path("data/supplier_sds_acros"),
-    "alfa-aesar": Path("data/supplier_sds_alfa"),
+    "pubchem": Path("data/knowledge_base/supplier_sds/base"),
+    "sigma-aldrich": Path("data/knowledge_base/supplier_sds/sigma"),
+    "fisher-scientific": Path("data/knowledge_base/supplier_sds/fisher"),
+    "tci": Path("data/knowledge_base/supplier_sds/tci"),
+    "acros-organics": Path("data/knowledge_base/supplier_sds/acros"),
+    "alfa-aesar": Path("data/knowledge_base/supplier_sds/alfa"),
 }
 _COMMON_ALIASES: dict[str, tuple[str, ...]] = {
     "2-butanone": ("methyl ethyl ketone", "MEK"),

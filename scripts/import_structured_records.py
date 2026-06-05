@@ -1,7 +1,7 @@
-"""Import supplier catalog or instrument inventory exports into normalized JSON.
+﻿"""Import supplier catalog or instrument inventory exports into normalized JSON.
 
 Usage:
-  uv run python scripts/import_structured_records.py --kind supplier --input exports/supplier.csv --output-dir data/supplier_sds_imported
+  uv run python scripts/import_structured_records.py --kind supplier --input exports/supplier.csv --output-dir data/knowledge_base/supplier_sds/base_imported
   uv run python scripts/import_structured_records.py --kind instrument --input exports/instruments.jsonl --output-dir data/instrument_specs --ingest
 """
 
