@@ -24,6 +24,7 @@ jobs:
       QT_QPA_PLATFORM: offscreen
       RDKIT_QUIET: 1
       MPLBACKEND: Agg
+      CHEMCONSENSUS_DISABLE_CELERY: "1"
 
     steps:
       - uses: actions/checkout@v4

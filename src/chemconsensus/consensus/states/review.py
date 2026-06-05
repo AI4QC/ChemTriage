@@ -3,6 +3,7 @@
 import asyncio
 import json as _json
 import logging
+import os
 from typing import Any
 
 from chemconsensus.models.schemas import RiskLevel, SafetyReport, SafetyIssue
@@ -220,6 +221,9 @@ class ReviewState(BaseState):
             # Simulation (READ — pure computation, no mutation)
             async def _run_simulation():
                 try:
+                    celery_disabled = os.getenv("CHEMCONSENSUS_DISABLE_CELERY", "").strip().lower() in {"1", "true", "yes", "on"}
+                    if celery_disabled:
+                        raise RuntimeError("Celery disabled by CHEMCONSENSUS_DISABLE_CELERY")
                     from chemconsensus.bridge.task_queue import run_simulation_task
                     celery_task = run_simulation_task.delay(
                         steps_data, m_total_g=plan_mass_g,

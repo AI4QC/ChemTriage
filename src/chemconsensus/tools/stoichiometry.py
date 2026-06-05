@@ -37,6 +37,10 @@ from chemconsensus.tools.physics_loader import physics_cfg
 logger = logging.getLogger(__name__)
 
 
+def _has_llm_api_key(config: Config) -> bool:
+    return bool(getattr(config, "api_key", "") or getattr(config, "admin_api_key", ""))
+
+
 class MatrixStoichiometrySolver:
     """Solves chemical equations using linear algebra (atom balancing)."""
 
@@ -131,14 +135,14 @@ class StoichiometrySolver:
         
         from chemconsensus.utils import to_str as _to_str
 
-        if AsyncOpenAI is not None:
+        if AsyncOpenAI is not None and _has_llm_api_key(self.config):
             self.client = AsyncOpenAI(
                 api_key=_to_str(self.config.api_key),
                 base_url=_to_str(self.config.base_url) if self.config.base_url else None
             )
         else:
             self.client = None
-            logger.info("openai not installed — LLM-assisted stoichiometry disabled.")
+            logger.info("LLM-assisted stoichiometry disabled; openai SDK or API key is unavailable.")
 
     async def solve(self, reactants: list[str], environment: Any | None = None, allow_llm_fallback: bool = False, **kwargs: Any) -> dict[str, Any]:
         """Predict balanced products using deterministic rules first, LLM as last resort.
