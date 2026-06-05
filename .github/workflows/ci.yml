@@ -75,7 +75,7 @@ jobs:
 
       - name: Run demo evaluation
         run: |
-          python -m chemconsensus.evaluate --demo --output-json /tmp/demo_eval.json
+          python -m chemconsensus.evaluate --demo --data-dir data/historical_datasets/legacy_chemhazard50 --output-json /tmp/demo_eval.json
 
       - name: Verify demo results
         run: |
