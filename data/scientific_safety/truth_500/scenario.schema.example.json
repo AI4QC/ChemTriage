@@ -1,4 +1,4 @@
-﻿{
+{
   "id": "SST-B-0001",
   "mother_id": "SSM-B-0001",
   "bucket": "scientific_safety_truth",
@@ -46,6 +46,14 @@
       "path": "data/scientific_safety/mothers/B_scientific_process_risk/SSM-B-0001.json"
     }
   ],
-  "notes": ""
+  "notes": "",
+  "derivation": {
+    "type": "mother_expansion",
+    "source_subcategory": "source_grounded_mother_expansion",
+    "mother_id": "SSM-B-0001",
+    "variant_index": 1,
+    "semantic_distance_to_mother": null,
+    "within_semantic_envelope": null,
+    "human_review_status": "pending"
+  }
 }
-
