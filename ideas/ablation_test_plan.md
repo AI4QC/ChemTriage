@@ -1,4 +1,4 @@
-
+﻿
 # Ablation & Evaluation Test Plan (Nature Communications Target)
 
 > **Authors**: Zongmin Zhang, Kexiang Hao
@@ -152,7 +152,7 @@ For every "False Approval" or "Significant Deadlock," the tracker must record:
 
 ## 9. Next Steps
 
-- [ ] Finalise scenario database structure in `data/scenarios/`.
+- [ ] Finalise scenario database structure in `data/historical_datasets/legacy_500/scenarios/`.
 - [ ] Recruit 5 human volunteers for the blind review.
 - [ ] Finalise `scripts/run_mass_consensus.py` with multi-threading and resume-on-failure.
 - [ ] Setup remote server / Slurm cluster for long-running batches.

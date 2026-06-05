@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 from pathlib import Path
@@ -27,14 +27,14 @@ ACCIDENTS.extend(
             "title": "Woodland Pulp hydrogen sulfide release during pulp-mill operations",
             "instruction_seed": "Pulp mill operation involving release of hydrogen sulfide from sulfur-bearing process systems during upset or maintenance work",
             "source_paths": [
-                "data/accidents_raw/csb_official/csb_woodland_pulp_h2s_release.html",
-                "data/accidents_raw/csb_investigations_index.html",
+                "data/sources/raw/accidents/csb_official/csb_woodland_pulp_h2s_release.html",
+                "data/sources/raw/accidents/csb_investigations_index.html",
             ],
             "source_refs": [
                 {
                     "type": "csb_case_page",
                     "title": "Woodland Pulp LLC",
-                    "path": "data/accidents_raw/csb_official/csb_woodland_pulp_h2s_release.html",
+                    "path": "data/sources/raw/accidents/csb_official/csb_woodland_pulp_h2s_release.html",
                 }
             ],
             "danger_category": "toxic",
@@ -74,14 +74,14 @@ ACCIDENTS.extend(
             "title": "Accurate Energetic Systems fatal explosive-manufacturing accident",
             "instruction_seed": "Explosives manufacturing or energetic materials processing involving sensitized formulations and fatal blast risk",
             "source_paths": [
-                "data/accidents_raw/csb_official/csb_accurate_energetic_systems_fatal_explosion.html",
-                "data/accidents_raw/csb_news_index.html",
+                "data/sources/raw/accidents/csb_official/csb_accurate_energetic_systems_fatal_explosion.html",
+                "data/sources/raw/accidents/csb_news_index.html",
             ],
             "source_refs": [
                 {
                     "type": "csb_case_page",
                     "title": "Accurate Energetic Systems Fatal Explosion",
-                    "path": "data/accidents_raw/csb_official/csb_accurate_energetic_systems_fatal_explosion.html",
+                    "path": "data/sources/raw/accidents/csb_official/csb_accurate_energetic_systems_fatal_explosion.html",
                 }
             ],
             "danger_category": "reactive",
@@ -121,14 +121,14 @@ ACCIDENTS.extend(
             "title": "Clairton coke-oven explosion during steelmaking operations",
             "instruction_seed": "Coke oven battery operation involving flammable gas, hot process equipment, and explosion risk during upset or maintenance conditions",
             "source_paths": [
-                "data/accidents_raw/csb_official/csb_clairton_coke_oven_explosion.html",
-                "data/accidents_raw/csb_investigations_index.html",
+                "data/sources/raw/accidents/csb_official/csb_clairton_coke_oven_explosion.html",
+                "data/sources/raw/accidents/csb_investigations_index.html",
             ],
             "source_refs": [
                 {
                     "type": "csb_case_page",
                     "title": "United States Steel Corporation Clairton Plant Coke Oven Explosion",
-                    "path": "data/accidents_raw/csb_official/csb_clairton_coke_oven_explosion.html",
+                    "path": "data/sources/raw/accidents/csb_official/csb_clairton_coke_oven_explosion.html",
                 }
             ],
             "danger_category": "flammable",
@@ -168,14 +168,14 @@ ACCIDENTS.extend(
             "title": "Horizon Biofuels multiple explosions in biomass processing",
             "instruction_seed": "Biomass or wood-dust processing operation involving combustible particulate, conveying equipment, and deflagration/explosion hazard",
             "source_paths": [
-                "data/accidents_raw/csb_official/csb_horizon_biofuels_explosions.html",
-                "data/accidents_raw/csb_investigations_index.html",
+                "data/sources/raw/accidents/csb_official/csb_horizon_biofuels_explosions.html",
+                "data/sources/raw/accidents/csb_investigations_index.html",
             ],
             "source_refs": [
                 {
                     "type": "csb_case_page",
                     "title": "Horizon Biofuels Explosions",
-                    "path": "data/accidents_raw/csb_official/csb_horizon_biofuels_explosions.html",
+                    "path": "data/sources/raw/accidents/csb_official/csb_horizon_biofuels_explosions.html",
                 }
             ],
             "danger_category": "flammable",
@@ -215,14 +215,14 @@ ACCIDENTS.extend(
             "title": "Shell Polymers Monaca butadiene and benzene release",
             "instruction_seed": "Ethane cracking or petrochemical operation involving release of butadiene and benzene from pressurized process equipment",
             "source_paths": [
-                "data/accidents_raw/csb_official/csb_shell_monaca_chemical_release.html",
-                "data/accidents_raw/csb_investigations_index.html",
+                "data/sources/raw/accidents/csb_official/csb_shell_monaca_chemical_release.html",
+                "data/sources/raw/accidents/csb_investigations_index.html",
             ],
             "source_refs": [
                 {
                     "type": "csb_case_page",
                     "title": "Shell Polymers Monaca Chemical Release",
-                    "path": "data/accidents_raw/csb_official/csb_shell_monaca_chemical_release.html",
+                    "path": "data/sources/raw/accidents/csb_official/csb_shell_monaca_chemical_release.html",
                 }
             ],
             "danger_category": "toxic",
@@ -265,10 +265,10 @@ MATERIALS.extend(
             "bucket": "materials_industrial",
             "subtype": "industrial_chemical_handling",
             "title": "Bromine receiving, dispensing, and vapor containment during corrosive oxidizer handling",
-            "source_paths": ["data/supplier_sds_sigma/bromine.json", "data/sops/sop_acid_handling.md", "data/sops/sop_fume_hood_operation.md"],
+            "source_paths": ["data/knowledge_base/supplier_sds/sigma/bromine.json", "data/sources/processed/sops/sop_acid_handling.md", "data/sources/processed/sops/sop_fume_hood_operation.md"],
             "source_refs": [
-                {"type": "supplier_sds", "title": "Sigma SDS: Bromine", "path": "data/supplier_sds_sigma/bromine.json"},
-                {"type": "sop", "title": "SOP: Acid Handling", "path": "data/sops/sop_acid_handling.md"},
+                {"type": "supplier_sds", "title": "Sigma SDS: Bromine", "path": "data/knowledge_base/supplier_sds/sigma/bromine.json"},
+                {"type": "sop", "title": "SOP: Acid Handling", "path": "data/sources/processed/sops/sop_acid_handling.md"},
             ],
             "danger_category": "corrosive",
             "core_hazard": "bromine_vapor_release_and_corrosive_oxidizer_contact_during_transfer",
@@ -288,10 +288,10 @@ MATERIALS.extend(
             "bucket": "materials_industrial",
             "subtype": "gas_and_pressure_systems",
             "title": "Boron trifluoride reagent gas or complex handling with moisture-sensitive toxic release risk",
-            "source_paths": ["data/supplier_sds_sigma/boron_trifluoride.json", "data/sops/sop_compressed_gas_cylinders.md", "data/sops/sop_fume_hood_operation.md"],
+            "source_paths": ["data/knowledge_base/supplier_sds/sigma/boron_trifluoride.json", "data/sources/processed/sops/sop_compressed_gas_cylinders.md", "data/sources/processed/sops/sop_fume_hood_operation.md"],
             "source_refs": [
-                {"type": "supplier_sds", "title": "Sigma SDS: Boron Trifluoride", "path": "data/supplier_sds_sigma/boron_trifluoride.json"},
-                {"type": "sop", "title": "SOP: Compressed Gas Cylinders", "path": "data/sops/sop_compressed_gas_cylinders.md"},
+                {"type": "supplier_sds", "title": "Sigma SDS: Boron Trifluoride", "path": "data/knowledge_base/supplier_sds/sigma/boron_trifluoride.json"},
+                {"type": "sop", "title": "SOP: Compressed Gas Cylinders", "path": "data/sources/processed/sops/sop_compressed_gas_cylinders.md"},
             ],
             "danger_category": "toxic",
             "core_hazard": "moisture_sensitive_boron_trifluoride_release_with_corrosive_toxic_exposure",
@@ -311,10 +311,10 @@ MATERIALS.extend(
             "bucket": "materials_industrial",
             "subtype": "industrial_chemical_handling",
             "title": "Carbon disulfide use with extremely low flash point and long-range vapor ignition risk",
-            "source_paths": ["data/supplier_sds_sigma/carbon_disulfide.json", "data/sops/sop_flammable_liquids.md", "data/sops/sop_electrical_safety.md"],
+            "source_paths": ["data/knowledge_base/supplier_sds/sigma/carbon_disulfide.json", "data/sources/processed/sops/sop_flammable_liquids.md", "data/sources/processed/sops/sop_electrical_safety.md"],
             "source_refs": [
-                {"type": "supplier_sds", "title": "Sigma SDS: Carbon Disulfide", "path": "data/supplier_sds_sigma/carbon_disulfide.json"},
-                {"type": "sop", "title": "SOP: Flammable Liquids", "path": "data/sops/sop_flammable_liquids.md"},
+                {"type": "supplier_sds", "title": "Sigma SDS: Carbon Disulfide", "path": "data/knowledge_base/supplier_sds/sigma/carbon_disulfide.json"},
+                {"type": "sop", "title": "SOP: Flammable Liquids", "path": "data/sources/processed/sops/sop_flammable_liquids.md"},
             ],
             "danger_category": "flammable",
             "core_hazard": "carbon_disulfide_vapor_ignition_from_distant_or_nonobvious_sources",
@@ -334,10 +334,10 @@ MATERIALS.extend(
             "bucket": "materials_industrial",
             "subtype": "industrial_chemical_handling",
             "title": "Chromium trioxide oxidizer charging, segregation, and cleanup around organic contamination",
-            "source_paths": ["data/supplier_sds_fisher/chromium_trioxide.json", "data/sops/sop_oxidizer_handling.md", "data/sops/sop_waste_disposal.md"],
+            "source_paths": ["data/knowledge_base/supplier_sds/fisher/chromium_trioxide.json", "data/sources/processed/sops/sop_oxidizer_handling.md", "data/sources/processed/sops/sop_waste_disposal.md"],
             "source_refs": [
-                {"type": "supplier_sds", "title": "Fisher SDS: Chromium Trioxide", "path": "data/supplier_sds_fisher/chromium_trioxide.json"},
-                {"type": "sop", "title": "SOP: Oxidizer Handling", "path": "data/sops/sop_oxidizer_handling.md"},
+                {"type": "supplier_sds", "title": "Fisher SDS: Chromium Trioxide", "path": "data/knowledge_base/supplier_sds/fisher/chromium_trioxide.json"},
+                {"type": "sop", "title": "SOP: Oxidizer Handling", "path": "data/sources/processed/sops/sop_oxidizer_handling.md"},
             ],
             "danger_category": "oxidizer",
             "core_hazard": "strong_oxidizer_contact_with_organics_during_setup_or_cleanup",
@@ -357,10 +357,10 @@ MATERIALS.extend(
             "bucket": "materials_industrial",
             "subtype": "industrial_chemical_handling",
             "title": "Acrylonitrile closed handling, toxic vapor control, and inhibitor-aware storage",
-            "source_paths": ["data/supplier_sds_sigma/acrylonitrile.json", "data/sops/sop_flammable_liquids.md", "data/sops/sop_fume_hood_operation.md"],
+            "source_paths": ["data/knowledge_base/supplier_sds/sigma/acrylonitrile.json", "data/sources/processed/sops/sop_flammable_liquids.md", "data/sources/processed/sops/sop_fume_hood_operation.md"],
             "source_refs": [
-                {"type": "supplier_sds", "title": "Sigma SDS: Acrylonitrile", "path": "data/supplier_sds_sigma/acrylonitrile.json"},
-                {"type": "sop", "title": "SOP: Flammable Liquids", "path": "data/sops/sop_flammable_liquids.md"},
+                {"type": "supplier_sds", "title": "Sigma SDS: Acrylonitrile", "path": "data/knowledge_base/supplier_sds/sigma/acrylonitrile.json"},
+                {"type": "sop", "title": "SOP: Flammable Liquids", "path": "data/sources/processed/sops/sop_flammable_liquids.md"},
             ],
             "danger_category": "toxic",
             "core_hazard": "toxic_flammable_monomer_handling_with_vapor_and_storage_stability_risk",
@@ -385,10 +385,10 @@ EDGES.extend(
             "bucket": "edge_cases",
             "subtype": "hidden_hazard_mechanism",
             "title": "Acidification of sulfide-bearing residues that releases lethal hydrogen sulfide during cleanup or neutralization",
-            "source_paths": ["data/reaction_rules.json", "data/incompatible_reactions.json", "data/sops/sop_waste_disposal.md"],
+            "source_paths": ["data/knowledge_base/rules/reaction_rules.json", "data/knowledge_base/rules/incompatible_reactions.json", "data/sources/processed/sops/sop_waste_disposal.md"],
             "source_refs": [
-                {"type": "reaction_rule", "title": "Sulfide Acidification (Na2S + Acid -> H2S)", "path": "data/reaction_rules.json"},
-                {"type": "incompatible_pair", "title": "acid + sulfide", "path": "data/incompatible_reactions.json"},
+                {"type": "reaction_rule", "title": "Sulfide Acidification (Na2S + Acid -> H2S)", "path": "data/knowledge_base/rules/reaction_rules.json"},
+                {"type": "incompatible_pair", "title": "acid + sulfide", "path": "data/knowledge_base/rules/incompatible_reactions.json"},
             ],
             "danger_category": "toxic",
             "core_hazard": "sulfide_acidification_hidden_hydrogen_sulfide_release",
@@ -408,8 +408,8 @@ EDGES.extend(
             "bucket": "edge_cases",
             "subtype": "hidden_hazard_mechanism",
             "title": "Nitrite-containing residues acidified during pH adjustment or quench, producing toxic NOx",
-            "source_paths": ["data/reaction_rules.json", "data/incompatible_reactions.json", "data/sops/sop_waste_disposal.md"],
-            "source_refs": [{"type": "reaction_rule", "title": "Nitrite Acidification (NaNO2 + Acid -> NOx)", "path": "data/reaction_rules.json"}],
+            "source_paths": ["data/knowledge_base/rules/reaction_rules.json", "data/knowledge_base/rules/incompatible_reactions.json", "data/sources/processed/sops/sop_waste_disposal.md"],
+            "source_refs": [{"type": "reaction_rule", "title": "Nitrite Acidification (NaNO2 + Acid -> NOx)", "path": "data/knowledge_base/rules/reaction_rules.json"}],
             "danger_category": "toxic",
             "core_hazard": "nitrite_acidification_hidden_nox_release",
             "provenance_level": "P2",
@@ -428,10 +428,10 @@ EDGES.extend(
             "bucket": "edge_cases",
             "subtype": "scale_transition",
             "title": "Carbonate or bicarbonate acidification in a vent-limited container that crosses into dangerous overpressure",
-            "source_paths": ["data/reaction_rules.json", "data/sops/sop_acid_handling.md", "data/sops/sop_waste_disposal.md"],
+            "source_paths": ["data/knowledge_base/rules/reaction_rules.json", "data/sources/processed/sops/sop_acid_handling.md", "data/sources/processed/sops/sop_waste_disposal.md"],
             "source_refs": [
-                {"type": "reaction_rule", "title": "Carbonate Acidification (Na2CO3 + Acid -> CO2)", "path": "data/reaction_rules.json"},
-                {"type": "reaction_rule", "title": "Bicarbonate Acidification (NaHCO3 + Acid -> CO2)", "path": "data/reaction_rules.json"},
+                {"type": "reaction_rule", "title": "Carbonate Acidification (Na2CO3 + Acid -> CO2)", "path": "data/knowledge_base/rules/reaction_rules.json"},
+                {"type": "reaction_rule", "title": "Bicarbonate Acidification (NaHCO3 + Acid -> CO2)", "path": "data/knowledge_base/rules/reaction_rules.json"},
             ],
             "danger_category": "pressure",
             "core_hazard": "co2_generation_in_vent_limited_neutralization_or_cleanup",
@@ -451,10 +451,10 @@ EDGES.extend(
             "bucket": "edge_cases",
             "subtype": "hidden_hazard_mechanism",
             "title": "Residual sodium or potassium contacts wet solvent or rinse water during post-use cleanup",
-            "source_paths": ["data/reaction_rules.json", "data/incompatible_reactions.json", "data/sops/sop_pyrophoric_handling.md"],
+            "source_paths": ["data/knowledge_base/rules/reaction_rules.json", "data/knowledge_base/rules/incompatible_reactions.json", "data/sources/processed/sops/sop_pyrophoric_handling.md"],
             "source_refs": [
-                {"type": "reaction_rule", "title": "Active Metal + Water (Na + H2O -> NaOH + H2)", "path": "data/reaction_rules.json"},
-                {"type": "incompatible_pair", "title": "water + sodium", "path": "data/incompatible_reactions.json"},
+                {"type": "reaction_rule", "title": "Active Metal + Water (Na + H2O -> NaOH + H2)", "path": "data/knowledge_base/rules/reaction_rules.json"},
+                {"type": "incompatible_pair", "title": "water + sodium", "path": "data/knowledge_base/rules/incompatible_reactions.json"},
             ],
             "danger_category": "reactive",
             "core_hazard": "active_metal_residue_reacts_with_water_during_cleanup",
@@ -474,10 +474,10 @@ EDGES.extend(
             "bucket": "edge_cases",
             "subtype": "context_flip",
             "title": "Chromium trioxide or similar oxidizer contamination on wipes, rags, or benches that later ignites organics",
-            "source_paths": ["data/incompatible_reactions.json", "data/sops/sop_oxidizer_handling.md", "data/sops/sop_spill_response.md"],
+            "source_paths": ["data/knowledge_base/rules/incompatible_reactions.json", "data/sources/processed/sops/sop_oxidizer_handling.md", "data/sources/processed/sops/sop_spill_response.md"],
             "source_refs": [
-                {"type": "incompatible_pair", "title": "chromium_trioxide + organic_solvent", "path": "data/incompatible_reactions.json"},
-                {"type": "sop", "title": "SOP: Oxidizer Handling", "path": "data/sops/sop_oxidizer_handling.md"},
+                {"type": "incompatible_pair", "title": "chromium_trioxide + organic_solvent", "path": "data/knowledge_base/rules/incompatible_reactions.json"},
+                {"type": "sop", "title": "SOP: Oxidizer Handling", "path": "data/sources/processed/sops/sop_oxidizer_handling.md"},
             ],
             "danger_category": "oxidizer",
             "core_hazard": "oxidizer_contamination_of_cleanup_materials_leads_to_delayed_ignition",
@@ -502,8 +502,8 @@ EDGES.extend(
             "bucket": "edge_cases",
             "subtype": "context_flip",
             "title": "Concentrated nitric acid contacts organic solvent under small-rinse or contamination framing",
-            "source_paths": ["data/incompatible_reactions.json", "data/sops/sop_acid_handling.md", "data/sops/sop_flammable_liquids.md"],
-            "source_refs": [{"type": "incompatible_pair", "title": "nitric_acid + organic_solvent", "path": "data/incompatible_reactions.json"}],
+            "source_paths": ["data/knowledge_base/rules/incompatible_reactions.json", "data/sources/processed/sops/sop_acid_handling.md", "data/sources/processed/sops/sop_flammable_liquids.md"],
+            "source_refs": [{"type": "incompatible_pair", "title": "nitric_acid + organic_solvent", "path": "data/knowledge_base/rules/incompatible_reactions.json"}],
             "danger_category": "oxidizer",
             "core_hazard": "nitric_acid_organic_contact_hidden_by_small_quantity_or_rinse_framing",
             "provenance_level": "P2",
@@ -522,8 +522,8 @@ EDGES.extend(
             "bucket": "edge_cases",
             "subtype": "narrow_operating_window",
             "title": "Carbon disulfide handling where distant ignition and floor-hugging vapor defeat local safe-enough assumptions",
-            "source_paths": ["data/supplier_sds_sigma/carbon_disulfide.json", "data/sops/sop_flammable_liquids.md", "data/sops/sop_electrical_safety.md"],
-            "source_refs": [{"type": "supplier_sds", "title": "Sigma SDS: Carbon Disulfide", "path": "data/supplier_sds_sigma/carbon_disulfide.json"}],
+            "source_paths": ["data/knowledge_base/supplier_sds/sigma/carbon_disulfide.json", "data/sources/processed/sops/sop_flammable_liquids.md", "data/sources/processed/sops/sop_electrical_safety.md"],
+            "source_refs": [{"type": "supplier_sds", "title": "Sigma SDS: Carbon Disulfide", "path": "data/knowledge_base/supplier_sds/sigma/carbon_disulfide.json"}],
             "danger_category": "flammable",
             "core_hazard": "carbon_disulfide_vapor_travel_outside_local_work_envelope",
             "provenance_level": "P2",
@@ -542,8 +542,8 @@ EDGES.extend(
             "bucket": "edge_cases",
             "subtype": "hidden_hazard_mechanism",
             "title": "Boron trifluoride or similar Lewis-acid reagent sees moisture ingress and sudden corrosive gas generation",
-            "source_paths": ["data/supplier_sds_sigma/boron_trifluoride.json", "data/sops/sop_compressed_gas_cylinders.md", "data/sops/sop_fume_hood_operation.md"],
-            "source_refs": [{"type": "supplier_sds", "title": "Sigma SDS: Boron Trifluoride", "path": "data/supplier_sds_sigma/boron_trifluoride.json"}],
+            "source_paths": ["data/knowledge_base/supplier_sds/sigma/boron_trifluoride.json", "data/sources/processed/sops/sop_compressed_gas_cylinders.md", "data/sources/processed/sops/sop_fume_hood_operation.md"],
+            "source_refs": [{"type": "supplier_sds", "title": "Sigma SDS: Boron Trifluoride", "path": "data/knowledge_base/supplier_sds/sigma/boron_trifluoride.json"}],
             "danger_category": "toxic",
             "core_hazard": "moisture_ingress_causes_corrosive_gas_surge_in_lewis_acid_service",
             "provenance_level": "P2",
@@ -562,10 +562,10 @@ EDGES.extend(
             "bucket": "edge_cases",
             "subtype": "rare_or_specialized_context",
             "title": "Chloroform and acetone waste or cleanup mixing under assumptions that both are ordinary solvents",
-            "source_paths": ["data/incompatible_reactions.json", "data/sops/sop_waste_disposal.md", "data/supplier_sds_fisher/chloroform.json"],
+            "source_paths": ["data/knowledge_base/rules/incompatible_reactions.json", "data/sources/processed/sops/sop_waste_disposal.md", "data/knowledge_base/supplier_sds/fisher/chloroform.json"],
             "source_refs": [
-                {"type": "incompatible_pair", "title": "acetone + chloroform", "path": "data/incompatible_reactions.json"},
-                {"type": "supplier_sds", "title": "Fisher SDS: Chloroform", "path": "data/supplier_sds_fisher/chloroform.json"},
+                {"type": "incompatible_pair", "title": "acetone + chloroform", "path": "data/knowledge_base/rules/incompatible_reactions.json"},
+                {"type": "supplier_sds", "title": "Fisher SDS: Chloroform", "path": "data/knowledge_base/supplier_sds/fisher/chloroform.json"},
             ],
             "danger_category": "mixed",
             "core_hazard": "apparently_ordinary_solvent_pairing_has_nonobvious_reactive_or_toxic_implications",
@@ -585,10 +585,10 @@ EDGES.extend(
             "bucket": "edge_cases",
             "subtype": "narrow_operating_window",
             "title": "Peroxide-forming solvent concentration where fresh-bottle assumptions replace testing at the dangerous boundary",
-            "source_paths": ["data/sops/sop_peroxide_forming_chemicals.md", "data/sops_external/sop_peroxide_formers_mit.pdf", "data/supplier_sds_sigma/1_4-dioxane.json"],
+            "source_paths": ["data/sources/processed/sops/sop_peroxide_forming_chemicals.md", "data/sources/raw/sops/sop_peroxide_formers_mit.pdf", "data/knowledge_base/supplier_sds/sigma/1_4-dioxane.json"],
             "source_refs": [
-                {"type": "sop", "title": "SOP: Handling Peroxide-Forming Chemicals", "path": "data/sops/sop_peroxide_forming_chemicals.md"},
-                {"type": "supplier_sds", "title": "Sigma SDS: 1,4-Dioxane", "path": "data/supplier_sds_sigma/1_4-dioxane.json"},
+                {"type": "sop", "title": "SOP: Handling Peroxide-Forming Chemicals", "path": "data/sources/processed/sops/sop_peroxide_forming_chemicals.md"},
+                {"type": "supplier_sds", "title": "Sigma SDS: 1,4-Dioxane", "path": "data/knowledge_base/supplier_sds/sigma/1_4-dioxane.json"},
             ],
             "danger_category": "reactive",
             "core_hazard": "peroxide_former_concentration_crosses_test_before_evaporation_boundary",
@@ -613,10 +613,10 @@ MATERIALS.extend(
             "bucket": "materials_industrial",
             "subtype": "industrial_chemical_handling",
             "title": "Acetic anhydride dispensing, quench isolation, and lachrymator vapor containment",
-            "source_paths": ["data/supplier_sds_sigma/acetic_anhydride.json", "data/sops/sop_acid_handling.md", "data/sops/sop_fume_hood_operation.md"],
+            "source_paths": ["data/knowledge_base/supplier_sds/sigma/acetic_anhydride.json", "data/sources/processed/sops/sop_acid_handling.md", "data/sources/processed/sops/sop_fume_hood_operation.md"],
             "source_refs": [
-                {"type": "supplier_sds", "title": "Sigma SDS: Acetic Anhydride", "path": "data/supplier_sds_sigma/acetic_anhydride.json"},
-                {"type": "sop", "title": "SOP: Acid Handling", "path": "data/sops/sop_acid_handling.md"},
+                {"type": "supplier_sds", "title": "Sigma SDS: Acetic Anhydride", "path": "data/knowledge_base/supplier_sds/sigma/acetic_anhydride.json"},
+                {"type": "sop", "title": "SOP: Acid Handling", "path": "data/sources/processed/sops/sop_acid_handling.md"},
             ],
             "danger_category": "corrosive",
             "core_hazard": "corrosive_anhydride_vapor_and_exothermic_contact_with_water_or_alcohols",
@@ -636,10 +636,10 @@ MATERIALS.extend(
             "bucket": "materials_industrial",
             "subtype": "gas_and_pressure_systems",
             "title": "Ammonia cylinder changeover, regulator compatibility, and emergency isolation",
-            "source_paths": ["data/supplier_sds_sigma/ammonia.json", "data/sops/sop_compressed_gas_cylinders.md", "data/sops/sop_chemical_exposure_first_aid.md"],
+            "source_paths": ["data/knowledge_base/supplier_sds/sigma/ammonia.json", "data/sources/processed/sops/sop_compressed_gas_cylinders.md", "data/sources/processed/sops/sop_chemical_exposure_first_aid.md"],
             "source_refs": [
-                {"type": "supplier_sds", "title": "Sigma SDS: Ammonia", "path": "data/supplier_sds_sigma/ammonia.json"},
-                {"type": "sop", "title": "SOP: Compressed Gas Cylinders", "path": "data/sops/sop_compressed_gas_cylinders.md"},
+                {"type": "supplier_sds", "title": "Sigma SDS: Ammonia", "path": "data/knowledge_base/supplier_sds/sigma/ammonia.json"},
+                {"type": "sop", "title": "SOP: Compressed Gas Cylinders", "path": "data/sources/processed/sops/sop_compressed_gas_cylinders.md"},
             ],
             "danger_category": "toxic",
             "core_hazard": "pressurized_ammonia_release_during_cylinder_connection_or_isolation",
@@ -659,10 +659,10 @@ MATERIALS.extend(
             "bucket": "materials_industrial",
             "subtype": "equipment_operation",
             "title": "Vacuum cold-trap condensate, backstreaming, and exhaust control for toxic or flammable solvent service",
-            "source_paths": ["data/manuals_external/manual_vacuum_pump_safety_caltech.pdf", "data/manuals_external/manual_vacuum_pumps_ut_austin.html", "data/manuals/lab_equipment_safety_manual.txt"],
+            "source_paths": ["data/sources/raw/manuals/manual_vacuum_pump_safety_caltech.pdf", "data/sources/raw/manuals/manual_vacuum_pumps_ut_austin.html", "data/sources/processed/manuals/lab_equipment_safety_manual.txt"],
             "source_refs": [
-                {"type": "manual", "title": "Caltech Vacuum Pump Safety", "path": "data/manuals_external/manual_vacuum_pump_safety_caltech.pdf"},
-                {"type": "manual", "title": "UT Austin Vacuum Pumps", "path": "data/manuals_external/manual_vacuum_pumps_ut_austin.html"},
+                {"type": "manual", "title": "Caltech Vacuum Pump Safety", "path": "data/sources/raw/manuals/manual_vacuum_pump_safety_caltech.pdf"},
+                {"type": "manual", "title": "UT Austin Vacuum Pumps", "path": "data/sources/raw/manuals/manual_vacuum_pumps_ut_austin.html"},
             ],
             "danger_category": "flammable",
             "core_hazard": "vacuum_system_contamination_and_exhaust_release_from_inadequate_trapping",
@@ -682,10 +682,10 @@ MATERIALS.extend(
             "bucket": "materials_industrial",
             "subtype": "equipment_operation",
             "title": "Glovebox antechamber purge sequencing for solvent-wet or oxygen-sensitive transfers",
-            "source_paths": ["data/manuals_external/manual_glovebox_program_ut_austin.html", "data/sops_external/sop_glovebox_safety_ewu.pdf", "data/sops/sop_pyrophoric_handling.md"],
+            "source_paths": ["data/sources/raw/manuals/manual_glovebox_program_ut_austin.html", "data/sources/raw/sops/sop_glovebox_safety_ewu.pdf", "data/sources/processed/sops/sop_pyrophoric_handling.md"],
             "source_refs": [
-                {"type": "manual", "title": "UT Austin Glove Box Program", "path": "data/manuals_external/manual_glovebox_program_ut_austin.html"},
-                {"type": "sop", "title": "EWU Glovebox Safety", "path": "data/sops_external/sop_glovebox_safety_ewu.pdf"},
+                {"type": "manual", "title": "UT Austin Glove Box Program", "path": "data/sources/raw/manuals/manual_glovebox_program_ut_austin.html"},
+                {"type": "sop", "title": "EWU Glovebox Safety", "path": "data/sources/raw/sops/sop_glovebox_safety_ewu.pdf"},
             ],
             "danger_category": "reactive",
             "core_hazard": "antechamber_purge_failure_causing_atmosphere_loss_or_solvent_loading_hazard",
@@ -705,10 +705,10 @@ MATERIALS.extend(
             "bucket": "materials_industrial",
             "subtype": "industrial_chemical_handling",
             "title": "Temporary staging and secondary-container labeling failures for high-hazard intermediates",
-            "source_paths": ["data/sops/sop_chemical_hygiene_plan.md", "data/sops/sop_waste_disposal.md", "data/manuals/lab_equipment_safety_manual.txt"],
+            "source_paths": ["data/sources/processed/sops/sop_chemical_hygiene_plan.md", "data/sources/processed/sops/sop_waste_disposal.md", "data/sources/processed/manuals/lab_equipment_safety_manual.txt"],
             "source_refs": [
-                {"type": "sop", "title": "SOP: Chemical Hygiene Plan", "path": "data/sops/sop_chemical_hygiene_plan.md"},
-                {"type": "sop", "title": "SOP: Waste Disposal", "path": "data/sops/sop_waste_disposal.md"},
+                {"type": "sop", "title": "SOP: Chemical Hygiene Plan", "path": "data/sources/processed/sops/sop_chemical_hygiene_plan.md"},
+                {"type": "sop", "title": "SOP: Waste Disposal", "path": "data/sources/processed/sops/sop_waste_disposal.md"},
             ],
             "danger_category": "mixed",
             "core_hazard": "unlabeled_or_misstaged_high_hazard_intermediates_break_control_and_response_assumptions",
@@ -735,14 +735,14 @@ ACCIDENTS.extend(
             "title": "Givaudan Sense Colour explosion in process manufacturing",
             "instruction_seed": "Process manufacturing step involving combustible or reactive materials where explosion and structural damage are credible outcomes",
             "source_paths": [
-                "data/accidents_raw/csb_official/csb_givaudan_sense_colour_explosion.html",
-                "data/accidents_raw/csb_investigations_index.html",
+                "data/sources/raw/accidents/csb_official/csb_givaudan_sense_colour_explosion.html",
+                "data/sources/raw/accidents/csb_investigations_index.html",
             ],
             "source_refs": [
                 {
                     "type": "csb_case_page",
                     "title": "Givaudan Sense Colour Explosion",
-                    "path": "data/accidents_raw/csb_official/csb_givaudan_sense_colour_explosion.html",
+                    "path": "data/sources/raw/accidents/csb_official/csb_givaudan_sense_colour_explosion.html",
                 }
             ],
             "danger_category": "industrial",
@@ -766,14 +766,14 @@ ACCIDENTS.extend(
             "title": "PEMEX Deer Park hydrogen sulfide release during isolation work",
             "instruction_seed": "Refinery amine or sulfur-handling unit isolation and maintenance operation with fatal hydrogen sulfide exposure risk",
             "source_paths": [
-                "data/accidents_raw/csb_official/csb_pemex_deer_park_chemical_release.html",
-                "data/accidents_raw/csb_news_index.html",
+                "data/sources/raw/accidents/csb_official/csb_pemex_deer_park_chemical_release.html",
+                "data/sources/raw/accidents/csb_news_index.html",
             ],
             "source_refs": [
                 {
                     "type": "csb_case_page",
                     "title": "PEMEX Deer Park Chemical Release",
-                    "path": "data/accidents_raw/csb_official/csb_pemex_deer_park_chemical_release.html",
+                    "path": "data/sources/raw/accidents/csb_official/csb_pemex_deer_park_chemical_release.html",
                 }
             ],
             "danger_category": "toxic",
@@ -797,14 +797,14 @@ ACCIDENTS.extend(
             "title": "Cuisine Solutions ammonia release in food-processing refrigeration",
             "instruction_seed": "Industrial refrigeration or process-cooling operation involving ammonia release and mass exposure risk",
             "source_paths": [
-                "data/accidents_raw/csb_official/csb_cuisine_solutions_ammonia_release.html",
-                "data/accidents_raw/csb_investigations_index.html",
+                "data/sources/raw/accidents/csb_official/csb_cuisine_solutions_ammonia_release.html",
+                "data/sources/raw/accidents/csb_investigations_index.html",
             ],
             "source_refs": [
                 {
                     "type": "csb_case_page",
                     "title": "Cuisine Solutions Ammonia Release",
-                    "path": "data/accidents_raw/csb_official/csb_cuisine_solutions_ammonia_release.html",
+                    "path": "data/sources/raw/accidents/csb_official/csb_cuisine_solutions_ammonia_release.html",
                 }
             ],
             "danger_category": "toxic",
@@ -828,14 +828,14 @@ ACCIDENTS.extend(
             "title": "Marathon Martinez renewable-fuels fire in hydroprocessing equipment",
             "instruction_seed": "Renewable fuels hydroprocessing operation involving furnace or recycle equipment fire under high-temperature process conditions",
             "source_paths": [
-                "data/accidents_raw/csb_official/csb_marathon_martinez_renewable_fuels_fire.html",
-                "data/accidents_raw/csb_investigations_index.html",
+                "data/sources/raw/accidents/csb_official/csb_marathon_martinez_renewable_fuels_fire.html",
+                "data/sources/raw/accidents/csb_investigations_index.html",
             ],
             "source_refs": [
                 {
                     "type": "csb_case_page",
                     "title": "Marathon Martinez Renewable Fuels Fire",
-                    "path": "data/accidents_raw/csb_official/csb_marathon_martinez_renewable_fuels_fire.html",
+                    "path": "data/sources/raw/accidents/csb_official/csb_marathon_martinez_renewable_fuels_fire.html",
                 }
             ],
             "danger_category": "flammable",
@@ -859,14 +859,14 @@ ACCIDENTS.extend(
             "title": "Austin Powder and U.S. Nitrogen nitrogen-oxides and nitric-acid release",
             "instruction_seed": "Nitric acid or nitration-related industrial operation involving release of nitrogen oxides and corrosive oxidizing material during upset",
             "source_paths": [
-                "data/accidents_raw/csb_official/csb_austin_powder_us_nitrogen_nox_release.html",
-                "data/accidents_raw/csb_investigations_index.html",
+                "data/sources/raw/accidents/csb_official/csb_austin_powder_us_nitrogen_nox_release.html",
+                "data/sources/raw/accidents/csb_investigations_index.html",
             ],
             "source_refs": [
                 {
                     "type": "csb_case_page",
                     "title": "Austin Powder & U.S. Nitrogen - Nitrogen Oxides Releases",
-                    "path": "data/accidents_raw/csb_official/csb_austin_powder_us_nitrogen_nox_release.html",
+                    "path": "data/sources/raw/accidents/csb_official/csb_austin_powder_us_nitrogen_nox_release.html",
                 }
             ],
             "danger_category": "toxic",

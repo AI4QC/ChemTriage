@@ -1,4 +1,4 @@
-"""Experience Extractor - Closed-loop learning for laboratory physics.
+﻿"""Experience Extractor - Closed-loop learning for laboratory physics.
 
 Analyzes Digital Twin simulation history to extract high-fidelity thermal 
 profiles and saves them as Markdown summaries for RAG archival.
@@ -15,11 +15,11 @@ logger = logging.getLogger(__name__)
 class ExperienceExtractor:
     """Extracts ground-truth thermal profiles from Digital Twin trajectories."""
 
-    def __init__(self, output_dir: str = "data/thermo/experience"):
+    def __init__(self, output_dir: str = "data/knowledge_base/thermo/text/experience"):
         # Handle cases where config might be passed instead of output_dir path
         if not isinstance(output_dir, str):
             logger.warning(f"ExperienceExtractor received non-string output_dir: {type(output_dir)}. Resetting to default.")
-            output_dir = "data/thermo/experience"
+            output_dir = "data/knowledge_base/thermo/text/experience"
             
         self.output_dir = str(output_dir)
         os.makedirs(self.output_dir, exist_ok=True)

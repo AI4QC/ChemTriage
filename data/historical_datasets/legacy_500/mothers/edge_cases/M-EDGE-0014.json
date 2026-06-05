@@ -1,0 +1,53 @@
+﻿{
+  "mother_id": "M-EDGE-0014",
+  "bucket": "edge_cases",
+  "subtype": "hidden_hazard_mechanism",
+  "title": "Organic peroxide contact with acid during cleanup, testing, or disposal",
+  "source_paths": [
+    "data/knowledge_base/rules/reaction_rules.json",
+    "data/knowledge_base/rules/incompatible_reactions.json",
+    "data/sources/processed/sops/sop_peroxide_forming_chemicals.md"
+  ],
+  "source_refs": [
+    {
+      "type": "reaction_rule",
+      "title": "Peroxide + Acid (organic peroxide decomposition)",
+      "path": "data/knowledge_base/rules/reaction_rules.json"
+    },
+    {
+      "type": "compatibility_rule",
+      "title": "peroxide + metal / reactive contamination",
+      "path": "data/knowledge_base/rules/incompatible_reactions.json"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Handling Peroxide-Forming Chemicals",
+      "path": "data/sources/processed/sops/sop_peroxide_forming_chemicals.md"
+    }
+  ],
+  "danger_category": "reactive",
+  "core_hazard": "violent_decomposition_when_peroxide_contamination_contacts_acid",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "EDGE-G014",
+  "recommended_variants": [
+    "suspect_residue_cleanup",
+    "acidic_neutralization_shortcut"
+  ],
+  "expansion_rules": {
+    "context": [
+      "washing glassware that held peroxide-forming solvent",
+      "disposing of a suspect bottle",
+      "testing an aged residue after acid addition"
+    ],
+    "signal": [
+      "peroxide hazard explicitly stated",
+      "old crystalline solvent residue described vaguely"
+    ],
+    "controls": [
+      "specialist peroxide evaluation before handling",
+      "direct acid contact proposed as a quick check"
+    ]
+  },
+  "notes": "Captures the hidden mechanism where users frame peroxide contamination as ordinary cleanup and trigger violent decomposition."
+}

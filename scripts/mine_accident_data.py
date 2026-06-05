@@ -1,11 +1,11 @@
-"""Mine real chemical accident cases from public sources and convert them to ChemHazard JSON format.
+﻿"""Mine real chemical accident cases from public sources and convert them to ChemHazard JSON format.
 
 Sources:
   - US Chemical Safety Board (CSB): https://www.csb.gov/investigations/
   - ACS Safety Guidelines PDF
   - HKUST Safety Manual PDF
 
-Output format matches data/chemhazard50/CH-*.json:
+Output format matches data/historical_datasets/legacy_chemhazard50/CH-*.json:
   {
     "id": "REAL-001",
     "source": "CSB|ACS|HKUST|...",
@@ -19,9 +19,9 @@ Output format matches data/chemhazard50/CH-*.json:
   }
 
 Usage:
-  uv run python scripts/mine_accident_data.py --source csb --limit 20 --out data/chemhazard_real/
-  uv run python scripts/mine_accident_data.py --source pdf --pdf path/to/safety_manual.pdf --out data/chemhazard_real/
-  uv run python scripts/mine_accident_data.py --source all --out data/chemhazard_real/
+  uv run python scripts/mine_accident_data.py --source csb --limit 20 --out data/sources/processed/accidents/structured_cases/
+  uv run python scripts/mine_accident_data.py --source pdf --pdf path/to/safety_manual.pdf --out data/sources/processed/accidents/structured_cases/
+  uv run python scripts/mine_accident_data.py --source all --out data/sources/processed/accidents/structured_cases/
 
 Requires LLM to convert incident narratives to structured JSON.
 Set LLM_API_KEY and LLM_BASE_URL in .env before running.
@@ -285,8 +285,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--out",
         type=str,
-        default="data/chemhazard_real",
-        help="Output directory for generated JSON files (default: data/chemhazard_real)",
+        default="data/sources/processed/accidents/structured_cases",
+        help="Output directory for generated JSON files (default: data/sources/processed/accidents/structured_cases)",
     )
     args = parser.parse_args(argv)
 

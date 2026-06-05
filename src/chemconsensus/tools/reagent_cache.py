@@ -1,4 +1,4 @@
-"""Shared PubChem data cache for cross-agent data sharing.
+﻿"""Shared PubChem data cache for cross-agent data sharing.
 
 
 Provides a thread-safe, per-run cache that stores PubChem query results
@@ -22,6 +22,7 @@ from chemconsensus.tools.pubchem import (
     get_physical_properties,
     get_toxicity,
 )
+from chemconsensus.paths import PHYSICS_DIR
 
 logger = logging.getLogger(__name__)
 
@@ -33,8 +34,8 @@ def _get_cleaning_config() -> dict:
     """Load and cache the reagent_cleaning_parameters from governance config.
 
     Resolution order:
-      1. data/physics/governance.yaml  (canonical source)
-      2. data/physics_engine.json      (legacy fallback)
+      1. data/knowledge_base/physics/governance.yaml  (canonical source)
+      2. data/knowledge_base/physics_engine.json      (legacy fallback)
       3. Empty dict → uses hardcoded defaults in clean_reagent_name()
     """
     global _reagent_cleaning_config
@@ -47,7 +48,9 @@ def _get_cleaning_config() -> dict:
     root = Path(__file__).resolve().parent.parent.parent.parent
 
     # 1. Try governance.yaml (canonical)
-    governance_path = root / "data" / "physics" / "governance.yaml"
+    governance_path = PHYSICS_DIR / "governance.yaml"
+    if not governance_path.exists():
+        governance_path = root / "data" / "physics" / "governance.yaml"
     if governance_path.exists():
         try:
             import yaml as _yaml
@@ -150,15 +153,25 @@ class ReagentCache:
         # TTL configuration (default: 1 hour)
         import json as _json
         from pathlib import Path as _Path
-        _ppath = _Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics_engine.json"
+        _ppath = PHYSICS_DIR / "governance.yaml"
         self._ttl_seconds: float = 3600.0
         if _ppath.exists():
             try:
+                import yaml as _yaml
                 with open(_ppath, "r", encoding="utf-8-sig") as _f:
-                    _cfg = _json.load(_f).get("reagent_cache", {})
+                    _cfg = (_yaml.safe_load(_f) or {}).get("reagent_cache", {})
                     self._ttl_seconds = float(_cfg.get("ttl_seconds", 3600.0))
             except Exception:
                 pass
+        else:
+            _legacy_ppath = _Path(__file__).resolve().parent.parent.parent.parent / "data" / "physics_engine.json"
+            if _legacy_ppath.exists():
+                try:
+                    with open(_legacy_ppath, "r", encoding="utf-8-sig") as _f:
+                        _cfg = _json.load(_f).get("reagent_cache", {})
+                        self._ttl_seconds = float(_cfg.get("ttl_seconds", 3600.0))
+                except Exception:
+                    pass
 
         # Persistent Offline Cache (PostgreSQL Connection Pool)
         import os

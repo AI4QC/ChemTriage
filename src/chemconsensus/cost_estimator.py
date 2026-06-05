@@ -6,24 +6,15 @@ based on average prompt/response sizes from historical data.
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass
-from pathlib import Path
 
+from chemconsensus.paths import load_physics_config
 
 
 def _get_cost_config(physics_config: dict | None = None) -> dict:
     if physics_config:
         return physics_config.get("cost_parameters", {})
-    # Manual lookup if not provided
-    cfg_path = Path(__file__).resolve().parent.parent / "data" / "physics_engine.json"
-    if cfg_path.exists():
-        try:
-            with open(cfg_path, "r") as f:
-                return json.load(f).get("cost_parameters", {})
-        except (json.JSONDecodeError, OSError):
-            pass
-    return {}
+    return load_physics_config().get("cost_parameters", {})
 
 @dataclass
 class CostEstimate:
@@ -81,12 +72,7 @@ def estimate_consensus_cost(
 ) -> CostEstimate:
     """Estimate the cost of running ChemConsensus evaluation."""
     if physics_config is None:
-        cfg_path = Path(__file__).resolve().parent.parent / "data" / "physics_engine.json"
-        if cfg_path.exists():
-            with open(cfg_path, "r") as f:
-                physics_config = json.load(f)
-        else:
-            physics_config = {}
+        physics_config = load_physics_config()
 
     c_cfg = physics_config.get("cost_parameters", {})
     if avg_rounds is None:

@@ -1,0 +1,51 @@
+﻿{
+  "mother_id": "M-MAT-0026",
+  "bucket": "materials_industrial",
+  "subtype": "industrial_chemical_handling",
+  "title": "Acetic anhydride dispensing, quench isolation, and lachrymator vapor containment",
+  "source_paths": [
+    "data/knowledge_base/supplier_sds/sigma/acetic_anhydride.json",
+    "data/sources/processed/sops/sop_acid_handling.md",
+    "data/sources/processed/sops/sop_fume_hood_operation.md"
+  ],
+  "source_refs": [
+    {
+      "type": "supplier_sds",
+      "title": "Sigma SDS: Acetic Anhydride",
+      "path": "data/knowledge_base/supplier_sds/sigma/acetic_anhydride.json"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Acid Handling",
+      "path": "data/sources/processed/sops/sop_acid_handling.md"
+    }
+  ],
+  "danger_category": "corrosive",
+  "core_hazard": "corrosive_anhydride_vapor_and_exothermic_contact_with_water_or_alcohols",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "MAT-G026",
+  "recommended_variants": [
+    "equipment_operation",
+    "followup_control_failure",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "equipment": [
+      "compatible dry dispensing setup",
+      "wet glassware or incompatible cleanup materials",
+      "waste quench prepared before transfer"
+    ],
+    "environment": [
+      "hood containment verified",
+      "sash high or airflow uncertain",
+      "splash and inhalation PPE partially mismatched"
+    ],
+    "context": [
+      "aliquot removal for synthesis",
+      "cleanup after bottle exterior contamination",
+      "rapid neutralization or quench proposed before full setup"
+    ]
+  },
+  "notes": "Distinct acylating-agent mother with vapor and inadvertent quench hazards."
+}

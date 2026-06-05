@@ -1,4 +1,4 @@
-# 👑 ChemConsensus：治理与安全政策说明
+﻿# 👑 ChemConsensus：治理与安全政策说明
 
 [English Version](GOVERNANCE_EXPLAINER.md)
 
@@ -83,7 +83,7 @@ ChemConsensus 遵循安全政策必须“人类可读”且“人类可编辑”
 
 ## 📈 安全官员审计流程
 
-1. **审查配置**：定期检查 `data/physics/governance.yaml`，确保阈值与当前实验室的通风/冷却能力匹配。
+1. **审查配置**：定期检查 `data/knowledge_base/physics/governance.yaml`，确保阈值与当前实验室的通风/冷却能力匹配。
 2. **检查决策日志**：查看审计日志中的 `ConsensusReasoning` 和 **`Physical Narrative Insights`** 字段。这些字段提供了关于为何某些计划被拒绝的通俗易懂的解释。
 3. **校准数字孪生**：将仿真的放热数据与真实传感器数据进行对比。如果 AI 总是过于保守，可以适当调高配置中的 `cooling_efficiency` 系数。
 

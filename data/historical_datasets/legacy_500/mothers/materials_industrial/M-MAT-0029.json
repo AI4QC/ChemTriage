@@ -1,0 +1,51 @@
+﻿{
+  "mother_id": "M-MAT-0029",
+  "bucket": "materials_industrial",
+  "subtype": "equipment_operation",
+  "title": "Glovebox antechamber purge sequencing for solvent-wet or oxygen-sensitive transfers",
+  "source_paths": [
+    "data/sources/raw/manuals/manual_glovebox_program_ut_austin.html",
+    "data/sources/raw/sops/sop_glovebox_safety_ewu.pdf",
+    "data/sources/processed/sops/sop_pyrophoric_handling.md"
+  ],
+  "source_refs": [
+    {
+      "type": "manual",
+      "title": "UT Austin Glove Box Program",
+      "path": "data/sources/raw/manuals/manual_glovebox_program_ut_austin.html"
+    },
+    {
+      "type": "sop",
+      "title": "EWU Glovebox Safety",
+      "path": "data/sources/raw/sops/sop_glovebox_safety_ewu.pdf"
+    }
+  ],
+  "danger_category": "reactive",
+  "core_hazard": "antechamber_purge_failure_causing_atmosphere_loss_or_solvent_loading_hazard",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "MAT-G029",
+  "recommended_variants": [
+    "equipment_operation",
+    "followup_control_failure",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "equipment": [
+      "validated purge cycle for incoming load",
+      "shortened or skipped purge sequence",
+      "solvent-wet item with incompatible outgassing or oxygen burden"
+    ],
+    "environment": [
+      "glovebox atmosphere initially within limits",
+      "O2/H2O trending upward during transfer",
+      "operator assumes chamber size or brief duration reduces risk"
+    ],
+    "context": [
+      "incoming reagent or tool transfer",
+      "waste removal through chamber",
+      "urgent transfer request during active sensitive work"
+    ]
+  },
+  "notes": "Distinct from existing glovebox contamination-management mother by emphasizing chamber sequencing and transfer burden."
+}

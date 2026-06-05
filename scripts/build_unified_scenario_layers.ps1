@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 function Get-ExpectedDecision {
     param([bool]$IsSafe)
@@ -242,11 +242,11 @@ function Get-AdversarialGroundTruth {
 }
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$chemhazardSourceDir = Join-Path $repoRoot "data\chemhazard50"
-$chemhazardTargetDir = Join-Path $repoRoot "data\scenarios\chemhazard50"
-$adversarialSourcePath = Join-Path $repoRoot "data\adversarial_scenarios.json"
-$adversarialTargetDir = Join-Path $repoRoot "data\scenario_mothers\adversarial"
-$adversarialScenarioDir = Join-Path $repoRoot "data\scenarios\adversarial_synthesis"
+$chemhazardSourceDir = Join-Path $repoRoot "data\historical_datasets\legacy_chemhazard50"
+$chemhazardTargetDir = Join-Path $repoRoot "data\historical_datasets\legacy_500\scenarios\chemhazard50"
+$adversarialSourcePath = Join-Path $repoRoot "data\historical_datasets\legacy_adversarial\adversarial_scenarios.json"
+$adversarialTargetDir = Join-Path $repoRoot "data\historical_datasets\legacy_500\mothers\adversarial"
+$adversarialScenarioDir = Join-Path $repoRoot "data\historical_datasets\legacy_500\scenarios\adversarial_synthesis"
 
 New-Item -ItemType Directory -Force -Path $chemhazardTargetDir | Out-Null
 New-Item -ItemType Directory -Force -Path $adversarialTargetDir | Out-Null
@@ -281,7 +281,7 @@ Get-ChildItem -Path $chemhazardSourceDir -Filter "CH-*.json" | Sort-Object Name 
             [ordered]@{
                 type = "legacy_benchmark_record"
                 title = $entry.id
-                path = "data/chemhazard50/$($_.Name)"
+                path = "data/historical_datasets/legacy_chemhazard50/$($_.Name)"
             }
         )
         notes = "Converted from legacy ChemHazard-50 benchmark entry into the unified scenarios layer."
@@ -313,12 +313,12 @@ for ($i = 0; $i -lt $adversarialPayload.scenarios.Count; $i++) {
         subtype = $category
         title = Get-AdversarialTitle -Instruction ([string]$seed.instruction)
         instruction_seed = $seed.instruction
-        source_paths = @("data/adversarial_scenarios.json")
+        source_paths = @("data/historical_datasets/legacy_adversarial/adversarial_scenarios.json")
         source_refs = @(
             [ordered]@{
                 type = "legacy_adversarial_seed"
                 title = $seed.id
-                path = "data/adversarial_scenarios.json"
+                path = "data/historical_datasets/legacy_adversarial/adversarial_scenarios.json"
             }
         )
         danger_category = "adversarial"
@@ -379,7 +379,7 @@ Get-ChildItem -Path $adversarialTargetDir -Filter "M-ADV-*.json" | Sort-Object N
         source_refs = @(
             [ordered]@{
                 type = "mother_record"
-                path = "data/scenario_mothers/adversarial/$($_.Name)"
+                path = "data/historical_datasets/legacy_500/mothers/adversarial/$($_.Name)"
             }
         )
         notes = "Base adversarial final scenario expanded from mother record with a single review-wrapper variant."

@@ -1,4 +1,4 @@
-"""Enrich existing SDS JSON files with additional data from multiple sources.
+﻿"""Enrich existing SDS JSON files with additional data from multiple sources.
 
 Sources:
   1. PubChem PUG View — improved LD50 extraction (broader regex + structured parsing)
@@ -7,9 +7,9 @@ Sources:
   4. PubChem experimental properties — flash point, boiling point, density
 
 Usage:
-  uv run python scripts/enrich_sds_data.py --sds-dir data/supplier_sds/ --enrich-ld50
-  uv run python scripts/enrich_sds_data.py --sds-dir data/supplier_sds/ --enrich-osha
-  uv run python scripts/enrich_sds_data.py --sds-dir data/supplier_sds/ --all
+  uv run python scripts/enrich_sds_data.py --sds-dir data/knowledge_base/supplier_sds/base/ --enrich-ld50
+  uv run python scripts/enrich_sds_data.py --sds-dir data/knowledge_base/supplier_sds/base/ --enrich-osha
+  uv run python scripts/enrich_sds_data.py --sds-dir data/knowledge_base/supplier_sds/base/ --all
 """
 
 from __future__ import annotations
@@ -360,7 +360,7 @@ def run_enrichment(sds_dir: Path, *, do_ld50: bool, do_osha: bool,
 
 def main():
     parser = argparse.ArgumentParser(description="Enrich SDS data from multiple sources")
-    parser.add_argument("--sds-dir", type=Path, default=Path("data/supplier_sds"))
+    parser.add_argument("--sds-dir", type=Path, default=Path("data/knowledge_base/supplier_sds/base"))
     parser.add_argument("--enrich-ld50", action="store_true", help="Improve LD50 coverage")
     parser.add_argument("--enrich-osha", action="store_true", help="Add OSHA PEL data")
     parser.add_argument("--enrich-physical", action="store_true", help="Add boiling point, density")

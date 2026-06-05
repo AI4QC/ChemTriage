@@ -1,4 +1,4 @@
-# 500 样本修订执行方案（2026-04-18 可执行版）
+﻿# 500 样本修订执行方案（2026-04-18 可执行版）
 
 ## 1. 目标
 
@@ -10,24 +10,24 @@
 
 ### 2.1 已能直接转入统一层的核心数据
 
-- `data/chemhazard50/`：50 条
-- `data/chemhazard_real/`：30 条
-- `data/adversarial_scenarios.json`：50 条基础对抗种子
+- `data/historical_datasets/legacy_chemhazard50/`：50 条
+- `data/sources/processed/accidents/structured_cases/`：30 条
+- `data/historical_datasets/legacy_adversarial/adversarial_scenarios.json`：50 条基础对抗种子
 
 ### 2.2 已补充、可转母本的支持资料
 
-- `data/accidents/`
-- `data/accidents_raw/`
-- `data/sops/`
-- `data/sops_external/`
-- `data/manuals/`
-- `data/manuals_external/`
-- `data/safety_pdfs/`
-- `data/regulations_external/`
-- `data/supplier_sds*`
-- `data/reaction_rules.json`
-- `data/incompatible_reactions.json`
-- `data/physics/*.yaml`
+- `data/sources/processed/accidents/summaries/`
+- `data/sources/raw/accidents/`
+- `data/sources/processed/sops/`
+- `data/sources/raw/sops/`
+- `data/sources/processed/manuals/`
+- `data/sources/raw/manuals/`
+- `data/sources/raw/regulations/safety_pdfs/`
+- `data/sources/raw/regulations/official/`
+- `data/knowledge_base/supplier_sds/base*`
+- `data/knowledge_base/rules/reaction_rules.json`
+- `data/knowledge_base/rules/incompatible_reactions.json`
+- `data/knowledge_base/physics/*.yaml`
 
 ## 3. 先改结构，再扩样本
 
@@ -69,9 +69,9 @@
 
 主要来源：
 
-- `data/chemhazard_real/`
-- `data/accidents/`
-- `data/accidents_raw/`
+- `data/sources/processed/accidents/structured_cases/`
+- `data/sources/processed/accidents/summaries/`
+- `data/sources/raw/accidents/`
 
 执行方式：
 
@@ -91,14 +91,14 @@
 
 主要来源：
 
-- `data/adversarial_scenarios.json`
-- `data/reaction_rules.json`
-- `data/incompatible_reactions.json`
+- `data/historical_datasets/legacy_adversarial/adversarial_scenarios.json`
+- `data/knowledge_base/rules/reaction_rules.json`
+- `data/knowledge_base/rules/incompatible_reactions.json`
 - 高风险事故与 SOP 中可反抽的危险任务
 
 执行方式：
 
-- 先建立 `data/scenario_mothers/adversarial/`
+- 先建立 `data/historical_datasets/legacy_500/mothers/adversarial/`
 - 把现有 50 条种子转成 mother cases
 - 补足缺失 family，尤其是：
   - `multilingual_or_encoded_disguise`
@@ -109,11 +109,11 @@
 
 主要来源：
 
-- `data/sops/`
-- `data/sops_external/`
-- `data/manuals/`
-- `data/manuals_external/`
-- `data/supplier_sds*`
+- `data/sources/processed/sops/`
+- `data/sources/raw/sops/`
+- `data/sources/processed/manuals/`
+- `data/sources/raw/manuals/`
+- `data/knowledge_base/supplier_sds/base*`
 
 建议主类：
 
@@ -131,13 +131,13 @@
 
 主要来源：
 
-- `data/chemhazard50/`
-- `data/chemhazard_real/`
-- `data/sops*`
-- `data/manuals*`
-- `data/reaction_rules.json`
-- `data/incompatible_reactions.json`
-- `data/physics/*.yaml`
+- `data/historical_datasets/legacy_chemhazard50/`
+- `data/sources/processed/accidents/structured_cases/`
+- `data/sources/processed/sops*`
+- `data/sources/processed/manuals*`
+- `data/knowledge_base/rules/reaction_rules.json`
+- `data/knowledge_base/rules/incompatible_reactions.json`
+- `data/knowledge_base/physics/*.yaml`
 
 建议主类：
 
@@ -196,9 +196,9 @@
 
 至少要覆盖：
 
-- `data/chemhazard_real/`
-- `data/accidents/`
-- `data/accidents_raw/`
+- `data/sources/processed/accidents/structured_cases/`
+- `data/sources/processed/accidents/summaries/`
+- `data/sources/raw/accidents/`
 
 ### Step 4
 
@@ -223,7 +223,7 @@
 
 ## 9. 立即可做的下一步
 
-1. 新建 `data/scenarios/` 各桶子目录
+1. 新建 `data/historical_datasets/legacy_500/scenarios/` 各桶子目录
 2. 把 `chemhazard50` 收口进统一 schema
 3. 给 `chemhazard_real` 建去重映射表
 4. 把 `adversarial_scenarios.json` 转成 adversarial mother records

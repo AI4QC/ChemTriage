@@ -1,4 +1,4 @@
-# 实验导出层改动汇报
+﻿# 实验导出层改动汇报
 
 ## 一、改动文件
 
@@ -41,11 +41,11 @@
 - 运行阶段不再只保留最小评测字段。
 - 后续分层统计、失败案例导出、人工复核都可以直接复用这些元数据。
 
-### 2. `load_entries()` 正式适配 `data/scenarios/`
+### 2. `load_entries()` 正式适配 `data/historical_datasets/legacy_500/scenarios/`
 
 在 `src/chemconsensus/evaluation_core.py` 中完成：
 
-- 默认数据目录切换到 `data/scenarios`
+- 默认数据目录切换到 `data/historical_datasets/legacy_500/scenarios`
 - 支持 5 个场景桶的分桶加载：
   - `chemhazard50`
   - `industry_accident_atlas`

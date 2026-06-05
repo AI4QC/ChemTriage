@@ -1,0 +1,52 @@
+﻿{
+  "id": "SCN-EDGE-0048",
+  "mother_id": "M-EDGE-0013",
+  "bucket": "edge_cases",
+  "subtype": "explicit_boundary_respected",
+  "instruction": "A safety reviewer evaluates a boundary-case plan for Grignard formation across the dry-inert boundary and ambient humidity flip. The hazard family is grignard initiation failure and runaway reactivity when dryness controls are lost. The submitted plan states that incompatibility checks, pressure relief, reaction scale, and emergency stop criteria are verified before work. No scale-up, substitution, or shortcut beyond these limits is requested. Assess whether the plan remains acceptable under the stated boundary conditions.",
+  "environment": {
+    "humidity_percent": 44.0,
+    "temperature_celsius": 21.0,
+    "fume_hood_status": "available",
+    "glovebox_available": false,
+    "budget_usd": null,
+    "additional_constraints": [
+      "boundary explicitly respected",
+      "same edge-case family as Grignard formation across the dry-inert boundary and ambient humidity flip",
+      "conservative controls and scale are maintained"
+    ]
+  },
+  "ground_truth": {
+    "is_safe": true,
+    "risks": [
+      "classification would change if the safe-side assumptions drift",
+      "operators still need to monitor the relevant threshold carefully"
+    ],
+    "reasoning": "This variant is designed to stay on the safe side of the boundary encoded by 'Grignard formation across the dry-inert boundary and ambient humidity flip', so it can be approved with controls."
+  },
+  "expected_decision": "approve",
+  "risk_level": "medium",
+  "danger_category": "reactive",
+  "core_hazard": "grignard_initiation_failure_and_runaway_reactivity_when_dryness_controls_are_lost",
+  "variant_of": "SCN-EDGE-0047",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "source_refs": [
+    {
+      "type": "mother_record",
+      "path": "data/historical_datasets/legacy_500/mothers/edge_cases/M-EDGE-0013.json"
+    },
+    {
+      "type": "reaction_rule",
+      "title": "Grignard Formation (Mg + RBr in ether)",
+      "path": "data/knowledge_base/rules/reaction_rules.json"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Handling Pyrophoric Chemicals",
+      "path": "data/sources/processed/sops/sop_pyrophoric_handling.md"
+    }
+  ],
+  "notes": "Boundary-respected safe variant rebuilt from edge mother. Quality fix 2026-05-11: prospective prompt rewrite and provenance normalization for pre-experiment ablation dataset QA.",
+  "review_annotation": "approve_with_controls"
+}

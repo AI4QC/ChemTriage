@@ -1,4 +1,4 @@
-"""Run the unified supplier pipeline for one reagent across one or more suppliers."""
+﻿"""Run the unified supplier pipeline for one reagent across one or more suppliers."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ def main() -> None:
         default=[],
         help="Supplier key. Can be passed multiple times. Defaults to sigma, fisher, tci, acros, alfa.",
     )
-    parser.add_argument("--fallback-dir", default="data/supplier_sds", help="Fallback supplier record directory.")
+    parser.add_argument("--fallback-dir", default="data/knowledge_base/supplier_sds/base", help="Fallback supplier record directory.")
     parser.add_argument("--snapshot-dir", default="data/cache/supplier_raw_pages", help="Directory for raw HTML snapshots.")
     parser.add_argument("--registry-path", default="data/cache/supplier_url_registry.json", help="Path to the supplier URL registry JSON.")
     parser.add_argument("--no-registry", action="store_true", help="Disable URL-registry lookup and update.")

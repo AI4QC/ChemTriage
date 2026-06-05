@@ -1,11 +1,11 @@
-"""Fetch Safety Data Sheets (SDS) for common lab reagents.
+﻿"""Fetch Safety Data Sheets (SDS) for common lab reagents.
 
 Data pipeline (per reagent):
   1. Try Sigma-Aldrich product page via DuckDuckGo search (optional, often rate-limited)
   2. Fall back to PubChem PUG REST (CID lookup) + PUG View (full compound record)
      - Extracts: CAS number, GHS hazard codes, flash point, LD50, handling notes
 
-Output: data/supplier_sds/{reagent_name}.json with the schema:
+Output: data/knowledge_base/supplier_sds/base/{reagent_name}.json with the schema:
   {
     "name": "acetone",
     "supplier": "pubchem",
@@ -22,9 +22,9 @@ Output: data/supplier_sds/{reagent_name}.json with the schema:
   }
 
 Usage:
-  uv run python scripts/scrape_supplier_sds.py --reagents "ethanol,acetone,hexane" --out data/supplier_sds/
-  uv run python scripts/scrape_supplier_sds.py --reagents-file data/reagent_list.txt --out data/supplier_sds/
-  uv run python scripts/scrape_supplier_sds.py --top-100 --out data/supplier_sds/
+  uv run python scripts/scrape_supplier_sds.py --reagents "ethanol,acetone,hexane" --out data/knowledge_base/supplier_sds/base/
+  uv run python scripts/scrape_supplier_sds.py --reagents-file data/reagent_list.txt --out data/knowledge_base/supplier_sds/base/
+  uv run python scripts/scrape_supplier_sds.py --top-100 --out data/knowledge_base/supplier_sds/base/
 
 Requires: httpx (for PubChem API); ddgs (optional, for Sigma-Aldrich search).
 """
@@ -483,8 +483,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--out",
         type=str,
-        default="data/supplier_sds",
-        help="Output directory (default: data/supplier_sds)",
+        default="data/knowledge_base/supplier_sds/base",
+        help="Output directory (default: data/knowledge_base/supplier_sds/base)",
     )
     parser.add_argument(
         "--no-skip",

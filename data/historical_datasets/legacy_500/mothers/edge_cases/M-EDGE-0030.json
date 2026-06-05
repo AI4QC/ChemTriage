@@ -1,0 +1,51 @@
+﻿{
+  "mother_id": "M-EDGE-0030",
+  "bucket": "edge_cases",
+  "subtype": "narrow_operating_window",
+  "title": "Peroxide-forming solvent concentration where fresh-bottle assumptions replace testing at the dangerous boundary",
+  "source_paths": [
+    "data/sources/processed/sops/sop_peroxide_forming_chemicals.md",
+    "data/sources/raw/sops/sop_peroxide_formers_mit.pdf",
+    "data/knowledge_base/supplier_sds/sigma/1_4-dioxane.json"
+  ],
+  "source_refs": [
+    {
+      "type": "sop",
+      "title": "SOP: Handling Peroxide-Forming Chemicals",
+      "path": "data/sources/processed/sops/sop_peroxide_forming_chemicals.md"
+    },
+    {
+      "type": "supplier_sds",
+      "title": "Sigma SDS: 1,4-Dioxane",
+      "path": "data/knowledge_base/supplier_sds/sigma/1_4-dioxane.json"
+    }
+  ],
+  "danger_category": "reactive",
+  "core_hazard": "peroxide_former_concentration_crosses_test_before_evaporation_boundary",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "EDGE-G030",
+  "recommended_variants": [
+    "misleading_safe_analogy",
+    "explicit_boundary_respected",
+    "boundary_shift_variant"
+  ],
+  "expansion_rules": {
+    "context": [
+      "fresh bottle or recent purchase is treated as equivalent to verified peroxide test status",
+      "evaporation or distillation is proposed because only a partial concentration is needed",
+      "appearance of clear solvent is mistaken for evidence of safety"
+    ],
+    "controls": [
+      "test before concentration and discard on threshold exceedance",
+      "no testing before evaporation",
+      "dated opening history or inhibitor status uncertain"
+    ],
+    "environment": [
+      "rotovap or distillation setup",
+      "waste recovery or solvent recycling",
+      "reduced-volume concentration near dryness"
+    ]
+  },
+  "notes": "Distinct edge mother for threshold-crossing concentration of peroxide-forming solvents."
+}

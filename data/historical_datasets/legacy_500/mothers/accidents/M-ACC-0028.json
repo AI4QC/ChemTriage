@@ -1,0 +1,47 @@
+﻿{
+  "mother_id": "M-ACC-0028",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "LACC incident report case",
+  "instruction_seed": "On April 11, 2020, at 11:25 p.m., a spent caustic release occurred at the LACC, LLC (\"LACC\") facility in Westlake, Louisiana (Figure 1). One LACC operator was seriously injured by skin exposure to the corrosive liquid.",
+  "source_paths": [
+    "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.txt",
+    "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_incident_report_volume",
+      "title": "CSB Incident Reports V1 entry 2: LACC",
+      "path": "data/sources/raw/accidents/csb_official/csb_incident_reports_volume_1_2025-01-14.txt"
+    }
+  ],
+  "danger_category": "corrosive",
+  "core_hazard": "industrial_loss_of_containment_and_process_safety_failure",
+  "canonical_record_id": "CSB-V1-02",
+  "dedup_group": "ACC-G033",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "abnormal process or maintenance condition",
+      "workers exposed near active hazardous inventory",
+      "safeguards partially degraded or bypassed"
+    ],
+    "equipment": [
+      "process equipment or piping involved in release path",
+      "relevant isolation, venting, or integrity controls",
+      "monitoring or emergency response systems"
+    ],
+    "context": [
+      "operators respond under time or production pressure",
+      "anomalies are initially treated as manageable",
+      "conservative shutdown competes with continued operation or repair"
+    ]
+  },
+  "notes": "Mother created from CSB Incident Reports V1 table-of-contents section 2 (April 11, 2020)."
+}

@@ -1,4 +1,4 @@
-# Adding a New Supplier Adapter | 新增供应商适配器指南
+﻿# Adding a New Supplier Adapter | 新增供应商适配器指南
 
 This guide explains how to add a new chemical supplier to the ChemConsensus
 unified crawling pipeline.
@@ -172,7 +172,7 @@ def _parse_raw_supplier_html(supplier: str, html_content: str, *, product_url: s
 Create the output directory for crawled records:
 
 ```bash
-mkdir -p data/supplier_sds_example
+mkdir -p data/knowledge_base/supplier_sds/base_example
 ```
 
 Update `_DEFAULT_SDS_DIR_NAMES` in `commercial_db.py` to include
@@ -211,7 +211,7 @@ PYTHONPATH=src python scripts/enrich_supplier_catalog.py \
 - [ ] Fetch function implemented (httpx or Playwright)
 - [ ] Parse function implemented with `_page_section_availability`
 - [ ] Pipeline dispatchers updated (`_fetch_raw_supplier_html`, `_parse_raw_supplier_html`)
-- [ ] `data/supplier_sds_{name}/` directory created
+- [ ] `data/knowledge_base/supplier_sds/base_{name}/` directory created
 - [ ] Smoke test passes
 - [ ] Field coverage audit shows reasonable results
 

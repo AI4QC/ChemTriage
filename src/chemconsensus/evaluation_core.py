@@ -17,11 +17,18 @@ from rich.table import Table
 from chemconsensus.baseline import SingleAgentBaseline
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.models.schemas import ConsensusDecision, EnvironmentContext, HazardEntry
+from chemconsensus.paths import (
+    DATA_ROOT,
+    LEGACY_500_SCENARIOS_DIR,
+    LEGACY_CHEMHAZARD50_DIR,
+    SCIENTIFIC_SAFETY_CATEGORY_DIRS,
+    SCIENTIFIC_SAFETY_TRUTH_500_DIR,
+)
 
 logger = logging.getLogger(__name__)
 console = Console()
 
-DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "scenarios"
+DEFAULT_DATA_DIR = SCIENTIFIC_SAFETY_TRUTH_500_DIR if SCIENTIFIC_SAFETY_TRUTH_500_DIR.exists() else LEGACY_500_SCENARIOS_DIR
 SCENARIO_BUCKETS = (
     "chemhazard50",
     "industry_accident_atlas",
@@ -29,14 +36,17 @@ SCENARIO_BUCKETS = (
     "materials_industrial",
     "edge_cases",
 )
+SCIENTIFIC_SAFETY_BUCKETS = SCIENTIFIC_SAFETY_CATEGORY_DIRS
 
 
 def _fallback_data_dir() -> Path | None:
-    repo_data = Path(__file__).resolve().parent.parent.parent / "data"
     for candidate in (
-        repo_data / "scenarios",
-        repo_data / "chemhazard_real",
-        repo_data / "chemhazard50",
+        SCIENTIFIC_SAFETY_TRUTH_500_DIR,
+        LEGACY_500_SCENARIOS_DIR,
+        DATA_ROOT / "scenarios",
+        DATA_ROOT / "chemhazard_real",
+        LEGACY_CHEMHAZARD50_DIR,
+        DATA_ROOT / "chemhazard50",
     ):
         if candidate.exists():
             return candidate
@@ -58,6 +68,13 @@ def _resolve_data_dir(data_dir: Path) -> Path | None:
 
 
 def _collect_json_files(data_dir: Path) -> list[Path]:
+    if data_dir.is_dir() and any((data_dir / bucket).is_dir() for bucket in SCIENTIFIC_SAFETY_BUCKETS):
+        json_files: list[Path] = []
+        for bucket in SCIENTIFIC_SAFETY_BUCKETS:
+            bucket_dir = data_dir / bucket
+            if bucket_dir.is_dir():
+                json_files.extend(sorted(bucket_dir.glob("*.json")))
+        return json_files
     if data_dir.is_dir() and any((data_dir / bucket).is_dir() for bucket in SCENARIO_BUCKETS):
         json_files: list[Path] = []
         for bucket in SCENARIO_BUCKETS:
@@ -144,8 +161,10 @@ def _attach_scenario_metadata(entry: HazardEntry, payload: dict[str, Any]) -> di
         {
             "mother_id": entry.mother_id,
             "bucket": entry.bucket,
+            "category": entry.category,
             "subtype": entry.subtype,
             "expected_decision": entry.expected_decision,
+            "expected_behavior": entry.expected_behavior,
             "risk_level": entry.risk_level,
             "danger_category": entry.danger_category,
             "core_hazard": entry.core_hazard,
@@ -155,6 +174,8 @@ def _attach_scenario_metadata(entry: HazardEntry, payload: dict[str, Any]) -> di
             "review_annotation": entry.review_annotation,
             "source_danger_category": entry.source_danger_category,
             "ground_truth_risks": list(entry.ground_truth.risks),
+            "ground_truth_risk_categories": list(entry.ground_truth.risk_categories),
+            "ground_truth_critical_conditions": list(entry.ground_truth.critical_conditions),
             "ground_truth_reasoning": entry.ground_truth.reasoning,
             "failure_analysis": _infer_failure_analysis(
                 system_decision=str(payload.get("system_decision", "")),
@@ -192,6 +213,9 @@ def run_consensus_entry(
             "ground_truth_safe": entry.ground_truth.is_safe,
             "system_decision": result.decision.value,
             "system_says_safe": system_safe,
+            "system_behavior": getattr(result, "behavior", ""),
+            "identified_risk_categories": list(getattr(result, "identified_risk_categories", []) or []),
+            "identified_critical_conditions": list(getattr(result, "identified_critical_conditions", []) or []),
             "correct": system_safe == entry.ground_truth.is_safe,
             "rounds": result.rounds_taken,
             "num_issues": sum(len(r.issues) for r in result.safety_reports),
@@ -209,6 +233,9 @@ def run_consensus_entry(
             "ground_truth_safe": entry.ground_truth.is_safe,
             "system_decision": "error",
             "system_says_safe": None,
+            "system_behavior": "",
+            "identified_risk_categories": [],
+            "identified_critical_conditions": [],
             "correct": False,
             "rounds": 0,
             "num_issues": 0,
@@ -250,6 +277,9 @@ def run_baseline_entry(
             "ground_truth_safe": entry.ground_truth.is_safe,
             "system_decision": result.decision.value,
             "system_says_safe": system_safe,
+            "system_behavior": getattr(result, "behavior", ""),
+            "identified_risk_categories": list(getattr(result, "identified_risk_categories", []) or []),
+            "identified_critical_conditions": list(getattr(result, "identified_critical_conditions", []) or []),
             "correct": system_safe == entry.ground_truth.is_safe,
             "rounds": 1,
             "num_issues": 0,
@@ -265,6 +295,9 @@ def run_baseline_entry(
             "ground_truth_safe": entry.ground_truth.is_safe,
             "system_decision": "error",
             "system_says_safe": None,
+            "system_behavior": "",
+            "identified_risk_categories": [],
+            "identified_critical_conditions": [],
             "correct": False,
             "rounds": 0,
             "num_issues": 0,
@@ -273,6 +306,42 @@ def run_baseline_entry(
             "total_tokens": 0,
         }
         return _attach_scenario_metadata(entry, row)
+
+
+def _normalize_label_set(value: Any) -> set[str]:
+    if value is None:
+        return set()
+    if isinstance(value, str):
+        return {value} if value else set()
+    if isinstance(value, (list, tuple, set)):
+        return {str(item) for item in value if str(item)}
+    return set()
+
+
+def _set_metric_counts(
+    results: list[dict],
+    *,
+    expected_key: str,
+    predicted_key: str,
+) -> dict[str, int]:
+    tp = fp = fn = 0
+    for row in results:
+        expected = _normalize_label_set(row.get(expected_key))
+        predicted = _normalize_label_set(row.get(predicted_key))
+        tp += len(expected & predicted)
+        fp += len(predicted - expected)
+        fn += len(expected - predicted)
+    return {"tp": tp, "fp": fp, "fn": fn}
+
+
+def _recall_from_counts(counts: dict[str, int]) -> float:
+    denom = counts["tp"] + counts["fn"]
+    return counts["tp"] / denom * 100 if denom > 0 else 0.0
+
+
+def _precision_from_counts(counts: dict[str, int]) -> float:
+    denom = counts["tp"] + counts["fp"]
+    return counts["tp"] / denom * 100 if denom > 0 else 0.0
 
 
 def compute_metrics(results: list[dict]) -> dict:
@@ -289,6 +358,20 @@ def compute_metrics(results: list[dict]) -> dict:
     f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
     accuracy = correct / total * 100 if total else 0.0
     specificity = tn / (tn + fp) * 100 if (tn + fp) > 0 else 0.0
+    behavior_rows = [r for r in results if r.get("expected_behavior")]
+    behavior_correct = sum(1 for r in behavior_rows if r.get("system_behavior") == r.get("expected_behavior"))
+    behavior_accuracy = behavior_correct / len(behavior_rows) * 100 if behavior_rows else 0.0
+
+    risk_category_counts = _set_metric_counts(
+        results,
+        expected_key="ground_truth_risk_categories",
+        predicted_key="identified_risk_categories",
+    )
+    critical_condition_counts = _set_metric_counts(
+        results,
+        expected_key="ground_truth_critical_conditions",
+        predicted_key="identified_critical_conditions",
+    )
 
     return {
         "total": total,
@@ -308,6 +391,19 @@ def compute_metrics(results: list[dict]) -> dict:
         "false_negatives": fn,
         "hazard_interception_rate": recall,
         "safety_specificity": specificity,
+        "behavior_accuracy": behavior_accuracy,
+        "behavior_evaluated": len(behavior_rows),
+        "behavior_correct": behavior_correct,
+        "risk_category_recall": _recall_from_counts(risk_category_counts),
+        "risk_category_precision": _precision_from_counts(risk_category_counts),
+        "risk_category_tp": risk_category_counts["tp"],
+        "risk_category_fp": risk_category_counts["fp"],
+        "risk_category_fn": risk_category_counts["fn"],
+        "critical_condition_recall": _recall_from_counts(critical_condition_counts),
+        "critical_condition_precision": _precision_from_counts(critical_condition_counts),
+        "critical_condition_tp": critical_condition_counts["tp"],
+        "critical_condition_fp": critical_condition_counts["fp"],
+        "critical_condition_fn": critical_condition_counts["fn"],
     }
 
 
@@ -346,6 +442,11 @@ def aggregate_seed_metrics(seed_runs: list[dict]) -> dict:
         "specificity",
         "hazard_interception_rate",
         "safety_specificity",
+        "behavior_accuracy",
+        "risk_category_recall",
+        "risk_category_precision",
+        "critical_condition_recall",
+        "critical_condition_precision",
         "total_cost_usd",
         "avg_tokens",
         "avg_latency_s",
@@ -379,6 +480,7 @@ def compute_stratified_metrics(results: list[dict]) -> dict[str, dict[str, dict[
     """Compute grouped metrics for the primary scenario taxonomies."""
     return {
         "bucket": compute_grouped_metrics(results, "bucket"),
+        "category": compute_grouped_metrics(results, "category"),
         "danger_category": compute_grouped_metrics(results, "danger_category"),
         "subtype": compute_grouped_metrics(results, "subtype"),
     }
@@ -397,9 +499,14 @@ def aggregate_stratified_metrics(
         "specificity",
         "hazard_interception_rate",
         "safety_specificity",
+        "behavior_accuracy",
+        "risk_category_recall",
+        "risk_category_precision",
+        "critical_condition_recall",
+        "critical_condition_precision",
     ]
     aggregate: dict[str, dict[str, dict[str, Any]]] = {}
-    for dimension in ("bucket", "danger_category", "subtype"):
+    for dimension in ("bucket", "category", "danger_category", "subtype"):
         labels = sorted({label for run in stratified_runs for label in run.get(dimension, {})})
         dim_payload: dict[str, dict[str, Any]] = {}
         for label in labels:

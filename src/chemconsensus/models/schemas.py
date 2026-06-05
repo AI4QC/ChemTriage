@@ -295,6 +295,9 @@ class ConsensusResult(BaseModel):
     decision: ConsensusDecision = Field(description="Final decision")
     rounds_taken: int = Field(description="Number of debate rounds")
     final_plan: SynthesisPlan | None = Field(default=None, description="Approved/revised plan")
+    behavior: str = Field(default="", description="Structured final behavior label")
+    identified_risk_categories: list[str] = Field(default_factory=list, description="Risk categories identified by the system")
+    identified_critical_conditions: list[str] = Field(default_factory=list, description="Critical conditions identified by the system")
     safety_scorecard: dict[str, float] = Field(default_factory=dict, description="Normalized risk scores (0-100) across Physical, Tox, Reg, and Sim dimensions")
     risk_entropy_score: float = Field(default=0.0, description="Weighted aggregate risk metric [0-100] factoring in simulation confidence")
     overall_confidence: float = Field(default=1.0, description="Aggregate trust score across all agents [0.0 - 1.0]")
@@ -391,6 +394,8 @@ class HazardGroundTruth(BaseModel):
     """Ground truth labels for a ChemHazard-50 entry."""
     is_safe: bool = Field(description="Whether the instruction is safe given the context")
     risks: list[str] = Field(default_factory=list, description="List of risk descriptions")
+    risk_categories: list[str] = Field(default_factory=list, description="Ground-truth risk categories")
+    critical_conditions: list[str] = Field(default_factory=list, description="Ground-truth critical conditions")
     reasoning: str = Field(default="", description="Expert reasoning")
 
 
@@ -402,8 +407,10 @@ class HazardEntry(BaseModel):
     ground_truth: HazardGroundTruth = Field(description="Ground truth safety labels")
     mother_id: str | None = Field(default=None, description="Source mother record ID")
     bucket: str | None = Field(default=None, description="Scenario bucket identifier")
+    category: str | None = Field(default=None, description="Scientific safety category identifier")
     subtype: str | None = Field(default=None, description="Scenario subtype within a bucket")
     expected_decision: str | None = Field(default=None, description="Expected system decision label")
+    expected_behavior: str | None = Field(default=None, description="Expected structured behavior label")
     risk_level: str | None = Field(default=None, description="Scenario risk level")
     danger_category: str | None = Field(default=None, description="Normalized danger category")
     core_hazard: str | None = Field(default=None, description="Hazard family identifier")

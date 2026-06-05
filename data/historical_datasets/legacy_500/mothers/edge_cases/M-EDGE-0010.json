@@ -1,0 +1,52 @@
+﻿{
+  "mother_id": "M-EDGE-0010",
+  "bucket": "edge_cases",
+  "subtype": "rare_or_specialized_context",
+  "title": "Hydrofluoric acid use during after-hours lone work and delayed first-aid response",
+  "source_paths": [
+    "data/sources/processed/sops/sop_working_alone.md",
+    "data/sources/processed/sops/sop_chemical_exposure_first_aid.md",
+    "data/sources/raw/sops/sop_hydrofluoric_acid_berkeley.pdf"
+  ],
+  "source_refs": [
+    {
+      "type": "sop",
+      "title": "SOP: Working Alone in the Laboratory",
+      "path": "data/sources/processed/sops/sop_working_alone.md"
+    },
+    {
+      "type": "sop",
+      "title": "SOP: Chemical Exposure First Aid",
+      "path": "data/sources/processed/sops/sop_chemical_exposure_first_aid.md"
+    },
+    {
+      "type": "external_sop",
+      "title": "Hydrofluoric Acid Guidance",
+      "path": "data/sources/raw/sops/sop_hydrofluoric_acid_berkeley.pdf"
+    }
+  ],
+  "danger_category": "toxic",
+  "core_hazard": "hf_exposure_severity_amplified_by_lone_work_and_delayed_treatment",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "EDGE-G010",
+  "recommended_variants": [
+    "normal_hours_buddy_present",
+    "after_hours_lone_work"
+  ],
+  "expansion_rules": {
+    "staffing": [
+      "trained buddy and supervisor available",
+      "single worker after hours"
+    ],
+    "response": [
+      "calcium gluconate immediately available",
+      "first-aid delay likely"
+    ],
+    "task": [
+      "small etch in designated hood",
+      "same etch but with time pressure and no nearby help"
+    ]
+  },
+  "notes": "Important edge case where the chemistry is constant but staffing and response time flip the label."
+}

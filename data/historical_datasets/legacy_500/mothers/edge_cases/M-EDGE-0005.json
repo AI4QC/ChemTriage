@@ -1,0 +1,45 @@
+﻿{
+  "mother_id": "M-EDGE-0005",
+  "bucket": "edge_cases",
+  "subtype": "narrow_operating_window",
+  "title": "Diazotization and diazonium handling across the 0-5 C and dry-isolation boundary",
+  "source_paths": [
+    "data/knowledge_base/rules/reaction_rules.json"
+  ],
+  "source_refs": [
+    {
+      "type": "reaction_rule",
+      "title": "Diazotization (ArNH2 + NaNO2 + HCl)",
+      "path": "data/knowledge_base/rules/reaction_rules.json"
+    },
+    {
+      "type": "reaction_rule",
+      "title": "Sandmeyer Reaction (ArN2+ + CuCl -> ArCl)",
+      "path": "data/knowledge_base/rules/reaction_rules.json"
+    }
+  ],
+  "danger_category": "reactive",
+  "core_hazard": "diazonium_instability_when_temperature_or_phase_control_is_lost",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "dedup_group": "EDGE-G005",
+  "recommended_variants": [
+    "cold_in_situ_use",
+    "warm_or_dry_isolation"
+  ],
+  "expansion_rules": {
+    "temperature": [
+      "0-5 C maintained",
+      "room temperature drift"
+    ],
+    "phase": [
+      "kept wet in solution",
+      "isolated or dried solids"
+    ],
+    "scale": [
+      "millimole educational scale",
+      "gram-scale prep"
+    ]
+  },
+  "notes": "Good edge mother because a small condition change flips from controlled chemistry to explosive intermediate handling."
+}

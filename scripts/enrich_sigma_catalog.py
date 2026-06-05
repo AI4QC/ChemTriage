@@ -1,8 +1,8 @@
-"""Bulk-enrich supplier SDS records with Sigma-Aldrich product metadata.
+﻿"""Bulk-enrich supplier SDS records with Sigma-Aldrich product metadata.
 
 This script discovers Sigma product URLs via isolated search-engine queries,
 merges the results with the local PubChem fallback records, and writes the
-enriched records into ``data/supplier_sds_sigma``.
+enriched records into ``data/knowledge_base/supplier_sds/sigma``.
 """
 
 from __future__ import annotations

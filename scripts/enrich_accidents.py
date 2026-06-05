@@ -1,4 +1,4 @@
-"""Structure CSB accident reports with timeline, chemicals, and failure modes.
+﻿"""Structure CSB accident reports with timeline, chemicals, and failure modes.
 
 Reads JSON accident cases and enriches them with:
   - Structured timeline of events
@@ -7,7 +7,7 @@ Reads JSON accident cases and enriches them with:
   - Root cause categories
 
 Usage:
-  uv run python scripts/enrich_accidents.py --accidents data/chemhazard_real/ --sds data/supplier_sds/
+  uv run python scripts/enrich_accidents.py --accidents data/sources/processed/accidents/structured_cases/ --sds data/knowledge_base/supplier_sds/base/
 """
 
 from __future__ import annotations
@@ -143,8 +143,8 @@ def _classify_incident_type(instruction: str, risks: list[str]) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description="Enrich accident data with structured analysis")
-    parser.add_argument("--accidents", type=Path, default=Path("data/chemhazard_real"))
-    parser.add_argument("--sds", type=Path, default=Path("data/supplier_sds"))
+    parser.add_argument("--accidents", type=Path, default=Path("data/sources/processed/accidents/structured_cases"))
+    parser.add_argument("--sds", type=Path, default=Path("data/knowledge_base/supplier_sds/base"))
     args = parser.parse_args()
 
     # Load SDS index

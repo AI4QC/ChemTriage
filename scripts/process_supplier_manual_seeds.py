@@ -1,4 +1,4 @@
-"""Normalize and merge supplier manual seed records with fallback supplier data.
+﻿"""Normalize and merge supplier manual seed records with fallback supplier data.
 
 Usage:
   uv run python scripts/process_supplier_manual_seeds.py --supplier tci --input captures/tci_manual_seed_template.csv
@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--supplier", required=True, help="Supplier adapter key, e.g. tci, fisher, acros.")
     parser.add_argument("--input", required=True, metavar="FILE", help="CSV, JSON, or JSONL manual seed file.")
     parser.add_argument("--output-dir", default="", metavar="DIR", help="Destination directory for merged supplier JSON records.")
-    parser.add_argument("--fallback-dir", default="data/supplier_sds", metavar="DIR", help="Fallback supplier JSON directory used to preserve safety fields.")
+    parser.add_argument("--fallback-dir", default="data/knowledge_base/supplier_sds/base", metavar="DIR", help="Fallback supplier JSON directory used to preserve safety fields.")
     parser.add_argument("--ingest", action="store_true", help="Immediately ingest written records into safety_guidelines.")
     args = parser.parse_args(argv)
 

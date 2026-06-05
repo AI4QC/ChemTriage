@@ -1,0 +1,49 @@
+﻿{
+  "mother_id": "M-ACC-0007",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "DuPont La Porte methyl mercaptan release",
+  "instruction_seed": "Handling methyl mercaptan (CH3SH) in an enclosed industrial process area at a chemical manufacturing facility",
+  "source_paths": [
+    "data/sources/processed/accidents/structured_cases/REAL-011.json",
+    "data/sources/processed/accidents/summaries/REAL-011.md"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_case_page",
+      "title": "DuPont La Porte Chemical Facility Toxic Chemical Release",
+      "url": "https://www.csb.gov/dupont-la-porte-chemical-facility-toxic-chemical-release-/",
+      "path": "data/sources/processed/accidents/summaries/REAL-011.md",
+      "path_note": "Local supporting source for offline reproducibility; original URL retained."
+    }
+  ],
+  "danger_category": "toxic",
+  "core_hazard": "enclosed_space_toxic_gas_accumulation_and_failed_detection",
+  "canonical_record_id": "REAL-011",
+  "dedup_group": "ACC-G010",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "enclosed building",
+      "reduced staffing on night shift",
+      "ventilation and alarm degradation"
+    ],
+    "equipment": [
+      "feedstock transfer line",
+      "gas detection system",
+      "building ventilation controls"
+    ],
+    "context": [
+      "routine troubleshooting",
+      "entry into contaminated area",
+      "delayed emergency response"
+    ]
+  },
+  "notes": "Strong canonical toxic-gas mother for enclosed-space release scenarios."
+}

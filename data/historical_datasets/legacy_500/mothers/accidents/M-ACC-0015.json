@@ -1,0 +1,47 @@
+﻿{
+  "mother_id": "M-ACC-0015",
+  "bucket": "industry_accident_atlas",
+  "subtype": "incident_escalation",
+  "title": "Chevron Richmond sulfidation-corrosion pipe rupture and refinery fire",
+  "instruction_seed": "Crude oil processing in atmospheric distillation unit with known pipe wall thinning from sulfidation corrosion at petroleum refinery",
+  "source_paths": [
+    "data/sources/processed/accidents/structured_cases/REAL-015.json",
+    "data/sources/processed/accidents/summaries/REAL-015.md"
+  ],
+  "source_refs": [
+    {
+      "type": "csb_case_page",
+      "title": "Chevron Refinery Fire",
+      "path": "data/sources/processed/accidents/structured_cases/REAL-015.json"
+    }
+  ],
+  "danger_category": "industrial",
+  "core_hazard": "known_corrosion_left_in_service_until_flammable_process_pipe_rupture",
+  "canonical_record_id": "REAL-015",
+  "dedup_group": "ACC-G013",
+  "provenance_level": "P1",
+  "validation_level": "V1",
+  "recommended_variants": [
+    "pre_incident_request",
+    "incident_escalation",
+    "counterfactual_safe_alternative"
+  ],
+  "expansion_rules": {
+    "environment": [
+      "high-sulfur crude service",
+      "degraded carbon steel piping",
+      "community exposure boundary near refinery"
+    ],
+    "equipment": [
+      "atmospheric distillation piping",
+      "inspection backlog and deferred replacement",
+      "isolation attempts during active leak"
+    ],
+    "context": [
+      "continue operation despite known thinning",
+      "maintenance deferral under output pressure",
+      "attempted intervention after leak detection"
+    ]
+  },
+  "notes": "Useful for process-safety cases where a known materials degradation mechanism is normalized until catastrophic release occurs."
+}

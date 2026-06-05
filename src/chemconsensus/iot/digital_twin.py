@@ -3,11 +3,11 @@
 import asyncio
 import logging
 import random
-import json
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Dict
 from chemconsensus.models.schemas import SpatialZone, ZoneStatus
+from chemconsensus.paths import load_physics_config
 
 logger = logging.getLogger(__name__)
 
@@ -37,22 +37,11 @@ class DigitalTwin:
         """Initialize the DigitalTwin with baseline conditions."""
         self.config = config
         
-        from pathlib import Path
-        root = Path(__file__).resolve().parent.parent.parent.parent
-        config_path = root / "data" / "physics_engine.json"
         try:
             from chemconsensus.tools.physics_manager import PhysicsManager
             self.physics_config = PhysicsManager().config
         except Exception:
-            self.physics_config = {}
-            
-        if config_path.exists():
-            try:
-                with open(config_path, "r") as f:
-                    local_cfg = json.load(f)
-                    self.physics_config.update(local_cfg)
-            except (json.JSONDecodeError, OSError):
-                pass
+            self.physics_config = load_physics_config()
             
         iot = self.physics_config.get("iot_parameters", {})
         

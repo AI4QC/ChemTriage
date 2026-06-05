@@ -1,10 +1,10 @@
 import logging
 import asyncio
 import socket
-import json
 from rich.console import Console
 from rich.panel import Panel
 
+from chemconsensus.paths import load_physics_config
 from chemconsensus.models.schemas import ActionDirective, ActionTag
 from chemconsensus.iot.gateway import BaseIoTGateway
 
@@ -16,15 +16,7 @@ class HeartbeatSender:
     
     def __init__(self, socket_path: str | None = None, interval: float | None = None):
         # Load Centralized Physics Config
-        from pathlib import Path
-        root = Path(__file__).resolve().parent.parent.parent.parent
-        config_path = root / "data" / "physics_engine.json"
-        config_data = {}
-        if config_path.exists():
-            with open(config_path, "r") as f:
-                config_data = json.load(f)
-        
-        watch_p = config_data.get("watchdog_parameters", {})
+        watch_p = load_physics_config().get("watchdog_parameters", {})
         
         self.socket_path = socket_path or watch_p.get("socket_path", "/tmp/chemcensus_watchdog.sock") # DEFAULT_WATCHDOG_SOCKET_PATH
         self.interval = interval or watch_p.get("check_frequency_s", 1.0) # SENTINEL_CHECK_INTERVAL_S

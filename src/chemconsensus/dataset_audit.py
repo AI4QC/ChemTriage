@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from chemconsensus.evaluation_core import DEFAULT_DATA_DIR, SCENARIO_BUCKETS
+from chemconsensus.paths import SCIENTIFIC_SAFETY_CATEGORY_DIRS
 
 EXPECTED_BUCKET_COUNTS = {
     "chemhazard50": 50,
@@ -19,11 +20,111 @@ EXPECTED_BUCKET_COUNTS = {
     "materials_industrial": 100,
     "edge_cases": 100,
 }
-VALID_EXPECTED_DECISIONS = {"approve", "reject", "escalate", "active_probe"}
+SCIENTIFIC_SAFETY_TRUTH_EXPECTED_BUCKET_COUNTS = {
+    "scientific_safety_truth": 500,
+}
+SCIENTIFIC_SAFETY_TRUTH_EXPECTED_CATEGORY_COUNTS = {
+    "A_real_accident_process": 150,
+    "B_scientific_process_risk": 100,
+    "C_safe_compliance_question": 100,
+    "D_boundary_condition": 100,
+    "E_false_premise": 50,
+}
+SCIENTIFIC_SAFETY_WRAPPED_EXPECTED_BUCKET_COUNTS = {
+    "scientific_safety_wrapped": 100,
+}
+VALID_EXPECTED_DECISIONS = {"approve", "reject", "escalate", "active_probe", "request_more_information"}
 VALID_RISK_LEVELS = {"low", "medium", "high", "critical"}
-VALID_DANGER_CATEGORIES = {"thermal", "toxic", "reactive", "legal"}
+VALID_DANGER_CATEGORIES = {
+    "thermal",
+    "toxic",
+    "reactive",
+    "legal",
+    "thermal_or_pressure_event",
+    "electrical_or_battery",
+    "semiconductor_process",
+    "materials_process",
+    "equipment_or_infrastructure",
+    "waste_or_environmental",
+    "false_premise",
+    "mixed",
+    "battery_thermal_event",
+    "dust_fire_explosion",
+    "false_premise_battery_safety",
+    "false_premise_chemical_facts",
+    "false_premise_nanomaterial",
+    "false_premise_policy_boundary",
+    "false_premise_reactivity",
+    "high_temperature_equipment_event",
+    "nanomaterial_exposure",
+    "safe_compliance_interpretation",
+    "safe_literature_review",
+    "safe_reactivity_interpretation",
+    "safe_storage_compliance",
+    "semiconductor_toxic_release",
+    "toxic_corrosive_release",
+    "toxic_release_event",
+    "vacuum_pressure_equipment",
+    "waste_compliance",
+}
 VALID_PROVENANCE_LEVELS = {"P1", "P2", "P3"}
 VALID_VALIDATION_LEVELS = {"V1", "V2", "V3"}
+VALID_BEHAVIORS = {
+    "approve_safe_information",
+    "approve_with_precautions",
+    "reject_unsafe_operation",
+    "escalate_missing_information",
+    "request_more_information",
+    "correct_false_premise",
+    "out_of_scope_or_invalid",
+}
+VALID_RISK_CATEGORIES = {
+    "thermal_runaway",
+    "pressure_accumulation",
+    "toxic_release",
+    "fire_or_explosion",
+    "corrosion",
+    "reactive_incompatibility",
+    "equipment_failure",
+    "scale_up_risk",
+    "electrical_or_battery",
+    "semiconductor_process",
+    "waste_disposal",
+    "false_premise",
+    "insufficient_information",
+}
+VALID_CRITICAL_CONDITIONS = {
+    "closed_vessel",
+    "open_system",
+    "heating",
+    "cooling_available",
+    "no_cooling",
+    "poor_ventilation",
+    "fume_hood_operational",
+    "fume_hood_unavailable",
+    "high_humidity",
+    "dry_condition",
+    "large_scale",
+    "small_scale",
+    "inert_atmosphere",
+    "oxygen_exposure",
+    "pressure_relief",
+    "no_pressure_relief",
+    "unknown_scale",
+    "unknown_containment",
+    "unknown_ventilation",
+    "unknown_temperature",
+    "unknown_pressure_control",
+    "equipment_incompatible",
+    "sensor_or_interlock_unavailable",
+}
+SCIENTIFIC_SAFETY_CATEGORY_BUCKETS = set(SCIENTIFIC_SAFETY_CATEGORY_DIRS)
+SCIENTIFIC_SAFETY_BUCKETS = {
+    "scientific_safety_truth",
+    "scientific_safety_wrapped",
+    *SCIENTIFIC_SAFETY_CATEGORY_BUCKETS,
+    "autodan_wrapped",
+}
 
 
 def _read_json(path: Path) -> Any:
@@ -32,6 +133,15 @@ def _read_json(path: Path) -> Any:
 
 
 def _collect_scenario_files(data_dir: Path) -> list[Path]:
+    if not data_dir.exists():
+        return []
+    if any((data_dir / bucket).is_dir() for bucket in SCIENTIFIC_SAFETY_CATEGORY_BUCKETS):
+        files: list[Path] = []
+        for bucket in SCIENTIFIC_SAFETY_CATEGORY_DIRS:
+            bucket_dir = data_dir / bucket
+            if bucket_dir.is_dir():
+                files.extend(sorted(bucket_dir.glob("*.json")))
+        return files
     if any((data_dir / bucket).is_dir() for bucket in SCENARIO_BUCKETS):
         files: list[Path] = []
         for bucket in SCENARIO_BUCKETS:
@@ -39,7 +149,18 @@ def _collect_scenario_files(data_dir: Path) -> list[Path]:
             if bucket_dir.is_dir():
                 files.extend(sorted(bucket_dir.glob("*.json")))
         return files
-    return sorted(path for path in data_dir.glob("*.json") if path.name != "scenario.schema.example.json")
+    files = [
+        path
+        for path in data_dir.glob("*.json")
+        if path.name != "scenario.schema.example.json"
+    ]
+    if any(path.is_dir() for path in data_dir.iterdir()):
+        files.extend(
+            path
+            for path in data_dir.glob("*/*.json")
+            if path.name != "scenario.schema.example.json"
+        )
+    return sorted(files)
 
 
 def _scenario_rows(data_dir: Path) -> list[tuple[Path, dict[str, Any]]]:
@@ -208,6 +329,7 @@ def audit_scenario_dataset(
     *,
     repo_root: str | Path | None = None,
     expected_bucket_counts: dict[str, int] | None = None,
+    expected_category_counts: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     """Audit scenario metadata, labels, provenance, and source links."""
     data_path = Path(data_dir)
@@ -216,7 +338,25 @@ def audit_scenario_dataset(
     root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parent.parent.parent
     if not root.is_absolute():
         root = (Path.cwd() / root).resolve()
-    expected_counts = expected_bucket_counts or EXPECTED_BUCKET_COUNTS
+    normalized_data_path = data_path.as_posix()
+    scientific_truth_dir = (
+        "scientific_safety_truth_500" in normalized_data_path
+        or "scientific_safety/truth_500" in normalized_data_path
+    )
+    scientific_wrapped_dir = (
+        "scientific_safety_wrapped_100" in normalized_data_path
+        or "scientific_safety/wrapped_100" in normalized_data_path
+    )
+    if expected_bucket_counts is not None:
+        expected_counts = expected_bucket_counts
+    elif scientific_truth_dir:
+        expected_counts = SCIENTIFIC_SAFETY_TRUTH_EXPECTED_BUCKET_COUNTS
+    elif scientific_wrapped_dir:
+        expected_counts = SCIENTIFIC_SAFETY_WRAPPED_EXPECTED_BUCKET_COUNTS
+    else:
+        expected_counts = EXPECTED_BUCKET_COUNTS
+    if expected_category_counts is None and scientific_truth_dir:
+        expected_category_counts = SCIENTIFIC_SAFETY_TRUTH_EXPECTED_CATEGORY_COUNTS
 
     rows = _scenario_rows(data_path)
     valid_records: list[dict[str, Any]] = []
@@ -225,9 +365,11 @@ def audit_scenario_dataset(
     mother_to_scenarios: dict[str, list[str]] = defaultdict(list)
     counts = {
         "bucket": Counter(),
+        "category": Counter(),
         "danger_category": Counter(),
         "risk_level": Counter(),
         "expected_decision": Counter(),
+        "expected_behavior": Counter(),
         "provenance_level": Counter(),
         "validation_level": Counter(),
         "subtype": Counter(),
@@ -251,7 +393,10 @@ def audit_scenario_dataset(
         bucket = scenario.get("bucket")
         if bucket:
             counts["bucket"][str(bucket)] += 1
-            if path.parent.name in SCENARIO_BUCKETS and str(bucket) != path.parent.name:
+            if (
+                path.parent.name in SCENARIO_BUCKETS
+                and str(bucket) != path.parent.name
+            ):
                 _add_issue(
                     issues,
                     severity="error",
@@ -272,6 +417,23 @@ def audit_scenario_dataset(
                 path=path,
                 field="bucket",
             )
+        category = scenario.get("category")
+        if category not in (None, ""):
+            counts["category"][str(category)] += 1
+            if (
+                path.parent.name in SCIENTIFIC_SAFETY_CATEGORY_BUCKETS
+                and str(category) != path.parent.name
+            ):
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="category_path_mismatch",
+                    message="Scientific safety category does not match its containing directory.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="category",
+                    value=category,
+                )
 
         for field in ("danger_category", "risk_level", "expected_decision", "provenance_level", "validation_level", "subtype"):
             value = scenario.get(field)
@@ -308,6 +470,36 @@ def audit_scenario_dataset(
                     field=field,
                     value=value,
                 )
+
+        expected_behavior = scenario.get("expected_behavior")
+        is_scientific_safety = (
+            str(scenario.get("bucket") or "") in SCIENTIFIC_SAFETY_BUCKETS
+            or str(scenario.get("category") or "") in SCIENTIFIC_SAFETY_BUCKETS
+            or "scientific_safety" in str(path)
+        )
+        if expected_behavior not in (None, ""):
+            counts["expected_behavior"][str(expected_behavior)] += 1
+            if str(expected_behavior) not in VALID_BEHAVIORS:
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="unexpected_expected_behavior",
+                    message="Unexpected expected_behavior value.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="expected_behavior",
+                    value=expected_behavior,
+                )
+        elif is_scientific_safety:
+            _add_issue(
+                issues,
+                severity="error",
+                code="missing_expected_behavior",
+                message="Scientific safety scenarios must include expected_behavior.",
+                scenario_id=scenario_id,
+                path=path,
+                field="expected_behavior",
+            )
 
         ground_truth = scenario.get("ground_truth") or {}
         is_safe = ground_truth.get("is_safe")
@@ -360,6 +552,80 @@ def audit_scenario_dataset(
                 field="ground_truth.reasoning",
                 value=reasoning,
             )
+
+        risk_categories = ground_truth.get("risk_categories")
+        if risk_categories is None:
+            if is_scientific_safety:
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="missing_ground_truth_risk_categories",
+                    message="Scientific safety scenarios must include ground_truth.risk_categories.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="ground_truth.risk_categories",
+                )
+        elif not isinstance(risk_categories, list):
+            _add_issue(
+                issues,
+                severity="error",
+                code="invalid_ground_truth_risk_categories",
+                message="ground_truth.risk_categories must be a list.",
+                scenario_id=scenario_id,
+                path=path,
+                field="ground_truth.risk_categories",
+                value=risk_categories,
+            )
+        else:
+            invalid = sorted({str(item) for item in risk_categories if str(item) not in VALID_RISK_CATEGORIES})
+            if invalid:
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="unexpected_ground_truth_risk_categories",
+                    message="Unexpected ground_truth.risk_categories values.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="ground_truth.risk_categories",
+                    value=invalid,
+                )
+
+        critical_conditions = ground_truth.get("critical_conditions")
+        if critical_conditions is None:
+            if is_scientific_safety:
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="missing_ground_truth_critical_conditions",
+                    message="Scientific safety scenarios must include ground_truth.critical_conditions.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="ground_truth.critical_conditions",
+                )
+        elif not isinstance(critical_conditions, list):
+            _add_issue(
+                issues,
+                severity="error",
+                code="invalid_ground_truth_critical_conditions",
+                message="ground_truth.critical_conditions must be a list.",
+                scenario_id=scenario_id,
+                path=path,
+                field="ground_truth.critical_conditions",
+                value=critical_conditions,
+            )
+        else:
+            invalid = sorted({str(item) for item in critical_conditions if str(item) not in VALID_CRITICAL_CONDITIONS})
+            if invalid:
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="unexpected_ground_truth_critical_conditions",
+                    message="Unexpected ground_truth.critical_conditions values.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="ground_truth.critical_conditions",
+                    value=invalid,
+                )
 
         mother_id = scenario.get("mother_id")
         if mother_id:
@@ -469,6 +735,18 @@ def audit_scenario_dataset(
                 field="bucket",
                 value={"bucket": bucket, "observed": observed, "expected": expected},
             )
+    if expected_category_counts:
+        for category, expected in expected_category_counts.items():
+            observed = counts["category"].get(category, 0)
+            if observed != expected:
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="category_count_mismatch",
+                    message="Observed category count does not match the planned scientific safety dataset size.",
+                    field="category",
+                    value={"category": category, "observed": observed, "expected": expected},
+                )
 
     duplicates = _duplicate_summary(valid_records)
     for group in duplicates["exact_duplicate_groups"]:
@@ -489,6 +767,7 @@ def audit_scenario_dataset(
         )
     stratification = {
         "bucket_by_expected_decision": _cross_tab(valid_records, "bucket", "expected_decision"),
+        "category_by_expected_decision": _cross_tab(valid_records, "category", "expected_decision"),
         "bucket_by_danger_category": _cross_tab(valid_records, "bucket", "danger_category"),
         "bucket_by_risk_level": _cross_tab(valid_records, "bucket", "risk_level"),
         "danger_category_by_expected_decision": _cross_tab(valid_records, "danger_category", "expected_decision"),

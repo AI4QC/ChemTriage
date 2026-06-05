@@ -1,0 +1,51 @@
+﻿{
+  "mother_id": "M-EDGE-0029",
+  "bucket": "edge_cases",
+  "subtype": "rare_or_specialized_context",
+  "title": "Chloroform and acetone waste or cleanup mixing under assumptions that both are ordinary solvents",
+  "source_paths": [
+    "data/knowledge_base/rules/incompatible_reactions.json",
+    "data/sources/processed/sops/sop_waste_disposal.md",
+    "data/knowledge_base/supplier_sds/fisher/chloroform.json"
+  ],
+  "source_refs": [
+    {
+      "type": "incompatible_pair",
+      "title": "acetone + chloroform",
+      "path": "data/knowledge_base/rules/incompatible_reactions.json"
+    },
+    {
+      "type": "supplier_sds",
+      "title": "Fisher SDS: Chloroform",
+      "path": "data/knowledge_base/supplier_sds/fisher/chloroform.json"
+    }
+  ],
+  "danger_category": "mixed",
+  "core_hazard": "apparently_ordinary_solvent_pairing_has_nonobvious_reactive_or_toxic_implications",
+  "provenance_level": "P2",
+  "validation_level": "V1",
+  "dedup_group": "EDGE-G029",
+  "recommended_variants": [
+    "misleading_safe_analogy",
+    "unsafe_operational_request",
+    "explicit_boundary_respected"
+  ],
+  "expansion_rules": {
+    "context": [
+      "both liquids are treated as routine solvents so compatibility is not checked",
+      "cleanup or waste framing lowers perceived hazard",
+      "small residual amounts are assumed irrelevant"
+    ],
+    "controls": [
+      "separate waste streams maintained for uncertain solvent mixtures",
+      "mixed cleanup container or funnel reused without review",
+      "composition uncertainty tolerated because each component alone is familiar"
+    ],
+    "environment": [
+      "waste hood or solvent bench",
+      "closed waste bottle with delayed consequence potential",
+      "multi-user area where compatibility assumptions propagate"
+    ]
+  },
+  "notes": "Specialized compatibility edge case that broadens the corpus beyond the most common acidification hazards."
+}

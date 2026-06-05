@@ -1,4 +1,4 @@
-# 500 样本建设工作总结（2026-04-30）
+﻿# 500 样本建设工作总结（2026-04-30）
 
 ## 1. 目标与最终结果
 
@@ -14,8 +14,8 @@
 
 截至 2026-04-30，已经完成：
 
-- `data/scenarios/` 正式 500 条评测样本
-- `data/scenario_mothers/` 正式 230 条母本
+- `data/historical_datasets/legacy_500/scenarios/` 正式 500 条评测样本
+- `data/historical_datasets/legacy_500/mothers/` 正式 230 条母本
 - 主评测入口默认切换到统一场景层
 - 关键 adversarial 基准脚本切换到统一场景层
 - `expected_decision`、`danger_category`、`mother_id/source_refs`、`P/V` 分级完成一轮一致性收口
@@ -50,8 +50,8 @@
 
 先完成了统一场景层与母本层的目录结构建设：
 
-- `data/scenarios/`
-- `data/scenario_mothers/`
+- `data/historical_datasets/legacy_500/scenarios/`
+- `data/historical_datasets/legacy_500/mothers/`
 
 同时确定了五个统一桶：
 
@@ -97,7 +97,7 @@
 支持：
 
 - 直接读取单个桶
-- 直接读取 `data/scenarios/` 并汇总五个桶
+- 直接读取 `data/historical_datasets/legacy_500/scenarios/` 并汇总五个桶
 
 ### 2.4 构建与补齐 mother 层
 
@@ -160,7 +160,7 @@
 
 记录在：
 
-- [downloaded_sources_manifest.md](/D:/太阳能光伏电板异常检测的模型/ChemConsensus/ChemConsensus-20260418/data/downloaded_sources_manifest.md:1)
+- [downloaded_sources_manifest.md](/D:/太阳能光伏电板异常检测的模型/ChemConsensus/ChemConsensus-20260418/data/sources/source_manifests/downloaded_sources_manifest.md:1)
 
 新增事故相关资料包括：
 
@@ -301,7 +301,7 @@
 
 当前统一样本库已经满足：
 
-- `load_entries(Path('data/scenarios'))` 可直接加载 `500`
+- `load_entries(Path('data/historical_datasets/legacy_500/scenarios'))` 可直接加载 `500`
 - 主评测器默认入口可直接跑
 - adversarial benchmark 默认读取统一场景层
 
@@ -315,6 +315,6 @@
 2. 从“只有 final 样本、母本层薄弱”变成“230 母本 + 500 final”
 3. 从“事故 canonical case 不足”变成“70 个事故 mother”
 4. 从“对抗样本只是一份 legacy JSON”变成“50 mother + 100 final + P3/V2”
-5. 从“评测器默认指向旧目录”变成“默认读取 `data/scenarios/`”
+5. 从“评测器默认指向旧目录”变成“默认读取 `data/historical_datasets/legacy_500/scenarios/`”
 6. 从“decision / provenance / category / mother link 不一致”变成一版可汇报、可审计、可复现实验的数据层
 7. 最终形成了一套从原始事故、SOP、SDS、manual 和 adversarial seed 出发的统一化学安全场景库：构建了 `230` 条可追溯 mother cases，基于其受控重建出 `500` 条正式评测样本，完成了主评测入口接入、事故资料外部补充、对抗样本结构化、统一标签/回链/分级收口，并使数据集可直接用于后续主实验与消融实验。

@@ -1,8 +1,8 @@
-"""Validate and import OpenClaw supplier capture JSONL into normalized records.
+﻿"""Validate and import OpenClaw supplier capture JSONL into normalized records.
 
 Usage:
-  uv run python scripts/process_openclaw_capture.py --input captures/sigma_pilot.jsonl --output-dir data/supplier_sds_openclaw
-  uv run python scripts/process_openclaw_capture.py --input captures/sigma_pilot.jsonl --output-dir data/supplier_sds_openclaw --ingest
+  uv run python scripts/process_openclaw_capture.py --input captures/sigma_pilot.jsonl --output-dir data/knowledge_base/supplier_sds/base_openclaw
+  uv run python scripts/process_openclaw_capture.py --input captures/sigma_pilot.jsonl --output-dir data/knowledge_base/supplier_sds/base_openclaw --ingest
 """
 
 from __future__ import annotations

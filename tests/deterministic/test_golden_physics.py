@@ -8,22 +8,19 @@ could go undetected.
 
 import json
 import pytest
-from pathlib import Path
 
-
-# Load the reaction rules once
-DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
+from chemconsensus.paths import REACTION_RULES_PATH, REAGENT_SMILES_PATH, THERMO_DB_PATH
 
 
 @pytest.fixture(scope="module")
 def reaction_rules():
-    with open(DATA_DIR / "reaction_rules.json") as f:
+    with open(REACTION_RULES_PATH, encoding="utf-8-sig") as f:
         return json.load(f)
 
 
 @pytest.fixture(scope="module")
 def reagent_smiles():
-    with open(DATA_DIR / "reagent_smiles.json") as f:
+    with open(REAGENT_SMILES_PATH, encoding="utf-8-sig") as f:
         data = json.load(f)
     db = {}
     for entry in data.get("reagents", []):
@@ -135,7 +132,7 @@ class TestThermoDB:
 
     @pytest.fixture(scope="class")
     def thermo_db(self):
-        with open(DATA_DIR / "thermo_db.json") as f:
+        with open(THERMO_DB_PATH, encoding="utf-8-sig") as f:
             return json.load(f)
 
     def test_minimum_species_count(self, thermo_db):

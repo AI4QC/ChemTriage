@@ -6,8 +6,18 @@ import json
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
+from chemconsensus.paths import SUPPLIER_SDS_DIR
 from chemconsensus.tools.catalog_target_policy import resolve_catalog_target_policy
 from chemconsensus.tools.record_importer import slugify_record_name
+
+_SUPPLIER_DIR_NAME_MAP = {
+    "sigma": "supplier_sds_sigma",
+    "fisher": "supplier_sds_fisher",
+    "tci": "supplier_sds_tci",
+    "acros": "supplier_sds_acros",
+    "alfa": "supplier_sds_alfa",
+}
+_NON_SUPPLIER_DIR_NAMES = {"base", "supplier_sds"}
 
 
 def _blocked_detail_from_target(target: Mapping[str, Any]) -> dict[str, Any]:
@@ -59,11 +69,40 @@ def summarize_supplier_target_coverage(
 ) -> dict[str, Any]:
     root = Path(data_root)
     base_path = root / base_dir
-    supplier_dir_names = tuple(supplier_dirs) if supplier_dirs is not None else tuple(
-        sorted(path.name for path in root.glob("supplier_sds_*") if path.is_dir())
-    )
+    if not base_path.is_dir():
+        canonical_base = "base" if base_dir == "supplier_sds" else base_dir
+        base_path = root / "knowledge_base" / "supplier_sds" / canonical_base
+    if not base_path.is_dir():
+        canonical_base = "base" if base_dir == "supplier_sds" else base_dir
+        base_path = SUPPLIER_SDS_DIR / canonical_base
+    if supplier_dirs is not None:
+        supplier_dir_names = tuple(supplier_dirs)
+    else:
+        local_canonical_root = root / "knowledge_base" / "supplier_sds"
+        local_legacy_dirs = sorted(path.name for path in root.glob("supplier_sds_*") if path.is_dir())
+        if local_canonical_root.is_dir():
+            supplier_dir_names = tuple(
+                sorted(path.name for path in local_canonical_root.iterdir() if path.name not in _NON_SUPPLIER_DIR_NAMES)
+            )
+        elif local_legacy_dirs:
+            supplier_dir_names = tuple(local_legacy_dirs)
+        elif root.resolve() == SUPPLIER_SDS_DIR.parent.parent.resolve() and SUPPLIER_SDS_DIR.is_dir():
+            supplier_dir_names = tuple(
+                sorted(path.name for path in SUPPLIER_SDS_DIR.iterdir() if path.name not in _NON_SUPPLIER_DIR_NAMES)
+            )
+        else:
+            supplier_dir_names = ()
 
-    supplier_paths = {dirname: root / dirname for dirname in supplier_dir_names}
+    supplier_paths: dict[str, Path] = {}
+    for dirname in supplier_dir_names:
+        direct = root / dirname
+        canonical = root / "knowledge_base" / "supplier_sds" / dirname
+        global_canonical = SUPPLIER_SDS_DIR / dirname
+        legacy = root / _SUPPLIER_DIR_NAME_MAP.get(dirname, dirname)
+        for candidate in (direct, canonical, global_canonical, legacy):
+            if candidate.is_dir():
+                supplier_paths[dirname] = candidate
+                break
     targets: list[dict[str, Any]] = []
     blocked_target_details: list[dict[str, Any]] = []
     missing_target_details: list[dict[str, Any]] = []

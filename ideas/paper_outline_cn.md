@@ -1,4 +1,4 @@
-# Nature Communications 论文大纲（中文修订版）
+﻿# Nature Communications 论文大纲（中文修订版）
 
 ## 备选标题
 1. **ChemConsensus：面向可信化学合成规划的多智能体审议与物理信息验证框架**
@@ -815,7 +815,7 @@ ChemConsensus 在总体可行性与危险拦截能力上优于对比方法，并
 
 ### 立即行动（优先级最高）
 1. 🔄 完成基线 B2-B4 的实现与封装
-2. 📋 构建 data/scenarios/ 统一 schema，先整理 50-100 个高质量样本
+2. 📋 构建 data/historical_datasets/legacy_500/scenarios/ 统一 schema，先整理 50-100 个高质量样本
 3. 🔄 完善 ablation 实验包（A1-A6），特别关注 A1/A2/A4
 4. 📋 补充统计 rigor（N=3 seeds, McNemar's Test, 95% CI）
 

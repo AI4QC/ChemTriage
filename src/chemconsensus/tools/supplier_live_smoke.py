@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
+from chemconsensus.paths import SUPPLIER_SDS_DIR
 from chemconsensus.tools.supplier_pipeline import run_supplier_pipeline
 from chemconsensus.tools.supplier_adapters import get_supplier_canonical_name, refresh_supplier_candidate_from_existing_record
 
@@ -48,16 +49,31 @@ def load_fallback_record(base_dir: str | Path, slug: str) -> dict[str, Any]:
 
 def _default_existing_supplier_dir(data_root: str | Path, supplier: str) -> Path | None:
     canonical = get_supplier_canonical_name(supplier)
-    directory_name = {
-        "sigma-aldrich": "supplier_sds_sigma",
-        "fisher-scientific": "supplier_sds_fisher",
-        "tci": "supplier_sds_tci",
-        "acros-organics": "supplier_sds_acros",
-        "alfa-aesar": "supplier_sds_alfa",
+    canonical_name = {
+        "sigma-aldrich": "sigma",
+        "fisher-scientific": "fisher",
+        "tci": "tci",
+        "acros-organics": "acros",
+        "alfa-aesar": "alfa",
     }.get(canonical)
-    if not directory_name:
+    legacy_name = {
+        "sigma": "supplier_sds_sigma",
+        "fisher": "supplier_sds_fisher",
+        "tci": "supplier_sds_tci",
+        "acros": "supplier_sds_acros",
+        "alfa": "supplier_sds_alfa",
+    }.get(canonical_name or "")
+    if not canonical_name:
         return None
-    return Path(data_root) / directory_name
+    root = Path(data_root)
+    for candidate in (
+        root / "knowledge_base" / "supplier_sds" / canonical_name,
+        SUPPLIER_SDS_DIR / canonical_name,
+        root / str(legacy_name),
+    ):
+        if candidate.is_dir():
+            return candidate
+    return root / "knowledge_base" / "supplier_sds" / canonical_name
 
 
 def load_existing_seed_candidate(

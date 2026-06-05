@@ -1,10 +1,10 @@
-"""Normalize and merge Sigma manual seed records with fallback supplier data.
+﻿"""Normalize and merge Sigma manual seed records with fallback supplier data.
 
 Usage:
   uv run python scripts/process_sigma_manual_seeds.py \
     --input captures/sigma_manual_seed_template.csv \
-    --output-dir data/supplier_sds_sigma \
-    --fallback-dir data/supplier_sds \
+    --output-dir data/knowledge_base/supplier_sds/sigma \
+    --fallback-dir data/knowledge_base/supplier_sds/base \
     --ingest
 """
 

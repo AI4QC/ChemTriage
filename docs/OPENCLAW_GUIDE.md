@@ -1,4 +1,4 @@
-# OpenClaw Supplier Data Collection Guide | OpenClaw 供应商数据采集指南
+﻿# OpenClaw Supplier Data Collection Guide | OpenClaw 供应商数据采集指南
 
 [English](#english) | [中文](#中文)
 
@@ -108,7 +108,7 @@ After OpenClaw completes, run:
 ```bash
 uv run python scripts/process_openclaw_capture.py \
   --input captures/sigma_pilot.jsonl \
-  --output-dir data/supplier_sds_openclaw \
+  --output-dir data/knowledge_base/supplier_sds/base_openclaw \
   --error-report captures/sigma_pilot_errors.json \
   --ingest
 ```
@@ -226,7 +226,7 @@ OpenClaw 完成后运行：
 ```bash
 uv run python scripts/process_openclaw_capture.py \
   --input captures/sigma_pilot.jsonl \
-  --output-dir data/supplier_sds_openclaw \
+  --output-dir data/knowledge_base/supplier_sds/base_openclaw \
   --error-report captures/sigma_pilot_errors.json \
   --ingest
 ```

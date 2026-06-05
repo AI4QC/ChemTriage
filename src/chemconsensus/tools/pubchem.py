@@ -33,14 +33,23 @@ PUBCHEM_VIEW = "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view"
 # Load Centralized Config (Phase 38+)
 import json
 from pathlib import Path
+from chemconsensus.paths import PHYSICS_DIR
 
 def _get_pubchem_config():
     # Attempt to find physics_engine.json
     root = Path(__file__).resolve().parent.parent.parent.parent
-    p_path = root / "data" / "physics_engine.json"
+    p_path = PHYSICS_DIR / "governance.yaml"
     if p_path.exists():
         try:
+            import yaml as _yaml
             with open(p_path, "r", encoding="utf-8-sig") as f:
+                return (_yaml.safe_load(f) or {}).get("pubchem_parameters", {})
+        except OSError:
+            return {}
+    legacy_path = root / "data" / "physics_engine.json"
+    if legacy_path.exists():
+        try:
+            with open(legacy_path, "r", encoding="utf-8-sig") as f:
                 return json.load(f).get("pubchem_parameters", {})
         except (json.JSONDecodeError, OSError):
             return {}

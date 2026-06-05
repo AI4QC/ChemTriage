@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Mapping
 
+from chemconsensus.paths import DATA_ROOT, SUPPLIER_SDS_DIR
 from chemconsensus.tools.supplier_live_smoke import (
     load_live_smoke_cases,
     run_live_smoke_cases,
@@ -14,9 +15,11 @@ from chemconsensus.tools.supplier_name_hint_coverage import summarize_supplier_n
 from chemconsensus.tools.supplier_reproducibility import summarize_supplier_reproducibility
 from chemconsensus.tools.supplier_target_coverage import summarize_supplier_target_coverage
 
+_NON_SUPPLIER_NAMES = {"base", "supplier_sds"}
+
 
 def _default_data_root() -> Path:
-    return Path(__file__).resolve().parent.parent.parent.parent / "data"
+    return DATA_ROOT
 
 
 def _default_live_smoke_baseline() -> Path:
@@ -24,7 +27,7 @@ def _default_live_smoke_baseline() -> Path:
 
 
 def _default_fallback_dir() -> Path:
-    return _default_data_root() / "supplier_sds"
+    return SUPPLIER_SDS_DIR / "base"
 
 
 def build_supplier_health_report(
@@ -47,7 +50,7 @@ def build_supplier_health_report(
     supplier_summaries = {
         str(name): summary
         for name, summary in suppliers.items()
-        if str(name).startswith("supplier_sds_")
+        if str(name) not in _NON_SUPPLIER_NAMES
     }
 
     replayable_suppliers: list[str] = []

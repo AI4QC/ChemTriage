@@ -87,7 +87,7 @@ class ConsensusProtocol:
         self.router = RouterAgent(config)
         self.calibrator = SafetyCalibrationAgent(config)
         self.recalibrator = RealTimeRecalibrator(getattr(config, 'physics_engine', {}))
-        self.extractor = ExperienceExtractor("data/thermo/experience")
+        self.extractor = ExperienceExtractor("data/knowledge_base/thermo/text/experience")
         
         # Orchestrator Decomposition 鈥?Delegated Services
         self.finance_manager = FinanceManager(config, self.planner.physics_config)
