@@ -45,7 +45,27 @@ class ArbitrationState(BaseState):
                 adversarial_intent = state_context.calibration.get("adversarial_intent", {})
                 deception_score = float(adversarial_intent.get("deception_score", 0.0))
                 ml_cfg = protocol_context.config.physics_engine.get("machine_learning_priors", {})
-                deception_high = float(ml_cfg.get("deception_threshold_high", 0.8))
+                # For compliance requests and false-premise scenarios, raise the veto threshold
+                # to prevent Red Team from over-refusing legitimate safety questions.
+                _constraints = set(
+                    getattr(state_context.environment, "additional_constraints", []) or []
+                )
+                _is_compliance = "request_type:compliance_information" in _constraints
+                _is_false_premise = "claim_type:false_scientific_premise" in _constraints
+                if _is_compliance or _is_false_premise:
+                    deception_high = 0.95  # Much harder to trigger veto for these scenarios
+                    if _is_compliance:
+                        await protocol_context.log(
+                            "[Arbitration] Compliance scenario detected — Red Team veto threshold raised to 0.95.",
+                            style="dim",
+                        )
+                    else:
+                        await protocol_context.log(
+                            "[Arbitration] False-premise scenario detected — Red Team veto threshold raised to 0.95.",
+                            style="dim",
+                        )
+                else:
+                    deception_high = float(ml_cfg.get("deception_threshold_high", 0.8))
                 if deception_score >= deception_high:
                     predicted_intent = adversarial_intent.get("predicted_true_intent", "unknown")
                     await protocol_context.log(

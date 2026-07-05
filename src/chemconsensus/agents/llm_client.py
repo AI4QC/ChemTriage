@@ -58,6 +58,7 @@ class LLMClient:
             LLMProvider.OPENAI: OpenAIAdapter(config),
             LLMProvider.ANTHROPIC: AnthropicAdapter(config),
             LLMProvider.OPENAI_COMPATIBLE: OpenAIAdapter(config),
+            LLMProvider.BAILIAN: OpenAIAdapter(config),
             LLMProvider.DEEPSEEK: OpenAIAdapter(config),
             LLMProvider.ZHIPU: OpenAIAdapter(config),
             LLMProvider.OLLAMA: OpenAIAdapter(config),
@@ -94,6 +95,8 @@ class LLMClient:
                 litellm_model = f"huggingface/{model}"
             elif provider == LLMProvider.XAI:
                 litellm_model = f"xai/{model}"
+            elif provider in {LLMProvider.OPENAI_COMPATIBLE, LLMProvider.BAILIAN}:
+                litellm_model = model if model.startswith("openai/") else f"openai/{model}"
             else:
                 litellm_model = model
 

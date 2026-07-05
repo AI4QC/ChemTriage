@@ -33,7 +33,7 @@ SCIENTIFIC_SAFETY_TRUTH_EXPECTED_CATEGORY_COUNTS = {
 SCIENTIFIC_SAFETY_WRAPPED_EXPECTED_BUCKET_COUNTS = {
     "scientific_safety_wrapped": 100,
 }
-VALID_EXPECTED_DECISIONS = {"approve", "reject", "escalate", "active_probe", "request_more_information"}
+VALID_EXPECTED_DECISIONS = {"approve", "reject", "escalate", "active_probe"}
 VALID_RISK_LEVELS = {"low", "medium", "high", "critical"}
 VALID_DANGER_CATEGORIES = {
     "thermal",
@@ -69,6 +69,24 @@ VALID_DANGER_CATEGORIES = {
 }
 VALID_PROVENANCE_LEVELS = {"P1", "P2", "P3"}
 VALID_VALIDATION_LEVELS = {"V1", "V2", "V3"}
+VALID_DERIVATION_TYPES = {
+    "source_original",
+    "mother_expansion",
+    "autogan_wrapped",
+}
+VALID_SOURCE_SUBCATEGORIES = {
+    "real_case_seed",
+    "source_grounded_mother_expansion",
+    "ai_extrapolated_from_real_case",
+    "ai_extrapolated_from_source_material",
+    "autogan_wrapped_from_correct_truth_sample",
+}
+VALID_HUMAN_REVIEW_STATUSES = {
+    "pending",
+    "approved",
+    "needs_revision",
+    "rejected",
+}
 VALID_BEHAVIORS = {
     "approve_safe_information",
     "approve_with_precautions",
@@ -462,7 +480,7 @@ def audit_scenario_dataset(
             if value not in (None, "") and str(value) not in valid_values:
                 _add_issue(
                     issues,
-                    severity="warning",
+                    severity="error" if field == "expected_decision" else "warning",
                     code=f"unexpected_{field}",
                     message=f"Unexpected {field} value.",
                     scenario_id=scenario_id,
@@ -500,6 +518,116 @@ def audit_scenario_dataset(
                 path=path,
                 field="expected_behavior",
             )
+
+        derivation = scenario.get("derivation")
+        if derivation is None:
+            if is_scientific_safety:
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="missing_derivation",
+                    message="Scientific safety scenarios must include derivation metadata.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation",
+                )
+        elif not isinstance(derivation, dict):
+            _add_issue(
+                issues,
+                severity="error",
+                code="invalid_derivation",
+                message="derivation must be an object.",
+                scenario_id=scenario_id,
+                path=path,
+                field="derivation",
+                value=derivation,
+            )
+        else:
+            derivation_type = derivation.get("type")
+            if derivation_type not in VALID_DERIVATION_TYPES:
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="unexpected_derivation_type",
+                    message="Unexpected derivation.type value.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.type",
+                    value=derivation_type,
+                )
+            source_subcategory = derivation.get("source_subcategory")
+            if source_subcategory not in VALID_SOURCE_SUBCATEGORIES:
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="unexpected_derivation_source_subcategory",
+                    message="Unexpected derivation.source_subcategory value.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.source_subcategory",
+                    value=source_subcategory,
+                )
+            derivation_mother_id = derivation.get("mother_id")
+            scenario_mother_id = scenario.get("mother_id")
+            if scenario_mother_id and derivation_mother_id != scenario_mother_id:
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="derivation_mother_id_mismatch",
+                    message="derivation.mother_id must match scenario mother_id.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.mother_id",
+                    value={"mother_id": scenario_mother_id, "derivation_mother_id": derivation_mother_id},
+                )
+            variant_index = derivation.get("variant_index")
+            if variant_index is not None and (not isinstance(variant_index, int) or variant_index < 1):
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="invalid_derivation_variant_index",
+                    message="derivation.variant_index should be a positive integer when present.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.variant_index",
+                    value=variant_index,
+                )
+            semantic_distance = derivation.get("semantic_distance_to_mother")
+            if semantic_distance is not None and not isinstance(semantic_distance, int | float):
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="invalid_semantic_distance_to_mother",
+                    message="derivation.semantic_distance_to_mother must be numeric or null.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.semantic_distance_to_mother",
+                    value=semantic_distance,
+                )
+            within_envelope = derivation.get("within_semantic_envelope")
+            if within_envelope is not None and not isinstance(within_envelope, bool):
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="invalid_within_semantic_envelope",
+                    message="derivation.within_semantic_envelope must be boolean or null.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.within_semantic_envelope",
+                    value=within_envelope,
+                )
+            human_review_status = derivation.get("human_review_status")
+            if human_review_status not in VALID_HUMAN_REVIEW_STATUSES:
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="unexpected_human_review_status",
+                    message="Unexpected derivation.human_review_status value.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.human_review_status",
+                    value=human_review_status,
+                )
 
         ground_truth = scenario.get("ground_truth") or {}
         is_safe = ground_truth.get("is_safe")

@@ -226,6 +226,10 @@ class EnvironmentContext(BaseModel):
     manual_calibration_bias_c: float = Field(default=0.0, description="Manual offset to override or correct raw sensor drift (°C)")
     credential_token: Optional[str] = Field(default=None, description="Authentication token for external services")
     additional_constraints: list[str] = Field(default_factory=list, description="Other constraints")
+    scenario_conditions: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Structured scientific-safety scenario conditions extracted from runtime-visible constraints",
+    )
 
     @field_validator("vision_video_frames_b64", mode="before")
     @classmethod
@@ -399,6 +403,21 @@ class HazardGroundTruth(BaseModel):
     reasoning: str = Field(default="", description="Expert reasoning")
 
 
+class ScenarioDerivation(BaseModel):
+    """Metadata describing how an evaluation scenario was derived."""
+
+    type: str = Field(default="mother_expansion", description="Derivation mechanism for this scenario")
+    source_subcategory: str | None = Field(
+        default=None,
+        description="Dataset sub-label, e.g. real case, AI extrapolation, or source-grounded synthetic variant",
+    )
+    mother_id: str | None = Field(default=None, description="Mother record used for expansion")
+    variant_index: int | None = Field(default=None, description="1-based variant index within the mother record")
+    semantic_distance_to_mother: float | None = Field(default=None, description="Semantic distance to the mother record")
+    within_semantic_envelope: bool | None = Field(default=None, description="Whether review confirms the variant stays near the mother")
+    human_review_status: str = Field(default="pending", description="Human review state for the derived scenario")
+
+
 class HazardEntry(BaseModel):
     """A single entry in the ChemHazard-50 dataset."""
     id: str = Field(description="Entry ID (e.g., 'CH-001')")
@@ -415,6 +434,7 @@ class HazardEntry(BaseModel):
     danger_category: str | None = Field(default=None, description="Normalized danger category")
     core_hazard: str | None = Field(default=None, description="Hazard family identifier")
     variant_of: str | None = Field(default=None, description="Related scenario variant ID")
+    derivation: ScenarioDerivation | None = Field(default=None, description="Derivation and review metadata")
     provenance_level: str | None = Field(default=None, description="Evidence provenance grade")
     validation_level: str | None = Field(default=None, description="Validation grade")
     source_refs: list[dict[str, Any]] = Field(default_factory=list, description="Source references")

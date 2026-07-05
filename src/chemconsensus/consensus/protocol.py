@@ -1,4 +1,4 @@
-﻿"""Consensus Protocol 鈥?orchestrates the Propose-Critique-Refine loop."""
+"""Consensus Protocol 鈥?orchestrates the Propose-Critique-Refine loop."""
 
 # NOTE: Committee review and mock/demo logic have been extracted into
 # consensus.committee.CommitteeOrchestrator and consensus.demo.DemoProtocol.
@@ -46,7 +46,7 @@ from chemconsensus.tools.recalibrator import RealTimeRecalibrator
 from chemconsensus.tools.experience_extractor import ExperienceExtractor
 from chemconsensus.consensus.decision_memory import DecisionMemoryCache
 
-console = Console()
+console = Console(highlight=False, emoji_variant="text")
 logger = logging.getLogger(__name__)
 
 

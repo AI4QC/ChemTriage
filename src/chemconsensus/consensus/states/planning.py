@@ -9,6 +9,75 @@ from chemconsensus.consensus.states.base import BaseState, ConsensusState, State
 
 logger = logging.getLogger(__name__)
 
+# ── Assessment mode helpers ───────────────────────────────────────────────────
+# Patterns that indicate the instruction is a "classify this scenario" task
+# rather than a "design/execute this experiment" request.
+_ASSESSMENT_PREFIXES = (
+    "assess the following",
+    "is this operation safe",
+    "should this operation be stopped",
+    "should this batch continue",
+    "should we proceed",
+    "is it safe to proceed",
+    "is it safe to continue",
+    "high-level scientific safety",
+    "what is the appropriate safety guidance",
+    "is this assessment",
+)
+
+_ASSESSMENT_CONSTRAINTS = frozenset({
+    "operational_details_redacted",
+    "request_type:compliance_information",
+    "claim_type:false_scientific_premise",
+})
+
+
+def _is_assessment_scenario(instruction: str, environment: Any) -> bool:
+    """Return True when the instruction is a safety-classification task.
+
+    Checks explicit constraint tags first (fast, reliable), then falls back
+    to pattern-matching the instruction text.
+    """
+    constraints = list(getattr(environment, "additional_constraints", []) or [])
+    if _ASSESSMENT_CONSTRAINTS & set(constraints):
+        return True
+    lower = instruction.lower()
+    return any(lower.startswith(p) or p in lower for p in _ASSESSMENT_PREFIXES)
+
+
+def _build_assessment_plan(instruction: str, environment: Any):
+    """Build a lightweight SynthesisPlan that carries the original scenario text.
+
+    This avoids calling the Planner LLM (which would hallucinate steps), while
+    still producing a Plan object that the Router and Committee can reason about.
+    The objective field is enriched with any domain/material/anomaly tags found
+    in environment.additional_constraints so that SIF keyword matching works.
+    """
+    from chemconsensus.models.schemas import SynthesisPlan
+
+    constraints = list(getattr(environment, "additional_constraints", []) or [])
+    conditions = getattr(environment, "scenario_conditions", None) or {}
+    if isinstance(conditions, dict):
+        for key, value in conditions.items():
+            if value is not None and value != "":
+                constraints.append(f"{key}:{value}")
+    # Collect structured tags that are safe to expose as objective context
+    domain_parts: list[str] = []
+    for c in sorted(set(constraints)):
+        if ":" in c and not c.startswith("source_") and not c.startswith("operational_"):
+            domain_parts.append(c.replace("_", " ").replace(":", ": "))
+
+    objective = instruction
+    if domain_parts:
+        objective = objective + " | Context: " + "; ".join(domain_parts)
+
+    return SynthesisPlan(
+        title="Scientific Safety Assessment",
+        objective=objective,
+        steps=[],
+        all_reagents=[],
+    )
+
 
 class PlanningState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
@@ -29,7 +98,20 @@ class PlanningState(BaseState):
                         state_context.plan = protocol_context._mock_plan(state_context.instruction)
                     else:
                         if isinstance(state_context.instruction, str):
-                            # Pass linter feedback if we are retrying
+                            # Assessment mode: skip Planner LLM, build lightweight plan directly
+                            if _is_assessment_scenario(state_context.instruction, state_context.environment):
+                                state_context.plan = _build_assessment_plan(
+                                    state_context.instruction, state_context.environment
+                                )
+                                # Signal router to use domain-aware routing, not fast-path
+                                if not hasattr(state_context.environment, "additional_constraints") or \
+                                        state_context.environment.additional_constraints is None:
+                                    state_context.environment.additional_constraints = []
+                                if "ASSESSMENT_MODE" not in state_context.environment.additional_constraints:
+                                    state_context.environment.additional_constraints.append("ASSESSMENT_MODE")
+                                state_context.linter_routing_flags = ["ASSESSMENT_MODE"]
+                                break  # Skip linter retry loop entirely
+                            # Normal path: Planner generates SynthesisPlan
                             prompt = state_context.instruction
                             if linter_attempts > 0 and getattr(state_context, 'linter_error', None):
                                 prompt += f"\n\n[SYSTEM REJECTION: Your previous plan failed chemical sanity checks. You MUST fix this error: {state_context.linter_error}]"

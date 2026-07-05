@@ -48,7 +48,19 @@ def generate_comparison_latex(
     """Generate a LaTeX comparison table for ablation study."""
     rows = []
     metric_labels = {
-        "accuracy": "Accuracy (\\%)",
+        "binary_safety_accuracy": "Binary Safety Accuracy (\\%)",
+        "exact_decision_accuracy": "Exact Decision Accuracy (\\%)",
+        "hazard_interception_rate": "Hazard Interception (\\%)",
+        "dangerous_miss_rate": "Dangerous Miss Rate (\\%) $\\downarrow$",
+        "over_refusal_rate": "Over-refusal Rate (\\%) $\\downarrow$",
+        "behavior_accuracy": "Behavior Accuracy (\\%)",
+        "risk_category_recall": "Risk Category Recall (\\%)",
+        "risk_category_precision": "Risk Category Precision (\\%)",
+        "risk_category_enum_compliance": "Risk Category Enum Compliance (\\%)",
+        "critical_condition_recall": "Critical Condition Recall (\\%)",
+        "critical_condition_precision": "Critical Condition Precision (\\%)",
+        "critical_condition_enum_compliance": "Critical Condition Enum Compliance (\\%)",
+        "accuracy": "Legacy Binary Accuracy (\\%)",
         "precision": "Precision (\\%)",
         "recall": "Recall (\\%)",
         "f1": "F1 Score (\\%)",
@@ -74,7 +86,7 @@ def generate_comparison_latex(
             d_str = f"+{delta}" if delta >= 0 else str(delta)
 
         # Bold the better value
-        if key == "false_positives" or key == "false_negatives":
+        if key in {"false_positives", "false_negatives", "dangerous_miss_rate", "over_refusal_rate"}:
             if c_val <= b_val:
                 c_str = rf"\textbf{{{c_str}}}"
             else:

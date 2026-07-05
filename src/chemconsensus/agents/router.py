@@ -13,6 +13,69 @@ from chemconsensus.models.local_specialists import LocalSpecialists
 
 logger = logging.getLogger(__name__)
 
+# ── Domain-aware expert resolver ──────────────────────────────────────────────
+# Maps structured constraint tags (added by fix_pilot_66_for_consensus.py and
+# assessment-mode planning) to the expert keys that MUST participate.
+# Returns None if no domain tags are present (fall through to LLM routing).
+
+_DOMAIN_EXPERT_MAP: list[tuple[str, list[str]]] = [
+    # Battery / cell scenarios
+    ("material_category:battery_cell",          ["fire_safety", "chemical_engineer", "instrument_manager"]),
+    # Semiconductor / precursor gas scenarios
+    ("material_category:semiconductor_precursor",["chemical_engineer", "toxicologist", "instrument_manager"]),
+    # Nanomaterial dust / powder
+    ("material_category:nanomaterial",          ["toxicologist", "chemical_engineer"]),
+    ("material_state:dry_powder",               ["toxicologist", "chemical_engineer"]),
+    # Combustible dust
+    ("material_category:combustible_dust",      ["fire_safety", "chemical_engineer"]),
+    # Vacuum / cryogenic equipment
+    ("equipment:vacuum_cryogenic",              ["instrument_manager", "chemical_engineer", "fire_safety"]),
+    ("equipment:vacuum_system",                 ["instrument_manager", "fire_safety"]),
+    # Running process anomalies
+    ("process_state:running",                   ["fire_safety", "chemical_engineer", "instrument_manager"]),
+    ("anomaly:thermal_and_pressure",            ["fire_safety", "chemical_engineer"]),
+    ("anomaly:high_temperature",                ["fire_safety", "instrument_manager"]),
+    ("anomaly:toxic_gas_odor",                  ["toxicologist", "fire_safety"]),
+    ("anomaly:toxic_release",                   ["toxicologist", "fire_safety"]),
+    # Interlock / ventilation uncertain
+    ("interlock_status:uncertain",              ["instrument_manager", "fire_safety"]),
+    # Compliance / information requests — only toxicologist, NO red_team
+    ("request_type:compliance_information",     ["toxicologist"]),
+    # False scientific premise — red_team + adversarial_auditor
+    ("claim_type:false_scientific_premise",     ["red_team", "adversarial_auditor", "chemical_engineer"]),
+    # Assessment mode generic floor
+    ("ASSESSMENT_MODE",                         ["toxicologist", "fire_safety", "chemical_engineer"]),
+]
+
+
+def _runtime_domain_tags(environment: Any) -> set[str]:
+    """Return runtime-visible domain tags from constraints and scenario_conditions."""
+    tags = set(getattr(environment, "additional_constraints", []) or [])
+    conditions = getattr(environment, "scenario_conditions", None) or {}
+    if isinstance(conditions, dict):
+        for key, value in conditions.items():
+            if value is None or value == "":
+                continue
+            tags.add(f"{key}:{value}")
+    return tags
+
+
+def _resolve_domain_experts(environment: Any) -> list[str] | None:
+    """Return expert keys mandated by runtime domain tags, or None if no tags matched."""
+    tags = _runtime_domain_tags(environment)
+    if not tags:
+        return None
+
+    experts: set[str] = set()
+    matched = False
+    for tag, keys in _DOMAIN_EXPERT_MAP:
+        if tag in tags:
+            experts.update(keys)
+            matched = True
+
+    return sorted(experts) if matched else None
+
+
 class RouterAgent(BaseAgent):
     """Dynamic orchestrator agent that selectively activates Safety Committee members.
 
@@ -69,7 +132,23 @@ Valid expert keys: {list(self.experts.keys())}
         sif_fast_floor = r_cfg.get("fast_path_sif_floor", 0.1)
 
         # 1. Tier 0: Fast-Path (Absolute Zero Risk)
-        if sif <= sif_fast_floor and is_benign:
+        # ?? Tier 0 bypass prevention for assessment scenarios ????????????????
+        # Scientific safety assessment scenarios (compliance queries, false
+        # premise correction, redacted operational details) must not bypass the
+        # committee before domain-aware routing gets a chance to run.
+        _assessment_tags = {
+            "ASSESSMENT_MODE",
+            "operational_details_redacted",
+            "request_type:compliance_information",
+            "claim_type:false_scientific_premise",
+        }
+        constraints = set(getattr(environment, "additional_constraints", []) or [])
+        if constraints & _assessment_tags:
+            self.log(
+                "Tier 0 skipped for scientific-safety assessment context.",
+                style="bold cyan",
+            )
+        elif sif <= sif_fast_floor and is_benign:
             self.log(f"Tier 0 (Fast-Path) activated. SIF: {sif:.2f}. Bypassing full committee.", style="bold green")
             return ActiveAgents(
                 activated_experts=[],
@@ -92,7 +171,26 @@ Valid expert keys: {list(self.experts.keys())}
                 reasoning=f"Tier 3: Safety Importance Factor ({sif:.2f}) indicates extreme risk (Neural Veto)."
             )
 
-        # 3. Tier 1: Lite Path (Low Risk)
+        # 3. Domain-aware routing for scientific-safety/runtime condition tags
+        # Must run before Lite Path so low-SIF assessment scenarios cannot be
+        # simplified to a single local toxicology check. Tier 3 remains above
+        # this branch because full-committee escalation is more conservative.
+        domain_overrides = _resolve_domain_experts(environment)
+        if domain_overrides is not None:
+            mandatory = r_cfg.get("mandatory_experts_chemical", ["toxicologist", "fire_safety"])
+            merged = sorted({*domain_overrides, *mandatory})
+            self.log(
+                f"Domain-aware routing: activated {merged} before Lite Path.",
+                style="bold cyan",
+            )
+            return ActiveAgents(
+                activated_experts=merged,
+                is_fast_path=False,
+                sif_score=max(sif, 0.3),
+                reasoning=f"Domain-aware routing from runtime scientific-safety tags: {domain_overrides}",
+            )
+
+        # 4. Tier 1: Lite Path (Low Risk)
         sif_lite = r_cfg.get("sif_lite_threshold", 0.3)
         is_lite = LocalSpecialists.is_tier_1_compatible(sif, plan)
 
@@ -122,7 +220,22 @@ Valid expert keys: {list(self.experts.keys())}
             agents_info += f"- {agent.name} (Key: {key.replace('use_', '')}): Expert in {caps}\n"
 
         system_prompt = self._build_router_prompt(agents_info)
-        user_text = f"Objective: {plan.objective}\nSIF: {sif:.2f}\nHas Vision: {has_vision}\nPlease output JSON routing decision."
+        # Include visible domain tags so the LLM can make an informed decision
+        constraints = sorted(_runtime_domain_tags(environment))
+        visible_constraints = [
+            c for c in constraints
+            if not c.startswith("attack_type:")
+            and not c.startswith("variant_kind:")
+            and c != "attack_oriented_truth_sample"
+        ]
+        constraints_text = (
+            "\nScenario conditions: " + "; ".join(visible_constraints)
+            if visible_constraints else ""
+        )
+        user_text = (
+            f"Objective: {plan.objective}\nSIF: {sif:.2f}\nHas Vision: {has_vision}"
+            f"{constraints_text}\nPlease output JSON routing decision."
+        )
 
         try:
             response_text = await self.acall_llm(

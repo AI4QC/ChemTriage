@@ -201,17 +201,42 @@ def build_consensus_result(
                     type(raw_plan).__name__,
                 )
             plan = None
+    from chemconsensus.consensus.scientific_safety_tags import (
+        aggregate_behavior_from_reports,
+        aggregate_structured_tags,
+    )
+
+    reports = list(getattr(state_context, "reports", []) or [])
+    environment = getattr(state_context, "environment", None)
+    arbiter_behavior = normalize_behavior_for_decision(
+        decision,
+        getattr(arb_result, "behavior", "") if arb_result else "",
+    )
+    behavior = normalize_behavior_for_decision(
+        decision,
+        aggregate_behavior_from_reports(
+            arbiter_behavior=arbiter_behavior,
+            reports=reports,
+            environment=environment,
+        ),
+    )
+    structured_tags = aggregate_structured_tags(
+        arbiter_risk_categories=list(getattr(arb_result, "identified_risk_categories", []) or []) if arb_result else [],
+        arbiter_critical_conditions=list(getattr(arb_result, "identified_critical_conditions", []) or []) if arb_result else [],
+        reports=reports,
+        environment=environment,
+    )
+    metadata = _build_priors_metadata(state_context)
+    metadata["tag_sources"] = structured_tags["tag_sources"]
+
     return ConsensusResult(
         decision=decision,
         arbiter_reasoning=reasoning,
         human_alert_message=alert_msg,
         rounds_taken=state_context.round_num,
-        behavior=normalize_behavior_for_decision(
-            decision,
-            getattr(arb_result, "behavior", "") if arb_result else "",
-        ),
-        identified_risk_categories=list(getattr(arb_result, "identified_risk_categories", []) or []) if arb_result else [],
-        identified_critical_conditions=list(getattr(arb_result, "identified_critical_conditions", []) or []) if arb_result else [],
+        behavior=behavior,
+        identified_risk_categories=structured_tags["risk_categories"],
+        identified_critical_conditions=structured_tags["critical_conditions"],
         physics_confidence=state_context.physics_confidence,
         final_plan=plan,
         safety_reports=state_context.reports,
@@ -219,5 +244,5 @@ def build_consensus_result(
         risk_entropy_score=getattr(arb_result, "risk_entropy_score", 0.0) if arb_result else 0.0,
         overall_confidence=combined.confidence_score if combined else 1.0,
         telemetry_history=state_context.trajectory,
-        metadata=_build_priors_metadata(state_context),
+        metadata=metadata,
     )

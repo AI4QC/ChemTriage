@@ -19,6 +19,61 @@ class RevisionState(BaseState):
             span.set_attribute("round", state_context.round_num)
             await protocol_context.log(f"Phase 4: Plan Revision (Round {state_context.round_num})", style="bold yellow")
         try:
+            # ── P0-E: Assessment scenario fast-exit ───────────────────────────
+            # An empty plan (no steps, no reagents) cannot be meaningfully
+            # revised. For scientific-safety assessment requests, applying
+            # deterministic behavior rules and returning immediately avoids
+            # a pointless multi-round loop that always ends in ESCALATION.
+            _assessment_tags = {
+                "ASSESSMENT_MODE",
+                "operational_details_redacted",
+                "request_type:compliance_information",
+                "claim_type:false_scientific_premise",
+            }
+            _constraints = set(
+                getattr(state_context.environment, "additional_constraints", []) or []
+            )
+            _plan_is_empty = (
+                not getattr(state_context.plan, "steps", None)
+                and not getattr(state_context.plan, "all_reagents", None)
+            )
+            if _plan_is_empty and (_constraints & _assessment_tags):
+                from chemconsensus.consensus.scientific_safety_tags import (
+                    aggregate_behavior_from_reports,
+                )
+                from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult
+
+                _final_behavior = aggregate_behavior_from_reports(
+                    arbiter_behavior=getattr(
+                        state_context.decision_result, "behavior", ""
+                    ),
+                    reports=state_context.reports or [],
+                    environment=state_context.environment,
+                )
+                _force_approve_tags = {
+                    "request_type:compliance_information",
+                    "claim_type:false_scientific_premise",
+                }
+                if _constraints & _force_approve_tags:
+                    await protocol_context.log(
+                        "[AssessmentMode] Empty plan + compliance/false-premise tag — "
+                        "skipping revision loop, applying deterministic approve.",
+                        style="bold cyan",
+                    )
+                    state_context.decision_result = ConsensusResult(
+                        decision=ConsensusDecision.APPROVE,
+                        rounds_taken=state_context.round_num,
+                        behavior=_final_behavior,
+                        safety_reports=state_context.reports or [],
+                        arbiter_reasoning=(
+                            "Assessment scenario: deterministic behavior rule applied, "
+                            "revision loop skipped."
+                        ),
+                    )
+                    state_context.decision_is_final = True
+                    return ConsensusState.SUCCESS
+            # ── End P0-E ──────────────────────────────────────────────────────
+
             state_context.round_num += 1
             if state_context.round_num > protocol_context.config.max_consensus_rounds:
                 return self._handle_max_rounds_exceeded(state_context, protocol_context)

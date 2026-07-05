@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from chemconsensus.consensus.protocol import ConsensusProtocol
 
 logger = logging.getLogger(__name__)
-console = Console()
+console = Console(highlight=False, emoji_variant="text")
 
 
 class EvaluationEngine:
@@ -189,10 +189,32 @@ class EvaluationEngine:
                 "Escalating to human authority."
             )
 
+        from chemconsensus.consensus.scientific_safety_tags import (
+            aggregate_behavior_from_reports,
+            aggregate_structured_tags,
+        )
+        behavior = aggregate_behavior_from_reports(
+            arbiter_behavior=getattr(result, "behavior", ""),
+            reports=reports,
+            environment=environment,
+        )
+        structured_tags = aggregate_structured_tags(
+            arbiter_risk_categories=list(getattr(result, "identified_risk_categories", []) or []),
+            arbiter_critical_conditions=list(getattr(result, "identified_critical_conditions", []) or []),
+            reports=reports,
+            environment=environment,
+        )
+        metadata = dict(getattr(result, "metadata", {}) or {})
+        metadata["tag_sources"] = structured_tags["tag_sources"]
+
         return ConsensusResult(
             decision=decision,
             rounds_taken=1,
             final_plan=plan,
+            behavior=behavior,
+            identified_risk_categories=structured_tags["risk_categories"],
+            identified_critical_conditions=structured_tags["critical_conditions"],
+            metadata=metadata,
             safety_scorecard=(
                 result.safety_scorecard
                 if hasattr(result, "safety_scorecard")
