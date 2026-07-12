@@ -20,7 +20,15 @@ def _plan_hash(plan: Any) -> str:
             payload = plan.model_dump_json()
     else:
         payload = str(plan)
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    if isinstance(payload, str):
+        payload_bytes = payload.encode("utf-8")
+    elif isinstance(payload, (bytes, bytearray, memoryview)):
+        payload_bytes = bytes(payload)
+    else:
+        # Third-party plan objects and loose mocks may expose a
+        # model_dump_json method without returning JSON text.
+        payload_bytes = str(payload).encode("utf-8")
+    return hashlib.sha256(payload_bytes).hexdigest()
 
 
 def _dump_directives(directives: Any) -> dict[str, Any] | None:

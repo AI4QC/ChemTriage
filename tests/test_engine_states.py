@@ -71,6 +71,18 @@ async def test_review_state_happy_path(mock_protocol, state_context):
     assert next_state == ConsensusState.ARBITRATION
     assert state_context.combined_report is not None
 
+def test_plan_hash_accepts_non_string_model_dump_json():
+    from chemconsensus.consensus.states.arbitration import _plan_hash
+
+    plan = MagicMock()
+    plan.model_dump_json.return_value = MagicMock(name="non_string_payload")
+
+    fingerprint = _plan_hash(plan)
+
+    assert len(fingerprint) == 64
+    assert all(char in "0123456789abcdef" for char in fingerprint)
+
+
 @pytest.mark.asyncio
 async def test_arbitration_approve(mock_protocol, state_context):
     state = ArbitrationState()
