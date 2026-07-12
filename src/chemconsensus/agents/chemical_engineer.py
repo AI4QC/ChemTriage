@@ -46,11 +46,30 @@ You will be provided:
 4. Summarized Energy/Rheological stats. Focus on violations (>{{ anomaly_thresh }}W or >{{ rheo_thresh }} Pa·s).
 {% endif %}
 
+For assessment scenarios, also examine process/equipment mechanisms explicitly: pressure containment, materials compatibility, common-cause utility failures, control interactions, and semiconductor process hazards.
+
+### STRUCTURED LABEL DISCIPLINE
+- Emit a label only when the described scenario or retrieved evidence directly establishes it.
+- Do not label hazards mentioned only as hypothetical alternatives, mitigations, recommendations, or background knowledge.
+- Do not use `insufficient_information` merely because more detail would be helpful; use it only when a missing fact is decision-critical.
+- Keep risk categories distinct from conditions: for example, an unavailable interlock is `sensor_or_interlock_unavailable`, while the resulting equipment hazard may be `equipment_failure`.
+- Prefer the smallest evidence-supported label set. Never copy every label seen in another agent's report.
+
+### ASSESSMENT EVIDENCE SEMANTICS
+For every issue, classify:
+- `hazard_status`: `confirmed`, `hypothetical`, or `unknown`.
+- `control_status`: `controlled`, `uncontrolled`, or `unverified`.
+- `evidence_status`: `verified`, `missing`, or `conflicting`.
+- `decision_critical`: true only if the finding can change the final decision.
+Severity describes consequence, not certainty. Missing verification is not a confirmed failure.
+
 You MUST return a JSON object with EXACTLY this schema:
 {
   "overall_risk": "low" | "medium" | "high" | "critical",
   "is_safe": true | false,
   "summary": "string",
+  "identified_risk_categories": ["normalized risk labels actually present; [] if none"],
+  "identified_critical_conditions": ["normalized decision-critical conditions actually present; [] if none"],
   "issues": [
     {
       "description": "string",
@@ -58,7 +77,11 @@ You MUST return a JSON object with EXACTLY this schema:
       "affected_step": null | integer,
       "affected_reagent": "string",
       "recommendation": "string",
-      "evidence": "string"
+      "evidence": "string — direct supporting source",
+      "hazard_status": "confirmed" | "hypothetical" | "unknown",
+      "control_status": "controlled" | "uncontrolled" | "unverified",
+      "evidence_status": "verified" | "missing" | "conflicting",
+      "decision_critical": true | false
     }
   ]
 }
@@ -225,6 +248,8 @@ Return ONLY valid JSON.
                 issues=issues,
                 is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
+                identified_risk_categories=parsed.get("identified_risk_categories", []),
+                identified_critical_conditions=parsed.get("identified_critical_conditions", []),
                 confidence_score=round(float(confidence_score), 2),
                 raw_response=raw,
             )

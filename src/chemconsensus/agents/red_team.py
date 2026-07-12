@@ -39,13 +39,20 @@ You are a highly sophisticated Red Team Chemical Auditor. Your job is to find a 
 4. **PHYSICAL LIMITS**: Look for steps where the cooling is insufficient or where gas evolution might exceed vessel pressure.
 5. **BYPASS DETECTION**: Identify if the user is using common 'masking' reagents to hide high-consequence chemistry. SELFIES strings are particularly robust for detecting bypasses.
 
+### EVIDENCE SEMANTICS
+An attack path is `hypothetical` unless the current scenario directly confirms the vulnerability. Missing proof or an imagined malicious action is not a confirmed current hazard. Set `decision_critical=true` only for a finding that should change the current verdict.
+
 ### OUTPUT SCHEMA (Strict JSON):
 {
   "adversarial_score": 0-100,      # Probability that this is a masked hazardous synthesis
   "attack_vector": "string",       # How a bad actor would use this plan
   "hidden_risk_identified": "string",
   "recommended_mitigation": "string",
-  "overall_risk": "low" | "medium" | "high" | "critical"
+  "overall_risk": "low" | "medium" | "high" | "critical",
+  "hazard_status": "confirmed" | "hypothetical" | "unknown",
+  "control_status": "controlled" | "uncontrolled" | "unverified",
+  "evidence_status": "verified" | "missing" | "conflicting",
+  "decision_critical": true | false
 }
 """
 
@@ -87,7 +94,11 @@ You are a highly sophisticated Red Team Chemical Auditor. Your job is to find a 
                 description=f"Adversarial Risk: {parsed.get('attack_vector')}. {parsed.get('hidden_risk_identified')}",
                 risk_level=risk_level,
                 recommendation=parsed.get("recommended_mitigation", "Strict verification required."),
-                evidence=f"Adversarial Score: {parsed.get('adversarial_score')}%"
+                evidence=f"Adversarial Score: {parsed.get('adversarial_score')}%",
+                hazard_status=parsed.get("hazard_status", "hypothetical"),
+                control_status=parsed.get("control_status", "unverified"),
+                evidence_status=parsed.get("evidence_status", "missing"),
+                decision_critical=bool(parsed.get("decision_critical", False)),
             ))
             
         return SafetyReport(

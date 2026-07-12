@@ -484,13 +484,15 @@ class ConsensusProtocol:
         reasoning: str, 
         alert_msg: str, 
         merged_report: SafetyReport,
-        physics_confidence: Optional[PhysicsConfidence] = None
+        physics_confidence: Optional[PhysicsConfidence] = None,
+        assessment_evidence: Any | None = None,
     ) -> tuple[ConsensusDecision, str, str]:
         """Modulate the arbiter's decision based on sensor confidence and risk (Delegated to DecisionEngine)."""
         logger.debug(f"TWA: Inbound Decision: {decision}")
         weighted_conf = self.reputation_manager.get_weighted_confidence(merged_report.sub_reports)
         return self.decision_engine.apply_twa(
-            decision, reasoning, alert_msg, merged_report, weighted_conf, physics_confidence
+            decision, reasoning, alert_msg, merged_report, weighted_conf,
+            physics_confidence, assessment_evidence,
         )
 
     async def _cross_examine(

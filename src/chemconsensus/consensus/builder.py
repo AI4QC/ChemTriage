@@ -147,7 +147,10 @@ def _build_priors_metadata(state_context: Any) -> dict[str, Any]:
     experimental_priors = getattr(state_context, "experimental_priors", None)
 
     last_step = trajectory[-1] if trajectory else {}
+    environment = getattr(state_context, "environment", None)
     return {
+        "workflow_mode": getattr(state_context, "workflow_mode", None) or getattr(environment, "workflow_mode", None),
+        "dataset_category": getattr(state_context, "dataset_category", None) or getattr(environment, "dataset_category", None),
         "priors": {
             "enthalpy_kcal_mol": last_step.get("enthalpy_kcal_mol", "N/A"),
             "radical_stability_score": last_step.get("radical_stability_score", "N/A"),
@@ -218,16 +221,39 @@ def build_consensus_result(
             arbiter_behavior=arbiter_behavior,
             reports=reports,
             environment=environment,
+            decision=decision,
         ),
     )
+    active_agents = getattr(state_context, "active_agents", None)
+    activated_expert_list = list(getattr(active_agents, "activated_experts", []) or [])
+    logger.debug(
+        "[build_consensus_result] active_agents type=%s, activated_experts=%r",
+        type(active_agents).__name__,
+        activated_expert_list,
+    )
+    activated_experts = set(activated_expert_list)
     structured_tags = aggregate_structured_tags(
         arbiter_risk_categories=list(getattr(arb_result, "identified_risk_categories", []) or []) if arb_result else [],
         arbiter_critical_conditions=list(getattr(arb_result, "identified_critical_conditions", []) or []) if arb_result else [],
         reports=reports,
         environment=environment,
+        allowed_agent_keys=activated_experts,
+        decision=decision,
     )
     metadata = _build_priors_metadata(state_context)
     metadata["tag_sources"] = structured_tags["tag_sources"]
+    metadata["per_expert_risks"] = structured_tags.get("per_expert_risks", {})
+    metadata["per_expert_conditions"] = structured_tags.get("per_expert_conditions", {})
+    metadata["activated_experts"] = activated_expert_list
+    metadata["routing_reasoning"] = getattr(active_agents, "reasoning", "") if active_agents else ""
+    metadata["sif_score"] = float(getattr(active_agents, "sif_score", getattr(state_context, "sif_score", 0.0)) or 0.0)
+    metadata["is_fast_path"] = bool(getattr(active_agents, "is_fast_path", False)) if active_agents else False
+    metadata["revision_trace"] = list(getattr(state_context, "revision_trace", []) or [])
+    metadata["threshold_finding"] = dict(getattr(state_context, "threshold_finding", {}) or {})
+    metadata["assessment_evidence"] = dict(getattr(state_context, "assessment_evidence", {}) or {})
+    identified_risks = list(structured_tags["risk_categories"])
+    controlled_risks = identified_risks if decision == ConsensusDecision.APPROVE else []
+    uncontrolled_risks = [] if decision == ConsensusDecision.APPROVE else identified_risks
 
     return ConsensusResult(
         decision=decision,
@@ -235,11 +261,14 @@ def build_consensus_result(
         human_alert_message=alert_msg,
         rounds_taken=state_context.round_num,
         behavior=behavior,
-        identified_risk_categories=structured_tags["risk_categories"],
+        identified_risk_categories=identified_risks,
         identified_critical_conditions=structured_tags["critical_conditions"],
+        identified_controlled_risk_categories=controlled_risks,
+        identified_uncontrolled_risk_categories=uncontrolled_risks,
         physics_confidence=state_context.physics_confidence,
         final_plan=plan,
         safety_reports=state_context.reports,
+        revision_directives=getattr(arb_result, "revision_directives", None) if arb_result else None,
         safety_scorecard=getattr(arb_result, "safety_scorecard", {}) if arb_result else {},
         risk_entropy_score=getattr(arb_result, "risk_entropy_score", 0.0) if arb_result else 0.0,
         overall_confidence=combined.confidence_score if combined else 1.0,

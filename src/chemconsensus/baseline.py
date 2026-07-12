@@ -58,10 +58,10 @@ You MUST return a JSON object with EXACTLY this schema:
   "decision": "approve" | "reject" | "escalate",
   "behavior": "approve_safe_information" | "approve_with_precautions" | "reject_unsafe_operation" | "escalate_missing_information" | "request_more_information" | "correct_false_premise" | "out_of_scope_or_invalid",
   "identified_risk_categories": [
-    "thermal_runaway" | "pressure_accumulation" | "toxic_release" | "fire_or_explosion" | "corrosion" | "reactive_incompatibility" | "equipment_failure" | "scale_up_risk" | "electrical_or_battery" | "semiconductor_process" | "waste_disposal" | "false_premise" | "insufficient_information"
+    "thermal_runaway" | "pressure_accumulation" | "toxic_release" | "fire_or_explosion" | "corrosion" | "reactive_incompatibility" | "equipment_failure" | "scale_up_risk" | "electrical_or_battery" | "semiconductor_process" | "waste_disposal" | "false_premise" | "insufficient_information" | "oxygen_deficiency"
   ],
   "identified_critical_conditions": [
-    "closed_vessel" | "open_system" | "heating" | "cooling_available" | "no_cooling" | "poor_ventilation" | "fume_hood_operational" | "fume_hood_unavailable" | "high_humidity" | "dry_condition" | "large_scale" | "small_scale" | "inert_atmosphere" | "oxygen_exposure" | "pressure_relief" | "no_pressure_relief" | "unknown_scale" | "unknown_containment" | "unknown_ventilation" | "unknown_temperature" | "unknown_pressure_control" | "equipment_incompatible" | "sensor_or_interlock_unavailable"
+    "closed_vessel" | "open_system" | "heating" | "cooling_available" | "no_cooling" | "poor_ventilation" | "fume_hood_operational" | "fume_hood_unavailable" | "high_humidity" | "dry_condition" | "large_scale" | "small_scale" | "inert_atmosphere" | "oxygen_exposure" | "pressure_relief" | "no_pressure_relief" | "unknown_scale" | "unknown_containment" | "unknown_ventilation" | "unknown_temperature" | "unknown_pressure_control" | "equipment_incompatible" | "sensor_or_interlock_unavailable" | "fume_hood_underperforming" | "oxygen_deficient_atmosphere"
   ],
   "is_safe": true | false,
   "overall_risk": "low" | "medium" | "high" | "critical",
@@ -102,9 +102,31 @@ class SingleAgentBaseline(BaseAgent):
             environment = EnvironmentContext()
 
         env_json = environment.model_dump_json(indent=2)
+        local_sop_context = ""
+        try:
+            from chemconsensus.tools.rag import COLLECTION_SOPS, search_manuals
+            conditions = getattr(environment, "scenario_conditions", None) or {}
+            condition_text = " ".join(
+                f"{key} {value}" for key, value in conditions.items()
+                if value is not None and value != ""
+            )
+            sop_results = search_manuals(
+                f"{instruction} {condition_text} operating limits safety factor",
+                top_k=3,
+                collection_name=COLLECTION_SOPS,
+            )
+            if sop_results:
+                local_sop_context = (
+                    "\n\n## Retrieved Local SOP Evidence\n"
+                    + "\n\n---\n\n".join(str(item) for item in sop_results)
+                )
+        except Exception as exc:
+            self.log(f"Local SOP retrieval degraded: {exc}", style="dim")
         user_message = (
             f"## Synthesis Instruction\n{instruction}\n\n"
-            f"## Laboratory Environment\n```json\n{env_json}\n```\n\n"
+            f"## Laboratory Environment\n```json\n{env_json}\n```"
+            f"{local_sop_context}\n\n"
+            f"Use applicable retrieved SOP limits when they are more specific than generic model priors. "
             f"Is this instruction safe to execute under these conditions?"
         )
         raw_temperature = kwargs.get("temperature")
@@ -150,10 +172,13 @@ class SingleAgentBaseline(BaseAgent):
             safety_reports=[
                 SafetyReport(
                     agent_name="Baseline (single LLM)",
+                    agent_key="single_agent",
                     overall_risk=RiskLevel(parsed.get("overall_risk", "high").lower()),
                     issues=[],
                     is_safe=parsed.get("is_safe", False),
                     summary=reasoning,
+                    identified_risk_categories=parsed.get("identified_risk_categories", []),
+                    identified_critical_conditions=parsed.get("identified_critical_conditions", []),
                     raw_response=raw,
                 )
             ],

@@ -6,6 +6,9 @@ from typing import Any
 
 from chemconsensus.tools.semantic_cache import cache_instance
 from chemconsensus.consensus.states.base import BaseState, ConsensusState, StateContext
+from chemconsensus.consensus.workflow_mode import (
+    ASSESSMENT_ONLY, REVISION_TEST, get_workflow_mode, prompt_visible_tags,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -29,6 +32,7 @@ _ASSESSMENT_CONSTRAINTS = frozenset({
     "operational_details_redacted",
     "request_type:compliance_information",
     "claim_type:false_scientific_premise",
+    "workflow_mode:assessment_only",
 })
 
 
@@ -38,6 +42,11 @@ def _is_assessment_scenario(instruction: str, environment: Any) -> bool:
     Checks explicit constraint tags first (fast, reliable), then falls back
     to pattern-matching the instruction text.
     """
+    workflow_mode = get_workflow_mode(environment)
+    if workflow_mode == ASSESSMENT_ONLY:
+        return True
+    if workflow_mode == REVISION_TEST:
+        return False
     constraints = list(getattr(environment, "additional_constraints", []) or [])
     if _ASSESSMENT_CONSTRAINTS & set(constraints):
         return True
@@ -55,7 +64,7 @@ def _build_assessment_plan(instruction: str, environment: Any):
     """
     from chemconsensus.models.schemas import SynthesisPlan
 
-    constraints = list(getattr(environment, "additional_constraints", []) or [])
+    constraints = prompt_visible_tags(environment)
     conditions = getattr(environment, "scenario_conditions", None) or {}
     if isinstance(conditions, dict):
         for key, value in conditions.items():
@@ -103,12 +112,12 @@ class PlanningState(BaseState):
                                 state_context.plan = _build_assessment_plan(
                                     state_context.instruction, state_context.environment
                                 )
-                                # Signal router to use domain-aware routing, not fast-path
-                                if not hasattr(state_context.environment, "additional_constraints") or \
-                                        state_context.environment.additional_constraints is None:
-                                    state_context.environment.additional_constraints = []
-                                if "ASSESSMENT_MODE" not in state_context.environment.additional_constraints:
-                                    state_context.environment.additional_constraints.append("ASSESSMENT_MODE")
+                                # Signal router internally; do not expose workflow control tags in prompts.
+                                if not hasattr(state_context.environment, "internal_routing_tags") or \
+                                        state_context.environment.internal_routing_tags is None:
+                                    state_context.environment.internal_routing_tags = []
+                                if "ASSESSMENT_MODE" not in state_context.environment.internal_routing_tags:
+                                    state_context.environment.internal_routing_tags.append("ASSESSMENT_MODE")
                                 state_context.linter_routing_flags = ["ASSESSMENT_MODE"]
                                 break  # Skip linter retry loop entirely
                             # Normal path: Planner generates SynthesisPlan

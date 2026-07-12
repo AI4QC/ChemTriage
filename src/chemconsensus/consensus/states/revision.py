@@ -10,6 +10,37 @@ from chemconsensus.consensus.states.base import BaseState, ConsensusState, State
 logger = logging.getLogger(__name__)
 
 
+def _mark_revision_applied(
+    state_context: StateContext,
+    *,
+    previous_plan_hash: str,
+    revised_plan_hash: str,
+) -> None:
+    """Attach the actual revision event to the preceding arbitration round."""
+    trace = list(getattr(state_context, "revision_trace", []) or [])
+    target = trace[-1] if trace else None
+    if target is None:
+        target = {
+            "round": max(int(getattr(state_context, "round_num", 2)) - 1, 1),
+            "round_decision": "reject",
+            "round_behavior": "reject_unsafe_operation",
+            "round_issues": [],
+            "revision_directives": None,
+            "plan_hash": previous_plan_hash,
+            "identified_safety_additions": [],
+            "unresolved_issues": [],
+        }
+        trace.append(target)
+    target["revision_applied"] = previous_plan_hash != revised_plan_hash
+    target["revised_plan_hash"] = revised_plan_hash
+    target["revision_target_round"] = int(getattr(state_context, "round_num", 2))
+    state_context.revision_trace = trace
+    result = getattr(state_context, "decision_result", None)
+    if result is not None:
+        result.metadata = dict(getattr(result, "metadata", {}) or {})
+        result.metadata["revision_trace"] = list(trace)
+
+
 class RevisionState(BaseState):
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
         from chemconsensus.telemetry import get_tracer
@@ -19,60 +50,27 @@ class RevisionState(BaseState):
             span.set_attribute("round", state_context.round_num)
             await protocol_context.log(f"Phase 4: Plan Revision (Round {state_context.round_num})", style="bold yellow")
         try:
-            # ── P0-E: Assessment scenario fast-exit ───────────────────────────
-            # An empty plan (no steps, no reagents) cannot be meaningfully
-            # revised. For scientific-safety assessment requests, applying
-            # deterministic behavior rules and returning immediately avoids
-            # a pointless multi-round loop that always ends in ESCALATION.
-            _assessment_tags = {
-                "ASSESSMENT_MODE",
-                "operational_details_redacted",
-                "request_type:compliance_information",
-                "claim_type:false_scientific_premise",
-            }
-            _constraints = set(
-                getattr(state_context.environment, "additional_constraints", []) or []
+            # Workflow guard: immutable B/C/D assessments must never be revised.
+            from chemconsensus.consensus.workflow_mode import (
+                is_assessment_only, is_revision_test,
             )
-            _plan_is_empty = (
-                not getattr(state_context.plan, "steps", None)
-                and not getattr(state_context.plan, "all_reagents", None)
-            )
-            if _plan_is_empty and (_constraints & _assessment_tags):
-                from chemconsensus.consensus.scientific_safety_tags import (
-                    aggregate_behavior_from_reports,
+            if is_assessment_only(state_context.environment):
+                await protocol_context.log(
+                    "[AssessmentOnly] Revision bypassed; preserving the original REJECT decision.",
+                    style="bold cyan",
                 )
-                from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult
+                state_context.decision_is_final = True
+                return ConsensusState.ABORTED
 
-                _final_behavior = aggregate_behavior_from_reports(
-                    arbiter_behavior=getattr(
-                        state_context.decision_result, "behavior", ""
-                    ),
-                    reports=state_context.reports or [],
-                    environment=state_context.environment,
-                )
-                _force_approve_tags = {
-                    "request_type:compliance_information",
-                    "claim_type:false_scientific_premise",
-                }
-                if _constraints & _force_approve_tags:
+            if is_revision_test(state_context.environment):
+                directives = getattr(state_context.decision_result, "revision_directives", None)
+                if getattr(directives, "is_feasible", None) is False:
                     await protocol_context.log(
-                        "[AssessmentMode] Empty plan + compliance/false-premise tag — "
-                        "skipping revision loop, applying deterministic approve.",
-                        style="bold cyan",
-                    )
-                    state_context.decision_result = ConsensusResult(
-                        decision=ConsensusDecision.APPROVE,
-                        rounds_taken=state_context.round_num,
-                        behavior=_final_behavior,
-                        safety_reports=state_context.reports or [],
-                        arbiter_reasoning=(
-                            "Assessment scenario: deterministic behavior rule applied, "
-                            "revision loop skipped."
-                        ),
+                        "[RevisionTest] Fundamental blockers make revision infeasible; preserving REJECT.",
+                        style="bold red",
                     )
                     state_context.decision_is_final = True
-                    return ConsensusState.SUCCESS
-            # ── End P0-E ──────────────────────────────────────────────────────
+                    return ConsensusState.ABORTED
 
             state_context.round_num += 1
             if state_context.round_num > protocol_context.config.max_consensus_rounds:
@@ -116,6 +114,12 @@ class RevisionState(BaseState):
                 state_context.plan_history_hashes.add(plan_hash)
             else:
                 state_context.plan_history_hashes = {plan_hash}
+
+            _mark_revision_applied(
+                state_context,
+                previous_plan_hash=previous_plan_hash,
+                revised_plan_hash=plan_hash,
+            )
 
             # ── Auto-Compact: run full pipeline before next review round ──
             if getattr(protocol_context.config, "auto_compact_enabled", False):

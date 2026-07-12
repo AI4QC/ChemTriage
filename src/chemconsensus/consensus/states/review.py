@@ -62,6 +62,44 @@ class ReviewState(BaseState):
             confidence_score=1.0,
         )
 
+    @staticmethod
+    def _enforce_local_operating_limits(state_context: StateContext) -> None:
+        """Re-apply retrieved quantitative SOP limits after cross-examination."""
+        active = set(getattr(getattr(state_context, "active_agents", None), "activated_experts", []) or [])
+        if "instrument_manager" not in active:
+            return
+        from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
+        from chemconsensus.tools.rag import COLLECTION_SOPS, search_manuals
+
+        conditions = getattr(state_context.environment, "scenario_conditions", None) or {}
+        condition_text = " ".join(
+            f"{key} {value}" for key, value in conditions.items()
+            if value is not None and value != ""
+        )
+        query = f"{getattr(state_context.plan, 'objective', '')} {condition_text} operating limits safety factor"
+        snippets = search_manuals(query, top_k=3, collection_name=COLLECTION_SOPS)
+        if not snippets:
+            return
+        evidence = {"APPLICABLE_LOCAL_SOPS": "\n\n---\n\n".join(str(item) for item in snippets)}
+        target = next(
+            (report for report in state_context.reports if getattr(report, "agent_key", "") == "instrument_manager"),
+            None,
+        )
+        if target is None:
+            target = SafetyReport(
+                agent_name="Instrument Manager",
+                agent_key="instrument_manager",
+                overall_risk=RiskLevel.LOW,
+                is_safe=True,
+                summary="Post-review local operating-limit check.",
+            )
+            state_context.reports.append(target)
+        InstrumentManagerAgent._apply_retrieved_operating_limits(
+            target,
+            state_context.environment,
+            evidence,
+        )
+
     async def execute(self, protocol_context: Any, state_context: StateContext) -> ConsensusState:
         from chemconsensus.telemetry import get_tracer
         tracer = get_tracer("chemconsensus.engine")
@@ -116,6 +154,7 @@ class ReviewState(BaseState):
                     environment=state_context.environment,
                     active_agents=state_context.active_agents
                 )
+                self._enforce_local_operating_limits(state_context)
                 state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
                 return ConsensusState.ARBITRATION
 
@@ -291,17 +330,20 @@ class ReviewState(BaseState):
                         style="dim",
                     )
 
-            try:
-                state_context.experimental_priors = await task_engine.wait(
-                    lit_handle.task_id, timeout=60.0,
-                )
-            except Exception as lit_exc:
-                logger.warning("Literature mining task failed: %s", lit_exc)
+            if lit_handle is not None:
+                try:
+                    state_context.experimental_priors = await task_engine.wait(
+                        lit_handle.task_id, timeout=60.0,
+                    )
+                except Exception as lit_exc:
+                    logger.warning("Literature mining task failed: %s", lit_exc)
+                    state_context.experimental_priors = None
+                    await protocol_context.log(
+                        f"  [TaskEngine] literature_mining skipped: {lit_exc}",
+                        style="dim",
+                    )
+            else:
                 state_context.experimental_priors = None
-                await protocol_context.log(
-                    f"  [TaskEngine] literature_mining skipped: {lit_exc}",
-                    style="dim",
-                )
 
             # Log task engine summary for observability
             for ts in task_engine.get_summary():
@@ -399,6 +441,7 @@ class ReviewState(BaseState):
                 if cross_result is not None:
                     state_context.reports = cross_result
 
+            self._enforce_local_operating_limits(state_context)
             state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
 
             # Stop agent summariser tracking and push final summaries to dashboard

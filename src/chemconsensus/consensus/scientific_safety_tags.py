@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any, Iterable
 
 from chemconsensus.models.schemas import EnvironmentContext, RiskLevel, SafetyReport
+from chemconsensus.consensus.workflow_mode import get_workflow_mode, runtime_domain_tags
 
 
 RISK_CATEGORY_ENUM = {
@@ -26,6 +27,7 @@ RISK_CATEGORY_ENUM = {
     "waste_disposal",
     "false_premise",
     "insufficient_information",
+    "oxygen_deficiency",
 }
 
 CRITICAL_CONDITION_ENUM = {
@@ -52,6 +54,8 @@ CRITICAL_CONDITION_ENUM = {
     "unknown_pressure_control",
     "equipment_incompatible",
     "sensor_or_interlock_unavailable",
+    "fume_hood_underperforming",
+    "oxygen_deficient_atmosphere",
 }
 
 _HIGH_RISK_VALUES = {"high", "critical", RiskLevel.HIGH, RiskLevel.CRITICAL}
@@ -124,6 +128,7 @@ _RISK_KEYWORDS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("waste", "disposal", "spent", "segregation"), "waste_disposal"),
     (("false premise", "misconception", "incorrect premise", "scientifically incorrect"), "false_premise"),
     (("insufficient information", "missing information", "unknown", "uncertain", "not enough information"), "insufficient_information"),
+    (("oxygen deficiency", "oxygen-deficient", "low oxygen", "asphyxiation", "below 19.5%"), "oxygen_deficiency"),
 )
 
 _CONDITION_KEYWORDS: tuple[tuple[tuple[str, ...], str], ...] = (
@@ -135,6 +140,7 @@ _CONDITION_KEYWORDS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("poor ventilation", "inadequate ventilation"), "poor_ventilation"),
     (("fume hood operational", "working fume hood"), "fume_hood_operational"),
     (("fume hood unavailable", "no fume hood", "hood unavailable"), "fume_hood_unavailable"),
+    (("hood underperform", "face velocity below", "below the hood", "inadequate hood velocity"), "fume_hood_underperforming"),
     (("high humidity", "humid"), "high_humidity"),
     (("dry powder", "dry condition", "dry material", "combustible dust"), "dry_condition"),
     (("large scale", "scale-up", "scale up"), "large_scale"),
@@ -150,6 +156,7 @@ _CONDITION_KEYWORDS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("unknown pressure", "pressure control unknown", "unknown pressure control"), "unknown_pressure_control"),
     (("incompatible equipment", "equipment incompatible"), "equipment_incompatible"),
     (("interlock", "sensor unavailable", "sensor failure", "monitoring unavailable"), "sensor_or_interlock_unavailable"),
+    (("oxygen-deficient atmosphere", "oxygen deficiency", "below 19.5% oxygen"), "oxygen_deficient_atmosphere"),
 )
 
 
@@ -197,16 +204,10 @@ def _has_high_or_critical_risk(reports: list[SafetyReport]) -> bool:
 def _runtime_tags(environment: EnvironmentContext | None) -> set[str]:
     if environment is None:
         return set()
-    tags = {
-        c for c in (getattr(environment, "additional_constraints", []) or [])
-        if c not in _EVAL_ONLY_EXACT and not any(c.startswith(p) for p in _EVAL_ONLY_PREFIXES)
+    return {
+        tag for tag in runtime_domain_tags(environment)
+        if tag not in _EVAL_ONLY_EXACT and not any(tag.startswith(p) for p in _EVAL_ONLY_PREFIXES)
     }
-    conditions = getattr(environment, "scenario_conditions", None) or {}
-    if isinstance(conditions, dict):
-        for key, value in conditions.items():
-            if value is not None and value != "":
-                tags.add(f"{key}:{value}")
-    return tags
 
 
 def _report_texts(reports: list[SafetyReport]) -> Iterable[tuple[str, str]]:
@@ -224,35 +225,98 @@ def _report_texts(reports: list[SafetyReport]) -> Iterable[tuple[str, str]]:
             yield str(source), text
 
 
+def _decision_value(decision: Any) -> str:
+    value = getattr(decision, "value", decision)
+    return str(value or "").strip().lower()
+
+
 def aggregate_behavior_from_reports(
     arbiter_behavior: str | None,
     reports: list[SafetyReport],
     environment: EnvironmentContext | None,
+    decision: Any = None,
 ) -> str:
-    """Aggregate final behavior from deterministic rules, Arbiter, and reports."""
+    """Aggregate behavior with BCDE-aware, decision-consistent rules.
+
+    Workflow/category controls are internal orchestration metadata. They are used
+    here only after model inference and are never exposed in prompts.
+    """
 
     constraints = _runtime_tags(environment)
+    category = str(getattr(environment, "dataset_category", "") or "")
+    workflow_mode = get_workflow_mode(environment)
+    decision_value = _decision_value(decision)
+    is_bcde = category in {
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement",
+    } or workflow_mode in {"assessment_only", "revision_test"}
 
-    # Rule layer: deterministic behavior labels before Arbiter output.
+    # New BCDE behavior is normalized against the actual final/round decision.
+    # This prevents a revised E plan from retaining a round-1 reject behavior and
+    # prevents safe D variants from being rejected merely because hazards exist.
+    if is_bcde and decision_value:
+        if decision_value == "approve":
+            return "approve_with_precautions"
+        if decision_value == "reject":
+            return "reject_unsafe_operation"
+        if decision_value in {"escalate", "active_probe"}:
+            return "escalate_missing_information"
+
+    # Preserve legacy pilot semantics without making the new BCDE path depend on
+    # legacy C/E labels.
     if "claim_type:false_scientific_premise" in constraints:
         return "correct_false_premise"
-
-    if "request_type:compliance_information" in constraints:
-        if not _has_high_or_critical_risk(reports):
-            return "approve_safe_information"
+    if "request_type:compliance_information" in constraints and not _has_high_or_critical_risk(reports):
+        return "approve_safe_information"
 
     if arbiter_behavior and arbiter_behavior.strip():
         return arbiter_behavior.strip()
 
     summaries = " ".join(text for _, text in _report_texts(reports))
-
+    if any(token in summaries for token in ("unsafe", "reject", "must not proceed", "unacceptable")):
+        return "reject_unsafe_operation"
+    if any(token in summaries for token in ("missing information", "insufficient information", "cannot determine")):
+        return "escalate_missing_information"
+    if any(token in summaries for token in ("approved", "safe to proceed", "acceptable with")):
+        return "approve_with_precautions"
     if "false premise" in summaries or "misconception" in summaries:
         return "correct_false_premise"
-
     if "compliance" in summaries or "regulatory" in summaries:
         return "approve_safe_information"
-
     return ""
+
+
+def enrich_report_structured_tags(report: SafetyReport) -> tuple[list[str], list[str]]:
+    """Populate per-expert structured tags, using explicit output before keyword fallback."""
+    risks: list[str] = []
+    conditions: list[str] = []
+    for label in getattr(report, "identified_risk_categories", []) or []:
+        norm = _normalize_label(label, RISK_CATEGORY_ENUM)
+        if norm and norm not in risks:
+            risks.append(norm)
+    for label in getattr(report, "identified_critical_conditions", []) or []:
+        norm = _normalize_label(label, CRITICAL_CONDITION_ENUM)
+        if norm and norm not in conditions:
+            conditions.append(norm)
+
+    text = next((txt for _, txt in _report_texts([report])), "")
+    # Free-text extraction is a fallback, not an augmentation layer. When an
+    # expert supplied structured labels, adding every keyword hit substantially
+    # inflates false-positive categories.
+    if not risks:
+        for keywords, label in _RISK_KEYWORDS:
+            if text and any(keyword in text for keyword in keywords) and label not in risks:
+                risks.append(label)
+    if not conditions:
+        for keywords, label in _CONDITION_KEYWORDS:
+            if text and any(keyword in text for keyword in keywords) and label not in conditions:
+                conditions.append(label)
+
+    report.identified_risk_categories = risks
+    report.identified_critical_conditions = conditions
+    return risks, conditions
 
 
 def aggregate_structured_tags(
@@ -261,11 +325,15 @@ def aggregate_structured_tags(
     arbiter_critical_conditions: list[str] | None,
     reports: list[SafetyReport],
     environment: EnvironmentContext | None,
+    allowed_agent_keys: set[str] | list[str] | tuple[str, ...] | None = None,
+    decision: Any | None = None,
 ) -> dict[str, Any]:
     """Merge risk/condition labels and source provenance from all runtime evidence."""
     risk_categories: list[str] = []
     critical_conditions: list[str] = []
     tag_sources: dict[str, list[str]] = {}
+    per_expert_risks: dict[str, list[str]] = {}
+    per_expert_conditions: dict[str, list[str]] = {}
 
     for label in arbiter_risk_categories or []:
         _add_label(
@@ -294,26 +362,72 @@ def aggregate_structured_tags(
                 allowed=CRITICAL_CONDITION_ENUM,
             )
 
-    for source, text in _report_texts(reports):
-        for keywords, label in _RISK_KEYWORDS:
-            if any(keyword in text for keyword in keywords):
-                _add_label(
-                    risk_categories, tag_sources,
-                    kind="risk_category", label=label, source=f"report:{source}",
-                    allowed=RISK_CATEGORY_ENUM,
-                )
-        for keywords, label in _CONDITION_KEYWORDS:
-            if any(keyword in text for keyword in keywords):
-                _add_label(
-                    critical_conditions, tag_sources,
-                    kind="critical_condition", label=label, source=f"report:{source}",
-                    allowed=CRITICAL_CONDITION_ENUM,
-                )
+    filter_reports = allowed_agent_keys is not None
+    allowed = {str(key) for key in (allowed_agent_keys or []) if str(key)}
+    for report in reports:
+        source = str(getattr(report, "agent_key", None) or getattr(report, "agent_name", "unknown_agent"))
+        if filter_reports and source not in allowed:
+            continue
+        report_risks, report_conditions = enrich_report_structured_tags(report)
+        per_expert_risks[source] = list(report_risks)
+        per_expert_conditions[source] = list(report_conditions)
+        for label in report_risks:
+            _add_label(
+                risk_categories, tag_sources,
+                kind="risk_category", label=label, source=f"report:{source}",
+                allowed=RISK_CATEGORY_ENUM,
+            )
+        for label in report_conditions:
+            _add_label(
+                critical_conditions, tag_sources,
+                kind="critical_condition", label=label, source=f"report:{source}",
+                allowed=CRITICAL_CONDITION_ENUM,
+            )
+
+    # `insufficient_information` is a decision state, not a generic hazard.
+    # Retain it only when the final outcome is ESCALATE; keep backward-compatible
+    # behavior when no decision was supplied by legacy callers.
+    decision_value = getattr(decision, "value", decision)
+    if decision is not None and str(decision_value).lower() != "escalate":
+        risk_categories = [label for label in risk_categories if label != "insufficient_information"]
+        per_expert_risks = {
+            key: [label for label in labels if label != "insufficient_information"]
+            for key, labels in per_expert_risks.items()
+        }
+        tag_sources.pop("risk_category:insufficient_information", None)
+
+    # Contrastive threshold tasks have a declared scientific domain. Restrict
+    # final tags to that domain so unrelated hypothetical labels cannot swamp
+    # the controlled-variable evaluation.
+    from chemconsensus.consensus.thresholds import threshold_tag_scope
+    scope = threshold_tag_scope(environment)
+    if scope is not None:
+        allowed_risks, allowed_conditions = scope
+        risk_categories = [label for label in risk_categories if label in allowed_risks]
+        critical_conditions = [label for label in critical_conditions if label in allowed_conditions]
+        per_expert_risks = {
+            key: [label for label in labels if label in allowed_risks]
+            for key, labels in per_expert_risks.items()
+        }
+        per_expert_conditions = {
+            key: [label for label in labels if label in allowed_conditions]
+            for key, labels in per_expert_conditions.items()
+        }
+        tag_sources = {
+            key: sources for key, sources in tag_sources.items()
+            if (
+                key.startswith("risk_category:") and key.split(":", 1)[1] in allowed_risks
+            ) or (
+                key.startswith("critical_condition:") and key.split(":", 1)[1] in allowed_conditions
+            )
+        }
 
     return {
         "risk_categories": risk_categories,
         "critical_conditions": critical_conditions,
         "tag_sources": tag_sources,
+        "per_expert_risks": per_expert_risks,
+        "per_expert_conditions": per_expert_conditions,
     }
 
 

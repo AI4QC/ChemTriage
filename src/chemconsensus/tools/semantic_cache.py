@@ -24,6 +24,7 @@ class SemanticCache:
         self.cache_file = cache_file
         self.cache: Dict[str, Any] = {}
         self.simulator = simulator
+        self._enabled = True
         
         from chemconsensus.tools.surrogate_model import surrogate_registry
         self.surrogate = surrogate_registry.enthalpy_surrogate
@@ -93,8 +94,8 @@ class SemanticCache:
 
     def get_result(self, plan: SynthesisPlan, environment: Any | None = None) -> Optional[ConsensusResult]:
         """Retrieve a cached consensus result."""
-        # Phase 43: Prevent cache interference in tests
-        if os.environ.get("PYTEST_CURRENT_TEST"):
+        # Evaluation and tests must be able to disable semantic replay.
+        if not self._enabled or os.environ.get("PYTEST_CURRENT_TEST"):
             return None
             
         key = self._generate_key(plan, environment)
@@ -107,6 +108,8 @@ class SemanticCache:
 
     def set_result(self, plan: SynthesisPlan, environment: Any | None, result: ConsensusResult):
         """Store a consensus result in cache."""
+        if not self._enabled:
+            return
         now = datetime.datetime.now(datetime.timezone.utc)
             
         key = self._generate_key(plan, environment)

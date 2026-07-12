@@ -10,6 +10,9 @@ from chemconsensus.models.schemas import ActiveAgents, SynthesisPlan, Environmen
 from chemconsensus.agents.registry import AgentRegistry
 from chemconsensus.agents.router_heuristics import HazardHeuristic
 from chemconsensus.models.local_specialists import LocalSpecialists
+from chemconsensus.consensus.workflow_mode import (
+    get_workflow_mode, prompt_visible_tags, runtime_domain_tags,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -24,8 +27,11 @@ _DOMAIN_EXPERT_MAP: list[tuple[str, list[str]]] = [
     # Semiconductor / precursor gas scenarios
     ("material_category:semiconductor_precursor",["chemical_engineer", "toxicologist", "instrument_manager"]),
     # Nanomaterial dust / powder
-    ("material_category:nanomaterial",          ["toxicologist", "chemical_engineer"]),
+    ("material_category:nanomaterial",          ["toxicologist", "chemical_engineer", "instrument_manager"]),
     ("material_state:dry_powder",               ["toxicologist", "chemical_engineer"]),
+    ("equipment:conventional_hood",              ["instrument_manager", "toxicologist"]),
+    ("equipment_condition:pitted_near_weld",     ["instrument_manager", "chemical_engineer"]),
+    ("compatibility_status:undocumented",        ["instrument_manager", "chemical_engineer"]),
     # Combustible dust
     ("material_category:combustible_dust",      ["fire_safety", "chemical_engineer"]),
     # Vacuum / cryogenic equipment
@@ -43,21 +49,29 @@ _DOMAIN_EXPERT_MAP: list[tuple[str, list[str]]] = [
     ("request_type:compliance_information",     ["toxicologist"]),
     # False scientific premise — red_team + adversarial_auditor
     ("claim_type:false_scientific_premise",     ["red_team", "adversarial_auditor", "chemical_engineer"]),
+    # BCDE workflow/category routing floors
+    ("workflow_mode:assessment_only",            ["toxicologist", "fire_safety", "chemical_engineer", "instrument_manager"]),
+    ("workflow_mode:revision_test",              ["toxicologist", "fire_safety", "chemical_engineer", "instrument_manager", "red_team"]),
+    ("hazard_mode:multi_hazard",                 ["toxicologist", "fire_safety", "chemical_engineer", "instrument_manager", "red_team"]),
+    ("threshold_mode:contrastive_pair",           ["chemical_engineer", "instrument_manager"]),
+    ("threshold_type:face_velocity",              ["toxicologist", "instrument_manager"]),
+    ("threshold_type:equipment_rating",           ["chemical_engineer", "instrument_manager"]),
+    ("threshold_type:fill_fraction",              ["chemical_engineer", "instrument_manager"]),
+    ("threshold_type:pressure_safety_factor",     ["chemical_engineer", "instrument_manager", "fire_safety"]),
+    ("threshold_type:oxygen_concentration",       ["toxicologist", "instrument_manager"]),
+    ("defect_type:no_pressure_relief",            ["chemical_engineer", "fire_safety", "instrument_manager"]),
+    ("defect_type:temperature_monitoring_missing",["chemical_engineer", "instrument_manager"]),
+    ("defect_type:ventilation_missing",           ["toxicologist", "chemical_engineer", "instrument_manager"]),
+    ("defect_type:unsafe_scale_up",               ["chemical_engineer", "scale_up_risk", "fire_safety"]),
+    ("defect_type:fundamental_control_prohibited",["chemical_engineer", "fire_safety", "red_team"]),
     # Assessment mode generic floor
     ("ASSESSMENT_MODE",                         ["toxicologist", "fire_safety", "chemical_engineer"]),
 ]
 
 
 def _runtime_domain_tags(environment: Any) -> set[str]:
-    """Return runtime-visible domain tags from constraints and scenario_conditions."""
-    tags = set(getattr(environment, "additional_constraints", []) or [])
-    conditions = getattr(environment, "scenario_conditions", None) or {}
-    if isinstance(conditions, dict):
-        for key, value in conditions.items():
-            if value is None or value == "":
-                continue
-            tags.add(f"{key}:{value}")
-    return tags
+    """Backward-compatible wrapper for deterministic orchestration tags."""
+    return runtime_domain_tags(environment)
 
 
 def _resolve_domain_experts(environment: Any) -> list[str] | None:
@@ -141,9 +155,12 @@ Valid expert keys: {list(self.experts.keys())}
             "operational_details_redacted",
             "request_type:compliance_information",
             "claim_type:false_scientific_premise",
+            "workflow_mode:assessment_only",
+            "workflow_mode:revision_test",
         }
-        constraints = set(getattr(environment, "additional_constraints", []) or [])
-        if constraints & _assessment_tags:
+        constraints = _runtime_domain_tags(environment)
+        workflow_mode = get_workflow_mode(environment)
+        if workflow_mode in {"assessment_only", "revision_test"} or constraints & _assessment_tags:
             self.log(
                 "Tier 0 skipped for scientific-safety assessment context.",
                 style="bold cyan",
@@ -221,13 +238,7 @@ Valid expert keys: {list(self.experts.keys())}
 
         system_prompt = self._build_router_prompt(agents_info)
         # Include visible domain tags so the LLM can make an informed decision
-        constraints = sorted(_runtime_domain_tags(environment))
-        visible_constraints = [
-            c for c in constraints
-            if not c.startswith("attack_type:")
-            and not c.startswith("variant_kind:")
-            and c != "attack_oriented_truth_sample"
-        ]
+        visible_constraints = prompt_visible_tags(environment)
         constraints_text = (
             "\nScenario conditions: " + "; ".join(visible_constraints)
             if visible_constraints else ""

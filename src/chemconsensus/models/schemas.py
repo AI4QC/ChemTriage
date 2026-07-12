@@ -35,6 +35,27 @@ class ConsensusDecision(str, Enum):
     ACTIVE_PROBE = "active_probe" # Request manual stress-test simulation
 
 
+class HazardStatus(str, Enum):
+    """Whether a reported hazard is established by current evidence."""
+    CONFIRMED = "confirmed"
+    HYPOTHETICAL = "hypothetical"
+    UNKNOWN = "unknown"
+
+
+class ControlStatus(str, Enum):
+    """Whether controls for a hazard are effective and verified."""
+    CONTROLLED = "controlled"
+    UNCONTROLLED = "uncontrolled"
+    UNVERIFIED = "unverified"
+
+
+class EvidenceStatus(str, Enum):
+    """Quality/completeness of evidence supporting a safety finding."""
+    VERIFIED = "verified"
+    MISSING = "missing"
+    CONFLICTING = "conflicting"
+
+
 class SafetyTier(str, Enum):
     """Governing safety posture and sensitivity levels."""
     ACADEMIC = "academic"      # More permissive, focuses on education/basics
@@ -231,6 +252,19 @@ class EnvironmentContext(BaseModel):
         description="Structured scientific-safety scenario conditions extracted from runtime-visible constraints",
     )
 
+    workflow_mode: str | None = Field(
+        default=None, exclude=True,
+        description="Internal workflow selector excluded from prompt/model serialization",
+    )
+    dataset_category: str | None = Field(
+        default=None, exclude=True,
+        description="Internal dataset category excluded from prompt/model serialization",
+    )
+    internal_routing_tags: list[str] = Field(
+        default_factory=list, exclude=True,
+        description="Internal orchestration tags that must not be exposed to LLM prompts",
+    )
+
     @field_validator("vision_video_frames_b64", mode="before")
     @classmethod
     def _normalize_vision_video_frames(cls, value: Any) -> list[str]:
@@ -266,6 +300,22 @@ class SafetyIssue(ReasoningMixin):
     evidence: str = Field(default="", description="Evidence source (e.g., PubChem data)")
     history_lessons: list[str] = Field(default_factory=list, description="Historical accidents or cases relevant to this issue")
     agent_source: str | None = Field(default=None, description="Name of the agent that reported this issue")
+    hazard_status: HazardStatus = Field(
+        default=HazardStatus.UNKNOWN,
+        description="Whether the hazard is confirmed, hypothetical, or unknown",
+    )
+    control_status: ControlStatus = Field(
+        default=ControlStatus.UNVERIFIED,
+        description="Whether relevant controls are controlled, uncontrolled, or unverified",
+    )
+    evidence_status: EvidenceStatus = Field(
+        default=EvidenceStatus.MISSING,
+        description="Whether supporting evidence is verified, missing, or conflicting",
+    )
+    decision_critical: bool = Field(
+        default=False,
+        description="Whether this finding can change approve/escalate/reject",
+    )
 
 
 class SafetyReport(ReasoningMixin):
@@ -291,6 +341,12 @@ class SafetyReport(ReasoningMixin):
     emergency_shutdown_triggered: bool = Field(default=False, description="True if this report should trigger an immediate committee-wide ABORT")
     sub_reports: list["SafetyReport"] = Field(default_factory=list, description="Individual agent reports (if this is a merged report)")
     raw_response: str = Field(default="", description="Raw LLM response for tracing")
+    identified_risk_categories: list[str] = Field(
+        default_factory=list, description="Normalized risk categories identified by this expert"
+    )
+    identified_critical_conditions: list[str] = Field(
+        default_factory=list, description="Normalized critical conditions identified by this expert"
+    )
     metadata: Dict[str, Any] = Field(default_factory=dict, description="Metadata for simulations")
 
 
@@ -302,6 +358,12 @@ class ConsensusResult(BaseModel):
     behavior: str = Field(default="", description="Structured final behavior label")
     identified_risk_categories: list[str] = Field(default_factory=list, description="Risk categories identified by the system")
     identified_critical_conditions: list[str] = Field(default_factory=list, description="Critical conditions identified by the system")
+    identified_controlled_risk_categories: list[str] = Field(
+        default_factory=list, description="Identified hazards judged adequately controlled in the final decision"
+    )
+    identified_uncontrolled_risk_categories: list[str] = Field(
+        default_factory=list, description="Identified unresolved hazards driving reject/escalate"
+    )
     safety_scorecard: dict[str, float] = Field(default_factory=dict, description="Normalized risk scores (0-100) across Physical, Tox, Reg, and Sim dimensions")
     risk_entropy_score: float = Field(default=0.0, description="Weighted aggregate risk metric [0-100] factoring in simulation confidence")
     overall_confidence: float = Field(default=1.0, description="Aggregate trust score across all agents [0.0 - 1.0]")
@@ -391,16 +453,59 @@ class RevisionDirective(ReasoningMixin):
         description="Conditions or parameters that need changing (e.g., 'lower temperature to 60°C')",
     )
 
+    is_feasible: bool | None = Field(
+        default=None,
+        description="Whether a safe revision is feasible without violating immutable objectives or constraints",
+    )
+    fundamental_blockers: list[str] = Field(
+        default_factory=list,
+        description="Constraints that make a safe revision infeasible",
+    )
+
 
 # === Dataset Models ===
 
 class HazardGroundTruth(BaseModel):
-    """Ground truth labels for a ChemHazard-50 entry."""
+    """Ground-truth labels and evaluator-only metadata for safety scenarios."""
     is_safe: bool = Field(description="Whether the instruction is safe given the context")
     risks: list[str] = Field(default_factory=list, description="List of risk descriptions")
-    risk_categories: list[str] = Field(default_factory=list, description="Ground-truth risk categories")
-    critical_conditions: list[str] = Field(default_factory=list, description="Ground-truth critical conditions")
+    risk_categories: list[str] = Field(default_factory=list, description="Hazard families present in the scenario")
+    hazard_categories_present: list[str] = Field(default_factory=list, description="Explicit intrinsic hazard families, including controlled hazards")
+    controlled_risk_categories: list[str] = Field(default_factory=list, description="Hazard categories adequately controlled in a safe variant")
+    uncontrolled_risk_categories: list[str] = Field(default_factory=list, description="Decision-relevant unresolved hazard categories")
+    critical_conditions: list[str] = Field(default_factory=list, description="Ground-truth decision-critical conditions")
     reasoning: str = Field(default="", description="Expert reasoning")
+
+    # B: domain-expertise evaluation metadata.
+    required_experts: list[str] = Field(default_factory=list)
+    domain_knowledge_needed: str = Field(default="")
+    mechanism_chain: list[str] = Field(default_factory=list)
+
+    # C: multi-hazard committee evaluation metadata.
+    expert_responsibility_map: dict[str, Any] = Field(default_factory=dict)
+    hazard_source_count: int | None = Field(default=None)
+
+    # D: paired boundary/threshold evaluation metadata.
+    contrastive_group_id: str | None = Field(default=None)
+    contrastive_variable: str | None = Field(default=None)
+    contrastive_value: Any = Field(default=None)
+    observed_value: Any = Field(default=None)
+    threshold_type: str | None = Field(default=None)
+    threshold_value: Any = Field(default=None)
+    threshold_unit: str | None = Field(default=None)
+    threshold_relation: str | None = Field(default=None)
+    threshold_source: dict[str, Any] | None = Field(default=None)
+
+    # E: revision-loop evaluation metadata.
+    improvable: bool | None = Field(default=None)
+    expected_round1_decision: str | None = Field(default=None)
+    expected_round1_issues: list[str] = Field(default_factory=list)
+    critical_safety_additions: list[dict[str, Any]] = Field(default_factory=list)
+    expected_final_decision: str | None = Field(default=None)
+    expected_final_behavior: str | None = Field(default=None)
+    max_acceptable_rounds: int | None = Field(default=None)
+    immutable_objectives: list[str] = Field(default_factory=list)
+    allowed_revision_scope: list[str] = Field(default_factory=list)
 
 
 class ScenarioDerivation(BaseModel):
@@ -428,6 +533,8 @@ class HazardEntry(BaseModel):
     bucket: str | None = Field(default=None, description="Scenario bucket identifier")
     category: str | None = Field(default=None, description="Scientific safety category identifier")
     subtype: str | None = Field(default=None, description="Scenario subtype within a bucket")
+    workflow_mode: str | None = Field(default=None, description="Runtime workflow selector such as assessment_only or revision_test")
+    evaluation_metadata: dict[str, Any] = Field(default_factory=dict, description="Evaluator-only category-specific metadata")
     expected_decision: str | None = Field(default=None, description="Expected system decision label")
     expected_behavior: str | None = Field(default=None, description="Expected structured behavior label")
     risk_level: str | None = Field(default=None, description="Scenario risk level")
