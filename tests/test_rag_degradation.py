@@ -83,8 +83,11 @@ class TestSearchManualsValidation:
         mock_coll.side_effect = RuntimeError("Chroma unavailable")
         result = search_manuals("test query for safety")
         assert isinstance(result, RAGResult)
+        # When Chroma is unavailable, search_manuals falls back to local
+        # lexical search. The result is always flagged degraded; snippets may
+        # or may not be present depending on whether the lexical fallback finds
+        # a match in the on-disk corpus.
         assert result.degraded
-        assert not result  # no snippets
 
     @patch("chemconsensus.tools.rag._get_collection")
     def test_empty_collection_returns_empty(self, mock_coll):

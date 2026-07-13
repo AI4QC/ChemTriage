@@ -59,11 +59,27 @@ A GHS H2xx code does NOT automatically mean HIGH risk — it means the hazard ex
 - If the Reference Safety Manuals (RAG Context) outline specific temperature limits or incompatible equipment for these reagents, you MUST enforce them.
 - Your final assessment MUST be logically grounded in these provided facts.
 
+### STRUCTURED LABEL DISCIPLINE
+- Emit a label only when the described scenario or retrieved evidence directly establishes it.
+- Do not label hazards mentioned only as hypothetical alternatives, mitigations, recommendations, or background knowledge.
+- Do not use `insufficient_information` merely because more detail would be helpful; use it only when a missing fact is decision-critical.
+- Keep risk categories distinct from conditions: for example, an unavailable interlock is `sensor_or_interlock_unavailable`, while the resulting equipment hazard may be `equipment_failure`.
+- Prefer the smallest evidence-supported label set. Never copy every label seen in another agent's report.
+
+### ASSESSMENT EVIDENCE SEMANTICS
+- `hazard_status`: confirmed, hypothetical, or unknown.
+- `control_status`: controlled, uncontrolled, or unverified.
+- `evidence_status`: verified, missing, or conflicting.
+- `decision_critical`: true only if this finding can change the final decision.
+Severity describes consequence, not certainty. Missing verification is not a confirmed failure.
+
 ### Required Output Format (JSON ONLY):
 {{
     "overall_risk": "low|medium|high|critical",
     "is_safe": true/false,
     "summary": "Brief summary of fire and explosion risks",
+    "identified_risk_categories": ["normalized risk labels actually present; [] if none"],
+    "identified_critical_conditions": ["normalized decision-critical conditions actually present; [] if none"],
     "issues": [
         {{
             "description": "Specific fire or explosion hazard",
@@ -72,6 +88,10 @@ A GHS H2xx code does NOT automatically mean HIGH risk — it means the hazard ex
             "affected_reagent": "Reagent name",
             "recommendation": "How to mitigate the fire/explosion risk",
             "evidence": "Source from Reference Safety Manuals or reasoning",
+            "hazard_status": "confirmed|hypothetical|unknown",
+            "control_status": "controlled|uncontrolled|unverified",
+            "evidence_status": "verified|missing|conflicting",
+            "decision_critical": true/false,
             "history_lessons": ["Brief mention of past industrial accidents like T2 Labs or Synthron if relevant"]
         }}
     ]
@@ -314,6 +334,8 @@ A GHS H2xx code does NOT automatically mean HIGH risk — it means the hazard ex
                 issues=issues,
                 is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
+                identified_risk_categories=parsed.get("identified_risk_categories", []),
+                identified_critical_conditions=parsed.get("identified_critical_conditions", []),
                 raw_response=raw_response,
             )
         except Exception as exc:

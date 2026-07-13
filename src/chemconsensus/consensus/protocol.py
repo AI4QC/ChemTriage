@@ -1,4 +1,4 @@
-﻿"""Consensus Protocol 鈥?orchestrates the Propose-Critique-Refine loop."""
+"""Consensus Protocol 鈥?orchestrates the Propose-Critique-Refine loop."""
 
 # NOTE: Committee review and mock/demo logic have been extracted into
 # consensus.committee.CommitteeOrchestrator and consensus.demo.DemoProtocol.
@@ -46,7 +46,7 @@ from chemconsensus.tools.recalibrator import RealTimeRecalibrator
 from chemconsensus.tools.experience_extractor import ExperienceExtractor
 from chemconsensus.consensus.decision_memory import DecisionMemoryCache
 
-console = Console()
+console = Console(highlight=False, emoji_variant="text")
 logger = logging.getLogger(__name__)
 
 
@@ -484,13 +484,15 @@ class ConsensusProtocol:
         reasoning: str, 
         alert_msg: str, 
         merged_report: SafetyReport,
-        physics_confidence: Optional[PhysicsConfidence] = None
+        physics_confidence: Optional[PhysicsConfidence] = None,
+        assessment_evidence: Any | None = None,
     ) -> tuple[ConsensusDecision, str, str]:
         """Modulate the arbiter's decision based on sensor confidence and risk (Delegated to DecisionEngine)."""
         logger.debug(f"TWA: Inbound Decision: {decision}")
         weighted_conf = self.reputation_manager.get_weighted_confidence(merged_report.sub_reports)
         return self.decision_engine.apply_twa(
-            decision, reasoning, alert_msg, merged_report, weighted_conf, physics_confidence
+            decision, reasoning, alert_msg, merged_report, weighted_conf,
+            physics_confidence, assessment_evidence,
         )
 
     async def _cross_examine(

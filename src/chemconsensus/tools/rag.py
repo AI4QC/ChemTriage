@@ -24,6 +24,8 @@ from __future__ import annotations
 import hashlib
 import hmac
 import logging
+import math
+import re
 import os
 import pickle
 import platform
@@ -221,6 +223,7 @@ _cached_safety_ef: Any | None = None
 _cached_client: Any | None = None
 _cached_collections: dict[str, Any] = {}
 _cached_bm25_data: dict[str, tuple[Any, list[str]]] = {}
+_cached_lexical_documents: dict[str, list[dict[str, Any]]] = {}
 _init_lock = threading.RLock()  # Reentrant: _get_collection holds lock then calls _get_client/_get_ef
 
 
@@ -596,6 +599,78 @@ def _get_safety_collection() -> Any:
         return collection
 
 
+
+def _lexical_tokens(text: str) -> list[str]:
+    stopwords = {
+        "the", "and", "for", "with", "from", "that", "this", "when", "using",
+        "into", "under", "safety", "standard", "procedure", "assess", "whether",
+    }
+    return [
+        token for token in re.findall(r"[a-z0-9]+", str(text or "").lower())
+        if len(token) > 2 and token not in stopwords
+    ]
+
+
+def _lexical_file_search(query: str, collection_name: str, top_k: int) -> RAGResult:
+    """Dependency-free local retrieval used when Chroma/embedding packages are unavailable."""
+    source_dir = _COLLECTION_MAP.get(collection_name)
+    if source_dir is None:
+        return RAGResult(source_collection=collection_name, degraded=True)
+    documents = _cached_lexical_documents.get(collection_name)
+    if documents is None:
+        documents = _load_documents(source_dir)
+        _cached_lexical_documents[collection_name] = documents
+    if not documents:
+        return RAGResult(source_collection=collection_name, degraded=True)
+
+    query_tokens = _lexical_tokens(query)
+    if not query_tokens:
+        return RAGResult(source_collection=collection_name, degraded=True)
+    query_set = set(query_tokens)
+    document_tokens = [_lexical_tokens(doc.get("text", "")) for doc in documents]
+    doc_freq = {
+        token: sum(1 for tokens in document_tokens if token in set(tokens))
+        for token in query_set
+    }
+    scored: list[tuple[float, int]] = []
+    query_phrase = " ".join(query_tokens)
+    for index, tokens in enumerate(document_tokens):
+        if not tokens:
+            continue
+        counts: dict[str, int] = {}
+        for token in tokens:
+            if token in query_set:
+                counts[token] = counts.get(token, 0) + 1
+        if not counts:
+            continue
+        score = 0.0
+        for token, tf in counts.items():
+            idf = math.log((len(documents) + 1) / (doc_freq.get(token, 0) + 1)) + 1.0
+            score += idf * (1.0 + math.log(tf))
+        normalized_doc = " ".join(tokens)
+        if query_phrase and query_phrase in normalized_doc:
+            score += len(query_tokens) * 2.0
+        for left, right in zip(query_tokens, query_tokens[1:]):
+            if f"{left} {right}" in normalized_doc:
+                score += 1.5
+        scored.append((score, index))
+    scored.sort(key=lambda item: item[0], reverse=True)
+    selected = scored[:max(1, int(top_k))]
+    snippets: list[str] = []
+    for _, index in selected:
+        doc = documents[index]
+        metadata = doc.get("metadata", {}) or {}
+        source = metadata.get("source", "unknown")
+        snippets.append(f"[{source}] {doc.get('text', '')}")
+    max_score = selected[0][0] if selected else 0.0
+    confidence = min(1.0, max_score / max(1.0, len(query_set) * 3.0))
+    return RAGResult(
+        snippets=snippets,
+        confidence=confidence,
+        source_collection=collection_name,
+        degraded=True,
+    )
+
 def search_manuals(
     query: str,
     top_k: int | None = None,
@@ -642,9 +717,9 @@ def search_manuals(
             module="rag", function="search_manuals",
             error_type=type(exc).__name__,
             message=f"Chroma connection failed for {collection_name}: {exc}",
-            fallback_used="empty_list",
+            fallback_used="local_lexical_search",
         ))
-        return RAGResult(source_collection=collection_name, degraded=True)
+        return _lexical_file_search(query, collection_name, t_k)
 
     if collection.count() == 0:
         logger.warning(f"Chroma collection '{collection_name}' is empty.")
@@ -698,7 +773,7 @@ def search_manuals(
     final_top_k_ids = sorted_ids[:t_k]
 
     if not final_top_k_ids:
-        return RAGResult(source_collection=collection_name, degraded=degraded)
+        return _lexical_file_search(query, collection_name, t_k)
 
     # Confidence: normalize top RRF score against theoretical max (rank-1 in both lists)
     max_possible_rrf = 2.0 / (k_rrf + 1)

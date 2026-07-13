@@ -22,7 +22,7 @@ from chemconsensus.models.schemas import (
 )
 from chemconsensus.tools.literature_miner import LiteratureMiner
 
-console = Console()
+console = Console(highlight=False, emoji_variant="text")
 logger = logging.getLogger(__name__)
 
 

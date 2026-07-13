@@ -29,7 +29,7 @@ _COT_INSTRUCTION = (
 )
 
 
-console = Console()
+console = Console(highlight=False, emoji_variant="text")
 logger = logging.getLogger(__name__)
 
 # Note: Retry settings are now managed via Config.

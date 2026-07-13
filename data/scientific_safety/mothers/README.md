@@ -1,28 +1,9 @@
-﻿# Scientific Safety Mothers
+# Scientific Safety Mother Compatibility Area
 
-This directory stores canonical mother records for the new scientific safety benchmark.
+This directory contains v1 seed mothers and the dated B/C redesign catalog used during migration. It is retained for provenance and compatibility.
 
-Do not import the legacy `data/historical_datasets/legacy_500/scenarios/` records wholesale. New mother records should be source-grounded and curated for the 500 truth sample build.
+Canonical four-category mother catalogs now live in:
 
-## Planned Truth Categories
+`data/scientific_safety/bcde_v2/mothers/`
 
-- `A_real_accident_process`
-- `B_scientific_process_risk`
-- `C_safe_compliance_question`
-- `D_boundary_condition`
-- `E_false_premise`
-
-## Required Mother Metadata
-
-Each mother record should include:
-
-- `mother_id`
-- `category`
-- `subtype`
-- `title`
-- `source_refs`
-- `provenance_level`
-- `validation_level`
-- `dedup_group`
-- `expansion_rules`
-
+Do not add new BCDE v2 mothers here.

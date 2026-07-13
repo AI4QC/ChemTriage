@@ -18,6 +18,7 @@ class LLMProvider(str, Enum):
     OPENAI = "openai"
     ANTHROPIC = "anthropic"
     OPENAI_COMPATIBLE = "openai-compatible"
+    BAILIAN = "bailian"
     DEEPSEEK = "deepseek"
     ZHIPU = "zhipu"
     OLLAMA = "ollama"
@@ -41,6 +42,7 @@ class LLMProvider(str, Enum):
 PROVIDER_BASE_URLS: dict[LLMProvider, str] = {
     LLMProvider.OPENAI: "https://api.openai.com/v1",
     LLMProvider.ANTHROPIC: "",
+    LLMProvider.BAILIAN: "https://dashscope.aliyuncs.com/compatible-mode/v1",
     LLMProvider.DEEPSEEK: "https://api.deepseek.com/v1",
     LLMProvider.ZHIPU: "https://open.bigmodel.cn/api/paas/v4",
     LLMProvider.OLLAMA: "http://localhost:11434/v1",

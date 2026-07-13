@@ -6,7 +6,35 @@ import argparse
 import json
 import logging
 import sys
+import io
 from pathlib import Path
+
+# ── Windows GBK encoding fix ──────────────────────────────────────────────────
+# On Windows, the default console encoding is GBK which cannot render unicode
+# emoji used in agent names (e.g. ☣ U+2623). Reconfigure stdout/stderr to
+# UTF-8 with 'replace' fallback so encoding errors don't crash the review loop.
+def _fix_console_encoding() -> None:
+    for stream_name in ("stdout", "stderr"):
+        stream = getattr(sys, stream_name, None)
+        if stream is None:
+            continue
+        # Only reconfigure if the encoding looks like a narrow Windows codepage
+        enc = getattr(stream, "encoding", "") or ""
+        if enc.lower().startswith(("gbk", "gb2312", "cp936", "ansi")):
+            try:
+                if hasattr(stream, "reconfigure"):
+                    stream.reconfigure(encoding="utf-8", errors="replace")
+                else:
+                    # Fallback: wrap the underlying buffer
+                    buf = getattr(stream, "buffer", None)
+                    if buf is not None:
+                        setattr(sys, stream_name,
+                                io.TextIOWrapper(buf, encoding="utf-8", errors="replace"))
+            except Exception:
+                pass  # Best-effort; don't crash on encoding fix failure
+
+_fix_console_encoding()
+# ─────────────────────────────────────────────────────────────────────────────
 
 from rich.console import Console
 from rich.panel import Panel
@@ -30,7 +58,7 @@ from chemconsensus.experiment_runners import (
 )
 
 logging.basicConfig(level=logging.INFO, format="[%(levelname)s] %(message)s")
-console = Console()
+console = Console(highlight=False, emoji_variant="text")
 
 
 def main(argv: list[str] | None = None) -> int:

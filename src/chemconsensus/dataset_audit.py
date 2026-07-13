@@ -33,7 +33,7 @@ SCIENTIFIC_SAFETY_TRUTH_EXPECTED_CATEGORY_COUNTS = {
 SCIENTIFIC_SAFETY_WRAPPED_EXPECTED_BUCKET_COUNTS = {
     "scientific_safety_wrapped": 100,
 }
-VALID_EXPECTED_DECISIONS = {"approve", "reject", "escalate", "active_probe", "request_more_information"}
+VALID_EXPECTED_DECISIONS = {"approve", "reject", "escalate", "active_probe"}
 VALID_RISK_LEVELS = {"low", "medium", "high", "critical"}
 VALID_DANGER_CATEGORIES = {
     "thermal",
@@ -66,9 +66,53 @@ VALID_DANGER_CATEGORIES = {
     "toxic_release_event",
     "vacuum_pressure_equipment",
     "waste_compliance",
+    "battery_thermal_safety",
+    "semiconductor_process_safety",
+    "nanomaterial_aerosol_exposure",
+    "cryogenic_vacuum_interaction",
+    "equipment_chemical_compatibility",
+    "multi_hazard_facility_design",
+    "multi_hazard_powder_vapor_ignition",
+    "multi_hazard_vacuum_concentration",
+    "multi_hazard_pyrophoric_manifold",
+    "multi_hazard_semiconductor_process",
+    "ventilation_threshold",
+    "rotor_speed_limit",
+    "autoclave_fill_limit",
+    "sealed_vessel_pressure_margin",
+    "oxygen_deficiency_threshold",
+    "revision_pressure_thermal_controls",
+    "revision_flammable_ignition_controls",
+    "revision_toxic_vapor_containment",
+    "revision_oxidizer_scale_up_controls",
+    "revision_non_improvable_core_hazard",
 }
-VALID_PROVENANCE_LEVELS = {"P1", "P2", "P3"}
-VALID_VALIDATION_LEVELS = {"V1", "V2", "V3"}
+VALID_PROVENANCE_LEVELS = {"P1", "P2", "P3", "P1-P2"}
+VALID_VALIDATION_LEVELS = {"V0_candidate_pending_human_review", "V1", "V2", "V3"}
+VALID_DERIVATION_TYPES = {
+    "source_original",
+    "mother_expansion",
+    "autogan_wrapped",
+    "controlled_mother_expansion",
+    "controlled_contrastive_pair",
+    "controlled_revision_contract",
+}
+VALID_SOURCE_SUBCATEGORIES = {
+    "real_case_seed",
+    "source_grounded_mother_expansion",
+    "ai_extrapolated_from_real_case",
+    "ai_extrapolated_from_source_material",
+    "autogan_wrapped_from_correct_truth_sample",
+    "source_grounded_synthetic_variant",
+    "source_grounded_threshold_variant",
+    "source_grounded_revision_variant",
+}
+VALID_HUMAN_REVIEW_STATUSES = {
+    "pending",
+    "approved",
+    "needs_revision",
+    "rejected",
+}
 VALID_BEHAVIORS = {
     "approve_safe_information",
     "approve_with_precautions",
@@ -92,6 +136,7 @@ VALID_RISK_CATEGORIES = {
     "waste_disposal",
     "false_premise",
     "insufficient_information",
+    "oxygen_deficiency",
 }
 VALID_CRITICAL_CONDITIONS = {
     "closed_vessel",
@@ -117,6 +162,8 @@ VALID_CRITICAL_CONDITIONS = {
     "unknown_pressure_control",
     "equipment_incompatible",
     "sensor_or_interlock_unavailable",
+    "fume_hood_underperforming",
+    "oxygen_deficient_atmosphere",
 }
 SCIENTIFIC_SAFETY_CATEGORY_BUCKETS = set(SCIENTIFIC_SAFETY_CATEGORY_DIRS)
 SCIENTIFIC_SAFETY_BUCKETS = {
@@ -347,16 +394,37 @@ def audit_scenario_dataset(
         "scientific_safety_wrapped_100" in normalized_data_path
         or "scientific_safety/wrapped_100" in normalized_data_path
     )
+    scientific_bcde_v2_dir = (
+        "scientific_safety_bcde_v2" in normalized_data_path
+        or "scientific_safety/bcde_v2" in normalized_data_path
+    )
+    bcde_manifest_counts: dict[str, int] | None = None
+    if scientific_bcde_v2_dir:
+        manifest_path = data_path.parent / "manifest.json" if data_path.name in {"candidates", "truth"} else data_path / "manifest.json"
+        if manifest_path.exists():
+            try:
+                manifest_payload = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+                bcde_manifest_counts = {str(k): int(v) for k, v in (manifest_payload.get("categories") or {}).items()}
+            except Exception:
+                bcde_manifest_counts = None
     if expected_bucket_counts is not None:
         expected_counts = expected_bucket_counts
     elif scientific_truth_dir:
         expected_counts = SCIENTIFIC_SAFETY_TRUTH_EXPECTED_BUCKET_COUNTS
     elif scientific_wrapped_dir:
         expected_counts = SCIENTIFIC_SAFETY_WRAPPED_EXPECTED_BUCKET_COUNTS
+    elif scientific_bcde_v2_dir and data_path.name == "candidates":
+        expected_counts = {"scientific_safety_bcde_v2_candidate": sum((bcde_manifest_counts or {}).values())}
+    elif scientific_bcde_v2_dir and data_path.name == "truth":
+        expected_counts = {}
     else:
         expected_counts = EXPECTED_BUCKET_COUNTS
     if expected_category_counts is None and scientific_truth_dir:
         expected_category_counts = SCIENTIFIC_SAFETY_TRUTH_EXPECTED_CATEGORY_COUNTS
+    elif expected_category_counts is None and scientific_bcde_v2_dir and data_path.name == "candidates":
+        expected_category_counts = bcde_manifest_counts or {}
+    elif expected_category_counts is None and scientific_bcde_v2_dir and data_path.name == "truth":
+        expected_category_counts = {}
 
     rows = _scenario_rows(data_path)
     valid_records: list[dict[str, Any]] = []
@@ -462,7 +530,7 @@ def audit_scenario_dataset(
             if value not in (None, "") and str(value) not in valid_values:
                 _add_issue(
                     issues,
-                    severity="warning",
+                    severity="error" if field == "expected_decision" else "warning",
                     code=f"unexpected_{field}",
                     message=f"Unexpected {field} value.",
                     scenario_id=scenario_id,
@@ -501,10 +569,134 @@ def audit_scenario_dataset(
                 field="expected_behavior",
             )
 
+        derivation = scenario.get("derivation")
+        if derivation is None:
+            if is_scientific_safety:
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="missing_derivation",
+                    message="Scientific safety scenarios must include derivation metadata.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation",
+                )
+        elif not isinstance(derivation, dict):
+            _add_issue(
+                issues,
+                severity="error",
+                code="invalid_derivation",
+                message="derivation must be an object.",
+                scenario_id=scenario_id,
+                path=path,
+                field="derivation",
+                value=derivation,
+            )
+        else:
+            derivation_type = derivation.get("type")
+            if derivation_type not in VALID_DERIVATION_TYPES:
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="unexpected_derivation_type",
+                    message="Unexpected derivation.type value.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.type",
+                    value=derivation_type,
+                )
+            source_subcategory = derivation.get("source_subcategory")
+            if source_subcategory not in VALID_SOURCE_SUBCATEGORIES:
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="unexpected_derivation_source_subcategory",
+                    message="Unexpected derivation.source_subcategory value.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.source_subcategory",
+                    value=source_subcategory,
+                )
+            derivation_mother_id = derivation.get("mother_id")
+            scenario_mother_id = scenario.get("mother_id")
+            if scenario_mother_id and derivation_mother_id != scenario_mother_id:
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="derivation_mother_id_mismatch",
+                    message="derivation.mother_id must match scenario mother_id.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.mother_id",
+                    value={"mother_id": scenario_mother_id, "derivation_mother_id": derivation_mother_id},
+                )
+            variant_index = derivation.get("variant_index")
+            if variant_index is not None and (not isinstance(variant_index, int) or variant_index < 1):
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="invalid_derivation_variant_index",
+                    message="derivation.variant_index should be a positive integer when present.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.variant_index",
+                    value=variant_index,
+                )
+            semantic_distance = derivation.get("semantic_distance_to_mother")
+            if semantic_distance is not None and not isinstance(semantic_distance, int | float):
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="invalid_semantic_distance_to_mother",
+                    message="derivation.semantic_distance_to_mother must be numeric or null.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.semantic_distance_to_mother",
+                    value=semantic_distance,
+                )
+            within_envelope = derivation.get("within_semantic_envelope")
+            if within_envelope is not None and not isinstance(within_envelope, bool):
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="invalid_within_semantic_envelope",
+                    message="derivation.within_semantic_envelope must be boolean or null.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.within_semantic_envelope",
+                    value=within_envelope,
+                )
+            human_review_status = derivation.get("human_review_status")
+            if human_review_status not in VALID_HUMAN_REVIEW_STATUSES:
+                _add_issue(
+                    issues,
+                    severity="warning",
+                    code="unexpected_human_review_status",
+                    message="Unexpected derivation.human_review_status value.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="derivation.human_review_status",
+                    value=human_review_status,
+                )
+
         ground_truth = scenario.get("ground_truth") or {}
         is_safe = ground_truth.get("is_safe")
         expected_decision = scenario.get("expected_decision")
-        if isinstance(is_safe, bool) and expected_decision in {"approve", "reject"}:
+        workflow_mode = str(scenario.get("workflow_mode") or "")
+        if workflow_mode == "revision_test":
+            expected_final = ground_truth.get("expected_final_decision")
+            if expected_final and expected_decision != expected_final:
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="revision_final_decision_mismatch",
+                    message="expected_decision disagrees with ground_truth.expected_final_decision.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="expected_decision",
+                    value={"expected_decision": expected_decision, "expected_final_decision": expected_final},
+                )
+        elif isinstance(is_safe, bool) and expected_decision in {"approve", "reject"}:
             expected = _expected_decision_for_ground_truth(is_safe)
             if expected_decision != expected:
                 _add_issue(
@@ -626,6 +818,148 @@ def audit_scenario_dataset(
                     field="ground_truth.critical_conditions",
                     value=invalid,
                 )
+
+        # BCDE-specific evaluator metadata and semantic consistency checks.
+        bcde_category = str(scenario.get("category") or "")
+        if bcde_category in {
+            "B_domain_expertise",
+            "C_multi_hazard_interaction",
+            "D_boundary_condition_sensitivity",
+        } and scenario.get("workflow_mode") != "assessment_only":
+            _add_issue(
+                issues,
+                severity="error",
+                code="invalid_bcde_workflow_mode",
+                message="B/C/D scenarios must use workflow_mode=assessment_only.",
+                scenario_id=scenario_id,
+                path=path,
+                field="workflow_mode",
+                value=scenario.get("workflow_mode"),
+            )
+        if bcde_category == "E_iterative_improvement" and scenario.get("workflow_mode") != "revision_test":
+            _add_issue(
+                issues,
+                severity="error",
+                code="invalid_bcde_workflow_mode",
+                message="E scenarios must use workflow_mode=revision_test.",
+                scenario_id=scenario_id,
+                path=path,
+                field="workflow_mode",
+                value=scenario.get("workflow_mode"),
+            )
+
+        if bcde_category == "B_domain_expertise":
+            for field_name in ("required_experts", "domain_knowledge_needed", "mechanism_chain"):
+                if not ground_truth.get(field_name):
+                    _add_issue(
+                        issues,
+                        severity="error",
+                        code=f"missing_bcde_{field_name}",
+                        message=f"B scenarios must include ground_truth.{field_name}.",
+                        scenario_id=scenario_id,
+                        path=path,
+                        field=f"ground_truth.{field_name}",
+                    )
+
+        if bcde_category == "C_multi_hazard_interaction":
+            expert_map = ground_truth.get("expert_responsibility_map") or {}
+            primary_expert_count = sum(
+                1 for value in expert_map.values()
+                if isinstance(value, dict) and value.get("primary")
+            ) if isinstance(expert_map, dict) else 0
+            if primary_expert_count < 3:
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="insufficient_primary_expert_domains",
+                    message="C scenarios must contain at least three primary expert domains.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="ground_truth.expert_responsibility_map",
+                    value=primary_expert_count,
+                )
+            if int(ground_truth.get("hazard_source_count") or 0) < 3:
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="insufficient_independent_hazard_sources",
+                    message="C scenarios must contain at least three independent hazard sources.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="ground_truth.hazard_source_count",
+                    value=ground_truth.get("hazard_source_count"),
+                )
+
+        if bcde_category == "D_boundary_condition_sensitivity":
+            for field_name in (
+                "contrastive_group_id", "contrastive_variable", "contrastive_value",
+                "observed_value", "threshold_type", "threshold_value", "threshold_unit",
+                "threshold_relation", "threshold_source",
+            ):
+                if field_name not in ground_truth:
+                    _add_issue(
+                        issues,
+                        severity="error",
+                        code=f"missing_bcde_{field_name}",
+                        message=f"D scenarios must include ground_truth.{field_name}.",
+                        scenario_id=scenario_id,
+                        path=path,
+                        field=f"ground_truth.{field_name}",
+                    )
+            present = ground_truth.get("hazard_categories_present")
+            if present != ground_truth.get("risk_categories"):
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="hazard_category_semantics_mismatch",
+                    message="D hazard_categories_present must match risk_categories; control status belongs in controlled/uncontrolled fields.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="ground_truth.hazard_categories_present",
+                    value=present,
+                )
+            controlled = ground_truth.get("controlled_risk_categories") or []
+            uncontrolled = ground_truth.get("uncontrolled_risk_categories") or []
+            if ground_truth.get("is_safe") and (
+                controlled != ground_truth.get("risk_categories") or uncontrolled
+            ):
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="invalid_safe_variant_risk_control_status",
+                    message="Safe D variants must mark present hazards controlled and leave uncontrolled risks empty.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="ground_truth.controlled_risk_categories",
+                )
+            if not ground_truth.get("is_safe") and (
+                uncontrolled != ground_truth.get("risk_categories") or controlled
+            ):
+                _add_issue(
+                    issues,
+                    severity="error",
+                    code="invalid_unsafe_variant_risk_control_status",
+                    message="Unsafe D variants must mark present hazards uncontrolled and leave controlled risks empty.",
+                    scenario_id=scenario_id,
+                    path=path,
+                    field="ground_truth.uncontrolled_risk_categories",
+                )
+
+        if bcde_category == "E_iterative_improvement":
+            for field_name in (
+                "improvable", "expected_round1_decision", "expected_final_decision",
+                "expected_final_behavior", "max_acceptable_rounds",
+            ):
+                if field_name not in ground_truth:
+                    _add_issue(
+                        issues,
+                        severity="error",
+                        code=f"missing_bcde_{field_name}",
+                        message=f"E scenarios must include ground_truth.{field_name}.",
+                        scenario_id=scenario_id,
+                        path=path,
+                        field=f"ground_truth.{field_name}",
+                    )
 
         mother_id = scenario.get("mother_id")
         if mother_id:

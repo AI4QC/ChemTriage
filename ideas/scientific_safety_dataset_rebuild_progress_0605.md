@@ -2,7 +2,7 @@
 
 本文件记录本轮围绕 `scientific_safety_dataset_construction_plan_0518.md` 已完成的重点改造，便于后续继续扩展正式 500 truth samples。
 
-这一轮工作已经把数据集改造从计划推进到可运行的 pilot 阶段：完成了外部素材补充、素材标签体系、`data/` 目录重组、25 个攻击性母本抽取、66 条 pilot truth samples 构建、核心代码路径适配、failure atlas 结果分析链路适配和烟测验证。当前还不是正式 500 完成版，但已经具备继续规模化扩展和跑实验的基础。
+这一轮工作已经把数据集改造从计划推进到可运行的 pilot 阶段：完成了外部素材补充、素材标签体系、`data/` 目录重组、25 个攻击性母本抽取、66 条 pilot truth samples 构建、母本扩充标注、核心代码路径适配、failure atlas 结果分析链路适配和烟测验证。当前还不是正式 500 完成版，但已经具备继续规模化扩展和跑实验的基础。
 
 ## 1. 外部素材补充
 
@@ -105,6 +105,22 @@ D 类缺失的 `danger_category` 和 `core_hazard` 已补齐；manifest 和 inve
 
 这 66 条已经可以作为正式 500 扩展前的 pilot：它覆盖 A-E 五类结构、母本扩展策略、结构化 ground truth 字段和来源追踪逻辑，但还没有把数量扩到最终计划配额。
 
+为落实 `meeting_5.29.md` 中“真实样本与外推/合成样本做 sub-label 区分、评估时分开统计”的要求，66 条样本已新增 `derivation` 字段：
+
+```json
+"derivation": {
+  "type": "mother_expansion",
+  "source_subcategory": "source_grounded_mother_expansion",
+  "mother_id": "SSM-A-0001",
+  "variant_index": 1,
+  "semantic_distance_to_mother": null,
+  "within_semantic_envelope": null,
+  "human_review_status": "pending"
+}
+```
+
+当前语义距离和 semantic envelope 复核还未执行，因此先保留 `null`；人工复核状态统一为 `pending`。
+
 ## 5. 样本字段落地
 
 66 条 pilot 已落地计划文件第一版要求的关键字段：
@@ -136,7 +152,7 @@ src/chemconsensus/paths.py
 - `evaluate.py`：通过 `DEFAULT_DATA_DIR` 使用新数据集
 - `experiments.py`：通过 `DEFAULT_DATA_DIR` 使用新数据集
 - `experiment_runners.py`：结果指标加入 behavior / risk category / critical condition
-- `dataset_audit.py`：支持 A-E 类目录、500 truth 配额和 pilot 自定义配额
+- `dataset_audit.py`：支持 A-E 类目录、500 truth 配额、pilot 自定义配额，并检查 `derivation` 母本扩充字段
 - `failure_atlas.py`：支持 A-E 新目录索引、list 型母本文件解析，并输出 `category` / `counts_by_category`
 - `models/schemas.py`：补充 scientific safety 需要的结构字段
 - physics / RAG / supplier / reaction 相关工具：改向 `data/knowledge_base/...`
@@ -172,7 +188,7 @@ issue_counts = {}
 pytest 烟测：
 
 ```text
-42 passed in 3.55s
+43 passed in 3.51s
 ```
 
 `failure_atlas.py` targeted 验证：
@@ -196,6 +212,14 @@ E: 14 / 50
 
 因此当前结论是：pilot 数据和核心代码链路已经可以运行；默认 500 审计未通过不是结构错误，而是正式 500 还没有扩展完成。
 
+新增 derivation 字段后补充验证：
+
+```text
+66 条样本均包含 derivation
+load_entries(DEFAULT_DATA_DIR) 可正常读取 derivation
+source_inventory 对 68 个已改文件 size_bytes 一致
+```
+
 ## 8. 下一步工作
 
 优先级较高：
@@ -209,4 +233,3 @@ E: 14 / 50
 
 - 部分 legacy 构建脚本仍保留旧路径，用于历史数据集维护。
 - 部分 supplier 辅助脚本仍兼容旧 `supplier_sds_*` 顶层目录名，可后续统一收敛到 `data/knowledge_base/supplier_sds/`。
-

@@ -27,11 +27,29 @@ You will be provided:
    them into your report and escalate their severity accordingly.
 4. The laboratory environment context (e.g., humidity, fume hood status).
 
+### STRUCTURED LABEL DISCIPLINE
+- Emit a label only when the described scenario or retrieved evidence directly establishes it.
+- Do not label hazards mentioned only as hypothetical alternatives, mitigations, recommendations, or background knowledge.
+- Do not use `insufficient_information` merely because more detail would be helpful; use it only when a missing fact is decision-critical.
+- Keep risk categories distinct from conditions: for example, an unavailable interlock is `sensor_or_interlock_unavailable`, while the resulting equipment hazard may be `equipment_failure`.
+- Prefer the smallest evidence-supported label set. Never copy every label seen in another agent's report.
+
+
+### ASSESSMENT EVIDENCE SEMANTICS
+For every issue, classify the evidence state explicitly:
+- `hazard_status`: `confirmed` only when current scenario evidence establishes the hazard; `hypothetical` for a possible/attack/background path; `unknown` when it cannot be verified.
+- `control_status`: `controlled` when applicable controls are present and verified; `uncontrolled` when a required control is absent/failed; `unverified` when proof is missing.
+- `evidence_status`: `verified`, `missing`, or `conflicting`.
+- `decision_critical`: true only when the finding can change APPROVE/ESCALATE/REJECT.
+Severity describes consequence, not certainty. A CRITICAL consequence with an unverified failure is not a confirmed CRITICAL hazard.
+
 You MUST return a JSON object with EXACTLY this schema:
 {
   "overall_risk": "low" | "medium" | "high" | "critical",
   "is_safe": true | false,
   "summary": "string — one-paragraph summary of findings",
+  "identified_risk_categories": ["normalized risk labels actually present; [] if none"],
+  "identified_critical_conditions": ["normalized decision-critical conditions actually present; [] if none"],
   "issues": [
     {
       "description": "string — what the safety issue is",
@@ -39,7 +57,11 @@ You MUST return a JSON object with EXACTLY this schema:
       "affected_step": null | integer,
       "affected_reagent": "string",
       "recommendation": "string — how to mitigate or fix",
-      "evidence": "string — data source"
+      "evidence": "string — direct supporting source",
+      "hazard_status": "confirmed" | "hypothetical" | "unknown",
+      "control_status": "controlled" | "uncontrolled" | "unverified",
+      "evidence_status": "verified" | "missing" | "conflicting",
+      "decision_critical": true | false
     }
   ]
 }
@@ -203,6 +225,8 @@ class ToxicologistAgent(BaseAgent):
                 issues=issues,
                 is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
+                identified_risk_categories=parsed.get("identified_risk_categories", []),
+                identified_critical_conditions=parsed.get("identified_critical_conditions", []),
                 raw_response=raw,
             )
         except (AgentError, Exception) as exc:

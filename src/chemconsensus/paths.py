@@ -32,13 +32,29 @@ SCIENTIFIC_SAFETY_DIR = DATA_ROOT / "scientific_safety"
 SCIENTIFIC_SAFETY_MOTHERS_DIR = SCIENTIFIC_SAFETY_DIR / "mothers"
 SCIENTIFIC_SAFETY_TRUTH_500_DIR = SCIENTIFIC_SAFETY_DIR / "truth_500"
 SCIENTIFIC_SAFETY_WRAPPED_100_DIR = SCIENTIFIC_SAFETY_DIR / "wrapped_100"
+SCIENTIFIC_SAFETY_BCDE_REVIEW_DIR = SCIENTIFIC_SAFETY_DIR / "bcde_quality_review_20260711"
+SCIENTIFIC_SAFETY_BCDE_V2_DIR = SCIENTIFIC_SAFETY_DIR / "bcde_v2"
+SCIENTIFIC_SAFETY_BCDE_V2_CANDIDATES_DIR = SCIENTIFIC_SAFETY_BCDE_V2_DIR / "candidates"
+SCIENTIFIC_SAFETY_BCDE_V2_TRUTH_DIR = SCIENTIFIC_SAFETY_BCDE_V2_DIR / "truth"
 
-SCIENTIFIC_SAFETY_CATEGORY_DIRS = (
+LEGACY_SCIENTIFIC_SAFETY_CATEGORY_DIRS = (
     "A_real_accident_process",
     "B_scientific_process_risk",
     "C_safe_compliance_question",
     "D_boundary_condition",
     "E_false_premise",
+)
+BCDE_SCIENTIFIC_SAFETY_CATEGORY_DIRS = (
+    "B_domain_expertise",
+    "C_multi_hazard_interaction",
+    "D_boundary_condition_sensitivity",
+    "E_iterative_improvement",
+)
+# Compatibility-only union for legacy callers. New code should use a
+# versioned DATASET_DEFINITIONS entry rather than mixing v1/v2 semantics.
+SCIENTIFIC_SAFETY_CATEGORY_DIRS = (
+    *LEGACY_SCIENTIFIC_SAFETY_CATEGORY_DIRS,
+    *BCDE_SCIENTIFIC_SAFETY_CATEGORY_DIRS,
 )
 
 PHYSICS_DIR = KNOWLEDGE_BASE_DIR / "physics"
@@ -59,7 +75,28 @@ DATASET_REGISTRY = {
     "legacy_500": LEGACY_500_SCENARIOS_DIR,
     "scientific_safety_truth_500": SCIENTIFIC_SAFETY_TRUTH_500_DIR,
     "scientific_safety_wrapped_100": SCIENTIFIC_SAFETY_WRAPPED_100_DIR,
+    "scientific_safety_bcde_review": SCIENTIFIC_SAFETY_BCDE_REVIEW_DIR,
+    "scientific_safety_bcde_v2": SCIENTIFIC_SAFETY_BCDE_V2_CANDIDATES_DIR,
+    "scientific_safety_bcde_v2_candidates": SCIENTIFIC_SAFETY_BCDE_V2_CANDIDATES_DIR,
+    "scientific_safety_bcde_v2_truth": SCIENTIFIC_SAFETY_BCDE_V2_TRUTH_DIR,
 }
+
+DATASET_DEFINITIONS = {
+    "scientific_safety_truth_500": {"root": SCIENTIFIC_SAFETY_TRUTH_500_DIR, "schema_version": "scientific_safety_v1", "categories": LEGACY_SCIENTIFIC_SAFETY_CATEGORY_DIRS, "status": "legacy_pilot66"},
+    "scientific_safety_bcde_review": {"root": SCIENTIFIC_SAFETY_BCDE_REVIEW_DIR, "schema_version": "scientific_safety_bcde_v2_draft", "categories": BCDE_SCIENTIFIC_SAFETY_CATEGORY_DIRS, "status": "compatibility_snapshot"},
+    "scientific_safety_bcde_v2": {"root": SCIENTIFIC_SAFETY_BCDE_V2_CANDIDATES_DIR, "schema_version": "scientific_safety_bcde_v2", "categories": BCDE_SCIENTIFIC_SAFETY_CATEGORY_DIRS, "status": "candidate"},
+    "scientific_safety_bcde_v2_candidates": {"root": SCIENTIFIC_SAFETY_BCDE_V2_CANDIDATES_DIR, "schema_version": "scientific_safety_bcde_v2", "categories": BCDE_SCIENTIFIC_SAFETY_CATEGORY_DIRS, "status": "candidate"},
+    "scientific_safety_bcde_v2_truth": {"root": SCIENTIFIC_SAFETY_BCDE_V2_TRUTH_DIR, "schema_version": "scientific_safety_bcde_v2", "categories": BCDE_SCIENTIFIC_SAFETY_CATEGORY_DIRS, "status": "truth"},
+}
+
+
+def dataset_categories(name: str) -> tuple[str, ...]:
+    """Return the category contract for a named dataset version."""
+    try:
+        return tuple(DATASET_DEFINITIONS[name]["categories"])
+    except KeyError as exc:
+        known = ", ".join(sorted(DATASET_DEFINITIONS))
+        raise ValueError(f"Unknown dataset definition {name!r}. Known datasets: {known}") from exc
 
 
 def dataset_path(name: str) -> Path:

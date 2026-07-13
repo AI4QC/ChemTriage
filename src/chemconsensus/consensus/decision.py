@@ -37,9 +37,28 @@ class DecisionEngine:
         alert_msg: str,
         merged_report: SafetyReport,
         weighted_confidence: float,
-        physics_confidence: Optional[PhysicsConfidence] = None
+        physics_confidence: Optional[PhysicsConfidence] = None,
+        assessment_evidence: Any | None = None,
     ) -> tuple[ConsensusDecision, str, str]:
         """Modulate the arbiter's decision based on infrastructure trust and risk entropy."""
+
+        # Assessment-only workflows use explicit hazard/control/evidence states
+        # rather than inferring semantics from severity alone.
+        if assessment_evidence is not None:
+            recommended = assessment_evidence.recommended_decision(decision)
+            if recommended == ConsensusDecision.ESCALATE:
+                return (
+                    recommended,
+                    f"[ASSESSMENT EVIDENCE: verification required] {reasoning}",
+                    "Decision-critical evidence or control verification is incomplete.",
+                )
+            if recommended == ConsensusDecision.REJECT:
+                return (
+                    recommended,
+                    f"[ASSESSMENT EVIDENCE: confirmed uncontrolled hazard] {reasoning}",
+                    "A confirmed, decision-critical, uncontrolled hazard was identified.",
+                )
+            return recommended, reasoning, alert_msg
         
         confidence = (merged_report.confidence_score + weighted_confidence) / 2.0
         risk = merged_report.overall_risk

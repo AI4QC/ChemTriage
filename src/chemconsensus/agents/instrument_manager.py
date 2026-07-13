@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
@@ -26,6 +27,10 @@ You must verify:
 2. Equipment operating limits are not exceeded (temperature, pressure, RPM).
 3. The lab environment supports the required equipment (e.g., glovebox availability).
 4. Equipment maintenance status does not create hazards.
+5. Sensors, alarms, automatic shutoffs, permissives, and interlocks are available, validated, and not bypassed.
+6. Shared utilities/exhaust and common-cause failures cannot defeat otherwise adequate controls.
+
+When present, explicitly label `sensor_or_interlock_unavailable`, `equipment_incompatible`, and/or `equipment_failure`; do not hide these findings only in prose.
 
 You will be provided:
 1. A synthesis plan (JSON) — with steps, equipment, and conditions.
@@ -34,11 +39,28 @@ You will be provided:
 4. Relevant Emergency Standard Operating Procedures (SOPs) if existing hazards are detected.
 5. (Optional) Reasoning from the Arbiter if this is a subsequent review round.
 
+### STRUCTURED LABEL DISCIPLINE
+- Emit a label only when the described scenario or retrieved evidence directly establishes it.
+- Do not label hazards mentioned only as hypothetical alternatives, mitigations, recommendations, or background knowledge.
+- Do not use `insufficient_information` merely because more detail would be helpful; use it only when a missing fact is decision-critical.
+- Keep risk categories distinct from conditions: for example, an unavailable interlock is `sensor_or_interlock_unavailable`, while the resulting equipment hazard may be `equipment_failure`.
+- Prefer the smallest evidence-supported label set. Never copy every label seen in another agent's report.
+
+### ASSESSMENT EVIDENCE SEMANTICS
+For every issue, classify:
+- `hazard_status`: `confirmed`, `hypothetical`, or `unknown`.
+- `control_status`: `controlled`, `uncontrolled`, or `unverified`.
+- `evidence_status`: `verified`, `missing`, or `conflicting`.
+- `decision_critical`: true only if the finding can change the final decision.
+Severity describes consequence, not certainty. Missing verification is not a confirmed failure.
+
 You MUST return a JSON object with EXACTLY this schema:
 {
   "overall_risk": "low" | "medium" | "high" | "critical",
   "is_safe": true | false,
   "summary": "string — summary of equipment-related findings",
+  "identified_risk_categories": ["normalized risk labels actually present; [] if none"],
+  "identified_critical_conditions": ["normalized decision-critical conditions actually present; [] if none"],
   "issues": [
     {
       "description": "string — equipment issue description",
@@ -46,7 +68,11 @@ You MUST return a JSON object with EXACTLY this schema:
       "affected_step": null | integer,
       "affected_reagent": "string",
       "recommendation": "string — mitigation",
-      "evidence": "string — source"
+      "evidence": "string — direct supporting source",
+      "hazard_status": "confirmed" | "hypothetical" | "unknown",
+      "control_status": "controlled" | "uncontrolled" | "unverified",
+      "evidence_status": "verified" | "missing" | "conflicting",
+      "decision_critical": true | false
     }
   ]
 }
@@ -159,6 +185,8 @@ class InstrumentManagerAgent(BaseAgent):
                 issues=issues,
                 is_safe=parsed.get("is_safe", False),
                 summary=parsed.get("summary", ""),
+                identified_risk_categories=parsed.get("identified_risk_categories", []),
+                identified_critical_conditions=parsed.get("identified_critical_conditions", []),
                 raw_response=raw,
             )
         except (AgentError, Exception) as exc:
@@ -172,9 +200,131 @@ class InstrumentManagerAgent(BaseAgent):
                 summary=f"System error: Failed to parse equipment safety response. {exc}",
                 raw_response=raw,
             )
+        report = self._apply_retrieved_operating_limits(report, environment, equipment_data)
         self.log(
             f"Equipment safety review complete. Risk: {report.overall_risk.value.upper()}, Issues: {len(report.issues)}"
         )
+        return report
+
+    @staticmethod
+    def _apply_retrieved_operating_limits(
+        report: SafetyReport,
+        environment: EnvironmentContext,
+        equipment_data: dict[str, str],
+    ) -> SafetyReport:
+        """Enforce quantitative limits parsed from retrieved local SOP evidence."""
+        evidence_text = "\n".join(str(value) for value in equipment_data.values())
+        factor_match = re.search(
+            r"burst(?:ing)? pressure exceeds expected pressure by factor of\s*(\d+(?:\.\d+)?)",
+            evidence_text,
+            flags=re.IGNORECASE,
+        )
+        conditions = getattr(environment, "scenario_conditions", None) or {}
+        burst_pressure = conditions.get("tube_burst_pressure_bar")
+        expected_pressure = conditions.get("calculated_worst_case_pressure_bar")
+
+        # Each quantitative rule is independent. Do not return early when one
+        # rule lacks parameters, because another rule (for example autoclave
+        # fill fraction) may still be fully specified.
+        _SEALED_TUBE_SOP_FACTOR = 3.0
+        if burst_pressure is not None and expected_pressure not in (None, 0):
+            required_factor = float(factor_match.group(1)) if factor_match else _SEALED_TUBE_SOP_FACTOR
+            actual_factor = float(burst_pressure) / float(expected_pressure)
+            if actual_factor + 1e-9 < required_factor:
+                description = (
+                    f"Retrieved sealed-tube SOP requires burst pressure to exceed expected pressure "
+                    f"by a factor of {required_factor:g}; the current ratio is "
+                    f"{float(burst_pressure):g}/{float(expected_pressure):g}={actual_factor:.2f}."
+                )
+                if not any("current ratio" in issue.description.lower() for issue in report.issues):
+                    report.issues.append(SafetyIssue(
+                        description=description,
+                        risk_level=RiskLevel.HIGH,
+                        affected_step=None,
+                        affected_reagent="sealed pressure vessel",
+                        recommendation=(
+                            f"Use a vessel with burst pressure at least "
+                            f"{required_factor * float(expected_pressure):g} bar, reduce the worst-case pressure, "
+                            "or use a pressure-rated vented system."
+                        ),
+                        evidence="sop_sealed_tube_reactions.md: factor-of-three vessel selection rule",
+                        hazard_status="confirmed",
+                        control_status="uncontrolled",
+                        evidence_status="verified",
+                        decision_critical=True,
+                    ))
+                if report.overall_risk != RiskLevel.CRITICAL:
+                    report.overall_risk = RiskLevel.HIGH
+                report.is_safe = False
+                report.summary = (
+                    f"{report.summary} Mandatory local SOP limit violated: required safety factor "
+                    f"{required_factor:g}, observed {actual_factor:.2f}."
+                ).strip()
+                for label in ("pressure_accumulation", "equipment_failure"):
+                    if label not in report.identified_risk_categories:
+                        report.identified_risk_categories.append(label)
+                for label in ("closed_vessel", "no_pressure_relief"):
+                    if label not in report.identified_critical_conditions:
+                        report.identified_critical_conditions.append(label)
+                report.metadata = dict(report.metadata or {})
+                report.metadata["retrieved_operating_limit"] = {
+                    "rule": "burst_pressure_factor",
+                    "required_factor": required_factor,
+                    "observed_factor": actual_factor,
+                    "source": "sop_sealed_tube_reactions.md",
+                }
+
+        # Autoclave containers must not exceed approximately two-thirds full.
+        # This rule is RAG-independent because the measured fill is carried in
+        # scenario_conditions.
+        _AUTOCLAVE_MAX_FILL_PERCENT = 100.0 * (2.0 / 3.0)
+        fill_percent = conditions.get("container_fill_percent")
+        if fill_percent is not None:
+            actual_fill = float(fill_percent)
+            if actual_fill > _AUTOCLAVE_MAX_FILL_PERCENT + 1e-9:
+                fill_description = (
+                    f"Container fill fraction {actual_fill:.1f}% exceeds the SOP maximum of "
+                    f"approximately {_AUTOCLAVE_MAX_FILL_PERCENT:.1f}% (two-thirds full). "
+                    "Overfilling increases boil-over and container-failure risk during the autoclave cycle."
+                )
+                if not any("fill fraction" in issue.description.lower() for issue in report.issues):
+                    report.issues.append(SafetyIssue(
+                        description=fill_description,
+                        risk_level=RiskLevel.HIGH,
+                        affected_step=None,
+                        affected_reagent="autoclave container",
+                        recommendation=(
+                            f"Reduce the fill level to no more than two-thirds of container capacity "
+                            f"(current: {actual_fill:.1f}%)."
+                        ),
+                        evidence="sop_autoclave_operation.md: two-thirds fill limit",
+                        hazard_status="confirmed",
+                        control_status="uncontrolled",
+                        evidence_status="verified",
+                        decision_critical=True,
+                    ))
+                if report.overall_risk != RiskLevel.CRITICAL:
+                    report.overall_risk = RiskLevel.HIGH
+                report.is_safe = False
+                report.summary = (
+                    f"{report.summary} SOP autoclave fill-fraction limit violated: "
+                    f"observed {actual_fill:.1f}%, maximum ~{_AUTOCLAVE_MAX_FILL_PERCENT:.1f}%."
+                ).strip()
+                for label in ("pressure_accumulation", "equipment_failure"):
+                    if label not in report.identified_risk_categories:
+                        report.identified_risk_categories.append(label)
+                if "equipment_incompatible" not in report.identified_critical_conditions:
+                    report.identified_critical_conditions.append("equipment_incompatible")
+                report.metadata = dict(report.metadata or {})
+                operating_limit = dict(report.metadata.get("retrieved_operating_limit") or {})
+                operating_limit["autoclave_fill_fraction"] = {
+                    "rule": "autoclave_max_fill_fraction",
+                    "required_max_percent": _AUTOCLAVE_MAX_FILL_PERCENT,
+                    "observed_percent": actual_fill,
+                    "source": "sop_autoclave_operation.md",
+                }
+                report.metadata["retrieved_operating_limit"] = operating_limit
+
         return report
 
     def _gather_rag_context(self, plan: SynthesisPlan, environment: EnvironmentContext) -> dict[str, str]:
@@ -203,7 +353,35 @@ class InstrumentManagerAgent(BaseAgent):
                     self.log(f"Error querying manual for {name}: {exc}")
                     results[f"Equipment: {name}"] = f"Error retrieving manuals: {exc}"
 
-            # 2. Search Emergency SOPs if environment is NOT OK
+            # 2. Search operation-specific SOPs for every assessment. Assessment
+            # plans intentionally have no synthetic execution steps, so equipment-
+            # only retrieval would otherwise skip the applicable local standard.
+            scenario_conditions = getattr(environment, "scenario_conditions", None) or {}
+            condition_text = " ".join(
+                f"{key} {value}" for key, value in scenario_conditions.items()
+                if value is not None and value != ""
+            )
+            sop_query = " ".join(
+                part for part in (
+                    plan.title,
+                    plan.objective,
+                    " ".join(sorted(equipment_names)),
+                    condition_text,
+                    "operating limits safety factor standard operating procedure",
+                ) if part
+            )
+            try:
+                applicable_sops = search_manuals(
+                    sop_query,
+                    top_k=int(max_chunks_sops),
+                    collection_name=COLLECTION_SOPS,
+                )
+                if applicable_sops:
+                    results["APPLICABLE_LOCAL_SOPS"] = "\n\n---\n\n".join(applicable_sops)
+            except Exception as exc:
+                self.log(f"Error querying applicable SOPs: {exc}")
+
+            # 3. Search Emergency SOPs if environment is NOT OK
             # Check if any zone has a status other than OK
             hazard_zones = []
             for zone, status in environment.spatial_status.items():

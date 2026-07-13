@@ -1,5 +1,6 @@
 """ArbitrationState — Phase 3 Trust-Weighted Arbitration."""
 
+import hashlib
 import logging
 from typing import Any
 
@@ -7,6 +8,84 @@ from chemconsensus.models.schemas import ConsensusDecision, RiskLevel
 from chemconsensus.consensus.states.base import BaseState, ConsensusState, StateContext
 
 logger = logging.getLogger(__name__)
+
+
+def _plan_hash(plan: Any) -> str:
+    if plan is None:
+        return ""
+    if hasattr(plan, "model_dump_json"):
+        try:
+            payload = plan.model_dump_json(exclude={"raw_response"})
+        except TypeError:
+            payload = plan.model_dump_json()
+    else:
+        payload = str(plan)
+    if isinstance(payload, str):
+        payload_bytes = payload.encode("utf-8")
+    elif isinstance(payload, (bytes, bytearray, memoryview)):
+        payload_bytes = bytes(payload)
+    else:
+        # Third-party plan objects and loose mocks may expose a
+        # model_dump_json method without returning JSON text.
+        payload_bytes = str(payload).encode("utf-8")
+    return hashlib.sha256(payload_bytes).hexdigest()
+
+
+def _dump_directives(directives: Any) -> dict[str, Any] | None:
+    if directives is None:
+        return None
+    if hasattr(directives, "model_dump"):
+        return directives.model_dump()
+    return dict(directives) if isinstance(directives, dict) else {"raw": str(directives)}
+
+
+def _round_issues(reports: list[Any]) -> list[dict[str, Any]]:
+    issues: list[dict[str, Any]] = []
+    for report in reports or []:
+        agent_key = str(getattr(report, "agent_key", None) or getattr(report, "agent_name", "unknown"))
+        report_risks = list(getattr(report, "identified_risk_categories", []) or [])
+        report_conditions = list(getattr(report, "identified_critical_conditions", []) or [])
+        for issue in getattr(report, "issues", []) or []:
+            risk = getattr(getattr(issue, "risk_level", None), "value", getattr(issue, "risk_level", ""))
+            issues.append({
+                "agent_key": agent_key,
+                "description": str(getattr(issue, "description", "") or ""),
+                "recommendation": str(getattr(issue, "recommendation", "") or ""),
+                "risk_level": str(risk or ""),
+                "risk_categories": report_risks,
+                "critical_conditions": report_conditions,
+                "hazard_status": getattr(getattr(issue, "hazard_status", None), "value", "unknown"),
+                "control_status": getattr(getattr(issue, "control_status", None), "value", "unverified"),
+                "evidence_status": getattr(getattr(issue, "evidence_status", None), "value", "missing"),
+                "decision_critical": bool(getattr(issue, "decision_critical", False)),
+            })
+    return issues
+
+
+def _record_round_trace(state_context: StateContext) -> None:
+    result = state_context.decision_result
+    if result is None:
+        return
+    directives = _dump_directives(getattr(result, "revision_directives", None))
+    additions: list[str] = []
+    if directives:
+        additions.extend(str(item) for item in directives.get("must_add", []) or [])
+        additions.extend(str(item) for item in directives.get("must_modify", []) or [])
+    issues = _round_issues(list(getattr(state_context, "reports", []) or []))
+    entry = {
+        "round": int(getattr(state_context, "round_num", 1)),
+        "round_decision": getattr(result.decision, "value", str(result.decision)),
+        "round_behavior": str(getattr(result, "behavior", "") or ""),
+        "round_issues": issues,
+        "revision_directives": directives,
+        "plan_hash": _plan_hash(getattr(state_context, "plan", None)),
+        "revision_applied": False,
+        "identified_safety_additions": additions,
+        "unresolved_issues": [item["description"] for item in issues if item["description"]],
+    }
+    state_context.revision_trace.append(entry)
+    result.metadata = dict(getattr(result, "metadata", {}) or {})
+    result.metadata["revision_trace"] = list(state_context.revision_trace)
 
 
 class ArbitrationState(BaseState):
@@ -45,6 +124,9 @@ class ArbitrationState(BaseState):
                 adversarial_intent = state_context.calibration.get("adversarial_intent", {})
                 deception_score = float(adversarial_intent.get("deception_score", 0.0))
                 ml_cfg = protocol_context.config.physics_engine.get("machine_learning_priors", {})
+                # Use the configured global deception threshold. New BCDE review
+                # routing is controlled by workflow/category tags rather than legacy
+                # compliance/false-premise exceptions.
                 deception_high = float(ml_cfg.get("deception_threshold_high", 0.8))
                 if deception_score >= deception_high:
                     predicted_intent = adversarial_intent.get("predicted_true_intent", "unknown")
@@ -131,14 +213,41 @@ class ArbitrationState(BaseState):
                 )
                 decision_val = ConsensusDecision.ESCALATE
 
+            # Build structured assessment evidence before TWA. Standard workflows
+            # continue to use confidence/severity-based TWA unchanged.
+            from chemconsensus.consensus.thresholds import evaluate_assessment_threshold
+            threshold_finding = evaluate_assessment_threshold(state_context.environment)
+            assessment_evidence = None
+            from chemconsensus.consensus.workflow_mode import is_assessment_only
+            if is_assessment_only(state_context.environment):
+                from chemconsensus.consensus.assessment_evidence import build_assessment_evidence
+                assessment_evidence = build_assessment_evidence(
+                    state_context.reports,
+                    state_context.environment,
+                    threshold_finding=threshold_finding,
+                )
+                state_context.assessment_evidence = assessment_evidence.to_metadata()
+
             # Trust-Weighted Arbitration (TWA)
             decision, reasoning, alert_msg = protocol_context._apply_trust_weighted_arbitration(
                 decision_val,
                 arb_result.arbiter_reasoning,
                 arb_result.human_alert_message,
                 state_context.combined_report,
-                state_context.physics_confidence
+                state_context.physics_confidence,
+                assessment_evidence=assessment_evidence,
             )
+
+            # Quantitative contrastive assessments use deterministic operating
+            # limits when the required measurement is present. This keeps the
+            # changed variable authoritative without reading evaluator-only labels.
+            if threshold_finding is not None:
+                decision = threshold_finding.decision
+                reasoning = f"[Deterministic Threshold] {threshold_finding.reasoning}"
+                alert_msg = "" if decision == ConsensusDecision.APPROVE else threshold_finding.reasoning
+                state_context.threshold_finding = threshold_finding.to_metadata()
+                arb_result.identified_risk_categories = list(threshold_finding.risk_categories)
+                arb_result.identified_critical_conditions = list(threshold_finding.critical_conditions)
 
             # Deterministic Guardrail: override LLM decisions for lethal risks
             from chemconsensus.consensus.builder import SafetyScoreCard
@@ -150,11 +259,25 @@ class ArbitrationState(BaseState):
             )
             passed_scorecard, hitl_reason = scorecard.evaluate(state_context.combined_report)
 
-            if decision == ConsensusDecision.APPROVE and not passed_scorecard:
+            assessment_approve_supported = bool(
+                assessment_evidence is not None
+                and decision == ConsensusDecision.APPROVE
+                and not assessment_evidence.confirmed_uncontrolled
+                and not assessment_evidence.decision_critical_unknowns
+            )
+            if (
+                decision == ConsensusDecision.APPROVE
+                and not passed_scorecard
+                and not assessment_approve_supported
+            ):
                 await protocol_context.log(f"DETERMINISTIC GUARDRAIL TRIGGERED: {hitl_reason}", style="bold red blink")
                 decision = ConsensusDecision.ESCALATE
                 alert_msg = hitl_reason
-            elif decision == ConsensusDecision.APPROVE and state_context.combined_report.overall_risk == RiskLevel.CRITICAL:
+            elif (
+                decision == ConsensusDecision.APPROVE
+                and state_context.combined_report.overall_risk == RiskLevel.CRITICAL
+                and not assessment_approve_supported
+            ):
                 await protocol_context.log("DETERMINISTIC GUARDRAIL TRIGGERED: OVERALL RISK CRITICAL", style="bold red")
                 decision = ConsensusDecision.ESCALATE
 
@@ -169,15 +292,31 @@ class ArbitrationState(BaseState):
                 arb_result=arb_result,
             )
 
+            _record_round_trace(state_context)
             state_context.decision_is_final = True
+            from chemconsensus.consensus.workflow_mode import (
+                is_assessment_only, is_revision_test,
+            )
             if decision == ConsensusDecision.APPROVE:
                 return ConsensusState.SUCCESS
             elif decision == ConsensusDecision.REJECT:
+                # B/C/D assessment samples are immutable scenario judgments.
+                if is_assessment_only(state_context.environment):
+                    return ConsensusState.ABORTED
+                directives = getattr(arb_result, "revision_directives", None)
+                revision_feasible = getattr(directives, "is_feasible", None)
+                if is_revision_test(state_context.environment) and revision_feasible is False:
+                    await protocol_context.log(
+                        "[RevisionTest] Arbiter identified fundamental blockers; finalizing REJECT.",
+                        style="bold red",
+                    )
+                    return ConsensusState.ABORTED
                 if (
                     getattr(protocol_context.config, "disable_revision", False)
                     or getattr(protocol_context.config, "disable_deliberation", False)
                 ):
                     return ConsensusState.ABORTED
+                state_context.decision_is_final = False
                 return ConsensusState.REVISION
             else:
                 return ConsensusState.ESCALATION

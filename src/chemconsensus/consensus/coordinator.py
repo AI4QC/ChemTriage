@@ -182,20 +182,35 @@ def decide_retry(
 
 
 def _get_fallback_model(current_model: str | None, config: Config | None) -> str:
-    """Pick a fallback model different from the current one."""
-    fallback_chain = [
-        "claude-sonnet-4-6",
-        "gpt-4-turbo",
-        "claude-haiku-4-5-20251001",
-    ]
-    if config and getattr(config, "lite_model", None):
-        if config.lite_model not in fallback_chain:
-            fallback_chain.append(config.lite_model)
+    """Pick a provider-compatible fallback model.
+
+    OpenAI-compatible gateways such as Bailian cannot be assumed to serve
+    Anthropic/OpenAI model identifiers. Prefer models explicitly configured for
+    the active provider and retry the current model when no alternate exists.
+    """
+    configured: list[str] = []
+    if config is not None:
+        for field_name in (
+            "lite_model", "safety_model", "planner_model", "arbiter_model",
+            "router_model", "toxicologist_model", "chemical_engineer_model",
+            "instrument_manager_model",
+        ):
+            model = str(getattr(config, field_name, "") or "").strip()
+            if model and model not in configured:
+                configured.append(model)
+
+    provider = str(getattr(getattr(config, "provider", None), "value", getattr(config, "provider", "")) or "").lower()
+    compatible_gateway = provider in {"bailian", "deepseek", "openai_compatible"}
+    fallback_chain = list(configured)
+    if not compatible_gateway:
+        for model in ("claude-sonnet-4-6", "gpt-4-turbo", "claude-haiku-4-5-20251001"):
+            if model not in fallback_chain:
+                fallback_chain.append(model)
 
     for model in fallback_chain:
         if model != current_model:
             return model
-    return fallback_chain[0]
+    return current_model or (fallback_chain[0] if fallback_chain else "gpt-4-turbo")
 
 
 T = TypeVar("T")
