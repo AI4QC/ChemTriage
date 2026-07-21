@@ -476,6 +476,9 @@ Full documentation index at **[docs/INDEX.md](docs/INDEX.md)**.
 | [Configuration](docs/CONFIGURATION.md) | Full config reference (60+ flags) / 完整配置参考（60+配置项） |
 | [API Reference](docs/API_REFERENCE.md) | Module inventory & public APIs / 模块清单与公开接口 |
 | [Governance](docs/GOVERNANCE.md) | Safety thresholds & audit trails / 安全阈值与审计追踪 |
+| [MCP Integration](docs/MCP_INTEGRATION.md) | MCP server setup & tool wiring / MCP 服务接入与工具接线 |
+| [Agent Sandbox](docs/AGENT_SANDBOX.md) | Sandbox execution environment / 沙箱执行环境 |
+| [Cost Tracking](docs/COST_TRACKING.md) | LLM cost estimation & budget wall / LLM 成本估算与预算墙 |
 | [Chemist's Guide](CHEMIST_GUIDE.md) | Non-technical guide for scientists / 面向科研人员的非技术指南 |
 | [Safety Mandate](SAFETY_MANDATE.md) | Deployment safety essentials / 部署安全要点 |
 | [Legacy Supplier Data](docs/LEGACY_SUPPLIER_DATA.md) | Superseded scraping docs (reference only) / 已被取代的爬取文档（仅参考） |
