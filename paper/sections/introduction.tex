@@ -1,0 +1,24 @@
+\section{Introduction}
+
+Automated methods and large language models (LLMs) have demonstrated strong generative capabilities for chemical synthesis planning. However, these models primarily leverage textual correlations rather than mechanistic chemical reasoning. Consequently, in safety- and correctness-critical settings—such as stereoselective control of complex chiral centers, reaction-condition compatibility, and scale-up from milligram to kilogram quantities—model outputs frequently fail, and such failures can incur substantial costs (incorrect syntheses, hazardous intermediates, or scale-up incidents).
+
+Existing mitigation strategies (e.g., majority voting over repeated samples, self-consistency prompting, or rule-based post-processing) reduce surface-level hallucinations but do not guarantee scientific rigor: multiple similar mistakes do not constitute mechanistic evidence, and majority voting cannot replace an assessment of evidence quality or principled conflict resolution. Building trustworthy chemical decision-making therefore requires moving beyond the "more answers" paradigm toward a structured process that emphasizes deliberation, verification, and boundary awareness.
+
+To address these limitations we introduce ChemConsensus, a system that embeds a "propose–challenge–revise–arbitrate" multi-agent deliberation protocol into synthesis planning. The core system comprises four role-based agents (Proposer, Critic, Refiner, Arbiter), a finite-state-machine (FSM) consensus controller, a complexity-aware router that adaptively allocates computational resources according to task risk and novelty, and an integrated physical/safety verification layer (a rule database plus pluggable physics backends). When evidence is insufficient or conflicts remain unresolved, the system can explicitly abstain or enter a deadlock that triggers human intervention, converting overconfident failures into auditable boundary behaviors.
+
+Our main contributions are:
+\begin{enumerate}
+  \item Conceptually reframing chemical synthesis planning as a problem of structured scientific deliberation and proposing a trustworthiness paradigm centered on deliberation, verification, and boundary awareness;
+  \item Methodologically presenting ChemConsensus, which unifies a role-based deliberation protocol, FSM consensus control, complexity-aware routing, and a physical/safety verification layer into a single implementation;
+  \item Empirically demonstrating improvements in route feasibility and hazard interception across routine, high-risk, and adversarial benchmarks, and analyzing module contributions via ablations, statistical tests, and representative case studies;
+  \item Engineering and reproducibility contributions: a reproducible software implementation, an audit-log schema, and a configurable safety rulebase to support peer validation and deployment auditing.
+\end{enumerate}
+
+Figure~\ref{fig:architecture} illustrates the overall ChemConsensus architecture. Methodological and reproducibility details appear in Section~\ref{sec:methods}; the evaluation protocol and experimental results are reported in Sections~3–4.
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox[b][0.28\textheight][c]{0.9\textwidth}{\centering \textbf{Figure 1: ChemConsensus overall architecture (placeholder)}}}
+  \caption{System overview: input parsing, complexity-aware routing, role-based deliberation, arbitration, and the physical/safety verification pipeline.}
+  \label{fig:architecture}
+\end{figure}

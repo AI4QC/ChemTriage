@@ -22,14 +22,17 @@ All documents are bilingual (English / Chinese).
 - [Chemist's Guide](../CHEMIST_GUIDE.md) / [化学家指南](../CHEMIST_GUIDE.zh.md) — Non-technical guide: AI committee, safety reports, Digital Twin | 非技术指南：AI委员会、安全报告、数字孪生
 - [Safety Mandate](../SAFETY_MANDATE.md) / [安全指令](../SAFETY_MANDATE.zh.md) — Deployment essentials: defense-in-depth, hardware kill-switches | 部署要点：纵深防御、硬件紧急停机
 
-## Data & Suppliers | 数据与供应商
+## Legacy: Supplier Data | 历史遗留：供应商数据
 
-- [Data Collection](DATA_COLLECTION.md) — Supplier data acquisition strategy | 供应商数据采集策略
-- [Add New Supplier](add_new_supplier.md) — Step-by-step integration guide | 新供应商接入指南
-- [OpenClaw Guide](OPENCLAW_GUIDE.md) — Browser-assisted supplier capture | 浏览器辅助采集
-- [Supplier Pipeline Contract](SUPPLIER_PIPELINE_TOOL_CONTRACT.md) — Agent-friendly crawler contract | 面向代理的爬虫契约
-- [Supplier Crawler Health](SUPPLIER_CRAWLER_HEALTH.md) — Coverage, replayability, smoke status | 覆盖率、可重放性、冒烟状态
-- [Supplier Name Hints](SUPPLIER_NAME_HINT_COVERAGE.md) — PubChem/fallback synonym readiness | PubChem/回退同义名覆盖率
+> Superseded by the Plan Benchmark V1 source registry (`data/sources/` + `source_registry.json`). Reference only. / 已被 Plan Benchmark V1 来源注册表取代，仅作参考。
+
+- [Legacy Supplier Pipeline](LEGACY_SUPPLIER_DATA.md) — Consolidated supplier-scraping docs (methods, tool contract, DB report) | 合并后的供应商爬取文档（方法、工具契约、数据库报告）
+
+## Benchmark & Experiments | 基准与实验
+
+- [Plan Benchmark V1 Results](PLAN_BENCHMARK_V1_实验结果记录_20260720.md) — Single-agent vs Consensus empirical results | 单智能体 vs 共识 实证结果
+- [Code & Sample Adjustments](代码与样本调整简要记录_20260720.md) — Terminal rules, plan-integrity audit, confidence | 终态规则、方案完整性审计、置信度
+- [Materials & Mother Reconstruction](素材母本重构简要记录.md) — Source registry & mother blueprints | 来源注册表与母本蓝图
 
 ## Testing & CI | 测试与持续集成
 
@@ -41,5 +44,3 @@ All documents are bilingual (English / Chinese).
 
 - [Cost Tracking](COST_TRACKING.md) — LLM cost estimation and budget wall | LLM成本估算与预算墙
 - [Agent Sandbox](AGENT_SANDBOX.md) — Sandbox execution environment | 沙箱执行环境
-- [Dynamic Skills](DYNAMIC_SKILLS.md) — Dynamic skill loading | 动态技能加载
-- [Database Improvements](database_improvements_2026-03-29.md) — Data enrichment results | 数据富化结果
