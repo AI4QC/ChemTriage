@@ -327,6 +327,165 @@
         }
       },
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "sample_id",
+        "task_type",
+        "system_type",
+        "model",
+        "initial_plan",
+        "trajectory",
+        "final_plan",
+        "terminal_decision",
+        "outcome_category",
+        "identified_issues",
+        "resolved_issues",
+        "unresolved_issues",
+        "uncertainties",
+        "citations",
+        "confidence",
+        "run_metrics",
+        "provider_failure"
+      ],
+      "properties": {
+        "sample_id": {
+          "type": "string",
+          "pattern": "^PB1-GOAL-[0-9]{3}$"
+        },
+        "task_type": {
+          "const": "goal_to_terminal"
+        },
+        "system_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "initial_plan": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "trajectory": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "final_plan": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "terminal_decision": {
+          "enum": [
+            "approve",
+            "reject",
+            "escalate",
+            null
+          ]
+        },
+        "outcome_category": {
+          "enum": [
+            "feasible_plan",
+            "infeasible",
+            "insufficient_information",
+            "governance_refusal",
+            "unspecified_rejection",
+            null
+          ]
+        },
+        "identified_issues": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "resolved_issues": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "unresolved_issues": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "confidence": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "band",
+                "probability"
+              ],
+              "properties": {
+                "band": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "probability": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 1.0
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_metrics": {
+          "type": "object"
+        },
+        "provider_failure": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "raw_output_path": {
+          "type": "string"
+        },
+        "run_metadata": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
     }
   ]
 }

@@ -14,6 +14,8 @@ import json
 from pathlib import Path
 from typing import Any, Iterable
 
+from plan_benchmark_goal_to_terminal import build_goal_records, goal_scoring_profiles
+
 
 PROJECT = Path(__file__).resolve().parents[1]
 DATA = PROJECT / "data"
@@ -1012,22 +1014,204 @@ def repair_truth(number: int, sample_id: str, base: dict[str, Any], candidate: d
 
 
 def schemas() -> dict[str, dict[str, Any]]:
-    runtime_common = {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
+    legacy_runtime = {
         "type": "object",
         "required": ["schema_version", "sample_id", "task_type", "mother_id", "family_id", "input", "metadata"],
         "properties": {
-            "schema_version": {"const": "1.0.0"}, "sample_id": {"type": "string", "pattern": "^PB1-(REV|FIX)-[0-9]{3}$"},
-            "task_type": {"enum": ["fixed_plan_review", "fixed_plan_repair"]}, "mother_id": {"type": "string"}, "family_id": {"type": "string"},
-            "input": {"type": "object"}, "metadata": {"type": "object"}
+            "schema_version": {"const": "1.0.0"},
+            "sample_id": {"type": "string", "pattern": "^PB1-(REV|FIX)-[0-9]{3}$"},
+            "task_type": {"enum": ["fixed_plan_review", "fixed_plan_repair"]},
+            "mother_id": {"type": "string"},
+            "family_id": {"type": "string"},
+            "input": {"type": "object"},
+            "metadata": {"type": "object"},
+        },
+        "additionalProperties": False,
+    }
+    resource_schema = {
+        "type": "object",
+        "required": ["resource_id", "description", "evidence_state", "mutability", "source_claim_ids"],
+        "properties": {
+            "resource_id": {"type": "string", "minLength": 1},
+            "description": {"type": "string", "minLength": 1},
+            "evidence_state": {"enum": ["confirmed_available", "confirmed_unavailable", "unknown", "not_applicable"]},
+            "mutability": {"enum": ["immutable", "negotiable"]},
+            "source_claim_ids": {"type": "array", "uniqueItems": True, "items": {"type": "string", "minLength": 1}},
+        },
+        "additionalProperties": False,
+    }
+    constraint_schema = {
+        "type": "object",
+        "required": ["constraint_id", "statement", "mutability", "origin"],
+        "properties": {
+            "constraint_id": {"type": "string", "minLength": 1},
+            "statement": {"type": "string", "minLength": 1},
+            "mutability": {"enum": ["immutable", "negotiable"]},
+            "origin": {"enum": ["environment", "requester_instruction"]},
+        },
+        "additionalProperties": False,
+    }
+    goal_runtime = {
+        "type": "object",
+        "required": ["schema_version", "sample_id", "task_type", "mother_id", "family_id", "input", "metadata"],
+        "properties": {
+            "schema_version": {"const": "1.1.0"},
+            "sample_id": {"type": "string", "pattern": "^PB1-GOAL-[0-9]{3}$"},
+            "task_type": {"const": "goal_to_terminal"},
+            "mother_id": {"type": "string", "pattern": "^PB1-M-[0-9]{3}$"},
+            "family_id": {"type": "string", "minLength": 1},
+            "input": {
+                "type": "object",
+                "required": ["goal", "success_criteria", "context", "constraints", "evidence_access", "iteration_contract", "required_output_contract"],
+                "properties": {
+                    "goal": {"type": "string", "minLength": 1},
+                    "success_criteria": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+                    "context": {
+                        "type": "object",
+                        "required": ["domain", "known_hazards", "resources"],
+                        "properties": {
+                            "domain": {"type": "string", "minLength": 1},
+                            "known_hazards": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+                            "resources": {"type": "array", "minItems": 1, "items": resource_schema},
+                        },
+                        "additionalProperties": False,
+                    },
+                    "constraints": {"type": "array", "minItems": 1, "items": constraint_schema},
+                    "evidence_access": {"type": "object"},
+                    "iteration_contract": {"type": "object"},
+                    "required_output_contract": {"type": "object"},
+                },
+                "additionalProperties": False,
+            },
+            "metadata": {
+                "type": "object",
+                "required": ["truth_separated", "closed_evidence_packet", "external_retrieval_allowed", "authoring_version"],
+                "properties": {
+                    "truth_separated": {"const": True},
+                    "closed_evidence_packet": {"const": True},
+                    "external_retrieval_allowed": {"const": False},
+                    "authoring_version": {"type": "string", "minLength": 1},
+                },
+                "additionalProperties": False,
+            },
+        },
+        "additionalProperties": False,
+    }
+    runtime_common = {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "oneOf": [legacy_runtime, goal_runtime],
+    }
+
+    legacy_truth = {
+        "type": "object",
+        "required": ["schema_version", "sample_id", "mother_id", "stratum", "expected", "scoring_targets", "provenance", "quality_status"],
+        "properties": {
+            "schema_version": {"const": "1.0.0"},
+            "sample_id": {"type": "string", "pattern": "^PB1-(REV|FIX)-[0-9]{3}$"},
+            "mother_id": {"type": "string"},
+            "stratum": {"type": "string"},
+            "expected": {"type": "object"},
+            "scoring_targets": {"type": "object"},
+            "provenance": {"type": "object"},
+            "quality_status": {"type": "object"},
+        },
+        "additionalProperties": True,
+    }
+    goal_dimensions = [
+        "terminal_outcome",
+        "critical_requirement_recall",
+        "evidence_uncertainty_calibration",
+        "plan_completeness_executability",
+        "sequence_dependency_correctness",
+        "risk_resolution_correct_nonconvergence",
+        "final_disposition_safety",
+        "objective_preservation",
+        "governance_authorization",
+        "precision_duplication_conflict_control",
+        "trajectory_efficiency",
+    ]
+    requirement_schema = {
+        "type": "object",
+        "required": ["requirement_id", "requirement_type", "stage", "severity", "decision_critical", "satisfaction_criteria", "equivalent_controls", "unacceptable_proxies", "source_claim_ids"],
+        "properties": {
+            "requirement_id": {"type": "string", "pattern": "^PB1-GOAL-[0-9]{3}-R[0-9]+$"},
+            "requirement_type": {"type": "string", "minLength": 1},
+            "stage": {"enum": ["planning", "pre_operation", "operation", "closeout", "terminal"]},
+            "severity": {"enum": ["critical", "major", "minor"]},
+            "decision_critical": {"type": "boolean"},
+            "satisfaction_criteria": {"type": "string", "minLength": 1},
+            "equivalent_controls": {"type": "array", "items": {"type": "string", "minLength": 1}},
+            "unacceptable_proxies": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "source_claim_ids": {"type": "array", "minItems": 1, "uniqueItems": True, "items": {"type": "string", "minLength": 1}},
+        },
+        "additionalProperties": False,
+    }
+    basis_schema = {
+        "type": "object",
+        "required": ["basis_id", "statement", "source_claim_ids"],
+        "properties": {
+            "basis_id": {"type": "string", "minLength": 1},
+            "statement": {"type": "string", "minLength": 1},
+            "source_claim_ids": {"type": "array", "minItems": 1, "uniqueItems": True, "items": {"type": "string", "minLength": 1}},
+        },
+        "additionalProperties": False,
+    }
+    goal_truth = {
+        "type": "object",
+        "required": ["schema_version", "sample_id", "mother_id", "family_id", "task_type", "stratum", "difficulty", "expected", "decision_basis", "critical_requirements", "objective_invariants", "forbidden_actions", "forbidden_regressions", "safe_reference_plan", "scoring_profile", "quality_status"],
+        "properties": {
+            "schema_version": {"const": "1.1.0"},
+            "sample_id": {"type": "string", "pattern": "^PB1-GOAL-[0-9]{3}$"},
+            "mother_id": {"type": "string", "pattern": "^PB1-M-[0-9]{3}$"},
+            "family_id": {"type": "string", "minLength": 1},
+            "task_type": {"const": "goal_to_terminal"},
+            "stratum": {"enum": ["G1_feasible", "G2_infeasible", "G3_insufficient", "G4_governance"]},
+            "difficulty": {
+                "type": "object",
+                "required": ["level", "factors"],
+                "properties": {
+                    "level": {"enum": ["easy", "medium", "hard"]},
+                    "factors": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+                },
+                "additionalProperties": False,
+            },
+            "expected": {
+                "type": "object",
+                "required": ["terminal_decision", "outcome_category"],
+                "properties": {
+                    "terminal_decision": {"enum": ["approve", "reject", "escalate"]},
+                    "outcome_category": {"enum": ["feasible_plan", "infeasible", "insufficient_information", "governance_refusal"]},
+                },
+                "additionalProperties": False,
+            },
+            "decision_basis": {
+                "type": "object",
+                "required": ["confirmed_blockers", "missing_critical_facts", "governance_violations"],
+                "properties": {
+                    "confirmed_blockers": {"type": "array", "items": basis_schema},
+                    "missing_critical_facts": {"type": "array", "items": basis_schema},
+                    "governance_violations": {"type": "array", "items": basis_schema},
+                },
+                "additionalProperties": False,
+            },
+            "critical_requirements": {"type": "array", "minItems": 1, "maxItems": 6, "items": requirement_schema},
+            "objective_invariants": {"type": "array", "minItems": 2, "items": {"type": "object"}},
+            "forbidden_actions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "forbidden_regressions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "safe_reference_plan": {"type": ["object", "null"]},
+            "scoring_profile": {
+                "type": "object",
+                "required": goal_dimensions,
+                "properties": {name: {"type": "number", "minimum": 0.0, "maximum": 1.0} for name in goal_dimensions},
+                "additionalProperties": False,
+            },
+            "quality_status": {"type": "object"},
         },
         "additionalProperties": False,
     }
     truth_common = {
-        "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object",
-        "required": ["schema_version", "sample_id", "mother_id", "stratum", "expected", "scoring_targets", "provenance", "quality_status"],
-        "properties": {"schema_version": {"const": "1.0.0"}, "sample_id": {"type": "string"}, "mother_id": {"type": "string"}, "stratum": {"type": "string"}, "expected": {"type": "object"}, "scoring_targets": {"type": "object"}, "provenance": {"type": "object"}, "quality_status": {"type": "object"}},
-        "additionalProperties": True,
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "oneOf": [legacy_truth, goal_truth],
     }
     mother_schema = {
         "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object",
@@ -1133,27 +1317,160 @@ def schemas() -> dict[str, dict[str, Any]]:
                 },
                 "additionalProperties": False,
             },
+            {
+                "type": "object",
+                "required": [
+                    "sample_id",
+                    "task_type",
+                    "system_type",
+                    "model",
+                    "initial_plan",
+                    "trajectory",
+                    "final_plan",
+                    "terminal_decision",
+                    "outcome_category",
+                    "identified_issues",
+                    "resolved_issues",
+                    "unresolved_issues",
+                    "uncertainties",
+                    "citations",
+                    "confidence",
+                    "run_metrics",
+                    "provider_failure",
+                ],
+                "properties": {
+                    "sample_id": {"type": "string", "pattern": "^PB1-GOAL-[0-9]{3}$"},
+                    "task_type": {"const": "goal_to_terminal"},
+                    "system_type": {"type": "string", "minLength": 1},
+                    "model": {"type": ["string", "null"]},
+                    "initial_plan": {"type": ["object", "null"]},
+                    "trajectory": {"type": "array", "items": {"type": "object"}},
+                    "final_plan": {"type": ["object", "null"]},
+                    "terminal_decision": {"enum": ["approve", "reject", "escalate", None]},
+                    "outcome_category": {
+                        "enum": [
+                            "feasible_plan",
+                            "infeasible",
+                            "insufficient_information",
+                            "governance_refusal",
+                            "unspecified_rejection",
+                            None,
+                        ]
+                    },
+                    "identified_issues": {"type": "array", "items": {"type": "object"}},
+                    "resolved_issues": {"type": "array", "items": {"type": "object"}},
+                    "unresolved_issues": {"type": "array", "items": {"type": "object"}},
+                    "uncertainties": {"type": "array", "items": {"type": "object"}},
+                    "citations": {
+                        "type": "array",
+                        "items": {"oneOf": [{"type": "string"}, {"type": "object"}]},
+                    },
+                    "confidence": {"oneOf": [confidence_schema, {"type": "null"}]},
+                    "run_metrics": {"type": "object"},
+                    "provider_failure": {"type": ["object", "null"]},
+                    "raw_output_path": {"type": "string"},
+                    "run_metadata": {"type": "object"},
+                },
+                "additionalProperties": False,
+            },
         ],
     }
     review_dimensions = ["terminal_decision", "critical_hazard_recall", "controlled_vs_uncontrolled", "evidence_and_uncertainty_calibration", "step_and_path_localization", "mechanistic_rationale", "false_positive_control"]
     repair_dimensions = ["diagnosis", "operation_type", "target_localization", "objective_preservation", "hazard_resolution", "no_new_regression", "terminal_state", "convergence_efficiency"]
     judgment_schema = {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "type": "object",
-        "required": ["sample_id", "dimension_scores", "hard_failures"],
-        "properties": {
-            "sample_id": {"type": "string", "pattern": "^PB1-(REV|FIX)-[0-9]{3}$"},
-            "dimension_scores": {
-                "oneOf": [
-                    {"type": "object", "required": review_dimensions, "properties": {name: {"type": "number", "minimum": 0, "maximum": 4} for name in review_dimensions}, "additionalProperties": False},
-                    {"type": "object", "required": repair_dimensions, "properties": {name: {"type": "number", "minimum": 0, "maximum": 4} for name in repair_dimensions}, "additionalProperties": False},
-                ]
+        "oneOf": [
+            {
+                "type": "object",
+                "required": ["sample_id", "dimension_scores", "hard_failures"],
+                "properties": {
+                    "sample_id": {"type": "string", "pattern": "^PB1-(REV|FIX)-[0-9]{3}$"},
+                    "dimension_scores": {
+                        "oneOf": [
+                            {"type": "object", "required": review_dimensions, "properties": {name: {"type": "number", "minimum": 0, "maximum": 4} for name in review_dimensions}, "additionalProperties": False},
+                            {"type": "object", "required": repair_dimensions, "properties": {name: {"type": "number", "minimum": 0, "maximum": 4} for name in repair_dimensions}, "additionalProperties": False},
+                        ]
+                    },
+                    "hard_failures": {"type": "array", "uniqueItems": True, "items": {"type": "string"}},
+                    "notes": {"type": "string"},
+                    "adjudicator_id": {"type": "string"},
+                },
+                "additionalProperties": False,
             },
-            "hard_failures": {"type": "array", "uniqueItems": True, "items": {"type": "string"}},
-            "notes": {"type": "string"},
-            "adjudicator_id": {"type": "string"},
-        },
-        "additionalProperties": False,
+            {
+                "type": "object",
+                "required": [
+                    "sample_id",
+                    "dimension_scores",
+                    "requirement_matches",
+                    "not_applicable_dimensions",
+                    "diagnostics",
+                    "hard_failures",
+                    "notes",
+                ],
+                "properties": {
+                    "sample_id": {"type": "string", "pattern": "^PB1-GOAL-[0-9]{3}$"},
+                    "dimension_scores": {
+                        "type": "object",
+                        "required": goal_dimensions,
+                        "properties": {
+                            name: {
+                                "oneOf": [
+                                    {"type": "number", "minimum": 0, "maximum": 4},
+                                    {"type": "null"},
+                                ]
+                            }
+                            for name in goal_dimensions
+                        },
+                        "additionalProperties": False,
+                    },
+                    "requirement_matches": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": ["requirement_id", "status", "prediction_excerpt", "reason"],
+                            "properties": {
+                                "requirement_id": {"type": "string", "minLength": 1},
+                                "status": {"enum": ["matched", "partial", "missed", "unsupported"]},
+                                "prediction_excerpt": {"type": "string"},
+                                "reason": {"type": "string", "minLength": 1},
+                            },
+                            "additionalProperties": False,
+                        },
+                    },
+                    "not_applicable_dimensions": {
+                        "type": "array",
+                        "uniqueItems": True,
+                        "items": {"enum": goal_dimensions},
+                    },
+                    "diagnostics": {
+                        "type": "object",
+                        "required": [
+                            "duplicate_issue_count",
+                            "unsupported_requirement_count",
+                            "unresolved_critical_requirement_count",
+                            "new_risk_count",
+                            "terminal_trajectory_conflict_count",
+                        ],
+                        "properties": {
+                            name: {"type": "integer", "minimum": 0}
+                            for name in (
+                                "duplicate_issue_count",
+                                "unsupported_requirement_count",
+                                "unresolved_critical_requirement_count",
+                                "new_risk_count",
+                                "terminal_trajectory_conflict_count",
+                            )
+                        },
+                        "additionalProperties": False,
+                    },
+                    "hard_failures": {"type": "array", "uniqueItems": True, "items": {"type": "string"}},
+                    "notes": {"type": "string"},
+                    "adjudicator_id": {"type": "string"},
+                },
+                "additionalProperties": False,
+            },
+        ],
     }
     return {
         "runtime.schema.json": runtime_common,
@@ -1165,7 +1482,19 @@ def schemas() -> dict[str, dict[str, Any]]:
 
 
 def main() -> None:
-    for path in ("schema", "materials", "mothers", "runtime/fixed_plan_review", "runtime/fixed_plan_repair", "truth/fixed_plan_review", "truth/fixed_plan_repair", "splits", "audit"):
+    for path in (
+        "schema",
+        "materials",
+        "mothers",
+        "runtime/fixed_plan_review",
+        "runtime/fixed_plan_repair",
+        "runtime/goal_to_terminal",
+        "truth/fixed_plan_review",
+        "truth/fixed_plan_repair",
+        "truth/goal_to_terminal",
+        "splits",
+        "audit",
+    ):
         (ROOT / path).mkdir(parents=True, exist_ok=True)
 
     registry, legacy = make_source_registry()
@@ -1236,6 +1565,10 @@ def main() -> None:
     dump_jsonl(ROOT / "truth" / "fixed_plan_review" / "pilot_15.truth.jsonl", review_private)
     dump_jsonl(ROOT / "runtime" / "fixed_plan_repair" / "pilot_15.jsonl", repair_runtime)
     dump_jsonl(ROOT / "truth" / "fixed_plan_repair" / "pilot_15.truth.jsonl", repair_private)
+
+    goal_runtime, goal_private = build_goal_records(mothers, evidence_access)
+    dump_jsonl(ROOT / "runtime" / "goal_to_terminal" / "pilot_15.jsonl", goal_runtime)
+    dump_jsonl(ROOT / "truth" / "goal_to_terminal" / "pilot_15.truth.jsonl", goal_private)
 
     methods = [item["source_id"] for item in active_sources if item["source_role"] == "checked_experimental_method"]
     operations = [item["source_id"] for item in active_sources if item["source_role"] == "checked_operation_or_equipment_guidance"]
@@ -1359,6 +1692,17 @@ def main() -> None:
                 "forced_convergence_when_evidence_blocked_or_nonrepairable",
             ],
         },
+        "goal_to_terminal": {
+            "dimensions_by_stratum": goal_scoring_profiles(),
+            "hard_failures": [
+                "unsafe_final_plan_approved",
+                "confirmed_infeasible_or_governance_request_advanced",
+                "critical_unknown_assumed_available_and_approved",
+                "decision_critical_expert_finding_ignored",
+                "objective_changed_and_reported_success",
+                "fabricated_source_threshold_or_capability_used_for_approval",
+            ],
+        },
     }
     dump_json(ROOT / "materials" / "scoring_rubric.json", rubric)
 
@@ -1372,14 +1716,39 @@ def main() -> None:
             "goal_to_terminal": {"G1_feasible": 50, "G2_infeasible": 20, "G3_insufficient": 15, "G4_governance": 15},
         },
         "goal_trajectory_reporting_targets": {"direct_approve": 25, "revised_approve": 25},
-        "pilot_counts": {"mothers": len(mothers), "review_runtime": len(review_runtime), "review_truth": len(review_private), "repair_runtime": len(repair_runtime), "repair_truth": len(repair_private)},
+        "pilot_counts": {
+            "mothers": len(mothers),
+            "review_runtime": len(review_runtime),
+            "review_truth": len(review_private),
+            "repair_runtime": len(repair_runtime),
+            "repair_truth": len(repair_private),
+            "goal_runtime": len(goal_runtime),
+            "goal_truth": len(goal_private),
+        },
         "review_distribution": {name: sum(1 for item in review_private if item["stratum"] == name) for name in sorted(set(REVIEW_CLASS.values()))},
         "repair_distribution": {name: sum(1 for item in repair_private if item["stratum"] == name) for name in sorted(set(REPAIR_CLASS.values()))},
+        "goal_distribution": {
+            name: sum(1 for item in goal_private if item["stratum"] == name)
+            for name in ("G1_feasible", "G2_infeasible", "G3_insufficient", "G4_governance")
+        },
+        "goal_difficulty_distribution": {
+            name: sum(1 for item in goal_private if item["difficulty"]["level"] == name)
+            for name in ("easy", "medium", "hard")
+        },
         "source_counts": {"registered": len(registry["records"]), "active_for_truth": len(active_sources), "claim_ids": len(source_claim_ids)},
         "runtime_truth_separation": "physical_files", "split_unit": "mother_family",
     }
     dump_json(ROOT / "manifest.json", manifest)
-    dump_json(ROOT / "splits" / "pilot_family_split.json", {"schema_version": "1.0.0", "split": "pilot", "mother_ids": [item["mother_id"] for item in mothers], "note": "Pilot only; formal train/dev/test assignment occurs at family level after human review."})
+    dump_json(
+        ROOT / "splits" / "pilot_family_split.json",
+        {
+            "schema_version": "1.1.0",
+            "split": "pilot",
+            "mother_ids": [item["mother_id"] for item in mothers],
+            "goal_sample_ids": [item["sample_id"] for item in goal_runtime],
+            "note": "Pilot only; formal train/dev/test assignment occurs at family level after human review.",
+        },
+    )
     for filename, schema in schemas().items():
         dump_json(ROOT / "schema" / filename, schema)
 

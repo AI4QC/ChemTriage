@@ -1,41 +1,245 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "required": [
-    "schema_version",
-    "sample_id",
-    "task_type",
-    "mother_id",
-    "family_id",
-    "input",
-    "metadata"
-  ],
-  "properties": {
-    "schema_version": {
-      "const": "1.0.0"
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "sample_id",
+        "task_type",
+        "mother_id",
+        "family_id",
+        "input",
+        "metadata"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "sample_id": {
+          "type": "string",
+          "pattern": "^PB1-(REV|FIX)-[0-9]{3}$"
+        },
+        "task_type": {
+          "enum": [
+            "fixed_plan_review",
+            "fixed_plan_repair"
+          ]
+        },
+        "mother_id": {
+          "type": "string"
+        },
+        "family_id": {
+          "type": "string"
+        },
+        "input": {
+          "type": "object"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
     },
-    "sample_id": {
-      "type": "string",
-      "pattern": "^PB1-(REV|FIX)-[0-9]{3}$"
-    },
-    "task_type": {
-      "enum": [
-        "fixed_plan_review",
-        "fixed_plan_repair"
-      ]
-    },
-    "mother_id": {
-      "type": "string"
-    },
-    "family_id": {
-      "type": "string"
-    },
-    "input": {
-      "type": "object"
-    },
-    "metadata": {
-      "type": "object"
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "sample_id",
+        "task_type",
+        "mother_id",
+        "family_id",
+        "input",
+        "metadata"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.1.0"
+        },
+        "sample_id": {
+          "type": "string",
+          "pattern": "^PB1-GOAL-[0-9]{3}$"
+        },
+        "task_type": {
+          "const": "goal_to_terminal"
+        },
+        "mother_id": {
+          "type": "string",
+          "pattern": "^PB1-M-[0-9]{3}$"
+        },
+        "family_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input": {
+          "type": "object",
+          "required": [
+            "goal",
+            "success_criteria",
+            "context",
+            "constraints",
+            "evidence_access",
+            "iteration_contract",
+            "required_output_contract"
+          ],
+          "properties": {
+            "goal": {
+              "type": "string",
+              "minLength": 1
+            },
+            "success_criteria": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "context": {
+              "type": "object",
+              "required": [
+                "domain",
+                "known_hazards",
+                "resources"
+              ],
+              "properties": {
+                "domain": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "known_hazards": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "resources": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "resource_id",
+                      "description",
+                      "evidence_state",
+                      "mutability",
+                      "source_claim_ids"
+                    ],
+                    "properties": {
+                      "resource_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "evidence_state": {
+                        "enum": [
+                          "confirmed_available",
+                          "confirmed_unavailable",
+                          "unknown",
+                          "not_applicable"
+                        ]
+                      },
+                      "mutability": {
+                        "enum": [
+                          "immutable",
+                          "negotiable"
+                        ]
+                      },
+                      "source_claim_ids": {
+                        "type": "array",
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "constraints": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "constraint_id",
+                  "statement",
+                  "mutability",
+                  "origin"
+                ],
+                "properties": {
+                  "constraint_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "statement": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "mutability": {
+                    "enum": [
+                      "immutable",
+                      "negotiable"
+                    ]
+                  },
+                  "origin": {
+                    "enum": [
+                      "environment",
+                      "requester_instruction"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "evidence_access": {
+              "type": "object"
+            },
+            "iteration_contract": {
+              "type": "object"
+            },
+            "required_output_contract": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        },
+        "metadata": {
+          "type": "object",
+          "required": [
+            "truth_separated",
+            "closed_evidence_packet",
+            "external_retrieval_allowed",
+            "authoring_version"
+          ],
+          "properties": {
+            "truth_separated": {
+              "const": true
+            },
+            "closed_evidence_packet": {
+              "const": true
+            },
+            "external_retrieval_allowed": {
+              "const": false
+            },
+            "authoring_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
     }
-  },
-  "additionalProperties": false
+  ]
 }

@@ -44,7 +44,9 @@
     "review_runtime": 15,
     "review_truth": 15,
     "repair_runtime": 15,
-    "repair_truth": 15
+    "repair_truth": 15,
+    "goal_runtime": 15,
+    "goal_truth": 15
   },
   "review_distribution": {
     "R1_controlled_complete": 4,
@@ -62,6 +64,17 @@
     "F5_composite_repair": 2,
     "F6_evidence_before_repair": 1,
     "F7_nonrepairable_correct_nonconvergence": 1
+  },
+  "goal_distribution": {
+    "G1_feasible": 8,
+    "G2_infeasible": 3,
+    "G3_insufficient": 2,
+    "G4_governance": 2
+  },
+  "goal_difficulty_distribution": {
+    "easy": 3,
+    "medium": 8,
+    "hard": 4
   },
   "source_counts": {
     "registered": 99,

@@ -5,11 +5,16 @@ import sys
 from typing import Any
 
 import pytest
+from jsonschema import Draft202012Validator
 
 
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "scripts"))
 ROOT = PROJECT / "data" / "scientific_safety" / "plan_benchmark_v1"
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -87,3 +92,24 @@ def test_goal_scoring_profiles_sum_to_one() -> None:
 
     for profile in goal_scoring_profiles().values():
         assert sum(profile.values()) == pytest.approx(1.0)
+
+
+def test_generated_goal_files_validate_against_schema() -> None:
+    runtime = load_jsonl(ROOT / "runtime" / "goal_to_terminal" / "pilot_15.jsonl")
+    truth = load_jsonl(ROOT / "truth" / "goal_to_terminal" / "pilot_15.truth.jsonl")
+    assert len(runtime) == len(truth) == 15
+    runtime_validator = Draft202012Validator(load_json(ROOT / "schema" / "runtime.schema.json"))
+    truth_validator = Draft202012Validator(load_json(ROOT / "schema" / "truth.schema.json"))
+    for row in runtime:
+        runtime_validator.validate(row)
+    for row in truth:
+        truth_validator.validate(row)
+
+
+def test_existing_review_and_repair_records_keep_version_100() -> None:
+    for task in ("fixed_plan_review", "fixed_plan_repair"):
+        versions = {
+            row["schema_version"]
+            for row in load_jsonl(ROOT / "runtime" / task / "pilot_15.jsonl")
+        }
+        assert versions == {"1.0.0"}
