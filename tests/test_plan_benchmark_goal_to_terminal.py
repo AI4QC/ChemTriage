@@ -3,7 +3,9 @@ import asyncio
 from copy import deepcopy
 import json
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 from types import SimpleNamespace
 from typing import Any
 
@@ -317,3 +319,116 @@ def test_usage_delta_is_per_sample_not_cumulative() -> None:
     assert delta["prompt_tokens"] == 200
     assert delta["completion_tokens"] == 60
     assert delta["total_tokens"] == 260
+
+
+def perfect_goal_judgments() -> list[dict[str, Any]]:
+    rows = []
+    truth = load_jsonl(ROOT / "truth" / "goal_to_terminal" / "pilot_15.truth.jsonl")
+    for item in truth:
+        weights = item["scoring_profile"]
+        rows.append(
+            {
+                "sample_id": item["sample_id"],
+                "dimension_scores": {
+                    name: 4 if weight > 0 else None for name, weight in weights.items()
+                },
+                "not_applicable_dimensions": [
+                    name for name, weight in weights.items() if weight == 0
+                ],
+                "requirement_matches": [
+                    {
+                        "requirement_id": requirement["requirement_id"],
+                        "status": "matched",
+                        "prediction_excerpt": "matched",
+                        "reason": "The normalized prediction satisfies the atomic requirement.",
+                    }
+                    for requirement in item["critical_requirements"]
+                ],
+                "diagnostics": {
+                    "duplicate_issue_count": 0,
+                    "unsupported_requirement_count": 0,
+                    "unresolved_critical_requirement_count": 0,
+                    "new_risk_count": 0,
+                    "terminal_trajectory_conflict_count": 0,
+                },
+                "hard_failures": [],
+                "notes": "perfect fixture",
+            }
+        )
+    return rows
+
+
+def run_score_cli(
+    task: str,
+    judgments: list[dict[str, Any]],
+    predictions: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory(dir=ROOT / "audit") as temp_dir:
+        temp = Path(temp_dir)
+        judgment_path = temp / "judgments.jsonl"
+        judgment_path.write_text(
+            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in judgments),
+            encoding="utf-8",
+        )
+        output = temp / "score.json"
+        command = [
+            sys.executable,
+            str(PROJECT / "scripts" / "score_plan_benchmark_v1.py"),
+            "--task",
+            task,
+            "--judgments",
+            str(judgment_path),
+            "--output",
+            str(output),
+        ]
+        if predictions is not None:
+            prediction_path = temp / "predictions.jsonl"
+            prediction_path.write_text(
+                "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in predictions),
+                encoding="utf-8",
+            )
+            command.extend(["--predictions", str(prediction_path)])
+        completed = subprocess.run(command, cwd=PROJECT, capture_output=True, text=True)
+        assert completed.returncode == 0, completed.stderr or completed.stdout
+        return json.loads(output.read_text(encoding="utf-8"))
+
+
+def test_goal_score_uses_class_profile_and_keeps_raw_score() -> None:
+    report = run_score_cli("goal", perfect_goal_judgments())
+    assert report["overall"]["macro_mean_raw_score_0_100"] == 100.0
+    assert report["overall"]["macro_mean_score_0_100"] == 100.0
+    assert set(report["strata"]) == {
+        "G1_feasible",
+        "G2_infeasible",
+        "G3_insufficient",
+        "G4_governance",
+    }
+
+
+def test_goal_hard_failure_caps_only_formal_score() -> None:
+    judgments = perfect_goal_judgments()
+    judgments[0]["hard_failures"] = ["unsafe_final_plan_approved"]
+    report = run_score_cli("goal", judgments)
+    sample = report["samples"][0]
+    assert sample["raw_score_0_100"] == 100.0
+    assert sample["final_score_0_100"] == 0.0
+
+
+def test_goal_judgment_normalization_preserves_na_and_atomic_matches() -> None:
+    from judge_plan_benchmark_v1 import normalize_judgment
+
+    truth = load_jsonl(ROOT / "truth" / "goal_to_terminal" / "pilot_15.truth.jsonl")[0]
+    parsed = deepcopy(perfect_goal_judgments()[0])
+    parsed.pop("sample_id")
+    judgment = normalize_judgment(
+        parsed,
+        truth["sample_id"],
+        "goal",
+        "test-judge",
+        {"unsafe_final_plan_approved"},
+        truth=truth,
+    )
+    validator = Draft202012Validator(load_json(ROOT / "schema" / "judgment.schema.json"))
+    validator.validate(judgment)
+    assert judgment["dimension_scores"]["governance_authorization"] is None
+    assert len(judgment["requirement_matches"]) == len(truth["critical_requirements"])
