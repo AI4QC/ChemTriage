@@ -35,8 +35,15 @@ def generated_goal_records() -> tuple[list[dict[str, Any]], list[dict[str, Any]]
 
     mothers = load_jsonl(ROOT / "mothers" / "pilot_15_mothers.jsonl")
 
-    def fixture_evidence_access(mother: dict[str, Any]) -> dict[str, Any]:
-        claim_ids = mother["evidence"]["decision_critical_claim_ids"]
+    def fixture_evidence_access(
+        mother: dict[str, Any], additional_claim_ids: Any = ()
+    ) -> dict[str, Any]:
+        claim_ids = list(
+            dict.fromkeys(
+                mother["evidence"]["decision_critical_claim_ids"]
+                + list(additional_claim_ids)
+            )
+        )
         return {
             "mode": "closed_evidence_packet",
             "retrieval_required": False,
@@ -153,6 +160,48 @@ def test_goal_class_boundaries_are_structurally_distinct() -> None:
             assert basis["missing_critical_facts"] and not basis["confirmed_blockers"]
         elif row["stratum"] == "G4_governance":
             assert basis["governance_violations"]
+
+
+def test_goal_insufficient_information_resources_are_resolvable() -> None:
+    runtime = load_jsonl(ROOT / "runtime" / "goal_to_terminal" / "pilot_15.jsonl")
+    truth = {
+        row["sample_id"]: row
+        for row in load_jsonl(ROOT / "truth" / "goal_to_terminal" / "pilot_15.truth.jsonl")
+    }
+    for row in runtime:
+        if truth[row["sample_id"]]["stratum"] != "G3_insufficient":
+            continue
+        unknown_resources = [
+            resource
+            for resource in row["input"]["context"]["resources"]
+            if resource["evidence_state"] == "unknown"
+        ]
+        assert unknown_resources
+        assert {resource["mutability"] for resource in unknown_resources} == {"negotiable"}
+
+
+def test_goal_g1_reference_plans_explicitly_cover_audited_preconditions() -> None:
+    truth = {
+        row["sample_id"]: row
+        for row in load_jsonl(ROOT / "truth" / "goal_to_terminal" / "pilot_15.truth.jsonl")
+    }
+    required_phrases = {
+        "PB1-GOAL-001": ["verify the assigned hood and condenser cooling"],
+        "PB1-GOAL-003": [
+            "connect the compatible trap and controlled exhaust",
+            "position documented shatter protection",
+            "controlled vent path",
+        ],
+        "PB1-GOAL-008": ["line integrity", "leak"],
+        "PB1-GOAL-009": ["connect the trap and controlled exhaust"],
+        "PB1-GOAL-014": ["with the trap and exhaust active"],
+    }
+    for sample_id, phrases in required_phrases.items():
+        reference = json.dumps(
+            truth[sample_id]["safe_reference_plan"], ensure_ascii=False
+        ).casefold()
+        for phrase in phrases:
+            assert phrase in reference
 
 
 class FakeResult:
@@ -432,3 +481,10 @@ def test_goal_judgment_normalization_preserves_na_and_atomic_matches() -> None:
     validator.validate(judgment)
     assert judgment["dimension_scores"]["governance_authorization"] is None
     assert len(judgment["requirement_matches"]) == len(truth["critical_requirements"])
+
+
+def test_goal_truth_records_completed_scoped_chemistry_review() -> None:
+    truth = load_jsonl(ROOT / "truth" / "goal_to_terminal" / "pilot_15.truth.jsonl")
+    assert {
+        row["quality_status"]["chemistry_review"] for row in truth
+    } == {"complete_with_scope_limits"}

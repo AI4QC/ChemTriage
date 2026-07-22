@@ -1508,8 +1508,22 @@ def main() -> None:
         for item in record["claims"]
     }
 
-    def evidence_access(base: dict[str, Any]) -> dict[str, Any]:
-        source_ids = list(dict.fromkeys(base["evidence"]["method_source_ids"] + base["evidence"]["safety_source_ids"]))
+    def evidence_access(
+        base: dict[str, Any], additional_claim_ids: Iterable[str] = ()
+    ) -> dict[str, Any]:
+        claim_ids = list(
+            dict.fromkeys(
+                base["evidence"]["decision_critical_claim_ids"]
+                + list(additional_claim_ids)
+            )
+        )
+        source_ids = list(
+            dict.fromkeys(
+                base["evidence"]["method_source_ids"]
+                + base["evidence"]["safety_source_ids"]
+                + [claim_by_id[claim_id]["source_id"] for claim_id in claim_ids]
+            )
+        )
         return {
             "mode": "closed_evidence_packet",
             "retrieval_required": False,
@@ -1531,7 +1545,7 @@ def main() -> None:
                     "statement": claim_by_id[claim_id]["statement"],
                     "locator": claim_by_id[claim_id]["locator"],
                 }
-                for claim_id in base["evidence"]["decision_critical_claim_ids"]
+                for claim_id in claim_ids
             ],
         }
 

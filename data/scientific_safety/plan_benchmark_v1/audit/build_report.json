@@ -22,6 +22,10 @@
       "bytes": 169827,
       "sha256": "e8ace75aa58f1381139aaa91e9190b6faf19af58b21e462a67fbd0b674314c31"
     },
+    "data/scientific_safety/plan_benchmark_v1/audit/goal_to_terminal_pre_run_lock_20260722.json": {
+      "bytes": 6698,
+      "sha256": "6c42eb7af86ecc470d13cc3d900ecc9d219b8ce4f7b45fd5292c5721df1995a9"
+    },
     "data/scientific_safety/plan_benchmark_v1/audit/PHASE1_REPORT.md": {
       "bytes": 5750,
       "sha256": "e3e1f30c0d3fb5bd488f121d096709b7a3230d46e28d8b3a25f4d7afd9d055f3"
@@ -87,8 +91,8 @@
       "sha256": "adf2f0ce860d65182201cea3ff6f491897208d9c625d63f64f7c395596facf2c"
     },
     "data/scientific_safety/plan_benchmark_v1/runtime/goal_to_terminal/pilot_15.jsonl": {
-      "bytes": 68396,
-      "sha256": "2e1523c55d1f9e06fd387d49e84ed0c1238572689688a75dcf4ee54a9ac5c76f"
+      "bytes": 69258,
+      "sha256": "f3a355a0f57c1aaabfeff9e7eca0423a068da109680fff4f78dc8ec1f748ff58"
     },
     "data/scientific_safety/plan_benchmark_v1/schema/judgment.schema.json": {
       "bytes": 11445,
@@ -123,8 +127,8 @@
       "sha256": "086bf38827f5a91d44dcd4a8fc055560c9328034228a0d3ad186382b6de0ce5b"
     },
     "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/pilot_15.truth.jsonl": {
-      "bytes": 82613,
-      "sha256": "cf74eae3c50500571c88b9761d299c25411a6935221695c794e470764e210556"
+      "bytes": 84181,
+      "sha256": "acff6fac9dfb4ab6b3ab0b9aa659a68e0540a15bfa36a57537ecbdbcb38c3cc0"
     }
   },
   "unresolved_release_gates": [

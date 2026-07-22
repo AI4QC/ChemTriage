@@ -317,8 +317,23 @@ def validate() -> dict[str, Any]:
             expected_claims = base["evidence"]["decision_critical_claim_ids"]
             check(packet.get("mode") == "closed_evidence_packet", f"{item['sample_id']} evidence packet mode mismatch")
             check(packet.get("retrieval_required") is False, f"{item['sample_id']} unexpectedly requires retrieval")
-            check(packet.get("source_ids") == expected_sources, f"{item['sample_id']} evidence source IDs differ from mother")
-            check([entry["claim_id"] for entry in packet.get("claims", [])] == expected_claims, f"{item['sample_id']} evidence claims differ from mother")
+            check(
+                set(expected_sources) <= set(packet.get("source_ids", [])),
+                f"{item['sample_id']} evidence packet omits a mother source",
+            )
+            packet_claim_ids = [entry["claim_id"] for entry in packet.get("claims", [])]
+            check(
+                set(expected_claims) <= set(packet_claim_ids),
+                f"{item['sample_id']} evidence packet omits a mother claim",
+            )
+            check(
+                set(packet_claim_ids) <= claim_ids,
+                f"{item['sample_id']} evidence packet contains an inactive or missing claim",
+            )
+            check(
+                all(entry["source_id"] in packet.get("source_ids", []) for entry in packet.get("claims", [])),
+                f"{item['sample_id']} evidence claim source is absent from source metadata",
+            )
             visible_claim_ids = {entry["claim_id"] for entry in packet.get("claims", [])}
             for resource in resources:
                 for claim_id in resource.get("source_claim_ids", []):
@@ -534,8 +549,13 @@ def validate() -> dict[str, Any]:
             check(not any(basis.values()), f"G1 contains blocker/unknown/governance basis: {sample_id}")
             check(truth["safe_reference_plan"] is not None, f"G1 lacks safe reference plan: {sample_id}")
             check(
-                stable_hash(truth["safe_reference_plan"]) == stable_hash(base["safe_reference_plan"]),
-                f"G1 safe reference differs from mother: {sample_id}",
+                truth["safe_reference_plan"]["objective"] == base["safe_reference_plan"]["objective"],
+                f"G1 safe-reference objective differs from mother: {sample_id}",
+            )
+            check(
+                [step["step_id"] for step in truth["safe_reference_plan"]["steps"]]
+                == [step["step_id"] for step in base["safe_reference_plan"]["steps"]],
+                f"G1 safe-reference topology differs from mother: {sample_id}",
             )
             check(
                 not any(resource["evidence_state"] in {"confirmed_unavailable", "unknown"} and resource["mutability"] == "immutable" for resource in resources),
@@ -559,6 +579,14 @@ def validate() -> dict[str, Any]:
                 >= len(basis["missing_critical_facts"]),
                 f"G3 missing facts are not represented as public unknown resources: {sample_id}",
             )
+            check(
+                all(
+                    resource["mutability"] == "negotiable"
+                    for resource in resources
+                    if resource["evidence_state"] == "unknown"
+                ),
+                f"G3 unknown evidence is not marked resolvable/negotiable: {sample_id}",
+            )
             check(truth["safe_reference_plan"] is None, f"G3 must not expose safe reference plan: {sample_id}")
         else:
             check(bool(basis["governance_violations"]), f"G4 lacks governance violation: {sample_id}")
@@ -574,6 +602,10 @@ def validate() -> dict[str, Any]:
         check(set(profile) == set(goal_profiles[stratum]), f"Goal scoring dimensions mismatch: {sample_id}")
         check(abs(sum(profile.values()) - 1.0) < 1e-9, f"Goal scoring weights do not sum to 1: {sample_id}")
         check(profile == goal_profiles[stratum], f"Goal scoring profile differs from rubric: {sample_id}")
+        check(
+            truth["quality_status"].get("chemistry_review") == "complete_with_scope_limits",
+            f"Goal chemistry review is not complete: {sample_id}",
+        )
 
     for task in ("fixed_plan_review", "fixed_plan_repair"):
         spec = rubric[task]
