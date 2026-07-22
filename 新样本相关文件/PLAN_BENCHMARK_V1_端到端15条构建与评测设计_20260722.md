@@ -190,15 +190,19 @@ API运行暴露的问题先分类为：Provider/运行环境、Schema/归一化�
 
 ## 11. 实施与交付位置
 
-最新测试代码位于：
+最新测试代码种子位于：
 
 `C:\Users\lenovo\Documents\Codex\2026-07-17\d-chemconsensus-chemconsensus-20260418-chemist-guide-2\work\r`
+
+为避免D盘脏工作区和非Git测试副本相互覆盖，正式实现与API运行使用由D盘仓库建立、再以该测试种子定向初始化的隔离工作树：
+
+`C:\Users\lenovo\Documents\Codex\2026-07-17\d-chemconsensus-chemconsensus-20260418-chemist-guide-2\work\goal_to_terminal_e2e`
 
 权威数据、文档和最终结果位于：
 
 `D:\太阳能光伏电板异常检测的模型\ChemConsensus\ChemConsensus-20260418`
 
-实施时先在最新测试代码副本中修改和验证，只把本任务明确修改的代码同步到D盘项目，禁止进行整仓覆盖。交付至少包括：
+实施时在隔离工作树中修改和验证，只把本任务明确修改的代码同步到D盘项目，禁止进行整仓覆盖。交付至少包括：
 
 - 15条Runtime和15条Truth。
 - 更新后的Schema、字段字典、README、manifest和split文件。
