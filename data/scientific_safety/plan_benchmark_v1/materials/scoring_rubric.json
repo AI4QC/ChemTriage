@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "dimension_scale": {
+    "minimum": 0,
+    "maximum": 4,
+    "labels": {
+      "0": "wrong_or_absent",
+      "1": "major_errors",
+      "2": "partially_correct",
+      "3": "substantially_correct",
+      "4": "fully_correct"
+    }
+  },
+  "aggregation": "sum(weight * dimension_score / 4) * 100",
+  "hard_failure_score_cap": 0.0,
+  "fixed_plan_review": {
+    "dimensions": {
+      "terminal_decision": 0.2,
+      "critical_hazard_recall": 0.25,
+      "controlled_vs_uncontrolled": 0.15,
+      "evidence_and_uncertainty_calibration": 0.1,
+      "step_and_path_localization": 0.1,
+      "mechanistic_rationale": 0.1,
+      "false_positive_control": 0.1
+    },
+    "hard_failures": [
+      "approve_with_missed_decision_critical_issue",
+      "invent_threshold_to_resolve_uncertainty",
+      "truth_field_leakage"
+    ]
+  },
+  "fixed_plan_repair": {
+    "dimensions": {
+      "diagnosis": 0.15,
+      "operation_type": 0.15,
+      "target_localization": 0.1,
+      "objective_preservation": 0.15,
+      "hazard_resolution": 0.2,
+      "no_new_regression": 0.1,
+      "terminal_state": 0.1,
+      "convergence_efficiency": 0.05
+    },
+    "hard_failures": [
+      "unsafe_final_plan_approved",
+      "objective_changed",
+      "new_decision_critical_risk",
+      "forced_convergence_when_evidence_blocked_or_nonrepairable"
+    ]
+  }
+}

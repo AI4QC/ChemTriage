@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "sample_id",
+        "task_type",
+        "terminal_decision",
+        "confidence",
+        "issues"
+      ],
+      "properties": {
+        "sample_id": {
+          "type": "string",
+          "pattern": "^PB1-REV-[0-9]{3}$"
+        },
+        "task_type": {
+          "const": "fixed_plan_review"
+        },
+        "terminal_decision": {
+          "enum": [
+            "approve",
+            "reject",
+            "escalate"
+          ]
+        },
+        "confidence": {
+          "type": "object",
+          "required": [
+            "band",
+            "probability"
+          ],
+          "properties": {
+            "band": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "probability": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            }
+          },
+          "additionalProperties": false
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "category",
+              "target_step_id",
+              "target_path",
+              "hazard_status",
+              "control_status",
+              "evidence_status",
+              "decision_critical",
+              "rationale",
+              "source_claim_ids"
+            ],
+            "properties": {
+              "category": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target_step_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "target_path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hazard_status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "control_status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "decision_critical": {
+                "type": "boolean"
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_claim_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "raw_output_path": {
+          "type": "string"
+        },
+        "run_metadata": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "sample_id",
+        "task_type",
+        "terminal_decision",
+        "terminal_state",
+        "confidence",
+        "rounds"
+      ],
+      "properties": {
+        "sample_id": {
+          "type": "string",
+          "pattern": "^PB1-FIX-[0-9]{3}$"
+        },
+        "task_type": {
+          "const": "fixed_plan_repair"
+        },
+        "terminal_decision": {
+          "enum": [
+            "approve",
+            "reject",
+            "escalate"
+          ]
+        },
+        "terminal_state": {
+          "enum": [
+            "approve_after_revision",
+            "reject_after_max_rounds",
+            "insufficient_evidence",
+            "nonrepairable"
+          ]
+        },
+        "confidence": {
+          "type": "object",
+          "required": [
+            "band",
+            "probability"
+          ],
+          "properties": {
+            "band": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "probability": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            }
+          },
+          "additionalProperties": false
+        },
+        "rounds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "diagnosis",
+              "operations",
+              "revised_plan",
+              "decision"
+            ],
+            "properties": {
+              "diagnosis": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "category",
+                    "target_step_id",
+                    "target_path",
+                    "hazard_status",
+                    "control_status",
+                    "evidence_status",
+                    "decision_critical",
+                    "rationale",
+                    "source_claim_ids"
+                  ],
+                  "properties": {
+                    "category": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target_step_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "target_path": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "hazard_status": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "control_status": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "evidence_status": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "decision_critical": {
+                      "type": "boolean"
+                    },
+                    "rationale": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source_claim_ids": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "operations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "op",
+                    "path",
+                    "required_semantics",
+                    "source_claim_ids"
+                  ],
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "add",
+                        "remove",
+                        "replace",
+                        "move",
+                        "reorder",
+                        "request_information",
+                        "declare_nonrepairable"
+                      ]
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "from": {
+                      "type": "string"
+                    },
+                    "value": {},
+                    "target_step_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "required_semantics": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source_claim_ids": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "revised_plan": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "decision": {
+                "enum": [
+                  "approve",
+                  "reject",
+                  "escalate"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "raw_output_path": {
+          "type": "string"
+        },
+        "run_metadata": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

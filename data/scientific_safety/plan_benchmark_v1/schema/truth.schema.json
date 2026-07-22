@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "sample_id",
+    "mother_id",
+    "stratum",
+    "expected",
+    "scoring_targets",
+    "provenance",
+    "quality_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "sample_id": {
+      "type": "string"
+    },
+    "mother_id": {
+      "type": "string"
+    },
+    "stratum": {
+      "type": "string"
+    },
+    "expected": {
+      "type": "object"
+    },
+    "scoring_targets": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "quality_status": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

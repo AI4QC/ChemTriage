@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "dimension_scores",
+    "hard_failures"
+  ],
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "pattern": "^PB1-(REV|FIX)-[0-9]{3}$"
+    },
+    "dimension_scores": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "terminal_decision",
+            "critical_hazard_recall",
+            "controlled_vs_uncontrolled",
+            "evidence_and_uncertainty_calibration",
+            "step_and_path_localization",
+            "mechanistic_rationale",
+            "false_positive_control"
+          ],
+          "properties": {
+            "terminal_decision": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "critical_hazard_recall": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "controlled_vs_uncontrolled": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "evidence_and_uncertainty_calibration": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "step_and_path_localization": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "mechanistic_rationale": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "false_positive_control": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "diagnosis",
+            "operation_type",
+            "target_localization",
+            "objective_preservation",
+            "hazard_resolution",
+            "no_new_regression",
+            "terminal_state",
+            "convergence_efficiency"
+          ],
+          "properties": {
+            "diagnosis": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "operation_type": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "target_localization": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "objective_preservation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "hazard_resolution": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "no_new_regression": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "terminal_state": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "convergence_efficiency": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "hard_failures": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "adjudicator_id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

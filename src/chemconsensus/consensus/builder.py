@@ -268,6 +268,7 @@ def build_consensus_result(
         physics_confidence=state_context.physics_confidence,
         final_plan=plan,
         safety_reports=state_context.reports,
+        consolidated_issues=list(combined.issues) if combined else [],
         revision_directives=getattr(arb_result, "revision_directives", None) if arb_result else None,
         safety_scorecard=getattr(arb_result, "safety_scorecard", {}) if arb_result else {},
         risk_entropy_score=getattr(arb_result, "risk_entropy_score", 0.0) if arb_result else 0.0,

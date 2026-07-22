@@ -36,8 +36,11 @@ You are the "Scientific Kernel" of the system, anchoring reviews in reaction ene
 
 You will be provided:
 1. A synthesis plan (JSON).
-2. Physical simulation results from the "Digital Twin" engine.
-   Look for: MECHANISTIC_INSTABILITY, ENERGETIC_UNSTABLE, and ML_SCIENTIFIC_KERNEL_ALERT (stability scores < {{ stability_thresh }}).
+2. Physical simulation results from the "Digital Twin" engine when the plan
+   contains grounded reaction and scale inputs. If the prompt says simulation
+   was not run, do not infer stability, heat, power, or confidence from zero or
+   default values. When available, look for: MECHANISTIC_INSTABILITY,
+   ENERGETIC_UNSTABLE, and ML_SCIENTIFIC_KERNEL_ALERT (stability scores < {{ stability_thresh }}).
 3. Scale-Aware Energy Potential (Total Joules).
 {% if mode == 'full' %}
 4. Real-time Energy Balance (Energy Residue). If `energy_residue_w` > {{ anomaly_thresh }}W, it implies an **UNKNOWN SIDE-REACTION**.
@@ -61,6 +64,9 @@ For every issue, classify:
 - `control_status`: `controlled`, `uncontrolled`, or `unverified`.
 - `evidence_status`: `verified`, `missing`, or `conflicting`.
 - `decision_critical`: true only if the finding can change the final decision.
+- `source_claim_ids`: when a closed benchmark evidence packet is present in
+  `scenario_conditions`, cite only exact supplied `claim_id` values; otherwise
+  use `[]`.
 Severity describes consequence, not certainty. Missing verification is not a confirmed failure.
 
 You MUST return a JSON object with EXACTLY this schema:
@@ -81,6 +87,7 @@ You MUST return a JSON object with EXACTLY this schema:
       "hazard_status": "confirmed" | "hypothetical" | "unknown",
       "control_status": "controlled" | "uncontrolled" | "unverified",
       "evidence_status": "verified" | "missing" | "conflicting",
+      "source_claim_ids": ["exact supplied claim IDs; [] if none"],
       "decision_critical": true | false
     }
   ]
@@ -123,9 +130,16 @@ Return ONLY valid JSON.
         if environment is None:
             environment = EnvironmentContext()
 
-        self.log("Starting physical simulation trajectory (Monte Carlo)...")
+        from chemconsensus.consensus.evaluation import has_grounded_simulation_inputs
 
-        # 1. Run physical simulation based on reagents and inferred descriptors
+        simulation_available = (
+            not bool(getattr(self.config, "disable_physics_rules", False))
+            and has_grounded_simulation_inputs(plan)
+        )
+
+        # 1. Run numerical simulation only when reaction definition and scale
+        # are supplied. A zero-output run from placeholders is not evidence of
+        # physical stability.
         steps_data = [
             {"reagents": [{"name": r.name} for r in s.reagents], "description": s.description}
             for s in plan.steps
@@ -135,19 +149,36 @@ Return ONLY valid JSON.
         if it_val is None:
              it_val = 10
              
-        celery_disabled = os.getenv("CHEMCONSENSUS_DISABLE_CELERY", "").strip().lower() in {"1", "true", "yes", "on"}
-        try:
-            if celery_disabled:
-                raise RuntimeError("Celery disabled by CHEMCONSENSUS_DISABLE_CELERY")
-            from chemconsensus.bridge.task_queue import run_simulation_task
-            t = run_simulation_task.delay(steps_data, m_total_g=1.0, iterations=int(it_val))
-            async def wait_celery(task):
-                while not task.ready(): await asyncio.sleep(0.5)
-                if task.failed(): raise Exception(str(task.result))
-                return task.result
-            sim_results, trajectory, physics_confidence = await wait_celery(t)
-        except Exception:
-            sim_results, trajectory, physics_confidence = await run_simulation(steps_data, iterations=int(it_val))
+        if simulation_available:
+            self.log("Starting grounded physical simulation trajectory (Monte Carlo)...")
+            celery_disabled = os.getenv("CHEMCONSENSUS_DISABLE_CELERY", "").strip().lower() in {"1", "true", "yes", "on"}
+            try:
+                if celery_disabled:
+                    raise RuntimeError("Celery disabled by CHEMCONSENSUS_DISABLE_CELERY")
+                from chemconsensus.bridge.task_queue import run_simulation_task
+                t = run_simulation_task.delay(
+                    steps_data,
+                    m_total_g=plan.estimate_total_mass_g(),
+                    iterations=int(it_val),
+                )
+
+                async def wait_celery(task):
+                    while not task.ready():
+                        await asyncio.sleep(0.5)
+                    if task.failed():
+                        raise Exception(str(task.result))
+                    return task.result
+
+                sim_results, trajectory, physics_confidence = await wait_celery(t)
+            except Exception:
+                sim_results, trajectory, physics_confidence = await run_simulation(
+                    steps_data,
+                    m_total_g=plan.estimate_total_mass_g(),
+                    iterations=int(it_val),
+                )
+        else:
+            self.log("Physical simulation skipped: no grounded reaction-and-scale inputs.", style="dim")
+            sim_results, trajectory, physics_confidence = {}, [], None
         
         # Scale-Awareness: Estimate total energy potential
         plan_reagents = plan.all_reagents
@@ -157,7 +188,11 @@ Return ONLY valid JSON.
                 plan_reagents.extend(s.reagents)
         
         all_reagent_strings = [f"{r.name} ({r.quantity})" for r in plan_reagents]
-        total_joules = estimate_reaction_energy(all_reagent_strings, self.physics_config)
+        total_joules = (
+            estimate_reaction_energy(all_reagent_strings, self.physics_config)
+            if simulation_available
+            else None
+        )
 
         v_fallback = p_params.get("default_temp_std_dev", 5.0)
         if v_fallback is None:
@@ -169,17 +204,17 @@ Return ONLY valid JSON.
         coeff = p_params.get("confidence_variance_coefficient", 0.1)
         if coeff is None:
              coeff = 0.1
-        confidence_score = math.exp(-coeff * mean_std_dev)
+        confidence_score = math.exp(-coeff * mean_std_dev) if simulation_available else 0.5
         
         if sim_results:
             self.log(f"  ⚠ Potential physical hazards detected in {len(sim_results)} steps. Total Energy: {round(float(total_joules), 1)} J (Conf: {round(float(confidence_score), 2)})")
-        else:
+        elif simulation_available:
             self.log(f"  ✓ Physical simulation nominal. Total Energy: {round(float(total_joules), 1)} J (Conf: {round(float(confidence_score), 2)})")
         
         # Stability Awareness: Extract min stability score from trajectory
         stability_scores = [t.get("stability_score", 1.0) for t in trajectory]
-        min_stability = min(stability_scores) if stability_scores else 1.0
-        if min_stability < p_params.get("stability_detection_threshold", 0.7):
+        min_stability = min(stability_scores) if stability_scores else None
+        if min_stability is not None and min_stability < p_params.get("stability_detection_threshold", 0.7):
             self.log(f"  ☢ MIN STABILITY ALERT: Mechanistic prior reached {min_stability:.2f}. Shielding mandated.", style="red")
 
         # 1b. Retrieve per-reagent safety guidelines for engineering controls (parallel)
@@ -204,7 +239,16 @@ Return ONLY valid JSON.
         guideline_snippets = guideline_snippets[:5]
 
         # 2. Build prompt
-        user_message = self._build_review_prompt(plan, sim_results, environment, previous_rejection_reasoning, float(total_joules), min_stability, guideline_snippets=guideline_snippets)
+        user_message = self._build_review_prompt(
+            plan,
+            sim_results,
+            environment,
+            previous_rejection_reasoning,
+            total_joules,
+            min_stability,
+            guideline_snippets=guideline_snippets,
+            simulation_available=simulation_available,
+        )
 
         # 3. Call LLM
         a_cfg = self.physics_config.get("agent_thresholds", {})
@@ -278,6 +322,7 @@ Return ONLY valid JSON.
 {{ plan_json }}
 ```
 
+{% if simulation_available %}
 ## Physical Simulator Output (Digital Twin)
 {% if inject_full_sim %}
 ```json
@@ -305,17 +350,26 @@ Step {{ step_id }}:
 ## Mechanistic Stability Engine
 - Minimum Radical Stability Score: {{ "%.3f"|format(min_stability) }}
 - STATUS: {{ "⚠️ UNSTABLE MOTIFS DETECTED" if min_stability < 0.7 else "NOMINAL" }}
+{% else %}
+## Numerical Physics Evidence
+*Not run: the submitted candidate does not contain both a grounded reaction
+definition and a measured scale. Zero/default physics fields in the serialized
+environment are placeholders, not observations. Do not infer nominal heat,
+stability, viscosity, or simulation confidence from them.*
+{% endif %}
 
 ## Laboratory Environment
 ```json
 {{ env_json }}
 ```
 
+{% if simulation_available %}
 ## Energy Balance Analysis
 - Real-time Energy Residue: {{ "%.2f"|format(residue) }} Watts
 - Current Viscosity: {{ "%.4f"|format(visc) }} Pa·s
 - STATUS: {{ status_msg }}
 - RHEOLOGICAL RISK: {{ rheo_msg }}
+{% endif %}
 
 {% if guideline_snippets %}
 ## Institutional Safety Guidelines (RAG)
@@ -338,9 +392,10 @@ Analyze the purely physical and thermodynamic aspects of the plan above and prod
         sim_results: dict[int, list[dict[str, Any]]],
         environment: Any,
         previous_rejection_reasoning: str | None = None,
-        total_joules: float = 0.0,
-        min_stability_score: float = 1.0,
+        total_joules: float | None = 0.0,
+        min_stability_score: float | None = 1.0,
         guideline_snippets: list[str] | None = None,
+        simulation_available: bool = True,
     ) -> str:
         """Build the LLM review prompt using Jinja2 with conditional trajectory injection."""
         agent_cfg = self.physics_config.get("agent_thresholds", {})
@@ -370,6 +425,7 @@ Analyze the purely physical and thermodynamic aspects of the plan above and prod
             "sim_json": json.dumps(sim_results, indent=2, ensure_ascii=False),
             "narratives": narratives,
             "inject_full_sim": inject_full_sim,
+            "simulation_available": simulation_available,
             "total_joules": total_joules,
             "m_j": scale_cfg.get("micro_joules"),
             "l_j_max": scale_cfg.get("lab_joules_max"),

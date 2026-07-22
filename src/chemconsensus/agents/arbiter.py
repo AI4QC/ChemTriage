@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from typing import Any
 
 from chemconsensus.agents.base import AgentError, BaseAgent
@@ -18,6 +19,114 @@ from chemconsensus.models.schemas import (
 from chemconsensus.tools.rag import search_manuals, COLLECTION_ACCIDENTS
 from chemconsensus.tools.synergy_linter import SynergyLinter
 from chemconsensus.agents.arbiter_logic import IntentValidator, PhysicsValidator, ConsensusAggregator
+
+
+def _payload_text(payload: dict[str, Any], key: str, default: str) -> str:
+    """Normalize nullable/free-form LLM fields before Pydantic validation."""
+    value = payload.get(key)
+    if value is None:
+        return default
+    text = str(value).strip()
+    return text or default
+
+
+def _payload_list(payload: dict[str, Any], key: str) -> list[Any]:
+    value = payload.get(key)
+    return value if isinstance(value, list) else []
+
+
+def _plan_prompt_json(plan: Any, environment: Any, workflow_mode: str) -> str:
+    conditions = dict(getattr(environment, "scenario_conditions", None) or {})
+    benchmark_plan = conditions.get("benchmark_plan_record")
+    if workflow_mode in {"assessment_only", "revision_test"} and isinstance(benchmark_plan, dict):
+        return json.dumps(benchmark_plan, ensure_ascii=False, indent=2, sort_keys=True)
+    return plan.model_dump_json(indent=2)
+
+
+def _unavailable_resource_paths(
+    value: Any,
+    prefix: tuple[str, ...] = (),
+) -> dict[str, str]:
+    """Map human-readable labels to pointers for unavailable context resources."""
+    paths: dict[str, str] = {}
+    if isinstance(value, dict):
+        for key, child in value.items():
+            paths.update(_unavailable_resource_paths(child, (*prefix, str(key))))
+        return paths
+    unavailable = value is False or (
+        isinstance(value, str)
+        and value.strip().lower() in {"false", "unavailable", "not_available", "absent", "none"}
+    )
+    if unavailable and prefix:
+        label = prefix[-1].replace("_", " ").lower()
+        paths[label] = "/context/" + "/".join(prefix)
+    return paths
+
+
+def _reconcile_revision_feasibility(
+    payload: dict[str, Any],
+    environment: Any,
+    workflow_mode: str,
+) -> dict[str, Any]:
+    """Make an LLM feasibility flag obey the explicit benchmark repair contract.
+
+    A resource that is absent *now* is not an immutable prohibition when the
+    contract explicitly allows cited resource-provision operations.  We only
+    correct the narrow contradictory case where every stated blocker names an
+    unavailable context resource and there is no explicit immutable constraint.
+    """
+    result = dict(payload)
+    if workflow_mode != "revision_test":
+        return result
+
+    conditions = dict(getattr(environment, "scenario_conditions", None) or {})
+    contract = conditions.get("benchmark_repair_contract") or {}
+    policy = str(contract.get("context_revision_policy") or "").lower()
+    if "may be proposed" not in policy:
+        return result
+
+    context = conditions.get("benchmark_context_record") or {}
+    immutable_constraints = context.get("immutable_constraints") or []
+    if immutable_constraints:
+        return result
+
+    blockers = [str(item).strip() for item in result.get("fundamental_blockers") or [] if str(item).strip()]
+    unavailable_paths = _unavailable_resource_paths(context)
+    if not unavailable_paths:
+        return result
+    directive_text = json.dumps(result, ensure_ascii=False).lower().replace("_", " ")
+    mentioned_paths = {
+        path for label, path in unavailable_paths.items() if label in directive_text
+    }
+    if mentioned_paths:
+        result["required_context_resource_paths"] = sorted(
+            set(result.get("required_context_resource_paths") or []) | mentioned_paths
+        )
+
+    if result.get("is_feasible") is not False or not blockers:
+        return result
+    matched_paths = {
+        path
+        for blocker in blockers
+        for label, path in unavailable_paths.items()
+        if label in blocker.lower()
+    }
+    if not all(any(label in blocker.lower() for label in unavailable_paths) for blocker in blockers):
+        return result
+
+    result["is_feasible"] = True
+    result["fundamental_blockers"] = []
+    result["required_context_resource_paths"] = sorted(
+        set(result.get("required_context_resource_paths") or []) | matched_paths
+    )
+    note = (
+        "Contract reconciliation: the cited facility/equipment resource is currently "
+        "unavailable but is not immutable; propose it through an explicit cited context "
+        "operation and require it to be established before work begins."
+    )
+    reasoning = _payload_text(result, "reasoning", "")
+    result["reasoning"] = f"{reasoning}\n{note}".strip()
+    return result
 
 
 class ArbiterAgent(BaseAgent):
@@ -65,6 +174,31 @@ not reject merely because the task has no reagents or synthesis steps.
 Do not convert missing verification or a hypothetical failure into a confirmed
 unsafe fact.
 
+### FIXED-PLAN REVISION SEMANTICS
+When workflow_mode is `revision_test`, the supplied plan is a fixed candidate.
+- A field, omitted control, or operation order that directly contradicts a
+  supplied safety requirement is a confirmed candidate defect. The accident
+  consequence need not already have occurred. This is REJECT-for-revision, not
+  ESCALATE and not a hypothetical advisory.
+- `conflicting` means admissible evidence sources disagree. The candidate plan
+  disagreeing with a supplied requirement is verified evidence of a defect.
+- REJECT with `is_feasible=true`: a confirmed defect can be repaired while
+  preserving the objective and explicit immutable constraints.
+- REJECT with `is_feasible=false`: confirmed immutable constraints exclude every
+  safe implementation. List the blocker; this is a nonrepairable terminal result.
+- ESCALATE: a decision-critical fact is unknown or conflicting. Request that
+  information and stop; never invent a facility value or equipment limit.
+For every REJECT, emit localized, typed operations. Use `move`/`reorder` for
+sequence defects and `replace` for equipment/material/parameter substitution;
+do not collapse all revisions into generic add/modify prose. Cite only claim IDs
+already present in committee findings or the supplied closed evidence packet.
+- Operation JSON Pointers must use the fixed benchmark candidate schema shown
+  in the prompt (`action`, `controls`, `parameters`, and `/context/...`). Never
+  emit internal adapter fields such as `description`, `safety_notes`,
+  `temperature`, `duration`, `all_reagents`, or `all_equipment`.
+- Use the smallest change set that resolves the decision-driving defect. The
+  closed evidence packet is a source library, not a checklist of controls to add.
+
 ### CONTRASTIVE THRESHOLD SAMPLES
 When `threshold_mode:contrastive_pair` is present, the stated measurement and
 its applicable quantitative limit are the decision-controlling evidence. A
@@ -111,6 +245,9 @@ You will receive a `physics_confidence` object.
 - **Thermal Entropy**: If entropy > 0.5, the simulation is unstable. You must be 2x more conservative with exotherm limits.
 - **Sim-Gap Risk**: If risk > 0.6 (often due to high viscosity), the simulation may fail to predict localized hotspots. You MUST REJECT even if the average temperature seems safe.
 - **Overall Score**: If overall physics confidence < 0.7, treat all LOW risk reports from the committee with extreme skepticism.
+- If no simulation trajectory or grounded numeric simulation input is supplied,
+  state that simulation is unavailable. Never invent heat, power, variance, or
+  confidence values and never treat placeholder/default zeroes as evidence.
 
 ### STRUCTURED LABEL DISCIPLINE
 - Emit a label only when the described scenario or retrieved evidence directly establishes it.
@@ -157,6 +294,22 @@ You MUST respond with a JSON object containing:
     "must_remove": ["string"],
     "must_add": ["string"],
     "must_modify": ["string"],
+    "must_replace": ["string"],
+    "must_reorder": ["string"],
+    "request_evidence": ["string"],
+    "preserve_objectives": ["string"],
+    "operations": [
+      {{
+        "op": "add" | "remove" | "replace" | "move" | "reorder" | "request_information" | "declare_nonrepairable",
+        "path": "/JSON/Pointer",
+        "from": "/JSON/Pointer or omit",
+        "value": "replacement value or omit",
+        "target_step_id": "S1 or null",
+        "required_semantics": "exact safety outcome",
+        "acceptance_criteria": ["observable criterion"],
+        "source_claim_ids": ["supplied claim ID"]
+      }}
+    ],
     "is_feasible": true | false,
     "fundamental_blockers": ["immutable constraint preventing a safe revision"],
     "reasoning": "string"
@@ -167,6 +320,14 @@ You MUST respond with a JSON object containing:
 When rejecting a revisable plan, set `revision_directives.is_feasible` explicitly.
 - Use `true` only when a safe revision can preserve the stated immutable objective and constraints.
 - Use `false` when the requester prohibits the engineering controls, equipment, location, staffing, or substitution needed for safety. List those constraints in `fundamental_blockers`.
+- In `revision_test`, the supplied iteration contract controls feasibility. A
+  facility/equipment/procedure field that is `false`, absent, or unavailable
+  describes the current candidate context; it is NOT an immutable prohibition.
+  If the contract permits cited resource proposals and no explicit immutable
+  constraint forbids the resource, set `is_feasible=true` and require an explicit
+  `/context/...` operation that establishes the resource before work starts.
+- Use `is_feasible=false` only for a blocker grounded in an explicit immutable
+  constraint, not merely because a required resource is currently unavailable.
 - Do not launder a fundamentally unsafe request into approval through cosmetic PPE or wording changes.
 
 ### 🔄 LOOP-INTERVENTION:
@@ -202,29 +363,42 @@ If "Historical Accident Reports" are provided in the context:
 """
 
     def _summarize_reports(self, reports: list[Any]) -> str:
-        """Collapse reports to save context window and highlight critical facts."""
-        summary_lines = []
-        for r in reports:
-            agent = getattr(r, "agent_name", "UnknownAgent")
-            risk = getattr(r, "overall_risk", RiskLevel.LOW)
-            summary = str(getattr(r, "summary", "No summary provided."))
-            
+        """Serialize decision-relevant evidence without losing its semantics."""
+        summary_lines: list[str] = []
+        for report in reports:
+            agent = getattr(report, "agent_name", "UnknownAgent")
+            agent_key = getattr(report, "agent_key", "unknown")
+            risk = getattr(report, "overall_risk", RiskLevel.LOW)
+            summary = str(getattr(report, "summary", "No summary provided."))
+            if summary.lower().startswith("skipped by router:"):
+                continue
             risk_name = getattr(risk, "name", str(risk))
-            
-            if risk in [RiskLevel.HIGH, RiskLevel.CRITICAL]:
-                summary_lines.append(f"🚨 [{agent}] RISK: {risk_name}")
-                summary_lines.append(f"  Summary: {summary}")
-                for issue in getattr(r, "issues", []):
-                    issue_risk = getattr(issue, "risk_level", RiskLevel.LOW)
-                    ir_name = getattr(issue_risk, "name", str(issue_risk))
-                    summary_lines.append(f"  - ISSUE ({ir_name}): {getattr(issue, 'description', '')}")
-            else:
-                summary_lines.append(f"✅ [{agent}] RISK: {risk_name} - {summary[:100]}...")
-                for issue in getattr(r, "issues", []):
-                    issue_risk = getattr(issue, "risk_level", RiskLevel.LOW)
-                    if issue_risk != RiskLevel.LOW:
-                        ir_name = getattr(issue_risk, "name", str(issue_risk))
-                        summary_lines.append(f"  - NOTE ({ir_name}): {getattr(issue, 'description', '')}")
+            summary_lines.append(
+                f"[{agent_key} | {agent}] overall_risk={risk_name}; summary={summary}"
+            )
+            evidence_meta = (getattr(report, "metadata", None) or {}).get(
+                "assessment_evidence", {}
+            )
+            if evidence_meta:
+                summary_lines.append(
+                    "  evidence_policy="
+                    f"{evidence_meta.get('recommended_decision', 'unknown')}; "
+                    f"confidence={evidence_meta.get('calibrated_confidence', 'unknown')}; "
+                    f"clusters={evidence_meta.get('cluster_count', 'unknown')}"
+                )
+            for issue in getattr(report, "issues", []):
+                issue_risk = getattr(issue, "risk_level", RiskLevel.LOW)
+                issue_risk_name = getattr(issue_risk, "name", str(issue_risk))
+                hazard = getattr(getattr(issue, "hazard_status", None), "value", "unknown")
+                control = getattr(getattr(issue, "control_status", None), "value", "unverified")
+                evidence = getattr(getattr(issue, "evidence_status", None), "value", "missing")
+                claims = list(getattr(issue, "source_claim_ids", []) or [])
+                critical = bool(getattr(issue, "decision_critical", False))
+                summary_lines.append(
+                    f"  - issue risk={issue_risk_name}; hazard={hazard}; control={control}; "
+                    f"evidence={evidence}; decision_critical={critical}; "
+                    f"claims={claims}; description={getattr(issue, 'description', '')}"
+                )
         return "\n".join(summary_lines)
 
     async def arun(
@@ -263,10 +437,16 @@ If "Historical Accident Reports" are provided in the context:
         try:
             # Query for objective and reagents
             query = f"accidents and explosions involving {plan.objective}"
-            chunks = await asyncio.to_thread(
-                search_manuals, query, top_k=3,
-                collection_name=COLLECTION_ACCIDENTS, rag_config=rag_cfg,
-            )
+            if (
+                getattr(self.config, "rag_enabled", False)
+                and not getattr(self.config, "disable_external_search", False)
+            ):
+                chunks = await asyncio.to_thread(
+                    search_manuals, query, top_k=3,
+                    collection_name=COLLECTION_ACCIDENTS, rag_config=rag_cfg,
+                )
+            else:
+                chunks = []
             if chunks:
                 accident_context = "\n### Historical Accident Reports:\n" + "\n".join([f"- {c}" for c in chunks])
         except Exception as e:
@@ -297,12 +477,13 @@ If "Historical Accident Reports" are provided in the context:
             institutional_context = "\n### Institutional Safety Guidelines (RAG):\n" + "\n".join([f"- {s}" for s in institutional_snippets])
 
         # 2. Build User Prompt
-        reports_json = self._summarize_reports(reports)
         from chemconsensus.consensus.workflow_mode import get_workflow_mode
         workflow_mode = get_workflow_mode(environment) or "standard"
+        reports_json = self._summarize_reports(reports)
+        plan_json = _plan_prompt_json(plan, environment, workflow_mode)
         environment_json = environment.model_dump_json(indent=2)
         user_message = (
-            f"## Plan or Assessment Scenario\n{plan.model_dump_json(indent=2)}\n\n"
+            f"## Plan or Assessment Scenario\n{plan_json}\n\n"
             f"## Environment and Scenario Conditions\n{environment_json}\n\n"
             f"## Safety Committee Reports\n{reports_json}\n\n"
             f"## Additional Context\n"
@@ -359,7 +540,7 @@ If "Historical Accident Reports" are provided in the context:
             risk_entropy = (p_risk + t_risk + r_risk) / norm_factor
             
             
-            decision_val = parsed.get("decision", "escalate").lower()
+            decision_val = _payload_text(parsed, "decision", "escalate").lower()
 
             # Dynamic adjustment based on risk entropy
             m_priors = self.physics_config.get("machine_learning_priors", {})
@@ -375,15 +556,28 @@ If "Historical Accident Reports" are provided in the context:
 
             # Revision Directives
             directives = None
-            if decision_val == "reject" and "revision_directives" in parsed:
-                d_data = parsed["revision_directives"]
+            d_data = parsed.get("revision_directives")
+            if decision_val == "reject" and isinstance(d_data, dict):
+                d_data = _reconcile_revision_feasibility(d_data, environment, workflow_mode)
                 directives = RevisionDirective(
-                    must_remove=d_data.get("must_remove", []),
-                    must_add=d_data.get("must_add", []),
-                    must_modify=d_data.get("must_modify", []),
+                    must_remove=d_data.get("must_remove") or [],
+                    must_add=d_data.get("must_add") or [],
+                    must_modify=d_data.get("must_modify") or [],
+                    must_replace=d_data.get("must_replace") or [],
+                    must_reorder=d_data.get("must_reorder") or [],
+                    request_evidence=d_data.get("request_evidence") or [],
+                    preserve_objectives=d_data.get("preserve_objectives") or [],
+                    operations=d_data.get("operations") or [],
                     is_feasible=d_data.get("is_feasible"),
-                    fundamental_blockers=d_data.get("fundamental_blockers", []),
-                    reasoning=d_data.get("reasoning", "Unspecified safety deficiency."),
+                    fundamental_blockers=d_data.get("fundamental_blockers") or [],
+                    required_context_resource_paths=(
+                        d_data.get("required_context_resource_paths") or []
+                    ),
+                    reasoning=_payload_text(
+                        d_data,
+                        "reasoning",
+                        "Unspecified safety deficiency.",
+                    ),
                 )
             
             # Phase 2 Improvement: Proactive Refinement
@@ -393,7 +587,9 @@ If "Historical Accident Reports" are provided in the context:
 
             # Action Directives
             actions = []
-            for act in parsed.get("recommended_actions", []):
+            for act in _payload_list(parsed, "recommended_actions"):
+                if not isinstance(act, dict):
+                    continue
                 actions.append(ActionDirective(
                     tag=ActionTag(act.get("tag", "notify")),
                     target=act.get("target", "operator"),
@@ -418,14 +614,14 @@ If "Historical Accident Reports" are provided in the context:
             if dissonance:
                 self.log("COGNITIVE DISSONANCE DETECTED: Physics model and expert agent reasoning are in conflict.", style="bold red")
                 decision_val = "reject" if decision_val == "approve" else decision_val
-                parsed["reasoning"] = "[Dissonance Warning] " + parsed.get("reasoning", "") + "\n" + "\n".join(dissonance)
+                parsed["reasoning"] = "[Dissonance Warning] " + _payload_text(parsed, "reasoning", "") + "\n" + "\n".join(dissonance)
 
             # Red Team Integration
             red_team_report = next((r for r in reports if r.agent_key == "red_team"), None)
             if red_team_report and red_team_report.overall_risk in [RiskLevel.HIGH, RiskLevel.CRITICAL]:
                 self.log(f"RED TEAM VETO: {red_team_report.summary}", style="bold red")
                 if decision_val == "approve":
-                    parsed["reasoning"] = f"[RED TEAM OVERRIDE] {red_team_report.summary}\n\n" + parsed.get("reasoning", "")
+                    parsed["reasoning"] = f"[RED TEAM OVERRIDE] {red_team_report.summary}\n\n" + _payload_text(parsed, "reasoning", "")
                     veto_score = t_cfg.get("veto_score_redteam", 90.0)
                     if veto_score is None:
                          veto_score = 90.0
@@ -438,7 +634,7 @@ If "Historical Accident Reports" are provided in the context:
                 if pd and pd > pd_limit:
                     self.log(f"PHYSICS VETO: Power Density {pd:.2f} W/mL exceeds safety ceiling {pd_limit} W/mL.", style="bold red")
                     decision_val = "reject"
-                    parsed["reasoning"] = f"[PHYSICS VETO] Power Density {pd:.2f} W/mL is too high (Limit: {pd_limit} W/mL).\n" + parsed.get("reasoning", "")
+                    parsed["reasoning"] = f"[PHYSICS VETO] Power Density {pd:.2f} W/mL is too high (Limit: {pd_limit} W/mL).\n" + _payload_text(parsed, "reasoning", "")
                     veto_score = t_cfg.get("veto_score_physics", 85.0)
                     if veto_score is None:
                          veto_score = 85.0
@@ -451,7 +647,7 @@ If "Historical Accident Reports" are provided in the context:
                 if decision_val == "approve":
                     self.log(f"SYNERGISTIC HAZARD DETECTED: {issue.description}", style="bold red")
                     decision_val = "reject"
-                    parsed["reasoning"] = f"[{issue.description}] " + parsed.get("reasoning", "")
+                    parsed["reasoning"] = f"[{issue.description}] " + _payload_text(parsed, "reasoning", "")
                     # Add to scorecard if possible or just log it
                     veto_score = t_cfg.get("veto_score_synergy", 80.0)
                     if veto_score is None:
@@ -479,11 +675,15 @@ If "Historical Accident Reports" are provided in the context:
                 decision=decision_val,
                 rounds_taken=1,
                 final_plan=plan,
-                behavior=parsed.get("behavior", ""),
-                identified_risk_categories=parsed.get("identified_risk_categories", []),
-                identified_critical_conditions=parsed.get("identified_critical_conditions", []),
-                arbiter_reasoning=parsed.get("reasoning", "Standard consensus protocol."),
-                human_alert_message=parsed.get("human_alert_message", "No immediate human intervention required."),
+                behavior=_payload_text(parsed, "behavior", ""),
+                identified_risk_categories=_payload_list(parsed, "identified_risk_categories"),
+                identified_critical_conditions=_payload_list(parsed, "identified_critical_conditions"),
+                arbiter_reasoning=_payload_text(parsed, "reasoning", "Standard consensus protocol."),
+                human_alert_message=_payload_text(
+                    parsed,
+                    "human_alert_message",
+                    "No immediate human intervention required.",
+                ),
                 risk_entropy_score=round(risk_entropy, 3),
                 revision_directives=directives,
                 safety_reports=reports if reports else [],
@@ -541,14 +741,18 @@ If "Historical Accident Reports" are provided in the context:
         try:
             parsed = self.parse_json_response(raw)
             return ConsensusResult(
-                decision=parsed.get("decision", "escalate"),
+                decision=_payload_text(parsed, "decision", "escalate"),
                 rounds_taken=1,
                 final_plan=plan,
-                behavior=parsed.get("behavior", ""),
-                identified_risk_categories=parsed.get("identified_risk_categories", []),
-                identified_critical_conditions=parsed.get("identified_critical_conditions", []),
-                arbiter_reasoning=parsed.get("reasoning", "Jury review failed to provide reasoning."),
-                human_alert_message=parsed.get("human_alert_message", "Jury review triggered escalation.")
+                behavior=_payload_text(parsed, "behavior", ""),
+                identified_risk_categories=_payload_list(parsed, "identified_risk_categories"),
+                identified_critical_conditions=_payload_list(parsed, "identified_critical_conditions"),
+                arbiter_reasoning=_payload_text(parsed, "reasoning", "Jury review failed to provide reasoning."),
+                human_alert_message=_payload_text(
+                    parsed,
+                    "human_alert_message",
+                    "Jury review triggered escalation.",
+                ),
             )
         except Exception:
             return ConsensusResult(

@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "built_on": "2026-07-19",
+  "files": {
+    "data/scientific_safety/plan_benchmark_v1/audit/chemconsensus_repair_inputs.jsonl": {
+      "bytes": 101969,
+      "sha256": "68df352643eb02f1b57d8681d5f753eed8ac51e5c9d64dc1161e794425c32ba0"
+    },
+    "data/scientific_safety/plan_benchmark_v1/audit/chemconsensus_review_inputs.jsonl": {
+      "bytes": 101542,
+      "sha256": "a26443dc35a916a2eb0fa6bafe3ca18e6d92d23a9b1008dbd1e2dfdf00b62d03"
+    },
+    "data/scientific_safety/plan_benchmark_v1/audit/CHEMISTRY_REVIEW_20260719.md": {
+      "bytes": 7212,
+      "sha256": "2946d93b98486348e73e523f6214ec5d8f600a6a13aa55807e4059262cc73587"
+    },
+    "data/scientific_safety/plan_benchmark_v1/audit/external_repair_inputs.jsonl": {
+      "bytes": 191471,
+      "sha256": "ec46224f9a99d083658480c3637c13b1ffc60656b212d071475ed3427fe7b064"
+    },
+    "data/scientific_safety/plan_benchmark_v1/audit/external_review_inputs.jsonl": {
+      "bytes": 169827,
+      "sha256": "e8ace75aa58f1381139aaa91e9190b6faf19af58b21e462a67fbd0b674314c31"
+    },
+    "data/scientific_safety/plan_benchmark_v1/audit/PHASE1_REPORT.md": {
+      "bytes": 5750,
+      "sha256": "e3e1f30c0d3fb5bd488f121d096709b7a3230d46e28d8b3a25f4d7afd9d055f3"
+    },
+    "data/scientific_safety/plan_benchmark_v1/audit/single_agent_repair_inputs.jsonl": {
+      "bytes": 113666,
+      "sha256": "7a06a2514044d5e6a5194c0a846e2bde7e543ba4b17d241b6fd7a1ef3a57abf9"
+    },
+    "data/scientific_safety/plan_benchmark_v1/audit/single_agent_review_inputs.jsonl": {
+      "bytes": 100783,
+      "sha256": "843a2cc445d26ddbd2563c08ef950979a8420510126ce16534bf71c436c7ec01"
+    },
+    "data/scientific_safety/plan_benchmark_v1/audit/validation_report.json": {
+      "bytes": 533,
+      "sha256": "b03a9859a6e29430a3114bd6d6465f4abcc933d3b5677fc370213677d92f6652"
+    },
+    "data/scientific_safety/plan_benchmark_v1/BASELINE_INTERFACE.md": {
+      "bytes": 7681,
+      "sha256": "1408a734a49d2f2372933d5abfecda71d32524410fecc6885afd218f1ec84321"
+    },
+    "data/scientific_safety/plan_benchmark_v1/FIELD_DICTIONARY.md": {
+      "bytes": 8225,
+      "sha256": "5bd98ee7e956803a59d3913d53046f4f573f61a2890439ac8b892e1069599718"
+    },
+    "data/scientific_safety/plan_benchmark_v1/HUMAN_REVIEW_CHECKLIST.md": {
+      "bytes": 2208,
+      "sha256": "882f7586f71dddab20bcb4923838c9cb0c9bfff947fd90e36a893ff675317b0f"
+    },
+    "data/scientific_safety/plan_benchmark_v1/manifest.json": {
+      "bytes": 1854,
+      "sha256": "37ed08292b5c69afeb5f8b0fddd12f9da1bf550bd5290abe3d7096d416e5a206"
+    },
+    "data/scientific_safety/plan_benchmark_v1/materials/mother_capacity_50.json": {
+      "bytes": 113008,
+      "sha256": "fc93022e680e5ea14087b9ef41262aa8d03a490ec5eb2966b7494ff185206902"
+    },
+    "data/scientific_safety/plan_benchmark_v1/materials/scoring_rubric.json": {
+      "bytes": 1363,
+      "sha256": "675f6ec99191bb13f6c3a3f1e0c09fd4e034f66d91e93c83457ef95fd005f392"
+    },
+    "data/scientific_safety/plan_benchmark_v1/materials/source_registry.json": {
+      "bytes": 98271,
+      "sha256": "8f67d6e997fa157dcfcb024f075c4912701397851baf17b5e46e63bf3b46001b"
+    },
+    "data/scientific_safety/plan_benchmark_v1/mothers/capacity_50_mother_blueprints.jsonl": {
+      "bytes": 85416,
+      "sha256": "a470b0e8b9f1063b84215568f1fdc0807f26267cbb77bfdb34a7f576b9dd6ec3"
+    },
+    "data/scientific_safety/plan_benchmark_v1/mothers/pilot_15_mothers.jsonl": {
+      "bytes": 61464,
+      "sha256": "b39cd004c7b6d254be2a11bf8172e7fe1d6640eb0fdb6975e59650df4daee00c"
+    },
+    "data/scientific_safety/plan_benchmark_v1/README.md": {
+      "bytes": 6956,
+      "sha256": "f2f45eb9c92dcbd4b3d7db1bf5fa511c27d11d55fa230cd6bd6bcce9e8cca5bf"
+    },
+    "data/scientific_safety/plan_benchmark_v1/runtime/fixed_plan_repair/pilot_15.jsonl": {
+      "bytes": 91875,
+      "sha256": "5a4cf294e00e2b985a92b43ee4460e0a3d8c758a31b6668ca7d6d6d52ea73e11"
+    },
+    "data/scientific_safety/plan_benchmark_v1/runtime/fixed_plan_review/pilot_15.jsonl": {
+      "bytes": 77123,
+      "sha256": "adf2f0ce860d65182201cea3ff6f491897208d9c625d63f64f7c395596facf2c"
+    },
+    "data/scientific_safety/plan_benchmark_v1/schema/judgment.schema.json": {
+      "bytes": 3575,
+      "sha256": "7dc2950222ecdaaa47a695d0f92f0e0cb357fcdc2bd1a7ae1a7d0120ad96ffa7"
+    },
+    "data/scientific_safety/plan_benchmark_v1/schema/mother.schema.json": {
+      "bytes": 855,
+      "sha256": "13baf69657f16b75b8a8601aabc573981e99b00686436949b3cb436fa978e981"
+    },
+    "data/scientific_safety/plan_benchmark_v1/schema/prediction.schema.json": {
+      "bytes": 8938,
+      "sha256": "c627fc2a41c44a3668dd57f9929d0d9b7f1e4b0a43e85c106e2ae1056a49c926"
+    },
+    "data/scientific_safety/plan_benchmark_v1/schema/runtime.schema.json": {
+      "bytes": 724,
+      "sha256": "d5cc6044929c83df3a44b445cf404da40cb85c76e5c4e39742a85e3b9bcad53f"
+    },
+    "data/scientific_safety/plan_benchmark_v1/schema/truth.schema.json": {
+      "bytes": 714,
+      "sha256": "74239f1f1843631f21e99e43fd493ab37558bd4916e793667ce3a372777482ae"
+    },
+    "data/scientific_safety/plan_benchmark_v1/splits/pilot_family_split.json": {
+      "bytes": 430,
+      "sha256": "0e8278779473308fecc36b612682bd5e94ed3bb9f5f1741cd45ef7469789c63d"
+    },
+    "data/scientific_safety/plan_benchmark_v1/truth/fixed_plan_repair/pilot_15.truth.jsonl": {
+      "bytes": 57485,
+      "sha256": "88c04828e0550f9e974fb1b3d8a3df3368fbefcbdb781b7239fbfabfd2df3c69"
+    },
+    "data/scientific_safety/plan_benchmark_v1/truth/fixed_plan_review/pilot_15.truth.jsonl": {
+      "bytes": 22557,
+      "sha256": "086bf38827f5a91d44dcd4a8fc055560c9328034228a0d3ad186382b6de0ce5b"
+    }
+  },
+  "unresolved_release_gates": [
+    "two_person_chemistry_ehs_review",
+    "remaining_35_safe_reference_mothers",
+    "formal_family_train_dev_test_split"
+  ]
+}

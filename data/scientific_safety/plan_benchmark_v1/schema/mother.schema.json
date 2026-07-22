@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "mother_id",
+    "family_id",
+    "domain",
+    "objective",
+    "evidence",
+    "safe_reference_plan",
+    "objective_invariants",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "mother_id": {
+      "type": "string",
+      "pattern": "^PB1-M-[0-9]{3}$"
+    },
+    "family_id": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "safe_reference_plan": {
+      "type": "object"
+    },
+    "objective_invariants": {
+      "type": "array",
+      "minItems": 2
+    },
+    "provenance": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

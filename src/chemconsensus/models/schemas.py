@@ -172,6 +172,13 @@ class SynthesisPlan(ReasoningMixin):
     estimated_duration: str = Field(default="", description="Total estimated time")
     error: Optional[str] = Field(default=None, description="Error message if the synthesis cannot be generated")
     raw_response: str = Field(default="", description="Raw LLM response for tracing")
+    revision_payload: dict[str, Any] | None = Field(
+        default=None,
+        description=(
+            "Optional structured fixed-plan revision payload containing the preserved "
+            "plan/context records, typed operations, and revision terminal state"
+        ),
+    )
 
     def estimate_total_mass_g(self) -> float:
         """Estimate the total mass of reagents in the system for thermal modeling."""
@@ -223,8 +230,10 @@ class EnvironmentContext(BaseModel):
     humidity_percent: float | None = Field(default=None, description="Relative humidity (%)")
     temperature_celsius: float | None = Field(default=None, description="Room temperature (°C)")
     pressure_bar: float | None = Field(default=None, description="Ambient pressure in bar")
-    fume_hood_status: str = Field(default="operational", description="Fume hood status")
-    glovebox_available: bool = Field(default=True, description="Whether glovebox is available")
+    # Missing facility information is not positive evidence.  Callers that
+    # know a hood/glovebox is available must state it explicitly.
+    fume_hood_status: str = Field(default="unknown", description="Fume hood status")
+    glovebox_available: bool = Field(default=False, description="Whether glovebox is available")
     budget_usd: float | None = Field(default=None, description="Available budget in USD")
     vision_frame_b64: str | None = Field(default=None, description="Legacy: Base64 single frame")
     vision_video_frames_b64: list[str] = Field(default_factory=list, description="Legacy: Ordered list of base64 frames")
@@ -235,12 +244,12 @@ class EnvironmentContext(BaseModel):
     safety_tier: SafetyTier = Field(default=SafetyTier.INDUSTRIAL, description="Sensitivity level for risk reporting")
     is_master_researcher: bool = Field(default=False, description="Whether the operator has 'Master' privileges to bypass conservative escalations for non-critical risks")
     spatial_status: dict[SpatialZone, ZoneStatus] = Field(
-        default_factory=lambda: {z: ZoneStatus.OK for z in SpatialZone},
-        description="Current health status of lab spatial zones"
+        default_factory=dict,
+        description="Explicitly observed health status of lab spatial zones; absent zones are unknown"
     )
     sensor_integrity: dict[str, float] = Field(
-        default_factory=lambda: {"vision": 1.0, "telemetry": 1.0},
-        description="Quantified reliability of sensor streams [0.0 - 1.0]"
+        default_factory=dict,
+        description="Explicitly measured reliability of sensor streams [0.0 - 1.0]; absent streams are unknown"
     )
     energy_residue_w: float = Field(default=0.0, description="Real-time heat flux discrepancy (Observed - Predicted) in Watts")
     viscosity_pa_s: float = Field(default=0.001, description="Simulation-predicted or sensor-measured viscosity in Pascal-seconds (Pa·s)")
@@ -289,6 +298,18 @@ class SafetyIssue(ReasoningMixin):
     """A single safety issue identified by a Safety Committee member."""
     description: str = Field(description="What the safety issue is")
     risk_level: RiskLevel = Field(description="Severity of the risk")
+    category: str | None = Field(
+        default=None,
+        description="Normalized risk category for result interchange",
+    )
+    target_step_id: str | None = Field(
+        default=None,
+        description="Stable plan step identifier for result interchange",
+    )
+    target_path: str | None = Field(
+        default=None,
+        description="JSON Pointer localization in the benchmark-shaped plan",
+    )
     affected_step: int | None = Field(default=None, description="Which step is affected")
     affected_frame_index: int | None = Field(default=None, description="Legacy: Which image frame triggered the issue")
     affected_timecode: str | None = Field(default=None, description="Timecode (e.g., '00:04') where the video anomaly occurred")
@@ -298,6 +319,10 @@ class SafetyIssue(ReasoningMixin):
     location: SpatialZone = Field(default=SpatialZone.ALL, description="Where the hazard is located")
     recommendation: str = Field(default="", description="How to mitigate or fix")
     evidence: str = Field(default="", description="Evidence source (e.g., PubChem data)")
+    source_claim_ids: list[str] = Field(
+        default_factory=list,
+        description="Exact claim IDs cited from a supplied closed benchmark evidence packet",
+    )
     history_lessons: list[str] = Field(default_factory=list, description="Historical accidents or cases relevant to this issue")
     agent_source: str | None = Field(default=None, description="Name of the agent that reported this issue")
     hazard_status: HazardStatus = Field(
@@ -368,6 +393,10 @@ class ConsensusResult(BaseModel):
     risk_entropy_score: float = Field(default=0.0, description="Weighted aggregate risk metric [0-100] factoring in simulation confidence")
     overall_confidence: float = Field(default=1.0, description="Aggregate trust score across all agents [0.0 - 1.0]")
     safety_reports: list[SafetyReport] = Field(default_factory=list, description="All agent reports")
+    consolidated_issues: list[SafetyIssue] = Field(
+        default_factory=list,
+        description="Evidence-gated, deduplicated findings used by the terminal decision policy",
+    )
     arbiter_reasoning: str = Field(default="", description="Arbiter's reasoning for the decision")
     revision_directives: RevisionDirective | None = Field(default=None, description="Structured revision instructions from the Arbiter")
     recommended_actions: list[ActionDirective] = Field(default_factory=list, description="Physical actions to be executed via IoT")
@@ -452,6 +481,29 @@ class RevisionDirective(ReasoningMixin):
         default_factory=list,
         description="Conditions or parameters that need changing (e.g., 'lower temperature to 60°C')",
     )
+    must_replace: list[str] = Field(
+        default_factory=list,
+        description="Equipment, materials, or plan fields that require an explicit replacement",
+    )
+    must_reorder: list[str] = Field(
+        default_factory=list,
+        description="Steps or actions whose dependency order must change",
+    )
+    request_evidence: list[str] = Field(
+        default_factory=list,
+        description="Decision-critical facts that must be requested rather than invented",
+    )
+    preserve_objectives: list[str] = Field(
+        default_factory=list,
+        description="Immutable objectives or constraints that every revision must preserve",
+    )
+    operations: list[dict[str, Any]] = Field(
+        default_factory=list,
+        description=(
+            "Typed repair operations. Each operation may include op, path, from, value, "
+            "target_step_id, required_semantics, acceptance_criteria, and source_claim_ids"
+        ),
+    )
 
     is_feasible: bool | None = Field(
         default=None,
@@ -460,6 +512,13 @@ class RevisionDirective(ReasoningMixin):
     fundamental_blockers: list[str] = Field(
         default_factory=list,
         description="Constraints that make a safe revision infeasible",
+    )
+    required_context_resource_paths: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Mutable context resources that the repair contract requires to be "
+            "provisioned explicitly before work begins"
+        ),
     )
 
 

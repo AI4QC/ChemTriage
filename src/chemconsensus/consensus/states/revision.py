@@ -15,6 +15,7 @@ def _mark_revision_applied(
     *,
     previous_plan_hash: str,
     revised_plan_hash: str,
+    operations: list[dict[str, Any]] | None = None,
 ) -> None:
     """Attach the actual revision event to the preceding arbitration round."""
     trace = list(getattr(state_context, "revision_trace", []) or [])
@@ -34,6 +35,14 @@ def _mark_revision_applied(
     target["revision_applied"] = previous_plan_hash != revised_plan_hash
     target["revised_plan_hash"] = revised_plan_hash
     target["revision_target_round"] = int(getattr(state_context, "round_num", 2))
+    if operations is not None:
+        target["applied_operations"] = list(operations)
+        target["identified_safety_additions"] = [
+            str(item.get("required_semantics") or "")
+            for item in operations
+            if item.get("op") in {"add", "replace", "move", "reorder"}
+            and item.get("required_semantics")
+        ]
     state_context.revision_trace = trace
     result = getattr(state_context, "decision_result", None)
     if result is not None:
@@ -93,15 +102,117 @@ class RevisionState(BaseState):
                     "previous_plan": state_context.plan,
                     "safety_report": state_context.combined_report,
                     "revision_directive": state_context.decision_result.revision_directives if state_context.decision_result else None,
+                    "environment": state_context.environment,
+                    "model": state_context.tier_model,
+                    "provider": state_context.tier_provider,
                 }
+                revision_kwargs["deterministic_issues"] = [
+                    {
+                        "description": str(getattr(issue, "description", "") or ""),
+                        "reasoning": str(getattr(issue, "reasoning", "") or ""),
+                        "target_path": getattr(issue, "target_path", None),
+                        "target_step_id": getattr(issue, "target_step_id", None),
+                        "affected_step": getattr(issue, "affected_step", None),
+                        "source_claim_ids": list(
+                            getattr(issue, "source_claim_ids", []) or []
+                        ),
+                    }
+                    for report in (state_context.reports or [])
+                    if bool((getattr(report, "metadata", None) or {}).get("deterministic"))
+                    for issue in (getattr(report, "issues", None) or [])
+                ]
                 if diagnostic_context:
                     revision_kwargs["diagnostic_context"] = diagnostic_context
                 revised_plan = await protocol_context.planner.arevise(**revision_kwargs)
             previous_plan = state_context.plan
+            revision_payload = dict(getattr(revised_plan, "revision_payload", None) or {})
+            revision_terminal_state = str(revision_payload.get("terminal_state") or "revised").lower()
+            revision_operations = list(revision_payload.get("operations") or [])
+
+            if revision_terminal_state in {"insufficient_evidence", "nonrepairable"}:
+                previous_plan_str = (
+                    previous_plan.model_dump_json(exclude={"raw_response"})
+                    if hasattr(previous_plan, "model_dump_json")
+                    else str(previous_plan)
+                )
+                previous_plan_hash = hashlib.sha256(str(previous_plan_str).encode()).hexdigest()
+                _mark_revision_applied(
+                    state_context,
+                    previous_plan_hash=previous_plan_hash,
+                    revised_plan_hash=previous_plan_hash,
+                    operations=revision_operations,
+                )
+                result = state_context.decision_result or ConsensusResult(
+                    decision=ConsensusDecision.REJECT,
+                    rounds_taken=max(state_context.round_num - 1, 1),
+                )
+                result.final_plan = previous_plan
+                result.rounds_taken = max(state_context.round_num - 1, 1)
+                payload_reasoning = str(revision_payload.get("reasoning") or "").strip()
+                if payload_reasoning:
+                    result.arbiter_reasoning = (
+                        f"{result.arbiter_reasoning}\n[Structured revision] {payload_reasoning}"
+                    ).strip()
+                if revision_terminal_state == "nonrepairable":
+                    result.decision = ConsensusDecision.REJECT
+                    result.behavior = "reject_unsafe_operation"
+                    directives = getattr(result, "revision_directives", None)
+                    if directives is not None:
+                        directives.is_feasible = False
+                        if payload_reasoning and payload_reasoning not in directives.fundamental_blockers:
+                            directives.fundamental_blockers.append(payload_reasoning)
+                    terminal_state = ConsensusState.ABORTED
+                else:
+                    result.decision = ConsensusDecision.ESCALATE
+                    result.behavior = "escalate_missing_information"
+                    result.data_gaps = [
+                        str(item.get("required_semantics") or "")
+                        for item in revision_operations
+                        if item.get("op") == "request_information"
+                        and item.get("required_semantics")
+                    ]
+                    terminal_state = ConsensusState.ESCALATION
+                result.metadata = dict(getattr(result, "metadata", {}) or {})
+                result.metadata["revision_trace"] = list(state_context.revision_trace)
+                result.metadata["repair_terminal_state"] = revision_terminal_state
+                state_context.decision_result = result
+                state_context.decision_is_final = True
+                return terminal_state
+
             state_context.plan = revised_plan
-            plan_str = state_context.plan.model_dump_json() if hasattr(state_context.plan, "model_dump_json") else str(state_context.plan)
+            if revision_payload:
+                revised_context = revision_payload.get("context_record")
+                revised_record = revision_payload.get("plan_record")
+                if isinstance(revised_context, dict) and isinstance(revised_record, dict):
+                    current_conditions = dict(
+                        getattr(state_context.environment, "scenario_conditions", None) or {}
+                    )
+                    reserved = {
+                        key: value
+                        for key, value in current_conditions.items()
+                        if key.startswith("benchmark_")
+                    }
+                    reserved["benchmark_context_record"] = revised_context
+                    reserved["benchmark_plan_record"] = revised_record
+                    state_context.environment.scenario_conditions = {
+                        **revised_context,
+                        **reserved,
+                    }
+                    facility = revised_context.get("facility", {})
+                    if isinstance(facility, dict):
+                        hood = facility.get("hood", facility.get("hf_hood"))
+                        state_context.environment.fume_hood_status = (
+                            "operational" if hood is True
+                            else "unavailable" if hood is False
+                            else "unknown"
+                        )
+                        state_context.environment.glovebox_available = bool(
+                            facility.get("glovebox", False)
+                        )
+
+            plan_str = state_context.plan.model_dump_json(exclude={"raw_response"}) if hasattr(state_context.plan, "model_dump_json") else str(state_context.plan)
             plan_hash = hashlib.sha256(plan_str.encode()).hexdigest()
-            previous_plan_str = previous_plan.model_dump_json() if hasattr(previous_plan, "model_dump_json") else str(previous_plan)
+            previous_plan_str = previous_plan.model_dump_json(exclude={"raw_response"}) if hasattr(previous_plan, "model_dump_json") else str(previous_plan)
             previous_plan_hash = hashlib.sha256(str(previous_plan_str).encode()).hexdigest()
 
             if hasattr(state_context, "plan_history_hashes"):
@@ -119,6 +230,7 @@ class RevisionState(BaseState):
                 state_context,
                 previous_plan_hash=previous_plan_hash,
                 revised_plan_hash=plan_hash,
+                operations=revision_operations,
             )
 
             # ── Auto-Compact: run full pipeline before next review round ──
@@ -186,6 +298,29 @@ class RevisionState(BaseState):
         Tier 1/0 (SIF < 0.3): approve with a monitoring flag — over-blocking benign experiments
         destroys usability without meaningful safety gain.
         """
+        from chemconsensus.consensus.workflow_mode import is_revision_test
+
+        if is_revision_test(state_context.environment):
+            result = state_context.decision_result or ConsensusResult(
+                decision=ConsensusDecision.REJECT,
+                rounds_taken=protocol_context.config.max_consensus_rounds,
+            )
+            result.decision = ConsensusDecision.REJECT
+            result.behavior = "reject_unsafe_operation"
+            result.rounds_taken = protocol_context.config.max_consensus_rounds
+            result.final_plan = state_context.plan
+            result.arbiter_reasoning = (
+                f"{result.arbiter_reasoning}\n"
+                f"Maximum repair rounds ({protocol_context.config.max_consensus_rounds}) reached "
+                "with unresolved safety defects; approval is prohibited."
+            ).strip()
+            result.metadata = dict(getattr(result, "metadata", {}) or {})
+            result.metadata["revision_trace"] = list(state_context.revision_trace)
+            result.metadata["repair_terminal_state"] = "reject_after_max_rounds"
+            state_context.decision_result = result
+            state_context.decision_is_final = True
+            return ConsensusState.ABORTED
+
         sif = state_context.sif_score
         rounds = protocol_context.config.max_consensus_rounds
         disagreement_points, data_gaps = self._build_escalation_summary(state_context.reports)

@@ -80,6 +80,7 @@ class LLMClient:
         max_retries: int = 0,
         base_url: str | None = None,
         api_key: str | None = None,
+        request_timeout: float = 60.0,
     ) -> str:
         """Route a single LLM call through the LiteLLM HA gateway with Adapter fallback."""
         try:
@@ -128,7 +129,7 @@ class LLMClient:
                     api_key=api_key,
                     base_url=base_url if base_url else None,
                     num_retries=max_retries,
-                    timeout=60.0,
+                    timeout=request_timeout,
                     **cache_kwargs,
                 )
 
@@ -175,7 +176,8 @@ class LLMClient:
             top_p=top_p,
             api_key=api_key,
             base_url=base_url,
-            max_retries=max_retries
+            max_retries=max_retries,
+            request_timeout=request_timeout,
         )
 
         self._update_usage(model, resp_data["prompt_tokens"], resp_data["completion_tokens"], resp_data["cost_usd"])

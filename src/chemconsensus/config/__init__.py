@@ -134,6 +134,7 @@ class Config:
     # LLM Retry Settings (Phase 31: Absolute Zero)
     llm_max_retries: int = 3
     llm_retry_backoff: float = 2.0
+    llm_request_timeout: float = 60.0
     
     # Physics Engine (Phase 25: Absolute Zero)
     physics_engine: dict = field(default_factory=dict)
@@ -351,6 +352,7 @@ class Config:
             default_top_p=float(os.getenv("DEFAULT_TOP_P", "1.0")),
             llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "3")),
             llm_retry_backoff=float(os.getenv("LLM_RETRY_BACKOFF", "2.0")),
+            llm_request_timeout=float(os.getenv("LLM_REQUEST_TIMEOUT", "60.0")),
             database_url=os.getenv("DATABASE_URL", "postgresql://user:password@localhost/chemconsensus"),
             decision_memory_enabled=os.getenv("DECISION_MEMORY_ENABLED", "true").lower() == "true",
             decision_memory_ttl_days=int(os.getenv("DECISION_MEMORY_TTL_DAYS", "30")),

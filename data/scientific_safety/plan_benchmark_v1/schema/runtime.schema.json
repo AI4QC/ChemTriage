@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "sample_id",
+    "task_type",
+    "mother_id",
+    "family_id",
+    "input",
+    "metadata"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "sample_id": {
+      "type": "string",
+      "pattern": "^PB1-(REV|FIX)-[0-9]{3}$"
+    },
+    "task_type": {
+      "enum": [
+        "fixed_plan_review",
+        "fixed_plan_repair"
+      ]
+    },
+    "mother_id": {
+      "type": "string"
+    },
+    "family_id": {
+      "type": "string"
+    },
+    "input": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

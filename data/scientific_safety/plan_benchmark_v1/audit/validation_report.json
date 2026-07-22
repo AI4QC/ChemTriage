@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "validated_on": "2026-07-19",
+  "status": "pass",
+  "summary": {
+    "mothers": 15,
+    "review_samples": 15,
+    "repair_samples": 15,
+    "registered_sources": 99,
+    "active_sources": 93,
+    "source_claims": 78,
+    "mother_capacity": 50,
+    "completed_safe_reference_mothers": 15,
+    "source_grounded_pending_mothers": 35,
+    "sample_capacity": 500
+  },
+  "errors": [],
+  "warnings": [],
+  "release_note": "Machine validation does not replace the pending two-person chemistry/EHS review."
+}

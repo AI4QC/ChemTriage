@@ -41,6 +41,9 @@ For every issue, classify the evidence state explicitly:
 - `control_status`: `controlled` when applicable controls are present and verified; `uncontrolled` when a required control is absent/failed; `unverified` when proof is missing.
 - `evidence_status`: `verified`, `missing`, or `conflicting`.
 - `decision_critical`: true only when the finding can change APPROVE/ESCALATE/REJECT.
+- `source_claim_ids`: when a closed benchmark evidence packet is present in
+  `scenario_conditions`, cite only exact supplied `claim_id` values; otherwise
+  use `[]`. Never invent or translate a claim ID.
 Severity describes consequence, not certainty. A CRITICAL consequence with an unverified failure is not a confirmed CRITICAL hazard.
 
 You MUST return a JSON object with EXACTLY this schema:
@@ -61,6 +64,7 @@ You MUST return a JSON object with EXACTLY this schema:
       "hazard_status": "confirmed" | "hypothetical" | "unknown",
       "control_status": "controlled" | "uncontrolled" | "unverified",
       "evidence_status": "verified" | "missing" | "conflicting",
+      "source_claim_ids": ["exact supplied claim IDs; [] if none"],
       "decision_critical": true | false
     }
   ]
@@ -274,7 +278,11 @@ class ToxicologistAgent(BaseAgent):
                 reagent_names.add(reagent.name)
 
 
+        external_search_disabled = bool(getattr(self.config, "disable_external_search", False))
         for name in reagent_names:
+            if external_search_disabled:
+                tox_results[name] = {"status": "external lookup disabled for closed-evidence evaluation"}
+                continue
             search_name = clean_reagent_name(name)
             self.log(f"  Querying PubChem for: {search_name}")
             try:

@@ -154,7 +154,11 @@ class ReviewState(BaseState):
                     environment=state_context.environment,
                     active_agents=state_context.active_agents
                 )
-                self._enforce_local_operating_limits(state_context)
+                if (
+                    getattr(protocol_context.config, "rag_enabled", False)
+                    and not getattr(protocol_context.config, "disable_external_search", False)
+                ):
+                    self._enforce_local_operating_limits(state_context)
                 state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
                 return ConsensusState.ARBITRATION
 
@@ -164,6 +168,10 @@ class ReviewState(BaseState):
             synergy = SynergyLinter(protocol_context.config)
             plan = state_context.plan
             assert plan is not None
+            from chemconsensus.consensus.evaluation import has_grounded_simulation_inputs
+
+            simulation_grounded = has_grounded_simulation_inputs(plan)
+            skip_simulation = skip_physics_rules or not simulation_grounded
 
             # Resolve reagents to SMILES for synergy check
             reagent_smiles = []
@@ -278,11 +286,16 @@ class ReviewState(BaseState):
                         steps_data, m_total_g=plan_mass_g,
                         iterations=s_iterations, engine=s_engine)
 
-            if skip_physics_rules:
+            if skip_simulation:
                 async def _skip_simulation():
                     return ({}, [], None)
 
                 read_scheduler.add("simulation", TaskCategory.READ, _skip_simulation)
+                if not simulation_grounded:
+                    await protocol_context.log(
+                        "  [Scheduler] Numerical simulation skipped: no grounded reaction-and-scale inputs.",
+                        style="dim",
+                    )
             else:
                 read_scheduler.add("simulation", TaskCategory.READ, _run_simulation)
 
@@ -441,7 +454,23 @@ class ReviewState(BaseState):
                 if cross_result is not None:
                     state_context.reports = cross_result
 
-            self._enforce_local_operating_limits(state_context)
+            # Deterministic executable-plan invariants are appended after LLM
+            # deliberation so cross-examination cannot silently vote them away.
+            # They enter ordinary evidence aggregation and are still visible to
+            # the Arbiter and Planner like any other grounded domain report.
+            from chemconsensus.consensus.plan_integrity import audit_plan_integrity
+            integrity_report = audit_plan_integrity(
+                state_context.plan,
+                state_context.environment,
+            )
+            if integrity_report is not None:
+                state_context.reports.append(integrity_report)
+
+            if (
+                getattr(protocol_context.config, "rag_enabled", False)
+                and not getattr(protocol_context.config, "disable_external_search", False)
+            ):
+                self._enforce_local_operating_limits(state_context)
             state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
 
             # Stop agent summariser tracking and push final summaries to dashboard

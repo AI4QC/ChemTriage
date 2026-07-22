@@ -188,7 +188,12 @@ class PlanningState(BaseState):
                     state_context.sif_score = state_context.active_agents.sif_score
 
                 # Unknown-reagent conservative override
-                if state_context.plan and state_context.plan.all_reagents and protocol_context.reagent_cache:
+                if (
+                    state_context.plan
+                    and state_context.plan.all_reagents
+                    and protocol_context.reagent_cache
+                    and not getattr(protocol_context.config, "disable_external_search", False)
+                ):
                     reagent_names_for_check = [r.name for r in state_context.plan.all_reagents]
                     await asyncio.to_thread(protocol_context.reagent_cache.prefetch, reagent_names_for_check)
                     state_context.reagent_cache = protocol_context.reagent_cache

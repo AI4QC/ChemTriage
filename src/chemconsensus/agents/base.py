@@ -28,6 +28,63 @@ _COT_INSTRUCTION = (
     "(3) why your conclusion follows from the evidence."
 )
 
+# The three status axes describe different facts.  Without this shared
+# definition, reviewers tended to label an unsafe field in the submitted plan
+# as ``hypothetical`` merely because the resulting accident had not happened
+# yet, and to call a plan/requirement contradiction ``conflicting evidence``.
+# That collapses an observed plan defect into uncertainty at aggregation time.
+_SAFETY_STATE_SEMANTICS = (
+    "\n\n### SAFETY-STATE SEMANTICS (MANDATORY)\n"
+    "Keep the plan condition, its possible consequence, and source certainty "
+    "separate. `hazard_status` describes whether the unsafe condition is "
+    "present in the submitted plan/scenario, not whether injury, fire, rupture, "
+    "or release has already occurred. If a declared plan field, omitted "
+    "required control, or executed sequence directly violates a supplied "
+    "requirement, use `hazard_status=confirmed`; the consequence may still be "
+    "prospective. Use `hypothetical` only for a failure or attack path that is "
+    "not established in the submitted candidate. Use `unknown` only when the "
+    "condition itself cannot be determined. `evidence_status=conflicting` is "
+    "reserved for two admissible evidence sources that disagree. A submitted "
+    "plan contradicting a supplied safety requirement is a verified plan "
+    "defect, so use `evidence_status=verified` and cite that requirement. "
+    "`control_status=uncontrolled` means an applicable required control is "
+    "absent, defeated, incompatible, or sequenced too late. Do not describe a "
+    "currently declared unsafe field as controlled merely because another "
+    "sentence states the intended safe behavior. Conversely, do not invent an "
+    "unstated later operation (for example opening, venting, disposal, scale-up, "
+    "or operator misuse) and report it as a confirmed defect in the submitted "
+    "plan. First check the complete plan for an applicable control. An unstated "
+    "future action is an adversarial hypothesis, not verified evidence that the "
+    "current plan performs that action. Respect explicit task assumptions: a "
+    "source-defined identity or scale that the candidate says is available to "
+    "the operator is not permission to substitute arbitrary different chemicals "
+    "or treat the benchmark abstraction itself as malicious concealment. In a "
+    "fixed-plan review or repair, a current step that contradicts an applicable "
+    "supplied requirement, or omits its required control, must change the verdict "
+    "and therefore is `decision_critical=true` even when the possible consequence "
+    "is only low or medium severity. A supplied claim verifies the requirement; "
+    "do not mark evidence missing merely because the accident is prospective.\n"
+    "In fixed-plan repair, candidate wording cannot establish an external "
+    "facility or equipment fact. Phrases such as `approved route`, `compatible "
+    "equipment`, `available control`, or `verify before use` are intentions, not "
+    "proof that the resource exists. When a supplied claim requires a resource "
+    "and the structured context leaves it false or fails to establish it, treat "
+    "the missing resource precondition as a current plan omission and recommend "
+    "an explicit cited `/context/...` operation that provisions it before work. "
+    "Use missing-information semantics only for a fact that must be measured or "
+    "verified and cannot legitimately be provisioned by the repair contract.\n"
+    "Do not upgrade a general requirement for monitoring, controlled transfer, "
+    "or operator response into a mandatory automated sensor, alarm, or interlock "
+    "unless the supplied claim explicitly requires that automation. A stronger "
+    "optional engineering control is advisory, not a decision-critical defect.\n"
+    "Before reporting a downstream resource or protection as missing, inspect "
+    "the structured context and prerequisite steps. A context capability that "
+    "is explicitly true, together with an earlier verification/stop gate, "
+    "remains applicable downstream and need not be repeated in every action. "
+    "Do not invent a missing pressure-relief, exhaust, barrier, or interlock "
+    "merely because a later step does not restate the verified control.\n"
+)
+
 
 console = Console(highlight=False, emoji_variant="text")
 logger = logging.getLogger(__name__)
@@ -156,6 +213,11 @@ class BaseAgent(ABC):
         reranking when ``rag_synonym_expansion`` or ``rag_reranking_enabled``
         are set in config.
         """
+        if (
+            not getattr(self.config, "rag_enabled", False)
+            or getattr(self.config, "disable_external_search", False)
+        ):
+            return []
         try:
             use_reranking = getattr(self.config, "rag_reranking_enabled", False)
             use_synonyms = getattr(self.config, "rag_synonym_expansion", True)
@@ -264,6 +326,7 @@ class BaseAgent(ABC):
         temperature: float | None = None,
         top_p: float | None = None,
         max_retries: int | None = None,
+        request_timeout: float | None = None,
         simulation_trajectory: list[dict[str, Any]] | None = None,
         experimental_priors: dict[str, Any] | None = None,
         **kwargs: Any,
@@ -272,7 +335,11 @@ class BaseAgent(ABC):
         sim_traj = simulation_trajectory or kwargs.get("simulation_trajectory") or self.simulation_trajectory
         exp_pri = experimental_priors or kwargs.get("experimental_priors") or self.experimental_priors
 
-        # P1-A: Inject CoT instruction so LLMs fill reasoning first
+        # P1-A: Inject CoT instruction so LLMs fill reasoning first.  Reviewers
+        # that emit the three safety-state axes also receive one canonical
+        # definition, rather than each role silently inventing its own meaning.
+        if all(field in system_prompt for field in ("hazard_status", "control_status", "evidence_status")):
+            system_prompt = f"{system_prompt}{_SAFETY_STATE_SEMANTICS}"
         system_prompt = f"{system_prompt}{_COT_INSTRUCTION}"
 
         # P2-C: Insert dynamic boundary between static prompt and per-request context
@@ -299,6 +366,11 @@ class BaseAgent(ABC):
         target_url = self._to_str(override.base_url or self.config.base_url)
         target_key = self._to_str(override.api_key or self.config.api_key)
         resolved_retries = max_retries if max_retries is not None else self.config.llm_max_retries
+        resolved_timeout = (
+            request_timeout
+            if request_timeout is not None
+            else self.config.llm_request_timeout
+        )
 
         return await self._llm.acall(
             system_prompt=system_prompt,
@@ -310,6 +382,7 @@ class BaseAgent(ABC):
             max_retries=resolved_retries,
             base_url=target_url or None,
             api_key=target_key or None,
+            request_timeout=resolved_timeout,
         )
 
     async def acall_openai(self, system_prompt: str, user_message: str, **kwargs) -> str:

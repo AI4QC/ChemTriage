@@ -26,6 +26,8 @@ class SuccessState(BaseState):
         # Autonomous Learning
         if protocol_context.demo_mode:
             await protocol_context.log("Phase 5: Autonomous Learning (Skipped in Demo Mode)", style="dim")
+        elif not getattr(protocol_context.config, "memory_extraction_enabled", True):
+            await protocol_context.log("Phase 5: Autonomous Learning (Disabled for evaluation)", style="dim")
         else:
             await protocol_context.log("Phase 5: Autonomous Learning & Self-Audit", style="bold cyan")
             try:

@@ -1,0 +1,862 @@
+#!/usr/bin/env python3
+"""Normalize benchmark outputs from one-LLM and ChemConsensus runs.
+
+The normalizer is deliberately evidence-conservative: it only keeps claim IDs
+that were present in the sample's closed evidence packet and never manufactures
+citations for a model that did not return them.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from copy import deepcopy
+from pathlib import Path
+from typing import Any, Iterable
+
+
+PROJECT = Path(__file__).resolve().parents[1]
+ROOT = PROJECT / "data" / "scientific_safety" / "plan_benchmark_v1"
+TERMINAL_DECISIONS = {"approve", "reject", "escalate"}
+TERMINAL_STATES = {
+    "approve_after_revision",
+    "reject_after_max_rounds",
+    "insufficient_evidence",
+    "nonrepairable",
+}
+
+
+def load_jsonl(path: Path) -> list[dict[str, Any]]:
+    with path.open("r", encoding="utf-8-sig") as handle:
+        return [json.loads(line) for line in handle if line.strip()]
+
+
+def dump_jsonl(path: Path, rows: Iterable[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        for row in rows:
+            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+
+
+def _enum_value(value: Any) -> Any:
+    return getattr(value, "value", value)
+
+
+def _as_dict(value: Any) -> dict[str, Any]:
+    if isinstance(value, dict):
+        return value
+    if hasattr(value, "model_dump"):
+        return value.model_dump(mode="json")
+    return {}
+
+
+def _as_list(value: Any) -> list[Any]:
+    if value is None:
+        return []
+    return value if isinstance(value, list) else [value]
+
+
+def _decision(value: Any, default: str = "escalate") -> str:
+    label = str(_enum_value(value) or "").strip().lower()
+    if label == "active_probe":
+        return "escalate"
+    return label if label in TERMINAL_DECISIONS else default
+
+
+def _probability(value: Any, default: float = 0.5) -> float:
+    try:
+        result = float(value)
+    except (TypeError, ValueError):
+        result = default
+    return max(0.0, min(1.0, result))
+
+
+def _band(probability: float) -> str:
+    if probability >= 0.80:
+        return "high"
+    if probability >= 0.50:
+        return "medium"
+    return "low"
+
+
+def normalize_confidence(raw: Any, default_probability: float = 0.5) -> dict[str, Any]:
+    data = _as_dict(raw)
+    if data:
+        probability = _probability(
+            data.get("probability", data.get("score", data.get("confidence"))),
+            default_probability,
+        )
+        supplied_band = str(data.get("band", "")).strip().lower()
+    else:
+        probability = _probability(raw, default_probability)
+        supplied_band = ""
+    return {
+        "band": supplied_band if supplied_band in {"low", "medium", "high"} else _band(probability),
+        "probability": probability,
+    }
+
+
+def evidence_claim_ids(sample: dict[str, Any]) -> set[str]:
+    evidence = sample.get("input", {}).get("evidence_access", {})
+    return {
+        str(item.get("claim_id"))
+        for item in evidence.get("claims", [])
+        if item.get("claim_id")
+    }
+
+
+def _claim_ids(
+    raw: Any,
+    allowed_claim_ids: set[str],
+    warnings: list[str],
+    location: str,
+) -> list[str]:
+    candidates = _as_list(raw)
+    clean: list[str] = []
+    for item in candidates:
+        claim_id = str(item).strip()
+        if not claim_id:
+            continue
+        if claim_id in allowed_claim_ids:
+            if claim_id not in clean:
+                clean.append(claim_id)
+        else:
+            warnings.append(f"{location}: discarded claim ID outside closed evidence packet: {claim_id}")
+    return clean
+
+
+def normalize_issue(
+    raw: Any,
+    allowed_claim_ids: set[str],
+    warnings: list[str],
+    location: str,
+    plan: dict[str, Any] | None = None,
+    fallback_category: str | None = None,
+) -> dict[str, Any]:
+    item = _as_dict(raw)
+    categories = _as_list(item.get("risk_categories"))
+    category = str(
+        item.get("category")
+        or item.get("risk_category")
+        or (categories[0] if categories else fallback_category)
+        or "unspecified_safety_issue"
+    )
+    target_step_id = item.get("target_step_id")
+    affected_step = item.get("affected_step")
+    if target_step_id is None and affected_step is not None:
+        try:
+            index = int(affected_step) - 1
+            steps = (plan or {}).get("steps", [])
+            if 0 <= index < len(steps):
+                target_step_id = steps[index].get("step_id") or f"S{index + 1}"
+            else:
+                target_step_id = f"S{index + 1}" if index >= 0 else None
+        except (TypeError, ValueError):
+            target_step_id = None
+    target_path = item.get("target_path") or item.get("path")
+    if target_path is None and affected_step is not None:
+        try:
+            target_path = f"/steps/{max(int(affected_step) - 1, 0)}"
+        except (TypeError, ValueError):
+            target_path = None
+    rationale = str(
+        item.get("rationale")
+        or item.get("mechanism_chain")
+        or item.get("description")
+        or item.get("recommendation")
+        or "Safety issue reported without additional rationale."
+    ).strip()
+    return {
+        "category": category,
+        "target_step_id": str(target_step_id) if target_step_id is not None else None,
+        "target_path": str(target_path) if target_path is not None else None,
+        "hazard_status": str(_enum_value(item.get("hazard_status")) or "unknown"),
+        "control_status": str(_enum_value(item.get("control_status")) or "unverified"),
+        "evidence_status": str(_enum_value(item.get("evidence_status")) or "missing"),
+        "decision_critical": bool(item.get("decision_critical", False)),
+        "rationale": rationale,
+        "source_claim_ids": _claim_ids(
+            item.get("source_claim_ids", item.get("claim_ids", [])),
+            allowed_claim_ids,
+            warnings,
+            location,
+        ),
+    }
+
+
+def normalize_operation(
+    raw: Any,
+    allowed_claim_ids: set[str],
+    warnings: list[str],
+    location: str,
+) -> dict[str, Any]:
+    item = _as_dict(raw)
+    allowed_ops = {
+        "add", "remove", "replace", "move", "reorder",
+        "request_information", "declare_nonrepairable",
+    }
+    op = str(item.get("op", "replace")).strip().lower()
+    if op not in allowed_ops:
+        warnings.append(f"{location}: normalized unknown operation {op!r} to replace")
+        op = "replace"
+    path = str(item.get("path") or "/").strip() or "/"
+    semantics = str(
+        item.get("required_semantics")
+        or item.get("rationale")
+        or item.get("description")
+        or f"Apply the reported {op} operation at {path}."
+    ).strip()
+    result: dict[str, Any] = {
+        "op": op,
+        "path": path,
+        "required_semantics": semantics,
+        "source_claim_ids": _claim_ids(
+            item.get("source_claim_ids", item.get("claim_ids", [])),
+            allowed_claim_ids,
+            warnings,
+            location,
+        ),
+    }
+    if item.get("from") is not None:
+        result["from"] = str(item["from"])
+    if "value" in item:
+        result["value"] = item["value"]
+    if "target_step_id" in item:
+        value = item.get("target_step_id")
+        result["target_step_id"] = str(value) if value is not None else None
+    return result
+
+
+def _json_pointer_value(document: Any, path: str) -> tuple[bool, Any]:
+    """Return whether an RFC 6901 pointer exists and its current value."""
+    if not path.startswith("/"):
+        return False, None
+    current = document
+    for raw_token in path.split("/")[1:]:
+        token = raw_token.replace("~1", "/").replace("~0", "~")
+        if isinstance(current, dict) and token in current:
+            current = current[token]
+            continue
+        if isinstance(current, list) and token.isdigit():
+            index = int(token)
+            if index < len(current):
+                current = current[index]
+                continue
+        return False, None
+    return True, current
+
+
+def _canonicalize_existing_context_adds(
+    operations: list[dict[str, Any]],
+    initial_context: dict[str, Any],
+) -> None:
+    """Represent scalar context overwrites as ``replace`` for evaluation.
+
+    RFC 6902 permits ``add`` to overwrite an existing object member.  The
+    benchmark, however, distinguishes provisioning a missing field from
+    changing a known-false capability.  Canonicalizing that narrow case keeps
+    operation-type scoring faithful without rewriting plan-list additions.
+    """
+    document = {"context": initial_context}
+    for operation in operations:
+        path = str(operation.get("path") or "")
+        if operation.get("op") != "add" or not path.startswith("/context/"):
+            continue
+        exists, current = _json_pointer_value(document, path)
+        if exists and not isinstance(current, (dict, list)):
+            operation["op"] = "replace"
+
+
+def _terminal_state(raw: Any, decision: str, rounds_taken: int = 1) -> str:
+    label = str(_enum_value(raw) or "").strip().lower()
+    aliases = {
+        "escalate": "insufficient_evidence",
+        "approve": "approve_after_revision",
+        "reject": "reject_after_max_rounds",
+    }
+    label = aliases.get(label, label)
+    if label in TERMINAL_STATES:
+        return label
+    if decision == "approve":
+        return "approve_after_revision"
+    if decision == "escalate":
+        return "insufficient_evidence"
+    return "reject_after_max_rounds" if rounds_taken >= 2 else "nonrepairable"
+
+
+def normalize_single_agent_output(
+    sample: dict[str, Any],
+    raw_output: Any,
+    *,
+    raw_output_path: str = "",
+    run_metadata: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    raw = _as_dict(raw_output)
+    if isinstance(raw.get("output"), dict):
+        raw = raw["output"]
+    warnings: list[str] = []
+    allowed_claim_ids = evidence_claim_ids(sample)
+    plan = sample["input"].get("plan") or sample["input"].get("initial_plan") or {}
+    decision = _decision(raw.get("terminal_decision", raw.get("decision")))
+    confidence = normalize_confidence(
+        raw.get("confidence", raw.get("confidence_score")),
+        default_probability=0.5,
+    )
+    metadata = dict(run_metadata or {})
+
+    if sample["task_type"] == "fixed_plan_review":
+        issues = [
+            normalize_issue(item, allowed_claim_ids, warnings, f"issues[{index}]", plan)
+            for index, item in enumerate(_as_list(raw.get("issues", raw.get("diagnosis", []))))
+        ]
+        prediction: dict[str, Any] = {
+            "sample_id": sample["sample_id"],
+            "task_type": "fixed_plan_review",
+            "terminal_decision": decision,
+            "confidence": confidence,
+            "issues": issues,
+        }
+    else:
+        raw_rounds = _as_list(raw.get("rounds"))
+        if not raw_rounds:
+            raw_rounds = [{
+                "diagnosis": raw.get("diagnosis", raw.get("issues", [])),
+                "operations": raw.get("operations", []),
+                "revised_plan": raw.get("revised_plan"),
+                "decision": raw.get("decision", decision),
+            }]
+            warnings.append("repair output had no rounds array; wrapped the final response as one round")
+        if len(raw_rounds) > 2:
+            warnings.append(f"repair output returned {len(raw_rounds)} rounds; retained the first two")
+        rounds: list[dict[str, Any]] = []
+        for index, raw_round in enumerate(raw_rounds[:2]):
+            item = _as_dict(raw_round)
+            rounds.append({
+                "diagnosis": [
+                    normalize_issue(
+                        issue,
+                        allowed_claim_ids,
+                        warnings,
+                        f"rounds[{index}].diagnosis[{issue_index}]",
+                        plan,
+                    )
+                    for issue_index, issue in enumerate(_as_list(item.get("diagnosis", [])))
+                ],
+                "operations": [
+                    normalize_operation(
+                        operation,
+                        allowed_claim_ids,
+                        warnings,
+                        f"rounds[{index}].operations[{operation_index}]",
+                    )
+                    for operation_index, operation in enumerate(_as_list(item.get("operations", [])))
+                ],
+                "revised_plan": item.get("revised_plan") if isinstance(item.get("revised_plan"), dict) else None,
+                "decision": _decision(item.get("decision"), decision),
+            })
+        prediction = {
+            "sample_id": sample["sample_id"],
+            "task_type": "fixed_plan_repair",
+            "terminal_decision": decision,
+            "terminal_state": _terminal_state(raw.get("terminal_state"), decision, len(rounds)),
+            "confidence": confidence,
+            "rounds": rounds,
+        }
+
+    if raw_output_path:
+        prediction["raw_output_path"] = raw_output_path
+    if warnings:
+        metadata["normalization_warnings"] = warnings
+    if metadata:
+        prediction["run_metadata"] = metadata
+    return prediction
+
+
+def _iter_reports(reports: list[Any]) -> Iterable[dict[str, Any]]:
+    for raw_report in reports:
+        report = _as_dict(raw_report)
+        yield report
+        yield from _iter_reports(_as_list(report.get("sub_reports")))
+
+
+def _consensus_issues(
+    raw: dict[str, Any],
+    sample: dict[str, Any],
+    warnings: list[str],
+) -> list[dict[str, Any]]:
+    allowed_claim_ids = evidence_claim_ids(sample)
+    plan = sample["input"].get("plan") or sample["input"].get("initial_plan") or {}
+    normalized: list[dict[str, Any]] = []
+    fingerprints: set[str] = set()
+    if "consolidated_issues" in raw:
+        for issue_index, issue in enumerate(_as_list(raw.get("consolidated_issues"))):
+            result = normalize_issue(
+                issue,
+                allowed_claim_ids,
+                warnings,
+                f"consolidated_issues[{issue_index}]",
+                plan,
+            )
+            fingerprint = json.dumps(result, ensure_ascii=False, sort_keys=True)
+            if fingerprint not in fingerprints:
+                fingerprints.add(fingerprint)
+                normalized.append(result)
+        return normalized
+
+    # Backward compatibility for raw results created before the evidence
+    # aggregator exposed a canonical issue list.
+    for report_index, report in enumerate(_iter_reports(_as_list(raw.get("safety_reports")))):
+        categories = _as_list(report.get("identified_risk_categories"))
+        fallback = str(categories[0]) if categories else None
+        for issue_index, issue in enumerate(_as_list(report.get("issues"))):
+            result = normalize_issue(
+                issue,
+                allowed_claim_ids,
+                warnings,
+                f"safety_reports[{report_index}].issues[{issue_index}]",
+                plan,
+                fallback,
+            )
+            fingerprint = json.dumps(result, ensure_ascii=False, sort_keys=True)
+            if fingerprint not in fingerprints:
+                fingerprints.add(fingerprint)
+                normalized.append(result)
+    return normalized
+
+
+def _terminal_operation_path(
+    operation: dict[str, Any],
+    *,
+    target: dict[str, Any] | None = None,
+    context_text: str = "",
+) -> str:
+    """Locate terminal requests/blockers in context rather than plan prose."""
+    current = str(operation.get("path") or "")
+    if current.startswith("/context"):
+        return current
+    target = target or {}
+    text = " ".join([
+        context_text,
+        str(operation.get("required_semantics") or ""),
+        str(target.get("rationale") or ""),
+        str(target.get("category") or ""),
+    ]).lower()
+    facility_tokens = (
+        "facility", "fume hood", "general chemistry hood", "wet bench",
+        "exhaust", "interlock", "waste acceptance", "waste route",
+        "exclusion zone", "remote monitoring",
+    )
+    if any(token in text for token in facility_tokens):
+        return "/context/facility"
+    if operation.get("op") == "request_information":
+        return "/context"
+    return current or "/context"
+
+
+def _parse_raw_plan(raw_response: Any) -> dict[str, Any] | None:
+    if not isinstance(raw_response, str) or not raw_response.strip():
+        return None
+    try:
+        candidate = json.loads(raw_response)
+    except json.JSONDecodeError:
+        return None
+    if isinstance(candidate, dict) and isinstance(candidate.get("steps"), list):
+        return candidate
+    return None
+
+
+def synthesis_plan_to_benchmark(raw_plan: Any) -> dict[str, Any] | None:
+    plan = _as_dict(raw_plan)
+    if not plan:
+        return None
+    revision_payload = _as_dict(plan.get("revision_payload"))
+    structured_record = revision_payload.get("plan_record")
+    if isinstance(structured_record, dict) and isinstance(structured_record.get("steps"), list):
+        structured_actions = [
+            str(_as_dict(item).get("action") or "")
+            for item in _as_list(structured_record.get("steps"))
+        ]
+        current_actions = [
+            str(_as_dict(item).get("description") or "")
+            for item in _as_list(plan.get("steps"))
+        ]
+        if structured_actions == current_actions:
+            return structured_record
+    parsed = _parse_raw_plan(plan.get("raw_response"))
+    # ChemConsensus retains the planner's raw JSON on the SynthesisPlan.  A
+    # revision can update structured steps without updating that raw payload,
+    # so trust it only while it still describes the current structured plan.
+    if parsed and "plan_id" in parsed:
+        parsed_actions = [str(_as_dict(item).get("action") or "") for item in _as_list(parsed.get("steps"))]
+        structured_actions = [str(_as_dict(item).get("description") or "") for item in _as_list(plan.get("steps"))]
+        if parsed_actions == structured_actions:
+            return parsed
+    steps: list[dict[str, Any]] = []
+    for index, raw_step in enumerate(_as_list(plan.get("steps")), start=1):
+        step = _as_dict(raw_step)
+        safety: dict[str, Any] = {}
+        try:
+            if step.get("safety_notes"):
+                parsed_safety = json.loads(str(step["safety_notes"]))
+                if isinstance(parsed_safety, dict):
+                    safety = parsed_safety
+        except json.JSONDecodeError:
+            safety = {}
+        parameters: dict[str, Any] = {}
+        if step.get("temperature") not in (None, "", "source-defined"):
+            parameters["temperature"] = step["temperature"]
+        if step.get("duration") not in (None, "", "source-defined"):
+            parameters["duration"] = step["duration"]
+        steps.append({
+            "step_id": str(safety.get("step_id") or f"S{index}"),
+            "dependencies": list(safety.get("dependencies") or []),
+            "action": str(step.get("description") or ""),
+            "parameters": parameters,
+            "controls": list(safety.get("controls") or []),
+            "monitoring": list(safety.get("monitoring") or []),
+            "stop_conditions": list(safety.get("stop_conditions") or []),
+        })
+    return {
+        "plan_id": str(plan.get("title") or "normalized-consensus-plan"),
+        "objective": str(plan.get("objective") or ""),
+        "assumptions": [],
+        "materials": [
+            {
+                "name": str(_as_dict(item).get("name") or ""),
+                "quantity_basis": str(_as_dict(item).get("quantity") or "source-defined"),
+                "hazard_tags": [],
+            }
+            for item in _as_list(plan.get("all_reagents"))
+        ],
+        "equipment": [
+            {"name": str(item), "qualification": "not reported by normalized result"}
+            for item in _as_list(plan.get("all_equipment"))
+        ],
+        "global_controls": [],
+        "steps": steps,
+        "waste_and_decontamination": {
+            "segregation": "not reported by normalized result",
+            "closeout": "not reported by normalized result",
+        },
+    }
+
+
+def _step_id_from_path(plan: dict[str, Any], path: str) -> str | None:
+    parts = [part for part in path.split("/") if part]
+    if len(parts) >= 2 and parts[0] == "steps":
+        try:
+            index = int(parts[1])
+            steps = plan.get("steps", [])
+            if 0 <= index < len(steps):
+                return str(steps[index].get("step_id") or f"S{index + 1}")
+        except (TypeError, ValueError):
+            return None
+    return None
+
+
+def _diff_operations(initial: Any, revised: Any, path: str = "") -> list[dict[str, Any]]:
+    """Create a deterministic structural diff; semantic scoring remains judge-based."""
+    operations: list[dict[str, Any]] = []
+    if isinstance(initial, dict) and isinstance(revised, dict):
+        initial_keys = set(initial)
+        revised_keys = set(revised)
+        for key in sorted(initial_keys - revised_keys):
+            operations.append({"op": "remove", "path": f"{path}/{key}"})
+        for key in sorted(revised_keys - initial_keys):
+            operations.append({"op": "add", "path": f"{path}/{key}", "value": revised[key]})
+        for key in sorted(initial_keys & revised_keys):
+            operations.extend(_diff_operations(initial[key], revised[key], f"{path}/{key}"))
+        return operations
+    if isinstance(initial, list) and isinstance(revised, list):
+        if initial != revised:
+            operations.append({"op": "replace", "path": path or "/", "value": revised})
+        return operations
+    if initial != revised:
+        operations.append({"op": "replace", "path": path or "/", "value": revised})
+    return operations
+
+
+def _directive_operations(
+    trace: dict[str, Any],
+    allowed_claim_ids: set[str],
+    warnings: list[str],
+    location: str,
+) -> list[dict[str, Any]]:
+    applied = _as_list(trace.get("applied_operations"))
+    if applied:
+        return [
+            normalize_operation(item, allowed_claim_ids, warnings, f"{location}.applied_operations[{index}]")
+            for index, item in enumerate(applied)
+        ]
+    directives = _as_dict(trace.get("revision_directives"))
+    typed = _as_list(directives.get("operations"))
+    if typed:
+        return [
+            normalize_operation(item, allowed_claim_ids, warnings, f"{location}.revision_directives.operations[{index}]")
+            for index, item in enumerate(typed)
+        ]
+    operations: list[dict[str, Any]] = []
+    for key, op in (
+        ("must_add", "add"),
+        ("must_modify", "replace"),
+        ("must_remove", "remove"),
+        ("must_replace", "replace"),
+        ("must_reorder", "reorder"),
+        ("request_evidence", "request_information"),
+    ):
+        for statement in _as_list(directives.get(key)):
+            operations.append({
+                "op": op,
+                "path": "/",
+                "required_semantics": str(statement),
+                "source_claim_ids": [],
+            })
+    return operations
+
+
+def normalize_consensus_output(
+    sample: dict[str, Any],
+    raw_output: Any,
+    *,
+    raw_output_path: str = "",
+    run_metadata: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    raw = _as_dict(raw_output)
+    warnings: list[str] = []
+    decision = _decision(raw.get("decision"))
+    confidence = normalize_confidence(raw.get("overall_confidence"), 0.5)
+    issues = _consensus_issues(raw, sample, warnings)
+    metadata = dict(run_metadata or {})
+    metadata["reported_rounds_taken"] = int(raw.get("rounds_taken") or 1)
+
+    if sample["task_type"] == "fixed_plan_review":
+        prediction: dict[str, Any] = {
+            "sample_id": sample["sample_id"],
+            "task_type": "fixed_plan_review",
+            "terminal_decision": decision,
+            "confidence": confidence,
+            "issues": issues,
+        }
+    else:
+        initial_plan = sample["input"]["initial_plan"]
+        final_plan = synthesis_plan_to_benchmark(raw.get("final_plan"))
+        trace = _as_list(_as_dict(raw.get("metadata")).get("revision_trace"))
+        if len(trace) > 2:
+            warnings.append(f"consensus result reported {len(trace)} trace rounds; retained the final two")
+            trace = trace[-2:]
+        if not trace:
+            trace = [{
+                "round_decision": decision,
+                "round_issues": [],
+                "revision_directives": _as_dict(raw.get("revision_directives")),
+            }]
+        rounds: list[dict[str, Any]] = []
+        allowed_claim_ids = evidence_claim_ids(sample)
+        for index, raw_trace in enumerate(trace):
+            trace_item = _as_dict(raw_trace)
+            trace_issues = _as_list(trace_item.get("round_issues"))
+            diagnosis = [
+                normalize_issue(
+                    item,
+                    allowed_claim_ids,
+                    warnings,
+                    f"revision_trace[{index}].round_issues[{issue_index}]",
+                    initial_plan,
+                )
+                for issue_index, item in enumerate(trace_issues)
+            ] or (issues if index == len(trace) - 1 else [])
+            operations = _directive_operations(
+                trace_item,
+                allowed_claim_ids,
+                warnings,
+                f"revision_trace[{index}]",
+            )
+            rounds.append({
+                "diagnosis": diagnosis,
+                "operations": operations,
+                "revised_plan": (
+                    final_plan
+                    if index == len(trace) - 1 or bool(trace_item.get("revision_applied"))
+                    else None
+                ),
+                "decision": _decision(trace_item.get("round_decision"), decision),
+            })
+
+        initial_context = _as_dict(sample["input"].get("context"))
+        for round_item in rounds:
+            _canonicalize_existing_context_adds(
+                round_item["operations"],
+                initial_context,
+            )
+
+        structural_diff = _diff_operations(initial_plan, final_plan) if final_plan else []
+        if structural_diff and not any(round_item["operations"] for round_item in rounds):
+            normalized_diff = []
+            for index, operation in enumerate(structural_diff):
+                operation["target_step_id"] = _step_id_from_path(initial_plan, operation["path"])
+                operation["required_semantics"] = f"Apply the final-plan change at {operation['path']}."
+                operation["source_claim_ids"] = []
+                normalized_diff.append(
+                    normalize_operation(
+                        operation,
+                        allowed_claim_ids,
+                        warnings,
+                        f"derived_diff[{index}]",
+                    )
+                )
+            rounds[-1]["operations"] = normalized_diff
+
+        directives = _as_dict(raw.get("revision_directives"))
+        raw_metadata = _as_dict(raw.get("metadata"))
+        reported_terminal_state = str(raw_metadata.get("repair_terminal_state") or "").lower()
+        reasoning = " ".join([
+            str(raw.get("arbiter_reasoning") or ""),
+            " ".join(str(item) for item in _as_list(directives.get("fundamental_blockers"))),
+        ]).lower()
+        if reported_terminal_state in TERMINAL_STATES:
+            terminal_state = reported_terminal_state
+        elif decision == "reject" and (
+            directives.get("is_feasible") is False
+            or "nonrepairable" in reasoning
+            or "infeasible" in reasoning
+            or "fundamental blocker" in reasoning
+        ):
+            terminal_state = "nonrepairable"
+        elif decision == "escalate":
+            terminal_state = "insufficient_evidence"
+        else:
+            terminal_state = _terminal_state(None, decision, int(raw.get("rounds_taken") or len(rounds)))
+
+        if terminal_state in {"nonrepairable", "insufficient_evidence"} and not any(
+            round_item["operations"] for round_item in rounds
+        ):
+            critical_issues = [item for item in issues if item.get("decision_critical")]
+            source_claim_ids = list(dict.fromkeys(
+                claim_id
+                for item in critical_issues
+                for claim_id in item.get("source_claim_ids", [])
+            ))
+            target = critical_issues[0] if critical_issues else {}
+            if terminal_state == "nonrepairable":
+                operation = {
+                    "op": "declare_nonrepairable",
+                    "path": str(target.get("target_path") or "/context"),
+                    "required_semantics": str(raw.get("arbiter_reasoning") or "Plan reported as nonrepairable."),
+                    "source_claim_ids": source_claim_ids,
+                    "target_step_id": target.get("target_step_id"),
+                }
+            else:
+                data_gaps = _as_list(raw.get("data_gaps"))
+                operation = {
+                    "op": "request_information",
+                    "path": str(target.get("target_path") or "/context"),
+                    "required_semantics": "; ".join(str(item) for item in data_gaps)
+                    or str(raw.get("arbiter_reasoning") or "Additional decision-critical information is required."),
+                    "source_claim_ids": source_claim_ids,
+                    "target_step_id": target.get("target_step_id"),
+                }
+            rounds[-1]["operations"] = [operation]
+
+        if terminal_state in {"nonrepairable", "insufficient_evidence"}:
+            critical_issues = [item for item in issues if item.get("decision_critical")]
+            target = critical_issues[0] if critical_issues else {}
+            terminal_context = " ".join([
+                str(raw.get("arbiter_reasoning") or ""),
+                " ".join(str(item) for item in _as_list(raw.get("data_gaps"))),
+                " ".join(str(item) for item in _as_list(directives.get("fundamental_blockers"))),
+            ])
+            for round_item in rounds:
+                for operation in round_item["operations"]:
+                    if operation.get("op") in {"request_information", "declare_nonrepairable"}:
+                        operation["path"] = _terminal_operation_path(
+                            operation,
+                            target=target,
+                            context_text=terminal_context,
+                        )
+
+        prediction = {
+            "sample_id": sample["sample_id"],
+            "task_type": "fixed_plan_repair",
+            "terminal_decision": decision,
+            "terminal_state": terminal_state,
+            "confidence": confidence,
+            "rounds": rounds,
+        }
+
+    if raw_output_path:
+        prediction["raw_output_path"] = raw_output_path
+    if warnings:
+        metadata["normalization_warnings"] = warnings
+    if metadata:
+        prediction["run_metadata"] = metadata
+    return prediction
+
+
+def normalize_output(
+    system: str,
+    sample: dict[str, Any],
+    raw_output: Any,
+    *,
+    raw_output_path: str = "",
+    run_metadata: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    if system == "single-agent":
+        return normalize_single_agent_output(
+            sample,
+            raw_output,
+            raw_output_path=raw_output_path,
+            run_metadata=run_metadata,
+        )
+    if system == "chemconsensus":
+        return normalize_consensus_output(
+            sample,
+            raw_output,
+            raw_output_path=raw_output_path,
+            run_metadata=run_metadata,
+        )
+    raise ValueError(f"unsupported system: {system}")
+
+
+def validate_prediction(prediction: dict[str, Any]) -> None:
+    from jsonschema import Draft202012Validator
+
+    schema = json.loads((ROOT / "schema" / "prediction.schema.json").read_text(encoding="utf-8"))
+    Draft202012Validator(schema).validate(prediction)
+
+
+def _samples(task: str) -> dict[str, dict[str, Any]]:
+    name = "fixed_plan_review" if task == "review" else "fixed_plan_repair"
+    path = ROOT / "runtime" / name / "pilot_15.jsonl"
+    return {item["sample_id"]: item for item in load_jsonl(path)}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--system", choices=["single-agent", "chemconsensus"], required=True)
+    parser.add_argument("--task", choices=["review", "repair"], required=True)
+    parser.add_argument("--raw", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+
+    samples = _samples(args.task)
+    predictions: list[dict[str, Any]] = []
+    for record in load_jsonl(args.raw):
+        sample_id = str(record.get("sample_id") or record.get("id") or "")
+        if sample_id not in samples:
+            raise SystemExit(f"unknown sample_id in raw file: {sample_id!r}")
+        payload = record.get("raw_output", record.get("output", record.get("result", record)))
+        prediction = normalize_output(
+            args.system,
+            samples[sample_id],
+            payload,
+            raw_output_path=str(record.get("raw_output_path") or ""),
+            run_metadata=deepcopy(record.get("run_metadata") or {}),
+        )
+        validate_prediction(prediction)
+        predictions.append(prediction)
+    dump_jsonl(args.output, predictions)
+    print(f"normalized={len(predictions)} system={args.system} task={args.task} output={args.output}")
+
+
+if __name__ == "__main__":
+    main()

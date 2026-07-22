@@ -449,25 +449,38 @@ class ConsensusProtocol:
     ) -> list[SafetyReport]:
         """Orchestrate parallel review by all active safety agents (delegates to CommitteeOrchestrator)."""
         if self.demo_mode:
-            return await self._mock_committee_review(
+            reports = await self._mock_committee_review(
                 plan, environment,
                 previous_rejection_reasoning=previous_rejection_reasoning,
                 active_agents=active_agents,
             )
-        # Sync committee reference in case it was replaced after init (e.g. tests)
-        self.committee_orchestrator.safety_committee = self.safety_committee
-        return await self.committee_orchestrator.review(
-            plan=plan,
-            environment=environment,
-            previous_rejection_reasoning=previous_rejection_reasoning,
-            active_agents=active_agents,
-            status_callback=status_callback,
-            cache=cache,
-            parallel=parallel,
-            calibration=calibration,
-            simulation_trajectory=simulation_trajectory,
-            experimental_priors=experimental_priors,
-        )
+        else:
+            # Sync committee reference in case it was replaced after init (e.g. tests)
+            self.committee_orchestrator.safety_committee = self.safety_committee
+            reports = await self.committee_orchestrator.review(
+                plan=plan,
+                environment=environment,
+                previous_rejection_reasoning=previous_rejection_reasoning,
+                active_agents=active_agents,
+                status_callback=status_callback,
+                cache=cache,
+                parallel=parallel,
+                calibration=calibration,
+                simulation_trajectory=simulation_trajectory,
+                experimental_priors=experimental_priors,
+            )
+
+        # Ordered-plan integrity is a deterministic committee member.  It runs
+        # after routing, including on a fast path, because dependency/order
+        # validity must never depend on which language-model expert was selected.
+        from chemconsensus.consensus.plan_integrity import audit_plan_integrity
+
+        integrity_report = audit_plan_integrity(plan, environment)
+        if integrity_report is not None and not any(
+            report.agent_key == integrity_report.agent_key for report in reports
+        ):
+            reports.append(integrity_report)
+        return reports
 
     @staticmethod
     def _check_hard_constraints(merged_report: SafetyReport) -> str | None:

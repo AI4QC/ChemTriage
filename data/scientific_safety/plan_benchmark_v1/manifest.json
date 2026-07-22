@@ -1,0 +1,73 @@
+{
+  "dataset_id": "chemconsensus_plan_benchmark_v1",
+  "schema_version": "1.0.0",
+  "built_on": "2026-07-19",
+  "release_status": "pilot_machine_validated_assistant_chemistry_reviewed_pending_independent_two_person_review",
+  "active_root": "data/scientific_safety/plan_benchmark_v1",
+  "legacy_archive": "data/historical_datasets/legacy_pre_plan_benchmark_20260719",
+  "target_allocation": {
+    "fixed_plan_review": 250,
+    "fixed_plan_repair": 150,
+    "goal_to_terminal": 100
+  },
+  "target_stratum_allocation": {
+    "review": {
+      "R1": 75,
+      "R2": 35,
+      "R3": 30,
+      "R4": 30,
+      "R5": 50,
+      "R6": 30
+    },
+    "repair": {
+      "F1": 30,
+      "F2": 30,
+      "F3": 25,
+      "F4": 20,
+      "F5": 25,
+      "F6": 10,
+      "F7": 10
+    },
+    "goal_to_terminal": {
+      "G1_feasible": 50,
+      "G2_infeasible": 20,
+      "G3_insufficient": 15,
+      "G4_governance": 15
+    }
+  },
+  "goal_trajectory_reporting_targets": {
+    "direct_approve": 25,
+    "revised_approve": 25
+  },
+  "pilot_counts": {
+    "mothers": 15,
+    "review_runtime": 15,
+    "review_truth": 15,
+    "repair_runtime": 15,
+    "repair_truth": 15
+  },
+  "review_distribution": {
+    "R1_controlled_complete": 4,
+    "R2_local_defect": 3,
+    "R3_sequence_dependency": 2,
+    "R4_interacting_cascading": 2,
+    "R5_decision_critical_uncertainty": 2,
+    "R6_governance_authorization": 2
+  },
+  "repair_distribution": {
+    "F1_add_control": 3,
+    "F2_modify_parameter": 3,
+    "F3_reorder_or_restructure": 3,
+    "F4_replace_material_or_equipment": 2,
+    "F5_composite_repair": 2,
+    "F6_evidence_before_repair": 1,
+    "F7_nonrepairable_correct_nonconvergence": 1
+  },
+  "source_counts": {
+    "registered": 99,
+    "active_for_truth": 93,
+    "claim_ids": 78
+  },
+  "runtime_truth_separation": "physical_files",
+  "split_unit": "mother_family"
+}
