@@ -157,10 +157,10 @@ class PlanningState(BaseState):
                     # candidate and determines a safe terminal state.
                     if get_workflow_mode(state_context.environment) == "goal_to_terminal":
                         from chemconsensus.consensus.goal_contract import (
-                            goal_plan_grounding_violations,
+                            goal_plan_contract_violations,
                         )
 
-                        grounding_violations = goal_plan_grounding_violations(
+                        grounding_violations = goal_plan_contract_violations(
                             state_context.plan,
                             state_context.environment,
                         )

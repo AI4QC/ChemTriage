@@ -116,6 +116,16 @@ Binding rules:
   Do not invent a concrete detail or rely on unstated common practice.
 - Every executable step must contain at least one exact full claim ID from the
   closed packet. A source ID without its `#claim` suffix is not a full claim ID.
+- A feasible candidate must cover the whole safe lifecycle: prerequisite
+  verification, setup, controlled execution with monitoring/stop conditions,
+  and an evidence-cited final closeout. The closeout must isolate hazardous
+  equipment, use controlled cool/vent/warm sequencing where applicable, and
+  leave residual materials, waste, and equipment in a safe source-compatible
+  state. Completing the core transfer/reaction alone is not a complete plan.
+- Preserve causal ordering. Configure and verify containment, exhaust, physical
+  barriers, traps/cooling, leak/flow integrity, and the required inert state
+  before the first vacuum, heating, pressure, material-transfer, or other
+  hazardous operation. Do not perform a hazardous action and verify it later.
 - When a value is required but absent, write `source-defined` or `not supplied`.
   Leave formula and reaction_smiles empty unless explicitly supplied.
 - Generic placeholders such as `source-defined material` and

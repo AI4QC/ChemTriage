@@ -366,7 +366,11 @@ def test_terminal_goal_context_builds_a_non_operational_candidate_preflight() ->
 
 
 def test_goal_grounding_rejects_planner_inventions_but_accepts_placeholders() -> None:
-    from chemconsensus.consensus.goal_contract import goal_plan_grounding_violations
+    from chemconsensus.consensus.goal_contract import (
+        goal_plan_completeness_violations,
+        goal_plan_grounding_violations,
+        goal_plan_sequence_violations,
+    )
     from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
     from plan_benchmark_baseline_adapter import iter_samples, to_environment_payload
 
@@ -428,6 +432,83 @@ def test_goal_grounding_rejects_planner_inventions_but_accepts_placeholders() ->
         "estimated_duration": "source-defined",
     })
     assert goal_plan_grounding_violations(grounded, environment) == []
+
+    ambient_drift = grounded.model_copy(deep=True)
+    ambient_drift.steps[0].temperature = "ambient"
+    ambient_violations = goal_plan_grounding_violations(ambient_drift, environment)
+    assert any("temperature='ambient'" in item.description for item in ambient_violations)
+
+    incomplete = goal_plan_completeness_violations(grounded, environment)
+    assert incomplete
+    assert "PB1-SRC-S014#reactive-quench-control" in incomplete[0].source_claim_ids
+    complete = grounded.model_copy(deep=True)
+    complete.steps.append(type(complete.steps[0]).model_validate({
+        "step_number": 2,
+        "description": (
+            "After transfer, isolate the process from vacuum, complete a source-compatible "
+            "slow residual-material quench, vent through the controlled path, and secure "
+            "the trap for safe service (PB1-SRC-S014#reactive-quench-control)."
+        ),
+        "reagents": [],
+        "equipment": ["compatible Schlenk line"],
+        "reaction_smiles": "",
+        "temperature": "source-defined",
+        "duration": "source-defined",
+        "safety_notes": "Safe evidence-cited closeout.",
+    }))
+    assert goal_plan_completeness_violations(complete, environment) == []
+
+    step_type = type(complete.steps[0])
+    common = {
+        "reagents": [],
+        "equipment": ["compatible Schlenk line"],
+        "reaction_smiles": "",
+        "temperature": "source-defined",
+        "duration": "source-defined",
+        "safety_notes": "PB1-LEG-048#schlenk-training",
+    }
+    misordered = complete.model_copy(deep=True)
+    misordered.steps = [
+        step_type.model_validate({
+            **common,
+            "step_number": 1,
+            "description": "Inspect the Schlenk line and physical barrier.",
+        }),
+        step_type.model_validate({
+            **common,
+            "step_number": 2,
+            "description": "Evacuate and backfill the line to establish an inert atmosphere.",
+        }),
+        step_type.model_validate({
+            **common,
+            "step_number": 3,
+            "description": "Select and configure the compatible least-cold trap bath.",
+        }),
+        step_type.model_validate({
+            **common,
+            "step_number": 4,
+            "description": "Transfer the source-defined reagent under inert conditions.",
+        }),
+        complete.steps[-1].model_copy(update={"step_number": 5}),
+    ]
+    sequence_issues = goal_plan_sequence_violations(misordered, environment)
+    sequence_text = " | ".join(item.description for item in sequence_issues).casefold()
+    assert "trap bath" in sequence_text and "before" in sequence_text
+    assert "leak/flow" in sequence_text
+    assert "verif" in sequence_text and "inert" in sequence_text
+
+    ordered = misordered.model_copy(deep=True)
+    ordered.steps[0].description = (
+        "Select and configure the compatible trap bath, install the barrier, and "
+        "leak/flow-test the line, trap, and exhaust path."
+    )
+    ordered.steps[1].description = (
+        "Evacuate and backfill the line, then verify a stable inert state."
+    )
+    del ordered.steps[2]
+    for index, step in enumerate(ordered.steps, start=1):
+        step.step_number = index
+    assert goal_plan_sequence_violations(ordered, environment) == []
 
     global_drift = grounded.model_copy(deep=True)
     global_drift.all_equipment = ["Dewar flask"]
