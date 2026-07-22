@@ -6,6 +6,7 @@ from typing import Any
 
 from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult, RiskLevel
 from chemconsensus.consensus.states.base import BaseState, ConsensusState, StateContext
+from chemconsensus.consensus.states.arbitration import _dump_plan_record
 
 logger = logging.getLogger(__name__)
 
@@ -15,6 +16,7 @@ def _mark_revision_applied(
     *,
     previous_plan_hash: str,
     revised_plan_hash: str,
+    revised_plan: Any = None,
     operations: list[dict[str, Any]] | None = None,
 ) -> None:
     """Attach the actual revision event to the preceding arbitration round."""
@@ -28,12 +30,14 @@ def _mark_revision_applied(
             "round_issues": [],
             "revision_directives": None,
             "plan_hash": previous_plan_hash,
+            "plan_record": _dump_plan_record(getattr(state_context, "plan", None)),
             "identified_safety_additions": [],
             "unresolved_issues": [],
         }
         trace.append(target)
     target["revision_applied"] = previous_plan_hash != revised_plan_hash
     target["revised_plan_hash"] = revised_plan_hash
+    target["revised_plan_record"] = _dump_plan_record(revised_plan)
     target["revision_target_round"] = int(getattr(state_context, "round_num", 2))
     if operations is not None:
         target["applied_operations"] = list(operations)
@@ -140,6 +144,7 @@ class RevisionState(BaseState):
                     state_context,
                     previous_plan_hash=previous_plan_hash,
                     revised_plan_hash=previous_plan_hash,
+                    revised_plan=None,
                     operations=revision_operations,
                 )
                 result = state_context.decision_result or ConsensusResult(
@@ -230,6 +235,7 @@ class RevisionState(BaseState):
                 state_context,
                 previous_plan_hash=previous_plan_hash,
                 revised_plan_hash=plan_hash,
+                revised_plan=state_context.plan,
                 operations=revision_operations,
             )
 

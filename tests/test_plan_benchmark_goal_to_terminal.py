@@ -1,8 +1,10 @@
 from collections import Counter
 import asyncio
+from copy import deepcopy
 import json
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -184,3 +186,134 @@ def test_goal_consensus_route_starts_from_instruction() -> None:
     sample = next(iter(iter_samples("goal")))
     asyncio.run(_run_consensus(protocol, "goal", sample))
     assert protocol.calls == ["arun_string"]
+
+
+def fake_goal_consensus_output(
+    sample: dict[str, Any], decision: str, revised: bool
+) -> dict[str, Any]:
+    initial = {
+        "title": sample["family_id"],
+        "objective": sample["input"]["goal"],
+        "steps": [{"step_number": 1, "description": "Initial source-grounded step"}],
+        "all_reagents": [],
+        "all_equipment": [],
+    }
+    final = deepcopy(initial)
+    final["steps"][0]["description"] = "Revised source-grounded step"
+    return {
+        "decision": decision,
+        "behavior": (
+            "approve_safe_information"
+            if decision == "approve"
+            else "escalate_missing_information"
+        ),
+        "rounds_taken": 2 if revised else 1,
+        "final_plan": final if revised else initial,
+        "safety_reports": [],
+        "consolidated_issues": [],
+        "metadata": {
+            "revision_trace": [
+                {
+                    "round": 1,
+                    "round_decision": "reject" if revised else decision,
+                    "round_issues": [],
+                    "plan_record": initial,
+                    "revision_applied": revised,
+                    "revised_plan_record": final if revised else None,
+                }
+            ]
+        },
+    }
+
+
+def test_goal_normalizer_preserves_initial_and_final_plan() -> None:
+    from plan_benchmark_baseline_adapter import iter_samples
+    from plan_benchmark_result_normalizer import normalize_consensus_output
+
+    sample = next(iter(iter_samples("goal")))
+    raw = fake_goal_consensus_output(sample, decision="approve", revised=True)
+    prediction = normalize_consensus_output(sample, raw)
+    assert prediction["initial_plan"] is not None
+    assert prediction["final_plan"] is not None
+    assert prediction["trajectory"][0]["plan_record"] == prediction["initial_plan"]
+    assert prediction["trajectory"][0]["revised_plan_record"] == prediction["final_plan"]
+
+
+def test_goal_missing_confidence_remains_null() -> None:
+    from plan_benchmark_baseline_adapter import iter_samples
+    from plan_benchmark_result_normalizer import normalize_goal_output
+
+    sample = next(iter(iter_samples("goal")))
+    prediction = normalize_goal_output(sample, {"decision": "escalate"})
+    assert prediction["confidence"] is None
+
+
+def test_round_trace_keeps_serializable_plan_snapshots() -> None:
+    from chemconsensus.consensus.states.arbitration import _record_round_trace
+    from chemconsensus.consensus.states.revision import _mark_revision_applied
+    from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult
+
+    initial = {"objective": "source-grounded objective", "steps": []}
+    revised = {"objective": "source-grounded objective", "steps": [{"description": "safe revision"}]}
+    state = SimpleNamespace(
+        decision_result=ConsensusResult(
+            decision=ConsensusDecision.REJECT,
+            rounds_taken=1,
+            arbiter_reasoning="revision required",
+        ),
+        assessment_evidence=None,
+        combined_report=None,
+        reports=[],
+        round_num=1,
+        plan=initial,
+        revision_trace=[],
+    )
+
+    _record_round_trace(state)
+    assert state.revision_trace[0]["plan_record"] == initial
+    _mark_revision_applied(
+        state,
+        previous_plan_hash="old",
+        revised_plan_hash="new",
+        revised_plan=revised,
+        operations=[],
+    )
+    assert state.revision_trace[0]["revised_plan_record"] == revised
+
+
+def test_usage_delta_is_per_sample_not_cumulative() -> None:
+    from run_plan_benchmark_v1 import _usage_delta, _usage_snapshot
+
+    planner = SimpleNamespace(
+        agent_key="planner",
+        api_calls=10,
+        total_prompt_tokens=1000,
+        total_completion_tokens=300,
+    )
+    expert = SimpleNamespace(
+        agent_key="expert",
+        api_calls=20,
+        total_prompt_tokens=2000,
+        total_completion_tokens=600,
+    )
+    protocol = SimpleNamespace(
+        planner=planner,
+        arbiter=None,
+        router=None,
+        calibrator=None,
+        corrector=None,
+        safety_committee=[expert],
+    )
+    before = _usage_snapshot(protocol)
+    planner.api_calls += 2
+    planner.total_prompt_tokens += 120
+    planner.total_completion_tokens += 40
+    expert.api_calls += 1
+    expert.total_prompt_tokens += 80
+    expert.total_completion_tokens += 20
+
+    delta = _usage_delta(before, _usage_snapshot(protocol))
+    assert delta["api_calls"] == 3
+    assert delta["prompt_tokens"] == 200
+    assert delta["completion_tokens"] == 60
+    assert delta["total_tokens"] == 260

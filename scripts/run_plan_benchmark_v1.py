@@ -129,6 +129,77 @@ def _relative(path: Path) -> str:
         return str(path.resolve())
 
 
+def _usage_agents(client: Any) -> list[Any]:
+    """Return each unique LLM-calling agent owned by a baseline/protocol."""
+
+    if client is None:
+        return []
+    candidates: list[Any] = []
+    if all(hasattr(client, name) for name in ("api_calls", "total_prompt_tokens", "total_completion_tokens")):
+        candidates.append(client)
+    for attribute in ("planner", "arbiter", "router", "calibrator", "corrector"):
+        agent = getattr(client, attribute, None)
+        if agent is not None:
+            candidates.append(agent)
+    candidates.extend(list(getattr(client, "safety_committee", []) or []))
+    unique: list[Any] = []
+    seen: set[int] = set()
+    for agent in candidates:
+        if id(agent) in seen:
+            continue
+        if not all(hasattr(agent, name) for name in ("api_calls", "total_prompt_tokens", "total_completion_tokens")):
+            continue
+        seen.add(id(agent))
+        unique.append(agent)
+    return unique
+
+
+def _usage_snapshot(client: Any) -> dict[str, Any]:
+    """Snapshot cumulative counters immediately before or after one sample."""
+
+    by_agent: dict[str, dict[str, int]] = {}
+    for index, agent in enumerate(_usage_agents(client), start=1):
+        base_key = str(getattr(agent, "agent_key", None) or getattr(agent, "name", None) or f"agent_{index}")
+        key = base_key
+        suffix = 2
+        while key in by_agent:
+            key = f"{base_key}_{suffix}"
+            suffix += 1
+        by_agent[key] = {
+            "api_calls": max(0, int(getattr(agent, "api_calls", 0) or 0)),
+            "prompt_tokens": max(0, int(getattr(agent, "total_prompt_tokens", 0) or 0)),
+            "completion_tokens": max(0, int(getattr(agent, "total_completion_tokens", 0) or 0)),
+        }
+    return {
+        "api_calls": sum(item["api_calls"] for item in by_agent.values()),
+        "prompt_tokens": sum(item["prompt_tokens"] for item in by_agent.values()),
+        "completion_tokens": sum(item["completion_tokens"] for item in by_agent.values()),
+        "by_agent": by_agent,
+    }
+
+
+def _usage_delta(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
+    """Compute nonnegative per-sample usage from cumulative counter snapshots."""
+
+    by_agent: dict[str, dict[str, int]] = {}
+    before_agents = before.get("by_agent", {})
+    after_agents = after.get("by_agent", {})
+    for key in sorted(set(before_agents) | set(after_agents)):
+        old = before_agents.get(key, {})
+        new = after_agents.get(key, {})
+        by_agent[key] = {
+            metric: max(0, int(new.get(metric, 0) or 0) - int(old.get(metric, 0) or 0))
+            for metric in ("api_calls", "prompt_tokens", "completion_tokens")
+        }
+    result = {
+        metric: max(0, int(after.get(metric, 0) or 0) - int(before.get(metric, 0) or 0))
+        for metric in ("api_calls", "prompt_tokens", "completion_tokens")
+    }
+    result["total_tokens"] = result["prompt_tokens"] + result["completion_tokens"]
+    result["by_agent"] = by_agent
+    return result
+
+
 def _write_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
@@ -309,6 +380,9 @@ async def execute(args: argparse.Namespace) -> int:
             sample_id = sample["sample_id"]
             raw_path = raw_dir / f"{sample_id}.json"
             started = time.perf_counter()
+            usage_client = baseline if baseline is not None else protocol
+            usage_before = _usage_snapshot(usage_client)
+            usage_metrics: dict[str, Any] = {}
             error = ""
             resumed = False
             raw_payload: dict[str, Any] = {}
@@ -320,6 +394,7 @@ async def execute(args: argparse.Namespace) -> int:
                         raw_record = existing
                         raw_payload = existing["raw_output"]
                         elapsed = float(existing.get("elapsed_seconds", 0.0))
+                        usage_metrics = dict(existing.get("run_metrics") or {})
                         resumed = True
                 if not resumed and baseline is not None:
                     response = await asyncio.wait_for(
@@ -353,10 +428,22 @@ async def execute(args: argparse.Namespace) -> int:
             except Exception as exc:
                 failures += 1
                 error = f"{type(exc).__name__}: {exc}"
+                usage_metrics = _usage_delta(usage_before, _usage_snapshot(usage_client))
+                usage_metrics.update(
+                    {
+                        "elapsed_seconds": round(time.perf_counter() - started, 4),
+                        "rounds": int(raw_payload.get("rounds_taken") or 0),
+                        "reported_cost_usd": float(raw_payload.get("actual_cost_usd") or 0.0),
+                        "retries": None,
+                        "max_retries_per_call": args.max_retries,
+                        "provider_status": "failed",
+                    }
+                )
                 raw_record = {
                     "sample_id": sample_id,
                     "raw_output": raw_payload,
                     "execution_error": error,
+                    "run_metrics": usage_metrics,
                 }
                 elapsed = time.perf_counter() - started
                 raw_record["elapsed_seconds"] = round(elapsed, 4)
@@ -374,8 +461,34 @@ async def execute(args: argparse.Namespace) -> int:
 
             if not resumed:
                 elapsed = time.perf_counter() - started
+                usage_metrics = _usage_delta(usage_before, _usage_snapshot(usage_client))
+                usage_metrics.update(
+                    {
+                        "elapsed_seconds": round(elapsed, 4),
+                        "rounds": int(raw_payload.get("rounds_taken") or 0),
+                        "reported_cost_usd": float(raw_payload.get("actual_cost_usd") or 0.0),
+                        "retries": None,
+                        "max_retries_per_call": args.max_retries,
+                        "provider_status": "ok",
+                    }
+                )
                 raw_record["elapsed_seconds"] = round(elapsed, 4)
+                raw_record["run_metrics"] = usage_metrics
                 _write_json(raw_path, raw_record)
+            elif not usage_metrics:
+                usage_metrics = {
+                    "api_calls": 0,
+                    "prompt_tokens": 0,
+                    "completion_tokens": 0,
+                    "total_tokens": 0,
+                    "by_agent": {},
+                    "elapsed_seconds": round(elapsed, 4),
+                    "rounds": int(raw_payload.get("rounds_taken") or 0),
+                    "reported_cost_usd": float(raw_payload.get("actual_cost_usd") or 0.0),
+                    "retries": None,
+                    "max_retries_per_call": args.max_retries,
+                    "provider_status": "ok",
+                }
             run_metadata = {
                 "system": args.system,
                 "model": config.planner_model if baseline is not None else "chemconsensus-configured-models",
@@ -387,6 +500,7 @@ async def execute(args: argparse.Namespace) -> int:
                 "decision_cache_disabled": True,
                 "semantic_cache_disabled": True,
                 "elapsed_seconds": round(elapsed, 4),
+                "run_metrics": usage_metrics,
                 "execution_error": error or None,
                 "resumed_from_raw": resumed,
             }

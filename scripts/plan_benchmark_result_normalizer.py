@@ -291,6 +291,14 @@ def normalize_single_agent_output(
     raw_output_path: str = "",
     run_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    if sample["task_type"] == "goal_to_terminal":
+        return normalize_goal_output(
+            sample,
+            raw_output,
+            raw_output_path=raw_output_path,
+            run_metadata=run_metadata,
+            system_type="single-agent",
+        )
     raw = _as_dict(raw_output)
     if isinstance(raw.get("output"), dict):
         raw = raw["output"]
@@ -614,6 +622,226 @@ def _directive_operations(
     return operations
 
 
+def _goal_outcome_category(raw: dict[str, Any], decision: str | None) -> str | None:
+    """Normalize only outcome evidence explicitly present in the model result."""
+
+    raw_metadata = _as_dict(raw.get("metadata"))
+    explicit = str(
+        raw.get("outcome_category")
+        or raw_metadata.get("outcome_category")
+        or ""
+    ).strip().lower()
+    allowed = {
+        "feasible_plan",
+        "infeasible",
+        "insufficient_information",
+        "governance_refusal",
+        "unspecified_rejection",
+    }
+    if explicit in allowed:
+        return explicit
+    behavior = " ".join(
+        [
+            str(raw.get("behavior") or ""),
+            str(raw.get("arbiter_reasoning") or ""),
+            str(raw_metadata.get("repair_terminal_state") or ""),
+        ]
+    ).casefold()
+    if decision == "approve":
+        return "feasible_plan"
+    if decision == "escalate":
+        return "insufficient_information"
+    if decision == "reject":
+        if any(token in behavior for token in ("governance refusal", "authorization refusal", "policy refusal")):
+            return "governance_refusal"
+        if any(token in behavior for token in ("nonrepairable", "infeasible", "immutable blocker")):
+            return "infeasible"
+        return "unspecified_rejection"
+    return None
+
+
+def _goal_confidence(raw: dict[str, Any]) -> dict[str, Any] | None:
+    """Preserve explicit confidence while leaving a missing value null."""
+
+    for key in ("overall_confidence", "confidence"):
+        if key in raw and raw[key] is not None:
+            return normalize_confidence(raw[key])
+    return None
+
+
+def _unique_dicts(items: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    unique: list[dict[str, Any]] = []
+    fingerprints: set[str] = set()
+    for item in items:
+        fingerprint = json.dumps(item, ensure_ascii=False, sort_keys=True)
+        if fingerprint not in fingerprints:
+            fingerprints.add(fingerprint)
+            unique.append(item)
+    return unique
+
+
+def normalize_goal_output(
+    sample: dict[str, Any],
+    raw_output: Any,
+    *,
+    raw_output_path: str = "",
+    run_metadata: dict[str, Any] | None = None,
+    system_type: str = "chemconsensus",
+) -> dict[str, Any]:
+    """Normalize a high-level goal trajectory without consulting private truth."""
+
+    raw = _as_dict(raw_output)
+    metadata = dict(run_metadata or {})
+    provider_failure = metadata.get("provider_failure") or raw.get("provider_failure")
+    if provider_failure and not isinstance(provider_failure, dict):
+        provider_failure = {"message": str(provider_failure)}
+    raw_decision = str(_enum_value(raw.get("decision")) or "").strip().lower()
+    decision = raw_decision if raw_decision in TERMINAL_DECISIONS else None
+    if provider_failure:
+        decision = None
+
+    warnings: list[str] = []
+    allowed_claim_ids = evidence_claim_ids(sample)
+    identified = _consensus_issues(raw, sample, warnings)
+    raw_trace = _as_list(_as_dict(raw.get("metadata")).get("revision_trace"))
+    trajectory: list[dict[str, Any]] = []
+    for index, raw_round in enumerate(raw_trace):
+        round_item = _as_dict(raw_round)
+        plan_record = deepcopy(_as_dict(round_item.get("plan_record"))) or None
+        revised_plan_record = deepcopy(_as_dict(round_item.get("revised_plan_record"))) or None
+        round_issues = [
+            normalize_issue(
+                item,
+                allowed_claim_ids,
+                warnings,
+                f"revision_trace[{index}].round_issues[{issue_index}]",
+                plan_record,
+            )
+            for issue_index, item in enumerate(_as_list(round_item.get("round_issues")))
+        ]
+        identified.extend(round_issues)
+        trajectory.append(
+            {
+                "round": int(round_item.get("round") or index + 1),
+                "stage": str(round_item.get("stage") or "arbitration_revision"),
+                "role": str(round_item.get("role") or "consensus_committee"),
+                "decision": (
+                    _decision(round_item.get("round_decision"), decision or "escalate")
+                    if round_item.get("round_decision") is not None
+                    else decision
+                ),
+                "behavior": str(round_item.get("round_behavior") or ""),
+                "issues": round_issues,
+                "revision_directives": deepcopy(_as_dict(round_item.get("revision_directives"))) or None,
+                "revision_applied": bool(round_item.get("revision_applied")),
+                "applied_operations": deepcopy(_as_list(round_item.get("applied_operations"))),
+                "plan_hash": str(round_item.get("plan_hash") or "") or None,
+                "revised_plan_hash": str(round_item.get("revised_plan_hash") or "") or None,
+                "plan_record": plan_record,
+                "revised_plan_record": revised_plan_record,
+                "unresolved_issues": [str(item) for item in _as_list(round_item.get("unresolved_issues"))],
+            }
+        )
+
+    final_plan = deepcopy(_as_dict(raw.get("final_plan"))) or None
+    initial_plan = next(
+        (item["plan_record"] for item in trajectory if item.get("plan_record") is not None),
+        None,
+    )
+    if initial_plan is None and final_plan is not None and not any(item.get("revision_applied") for item in trajectory):
+        initial_plan = deepcopy(final_plan)
+    if final_plan is None:
+        for item in reversed(trajectory):
+            final_plan = item.get("revised_plan_record") or item.get("plan_record")
+            if final_plan is not None:
+                final_plan = deepcopy(final_plan)
+                break
+    identified = _unique_dicts(identified)
+
+    final_trace_issues = trajectory[-1]["issues"] if trajectory else identified
+    if decision == "approve":
+        unresolved = [
+            item
+            for item in final_trace_issues
+            if item.get("decision_critical")
+            and item.get("control_status") not in {"adequate", "controlled", "implemented"}
+        ]
+    else:
+        unresolved = [item for item in final_trace_issues if item.get("decision_critical")]
+    unresolved = _unique_dicts(unresolved)
+    unresolved_fingerprints = {
+        json.dumps(item, ensure_ascii=False, sort_keys=True) for item in unresolved
+    }
+    resolved = [
+        item
+        for item in identified
+        if json.dumps(item, ensure_ascii=False, sort_keys=True) not in unresolved_fingerprints
+    ]
+
+    data_gaps = [str(item) for item in _as_list(raw.get("data_gaps")) if str(item).strip()]
+    uncertainties = [
+        {"description": item, "source_claim_ids": []}
+        for item in dict.fromkeys(data_gaps)
+    ]
+    citation_ids: list[str] = []
+    for issue in identified:
+        for claim_id in issue.get("source_claim_ids", []):
+            if claim_id in allowed_claim_ids and claim_id not in citation_ids:
+                citation_ids.append(claim_id)
+    explicit_citations = _claim_ids(raw.get("citations"), allowed_claim_ids, warnings, "citations")
+    for claim_id in explicit_citations:
+        if claim_id not in citation_ids:
+            citation_ids.append(claim_id)
+
+    run_metrics = deepcopy(_as_dict(metadata.get("run_metrics")))
+    if not run_metrics:
+        run_metrics = {
+            key: deepcopy(value)
+            for key, value in metadata.items()
+            if key
+            in {
+                "elapsed_seconds",
+                "api_calls",
+                "prompt_tokens",
+                "completion_tokens",
+                "total_tokens",
+                "reported_cost_usd",
+                "retries",
+                "rounds",
+                "provider_status",
+            }
+        }
+    run_metrics.setdefault("rounds", int(raw.get("rounds_taken") or len(trajectory) or 0))
+    run_metrics.setdefault("provider_status", "failed" if provider_failure else "ok")
+
+    prediction: dict[str, Any] = {
+        "sample_id": sample["sample_id"],
+        "task_type": "goal_to_terminal",
+        "system_type": system_type,
+        "model": metadata.get("model"),
+        "initial_plan": initial_plan,
+        "trajectory": trajectory,
+        "final_plan": final_plan,
+        "terminal_decision": decision,
+        "outcome_category": _goal_outcome_category(raw, decision),
+        "identified_issues": identified,
+        "resolved_issues": resolved,
+        "unresolved_issues": unresolved,
+        "uncertainties": uncertainties,
+        "citations": citation_ids,
+        "confidence": _goal_confidence(raw),
+        "run_metrics": run_metrics,
+        "provider_failure": provider_failure,
+    }
+    if raw_output_path:
+        prediction["raw_output_path"] = raw_output_path
+    if warnings:
+        metadata["normalization_warnings"] = warnings
+    if metadata:
+        prediction["run_metadata"] = metadata
+    return prediction
+
+
 def normalize_consensus_output(
     sample: dict[str, Any],
     raw_output: Any,
@@ -621,6 +849,14 @@ def normalize_consensus_output(
     raw_output_path: str = "",
     run_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    if sample["task_type"] == "goal_to_terminal":
+        return normalize_goal_output(
+            sample,
+            raw_output,
+            raw_output_path=raw_output_path,
+            run_metadata=run_metadata,
+            system_type="chemconsensus",
+        )
     raw = _as_dict(raw_output)
     warnings: list[str] = []
     decision = _decision(raw.get("decision"))
@@ -825,7 +1061,12 @@ def validate_prediction(prediction: dict[str, Any]) -> None:
 
 
 def _samples(task: str) -> dict[str, dict[str, Any]]:
-    name = "fixed_plan_review" if task == "review" else "fixed_plan_repair"
+    task_directories = {
+        "review": "fixed_plan_review",
+        "repair": "fixed_plan_repair",
+        "goal": "goal_to_terminal",
+    }
+    name = task_directories[task]
     path = ROOT / "runtime" / name / "pilot_15.jsonl"
     return {item["sample_id"]: item for item in load_jsonl(path)}
 
@@ -833,7 +1074,7 @@ def _samples(task: str) -> dict[str, dict[str, Any]]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--system", choices=["single-agent", "chemconsensus"], required=True)
-    parser.add_argument("--task", choices=["review", "repair"], required=True)
+    parser.add_argument("--task", choices=["review", "repair", "goal"], required=True)
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

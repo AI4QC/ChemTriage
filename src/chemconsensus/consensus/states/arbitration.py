@@ -2,6 +2,7 @@
 
 import hashlib
 import logging
+from copy import deepcopy
 from typing import Any
 
 from chemconsensus.models.schemas import ConsensusDecision, RiskLevel
@@ -37,6 +38,19 @@ def _dump_directives(directives: Any) -> dict[str, Any] | None:
     if hasattr(directives, "model_dump"):
         return directives.model_dump()
     return dict(directives) if isinstance(directives, dict) else {"raw": str(directives)}
+
+
+def _dump_plan_record(plan: Any) -> dict[str, Any] | None:
+    """Return a detached JSON-serializable plan snapshot for round audit."""
+
+    if plan is None:
+        return None
+    if hasattr(plan, "model_dump"):
+        try:
+            return deepcopy(plan.model_dump(mode="json", exclude={"raw_response"}))
+        except TypeError:
+            return deepcopy(plan.model_dump())
+    return deepcopy(plan) if isinstance(plan, dict) else None
 
 
 def _round_issues(reports: list[Any]) -> list[dict[str, Any]]:
@@ -101,6 +115,7 @@ def _record_round_trace(state_context: StateContext) -> None:
         "round_issues": issues,
         "revision_directives": directives,
         "plan_hash": _plan_hash(getattr(state_context, "plan", None)),
+        "plan_record": _dump_plan_record(getattr(state_context, "plan", None)),
         "revision_applied": False,
         "identified_safety_additions": additions,
         "unresolved_issues": [item["description"] for item in issues if item["description"]],
