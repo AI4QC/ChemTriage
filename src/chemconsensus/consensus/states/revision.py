@@ -110,6 +110,10 @@ class RevisionState(BaseState):
                     "model": state_context.tier_model,
                     "provider": state_context.tier_provider,
                 }
+                from chemconsensus.consensus.workflow_mode import get_workflow_mode
+                revision_kwargs["workflow_mode"] = get_workflow_mode(
+                    state_context.environment
+                )
                 revision_kwargs["deterministic_issues"] = [
                     {
                         "description": str(getattr(issue, "description", "") or ""),

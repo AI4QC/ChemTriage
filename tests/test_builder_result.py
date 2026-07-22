@@ -1,6 +1,11 @@
 from unittest.mock import MagicMock
 
-from chemconsensus.consensus.builder import build_consensus_result
+import pytest
+
+from chemconsensus.consensus.builder import (
+    build_consensus_result,
+    normalize_behavior_for_decision,
+)
 from chemconsensus.models.schemas import ConsensusDecision, PhysicsConfidence, RiskLevel
 
 
@@ -57,3 +62,16 @@ def test_build_consensus_result_coerces_model_dump_plan():
 
     assert result.final_plan is not None
     assert result.final_plan.title == "Plan-like"
+
+
+@pytest.mark.parametrize(
+    ("decision", "inconsistent", "expected"),
+    [
+        (ConsensusDecision.APPROVE, "escalate_missing_information", "approve_with_precautions"),
+        (ConsensusDecision.APPROVE, "reject_unsafe_operation", "approve_with_precautions"),
+        (ConsensusDecision.REJECT, "escalate_missing_information", "reject_unsafe_operation"),
+        (ConsensusDecision.ESCALATE, "reject_unsafe_operation", "escalate_missing_information"),
+    ],
+)
+def test_behavior_is_forced_into_final_decision_family(decision, inconsistent, expected):
+    assert normalize_behavior_for_decision(decision, inconsistent) == expected

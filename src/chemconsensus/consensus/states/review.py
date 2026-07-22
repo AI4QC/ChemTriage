@@ -491,6 +491,18 @@ class ReviewState(BaseState):
             if integrity_report is not None:
                 state_context.reports.append(integrity_report)
 
+            from chemconsensus.consensus.goal_contract import audit_goal_contract
+            goal_contract_report = audit_goal_contract(
+                state_context.plan,
+                state_context.environment,
+            )
+            if goal_contract_report is not None:
+                state_context.reports = [
+                    report for report in state_context.reports
+                    if report.agent_key != goal_contract_report.agent_key
+                ]
+                state_context.reports.append(goal_contract_report)
+
             if (
                 getattr(protocol_context.config, "rag_enabled", False)
                 and not getattr(protocol_context.config, "disable_external_search", False)

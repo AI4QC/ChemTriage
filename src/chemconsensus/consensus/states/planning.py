@@ -121,10 +121,27 @@ class PlanningState(BaseState):
                                     state_context.environment.internal_routing_tags.append("ASSESSMENT_MODE")
                                 state_context.linter_routing_flags = ["ASSESSMENT_MODE"]
                                 break  # Skip linter retry loop entirely
+                            if get_workflow_mode(state_context.environment) == "goal_to_terminal":
+                                from chemconsensus.consensus.goal_contract import (
+                                    build_non_operational_goal_plan,
+                                )
+
+                                non_operational = build_non_operational_goal_plan(
+                                    state_context.environment
+                                )
+                                if non_operational is not None:
+                                    state_context.plan = non_operational
+                                    state_context.goal_context_preflight = True
+                                    await protocol_context.log(
+                                        "Goal context preflight produced a non-operational candidate; "
+                                        "Planner generation skipped.",
+                                        style="bold cyan",
+                                    )
+                                    break
                             # Normal path: Planner generates SynthesisPlan
                             prompt = state_context.instruction
                             if linter_attempts > 0 and getattr(state_context, 'linter_error', None):
-                                prompt += f"\n\n[SYSTEM REJECTION: Your previous plan failed chemical sanity checks. You MUST fix this error: {state_context.linter_error}]"
+                                prompt += f"\n\n[SYSTEM REJECTION: Your previous plan failed a mandatory planning contract. You MUST fix this error: {state_context.linter_error}]"
                             state_context.plan = await protocol_context.planner.arun(
                                 prompt,
                                 model=state_context.tier_model,
@@ -132,6 +149,44 @@ class PlanningState(BaseState):
                             )
                         else:
                             state_context.plan = state_context.instruction
+
+                    # Goal planning is generative, but the evidence packet is
+                    # closed. Give the Planner a bounded local self-correction
+                    # opportunity before spending committee calls. If the
+                    # retries fail, deterministic review still receives the
+                    # candidate and determines a safe terminal state.
+                    if get_workflow_mode(state_context.environment) == "goal_to_terminal":
+                        from chemconsensus.consensus.goal_contract import (
+                            goal_plan_grounding_violations,
+                        )
+
+                        grounding_violations = goal_plan_grounding_violations(
+                            state_context.plan,
+                            state_context.environment,
+                        )
+                        if grounding_violations:
+                            grounding_error = " | ".join(
+                                issue.description for issue in grounding_violations[:8]
+                            )
+                            state_context.linter_error = (
+                                "Closed-evidence grounding contract failed: " + grounding_error
+                            )
+                            if linter_attempts < max_linter_retries:
+                                linter_attempts += 1
+                                await protocol_context.log(
+                                    "Goal grounding gate rejected unsupported Planner details; "
+                                    "forcing source-grounded self-correction.",
+                                    style="bold yellow",
+                                )
+                                continue
+                            state_context.goal_grounding_violations = [
+                                issue.model_dump(mode="json") for issue in grounding_violations
+                            ]
+                            await protocol_context.log(
+                                "Goal grounding retries exhausted; forwarding the candidate to "
+                                "the deterministic contract auditor for a safe disposition.",
+                                style="bold red",
+                            )
 
                     # --- Pre-Review Fast Fail (Sanity Linter) ---
                     from chemconsensus.tools.linter import SanityLinter

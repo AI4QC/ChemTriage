@@ -83,6 +83,30 @@ def runtime_domain_tags(environment: Any) -> set[str]:
             if key in EVALUATOR_SCENARIO_KEYS or value is None or value == "":
                 continue
             tags.add(f"{key}:{value}")
+        context = conditions.get("benchmark_context_record")
+        if isinstance(context, dict):
+            domain = context.get("domain")
+            if domain:
+                tags.add(f"context_domain:{domain}")
+            for hazard in context.get("known_hazards", []) or []:
+                if hazard:
+                    tags.add(f"known_hazard:{hazard}")
+            for resource in context.get("resources", []) or []:
+                if not isinstance(resource, dict):
+                    continue
+                resource_id = resource.get("resource_id")
+                evidence_state = resource.get("evidence_state")
+                if resource_id and evidence_state:
+                    tags.add(f"resource_state:{resource_id}:{evidence_state}")
+        for constraint in conditions.get("benchmark_constraints", []) or []:
+            if not isinstance(constraint, dict):
+                continue
+            origin = constraint.get("origin")
+            mutability = constraint.get("mutability")
+            if origin:
+                tags.add(f"constraint_origin:{origin}")
+            if mutability:
+                tags.add(f"constraint_mutability:{mutability}")
     return tags
 
 

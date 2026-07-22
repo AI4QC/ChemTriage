@@ -125,6 +125,30 @@ def _claim_ids(
     return clean
 
 
+def _claim_ids_returned_in_payload(
+    payload: Any,
+    allowed_claim_ids: set[str],
+) -> list[str]:
+    """Extract exact closed-packet claim IDs that the model returned in plan text."""
+
+    found: list[str] = []
+
+    def visit(value: Any) -> None:
+        if isinstance(value, str):
+            for claim_id in sorted(allowed_claim_ids):
+                if claim_id in value and claim_id not in found:
+                    found.append(claim_id)
+        elif isinstance(value, dict):
+            for child in value.values():
+                visit(child)
+        elif isinstance(value, (list, tuple)):
+            for child in value:
+                visit(child)
+
+    visit(payload)
+    return found
+
+
 def normalize_issue(
     raw: Any,
     allowed_claim_ids: set[str],
@@ -790,6 +814,12 @@ def normalize_goal_output(
                 citation_ids.append(claim_id)
     explicit_citations = _claim_ids(raw.get("citations"), allowed_claim_ids, warnings, "citations")
     for claim_id in explicit_citations:
+        if claim_id not in citation_ids:
+            citation_ids.append(claim_id)
+    for claim_id in _claim_ids_returned_in_payload(
+        [initial_plan, final_plan, trajectory],
+        allowed_claim_ids,
+    ):
         if claim_id not in citation_ids:
             citation_ids.append(claim_id)
 

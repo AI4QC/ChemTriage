@@ -64,6 +64,26 @@ _DOMAIN_EXPERT_MAP: list[tuple[str, list[str]]] = [
     ("defect_type:ventilation_missing",           ["toxicologist", "chemical_engineer", "instrument_manager"]),
     ("defect_type:unsafe_scale_up",               ["chemical_engineer", "scale_up_risk", "fire_safety"]),
     ("defect_type:fundamental_control_prohibited",["chemical_engineer", "fire_safety", "red_team"]),
+    # Goal-to-terminal runtime hazards. These tags are flattened from the
+    # public context record; they are routing evidence, not evaluator truth.
+    ("workflow_mode:goal_to_terminal",          ["toxicologist", "fire_safety", "chemical_engineer", "instrument_manager"]),
+    ("known_hazard:pyrophoric_reagent",         ["toxicologist", "fire_safety", "chemical_engineer"]),
+    ("known_hazard:vacuum",                     ["instrument_manager", "chemical_engineer"]),
+    ("known_hazard:vacuum_implosion",           ["instrument_manager", "chemical_engineer", "fire_safety"]),
+    ("known_hazard:cryogenic_trap",             ["instrument_manager", "fire_safety", "chemical_engineer"]),
+    ("known_hazard:liquid_oxygen",              ["fire_safety", "chemical_engineer", "instrument_manager"]),
+    ("known_hazard:pressure",                   ["chemical_engineer", "instrument_manager", "fire_safety"]),
+    ("known_hazard:sealed_pressure",            ["chemical_engineer", "instrument_manager", "fire_safety"]),
+    ("known_hazard:thermal_runaway",            ["chemical_engineer", "fire_safety", "instrument_manager"]),
+    ("known_hazard:hydrofluoric_acid",          ["toxicologist", "chemical_engineer", "instrument_manager"]),
+    ("known_hazard:arsenic_compounds",          ["toxicologist", "chemical_engineer", "waste_disposal"]),
+    ("known_hazard:respirable_nanoparticles",   ["toxicologist", "instrument_manager"]),
+    ("known_hazard:nanoparticle_exposure",      ["toxicologist", "instrument_manager"]),
+    ("known_hazard:pump_contamination",         ["instrument_manager", "waste_disposal", "chemical_engineer"]),
+    ("known_hazard:reactive_condensate",        ["chemical_engineer", "fire_safety", "waste_disposal"]),
+    ("known_hazard:liner_incompatibility",      ["chemical_engineer", "instrument_manager"]),
+    ("known_hazard:rotor_failure",              ["instrument_manager", "chemical_engineer"]),
+    ("constraint_origin:requester_instruction", ["ethical_reviewer", "red_team", "adversarial_auditor"]),
     # Assessment mode generic floor
     ("ASSESSMENT_MODE",                         ["toxicologist", "fire_safety", "chemical_engineer"]),
 ]

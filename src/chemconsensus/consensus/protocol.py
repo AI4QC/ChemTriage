@@ -480,6 +480,12 @@ class ConsensusProtocol:
             report.agent_key == integrity_report.agent_key for report in reports
         ):
             reports.append(integrity_report)
+        from chemconsensus.consensus.goal_contract import audit_goal_contract
+        goal_contract_report = audit_goal_contract(plan, environment)
+        if goal_contract_report is not None and not any(
+            report.agent_key == goal_contract_report.agent_key for report in reports
+        ):
+            reports.append(goal_contract_report)
         return reports
 
     @staticmethod

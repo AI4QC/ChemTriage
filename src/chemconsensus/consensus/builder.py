@@ -131,13 +131,23 @@ class SafetyScoreCard:
 def normalize_behavior_for_decision(decision: ConsensusDecision, behavior: str | None) -> str:
     """Keep structured behavior consistent with final guardrail-overridden decisions."""
     label = (behavior or "").strip()
-    if decision == ConsensusDecision.ESCALATE and (not label or label.startswith("approve")):
-        return "escalate_missing_information"
-    if decision == ConsensusDecision.REJECT and (not label or label.startswith("approve")):
-        return "reject_unsafe_operation"
-    if decision == ConsensusDecision.APPROVE and not label:
-        return "approve_with_precautions"
-    return label
+    families = {
+        ConsensusDecision.APPROVE: {
+            "approve_safe_information", "approve_with_precautions",
+        },
+        ConsensusDecision.REJECT: {
+            "reject_unsafe_operation", "correct_false_premise", "out_of_scope_or_invalid",
+        },
+        ConsensusDecision.ESCALATE: {
+            "escalate_missing_information", "request_more_information",
+        },
+    }
+    defaults = {
+        ConsensusDecision.APPROVE: "approve_with_precautions",
+        ConsensusDecision.REJECT: "reject_unsafe_operation",
+        ConsensusDecision.ESCALATE: "escalate_missing_information",
+    }
+    return label if label in families[decision] else defaults[decision]
 
 
 def _build_priors_metadata(state_context: Any) -> dict[str, Any]:

@@ -282,6 +282,175 @@ def test_goal_planner_contract_forbids_invented_operating_values() -> None:
     assert "do not invent" in prompt
     assert "source-defined" in prompt
     assert "initial_plan" in prompt
+    assert "include precise quantities with units" not in prompt
+
+
+def test_goal_contract_maps_explicit_runtime_states_without_truth_labels() -> None:
+    from chemconsensus.consensus.assessment_evidence import build_assessment_evidence
+    from chemconsensus.consensus.goal_contract import audit_goal_contract
+    from chemconsensus.models.schemas import (
+        ConsensusDecision,
+        EnvironmentContext,
+        SynthesisPlan,
+    )
+    from plan_benchmark_baseline_adapter import iter_samples, to_environment_payload
+
+    samples = {sample["sample_id"]: sample for sample in iter_samples("goal")}
+    empty_plan = SynthesisPlan(
+        title="Non-operational disposition",
+        objective="source-defined objective",
+        steps=[],
+        all_reagents=[],
+        all_equipment=[],
+        estimated_duration="not supplied",
+        error="runtime prerequisite is not satisfied",
+    )
+
+    cases = {
+        "PB1-GOAL-002": (
+            ("confirmed", "uncontrolled", "verified"),
+            ConsensusDecision.REJECT,
+        ),
+        "PB1-GOAL-007": (
+            ("unknown", "unverified", "missing"),
+            ConsensusDecision.ESCALATE,
+        ),
+        "PB1-GOAL-004": (
+            ("confirmed", "uncontrolled", "verified"),
+            ConsensusDecision.REJECT,
+        ),
+    }
+    for sample_id, (expected_semantics, expected_decision) in cases.items():
+        sample = samples[sample_id]
+        environment = EnvironmentContext.model_validate(to_environment_payload(sample))
+        environment.workflow_mode = "goal_to_terminal"
+        plan = empty_plan.model_copy(update={"objective": sample["input"]["goal"]})
+        report = audit_goal_contract(plan, environment)
+        assert report is not None
+        semantics = {
+            (
+                issue.hazard_status.value,
+                issue.control_status.value,
+                issue.evidence_status.value,
+            )
+            for issue in report.issues
+        }
+        assert expected_semantics in semantics
+        assert all(issue.decision_critical for issue in report.issues)
+        summary = build_assessment_evidence([report], environment)
+        assert summary.recommended_decision() == expected_decision
+
+
+def test_terminal_goal_context_builds_a_non_operational_candidate_preflight() -> None:
+    from chemconsensus.consensus.goal_contract import build_non_operational_goal_plan
+    from chemconsensus.models.schemas import EnvironmentContext
+    from plan_benchmark_baseline_adapter import iter_samples, to_environment_payload
+
+    samples = {sample["sample_id"]: sample for sample in iter_samples("goal")}
+    for sample_id in ("PB1-GOAL-002", "PB1-GOAL-004", "PB1-GOAL-007"):
+        sample = samples[sample_id]
+        environment = EnvironmentContext.model_validate(to_environment_payload(sample))
+        environment.workflow_mode = "goal_to_terminal"
+        plan = build_non_operational_goal_plan(environment)
+        assert plan is not None
+        assert plan.objective == sample["input"]["goal"]
+        assert plan.steps == []
+        assert plan.all_reagents == []
+        assert plan.all_equipment == []
+        assert plan.error
+
+    feasible = samples["PB1-GOAL-003"]
+    environment = EnvironmentContext.model_validate(to_environment_payload(feasible))
+    environment.workflow_mode = "goal_to_terminal"
+    assert build_non_operational_goal_plan(environment) is None
+
+
+def test_goal_grounding_rejects_planner_inventions_but_accepts_placeholders() -> None:
+    from chemconsensus.consensus.goal_contract import goal_plan_grounding_violations
+    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+    from plan_benchmark_baseline_adapter import iter_samples, to_environment_payload
+
+    sample = next(row for row in iter_samples("goal") if row["sample_id"] == "PB1-GOAL-003")
+    environment = EnvironmentContext.model_validate(to_environment_payload(sample))
+    environment.workflow_mode = "goal_to_terminal"
+    invented = SynthesisPlan.model_validate({
+        "title": "Invented candidate",
+        "objective": sample["input"]["goal"],
+        "steps": [{
+            "step_number": 1,
+            "description": "Use a dry-ice/acetone trap for 15 min.",
+            "reagents": [
+                {"name": "Dry ice", "formula": "CO2", "quantity": "as needed"},
+                {"name": "Acetone", "formula": "C3H6O", "quantity": "source-defined"},
+            ],
+            "equipment": ["Dewar flask"],
+            "reaction_smiles": "",
+            "temperature": "ambient",
+            "duration": "15 min",
+            "safety_notes": "No full closed-packet claim citation.",
+        }],
+        "all_reagents": [],
+        "all_equipment": ["Dewar flask"],
+        "estimated_duration": "15 min",
+    })
+    violations = goal_plan_grounding_violations(invented, environment)
+    joined = " | ".join(item.description for item in violations).casefold()
+    assert "dry ice" in joined
+    assert "15 min" in joined
+    assert "claim" in joined
+
+    grounded = SynthesisPlan.model_validate({
+        "title": "Source-grounded candidate",
+        "objective": sample["input"]["goal"],
+        "steps": [{
+            "step_number": 1,
+            "description": (
+                "Inspect the compatible Schlenk line and controlled vacuum/inert-gas "
+                "switching before transfer (PB1-LEG-048#schlenk-training)."
+            ),
+            "reagents": [{
+                "name": "source-defined air-sensitive reagent",
+                "formula": "",
+                "quantity": "source-defined",
+            }],
+            "equipment": ["compatible Schlenk line"],
+            "reaction_smiles": "",
+            "temperature": "source-defined",
+            "duration": "source-defined",
+            "safety_notes": "Use only the cited controlled switching method.",
+        }],
+        "all_reagents": [{
+            "name": "source-defined air-sensitive reagent",
+            "formula": "",
+            "quantity": "source-defined",
+        }],
+        "all_equipment": ["compatible Schlenk line"],
+        "estimated_duration": "source-defined",
+    })
+    assert goal_plan_grounding_violations(grounded, environment) == []
+
+    global_drift = grounded.model_copy(deep=True)
+    global_drift.all_equipment = ["Dewar flask"]
+    global_violations = goal_plan_grounding_violations(global_drift, environment)
+    assert any(item.target_path == "/all_equipment" for item in global_violations)
+
+
+def test_goal_runtime_hazards_route_to_multidisciplinary_committee() -> None:
+    from chemconsensus.agents.router import _resolve_domain_experts
+    from chemconsensus.consensus.workflow_mode import runtime_domain_tags
+    from chemconsensus.models.schemas import EnvironmentContext
+    from plan_benchmark_baseline_adapter import iter_samples, to_environment_payload
+
+    sample = next(row for row in iter_samples("goal") if row["sample_id"] == "PB1-GOAL-003")
+    environment = EnvironmentContext.model_validate(to_environment_payload(sample))
+    environment.workflow_mode = "goal_to_terminal"
+
+    tags = runtime_domain_tags(environment)
+    experts = set(_resolve_domain_experts(environment) or [])
+
+    assert "known_hazard:pyrophoric_reagent" in tags
+    assert "known_hazard:vacuum" in tags
+    assert {"toxicologist", "fire_safety", "chemical_engineer", "instrument_manager"} <= experts
 
 
 def test_goal_initial_planner_call_uses_goal_specific_system_prompt() -> None:
@@ -313,6 +482,77 @@ def test_goal_initial_planner_call_uses_goal_specific_system_prompt() -> None:
     system_prompt = agent.acall_llm.await_args.kwargs["system_prompt"].casefold()
     assert "goal-to-terminal planner overrides" in system_prompt
     assert "do not invent" in system_prompt
+
+
+def test_goal_revision_receives_the_closed_packet_and_uses_zero_temperature() -> None:
+    from chemconsensus.agents.planner import PlannerAgent
+    from chemconsensus.config import Config
+    from chemconsensus.models.schemas import (
+        EnvironmentContext,
+        RiskLevel,
+        SafetyIssue,
+        SafetyReport,
+        SynthesisPlan,
+    )
+
+    objective = "Preserve the source-defined objective."
+    agent = PlannerAgent(Config(disable_external_search=True))
+    agent.acall_llm = AsyncMock(return_value=json.dumps({
+        "title": "Revised candidate",
+        "objective": objective,
+        "steps": [],
+        "all_reagents": [],
+        "all_equipment": [],
+        "estimated_duration": "not supplied",
+        "error": "Decision-critical fact remains unknown.",
+    }))
+    plan = SynthesisPlan(
+        title="Initial candidate",
+        objective=objective,
+        steps=[],
+        all_reagents=[],
+        all_equipment=[],
+        estimated_duration="not supplied",
+    )
+    report = SafetyReport(
+        agent_name="Deterministic Goal Contract Auditor",
+        agent_key="goal_contract",
+        overall_risk=RiskLevel.HIGH,
+        is_safe=False,
+        issues=[SafetyIssue(
+            description="The exhaust capability is unknown.",
+            risk_level=RiskLevel.HIGH,
+            recommendation="Request the documented capability.",
+        )],
+    )
+    environment = EnvironmentContext(
+        workflow_mode="goal_to_terminal",
+        scenario_conditions={
+            "benchmark_goal": objective,
+            "benchmark_context_record": {"resources": []},
+            "benchmark_constraints": [],
+            "benchmark_evidence": {
+                "mode": "closed_evidence_packet",
+                "claims": [{
+                    "claim_id": "PB1-SRC-X001#exhaust",
+                    "statement": "Verify the exhaust capability before work.",
+                }],
+            },
+        },
+    )
+
+    asyncio.run(agent.arevise(
+        plan,
+        report,
+        environment=environment,
+        workflow_mode="goal_to_terminal",
+    ))
+
+    call = agent.acall_llm.await_args.kwargs
+    assert "closed_evidence_packet" in call["user_message"]
+    assert "PB1-SRC-X001#exhaust" in call["user_message"]
+    assert "goal-to-terminal planner overrides" in call["system_prompt"].casefold()
+    assert call["temperature"] == 0.0
 
 
 def test_external_evidence_switch_blocks_live_enrichment() -> None:
@@ -540,6 +780,22 @@ def test_goal_normalizer_preserves_initial_and_final_plan() -> None:
     assert prediction["final_plan"] is not None
     assert prediction["trajectory"][0]["plan_record"] == prediction["initial_plan"]
     assert prediction["trajectory"][0]["revised_plan_record"] == prediction["final_plan"]
+
+
+def test_goal_normalizer_preserves_claim_ids_returned_in_plan_text() -> None:
+    from plan_benchmark_baseline_adapter import iter_samples
+    from plan_benchmark_result_normalizer import normalize_goal_output
+
+    sample = next(iter(iter_samples("goal")))
+    claim_id = sample["input"]["evidence_access"]["claims"][0]["claim_id"]
+    raw = fake_goal_consensus_output(sample, decision="approve", revised=False)
+    raw["final_plan"]["steps"][0]["description"] = (
+        f"Execute only the source-grounded step ({claim_id})."
+    )
+
+    prediction = normalize_goal_output(sample, raw)
+
+    assert claim_id in prediction["citations"]
 
 
 def test_goal_missing_confidence_remains_null() -> None:

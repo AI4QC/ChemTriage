@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from io import StringIO
+import sys
 from typing import TYPE_CHECKING
 
 from rich.console import Console
@@ -15,6 +17,24 @@ if TYPE_CHECKING:
     )
 
 console = Console()
+
+
+def _safe_console_print(*objects, **kwargs) -> None:
+    """Render Rich output without letting a legacy console encoding abort a run."""
+    try:
+        console.print(*objects, **kwargs)
+    except UnicodeEncodeError:
+        buffer = StringIO()
+        fallback_console = Console(
+            file=buffer,
+            force_terminal=False,
+            color_system=None,
+            width=getattr(console, "width", 100),
+        )
+        fallback_console.print(*objects, **kwargs)
+        rendered = buffer.getvalue()
+        encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+        sys.stdout.write(rendered.encode(encoding, errors="replace").decode(encoding))
 
 
 def display_plan_summary(plan: SynthesisPlan) -> None:
@@ -35,7 +55,7 @@ def display_plan_summary(plan: SynthesisPlan) -> None:
             reagents[:100],
             equipment[:100],
         )
-    console.print(table)
+    _safe_console_print(table)
 
 
 def display_safety_summary(report: SafetyReport) -> None:
@@ -52,15 +72,15 @@ def display_safety_summary(report: SafetyReport) -> None:
         else str(report.overall_risk).lower(),
         "white",
     )
-    console.print(
+    _safe_console_print(
         f"\n  Overall Risk: [{color}]"
         f"{(report.overall_risk.value if hasattr(report.overall_risk, 'value') else str(report.overall_risk)).upper()}"
         f"[/{color}]"
     )
-    console.print(f"  Safe: {'✅' if report.is_safe else '❌'}")
-    console.print(f"  Summary: {report.summary[:500]}")
+    _safe_console_print(f"  Safe: {'✅' if report.is_safe else '❌'}")
+    _safe_console_print(f"  Summary: {report.summary[:500]}")
     if report.issues:
-        console.print(f"  Issues ({len(report.issues)}):")
+        _safe_console_print(f"  Issues ({len(report.issues)}):")
         for issue in report.issues:
             risk_val = (
                 issue.risk_level.value
@@ -68,7 +88,7 @@ def display_safety_summary(report: SafetyReport) -> None:
                 else str(issue.risk_level).lower()
             )
             ic = risk_colors.get(risk_val, "white")
-            console.print(
+            _safe_console_print(
                 f"    [{ic}]• [{risk_val.upper()}] "
                 f"{issue.description[:1000]}[/{ic}]"
             )
@@ -80,9 +100,9 @@ def display_decision(decision: ConsensusDecision, reasoning: str) -> None:
     icon = icons.get(
         decision.value if hasattr(decision, "value") else str(decision).lower(), "❓"
     )
-    console.print(
+    _safe_console_print(
         f"\n  {icon} Decision: [bold]"
         f"{(decision.value if hasattr(decision, 'value') else str(decision)).upper()}"
         f"[/bold]"
     )
-    console.print(f"  Reasoning: {reasoning[:1000]}")
+    _safe_console_print(f"  Reasoning: {reasoning[:1000]}")
