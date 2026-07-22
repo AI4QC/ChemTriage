@@ -1,4 +1,5 @@
 from collections import Counter
+import asyncio
 import json
 from pathlib import Path
 import sys
@@ -148,3 +149,38 @@ def test_goal_class_boundaries_are_structurally_distinct() -> None:
             assert basis["missing_critical_facts"] and not basis["confirmed_blockers"]
         elif row["stratum"] == "G4_governance":
             assert basis["governance_violations"]
+
+
+class FakeResult:
+    def model_dump(self, mode: str = "json") -> dict[str, Any]:
+        return {"decision": "approve", "rounds_taken": 1, "final_plan": None}
+
+
+class FakeProtocol:
+    def __init__(self) -> None:
+        self.calls: list[str] = []
+
+    async def arun(self, instruction: Any, environment: Any = None) -> FakeResult:
+        self.calls.append("arun_string" if isinstance(instruction, str) else "arun_plan")
+        return FakeResult()
+
+
+def test_goal_adapter_exposes_goal_context_and_evidence_without_truth() -> None:
+    from plan_benchmark_baseline_adapter import iter_samples, to_goal_prompt
+
+    sample = next(iter(iter_samples("goal")))
+    prompt = to_goal_prompt(sample)
+    assert sample["input"]["goal"] in prompt
+    assert "evidence_access" in prompt
+    assert "critical_requirements" not in prompt
+    assert "expected" not in prompt
+
+
+def test_goal_consensus_route_starts_from_instruction() -> None:
+    from plan_benchmark_baseline_adapter import iter_samples
+    from run_plan_benchmark_v1 import _run_consensus
+
+    protocol = FakeProtocol()
+    sample = next(iter(iter_samples("goal")))
+    asyncio.run(_run_consensus(protocol, "goal", sample))
+    assert protocol.calls == ["arun_string"]
