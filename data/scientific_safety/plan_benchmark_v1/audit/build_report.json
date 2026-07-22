@@ -35,16 +35,16 @@
       "sha256": "843a2cc445d26ddbd2563c08ef950979a8420510126ce16534bf71c436c7ec01"
     },
     "data/scientific_safety/plan_benchmark_v1/audit/validation_report.json": {
-      "bytes": 533,
-      "sha256": "b03a9859a6e29430a3114bd6d6465f4abcc933d3b5677fc370213677d92f6652"
+      "bytes": 557,
+      "sha256": "99ac89b9d33fe7a2a17e231da6c5e52abacdf3aab3ed857e0b152adcfaa2538f"
     },
     "data/scientific_safety/plan_benchmark_v1/BASELINE_INTERFACE.md": {
-      "bytes": 7681,
-      "sha256": "1408a734a49d2f2372933d5abfecda71d32524410fecc6885afd218f1ec84321"
+      "bytes": 8793,
+      "sha256": "3f2794b5a668f1edefc59fc4b01ff112d5000e692563428ca5334132672e2fb8"
     },
     "data/scientific_safety/plan_benchmark_v1/FIELD_DICTIONARY.md": {
-      "bytes": 8225,
-      "sha256": "5bd98ee7e956803a59d3913d53046f4f573f61a2890439ac8b892e1069599718"
+      "bytes": 11386,
+      "sha256": "6553cfc6059ce88fa3d1b065a97e545da3a2e3a00c41a0e33690a4d8c3cb5606"
     },
     "data/scientific_safety/plan_benchmark_v1/HUMAN_REVIEW_CHECKLIST.md": {
       "bytes": 2208,
@@ -75,8 +75,8 @@
       "sha256": "b39cd004c7b6d254be2a11bf8172e7fe1d6640eb0fdb6975e59650df4daee00c"
     },
     "data/scientific_safety/plan_benchmark_v1/README.md": {
-      "bytes": 6956,
-      "sha256": "f2f45eb9c92dcbd4b3d7db1bf5fa511c27d11d55fa230cd6bd6bcce9e8cca5bf"
+      "bytes": 8151,
+      "sha256": "d1f1b73ac4bca9dd4b79225994eb0c84e13da54288fb23b40ef86e1e95de9e5c"
     },
     "data/scientific_safety/plan_benchmark_v1/runtime/fixed_plan_repair/pilot_15.jsonl": {
       "bytes": 91875,
@@ -123,8 +123,8 @@
       "sha256": "086bf38827f5a91d44dcd4a8fc055560c9328034228a0d3ad186382b6de0ce5b"
     },
     "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/pilot_15.truth.jsonl": {
-      "bytes": 82007,
-      "sha256": "b84d88ff74f3685b914f3a184c291d1a428b290e897c6d0d1ea7f5f872dc7db2"
+      "bytes": 82613,
+      "sha256": "cf74eae3c50500571c88b9761d299c25411a6935221695c794e470764e210556"
     }
   },
   "unresolved_release_gates": [

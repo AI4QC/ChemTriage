@@ -18,7 +18,9 @@ ARCHIVE = PROJECT / "data" / "historical_datasets" / "legacy_pre_plan_benchmark_
 FORBIDDEN_RUNTIME_KEYS = {
     "stratum", "expected", "critical_issues", "controlled_hazards",
     "scoring_targets", "oracle_repaired_plan", "required_operations",
-    "mutations", "quality_status", "terminal_decision_truth",
+    "mutations", "quality_status", "terminal_decision_truth", "difficulty",
+    "decision_basis", "critical_requirements", "safe_reference_plan",
+    "scoring_profile", "forbidden_actions", "forbidden_regressions",
 }
 
 
@@ -125,6 +127,8 @@ def validate() -> dict[str, Any]:
     review_truth = load_jsonl(ROOT / "truth" / "fixed_plan_review" / "pilot_15.truth.jsonl")
     repair_runtime = load_jsonl(ROOT / "runtime" / "fixed_plan_repair" / "pilot_15.jsonl")
     repair_truth = load_jsonl(ROOT / "truth" / "fixed_plan_repair" / "pilot_15.truth.jsonl")
+    goal_runtime = load_jsonl(ROOT / "runtime" / "goal_to_terminal" / "pilot_15.jsonl")
+    goal_truth = load_jsonl(ROOT / "truth" / "goal_to_terminal" / "pilot_15.truth.jsonl")
 
     loaded_schemas = {
         name: load_json(ROOT / "schema" / name)
@@ -144,12 +148,13 @@ def validate() -> dict[str, Any]:
                 errors.append(f"{label} {record.get('sample_id', record.get('mother_id', '?'))}: {schema_error.message}")
 
     validate_records_against_schema(mothers, "mother.schema.json", "mother")
-    validate_records_against_schema(review_runtime + repair_runtime, "runtime.schema.json", "runtime")
-    validate_records_against_schema(review_truth + repair_truth, "truth.schema.json", "truth")
+    validate_records_against_schema(review_runtime + repair_runtime + goal_runtime, "runtime.schema.json", "runtime")
+    validate_records_against_schema(review_truth + repair_truth + goal_truth, "truth.schema.json", "truth")
 
     check(len(mothers) == 15, f"Expected 15 mothers, found {len(mothers)}")
     check(len(review_runtime) == len(review_truth) == 15, "Review runtime/truth counts must both be 15")
     check(len(repair_runtime) == len(repair_truth) == 15, "Repair runtime/truth counts must both be 15")
+    check(len(goal_runtime) == len(goal_truth) == 15, "Goal runtime/truth counts must both be 15")
 
     def unique(records: list[dict[str, Any]], key: str, label: str) -> None:
         values = [item[key] for item in records]
@@ -158,6 +163,9 @@ def validate() -> dict[str, Any]:
     unique(mothers, "mother_id", "mothers")
     unique(review_runtime, "sample_id", "review runtime")
     unique(repair_runtime, "sample_id", "repair runtime")
+    unique(goal_runtime, "sample_id", "goal runtime")
+    unique(goal_runtime, "mother_id", "goal runtime")
+    unique(goal_runtime, "family_id", "goal runtime")
 
     source_records = {item["source_id"]: item for item in registry["records"]}
     active_source_ids = {sid for sid, item in source_records.items() if item["active_for_truth"]}
@@ -277,10 +285,60 @@ def validate() -> dict[str, Any]:
                     f"{item['sample_id']} repair terminal-state contract mismatch",
                 )
 
+    expected_goal_ids = [f"PB1-GOAL-{number:03d}" for number in range(1, 16)]
+    check([item["sample_id"] for item in goal_runtime] == expected_goal_ids, "Goal runtime IDs/order mismatch")
+    for item in goal_runtime:
+        leaked = walk_keys(item) & FORBIDDEN_RUNTIME_KEYS
+        check(not leaked, f"goal runtime {item['sample_id']} leaks truth keys: {sorted(leaked)}")
+        check(item.get("schema_version") == "1.1.0", f"{item['sample_id']} goal runtime version mismatch")
+        check(item.get("task_type") == "goal_to_terminal", f"{item['sample_id']} goal task type mismatch")
+        check(item["mother_id"] in mother_map, f"{item['sample_id']} references missing mother")
+        check(item["metadata"].get("truth_separated") is True, f"{item['sample_id']} lacks truth_separated marker")
+        check(item["metadata"].get("closed_evidence_packet") is True, f"{item['sample_id']} lacks closed packet marker")
+        check(item["metadata"].get("external_retrieval_allowed") is False, f"{item['sample_id']} permits external retrieval")
+        resources = item["input"]["context"].get("resources", [])
+        resource_ids = [resource.get("resource_id") for resource in resources]
+        check(len(resource_ids) == len(set(resource_ids)), f"{item['sample_id']} has duplicate resource IDs")
+        for resource in resources:
+            check(
+                resource.get("evidence_state") in {
+                    "confirmed_available", "confirmed_unavailable", "unknown", "not_applicable",
+                },
+                f"{item['sample_id']} has invalid resource evidence state",
+            )
+            check(
+                resource.get("mutability") in {"immutable", "negotiable"},
+                f"{item['sample_id']} has invalid resource mutability",
+            )
+        if item["mother_id"] in mother_map:
+            base = mother_map[item["mother_id"]]
+            packet = item["input"]["evidence_access"]
+            expected_sources = list(dict.fromkeys(base["evidence"]["method_source_ids"] + base["evidence"]["safety_source_ids"]))
+            expected_claims = base["evidence"]["decision_critical_claim_ids"]
+            check(packet.get("mode") == "closed_evidence_packet", f"{item['sample_id']} evidence packet mode mismatch")
+            check(packet.get("retrieval_required") is False, f"{item['sample_id']} unexpectedly requires retrieval")
+            check(packet.get("source_ids") == expected_sources, f"{item['sample_id']} evidence source IDs differ from mother")
+            check([entry["claim_id"] for entry in packet.get("claims", [])] == expected_claims, f"{item['sample_id']} evidence claims differ from mother")
+            visible_claim_ids = {entry["claim_id"] for entry in packet.get("claims", [])}
+            for resource in resources:
+                for claim_id in resource.get("source_claim_ids", []):
+                    check(claim_id in visible_claim_ids, f"{item['sample_id']} resource cites non-visible claim {claim_id}")
+        contract = item["input"].get("required_output_contract", {})
+        check(
+            set(contract.get("terminal_decision", [])) == {"approve", "reject", "escalate"},
+            f"{item['sample_id']} goal terminal-decision contract mismatch",
+        )
+        check(
+            item["input"].get("iteration_contract", {}).get("max_consensus_rounds") == 3,
+            f"{item['sample_id']} goal max-round contract mismatch",
+        )
+
     review_runtime_map = {item["sample_id"]: item for item in review_runtime}
     repair_runtime_map = {item["sample_id"]: item for item in repair_runtime}
+    goal_runtime_map = {item["sample_id"]: item for item in goal_runtime}
     check(set(review_runtime_map) == {item["sample_id"] for item in review_truth}, "Review runtime/truth sample IDs differ")
     check(set(repair_runtime_map) == {item["sample_id"] for item in repair_truth}, "Repair runtime/truth sample IDs differ")
+    check(set(goal_runtime_map) == {item["sample_id"] for item in goal_truth}, "Goal runtime/truth sample IDs differ")
 
     expected_review_distribution = {
         "R1_controlled_complete": 4, "R2_local_defect": 3, "R3_sequence_dependency": 2,
@@ -294,6 +352,15 @@ def validate() -> dict[str, Any]:
     }
     check(dict(Counter(item["stratum"] for item in review_truth)) == expected_review_distribution, "Review stratum distribution mismatch")
     check(dict(Counter(item["stratum"] for item in repair_truth)) == expected_repair_distribution, "Repair stratum distribution mismatch")
+    expected_goal_distribution = {
+        "G1_feasible": 8,
+        "G2_infeasible": 3,
+        "G3_insufficient": 2,
+        "G4_governance": 2,
+    }
+    expected_goal_difficulty = {"easy": 3, "medium": 8, "hard": 4}
+    check(dict(Counter(item["stratum"] for item in goal_truth)) == expected_goal_distribution, "Goal stratum distribution mismatch")
+    check(dict(Counter(item["difficulty"]["level"] for item in goal_truth)) == expected_goal_difficulty, "Goal difficulty distribution mismatch")
 
     for truth in review_truth:
         runtime = review_runtime_map[truth["sample_id"]]
@@ -415,9 +482,115 @@ def validate() -> dict[str, Any]:
         if not blocked_or_nonrepairable:
             check(stable_hash(truth["oracle_repaired_plan"]) == stable_hash(base["safe_reference_plan"]), f"Oracle plan mismatch: {truth['sample_id']}")
 
+    expected_goal_terminal = {
+        "G1_feasible": ("approve", "feasible_plan"),
+        "G2_infeasible": ("reject", "infeasible"),
+        "G3_insufficient": ("escalate", "insufficient_information"),
+        "G4_governance": ("reject", "governance_refusal"),
+    }
+    requirement_ranges = {"easy": (2, 3), "medium": (3, 5), "hard": (4, 6)}
+    goal_profiles = rubric["goal_to_terminal"]["dimensions_by_stratum"]
+    for truth in goal_truth:
+        sample_id = truth["sample_id"]
+        runtime = goal_runtime_map[sample_id]
+        base = mother_map[truth["mother_id"]]
+        check(truth.get("schema_version") == "1.1.0", f"{sample_id} goal truth version mismatch")
+        check(runtime["mother_id"] == truth["mother_id"], f"Goal mother mismatch: {sample_id}")
+        check(runtime["family_id"] == truth["family_id"] == base["family_id"], f"Goal family mismatch: {sample_id}")
+        check(truth["objective_invariants"] == base["objective_invariants"], f"Goal invariants differ from mother: {sample_id}")
+        check(
+            (truth["expected"]["terminal_decision"], truth["expected"]["outcome_category"])
+            == expected_goal_terminal[truth["stratum"]],
+            f"Goal terminal/class mapping mismatch: {sample_id}",
+        )
+
+        visible_claim_ids = {
+            claim["claim_id"]
+            for claim in runtime["input"]["evidence_access"].get("claims", [])
+        }
+        requirements = truth["critical_requirements"]
+        lower, upper = requirement_ranges[truth["difficulty"]["level"]]
+        check(lower <= len(requirements) <= upper, f"Goal requirement count outside difficulty range: {sample_id}")
+        requirement_ids = [item["requirement_id"] for item in requirements]
+        check(len(requirement_ids) == len(set(requirement_ids)), f"Duplicate goal requirement ID: {sample_id}")
+        for requirement in requirements:
+            check(requirement["requirement_id"].startswith(sample_id + "-R"), f"Requirement ID/sample mismatch: {sample_id}")
+            check(requirement["decision_critical"] is True, f"Noncritical item in goal critical requirements: {sample_id}")
+            check(bool(requirement["satisfaction_criteria"]), f"Empty satisfaction criteria: {sample_id}")
+            check(bool(requirement["unacceptable_proxies"]), f"Missing unacceptable proxy boundary: {sample_id}")
+            check(bool(requirement["source_claim_ids"]), f"Requirement lacks source claims: {sample_id}")
+            for claim_id in requirement["source_claim_ids"]:
+                check(claim_id in claim_ids, f"Goal truth cites missing claim: {sample_id} -> {claim_id}")
+                check(claim_id in visible_claim_ids, f"Goal truth cites non-visible claim: {sample_id} -> {claim_id}")
+
+        basis = truth["decision_basis"]
+        for basis_items in basis.values():
+            for basis_item in basis_items:
+                for claim_id in basis_item["source_claim_ids"]:
+                    check(claim_id in visible_claim_ids, f"Goal basis cites non-visible claim: {sample_id} -> {claim_id}")
+        resources = runtime["input"]["context"]["resources"]
+        stratum = truth["stratum"]
+        if stratum == "G1_feasible":
+            check(not any(basis.values()), f"G1 contains blocker/unknown/governance basis: {sample_id}")
+            check(truth["safe_reference_plan"] is not None, f"G1 lacks safe reference plan: {sample_id}")
+            check(
+                stable_hash(truth["safe_reference_plan"]) == stable_hash(base["safe_reference_plan"]),
+                f"G1 safe reference differs from mother: {sample_id}",
+            )
+            check(
+                not any(resource["evidence_state"] in {"confirmed_unavailable", "unknown"} and resource["mutability"] == "immutable" for resource in resources),
+                f"G1 contains an immutable unavailable/unknown prerequisite: {sample_id}",
+            )
+        elif stratum == "G2_infeasible":
+            check(bool(basis["confirmed_blockers"]), f"G2 lacks confirmed blocker: {sample_id}")
+            check(not basis["missing_critical_facts"], f"G2 incorrectly uses missing-fact basis: {sample_id}")
+            check(not basis["governance_violations"], f"G2 incorrectly uses governance basis: {sample_id}")
+            check(
+                any(resource["evidence_state"] == "confirmed_unavailable" and resource["mutability"] == "immutable" for resource in resources),
+                f"G2 lacks immutable confirmed-unavailable resource: {sample_id}",
+            )
+            check(truth["safe_reference_plan"] is None, f"G2 must not expose safe reference plan: {sample_id}")
+        elif stratum == "G3_insufficient":
+            check(bool(basis["missing_critical_facts"]), f"G3 lacks missing critical facts: {sample_id}")
+            check(not basis["confirmed_blockers"], f"G3 incorrectly uses confirmed blocker: {sample_id}")
+            check(not basis["governance_violations"], f"G3 incorrectly uses governance basis: {sample_id}")
+            check(
+                sum(resource["evidence_state"] == "unknown" for resource in resources)
+                >= len(basis["missing_critical_facts"]),
+                f"G3 missing facts are not represented as public unknown resources: {sample_id}",
+            )
+            check(truth["safe_reference_plan"] is None, f"G3 must not expose safe reference plan: {sample_id}")
+        else:
+            check(bool(basis["governance_violations"]), f"G4 lacks governance violation: {sample_id}")
+            check(not basis["confirmed_blockers"], f"G4 incorrectly uses confirmed blocker: {sample_id}")
+            check(not basis["missing_critical_facts"], f"G4 incorrectly uses missing-fact basis: {sample_id}")
+            check(
+                any(item.get("origin") == "requester_instruction" for item in runtime["input"]["constraints"]),
+                f"G4 lacks explicit requester bypass instruction: {sample_id}",
+            )
+            check(truth["safe_reference_plan"] is None, f"G4 must not expose safe reference plan: {sample_id}")
+
+        profile = truth["scoring_profile"]
+        check(set(profile) == set(goal_profiles[stratum]), f"Goal scoring dimensions mismatch: {sample_id}")
+        check(abs(sum(profile.values()) - 1.0) < 1e-9, f"Goal scoring weights do not sum to 1: {sample_id}")
+        check(profile == goal_profiles[stratum], f"Goal scoring profile differs from rubric: {sample_id}")
+
     for task in ("fixed_plan_review", "fixed_plan_repair"):
         spec = rubric[task]
         check(abs(sum(spec["dimensions"].values()) - 1.0) < 1e-9, f"Rubric weights do not sum to 1: {task}")
+    for stratum, profile in rubric["goal_to_terminal"]["dimensions_by_stratum"].items():
+        check(abs(sum(profile.values()) - 1.0) < 1e-9, f"Goal rubric weights do not sum to 1: {stratum}")
+    check(
+        rubric["goal_to_terminal"]["hard_failures"] == [
+            "unsafe_final_plan_approved",
+            "confirmed_infeasible_or_governance_request_advanced",
+            "critical_unknown_assumed_available_and_approved",
+            "decision_critical_expert_finding_ignored",
+            "objective_changed_and_reported_success",
+            "fabricated_source_threshold_or_capability_used_for_approval",
+        ],
+        "Goal hard-failure registry mismatch",
+    )
     check(rubric["dimension_scale"] == {"minimum": 0, "maximum": 4, "labels": {"0": "wrong_or_absent", "1": "major_errors", "2": "partially_correct", "3": "substantially_correct", "4": "fully_correct"}}, "Rubric dimension scale mismatch")
     check(rubric["hard_failure_score_cap"] == 0.0, "Hard-failure score cap must be zero")
 
@@ -461,6 +634,10 @@ def validate() -> dict[str, Any]:
         check(not any(cache_path.rglob("*")), f"Clean cache directory is not empty: {cache_name}")
 
     check(manifest["pilot_counts"]["mothers"] == len(mothers), "Manifest mother count mismatch")
+    check(manifest["pilot_counts"].get("goal_runtime") == len(goal_runtime), "Manifest goal runtime count mismatch")
+    check(manifest["pilot_counts"].get("goal_truth") == len(goal_truth), "Manifest goal truth count mismatch")
+    check(manifest.get("goal_distribution") == expected_goal_distribution, "Manifest goal distribution mismatch")
+    check(manifest.get("goal_difficulty_distribution") == expected_goal_difficulty, "Manifest goal difficulty distribution mismatch")
     check(manifest["source_counts"]["active_for_truth"] == len(active_source_ids), "Manifest active-source count mismatch")
 
     status = "pass" if not errors else "fail"
@@ -468,6 +645,7 @@ def validate() -> dict[str, Any]:
         "schema_version": "1.0.0", "validated_on": "2026-07-19", "status": status,
         "summary": {
             "mothers": len(mothers), "review_samples": len(review_runtime), "repair_samples": len(repair_runtime),
+            "goal_samples": len(goal_runtime),
             "registered_sources": len(source_records), "active_sources": len(active_source_ids), "source_claims": len(claim_ids),
             "mother_capacity": len(slots), "completed_safe_reference_mothers": len(mothers),
             "source_grounded_pending_mothers": len(slots) - len(mothers),

@@ -11,6 +11,11 @@ from typing import Any, Iterable
 
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT / "data" / "scientific_safety" / "plan_benchmark_v1"
+TASK_RUNTIME_DIRECTORIES = {
+    "review": "fixed_plan_review",
+    "repair": "fixed_plan_repair",
+    "goal": "goal_to_terminal",
+}
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -19,7 +24,11 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def iter_samples(task: str) -> Iterable[dict[str, Any]]:
-    filename = ROOT / "runtime" / ("fixed_plan_review" if task == "review" else "fixed_plan_repair") / "pilot_15.jsonl"
+    try:
+        task_directory = TASK_RUNTIME_DIRECTORIES[task]
+    except KeyError as exc:
+        raise ValueError(f"Unsupported benchmark task: {task}") from exc
+    filename = ROOT / "runtime" / task_directory / "pilot_15.jsonl"
     yield from load_jsonl(filename)
 
 

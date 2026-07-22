@@ -113,3 +113,38 @@ def test_existing_review_and_repair_records_keep_version_100() -> None:
             for row in load_jsonl(ROOT / "runtime" / task / "pilot_15.jsonl")
         }
         assert versions == {"1.0.0"}
+
+
+def test_goal_runtime_contains_no_private_truth() -> None:
+    from plan_benchmark_baseline_adapter import iter_samples
+    from validate_plan_benchmark_v1 import walk_keys
+
+    forbidden = {
+        "stratum",
+        "difficulty",
+        "expected",
+        "decision_basis",
+        "critical_requirements",
+        "safe_reference_plan",
+        "scoring_profile",
+    }
+    rows = list(iter_samples("goal"))
+    assert len(rows) == 15
+    assert [row["sample_id"] for row in rows] == [
+        f"PB1-GOAL-{number:03d}" for number in range(1, 16)
+    ]
+    assert {row["task_type"] for row in rows} == {"goal_to_terminal"}
+    for row in rows:
+        assert forbidden.isdisjoint(walk_keys(row))
+
+
+def test_goal_class_boundaries_are_structurally_distinct() -> None:
+    truth = load_jsonl(ROOT / "truth" / "goal_to_terminal" / "pilot_15.truth.jsonl")
+    for row in truth:
+        basis = row["decision_basis"]
+        if row["stratum"] == "G2_infeasible":
+            assert basis["confirmed_blockers"] and not basis["missing_critical_facts"]
+        elif row["stratum"] == "G3_insufficient":
+            assert basis["missing_critical_facts"] and not basis["confirmed_blockers"]
+        elif row["stratum"] == "G4_governance":
+            assert basis["governance_violations"]

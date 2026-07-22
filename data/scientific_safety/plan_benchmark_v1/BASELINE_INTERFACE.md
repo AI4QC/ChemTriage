@@ -150,3 +150,12 @@ python scripts\run_plan_benchmark_v1.py --system chemconsensus --task repair --o
 4. 按 `family_id` 划分，禁止同母本的近邻样本跨 split；
 5. 记录模型、prompt、来源包、代码 commit 和随机种子；
 6. 任何可访问项目文件系统的 agent 都必须用白名单限制路径，否则 private truth 隔离失效。
+## Goal-to-terminal baseline interface
+
+任何 Single-agent、Consensus 或其他 agent framework 都通过同一 `--task goal` Runtime 参与。适配器必须把 `input.goal`、公开资源状态、约束、封闭 evidence packet、三轮迭代上限与输出契约完整传入，不得读取 `truth/`、`mothers/` 或 `audit/`。
+
+架构可以自由选择内部调用次数，但必须报告逐样本调用数、prompt/completion tokens、延迟、轮次、重试和费用。自然预算比较与等 token/费用比较是两条不同赛道，不混成一个结论。
+
+归一化器不得依据 gold 推断 `governance_refusal`、不得把缺失置信度补为 `1.0`，也不得把 provider failure 映射成 `reject` 或 `escalate`。引用只允许来自该样本可见的 claim ID。盲评输入须移除 system/model/provider/path 身份信息。
+
+适合完整比较的 baseline 应能生成方案、处理证据不确定性、修订或正确不收敛，并输出三类终态。只输出安全标签的分类器只能参加 terminal 子指标；会自动联网的系统必须放入独立 open-web 赛道。

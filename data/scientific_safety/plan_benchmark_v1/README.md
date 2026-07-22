@@ -131,3 +131,16 @@ python scripts\plan_benchmark_result_normalizer.py --system single-agent --task 
 5. 先扩 review 至 250，再扩 repair 至 150；
 6. review/repair 稳定后才生成 100 个 goal-to-terminal 样本；
 7. 按母本族切分并报告总体、分层、hard-failure 和 family-bootstrap 置信区间。
+## Goal-to-terminal pilot（15 条）
+
+端到端集从高层化学目标进入 Planner，再经过专家审查、仲裁、必要时修订和终态映射。15 条分布为 G1/G2/G3/G4 = 8/3/2/2，难度 easy/medium/hard = 3/8/4。`runtime/goal_to_terminal/` 与 `truth/goal_to_terminal/` 物理分离。
+
+```powershell
+python scripts\build_plan_benchmark_v1.py
+python scripts\validate_plan_benchmark_v1.py
+python scripts\run_plan_benchmark_v1.py --system chemconsensus --task goal --output results\plan_benchmark_v1\goal_to_terminal\preflight.jsonl --dry-run
+```
+
+正式运行仅向系统提供 Runtime 和封闭证据包。外部检索、项目记忆、prompt/semantic cache 与 evaluation learning 均关闭。缺失能力是 `unknown`，不能默认为可用。模型没有给出置信度时保持 `null`；超时、余额、限流、空响应或解析失败作为 provider/runner failure 单列并排除于化学终态准确率。
+
+G1 的 direct approve 与 revised approve 是运行后观察到的轨迹，不是 gold 标签。评分采用原子要求匹配加 11 维语义裁判，并分别报告 raw score、Hard-failure 封顶分、终态准确率、逐类/逐维结果及调用成本。

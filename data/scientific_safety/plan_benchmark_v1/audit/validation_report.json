@@ -6,6 +6,7 @@
     "mothers": 15,
     "review_samples": 15,
     "repair_samples": 15,
+    "goal_samples": 15,
     "registered_sources": 99,
     "active_sources": 93,
     "source_claims": 78,
