@@ -20,14 +20,11 @@ def _simulation_inputs_are_grounded(plan: Any, environment: Any) -> bool:
     output, not measurements, and must not activate numerical physics evidence.
     """
 
-    from chemconsensus.consensus.evaluation import has_grounded_simulation_inputs
-    from chemconsensus.consensus.workflow_mode import is_goal_to_terminal
+    from chemconsensus.consensus.evaluation import (
+        has_grounded_simulation_inputs_for_environment,
+    )
 
-    if is_goal_to_terminal(environment):
-        conditions = dict(getattr(environment, "scenario_conditions", None) or {})
-        if not conditions.get("benchmark_simulation_inputs"):
-            return False
-    return has_grounded_simulation_inputs(plan)
+    return has_grounded_simulation_inputs_for_environment(plan, environment)
 
 
 class ReviewState(BaseState):

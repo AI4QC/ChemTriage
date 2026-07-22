@@ -130,12 +130,16 @@ Return ONLY valid JSON.
         if environment is None:
             environment = EnvironmentContext()
 
-        from chemconsensus.consensus.evaluation import has_grounded_simulation_inputs
+        from chemconsensus.consensus.evaluation import (
+            has_grounded_simulation_inputs_for_environment,
+        )
+        from chemconsensus.consensus.external_evidence import external_evidence_allowed
 
         simulation_available = (
             not bool(getattr(self.config, "disable_physics_rules", False))
-            and has_grounded_simulation_inputs(plan)
+            and has_grounded_simulation_inputs_for_environment(plan, environment)
         )
+        allow_external_evidence = external_evidence_allowed(self.config, environment)
 
         # 1. Run numerical simulation only when reaction definition and scale
         # are supplied. A zero-output run from placeholders is not evidence of
@@ -221,13 +225,18 @@ Return ONLY valid JSON.
         unique_reagent_names = list(dict.fromkeys(
             r.name for r in plan_reagents if r.name
         ))[:6]
-        guideline_tasks = [
-            self._query_safety_guidelines(
-                f"thermal runaway exotherm cooling engineering controls {name}",
-                n_results=2, source_filter="regulation",
-            )
-            for name in unique_reagent_names
-        ]
+        guideline_tasks = (
+            [
+                self._query_safety_guidelines(
+                    f"thermal runaway exotherm cooling engineering controls {name}",
+                    n_results=2,
+                    source_filter="regulation",
+                )
+                for name in unique_reagent_names
+            ]
+            if allow_external_evidence
+            else []
+        )
         guideline_results = await asyncio.gather(*guideline_tasks) if guideline_tasks else []
         seen_snippets: set[str] = set()
         guideline_snippets: list[str] = []

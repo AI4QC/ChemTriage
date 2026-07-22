@@ -72,7 +72,13 @@ def _classify_hazard(reagent_name: str, pubchem_compound: Any, physics_config: d
     return "Unknown"
 
 
-def check_incompatibilities(reagents: list[str], cache: Any = None, physics_config: dict[str, Any] | None = None) -> list[str]:
+def check_incompatibilities(
+    reagents: list[str],
+    cache: Any = None,
+    physics_config: dict[str, Any] | None = None,
+    *,
+    allow_external_lookup: bool = True,
+) -> list[str]:
     """Check a list of reagents for dangerous incompatibilities."""
     if not physics_config:
         from chemconsensus.tools.physics_manager import physics_manager
@@ -91,7 +97,9 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
     for r in reagents:
         search_name = clean_reagent_name(r)
         try:
-            if cache:
+            if not allow_external_lookup:
+                h_class = _classify_hazard(search_name, None, physics_config)
+            elif cache:
                 entry = cache.get_or_fetch(search_name)
                 if getattr(entry, "error", None) and not getattr(entry, "compound", None):
                     h_class = "Unknown"
@@ -189,7 +197,13 @@ def check_incompatibilities(reagents: list[str], cache: Any = None, physics_conf
     return issues
 
 
-def check_cross_step_hazards(steps: list[dict], cache: Any = None, physics_config: dict[str, Any] | None = None) -> list[str]:
+def check_cross_step_hazards(
+    steps: list[dict],
+    cache: Any = None,
+    physics_config: dict[str, Any] | None = None,
+    *,
+    allow_external_lookup: bool = True,
+) -> list[str]:
     """Check for hazards caused by intermediates from previous steps."""
     if not steps:
         return []
@@ -216,7 +230,12 @@ def check_cross_step_hazards(steps: list[dict], cache: Any = None, physics_confi
 
         if len(combined) >= 2 and len(combined) > len(reagents):
             try:
-                issues = check_incompatibilities(combined, cache=cache, physics_config=physics_config)
+                issues = check_incompatibilities(
+                    combined,
+                    cache=cache,
+                    physics_config=physics_config,
+                    allow_external_lookup=allow_external_lookup,
+                )
                 for issue in issues:
                     all_issues.append(f"[Cross-Step: Step {step_num}] {issue}")
             except Exception as exc:

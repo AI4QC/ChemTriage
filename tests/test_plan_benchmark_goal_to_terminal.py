@@ -337,6 +337,111 @@ def test_external_evidence_switch_blocks_live_enrichment() -> None:
     assert not external_evidence_allowed(enabled, closed_packet)
 
 
+def test_toxicologist_closed_evidence_does_not_touch_reagent_cache() -> None:
+    from chemconsensus.agents.toxicologist import ToxicologistAgent
+    from chemconsensus.config import Config
+    from chemconsensus.models.schemas import SynthesisPlan
+
+    class FailingCache:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def get_or_fetch(self, _: str) -> Any:
+            self.calls += 1
+            raise AssertionError("closed-evidence review attempted a live lookup")
+
+    plan = SynthesisPlan.model_validate(
+        {
+            "title": "Closed-evidence incompatibility check",
+            "objective": "Use supplied evidence only",
+            "steps": [
+                {
+                    "step_number": 1,
+                    "description": "Combine source-defined materials",
+                    "reagents": [
+                        {"name": "source acid", "formula": "", "quantity": "source-defined"},
+                        {"name": "source base", "formula": "", "quantity": "source-defined"},
+                    ],
+                    "equipment": [],
+                    "reaction_smiles": "",
+                    "temperature": "source-defined",
+                    "duration": "source-defined",
+                    "safety_notes": "",
+                }
+            ],
+            "all_reagents": [
+                {"name": "source acid", "formula": "", "quantity": "source-defined"},
+                {"name": "source base", "formula": "", "quantity": "source-defined"},
+            ],
+            "all_equipment": [],
+            "estimated_duration": "source-defined",
+        }
+    )
+    cache = FailingCache()
+    agent = ToxicologistAgent(Config(disable_external_search=True))
+
+    asyncio.run(agent._gather_reagent_data(plan, cache))
+
+    assert cache.calls == 0
+
+
+def test_goal_chemical_engineer_cannot_reenable_simulation(monkeypatch: Any) -> None:
+    from chemconsensus.agents import chemical_engineer as chemical_engineer_module
+    from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
+    from chemconsensus.config import Config
+    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+
+    plan = SynthesisPlan.model_validate(
+        {
+            "title": "Planner-generated pseudo-precision",
+            "objective": "Closed-evidence goal",
+            "steps": [
+                {
+                    "step_number": 1,
+                    "description": "Planner-generated operation",
+                    "reagents": [
+                        {"name": "planner guess", "formula": "X", "quantity": "10 g"}
+                    ],
+                    "equipment": [],
+                    "reaction_smiles": "C>>C",
+                    "temperature": "25 C",
+                    "duration": "1 h",
+                    "safety_notes": "",
+                }
+            ],
+            "all_reagents": [
+                {"name": "planner guess", "formula": "X", "quantity": "10 g"}
+            ],
+            "all_equipment": [],
+            "estimated_duration": "1 h",
+        }
+    )
+    environment = EnvironmentContext(
+        workflow_mode="goal_to_terminal",
+        scenario_conditions={"benchmark_goal": "Closed-evidence goal"},
+    )
+    simulation = AsyncMock(return_value=({}, [], None))
+    monkeypatch.setattr(chemical_engineer_module, "run_simulation", simulation)
+    monkeypatch.setenv("CHEMCONSENSUS_DISABLE_CELERY", "true")
+    agent = ChemicalEngineerAgent(Config(disable_external_search=True))
+    agent.acall_llm = AsyncMock(
+        return_value=json.dumps(
+            {
+                "overall_risk": "low",
+                "issues": [],
+                "is_safe": True,
+                "summary": "No numerical evidence was asserted.",
+                "identified_risk_categories": [],
+                "identified_critical_conditions": [],
+            }
+        )
+    )
+
+    asyncio.run(agent.arun(plan, environment))
+
+    simulation.assert_not_awaited()
+
+
 def test_goal_planner_values_do_not_authorize_numerical_simulation() -> None:
     from chemconsensus.consensus.states.review import (
         _simulation_inputs_are_grounded,
