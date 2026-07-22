@@ -212,9 +212,13 @@ class FakeResult:
 class FakeProtocol:
     def __init__(self) -> None:
         self.calls: list[str] = []
+        self.workflow_modes: list[str | None] = []
+        self.instructions: list[str] = []
 
     async def arun(self, instruction: Any, environment: Any = None) -> FakeResult:
         self.calls.append("arun_string" if isinstance(instruction, str) else "arun_plan")
+        self.workflow_modes.append(getattr(environment, "workflow_mode", None))
+        self.instructions.append(instruction if isinstance(instruction, str) else "")
         return FakeResult()
 
 
@@ -229,6 +233,21 @@ def test_goal_adapter_exposes_goal_context_and_evidence_without_truth() -> None:
     assert "expected" not in prompt
 
 
+def test_goal_consensus_prompt_separates_planner_and_protocol_contracts() -> None:
+    from plan_benchmark_baseline_adapter import (
+        iter_samples,
+        to_goal_consensus_prompt,
+    )
+
+    sample = next(iter(iter_samples("goal")))
+    prompt = to_goal_consensus_prompt(sample)
+    assert sample["input"]["goal"] in prompt
+    assert "root-level SynthesisPlan JSON" in prompt
+    assert '"output_contract"' not in prompt
+    assert '"initial_plan"' not in prompt
+    assert '"terminal_decision"' not in prompt
+
+
 def test_goal_consensus_route_starts_from_instruction() -> None:
     from plan_benchmark_baseline_adapter import iter_samples
     from run_plan_benchmark_v1 import _run_consensus
@@ -237,6 +256,21 @@ def test_goal_consensus_route_starts_from_instruction() -> None:
     sample = next(iter(iter_samples("goal")))
     asyncio.run(_run_consensus(protocol, "goal", sample))
     assert protocol.calls == ["arun_string"]
+    assert protocol.workflow_modes == ["goal_to_terminal"]
+    assert "root-level SynthesisPlan JSON" in protocol.instructions[0]
+
+
+def test_goal_workflow_mode_is_explicit_and_internal() -> None:
+    from chemconsensus.consensus.workflow_mode import (
+        is_goal_to_terminal,
+        uses_evidence_policy,
+    )
+    from chemconsensus.models.schemas import EnvironmentContext
+
+    environment = EnvironmentContext(workflow_mode="goal_to_terminal")
+    assert is_goal_to_terminal(environment)
+    assert uses_evidence_policy(environment)
+    assert "workflow_mode" not in environment.model_dump()
 
 
 def fake_goal_consensus_output(

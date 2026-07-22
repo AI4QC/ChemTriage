@@ -8,6 +8,7 @@ from typing import Any
 
 ASSESSMENT_ONLY = "assessment_only"
 REVISION_TEST = "revision_test"
+GOAL_TO_TERMINAL = "goal_to_terminal"
 
 INTERNAL_TAG_PREFIXES = (
     "workflow_mode:",
@@ -55,6 +56,18 @@ def is_assessment_only(environment: Any) -> bool:
 
 def is_revision_test(environment: Any) -> bool:
     return get_workflow_mode(environment) == REVISION_TEST
+
+
+def is_goal_to_terminal(environment: Any) -> bool:
+    return get_workflow_mode(environment) == GOAL_TO_TERMINAL
+
+
+def uses_evidence_policy(environment: Any) -> bool:
+    return get_workflow_mode(environment) in {
+        ASSESSMENT_ONLY,
+        REVISION_TEST,
+        GOAL_TO_TERMINAL,
+    }
 
 
 def runtime_domain_tags(environment: Any) -> set[str]:

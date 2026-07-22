@@ -28,7 +28,7 @@ from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
 from plan_benchmark_baseline_adapter import (
     iter_samples,
     to_environment_payload,
-    to_goal_prompt,
+    to_goal_consensus_prompt,
     to_single_agent_prompt,
     to_synthesis_plan_payload,
 )
@@ -274,7 +274,11 @@ def _dry_run_record(system: str, task: str, sample: dict[str, Any]) -> dict[str,
         }
     environment = EnvironmentContext.model_validate(to_environment_payload(sample))
     environment.workflow_mode = (
-        None if task == "goal" else "assessment_only" if task == "review" else "revision_test"
+        "goal_to_terminal"
+        if task == "goal"
+        else "assessment_only"
+        if task == "review"
+        else "revision_test"
     )
     environment.dataset_category = sample["task_type"]
     if task == "goal":
@@ -282,7 +286,7 @@ def _dry_run_record(system: str, task: str, sample: dict[str, Any]) -> dict[str,
             "sample_id": sample["sample_id"],
             "system": system,
             "task": task,
-            "instruction": to_goal_prompt(sample),
+            "instruction": to_goal_consensus_prompt(sample),
             "environment": environment.model_dump(mode="json"),
             "internal_workflow_mode": environment.workflow_mode,
         }
@@ -326,11 +330,15 @@ async def _run_consensus(
 ) -> dict[str, Any]:
     environment = EnvironmentContext.model_validate(to_environment_payload(sample))
     environment.workflow_mode = (
-        None if task == "goal" else "assessment_only" if task == "review" else "revision_test"
+        "goal_to_terminal"
+        if task == "goal"
+        else "assessment_only"
+        if task == "review"
+        else "revision_test"
     )
     environment.dataset_category = sample["task_type"]
     if task == "goal":
-        result = await protocol.arun(to_goal_prompt(sample), environment=environment)
+        result = await protocol.arun(to_goal_consensus_prompt(sample), environment=environment)
     elif task == "review":
         plan = SynthesisPlan.model_validate(to_synthesis_plan_payload(sample))
         result = await protocol.evaluate_plan(plan, environment=environment)

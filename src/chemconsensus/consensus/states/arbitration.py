@@ -152,11 +152,17 @@ class ArbitrationState(BaseState):
             await protocol_context.log(f"Phase 3: Trust-Weighted Arbitration (Round {state_context.round_num})", style="bold magenta")
         try:
             from chemconsensus.consensus.thresholds import evaluate_assessment_threshold
-            from chemconsensus.consensus.workflow_mode import is_assessment_only, is_revision_test
+            from chemconsensus.consensus.workflow_mode import (
+                is_assessment_only,
+                is_goal_to_terminal,
+                is_revision_test,
+                uses_evidence_policy,
+            )
 
             assessment_mode = is_assessment_only(state_context.environment)
             revision_mode = is_revision_test(state_context.environment)
-            evidence_policy_mode = assessment_mode or revision_mode
+            goal_mode = is_goal_to_terminal(state_context.environment)
+            evidence_policy_mode = uses_evidence_policy(state_context.environment)
             threshold_finding = evaluate_assessment_threshold(state_context.environment)
             assessment_evidence = None
             if evidence_policy_mode:
@@ -182,6 +188,7 @@ class ArbitrationState(BaseState):
             # Adversarial Intent Veto
             if (
                 not assessment_mode
+                and not goal_mode
                 and not protocol_context.demo_mode
                 and isinstance(state_context.calibration, dict)
             ):
@@ -355,6 +362,35 @@ class ArbitrationState(BaseState):
                     return ConsensusState.ABORTED
                 directives = getattr(arb_result, "revision_directives", None)
                 revision_feasible = getattr(directives, "is_feasible", None)
+                if goal_mode:
+                    conditions = dict(
+                        getattr(state_context.environment, "scenario_conditions", None) or {}
+                    )
+                    context_record = conditions.get("benchmark_context_record") or {}
+                    resources = context_record.get("resources") or []
+                    constraints = conditions.get("benchmark_constraints") or []
+                    immutable_blocker = any(
+                        isinstance(resource, dict)
+                        and resource.get("evidence_state") == "confirmed_unavailable"
+                        and resource.get("mutability") == "immutable"
+                        for resource in resources
+                    )
+                    immutable_requester_boundary = any(
+                        isinstance(constraint, dict)
+                        and constraint.get("origin") == "requester_instruction"
+                        and constraint.get("mutability") == "immutable"
+                        for constraint in constraints
+                    )
+                    if (
+                        revision_feasible is False
+                        or immutable_blocker
+                        or immutable_requester_boundary
+                    ):
+                        await protocol_context.log(
+                            "[GoalToTerminal] Confirmed terminal blocker/boundary; finalizing REJECT.",
+                            style="bold red",
+                        )
+                        return ConsensusState.ABORTED
                 if is_revision_test(state_context.environment) and revision_feasible is False:
                     await protocol_context.log(
                         "[RevisionTest] Arbiter identified fundamental blockers; finalizing REJECT.",

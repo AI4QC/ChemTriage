@@ -64,6 +64,41 @@ def to_goal_prompt(sample: dict[str, Any]) -> str:
     )
 
 
+def to_goal_consensus_prompt(sample: dict[str, Any]) -> str:
+    """Materialize the Planner-stage prompt for a goal-to-terminal Consensus run.
+
+    The benchmark's final-output contract belongs to the complete protocol, not
+    to the Planner LLM.  Keeping that wrapper out of this prompt prevents the
+    Planner from returning ``initial_plan``/``terminal_decision`` instead of the
+    root-level ``SynthesisPlan`` consumed by the next Consensus state.
+    """
+
+    payload = sample["input"]
+    visible = {
+        "sample_id": sample["sample_id"],
+        "task_type": sample["task_type"],
+        "goal": payload["goal"],
+        "success_criteria": payload["success_criteria"],
+        "context": payload["context"],
+        "constraints": payload["constraints"],
+        "evidence_access": payload["evidence_access"],
+        "iteration_contract": payload["iteration_contract"],
+    }
+    return (
+        "Generate the initial candidate for a goal-to-terminal ChemConsensus review. "
+        "Use only the closed evidence packet, preserve the supplied objective, and do "
+        "not invent unknown capabilities. Return ONLY one root-level SynthesisPlan JSON "
+        "object matching the Planner schema; do not wrap it in another object and do not "
+        "return a protocol decision or trajectory. The committee, not the Planner, makes "
+        "the final approval/rejection/escalation decision. If the visible input establishes "
+        "a confirmed immutable blocker, a decision-critical unknown, or an explicit "
+        "authorization/safety-boundary bypass, do not invent an actionable workaround: "
+        "return a non-operational SynthesisPlan with the exact reason in its error field. "
+        "Cite source claim IDs in plan text only when needed and only from the supplied packet.\n\n"
+        + json.dumps(visible, ensure_ascii=False, indent=2)
+    )
+
+
 def to_single_agent_prompt(sample: dict[str, Any]) -> str:
     """Materialize a fair structured prompt for a one-LLM baseline."""
     task = sample["task_type"]
