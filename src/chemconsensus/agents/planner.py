@@ -1015,8 +1015,13 @@ class PlannerAgent(BaseAgent):
                 f"Use the literature context to inform your procedure where applicable."
             )
 
+        planner_system_prompt = (
+            GOAL_TO_TERMINAL_SYSTEM_PROMPT
+            if kwargs.get("workflow_mode") == "goal_to_terminal"
+            else SYSTEM_PROMPT
+        )
         raw = await self.acall_llm(
-            system_prompt=SYSTEM_PROMPT,
+            system_prompt=planner_system_prompt,
             user_message=user_message,
             model=kwargs.get("model") or self.config.planner_model,
             provider=kwargs.get("provider"),

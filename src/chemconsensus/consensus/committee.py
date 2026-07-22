@@ -93,11 +93,15 @@ class CommitteeOrchestrator:
     ) -> list[SafetyReport]:
         """Orchestrate parallel review by all active safety agents."""
 
+        from chemconsensus.consensus.external_evidence import external_evidence_allowed
+
+        allow_external_evidence = external_evidence_allowed(self.config, environment)
+
         # Defend against Cache Stampede Rate Limits
         if (
             cache
             and plan.all_reagents
-            and not self.config.disable_external_search
+            and allow_external_evidence
             and (not active_agents or "toxicologist" in active_agents.activated_experts)
         ):
             if status_callback:
@@ -143,7 +147,7 @@ class CommitteeOrchestrator:
         # Literature Mining Prior Injection — use caller-supplied priors if available
         # (ReviewState mines via mine_for_plan which is richer; only fall back to
         # get_reaction_priors when no priors were passed in from the engine.)
-        if experimental_priors is None and not getattr(self.config, "disable_external_search", False):
+        if experimental_priors is None and allow_external_evidence:
             miner = LiteratureMiner(self.config)
             objective = getattr(plan, "objective", None) or "Untitled Plan"
             experimental_priors = await miner.get_reaction_priors(objective)

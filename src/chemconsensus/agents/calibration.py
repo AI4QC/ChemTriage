@@ -57,6 +57,13 @@ class SafetyCalibrationAgent(BaseAgent):
         if baseline_score is None:
             baseline_score = 0.5
 
+        allow_external_lookup = bool(
+            kwargs.get(
+                "allow_external_lookup",
+                not getattr(self.config, "disable_external_search", False),
+            )
+        )
+
         for name in reagents:
             # Suppress RDKit C++ warnings for speculative name→SMILES parses
             from rdkit import RDLogger as _RDLogger
@@ -71,7 +78,18 @@ class SafetyCalibrationAgent(BaseAgent):
             else:
                 hazard_scores.append(self._keyword_fallback(name))
 
-            props = await self._get_live_properties(name)
+            props = (
+                await self._get_live_properties(name)
+                if allow_external_lookup
+                else {
+                    "flash_point": self.physics_config.get("iot_parameters", {}).get(
+                        "flash_point_default", 200.0
+                    ),
+                    "autoignition": self.physics_config.get("iot_parameters", {}).get(
+                        "autoignition_default", 400.0
+                    ),
+                }
+            )
             flash_points.append(props["flash_point"])
             autoignition_temps.append(props["autoignition"])
 

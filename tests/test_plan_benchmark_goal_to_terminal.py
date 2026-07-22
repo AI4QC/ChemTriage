@@ -8,6 +8,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 from typing import Any
+from unittest.mock import AsyncMock
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -281,6 +282,59 @@ def test_goal_planner_contract_forbids_invented_operating_values() -> None:
     assert "do not invent" in prompt
     assert "source-defined" in prompt
     assert "initial_plan" in prompt
+
+
+def test_goal_initial_planner_call_uses_goal_specific_system_prompt() -> None:
+    from chemconsensus.agents.planner import PlannerAgent
+    from chemconsensus.config import Config
+
+    agent = PlannerAgent(Config(disable_external_search=True))
+    agent.acall_llm = AsyncMock(
+        return_value=json.dumps(
+            {
+                "title": "Closed-evidence candidate",
+                "objective": "Use only supplied evidence",
+                "steps": [],
+                "all_reagents": [],
+                "all_equipment": [],
+                "estimated_duration": "not supplied",
+                "error": None,
+            }
+        )
+    )
+
+    asyncio.run(
+        agent.arun(
+            "Build the source-grounded candidate.",
+            workflow_mode="goal_to_terminal",
+        )
+    )
+
+    system_prompt = agent.acall_llm.await_args.kwargs["system_prompt"].casefold()
+    assert "goal-to-terminal planner overrides" in system_prompt
+    assert "do not invent" in system_prompt
+
+
+def test_external_evidence_switch_blocks_live_enrichment() -> None:
+    from chemconsensus.config import Config
+    from chemconsensus.consensus.external_evidence import external_evidence_allowed
+    from chemconsensus.models.schemas import EnvironmentContext
+
+    enabled = Config(disable_external_search=False)
+    disabled = Config(disable_external_search=True)
+    ordinary = EnvironmentContext()
+    closed_packet = EnvironmentContext(
+        scenario_conditions={
+            "benchmark_evidence": {
+                "mode": "closed_evidence_packet",
+                "claims": [],
+            }
+        }
+    )
+
+    assert external_evidence_allowed(enabled, ordinary)
+    assert not external_evidence_allowed(disabled, ordinary)
+    assert not external_evidence_allowed(enabled, closed_packet)
 
 
 def test_goal_planner_values_do_not_authorize_numerical_simulation() -> None:

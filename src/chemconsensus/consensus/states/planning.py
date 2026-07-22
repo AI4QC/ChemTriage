@@ -9,6 +9,7 @@ from chemconsensus.consensus.states.base import BaseState, ConsensusState, State
 from chemconsensus.consensus.workflow_mode import (
     ASSESSMENT_ONLY, REVISION_TEST, get_workflow_mode, prompt_visible_tags,
 )
+from chemconsensus.consensus.external_evidence import external_evidence_allowed
 
 logger = logging.getLogger(__name__)
 
@@ -196,7 +197,9 @@ class PlanningState(BaseState):
                     state_context.plan
                     and state_context.plan.all_reagents
                     and protocol_context.reagent_cache
-                    and not getattr(protocol_context.config, "disable_external_search", False)
+                    and external_evidence_allowed(
+                        protocol_context.config, state_context.environment
+                    )
                 ):
                     reagent_names_for_check = [r.name for r in state_context.plan.all_reagents]
                     await asyncio.to_thread(protocol_context.reagent_cache.prefetch, reagent_names_for_check)

@@ -165,6 +165,9 @@ class ReviewState(BaseState):
 
         try:
             from chemconsensus.tools.simulator import run_simulation
+            from chemconsensus.consensus.external_evidence import (
+                external_evidence_allowed,
+            )
 
             if protocol_context.demo_mode:
                 state_context.reports = await protocol_context._mock_committee_review(
@@ -190,6 +193,9 @@ class ReviewState(BaseState):
                 plan, state_context.environment
             )
             skip_simulation = skip_physics_rules or not simulation_grounded
+            allow_external_evidence = external_evidence_allowed(
+                protocol_context.config, state_context.environment
+            )
 
             # Resolve reagents to SMILES for synergy check
             reagent_smiles = []
@@ -248,7 +254,7 @@ class ReviewState(BaseState):
 
             reagent_names = [r.name for r in plan.all_reagents]
             prefetch_handle = None
-            if state_context.reagent_cache and reagent_names:
+            if state_context.reagent_cache and reagent_names and allow_external_evidence:
                 prefetch_handle = pubchem_batch_prefetch(
                     reagent_names, task_engine,
                     cache=state_context.reagent_cache,
@@ -260,7 +266,7 @@ class ReviewState(BaseState):
                 )
 
             lit_handle = None
-            if getattr(protocol_context.config, "disable_external_search", False):
+            if not allow_external_evidence:
                 await protocol_context.log(
                     "  [TaskEngine] literature_mining skipped: external search disabled",
                     style="dim",
@@ -281,7 +287,11 @@ class ReviewState(BaseState):
 
             # Calibration
             read_scheduler.add("calibration", TaskCategory.READ,
-                lambda: protocol_context.calibrator.arun(plan, model=state_context.tier_model))
+                lambda: protocol_context.calibrator.arun(
+                    plan,
+                    model=state_context.tier_model,
+                    allow_external_lookup=allow_external_evidence,
+                ))
 
             # Simulation (READ — pure computation, no mutation)
             async def _run_simulation():
