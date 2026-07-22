@@ -1,0 +1,79 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Dataset and evaluation overview}
+The evaluation collections used in this study span three scenario classes: routine synthesis, high-risk scenarios, and adversarial examples. Sample counts and stratification are summarized in Table~\ref{tab:dataset}. All samples are stored as JSON objects with metadata fields that include the target molecule, starting materials, constraints, reference evidence, and evidence tier (see the repository \texttt{data/}).
+
+\begin{table}[t]
+  \centering
+  \caption{Dataset statistics and stratification (placeholder)}
+  \label{tab:dataset}
+  \begin{tabular}{lrr}
+    	oprule
+    Subset & \# samples & Description \\
+    \midrule
+    Routine & 100 & Representative routine synthesis tasks \\
+    High-risk & 50 & Cases involving scale-up/hazardous intermediates/restricted reagents \\
+    Adversarial & 50 & Manually constructed adversarial examples \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{RQ1 — Overall performance of ChemConsensus}
+Figure~\ref{fig:main_benchmark} is a placeholder for the main benchmark comparison, illustrating primary metrics such as route feasibility, hazard-interception rate, and cross-run consistency. The actual results and confidence intervals will replace this placeholder once experimental outputs are inserted.
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox[b][0.28\textheight][c]{0.9\textwidth}{\centering \textbf{Figure 3: Main benchmark results (placeholder)}\\Feasibility / Safety / Consistency comparison}}
+  \caption{Schematic of the main benchmark comparison (placeholder). This figure will be replaced by empirical plots that report effect sizes and 95\% confidence intervals.}
+  \label{fig:main_benchmark}
+\end{figure}
+
+\subsection{RQ2 — High-risk behavior and robustness}
+To evaluate ChemConsensus in safety-critical settings, we run comparative experiments on the high-risk subset (Figure~\ref{fig:high_risk}, placeholder). We also report the change in frequency of hazardous recommendations before and after enabling the verification layer.
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox[b][0.22\textheight][c]{0.9\textwidth}{\centering \textbf{Figure 4: High-risk comparison with verification layer (placeholder)}}}
+  \caption{Placeholder comparison on the high-risk subset showing hazard-interception rates and suppression of high-confidence errors.}
+  \label{fig:high_risk}
+\end{figure}
+
+\subsection{RQ3 — Ablations and cost–reliability trade-offs}
+We perform ablation experiments over key modules (Critic, Arbiter, verification layer, complexity-aware routing, FSM) to quantify each component's contribution (Figure~\ref{fig:ablation}) and to plot the cost–reliability Pareto frontier. Table~\ref{tab:main_results} is a placeholder template for the main quantitative comparisons.
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox[b][0.22\textheight][c]{0.9\textwidth}{\centering \textbf{Figure 5: Ablation results and cost–reliability frontier (placeholder)}}}
+  \caption{Placeholder for ablation results and the cost–reliability frontier.}
+  \label{fig:ablation}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Main quantitative comparisons (placeholder)}
+  \label{tab:main_results}
+  \begin{tabular}{lccc}
+    	oprule
+    Method & Feasibility (\%) & Hazard interception (\%) & Consistency (\%) \\
+    \midrule
+    ChemConsensus & -- & -- & -- \\
+    Baseline B1 & -- & -- & -- \\
+    Baseline B2 & -- & -- & -- \\
+    Baseline B3 & -- & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{RQ4 — Representative case analyses}
+We include a panel of representative cases that illustrate successful corrections, safety interceptions, and deadlock incidents (Figure~\ref{fig:cases}, placeholder). Each real case will be accompanied by an audit trail, key conflict points, and a concise summary of the Arbiter's reasoning.
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox[b][0.26\textheight][c]{0.9\textwidth}{\centering \textbf{Figure 5c: Representative case panel (placeholder)}\\Correction / Interception / Deadlock examples}}
+  \caption{Placeholder panel for representative cases (successful corrections, safety interceptions, deadlocks).}
+  \label{fig:cases}
+\end{figure}
+
+\subsection{Summary}
+This section provides the skeleton for the Results chapter along with figure and table placeholders. The next step is to replace these placeholders with CSVs and images produced by the experiment scripts in the repository and to populate tables with values, confidence intervals, and statistical-test results.

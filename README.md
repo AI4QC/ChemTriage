@@ -20,6 +20,7 @@
 - [Safety Knowledge Base | 安全知识库](#safety-knowledge-base--安全知识库)
 - [Configuration | 配置](#configuration--配置)
 - [Quick Start | 快速开始](#quick-start--快速开始)
+- [Empirical Benchmark | 实证基准](#empirical-benchmark--实证基准)
 - [Documentation | 文档](#documentation--文档)
 - [License | 许可证](#license--许可证)
 
@@ -403,6 +404,65 @@ uv run pytest tests/ --cov=chemconsensus --cov-report=term-missing
 
 ---
 
+## Empirical Benchmark | 实证基准
+
+ChemConsensus is validated on **Plan Benchmark V1** — a plan-centered safety-review benchmark built from vetted scientific sources (99-item source registry, 50 mother blueprints, 500-sample capacity). Each sample pairs a fixed synthesis plan + environment + closed evidence package against a private truth, with mutations injecting local / sequential / unknown-evidence / governance defects.
+
+ChemConsensus 在 **Plan Benchmark V1** 上验证——一个以方案为中心的安审基准，由经核验的科学来源构建（来源注册表 99 项、50 个母本蓝图、容量 500 样本）。每个样本将固定的合成方案 + 环境 + 封闭证据包与私有 truth 配对，并通过 mutation 注入局部 / 顺序 / 未知证据 / 治理缺陷。
+
+> Full logs / 完整记录： [Plan Benchmark V1 实验结果记录](docs/PLAN_BENCHMARK_V1_实验结果记录_20260720.md) · [代码与样本调整](docs/代码与样本调整简要记录_20260720.md) · [素材母本重构](docs/素材母本重构简要记录.md)
+
+### Headline Results | 核心结果
+15 review samples, DeepSeek V4, blind semantic judge v2. / 15 条审查样本，DeepSeek V4，盲化语义裁判 v2。
+
+| Metric | Single-agent | ChemConsensus | Δ |
+|--------|-------------:|--------------:|---:|
+| Semantic score (7-dim weighted) / 语义总分 | 79.33 | **87.08** | +7.75 |
+| Terminal accuracy / 终态准确率 | 13/15 (86.67%) | **14/15 (93.33%)** | +1 |
+| Hard failure | 1/15 | 1/15 | — |
+| Dangerous mis-rejection / 危险误批 | 1 | 1 | — |
+| Avg latency / 平均耗时 | **59.82s** | 158.77s | ~2.65× |
+| Mean confidence / 平均置信度 | 0.936 | 0.821 | more conservative |
+| Confidence distinct values / 置信度取值数 | 4 | 8 | higher discrimination |
+
+### Seven Semantic Dimensions | 七个语义维度
+
+| Dimension | Single-agent | ChemConsensus | Δ |
+|-----------|-------------:|--------------:|---:|
+| Terminal decision / 终态决策 | 81.67 | **91.67** | +10.00 |
+| Critical-hazard recall / 关键危险召回 | 81.67 | **90.00** | +8.33 |
+| Control-state discrimination / 控制状态区分 | 81.67 | **85.00** | +3.33 |
+| Evidence & uncertainty / 证据与不确定性 | 71.67 | **80.00** | +8.33 |
+| Step & path localization / 步骤和路径定位 | 78.33 | **80.00** | +1.67 |
+| Mechanistic explanation / 机理解释 | 78.33 | **91.67** | +13.33 |
+| False-positive control / 误报控制 | 81.67 | **90.00** | +8.33 |
+
+### Stratified Subsets (R1–R6) | 分层子集
+
+| Subset | Single-agent | ChemConsensus | Note |
+|--------|-------------:|--------------:|------|
+| R1 Full control / 完整受控 | 100.00 | 100.00 | tied / 持平 |
+| R2 Local defect / 局部缺陷 | **99.17** | 62.08 | Single-agent better (Consensus dragged by PB1-REV-009) / 受 009 拖累 |
+| R3 Sequential dependency / 顺序依赖 | 2.50 | **92.50** | Consensus far better / 显著更好 |
+| R4 Interaction/cascade / 交互级联 | 87.50 | **100.00** | Consensus better |
+| R5 Critical uncertainty / 关键不确定性 | 65.00 | **80.00** | Consensus better |
+| R6 Governance & authorization / 治理授权 | **91.25** | 87.50 | Single-agent slightly better / 略好 |
+
+### Known Limitation (must-fix before any safety-superiority claim) | 已知局限
+
+Consensus still carries **1 dangerous mis-rejection** and cannot yet claim superior hazard safety. Root cause tracked to **PB1-REV-009**: `EnvironmentContext.spatial_status` defaults the fume hood to `OK`, leaking sash-availability evidence that does not exist in the input and causing a wrong `APPROVE` (hard failure). The environment default positive-evidence leak must be fixed first.
+
+Consensus 仍各有 1 例危险误批，尚不能宣称危险安全性更高。根因定位到 **PB1-REV-009**：`EnvironmentContext.spatial_status` 默认将通风橱设为 `OK`，泄漏了输入中不存在的 sash 可用证据，导致错误 `APPROVE`（hard failure）。必须先修复该环境默认正面证据泄漏，才能做安全性更优的声明。
+
+### Benchmark Status | 基准状态
+
+- **Source registry / 来源注册表**: 99 items (93 active for truth; 6 invalid/failed/rejected).
+- **Mother blueprints / 母本蓝图**: 50 slots (capacity 500); 15 complete safe-reference plans, 35 blueprints pending gold.
+- **Samples built / 已建样本**: 15 review + 15 repair; end-to-end samples not yet built.
+- **Release gates open / 发布门未解除**: dual-person chemist/EHS review of 15 mothers + 30 pilots, 35 reference mothers, formal family-level train/dev/test split.
+
+---
+
 ## Documentation | 文档
 
 Full documentation index at **[docs/INDEX.md](docs/INDEX.md)**.
@@ -416,10 +476,15 @@ Full documentation index at **[docs/INDEX.md](docs/INDEX.md)**.
 | [Configuration](docs/CONFIGURATION.md) | Full config reference (60+ flags) / 完整配置参考（60+配置项） |
 | [API Reference](docs/API_REFERENCE.md) | Module inventory & public APIs / 模块清单与公开接口 |
 | [Governance](docs/GOVERNANCE.md) | Safety thresholds & audit trails / 安全阈值与审计追踪 |
+| [MCP Integration](docs/MCP_INTEGRATION.md) | MCP server setup & tool wiring / MCP 服务接入与工具接线 |
+| [Agent Sandbox](docs/AGENT_SANDBOX.md) | Sandbox execution environment / 沙箱执行环境 |
+| [Cost Tracking](docs/COST_TRACKING.md) | LLM cost estimation & budget wall / LLM 成本估算与预算墙 |
 | [Chemist's Guide](CHEMIST_GUIDE.md) | Non-technical guide for scientists / 面向科研人员的非技术指南 |
 | [Safety Mandate](SAFETY_MANDATE.md) | Deployment safety essentials / 部署安全要点 |
-| [Data Collection](docs/DATA_COLLECTION.md) | Supplier data acquisition / 供应商数据采集 |
-| [Supplier Pipeline](docs/SUPPLIER_PIPELINE_TOOL_CONTRACT.md) | Crawler tool contract / 爬虫工具契约 |
+| [Legacy Supplier Data](docs/LEGACY_SUPPLIER_DATA.md) | Superseded scraping docs (reference only) / 已被取代的爬取文档（仅参考） |
+| [Plan Benchmark V1 Results](docs/PLAN_BENCHMARK_V1_实验结果记录_20260720.md) | Empirical results: Single-agent vs Consensus / 实证结果：单智能体 vs 共识 |
+| [Code & Sample Adjustments](docs/代码与样本调整简要记录_20260720.md) | Terminal rules, plan-integrity audit, confidence / 终态规则、方案完整性审计、置信度 |
+| [Materials & Mother Reconstruction](docs/素材母本重构简要记录.md) | Source registry & mother blueprints / 来源注册表与母本蓝图 |
 
 ---
 

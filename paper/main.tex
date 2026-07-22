@@ -1,0 +1,33 @@
+% !TEX program = xelatex
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+% Select fonts if available, otherwise fall back
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{\setsansfont{Arial}}
+\IfFontExistsTF{PingFang SC}{\setCJKmainfont{PingFang SC}}{
+	\IfFontExistsTF{Noto Sans CJK SC}{\setCJKmainfont{Noto Sans CJK SC}}{}
+}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[a4paper,margin=1in]{geometry}
+
+\title{ChemConsensus: A Multi-Agent Deliberation and Physics-Informed Verification Framework for Trustworthy Chemical Synthesis Planning}
+\author{Lixue Cheng et al.}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present ChemConsensus, a decision framework for trustworthy chemical synthesis planning. The system integrates role-based multi-agent deliberation, finite-state-machine (FSM) consensus control, complexity-aware routing, and a physical/safety verification layer. This combination enables explicit uncertainty reporting and abstention in high-risk or evidence-scarce scenarios, thereby improving route feasibility and safety. We evaluate ChemConsensus on benchmarks that span routine, high-risk, and adversarial scenarios, and quantify module contributions and system boundaries through ablation studies and representative case analyses.
+\end{abstract}
+
+\input{sections/introduction.tex}
+\input{sections/methods.tex}
+\input{sections/results.tex}
+
+\bibliographystyle{unsrt}
+\bibliography{paper}
+\end{document}

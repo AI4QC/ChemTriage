@@ -1,0 +1,83 @@
+\section{Methods}
+\label{sec:methods}
+
+This section provides reproducible implementation details covering dataset construction, system implementation, the consensus algorithm and finite-state machine (FSM), complexity-aware routing, the physical/safety verification layer, and evaluation and statistical methods. All code referenced below is available in the repository under \texttt{src/}; key run scripts are in \texttt{scripts/} and datasets are stored in \texttt{data/}.
+
+\subsection{Dataset construction and annotation}
+We assembled benchmark collections that span three scenario classes: routine synthesis, high-risk (hazard) scenarios, and adversarially constructed examples. Sources include public synthesis benchmarks, literature extractions, and team-curated adversarial cases. Representative dataset names in the repository include \texttt{chemhazard50}, \texttt{chemhazard\_real}, and \texttt{adversarial\_scenarios} (see \texttt{data/}). Each sample is stored as a JSON object with metadata fields such as target molecule, starting materials, constraints, reference evidence, and an evidence tier.
+
+Evidence and labels are organized into three tiers: literature/database support (gold standard), verifier/rule support (silver standard), and expert adjudication (augmented gold). Annotation protocols and QC scripts are provided in \texttt{scripts/labeling/}. Inter-annotator agreement for blind samples is reported using Cohen's $\kappa$.
+
+\subsection{System implementation and engineering configuration}
+ChemConsensus is implemented as a modular Python package under \texttt{src/chemconsensus/}. The principal components are:
+\begin{itemize}
+  \item \textbf{RouterAgent}: computes task complexity and risk (SIF) and selects an appropriate deliberation tier;
+  \item \textbf{Committee Agents}: role templates and tool interfaces for Proposer, Critic, Refiner, etc.;
+  \item \textbf{Arbiter}: issues final decisions based on trust weights and a safety scoring card;
+  \item \textbf{Verification Backends}: pluggable physics/thermochemistry backends (MMFF94, GFN2-xTB, DFT).
+\end{itemize}
+
+Example reproducible run:
+\begin{verbatim}
+cd ChemConsensus
+uv run python -m chemconsensus.experiments --demo --output-dir results/paper/
+\end{verbatim}
+
+Runtime dependencies and environment are captured in \texttt{pyproject.toml} and \texttt{requirements.txt}; we recommend Python 3.10+. Hardware details and random seeds used for the experiments are listed in the repository README.
+
+\subsection{Role-based deliberation protocol}
+The protocol partitions deliberation into four roles: Proposer (generates candidate routes), Critic (identifies mechanistic and safety issues), Refiner (produces revisions given feedback), and Arbiter (renders final decisions). Agents exchange structured prompts and tool outputs; deliberation proceeds in rounds controlled by an FSM that prevents non-terminating loops and records an audit trail.
+
+\subsection{Finite-state consensus control (FSM)}
+The FSM is defined over explicit states with clear termination criteria. Principal states are
+\(\{\mathrm{PLANNING},\mathrm{REVIEW},\mathrm{REVISION},\mathrm{ARBITRATION},\mathrm{SUCCESS},\mathrm{ESCALATION},\mathrm{ABSTAIN}\}\).
+Key control variables include the consensus score $C$, the number of unresolved conflicts $U$, the current round $r$, and the risk level $R$. Typical termination rules are:
+\begin{align}
+  &\text{if } C \ge C_{\text{thresh}} \quad\Rightarrow\quad \text{SUCCESS},\\
+  &\text{if } r \ge r_{\max} \;\wedge\; U>0 \quad\Rightarrow\quad \text{ABSTAIN / ESCALATE}.
+\end{align}
+
+The consensus score $C$ is computed as a weighted aggregation of evidence confidences:
+\begin{equation}
+  C = \frac{\sum_{i} w_i s_i}{\sum_i w_i},
+\end{equation}
+where $s_i$ is the confidence reported by the $i$-th agent or verifier and $w_i$ is its trust weight (derived from historical reliability or rule-based overrides). The Arbiter uses $C$, hard safety constraints from the rulebase, and verification outputs to render the final decision.
+
+\subsection{Complexity-aware routing (SIF)}
+The Router computes a safety-importance factor (SIF) that trades off cost and reliability. A compact form is:
+\begin{equation}
+  \mathrm{SIF} = \sigma\big( w_n s_n + w_l s_l + w_p p \big),
+\end{equation}
+where $s_n$ is a neural-network-derived risk score, $s_l$ is a lexically derived heuristic score, $p$ is a prior hazard score (for example, presence of restricted reagents or scale-up concerns), $\sigma(\cdot)$ is a sigmoid mapping, and $w_\cdot$ are tunable weights. Thresholds on SIF determine whether a request follows a fast-path, a standard deliberation, or a hardened (high-assurance) review.
+
+\subsection{Physical/safety verification layer}
+The verification layer consists of three submodules: compatibility checks (rule matching plus retrieval-augmented evidence lookup), coarse-grained physics/thermochemistry agents (MMFF94/GFN2-xTB/DFT as optional backends), and a hierarchical hazard rulebase (Tier-1/2/3). In arbitration, the verification layer can operate as a post-filter or provide evidentiary scores that influence $C$. The rulebase is located in \texttt{verifications/} and the policy summary is in \texttt{SAFETY\_MANDATE.md}.
+
+\subsection{Evaluation metrics and statistical methods}
+Primary metrics are route feasibility accuracy (measured on gold-standard samples), hazard-interception rate (reduction in false negatives on high-risk subsets), and cross-run consistency. Secondary metrics include confidence calibration, average LLM cost, and average deliberation rounds. Statistical analysis uses bootstrap confidence intervals, McNemar paired tests for within-sample comparisons, and multiple-comparison correction where appropriate. Default experiments are repeated with $N=3$ random seeds; key comparisons use paired designs to increase statistical power.
+
+\subsection{Key hyperparameters (example)}
+The table below lists representative hyperparameters used in the paper (final values and variants are recorded in the repository configuration files).
+\begin{table}[t]
+  \centering
+  \caption{Representative hyperparameters}
+  \label{tab:hyperparams}
+  \begin{tabular}{lll}
+    \toprule
+    Parameter & Description & Example value \\
+    \midrule
+    MAX\_CONSENSUS\_ROUNDS & Maximum deliberation rounds & 3 \\
+    SIF\_TIER\_0 & Fast-path threshold & 0.10 \\
+    SIF\_TIER\_1 & Light-review threshold & 0.30 \\
+    SIF\_TIER\_2 & Standard-review threshold & 0.85 \\
+    BUDGET\_USD & Max LLM budget per task & 0.50 \\
+    TEMPERATURE & LLM decoding temperature & 0.7 \\
+    NUM\_SAMPLES & Proposer sampling count & 8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Reproducibility assets}
+The repository includes all scripts used for the paper (\texttt{scripts/}), experiment orchestration (\texttt{src/chemconsensus/experiments/}), and result-export utilities. Configuration snapshots and dependency manifests (\texttt{pyproject.toml}, \texttt{requirements.txt}) are provided to facilitate peer reproduction.
+
+This Methods section translates the conceptual descriptions in the main text into reproducible implementation details. Supplementary materials contain full prompt templates, the complete hyperparameter matrix, and the ablation checklist.

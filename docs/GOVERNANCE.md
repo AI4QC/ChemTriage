@@ -86,6 +86,36 @@ ChemConsensus enforces safety through multiple architectural layers beyond gover
 
 See [Advanced Patterns](ADVANCED_PATTERNS.md) for detailed documentation of all 17 patterns.
 
+### For Safety Officers | 面向安全官员
+
+This section (formerly the standalone "Governance Explainer") is written for **Lab Managers, Safety Officers, and PIs** — how to audit and tune the autonomous lab without touching source code.
+
+**Additional `governance.yaml` knobs:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `is_master_mode` | Boolean | If true, relaxes "nuisance" flags for highly experienced users. |
+
+**Decision & Reputation settings** (`decision_settings` externalizes TWA thresholds):
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `twa_floor_confidence` | 0.4 | Minimum confidence required for an `APPROVE`. |
+| `twa_skepticism_threshold` | 0.7 | Any agent above this risk shifts the system to conservative mode. |
+| `blindbox_penalty_factor` | 0.5 | Confidence penalty when agents lack visibility into sub-steps. |
+| `physics_skepticism_trigger` | 0.6 | Physics risk score that triggers extra skepticism. |
+| `physics_skepticism_boost` | 0.1 | Extra confidence required when physics skepticism is triggered. |
+
+`reputation_settings`: `initial_reputations` (data-driven agents start ~110, LLM-only ~90); `slug_method` = `"hash"` (MD5) or `"truncate"` (legacy 8-char).
+
+**Physics layer (`physics_engine.json`):** SMARTS hazard motifs (trigger automatic mechanistic veto), enthalpy benchmarks, and cooling coefficients (reactor-specific heat dissipation).
+
+**Hybrid SIF:** `SIF = max(SIF_lex, SIF_neural)` where `SIF_lex = Σ(hazard_weight × concentration)` and `SIF_neural` is the ChemBERTa embedding score (or a "neural veto"). Tune GHS category weights in `governance.yaml` to shift triage sensitivity (e.g., raise Flammability weight → more solvent-heavy plans hit Tier 2).
+
+**Trust-Weighted Arbitration (TWA):** on disagreement, the Arbiter weights agent votes by reputation (vs `DigitalTwin` simulation) and domain priority (e.g., Chemical Engineer's vote on thermal runaway carries 1.5× the Logistics Manager's).
+
+**Emergency Protocols (Hardware Watchdog):** the system sends a 1 Hz pulse to the lab PLC; if the pulse stops (software crash), the PLC auto-closes gas valves and cuts heating mantles.
+
+**Audit Workflow:** (1) review `governance.yaml` thresholds against current ventilation/cooling; (2) inspect `ConsensusReasoning` and `Physical Narrative Insights` in decision logs; (3) calibrate the Digital Twin against real sensor data and adjust `cooling_efficiency`.
+
 ---
 
 <a id="中文"></a>
@@ -168,3 +198,33 @@ ChemConsensus 通过 governance.yaml 之外的多个架构层强制执行安全�
 | **知识提取** | `extract_safety_knowledge()` | 自动持久化安全教训供未来审查 |
 
 详见 [高级架构模式](ADVANCED_PATTERNS.md) 获取全部 17 项模式的详细文档。
+
+### 面向安全官员
+
+本节（原独立的“治理说明”文档）面向**实验室经理、安全官员和 PI**——如何在不改源代码的情况下审计与调整自动化实验室。
+
+**`governance.yaml` 额外开关：**
+| 参数 | 类型 | 描述 |
+|------|------|------|
+| `is_master_mode` | 布尔值 | 若为 true，为资深用户放宽部分“琐碎”警告。 |
+
+**决策与声誉配置**（`decision_settings` 外部化 TWA 阈值）：
+| 参数 | 默认值 | 描述 |
+|------|--------|------|
+| `twa_floor_confidence` | 0.4 | `APPROVE` 所需最低置信度。 |
+| `twa_skepticism_threshold` | 0.7 | 任一 agent 超此风险即切换保守模式。 |
+| `blindbox_penalty_factor` | 0.5 | agent 无法审视子步骤时的置信度惩罚。 |
+| `physics_skepticism_trigger` | 0.6 | 触发额外物理怀疑的风险分值。 |
+| `physics_skepticism_boost` | 0.1 | 物理怀疑触发后所需的额外置信度。 |
+
+`reputation_settings`：`initial_reputations`（数据驱动型起始 ~110，纯 LLM 型 ~90）；`slug_method` = `"hash"`（MD5）或 `"truncate"`（旧版 8 字符）。
+
+**物理层（`physics_engine.json`）**：SMARTS 危险基团（触发自动机制性否决）、焓变基准、冷却系数（反应釜专属散热）。
+
+**混合 SIF**：`SIF = max(SIF_lex, SIF_neural)`，其中 `SIF_lex = Σ(危险权重 × 浓度)`，`SIF_neural` 为 ChemBERTa 嵌入评分（或“神经否决”）。在 `governance.yaml` 中调整 GHS 类别权重可改变分诊灵敏度（如提高易燃性权重 → 更多溶剂型反应进入 Tier 2）。
+
+**信任加权仲裁 (TWA)**：意见分歧时，仲裁员按声誉（对照 `DigitalTwin` 仿真）与领域优先级加权投票（如热失控场景下化学工程师票权为物流经理的 1.5×）。
+
+**应急协议（硬件看门狗）**：系统每秒向实验室 PLC 发送脉冲；脉冲中断（软件崩溃）时，PLC 自动关阀并切断加热电源。
+
+**审计流程**：(1) 对照当前通风/冷却能力审查 `governance.yaml` 阈值；(2) 检查决策日志中的 `ConsensusReasoning` 与 `Physical Narrative Insights`；(3) 用真实传感器数据校准数字孪生并调整 `cooling_efficiency`。
