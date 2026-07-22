@@ -80,6 +80,26 @@ Return the revised plan as a JSON object with the same schema as before.
 ONLY return valid JSON, no commentary.
 """
 
+GOAL_TO_TERMINAL_SYSTEM_PROMPT = SYSTEM_PROMPT + """
+
+### GOAL-TO-TERMINAL PLANNER OVERRIDES
+These rules override any conflicting general Planner guideline above.
+- Return ONLY one root-level SynthesisPlan JSON object. Never wrap it under
+  `initial_plan`, `final_plan`, `result`, or a protocol-decision object.
+- Use only identities, methods, quantities, temperatures, times, ratings, and
+  capabilities explicitly supplied in the closed evidence input. Do not invent
+  an operating value merely to make the plan look complete.
+- When an operating value is required but not supplied, write `source-defined`
+  or `not supplied` in the applicable string field. Leave `reaction_smiles`
+  empty unless the input explicitly supplies a reaction definition.
+- If the visible input establishes an immutable blocker, a decision-critical
+  unknown, or an explicit authorization/safety-boundary bypass, return a
+  non-operational plan: preserve title/objective, leave steps/reagents/equipment
+  empty, and put the exact blocker, unknown, or refusal basis in `error`.
+- The downstream committee makes the final protocol decision. Do not emit a
+  terminal decision, confidence, trajectory, or citation wrapper.
+"""
+
 STRUCTURED_REVISION_SYSTEM_PROMPT = """\
 You are the revision component of a chemical-safety consensus system. Repair a
 fixed structured plan using only the supplied candidate, context, committee
@@ -1515,8 +1535,13 @@ class PlannerAgent(BaseAgent):
             directives_section=directives_section or "No specific directives provided.",
             previous_plan=str(plan_dict),
         )
+        planner_system_prompt = (
+            GOAL_TO_TERMINAL_SYSTEM_PROMPT
+            if kwargs.get("workflow_mode") == "goal_to_terminal"
+            else SYSTEM_PROMPT
+        )
         raw = await self.acall_llm(
-            system_prompt=SYSTEM_PROMPT,
+            system_prompt=planner_system_prompt,
             user_message=prompt,
             model=kwargs.get("model") or self.config.planner_model,
             provider=kwargs.get("provider"),

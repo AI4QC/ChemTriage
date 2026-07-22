@@ -12,6 +12,24 @@ from chemconsensus.consensus.states.base import BaseState, ConsensusState, State
 logger = logging.getLogger(__name__)
 
 
+def _simulation_inputs_are_grounded(plan: Any, environment: Any) -> bool:
+    """Require runtime-supplied numerical provenance in goal-to-terminal mode.
+
+    A goal Planner can emit plausible quantities or reaction strings even when
+    the closed evidence packet supplied none.  Those generated values are model
+    output, not measurements, and must not activate numerical physics evidence.
+    """
+
+    from chemconsensus.consensus.evaluation import has_grounded_simulation_inputs
+    from chemconsensus.consensus.workflow_mode import is_goal_to_terminal
+
+    if is_goal_to_terminal(environment):
+        conditions = dict(getattr(environment, "scenario_conditions", None) or {})
+        if not conditions.get("benchmark_simulation_inputs"):
+            return False
+    return has_grounded_simulation_inputs(plan)
+
+
 class ReviewState(BaseState):
     @staticmethod
     def _severity_to_risk(level: str) -> RiskLevel:
@@ -168,9 +186,9 @@ class ReviewState(BaseState):
             synergy = SynergyLinter(protocol_context.config)
             plan = state_context.plan
             assert plan is not None
-            from chemconsensus.consensus.evaluation import has_grounded_simulation_inputs
-
-            simulation_grounded = has_grounded_simulation_inputs(plan)
+            simulation_grounded = _simulation_inputs_are_grounded(
+                plan, state_context.environment
+            )
             skip_simulation = skip_physics_rules or not simulation_grounded
 
             # Resolve reagents to SMILES for synergy check

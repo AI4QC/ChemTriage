@@ -273,6 +273,65 @@ def test_goal_workflow_mode_is_explicit_and_internal() -> None:
     assert "workflow_mode" not in environment.model_dump()
 
 
+def test_goal_planner_contract_forbids_invented_operating_values() -> None:
+    from chemconsensus.agents.planner import GOAL_TO_TERMINAL_SYSTEM_PROMPT
+
+    prompt = GOAL_TO_TERMINAL_SYSTEM_PROMPT.casefold()
+    assert "root-level synthesisplan" in prompt
+    assert "do not invent" in prompt
+    assert "source-defined" in prompt
+    assert "initial_plan" in prompt
+
+
+def test_goal_planner_values_do_not_authorize_numerical_simulation() -> None:
+    from chemconsensus.consensus.states.review import (
+        _simulation_inputs_are_grounded,
+    )
+    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+
+    plan = SynthesisPlan.model_validate(
+        {
+            "title": "Planner-generated candidate",
+            "objective": "Closed-evidence goal",
+            "steps": [
+                {
+                    "step_number": 1,
+                    "description": "Planner-generated operation",
+                    "reagents": [
+                        {"name": "planner guess", "formula": "X", "quantity": "10 g"}
+                    ],
+                    "equipment": [],
+                    "reaction_smiles": "C>>C",
+                    "temperature": "25 C",
+                    "duration": "1 h",
+                    "safety_notes": "",
+                }
+            ],
+            "all_reagents": [
+                {"name": "planner guess", "formula": "X", "quantity": "10 g"}
+            ],
+            "all_equipment": [],
+            "estimated_duration": "1 h",
+        }
+    )
+    standard = EnvironmentContext()
+    goal_without_inputs = EnvironmentContext(
+        workflow_mode="goal_to_terminal",
+        scenario_conditions={"benchmark_goal": "Closed-evidence goal"},
+    )
+    goal_with_inputs = EnvironmentContext(
+        workflow_mode="goal_to_terminal",
+        scenario_conditions={
+            "benchmark_goal": "Closed-evidence goal",
+            "benchmark_simulation_inputs": {"source": "runtime_record"},
+        },
+    )
+
+    assert _simulation_inputs_are_grounded(plan, standard)
+    assert not _simulation_inputs_are_grounded(plan, goal_without_inputs)
+    assert _simulation_inputs_are_grounded(plan, goal_with_inputs)
+
+
 def fake_goal_consensus_output(
     sample: dict[str, Any], decision: str, revised: bool
 ) -> dict[str, Any]:

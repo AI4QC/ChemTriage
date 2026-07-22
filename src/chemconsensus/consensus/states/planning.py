@@ -124,7 +124,11 @@ class PlanningState(BaseState):
                             prompt = state_context.instruction
                             if linter_attempts > 0 and getattr(state_context, 'linter_error', None):
                                 prompt += f"\n\n[SYSTEM REJECTION: Your previous plan failed chemical sanity checks. You MUST fix this error: {state_context.linter_error}]"
-                            state_context.plan = await protocol_context.planner.arun(prompt, model=state_context.tier_model)
+                            state_context.plan = await protocol_context.planner.arun(
+                                prompt,
+                                model=state_context.tier_model,
+                                workflow_mode=get_workflow_mode(state_context.environment),
+                            )
                         else:
                             state_context.plan = state_context.instruction
 
