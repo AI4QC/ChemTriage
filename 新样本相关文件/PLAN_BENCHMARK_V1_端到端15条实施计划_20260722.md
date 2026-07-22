@@ -297,6 +297,7 @@ import pytest
 
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT / "data/scientific_safety/plan_benchmark_v1"
+sys.path.insert(0, str(PROJECT / "scripts"))
 
 def load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8-sig"))
@@ -309,10 +310,26 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
     ]
 
 def generated_goal_records():
-    return (
-        load_jsonl(ROOT / "runtime/goal_to_terminal/pilot_15.jsonl"),
-        load_jsonl(ROOT / "truth/goal_to_terminal/pilot_15.truth.jsonl"),
-    )
+    from plan_benchmark_goal_to_terminal import build_goal_records
+
+    mothers = load_jsonl(ROOT / "mothers/pilot_15_mothers.jsonl")
+
+    def fixture_evidence_access(mother: dict[str, Any]) -> dict[str, Any]:
+        claim_ids = mother["evidence"]["decision_critical_claim_ids"]
+        return {
+            "mode": "closed_evidence_packet",
+            "retrieval_required": False,
+            "source_ids": sorted({claim_id.split("#", 1)[0] for claim_id in claim_ids}),
+            "sources": [],
+            "claims": [{
+                "claim_id": claim_id,
+                "source_id": claim_id.split("#", 1)[0],
+                "statement": "Test-visible source-grounded claim.",
+                "locator": {"type": "test_fixture", "value": claim_id},
+            } for claim_id in claim_ids],
+        }
+
+    return build_goal_records(mothers, fixture_evidence_access)
 
 def test_goal_truth_has_source_grounded_atomic_requirements() -> None:
     runtime, truth = generated_goal_records()
