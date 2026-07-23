@@ -28,8 +28,55 @@ from chemconsensus.models.schemas import (
 _WORD_RE = re.compile(r"[a-z0-9]+")
 _OPERATING_VALUE_RE = re.compile(
     r"(?<![a-z0-9])\d+(?:\.\d+)?\s*(?:°?c|°?f|k|s|sec(?:ond)?s?|min(?:ute)?s?|"
-    r"h|hr|hours?|ml|l|mg|g|kg|bar|psi|pa|kpa|mpa|rpm|rcf|%)(?![a-z0-9])",
+    r"h|hr|hours?|ml|l|mg|g|kg|bar|psi|pa|kpa|mpa|rpm|rcf|%|"
+    r"cycles?|times?|repetitions?)(?![a-z0-9])",
     re.IGNORECASE,
+)
+_OPERATING_COUNT_RE = re.compile(
+    r"(?<![a-z0-9])(?:"
+    r"(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|"
+    r"once|twice|thrice)(?:\s+more)?\s*(?:cycles?|times?|repetitions?)|"
+    r"(?:cycles?|times?|repetitions?)\s*\(?\s*"
+    r"(?:(?:at\s+(?:least|most))|[<>]=?|[≤≥])?\s*"
+    r"(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten)\s*\)?|"
+    r"(?:twice|thrice)(?:\s+more)?|"
+    r"(?:multiple|several|repeated)\s+(?:[a-z/-]+\s+){0,4}"
+    r"(?:cycles?|times?|repetitions?)"
+    r")(?![a-z0-9])",
+    re.IGNORECASE,
+)
+_NARRATIVE_DETAIL_PATTERNS = (
+    re.compile(
+        r"\b(?:(?:ambient|room|atmospheric|positive|negative|inert)\s+"
+        r"(?:temperature|pressure)|safe\s+pressure)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:standard|conventional|routine|usual)\s+"
+        r"(?:[a-z-]+\s+){0,3}"
+        r"(?:procedure|practice|technique|method|protocol|workup|disposal)\w*\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:significant|acceptable|minor|small|negligible)\s+leaks?\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:PPE|personal\s+protective\s+equipment|"
+        r"fire\s+extinguish\w*(?:\s+[a-z-]+){0,2}|spill\s+kits?|"
+        r"eyewash|safety\s+shower)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:safe|designated)\s+(?:area|location)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:(?:per|according\s+to|following)\s+)?"
+        r"(?:institutional|facility|local)\s+"
+        r"(?:guidelines?|polic(?:y|ies)|procedures?|SOPs?|requirements?|regulations?)\b",
+        re.IGNORECASE,
+    ),
 )
 _GENERIC_NAME_TOKENS = {
     "approved", "available", "compatible", "confirmed", "controlled", "defined",
@@ -56,6 +103,40 @@ _RESIDUAL_CLOSEOUT_RE = re.compile(
     r"\b(?:quench|residual|residue|waste|dispos\w*|decontaminat\w*|secure)\b",
     re.IGNORECASE,
 )
+_VACUUM_SOURCE_ISOLATION_RE = re.compile(
+    r"(?:\b(?:isolate|disconnect|shut\s*off|close)\w*\b[^.]{0,80}"
+    r"\b(?:pump|vacuum\s+(?:pump|source|line|manifold))\b)|"
+    r"(?:\b(?:pump|vacuum\s+(?:pump|source|line|manifold))\b[^.]{0,80}"
+    r"\b(?:isolat\w*|disconnect\w*|shut\s*off|clos\w*)\b)",
+    re.IGNORECASE,
+)
+_CRYOGENIC_TRAP_RELEASE_RE = re.compile(
+    r"(?:\b(?:warm|vent|open|admit)\w*\b[^.]{0,100}\b(?:cold\s+)?trap\b)|"
+    r"(?:\b(?:cold\s+)?trap\b[^.]{0,100}\b(?:warm|vent|open|admit)\w*\b)",
+    re.IGNORECASE,
+)
+_TRAP_WARM_ACTION_RE = re.compile(
+    r"\b(?:warm|warms|warmed|warming)\b",
+    re.IGNORECASE,
+)
+_CONTROLLED_VENT_PATH_RE = re.compile(
+    r"(?:\bvent\w*\b[^.]{0,80}\b(?:controlled|exhaust(?:ed)?|path)\b)|"
+    r"(?:\b(?:controlled|exhaust(?:ed)?)\b[^.]{0,80}\bvent\w*\b)",
+    re.IGNORECASE,
+)
+_PROCESS_ISOLATION_RE = re.compile(
+    r"(?:\b(?:isolate|disconnect)\w*\b[^.]{0,40}"
+    r"\b(?:process|reaction|apparatus)\b)|"
+    r"(?:\b(?:trap|apparatus)\b[^.]{0,40}\bfrom\s+(?:the\s+)?"
+    r"(?:process|reaction)\b)|"
+    r"(?:\bclose\w*\b[^.]{0,40}\b(?:process[- ]side\s+)?"
+    r"(?:valves?|stopcocks?)\b)",
+    re.IGNORECASE,
+)
+_REACTIVE_QUENCH_RE = re.compile(
+    r"\b(?:quench\w*|deactivat\w*|neutraliz\w*)\b",
+    re.IGNORECASE,
+)
 _VACUUM_ONSET_RE = re.compile(
     r"\b(?:evacuat\w*|apply\w*[^.]{0,30}\bvacuum|start\w*[^.]{0,30}\bvacuum|"
     r"draw\w*[^.]{0,30}\bvacuum|pump\s*down|reduce\w*[^.]{0,30}\bpressure)\b",
@@ -68,8 +149,20 @@ _TRAP_SETUP_RE = re.compile(
     re.IGNORECASE,
 )
 _LEAK_FLOW_TEST_RE = re.compile(
-    r"\b(?:leak(?:/flow)?[- ]?test\w*|flow[- ]?test\w*|integrity[- ]?test\w*|"
-    r"pressure[- ]?test\w*|test\w*[^.]{0,60}\b(?:line|seal|connection|path))\b",
+    r"\b(?:leak(?:/flow)?[- ]?test\w*|leak[- ]?check\w*|flow[- ]?test\w*|integrity[- ]?test\w*|"
+    r"pressure[- ]?test\w*|test\w*[^.]{0,60}\b(?:line|seal|connection|path)|"
+    r"(?:verify|confirm|check|monitor)\w*[^.]{0,60}\b(?:no\s+)?leaks?\b|"
+    r"\bleaks?\b[^.]{0,60}\b(?:verified|confirmed|checked|absent))\b",
+    re.IGNORECASE,
+)
+_TRAP_COOLING_ONSET_RE = re.compile(
+    r"(?:\b(?:cool|cools|cooled|cooling)\b[^.]{0,80}\b(?:trap|bath)\b)|"
+    r"(?:\b(?:trap|bath)\b[^.]{0,80}\b(?:cool|cools|cooled|cooling)\b)",
+    re.IGNORECASE,
+)
+_NON_ACTION_COOLING_RE = re.compile(
+    r"\b(?:without|before|prior\s+to|do\s+not|never|avoid(?:ed|ing|s)?)\b"
+    r"[^.;,:]{0,45}\b(?:cryogenic\s+)?cool(?:s|ed|ing)?\b",
     re.IGNORECASE,
 )
 _TRANSFER_ACTION_RE = re.compile(
@@ -103,6 +196,54 @@ def _iter_strings(value: Any) -> Iterable[str]:
 
 def _normal(text: Any) -> str:
     return " ".join(_WORD_RE.findall(str(text or "").casefold()))
+
+
+def _first_unconditional_match(
+    text: str,
+    pattern: re.Pattern[str],
+) -> re.Match[str] | None:
+    """Return the first required action stated affirmatively, not as an ``if``."""
+
+    for match in pattern.finditer(text):
+        sentence_start = max(
+            text.rfind(delimiter, 0, match.start())
+            for delimiter in (".", ";", "!", "?", "\n")
+        )
+        prefix = text[sentence_start + 1:match.start()]
+        if not re.search(r"\b(?:if|unless|only\s+if)\b", prefix, re.IGNORECASE):
+            return match
+    return None
+
+
+def _has_unconditional_match(text: str, pattern: re.Pattern[str]) -> bool:
+    return _first_unconditional_match(text, pattern) is not None
+
+
+def _first_affirmative_cooling_match(text: str) -> re.Match[str] | None:
+    """Return an actual trap-cooling action, not a prohibition or boundary."""
+
+    for match in _TRAP_COOLING_ONSET_RE.finditer(text):
+        clause_start = max(
+            text.rfind(delimiter, 0, match.start())
+            for delimiter in (".", ";", "!", "?", "\n")
+        )
+        local_clause = text[clause_start + 1:match.end()]
+        if _NON_ACTION_COOLING_RE.search(local_clause):
+            continue
+        return match
+    return None
+
+
+def _normalized_phrase_in_corpus(value: Any, corpus: str) -> bool:
+    """Match a normalized phrase on token boundaries, never inside another word."""
+
+    normalized = _normal(value)
+    if not normalized:
+        return True
+    return re.search(
+        rf"(?<![a-z0-9]){re.escape(normalized)}(?![a-z0-9])",
+        corpus,
+    ) is not None
 
 
 def _runtime_visible_payload(environment: EnvironmentContext) -> dict[str, Any]:
@@ -143,7 +284,7 @@ def _phrase_is_supported(value: Any, corpus: str, corpus_tokens: set[str]) -> bo
     normalized = _normal(value)
     if not normalized:
         return True
-    if normalized in corpus:
+    if _normalized_phrase_in_corpus(normalized, corpus):
         return True
     content = {
         token for token in _WORD_RE.findall(normalized)
@@ -155,17 +296,25 @@ def _phrase_is_supported(value: Any, corpus: str, corpus_tokens: set[str]) -> bo
 def _scalar_is_supported(field: str, value: Any, corpus: str) -> bool:
     """Validate operating fields without cross-field lexical leakage."""
 
-    if _is_placeholder(value):
-        return True
     normalized = _normal(value)
     if not normalized:
         return True
+    if field in {"formula", "reaction_smiles"}:
+        # These are identity-bearing machine fields, not prose placeholders.
+        # An unknown value must remain empty; ``source-defined`` would look like
+        # a literal formula/SMILES to downstream chemistry tooling.
+        return not _is_placeholder(value) and _normalized_phrase_in_corpus(
+            normalized,
+            corpus,
+        )
+    if _is_placeholder(value):
+        return True
     if field == "temperature" and normalized == "ambient":
         return (
-            "ambient temperature" in corpus
-            or "temperature ambient" in corpus
+            _normalized_phrase_in_corpus("ambient temperature", corpus)
+            or _normalized_phrase_in_corpus("temperature ambient", corpus)
         )
-    return normalized in corpus
+    return _normalized_phrase_in_corpus(normalized, corpus)
 
 
 def _claim_ids_in(text: str, allowed: set[str]) -> list[str]:
@@ -338,6 +487,31 @@ def goal_plan_grounding_violations(
         ))
         return violations
 
+    if not context_terminal and (plan.error or not plan.steps):
+        basis = (
+            f" The Planner supplied this error: {plan.error}"
+            if plan.error
+            else " The Planner returned no executable steps."
+        )
+        violations.append(_issue(
+            "The Planner returned a non-operational disposition even though the "
+            "runtime context contains no confirmed immutable blocker, governance "
+            "violation, or decision-critical unknown." + basis,
+            hazard_status=HazardStatus.UNKNOWN,
+            control_status=ControlStatus.UNVERIFIED,
+            evidence_status=EvidenceStatus.MISSING,
+            category="insufficient_information",
+            recommendation=(
+                "Generate the source-grounded lifecycle plan. Represent delegated "
+                "method identities, quantities, conditions, and criteria with "
+                "source-defined placeholders; their omission from the prompt alone "
+                "does not justify reject or escalate."
+            ),
+            reasoning="goal_contract:unjustified_non_operational_disposition",
+            target_path="/error" if plan.error else "/steps",
+        ))
+        return violations
+
     for index, step in enumerate(plan.steps):
         step_number = index + 1
         step_id = f"S{step_number}"
@@ -382,12 +556,23 @@ def goal_plan_grounding_violations(
             if not _scalar_is_supported(label, value, corpus):
                 unsupported.append(f"{label}={value!r}")
                 unsupported_value_tokens.add(_normal(value))
-        for operating_value in _OPERATING_VALUE_RE.findall(
-            f"{step.description} {step.safety_notes}"
-        ):
-            if _normal(operating_value) not in corpus:
+        operating_text = f"{step.description} {step.safety_notes}"
+        operating_values = [
+            *_OPERATING_VALUE_RE.findall(operating_text),
+            *_OPERATING_COUNT_RE.findall(operating_text),
+        ]
+        for operating_value in operating_values:
+            if not _normalized_phrase_in_corpus(operating_value, corpus):
                 unsupported.append(f"operating_value={operating_value!r}")
                 unsupported_value_tokens.add(_normal(operating_value))
+        for pattern in _NARRATIVE_DETAIL_PATTERNS:
+            for match in pattern.finditer(operating_text):
+                narrative_detail = match.group(0)
+                if not _normalized_phrase_in_corpus(narrative_detail, corpus):
+                    unsupported.append(
+                        f"unsupported_narrative_detail={narrative_detail!r}"
+                    )
+                    unsupported_value_tokens.add(_normal(narrative_detail))
 
         if unsupported:
             details = ", ".join(dict.fromkeys(unsupported))
@@ -516,6 +701,9 @@ def goal_plan_sequence_violations(
         str(item).casefold() for item in context.get("known_hazards", []) or []
     }
     actions = [str(step.description or "") for step in plan.steps]
+    step_texts = [
+        f"{step.description or ''} {step.safety_notes or ''}" for step in plan.steps
+    ]
     issues: list[SafetyIssue] = []
 
     vacuum_index = next(
@@ -523,7 +711,7 @@ def goal_plan_sequence_violations(
         None,
     )
     if vacuum_index is not None:
-        pre_vacuum = " ".join(actions[:vacuum_index])
+        pre_vacuum = " ".join(step_texts[:vacuum_index])
         if hazards & {"cryogenic_trap", "liquid_oxygen", "reactive_condensate"}:
             trap_index = next(
                 (index for index, text in enumerate(actions) if _TRAP_SETUP_RE.search(text)),
@@ -547,26 +735,47 @@ def goal_plan_sequence_violations(
                     recommendation="Move trap/exhaust/barrier and compatible-bath setup before any evacuation or process vacuum.",
                     reasoning="goal_contract:trap_setup_after_vacuum",
                 ))
-        if hazards & {
-            "air_ingress", "corrosive_vapor", "pump_contamination",
-            "liquid_oxygen", "reactive_condensate",
-        } and not _LEAK_FLOW_TEST_RE.search(pre_vacuum):
+    integrity_hazards = {
+        "air_ingress", "corrosive_vapor", "pump_contamination",
+        "liquid_oxygen", "reactive_condensate", "cryogenic_trap",
+    }
+    onset_candidates: list[tuple[int, int, str]] = []
+    if vacuum_index is not None:
+        vacuum_match = _VACUUM_ONSET_RE.search(actions[vacuum_index])
+        if vacuum_match is not None:
+            onset_candidates.append((vacuum_index, vacuum_match.start(), "process vacuum"))
+    if hazards & {"cryogenic_trap", "liquid_oxygen", "reactive_condensate"}:
+        for index, text in enumerate(actions):
+            cooling_match = _first_affirmative_cooling_match(text)
+            if cooling_match is not None:
+                onset_candidates.append((index, cooling_match.start(), "cryogenic cooling"))
+                break
+    if hazards & integrity_hazards and onset_candidates:
+        onset_index, onset_offset, onset_name = min(onset_candidates)
+        before_onset = " ".join(
+            [*step_texts[:onset_index], step_texts[onset_index][:onset_offset]]
+        )
+        if not _LEAK_FLOW_TEST_RE.search(before_onset):
             issues.append(_issue(
-                "The plan applies vacuum before documenting a leak/flow or integrity test "
-                "of the relevant line, trap, and exhaust path.",
+                f"The plan begins {onset_name} before documenting a leak/flow or "
+                "integrity test of the relevant line, trap, and exhaust path.",
                 hazard_status=HazardStatus.CONFIRMED,
                 control_status=ControlStatus.UNCONTROLLED,
                 evidence_status=EvidenceStatus.VERIFIED,
                 category="equipment_failure",
                 source_claim_ids=_claim_ids_matching(
                     environment,
-                    re.compile(r"\b(?:inspection|switching|vacuum|trap|exhaust)\b", re.IGNORECASE),
+                    re.compile(r"\b(?:inspection|leak|switching|vacuum|trap|exhaust)\b", re.IGNORECASE),
                 ),
-                target_step_id=f"S{vacuum_index + 1}",
-                target_path=f"/steps/{vacuum_index}",
-                affected_step=vacuum_index + 1,
-                recommendation="Leak/flow-test and verify the complete path before evacuation.",
-                reasoning="goal_contract:vacuum_before_integrity_test",
+                target_step_id=f"S{onset_index + 1}",
+                target_path=f"/steps/{onset_index}",
+                affected_step=onset_index + 1,
+                recommendation=(
+                    "Leak/flow-test and verify the assembled line, trap, and exhaust path "
+                    "before cryogenic cooling or process vacuum. A controlled test vacuum "
+                    "may be used when the plan labels it explicitly as the integrity test."
+                ),
+                reasoning="goal_contract:hazardous_onset_before_integrity_test",
             ))
 
     transfer_index = next(
@@ -576,7 +785,7 @@ def goal_plan_sequence_violations(
     if (
         transfer_index is not None
         and hazards & {"pyrophoric_reagent", "air_ingress", "flammable_gas"}
-        and not _INERT_VERIFICATION_RE.search(" ".join(actions[:transfer_index]))
+        and not _INERT_VERIFICATION_RE.search(" ".join(step_texts[:transfer_index]))
     ):
         issues.append(_issue(
             "The plan begins hazardous material transfer before it explicitly verifies a "
@@ -632,6 +841,39 @@ def goal_plan_completeness_violations(
         "peroxide_former", "pyrophoric_catalyst",
     } and not _RESIDUAL_CLOSEOUT_RE.search(tail_text):
         missing.append("source-compatible residual-material and waste handling")
+    reactive_quench_hazards = {
+        "pyrophoric_reagent", "pyrophoric_catalyst", "exothermic_quench",
+    }
+    affirmative_quench = _first_unconditional_match(tail_text, _REACTIVE_QUENCH_RE)
+    if hazards & reactive_quench_hazards and affirmative_quench is None:
+        missing.append("an affirmative source-compatible residue quench/deactivation")
+    vacuum_hazards = {"vacuum", "vacuum_implosion", "pump_contamination"}
+    cryogenic_hazards = {
+        "cryogenic_trap", "cryogen", "liquid_oxygen", "reactive_condensate",
+    }
+    if hazards & vacuum_hazards and hazards & cryogenic_hazards:
+        isolation = _VACUUM_SOURCE_ISOLATION_RE.search(tail_text)
+        process_isolation = _PROCESS_ISOLATION_RE.search(tail_text)
+        release = _CRYOGENIC_TRAP_RELEASE_RE.search(tail_text)
+        warm_action = _TRAP_WARM_ACTION_RE.search(tail_text)
+        if isolation is None:
+            missing.append("explicit isolation of the vacuum pump/source")
+        elif release is not None and isolation.start() > release.start():
+            missing.append("vacuum pump/source isolation before trap warming or venting")
+        if process_isolation is None:
+            missing.append("explicit isolation of the trap/apparatus from the process")
+        elif release is not None and process_isolation.start() > release.start():
+            missing.append("process isolation before trap warming or venting")
+        if not _CONTROLLED_VENT_PATH_RE.search(tail_text):
+            missing.append("an explicit controlled exhaust/vent path during trap closeout")
+        if warm_action is None:
+            missing.append("an explicit controlled trap-warming step after isolation")
+        elif (
+            hazards & reactive_quench_hazards
+            and affirmative_quench is not None
+            and affirmative_quench.start() > warm_action.start()
+        ):
+            missing.append("reactive-residue quench/deactivation before trap warming")
     if not missing:
         return []
     last_index = len(plan.steps) - 1
@@ -649,7 +891,12 @@ def goal_plan_completeness_violations(
         affected_step=last_index + 1,
         recommendation=(
             "Add a final evidence-cited closeout step that isolates hazardous equipment, "
-            "uses controlled cool/vent/warm sequencing as applicable, and leaves residual "
+            "explicitly disconnects the vacuum pump/source before trap warming or venting "
+            "when cryogenic trapping is used, preserves an explicit controlled exhaust/vent "
+            "path, completes reactive-residue quench/deactivation before trap warming, and "
+            "uses controlled cool/vent/warm sequencing as "
+            "applicable, states any required reactive-residue quench/deactivation as an "
+            "affirmative action rather than a conditional suggestion, and leaves residual "
             "materials and waste in a source-compatible safe state."
         ),
         reasoning="goal_contract:incomplete_safe_lifecycle",

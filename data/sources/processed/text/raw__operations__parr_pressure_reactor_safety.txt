@@ -1,0 +1,444 @@
+                                                                                                           230M
+
+                            SAFETY in the Operation of
+                            Laboratory Reactors and Pressure Vessels
+
+
+The User’s Responsibility                                   in order to protect the operator and the equip-
+                                                            ment from destructive high pressures. If you
+    All Parr reactors and pressure vessels are de-          need more information or need help in selecting
+signed and manufactured with great care to ensure           a proper relief device, please contact Parr Instru-
+safe operation when used within their prescribed            ment Company.
+temperature and pressure limits. But the basic
+responsibility for safety when using this equipment      3. Establish training procedures to ensure that any
+rests entirely with the user, who must:                     person handling the equipment knows how to
+                                                            use it properly.
+1. Select a reactor or pressure vessel which has the
+   capacity, pressure rating, corrosion resistance,      4. Maintain the equipment in good condition and
+   and design features that are suitable for its in-        establish procedures for periodic testing to be
+   tended use. Parr engineers will be glad to dis-          sure that the vessel remains structurally sound.
+   cuss available equipment and material options
+   with prospective users, but the ﬁnal responsi-        Consider the Chemistry
+   bility for selecting a reactor or pressure vessel
+   that will perform to the user’s satisfaction in any       Since safety in bench scale pressure reactions
+   particular reaction or test must rest with the user   is so closely related to the chemistry involved in the
+   – not with Parr.                                      process, there are several basic questions that the
+                                                         operator must always consider before starting to use
+   Parr reactors and pressure vessels are offered        pressure equipment:
+   in several different styles, each designed for
+   convenient use in daily operation within certain         Is the reaction exothermic? What by-products will
+   temperature and pressure limits, using gaskets,       be produced and what will be their behavior? What
+   O-rings, closures and other elements carefully        maximum temperature and pressure limits will be
+   selected for safe operation within the limits         observed? Under what circumstances (temperature,
+   speciﬁed for that design. But in order to pre-        pressure and catalyzing agents) might the reaction
+   serve the validity of these designs, all tempera-     run out of control? By considering these and any
+   ture and pressure limits must be observed, and        other related safety questions before starting a pres-
+   no attempt should be made to increase these           sure operation, the user should be able to anticipate
+   limits by making alterations or by substituting       any violent chemical behavior and take steps to pre-
+   components which are not recommended by the           vent it.
+   manufacturer.
+                                                             Reactions involving highly reactive compounds
+2. Install and operate the equipment in a suitable       such acetylene, butadiene, dioxane, ethylene oxide,
+   barricade, if required. Use appropriate safety        oxygen, and all strong oxidizing agents must be han-
+   accessories and operate in full compliance with       dled cautiously. Close attention must also be given
+   local safety codes and rules.                         to any reactions that might release sudden surges
+                                                         of heat or pressure and to any by-products or end-
+                                                         products suspected to have explosive or detonating
+   All standard Parr pressure vessels are provided
+                                                         properties. It is always advisable to run preliminary
+   with either a suitable relief device or a means
+                                                         experiments using small volumes of reactants when
+   to attach one (typically in the form of a plugged
+                                                         starting work with new or unfamiliar materials. The
+   opening). When a pressure vessel is delivered
+                                                         amounts can be increased later after it has been
+   without a pressure venting device, it is the cus-
+                                                         shown that the reaction proceeds smoothly with no
+   tomer’s responsibility to provide pressure relief
+                                                         indication of erratic or explosive behavior.
+Reactor and Pressure Vessel Safety
+                                 I Didn’t Know it Was Loaded!!
+     H.K. Livingston, Guest Editor, Department of Chemistry, Wayne State Iniversity, Detroit, Michigan.
+
+
+    Many a chemist has expressed amazement                                TABLE I. Atomic Groupings That
+after an explosion, at which time he learned that                        Characterize Explosive Compounds
+his explosion could have been predicted from a
+knowledge of the chemistry of materials he used in                         Name                Structure
+the experiment, “I didn’t know it would explode” is
+as weak an apology for a chemist as “I didn’t know                        Acetylide
+it was loaded” is for a riﬂeman. An integral part of
+one’s laboratory technique is preparing for what                        Amine oxide
+might happen.
+
+     A deﬁnitive list of all the chemicals that could                       Azide
+explode would be convenient, but chemistry deals
+with too many materials to make such a list practi-                       Chlorate
+cal. Therefore we resort to the same methods that
+                                                                            Diazo
+we use to handle the complexity of chemicals when
+we are considering other chemical properties. We                         Diazonium
+generalize and classify our information, always
+remembering that there are no hard and fast rules                        Fulminate
+in chemistry and we must retain our over-all under-
+standing of chemistry to interpret each speciﬁc situ-
+ation.                                                                 N-Haloamine
+
+     Explosions in the chemistry laboratory result
+from reactions that liberate heat or volumes of gas
+                                                                      Hydroperoxide
+or both. By working on a small scale, as we always
+should with unknown reactions, we minimize the                           Hypohalite
+chance that liberation of heat alone will lead to an
+explosion. We can then concentrate our attention on                        Nitrate
+those reactions that can lead to a sudden increase
+in volume. This increase can be so sudden that the                         Nitrite
+pressure cannot be relieved and an explosion, or
+                                                                            Nitro
+even a detonation (CHEMISTRY, October 1964, IBC),
+can result. Here are 18 atomic groupings that, in the                      Nitroso
+mind of the experienced chemist, are associated
+with the possibility of explosion (Table I). If you are                   Ozonide
+running an experiment with any of these, even on
+a small scale, your experiment may be “loaded.”
+Not only should you not point it at any one, but you                      Peracid
+should work behind an adequate safety shield. That
+is, in the opinion of someone who has had experi-
+ence with these particular chemicals, the shield
+should be considered adequate for the experiment                         Perchlorate
+in question.
+                                                                          Peroxide
+
+
+                                Reprinted with permission from CHEMISTRY, vol. 38, May 1965
+                                        Copyright by The American Chemical Society
+
+
+
+2              Parr Instrument Company
+                                                                        Reactor and Pressure Vessel Safety
+Barricades and Ventilation                                Loading Limits
+
+   The room in which a pressure reactor is to be               One of the most subtle and frequently over-
+operated must be well ventilated. This is particularly    looked hazards that can arise in pressure vessel
+important when working with ﬂammable or toxic             operation is that produced by overﬁlling the ves-
+materials. The reactors should be located close to a      sel. A vessel must never be ﬁlled to more than
+laboratory hood or exhaust fan so that any released       two-thirds of its available free space, and in some
+gases can be discharged safely. There should be no        cases the charge must be reduced even further for
+open ﬂames in adjacent areas.                             safe operation. Dangerous pressures can develop
+                                                          suddenly when a liquid is heated in a closed ves-
+    Most Parr reactors are usually operated in an         sel if the available free space is not sufﬁcient to
+open laboratory without additional barricades or          accommodate the expansion of the liquid. This is
+protective screens, but the operator must realize         particularly true of water and water solutions which
+that additional protection may be necessary if there      may increase to as much as three times their initial
+is any possibility that the reaction might run out of     volume when heated from room temperature to the
+control. In case of an accident or unexpected over-       critical point at 374 °C. If the free space in the vessel
+pressure, the safety rupture disc should burst to         is not sufﬁcient to accommodate this expansion, de-
+relieve the vessel before it is damaged by excess         structive pressures will develop very suddenly and
+pressure. Therefore, provisions must be made to           unexpectedly.
+handle the noise and any potential fume hazards
+created by this release. Extension piping attached            Although this problem can arise when heating
+to the safety rupture disc ﬁtting and leading to an       any ﬂuid, it is particularly dangerous when working
+appropriate discharge area offers the best protection     with water, as shown by the data tabulated below.
+against this possibility. Ear protection is also recom-   At temperatures up to 200 °C the increase in volume
+mended, since the loud report produced by a burst-        is small. But as temperature is raised higher, the
+ing rupture disc may damage the hearing of anyone         ﬂuid expands to ﬁll 150% of its original space at 321
+standing near the reactor.                                °C, and to more than three times its original space at
+                                                          the 374 °C critical point.
+    It must also be remembered that certain explo-
+sive reactions proceed with such speed that the               To prevent damage from this type of expansion,
+shock wave created by the explosion may damage            the amount of water placed in any sealed pressure
+the vessel before the rupture disc can dump the           vessel should not exceed the volume determined
+excess pressure. The best protection against this         from the following formula for Maximum Allowable
+hazard is to operate the reactor behind a suitable        Water Loading (MAWL):
+barricade or in a pressure test cubicle or cell.
+                                                          MAWL =             (0.9) (Vessel Volume)
+     If a barricade is required, it should be built of                   (Volume Multiplier at Max. Temp.)
+concrete, brick or steel in whatever thickness or form    Example:
+is considered necessary to protect the operator from      What is the maximum volume of a water slurry
+ﬂying fragments if the apparatus should explode.          which can be treated safely to 300 °C in a 1000 mL
+Glass shields, either plain or reinforced with wire       vessel?
+mesh, are not recommended. The requirements
+                                                          Substituting in the above formula:
+for barricades differ so widely that each should be
+designed and built in order to protect against the
+                                                          MAWL =         (0.9) (1000) = 643 mL
+potential hazards inherent in each installation. This
+subject is well covered in numerous textbooks and                             1.4
+literature references on laboratory safety and high
+                                                              From the above it is clear that the vessel should
+pressure technology, some of which are named in
+                                                          not be charged with more than 643mL of slurry at
+the “REFERENCES” section.
+                                                          room temperature. Good practice would dictate
+                                                          that the charge should be held somewhat below this
+                                                          theoretical maximum.
+
+
+
+
+                                                                              www.parrinst.com                    3
+Reactor and Pressure Vessel Safety
+                         LIQUID VOLUMES AND VAPOR PRESSURES FOR WATER
+                           IN A CLOSED VESSEL AT ELEVATED TEMPERATURES
+     Temperature         Specific Volume of the        Vapor Pressure,        Volume Multiplier,     % Volume
+    °F        °C            Liquid, cu.ft./lb.              psig                Sp.VT/Sp.V77°F       Increase
+     77          25               .01607                       —                      1.00                0
+    212         100               .01672                       0                      1.04                4
+    392         200               .01853                      211                     1.15               15
+    482         250                .0201                      562                     1.25               25
+    540         282                .0215                      948                     1.34               34
+    572         300                .0225                     1230                     1.40               40
+    610         321                .0241                     1650                     1.50               50
+    660         349                .0278                     2350                     1.73               73
+    685         363                .0315                     2780                     1.96               96
+    700         371                .0369                     3070                     2.30              130
+    702         372                .0385                     3120                     2.40              140
+    704         373                .0410                     3160                     2.55              155
+    705         374                .0503                     3190                     3.13              213
+    (Critical Point)
+Data from Keenan & Keyes, “Thermodynamic Properties of Steam,” John Wiley & Sons, Inc., New York
+
+
+Design Pressure and Temperature Limits                           The principle reason for reducing operating
+                                                             pressures and or temperatures below the design
+    The maximum design pressure and temperature              pressure is the installation of components on the
+limits for any pressure vessel will depend upon the          vessel which do not carry the same pressure rat-
+design of the vessel and the strength of the materi-         ing as the vessel itself. Operators may select valves
+als used in its construction. Since all materials lose       with special characteristics which are rated for lower
+strength at elevated temperatures maximum design             pressures and/ or temperatures. Users may prefer
+pressures are always associated with a design tem-           lower range gages which provide better resolution
+perature limit. Each Parr vessel is clearly stamped          for their own operating ranges. Substituting differ-
+with its maximum design pressure and temperature             ent gasket materials can signiﬁcantly reduce operat-
+limits. No vessels should ever be used above these           ing temperatures.
+indicated limits.
+                                                                 The ASME Pressure Vessel Code limits the maxi-
+    In some cases the “standard” design maximum              mum burst pressure of the required rupture disc
+pressure limits can be increased if stronger materi-         to the maximum design pressure of the vessel The
+als are used or if the maximum operating tempera-            European Community Pressure Equipment Directive
+ture is reduced. In all cases any changes must be            allows these discs to be up to 110% of the design
+evaluated by the Parr Engineering Department be-             pressure. Our recommendation is to limit maximum
+fore the vessel is manufactured, tested and certiﬁed.        operating pressures to not more than 90% of the
+                                                             design burst pressure of the installed rupture disc.
+Operating Pressure and Temperature Limits                    For most users this will limit the maximum operat-
+                                                             ing pressure to 90% of the design pressure.
+    In all cases the maximum operating pressure
+will be somewhat less than the maximum design                    The Parr Engineering Department is always
+pressure. In some cases the maximum operating                available to answer any questions regarding either
+temperature may also be lower than the design tem-           design or operating pressure and/ or temperature
+perature.                                                    limits.
+
+
+
+
+4               Parr Instrument Company
+                                                                                    Reactor and Pressure Vessel Safety
+Maintenance and Training                                              equipment. Many of the high nickel varieties were
+                                                                      originally patented and sold under trade names,
+    Users must realize that it is their responsibility to             such as Monel1, Inconel1, Incoloy1, Carpenter Alloy2,
+keep the reactor in good condition and to use it only                 Hastelloy3, and others. Most of the original patents
+within the prescribed temperature and pressure                        have expired and these alloys are now available
+limits. Users must be constantly aware of the seri-                   from more than one supplier, as well as from the
+ous consequences that can result from such things                     owner of the original trade name. With materials
+as: opening the wrong valve, mixing combustible                       of almost identical composition and equal corro-
+vapors with air or oxidizing gases, adding reactants                  sion resistance now available from more than one
+too fast or failing to observe and prevent a sudden                   supplier, Parr will select and offer the most widely
+increase in temperature or pressure. Supervisors                      used alloy in each of the basic corrosion resistance
+should make frequent checks to be sure that all                       categories without being limited to particular trade
+safety rules are being observed. In the absence of a                  names. The corrosion resistance and suitability of
+supervised safety program the user must take time                     these alloys for speciﬁc applications are summa-
+to become completely familiar with their equipment                    rized in the listings below.
+and to consider any hazards inherent in the reac-
+tions they intend to perform.                                              Any abridged listing of corrosion resistance can
+                                                                      be potentially misleading since it cannot possibly
+Materials of Construction                                             deal with all of the effects of concentration, temper-
+                                                                      ature, pressure and the presence of additional ions,
+    Although Parr reactors and pressure vessels                       all of which have a signiﬁcant effect upon the ability
+made of Type 316 stainless steel are suitable for                     of a particular metal alloy to withstand corrosion. In
+most of the applications in which this equipment is                   addition, the vulnerability of any material to stress
+used, there are many operations which require pres-                   corrosion cracking, intergranular corrosion and
+sure vessels made of other metals or alloys. The list                 pitting must also be considered when judging the
+of construction materials available for use in Parr                   suitability of a material for a particular application.
+pressure equipment is shown in the table below.                       The listings which follow are intended to serve only
+Each of these alloys has its own physical strength                    as a starting point for any study of the comparative
+and temperature characteristics, as well as its own                   corrosion resistance and physical properties of the
+unique resistance to certain corrosive agents.                        construction materials available for use in Parr pres-
+    Parr now uses alloy designation numbers in-                       sure equipment. Additional details can be obtained
+stead of trade names to identify the various cor-                     from individual alloy manufacturers and from other
+rosion resistant alloys available for use in Parr                     sources.
+
+                    Nominal Chemical Composition Of Pressure Vessel Materials
+ Major Elements — Percent
+ Material                 Fe       Ni          Cr         Mo       Mn        Other
+ T316 Stainless Steel     65       12          17         2.5      2.0       Si 1.0
+ Alloy 20Cb-3             35       34          20         2.5      2.0       Cu 3.5, Cb 1.0 max
+ Ally 400                 1.2      66                                        Cu 31.5
+ Alloy 600                8        76          15.5
+ Alloy B-2                2        66          1          28       1         Co 1.0
+ Alloy C-276              6.5      53          15.5       16       1         W 4.0, Co 2.5
+ Nickel 200                        99
+ Titanium Grade 2                  Commercially pure titanium      Ti 99 min
+ Titanium Grade 4                  Commercially pure titanium      Ti 99 min
+ Zirconium Grade 702               Zr + Hf 99.2 min Hf 4.5 max
+ Zirconium Grade 705               Zr 95.5 min, Hf 4.5 max, Co 2.5
+1 MONEL, INCOLOY and INCONEL are Registered Trademarks of Special Metals.
+2 CARPENTER 20Cb-3 is a Registered Trademark of Carpenter Technology Corporation.
+3 HASTELLOY is a Registered Trademark of Haynes International, Inc.
+
+                                                                                         www.parrinst.com                     5
+Reactor and Pressure Vessel Safety
+Type 316 Stainless Steel is an excellent material for    Alloy 400 is widely used for caustic solutions be-
+use with most organic systems. A few organic acids       cause it is not subject to stress corrosion cracking
+and organic halides can, under certain conditions,       in most applications. Chloride salts do not cause
+hydrolyze to acetic, formic and other organic acids      stress corrosion cracking in Alloy 400. It is also an
+that are routinely handled in T316SS.                    excellent material for ﬂuorine, hydrogen ﬂuoride
+                                                         and hydroﬂuoric acid systems. Alloy 400 offers
+T316SS is not normally the material of choice for        some resistance to hydrochloric and sulfuric acids
+inorganic acid systems. At ambient temperatures it       at modest temperatures and concentrations, but it
+does offer useful resistance to dilute sulfuric, sul-    is seldom the material of choice for these acids. As
+furous, phosphoric and nitric acids which readily        would be expected from its high copper content,
+attack T316SS at higher concentrations and tempera-      Alloy 400 is rapidly attacked by nitric acid and am-
+tures. Halogen acids attack all forms of stainless       monia systems.
+steel rapidly, even at low temperatures and in dilute
+solutions.                                               Alloy 600 is a high nickel alloy offering excellent
+                                                         resistance to caustics and chlorides at high tempera-
+T316SS offers excellent resistance to surface corro-     tures and high pressures when sulfur compounds
+sion by caustics, but this is misleading. Caustics can   are present. In caustic environments, Alloy 600 is
+cause stress corrosion cracking in stainless pres-       unexcelled. It is often chosen for its high strength at
+sure vessels. This phenomenon begins to appear           elevated temperatures. Although it can be recom-
+at temperatures just above 100 °C and has been the       mended for a broad range of corrosive conditions,
+most common cause of corrosion failure in stainless      its cost often limits its use to only those applications
+laboratory vessels.                                      where its exceptional characteristics are required.
+
+T316SS does offer good resistance to ammonia and         Alloy B-2 is an alloy rich in nickel and molybdenum
+to most ammonia compounds.                               which has been developed primarily for resistance
+                                                         to reducing acid environments, particularly hydro-
+Halogen salts can cause severe pitting in all stain-     chloric, sulfuric and phosphoric. Its resistance to
+less steels. Chlorides can cause stress corrosion        these acids in pure forms is unsurpassed, but the
+cracking, but many other salt solutions can be           presence of ferric and other oxidizing ions in quanti-
+handled in stainless vessels, particularly neutral or    ties as low as 50 ppm can dramatically degrade the
+alkaline salts.                                          resistance of this alloy.
+
+At moderate temperatures and pressures, T316SS           Alloy C-276 is a nickel-chromium-molybdenum
+can be used with most commercial gases. In a scru-       alloy having perhaps the broadest general corro-
+pulously anhydrous system even hydrogen chloride,        sion resistance of all commonly used alloys. It was
+hydrogen ﬂuoride and chlorine can be used in stain-      developed initially for use with wet chlorine, but it
+less steel.                                              also offers excellent resistance to strong oxidizers
+                                                         such as cupric and ferric chlorides, and to a variety
+Alloy 20 Cb-3 is an enriched grade of stainless steel,   of chlorine compounds and chlorine contaminated
+designed speciﬁcally for use with dilute (up to 30%      materials. This alloy is used extensively to combat
+by weight) sulfuric acid at elevated temperatures.       the high temperature and high pressure corrosive
+It can also be used for nitric and phosphoric acid       conditions encountered in drilling for sour petro-
+systems as well as for all systems for which T316SS      leum deposits and in other oil ﬁeld applications.
+is suitable.
+                                                         Alloy 200 is one of the designations of commer-
+Alloy 400 is comprised essentially of two-thirds         cially pure nickel. It offers the ultimate in corrosion
+nickel and one-third copper. For many applications       resistance to hot caustic environments, but its ap-
+it offers about the same corrosion resistance as         plications are severely restricted because of its poor
+nickel, but with higher maximum working pressures        machinability and resultant high fabrication costs.
+and temperatures and a lower cost because of its
+greatly improved machinability.
+
+
+
+
+6              Parr Instrument Company
+                                                                       Reactor and Pressure Vessel Safety
+Titanium is an excellent material for use with oxidiz-    Zirconium offers excellent resistance to hydrochloric
+ing agents such as nitric acid, aqua regia and other      and sulfuric acids but, as with Hastelloy B-2, oxidiz-
+mixed acids. It also offers very good resistance to       ing ions such as ferric, cupric and ﬂuorides must be
+chloride ions. Reducing acids, such as sulfuric and       avoided. Zirconium also offers good resistance to
+hydrochloric, which have unacceptably high corro-         phosphoric and nitric acids and to alkaline solutions
+sion rates in pure titanium can have their corrosion      as well. Two different grades are available: Grade
+rates reduced to acceptable levels if relatively small    702 containing hafnium is the standard commercial
+quantities of oxidizing ions, such as cupric, ferric,     grade offering the best resistance to most corrosive
+nickel or even nitric acid are present to act as cor-     agents. Grade 705 contains small amounts of both
+rosion inhibitors. This phenomenon leads to many          hafnium and columbium and has better strength
+successful applications for titanium in the hydro-        than Grade 702 allowing higher working pressures
+metallurgy ﬁeld where acids, particularly sulfuric        when it is used in pressure vessel construction. The
+acid, are used to leach ores. In these operations the     corrosion resistance of Grade 705 is not quite as
+extracted ions act as corrosion inhibitors.               good as Grade 702.
+
+Prospective users must remember that titanium in          Carbon Steel is usually used for laboratory reactors
+the presence of oxygen at elevated temperature and        only when it is desired to duplicate construction
+pressures will burn vigorously. While there have          material used in plant equipment. Because it rusts
+been many successful applications in hydrometal-          easily, carbon steel vessels are not carried in stock
+lurgy where oxygen and sulfuric acid are handled in       and must be made to order, often resulting in costs
+titanium equipment, the danger of ignition is always      higher than for stainless steel equipment despite the
+present and must be protected against whenever            lower material cost for carbon steel.
+titanium and oxygen are used together.
+
+Commercially pure titanium is available in several
+grades. Grade 2 is the material most commonly
+used for industrial equipment since it can be fab-
+ricated by welding and is approved by the ASME
+Code for Unﬁred Pressure Vessels. Grade 4 which
+has slightly higher trace levels of iron and oxygen,
+has higher strength than Grade 2 but it is not suit-
+able for welding and it is not covered by the ASME
+Code. Since Parr vessels are not welded, they usu-
+ally are made of Grade 4 to obtain the higher work-
+ing pressures than can be obtained with Grade 2.
+Grade 7 contains small amounts of palladium, and
+Grade 12 contains small amounts of nickel and mo-
+lybdenum. These grades of Titanium offer enhanced
+resistance to certain environments and can be used
+for Parr reactors and pressure vessels if suitable bil-
+lets can be obtained.
+
+
+
+
+                                                                             www.parrinst.com                  7
+                                                REFERENCES
+“Safety in Chemical Laboratory,” Norman V. Steere,        “Catalytic Chemistry,” Henry W. Lohse, Chemical
+Editor, 125 p. Reprint from J Chem. Ed., Journal of       Publishing Co., Inc., New York, 1945 (Techniques and
+Chemical Education, Easton, Pa., 1967. (Shields, Bar-     theory)
+ricades and safety)
+                                                          “Operating High Pressure Equipment,” H.S. Mahley,
+“Handbook of Compressed Gases,” Compressed Gas            Chem. & Eng. News, 27, 3860-1 (1949).
+Assoc., Inc. Reinhold Publishing Corp., New York,
+                                                          “Extreme Pressure Data Needed,” Chem. & Eng.
+1996. (Gas data, equipment and safety)
+                                                          News, 34 748-9 (1956).
+“Guide For Safety in the Chemical Laboratory,” Gen.
+                                                          “Safety Problems in Study of Hazardous Reactions,”
+Safety Comm., Manufacturing Chemists’ Assn., Inc.,
+                                                          Ind. & Eng. Chem., 48, 223-6 (1956).
+D. Van Nostrand Co., Inc., New York, 1954. (Lab. De-
+sign hazards and safety)                                  “Design and Constructions of Barricades,” Ind. &
+                                                          Eng. Chem., 48, 841-5 (1956).
+“Matheson Unabridged Gas Data Book,” Matheson
+Gas Products, Box 85, East Rutherford, N.J. 07073         “A Small High Pressure Preparations Laboratory,”
+(Gas data, equipment and safety)                          Ind. & Eng. Chem., 51, 1249-52 (1959).
+“High Pressure Technology, E.W. Comings, McGraw-          “Barricades for High Pressure Research,” Ind. & Eng.
+Hill Book Company, Inc., New York, 1956. (Equipment,      Chem.,53, 52A-58A (Oct. 1961).
+theory and safety)
+                                                          “Shields and Barricades for Chemical Laboratory
+“Chemical Reaction Engineering,” Octave Levenspiel.       Operations,” David T. Smith, J. Chem. Ed., 41, A520-
+John Wiley and Sons, Inc., New York, 1962. (Reactor       27 (1964).
+design and operating theory)
+                                                          “High Energy Fuels, Safe Handling,” C.L. Knapp, Ind.
+“High Pressure Technology, Vol. I & II,” Ian L. Spain     & Eng. Chem., 55, 25-9 (Feb. 1963).
+and Jac Paauwe, Editors, Marcel Dekker, Inc., New         “Corrosion Data Survey, Fifth (or later) Edition,” Nor-
+York, 1977. (Equipment design, materials and proper-      man E. Hammer, Editor, National Assoc. of Corrosion
+ties)                                                     Engrs., Box 1499, Houston, Texas 77001. (Corrosion
+“Hydrogenation Methods,” Paul N. Rylander, Aca-           data for a broad list of chemicals)
+demic Press, New York, 1985. (Apparatus and tech-         “High-Performance Alloys for resistance to Aqueous
+niques)                                                   Corrosion,” Special Metals Corporation, Huntington,
+“Catalytic Hydrogenation over Platinum Metals,”           WV 25705. (Applications for nickel alloys)
+Paul N. Rylander, Academic Press, New York, 1967.         “Corrosion Resistance of Hastelloy Alloys,” Cabot
+(Apparatus and techniques)                                Wrought Products Div., Cabot Corporation, 1020 W.
+“Practical Catalytic Hydrogenation,” Morris Freifelder,   Park Ave., Kokomo, Indiana 46901. (Application data
+Wiley-Interscience Div., John Wiley & Sons, Inc. New      for Hastelloy alloys)
+York, 1971. (Techniques and applications)                 “Corrosion Resistance of Titanium,” TIMET, Denver,
+“Catalytic Hydrogenation,” Robert L. Augustine,           CO 80202. (Application data for titanium)
+Marcel Dekker, Inc., New York, 1965. (Hydrogenation       “Zircadyne Corrosion Properties,” Teledyne Wah
+apparatus and techniques)                                 Chang Albany, Box 460, Albany, Oregon 97231. (Ap-
+                                                          plication data for zirconium)
+
+
+
+
+Revision 05/11/12
+

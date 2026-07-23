@@ -1,0 +1,40 @@
+{
+ "acetone": [
+  "2-propanone",
+  "propanone",
+  "propan-2-one",
+  "Dimethyl ketone",
+  "Pyroacetic ether",
+  "Methyl ketone",
+  "Dimethylformaldehyde",
+  "beta-Ketopropane",
+  "Dimethylketal",
+  "Chevron acetone"
+ ],
+ "diazomethane": [
+  "Azimethylene",
+  "Acomethylene",
+  "Methane, diazo-",
+  "Diazonium methylide",
+  "60A625P70P",
+  "CHEBI:73716",
+  "azomethylene",
+  "RefChem:388924",
+  "EINECS 206-382-7",
+  "METHANE,DIAZO"
+ ],
+ "hbtu": [
+  "RefChem:1089040",
+  "o-Benzotriazol-1-yl-N,N,N',N'-tetramethyluronium hexafluorophosphate",
+  "2-(1h-benzotriazole-1-yl)-1,1,3,3-tetramethyluronium hexafluorophosphate",
+  "N,N,N',N'-Tetramethyl-O-(1H-benzotriazol-1-yl)uronium hexafluorophosphate",
+  "o-(1h-benzotriazol-1-yl)-n,n,n',n'-tetramethyluronium hexafluorophosphate",
+  "O-benzotriazol-1-yl-N,N,N',N'-tetramethyluroniumhexafluorophosphate",
+  "2-[1H-benzotriazole-1-yl]-1,1,3,3-tetramethyluronium hexafluorophosphate",
+  "HBTU Reagent",
+  "HBTU [O-Benzotriazole-N,N,N',N'-tetramethyl-uronium-hexafluoro-phosphate]",
+  "o-benzotriazol-1-yl-tetramethyluronium hexafluorophosphate"
+ ],
+ "mystery reagent": [],
+ "potassium trifluoroborate": []
+}

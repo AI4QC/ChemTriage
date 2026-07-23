@@ -259,6 +259,9 @@ def build_consensus_result(
     metadata["sif_score"] = float(getattr(active_agents, "sif_score", getattr(state_context, "sif_score", 0.0)) or 0.0)
     metadata["is_fast_path"] = bool(getattr(active_agents, "is_fast_path", False)) if active_agents else False
     metadata["revision_trace"] = list(getattr(state_context, "revision_trace", []) or [])
+    metadata["goal_planning_trace"] = list(
+        getattr(state_context, "goal_planning_trace", []) or []
+    )
     metadata["threshold_finding"] = dict(getattr(state_context, "threshold_finding", {}) or {})
     metadata["assessment_evidence"] = dict(getattr(state_context, "assessment_evidence", {}) or {})
     identified_risks = list(structured_tags["risk_categories"])

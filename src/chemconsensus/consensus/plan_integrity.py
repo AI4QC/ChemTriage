@@ -12,6 +12,9 @@ The checks are deliberately sample-agnostic:
 * an explicit ``before ...`` precondition may not appear after the operation;
 * an un-gated verification/setup step may not follow the hazardous operation it
   qualifies when the stable step identifiers also show the inversion.
+* every conjunct of an explicit closed-evidence ``require ... before ...``
+  assessment must be actively established; a stop condition alone is not an
+  inspection or monitoring path.
 """
 
 from __future__ import annotations
@@ -36,7 +39,8 @@ _WORD_RE = re.compile(r"[a-z0-9]+")
 _STEP_ID_RE = re.compile(r"^[Ss](\d+)$")
 _BEFORE_RE = re.compile(r"\bbefore\s+([^.;]+)", re.IGNORECASE)
 _VERIFY_RE = re.compile(
-    r"\b(verify|inspect|check|confirm|qualify|approve|review|test|leak[- ]?test)\b",
+    r"\b(verify|inspect|check|confirm|qualify|approve|review|test|leak[- ]?test|"
+    r"assess|screen|examine|monitor|evaluate|document)\b",
     re.IGNORECASE,
 )
 _OPERATION_RE = re.compile(
@@ -58,8 +62,29 @@ _RATE_CONTROL_RE = re.compile(
     r"controlled (?:addition |feed |transfer )?rate|rate limit)\b",
     re.IGNORECASE,
 )
+_REQUIRED_BEFORE_RE = re.compile(
+    r"\brequires?\s+(?P<requirement>[^.;]{3,180}?)\s+"
+    r"before\s+(?P<target>[^.;]{3,120})",
+    re.IGNORECASE,
+)
+_PRECONDITION_HEAD_RE = re.compile(
+    r"\b(?:assessment|inspection|check(?:ing)?|verification|review|"
+    r"monitoring|analysis|test(?:ing)?)\b",
+    re.IGNORECASE,
+)
+_ELIGIBILITY_HISTORY_RE = re.compile(
+    r"\b(?:history|date[ds]?|undated|expired?|expiry|shelf[- ]?life|"
+    r"container age)\b",
+    re.IGNORECASE,
+)
+_PRECONDITION_GENERIC_TOKENS = {
+    "a", "active", "acceptable", "all", "an", "appropriate", "assess",
+    "assessment", "check", "document", "documented", "explicit", "inspection",
+    "monitor", "pre", "prior", "required", "review", "specific", "test",
+    "verification",
+}
 _STOPWORDS = {
-    "a", "an", "and", "are", "as", "at", "be", "before", "by", "for",
+    "a", "an", "and", "any", "are", "as", "at", "be", "before", "by", "for",
     "from", "in", "into", "is", "it", "of", "on", "only", "or", "the",
     "then", "this", "to", "under", "using", "while", "with", "within",
     "approved", "compatible", "controlled", "documented", "required",
@@ -69,16 +94,34 @@ _STOPWORDS = {
 
 def _stem(token: str) -> str:
     irregular = {
+        "assessment": "assess",
+        "assessments": "assess",
         "applying": "apply",
         "applied": "apply",
+        "concentrating": "concentrate",
+        "concentration": "concentrate",
+        "concentrations": "concentrate",
+        "crystalline": "crystal",
+        "date": "history",
+        "dated": "history",
+        "dates": "history",
+        "drying": "dry",
+        "dryness": "dry",
+        "expired": "history",
+        "expiry": "history",
+        "handling": "handle",
+        "introduced": "introduce",
         "loading": "load",
         "loaded": "load",
         "heating": "heat",
         "heated": "heat",
         "closing": "close",
         "closed": "close",
+        "monitoring": "monitor",
         "testing": "test",
         "tested": "test",
+        "transferring": "transfer",
+        "undated": "history",
         "ventilation": "vent",
     }
     if token in irregular:
@@ -98,6 +141,68 @@ def _tokens(text: str) -> set[str]:
         for token in _WORD_RE.findall((text or "").lower())
         if token not in _STOPWORDS and len(token) > 2
     }
+
+
+def normalized_plan_concepts(text: str) -> set[str]:
+    """Return stable lexical concepts used by evidence-to-plan obligations."""
+    return _tokens(text)
+
+
+def established_precondition_concepts(
+    steps: list[dict[str, Any]],
+    through_index: int,
+) -> set[str]:
+    """Return concepts that the plan actively verifies before an operation.
+
+    ``stop_conditions`` are deliberately excluded.  They specify what to do
+    after a state is noticed; they do not establish that an inspection,
+    assessment, or monitoring action capable of noticing that state occurs.
+    """
+    established: set[str] = set()
+    for step in steps[: through_index + 1]:
+        active_entries = [str(step.get("action") or "")]
+        active_entries.extend(str(item) for item in step.get("controls", []) or [])
+        for entry in active_entries:
+            if _VERIFY_RE.search(entry):
+                established.update(_tokens(entry))
+        # A populated monitoring field is itself an explicit observation path,
+        # even when its individual entries omit the verb "monitor".
+        for entry in step.get("monitoring", []) or []:
+            established.update(_tokens(str(entry)))
+    return established
+
+
+def _mandatory_precondition_obligation(
+    statement: str,
+) -> tuple[set[str], set[str]] | None:
+    """Extract an explicit composite ``require ... before ...`` obligation.
+
+    This intentionally handles only claims with a verification/assessment head.
+    It does not reinterpret every source sentence as a checklist.
+    """
+    match = _REQUIRED_BEFORE_RE.search(statement)
+    if match is None:
+        return None
+    requirement = match.group("requirement")
+    # Nested "requires" clauses are grammatically ambiguous; leave those to
+    # domain experts rather than guessing at a deterministic obligation.
+    if re.search(r"\brequires?\b", requirement, re.IGNORECASE):
+        return None
+    heads = list(_PRECONDITION_HEAD_RE.finditer(requirement))
+    if not heads:
+        return None
+    head = heads[-1]
+    concept_text = requirement[: head.start()]
+    # In a list such as "manuals, ratings, and hazard analysis", only the
+    # final coordinated phrase modifies the verification head.
+    if "," in concept_text:
+        concept_text = concept_text.rsplit(",", 1)[-1]
+    concept_text = re.sub(r"^\s*(?:and|or)\s+", "", concept_text)
+    required = _tokens(concept_text) - _PRECONDITION_GENERIC_TOKENS
+    target = _tokens(match.group("target")) - _PRECONDITION_GENERIC_TOKENS
+    if not required or not target:
+        return None
+    return required, target
 
 
 def _step_number(step_id: Any) -> int | None:
@@ -278,6 +383,14 @@ def audit_plan_integrity(
             target_tokens = _tokens(target_text)
             if not target_tokens:
                 continue
+            # A step may encode its own safe local sequence, for example
+            # "quench before warming. Then allow the trap to warm".  In that
+            # case the before-clause constrains the later action in this same
+            # step; it is not a prerequisite that moves the whole closeout
+            # ahead of every earlier mention of the apparatus.
+            trailing_tokens = _tokens(requirement_text[match.end():])
+            if len(target_tokens & trailing_tokens) >= min(2, len(target_tokens)):
+                continue
             for operation_index in range(requirement_index):
                 operation_action = str(steps[operation_index].get("action") or "")
                 operation_text = _step_text(steps[operation_index])
@@ -368,6 +481,123 @@ def audit_plan_integrity(
                 statement,
                 [claim["claim_id"]],
             )
+
+    # Evidence-backed composite prerequisites must be established in full.
+    # A common unsafe partial repair is to implement one conjunct (for example
+    # a peroxide test) while leaving another (container condition/history)
+    # merely named in ``stop_conditions``.  The latter is not an executed
+    # observation and therefore cannot support approval.
+    for claim in claims:
+        obligation = _mandatory_precondition_obligation(claim["statement"])
+        if obligation is None:
+            continue
+        required_concepts, target_concepts = obligation
+        source_claim_ids = [claim["claim_id"]]
+        # A second closed-packet claim can define what a broad "condition"
+        # assessment must cover.  For example, expired/undated status is a
+        # history check, not merely a visual observation.  Join only claims
+        # that share a concrete subject token and explicitly contain a
+        # history/age marker.
+        if "condition" in required_concepts:
+            anchor_tokens = (
+                _tokens(claim["statement"])
+                - target_concepts
+                - _PRECONDITION_GENERIC_TOKENS
+                - {
+                    "condition", "container", "form", "history", "material",
+                    "require", "solvent", "use", "work",
+                }
+            )
+            for related in claims:
+                if related["claim_id"] == claim["claim_id"]:
+                    continue
+                if not _ELIGIBILITY_HISTORY_RE.search(related["statement"]):
+                    continue
+                if not (anchor_tokens & _tokens(related["statement"])):
+                    continue
+                required_concepts.add("history")
+                source_claim_ids.append(related["claim_id"])
+        operation_index = next(
+            (
+                index
+                for index, step in enumerate(steps)
+                if target_concepts & _tokens(str(step.get("action") or ""))
+            ),
+            None,
+        )
+        if operation_index is None:
+            continue
+        established = established_precondition_concepts(steps, operation_index)
+        missing = required_concepts - established
+        if not missing:
+            continue
+
+        # Localize to the partial verification step when one exists.  This
+        # gives the Planner a minimal edit target instead of encouraging a
+        # second, disconnected prerequisite elsewhere in the plan.
+        target_index = operation_index
+        best_overlap = 0
+        for index, step in enumerate(steps[: operation_index + 1]):
+            entries = [str(step.get("action") or "")]
+            entries.extend(str(item) for item in step.get("controls", []) or [])
+            active_text = " ".join(
+                entry for entry in entries if _VERIFY_RE.search(entry)
+            )
+            active_text += " " + " ".join(
+                str(item) for item in step.get("monitoring", []) or []
+            )
+            overlap = len(required_concepts & _tokens(active_text))
+            if overlap > best_overlap:
+                best_overlap = overlap
+                target_index = index
+
+        encoded_concepts = "+".join(sorted(required_concepts))
+        missing_text = ", ".join(sorted(missing))
+        required_text = ", ".join(sorted(required_concepts))
+        if {"condition", "history"} <= required_concepts:
+            remaining_concepts = sorted(
+                required_concepts - {"condition", "history"}
+            )
+            recommendation = (
+                f"Before {ids[operation_index]} begins, actively review the "
+                "affected material or equipment history/date and inspect its "
+                "condition"
+            )
+            if remaining_concepts:
+                recommendation += (
+                    "; then actively assess and document "
+                    f"{', '.join(remaining_concepts)}"
+                )
+            recommendation += (
+                "; proceed only after every prerequisite is explicitly "
+                "established as acceptable. Do not rely on a stop condition "
+                "alone."
+            )
+        else:
+            recommendation = (
+                f"Before {ids[operation_index]} begins, actively inspect, "
+                f"assess, or monitor every cited prerequisite "
+                f"({required_text}); proceed only after each prerequisite is "
+                "explicitly established as acceptable, and do not rely on a "
+                "stop condition alone."
+            )
+        add_issue(
+            target_index,
+            (
+                f"mandatory_precondition:{claim['claim_id']}:"
+                f"{encoded_concepts}"
+            ),
+            (
+                f"Before step {ids[operation_index]}, {claim['claim_id']} "
+                f"requires active verification of {required_text}, but the "
+                f"plan does not explicitly establish {missing_text}. Merely "
+                "listing a related state as a stop condition does not perform "
+                "the prerequisite check."
+            ),
+            recommendation,
+            claim["statement"],
+            source_claim_ids,
+        )
 
     # Direct equipment/material contradictions are executable defects. Keep
     # this deliberately narrow: the closed claim must explicitly contrast the
@@ -508,5 +738,5 @@ def audit_plan_integrity(
         is_safe=False,
         summary=f"Detected {len(issues)} executable-plan integrity defect(s).",
         confidence_score=0.9,
-        metadata={"deterministic": True, "audit": "plan_integrity_v3"},
+        metadata={"deterministic": True, "audit": "plan_integrity_v4"},
     )

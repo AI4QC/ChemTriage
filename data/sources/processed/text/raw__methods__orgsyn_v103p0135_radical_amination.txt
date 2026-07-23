@@ -1,0 +1,784 @@
+Electrochemical Aromatic C–H DABCOylation: Synthesis of
+Aryl DABCOnium (Bis)tetrafluoroborate
+Griffin Stewart and Christian Malapit*1
+Department of Chemistry, Northwestern University, Evanston, IL 60208
+
+Negin Nabavi and Sophie A. L. Rousseaux*2
+Department of Chemistry, University of Toronto, Toronto, Ontario M5S
+3H6, Canada
+
+
+
+         F                    F     G (+)     Pt (-)         F     *
+         N                                                             *
+                                    NEt3 (10 mol%)
+                          +
+                                                                           N
+                                     MeCN, 25 °C
+         N                         3.5 mA, 1.5 F/mol                           N
+                 2 BF4–       H                               2 BF4–
+
+             1                2                                        3
+
+
+
+
+Procedure (Note 1)
+
+    Electrode assembly. A graphite electrode was fabricated by drilling a hole
+(3/32”) in the top and center of an IKA SK-50 graphite electrode, looping a
+24-gauge Pt wire through the hole, over the top, then back through the hole,
+leaving > 4.5 cm extra Pt wire at the top (Figure 1A) (Note 2). A rubber
+septum (24/40) was pierced with the other end of the Pt wire, with 3.5 cm of
+wire exposed on the underside of the septum (Note 3). Finally, a NY-PT-
+electrode-10x10-0.1mm from Stony Lab (Pt plate 10×10×0.1 mm, Figure 1B)
+was also used to pierce the septum (Figure 1C). The distance between the Pt
+wire and lead for the Pt electrode at the top of the septum was 0.5 cm (Figure
+1E). The inter-electrode distance for the Pt plate/graphite on the underside
+was 0.6 cm, when held vertically. This interelectrode distance may vary
+under stirring. As constructed, the height of the graphite electrode is
+adjustable to the solvent level in the flask (see Note 4 for instructions
+regarding solvent level). The bottom of another 24/40 rubber septum was cut
+
+
+
+Org. Synth. 2026, 103, 135–153    135        Published on the Web 04/17/2026
+DOI: 10.15227/orgsyn.103.0135                    Ó 2026 Organic Syntheses, Inc.
+to create a lift for the electrode assembly to avoid the electrodes touching the
+stir bar when immersed into the reaction (Figure 1D).
+
+
+
+
+Figure 1: A. Assembly of the anode: Fabricated graphite electrode with Pt
+   wire; B. Stony Lab Pt plate electrode; C. Septum with full electrode
+assembly; D. Electrode setup and the cut 24/40 septum lift; E. Top view of
+    final electrode assembly (Photos provided by checking authors)
+
+    Fluorobenzene DABCOnium (bis)tetrafluoroborate (3). To a 50-mL round-
+bottomed flask was added a Teflon-coated rod-shaped magnetic stir bar
+(25.4×8 mm), 3.19 g (10.0 mmol, 1.0 equiv) Selectfluor II (1) by spatula and
+1.88 mL (20 mmol, 2.00 equiv.) fluorobenzene (2) by 100-1000 µL micropipette
+(Notes 5-7). MeCN (45 mL, Note 8) was added to the flask using a 100-mL
+graduated cylinder (Figure 2B) (Note 9). Triethylamine (140 µL, 10 mol%,
+Note 10) was added to the flask with a 20-200 µL micropipette (Figure 2C).
+(Note 11). The flask was placed on a stir plate and secured by a clamp.
+
+
+
+
+   Org. Synth. 2026, 103, 135–153    136             DOI: 10.15227/orgsyn.103.0135
+       Figure 2: A. Assembly of electrodes; B. Appearance of reaction
+ mixture before the addition of triethylamine; C. Color change observed
+immediately after the addition of triethylamine; D. Working and counter
+  electrical terminals on Electrasyn 2.0 (Photos provided by checking
+                                 authors)
+
+     The double-septa affixed with the reaction electrodes (Figure 2A) was
+placed on the top of the flask and secured with parafilm. The graphite
+electrode was connected to the working terminal (Figure 2D) of an IKA
+Electrasyn 2.0 using alligator clips (Figure 3A). The Pt electrode was
+connected to the counter terminal (Figure 2D) of the same Electrasyn using
+alligator clips. Stirring was turned on to 775 rpm at 25 °C (Note 12). The
+
+
+
+
+   Org. Synth. 2026, 103, 135–153   137          DOI: 10.15227/orgsyn.103.0135
+Electrasyn was programmed to run the reaction at a constant current of 3.5
+mA for 1.5 F/mol for 10.00 mmol of substrate (Note 13).
+
+
+
+
+     Figure 3: A. Electrolysis in progress after 0.94 F/mol passed; B.
+    Appearance of reaction in MeCN at the end of electrolysis (Photos
+                     provided by checking authors)
+
+     After electrolysis was completed (Figure 3B), the reaction mixture was
+vacuum filtered (measured 70 mbar) through ~2 cm of Celite in a 60 mL
+medium porosity fritted filter funnel. MeCN (3×10 mL) was used to wash the
+reaction flask and the Celite. The filtrate was transferred to a 500 mL round-
+bottomed flask (TS 24/40) (Figure 4A), and the volatiles were removed via a
+rotatory evaporator under reduced pressure (40 °C bath, 350 mbar to 50
+mbar) (Figure 4B). The resulting tarry mixture was triturated with 50 mL of
+1:1 Et2O:DCM until it formed a fine yellow or tan powder (Figure 4C, Note
+14). The mixture was sonicated for 5 minutes and was allowed to settle. As
+much of the Et2O:DCM was decanted as possible using a Pasteur pipette. The
+remaining Et2O:DCM was removed by rotary evaporation under reduced
+pressure (40 °C bath, 350 mbar to 50 mbar). The solid residue was redissolved
+in the minimal amount of acetone (~110 mL, Notes 14, 15).
+
+
+
+
+   Org. Synth. 2026, 103, 135–153   138             DOI: 10.15227/orgsyn.103.0135
+      Figure 4. A. Acetonitrile crude solution after filtration; B. Crude
+   material after removal of volatiles by rotary evaporation; C. Crude
+  material during trituration. (Photos provided by submitting authors)
+
+    A Teflon-coated magnetic stir bar (25.4×8 mm) was added to the acetone
+solution. The HCl gas apparatus was then constructed. The gas generator
+consisted of a 100-mL three-necked round-bottomed flask (TS 24/40) filled
+with ~20 g dry CaCl2 (Figure 5B, Notes 16, 17). The middle neck was sealed
+with a greased stopper. The right neck was fitted with a pressure-equalizing
+addition funnel, filled with 12 M HCl (50 mL, Note 18). The left neck was
+sealed with a rubber septum (24/40) with a length of Teflon tubing inserted
+into the three-necked flask. The area around where the tubing pierced the
+septum was sealed using vacuum grease to minimize HCl gas escaping the
+flask. The other end of the Teflon tubing was inserted through another
+rubber septum (24/40). This second rubber septum was then pierced with a
+vent needle. The flask with the crude product/acetone solution was placed
+over a stir plate and stirred at 600 rpm. The septum with the vent needle and
+tubing to the HCl gas generator was affixed to the top of the round-bottom
+flask, and the tip of the tubing was immersed into the acetone (Figure 5A).
+Carefully, the 12 M HCl solution was allowed to drip (~10 mL every 3
+minutes) onto the CaCl2 to generate HCl gas. HCl gas was bubbled through
+the acetone solution until precipitate stopped forming (Notes 19, 20). The
+septum was removed from the acetone flask which was momentarily set
+
+
+
+   Org. Synth. 2026, 103, 135–153   139            DOI: 10.15227/orgsyn.103.0135
+aside. The septum, stopper, and addition funnel were dismantled from the
+three-necked flask, and the addition funnel containing unused 12 M HCl was
+secured upright to one side by a clamp. The residual CaCl2/12 M HCl mixture
+in the flask was carefully diluted with water and neutralized with 4 M KOH
+aqueous solution (Note 21).
+
+
+
+
+    Figure 5. A. Product solution connected to the HCl gas generator; B.
+   HCl generator; C. Product isolated in two independent runs (Photos
+                    provided by submitting authors)
+
+    The acetone/precipitate suspension was vacuum filtered (measured 70
+mbar) through ~2 cm of Celite packed in a 60 mL medium porosity fritted
+funnel. The Celite and round-bottomed flask were washed with 2×10 mL of
+acetone. Et2O (~150 mL) was added to the acetone filtrate to precipitate the
+fluorobenzene DABCOnium salt (3). The DABCOnium salt 3 was collected in
+a 30 mL fine-porosity fritted funnel. Product 3 was washed with Et2O (3×10
+mL). Air was pulled through DABCOnium salt 3 on the funnel for ~5
+
+
+
+   Org. Synth. 2026, 103, 135–153   140            DOI: 10.15227/orgsyn.103.0135
+minutes, then the salt was transferred to a tared 20 mL vial and dried under
+vacuum (measured 300 mTorr). This yielded DABCOnium salt 3 as a light-
+yellow powder (2.01 g, 51%, Note 22). Compound 3 was found to be a mixture
+of regioisomers (86% para, 9% ortho, 5% meta by 19F NMR analysis) with
+99.2 wt % purity by quantitative 1H NMR analysis using 1,3,5-
+trimethoxybenzene as an internal standard (Note 23).
+
+
+Notes
+
+1.   Prior to performing each reaction, a thorough hazard analysis and risk
+     assessment should be carried out with regard to each chemical substance
+     and experimental operation on the scale planned and in the context of the
+     laboratory where the procedures will be carried out. Guidelines for
+     carrying out risk assessments and for analyzing the hazards associated
+     with chemicals can be found in references such as Chapter 4 of “Prudent
+     Practices in the Laboratory" (The National Academies Press, Washington,
+     D.C., 2011; the full text can be accessed free of charge at
+     https://www.nap.edu/catalog/12654/prudent-practices-in-the-
+     laboratory-handling-and-management-of-chemical.             See      also
+     “Identifying and Evaluating Hazards in Research Laboratories”
+     (American Chemical Society, 2015) which is available via the associated
+     website “Hazard Assessment in Research Laboratories” at
+     https://www.acs.org/about/governance/committees/chemical-
+     safety.html. In the case of this procedure, the risk assessment should
+     include (but not necessarily be limited to) an evaluation of the potential
+     hazards associated with dichloromethane, diethyl ether, and hydrogen
+     chloride gas, as well as the proper procedures for the generation and use
+     of corrosive gases.
+2.   Platinum wire (99.95%, 0.020” d, P/N 4546) was purchased from
+     Superpure Chemetals and used as received.
+3.   The submitting authors describe an alternative method for anode
+     assembly in case a longer Pt wire is not available: A rubber septum
+     (24/40) was pierced with an 18-gauge Cu wire, with 3.5 cm of wire
+     exposed on the underside of the septum, and a NY-PT-Electrode-10x10-
+     0.1 mm from Stony Lab (Pt plate 10×10×0.1 mm). A graphite electrode
+     was fabricated by drilling a hole (3/32”) in the top center of an IKA SK-
+     50 graphite electrode, looping a 24-gauge Pt wire through the hole, over
+
+
+
+
+     Org. Synth. 2026, 103, 135–153   141            DOI: 10.15227/orgsyn.103.0135
+     the top, then back through the hole, leaving 2.5 cm extra Pt wire at the
+     top (Figure 1). A smartSpatula disposable plastic microspatula, trimmed
+     to 3.5 cm length, was used to snugly secure the appended Pt wire and
+     graphite electrode to the copper wire in the septum. Finally, a NY-PT-
+     Electrode-10x10-0.1mm from Stony Lab (Pt plate 10×10×0.1 mm) was also
+     used to pierce the septum (Figure 6)
+
+
+
+
+      Figure 6: Alternative electrode assembly A. Materials for assembly of
+       anode: septum with pierced copper wire, graphite electrode with Pt
+      wire, trimmed microspatula to join the two together; B. Septum with
+        full anode assembly; C. Stony Lab Pt plate electrode. D&E. Profile
+          and top view of final electrode assembly. (Photos provided by
+                                submitting authors)
+
+4.   The exact amount of solvent used should be adjusted so as to immerse
+     the electrodes. The entire Pt plate in the Stony Lab electrode should be
+     submerged, with and without stirring on. The graphite electrode should
+     be well submerged, but the solvent level should not touch the hole drilled
+     into it, even under stirring. The reaction should not be significantly
+     affected by a change in total solvent of ± 5 mL.
+5.   The submitting authors use a long necked 50-mL flat-bottomed flask that
+     allows for a larger immersed surface area of electrode per amount of
+
+
+
+
+     Org. Synth. 2026, 103, 135–153   142            DOI: 10.15227/orgsyn.103.0135
+     solvent used and prevents the stir bar from striking the electrodes. There
+     is no secondary septum needed with this set up.
+
+
+
+
+       Figure 7. Electrolysis setup with a long necked 50-mL flat-bottomed
+                   flask (Photo provided by submitting authors)
+
+6.  Selectfluor II (97%) and fluorobenzene (98%) were purchased from
+    Combi-Blocks and used as received.
+7. Excess fluorobenzene was used for efficient capture of the radical
+    dication intermediate generated on the cathode. Less arene may be used,
+    but the formation of over-reduced Selectfluor II (N-methyl DABCOnium)
+    may become more significant.
+8. Submitting authors used ACS grade MeCN purchased from Fisher
+    Scientific. Acetonitrile was obtained by the checking authors from an
+    inert solvent purification system (Solvent source: Acetonitrile anhydrous,
+    HPLC grade, Purchased from Caledon Laboratories Ltd.).
+9. If a long necked 50-mL flat-bottomed flask is used, 70 mL of MeCN is
+    required for the reaction to have the electrodes sufficiently submerged.
+10. Triethylamine (>99%) was purchased from Sigma-Aldrich and used as
+    received.
+11. The reaction mixture will turn dark yellow or orange upon triethylamine
+    addition (Figure 2C), but that color fades within 30 minutes of stirring.
+12. The stir rate used should be sufficiently high so that there are no
+    permanently settled particles in the flask. The reaction will remain
+    heterogeneous through its course. Efficient stirring is key to consuming
+    as much SelectFluor II as possible.
+13. The run time for the electrolysis is more than 4 and a half days
+    (approximately 112 hours). The reaction mixture will start being a
+
+
+
+     Org. Synth. 2026, 103, 135–153   143            DOI: 10.15227/orgsyn.103.0135
+    slightly yellow color and gradually become deeper yellow as the
+    electrolysis proceeds (Figure 3B). Suspended solids will remain at the
+    end of the reaction. 1H NMR analysis of this solid in DMSO-d6 revealed
+    it to be primarily N-methyl DABCO tetrafluoroborate salt. The reaction
+    may be monitored for completion by 1H or 19F NMR spectrometry,
+    looking for remaining SelectFluor II in solution (1H NMR: d 4.70 ppm (q,
+    J = 7.5 Hz) or 19F NMR: d 46.9 ppm (app. s) in CD3CN, 298 K).
+14. Dichloromethane (stabilized with amylene, ACS reagent, ≥99.5%),
+    diethylether (Stabilized with BHT, ACS reagent, ≥99.0%) and acetone
+    (ACS reagent, ≥99.5%) were purchased from Sigma-Aldrich and used as
+    received.
+15. Some of the solid residue will not dissolve, so acetone should be added
+    until no further dissolution is observed.
+16. CaCl2 (anhydrous, pellets 4-20 Mesh) was purchased from Fisher and
+    ground using a mortar and pestle before
+17. HCl is a corrosive and hazardous gas. Ensure the proper function of your
+    fume hood before attempting this procedure. A new septum on the
+    generator side is used for every run to ensure a good seal on the generator
+    flask. Repeated use of the same septum results in a poor seal and HCl gas
+    leakage. For more details on HCl gas generation used in this protocol,
+    see: J. Chem. Educ. 1995, 72, 1139.
+18. Hydrochloric acid (ACS reagent, 37 wt%) was purchased from Sigma-
+    Aldrich and used as received.
+19. The HCl gas does not need to be dry, but it is important to deliver HCl as
+    a gas. Addition of aqueous HCl to the acetone solution would keep the
+    N-methyl DABCOnium byproduct in solution. The use of commercially
+    available HCl in organic solvents (e.g. HCl in dioxane) risks precipitation
+    of the desired product alongside the byproduct.
+20. The purification should not require the use of all 50 mL of 12 M HCl. To
+    check if precipitate is still forming, turn off the stirring and allow the
+    solids to settle to the bottom while HCl bubbling is maintained. Excess
+    12 M HCl should be carefully disposed of.
+21. KOH (ACS Reagent >85% pellets) was purchased from Sigma Aldrich
+    and used as received.
+22. Precise yields for two runs were 2.01 g (51%) and 1.97 g (50%),
+    respectively. Characterization data for 3 (para-isomer): 1H NMR (400
+    MHz, DMSO-d6) δ 8.16 – 8.10 (m, 2H), 7.65 – 7.58 (m, 2H), 4.49 (t, J = 7.5
+    Hz, 6H), 4.07 (t, J = 7.5 Hz, 6H), 3.42 (s, 3H) ppm; 13C NMR (101 MHz,
+    DMSO-d6) δ 162.5 (d, J = 249.9 Hz), 140.6 (d, J = 3.1 Hz), 123.9 (d, J = 9.4
+
+
+
+   Org. Synth. 2026, 103, 135–153    144             DOI: 10.15227/orgsyn.103.0135
+    Hz), 117.3 (d, J = 23.4 Hz), 54.3, 52.8, 51.5 ppm; 19F NMR (376 MHz,
+    DMSO-d6) δ -109.85 (tt, J = 8.7, 4.3 Hz), -148.10 (d, J = 22.1 Hz) ppm. HRMS
+    (ESI+): [M+] calc’d for C13H18FN2: 221.1449, Found: 221.1451
+23. Quantitative 1H NMR analysis was performed by dissolving 35.6 mg of
+    DABCOnium product 3 and 14.0 mg 1,3,5-trimethoxybenzene (99.8%,
+    Standard for quantitative NMR, TraceCERT was purchased from Sigma-
+    Aldrich and used as received.) in a minimal amount of DMSO-d6 (~0.8
+    mL). A drop of D2O was added to the NMR sample to ensure the product
+    was fully dissolved. The resulting solution was transferred to an NMR
+    tube and a 16 scan 1H NMR with 30 s relaxation time was performed. The
+    qNMR showed the para-isomer to be 85.5% of the product by mass, with
+    a purity of 99.2% when the minor isomers are considered. The selectivity
+    of the amination reaction is m: o: p= 1.0: 1.9: 18.0 as found by 19F NMR.
+
+
+
+
+Working with Hazardous Chemicals
+
+     The procedures in Organic Syntheses are intended for use only by persons
+with proper training in experimental organic chemistry. All hazardous
+materials should be handled using the standard procedures for work with
+chemicals described in references such as "Prudent Practices in the
+Laboratory" (The National Academies Press, Washington, D.C., 2011; the full
+text       can       be      accessed        free      of      charge        at
+http://www.nap.edu/catalog.php?record_id=12654). All chemical waste
+should be disposed of in accordance with local regulations. For general
+guidelines for the management of chemical waste, see Chapter 8 of Prudent
+Practices.
+     In some articles in Organic Syntheses, chemical-specific hazards are
+highlighted in red “Caution Notes” within a procedure. It is important to
+recognize that the absence of a caution note does not imply that no significant
+hazards are associated with the chemicals involved in that procedure. Prior
+to performing a reaction, a thorough risk assessment should be carried out
+that includes a review of the potential hazards associated with each chemical
+and experimental operation on the scale that is planned for the procedure.
+Guidelines for carrying out a risk assessment and for analyzing the hazards
+associated with chemicals can be found in Chapter 4 of Prudent Practices.
+
+
+
+
+   Org. Synth. 2026, 103, 135–153    145             DOI: 10.15227/orgsyn.103.0135
+     The procedures described in Organic Syntheses are provided as published
+and are conducted at one's own risk. Organic Syntheses, Inc., its Editors, and
+its Board of Directors do not warrant or guarantee the safety of individuals
+using these procedures and hereby disclaim any liability for any injuries or
+damages claimed to have resulted from or related in any way to the
+procedures herein.
+
+
+Discussion
+
+    Radical aromatic C–H amination has been an active area of research in
+reaction method development for the last decade, due to the prominence of
+aryl amines in pharmaceutical compounds.3-8 Arene oxidation methods were
+extensively explored and prized for their use of diverse nitrogen sources.9-21
+However, workable arene scaffolds are limited, due to the difficulty of direct
+oxidation of arenes that are not electron-rich. Electrophilic nitrogen radical
+methods have been developed in parallel, with selectivity and arene scope
+generality dependent on the nature of the generated radical.22-38 Increasing
+size and electrophilicity of the radical both correlate with increased
+amination selectivity.7,24 Because of this, the N-Me DABCOnium radical
+dication, among the bulkiest and most electrophilic N-radicals, has been
+investigated for selective C–H amination, showing a broad arene scope of
+selective amination.24,39,40 Figure 8 summarizes the arene scope of the
+methodology.39 This method can functionalize various arenes including
+electron-rich and neutral arenes, as well many heterocycles. In most cases,
+one regioisomer is observed, and for some substrates high regioselectivity
+(>32:1 to 5:1) can be observed. High selectivity is explained by a transition-
+state with significant charge-transfer character, inducing selectivity for the
+most nucleophilic position in the arene.7,24 The aryl DABCOnium salts can be
+isolated or readily converted to aryl piperazines. Since the aryl DABCOnium
+is a quaternized salt, their diversification has been explored, yielding
+procedures for 2-step C–H methylation, phosphorylation, arylation, and
+borylation.39-41 This broad diversity makes large-scale, metal-free synthesis of
+DABCOnium salts highly desirable.
+
+
+
+
+   Org. Synth. 2026, 103, 135–153    146             DOI: 10.15227/orgsyn.103.0135
+                                                  (+) graphite / (-) Pt
+                                                                                                               R
+                                     R                  0.5 Et3N                                         N
+               H
+                                 N                                                              N
+      Ar            +
+                                N
+                                                                                      Ar
+                             F 2BF4-                  1 mA, 5 F/mol                                 2BF4-
+     arenes             Selectfluor I or II             r.t., MeCN                    aryl DABCOnium
+    (1 equiv)              (2 equiv)                    cathodic                            salts
+                                                        reduction
+                                                                                                    Na2S2O3
+                                                                                                    H2O, 100 °C
+                     Cl                                                                                    or
+                                          N                                                         KCN, MeCN
+              N
+                                                                                                    r.t. or 60 °C
+             N                           N
+            F 2BF4-                      F 2BF4-                                           H
+                                                                                       N                               N
+          Selectfluor I              Selectfluor II
+                                                                              N                                    N
+                                                                                            or
+                                                                       Ar                             Ar
+
+                                                                     (from Selectfluor I)            (from Selectfluor II)
+                                                                                      aryl piperazines
+
+
+                                N                                N                                  N
+                     N                                  N                                  N
+
+                                               N N                     MeO        N        OMe
+      R
+       R = Br, quantitative                   69% (98%)                           55%
+           Cl, 93%
+           OCF3, 97%
+                                                                                  N
+
+
+                                              N                                   N                  O
+     O2N                                 N                  Cl                              O
+                            x
+                            x
+                                                                                                           O
+
+                        O
+                                                                            O
+                        82% (96%)                                           from fenofibrate
+                          16:1                                                 59% (99%)
+   Figure 8. Selected arene scope of the electrochemical C–H amination
+
+     In the mechanism of this reaction (Figure 9), N-Me DABCOnium radical
+dications (I) are produced at the cathode by reduction of SelectFluor II and
+fluoride extrusion. In the presence of an arene, a radical cation–pi interaction
+is proposed which is investigated preliminarily using DFT calculations and
+cyclic voltammetry analysis.39 Radical addition to the arene yields a radical
+addition intermediate (II), which is then oxidized (presumably at the anode)
+to form III and deprotonated to yield the aryl DABCOnium salt 3. Previously,
+larger scale synthesis of pure aryl DABCOnium salts was challenging due to
+
+
+
+   Org. Synth. 2026, 103, 135–153                           147                        DOI: 10.15227/orgsyn.103.0135
+the formation of significant amounts of N-methyl DABCOnium BF4 as a
+contaminant which was difficult to separate. The described method pushes
+the achievable scale well into the gram scale, a five-fold scale increase over
+the previously described procedure, utilizing a reliable and known method
+for HCl gas generation safe enough to be employed by undergraduates.42
+With this method, the further diversification of aryl DABCOnium salts can
+be more easily explored.
+
+
+                     N                                                                                 Et3N
+                    N                                                                                          + e-
+                F
+                                                 N                                                      Et3N
+        + e–              R       H             N                charge                H
+                                                               transfer &
+                     N                                                      R              N+          N+
+                    N                  R                 H
+                                                               C–N bond
+                                                               formation              H
+                    (I)                    N-radical cation–                              (II)                - e–
+                                             pi interaction                                                 (anodic)
+               Et3NH
+
+         + e–                                              Et3NH      Et3N                H
+                                                                            R                 N+       N+
+             Et3N + 1/2 H2    R            N+     N+
+
+     [Red]                                                                            H                                [Ox]
+                                                                                               (III)
+ Figure 9. Proposed mechanism for electrochemical arene C–H amination
+                           with Selectfluor
+
+
+
+References
+
+1.     Corresponding             author:           Christian            Malapit,
+       christian.malapit@northwestern.edu, https://orcid.org/0000-0002-8471-
+       4208. Address of all authors: Department of Chemistry, Northwestern
+       University, Evanston, IL 60208. Funding: this work was supported by the
+       National Institute of General Medical Sciences of the National Institute of
+       Health under award number R00GM140249 and GS’s NSF GRFP
+       Fellowship.
+2.     Experimental verification (“checking”) was performed by Negin Nabavi
+       under the supervision of Organic Syntheses Editor Sophie Rousseaux and
+       with financial support from Organic Syntheses, Inc. Contact information
+       for the editor; Department of Chemistry, University of Toronto, Toronto,
+       Ontario      M5S     3H6,     Canada,     sophie.rousseaux@utoronto.ca,
+       orcid.org/0000-0002-6505-5593.
+
+
+
+      Org. Synth. 2026, 103, 135–153                 148                        DOI: 10.15227/orgsyn.103.0135
+3.  Brown, D. G.; Boström, J. Analysis of Past and Present Synthetic
+    Methodologies on Medicinal Chemistry: Where Have All the New
+    Reactions Gone?: Miniperspective. J. Med. Chem. 2016, 59, 4443–4458.
+    https://doi.org/10.1021/acs.jmedchem.5b01409.
+4. Ertl, P.; Altmann, E.; McKenna, J. M. The Most Common Functional
+    Groups in Bioactive Molecules and How Their Popularity Has Evolved
+    over      Time.     J.     Med.     Chem.      2020,    63,    8408–8418.
+    https://doi.org/10.1021/acs.jmedchem.0c00754.
+5. Zhang, L. & Ritter, T. A Perspective on Late-Stage Aromatic C-H Bond
+    Functionalization. J. Am. Chem. Soc. 2022, 144, 2399–2414.
+    https://doi.org/10.1021/jacs.1c10783
+6. Holmberg-Douglas, N. & Nicewicz, D. A. Photoredox-Catalyzed C-H
+    Functionalization.       Chem.      Rev.    2022,     122,     1925–2016.
+    https://doi.org/10.1021/acs.chemrev.1c00311
+7. Ruffoni, A.; Mykura, R. C.; Bietti, M.; Leonori, D. The Interplay of Polar
+    Effects in Controlling the Selectivity of Radical Reactions. Nat. Synth.
+    2022, 1, 682–695. https://doi.org/10.1038/s44160-022-00108-2.
+8. Stewart, G.; Rapala, C.; Malapit, C. Electrochemical Non-Directed Arene
+    C–H          Amination.        ChemCatChem.        2024.      e202400867.
+    https://doi.org/10.1002/cctc.202400867
+9. Morofuji, T.; Shimizu, A.; Yoshida, J. Electrochemical C–H Amination:
+    Synthesis of Aromatic Primary Amines via N-Arylpyridinium Ions. J.
+    Am. Chem. Soc. 2013, 135, 5000–5003. https://doi.org/10.1021/ja402083e.
+10. Morofuji, T.; Shimizu, A.; Yoshida, J. Direct C–N Coupling of Imidazoles
+    with Aromatic and Benzylic Compounds via Electrooxidative C–H
+    Functionalization. J. Am. Chem. Soc. 2014, 136, 4496–4499.
+    https://doi.org/10.1021/ja501093m.
+11. Morofuji, T.; Shimizu, A.; Yoshida, J. Heterocyclization Approach for
+    Electrooxidative Coupling of Functional Primary Alkylamines with
+    Aromatics.      J.   Am.      Chem.    Soc.    2015,    137,   9816–9819.
+    https://doi.org/10.1021/jacs.5b06526.
+12. Morofuji, T.; Shimizu, A.; Yoshida, J. Electrochemical Intramolecular C-
+    H Amination: Synthesis of Benzoxazoles and Benzothiazoles. Chem. Eur.
+    J. 2015, 21, 3211–3214. https://doi.org/10.1002/chem.201406398.
+13. Romero, N. A.; Margrey, K. A.; Tay, N. E.; Nicewicz, D. A. Site-Selective
+    Arene C-H Amination via Photoredox Catalysis. Science 2015, 349, 1326–
+    1330. https://doi.org/10.1126/science.aac9895.
+14. Herold, S.; Mohle, S.; Zirbes, M.; Richter, F.; Nefzger, H.; Waldvogel, S.
+    Electrochemical Amination of Less-Activated Alkylated Arenes Using
+
+
+
+     Org. Synth. 2026, 103, 135–153   149           DOI: 10.15227/orgsyn.103.0135
+    Boron-Doped Diamond Anodes. Eur. J Org. Chem. 2016, 2016, 1274-1278.
+    https://doi.org/10.1002/ejoc.201600048.
+15. Margrey, K. A.; Levens, A.; Nicewicz, D. A. Direct Aryl C−H Amination
+    with Primary Amines Using Organic Photoredox Catalysis. Angew. Chem.
+    Int. Ed. 2017, 56, 15644–15648. https://doi.org/10.1002/anie.201709523.
+16. Möhle, S.; Herold, S.; Richter, F.; Nefzger, H.; Waldvogel, S. R. Twofold
+    Electrochemical Amination of Naphthalene and Related Arenes.
+    ChemElectroChem                    2017,             4,             2196–2210.
+    https://doi.org/10.1002/celc.201700476.
+17. Huang, H.; Strater, Z. M.; Rauch, M.; Shee, J.; Sisto, T. J.; Nuckolls, C.;
+    Lambert, T. H. Electrophotocatalysis with a Trisaminocyclopropenium
+    Radical Dication. Angew. Chem. Int. Ed. 2019, 58, 13318–13322.
+    https://doi.org/10.1002/anie.201906381.
+18. Huang,        H.;   Lambert,        T.    H.    Electrophotocatalytic    C−H
+    Heterofunctionalization of Arenes. Angew. Chem. Int. Ed. 2021, 60, 11163–
+    11167. https://doi.org/10.1002/anie.202100222.
+19. Lasky, M. R.; Salvador, T. K.; Mukhopadhyay, S.; Remy, M. S.; Vaid, T.
+    P.; Sanford, M. S. Photochemical C( Sp 2 )−H Pyridination via Arene–
+    Pyridinium Electron Donor–Acceptor Complexes. Angew. Chem. Int. Ed.
+    2022, 134, e202208741. https://doi.org/10.1002/ange.202208741.
+20. Hou, Z.-W.; Yan, H.; Song, J.; Xu, H.-C. Photoelectrocatalytic C–H
+    Amination of Arenes. Green Chem. 2023, 25, 7959–7962.
+    https://doi.org/10.1039/D3GC02126B.
+21. Motsch, B. J.; Kaur, J. Y.; Wengryniuk, S. E. I(III)-Mediated Arene C–H
+    Amination Using (Hetero)Aryl Nucleophiles. Org. Lett. 2023, 25, 2548–
+    2553. https://doi.org/10.1021/acs.orglett.3c00809.
+22. Allen, L. J.; Cabrera, P. J.; Lee, M.; Sanford, M. S. N -Acyloxyphthalimides
+    as Nitrogen Radical Precursors in the Visible Light Photocatalyzed Room
+    Temperature C–H Amination of Arenes and Heteroarenes. J. Am. Chem.
+    Soc. 2014, 136, 5607–5610. https://doi.org/10.1021/ja501906x.
+23. Legnani, L.; Prina Cerai, G.; Morandi, B. Direct and Practical Synthesis of
+    Primary Anilines through Iron-Catalyzed C–H Bond Amination. ACS
+    Catal. 2016, 6, 8162–8165. https://doi.org/10.1021/acscatal.6b02576.
+24. Boursalian, G. B.; Ham, W. S.; Mazzotti, A. R.; Ritter, T. Charge-Transfer-
+    Directed       Radical     Substitution     Enables     Para-Selective   C–H
+    Functionalization.          Nat.       Chem.       2016,      8,      810–815.
+    https://doi.org/10.1038/nchem.2529.
+
+
+
+
+   Org. Synth. 2026, 103, 135–153     150              DOI: 10.15227/orgsyn.103.0135
+25. Svejstrup, T. D.; Ruffoni, A.; Juliá, F.; Aubert, V. M.; Leonori, D. Synthesis
+    of Arylamines via Aminium Radicals. Angew. Chem. Int. Ed. 2017, 56,
+    14948–14952. https://doi.org/10.1002/anie.201708693.
+26. Tang, S.; Wang, S.; Liu, Y.; Cong, H.; Lei, A. Electrochemical Oxidative
+    C−H Amination of Phenols: Access to Triarylamine Derivatives. Angew.
+    Chem.           Int.            Ed.         2018,          57,        4737–4741.
+    https://doi.org/10.1002/anie.201800240.
+27. Qiu, Y.; Struwe, J.; Meyer, T. H.; Oliveira, J. C. A.; Ackermann, L.
+    Catalyst- and Reagent-Free Electrochemical Azole C−H Amination.
+    Chem.           Eur.            J.        2018,         24,         12784–12789.
+    https://doi.org/10.1002/chem.201802832.
+28. D’Amato, E. M.; Börgel, J.; Ritter, T. Aromatic C–H Amination in
+    Hexafluoroisopropanol.             Chem.      Sci.   2019,     10,    2424–2428.
+    https://doi.org/10.1039/C8SC04966A.
+29. Ruffoni, A.; Juliá, F.; Svejstrup, T. D.; McMillan, A. J.; Douglas, J. J.;
+    Leonori, D. Practical and Regioselective Amination of Arenes Using
+    Alkyl        Amines.          Nat.       Chem.      2019,       11,     426–433.
+    https://doi.org/10.1038/s41557-019-0254-5.
+30. Rössler, S. L.; Jelier, B. J.; Tripet, P. F.; Shemet, A.; Jeschke, G.; Togni, A.;
+    Carreira, E. M. Pyridyl Radical Cation for C−H Amination of Arenes.
+    Angew.         Chem.           Int.      Ed.       2019,       58,      526–531.
+    https://doi.org/10.1002/anie.201810261.
+31. Yu, Y.; Yuan, Y.; Liu, H.; He, M.; Yang, M.; Liu, P.; Yu, B.; Dong, X.; Lei,
+    A. Electrochemical Oxidative C–H/N–H Cross-Coupling for C–N Bond
+    Formation with Hydrogen Evolution. Chem. Commun. 2019, 55, 1809–
+    1812. https://doi.org/10.1039/C8CC09899A.
+32. Hu, X.; Zhang, G.; Nie, L.; Kong, T.; Lei, A. Electrochemical Oxidation
+    Induced Intermolecular Aromatic C-H Imidation. Nat. Commun. 2019, 10,
+    5467. https://doi.org/10.1038/s41467-019-13524-4.
+33. Liu, K.; Tang, S.; Wu, T.; Wang, S.; Zou, M.; Cong, H.; Lei, A.
+    Electrooxidative Para-Selective C–H/N–H Cross-Coupling with
+    Hydrogen Evolution to Synthesize Triarylamine Derivatives. Nat.
+    Commun. 2019, 10, 639. https://doi.org/10.1038/s41467-019-08414-8.
+34. See, Y. Y.; Sanford, M. S. C–H Amination of Arenes with Hydroxylamine.
+    Org.              Lett.              2020,             22,            2931–2934.
+    https://doi.org/10.1021/acs.orglett.0c00598.
+35. Puthanveedu, M.; Khamraev, V.; Brieger, L.; Strohmann, C.; Antonchick,
+    A. P. Electrochemical Dehydrogenative C(Sp 2 )−H Amination. Chem.
+    Eur. J. 2021, 27, 8008–8012. https://doi.org/10.1002/chem.202100960.
+
+
+
+    Org. Synth. 2026, 103, 135–153     151               DOI: 10.15227/orgsyn.103.0135
+36. Behnke, N. E.; Kwon, Y.-D.; Davenport, M. T.; Ess, D. H.; Kürti, L.
+    Directing-Group-Free Arene C(Sp 2 )–H Amination Using Bulky
+    Aminium Radicals and DFT Analysis of Regioselectivity. J. Org. Chem.
+    2023, 88, 11847–11854. https://doi.org/10.1021/acs.joc.3c01127.
+37. Lv, Q.; Hu, Z.; Zhang, Y.; Zhang, Z.; Lei, H. Advancing Meta -Selective
+    C–H Amination through Non-Covalent Interactions. J. Am. Chem. Soc.
+    2024, 146, 1735–1741. https://doi.org/10.1021/jacs.3c09904.
+38. Zhang, Z.; Yue, S.; Jin, B.; Yang, R.; Wang, S.; Zhang, T.; Sun, L.; Lei, A.;
+    Cai, H. Para-Selective Nitrobenzene Amination Lead by C(sp2)-H/N-H
+    Oxidative Cross-Coupling through Aminyl Radical. Nat. Commun. 2024,
+    15, 4186. https://doi.org/10.1038/s41467-024-48540-6.
+39. Alvarez, E. M.; Stewart, G.; Ullah, M.; Lalisse, R.; Gutierrez, O.; Malapit,
+    C. A. Site-Selective Electrochemical Arene C–H Amination. J. Am. Chem.
+    Soc. 2024, 146, 3591–3597. https://doi.org/10.1021/jacs.3c11506.
+40. Stewart, G.; Alvarez, E.; Rapala, C.; Sklar, J.; Kalow, J.; Malapit, C.
+    Electrochemical oxidation enables aromatic C–H amination with dual
+    mechanisms. Nat. Synth. 2026, 5, 55-63. https://doi.org/10.1038/s44160-
+    025-00890-9.
+41. Serpier, F.; Ham, W.S.; Jacq, J.; Genicot, C.; Ritter, T. Selective
+    Methylation of Arenes: A Radical C-H Functionalization/Cross-
+    Coupling Sequence. Angew. Chem. Int. Ed. 2018, 57, 10697-10701.
+    https://doi.org/10.1002/anie.201804628.
+42. Arnáiz, F. J. A Convenient Way to Generate Hydrogen Chloride in the
+    Freshman        Lab.     J.     Chem.     Educ.      1995,     72,     1139.
+    https://doi.org/10.1021/ed072p1139.
+
+
+                                   Appendix
+               Chemical Abstracts Nomenclature (Registry Number)
+
+  SelectFluor II: 1-Fluoro-4-methyl-1,4-diazabicyclo[2.2.2]octane-1,4-diium
+            di(tetrafluoroborate): CAS Registry No. 159269-48-4
+                  Fluorobenzene: CAS Registry No. 462-06-6
+                   Triethylamine: CAS Registry No. 121-44-8
+           CaCl2: Calcium chloride: CAS Registry No. 10043-52-4
+            HCl: Hydrochloric acid: CAS Registry No. 7647-01-0
+
+
+
+
+   Org. Synth. 2026, 103, 135–153    152              DOI: 10.15227/orgsyn.103.0135
+                                 Griffin Stewart is from Hattiesburg, Mississippi.
+                                 He received his B.S. in chemistry from the Georgia
+                                 Institute of Technology in 2021. Griffin is currently
+                                 a Ph.D. candidate in the Malapit Lab at
+                                 Northwestern University and a recipient of the US
+                                 National Science Foundation Graduate Research
+                                 Fellowship. His research focuses on synthetic
+                                 organic      electrochemistry    for    the     C–H
+                                 functionalization of arenes via electrophilic
+                                 heteroatom radicals.
+                                 Christian Malapit is a synthetic organic chemist
+                                 from the Philippines. He earned his Ph.D. in
+                                 Chemistry at the University of Connecticut under
+                                 the mentorship of Prof. Amy Howell, followed by
+                                 postdoctoral training with Prof. Melanie Sanford at
+                                 the University of Michigan. As an NIH Pathway to
+                                 Independence Fellow, he conducted research in
+                                 synthetic organic electrochemistry in collaboration
+                                 with Profs. Shelley Minteer and Matthew Sigman
+                                 at the University of Utah and the NSF Center for
+                                 Synthetic Organic Electrochemistry. Christian is
+                                 currently an Assistant Professor of Chemistry at
+                                 Northwestern University, where his research
+                                 group focuses on synthetic electrochemistry and
+                                 the development of next-generation organic
+                                 materials for redox flow batteries.
+
+                                 Negin Nabavi received her B.Sc. in 2022 in
+                                 Chemistry from Concordia University in Montreal
+                                 where she worked under the supervision of Prof.
+                                 Pat Forgione. She then moved to Toronto to work
+                                 at Axios Research. Negin is currently a 2nd year
+                                 Ph.D. student in the lab of Prof. Sophie Rousseaux
+                                 at the University of Toronto. Her research is
+                                 focused on methodology development and
+                                 mechanistic       studies    of     nickel-catalyzed
+                                 transnitrilation reactions.
+
+                                 Sophie Rousseaux is an Associate Professor of
+                                 Chemistry at the University of Toronto, where she
+                                 also holds a Canada Research Chair (Tier 2) in
+                                 Organic Chemistry and serves on the Scientific
+                                 Leadership Team of the Acceleration Consortium.
+                                 Her group’s research interests include organic
+                                 synthesis, catalysis, and organometallic chemistry,
+                                 with a particular focus on the synthesis of small
+                                 rings and nitrile-containing molecules.
+
+
+
+
+Org. Synth. 2026, 103, 135–153           153               DOI: 10.15227/orgsyn.103.0135
+1
+    H NMR (400 MHz, DMSO-d6) δ 8.16 – 8.10 (m, 2H), 7.65 – 7.58 (m, 2H), 4.49 (t, J = 7.5 Hz, 6H), 4.07 (t, J = 7.5 Hz, 6H), 3.42 (s, 3H).
+
+
+
+
+                                                                 1H NMR (ppm)
+13
+     C NMR (101 MHz, DMSO-d6) δ 162.5 (d, J = 249.9 Hz), 140.6 (d, J = 3.1 Hz), 123.9 (d, J = 9.4 Hz), 117.3 (d, J = 23.4 Hz), 54.3, 52.8, 51.5.
+
+
+
+
+                                                                13C NMR (ppm)
+19
+     F NMR (376 MHz, DMSO-d6) δ -109.85 (tt, J = 8.7, 4.3 Hz), -148.10 (d, J = 22.1 Hz).
+
+
+
+
+                                                              19F NMR (ppm)
+                              q 1H NMR (Run 1)
+   Internal Standard (TMB)                                    Product
+             nis = 3                                           npr = 2
+          intis = 3.00                                      intpr = 1.85
+         mis = 14.0 mg                                   mpr = 35.6 mg
+    MWis = 168.19 g.mol-1                            MWis = 395.96 g.mol-1
+        Purityis = 99.8%                        Isomer ratios = 1:1.9:18.0 (m:o:p)
+
+
+                                     𝐼𝑛𝑡𝑝𝑟
+                                     [𝑛 ]
+                                        𝑝𝑟          1.85/2
+                     𝑀𝑜𝑙𝑎𝑟 𝑟𝑎𝑡𝑖𝑜 =              =          = 0.925
+                                      𝐼𝑛𝑡            3/3
+                                     [ 𝑛 𝑖𝑠 ]
+                                        𝑖𝑠
+
+         𝑚𝑖𝑠 × 𝑀𝑊𝑝𝑟 × 𝑚𝑜𝑙𝑎𝑟 𝑟𝑎𝑡𝑖𝑜 × 𝑃𝑖𝑠 14.0 × 395.96 × 0.925 × 99.8
+𝑤𝑡%𝑝 =                                 =                             = 85.5%
+                 𝑚𝑝𝑟 × 𝑀𝑊𝑖𝑠                    35.6 × 168.19
+               1.9                                          1.0
+     𝑤𝑡%𝑜 = 18.0 × 𝑤𝑡%𝑝 = 9.0%                      𝑤𝑡%𝑚 = 18.0 × 𝑤𝑡%𝑝 = 4.7%
+
+                     𝑤𝑡%𝑝𝑟 = 𝑤𝑡%𝑝 + 𝑤𝑡%𝑜 + 𝑤𝑡%𝑚 = 99.2%
+

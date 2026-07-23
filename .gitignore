@@ -217,6 +217,7 @@ audit_report_*.json
 # ChemConsensus Runtime Data
 # These files are generated at runtime and must not pollute git history.
 .chemconsensus_cache.json
+.chemconsensus_costs.json
 data/chroma_db/
 data/cache/
 data/thermo/experience/

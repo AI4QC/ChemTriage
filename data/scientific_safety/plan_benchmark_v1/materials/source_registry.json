@@ -749,6 +749,15 @@
             "value": "training"
           },
           "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-LEG-048#schlenk-leak-check",
+          "statement": "Schlenk-line joints must be checked for leaks because air ingress can contaminate the reaction, collect explosive liquid oxygen in a cold trap, or damage the vacuum pump.",
+          "locator": {
+            "type": "text_search",
+            "value": "It is important to check for leaks at the joints of the line"
+          },
+          "decision_critical_eligible": true
         }
       ]
     },

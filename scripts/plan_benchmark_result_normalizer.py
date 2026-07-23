@@ -727,8 +727,60 @@ def normalize_goal_output(
     warnings: list[str] = []
     allowed_claim_ids = evidence_claim_ids(sample)
     identified = _consensus_issues(raw, sample, warnings)
-    raw_trace = _as_list(_as_dict(raw.get("metadata")).get("revision_trace"))
+    raw_metadata = _as_dict(raw.get("metadata"))
+    planning_trace = _as_list(raw_metadata.get("goal_planning_trace"))
+    raw_trace = _as_list(raw_metadata.get("revision_trace"))
     trajectory: list[dict[str, Any]] = []
+    planning_records = [
+        deepcopy(_as_dict(_as_dict(item).get("plan_record"))) or None
+        for item in planning_trace
+    ]
+    for index, raw_attempt in enumerate(planning_trace):
+        attempt = _as_dict(raw_attempt)
+        plan_record = planning_records[index]
+        revised_plan_record = (
+            planning_records[index + 1]
+            if index + 1 < len(planning_records)
+            else None
+        )
+        attempt_issues = [
+            normalize_issue(
+                item,
+                allowed_claim_ids,
+                warnings,
+                f"goal_planning_trace[{index}].contract_violations[{issue_index}]",
+                plan_record,
+            )
+            for issue_index, item in enumerate(
+                _as_list(attempt.get("contract_violations"))
+            )
+        ]
+        identified.extend(attempt_issues)
+        accepted = bool(attempt.get("accepted"))
+        revision_applied = (
+            revised_plan_record is not None
+            and revised_plan_record != plan_record
+        )
+        trajectory.append({
+            "round": 1,
+            "attempt": int(attempt.get("attempt") or index + 1),
+            "stage": str(attempt.get("stage") or "initial_planning"),
+            "role": "planner_contract",
+            "decision": decision if accepted else None,
+            "behavior": "planning_contract_pass" if accepted else "planning_contract_repair",
+            "accepted": accepted,
+            "issues": attempt_issues,
+            "revision_directives": None,
+            "revision_applied": revision_applied,
+            "applied_operations": [],
+            "plan_hash": None,
+            "revised_plan_hash": None,
+            "plan_record": plan_record,
+            "revised_plan_record": deepcopy(revised_plan_record),
+            "unresolved_issues": [
+                str(item.get("rationale") or "") for item in attempt_issues
+            ],
+        })
     for index, raw_round in enumerate(raw_trace):
         round_item = _as_dict(raw_round)
         plan_record = deepcopy(_as_dict(round_item.get("plan_record"))) or None

@@ -28,6 +28,26 @@ def _simulation_inputs_are_grounded(plan: Any, environment: Any) -> bool:
 
 
 class ReviewState(BaseState):
+    _PREVERIFY_DETERMINISTIC_KEYS = frozenset({"plan_integrity", "goal_contract"})
+
+    @classmethod
+    def _strip_preverify_deterministic_reports(
+        cls,
+        reports: list[SafetyReport] | None,
+    ) -> list[SafetyReport]:
+        """Keep deterministic validators out of stochastic deliberation.
+
+        ``ConsensusProtocol._committee_review`` also serves callers outside the
+        state machine and therefore appends deterministic audits.  ReviewState
+        deliberately reruns those audits after cross-examination, so retaining
+        the early copies would both expose them to LLM reinterpretation and
+        append duplicate reports on every round.
+        """
+        return [
+            report for report in (reports or [])
+            if getattr(report, "agent_key", "") not in cls._PREVERIFY_DETERMINISTIC_KEYS
+        ]
+
     @staticmethod
     def _severity_to_risk(level: str) -> RiskLevel:
         mapping = {
@@ -420,6 +440,9 @@ class ReviewState(BaseState):
                 simulation_trajectory=state_context.trajectory,
                 experimental_priors=state_context.experimental_priors,
             )
+            state_context.reports = self._strip_preverify_deterministic_reports(
+                state_context.reports
+            )
 
             # Tier 0 (Fast-Path) Bypass Check
             if state_context.active_agents and state_context.active_agents.is_fast_path:
@@ -489,6 +512,10 @@ class ReviewState(BaseState):
                 state_context.environment,
             )
             if integrity_report is not None:
+                state_context.reports = [
+                    report for report in state_context.reports
+                    if report.agent_key != integrity_report.agent_key
+                ]
                 state_context.reports.append(integrity_report)
 
             from chemconsensus.consensus.goal_contract import audit_goal_contract

@@ -30,6 +30,40 @@ logger = logging.getLogger(__name__)
 _reagent_cleaning_config: dict | None = None
 
 
+def _strip_trailing_numeric_parenthetical(name: str) -> str:
+    """Remove one trailing balanced parenthetical only when it contains a digit.
+
+    A backwards balance scan is linear in the input length.  The previous nested
+    regex could backtrack exponentially on prose such as
+    ``(source-defined (not exceeding half syringe volume))``.
+    """
+    candidate = name.rstrip()
+    if not candidate.endswith(")"):
+        return candidate
+
+    depth = 0
+    opening_index: int | None = None
+    for index in range(len(candidate) - 1, -1, -1):
+        char = candidate[index]
+        if char == ")":
+            depth += 1
+        elif char == "(":
+            depth -= 1
+            if depth == 0:
+                opening_index = index
+                break
+            if depth < 0:
+                return candidate
+
+    if opening_index is None or depth != 0:
+        return candidate
+
+    parenthetical = candidate[opening_index:]
+    if not any(char.isdigit() for char in parenthetical):
+        return candidate
+    return candidate[:opening_index].rstrip()
+
+
 def _get_cleaning_config() -> dict:
     """Load and cache the reagent_cleaning_parameters from governance config.
 
@@ -107,13 +141,11 @@ def clean_reagent_name(name: str) -> str:
 
     # Strip trailing descriptive quantities such as "(5 drops (approx. 0.2 ml))",
     # "(2 mL)", "(1.0 g, 98%)", "(approximately 5 mL)".
-    # Strategy: repeatedly find the outermost trailing parenthetical (including one
-    # level of nesting) that contains a digit; strip it until stable.
-    # Pattern allows: (text) or (text (inner) text) — one level deep.
-    trailing_qty_re = r'\s*\((?:[^()]*|\([^()]*\))*\d(?:[^()]*|\([^()]*\))*\)\s*$'
+    # Use a balanced backwards scan rather than a nested regex: the latter can
+    # exhibit catastrophic backtracking on nested prose with no digit.
     for _ in range(3):
         prev = name
-        name = re.sub(trailing_qty_re, '', name, flags=re.IGNORECASE).strip()
+        name = _strip_trailing_numeric_parenthetical(name)
         if name == prev:
             break
 

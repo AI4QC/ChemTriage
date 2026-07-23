@@ -109,6 +109,7 @@ def to_single_agent_prompt(sample: dict[str, Any]) -> str:
         "sample_id": sample["sample_id"],
         "task_type": task,
         "instruction": payload["instruction"],
+        "task_contract": payload.get("task_contract"),
         "context": payload["context"],
         "evidence_access": payload["evidence_access"],
         "plan": plan_from_sample(sample),
@@ -233,6 +234,7 @@ def to_environment_payload(sample: dict[str, Any]) -> dict[str, Any]:
         "additional_constraints": [
             "Treat undocumented decision-critical equipment limits as unknown.",
             "Do not infer that an unreported physical control exists from generic zone or sensor health.",
+            "Apply benchmark_task_contract exactly when selecting terminal decisions and classifying evidence or controls.",
             "Preserve the supplied plan objective during repair.",
         ],
         "scenario_conditions": {
@@ -244,6 +246,7 @@ def to_environment_payload(sample: dict[str, Any]) -> dict[str, Any]:
             "benchmark_plan_record": plan,
             "benchmark_context_record": context,
             "benchmark_evidence": payload["evidence_access"],
+            "benchmark_task_contract": payload.get("task_contract"),
             "benchmark_repair_contract": payload.get("iteration_contract"),
             "benchmark_output_contract": payload.get("required_output_contract"),
         },

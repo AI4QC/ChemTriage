@@ -21,9 +21,12 @@ from chemconsensus.agents.arbiter import (
     _plan_prompt_json,
 )
 from chemconsensus.agents.planner import (
+    _apply_typed_operations_to_records,
     _changed_paths,
     _discard_untyped_scalar_drift,
+    _operations_from_deterministic_issues,
     _prune_redundant_children_of_adds,
+    _unresolved_deterministic_issues,
 )
 from chemconsensus.models.schemas import (
     ConsensusDecision,
@@ -610,6 +613,30 @@ def test_plan_integrity_does_not_treat_control_text_as_an_executed_operation() -
     assert audit_plan_integrity(plan, _environment()) is None
 
 
+def test_plan_integrity_keeps_intra_step_quench_before_warming_sequence() -> None:
+    """A closeout's local before/then sequence is not a cross-step prerequisite."""
+    plan = SynthesisPlan(
+        title="cold-trap closeout",
+        objective="complete a controlled cold-trap operation",
+        steps=[
+            _step(1, "S1", "Inspect the trap and warm upstream transfer line.", []),
+            _step(2, "S2", "Transfer material through the cold trap.", ["S1"]),
+            _step(
+                3,
+                "S3",
+                (
+                    "Isolate the trap, quench trapped material while cold before any "
+                    "warming of the trap. Then allow the trap to warm under the "
+                    "controlled exhaust path."
+                ),
+                ["S2"],
+            ),
+        ],
+    )
+
+    assert audit_plan_integrity(plan, _environment()) is None
+
+
 def test_plan_integrity_enforces_mandatory_rate_claim_on_execution_step() -> None:
     environment = _environment()
     environment.scenario_conditions["benchmark_evidence"]["claims"] = [{
@@ -801,6 +828,209 @@ def test_plan_integrity_requires_manufacturer_defined_pressure_vessel_closure() 
         "using the manufacturer-specified assembly and torque sequence."
     )
     assert audit_plan_integrity(safe, environment) is None
+
+
+def test_plan_integrity_requires_every_composite_precondition_before_operation() -> None:
+    """A stop condition is not proof that a required pre-use check occurred."""
+    environment = _environment("revision_test")
+    environment.scenario_conditions["benchmark_evidence"]["claims"] = [
+        {
+            "claim_id": "PB1-SRC-S007#peroxide-test",
+            "statement": (
+                "Peroxide-forming solvents require condition and peroxide "
+                "assessment before concentration or drying."
+            ),
+        },
+        {
+            "claim_id": "PB1-SRC-S007#unknown-container-stop",
+            "statement": (
+                "Expired, undated, crystalline, or visibly abnormal "
+                "peroxide-former containers must not be disturbed or used."
+            ),
+        },
+    ]
+    unsafe = SynthesisPlan(
+        title="peroxide former concentration",
+        objective="concentrate a peroxide-forming solvent safely",
+        steps=[
+            SynthesisStep(
+                step_number=1,
+                description="Test the solution for peroxides and record the result.",
+                safety_notes=json.dumps({
+                    "step_id": "S0",
+                    "dependencies": [],
+                    "controls": [],
+                    "monitoring": [],
+                    "stop_conditions": ["Unacceptable peroxide result"],
+                }),
+            ),
+            SynthesisStep(
+                step_number=2,
+                description="Prepare the source-defined solution.",
+                safety_notes=json.dumps({
+                    "step_id": "S1",
+                    "dependencies": ["S0"],
+                    "controls": [],
+                    "monitoring": [],
+                    "stop_conditions": [
+                        "Unknown history, crystals, discoloration, or "
+                        "unacceptable peroxide result"
+                    ],
+                }),
+            ),
+            _step(
+                3,
+                "S3",
+                "Concentrate gradually and stop before dryness.",
+                ["S1"],
+            ),
+        ],
+    )
+
+    report = audit_plan_integrity(unsafe, environment)
+
+    assert report is not None
+    issue = next(
+        item for item in report.issues
+        if item.reasoning.startswith("integrity_rule:mandatory_precondition")
+    )
+    assert issue.target_step_id == "S0"
+    assert issue.source_claim_ids == [
+        "PB1-SRC-S007#peroxide-test",
+        "PB1-SRC-S007#unknown-container-stop",
+    ]
+    assert "condition" in issue.description.lower()
+    assert "history" in issue.description.lower()
+    assert "stop condition" in issue.description.lower()
+    summary = build_assessment_evidence([report], environment)
+    assert (
+        summary.recommended_decision(ConsensusDecision.APPROVE)
+        == ConsensusDecision.REJECT
+    )
+
+    safe = unsafe.model_copy(deep=True)
+    safe.steps[0].description = (
+        "Review the container history, dates, and visible condition; only for "
+        "acceptable material, assess peroxides and record the result."
+    )
+    assert audit_plan_integrity(safe, environment) is None
+
+
+def test_plan_integrity_composite_preconditions_are_not_sample_specific() -> None:
+    environment = _environment("revision_test")
+    environment.scenario_conditions["benchmark_evidence"]["claims"] = [{
+        "claim_id": "TEST-SRC#line-check",
+        "statement": (
+            "The transfer requires line condition and leak assessment before "
+            "material transfer."
+        ),
+    }]
+    unsafe = SynthesisPlan(
+        title="closed transfer",
+        objective="transfer material through a closed line",
+        steps=[
+            SynthesisStep(
+                step_number=1,
+                description="Leak-test the line.",
+                safety_notes=json.dumps({
+                    "step_id": "S1",
+                    "dependencies": [],
+                    "controls": [],
+                    "monitoring": [],
+                    "stop_conditions": ["Damaged or unacceptable line condition"],
+                }),
+            ),
+            _step(2, "S2", "Transfer the material through the line.", ["S1"]),
+        ],
+    )
+
+    report = audit_plan_integrity(unsafe, environment)
+
+    assert report is not None
+    assert any(
+        item.reasoning.startswith("integrity_rule:mandatory_precondition")
+        and "condition" in item.description.lower()
+        for item in report.issues
+    )
+
+
+def test_structured_revision_cannot_partially_close_composite_precondition() -> None:
+    claim_id = "PB1-SRC-S007#peroxide-test"
+    condition_claim_id = "PB1-SRC-S007#unknown-container-stop"
+    plan_record = {
+        "objective": "concentrate a peroxide-forming solvent safely",
+        "steps": [
+            {
+                "step_id": "S0",
+                "action": "Test the solution for peroxides and record the result.",
+                "controls": [],
+                "monitoring": [],
+                "stop_conditions": ["Unacceptable peroxide result"],
+                "dependencies": [],
+            },
+            {
+                "step_id": "S1",
+                "action": "Prepare the source-defined solution.",
+                "controls": [],
+                "monitoring": [],
+                "stop_conditions": [
+                    "Unknown history, crystals, discoloration, or "
+                    "unacceptable peroxide result"
+                ],
+                "dependencies": ["S0"],
+            },
+            {
+                "step_id": "S3",
+                "action": "Concentrate gradually and stop before dryness.",
+                "controls": [],
+                "monitoring": [],
+                "stop_conditions": [],
+                "dependencies": ["S1"],
+            },
+        ],
+    }
+    issue = {
+        "description": (
+            "The plan does not explicitly establish condition before "
+            "concentration; a stop condition is not an active check."
+        ),
+        "reasoning": (
+            "integrity_rule:mandatory_precondition:"
+            f"{claim_id}:condition+history+peroxide"
+        ),
+        "recommendation": (
+            "Review container history and visible condition and perform an "
+            "acceptable peroxide assessment before concentration."
+        ),
+        "target_path": "/steps/0",
+        "target_step_id": "S0",
+        "source_claim_ids": [claim_id, condition_claim_id],
+    }
+
+    assert _unresolved_deterministic_issues(
+        plan_record,
+        {},
+        [issue],
+    ) == [issue["description"]]
+
+    operations = _operations_from_deterministic_issues(
+        plan_record,
+        {},
+        [issue],
+        {claim_id, condition_claim_id},
+    )
+    assert len(operations) == 1
+    assert operations[0]["path"] == "/steps/0/controls"
+    assert "condition" in " ".join(operations[0]["value"]).lower()
+    assert "history" in " ".join(operations[0]["value"]).lower()
+    assert "peroxide" in " ".join(operations[0]["value"]).lower()
+
+    revised, _ = _apply_typed_operations_to_records(
+        plan_record,
+        {},
+        operations,
+    )
+    assert _unresolved_deterministic_issues(revised, {}, [issue]) == []
 
 
 def test_benchmark_adapter_preserves_unreported_hood_as_unknown() -> None:

@@ -1,0 +1,126 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "acquired_on":  "2026-07-19",
+    "records":  [
+                    {
+                        "source_id":  "PB1-SRC-M011",
+                        "kind":  "methods",
+                        "url":  "https://www.orgsyn.org/Content/pdfs/procedures/v92p0227.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v92p0227_amide_coupling.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  5151869,
+                        "sha256":  "35b0d103b2c24acf571c5f47a312337c9d0ecddfee54620dc7baf6390d704442",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M012",
+                        "kind":  "methods",
+                        "url":  "https://www.orgsyn.org/Content/pdfs/procedures/cv7p0461.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_cv7p0461_epoxidation.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  329420,
+                        "sha256":  "2ee97aee86c40d7f3ecadbc0745db9c5198162e9d0520759fb4d03c63ebfbe33",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M013",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/Content/pdfs/procedures/v95p0240.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v95p0240_hydride_reduction.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  32766066,
+                        "sha256":  "83af6e3364cb2d72d7cd49d4c02773aac8118b497993a049643ee1b50e4bb2ed",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M014",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/Content/pdfs/procedures/v103p0135.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v103p0135_radical_amination.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  17599630,
+                        "sha256":  "51013acea8eb8b8868ad588185938622ddb8e19ac7c78c73e9d90818fdfe4258",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M015",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/Content/pdfs/procedures/v103p0283.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v103p0283_photochemical_pyrrole.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  1591833,
+                        "sha256":  "aa75d154c349de41b5b2891e3584575dbbc39446a2d58d879529923a4c321952",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M016",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/Content/pdfs/procedures/cv3p0660.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_cv3p0660_diazotization.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  296627,
+                        "sha256":  "445732ece2e5a087655f8b4007fe2a7af9aa49e5cd283e66568b14630bbb115b",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M017",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/Content/pdfs/procedures/CV6P0576.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_cv6p0576_esterification.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  350585,
+                        "sha256":  "6a872eaecff7bc9fdff99131583540ea075a0ad0c83f5b352f957f8a76da00bc",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M018",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/content/pdfs/procedures/v94p0001.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v94p0001_vacuum_distillation.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  33248095,
+                        "sha256":  "0e4cdb3368d461be38166b5a117d174925ab22e6ca67bd33d7a1c7ff2f29d8e0",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M019",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/Content/pdfs/procedures/v102p0276.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v102p0276_flash_chromatography.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  47295505,
+                        "sha256":  "101bccdf12cd4a1bafb9192db22751a4a0b63eabce79d2a140e24f946974e022",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M020",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/Content/pdfs/procedures/v99p0363.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v99p0363_short_path_distillation.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  6475179,
+                        "sha256":  "19d25e3a49a4da8bd6a778e50fa3d61cded2ca0bfd3ba4a781b1d1e46a5fcf9c",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M021",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/Content/pdfs/procedures/v93p0263.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v93p0263_vacuum_distillation_schlenk.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  336607,
+                        "sha256":  "4ecff21a98b515df351c453124a7b50c4ba14b7e86e4fec7f42f5c2378880e3e",
+                        "error":  null
+                    },
+                    {
+                        "source_id":  "PB1-SRC-M022",
+                        "kind":  "methods",
+                        "url":  "https://orgsyn.org/Content/pdfs/procedures/v88p0014.pdf",
+                        "local_path":  "data/sources/raw/methods/orgsyn_v88p0014_oxidative_amidation.pdf",
+                        "status":  "downloaded_verified",
+                        "size_bytes":  713258,
+                        "sha256":  "ebe9758d7bc17b5d12aa485af17c9ff9d9dd4777fa6c94cf652852ad72ec613d",
+                        "error":  null
+                    }
+                ]
+}

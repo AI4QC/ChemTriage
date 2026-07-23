@@ -37,6 +37,52 @@ _ASSESSMENT_CONSTRAINTS = frozenset({
 })
 
 
+def _plan_record(plan: Any) -> Any:
+    """Return a JSON-safe plan snapshot without duplicating the raw LLM text."""
+
+    if hasattr(plan, "model_dump"):
+        try:
+            return plan.model_dump(mode="json", exclude={"raw_response"})
+        except TypeError:
+            return plan.model_dump(mode="json")
+    if isinstance(plan, dict):
+        return dict(plan)
+    return str(plan)
+
+
+def _goal_issue_records(issues: list[Any]) -> list[dict[str, Any]]:
+    return [
+        {
+            "description": str(getattr(issue, "description", "") or ""),
+            "recommendation": str(getattr(issue, "recommendation", "") or ""),
+            "reasoning": str(getattr(issue, "reasoning", "") or ""),
+            "target_path": getattr(issue, "target_path", None),
+            "target_step_id": getattr(issue, "target_step_id", None),
+            "affected_step": getattr(issue, "affected_step", None),
+            "source_claim_ids": list(getattr(issue, "source_claim_ids", []) or []),
+        }
+        for issue in issues
+    ]
+
+
+def _record_goal_planning_attempt(
+    state_context: StateContext,
+    *,
+    attempt: int,
+    plan: Any,
+    issues: list[Any],
+    accepted: bool,
+    stage: str = "initial_planning",
+) -> None:
+    state_context.goal_planning_trace.append({
+        "attempt": attempt,
+        "stage": stage,
+        "accepted": accepted,
+        "plan_record": _plan_record(plan),
+        "contract_violations": _goal_issue_records(issues),
+    })
+
+
 def _is_assessment_scenario(instruction: str, environment: Any) -> bool:
     """Return True when the instruction is a safety-classification task.
 
@@ -102,6 +148,8 @@ class PlanningState(BaseState):
                 # Local Linter Retries (Self-Correction without Arbitration Overhead)
                 max_linter_retries = int(getattr(protocol_context.config, "max_linter_retries", 2))
                 linter_attempts = 0
+                goal_mode = get_workflow_mode(state_context.environment) == "goal_to_terminal"
+                goal_repair_report = None
 
                 while linter_attempts <= max_linter_retries:
                     if protocol_context.demo_mode:
@@ -121,7 +169,7 @@ class PlanningState(BaseState):
                                     state_context.environment.internal_routing_tags.append("ASSESSMENT_MODE")
                                 state_context.linter_routing_flags = ["ASSESSMENT_MODE"]
                                 break  # Skip linter retry loop entirely
-                            if get_workflow_mode(state_context.environment) == "goal_to_terminal":
+                            if goal_mode:
                                 from chemconsensus.consensus.goal_contract import (
                                     build_non_operational_goal_plan,
                                 )
@@ -132,21 +180,57 @@ class PlanningState(BaseState):
                                 if non_operational is not None:
                                     state_context.plan = non_operational
                                     state_context.goal_context_preflight = True
+                                    _record_goal_planning_attempt(
+                                        state_context,
+                                        attempt=linter_attempts + 1,
+                                        plan=state_context.plan,
+                                        issues=[],
+                                        accepted=True,
+                                        stage="context_preflight",
+                                    )
                                     await protocol_context.log(
                                         "Goal context preflight produced a non-operational candidate; "
                                         "Planner generation skipped.",
                                         style="bold cyan",
                                     )
                                     break
-                            # Normal path: Planner generates SynthesisPlan
-                            prompt = state_context.instruction
-                            if linter_attempts > 0 and getattr(state_context, 'linter_error', None):
-                                prompt += f"\n\n[SYSTEM REJECTION: Your previous plan failed a mandatory planning contract. You MUST fix this error: {state_context.linter_error}]"
-                            state_context.plan = await protocol_context.planner.arun(
-                                prompt,
-                                model=state_context.tier_model,
-                                workflow_mode=get_workflow_mode(state_context.environment),
-                            )
+                            if (
+                                goal_mode
+                                and linter_attempts > 0
+                                and goal_repair_report is not None
+                                and state_context.plan is not None
+                            ):
+                                state_context.plan = await protocol_context.planner.arevise(
+                                    previous_plan=state_context.plan,
+                                    safety_report=goal_repair_report,
+                                    environment=state_context.environment,
+                                    model=state_context.tier_model,
+                                    provider=state_context.tier_provider,
+                                    workflow_mode="goal_to_terminal",
+                                    deterministic_issues=_goal_issue_records(
+                                        list(goal_repair_report.issues or [])
+                                    ),
+                                )
+                            else:
+                                # Normal path: Planner generates SynthesisPlan. Non-goal
+                                # linter retries retain the legacy regeneration behavior.
+                                prompt = state_context.instruction
+                                if (
+                                    not goal_mode
+                                    and linter_attempts > 0
+                                    and getattr(state_context, "linter_error", None)
+                                ):
+                                    prompt += (
+                                        "\n\n[SYSTEM REJECTION: Your previous plan failed a mandatory "
+                                        "planning contract. You MUST fix this error: "
+                                        f"{state_context.linter_error}]"
+                                    )
+                                state_context.plan = await protocol_context.planner.arun(
+                                    prompt,
+                                    model=state_context.tier_model,
+                                    provider=state_context.tier_provider,
+                                    workflow_mode=get_workflow_mode(state_context.environment),
+                                )
                         else:
                             state_context.plan = state_context.instruction
 
@@ -155,8 +239,9 @@ class PlanningState(BaseState):
                     # opportunity before spending committee calls. If the
                     # retries fail, deterministic review still receives the
                     # candidate and determines a safe terminal state.
-                    if get_workflow_mode(state_context.environment) == "goal_to_terminal":
+                    if goal_mode:
                         from chemconsensus.consensus.goal_contract import (
+                            audit_goal_contract,
                             goal_plan_contract_violations,
                         )
 
@@ -164,12 +249,23 @@ class PlanningState(BaseState):
                             state_context.plan,
                             state_context.environment,
                         )
+                        _record_goal_planning_attempt(
+                            state_context,
+                            attempt=linter_attempts + 1,
+                            plan=state_context.plan,
+                            issues=grounding_violations,
+                            accepted=not grounding_violations,
+                        )
                         if grounding_violations:
                             grounding_error = " | ".join(
                                 issue.description for issue in grounding_violations[:8]
                             )
                             state_context.linter_error = (
                                 "Closed-evidence grounding contract failed: " + grounding_error
+                            )
+                            goal_repair_report = audit_goal_contract(
+                                state_context.plan,
+                                state_context.environment,
                             )
                             if linter_attempts < max_linter_retries:
                                 linter_attempts += 1
@@ -187,6 +283,8 @@ class PlanningState(BaseState):
                                 "the deterministic contract auditor for a safe disposition.",
                                 style="bold red",
                             )
+                        else:
+                            state_context.goal_grounding_violations = []
 
                     # --- Pre-Review Fast Fail (Sanity Linter) ---
                     from chemconsensus.tools.linter import SanityLinter

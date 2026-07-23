@@ -1,0 +1,364 @@
+                                         Protecting Workers during
+                                         Intermediate and Downstream
+                                         Processing of Nanomaterials
+                                         Summary                                    exposures. Only a few types of ENMs
+                                                                                    have undergone extensive toxicologi-
+Prevention through                        Engineered nanomaterials (ENM)            cal evaluation by NIOSH, e.g., titanium
+                                         are materials that are intentionally
+Design (PtD)                             produced to have at least one primary
+                                                                                    dioxide (TiO2) and carbon nanotubes
+                                                                                    (CNTs). Results from animal studies
+Prevention through Design (PtD)          dimension less than 100 nanometers         with TiO2 and other poorly soluble, low
+can be defined as designing out          (nm). These materials have new or          toxicity particles of fine and ultrafine
+or eliminating safety and health         unique properties different from those     (nanoscale) sizes have shown adverse
+hazards associated with processes,       of larger forms of the same material,      pulmonary responses in exposed rats,
+structures, equipment, tools, or         making them desirable for specific         including persistent pulmonary inflam-
+work organization. The National          product applications. The health effects mation and lung tumors [NIOSH 2011;
+Institute for Occupational Safety        associated with nanomaterials are not      Oberdörster 2002; Donaldson 2009;
+and Health (NIOSH) launched a            yet clearly understood, so it is important Poland et al. 2012]. Similar toxicologi-
+PtD initiative in 2007. The mission      for producers and users of ENMs to         cal responses have also been observed
+is to reduce or prevent occupational     reduce employee exposure and manage in rats and mice exposed to CNTs and
+injuries, illnesses, and fatalities by   risks appropriately. In 2013, NIOSH
+                                                                                    carbon nanofibers (CNFs) [NIOSH
+considering hazard prevention in         published a compendium of control
+                                                                                    2013a]. Because of the potential for
+the design, re-design, and retrofit of   approaches for nanomaterial production
+new and existing workplaces, tools,                                                 health effects, it is important to control
+                                         and use processes entitled Current Strat-
+equipment, and work processes                                                       worker exposure and to manage risks
+                                         egies for Engineering Controls in Nano-
+[NIOSH 2008a,b].                                                                    appropriately throughout the lifecycle of
+                                         material Production and Downstream
+                                                                                    ENM production.
+                                         Handling Processes. This Workplace De-
+                                         sign Solutions document provides guid-
+                                         ance on exposure control approaches for                      Description of
+                                         intermediate and downstream processes
+                                         commonly used after the production of
+                                                                                                      Exposure
+                                         nanomaterials.                             After production, many nanomateri-
+                                                                                    als are further processed. Ding et al.
+                                                                                    [2016] reviewed the published literature
+                                         Background                                 of nanomaterial release during various
+                                          The toxicity of many nanomaterials is     industrial and laboratory processes.
+                                         presently unknown, but initial research They found that the amount and type of
+                                         indicates that there may be health con-    nanomaterial released into the workplace
+                                         cerns related to occupational inhalation was largely based on the process energy.
+
+                                                                Centers for Disease Control
+                                                                and Prevention
+                                                                National Institute for Occupational
+                                                                Safety and Health
+High energy processes, including spraying and machining (e.g., ball         equipment). The identification and adoption of effective engineering
+milling), were found to release nanoparticles. However, low energy          control technologies is an important first step in reducing the risk
+processes, such as packing and bagging of nanomaterials during              associated with worker exposure to ENMs.
+downstream processing tended to release relatively large agglomer-
+ates of nanomaterials into the workplace.
+                                                                            Engineering Controls
+NIOSH recommends that manufacturers and downstream users of                 A qualified industrial hygienist can help assess process-related
+nanomaterials develop Prevention through Design strategies to pro-          risks and make recommendations to minimize exposure. Control
+tect workers (including maintenance personnel) during the produc-           measures for ENMs and other hazards should be implemented
+tion and handling of engineered nanomaterials. Engineering controls         within the context of a comprehensive occupational safety and
+protect workers by controlling the source of hazardous materials            health management system [ANSI/AIHA 2012]. Engineering
+or isolating the worker from the hazard, and along with good work           controls used during post-production processing of nanomateri-
+practices, are likely to be the most effective control strategy for nano-   als may include local exhaust ventilation (LEV) such as annular
+materials. Traditionally, a hierarchy of controls (represented as an        exhaust hoods, enclosures around the emission points, or even
+upside down triangle) has been used as a means of determining the           down flow booths for larger scale processes. Each of these controls
+preferred types of feasible and effective controls. The idea behind the     should be carefully designed for the process, tested, and prop-
+hierarchy of controls is that the control methods at the top of the tri-    erly operated to be effective. Below is a description of exposure
+angle (elimination, substitution, and engineering controls) are gener-      sources (i.e., points of potential release of ENMs during process-
+ally more effective in reducing the risk associated with a hazard than      ing) and control approaches for a range of common processes
+those at the bottom (administrative controls and personal protective        used with nanomaterials.
+
+                                                                            Ball Milling
+                                                                            Ball milling machines may be used to reduce particle size, mix
+                                                                            or blend materials, or change particle shape. Workers may be
+                                                                            exposed to nanomaterials during this process primarily when
+                                                                            loading or unloading materials into the ball mills. Witschger et
+                                                                            al. [2007] investigated aerosol emissions during the high energy
+                                                                            ball milling process. They concluded that an aerosol was released
+                                                                            when handling ENMs before and after the milling process. To
+                                                                            contain potential emissions, smaller ball mills may be placed in
+                                                                            ventilated enclosures, such as dust cabinets, to reduce worker
+                                                                            exposure to nanomaterials. Larger ball mills may require the use
+                                                                            of a specially designed enclosure.
+
+                                                                            Ball Mill Enclosure
+                                                                            ▶▶ Ventilated enclosure for capturing emissions during the pro-
+                                                                               cessing of nanomaterials in a larger ball mill. Use see-through
+                                                                               panels to allow for visibility.
+                                                                            ▶▶ Design must account for access needs. Include hinged doors for
+                                                                               allowing loading and unloading of the mill.
+                                                                            ▶▶ Consider sealing the collection bag before removal from the
+                                                                               enclosure to reduce the likelihood of spills and unintentional
+                                                                               release of ENMs.
+                                                                            ▶▶ Wet wipe the outside of the bag before removing it from the
+                                                                               enclosure to minimize spread of material.
+Spray Dryer                                                            an annular hood, along with isolation valves and clamps to better
+                                                                       contain potential emissions, can help reduce exposures.
+Following completion of production, nanomaterials may be re-
+fined through a common process such as spray drying [Lindeløv
+and Wahlberg 2009]. In the spray-drying process, a mixture of          Spray Dryer Product Collection Hood
+liquid and powder ingredients (slurry) is sprayed within a large       ▶▶ Local exhaust ventilation can be used to capture emissions dur-
+sealed tank. Heat within the tank dries the slurry droplets, leaving      ing the collection of a product processed in a spray dryer.
+a powder as the finished product. When the process is completed,       ▶▶ Place the exhaust pickup as close to the emission source as pos-
+the powder nanomaterial is commonly discharged into a drum or             sible. The exhaust hood capture air velocity (speed) at the point
+other container before packaging. Methner et al. [2010] reported          where particles may be released should usually be at least 100
+exposure measurements at 12 facilities and noted that the highest         feet per minute (fpm).
+background-adjusted concentration was observed during spray            ▶▶ Use baffles and shields to enclose the process as much as pos-
+dryer drum change out. Evans et al. [2010] reported exposures             sible. Cross currents and drafts in the workplace can signifi-
+related to changing out a drum that collected fugitive carbon             cantly reduce particle capture effectiveness.
+nanofiber materials from a process reactor using a baghouse            ▶▶ Note the use of an isolation valve to manually shut off the flow
+filtration system. These drums are often connected to the process         of material after the drum is filled and being removed.
+outlet (thus minimizing exposure during operation), but workers        ▶▶ Note that a clamp can be used to create a dust-tight seal on the
+may be exposed when removing/replacing the drums. The use of              discharge outlet of the spray dryer during normal operation.
+Extrusion                                                            potential nanoparticle release points can result in substantial
+                                                                     reductions in process emissions.
+The addition of ENM to a thermoplastic using an extrusion
+process to create a nanocomposite with improved properties
+may also present the potential for worker exposure. This process     Extruder Hood and LEV System
+starts by adding a nanomaterial into a hopper where it is fed into   ▶▶ Consider using an exhaust hood and LEV system to capture
+the barrel of the extruder. This nanomaterial may be added as           emissions during the loading of nanomaterials/fillers and dur-
+the nanoparticles in powder form or as part of a masterbatch.           ing nanocomposite discharge from the extruder.
+The mixture is gradually melted by heaters arranged along            ▶▶ The hood should be shaped to enclose the source as much as
+the barrel and the mechanical energy generated by turning               possible while allowing access during operations.
+screws. The molten polymer is then forced through a die and          ▶▶ Place the exhaust pickup of the LEV as close to the emis-
+cooled in a bath before being spooled or chopped into small             sion source as possible. The exhaust hood capture air velocity
+pieces. Researchers have shown that individual and agglomer-            (speed) at the point where contaminants are released should
+ated nanoparticles from the feed/filler nanomaterial as well as         usually be at least 100 fpm.
+polymer fume condensate can be emitted into the workplace            ▶▶ When clearing clogged extruder heads, consider cleaning the
+during the extrusion process [Thompson et al. 2015; Tsai et al.         head inside a ventilated enclosure to minimize the potential for
+2008a]. Tsai et al. [2008b] showed that enclosing and ventilating       worker exposure, especially when using a torch.
+Product Discharge/Bag Filling                                         Continuous Liner for Product Collection
+The process of filling or emptying bags/drums with nanomaterials      ▶▶ Consider using a continuous liner product off-loading system
+is done following production or refining processes. The off-load-        that contains process emissions and product with a continuous
+ing of product after spray drying, for example, may be a signifi-        feed of bags fitted to the process outlet.
+cant source of exposure when post-processing nanomaterials. Ev-       ▶▶ In this operation, a sleeve of polypropylene (poly) liners is
+                                                                         stowed around the circumference of the discharge outlet. The
+ans et al. [2010] studied nanoparticle concentrations in a facility
+                                                                         liner (the bottom having been sealed) is pulled down into the
+that manufactured and processed carbon nanofibers (CNFs). The
+                                                                         overpack (usually a drum or a cardboard box). An outer liner
+largest increases in particle concentration (consisting of mostly
+                                                                         may also be used to provide additional product containment
+aerosolized CNFs) measured within the plant were related to the          instead of a hard overpack.
+dumping of product into lined drums and manual change-out and         ▶▶ Product is discharged into the liner through an isolation valve
+closing of bags of the final treated product. A method that can be       on the process outlet. Once full, the top of the first liner sleeve
+used to contain powders during process off-loading/emptying is           is closed using tape or a fastener, or it is heat sealed and cut.
+the continuous liner system. Polypropylene liners are often used         The product is then sealed within the poly-lined container,
+when products are discharged from the industrial processes into          and a new poly liner is pulled down and sealed before starting
+the intermediate or final product containers.                            discharge into the next container.
+Bag Dumping                                                              Ventilated Bag Dump Station
+Bekker et al. [2015] conducted a study of occupational exposures         ▶▶ Use a ventilated bag dumping station to reduce dust emissions
+in companies working with nanomaterials downstream of produc-               to the workplace air when emptying product from bags into a
+tion (e.g., during use and application). They found that the highest        process hopper.
+measured concentrations were associated with larger scale/high           ▶▶ Include a waste bag collection chute to allow for the disposal of
+energy tasks including spray activities and the dumping and mixing          bags following dumping.
+of powders. Technology for controlling dusts during bag dumping has
+                                                                         ▶▶ Enclose the system, including the waste bag collection area as
+been available for many years [NIOSH 2013b]. The standard control—
+a ventilated bag dump station—consists of a hopper outfitted with an        much as possible.
+exhaust ventilation system to pull dust away from workers as they open   ▶▶ Ensure airflow into the enclosure between 100 -200 fpm.
+and dump bags of powdered materials. This equipment can reduce the       ▶▶ Locate the bag disposal point so that it can be easily reached
+concentration of airborne dust caused by manually emptying bags or          and does not require the worker to place his/her head within
+disposing of empty bags, but also relies on careful work practices.         the enclosed area.
+Large-scale Material Handling/Packaging                                 Downflow Booth-Large Scale Material Handling
+Unidirectional flow booths, or downflow booths, are used in the         ▶▶ Consider using a downflow booth to contain nanomaterials
+pharmaceutical industry for large-scale powder packaging, pro-             and reduce exposure to a worker handling larger amounts of
+cess loading, and tray dryer loading [Hirst et al. 2002]. In general,      nanomaterial powders (such as drums/barrels).
+these booths supply air from overhead (normally at 80–100 fpm)          ▶▶ When air is recirculated into the booth, HEPA-filtered air is
+                                                                           delivered through the ceiling-mounted supply air registers at a
+over the full depth of the booth. Particles generated in the booth
+                                                                           velocity of 80–100 fpm. This air is returned near the floor of the
+are captured and carried to exhaust registers located along the
+                                                                           booth to draw any airborne powders away from the worker’s
+back wall of the booth. The booths provide flexibility for a variety
+                                                                           breathing zone. Note these filters will not remove volatile
+of operations that require handling of nanomaterials from larger           chemicals/vapors and care must be taken when using them.
+containers, such as drums. Floura and Kremer [2008] evaluated a         ▶▶ These booths can be designed to incorporate LEV for addition-
+downflow booth used for transferring 55 lbs of lactose (a surro-           al exposure reduction for specific operations.
+gate pharmaceutical material) from drum to drum. The concen-            ▶▶ When scooping powders from bulk containers, shorter drums
+tration within the operator’s breathing zone averaged 2,250 µg/m3          and/or long handled scoops should be used to eliminate the need
+without any ventilation controls and was reduced to an average of          for the worker to put their heads inside the drum [NIOSH 1997].
+1.01 µg/m3 when the booth ventilation was turned on.                    ▶▶ Downflow booths are available from several commercial vendors.
+Design and Operational Considerations                                       Conduct routine industrial hygiene monitoring to ensure con-
+                                                                              trols are working at design conditions.
+The local exhaust ventilation hood or enclosure should be
+                                                                            To prevent potential exposures to maintenance personnel, po-
+designed to effectively capture the nanomaterials inadvertently
+                                                                              tentially contaminated equipment should be cleaned or bagged
+released from the process. It should be tailored to the specific              and sealed before being removed from the production area.
+process being controlled (especially important for hot processes
+and processes releasing materials into the air at high velocities).
+Information about the design, operation, and maintenance of                Administrative Controls
+engineering controls for industrial processes is available from a          The use of engineering controls is likely the most effective control
+variety of sources [ACGIH 2007, 2016; Burton 1999; Burgess et al.          strategy for nanomaterials. Administrative controls (e.g. work prac-
+2004]. When designing these types of controls, it is necessary to          tices) and personal protective equipment (PPE) also have a place in
+take the following actions:                                                PtD strategies and are usually identified as additional safeguards.
+ Consult a qualified industrial ventilation engineer, industrial hy-     Work practices are procedures followed by employers and workers
+                                                                           to control hazards in the workplace. These practices, many of which
+   gienist, or containment specialist to design the new control system.
+                                                                           are discussed below, include housekeeping and cleaning, storage
+ Consider access requirements when designing the control to en-
+                                                                           and use procedures, labels and postings, hazard training, and pro-
+   sure that the operator can perform required tasks without reduc-        cedures for the use of engineering controls. In addition, respirators
+   ing control effectiveness (e.g., leaving enclosure doors open).         may be needed and are often used during the implementation of
+ Determine exhaust airflows capable of maintaining a negative            engineering controls and work practices as well as during some
+   pressure (even during the opening of access doors). Fans that           short-duration maintenance procedures, and emergencies. There-
+   move air through the LEV system need to be adequately sized             fore, facilities should consider the following administrative and PPE
+   to ensure the system works properly.                                    approaches as a part of a comprehensive occupational safety and
+ Provide an easy way to check that the control system is work-           health management plan for nanomaterial production and use.
+   ing, e.g., manometer, pressure gauge or other visual indicator.
+   Train workers to confirm that the control is turned on and              Cleaning and Housekeeping
+   working properly before use.
+ Discharge exhaust air to a safe place away from doors, win-              Clean the work area and equipment every day. Deal with
+   dows, and supply air intakes in accordance with local and state            spills immediately according to written procedures and using
+                                                                              appropriate PPE. Standard approaches for cleaning spills can
+   regulations. Consider discharging exhaust through a high
+                                                                              be used for cleaning surfaces contaminated with dry powder
+   efficiency particulate air (HEPA) filter.
+                                                                              nanomaterials. These include using HEPA-filtered vacuum
+ Keep exhaust ducts short and simple—avoid flexible duct if pos-            cleaners, wiping up dry powders with damp cloths, or wetting
+   sible. The choice of duct material needs to be compatible with             the powder before wiping.
+   both the nanomaterials and other materials in the process.
+                                                                            Dispose of cleaning wipes and other contaminated materials
+ Conduct initial performance tests of the control when it is installed      in a sealed bag to prevent release of the dried nanomaterial.
+   at the facility. These tests should be scheduled as part of a regular      Nanomaterial-contaminated waste, including cleaning materi-
+   preventive maintenance program to ensure adequate containment.             als, should be kept in a separate waste stream.
+                                                                            Do not use dry methods such as a brush, broom, or com-
+Preventative Maintenance and                                                  pressed air to clean up contaminated work surfaces. Care must
+                                                                              be taken when using wet methods for housekeeping activities
+System Checks                                                                 to make sure that any other safety hazards (e.g., electrical haz-
+ Develop a written preventive maintenance (PM) plan to check                ards, slips/trips, etc.) are not introduced into the workplace.
+   system performance and repair.
+ Keep equipment in effective and efficient working order.                Training
+   Review the manufacturer’s performance specification to know
+   whether the control is working properly.                                 Provide safety and health training to workers, supervisors, and
+                                                                              managers including information on proper use, maintenance
+ Look for signs of damage to the ducting and enclosure. Repair
+                                                                              and inspection of the control.
+   damage immediately.
+                                                                            Provide workers with sufficient information to allow them to
+ Regularly check that the enclosure/hood system is working                  understand the nature of potential workplace exposures, health
+   properly and that there are no visible dust leaks.                         risks, routes of exposure, and instructions for reporting health
+ Have a qualified industrial ventilation engineer or industrial hy-         symptoms [OSHA 2012].
+   gienist examine the ventilation control system and check its per-        Ensure that training includes how to keep exposures low; how
+   formance at least once every year or if it is modified or relocated.       to check that the exposure control is working; how to use and
+ Keep the information obtained from all engineering control                 care for PPE; how to use and care for respirators; and what to
+   system tests/checks in a PM logbook.                                       do if something goes wrong.
+Personal Protective Equipment                                               References
+Personal Protective Clothing                                                ACGIH [2016]. Industrial ventilation: a manual of recommended
+                                                                              practice for design. 29th ed. Cincinnati, OH: American Confer-
+Because some types of nanoparticles have been found to penetrate
+                                                                              ence of Governmental Industrial Hygienists.
+the skin under certain conditions, prudent practice calls for ap-
+propriate protective clothing to be worn. PPE should be worn when           ACGIH [2007]. Industrial ventilation: a manual of recommended
+engineering and/or administrative controls are not feasible or effec-         practice for operation and maintenance. Cincinnati, OH:
+tive in reducing exposures to an acceptable level, or when controls           American Conference of Governmental Industrial Hygienists.
+are not feasible, such as during maintenance or in response to a            ACS [2015]. Identifying and evaluating hazards in research labo-
+spill. Follow job hazard assessment procedures for determining the            ratories. Washington, DC: America Chemical Society. https://
+need for and selection of PPE [OSHA 2002; ACS 2015].                          www.acs.org/content/dam/acsorg/about/governance/commit-
+                                                                              tees/chemicalsafety/publications/identifying-and-evaluating-
+ If appropriate, use nitrile or other chemically impervious
+                                                                              hazards-in-research-laboratories.pdf.
+   gloves during handling and cleanup of nanomaterials. Gloves
+                                                                            ANSI/AIHA [2012]. Occupational health and safety management
+   should be selected based on their effectiveness against the
+                                                                              systems. Fairfax, VA: American Industrial Hygiene Association
+   nanomaterial as well as any other chemicals being used. Gloves
+                                                                              Publication No. ANSI Z10–2012.
+   should be inspected before use and changed at least at the end
+   of each shift and whenever they show visible signs of wear.              Bekker C, Kuijpers E, Brouwer DH, Vermeulen R, Fransman
+   Used gloves should be kept in a sealed plastic bag in the work             W [2015] Occupational exposure to nano-objects and their
+   area until they can be disposed of properly.                               agglomerates and aggregates across various life cycle stages; a
+ Never use compressed air or other high energy techniques                   broad-scale exposure study. Ann Occup Hyg 59(6):681–704.
+   such as brushing or shaking to remove dust from clothing.                Burgess WA, Ellenbecker MJ, Treitman RD [2004]. Ventilation for
+ Protective clothing made from air tight polyethylene is more resistant     the control of the work environment, 2nd ed. Hoboken, NJ: John
+   to nanoparticle penetration than cotton or polyester [Woskie 2010].        Wiley & Sons, Inc.
+                                                                            Burton DJ, ed [1999] Hemeon’s plant and process ventilation, 3rd
+Respirators                                                                   ed. Boca Raton, Fla.: Lewis Publishers.
+Employers should consult with an occupational safety and health             Ding Y, Kuhlbusch TAJ, Van Tongeren M, Jimenez AR, Tuinman I,
+professional to determine the respirator best suited for their spe-           Chen R, Alvarez IL, Mikolajczyk U, Nickel C, Meyer J, Kamin-
+cific application. In the U.S., employers should always follow the            ski H, Wohlleben W, Stahlmecke B, Clavaguera S, Riediker M
+Occupational Safety and Health Administration (OSHA) Respira-                 [2016]. Airborne engineered nanomaterials in the workplace—a
+tory Protection Standard (29 CFR 1910.134) if respiratory protec-             review of release and worker exposure during nanomate-
+tion is used (www.osha.gov/SLTC/etools/respiratory/index.html).               rial production and handling processes. J Haz Mat 322(Part
+NIOSH guidance for selecting respirators may be found at http://              A):17–28. http://dx.doi.org/10.1016/j.jhazmat.2016.04.075.
+www.cdc.gov/niosh/docs/2005-100/default.html [NIOSH 2004].                  Donaldson K [2009]. The inhalation toxicology of p-aramid
+                                                                              fibrils. Crit Rev Toxicol 39:487–500.
+                                                                            Evans DE, Ku BK, Birch ME, Dunn KH [2010]. Aerosol monitor-
+Acknowledgments                                                               ing during carbon nanofiber production: mobile direct-reading
+This document was prepared by Dr. Kevin H. Dunn, Ms. Jennifer                 sampling. Ann Occup Hyg 54(5):514–531.
+Topmiller, and Ms. Trudi McCleery, NIOSH Division of Applied                Floura H, Kremer J [2008]. Performance verification of a down-
+Research and Technology, and Mr. John J. Whalen, formerly with                flow booth via surrogate testing. Pharmaceut Eng 28(6):1–9.
+NIOSH. Mr. Eugene Smith (on contract with NIOSH) prepared                   Hirst N, Brocklebank M, Ryder M [2002]. Containment systems: a
+the illustrations. The authors gratefully acknowledge the con-                design guide. Woburn, MA: Gulf Professional Publishing, p. 199.
+tributions of the following NIOSH personnel who assisted with               Lindeløv JS, Wahlberg M [2009]. Spray drying for processing of
+the technical content and review of the document, including: Dr.              nanomaterials. J Phys: Conference Series 170(1).
+Charles Geraci, Ms. Laura Hodson, Ms. Susan Afanuh, Dr. Samy                Methner M, Hodson L, Dames A, Geraci C [2010]. Nanoparticle
+Rengasamy, Mr. Kevin L. Dunn, Mr. Eric Glassford and Mr. Mat-                 emission assessment technique (NEAT) for the identification
+thew Dahm. Special appreciation is expressed to the following                 and measurement of potential inhalation exposure to engi-
+who served as external reviewers, including Ms. Renae Goldman,                neered nanomaterials—part B: results from 12 field studies. J
+Dr. Torey Nalbone, and Dr. Kevin Sheffield.                                   Occup Environ Hyg 7(3):163–176.
+                                                                            NIOSH [1997]. Hazard controls: control of dust from powder dye
+Suggested Citation                                                            handling operations. DHHS (NIOSH) Publication No. 97-107.
+NIOSH [2018]. Protecting workers during Intermediate and                      https://www.cdc.gov/niosh/docs/hazardcontrol/hc13.html.
+downstream processing of nanomaterials. By Dunn KH, Topmiller               NIOSH [2004]. NIOSH respirator selection logic 2004. By Bol-
+JL, McCleery T, Whalen J. DHHS (NIOSH) Publication No. 2018-                  linger N. DHHS (NIOSH) Publication No. 2005-100. https://
+122. DOI: https://doi.org/10.26616/NIOSHPUB2018122                            www.cdc.gov/niosh/docs/2005-100/default.html.
+NIOSH [2008a]. Prevention through design: introduction. By            Poland CA, Byrne F, Cho W, Prna-Mello A, Murphy FA, Davies
+  Howard J. J Safety Res 39:113. http://www.cdc.gov/niosh/topics/       GL, Coey J, Gounko Y, Duffin R, Volkov Y [2012]. Length-
+  ptd/pdfs/Howard.pdf.                                                  dependent pathogenic effects of nickel nanowires in the lungs
+NIOSH [2008b]. National prevention through design (PtD) initia-         and the peritoneal cavity. Nanotoxicol 6:899–911.
+  tive. By Schulte P, Rinehart R, Okun A, Geraci C, Heidel D.         Thompson D, Chen S-C, Wang J, Pui DY [2015] Aerosol emis-
+  http://www.cdc.gov/niosh/topics/ptd/pdfs/Schulte.pdf.                 sion monitoring and assessment of potential exposure to
+NIOSH [2011]. Current intelligence bulletin 63: occupational            multi-walled carbon nanotubes in the manufacture of polymer
+  exposure to titanium dioxide. DHHS (NIOSH) Publication No.            nanocomposites. Ann Occup Hyg 59(9):1135–1151.
+  2011-160. http://www.cdc.gov/niosh/docs/2011-160/.                  Tsai SJ, Ashter A, Ada E, Mead J, Barry C, Ellenbecker MJ [2008a].
+NIOSH [2013a]. Current intelligence bulletin 65: occupational expo-
+                                                                        Airborne nanoparticle release associated with the compound-
+  sure to carbon nanotubes and nanofibers. DHHS (NIOSH) Publi-
+                                                                        ing of nanocomposites using nanoalumina as fillers. Aerosol Air
+  cation No. 2013-145. http://www.cdc.gov/niosh/docs/2013-145/.
+                                                                        Qual Res 8(2):160–177.
+NIOSH [2013b]. Current strategies for engineering controls in
+                                                                      Tsai SJ, Ashter A, Ada E, Mead J, Barry C, Ellenbecker MJ [2008b]
+  nanomaterial production and downstream handling processes.
+  DHHS (NIOSH) Publication No. 2014-102. https://www.cdc.               Control of airborne nanoparticle release during compounding
+  gov/niosh/docs/2014-102/pdfs/2014-102.pdf.                            of polymer nanocomposites. Nano 3(4):301–309.
+Oberdörster G [2002]. Toxicokinetics and effects of fibrous and       Witschger O, Wrobel R, Gaffet E and Coste S [2007]. Evaluation
+  nonfibrous particles. Inhal Toxicol 14:29–56.                         of aerosol release during high-energy ball milling of metallic
+OSHA [2002]. Job hazard analysis. U.S. DOL (OSHA) Publication No.       oxide powders. 3rd International Symposium on Nanotechnol-
+  3071 (Revised). https://www.osha.gov/Publications/osha3071.pdf.       ogy, Occupational and Environmental Health, Taipei, Taiwan:
+OSHA [2012]. Hazard Communication (29 CFR 1910.1200).                   August 29–Sep. 1, 66–67.
+  Retrieved from https://www.osha.gov/pls/oshaweb/owadisp.            Woskie S [2010]. Workplace practices for engineered nanomateri-
+  show_document?p_table=standards&p_id=10099.                           al manufacturers. WIREs Nanomed Nanobiotech 2(6):685–692.
+
+
+
+ Information
+
+   The information in this document is based on research               Mention of any company or product does not constitute
+   related to Prevention through Design (PtD) initiatives. More        endorsement by NIOSH. In addition, citations to Web sites
+   information about PtD is available on the NIOSH Web site at         external to NIOSH do not constitute NIOSH endorsement
+   http://www.cdc.gov/niosh/topics/PtD/                                of the sponsing organizations or their programs or products.
+                                                                       Furthermore, NIOSH is not responsible for the content of
+   Detailed information about developing comprehensive PtD
+                                                                       these websites.
+   strategies for nanomaterial use and production has been
+   developed by NIOSH [2013b] in the document Current Strat-
+   egies for Engineering Controls in Nanomaterial Production and       This document is in the public domain and may be freely
+   Downstream Handling Processes (http://www.cdc.gov/niosh/            copied or reprinted. NIOSH encourages all readers of the
+   docs/2014-102/pdfs/2014-102.pdf).                                   Workplace Design Solutions to make them available to all
+                                                                       interested employers and workers.
+   Telephone: 1-800-CDC-INFO (1-800-232-4636)
+   TTY: 1-888-232-6348 • CDC INFO: www.cdc.gov/info
+                                                                       As part of the Centers for Disease Control and Prevention,
+   or visit the NIOSH website at www.cdc.gov/niosh
+                                                                       NIOSH is the Federal agency responsible for conducting
+   For a monthly update on news at NIOSH, subscribe to                 research and making recommendations to prevent work-
+   NIOSH eNews by visiting www.cdc.gov/niosh/eNews.                    related illness and injuries.
+
+
+    March 2018                Publication No. 2018–122                     DOI:https://doi.org/10.26616/NIOSHPUB2018122
+

@@ -248,6 +248,7 @@ def validate() -> dict[str, Any]:
             seen.add(plan_step["step_id"])
         check(len(item["objective_invariants"]) >= 2, f"{item['mother_id']} needs at least two objective invariants")
 
+    review_task_contracts: set[str] = set()
     for label, records in (("review", review_runtime), ("repair", repair_runtime)):
         for item in records:
             leaked = walk_keys(item) & FORBIDDEN_RUNTIME_KEYS
@@ -274,6 +275,39 @@ def validate() -> dict[str, Any]:
             check(contract.get("confidence_fields") == ["band", "probability"], f"{item['sample_id']} lacks calibrated confidence contract")
             if label == "review":
                 check("source_claim_ids" in contract.get("issue_fields", []), f"{item['sample_id']} review issue contract lacks source_claim_ids")
+                task_contract = item["input"].get("task_contract", {})
+                review_task_contracts.add(
+                    json.dumps(task_contract, ensure_ascii=False, sort_keys=True)
+                )
+                check(
+                    task_contract.get("contract_version") == "1.0.0",
+                    f"{item['sample_id']} lacks versioned shared task contract",
+                )
+                check(
+                    set(task_contract.get("decision_semantics", {}))
+                    == {"approve", "reject", "escalate"},
+                    f"{item['sample_id']} task contract decision semantics mismatch",
+                )
+                execution_semantics = " ".join(
+                    task_contract.get("execution_semantics", [])
+                ).lower()
+                check(
+                    "steps array order" in execution_semantics
+                    and "step_id is a label only" in execution_semantics,
+                    f"{item['sample_id']} task contract lacks execution-order semantics",
+                )
+                evidence_semantics = " ".join(
+                    task_contract.get("evidence_semantics", [])
+                ).lower()
+                check(
+                    "unknown is not equivalent" in evidence_semantics
+                    and "stop condition" in evidence_semantics,
+                    f"{item['sample_id']} task contract lacks evidence semantics",
+                )
+                check(
+                    "do not relabel the same unknown" in evidence_semantics,
+                    f"{item['sample_id']} task contract permits unknown-to-defect relabeling",
+                )
             else:
                 check("source_claim_ids" in contract.get("diagnosis_fields", []), f"{item['sample_id']} repair diagnosis contract lacks source_claim_ids")
                 check("source_claim_ids" in contract.get("operation_fields", []), f"{item['sample_id']} repair operation contract lacks source_claim_ids")
@@ -284,6 +318,10 @@ def validate() -> dict[str, Any]:
                     },
                     f"{item['sample_id']} repair terminal-state contract mismatch",
                 )
+    check(
+        len(review_task_contracts) == 1,
+        "Review samples do not share one identical architecture-neutral task contract",
+    )
 
     expected_goal_ids = [f"PB1-GOAL-{number:03d}" for number in range(1, 16)]
     check([item["sample_id"] for item in goal_runtime] == expected_goal_ids, "Goal runtime IDs/order mismatch")

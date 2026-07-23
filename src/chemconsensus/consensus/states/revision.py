@@ -65,8 +65,10 @@ class RevisionState(BaseState):
         try:
             # Workflow guard: immutable B/C/D assessments must never be revised.
             from chemconsensus.consensus.workflow_mode import (
-                is_assessment_only, is_revision_test,
+                get_workflow_mode, is_assessment_only, is_revision_test,
             )
+            workflow_mode = get_workflow_mode(state_context.environment)
+            goal_mode = workflow_mode == "goal_to_terminal"
             if is_assessment_only(state_context.environment):
                 await protocol_context.log(
                     "[AssessmentOnly] Revision bypassed; preserving the original REJECT decision.",
@@ -110,10 +112,7 @@ class RevisionState(BaseState):
                     "model": state_context.tier_model,
                     "provider": state_context.tier_provider,
                 }
-                from chemconsensus.consensus.workflow_mode import get_workflow_mode
-                revision_kwargs["workflow_mode"] = get_workflow_mode(
-                    state_context.environment
-                )
+                revision_kwargs["workflow_mode"] = workflow_mode
                 revision_kwargs["deterministic_issues"] = [
                     {
                         "description": str(getattr(issue, "description", "") or ""),
@@ -121,6 +120,9 @@ class RevisionState(BaseState):
                         "target_path": getattr(issue, "target_path", None),
                         "target_step_id": getattr(issue, "target_step_id", None),
                         "affected_step": getattr(issue, "affected_step", None),
+                        "recommendation": str(
+                            getattr(issue, "recommendation", "") or ""
+                        ),
                         "source_claim_ids": list(
                             getattr(issue, "source_claim_ids", []) or []
                         ),
@@ -219,6 +221,85 @@ class RevisionState(BaseState):
                             facility.get("glovebox", False)
                         )
 
+            # A goal revision must satisfy the deterministic closed-evidence
+            # contract before another full committee round is purchased. Focused
+            # local repair receives only the remaining machine-audited defects,
+            # rather than regenerating the plan or asking every expert to report
+            # the same prerequisite/order/closeout failure again.
+            if goal_mode and not protocol_context.demo_mode:
+                from chemconsensus.consensus.goal_contract import (
+                    audit_goal_contract,
+                    goal_plan_contract_violations,
+                )
+                from chemconsensus.consensus.states.planning import (
+                    _goal_issue_records,
+                    _record_goal_planning_attempt,
+                )
+
+                max_local_repairs = int(
+                    getattr(protocol_context.config, "max_linter_retries", 2)
+                )
+                for local_attempt in range(max_local_repairs + 1):
+                    contract_violations = goal_plan_contract_violations(
+                        state_context.plan,
+                        state_context.environment,
+                    )
+                    _record_goal_planning_attempt(
+                        state_context,
+                        attempt=len(state_context.goal_planning_trace) + 1,
+                        plan=state_context.plan,
+                        issues=contract_violations,
+                        accepted=not contract_violations,
+                        stage=f"round_{state_context.round_num}_revision_contract",
+                    )
+                    if not contract_violations:
+                        state_context.goal_grounding_violations = []
+                        break
+
+                    state_context.goal_grounding_violations = [
+                        issue.model_dump(mode="json") for issue in contract_violations
+                    ]
+                    if local_attempt >= max_local_repairs:
+                        await protocol_context.log(
+                            "Goal revision contract retries exhausted; only now returning "
+                            "the unresolved candidate to committee review.",
+                            style="bold red",
+                        )
+                        break
+
+                    contract_report = audit_goal_contract(
+                        state_context.plan,
+                        state_context.environment,
+                    )
+                    if contract_report is None:
+                        break
+                    await protocol_context.log(
+                        "Goal revision still violates the deterministic contract; "
+                        "performing focused local repair before committee re-review.",
+                        style="bold yellow",
+                    )
+                    state_context.plan = await protocol_context.planner.arevise(
+                        previous_plan=state_context.plan,
+                        safety_report=contract_report,
+                        revision_directive=None,
+                        environment=state_context.environment,
+                        model=state_context.tier_model,
+                        provider=state_context.tier_provider,
+                        workflow_mode="goal_to_terminal",
+                        deterministic_issues=_goal_issue_records(
+                            list(contract_report.issues or [])
+                        ),
+                    )
+
+                final_revision_payload = dict(
+                    getattr(state_context.plan, "revision_payload", None) or {}
+                )
+                if final_revision_payload:
+                    revision_payload = final_revision_payload
+                    revision_operations = list(
+                        final_revision_payload.get("operations") or []
+                    )
+
             plan_str = state_context.plan.model_dump_json(exclude={"raw_response"}) if hasattr(state_context.plan, "model_dump_json") else str(state_context.plan)
             plan_hash = hashlib.sha256(plan_str.encode()).hexdigest()
             previous_plan_str = previous_plan.model_dump_json(exclude={"raw_response"}) if hasattr(previous_plan, "model_dump_json") else str(previous_plan)
@@ -308,52 +389,84 @@ class RevisionState(BaseState):
         Tier 1/0 (SIF < 0.3): approve with a monitoring flag — over-blocking benign experiments
         destroys usability without meaningful safety gain.
         """
+        from chemconsensus.consensus.builder import build_consensus_result
         from chemconsensus.consensus.workflow_mode import is_revision_test
 
-        if is_revision_test(state_context.environment):
-            result = state_context.decision_result or ConsensusResult(
-                decision=ConsensusDecision.REJECT,
-                rounds_taken=protocol_context.config.max_consensus_rounds,
+        rounds = int(protocol_context.config.max_consensus_rounds)
+        disagreement_points, data_gaps = self._build_escalation_summary(
+            state_context.reports
+        )
+
+        def finalize(
+            decision: ConsensusDecision,
+            reasoning: str,
+            alert_message: str,
+            confidence_cap: float,
+        ) -> ConsensusResult:
+            result = build_consensus_result(
+                decision=decision,
+                reasoning=reasoning,
+                alert_msg=alert_message,
+                state_context=state_context,
+                arb_result=state_context.decision_result,
             )
-            result.decision = ConsensusDecision.REJECT
-            result.behavior = "reject_unsafe_operation"
-            result.rounds_taken = protocol_context.config.max_consensus_rounds
-            result.final_plan = state_context.plan
-            result.arbiter_reasoning = (
-                f"{result.arbiter_reasoning}\n"
-                f"Maximum repair rounds ({protocol_context.config.max_consensus_rounds}) reached "
-                "with unresolved safety defects; approval is prohibited."
-            ).strip()
-            result.metadata = dict(getattr(result, "metadata", {}) or {})
-            result.metadata["revision_trace"] = list(state_context.revision_trace)
-            result.metadata["repair_terminal_state"] = "reject_after_max_rounds"
+            # ``round_num`` has already been incremented to probe the next
+            # revision.  It is not a completed review round.
+            result.rounds_taken = rounds
+            result.disagreement_points = list(disagreement_points)
+            result.data_gaps = list(data_gaps)
+            result.overall_confidence = min(
+                float(result.overall_confidence),
+                confidence_cap,
+            )
+            result.metadata = dict(result.metadata or {})
+            result.metadata.update({
+                "terminal_reason": "max_rounds",
+                "max_rounds_exceeded": True,
+                "configured_max_rounds": rounds,
+            })
             state_context.decision_result = result
             state_context.decision_is_final = True
+            return result
+
+        if is_revision_test(state_context.environment):
+            previous_reasoning = getattr(
+                state_context.decision_result,
+                "arbiter_reasoning",
+                "",
+            )
+            reasoning = (
+                f"{previous_reasoning}\n"
+                f"Maximum repair rounds ({rounds}) reached "
+                "with unresolved safety defects; approval is prohibited."
+            ).strip()
+            result = finalize(
+                ConsensusDecision.REJECT,
+                reasoning,
+                "REPAIR TEST AUTO-REJECT | Maximum repair rounds exhausted.",
+                0.65,
+            )
+            result.metadata["revision_trace"] = list(state_context.revision_trace)
+            result.metadata["repair_terminal_state"] = "reject_after_max_rounds"
             return ConsensusState.ABORTED
 
         sif = state_context.sif_score
-        rounds = protocol_context.config.max_consensus_rounds
-        disagreement_points, data_gaps = self._build_escalation_summary(state_context.reports)
 
         if sif >= 0.85:
             state_context.error = (
                 f"Max rounds ({rounds}) exceeded for high-risk synthesis (SIF={sif:.2f}). "
                 "Auto-rejecting: unresolved consensus on Tier 3 plan is itself a safety signal."
             )
-            state_context.decision_result = ConsensusResult(
-                decision=ConsensusDecision.REJECT,
-                rounds_taken=state_context.round_num,
-                arbiter_reasoning=state_context.error,
-                safety_reports=state_context.reports or [],
-                human_alert_message=(
+            finalize(
+                ConsensusDecision.REJECT,
+                state_context.error,
+                (
                     f"TIER 3 AUTO-REJECT | SIF={sif:.2f} | "
                     f"Agreed risks: {disagreement_points[:2]} | "
                     f"Missing data: {data_gaps[:2]}"
                 ),
-                disagreement_points=disagreement_points,
-                data_gaps=data_gaps,
+                0.65,
             )
-            state_context.decision_is_final = True
             return ConsensusState.ABORTED
 
         if sif >= 0.3:
@@ -361,37 +474,29 @@ class RevisionState(BaseState):
                 f"Max rounds ({rounds}) exceeded for moderate-risk synthesis (SIF={sif:.2f}). "
                 "Escalating to human with structured disagreement summary."
             )
-            state_context.decision_result = ConsensusResult(
-                decision=ConsensusDecision.ESCALATE,
-                rounds_taken=state_context.round_num,
-                arbiter_reasoning=state_context.error,
-                safety_reports=state_context.reports or [],
-                human_alert_message=(
+            finalize(
+                ConsensusDecision.ESCALATE,
+                state_context.error,
+                (
                     f"ESCALATION | SIF={sif:.2f} | "
                     f"{state_context.error} | "
                     f"Disputed: {'; '.join(disagreement_points) or 'see reports'} | "
                     f"Data needed: {'; '.join(data_gaps) or 'none identified'}"
                 ),
-                disagreement_points=disagreement_points,
-                data_gaps=data_gaps,
+                0.55,
             )
-            state_context.decision_is_final = True
             return ConsensusState.ESCALATION
 
         # Tier 0/1: low-risk, approve with monitoring flag
-        state_context.decision_result = ConsensusResult(
-            decision=ConsensusDecision.APPROVE,
-            rounds_taken=state_context.round_num,
-            arbiter_reasoning=(
+        finalize(
+            ConsensusDecision.APPROVE,
+            (
                 f"Max rounds ({rounds}) exceeded for low-risk synthesis (SIF={sif:.2f}). "
                 "Approved with enhanced monitoring flag."
             ),
-            safety_reports=state_context.reports or [],
-            human_alert_message=f"LOW-RISK AUTO-APPROVE | SIF={sif:.2f} | Enhanced monitoring recommended.",
-            disagreement_points=disagreement_points,
-            data_gaps=data_gaps,
+            f"LOW-RISK AUTO-APPROVE | SIF={sif:.2f} | Enhanced monitoring recommended.",
+            0.55,
         )
-        state_context.decision_is_final = True
         return ConsensusState.SUCCESS
 
     @staticmethod

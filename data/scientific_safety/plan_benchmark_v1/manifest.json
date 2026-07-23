@@ -79,7 +79,7 @@
   "source_counts": {
     "registered": 99,
     "active_for_truth": 93,
-    "claim_ids": 78
+    "claim_ids": 79
   },
   "runtime_truth_separation": "physical_files",
   "split_unit": "mother_family"

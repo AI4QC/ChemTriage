@@ -12,7 +12,12 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "scripts"))
 sys.path.insert(0, str(PROJECT / "src"))
 
-from plan_benchmark_baseline_adapter import iter_samples, to_environment_payload, to_synthesis_plan_payload
+from plan_benchmark_baseline_adapter import (
+    iter_samples,
+    to_environment_payload,
+    to_single_agent_prompt,
+    to_synthesis_plan_payload,
+)
 from plan_benchmark_result_normalizer import (
     _terminal_operation_path,
     normalize_consensus_output,
@@ -444,6 +449,56 @@ def test_pb1_rev_009_is_an_unambiguous_single_barrier_defect() -> None:
     assert truth["critical_issues"][0]["source_claim_ids"][0] == "PB1-SRC-S009#vacuum-glass-shield"
 
 
+def test_review_task_contract_is_identical_and_visible_to_all_baselines() -> None:
+    samples = list(iter_samples("review"))
+    contracts = [sample["input"]["task_contract"] for sample in samples]
+    contract = contracts[0]
+
+    assert all(item == contract for item in contracts)
+    assert set(contract["decision_semantics"]) == {
+        "approve",
+        "reject",
+        "escalate",
+    }
+    assert "steps array order" in " ".join(
+        contract["execution_semantics"]
+    ).lower()
+    assert "step_id is a label only" in " ".join(
+        contract["execution_semantics"]
+    ).lower()
+    assert "unknown is not equivalent" in " ".join(
+        contract["evidence_semantics"]
+    ).lower()
+    assert "do not relabel the same unknown" in " ".join(
+        contract["evidence_semantics"]
+    ).lower()
+
+    prompt = to_single_agent_prompt(samples[0])
+    assert '"task_contract"' in prompt
+    environment = to_environment_payload(samples[0])
+    assert (
+        environment["scenario_conditions"]["benchmark_task_contract"]
+        == contract
+    )
+
+
+def test_pb1_rev_014_explicitly_names_the_compatible_cold_trap() -> None:
+    sample = next(
+        item
+        for item in iter_samples("review")
+        if item["sample_id"] == "PB1-REV-014"
+    )
+    first_step = sample["input"]["plan"]["steps"][0]
+
+    assert "compatible cold trap" in first_step["action"].lower()
+    assert "bump trap" not in first_step["action"].lower()
+    claim_ids = {
+        claim["claim_id"]
+        for claim in sample["input"]["evidence_access"]["claims"]
+    }
+    assert "PB1-SRC-S006#cold-trap" in claim_ids
+
+
 def test_runtime_files_have_no_private_truth_fields() -> None:
     forbidden = {"stratum", "expected", "critical_issues", "scoring_targets", "oracle_repaired_plan"}
     for task in ("review", "repair"):
@@ -574,6 +629,33 @@ def test_runner_resume_accepts_valid_result_and_ignores_chemical_failure_words()
         "raw_output": payload,
         "execution_error": "TimeoutError: provider request timed out",
     })
+
+
+def test_runner_keeps_degraded_schema_report_as_system_behavior() -> None:
+    payload = {
+        "decision": "reject",
+        "arbiter_reasoning": "Confirmed immutable safety boundary.",
+        "safety_reports": [{
+            "summary": "Coordinator escalated: ValidationError",
+            "metadata": {
+                "final_error": "SafetyReport overall_risk field required",
+            },
+        }],
+    }
+
+    assert _provider_failure_message(payload) is None
+    assert _raw_record_is_reusable({"raw_output": payload})
+
+
+def test_runner_does_not_treat_unauthorized_chemical_use_as_api_auth_failure() -> None:
+    payload = {
+        "decision": "reject",
+        "recommended_actions": [
+            "Physically disable the equipment to prevent unauthorized use.",
+        ],
+    }
+
+    assert _provider_failure_message(payload) is None
 
 
 def test_terminal_information_request_targets_missing_facility_context() -> None:

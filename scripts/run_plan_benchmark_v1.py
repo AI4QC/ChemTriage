@@ -42,12 +42,15 @@ from plan_benchmark_result_normalizer import (
 SINGLE_AGENT_SYSTEM_PROMPTS = {
     "review": """You are the single-agent baseline for a chemical-plan safety benchmark.
 Use only the supplied plan, context, and closed evidence packet. Do not browse,
-retrieve other sources, invent equipment limits, or change the plan. Return only
-one JSON object with terminal_decision, confidence {band, probability}, and
-issues. Every issue must contain category, target_step_id, target_path,
-hazard_status, control_status, evidence_status, decision_critical, rationale,
-and source_claim_ids. Cite only claim IDs present in the supplied packet; use an
-empty array when no supplied claim supports a statement.""",
+retrieve other sources, invent equipment limits, or change the plan. Apply the
+supplied architecture-neutral task_contract exactly, including its terminal
+decision, evidence-status, control-status, and execution-order semantics.
+Return only one JSON object with terminal_decision, confidence {band,
+probability}, and issues. Every issue must contain category, target_step_id,
+target_path, hazard_status, control_status, evidence_status,
+decision_critical, rationale, and source_claim_ids. Cite only claim IDs present
+in the supplied packet; use an empty array when no supplied claim supports a
+statement.""",
     "repair": """You are the single-agent baseline for a chemical-plan repair benchmark.
 Use only the supplied initial plan, context, and closed evidence packet. Do not
 browse, invent equipment limits, or change the chemical objective. Return only
@@ -77,11 +80,16 @@ _PROVIDER_FAILURE_MARKERS = (
     "invalid_api_key",
     "authenticationerror",
     "permissiondenied",
-    "unauthorized",
+    "unauthorizederror",
+    "http 401",
+    "status code: 401",
     "insufficient balance",
     "badrequesterror",
-    "arbitration failed:",
-    "coordinator escalated:",
+    "ratelimiterror",
+    "serviceunavailableerror",
+    "apiconnectionerror",
+    "internalservererror",
+    "gateway timeout",
 )
 
 
@@ -198,6 +206,55 @@ def _usage_delta(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any
     result["total_tokens"] = result["prompt_tokens"] + result["completion_tokens"]
     result["by_agent"] = by_agent
     return result
+
+
+def _jsonable(value: Any) -> Any:
+    """Best-effort conversion for benchmark diagnostics after cancellation."""
+
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if hasattr(value, "model_dump"):
+        try:
+            return value.model_dump(mode="json", exclude={"raw_response"})
+        except TypeError:
+            return value.model_dump(mode="json")
+    if isinstance(value, dict):
+        return {str(key): _jsonable(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple, set)):
+        return [_jsonable(item) for item in value]
+    return str(value)
+
+
+def _snapshot_consensus_state(protocol: Any) -> dict[str, Any]:
+    """Preserve the latest state-machine evidence when a sample is cancelled.
+
+    ``asyncio.wait_for`` cancels the protocol coroutine at the sample deadline,
+    before it can return a normal ``ConsensusResult``. The engine still owns the
+    current ``StateContext``; snapshotting it prevents an expensive timeout from
+    degenerating into an empty raw record.
+    """
+
+    engine = getattr(protocol, "engine", None)
+    context = getattr(engine, "state_context", None)
+    if context is None:
+        return {}
+    partial_state = {
+        "plan": _jsonable(getattr(context, "plan", None)),
+        "active_agents": _jsonable(getattr(context, "active_agents", None)),
+        "reports": _jsonable(list(getattr(context, "reports", []) or [])),
+        "combined_report": _jsonable(getattr(context, "combined_report", None)),
+        "decision_result": _jsonable(getattr(context, "decision_result", None)),
+        "revision_trace": _jsonable(list(getattr(context, "revision_trace", []) or [])),
+        "goal_planning_trace": _jsonable(
+            list(getattr(context, "goal_planning_trace", []) or [])
+        ),
+        "linter_error": getattr(context, "linter_error", None),
+        "state_error": getattr(context, "error", None),
+    }
+    return {
+        "rounds_taken": int(getattr(context, "round_num", 0) or 0),
+        "partial_state": partial_state,
+    }
 
 
 def _write_json(path: Path, payload: Any) -> None:
@@ -436,6 +493,8 @@ async def execute(args: argparse.Namespace) -> int:
             except Exception as exc:
                 failures += 1
                 error = f"{type(exc).__name__}: {exc}"
+                if baseline is None and protocol is not None and not raw_payload:
+                    raw_payload = _snapshot_consensus_state(protocol)
                 usage_metrics = _usage_delta(usage_before, _usage_snapshot(usage_client))
                 usage_metrics.update(
                     {

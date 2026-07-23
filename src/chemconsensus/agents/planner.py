@@ -10,6 +10,9 @@ import re
 
 from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
+from chemconsensus.consensus.plan_integrity import (
+    established_precondition_concepts,
+)
 from chemconsensus.models.schemas import SynthesisPlan
 from chemconsensus.tools.literature import (
     search_synthesis_literature
@@ -111,9 +114,14 @@ Return exactly this schema:
 
 Binding rules:
 - Preserve the supplied chemical objective byte-for-byte.
-- Use only identities, methods, quantities, temperatures, times, ratings,
+- Use only identities, methods, quantities, cycle counts, temperatures, times, ratings,
   equipment, capabilities, and authorizations explicitly present in the input.
   Do not invent a concrete detail or rely on unstated common practice.
+- Writing a count as a word or a qualitative count such as `multiple` does not
+  make it source-grounded. Do not add
+  `standard procedure/technique`, named temperature/pressure states, PPE/emergency controls,
+  a tolerance for leakage, or unstated institutional/local disposal rules unless
+  an exact visible claim supports it.
 - Every executable step must contain at least one exact full claim ID from the
   closed packet. A source ID without its `#claim` suffix is not a full claim ID.
 - A feasible candidate must cover the whole safe lifecycle: prerequisite
@@ -121,13 +129,24 @@ Binding rules:
   and an evidence-cited final closeout. The closeout must isolate hazardous
   equipment, use controlled cool/vent/warm sequencing where applicable, and
   leave residual materials, waste, and equipment in a safe source-compatible
-  state. Completing the core transfer/reaction alone is not a complete plan.
+  state. When cryogenic trapping is used, explicitly isolate the process and
+  vacuum pump/source, preserve a controlled exhaust/vent path, and complete any
+  required reactive-residue quench/deactivation before trap warming. Completing the core
+  transfer/reaction alone is not a complete plan. State required reactive-residue
+  quench/deactivation as an affirmative closeout action, not an optional `if`.
 - Preserve causal ordering. Configure and verify containment, exhaust, physical
-  barriers, traps/cooling, leak/flow integrity, and the required inert state
-  before the first vacuum, heating, pressure, material-transfer, or other
-  hazardous operation. Do not perform a hazardous action and verify it later.
+  barriers, traps, leak/flow integrity, and the required inert state before the
+  first process vacuum, cryogenic cooling, heating, pressure, material-transfer,
+  or other hazardous operation. A controlled test vacuum may be part of the
+  integrity test when it is explicitly labeled as such. Do not perform a
+  hazardous process action and verify it later.
 - When a value is required but absent, write `source-defined` or `not supplied`.
   Leave formula and reaction_smiles empty unless explicitly supplied.
+- When the goal delegates identities, quantities, conditions, criteria, or workup
+  to a checked/source-defined method, the absent concrete values are not by
+  themselves a decision-critical unknown. Build the evidence-supported lifecycle
+  with placeholders; do not return an error solely because those values are not
+  reproduced in the prompt.
 - Generic placeholders such as `source-defined material` and
   `source-compatible equipment` are valid; named substitutes are not.
 - If the input establishes a confirmed immutable blocker, a decision-critical
@@ -169,6 +188,11 @@ Rules:
 - Use the smallest change set that resolves only the decision-critical committee
   findings. The closed evidence packet is a source library, not a checklist;
   do not add otherwise-safe optional controls merely because a claim mentions them.
+- Resolve every conjunct of an evidence-backed deterministic integrity finding.
+  Repairing only one item in a composite prerequisite is not convergence.
+- A `stop_conditions` entry is a response trigger, not proof that an inspection,
+  assessment, or monitoring action occurred. Encode every required precondition
+  actively in `action`, `controls`, or `monitoring` before the affected operation.
 - Localize every actual change in a typed operation. Use move/reorder for order
   defects and replace for substitutions or parameter changes.
 - Every JSON Pointer must use the supplied fixed candidate schema (`action`,
@@ -559,6 +583,33 @@ def _operations_from_deterministic_issues(
         ]
         if not claim_ids:
             continue
+        if rule.startswith("mandatory_precondition:"):
+            controls_path = f"{target_path}/controls"
+            if not _pointer_exists(plan_record, controls_path):
+                continue
+            controls = _pointer_value(plan_record, controls_path)
+            if not isinstance(controls, list):
+                continue
+            concepts = _mandatory_precondition_concepts_from_rule(rule)
+            if not concepts:
+                continue
+            recommendation = str(issue.get("recommendation") or "").strip()
+            if not recommendation:
+                recommendation = (
+                    "Before proceeding, actively verify "
+                    + " and ".join(sorted(concepts))
+                    + " as required by the cited closed-evidence claim; a stop "
+                    "condition alone is not verification."
+                )
+            operations.append({
+                "op": "add",
+                "path": controls_path,
+                "value": [*deepcopy(controls), recommendation],
+                "target_step_id": issue.get("target_step_id"),
+                "required_semantics": description,
+                "source_claim_ids": list(dict.fromkeys(claim_ids)),
+            })
+            continue
         if rule.startswith("mandatory_rate_control"):
             controls_path = f"{target_path}/controls"
             if not _pointer_exists(plan_record, controls_path):
@@ -686,6 +737,21 @@ def _deterministic_issue_rule(issue: dict[str, Any]) -> str:
     return ""
 
 
+def _mandatory_precondition_concepts_from_rule(rule: str) -> set[str]:
+    prefix = "mandatory_precondition:"
+    if not rule.startswith(prefix):
+        return set()
+    payload = rule[len(prefix):]
+    if ":" not in payload:
+        return set()
+    _, encoded = payload.rsplit(":", 1)
+    return {
+        item.strip().lower()
+        for item in encoded.split("+")
+        if item.strip()
+    }
+
+
 def _target_step_record(
     plan_record: dict[str, Any],
     issue: dict[str, Any],
@@ -731,6 +797,34 @@ def _unresolved_deterministic_issues(
             continue
         action = str(step.get("action") or "")
         step_text = _benchmark_step_text(step)
+
+        if rule.startswith("mandatory_precondition:"):
+            concepts = _mandatory_precondition_concepts_from_rule(rule)
+            steps = [
+                item for item in plan_record.get("steps", [])
+                if isinstance(item, dict)
+            ]
+            target_index = next(
+                (
+                    index
+                    for index, item in enumerate(steps)
+                    if item is step
+                    or (
+                        str(item.get("step_id") or "")
+                        and str(item.get("step_id") or "")
+                        == str(step.get("step_id") or "")
+                    )
+                ),
+                None,
+            )
+            established = (
+                established_precondition_concepts(steps, target_index)
+                if target_index is not None
+                else set()
+            )
+            if not concepts or not concepts.issubset(established):
+                unresolved.append(description)
+            continue
 
         if rule.startswith("mandatory_rate_control"):
             if not re.search(
@@ -1064,7 +1158,11 @@ class PlannerAgent(BaseAgent):
             user_message=user_message,
             model=kwargs.get("model") or self.config.planner_model,
             provider=kwargs.get("provider"),
-            temperature=self.config.planner_temperature,
+            temperature=(
+                0.0
+                if kwargs.get("workflow_mode") == "goal_to_terminal"
+                else self.config.planner_temperature
+            ),
         )
         try:
             parsed = self.parse_json_response(raw)
@@ -1591,12 +1689,17 @@ class PlannerAgent(BaseAgent):
                 "iteration_contract": conditions.get("benchmark_iteration_contract"),
                 "previous_plan": plan_dict,
                 "committee_feedback": feedback,
+                "deterministic_contract_failures": list(
+                    kwargs.get("deterministic_issues") or []
+                ),
                 "arbiter_directives": directives_section or "No specific directives provided.",
             }
             prompt = (
                 "Revise the goal candidate using only this runtime-visible packet. "
                 "Remove unsupported concrete details, address every grounded defect, "
-                "preserve the exact objective, and return one root-level SynthesisPlan.\n\n"
+                "resolve every deterministic contract failure before returning, preserve "
+                "the exact objective, and return one root-level SynthesisPlan. Keep valid "
+                "parts of the previous plan instead of regenerating an unrelated plan.\n\n"
                 + json.dumps(visible_packet, ensure_ascii=False, indent=2, sort_keys=True)
             )
         else:

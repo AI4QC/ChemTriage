@@ -213,6 +213,7 @@
           "PB1-SRC-P002"
         ],
         "located_claim_ids": [
+          "PB1-LEG-048#schlenk-leak-check",
           "PB1-LEG-048#schlenk-training",
           "PB1-SRC-M002#checked-method",
           "PB1-SRC-M002#pyrophoric-transfer",
@@ -1769,6 +1770,7 @@
           "PB1-SRC-P002"
         ],
         "located_claim_ids": [
+          "PB1-LEG-048#schlenk-leak-check",
           "PB1-LEG-048#schlenk-training",
           "PB1-SRC-M010#checked-method",
           "PB1-SRC-S010#controlled-transfer",
@@ -2216,6 +2218,7 @@
           "PB1-SRC-P002"
         ],
         "located_claim_ids": [
+          "PB1-LEG-048#schlenk-leak-check",
           "PB1-LEG-048#schlenk-training",
           "PB1-SRC-M021#checked-method",
           "PB1-SRC-S010#controlled-transfer",
