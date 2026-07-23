@@ -1,0 +1,5 @@
+# Evidence assets and benchmark artifacts are byte-addressed by SHA-256.
+# Preserve repository bytes exactly across Windows and Unix worktrees.
+data/sources/** -text
+data/scientific_safety/plan_benchmark_v1/** -text
+data/historical_datasets/legacy_pre_plan_benchmark_20260719/** -text
