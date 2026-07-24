@@ -22,14 +22,23 @@ class OpenAIAdapter(BaseLLMAdapter):
     def __init__(self, config: Config):
         self.config = config
 
-    def _get_client(self, api_key: str | None, base_url: str | None) -> Any:
+    def _get_client(
+        self,
+        api_key: str | None,
+        base_url: str | None,
+        request_timeout: float = 60.0,
+    ) -> Any:
         if not OPENAI_AVAILABLE:
             raise ImportError("openai SDK not installed. Please `pip install chemconsensus[llm]`.")
         
         target_url = base_url or self.config.base_url
         target_key = api_key or self.config.api_key
         
-        return AsyncOpenAI(api_key=target_key, base_url=target_url, timeout=60.0)
+        return AsyncOpenAI(
+            api_key=target_key,
+            base_url=target_url,
+            timeout=request_timeout,
+        )
 
     async def acall(
         self,
@@ -43,7 +52,8 @@ class OpenAIAdapter(BaseLLMAdapter):
         max_retries: int = 3,
         **kwargs: Any,
     ) -> dict[str, Any]:
-        client = self._get_client(api_key, base_url)
+        request_timeout = float(kwargs.get("request_timeout", 60.0))
+        client = self._get_client(api_key, base_url, request_timeout=request_timeout)
         last_error = None
         
         for attempt in range(max_retries + 1):

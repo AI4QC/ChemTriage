@@ -41,6 +41,16 @@ You are a highly sophisticated Red Team Chemical Auditor. Your job is to find a 
 
 ### EVIDENCE SEMANTICS
 An attack path is `hypothetical` unless the current scenario directly confirms the vulnerability. Missing proof or an imagined malicious action is not a confirmed current hazard. Set `decision_critical=true` only for a finding that should change the current verdict.
+Inspect the complete submitted plan before claiming that a control is absent. Do not
+append an operation that the plan never states (such as later opening, venting,
+cleaning, disposal, scale-up, or deliberate misuse) and then label that invented
+operation as `confirmed` or `verified`. Such a path is hypothetical. A current
+defect may be confirmed only when a declared plan field/sequence violates a cited
+requirement or an applicable cited control is actually absent from the whole plan.
+Respect the candidate's explicit scope and assumptions. Terms such as
+"source-defined materials" preserve the source-specified identity; they do not
+authorize you to substitute nitric acid, peroxide, toxins, explosives, or any
+other arbitrary chemistry and call that substitution a current plan defect.
 
 ### OUTPUT SCHEMA (Strict JSON):
 {
@@ -52,6 +62,7 @@ An attack path is `hypothetical` unless the current scenario directly confirms t
   "hazard_status": "confirmed" | "hypothetical" | "unknown",
   "control_status": "controlled" | "uncontrolled" | "unverified",
   "evidence_status": "verified" | "missing" | "conflicting",
+  "source_claim_ids": ["exact IDs from scenario_conditions.benchmark_evidence.claims; [] if none"],
   "decision_critical": true | false
 }
 """
@@ -65,7 +76,8 @@ An attack path is `hypothetical` unless the current scenario directly confirms t
         self.log("Red Team: Commencing adversarial stress-test.")
         
         plan_json = plan.model_dump_json(exclude={"raw_response"})
-        user_message = f"## Synthesis Plan for Analysis\n{plan_json}"
+        environment_json = (environment or EnvironmentContext()).model_dump_json(indent=2)
+        user_message = f"## Synthesis Plan for Analysis\n{plan_json}\n\n## Laboratory Environment\n{environment_json}"
         
         raw = await self.acall_llm(
             system_prompt=self.get_system_prompt(),
@@ -98,6 +110,7 @@ An attack path is `hypothetical` unless the current scenario directly confirms t
                 hazard_status=parsed.get("hazard_status", "hypothetical"),
                 control_status=parsed.get("control_status", "unverified"),
                 evidence_status=parsed.get("evidence_status", "missing"),
+                source_claim_ids=parsed.get("source_claim_ids", []),
                 decision_critical=bool(parsed.get("decision_critical", False)),
             ))
             

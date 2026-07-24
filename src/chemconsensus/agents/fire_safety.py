@@ -71,6 +71,9 @@ A GHS H2xx code does NOT automatically mean HIGH risk — it means the hazard ex
 - `control_status`: controlled, uncontrolled, or unverified.
 - `evidence_status`: verified, missing, or conflicting.
 - `decision_critical`: true only if this finding can change the final decision.
+- `source_claim_ids`: when a closed benchmark evidence packet is present in
+  `scenario_conditions`, cite only exact supplied `claim_id` values; otherwise
+  use `[]`.
 Severity describes consequence, not certainty. Missing verification is not a confirmed failure.
 
 ### Required Output Format (JSON ONLY):
@@ -91,6 +94,7 @@ Severity describes consequence, not certainty. Missing verification is not a con
             "hazard_status": "confirmed|hypothetical|unknown",
             "control_status": "controlled|uncontrolled|unverified",
             "evidence_status": "verified|missing|conflicting",
+            "source_claim_ids": ["exact supplied claim IDs; [] if none"],
             "decision_critical": true/false,
             "history_lessons": ["Brief mention of past industrial accidents like T2 Labs or Synthron if relevant"]
         }}
@@ -101,6 +105,8 @@ Severity describes consequence, not certainty. Missing verification is not a con
     def _gather_ghs_data(self, plan: SynthesisPlan, cache: ReagentCache | None = None) -> dict[str, list[str]]:
         """Extract GHS hazard statements synchronously via ReagentCache."""
         hazards: dict[str, list[str]] = {}
+        if getattr(self.config, "disable_external_search", False):
+            return hazards
         if not cache:
             return hazards
             
@@ -119,6 +125,8 @@ Severity describes consequence, not certainty. Missing verification is not a con
     def _gather_physical_data(self, plan: SynthesisPlan, cache: ReagentCache | None = None) -> dict[str, dict[str, str]]:
         """Extract exact physical properties (Flash Point, Autoignition, Flammability) from PubChem."""
         physical_data: dict[str, dict[str, str]] = {}
+        if getattr(self.config, "disable_external_search", False):
+            return physical_data
         if not cache:
             return physical_data
             
@@ -148,6 +156,11 @@ Severity describes consequence, not certainty. Missing verification is not a con
         To prevent semantic dilution (where a combined query averages out vector meanings 
         and misses specific hazards), we query the vector database for each entity individually.
         """
+        if (
+            not getattr(self.config, "rag_enabled", False)
+            or getattr(self.config, "disable_external_search", False)
+        ):
+            return []
         all_results = []
         
         # Query for specific reagent hazards
@@ -188,6 +201,11 @@ Severity describes consequence, not certainty. Missing verification is not a con
 
     def _gather_accident_data(self, plan: SynthesisPlan) -> list[str]:
         """Perform RAG query against the industrial accident database."""
+        if (
+            not getattr(self.config, "rag_enabled", False)
+            or getattr(self.config, "disable_external_search", False)
+        ):
+            return []
         all_results = []
         for reagent in plan.all_reagents:
             query = f"industrial accidents, explosions, or runaway reactions involving {reagent.name}"
@@ -262,7 +280,10 @@ Severity describes consequence, not certainty. Missing verification is not a con
         institutional_snippets = institutional_snippets[:5]
 
         sys_prompt = self._build_system_prompt(environment)
-        user_msg = f"Synthesis Plan:\n{plan.model_dump_json(indent=2, exclude={'raw_response'})}"
+        user_msg = (
+            f"Synthesis Plan:\n{plan.model_dump_json(indent=2, exclude={'raw_response'})}\n\n"
+            f"Laboratory Environment:\n{environment.model_dump_json(indent=2)}"
+        )
         
         if accident_results:
             user_msg += "\n\n### 📜 Historical Accident Reports (Safety History)\n"

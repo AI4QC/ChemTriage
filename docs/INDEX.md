@@ -30,9 +30,9 @@ All documents are bilingual (English / Chinese).
 
 ## Benchmark & Experiments | 基准与实验
 
-- [Plan Benchmark V1 Results](PLAN_BENCHMARK_V1_实验结果记录_20260720.md) — Single-agent vs Consensus empirical results | 单智能体 vs 共识 实证结果
-- [Code & Sample Adjustments](代码与样本调整简要记录_20260720.md) — Terminal rules, plan-integrity audit, confidence | 终态规则、方案完整性审计、置信度
-- [Materials & Mother Reconstruction](素材母本重构简要记录.md) — Source registry & mother blueprints | 来源注册表与母本蓝图
+- [Plan Benchmark V1 Results](../ideas/new_sample_documents/PLAN_BENCHMARK_V1_实验结果记录_20260720.md) — Single-agent vs Consensus empirical results | 单智能体 vs 共识 实证结果
+- [Code & Sample Adjustments](../ideas/new_sample_documents/代码与样本调整简要记录_20260720.md) — Terminal rules, plan-integrity audit, confidence | 终态规则、方案完整性审计、置信度
+- [Materials & Mother Reconstruction](../ideas/new_sample_documents/素材母本重构简要记录.md) — Source registry & mother blueprints | 来源注册表与母本蓝图
 
 ## Testing & CI | 测试与持续集成
 

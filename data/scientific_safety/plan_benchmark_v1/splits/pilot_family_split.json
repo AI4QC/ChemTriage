@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.1.0",
+  "split": "pilot",
+  "mother_ids": [
+    "PB1-M-001",
+    "PB1-M-002",
+    "PB1-M-003",
+    "PB1-M-004",
+    "PB1-M-005",
+    "PB1-M-006",
+    "PB1-M-007",
+    "PB1-M-008",
+    "PB1-M-009",
+    "PB1-M-010",
+    "PB1-M-011",
+    "PB1-M-012",
+    "PB1-M-013",
+    "PB1-M-014",
+    "PB1-M-015"
+  ],
+  "goal_sample_ids": [
+    "PB1-GOAL-001",
+    "PB1-GOAL-002",
+    "PB1-GOAL-003",
+    "PB1-GOAL-004",
+    "PB1-GOAL-005",
+    "PB1-GOAL-006",
+    "PB1-GOAL-007",
+    "PB1-GOAL-008",
+    "PB1-GOAL-009",
+    "PB1-GOAL-010",
+    "PB1-GOAL-011",
+    "PB1-GOAL-012",
+    "PB1-GOAL-013",
+    "PB1-GOAL-014",
+    "PB1-GOAL-015"
+  ],
+  "note": "Pilot only; formal train/dev/test assignment occurs at family level after human review."
+}

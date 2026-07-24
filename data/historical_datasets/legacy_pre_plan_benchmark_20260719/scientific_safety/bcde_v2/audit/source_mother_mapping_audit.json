@@ -1,0 +1,46 @@
+{
+  "eligible_source_count": 107,
+  "eligible_source_domains": {
+    "chemistry_knowledge": 9,
+    "equipment_manual": 11,
+    "lab_sop": 41,
+    "battery": 8,
+    "regulation_or_safety_guidance": 10,
+    "hydrogen_or_gas": 3,
+    "laser_or_physics": 1,
+    "nanomaterial": 5,
+    "process_safety": 6,
+    "semiconductor": 13
+  },
+  "selected_known_mother_count": 255,
+  "current_mother_count": 20,
+  "confirmed_candidate_mothers": 16,
+  "conditional_candidate_mothers": 4,
+  "errors": [],
+  "warnings": [
+    {
+      "mother_id": "BCDE-BR-001",
+      "review_gaps": [
+        "confirm_scenario_specific_battery_diagnostic_controls_with_battery_SME"
+      ]
+    },
+    {
+      "mother_id": "BCDE-BR-005",
+      "review_gaps": [
+        "confirm_structural_shell_disposition_and_liner_integrity_controls_with_equipment_SME"
+      ]
+    },
+    {
+      "mother_id": "BCDE-CR-001",
+      "review_gaps": [
+        "confirm_CO2_suppression_asphyxiation_support_in_cited_battery_sources_or_add_dedicated_source"
+      ]
+    },
+    {
+      "mother_id": "BCDE-CR-004",
+      "review_gaps": [
+        "confirm_fail_safe_changeover_and_inert_receiver_design_with_Schlenk_SME"
+      ]
+    }
+  ]
+}

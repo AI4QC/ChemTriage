@@ -1,0 +1,34 @@
+{
+  "dataset_id": "scientific_safety_bcde_v2",
+  "schema_version": "2.0",
+  "status": "candidate_build",
+  "categories": {
+    "B_domain_expertise": 5,
+    "C_multi_hazard_interaction": 5,
+    "D_boundary_condition_sensitivity": 10,
+    "E_iterative_improvement": 5
+  },
+  "candidate_count": 25,
+  "truth_count": 0,
+  "source_material_count": 26,
+  "mother_count": 20,
+  "paths": {
+    "materials": "materials/source_index.json",
+    "mothers": "mothers/",
+    "design_specs": "design_specs/",
+    "candidates": "candidates/",
+    "truth": "truth/",
+    "audit": "audit/",
+    "contract": "schema/dataset_contract.json",
+    "planning": "planning/source_mother_applicability.json",
+    "eligible_source_pool": "materials/eligible_source_pool.json",
+    "source_mother_mapping_audit": "audit/source_mother_mapping_audit.json"
+  },
+  "legacy_compatibility": {
+    "pilot66": "../truth_500",
+    "review_snapshot": "../bcde_quality_review_20260711"
+  },
+  "eligible_source_pool_count": 107,
+  "confirmed_candidate_mother_count": 16,
+  "conditional_candidate_mother_count": 4
+}

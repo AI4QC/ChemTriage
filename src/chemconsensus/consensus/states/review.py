@@ -12,7 +12,42 @@ from chemconsensus.consensus.states.base import BaseState, ConsensusState, State
 logger = logging.getLogger(__name__)
 
 
+def _simulation_inputs_are_grounded(plan: Any, environment: Any) -> bool:
+    """Require runtime-supplied numerical provenance in goal-to-terminal mode.
+
+    A goal Planner can emit plausible quantities or reaction strings even when
+    the closed evidence packet supplied none.  Those generated values are model
+    output, not measurements, and must not activate numerical physics evidence.
+    """
+
+    from chemconsensus.consensus.evaluation import (
+        has_grounded_simulation_inputs_for_environment,
+    )
+
+    return has_grounded_simulation_inputs_for_environment(plan, environment)
+
+
 class ReviewState(BaseState):
+    _PREVERIFY_DETERMINISTIC_KEYS = frozenset({"plan_integrity", "goal_contract"})
+
+    @classmethod
+    def _strip_preverify_deterministic_reports(
+        cls,
+        reports: list[SafetyReport] | None,
+    ) -> list[SafetyReport]:
+        """Keep deterministic validators out of stochastic deliberation.
+
+        ``ConsensusProtocol._committee_review`` also serves callers outside the
+        state machine and therefore appends deterministic audits.  ReviewState
+        deliberately reruns those audits after cross-examination, so retaining
+        the early copies would both expose them to LLM reinterpretation and
+        append duplicate reports on every round.
+        """
+        return [
+            report for report in (reports or [])
+            if getattr(report, "agent_key", "") not in cls._PREVERIFY_DETERMINISTIC_KEYS
+        ]
+
     @staticmethod
     def _severity_to_risk(level: str) -> RiskLevel:
         mapping = {
@@ -147,6 +182,9 @@ class ReviewState(BaseState):
 
         try:
             from chemconsensus.tools.simulator import run_simulation
+            from chemconsensus.consensus.external_evidence import (
+                external_evidence_allowed,
+            )
 
             if protocol_context.demo_mode:
                 state_context.reports = await protocol_context._mock_committee_review(
@@ -154,7 +192,11 @@ class ReviewState(BaseState):
                     environment=state_context.environment,
                     active_agents=state_context.active_agents
                 )
-                self._enforce_local_operating_limits(state_context)
+                if (
+                    getattr(protocol_context.config, "rag_enabled", False)
+                    and not getattr(protocol_context.config, "disable_external_search", False)
+                ):
+                    self._enforce_local_operating_limits(state_context)
                 state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
                 return ConsensusState.ARBITRATION
 
@@ -164,6 +206,13 @@ class ReviewState(BaseState):
             synergy = SynergyLinter(protocol_context.config)
             plan = state_context.plan
             assert plan is not None
+            simulation_grounded = _simulation_inputs_are_grounded(
+                plan, state_context.environment
+            )
+            skip_simulation = skip_physics_rules or not simulation_grounded
+            allow_external_evidence = external_evidence_allowed(
+                protocol_context.config, state_context.environment
+            )
 
             # Resolve reagents to SMILES for synergy check
             reagent_smiles = []
@@ -222,7 +271,7 @@ class ReviewState(BaseState):
 
             reagent_names = [r.name for r in plan.all_reagents]
             prefetch_handle = None
-            if state_context.reagent_cache and reagent_names:
+            if state_context.reagent_cache and reagent_names and allow_external_evidence:
                 prefetch_handle = pubchem_batch_prefetch(
                     reagent_names, task_engine,
                     cache=state_context.reagent_cache,
@@ -234,7 +283,7 @@ class ReviewState(BaseState):
                 )
 
             lit_handle = None
-            if getattr(protocol_context.config, "disable_external_search", False):
+            if not allow_external_evidence:
                 await protocol_context.log(
                     "  [TaskEngine] literature_mining skipped: external search disabled",
                     style="dim",
@@ -255,7 +304,11 @@ class ReviewState(BaseState):
 
             # Calibration
             read_scheduler.add("calibration", TaskCategory.READ,
-                lambda: protocol_context.calibrator.arun(plan, model=state_context.tier_model))
+                lambda: protocol_context.calibrator.arun(
+                    plan,
+                    model=state_context.tier_model,
+                    allow_external_lookup=allow_external_evidence,
+                ))
 
             # Simulation (READ — pure computation, no mutation)
             async def _run_simulation():
@@ -278,11 +331,16 @@ class ReviewState(BaseState):
                         steps_data, m_total_g=plan_mass_g,
                         iterations=s_iterations, engine=s_engine)
 
-            if skip_physics_rules:
+            if skip_simulation:
                 async def _skip_simulation():
                     return ({}, [], None)
 
                 read_scheduler.add("simulation", TaskCategory.READ, _skip_simulation)
+                if not simulation_grounded:
+                    await protocol_context.log(
+                        "  [Scheduler] Numerical simulation skipped: no grounded reaction-and-scale inputs.",
+                        style="dim",
+                    )
             else:
                 read_scheduler.add("simulation", TaskCategory.READ, _run_simulation)
 
@@ -382,6 +440,9 @@ class ReviewState(BaseState):
                 simulation_trajectory=state_context.trajectory,
                 experimental_priors=state_context.experimental_priors,
             )
+            state_context.reports = self._strip_preverify_deterministic_reports(
+                state_context.reports
+            )
 
             # Tier 0 (Fast-Path) Bypass Check
             if state_context.active_agents and state_context.active_agents.is_fast_path:
@@ -441,7 +502,39 @@ class ReviewState(BaseState):
                 if cross_result is not None:
                     state_context.reports = cross_result
 
-            self._enforce_local_operating_limits(state_context)
+            # Deterministic executable-plan invariants are appended after LLM
+            # deliberation so cross-examination cannot silently vote them away.
+            # They enter ordinary evidence aggregation and are still visible to
+            # the Arbiter and Planner like any other grounded domain report.
+            from chemconsensus.consensus.plan_integrity import audit_plan_integrity
+            integrity_report = audit_plan_integrity(
+                state_context.plan,
+                state_context.environment,
+            )
+            if integrity_report is not None:
+                state_context.reports = [
+                    report for report in state_context.reports
+                    if report.agent_key != integrity_report.agent_key
+                ]
+                state_context.reports.append(integrity_report)
+
+            from chemconsensus.consensus.goal_contract import audit_goal_contract
+            goal_contract_report = audit_goal_contract(
+                state_context.plan,
+                state_context.environment,
+            )
+            if goal_contract_report is not None:
+                state_context.reports = [
+                    report for report in state_context.reports
+                    if report.agent_key != goal_contract_report.agent_key
+                ]
+                state_context.reports.append(goal_contract_report)
+
+            if (
+                getattr(protocol_context.config, "rag_enabled", False)
+                and not getattr(protocol_context.config, "disable_external_search", False)
+            ):
+                self._enforce_local_operating_limits(state_context)
             state_context.combined_report = protocol_context._merge_safety_reports(state_context.reports)
 
             # Stop agent summariser tracking and push final summaries to dashboard

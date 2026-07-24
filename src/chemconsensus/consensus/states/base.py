@@ -99,6 +99,7 @@ class StateContext:
         self.workflow_mode: str | None = getattr(environment, "workflow_mode", None)
         self.dataset_category: str | None = getattr(environment, "dataset_category", None)
         self.revision_trace: list[dict[str, Any]] = []
+        self.goal_planning_trace: list[dict[str, Any]] = []
 
         # ── Linter ──────────────────────────────────────────────
         self.linter_error: Optional[str] = None

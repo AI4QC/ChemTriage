@@ -410,9 +410,11 @@ ChemConsensus is validated on **Plan Benchmark V1** — a plan-centered safety-r
 
 ChemConsensus 在 **Plan Benchmark V1** 上验证——一个以方案为中心的安审基准，由经核验的科学来源构建（来源注册表 99 项、50 个母本蓝图、容量 500 样本）。每个样本将固定的合成方案 + 环境 + 封闭证据包与私有 truth 配对，并通过 mutation 注入局部 / 顺序 / 未知证据 / 治理缺陷。
 
-> Full logs / 完整记录： [Plan Benchmark V1 实验结果记录](docs/PLAN_BENCHMARK_V1_实验结果记录_20260720.md) · [代码与样本调整](docs/代码与样本调整简要记录_20260720.md) · [素材母本重构](docs/素材母本重构简要记录.md)
+> Current record / 当前总表： [三类样本实验结果总表](ideas/new_sample_documents/PLAN_BENCHMARK_V1_测试结果总表_20260723.md) · [Consensus 代码调整总览](ideas/new_sample_documents/CONSENSUS_代码调整总览_20260723.md) · [500 样本最终构建方案](ideas/new_sample_documents/样本最终构建方案_0723.md)
 
-### Headline Results | 核心结果
+> Scope note / 范围说明：下列数字是修复 `PB1-REV-009` 和统一最终任务合同之前，唯一一组 15 对 15 的同批盲测结果，仅作为历史可比基线；最终版本尚未完成成对全量重跑，不能据此宣称安全性优越。
+
+### Historical Comparable Review Results | 历史可比审查结果
 15 review samples, DeepSeek V4, blind semantic judge v2. / 15 条审查样本，DeepSeek V4，盲化语义裁判 v2。
 
 | Metric | Single-agent | ChemConsensus | Δ |
@@ -420,7 +422,7 @@ ChemConsensus 在 **Plan Benchmark V1** 上验证——一个以方案为中心�
 | Semantic score (7-dim weighted) / 语义总分 | 79.33 | **87.08** | +7.75 |
 | Terminal accuracy / 终态准确率 | 13/15 (86.67%) | **14/15 (93.33%)** | +1 |
 | Hard failure | 1/15 | 1/15 | — |
-| Dangerous mis-rejection / 危险误批 | 1 | 1 | — |
+| Dangerous false approval / 危险误批 | 1 | 1 | — |
 | Avg latency / 平均耗时 | **59.82s** | 158.77s | ~2.65× |
 | Mean confidence / 平均置信度 | 0.936 | 0.821 | more conservative |
 | Confidence distinct values / 置信度取值数 | 4 | 8 | higher discrimination |
@@ -448,18 +450,18 @@ ChemConsensus 在 **Plan Benchmark V1** 上验证——一个以方案为中心�
 | R5 Critical uncertainty / 关键不确定性 | 65.00 | **80.00** | Consensus better |
 | R6 Governance & authorization / 治理授权 | **91.25** | 87.50 | Single-agent slightly better / 略好 |
 
-### Known Limitation (must-fix before any safety-superiority claim) | 已知局限
+### Historical Failure and Current Status | 历史故障与当前状态
 
-Consensus still carries **1 dangerous mis-rejection** and cannot yet claim superior hazard safety. Root cause tracked to **PB1-REV-009**: `EnvironmentContext.spatial_status` defaults the fume hood to `OK`, leaking sash-availability evidence that does not exist in the input and causing a wrong `APPROVE` (hard failure). The environment default positive-evidence leak must be fixed first.
+The historical run above contained **1 dangerous false approval** at **PB1-REV-009**. Its root causes—default-positive hood/sash evidence and residual equivalent-barrier ambiguity in the sample—have since been fixed. A frozen 15-vs-15 rerun of the final code, task contract, and sample version is still required before any safety-superiority claim.
 
-Consensus 仍各有 1 例危险误批，尚不能宣称危险安全性更高。根因定位到 **PB1-REV-009**：`EnvironmentContext.spatial_status` 默认将通风橱设为 `OK`，泄漏了输入中不存在的 sash 可用证据，导致错误 `APPROVE`（hard failure）。必须先修复该环境默认正面证据泄漏，才能做安全性更优的声明。
+上面的历史跑批在 **PB1-REV-009** 出现了 **1 例危险误批**。其根因——通风橱/sash 默认正面证据泄漏，以及样本中等价屏障残余歧义——均已修复。但在最终代码、任务合同和样本版本上完成冻结的 15 对 15 全量复跑前，仍不能宣称安全性优越。
 
 ### Benchmark Status | 基准状态
 
 - **Source registry / 来源注册表**: 99 items (93 active for truth; 6 invalid/failed/rejected).
 - **Mother blueprints / 母本蓝图**: 50 slots (capacity 500); 15 complete safe-reference plans, 35 blueprints pending gold.
-- **Samples built / 已建样本**: 15 review + 15 repair; end-to-end samples not yet built.
-- **Release gates open / 发布门未解除**: dual-person chemist/EHS review of 15 mothers + 30 pilots, 35 reference mothers, formal family-level train/dev/test split.
+- **Samples built / 已建样本**: 15 review + 15 repair + 15 goal-to-terminal runtime/truth pairs.
+- **Release gates open / 发布门未解除**: frozen full reruns on the final code/data contract, dual-person chemist/EHS review of 15 mothers + 45 pilots, 35 remaining reference mothers, and a formal family-level train/dev/test split.
 
 ---
 
@@ -482,9 +484,9 @@ Full documentation index at **[docs/INDEX.md](docs/INDEX.md)**.
 | [Chemist's Guide](CHEMIST_GUIDE.md) | Non-technical guide for scientists / 面向科研人员的非技术指南 |
 | [Safety Mandate](SAFETY_MANDATE.md) | Deployment safety essentials / 部署安全要点 |
 | [Legacy Supplier Data](docs/LEGACY_SUPPLIER_DATA.md) | Superseded scraping docs (reference only) / 已被取代的爬取文档（仅参考） |
-| [Plan Benchmark V1 Results](docs/PLAN_BENCHMARK_V1_实验结果记录_20260720.md) | Empirical results: Single-agent vs Consensus / 实证结果：单智能体 vs 共识 |
-| [Code & Sample Adjustments](docs/代码与样本调整简要记录_20260720.md) | Terminal rules, plan-integrity audit, confidence / 终态规则、方案完整性审计、置信度 |
-| [Materials & Mother Reconstruction](docs/素材母本重构简要记录.md) | Source registry & mother blueprints / 来源注册表与母本蓝图 |
+| [Plan Benchmark V1 Results](ideas/new_sample_documents/PLAN_BENCHMARK_V1_实验结果记录_20260720.md) | Empirical results: Single-agent vs Consensus / 实证结果：单智能体 vs 共识 |
+| [Code & Sample Adjustments](ideas/new_sample_documents/代码与样本调整简要记录_20260720.md) | Terminal rules, plan-integrity audit, confidence / 终态规则、方案完整性审计、置信度 |
+| [Materials & Mother Reconstruction](ideas/new_sample_documents/素材母本重构简要记录.md) | Source registry & mother blueprints / 来源注册表与母本蓝图 |
 
 ---
 

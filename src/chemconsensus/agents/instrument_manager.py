@@ -52,6 +52,9 @@ For every issue, classify:
 - `control_status`: `controlled`, `uncontrolled`, or `unverified`.
 - `evidence_status`: `verified`, `missing`, or `conflicting`.
 - `decision_critical`: true only if the finding can change the final decision.
+- `source_claim_ids`: when a closed benchmark evidence packet is present in
+  `scenario_conditions`, cite only exact supplied `claim_id` values; otherwise
+  use `[]`.
 Severity describes consequence, not certainty. Missing verification is not a confirmed failure.
 
 You MUST return a JSON object with EXACTLY this schema:
@@ -72,6 +75,7 @@ You MUST return a JSON object with EXACTLY this schema:
       "hazard_status": "confirmed" | "hypothetical" | "unknown",
       "control_status": "controlled" | "uncontrolled" | "unverified",
       "evidence_status": "verified" | "missing" | "conflicting",
+      "source_claim_ids": ["exact supplied claim IDs; [] if none"],
       "decision_critical": true | false
     }
   ]
@@ -330,6 +334,11 @@ class InstrumentManagerAgent(BaseAgent):
     def _gather_rag_context(self, plan: SynthesisPlan, environment: EnvironmentContext) -> dict[str, str]:
         """Query the RAG vector database for manuals and SOPs."""
         results: dict[str, str] = {}
+        if (
+            not getattr(self.config, "rag_enabled", False)
+            or getattr(self.config, "disable_external_search", False)
+        ):
+            return results
         equipment_names: set[str] = set()
 
         for equip in plan.all_equipment:

@@ -59,6 +59,21 @@ class TestReagentCleaning:
         from chemconsensus.tools.reagent_cache import clean_reagent_name
         assert clean_reagent_name("water") == "water"
 
+    def test_nested_nonnumeric_parenthetical_does_not_stall_or_strip(self):
+        """Nested prose metadata must not trigger catastrophic regex backtracking."""
+        from chemconsensus.tools.reagent_cache import clean_reagent_name
+
+        name = (
+            "source-defined pyrophoric reagent "
+            "(source-defined (not exceeding half syringe volume))"
+        )
+        assert clean_reagent_name(name) == name
+
+    def test_nested_numeric_quantity_is_stripped(self):
+        from chemconsensus.tools.reagent_cache import clean_reagent_name
+
+        assert clean_reagent_name("ethanol (5 drops (approx. 0.2 ml))") == "ethanol"
+
 
 # ─── 3: Config deep merge ──────────────────────────────────────────────────────
 

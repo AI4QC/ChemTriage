@@ -1,4 +1,0 @@
---- OSHA Safety Health Information Bulletin ---
-Title: Pressure Relief Valve Maintenance
-
-Verify that all autoclaves and high-pressure reactors have calibrated relief valves. Blocked outlets have caused vessel fragmentation.

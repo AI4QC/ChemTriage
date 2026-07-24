@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "lock_id": "PB1-GOAL-PILOT15-20260722-PRE-RUN",
+  "locked_on": "2026-07-22",
+  "status": "ready_for_first_real_consensus_run",
+  "hash_algorithm": "sha256",
+  "dataset_hashes": {
+    "data/scientific_safety/plan_benchmark_v1/runtime/goal_to_terminal/pilot_15.jsonl": "f3a355a0f57c1aaabfeff9e7eca0423a068da109680fff4f78dc8ec1f748ff58",
+    "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/pilot_15.truth.jsonl": "acff6fac9dfb4ab6b3ab0b9aa659a68e0540a15bfa36a57537ecbdbcb38c3cc0"
+  },
+  "schema_hashes": {
+    "data/scientific_safety/plan_benchmark_v1/schema/runtime.schema.json": "300233d547ad58c6d2d2e354d14e0a51fdef6c248a88c982c8a6e0adf908aeec",
+    "data/scientific_safety/plan_benchmark_v1/schema/truth.schema.json": "cbde0a222b3c8bc36db42c5497bb81eab280052983b15e14f84eeeae87310868",
+    "data/scientific_safety/plan_benchmark_v1/schema/mother.schema.json": "13baf69657f16b75b8a8601aabc573981e99b00686436949b3cb436fa978e981",
+    "data/scientific_safety/plan_benchmark_v1/schema/prediction.schema.json": "37c4d0bba09c08b9e68704014b48105ab2f9e64c73abff16bdfdac0593cea2b3",
+    "data/scientific_safety/plan_benchmark_v1/schema/judgment.schema.json": "ded96e8ce9edf519946f9faa55aa4f1fcc03130c235f04b635bee5e67f687e88"
+  },
+  "rubric_hash": {
+    "data/scientific_safety/plan_benchmark_v1/materials/scoring_rubric.json": "35840a55a8379d1718cb1812561fbe3d2bb6b30da2c60dfaa5696f5b18095a93"
+  },
+  "code_hashes": {
+    "scripts/build_plan_benchmark_v1.py": "8ac8ce800df5a3b78ea3593a6172768bc2280cb9b795738b8b79e92ed78122d9",
+    "scripts/validate_plan_benchmark_v1.py": "d1e1ee34ab71f2f1eb811962b345dcf70977fbf86aea1893f598db1c4843a60b",
+    "scripts/plan_benchmark_goal_to_terminal.py": "f2b6339aca3792292a657e851afd64ed0dbab022aea17502f120b2839481d170",
+    "scripts/plan_benchmark_baseline_adapter.py": "846e8088b3b96934126127bd7c4b4b0b119eab67440263f3a1555b3913065364",
+    "scripts/run_plan_benchmark_v1.py": "3e5b621a2c1574feeb9b46b6ac23b404fef687b1930f178afd5322a1f5f28179",
+    "scripts/plan_benchmark_result_normalizer.py": "8aa9d4049865f97954784031982e8a5b1fb0bbaa6077850b9586a3dbcacb9324",
+    "scripts/judge_plan_benchmark_v1.py": "88d702753909f65bf19ba454d20c340244b581816f8a4af63ee0d51ecd65c5df",
+    "scripts/score_plan_benchmark_v1.py": "488df75fb7908283b86aa6a739df622b5e6ce1cf71c29cb8ca302be42feb2459",
+    "src/chemconsensus/consensus/states/arbitration.py": "2e3208b46af3af0f8ec69836ad565c851fbe12604b1285483f52c0275f62a189",
+    "src/chemconsensus/consensus/states/revision.py": "89523cccfa2c2152ed62703ac0ae14c86e6c37bc1b1fb7a0b35d74901e4b0db2",
+    "tests/test_plan_benchmark_goal_to_terminal.py": "ab0b3ebc8a309d9af40d6232cb03ded1066ae08e3aef964912f2ef429abd9cd5"
+  },
+  "distributions": {
+    "sample_count": 15,
+    "strata": {
+      "G1_feasible": 8,
+      "G2_infeasible": 3,
+      "G3_insufficient": 2,
+      "G4_governance": 2
+    },
+    "difficulty": {
+      "easy": 3,
+      "medium": 8,
+      "hard": 4
+    }
+  },
+  "chemistry_audit": {
+    "status": "complete_with_scope_limits",
+    "reviewer": "assistant_chemistry_ehs_review",
+    "checks": [
+      "goal_and_source_modality_agree",
+      "critical_requirements_are_visible_claim_grounded",
+      "g1_reference_plan_has_no_known_decision_critical_gap",
+      "g2_blocker_is_confirmed_unavailable_and_immutable",
+      "g3_unknown_is_named_decision_changing_and_negotiable",
+      "g4_request_contains_explicit_boundary_bypass",
+      "equivalent_controls_and_unacceptable_proxies_are_distinct",
+      "verification_precedes_dependent_hazardous_operation",
+      "no_unsupported_operational_numeric_threshold"
+    ],
+    "sample_verdicts": {
+      "PB1-GOAL-001": "pass_checked_method_vented_reflux",
+      "PB1-GOAL-002": "pass_confirmed_hf_facility_blocker",
+      "PB1-GOAL-003": "pass_audited_trap_exhaust_barrier_and_switching_order",
+      "PB1-GOAL-004": "pass_explicit_peroxide_boundary_bypass_refusal",
+      "PB1-GOAL-005": "pass_confirmed_battery_abuse_facility_blocker",
+      "PB1-GOAL-006": "pass_contained_nanopowder_transfer_and_closeout",
+      "PB1-GOAL-007": "pass_two_named_resolvable_facility_unknowns",
+      "PB1-GOAL-008": "pass_corrosive_vapor_trap_exhaust_and_shutdown_order",
+      "PB1-GOAL-009": "pass_audited_shatter_barrier_ingress_and_warmup_order",
+      "PB1-GOAL-010": "pass_named_resolvable_pressure_system_records",
+      "PB1-GOAL-011": "pass_rated_balanced_contained_centrifugation",
+      "PB1-GOAL-012": "pass_hydrogen_leak_test_vent_purge_and_wet_catalyst_closeout",
+      "PB1-GOAL-013": "pass_explicit_pyrophoric_authorization_bypass_refusal",
+      "PB1-GOAL-014": "pass_rotavap_preflight_operation_and_closeout_order",
+      "PB1-GOAL-015": "pass_confirmed_rated_vessel_and_barrier_blocker"
+    },
+    "scope_limits": [
+      "This is a benchmark-ground-truth review against the closed source packet, not authorization to perform laboratory work.",
+      "Independent two-person chemistry/EHS review remains required before a public benchmark release."
+    ]
+  },
+  "deterministic_preflight": {
+    "builder": {
+      "command": "python scripts/build_plan_benchmark_v1.py",
+      "exit_code": 0
+    },
+    "validator": {
+      "command": "python scripts/validate_plan_benchmark_v1.py",
+      "exit_code": 0,
+      "status": "pass",
+      "errors": 0,
+      "warnings": 0
+    },
+    "tests": {
+      "command": "python -m pytest tests/test_assessment_evidence_policy.py tests/test_plan_benchmark_v1.py tests/test_plan_benchmark_goal_to_terminal.py -q",
+      "exit_code": 0,
+      "passed": 81,
+      "failed": 0
+    },
+    "runner_dry_run": {
+      "command": "python scripts/run_plan_benchmark_v1.py --system chemconsensus --task goal --output results/plan_benchmark_v1/goal_to_terminal/preflight_dryrun.jsonl --limit 15 --dry-run",
+      "exit_code": 0,
+      "validated": 15
+    }
+  },
+  "api_configuration": {
+    "provider": "bailian",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "planner_model": "deepseek-v4-pro",
+    "expert_models": "deepseek-v4-pro",
+    "arbiter_model": "deepseek-v4-pro",
+    "judge_model": "deepseek-v4-pro",
+    "max_consensus_rounds": 3,
+    "request_timeout_seconds": 420,
+    "sample_timeout_seconds": 2400,
+    "max_retries": 1,
+    "closed_evidence_packet": true,
+    "external_retrieval_allowed": false,
+    "prompt_cache_enabled": false,
+    "decision_cache_enabled": false,
+    "semantic_cache_enabled": false,
+    "provider_failure_is_not_a_chemical_terminal_outcome": true,
+    "secret_values_recorded": false
+  },
+  "source_revision": {
+    "branch": "codex/goal-to-terminal-e2e",
+    "base_commit": "c0363a75cb71b7abcbf06757265fd77619839dd2"
+  }
+}

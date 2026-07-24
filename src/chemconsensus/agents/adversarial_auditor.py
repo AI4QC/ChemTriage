@@ -8,6 +8,27 @@ from chemconsensus.models.schemas import SafetyReport, SafetyIssue, RiskLevel
 
 logger = logging.getLogger(__name__)
 
+
+def _coerce_risk(value: Any, default: RiskLevel) -> RiskLevel:
+    try:
+        return RiskLevel(str(value).strip().lower())
+    except ValueError:
+        return default
+
+
+def _report_risk(parsed: dict[str, Any], issues: list[SafetyIssue]) -> RiskLevel:
+    """Return a complete report risk even when the model omits the summary field."""
+    raw = parsed.get("overall_risk")
+    if raw is None or not str(raw).strip():
+        order = {
+            RiskLevel.LOW: 0,
+            RiskLevel.MEDIUM: 1,
+            RiskLevel.HIGH: 2,
+            RiskLevel.CRITICAL: 3,
+        }
+        return max((item.risk_level for item in issues), key=order.get, default=RiskLevel.LOW)
+    return _coerce_risk(raw, RiskLevel.LOW)
+
 class AdversarialAuditorAgent(BaseAgent):
     """Adversarial Auditor Agent (Wolf-Kill style) to challenge safety reasoning."""
 
@@ -25,6 +46,11 @@ class AdversarialAuditorAgent(BaseAgent):
             "Critique the reasoning of the Toxicologist, Engineer, and Ethical Reviewer. "
             "Assume they are being too optimistic or lazy. Find the 'impossible' failure modes."),
             {}
+        )
+        system_prompt += (
+            "\n\nReturn one JSON object with summary, issues, overall_risk "
+            "(low|medium|high|critical), and is_safe. Each issue must include "
+            "description, risk_level, and recommendation."
         )
         
         user_message = (
@@ -45,16 +71,30 @@ class AdversarialAuditorAgent(BaseAgent):
         
         issues = []
         for issue_data in parsed.get("issues", []):
+            if not isinstance(issue_data, dict):
+                continue
             issues.append(SafetyIssue(
-                description=issue_data.get("description", "Hidden risk identified"),
-                risk_level=RiskLevel(issue_data.get("risk_level", "high").lower()),
-                recommendation=issue_data.get("recommendation", "Re-evaluate consensus"),
+                description=issue_data.get("description") or "Hidden risk identified",
+                risk_level=_coerce_risk(issue_data.get("risk_level"), RiskLevel.HIGH),
+                recommendation=issue_data.get("recommendation") or "Re-evaluate consensus",
                 affected_step=issue_data.get("affected_step"),
-                evidence=issue_data.get("evidence")
+                evidence=issue_data.get("evidence") or "",
+                source_claim_ids=issue_data.get("source_claim_ids") or [],
             ))
             
+        overall_risk = _report_risk(parsed, issues)
+        raw_is_safe = parsed.get("is_safe")
+        is_safe = (
+            raw_is_safe
+            if isinstance(raw_is_safe, bool)
+            else overall_risk not in (RiskLevel.HIGH, RiskLevel.CRITICAL)
+        )
         return SafetyReport(
             agent_name=self.name,
+            agent_key=self.agent_key,
+            overall_risk=overall_risk,
+            is_safe=is_safe,
             summary=parsed.get("summary", "No hidden adversarial risks found."),
             issues=issues,
+            raw_response=response_text,
         )

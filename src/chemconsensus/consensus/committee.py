@@ -26,6 +26,23 @@ console = Console(highlight=False, emoji_variant="text")
 logger = logging.getLogger(__name__)
 
 
+def merge_explicit_spatial_telemetry(
+    environment: EnvironmentContext,
+    telemetry_status: dict[Any, ZoneStatus],
+) -> None:
+    """Update only zones that the caller explicitly declared as monitored.
+
+    The digital twin has optimistic initial values for simulation continuity.
+    Those defaults are not evidence that a zone or physical control exists.
+    """
+    for zone, status in telemetry_status.items():
+        if (
+            zone in environment.spatial_status
+            and environment.spatial_status[zone] == ZoneStatus.OK
+        ):
+            environment.spatial_status[zone] = status
+
+
 class CommitteeOrchestrator:
     """Orchestrates parallel safety committee reviews.
 
@@ -76,8 +93,17 @@ class CommitteeOrchestrator:
     ) -> list[SafetyReport]:
         """Orchestrate parallel review by all active safety agents."""
 
+        from chemconsensus.consensus.external_evidence import external_evidence_allowed
+
+        allow_external_evidence = external_evidence_allowed(self.config, environment)
+
         # Defend against Cache Stampede Rate Limits
-        if cache and plan.all_reagents and (not active_agents or "toxicologist" in active_agents.activated_experts):
+        if (
+            cache
+            and plan.all_reagents
+            and allow_external_evidence
+            and (not active_agents or "toxicologist" in active_agents.activated_experts)
+        ):
             if status_callback:
                 await dispatch_status_callback_async(
                     status_callback,
@@ -121,7 +147,7 @@ class CommitteeOrchestrator:
         # Literature Mining Prior Injection — use caller-supplied priors if available
         # (ReviewState mines via mine_for_plan which is richer; only fall back to
         # get_reaction_priors when no priors were passed in from the engine.)
-        if experimental_priors is None and not getattr(self.config, "disable_external_search", False):
+        if experimental_priors is None and allow_external_evidence:
             miner = LiteratureMiner(self.config)
             objective = getattr(plan, "objective", None) or "Untitled Plan"
             experimental_priors = await miner.get_reaction_priors(objective)
@@ -149,7 +175,10 @@ class CommitteeOrchestrator:
                 logger.debug(f"Agent {label} health_check raised: {hc_exc} — proceeding anyway")
 
             await self._emit_event("AGENT_START", f"Asking {label} for safety feedback...", payload={"agent_key": agent.agent_key}, callback=status_callback)
-            console.print(f"  [Reviewing] [bold]{label}[/bold]...")
+            # ``label`` may start with a Unicode role icon that legacy Windows
+            # consoles cannot encode. The stable agent key is audit-equivalent
+            # and safe for progress output.
+            console.print(f"  [Reviewing] [bold]{agent.agent_key}[/bold]...")
 
             dynamic_sif = 0.5
             if calibration:
@@ -162,9 +191,7 @@ class CommitteeOrchestrator:
                 if environment:
                     telemetry = self.iot_orchestrator.digital_twin.get_latest_telemetry()
                     t_status = telemetry.get("spatial_status", {})
-                    for zone, status in t_status.items():
-                        if environment.spatial_status.get(zone, ZoneStatus.OK) == ZoneStatus.OK:
-                            environment.spatial_status[zone] = status
+                    merge_explicit_spatial_telemetry(environment, t_status)
 
                 agent._status_callback = status_callback
                 # Apply coordinator temperature override if present

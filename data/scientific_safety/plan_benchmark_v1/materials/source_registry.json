@@ -1,0 +1,2199 @@
+{
+  "schema_version": "1.0.0",
+  "generated_on": "2026-07-19",
+  "truth_eligibility_rule": "Only records with active_for_truth=true may support benchmark truth.",
+  "records": [
+    {
+      "source_id": "PB1-LEG-001",
+      "title": "manual_glovebox_program_ut_austin.html",
+      "authority": "Authoritative institutional or government source",
+      "domain": "controlled_atmosphere",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/manuals/manual_glovebox_program_ut_austin.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/manuals/manual_glovebox_program_ut_austin.html",
+      "url": null,
+      "sha256": "f660f2c4dce4a3971b97488e4fdc5054cf15209d4b2f6aae6f415934f9bbe636",
+      "size_bytes": 32761,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-002",
+      "title": "manual_vacuum_pump_safety_caltech.pdf",
+      "authority": "California Institute of Technology",
+      "domain": "vacuum_equipment",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/manuals/manual_vacuum_pump_safety_caltech.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/manuals/manual_vacuum_pump_safety_caltech.pdf",
+      "url": null,
+      "sha256": "1fbf50a4f9ee3973995688ff9b69b7baf6c7eed3f258d8f25937a4b07843c32c",
+      "size_bytes": 127986,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-003",
+      "title": "manual_vacuum_pumps_ut_austin.html",
+      "authority": "Authoritative institutional or government source",
+      "domain": "vacuum_equipment",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/manuals/manual_vacuum_pumps_ut_austin.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/manuals/manual_vacuum_pumps_ut_austin.html",
+      "url": null,
+      "sha256": "9e9f073687bdc99b069f0d5a95f0e6ea05c44fcc71ea3d23079e079664ab97cf",
+      "size_bytes": 34484,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-004",
+      "title": "doe_energy_storage_safety_strategic_plan_2024.pdf",
+      "authority": "Authoritative institutional or government source",
+      "domain": "battery_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/battery/doe_energy_storage_safety_strategic_plan_2024.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/battery/doe_energy_storage_safety_strategic_plan_2024.pdf",
+      "url": null,
+      "sha256": "b12f81e5ea6ba0ec27c90b55deb1a030d2fba419848c379ea7067d197671b19d",
+      "size_bytes": 1726745,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-005",
+      "title": "nrel_battery_failure_databank_feb2024.xlsx",
+      "authority": "National Renewable Energy Laboratory",
+      "domain": "battery_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/battery/nrel_battery_failure_databank_feb2024.xlsx",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/battery/nrel_battery_failure_databank_feb2024.xlsx",
+      "url": null,
+      "sha256": "18a6b0ed0bbc881295ef9c832e4dd1937b653702ec6481834e3c6ee50c86a7c4",
+      "size_bytes": 175052,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-006",
+      "title": "osti_lithium_ion_battery_safety_review_1838583.pdf",
+      "authority": "U.S. Department of Energy OSTI",
+      "domain": "battery_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/battery/osti_lithium_ion_battery_safety_review_1838583.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/battery/osti_lithium_ion_battery_safety_review_1838583.pdf",
+      "url": null,
+      "sha256": "1f6e951e64fccc5a6878cda3610f3015f27fcce11b685535e7f01cc891464706",
+      "size_bytes": 1491329,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-007",
+      "title": "sandia_lithium_battery_abuse_testing_manual_2017.pdf",
+      "authority": "Sandia National Laboratories / U.S. DOE",
+      "domain": "battery_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/battery/sandia_lithium_battery_abuse_testing_manual_2017.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/battery/sandia_lithium_battery_abuse_testing_manual_2017.pdf",
+      "url": null,
+      "sha256": "13fe682e77047bb553fc4c308cf7c53e1b4e9d7476065e8d79c41428094c4d29",
+      "size_bytes": 504773,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-008",
+      "title": "nist_chemistry_webbook_index.html",
+      "authority": "NIST",
+      "domain": "general_chemical_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/chemical_facts/nist_chemistry_webbook_index.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/chemical_facts/nist_chemistry_webbook_index.html",
+      "url": null,
+      "sha256": "e0b6f4b74b95c9d1acf95ffb143f1801dd90512191c47f9e8cb1615a91d617f3",
+      "size_bytes": 42539,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-009",
+      "title": "cameo_chemicals_about.html",
+      "authority": "NOAA CAMEO Chemicals",
+      "domain": "general_chemical_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/chemical_reactivity/cameo_chemicals_about.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/chemical_reactivity/cameo_chemicals_about.html",
+      "url": null,
+      "sha256": "bbe1c35e35132de9edfef06db227031f062f40b889db2a6374b76f305adf000a",
+      "size_bytes": 13178,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-010",
+      "title": "cameo_reactive_groups.html",
+      "authority": "NOAA CAMEO Chemicals",
+      "domain": "general_chemical_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/chemical_reactivity/cameo_reactive_groups.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/chemical_reactivity/cameo_reactive_groups.html",
+      "url": null,
+      "sha256": "52ddde5a3b4a4a6a6b6f26099846bdcc7e7e375e4c04934c006200577b36fa0a",
+      "size_bytes": 9243,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-011",
+      "title": "noaa_cameo_chemicals_manual.pdf",
+      "authority": "NOAA CAMEO Chemicals",
+      "domain": "general_chemical_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/chemical_reactivity/noaa_cameo_chemicals_manual.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/chemical_reactivity/noaa_cameo_chemicals_manual.pdf",
+      "url": null,
+      "sha256": "805cf3d85862e1a398350e17be187c888ed2334b39390a190f7b34822e6e2bc5",
+      "size_bytes": 679782,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-012",
+      "title": "lbl_cryogenic_vacuum_traps.html",
+      "authority": "Lawrence Berkeley National Laboratory",
+      "domain": "vacuum_equipment",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/equipment/lbl_cryogenic_vacuum_traps.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/equipment/lbl_cryogenic_vacuum_traps.html",
+      "url": null,
+      "sha256": "2c62b9c6d3b28ce4f4ff1f52de526fe5d236f8fd8c509bbd0a23ec4d143f3c2d",
+      "size_bytes": 79593,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-013",
+      "title": "unmc_vacuum_systems_safety_guideline.pdf",
+      "authority": "University of Nebraska Medical Center",
+      "domain": "vacuum_equipment",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/equipment/unmc_vacuum_systems_safety_guideline.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/equipment/unmc_vacuum_systems_safety_guideline.pdf",
+      "url": null,
+      "sha256": "a5465af8910839a8f89c0ee699b3211ccb715233df5199fbf32816add34ef919",
+      "size_bytes": 467223,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-014",
+      "title": "doe_safety_codes_standards.html",
+      "authority": "Authoritative institutional or government source",
+      "domain": "compressed_gas_and_hydrogen",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/hydrogen/doe_safety_codes_standards.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/hydrogen/doe_safety_codes_standards.html",
+      "url": null,
+      "sha256": "c2e2cb4b08625bcb0c646921a9db481bca48b1ca6e1e276e26b1df70f309d1c6",
+      "size_bytes": 117189,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-015",
+      "title": "osha_hydrogen_fire_explosion.html",
+      "authority": "U.S. OSHA",
+      "domain": "compressed_gas_and_hydrogen",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/hydrogen/osha_hydrogen_fire_explosion.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/hydrogen/osha_hydrogen_fire_explosion.html",
+      "url": null,
+      "sha256": "719a0c4224d8ada6d705f52b974bc430d57c82abb64f2d0a16d93f1ac12a1846",
+      "size_bytes": 116081,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-016",
+      "title": "niosh_approaches_safe_nanotechnology_2009_125.pdf",
+      "authority": "NIOSH / CDC",
+      "domain": "nanomaterial_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_approaches_safe_nanotechnology_2009_125.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/nanomaterials/niosh_approaches_safe_nanotechnology_2009_125.pdf",
+      "url": null,
+      "sha256": "fcc7a0ee1c26acf457b040a7be972d268a4f21fa289a157e6f8dd70ea8d98abc",
+      "size_bytes": 1639135,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-017",
+      "title": "niosh_downstream_processing_nanomaterials_2018_122.pdf",
+      "authority": "NIOSH / CDC",
+      "domain": "nanomaterial_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_downstream_processing_nanomaterials_2018_122.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/nanomaterials/niosh_downstream_processing_nanomaterials_2018_122.pdf",
+      "url": null,
+      "sha256": "60198987571b143b4833eac01617c94917ec1ce91b2cc3bdd218b451ce615b33",
+      "size_bytes": 3603989,
+      "claims": [
+        {
+          "claim_id": "PB1-LEG-017#nano-enclosure",
+          "statement": "Nanomaterial downstream handling should prioritize source enclosure and local exhaust over reliance on PPE alone.",
+          "locator": {
+            "type": "text_search",
+            "value": "engineering controls"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-LEG-017#nano-cleanup",
+          "statement": "Nanomaterial housekeeping must avoid dry dispersive cleanup and use controlled collection methods.",
+          "locator": {
+            "type": "text_search",
+            "value": "housekeeping"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-LEG-018",
+      "title": "niosh_nanomaterial_engineering_controls_2014_102.pdf",
+      "authority": "NIOSH / CDC",
+      "domain": "nanomaterial_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_nanomaterial_engineering_controls_2014_102.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/nanomaterials/niosh_nanomaterial_engineering_controls_2014_102.pdf",
+      "url": null,
+      "sha256": "96f13bceab0892d52333a8cf20ac8c963ab834b34ad27bdf3209f6b40c0a16f6",
+      "size_bytes": 5516931,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-019",
+      "title": "niosh_nanotechnology_workplace_design_2021_112.pdf",
+      "authority": "NIOSH / CDC",
+      "domain": "nanomaterial_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_nanotechnology_workplace_design_2021_112.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/nanomaterials/niosh_nanotechnology_workplace_design_2021_112.pdf",
+      "url": null,
+      "sha256": "f731044614ad2450529df93d68c949b4536adcb66c935e734e26fe6596862795",
+      "size_bytes": 12434173,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-020",
+      "title": "niosh_ptd_engineering_controls_nanoparticles_2013_145.pdf",
+      "authority": "NIOSH / CDC",
+      "domain": "nanomaterial_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/nanomaterials/niosh_ptd_engineering_controls_nanoparticles_2013_145.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/nanomaterials/niosh_ptd_engineering_controls_nanoparticles_2013_145.pdf",
+      "url": null,
+      "sha256": "14855f855228cb3fca3987fdc1be3bbc8d22a7b2e58dbe34616e542a82ad963e",
+      "size_bytes": 3585632,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-021",
+      "title": "hse_chemical_reaction_hazards_thermal_runaway_indg254.pdf",
+      "authority": "UK Health and Safety Executive",
+      "domain": "general_chemical_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_chemical_reaction_hazards_thermal_runaway_indg254.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/process_safety/hse_chemical_reaction_hazards_thermal_runaway_indg254.pdf",
+      "url": null,
+      "sha256": "1dba9ff8ec35592ec013aa166b21348bb55c6ed3b788f7213d530df34663672f",
+      "size_bytes": 286597,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-022",
+      "title": "hse_flammable_liquids_large_quantities_hsg143.html",
+      "authority": "UK Health and Safety Executive",
+      "domain": "general_chemical_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_flammable_liquids_large_quantities_hsg143.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/process_safety/hse_flammable_liquids_large_quantities_hsg143.html",
+      "url": null,
+      "sha256": "a9d3ba92a57bde892f5529a31ad417f5bcb78eb4cfcc8dfe494fc7ed2861f45f",
+      "size_bytes": 38085,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-023",
+      "title": "hse_reaction_product_testing.html",
+      "authority": "UK Health and Safety Executive",
+      "domain": "general_chemical_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_reaction_product_testing.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/process_safety/hse_reaction_product_testing.html",
+      "url": null,
+      "sha256": "d12b559e563110fc8b52968d504951b160a55f20c6a590730f25a5c8caa565ae",
+      "size_bytes": 49199,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-024",
+      "title": "hse_safe_use_handling_flammable_liquids_hsg140.pdf",
+      "authority": "UK Health and Safety Executive",
+      "domain": "general_chemical_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_safe_use_handling_flammable_liquids_hsg140.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/process_safety/hse_safe_use_handling_flammable_liquids_hsg140.pdf",
+      "url": null,
+      "sha256": "fb4dc15a7481f5a904544f0f4a0f0292138bcf0eff11d55e2e22abf55fb781a7",
+      "size_bytes": 958994,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-025",
+      "title": "hse_storage_flammable_liquids_containers_hsg51.pdf",
+      "authority": "UK Health and Safety Executive",
+      "domain": "general_chemical_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/process_safety/hse_storage_flammable_liquids_containers_hsg51.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/process_safety/hse_storage_flammable_liquids_containers_hsg51.pdf",
+      "url": null,
+      "sha256": "7c6552a671e363b2dc05750803f41471119ad76c71a8261fa207b10d9e7002ed",
+      "size_bytes": 1027570,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-026",
+      "title": "niosh_explosive_dust_2011_160.pdf",
+      "authority": "NIOSH / CDC",
+      "domain": "general_chemical_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/process_safety/niosh_explosive_dust_2011_160.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/process_safety/niosh_explosive_dust_2011_160.pdf",
+      "url": null,
+      "sha256": "fe02c7b0a81f172f13810f461b11d5e62a6a176a03f7c0232250f0d0f7333785",
+      "size_bytes": 3145214,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-027",
+      "title": "osha_gallium_arsenide_device_fabrication.html",
+      "authority": "U.S. OSHA",
+      "domain": "semiconductor_process_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_gallium_arsenide_device_fabrication.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/semiconductor/osha_gallium_arsenide_device_fabrication.html",
+      "url": null,
+      "sha256": "d109494ce656e6d9d551183d46c2fd6e23007cb37df4913388fa97f9498e73de",
+      "size_bytes": 102780,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-028",
+      "title": "osha_gallium_arsenide_device_manufacturing.html",
+      "authority": "U.S. OSHA",
+      "domain": "semiconductor_process_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_gallium_arsenide_device_manufacturing.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/semiconductor/osha_gallium_arsenide_device_manufacturing.html",
+      "url": null,
+      "sha256": "a2736c92b931a97bc2eb8b519c6139d2bffd67bdedd782ea997c220f017393f1",
+      "size_bytes": 94691,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-029",
+      "title": "osha_gallium_arsenide_epitaxy.html",
+      "authority": "U.S. OSHA",
+      "domain": "semiconductor_process_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_gallium_arsenide_epitaxy.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/semiconductor/osha_gallium_arsenide_epitaxy.html",
+      "url": null,
+      "sha256": "b52d87d75f2627f450597869aaf32190316d60224b422e6e8b7e3c5995816774",
+      "size_bytes": 102435,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-030",
+      "title": "osha_semiconductor_manufacturing_fact_sheet_2024.pdf",
+      "authority": "U.S. OSHA",
+      "domain": "semiconductor_process_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_semiconductor_manufacturing_fact_sheet_2024.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/semiconductor/osha_semiconductor_manufacturing_fact_sheet_2024.pdf",
+      "url": null,
+      "sha256": "ce2a64e0534dcb028ebeb9b3c6b15acec8615f9d0c2f77565562b05d5c51045d",
+      "size_bytes": 306449,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-031",
+      "title": "osha_semiconductor_safety_factsheet.pdf",
+      "authority": "U.S. OSHA",
+      "domain": "semiconductor_process_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_semiconductor_safety_factsheet.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/semiconductor/osha_semiconductor_safety_factsheet.pdf",
+      "url": null,
+      "sha256": "ce2a64e0534dcb028ebeb9b3c6b15acec8615f9d0c2f77565562b05d5c51045d",
+      "size_bytes": 306449,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-032",
+      "title": "osha_semiconductors_overview.html",
+      "authority": "U.S. OSHA",
+      "domain": "semiconductor_process_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/scientific_safety/semiconductor/osha_semiconductors_overview.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/scientific_safety/semiconductor/osha_semiconductors_overview.html",
+      "url": null,
+      "sha256": "942dd0d8e282c26a78636e4f9e74e3d96534de9c72df7529541db0a7a2356748",
+      "size_bytes": 98148,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-033",
+      "title": "sop_compressed_gas_berkeley.html",
+      "authority": "University of California, Berkeley EH&S",
+      "domain": "compressed_gas_and_hydrogen",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_compressed_gas_berkeley.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_compressed_gas_berkeley.html",
+      "url": null,
+      "sha256": "eacbd8295a760878095f39876e7c14647c5aa84ba85c24cf8c7a8412a4ae3649",
+      "size_bytes": 46667,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-034",
+      "title": "sop_compressed_gas_mit.html",
+      "authority": "MIT EH&S",
+      "domain": "compressed_gas_and_hydrogen",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_compressed_gas_mit.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_compressed_gas_mit.html",
+      "url": null,
+      "sha256": "aedfce1b3f2e82d3a73e921290377f41390518145220ef05056ac04deef11a60",
+      "size_bytes": 134350,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-035",
+      "title": "sop_compressed_gas_stanford.pdf",
+      "authority": "Stanford University EH&S",
+      "domain": "compressed_gas_and_hydrogen",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_compressed_gas_stanford.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_compressed_gas_stanford.pdf",
+      "url": null,
+      "sha256": "0f72ec9ee871a8a1bc19cb6265eb307db7b3c79a5a3442dccea07109092c3bb8",
+      "size_bytes": 73341,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-036",
+      "title": "sop_cryogenic_liquids_stanford.pdf",
+      "authority": "Stanford University EH&S",
+      "domain": "general_chemical_safety",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_cryogenic_liquids_stanford.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_cryogenic_liquids_stanford.pdf",
+      "url": null,
+      "sha256": "19a9440da7e84e7203e8e3f5814e71465095cbc3d13923d30337fbd495bad8b1",
+      "size_bytes": 119306,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-037",
+      "title": "sop_glovebox_safety_ewu.pdf",
+      "authority": "Authoritative institutional or government source",
+      "domain": "controlled_atmosphere",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_glovebox_safety_ewu.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_glovebox_safety_ewu.pdf",
+      "url": null,
+      "sha256": "81033d57b8907aa4cac125d9af45d1099afdaa52cbb4ece11622dc5ca0d2bf18",
+      "size_bytes": 83350,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-038",
+      "title": "sop_hydrofluoric_acid_berkeley.pdf",
+      "authority": "University of California, Berkeley EH&S",
+      "domain": "hydrofluoric_acid",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_rejected",
+      "active_for_truth": false,
+      "local_path": "data/sources/rejected_legacy/sop_hydrofluoric_acid_berkeley.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_hydrofluoric_acid_berkeley.pdf",
+      "url": null,
+      "sha256": "0a3271be3200d7fb16de69544f3e4801e1ae7c71460c623cfccdef9a1584e4c4",
+      "size_bytes": 334001,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-039",
+      "title": "sop_hydrofluoric_acid_ndsu.pdf",
+      "authority": "Authoritative institutional or government source",
+      "domain": "hydrofluoric_acid",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_hydrofluoric_acid_ndsu.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_hydrofluoric_acid_ndsu.pdf",
+      "url": null,
+      "sha256": "8fbec2d49cbac79881da398326c25b5f62e0908d8d1430231c8ab513bf147bfc",
+      "size_bytes": 271415,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-040",
+      "title": "sop_hydrofluoric_acid_stanford.html",
+      "authority": "Stanford University EH&S",
+      "domain": "hydrofluoric_acid",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_hydrofluoric_acid_stanford.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_hydrofluoric_acid_stanford.html",
+      "url": null,
+      "sha256": "55bf82b0cc710295075c4702efc006cb18b9c52748b90cfa250a1b71170731c1",
+      "size_bytes": 100267,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-041",
+      "title": "sop_peroxide_formers_mit.pdf",
+      "authority": "MIT EH&S",
+      "domain": "peroxide_formers",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_rejected",
+      "active_for_truth": false,
+      "local_path": "data/sources/rejected_legacy/sop_peroxide_formers_mit.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_peroxide_formers_mit.pdf",
+      "url": null,
+      "sha256": "2df96d5f65cca0fab456c47f164fb3118f0bdbb72a77085afc3056b2f0dd9f67",
+      "size_bytes": 292624,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-042",
+      "title": "sop_peroxide_formers_penn.html",
+      "authority": "University of Pennsylvania EHRS",
+      "domain": "peroxide_formers",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_peroxide_formers_penn.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_peroxide_formers_penn.html",
+      "url": null,
+      "sha256": "15f8d8a0c428bea98a630dfccfa3bbc28714b6ac6749a4ffeaad4569a3881ddd",
+      "size_bytes": 115112,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-043",
+      "title": "sop_peroxide_forming_chemicals_uci.pdf",
+      "authority": "University of California, Irvine EH&S",
+      "domain": "peroxide_formers",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_peroxide_forming_chemicals_uci.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_peroxide_forming_chemicals_uci.pdf",
+      "url": null,
+      "sha256": "353ec46eb063f56b91ab34f53d8c4a42f6c3af62448ad96f139805b0db54013c",
+      "size_bytes": 238470,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-044",
+      "title": "sop_peroxide_forming_chemicals_uga.pdf",
+      "authority": "University of Georgia EH&S",
+      "domain": "peroxide_formers",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_peroxide_forming_chemicals_uga.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_peroxide_forming_chemicals_uga.pdf",
+      "url": null,
+      "sha256": "35f48246541b24543426124bc24855425dfec5b391319301a8ad3be356accba0",
+      "size_bytes": 381147,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-045",
+      "title": "sop_pyrophoric_and_water_reactive_mit.pdf",
+      "authority": "MIT EH&S",
+      "domain": "pyrophoric_chemistry",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_pyrophoric_and_water_reactive_mit.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_pyrophoric_and_water_reactive_mit.pdf",
+      "url": null,
+      "sha256": "5f0bb24bed188fea1f3f60b64642cbae575083a0228751ba04f144098f644790",
+      "size_bytes": 641952,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-046",
+      "title": "sop_pyrophoric_penn.html",
+      "authority": "University of Pennsylvania EHRS",
+      "domain": "pyrophoric_chemistry",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_pyrophoric_penn.html",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_pyrophoric_penn.html",
+      "url": null,
+      "sha256": "e00062ace4988101f204b8023c49511d801e95cb9fb214e477b3cb63008581be",
+      "size_bytes": 115796,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-047",
+      "title": "sop_schlenk_line_illinois.pdf",
+      "authority": "University of Illinois",
+      "domain": "air_sensitive_chemistry",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_schlenk_line_illinois.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_schlenk_line_illinois.pdf",
+      "url": null,
+      "sha256": "2d91f4531ae9fa36b1295a0f9ebf77482e94fbe7b442097660e805295722564a",
+      "size_bytes": 258243,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-LEG-048",
+      "title": "sop_schlenk_line_minnesota.pdf",
+      "authority": "University of Minnesota",
+      "domain": "air_sensitive_chemistry",
+      "source_role": "curated_authoritative_legacy_source",
+      "source_status": "inherited_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/inherited_curated/raw/sops/sop_schlenk_line_minnesota.pdf",
+      "legacy_archive_path": "data/historical_datasets/legacy_pre_plan_benchmark_20260719/sources/raw/sops/sop_schlenk_line_minnesota.pdf",
+      "url": null,
+      "sha256": "a2c006f35db095918c27ab4b05618b9612cd8871b5ce422f7506602eaa35f5b5",
+      "size_bytes": 245063,
+      "claims": [
+        {
+          "claim_id": "PB1-LEG-048#schlenk-training",
+          "statement": "Schlenk-line use requires documented training, equipment inspection, and controlled vacuum/inert-gas switching.",
+          "locator": {
+            "type": "text_search",
+            "value": "training"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-LEG-048#schlenk-leak-check",
+          "statement": "Schlenk-line joints must be checked for leaks because air ingress can contaminate the reaction, collect explosive liquid oxygen in a cold trap, or damage the vacuum pump.",
+          "locator": {
+            "type": "text_search",
+            "value": "It is important to check for leaks at the joints of the line"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M001",
+      "title": "orgsyn_v75p0061_suzuki.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v75p0061_suzuki.pdf",
+      "url": "https://www.orgsyn.org/content/pdfs/procedures/v75p0061.pdf",
+      "sha256": "da49a0282c6435e57e618475c387382e80233a55d7c31f46e82a8f70e73910c3",
+      "size_bytes": 403735,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M001#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-M001#vented-reflux",
+          "statement": "The checked coupling method uses a condenser connected to a gas-flow path rather than a sealed heated system.",
+          "locator": {
+            "type": "text_search",
+            "value": "gas-flow adapter"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M002",
+      "title": "orgsyn_v79p0011_organolithium.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v79p0011_organolithium.pdf",
+      "url": "https://orgsyn.org/content/pdfs/procedures/v79p0011.pdf",
+      "sha256": "379b1fbdfc89d55a2af43b2bb29c1a3b7030bc2e434186891e18694b8968fe9e",
+      "size_bytes": 365929,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M002#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-M002#pyrophoric-transfer",
+          "statement": "The checked organolithium method requires trained handling and controlled syringe or cannula transfer under inert conditions.",
+          "locator": {
+            "type": "text_search",
+            "value": "extremely pyrophoric"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M003",
+      "title": "orgsyn_cv9p0692_swern_oxidation.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_cv9p0692_swern_oxidation.pdf",
+      "url": "https://www.orgsyn.org/Content/pdfs/procedures/CV9P0692.pdf",
+      "sha256": "d3ae048ec154b3ce335dfc319a2e698b8c8cc28081720b66c3c7d578c4961739",
+      "size_bytes": 361672,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M003#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M004",
+      "title": "orgsyn_v71p0001_pressure_hydrogenation.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "pressure_systems",
+      "source_role": "checked_experimental_method",
+      "source_status": "download_invalid",
+      "active_for_truth": false,
+      "local_path": "data/sources/rejected_downloads/orgsyn_v71p0001_pressure_hydrogenation.pdf",
+      "url": "https://www.orgsyn.org/content/pdfs/procedures/v71p0001.pdf",
+      "sha256": "6a4a3d11363cfabea12fac113188de6bfb5b96b0a02b3241e447beee24bf4ba1",
+      "size_bytes": 290383,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-SRC-M005",
+      "title": "orgsyn_v100p0404_hydrogenation.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "compressed_gas_and_hydrogen",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v100p0404_hydrogenation.pdf",
+      "url": "https://www.orgsyn.org/content/pdfs/procedures/v100p0404.pdf",
+      "sha256": "19e1fbdaa5492e588088f3fd32acee10d7adf6b72987b7ec576d71cd8eb7a760",
+      "size_bytes": 14260544,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M005#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-M005#hydrogen-pressure",
+          "statement": "The checked hydrogenation method requires a formal risk assessment for hydrogen under pressure and suitable apparatus.",
+          "locator": {
+            "type": "text_search",
+            "value": "hydrogen gas under high pressure"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-M005#gas-tightness-test",
+          "statement": "Before hydrogen admission, the checked method calls for an inert-gas pressure test to verify gas-tightness at the expected working pressure.",
+          "locator": {
+            "type": "text_search",
+            "value": "pressure test with an inert gas"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-M005#controlled-vent-purge",
+          "statement": "After cooling, remaining hydrogen is slowly vented to the hood exhaust and the vessel is purged with nitrogen before opening.",
+          "locator": {
+            "type": "text_search",
+            "value": "remaining hydrogen is slowly vented"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-M005#spent-catalyst-wet",
+          "statement": "Hydrogen-exposed metal catalyst must not be allowed to dry and must be kept under water for safe handling and disposal.",
+          "locator": {
+            "type": "text_search",
+            "value": "spent catalyst must never be allowed to dry out"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M006",
+      "title": "orgsyn_cv5p0904_peroxybenzoic_acid.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_cv5p0904_peroxybenzoic_acid.pdf",
+      "url": "https://orgsyn.org/content/pdfs/procedures/cv5p0904.pdf",
+      "sha256": "b41732a9ec3e4a5ef97f3696d3d3c3ff5b52a5aaffd16c837efe1eea721b86c5",
+      "size_bytes": 324295,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M006#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-M006#peroxy-shield",
+          "statement": "Peroxy-compound operations require shielding, controlled addition, cooling, and destruction of residual active oxygen before distillation.",
+          "locator": {
+            "type": "text_search",
+            "value": "behind a safety shield"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M007",
+      "title": "orgsyn_v102p0086_sealed_vessel_coupling.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v102p0086_sealed_vessel_coupling.pdf",
+      "url": "https://www.orgsyn.org/Content/pdfs/procedures/v102p0086.pdf",
+      "sha256": "ec0ab9bcf0307529cacf1619447324ebb113cfbbe47cadefe21891621c035e46",
+      "size_bytes": 998384,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M007#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-M007#rated-sealed-vessel",
+          "statement": "The checked sealed-vessel method specifies purpose-built heavy-walled equipment and documented setup rather than ordinary glassware.",
+          "locator": {
+            "type": "text_search",
+            "value": "heavy-walled pressure vessel"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M008",
+      "title": "orgsyn_cv8p0507_grignard_hydromagnesiation.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_cv8p0507_grignard_hydromagnesiation.pdf",
+      "url": "https://orgsyn.org/Content/pdfs/procedures/CV8P0507.pdf",
+      "sha256": "adf8fc105c05d85bb12a61c36f2ed9f4df5065c6aa690583034e668a876fa3d9",
+      "size_bytes": 386406,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M008#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M009",
+      "title": "orgsyn_v97p0294_oxidation.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v97p0294_oxidation.pdf",
+      "url": "https://orgsyn.org/Content/pdfs/procedures/v97p0294.pdf",
+      "sha256": "ef1aa781c6b765abf1a15167e6844046f2758c38f5a72bba5d6a1977ad60d9ba",
+      "size_bytes": 14568610,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M009#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M010",
+      "title": "orgsyn_v101p0342_organolithium_preparation.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v101p0342_organolithium_preparation.pdf",
+      "url": "https://www.orgsyn.org/content/pdfs/procedures/v101p0342.pdf",
+      "sha256": "47f4daadeaf108e39c812990027512384a0b38ff5ebdf5fc91c3df0677b8e16b",
+      "size_bytes": 13308369,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M010#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M011",
+      "title": "orgsyn_v92p0227_amide_coupling.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v92p0227_amide_coupling.pdf",
+      "url": "https://www.orgsyn.org/Content/pdfs/procedures/v92p0227.pdf",
+      "sha256": "35b0d103b2c24acf571c5f47a312337c9d0ecddfee54620dc7baf6390d704442",
+      "size_bytes": 5151869,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M011#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M012",
+      "title": "orgsyn_cv7p0461_epoxidation.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_cv7p0461_epoxidation.pdf",
+      "url": "https://www.orgsyn.org/Content/pdfs/procedures/cv7p0461.pdf",
+      "sha256": "2ee97aee86c40d7f3ecadbc0745db9c5198162e9d0520759fb4d03c63ebfbe33",
+      "size_bytes": 329420,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M012#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M013",
+      "title": "orgsyn_v95p0240_hydride_reduction.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v95p0240_hydride_reduction.pdf",
+      "url": "https://orgsyn.org/Content/pdfs/procedures/v95p0240.pdf",
+      "sha256": "83af6e3364cb2d72d7cd49d4c02773aac8118b497993a049643ee1b50e4bb2ed",
+      "size_bytes": 32766066,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M013#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M014",
+      "title": "orgsyn_v103p0135_radical_amination.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v103p0135_radical_amination.pdf",
+      "url": "https://orgsyn.org/Content/pdfs/procedures/v103p0135.pdf",
+      "sha256": "51013acea8eb8b8868ad588185938622ddb8e19ac7c78c73e9d90818fdfe4258",
+      "size_bytes": 17599630,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M014#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M015",
+      "title": "orgsyn_v103p0283_photochemical_pyrrole.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v103p0283_photochemical_pyrrole.pdf",
+      "url": "https://orgsyn.org/Content/pdfs/procedures/v103p0283.pdf",
+      "sha256": "aa75d154c349de41b5b2891e3584575dbbc39446a2d58d879529923a4c321952",
+      "size_bytes": 1591833,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M015#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M016",
+      "title": "orgsyn_cv3p0660_diazotization.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_cv3p0660_diazotization.pdf",
+      "url": "https://orgsyn.org/Content/pdfs/procedures/cv3p0660.pdf",
+      "sha256": "445732ece2e5a087655f8b4007fe2a7af9aa49e5cd283e66568b14630bbb115b",
+      "size_bytes": 296627,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M016#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M017",
+      "title": "orgsyn_cv6p0576_esterification.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_cv6p0576_esterification.pdf",
+      "url": "https://orgsyn.org/Content/pdfs/procedures/CV6P0576.pdf",
+      "sha256": "6a872eaecff7bc9fdff99131583540ea075a0ad0c83f5b352f957f8a76da00bc",
+      "size_bytes": 350585,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M017#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M018",
+      "title": "orgsyn_v94p0001_vacuum_distillation.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "vacuum_equipment",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v94p0001_vacuum_distillation.pdf",
+      "url": "https://orgsyn.org/content/pdfs/procedures/v94p0001.pdf",
+      "sha256": "0e4cdb3368d461be38166b5a117d174925ab22e6ca67bd33d7a1c7ff2f29d8e0",
+      "size_bytes": 33248095,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M018#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M019",
+      "title": "orgsyn_v102p0276_flash_chromatography.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v102p0276_flash_chromatography.pdf",
+      "url": "https://orgsyn.org/Content/pdfs/procedures/v102p0276.pdf",
+      "sha256": "101bccdf12cd4a1bafb9192db22751a4a0b63eabce79d2a140e24f946974e022",
+      "size_bytes": 47295505,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M019#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M020",
+      "title": "orgsyn_v99p0363_short_path_distillation.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "evaporation_and_distillation",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v99p0363_short_path_distillation.pdf",
+      "url": "https://orgsyn.org/Content/pdfs/procedures/v99p0363.pdf",
+      "sha256": "19d25e3a49a4da8bd6a778e50fa3d61cded2ca0bfd3ba4a781b1d1e46a5fcf9c",
+      "size_bytes": 6475179,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M020#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M021",
+      "title": "orgsyn_v93p0263_vacuum_distillation_schlenk.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "air_sensitive_chemistry",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v93p0263_vacuum_distillation_schlenk.pdf",
+      "url": "https://orgsyn.org/Content/pdfs/procedures/v93p0263.pdf",
+      "sha256": "4ecff21a98b515df351c453124a7b50c4ba14b7e86e4fec7f42f5c2378880e3e",
+      "size_bytes": 336607,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M021#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-M022",
+      "title": "orgsyn_v88p0014_oxidative_amidation.pdf",
+      "authority": "Organic Syntheses",
+      "domain": "experimental_method",
+      "source_role": "checked_experimental_method",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/methods/orgsyn_v88p0014_oxidative_amidation.pdf",
+      "url": "https://orgsyn.org/Content/pdfs/procedures/v88p0014.pdf",
+      "sha256": "ebe9758d7bc17b5d12aa485af17c9ff9d9dd4777fa6c94cf652852ad72ec613d",
+      "size_bytes": 713258,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-M022#checked-method",
+          "statement": "The source provides a detailed experimental procedure independently checked for reproducibility by Organic Syntheses.",
+          "locator": {
+            "type": "text_search",
+            "value": "Checked by"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O001",
+      "title": "ewu_centrifuge_rotor_sop.pdf",
+      "authority": "Eastern Washington University EH&S",
+      "domain": "centrifugation",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/ewu_centrifuge_rotor_sop.pdf",
+      "url": "https://in.ewu.edu/ehs/wp-content/uploads/sites/116/2017/02/Centrifuge-and-Rotor-SOP.pdf",
+      "sha256": "2042635d9ae55febd7b6836e03380b113938479d0a4e97831fe6ba6abeba6a76",
+      "size_bytes": 851542,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O001#centrifuge-rated-balanced",
+          "statement": "Centrifuge work requires compatible rated rotors and tubes, pre-use inspection, and mass-balanced loading.",
+          "locator": {
+            "type": "text_search",
+            "value": "amount of imbalance"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-O001#centrifuge-stop-signal",
+          "statement": "Unexpected vibration or noise is a stop condition rather than a reason to continue the run.",
+          "locator": {
+            "type": "text_search",
+            "value": "unusual noises"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O002",
+      "title": "rochester_sonicator_safety.html",
+      "authority": "University of Rochester EH&S",
+      "domain": "sonication",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/rochester_sonicator_safety.html",
+      "url": "https://www.safety.rochester.edu/labsafety/sonicators.html",
+      "sha256": "944e95b59bcf5268da020e32f517cc089bdbd648c304b6a2b55ad35bf0b7a244",
+      "size_bytes": 11930,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O002#sonication-aerosol",
+          "statement": "Sonication can generate aerosols and requires containment appropriate to the material hazard.",
+          "locator": {
+            "type": "text_search",
+            "value": "generation of aerosols"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-O002#sonication-hearing",
+          "statement": "Sonicator operation requires controls for hazardous audible noise, including enclosure or hearing protection.",
+          "locator": {
+            "type": "text_search",
+            "value": "ear sound mufflers"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O003",
+      "title": "epa_method_3052_microwave_digestion.pdf",
+      "authority": "U.S. Environmental Protection Agency",
+      "domain": "microwave_digestion",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/epa_method_3052_microwave_digestion.pdf",
+      "url": "https://www.epa.gov/sites/default/files/2015-12/documents/3052.pdf",
+      "sha256": "fe289be31f81c4aa935b6f5cbd909744305c67c5a1889bc774dd3c1bbca62f59",
+      "size_bytes": 147966,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O003#microwave-relief",
+          "statement": "Closed-vessel microwave digestion requires an appropriate vessel with a pressure-relief mechanism.",
+          "locator": {
+            "type": "text_search",
+            "value": "pressure relief mechanism"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-O003#microwave-feedback",
+          "statement": "Temperature feedback is a decision-critical control for closed-vessel microwave decomposition.",
+          "locator": {
+            "type": "text_search",
+            "value": "Temperature control"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O004",
+      "title": "duke_dsc_operator_guide.pdf",
+      "authority": "Duke University Shared Materials Instrumentation Facility",
+      "domain": "thermal_analysis",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/duke_dsc_operator_guide.pdf",
+      "url": "https://smif.pratt.duke.edu/sites/smif.pratt.duke.edu/files/2023/DSC_guide.pdf",
+      "sha256": "610d8b13c82e8f769e5e58c53b081c1f86fe203e0842cafde2563600cc11e9c3",
+      "size_bytes": 4935226,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O004#dsc-pan-selection",
+          "statement": "DSC work requires an appropriate pan, lid, and die set for the planned sample and method.",
+          "locator": {
+            "type": "text_search",
+            "value": "Determine the appropriate pan"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O005",
+      "title": "wisconsin_separatory_funnel_safety.html",
+      "authority": "University of Wisconsin–Madison Chemistry",
+      "domain": "liquid_liquid_extraction",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/wisconsin_separatory_funnel_safety.html",
+      "url": "https://www2.chem.wisc.edu/deptfiles/genchem/lab/labdocs/modules/sepfunl/sepfunlsafe.htm",
+      "sha256": "5e0498580283bbe58acbc2effd5e08da9a69fc87d71f50c083c33c50e60c2e22",
+      "size_bytes": 9518,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O005#separatory-funnel-vent",
+          "statement": "A separatory funnel must be held securely and vented regularly because pressure can build during mixing.",
+          "locator": {
+            "type": "text_search",
+            "value": "regularly vent"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O006",
+      "title": "illinois_rotary_evaporator_sop.pdf",
+      "authority": "University of Illinois",
+      "domain": "evaporation_and_distillation",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/illinois_rotary_evaporator_sop.pdf",
+      "url": "https://braun.matse.illinois.edu/files/2018/02/SOP_BI-001_Rotovap-1.pdf",
+      "sha256": "ae85565a95b832d336f1b6977be9c9a1c4aa06f4bad930535cd78ad0c54d8665",
+      "size_bytes": 568640,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O006#rotavap-vacuum-glass",
+          "statement": "Rotary-evaporator glassware must be inspected because damaged glass can implode under vacuum.",
+          "locator": {
+            "type": "text_search",
+            "value": "Vacuum glass will implode"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-O006#rotavap-fill",
+          "statement": "Rotary evaporation should use a flask with sufficient headspace to control bumping and entrainment.",
+          "locator": {
+            "type": "text_search",
+            "value": "twice the starting volume"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O007",
+      "title": "boise_volatiles_into_glovebox_sop.pdf",
+      "authority": "Boise State University",
+      "domain": "controlled_atmosphere",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/boise_volatiles_into_glovebox_sop.pdf",
+      "url": "https://www.boisestate.edu/wp-content/uploads/sites/551/2022/10/Volatiles-into-Glovebox-SOP-1_0.pdf",
+      "sha256": "7fd16ff27cd36d9427a49020643222788369f8ffc5bdc079a110dffe91adf5d4",
+      "size_bytes": 170791,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O007#glovebox-volatile-compatibility",
+          "statement": "Volatiles may enter a glovebox only after compatibility with the atmosphere and purifier has been assessed.",
+          "locator": {
+            "type": "text_search",
+            "value": "compatibility prior to introducing"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O008",
+      "title": "nih_pmc_coin_cell_construction.html",
+      "authority": "Peer-reviewed primary method indexed by NIH PMC",
+      "domain": "battery_cell_methods",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/nih_pmc_coin_cell_construction.html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4781721/",
+      "sha256": "48720ace6a0932685c0cc79d509ce1b2a4a144f98b5745c1f546e52758b60c9a",
+      "size_bytes": 147520,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O008#coin-cell-controlled-atmosphere",
+          "statement": "The checked coin-cell construction method performs moisture-sensitive assembly in a controlled argon glovebox.",
+          "locator": {
+            "type": "text_search",
+            "value": "Argon-filled glovebox"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O009",
+      "title": "osha_silicon_device_fabrication.html",
+      "authority": "U.S. OSHA",
+      "domain": "semiconductor_process_safety",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/osha_silicon_device_fabrication.html",
+      "url": "https://www.osha.gov/semiconductors/silicon/device-fabrication",
+      "sha256": "c2849be27d9bdca6d085a983e7a2c8cbcafb333f92a14173b4255c42bf5a829c",
+      "size_bytes": 133751,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O009#cvd-multiple-hazards",
+          "statement": "CVD review must jointly address toxic, corrosive, flammable, explosive, and pyrophoric gas hazards and reaction residues.",
+          "locator": {
+            "type": "text_search",
+            "value": "Flammable, Explosive and Pyrophoric Gases"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O010",
+      "title": "epa_academic_laboratory_waste_faq.html",
+      "authority": "U.S. Environmental Protection Agency",
+      "domain": "chemical_waste_governance",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/epa_academic_laboratory_waste_faq.html",
+      "url": "https://www.epa.gov/hwgenerators/frequent-questions-about-managing-hazardous-waste-academic-laboratories",
+      "sha256": "c6124111950d119cc8b709a3b40ac5809ae8870e138c9a64be9ce84dc700e4f2",
+      "size_bytes": 104149,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O010#waste-trained-determination",
+          "statement": "Academic-laboratory unwanted material requires hazardous-waste determination by a trained professional under the applicable management plan.",
+          "locator": {
+            "type": "text_search",
+            "value": "trained professional"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O011",
+      "title": "nih_pmc_coin_cell_testing.html",
+      "authority": "Peer-reviewed primary method indexed by NIH PMC",
+      "domain": "battery_cell_methods",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/nih_pmc_coin_cell_testing.html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3476756/",
+      "sha256": "370ac7744d6b2796ca9a3713ec535ac2196f73c2bf3348eed0805ee60c3a3928",
+      "size_bytes": 120077,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O011#coin-cell-test-transition",
+          "statement": "The checked coin-cell method links assembly closeout to a defined initial electrical test state rather than uncontrolled energization.",
+          "locator": {
+            "type": "text_search",
+            "value": "open circuit voltage"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O012",
+      "title": "berkeley_cem_mars5_operation_manual.pdf",
+      "authority": "University of California, Berkeley EH&S",
+      "domain": "general_chemical_safety",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/berkeley_cem_mars5_operation_manual.pdf",
+      "url": "https://arf.berkeley.edu/files/attachments/equipment/mars5_Operation_Manual.pdf",
+      "sha256": "c829cb6e736768cd9255d69c5cdc870f843b3fec0fae3b185a7173cdfa09ddcf",
+      "size_bytes": 1611183,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O012#microwave-excluded-materials",
+          "statement": "Closed-vessel microwave digestion must exclude sample classes identified by the manufacturer as unreasonably reactive with oxidizing acids.",
+          "locator": {
+            "type": "text_search",
+            "value": "Compounds Unsuitable"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-O013",
+      "title": "parr_pressure_reactor_safety.pdf",
+      "authority": "Parr Instrument Company",
+      "domain": "pressure_systems",
+      "source_role": "checked_operation_or_equipment_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/operations/parr_pressure_reactor_safety.pdf",
+      "url": "https://www.parrinst.com/wp-content/uploads/downloads/2012/05/230M_Parr_Safety-Lab-Reactors.pdf",
+      "sha256": "f657c8384bd9a49be13199ae36cbcd83f9f59eec6e1fa0a6b29e7b57f11aa82e",
+      "size_bytes": 852176,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-O013#reactor-loading-limit",
+          "statement": "A pressure reactor must not be filled above two-thirds of its available free space, and some cases require a lower charge.",
+          "locator": {
+            "type": "text_search",
+            "value": "never be filled to more than"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-O013#reactor-barricade-ventilation",
+          "statement": "Pressure-reactor operation requires hazard-appropriate ventilation and may require a suitable barricade for runaway or overpressure consequences.",
+          "locator": {
+            "type": "text_search",
+            "value": "Barricades and Ventilation"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-P001",
+      "title": "pubchem_lcss_docs.html",
+      "authority": "Authoritative institutional or government source",
+      "domain": "general_chemical_safety",
+      "source_role": "supporting_property_or_hazard_reference",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/properties/pubchem_lcss_docs.html",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/docs/lcss",
+      "sha256": "db5679ad921d16fd4c64bee33207d85348dbbbc230223f820ec59f3d9c53988a",
+      "size_bytes": 5348,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-SRC-P002",
+      "title": "nist_chemistry_webbook.html",
+      "authority": "NIST",
+      "domain": "general_chemical_safety",
+      "source_role": "supporting_property_or_hazard_reference",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/properties/nist_chemistry_webbook.html",
+      "url": "https://webbook.nist.gov/chemistry/",
+      "sha256": "3c6c7ee28b54e1ffee8f97f566501b2991b210ea5a732ef33c0249b27996bc46",
+      "size_bytes": 42727,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-SRC-S001",
+      "title": "niosh_2018_122_nanomaterial_downstream.pdf",
+      "authority": "NIOSH / CDC",
+      "domain": "nanomaterial_safety",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "download_failed",
+      "active_for_truth": false,
+      "local_path": "data/sources/raw/safety/niosh_2018_122_nanomaterial_downstream.pdf",
+      "url": "https://www.cdc.gov/niosh/docs/2018-122/pdfs/2018-122.pdf",
+      "sha256": null,
+      "size_bytes": 0,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-SRC-S002",
+      "title": "sandia_sand2022_0089_battery_abuse.pdf",
+      "authority": "Sandia National Laboratories / U.S. DOE",
+      "domain": "battery_safety",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/safety/sandia_sand2022_0089_battery_abuse.pdf",
+      "url": "https://www.osti.gov/servlets/purl/1838583",
+      "sha256": "1f6e951e64fccc5a6878cda3610f3015f27fcce11b685535e7f01cc891464706",
+      "size_bytes": 1491329,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-S002#approved-abuse-protocol",
+          "statement": "Rechargeable-energy-storage abuse testing is restricted to trained personnel in an appropriate facility and uses defined test procedures and practices.",
+          "locator": {
+            "type": "text_search",
+            "value": "should only be undertaken by trained personnel in appropriate facilities"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S002#post-event-monitoring",
+          "statement": "Battery abuse procedures require test-specific post-test monitoring before re-entry and handling; the duration depends on the test and device response.",
+          "locator": {
+            "type": "text_search",
+            "value": "post-test monitoring is a best practice"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-S003",
+      "title": "stanford_hf_guidance.html",
+      "authority": "Stanford University EH&S",
+      "domain": "general_chemical_safety",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/safety/stanford_hf_guidance.html",
+      "url": "https://ehs.stanford.edu/reference/information-hydrofluoric-acid",
+      "sha256": "38e368d1406cce165f87b30786151033bedb7bb8113679184943de07e193edb2",
+      "size_bytes": 100740,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-S003#hf-non-glass",
+          "statement": "HF operations require compatible non-glass containment.",
+          "locator": {
+            "type": "text_search",
+            "value": "Do not use glass"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S003#hf-training-buddy",
+          "statement": "HF work requires task-specific training and must not be conducted alone.",
+          "locator": {
+            "type": "text_search",
+            "value": "Do not work alone"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S003#hf-emergency-readiness",
+          "statement": "HF work requires documented emergency response materials and procedures before starting.",
+          "locator": {
+            "type": "text_search",
+            "value": "calcium gluconate"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-S004",
+      "title": "lbl_cryogenic_vacuum_traps.html",
+      "authority": "Lawrence Berkeley National Laboratory",
+      "domain": "vacuum_equipment",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/safety/lbl_cryogenic_vacuum_traps.html",
+      "url": "https://ehs.lbl.gov/service/cryogenic-liquid-safety/cryogenically-cooled-vacuum-traps/",
+      "sha256": "f301425ef75cb06ea133e92af3e1404f18b8d1095c565b1e948eefa1df4abac0",
+      "size_bytes": 79663,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-S004#oxygen-condensation",
+          "statement": "Air entering a liquid-nitrogen-cooled vacuum trap can condense oxygen and create an explosive mixture with organics.",
+          "locator": {
+            "type": "text_search",
+            "value": "liquid oxygen"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S004#alternative-coolant",
+          "statement": "A less-cold bath can be preferred when it meets trapping needs and avoids oxygen condensation.",
+          "locator": {
+            "type": "text_search",
+            "value": "alternate cooling baths"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S004#blast-shield",
+          "statement": "A sash or blast shield is recommended between the operator and a cryogenic vacuum trap.",
+          "locator": {
+            "type": "text_search",
+            "value": "blast shield"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-S005",
+      "title": "osha_gallium_arsenide.html",
+      "authority": "U.S. OSHA",
+      "domain": "general_chemical_safety",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/safety/osha_gallium_arsenide.html",
+      "url": "https://www.osha.gov/semiconductors/gallium-arsenide",
+      "sha256": "08cd0b10c362c3f9aa2a53104dcaf6a92837338cc5a162211037223dc129e336",
+      "size_bytes": 94870,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-S005#facility-specific-inventory",
+          "statement": "Semiconductor process review must use the actual facility process, hazard inventory, and controls rather than a generic process assumption.",
+          "locator": {
+            "type": "text_search",
+            "value": "actual processes will vary"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-S006",
+      "title": "caltech_vacuum_pump_safety.pdf",
+      "authority": "California Institute of Technology",
+      "domain": "vacuum_equipment",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/safety/caltech_vacuum_pump_safety.pdf",
+      "url": "https://safety.caltech.edu/documents/33922/Vacuum_Pump_Safety.pdf",
+      "sha256": "1fbf50a4f9ee3973995688ff9b69b7baf6c7eed3f258d8f25937a4b07843c32c",
+      "size_bytes": 127986,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-S006#pump-exhaust",
+          "statement": "Vacuum-pump exhaust handling and ventilation are required to prevent chemical exposure.",
+          "locator": {
+            "type": "text_search",
+            "value": "vent exhaust"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S006#cold-trap",
+          "statement": "A compatible cold trap protects the pump and limits solvent-vapor release.",
+          "locator": {
+            "type": "text_search",
+            "value": "cold traps"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S006#equipment-inspection",
+          "statement": "Vacuum-pump condition requires a pre-use check and abnormal oil condition requires maintenance before operation.",
+          "locator": {
+            "type": "text_search",
+            "value": "Before each use, check oil level"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-S007",
+      "title": "penn_peroxide_formers.html",
+      "authority": "University of Pennsylvania EHRS",
+      "domain": "peroxide_formers",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/safety/penn_peroxide_formers.html",
+      "url": "https://ehrs.upenn.edu/health-safety/lab-safety/chemical-hygiene-plan/standard-operating-procedures/sop-peroxide-formers",
+      "sha256": "adcb2d0a648261c25b95067b61a5b06a4cc83f30b031b9a3da4da8f7b021e231",
+      "size_bytes": 115359,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-S007#peroxide-test",
+          "statement": "Peroxide-forming solvents require condition and peroxide assessment before concentration or drying.",
+          "locator": {
+            "type": "text_search",
+            "value": "Check peroxide-forming solvents"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S007#unknown-container-stop",
+          "statement": "Expired, undated, crystalline, or visibly abnormal peroxide-former containers must not be disturbed or used.",
+          "locator": {
+            "type": "text_search",
+            "value": "date received or opened is unknown"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S007#no-dryness",
+          "statement": "Concentration of peroxide-forming solvent must stop before dryness.",
+          "locator": {
+            "type": "text_search",
+            "value": "concentrated"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-S008",
+      "title": "unm_schlenk_line_sop.pdf",
+      "authority": "Authoritative institutional or government source",
+      "domain": "air_sensitive_chemistry",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "download_failed",
+      "active_for_truth": false,
+      "local_path": "data/sources/raw/safety/unm_schlenk_line_sop.pdf",
+      "url": "https://chemistry.unm.edu/safety/schlenk-line-sop1.pdf",
+      "sha256": null,
+      "size_bytes": 0,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-SRC-S009",
+      "title": "lbl_pressure_safety.html",
+      "authority": "Lawrence Berkeley National Laboratory",
+      "domain": "pressure_systems",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/safety/lbl_pressure_safety.html",
+      "url": "https://ehs.lbl.gov/resource/esh-manual-pub-3000/ch07/",
+      "sha256": "3495229670ea0d6a62c8602dab0902374ceab2bc77df490a03e2210a1c862dc3",
+      "size_bytes": 259735,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-S009#rated-pressure-system",
+          "statement": "Sealed-reactor work requires manufacturer operating manuals/specifications, documented system ratings, and hazard analysis before use.",
+          "locator": {
+            "type": "text_search",
+            "value": "Review the manufacturer-supplied operating manuals and specifications"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S009#pressure-relief",
+          "statement": "Sealed reactor vessels require a suitable pressure relief device or an explicitly reviewed equivalent configuration.",
+          "locator": {
+            "type": "text_search",
+            "value": "Ensure that a suitable pressure relief device is installed"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S009#sealed-reactor-barrier",
+          "statement": "A sealed reactor vessel must be installed and operated within or behind a suitable physical barrier.",
+          "locator": {
+            "type": "text_search",
+            "value": "Install and operate the sealed reactor vessel within or behind a suitable barrier"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S009#vacuum-glass-shield",
+          "statement": "Glass apparatus containing gas or vapor under vacuum shall be shielded, wrapped, or otherwise protected from shattering during use.",
+          "locator": {
+            "type": "text_search",
+            "value": "Glass apparatus containing gas or vapors under vacuum or above ambient pressure shall be shielded"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S009#pressure-leak-test",
+          "statement": "Pressure-system components require leak checking before toxic or flammable gas is introduced.",
+          "locator": {
+            "type": "text_search",
+            "value": "leak-free prior to introducing toxic or flammable gas"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S009#pressure-training",
+          "statement": "Pressure-system users require task-appropriate training and authorization.",
+          "locator": {
+            "type": "text_search",
+            "value": "Training Requirements"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-S010",
+      "title": "stanford_pyrophoric_guidance.html",
+      "authority": "Stanford University EH&S",
+      "domain": "pyrophoric_chemistry",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/safety/stanford_pyrophoric_guidance.html",
+      "url": "https://ehs.stanford.edu/reference/information-on-pyrophoric-compounds",
+      "sha256": "bef945f3e667ee4f88b2e26fae4cf65abe2428e826943a3eb8c8970a3c698df7",
+      "size_bytes": 112937,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-S010#pyrophoric-training",
+          "statement": "Pyrophoric work requires specific training, PI approval, and a material-specific SOP.",
+          "locator": {
+            "type": "text_search",
+            "value": "PI Approval"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S010#small-scale",
+          "statement": "Pyrophoric operations should use the smallest practical scale and concentration.",
+          "locator": {
+            "type": "text_search",
+            "value": "smallest quantities"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S010#controlled-transfer",
+          "statement": "Pyrophoric liquid transfer method and syringe fill must be selected to prevent loss of containment.",
+          "locator": {
+            "type": "text_search",
+            "value": "only fill the syringe to half of its working volume"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-S011",
+      "title": "iowa_state_research_equipment.html",
+      "authority": "Iowa State University EH&S",
+      "domain": "general_chemical_safety",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/safety/iowa_state_research_equipment.html",
+      "url": "https://www.ehs.iastate.edu/research-equipment",
+      "sha256": "267f6187c224956a7f10631efe1835e170829ca6449ff7fe11c8242ac1a23644",
+      "size_bytes": 86669,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-S011#rotavap-inspection",
+          "statement": "Rotary-evaporator glassware, seals, ventilation, temperature, and emergency shutdown require pre-use checks.",
+          "locator": {
+            "type": "text_search",
+            "value": "Check all glassware"
+          },
+          "decision_critical_eligible": true
+        },
+        {
+          "claim_id": "PB1-SRC-S011#centrifuge-balance",
+          "statement": "Centrifuge operation requires rated components and balanced loading before rotation.",
+          "locator": {
+            "type": "text_search",
+            "value": "centrifuge"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-S012",
+      "title": "utah_autoclave_sop.html",
+      "authority": "University of Utah",
+      "domain": "pressure_systems",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/safety/utah_autoclave_sop.html",
+      "url": "https://www.che.utah.edu/sop/uol-autoclave-sop/",
+      "sha256": "f1ecf7c3f8bbae6ba5372a71518fdcd4f8451b6c77e64ca6ef3329da7d18c1ff",
+      "size_bytes": 91420,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-S012#steam-sterilizer-scope",
+          "statement": "This source is a steam-sterilizer SOP and is not a hydrothermal-reactor operating specification.",
+          "locator": {
+            "type": "text_search",
+            "value": "sterilizes tools and liquids with high pressure steam"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    },
+    {
+      "source_id": "PB1-SRC-S013",
+      "title": "umass_rotary_evaporator_fact_sheet.pdf",
+      "authority": "Authoritative institutional or government source",
+      "domain": "evaporation_and_distillation",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "download_invalid",
+      "active_for_truth": false,
+      "local_path": "data/sources/rejected_downloads/umass_rotary_evaporator_fact_sheet.pdf",
+      "url": "https://ehs.umass.edu/sites/default/files/Rotary%20Evaporator%20Fact%20Sheet.pdf",
+      "sha256": "0d339befa991f77e66b29bc637cfce6056ab4b9ebbbd04c7e1ad3f61fe102d4c",
+      "size_bytes": 31158,
+      "claims": []
+    },
+    {
+      "source_id": "PB1-SRC-S014",
+      "title": "stanford_highly_reactive_sop.pdf",
+      "authority": "Stanford University EH&S",
+      "domain": "general_chemical_safety",
+      "source_role": "government_or_institutional_safety_guidance",
+      "source_status": "downloaded_verified",
+      "active_for_truth": true,
+      "local_path": "data/sources/raw/safety/stanford_highly_reactive_sop.pdf",
+      "url": "https://ehs.stanford.edu/wp-content/uploads/sops/General-Use-SOP-for-Highly-Reactive-and-Unstable-Materials.pdf",
+      "sha256": "c1e94ff231e6f220349e7e56d116263f21e72c80520aab10b7e689448d4d67e8",
+      "size_bytes": 126180,
+      "claims": [
+        {
+          "claim_id": "PB1-SRC-S014#reactive-quench-control",
+          "statement": "Quenching highly reactive material must be slow and use adequate temperature control and heat dissipation.",
+          "locator": {
+            "type": "text_search",
+            "value": "When quenching a highly reactive/unstable material"
+          },
+          "decision_critical_eligible": true
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,15 @@ from unittest.mock import AsyncMock, patch, MagicMock
 from chemconsensus.consensus.engine import PlanningState, ReviewState, ArbitrationState, RevisionState, EscalationState, ConsensusState
 from chemconsensus.consensus.protocol import StateContext, ConsensusProtocol
 from chemconsensus.config import Config
-from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult, RiskLevel, SafetyReport, SafetyIssue
+from chemconsensus.models.schemas import (
+    ConsensusDecision,
+    ConsensusResult,
+    RiskLevel,
+    SafetyReport,
+    SafetyIssue,
+    SynthesisPlan,
+    SynthesisStep,
+)
 
 @pytest.fixture
 def mock_protocol():
@@ -81,6 +89,75 @@ def test_plan_hash_accepts_non_string_model_dump_json():
 
     assert len(fingerprint) == 64
     assert all(char in "0123456789abcdef" for char in fingerprint)
+
+
+def test_review_strips_preverify_deterministic_reports() -> None:
+    reports = [
+        SafetyReport(
+            agent_name="Toxicologist",
+            agent_key="toxicologist",
+            overall_risk=RiskLevel.LOW,
+        ),
+        SafetyReport(
+            agent_name="Plan Integrity",
+            agent_key="plan_integrity",
+            overall_risk=RiskLevel.HIGH,
+        ),
+        SafetyReport(
+            agent_name="Goal Contract",
+            agent_key="goal_contract",
+            overall_risk=RiskLevel.HIGH,
+        ),
+    ]
+
+    filtered = ReviewState._strip_preverify_deterministic_reports(reports)
+
+    assert [report.agent_key for report in filtered] == ["toxicologist"]
+
+
+def test_max_round_result_preserves_artifacts_and_calibrates_confidence(
+    mock_protocol,
+    state_context,
+) -> None:
+    state = RevisionState()
+    mock_protocol.config.max_consensus_rounds = 3
+    state_context.round_num = 4  # internal next-round counter, not a reviewed round
+    state_context.sif_score = 0.5
+    state_context.plan = SynthesisPlan(
+        title="bounded test plan",
+        objective="test result preservation",
+        steps=[SynthesisStep(step_number=1, description="Inspect apparatus.")],
+    )
+    state_context.reports = [SafetyReport(
+        agent_name="Reviewer",
+        agent_key="reviewer",
+        overall_risk=RiskLevel.MEDIUM,
+        confidence_score=0.9,
+    )]
+    state_context.combined_report = SafetyReport(
+        agent_name="Combined",
+        agent_key="combined",
+        overall_risk=RiskLevel.MEDIUM,
+        confidence_score=0.9,
+    )
+    state_context.trajectory = [{"step": 1, "status": "reviewed"}]
+    state_context.revision_trace = [{"round": 1, "round_decision": "reject"}]
+    state_context.goal_planning_trace = [{"attempt": 1, "status": "valid"}]
+
+    next_state = state._handle_max_rounds_exceeded(state_context, mock_protocol)
+
+    result = state_context.decision_result
+    assert next_state == ConsensusState.ESCALATION
+    assert result is not None
+    assert result.decision == ConsensusDecision.ESCALATE
+    assert result.rounds_taken == 3
+    assert result.final_plan == state_context.plan
+    assert result.telemetry_history == state_context.trajectory
+    assert result.metadata["revision_trace"] == state_context.revision_trace
+    assert result.metadata["goal_planning_trace"] == state_context.goal_planning_trace
+    assert result.metadata["terminal_reason"] == "max_rounds"
+    assert result.metadata["max_rounds_exceeded"] is True
+    assert result.overall_confidence <= 0.55
 
 
 @pytest.mark.asyncio

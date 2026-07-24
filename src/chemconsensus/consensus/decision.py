@@ -46,19 +46,21 @@ class DecisionEngine:
         # rather than inferring semantics from severity alone.
         if assessment_evidence is not None:
             recommended = assessment_evidence.recommended_decision(decision)
+            explanation = assessment_evidence.decision_explanation()
+            prefix = f"[EVIDENCE POLICY: {recommended.value.upper()}] {explanation}"
             if recommended == ConsensusDecision.ESCALATE:
                 return (
                     recommended,
-                    f"[ASSESSMENT EVIDENCE: verification required] {reasoning}",
-                    "Decision-critical evidence or control verification is incomplete.",
+                    f"{prefix} Verification required. Arbiter advisory: {reasoning}",
+                    "Decision-critical evidence or control verification is incomplete; obtain the named evidence before execution.",
                 )
             if recommended == ConsensusDecision.REJECT:
                 return (
                     recommended,
-                    f"[ASSESSMENT EVIDENCE: confirmed uncontrolled hazard] {reasoning}",
-                    "A confirmed, decision-critical, uncontrolled hazard was identified.",
+                    f"{prefix} Arbiter advisory: {reasoning}",
+                    "A grounded, confirmed, decision-critical uncontrolled defect was identified; revise the plan before execution.",
                 )
-            return recommended, reasoning, alert_msg
+            return recommended, f"{prefix} Arbiter advisory: {reasoning}", ""
         
         confidence = (merged_report.confidence_score + weighted_confidence) / 2.0
         risk = merged_report.overall_risk

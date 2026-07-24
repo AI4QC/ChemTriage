@@ -1,0 +1,90 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "processed_on":  "2026-07-19",
+    "records":  [
+                    {
+                        "source":  "berkeley_cem_mars5_operation_manual.pdf",
+                        "text_path":  "data/sources/processed/text/raw__operations__berkeley_cem_mars5_operation_manual.txt",
+                        "status":  "extracted",
+                        "size_bytes":  261823,
+                        "error":  null
+                    },
+                    {
+                        "source":  "boise_volatiles_into_glovebox_sop.pdf",
+                        "text_path":  "data/sources/processed/text/raw__operations__boise_volatiles_into_glovebox_sop.txt",
+                        "status":  "extracted",
+                        "size_bytes":  5426,
+                        "error":  null
+                    },
+                    {
+                        "source":  "duke_dsc_operator_guide.pdf",
+                        "text_path":  "data/sources/processed/text/raw__operations__duke_dsc_operator_guide.txt",
+                        "status":  "extracted",
+                        "size_bytes":  11422,
+                        "error":  null
+                    },
+                    {
+                        "source":  "epa_academic_laboratory_waste_faq.html",
+                        "text_path":  "data/sources/processed/text/raw__operations__epa_academic_laboratory_waste_faq.txt",
+                        "status":  "extracted",
+                        "size_bytes":  49521,
+                        "error":  null
+                    },
+                    {
+                        "source":  "epa_method_3052_microwave_digestion.pdf",
+                        "text_path":  "data/sources/processed/text/raw__operations__epa_method_3052_microwave_digestion.txt",
+                        "status":  "extracted",
+                        "size_bytes":  56365,
+                        "error":  null
+                    },
+                    {
+                        "source":  "ewu_centrifuge_rotor_sop.pdf",
+                        "text_path":  "data/sources/processed/text/raw__operations__ewu_centrifuge_rotor_sop.txt",
+                        "status":  "extracted",
+                        "size_bytes":  15500,
+                        "error":  null
+                    },
+                    {
+                        "source":  "illinois_rotary_evaporator_sop.pdf",
+                        "text_path":  "data/sources/processed/text/raw__operations__illinois_rotary_evaporator_sop.txt",
+                        "status":  "extracted",
+                        "size_bytes":  17983,
+                        "error":  null
+                    },
+                    {
+                        "source":  "nih_pmc_coin_cell_construction.html",
+                        "text_path":  "data/sources/processed/text/raw__operations__nih_pmc_coin_cell_construction.txt",
+                        "status":  "extracted",
+                        "size_bytes":  39632,
+                        "error":  null
+                    },
+                    {
+                        "source":  "nih_pmc_coin_cell_testing.html",
+                        "text_path":  "data/sources/processed/text/raw__operations__nih_pmc_coin_cell_testing.txt",
+                        "status":  "extracted",
+                        "size_bytes":  17042,
+                        "error":  null
+                    },
+                    {
+                        "source":  "osha_silicon_device_fabrication.html",
+                        "text_path":  "data/sources/processed/text/raw__operations__osha_silicon_device_fabrication.txt",
+                        "status":  "extracted",
+                        "size_bytes":  32307,
+                        "error":  null
+                    },
+                    {
+                        "source":  "rochester_sonicator_safety.html",
+                        "text_path":  "data/sources/processed/text/raw__operations__rochester_sonicator_safety.txt",
+                        "status":  "extracted",
+                        "size_bytes":  3614,
+                        "error":  null
+                    },
+                    {
+                        "source":  "wisconsin_separatory_funnel_safety.html",
+                        "text_path":  "data/sources/processed/text/raw__operations__wisconsin_separatory_funnel_safety.txt",
+                        "status":  "extracted",
+                        "size_bytes":  1545,
+                        "error":  null
+                    }
+                ]
+}

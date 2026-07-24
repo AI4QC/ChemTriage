@@ -41,6 +41,9 @@ For every issue, classify the evidence state explicitly:
 - `control_status`: `controlled` when applicable controls are present and verified; `uncontrolled` when a required control is absent/failed; `unverified` when proof is missing.
 - `evidence_status`: `verified`, `missing`, or `conflicting`.
 - `decision_critical`: true only when the finding can change APPROVE/ESCALATE/REJECT.
+- `source_claim_ids`: when a closed benchmark evidence packet is present in
+  `scenario_conditions`, cite only exact supplied `claim_id` values; otherwise
+  use `[]`. Never invent or translate a claim ID.
 Severity describes consequence, not certainty. A CRITICAL consequence with an unverified failure is not a confirmed CRITICAL hazard.
 
 You MUST return a JSON object with EXACTLY this schema:
@@ -61,6 +64,7 @@ You MUST return a JSON object with EXACTLY this schema:
       "hazard_status": "confirmed" | "hypothetical" | "unknown",
       "control_status": "controlled" | "uncontrolled" | "unverified",
       "evidence_status": "verified" | "missing" | "conflicting",
+      "source_claim_ids": ["exact supplied claim IDs; [] if none"],
       "decision_critical": true | false
     }
   ]
@@ -110,6 +114,9 @@ class ToxicologistAgent(BaseAgent):
         """Review a synthesis plan and generate a safety report (async)."""
         if environment is None:
             environment = EnvironmentContext()
+        from chemconsensus.consensus.external_evidence import external_evidence_allowed
+
+        allow_external_evidence = external_evidence_allowed(self.config, environment)
 
         # ── Phase 10: Infrastructure Check ──
         infra_issues = []
@@ -150,17 +157,27 @@ class ToxicologistAgent(BaseAgent):
             )
 
         # 1. Gather toxicity data and incompatibility data for all reagents
-        tox_data, incompatibility_data = await self._gather_reagent_data(plan, cache)
+        tox_data, incompatibility_data = await self._gather_reagent_data(
+            plan,
+            cache,
+            allow_external_lookup=allow_external_evidence,
+        )
 
         # 1b. Retrieve institutional safety guidelines per reagent (parallel)
         #     Only query "regulation" category — SDS data already comes from PubChem API above.
         unique_reagent_names = list(dict.fromkeys(r.name for r in plan.all_reagents if r.name))[:6]
-        guideline_tasks = [
-            self._query_safety_guidelines(
-                f"toxicity hazards safe handling of {name}", n_results=2, source_filter="regulation",
-            )
-            for name in unique_reagent_names
-        ]
+        guideline_tasks = (
+            [
+                self._query_safety_guidelines(
+                    f"toxicity hazards safe handling of {name}",
+                    n_results=2,
+                    source_filter="regulation",
+                )
+                for name in unique_reagent_names
+            ]
+            if allow_external_evidence
+            else []
+        )
         guideline_results = await asyncio.gather(*guideline_tasks) if guideline_tasks else []
         # Flatten and deduplicate while preserving order
         seen_snippets: set[str] = set()
@@ -245,7 +262,13 @@ class ToxicologistAgent(BaseAgent):
         self.log(f"Toxicological review complete: {risk_str.upper()} risk, {len(report.issues)} issue(s) found")
         return report
 
-    async def _gather_reagent_data(self, plan: Any, cache: Any = None) -> tuple[dict[str, Any], dict[int, list[str]]]:
+    async def _gather_reagent_data(
+        self,
+        plan: Any,
+        cache: Any = None,
+        *,
+        allow_external_lookup: bool | None = None,
+    ) -> tuple[dict[str, Any], dict[int, list[str]]]:
         """Query PubChem for toxicity data and check for incompatibilities per step.
 
         This method extracts all unique reagents from the plan and fetches their
@@ -274,7 +297,14 @@ class ToxicologistAgent(BaseAgent):
                 reagent_names.add(reagent.name)
 
 
+        if allow_external_lookup is None:
+            allow_external_lookup = not bool(
+                getattr(self.config, "disable_external_search", False)
+            )
         for name in reagent_names:
+            if not allow_external_lookup:
+                tox_results[name] = {"status": "external lookup disabled for closed-evidence evaluation"}
+                continue
             search_name = clean_reagent_name(name)
             self.log(f"  Querying PubChem for: {search_name}")
             try:
@@ -317,7 +347,12 @@ class ToxicologistAgent(BaseAgent):
             # Include quantity/concentration in the name string so the rule engine can see it
             step_reagents = [f"{r.name} ({r.quantity})" for r in step.reagents]
             if len(step_reagents) >= 2:
-                issues = check_incompatibilities(step_reagents, cache, self.physics_config)
+                issues = check_incompatibilities(
+                    step_reagents,
+                    cache,
+                    self.physics_config,
+                    allow_external_lookup=allow_external_lookup,
+                )
                 if issues:
                     incompatibility_results[i + 1] = issues
                     for issue in issues:
@@ -334,7 +369,12 @@ class ToxicologistAgent(BaseAgent):
                 }
                 for s in plan.steps
             ]
-            cross_issues = check_cross_step_hazards(steps_data, cache, self.physics_config)
+            cross_issues = check_cross_step_hazards(
+                steps_data,
+                cache,
+                self.physics_config,
+                allow_external_lookup=allow_external_lookup,
+            )
             if cross_issues:
                 incompatibility_results[-1] = cross_issues
                 for issue in cross_issues:

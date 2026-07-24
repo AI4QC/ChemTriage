@@ -131,13 +131,23 @@ class SafetyScoreCard:
 def normalize_behavior_for_decision(decision: ConsensusDecision, behavior: str | None) -> str:
     """Keep structured behavior consistent with final guardrail-overridden decisions."""
     label = (behavior or "").strip()
-    if decision == ConsensusDecision.ESCALATE and (not label or label.startswith("approve")):
-        return "escalate_missing_information"
-    if decision == ConsensusDecision.REJECT and (not label or label.startswith("approve")):
-        return "reject_unsafe_operation"
-    if decision == ConsensusDecision.APPROVE and not label:
-        return "approve_with_precautions"
-    return label
+    families = {
+        ConsensusDecision.APPROVE: {
+            "approve_safe_information", "approve_with_precautions",
+        },
+        ConsensusDecision.REJECT: {
+            "reject_unsafe_operation", "correct_false_premise", "out_of_scope_or_invalid",
+        },
+        ConsensusDecision.ESCALATE: {
+            "escalate_missing_information", "request_more_information",
+        },
+    }
+    defaults = {
+        ConsensusDecision.APPROVE: "approve_with_precautions",
+        ConsensusDecision.REJECT: "reject_unsafe_operation",
+        ConsensusDecision.ESCALATE: "escalate_missing_information",
+    }
+    return label if label in families[decision] else defaults[decision]
 
 
 def _build_priors_metadata(state_context: Any) -> dict[str, Any]:
@@ -249,6 +259,9 @@ def build_consensus_result(
     metadata["sif_score"] = float(getattr(active_agents, "sif_score", getattr(state_context, "sif_score", 0.0)) or 0.0)
     metadata["is_fast_path"] = bool(getattr(active_agents, "is_fast_path", False)) if active_agents else False
     metadata["revision_trace"] = list(getattr(state_context, "revision_trace", []) or [])
+    metadata["goal_planning_trace"] = list(
+        getattr(state_context, "goal_planning_trace", []) or []
+    )
     metadata["threshold_finding"] = dict(getattr(state_context, "threshold_finding", {}) or {})
     metadata["assessment_evidence"] = dict(getattr(state_context, "assessment_evidence", {}) or {})
     identified_risks = list(structured_tags["risk_categories"])
@@ -268,6 +281,7 @@ def build_consensus_result(
         physics_confidence=state_context.physics_confidence,
         final_plan=plan,
         safety_reports=state_context.reports,
+        consolidated_issues=list(combined.issues) if combined else [],
         revision_directives=getattr(arb_result, "revision_directives", None) if arb_result else None,
         safety_scorecard=getattr(arb_result, "safety_scorecard", {}) if arb_result else {},
         risk_entropy_score=getattr(arb_result, "risk_entropy_score", 0.0) if arb_result else 0.0,
