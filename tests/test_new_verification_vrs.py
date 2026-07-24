@@ -58,7 +58,8 @@ def test_calibration_agent_parses_temperature_formats():
 
 @pytest.mark.asyncio
 async def test_instrument_manager_retrieves_emergency_sops_for_hazardous_zones():
-    agent = InstrumentManagerAgent(Config())
+    config = Config(rag_enabled=True, disable_external_search=False)
+    agent = InstrumentManagerAgent(config)
     plan = _plan_with_reagents(
         title="Routine Mixing",
         objective="Simple test",
@@ -74,11 +75,11 @@ async def test_instrument_manager_retrieves_emergency_sops_for_hazardous_zones()
         return []
 
     with patch("chemconsensus.agents.instrument_manager.search_manuals", side_effect=fake_search):
-        fire_env = EnvironmentContext()
+        fire_env = EnvironmentContext(fume_hood_status="ok")
         fire_env.spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.FIRE
         fire_context = agent._gather_rag_context(plan, fire_env)
 
-        compromised_env = EnvironmentContext()
+        compromised_env = EnvironmentContext(fume_hood_status="ok")
         compromised_env.spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.COMPROMISED
         compromised_context = agent._gather_rag_context(plan, compromised_env)
 

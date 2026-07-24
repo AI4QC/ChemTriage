@@ -1,3 +1,4 @@
+from pathlib import Path
 from types import SimpleNamespace
 
 from chemconsensus.consensus.scientific_safety_tags import (
@@ -8,10 +9,18 @@ from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
 from chemconsensus.models.schemas import EnvironmentContext, RiskLevel, SafetyReport
 from chemconsensus.models.schemas import ActiveAgents, ConsensusDecision, ConsensusResult, SynthesisPlan
 from chemconsensus.tools.rag import COLLECTION_SOPS, _lexical_file_search
+from chemconsensus.tools import rag as rag_module
 from chemconsensus.tools.semantic_cache import SemanticCache
 
 
-def test_local_lexical_sop_fallback_finds_factor_of_three_rule() -> None:
+def test_archived_lexical_sop_snapshot_finds_factor_of_three_rule(monkeypatch) -> None:
+    legacy_sops = (
+        Path(__file__).resolve().parents[1]
+        / "data" / "historical_datasets" / "legacy_pre_plan_benchmark_20260719"
+        / "sources" / "processed" / "sops"
+    )
+    monkeypatch.setitem(rag_module._COLLECTION_MAP, COLLECTION_SOPS, legacy_sops)
+    monkeypatch.setattr(rag_module, "_cached_lexical_documents", {})
     result = _lexical_file_search(
         "sealed tube burst pressure safety factor 30 bar 12 bar",
         COLLECTION_SOPS,

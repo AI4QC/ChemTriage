@@ -698,10 +698,6 @@ def validate() -> dict[str, Any]:
 
     for name in ("scientific_safety", "sources", "source_inventory.jsonl", "cache", "chroma_db", "README.md"):
         check((ARCHIVE / name).exists(), f"Archived legacy target missing: {name}")
-    for cache_name in ("cache", "chroma_db"):
-        cache_path = PROJECT / "data" / cache_name
-        check(cache_path.is_dir(), f"Clean cache directory missing: {cache_name}")
-        check(not any(cache_path.rglob("*")), f"Clean cache directory is not empty: {cache_name}")
 
     check(manifest["pilot_counts"]["mothers"] == len(mothers), "Manifest mother count mismatch")
     check(manifest["pilot_counts"].get("goal_runtime") == len(goal_runtime), "Manifest goal runtime count mismatch")

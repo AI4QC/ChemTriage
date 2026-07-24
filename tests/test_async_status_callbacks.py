@@ -10,7 +10,7 @@ import pytest
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.consensus.committee import CommitteeOrchestrator
-from chemconsensus.models.schemas import ActiveAgents
+from chemconsensus.models.schemas import ActiveAgents, EnvironmentContext, Reagent, SynthesisPlan
 from chemconsensus.tools.simulator import ChemicalSimulator
 
 
@@ -45,7 +45,7 @@ async def test_committee_prefetch_supports_async_status_callback():
         events.append(event)
 
     orchestrator = CommitteeOrchestrator(
-        config=MagicMock(),
+        config=Config(disable_external_search=False),
         safety_committee=[],
         arbiter_physics_config={},
         iot_orchestrator=MagicMock(),
@@ -54,7 +54,11 @@ async def test_committee_prefetch_supports_async_status_callback():
         log_fn=AsyncMock(),
     )
 
-    plan = SimpleNamespace(all_reagents=[SimpleNamespace(name="acetone")], objective="test")
+    plan = SynthesisPlan(
+        title="Async callback test plan",
+        objective="test",
+        all_reagents=[Reagent(name="acetone", quantity="1 mL")],
+    )
     active_agents = ActiveAgents(
         activated_experts=["toxicologist"],
         reasoning="need tox",
@@ -66,7 +70,7 @@ async def test_committee_prefetch_supports_async_status_callback():
         warnings.simplefilter("always", RuntimeWarning)
         reports = await orchestrator.review(
             plan=plan,
-            environment=None,
+            environment=EnvironmentContext(),
             active_agents=active_agents,
             status_callback=callback,
             cache=cache,

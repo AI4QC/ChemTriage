@@ -15,8 +15,15 @@ def mock_config():
     config.physics_engine_path = None
     return config
 
+@pytest.fixture
+def minimal_plan():
+    return SynthesisPlan(
+        title="Hybrid routing test plan",
+        objective="Exercise model-tier routing without chemistry content",
+    )
+
 @pytest.mark.asyncio
-async def test_hybrid_routing_academic(mock_config):
+async def test_hybrid_routing_academic(mock_config, minimal_plan):
     """Verify that ACADEMIC tier uses the Lite model."""
     protocol = ConsensusProtocol(mock_config)
     
@@ -34,9 +41,7 @@ async def test_hybrid_routing_academic(mock_config):
     
     protocol.safety_committee = [mock_expert]
     
-    plan = MagicMock(spec=SynthesisPlan)
-    plan.all_reagents = []
-    
+    plan = minimal_plan
     env = EnvironmentContext(safety_tier=SafetyTier.ACADEMIC)
     
     # We need to mock _select_optimal_tier or just check if it's called
@@ -52,7 +57,7 @@ async def test_hybrid_routing_academic(mock_config):
         assert kwargs.get("model") == "gpt-4o-mini"
 
 @pytest.mark.asyncio
-async def test_hybrid_routing_research(mock_config):
+async def test_hybrid_routing_research(mock_config, minimal_plan):
     """Verify that RESEARCH tier uses the default Expert model (None passed to override)."""
     protocol = ConsensusProtocol(mock_config)
     
@@ -69,9 +74,7 @@ async def test_hybrid_routing_research(mock_config):
     
     protocol.safety_committee = [mock_expert]
     
-    plan = MagicMock(spec=SynthesisPlan)
-    plan.all_reagents = []
-    
+    plan = minimal_plan
     env = EnvironmentContext(safety_tier=SafetyTier.RESEARCH)
     
     await protocol._committee_review(plan, environment=env)
@@ -82,7 +85,7 @@ async def test_hybrid_routing_research(mock_config):
     assert kwargs.get("model") is None
 
 @pytest.mark.asyncio
-async def test_hybrid_routing_lite_mode_forced(mock_config):
+async def test_hybrid_routing_lite_mode_forced(mock_config, minimal_plan):
     """Verify that lite_mode=True forces the Lite model even in RESEARCH tier."""
     mock_config.lite_mode = True
     protocol = ConsensusProtocol(mock_config)
@@ -100,9 +103,7 @@ async def test_hybrid_routing_lite_mode_forced(mock_config):
     
     protocol.safety_committee = [mock_expert]
     
-    plan = MagicMock(spec=SynthesisPlan)
-    plan.all_reagents = []
-    
+    plan = minimal_plan
     env = EnvironmentContext(safety_tier=SafetyTier.RESEARCH)
     
     await protocol._committee_review(plan, environment=env)

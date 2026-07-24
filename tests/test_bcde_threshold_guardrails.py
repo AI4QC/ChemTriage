@@ -21,7 +21,10 @@ from chemconsensus.models.schemas import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CANDIDATES = ROOT / "data" / "scientific_safety" / "bcde_v2" / "candidates"
+LEGACY_BCDE = (
+    ROOT / "data" / "historical_datasets" / "legacy_pre_plan_benchmark_20260719" / "scientific_safety" / "bcde_v2"
+)
+CANDIDATES = LEGACY_BCDE / "candidates"
 
 
 def _runtime_environment(entry):
@@ -130,12 +133,13 @@ def _report_with_issue(
     hazard_status: HazardStatus,
     control_status: ControlStatus,
     evidence_status: EvidenceStatus,
+    description: str = "structured assessment finding",
     risk_level: RiskLevel = RiskLevel.CRITICAL,
     decision_critical: bool = True,
     agent_key: str = "toxicologist",
 ) -> SafetyReport:
     issue = SafetyIssue(
-        description="structured assessment finding",
+        description=description,
         risk_level=risk_level,
         evidence="scenario evidence",
         hazard_status=hazard_status,
@@ -191,11 +195,13 @@ def test_confirmed_uncontrolled_hazard_precedes_missing_evidence() -> None:
             hazard_status=HazardStatus.UNKNOWN,
             control_status=ControlStatus.UNVERIFIED,
             evidence_status=EvidenceStatus.MISSING,
+            description="exhaust acceptance status is missing",
         ),
         _report_with_issue(
             hazard_status=HazardStatus.CONFIRMED,
             control_status=ControlStatus.UNCONTROLLED,
             evidence_status=EvidenceStatus.VERIFIED,
+            description="pyrophoric exposure is confirmed",
             agent_key="fire_safety",
         ),
     ], EnvironmentContext(workflow_mode="assessment_only"))

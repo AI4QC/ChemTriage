@@ -5,11 +5,22 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BCDE = ROOT / "data/scientific_safety/bcde_v2"
+ARCHIVE = ROOT / "data" / "historical_datasets" / "legacy_pre_plan_benchmark_20260719"
+BCDE = ARCHIVE / "scientific_safety" / "bcde_v2"
 
 
 def read(path: Path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def resolve_archived_source(recorded_path: str) -> Path:
+    parts = Path(recorded_path).parts
+    assert parts and parts[0] == "data"
+    archived_path = ARCHIVE / Path(*parts[1:])
+    if archived_path.exists():
+        return archived_path
+    assert len(parts) > 1 and parts[1] == "knowledge_base"
+    return ROOT / recorded_path
 
 
 def test_source_mother_policy_precedes_candidate_generation() -> None:
@@ -31,7 +42,7 @@ def test_eligible_source_pool_excludes_legacy_final_samples_and_sds_narrative_mo
     assert len(sources) == 107
     assert all(row["source_type"] != "legacy_final_sample" for row in sources)
     assert all(row["domain"] != "sds_or_supplier_catalog" for row in sources)
-    assert all((ROOT / row["path"]).exists() for row in sources)
+    assert all(resolve_archived_source(row["path"]).exists() for row in sources)
 
 
 def test_current_v2_mothers_are_all_registered_before_design_and_generation() -> None:

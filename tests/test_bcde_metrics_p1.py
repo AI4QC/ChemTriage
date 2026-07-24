@@ -15,7 +15,6 @@ from chemconsensus.models.schemas import (
     SafetyReport,
     SynthesisPlan,
 )
-from chemconsensus.paths import dataset_path
 
 
 def _base_row(**updates):
@@ -48,8 +47,7 @@ def _base_row(**updates):
     return row
 
 
-def test_dataset_registry_and_threshold_type_isolation() -> None:
-    assert dataset_path("scientific_safety_bcde_review").name == "bcde_quality_review_20260711"
+def test_threshold_type_isolation() -> None:
     env = sanitize_environment_for_runtime(
         EnvironmentContext(additional_constraints=[
             "threshold_type:face_velocity",

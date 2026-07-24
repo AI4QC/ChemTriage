@@ -12,7 +12,10 @@ from chemconsensus.models.schemas import EnvironmentContext, HazardEntry
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BCDE = ROOT / "data" / "scientific_safety" / "bcde_quality_review_20260711"
+LEGACY_SCIENTIFIC_SAFETY = (
+    ROOT / "data" / "historical_datasets" / "legacy_pre_plan_benchmark_20260719" / "scientific_safety"
+)
+BCDE = LEGACY_SCIENTIFIC_SAFETY / "bcde_quality_review_20260711"
 
 
 def _load(relative_path: str) -> tuple[dict, HazardEntry]:
@@ -116,11 +119,11 @@ def test_workflow_tags_drive_routing_without_prompt_visibility() -> None:
 
 def test_redesigned_bc_samples_have_explicit_mother_layer_and_design_spec() -> None:
     mother_payload = json.loads(
-        (ROOT / "data/scientific_safety/mothers/bcde_redesigned_bc_mothers_20260712.json").read_text(encoding="utf-8")
+        (LEGACY_SCIENTIFIC_SAFETY / "mothers/bcde_redesigned_bc_mothers_20260712.json").read_text(encoding="utf-8")
     )
     mothers = {row["mother_id"]: row for row in mother_payload["records"]}
     design_payload = json.loads(
-        (ROOT / "data/scientific_safety/design_specs/bc_hard_redesign_20260712.json").read_text(encoding="utf-8")
+        (LEGACY_SCIENTIFIC_SAFETY / "design_specs/bc_hard_redesign_20260712.json").read_text(encoding="utf-8")
     )
     designs = {row["id"]: row for row in design_payload["samples"]}
 

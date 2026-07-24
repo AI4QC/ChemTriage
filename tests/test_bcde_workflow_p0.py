@@ -14,7 +14,11 @@ from chemconsensus.evaluation_core import load_entries, sanitize_environment_for
 from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult, EnvironmentContext, HazardEntry, RevisionDirective
 
 ROOT = Path(__file__).resolve().parents[1]
-BCDE = ROOT / "data" / "scientific_safety" / "bcde_quality_review_20260711"
+LEGACY_SCIENTIFIC_SAFETY = (
+    ROOT / "data" / "historical_datasets" / "legacy_pre_plan_benchmark_20260719" / "scientific_safety"
+)
+BCDE = LEGACY_SCIENTIFIC_SAFETY / "bcde_quality_review_20260711"
+ACTIVE_BCDE = ROOT / "data" / "scientific_safety" / "bcde_quality_review_20260711"
 
 
 def load_entry(relative: str) -> HazardEntry:
@@ -29,7 +33,8 @@ def runtime_env(entry: HazardEntry) -> EnvironmentContext:
     )
 
 
-def test_new_bcde_root_loads_only_samples() -> None:
+def test_archived_bcde_snapshot_loads_only_samples() -> None:
+    assert not ACTIVE_BCDE.exists()
     entries = load_entries(BCDE)
     assert len(entries) == 25
     assert {entry.category for entry in entries} == {

@@ -12,8 +12,9 @@ inputs and must not be used to establish benchmark truth.
   schemas, splits, traces, and audits for the new benchmark.
 - `knowledge_base/`: supporting identity/property/rule data only. It cannot by
   itself establish a decision-critical benchmark claim.
-- `cache/` and `chroma_db/`: clean runtime caches. Rebuild them only from the
-  active source registry.
+- `cache/` and `chroma_db/`: optional ignored runtime caches. A clean checkout
+  may not contain them; when present, rebuild them only from the active source
+  registry.
 
 ## Historical data
 
