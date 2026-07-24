@@ -240,3 +240,6 @@ data/db/
 
 # Pytest temp directories
 .pytest_tmp*/
+
+# Local AI handoff notes (do not commit)
+NEW_SESSION_HANDOFF_20260720.md
