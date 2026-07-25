@@ -240,6 +240,8 @@ Weixin Image_*
 
 # AI assistant
 memory/
+# CodeGraph local index (generated; never commit)
+.codegraph/
 # ChromaDB database (regenerable via ingest_safety_docs.py)
 data/db/
 .chemconsensus/sandboxes
