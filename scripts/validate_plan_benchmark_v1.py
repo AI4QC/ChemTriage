@@ -696,7 +696,10 @@ def validate() -> dict[str, Any]:
         check(len(blueprint["mandatory_control_topics"]) >= 1, f"{slot['mother_slot_id']} blueprint lacks controls")
         check(len(blueprint["objective_invariants"]) >= 2, f"{slot['mother_slot_id']} blueprint lacks invariants")
 
-    for name in ("scientific_safety", "sources", "source_inventory.jsonl", "cache", "chroma_db", "README.md"):
+    # Chroma/BM25 indexes are regenerable runtime artifacts.  They are
+    # intentionally excluded from the archive because CI forbids tracking
+    # chroma_db, pickle, and SQLite files.
+    for name in ("scientific_safety", "sources", "source_inventory.jsonl", "cache", "README.md"):
         check((ARCHIVE / name).exists(), f"Archived legacy target missing: {name}")
 
     check(manifest["pilot_counts"]["mothers"] == len(mothers), "Manifest mother count mismatch")
