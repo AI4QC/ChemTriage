@@ -251,8 +251,9 @@ data/db/
 # CodeBuddy IDE (project data / local state — never commit)
 .codebuddy/
 
-# Gemini CLI (local settings only; keep the GEMINI.md context file tracked)
+# Gemini CLI (local settings + auto-generated context file — never commit)
 .gemini/
+GEMINI.md
 
 # Windsurf AI IDE
 .windsurf/
