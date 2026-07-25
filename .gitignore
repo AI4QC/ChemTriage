@@ -202,6 +202,8 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+.cursor/
+.cursor/rules/
 
 # Marimo
 marimo/_static/
@@ -218,8 +220,15 @@ audit_report_*.json
 # These files are generated at runtime and must not pollute git history.
 .chemconsensus_cache.json
 .chemconsensus_costs.json
-data/chroma_db/
-data/cache/
+# Regenerable retrieval artifacts — rebuilt at runtime (see src/chemconsensus/tools/rag.py), never commit
+**/chroma_db/
+**/*.pkl
+**/*.sqlite3
+**/*.sqlite3-journal
+**/cache/
+**/db/
+**/*.faiss
+**/*.ann
 data/thermo/experience/
 results/
 tests/.tmp/
@@ -237,9 +246,41 @@ data/db/
 
 # Claude Code
 .claude/
+.mcp.json
+
+# CodeBuddy IDE (project data / local state — never commit)
+.codebuddy/
+
+# Gemini CLI (local settings only; keep the GEMINI.md context file tracked)
+.gemini/
+
+# Windsurf AI IDE
+.windsurf/
+
+# Aider
+.aider
+.aider.conf.yml
+
+# Continue.dev
+.continue/
+
+# Roo Code / Cline / Kiro / Taskmaster / Zencoder (AI coding agents)
+.roo/
+.cline/
+.kiro/
+.taskmaster/
+
+# Zed editor
+.zed/
 
 # Pytest temp directories
 .pytest_tmp*/
 
 # Local AI handoff notes (do not commit)
 NEW_SESSION_HANDOFF_20260720.md
+
+# Local archives — reviewed/cleaned-up later, never committed
+#   tests_archive/      : stale tests moved out of pytest collection (kept for later deletion)
+#   cleanup_archive/    : stray/dead/duplicate/legacy-dataset files pending final cleanup
+tests_archive/
+cleanup_archive/
