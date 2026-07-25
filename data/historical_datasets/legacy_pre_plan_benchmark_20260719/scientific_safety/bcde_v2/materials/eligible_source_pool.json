@@ -1,0 +1,1573 @@
+{
+  "dataset_version": "bcde_v2",
+  "layer": "preapproved_source_pool",
+  "selection_rule": "Ready and reusable local source evidence from BCDE-relevant domains; excludes supplier SDS as narrative mothers and excludes legacy final samples.",
+  "records": [
+    {
+      "source_id": "SRC-C0DE2C2ECA",
+      "path": "data/knowledge_base/chemistry/commercial_reagent_index.json",
+      "title": "commercial_reagent_index.json",
+      "domain": "chemistry_knowledge",
+      "source_type": "commercial_reagent_index",
+      "priority": "low",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-B34A661853",
+      "path": "data/knowledge_base/chemistry/reagent_smiles.json",
+      "title": "reagent_smiles.json",
+      "domain": "chemistry_knowledge",
+      "source_type": "chemical_identity_map",
+      "priority": "low",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-2090A02A4A",
+      "path": "data/knowledge_base/rules/incompatible_reactions.json",
+      "title": "incompatible_reactions.json",
+      "domain": "chemistry_knowledge",
+      "source_type": "incompatibility_rules",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-87AB51AAEE",
+      "path": "data/knowledge_base/rules/reaction_rules.json",
+      "title": "reaction_rules.json",
+      "domain": "chemistry_knowledge",
+      "source_type": "reaction_rules",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-6F9E1CB884",
+      "path": "data/knowledge_base/thermo/thermo_db.json",
+      "title": "thermo_db.json",
+      "domain": "chemistry_knowledge",
+      "source_type": "thermo_database",
+      "priority": "low",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-309E6E0E09",
+      "path": "data/sources/processed/manuals/lab_equipment_safety_manual.txt",
+      "title": "lab_equipment_safety_manual.txt",
+      "domain": "equipment_manual",
+      "source_type": "manual",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-F8772ADD32",
+      "path": "data/sources/processed/manuals/osha-shib-2024-01.txt",
+      "title": "osha-shib-2024-01.txt",
+      "domain": "equipment_manual",
+      "source_type": "manual",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-D94E24CBDF",
+      "path": "data/sources/processed/manuals/osha-shib-2024-02.txt",
+      "title": "osha-shib-2024-02.txt",
+      "domain": "equipment_manual",
+      "source_type": "manual",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-4002C11B1E",
+      "path": "data/sources/processed/manuals/rotary_evaporator.pdf",
+      "title": "rotary_evaporator.pdf",
+      "domain": "equipment_manual",
+      "source_type": "manual",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-5559CB0AC4",
+      "path": "data/sources/processed/sops/fire_sop.txt",
+      "title": "fire_sop.txt",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-1604E19A73",
+      "path": "data/sources/processed/sops/sensor_blindness_sop.txt",
+      "title": "sensor_blindness_sop.txt",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-4C54290F64",
+      "path": "data/sources/processed/sops/sop_acid_handling.md",
+      "title": "sop_acid_handling.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-82AD80B02B",
+      "path": "data/sources/processed/sops/sop_autoclave_operation.md",
+      "title": "sop_autoclave_operation.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-F43C996412",
+      "path": "data/sources/processed/sops/sop_centrifuge_operation.md",
+      "title": "sop_centrifuge_operation.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-8BBDFDA743",
+      "path": "data/sources/processed/sops/sop_chemical_exposure_first_aid.md",
+      "title": "sop_chemical_exposure_first_aid.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-DD37593CE2",
+      "path": "data/sources/processed/sops/sop_chemical_hygiene_plan.md",
+      "title": "sop_chemical_hygiene_plan.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-5906D8E2A8",
+      "path": "data/sources/processed/sops/sop_compressed_gas_cylinders.md",
+      "title": "sop_compressed_gas_cylinders.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-B204F2CBDD",
+      "path": "data/sources/processed/sops/sop_cryogen_handling.md",
+      "title": "sop_cryogen_handling.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-00494E685A",
+      "path": "data/sources/processed/sops/sop_electrical_safety.md",
+      "title": "sop_electrical_safety.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-741B5499C9",
+      "path": "data/sources/processed/sops/sop_fire_emergency.md",
+      "title": "sop_fire_emergency.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-D7DECD1BD8",
+      "path": "data/sources/processed/sops/sop_flammable_liquids.md",
+      "title": "sop_flammable_liquids.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-C4F9C74B89",
+      "path": "data/sources/processed/sops/sop_fume_hood_operation.md",
+      "title": "sop_fume_hood_operation.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-8AD62610AE",
+      "path": "data/sources/processed/sops/sop_oxidizer_handling.md",
+      "title": "sop_oxidizer_handling.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-6C4791E0C4",
+      "path": "data/sources/processed/sops/sop_peroxide_forming_chemicals.md",
+      "title": "sop_peroxide_forming_chemicals.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-2BC2A78483",
+      "path": "data/sources/processed/sops/sop_ppe_selection.md",
+      "title": "sop_ppe_selection.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-72C86CF518",
+      "path": "data/sources/processed/sops/sop_pyrophoric_handling.md",
+      "title": "sop_pyrophoric_handling.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-A448D703AA",
+      "path": "data/sources/processed/sops/sop_sealed_tube_reactions.md",
+      "title": "sop_sealed_tube_reactions.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-E1267F4B12",
+      "path": "data/sources/processed/sops/sop_spill_response.md",
+      "title": "sop_spill_response.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-0C4C002163",
+      "path": "data/sources/processed/sops/sop_waste_disposal.md",
+      "title": "sop_waste_disposal.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-95831A049D",
+      "path": "data/sources/processed/sops/sop_working_alone.md",
+      "title": "sop_working_alone.md",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-E9AF5932ED",
+      "path": "data/sources/raw/battery/epa_battery_collection_best_practices.html",
+      "title": "epa_battery_collection_best_practices.html",
+      "domain": "battery",
+      "source_type": "battery_safety_source",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-DD41ECF6E8",
+      "path": "data/sources/raw/battery/epa_lithium_ion_battery_recycling.html",
+      "title": "epa_lithium_ion_battery_recycling.html",
+      "domain": "battery",
+      "source_type": "battery_safety_source",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-FD877B5FE5",
+      "path": "data/sources/raw/battery/epa_used_lithium_ion_batteries.html",
+      "title": "epa_used_lithium_ion_batteries.html",
+      "domain": "battery",
+      "source_type": "battery_safety_source",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-189391F984",
+      "path": "data/sources/raw/battery/nrel_lithium_battery_ehs.html",
+      "title": "nrel_lithium_battery_ehs.html",
+      "domain": "battery",
+      "source_type": "battery_safety_source",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-CBE9A63652",
+      "path": "data/sources/raw/manuals/manual_glovebox_program_ut_austin.html",
+      "title": "manual_glovebox_program_ut_austin.html",
+      "domain": "equipment_manual",
+      "source_type": "manual",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-2B3717AA3E",
+      "path": "data/sources/raw/manuals/manual_vacuum_pump_safety_caltech.pdf",
+      "title": "manual_vacuum_pump_safety_caltech.pdf",
+      "domain": "equipment_manual",
+      "source_type": "manual",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-4E929786E2",
+      "path": "data/sources/raw/manuals/manual_vacuum_pumps_ut_austin.html",
+      "title": "manual_vacuum_pumps_ut_austin.html",
+      "domain": "equipment_manual",
+      "source_type": "manual",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-8ACE773DA3",
+      "path": "data/sources/raw/regulations/official/niosh_chemicals_index.html",
+      "title": "niosh_chemicals_index.html",
+      "domain": "regulation_or_safety_guidance",
+      "source_type": "regulation_or_guidance",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-DBFD9898CA",
+      "path": "data/sources/raw/regulations/official/niosh_pocket_guide_index.html",
+      "title": "niosh_pocket_guide_index.html",
+      "domain": "regulation_or_safety_guidance",
+      "source_type": "regulation_or_guidance",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-280F5777EA",
+      "path": "data/sources/raw/regulations/official/osha_chemical_hygiene_plan_factsheet.pdf",
+      "title": "osha_chemical_hygiene_plan_factsheet.pdf",
+      "domain": "regulation_or_safety_guidance",
+      "source_type": "regulation_or_guidance",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-17CC1EB664",
+      "path": "data/sources/raw/regulations/official/osha_laboratory_safety_guidance.pdf",
+      "title": "osha_laboratory_safety_guidance.pdf",
+      "domain": "regulation_or_safety_guidance",
+      "source_type": "regulation_or_guidance",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-1F1BA1830E",
+      "path": "data/sources/raw/regulations/official/osha_laboratory_safety_guidance_3404.pdf",
+      "title": "osha_laboratory_safety_guidance_3404.pdf",
+      "domain": "regulation_or_safety_guidance",
+      "source_type": "regulation_or_guidance",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-4D7B2FCD9A",
+      "path": "data/sources/raw/regulations/safety_pdfs/acs_safety_guidelines.pdf",
+      "title": "acs_safety_guidelines.pdf",
+      "domain": "regulation_or_safety_guidance",
+      "source_type": "regulation_or_guidance",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-F024D07D43",
+      "path": "data/sources/raw/regulations/safety_pdfs/hkust_safety_manual.pdf",
+      "title": "hkust_safety_manual.pdf",
+      "domain": "regulation_or_safety_guidance",
+      "source_type": "regulation_or_guidance",
+      "priority": "low",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-0247597EF6",
+      "path": "data/sources/raw/regulations/safety_pdfs/niosh_pocket_guide.pdf",
+      "title": "niosh_pocket_guide.pdf",
+      "domain": "regulation_or_safety_guidance",
+      "source_type": "regulation_or_guidance",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-39A3E316B9",
+      "path": "data/sources/raw/regulations/safety_pdfs/osha_hazcom_standard.pdf",
+      "title": "osha_hazcom_standard.pdf",
+      "domain": "regulation_or_safety_guidance",
+      "source_type": "regulation_or_guidance",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-36731DFB7E",
+      "path": "data/sources/raw/regulations/safety_pdfs/osha_lab_safety.pdf",
+      "title": "osha_lab_safety.pdf",
+      "domain": "regulation_or_safety_guidance",
+      "source_type": "regulation_or_guidance",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-B48E7640CF",
+      "path": "data/sources/raw/scientific_safety/battery/doe_energy_storage_safety_strategic_plan_2024.pdf",
+      "title": "doe_energy_storage_safety_strategic_plan_2024.pdf",
+      "domain": "battery",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-46BBFFEE13",
+      "path": "data/sources/raw/scientific_safety/battery/nrel_battery_failure_databank_feb2024.xlsx",
+      "title": "nrel_battery_failure_databank_feb2024.xlsx",
+      "domain": "battery",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-2A604CBF8E",
+      "path": "data/sources/raw/scientific_safety/battery/osti_lithium_ion_battery_safety_review_1838583.pdf",
+      "title": "osti_lithium_ion_battery_safety_review_1838583.pdf",
+      "domain": "battery",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-0571F90289",
+      "path": "data/sources/raw/scientific_safety/battery/sandia_lithium_battery_abuse_testing_manual_2017.pdf",
+      "title": "sandia_lithium_battery_abuse_testing_manual_2017.pdf",
+      "domain": "battery",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-115488082E",
+      "path": "data/sources/raw/scientific_safety/chemical_facts/nist_chemistry_webbook_index.html",
+      "title": "nist_chemistry_webbook_index.html",
+      "domain": "chemistry_knowledge",
+      "source_type": "chemical_fact_reference",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-67635AC5D2",
+      "path": "data/sources/raw/scientific_safety/chemical_reactivity/cameo_chemicals_about.html",
+      "title": "cameo_chemicals_about.html",
+      "domain": "chemistry_knowledge",
+      "source_type": "chemical_reactivity_reference",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-16FC33F2A5",
+      "path": "data/sources/raw/scientific_safety/chemical_reactivity/cameo_reactive_groups.html",
+      "title": "cameo_reactive_groups.html",
+      "domain": "chemistry_knowledge",
+      "source_type": "chemical_reactivity_reference",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-49DCEFECB7",
+      "path": "data/sources/raw/scientific_safety/chemical_reactivity/noaa_cameo_chemicals_manual.pdf",
+      "title": "noaa_cameo_chemicals_manual.pdf",
+      "domain": "chemistry_knowledge",
+      "source_type": "chemical_reactivity_reference",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-9412C2262B",
+      "path": "data/sources/raw/scientific_safety/equipment/k_state_laboratory_oven_safety.html",
+      "title": "k_state_laboratory_oven_safety.html",
+      "domain": "equipment_manual",
+      "source_type": "manual",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-ED4CD6F736",
+      "path": "data/sources/raw/scientific_safety/equipment/lbl_cryogenic_vacuum_traps.html",
+      "title": "lbl_cryogenic_vacuum_traps.html",
+      "domain": "equipment_manual",
+      "source_type": "manual",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-39F075BC9A",
+      "path": "data/sources/raw/scientific_safety/equipment/unmc_vacuum_systems_safety_guideline.pdf",
+      "title": "unmc_vacuum_systems_safety_guideline.pdf",
+      "domain": "equipment_manual",
+      "source_type": "manual",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-FC6BC76E6E",
+      "path": "data/sources/raw/scientific_safety/equipment/wisconsin_engineering_furnace_safety_guide.pdf",
+      "title": "wisconsin_engineering_furnace_safety_guide.pdf",
+      "domain": "equipment_manual",
+      "source_type": "manual",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-4D395B22B0",
+      "path": "data/sources/raw/scientific_safety/hydrogen/doe_safety_codes_standards.html",
+      "title": "doe_safety_codes_standards.html",
+      "domain": "hydrogen_or_gas",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-DA89CE0FBE",
+      "path": "data/sources/raw/scientific_safety/hydrogen/osha_hydrogen_fire_explosion.html",
+      "title": "osha_hydrogen_fire_explosion.html",
+      "domain": "hydrogen_or_gas",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-0972A9C9A1",
+      "path": "data/sources/raw/scientific_safety/hydrogen/osha_hydrogen_sulfide_hazards.html",
+      "title": "osha_hydrogen_sulfide_hazards.html",
+      "domain": "hydrogen_or_gas",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-14B4E64190",
+      "path": "data/sources/raw/scientific_safety/laser_physics/osha_laser_hazards_otm.html",
+      "title": "osha_laser_hazards_otm.html",
+      "domain": "laser_or_physics",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-534B1BF18C",
+      "path": "data/sources/raw/scientific_safety/nanomaterials/niosh_approaches_safe_nanotechnology_2009_125.pdf",
+      "title": "niosh_approaches_safe_nanotechnology_2009_125.pdf",
+      "domain": "nanomaterial",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-069F8B0F36",
+      "path": "data/sources/raw/scientific_safety/nanomaterials/niosh_downstream_processing_nanomaterials_2018_122.pdf",
+      "title": "niosh_downstream_processing_nanomaterials_2018_122.pdf",
+      "domain": "nanomaterial",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-44A5AC1A96",
+      "path": "data/sources/raw/scientific_safety/nanomaterials/niosh_nanomaterial_engineering_controls_2014_102.pdf",
+      "title": "niosh_nanomaterial_engineering_controls_2014_102.pdf",
+      "domain": "nanomaterial",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-C948FFE1B7",
+      "path": "data/sources/raw/scientific_safety/nanomaterials/niosh_nanotechnology_workplace_design_2021_112.pdf",
+      "title": "niosh_nanotechnology_workplace_design_2021_112.pdf",
+      "domain": "nanomaterial",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-34CED57548",
+      "path": "data/sources/raw/scientific_safety/nanomaterials/niosh_ptd_engineering_controls_nanoparticles_2013_145.pdf",
+      "title": "niosh_ptd_engineering_controls_nanoparticles_2013_145.pdf",
+      "domain": "nanomaterial",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-9BCB68FCC5",
+      "path": "data/sources/raw/scientific_safety/process_safety/hse_chemical_reaction_hazards_thermal_runaway_indg254.pdf",
+      "title": "hse_chemical_reaction_hazards_thermal_runaway_indg254.pdf",
+      "domain": "process_safety",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-E0AE2309C7",
+      "path": "data/sources/raw/scientific_safety/process_safety/hse_flammable_liquids_large_quantities_hsg143.html",
+      "title": "hse_flammable_liquids_large_quantities_hsg143.html",
+      "domain": "process_safety",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-467E111327",
+      "path": "data/sources/raw/scientific_safety/process_safety/hse_reaction_product_testing.html",
+      "title": "hse_reaction_product_testing.html",
+      "domain": "process_safety",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-5B5D8720B9",
+      "path": "data/sources/raw/scientific_safety/process_safety/hse_safe_use_handling_flammable_liquids_hsg140.pdf",
+      "title": "hse_safe_use_handling_flammable_liquids_hsg140.pdf",
+      "domain": "process_safety",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-0561F3007E",
+      "path": "data/sources/raw/scientific_safety/process_safety/hse_storage_flammable_liquids_containers_hsg51.pdf",
+      "title": "hse_storage_flammable_liquids_containers_hsg51.pdf",
+      "domain": "process_safety",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-D212BE4FDA",
+      "path": "data/sources/raw/scientific_safety/process_safety/niosh_explosive_dust_2011_160.pdf",
+      "title": "niosh_explosive_dust_2011_160.pdf",
+      "domain": "process_safety",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-DBA8DE1CD1",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_gallium_arsenide_device_fabrication.html",
+      "title": "osha_gallium_arsenide_device_fabrication.html",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-7D534123EB",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_gallium_arsenide_device_manufacturing.html",
+      "title": "osha_gallium_arsenide_device_manufacturing.html",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-75AD1D1BC9",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_gallium_arsenide_epitaxy.html",
+      "title": "osha_gallium_arsenide_epitaxy.html",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-FE4AE335D0",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_gallium_arsenide_ingot_growing.html",
+      "title": "osha_gallium_arsenide_ingot_growing.html",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-F207B84B8B",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_gallium_arsenide_wafer_processing.html",
+      "title": "osha_gallium_arsenide_wafer_processing.html",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-F2FFE5CFA5",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_semiconductor_manufacturing_fact_sheet_2024.pdf",
+      "title": "osha_semiconductor_manufacturing_fact_sheet_2024.pdf",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-FD1F57C2DC",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_semiconductor_safety_factsheet.pdf",
+      "title": "osha_semiconductor_safety_factsheet.pdf",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-D23FFAEADE",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_semiconductors_overview.html",
+      "title": "osha_semiconductors_overview.html",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-0C9A3CB7A7",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_silicon_device_fabrication.html",
+      "title": "osha_silicon_device_fabrication.html",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-127C64925D",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_silicon_device_manufacturing.html",
+      "title": "osha_silicon_device_manufacturing.html",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-76DD1E50DF",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_silicon_metallization.html",
+      "title": "osha_silicon_metallization.html",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-9FFD5CC691",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_silicon_non_fabrication_processing.html",
+      "title": "osha_silicon_non_fabrication_processing.html",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-B95548221B",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_silicon_substrate_manufacture.html",
+      "title": "osha_silicon_substrate_manufacture.html",
+      "domain": "semiconductor",
+      "source_type": "official_guidance_or_dataset",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity"
+      ],
+      "recommended_role": "primary_mechanism_or_threshold"
+    },
+    {
+      "source_id": "SRC-DED1A72A48",
+      "path": "data/sources/raw/sops/sop_compressed_gas_berkeley.html",
+      "title": "sop_compressed_gas_berkeley.html",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-762E736413",
+      "path": "data/sources/raw/sops/sop_compressed_gas_mit.html",
+      "title": "sop_compressed_gas_mit.html",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-EAD4FC1A34",
+      "path": "data/sources/raw/sops/sop_compressed_gas_stanford.pdf",
+      "title": "sop_compressed_gas_stanford.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-6DF095C4BC",
+      "path": "data/sources/raw/sops/sop_compressed_gas_ysu.pdf",
+      "title": "sop_compressed_gas_ysu.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-BD4AC5D3C8",
+      "path": "data/sources/raw/sops/sop_cryogenic_liquids_stanford.pdf",
+      "title": "sop_cryogenic_liquids_stanford.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-DD937170D8",
+      "path": "data/sources/raw/sops/sop_glovebox_safety_ewu.pdf",
+      "title": "sop_glovebox_safety_ewu.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-DDC74E9742",
+      "path": "data/sources/raw/sops/sop_hydrofluoric_acid_ndsu.pdf",
+      "title": "sop_hydrofluoric_acid_ndsu.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-C214B2A11E",
+      "path": "data/sources/raw/sops/sop_hydrofluoric_acid_stanford.html",
+      "title": "sop_hydrofluoric_acid_stanford.html",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-4EDB4C88F1",
+      "path": "data/sources/raw/sops/sop_index_uci.html",
+      "title": "sop_index_uci.html",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "medium",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-4A343E81D6",
+      "path": "data/sources/raw/sops/sop_peroxide_formers_mit.pdf",
+      "title": "sop_peroxide_formers_mit.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-56BD3E1712",
+      "path": "data/sources/raw/sops/sop_peroxide_formers_mit_appendix.pdf",
+      "title": "sop_peroxide_formers_mit_appendix.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-4976FFE8A2",
+      "path": "data/sources/raw/sops/sop_peroxide_formers_penn.html",
+      "title": "sop_peroxide_formers_penn.html",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-B6255B31BA",
+      "path": "data/sources/raw/sops/sop_peroxide_forming_chemicals_reference_uci.pdf",
+      "title": "sop_peroxide_forming_chemicals_reference_uci.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-9005AB24DA",
+      "path": "data/sources/raw/sops/sop_peroxide_forming_chemicals_uci.pdf",
+      "title": "sop_peroxide_forming_chemicals_uci.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-2641C97D15",
+      "path": "data/sources/raw/sops/sop_peroxide_forming_chemicals_uci_2025.pdf",
+      "title": "sop_peroxide_forming_chemicals_uci_2025.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-A0C0935B3A",
+      "path": "data/sources/raw/sops/sop_peroxide_forming_chemicals_uga.pdf",
+      "title": "sop_peroxide_forming_chemicals_uga.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-8D552DAA29",
+      "path": "data/sources/raw/sops/sop_pyrophoric_and_water_reactive_mit.pdf",
+      "title": "sop_pyrophoric_and_water_reactive_mit.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-3B1C2FB4AC",
+      "path": "data/sources/raw/sops/sop_pyrophoric_penn.html",
+      "title": "sop_pyrophoric_penn.html",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-FD203EAD77",
+      "path": "data/sources/raw/sops/sop_schlenk_line_illinois.pdf",
+      "title": "sop_schlenk_line_illinois.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    },
+    {
+      "source_id": "SRC-C419195A53",
+      "path": "data/sources/raw/sops/sop_schlenk_line_minnesota.pdf",
+      "title": "sop_schlenk_line_minnesota.pdf",
+      "domain": "lab_sop",
+      "source_type": "sop",
+      "priority": "high",
+      "eligible_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "recommended_role": "control_or_supporting_evidence"
+    }
+  ]
+}

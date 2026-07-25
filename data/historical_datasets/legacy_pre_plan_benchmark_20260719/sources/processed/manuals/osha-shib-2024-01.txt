@@ -1,0 +1,4 @@
+--- OSHA Safety Health Information Bulletin ---
+Title: Hazards of Incompatible Chemical Storage
+
+Recent incidents involve the unintended mixing of nitric acid with organic solvents in waste containers. Ensure secondary containment and strict separation of oxidizers from flammable liquids.

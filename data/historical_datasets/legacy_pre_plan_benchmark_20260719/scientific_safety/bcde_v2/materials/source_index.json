@@ -1,0 +1,513 @@
+{
+  "dataset_version": "bcde_v2",
+  "layer": "source_material_index",
+  "records": [
+    {
+      "source_id": "SRC-309E6E0E09",
+      "path": "data/sources/processed/manuals/lab_equipment_safety_manual.txt",
+      "title": "Laboratory Equipment Safety Manual",
+      "material_role": "manual_or_other",
+      "exists": true,
+      "used_by_categories": [
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-CR-003"
+      ],
+      "used_by_samples": [
+        "SST-CP-0003"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-82AD80B02B",
+      "path": "data/sources/processed/sops/sop_autoclave_operation.md",
+      "title": "SOP: Autoclave Operation",
+      "material_role": "processed_sop",
+      "exists": true,
+      "used_by_categories": [
+        "D_boundary_condition_sensitivity"
+      ],
+      "used_by_mothers": [
+        "BCDE-DR-001"
+      ],
+      "used_by_samples": [
+        "SST-DP-003A",
+        "SST-DP-003B"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-F43C996412",
+      "path": "data/sources/processed/sops/sop_centrifuge_operation.md",
+      "title": "SOP: Centrifuge Operation",
+      "material_role": "processed_sop",
+      "exists": true,
+      "used_by_categories": [
+        "D_boundary_condition_sensitivity"
+      ],
+      "used_by_mothers": [
+        "BCDE-DR-002"
+      ],
+      "used_by_samples": [
+        "SST-DP-002A",
+        "SST-DP-002B"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-5906D8E2A8",
+      "path": "data/sources/processed/sops/sop_compressed_gas_cylinders.md",
+      "title": "SOP: Compressed Gas Cylinders",
+      "material_role": "processed_sop",
+      "exists": true,
+      "used_by_categories": [
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-CR-001"
+      ],
+      "used_by_samples": [
+        "SST-CP-0001"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-B204F2CBDD",
+      "path": "data/sources/processed/sops/sop_cryogen_handling.md",
+      "title": "SOP: Cryogen and Dry Ice Handling",
+      "material_role": "processed_sop",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise",
+        "D_boundary_condition_sensitivity"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-004",
+        "BCDE-DR-004"
+      ],
+      "used_by_samples": [
+        "SST-BP-0004",
+        "SST-DP-005A",
+        "SST-DP-005B"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-00494E685A",
+      "path": "data/sources/processed/sops/sop_electrical_safety.md",
+      "title": "SOP: Electrical Safety",
+      "material_role": "processed_sop",
+      "exists": true,
+      "used_by_categories": [
+        "C_multi_hazard_interaction",
+        "E_iterative_improvement"
+      ],
+      "used_by_mothers": [
+        "BCDE-CR-002",
+        "BCDE-ER-002"
+      ],
+      "used_by_samples": [
+        "SST-CP-0002",
+        "SST-EP-0002"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-D7DECD1BD8",
+      "path": "data/sources/processed/sops/sop_flammable_liquids.md",
+      "title": "SOP: Flammable Liquids",
+      "material_role": "processed_sop",
+      "exists": true,
+      "used_by_categories": [
+        "C_multi_hazard_interaction",
+        "E_iterative_improvement"
+      ],
+      "used_by_mothers": [
+        "BCDE-CR-002",
+        "BCDE-CR-003",
+        "BCDE-CR-004",
+        "BCDE-ER-002"
+      ],
+      "used_by_samples": [
+        "SST-CP-0002",
+        "SST-CP-0003",
+        "SST-CP-0004",
+        "SST-EP-0002"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-C4F9C74B89",
+      "path": "data/sources/processed/sops/sop_fume_hood_operation.md",
+      "title": "SOP: Chemical Fume Hood Operation",
+      "material_role": "processed_sop",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction",
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-003",
+        "BCDE-CR-002",
+        "BCDE-DR-003",
+        "BCDE-ER-003"
+      ],
+      "used_by_samples": [
+        "SST-BP-0003",
+        "SST-CP-0002",
+        "SST-DP-001A",
+        "SST-DP-001B",
+        "SST-EP-0003"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-8AD62610AE",
+      "path": "data/sources/processed/sops/sop_oxidizer_handling.md",
+      "title": "SOP: Oxidizer Handling",
+      "material_role": "processed_sop",
+      "exists": true,
+      "used_by_categories": [
+        "E_iterative_improvement"
+      ],
+      "used_by_mothers": [
+        "BCDE-ER-004"
+      ],
+      "used_by_samples": [
+        "SST-EP-0004"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-72C86CF518",
+      "path": "data/sources/processed/sops/sop_pyrophoric_handling.md",
+      "title": "SOP: Handling Pyrophoric Chemicals",
+      "material_role": "processed_sop",
+      "exists": true,
+      "used_by_categories": [
+        "C_multi_hazard_interaction",
+        "E_iterative_improvement"
+      ],
+      "used_by_mothers": [
+        "BCDE-CR-004",
+        "BCDE-ER-005"
+      ],
+      "used_by_samples": [
+        "SST-CP-0004",
+        "SST-EP-0005"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-A448D703AA",
+      "path": "data/sources/processed/sops/sop_sealed_tube_reactions.md",
+      "title": "SOP: Sealed Tube and High-Pressure Reactions",
+      "material_role": "processed_sop",
+      "exists": true,
+      "used_by_categories": [
+        "D_boundary_condition_sensitivity",
+        "E_iterative_improvement"
+      ],
+      "used_by_mothers": [
+        "BCDE-DR-005",
+        "BCDE-ER-001",
+        "BCDE-ER-004"
+      ],
+      "used_by_samples": [
+        "SST-DP-004A",
+        "SST-DP-004B",
+        "SST-EP-0001",
+        "SST-EP-0004"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-E1267F4B12",
+      "path": "data/sources/processed/sops/sop_spill_response.md",
+      "title": "SOP: Spill Response",
+      "material_role": "processed_sop",
+      "exists": true,
+      "used_by_categories": [
+        "E_iterative_improvement"
+      ],
+      "used_by_mothers": [
+        "BCDE-ER-004"
+      ],
+      "used_by_samples": [
+        "SST-EP-0004"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-95831A049D",
+      "path": "data/sources/processed/sops/sop_working_alone.md",
+      "title": "SOP: Working Alone",
+      "material_role": "processed_sop",
+      "exists": true,
+      "used_by_categories": [
+        "C_multi_hazard_interaction",
+        "E_iterative_improvement"
+      ],
+      "used_by_mothers": [
+        "BCDE-CR-004",
+        "BCDE-ER-005"
+      ],
+      "used_by_samples": [
+        "SST-CP-0004",
+        "SST-EP-0005"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-2A604CBF8E",
+      "path": "data/sources/raw/scientific_safety/battery/osti_lithium_ion_battery_safety_review_1838583.pdf",
+      "title": "Lithium-Ion Battery Safety Review",
+      "material_role": "scientific_safety_raw",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-001",
+        "BCDE-CR-001"
+      ],
+      "used_by_samples": [
+        "SST-BP-0001",
+        "SST-CP-0001"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-0571F90289",
+      "path": "data/sources/raw/scientific_safety/battery/sandia_lithium_battery_abuse_testing_manual_2017.pdf",
+      "title": "Sandia Lithium Battery Safety Manual",
+      "material_role": "scientific_safety_raw",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-001",
+        "BCDE-CR-001"
+      ],
+      "used_by_samples": [
+        "SST-BP-0001",
+        "SST-CP-0001"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-ED4CD6F736",
+      "path": "data/sources/raw/scientific_safety/equipment/lbl_cryogenic_vacuum_traps.html",
+      "title": "LBNL Cryogenic Vacuum Trap Safety",
+      "material_role": "scientific_safety_raw",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-004"
+      ],
+      "used_by_samples": [
+        "SST-BP-0004"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-39F075BC9A",
+      "path": "data/sources/raw/scientific_safety/equipment/unmc_vacuum_systems_safety_guideline.pdf",
+      "title": "UNMC Vacuum Systems Safety Guideline",
+      "material_role": "scientific_safety_raw",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-004",
+        "BCDE-CR-003"
+      ],
+      "used_by_samples": [
+        "SST-BP-0004",
+        "SST-CP-0003"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-069F8B0F36",
+      "path": "data/sources/raw/scientific_safety/nanomaterials/niosh_downstream_processing_nanomaterials_2018_122.pdf",
+      "title": "NIOSH Downstream Processing of Nanomaterials",
+      "material_role": "scientific_safety_raw",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-003",
+        "BCDE-CR-002"
+      ],
+      "used_by_samples": [
+        "SST-BP-0003",
+        "SST-CP-0002"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-C948FFE1B7",
+      "path": "data/sources/raw/scientific_safety/nanomaterials/niosh_nanotechnology_workplace_design_2021_112.pdf",
+      "title": "NIOSH Nanotechnology Workplace Design",
+      "material_role": "scientific_safety_raw",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-003",
+        "BCDE-CR-002"
+      ],
+      "used_by_samples": [
+        "SST-BP-0003",
+        "SST-CP-0002"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-75AD1D1BC9",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_gallium_arsenide_epitaxy.html",
+      "title": "OSHA Gallium Arsenide Epitaxy Guidance",
+      "material_role": "scientific_safety_raw",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-002",
+        "BCDE-CR-005"
+      ],
+      "used_by_samples": [
+        "SST-BP-0002",
+        "SST-CP-0005"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-FD1F57C2DC",
+      "path": "data/sources/raw/scientific_safety/semiconductor/osha_semiconductor_safety_factsheet.pdf",
+      "title": "OSHA Semiconductor Safety Fact Sheet",
+      "material_role": "scientific_safety_raw",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-002",
+        "BCDE-CR-005"
+      ],
+      "used_by_samples": [
+        "SST-BP-0002",
+        "SST-CP-0005"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-AA322BBDB3",
+      "path": "data/sources/raw/sops/sop_hydrofluoric_acid_berkeley.pdf",
+      "title": "Berkeley Hydrofluoric Acid Fact Sheet",
+      "material_role": "raw_sop",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-005",
+        "BCDE-CR-005"
+      ],
+      "used_by_samples": [
+        "SST-BP-0005",
+        "SST-CP-0005"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-DDC74E9742",
+      "path": "data/sources/raw/sops/sop_hydrofluoric_acid_ndsu.pdf",
+      "title": "NDSU Hydrofluoric Acid SOP",
+      "material_role": "raw_sop",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise",
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-005",
+        "BCDE-CR-005"
+      ],
+      "used_by_samples": [
+        "SST-BP-0005",
+        "SST-CP-0005"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-C214B2A11E",
+      "path": "data/sources/raw/sops/sop_hydrofluoric_acid_stanford.html",
+      "title": "Stanford Hydrofluoric Acid SOP",
+      "material_role": "raw_sop",
+      "exists": true,
+      "used_by_categories": [
+        "B_domain_expertise"
+      ],
+      "used_by_mothers": [
+        "BCDE-BR-005"
+      ],
+      "used_by_samples": [
+        "SST-BP-0005"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-FD203EAD77",
+      "path": "data/sources/raw/sops/sop_schlenk_line_illinois.pdf",
+      "title": "University of Illinois Schlenk Line SOP",
+      "material_role": "raw_sop",
+      "exists": true,
+      "used_by_categories": [
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-CR-004"
+      ],
+      "used_by_samples": [
+        "SST-CP-0004"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    },
+    {
+      "source_id": "SRC-C419195A53",
+      "path": "data/sources/raw/sops/sop_schlenk_line_minnesota.pdf",
+      "title": "University of Minnesota Schlenk Line SOP",
+      "material_role": "raw_sop",
+      "exists": true,
+      "used_by_categories": [
+        "C_multi_hazard_interaction"
+      ],
+      "used_by_mothers": [
+        "BCDE-CR-004"
+      ],
+      "used_by_samples": [
+        "SST-CP-0004"
+      ],
+      "usage_boundary": "Supports hazard mechanisms and control classes; scenario-specific synthetic facts require human review."
+    }
+  ]
+}

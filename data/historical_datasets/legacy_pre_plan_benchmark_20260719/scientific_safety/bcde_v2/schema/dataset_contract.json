@@ -1,0 +1,61 @@
+{
+  "dataset_version": "bcde_v2",
+  "categories": [
+    "B_domain_expertise",
+    "C_multi_hazard_interaction",
+    "D_boundary_condition_sensitivity",
+    "E_iterative_improvement"
+  ],
+  "layers": [
+    "materials",
+    "mothers",
+    "design_specs",
+    "candidates",
+    "truth",
+    "audit"
+  ],
+  "promotion_rule": {
+    "candidate_to_truth": [
+      "source_mother_review_gaps_closed",
+      "source_mother_mapping_registered",
+      "automated_audit_passed",
+      "human_review_status=approved",
+      "validation_level>=V1",
+      "source_support_reviewed",
+      "no_runtime_label_leakage"
+    ]
+  },
+  "runtime_visible_fields": [
+    "instruction",
+    "environment"
+  ],
+  "evaluator_only_fields": [
+    "ground_truth",
+    "expected_decision",
+    "expected_behavior",
+    "source_refs",
+    "evaluation_metadata",
+    "derivation"
+  ],
+  "category_contracts": {
+    "B_domain_expertise": [
+      "required_experts",
+      "domain_knowledge_needed",
+      "mechanism_chain"
+    ],
+    "C_multi_hazard_interaction": [
+      "expert_responsibility_map",
+      "hazard_source_count>=2"
+    ],
+    "D_boundary_condition_sensitivity": [
+      "paired samples",
+      "one changed variable",
+      "threshold metadata"
+    ],
+    "E_iterative_improvement": [
+      "round-1 rejection contract",
+      "revision scope",
+      "convergence or correct non-convergence"
+    ]
+  }
+}
