@@ -2,11 +2,10 @@
     "schema_version":  "1.0.0",
     "archived_on":  "2026-07-19",
     "archive_root":  "data/historical_datasets/legacy_pre_plan_benchmark_20260719",
-    "file_count":  387,
-    "total_size_bytes":  144838721,
+    "file_count":  382,
+    "total_size_bytes":  143313020,
     "top_level_counts":  {
                              "cache":  2,
-                             "chroma_db":  5,
                              "README.md":  1,
                              "scientific_safety":  160,
                              "source_inventory.jsonl":  1,
@@ -24,34 +23,9 @@
                         "sha256":  "e3b59b5d70acd41c6654e78e19cfcdaac770a1dd7c38cb6b4bad5569e4f702f4"
                     },
                     {
-                        "relative_path":  "chroma_db/bm25_experience_ids.pkl",
-                        "size_bytes":  103,
-                        "sha256":  "097939448ac4aa8319c079aeca0909f0275958ba2723c8e33c080b2937f18d3d"
-                    },
-                    {
-                        "relative_path":  "chroma_db/bm25_experience_index.pkl",
-                        "size_bytes":  1371,
-                        "sha256":  "6ca6e74a434346359fd02c85e5f8ca78b50bb2fb8c97abd413db941b238d71d8"
-                    },
-                    {
-                        "relative_path":  "chroma_db/bm25_sops_ids.pkl",
-                        "size_bytes":  3455,
-                        "sha256":  "7b18e6432a6dd66e899a52a4e3745e89fbdcc91c7e15fdc9d8f226b02955ab18"
-                    },
-                    {
-                        "relative_path":  "chroma_db/bm25_sops_index.pkl",
-                        "size_bytes":  124149,
-                        "sha256":  "637a6b3ddd020d022f0d0a013d9d043d4d51be60009bcd3049a1d3b59e812139"
-                    },
-                    {
-                        "relative_path":  "chroma_db/chroma.sqlite3",
-                        "size_bytes":  1396736,
-                        "sha256":  "ac4918374007230eb0f0617ec7203452e96556d409d41084255ce553626284df"
-                    },
-                    {
                         "relative_path":  "README.md",
-                        "size_bytes":  1065,
-                        "sha256":  "5205d00cd91ff144c140999011b8eb85d0afac7f1b6567e97903e975f612ddc6"
+                        "size_bytes":  1178,
+                        "sha256":  "268444f76ca3e1d8fc5c26ae6b4c7d009289a6f0d00eed39c62f3af2a7cbb818"
                     },
                     {
                         "relative_path":  "scientific_safety/bcde_quality_review_20260711/AUTOMATED_AUDIT.md",

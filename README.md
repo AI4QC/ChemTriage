@@ -410,7 +410,7 @@ ChemConsensus is validated on **Plan Benchmark V1** — a plan-centered safety-r
 
 ChemConsensus 在 **Plan Benchmark V1** 上验证——一个以方案为中心的安审基准，由经核验的科学来源构建（来源注册表 99 项、50 个母本蓝图、容量 500 样本）。每个样本将固定的合成方案 + 环境 + 封闭证据包与私有 truth 配对，并通过 mutation 注入局部 / 顺序 / 未知证据 / 治理缺陷。
 
-> Current record / 当前总表： [三类样本实验结果总表](ideas/new_sample_documents/PLAN_BENCHMARK_V1_测试结果总表_20260723.md) · [Consensus 代码调整总览](ideas/new_sample_documents/CONSENSUS_代码调整总览_20260723.md) · [500 样本最终构建方案](ideas/new_sample_documents/样本最终构建方案_0723.md)
+> Current record / 当前总表：[Plan Benchmark V1 工作日志（合并）](docs/history/PLAN_BENCHMARK_V1.md)（含结果总表、CONSENSUS 代码调整总览、500 样本构建方案）
 
 > Scope note / 范围说明：下列数字是修复 `PB1-REV-009` 和统一最终任务合同之前，唯一一组 15 对 15 的同批盲测结果，仅作为历史可比基线；最终版本尚未完成成对全量重跑，不能据此宣称安全性优越。
 
@@ -484,9 +484,8 @@ Full documentation index at **[docs/INDEX.md](docs/INDEX.md)**.
 | [Chemist's Guide](CHEMIST_GUIDE.md) | Non-technical guide for scientists / 面向科研人员的非技术指南 |
 | [Safety Mandate](SAFETY_MANDATE.md) | Deployment safety essentials / 部署安全要点 |
 | [Legacy Supplier Data](docs/LEGACY_SUPPLIER_DATA.md) | Superseded scraping docs (reference only) / 已被取代的爬取文档（仅参考） |
-| [Plan Benchmark V1 Results](ideas/new_sample_documents/PLAN_BENCHMARK_V1_实验结果记录_20260720.md) | Empirical results: Single-agent vs Consensus / 实证结果：单智能体 vs 共识 |
-| [Code & Sample Adjustments](ideas/new_sample_documents/代码与样本调整简要记录_20260720.md) | Terminal rules, plan-integrity audit, confidence / 终态规则、方案完整性审计、置信度 |
-| [Materials & Mother Reconstruction](ideas/new_sample_documents/素材母本重构简要记录.md) | Source registry & mother blueprints / 来源注册表与母本蓝图 |
+| [Plan Benchmark V1 工作日志](docs/history/PLAN_BENCHMARK_V1.md) | Empirical results, code & sample adjustments: Single-agent vs Consensus / 实证结果与代码/样本调整：单智能体 vs 共识 |
+| [BCDE / 0711 样本改造全记录](docs/history/BCDE_0711_改造全记录.md) | Early BCDE sample-rebuild record (superseded) / 早期 BCDE 样本改造记录（已取代） |
 
 ---
 

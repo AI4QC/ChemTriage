@@ -29,6 +29,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Guard — no tracked regenerable artifacts
+        run: |
+          if git ls-files | grep -E '\.pkl$|\.sqlite3$|chroma_db'; then
+            echo "ERROR: regenerable artifacts are tracked in git (see .gitignore):"
+            git ls-files | grep -E '\.pkl$|\.sqlite3$|chroma_db'
+            exit 1
+          fi
+
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:

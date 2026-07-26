@@ -30,9 +30,8 @@ All documents are bilingual (English / Chinese).
 
 ## Benchmark & Experiments | 基准与实验
 
-- [Plan Benchmark V1 Results](../ideas/new_sample_documents/PLAN_BENCHMARK_V1_实验结果记录_20260720.md) — Single-agent vs Consensus empirical results | 单智能体 vs 共识 实证结果
-- [Code & Sample Adjustments](../ideas/new_sample_documents/代码与样本调整简要记录_20260720.md) — Terminal rules, plan-integrity audit, confidence | 终态规则、方案完整性审计、置信度
-- [Materials & Mother Reconstruction](../ideas/new_sample_documents/素材母本重构简要记录.md) — Source registry & mother blueprints | 来源注册表与母本蓝图
+- [Plan Benchmark V1 工作日志（合并）](history/PLAN_BENCHMARK_V1.md) — 14 份历史工作记录合并：评估方式、构建与评测设计、实施计划、素材母本、代码与样本调整、修复经验、结果总表、CONSENSUS 代码调整总览 | Merged work-log (14 source docs): eval approach, design, plan, materials, code/sample adjustments, repair, results, CONSENSUS overview
+- [BCDE / 0711 样本改造全记录（合并）](history/BCDE_0711_改造全记录.md) — 5 份早期 BCDE 样本改造记录合并（0711–0712，已被 Plan Benchmark V1 取代） | Merged early BCDE sample-rebuild record (5 source docs; superseded by Plan Benchmark V1)
 
 ## Testing & CI | 测试与持续集成
 

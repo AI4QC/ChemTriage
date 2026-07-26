@@ -108,6 +108,7 @@ packages = ["src/chemconsensus"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+norecursedirs = ["tests/archive"]
 pythonpath = ["src"]
 markers = [
     "unit: fully-mocked unit tests (default for all tests not otherwise marked)",
