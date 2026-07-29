@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/branding/logo.svg" alt="ChemConsensus three-robot laboratory safety consensus logo with wordmark" width="240">
+</p>
+
 # ChemConsensus
 
 **A Multi-Agent Adversarial Framework for Safety Alignment in Autonomous Chemical Synthesis**
