@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/branding/chemconsensus-logo-v6-wordmark.png" alt="ChemConsensus three-robot laboratory safety consensus logo with wordmark" width="240">
+  <img src="assets/branding/logo.svg" alt="ChemConsensus three-robot laboratory safety consensus logo with wordmark" width="240">
 </p>
 
 # ChemConsensus
