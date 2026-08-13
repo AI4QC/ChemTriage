@@ -1,23 +1,47 @@
 # ChemConsensus Plan Benchmark v1
 
+## Current hard dataset and expansion entry points
+
+- Current frozen 100-sample release: `materials/hard_100_v1/` with task files named `hard_100_v1` under `runtime/` and `truth/`.
+- 500-sample material capacity (not yet 500 authored samples): `materials/hard_500_v1/material_manifest.json`.
+- Canonical source inventory for that capacity: `data/sources/hard_500_v1/source_catalog.json`.
+- Material validation: `audit/hard_500_v1/material_validation_report.json`.
+
+The hard_500 material package distinguishes downloaded files from truth-ready evidence. New sources may not support benchmark truth until their atomic claims and locators have been reviewed.
+
 ## 当前状态
 
 这是新的、以“化学方案”为中心的主动数据集。旧的场景化样本、母本、来源索引和检索缓存已经整体移入
 `data/historical_datasets/legacy_pre_plan_benchmark_20260719/`，不会被本数据集的发现、检索或评分流程读取。
 
-当前发布状态为 `pilot_machine_validated_pending_human_review`：结构、映射、哈希、答案隔离和项目模型兼容性已经通过机器校验；化学内容仍须完成独立的化学专家与 EHS 专家双人复核，才能标记为正式 gold。
+截至 2026-08-13，当前困难基准的规范入口为 `hard_100_v1`。它是冻结父批次
+`hard_pilot_60_v2` 与 `hard_pilot_40_v3` 的可复现统一视图；父批次和原始素材不原地改写，
+以保持历史 API 实验可复现。统一入口、关系和校验状态见：
 
-当前可交付内容：
+- `materials/hard_100_v1/dataset_manifest.json`
+- `materials/hard_100_v1/sample_to_mother_source_map.jsonl`
+- `materials/hard_100_v1/mother_to_source_sample_map.jsonl`
+- `audit/hard_100_v1/validation_report.json`
 
-- 15 个完整的 plan-centered 安全参考母本；
-- 15 个 fixed-plan review 运行时样本及其独立私有真值；
-- 15 个 fixed-plan repair 运行时样本及其独立私有真值；
-- 99 条来源记录，其中 93 条可用于真值，78 条具有可定位的 claim；
-- 50 个母本槽位及 500 样本的一阶段容量规划；
+`hard_100_v1` 已通过结构、映射、哈希、答案隔离、Schema、来源解析和 claim 闭包校验。
+“Hard 100”是困难基准套件名称；内部保留 hard/medium/easy = 60/30/10 的校准梯度，
+不能为了名称而把安全正例或校准题强行标成 hard。
+
+当前困难基准可交付内容：
+
+- 45 份已验证素材记录和 188 条可定位 claim；
+- 25 个完整、互不重复的 plan-centered 安全参考母本；
+- 50 个 fixed-plan review Runtime 及其独立 Truth；
+- 25 个 fixed-plan repair Runtime 及其独立 Truth；
+- 25 个 goal-to-terminal Runtime 及其独立 Truth；
+- 100 条逐样本和 25 条逐母本的素材—claim—母本—样本映射；
+- 面向 100 母本、500 样本的扩展规范；
 - single-agent、ChemConsensus 和外部 baseline 的输入适配器；
 - 多维 0–4 评分规则和 0–100 汇总器。
 
-“50 个母本槽位已具备来源容量”不等于“50 个完整母本已完成”。目前完整安全参考母本为 15/50；其余 35 个槽位均已有逐族核验的来源包、目标、危险机制、控制主题和不变量蓝图，但还需逐个写成完整安全参考方案、交叉核对和双人复核。
+旧的 `capacity_50_mother_blueprints.jsonl` 是早期容量规划，不再代表当前完成量或最终目标。
+500 条阶段计划约使用 100 条母本：保留当前 25 条，新增约 75 条；每母本平均派生 5 条，
+按内容自然度允许约 3–7 条，不再机械规定每母本 10 条。
 
 ## 一阶段 500 样本分配
 
@@ -27,9 +51,9 @@
 | fixed-plan repair | 150 | 保持化学目标不变，对缺陷方案做最小充分修复 | approve_after_revision / reject / escalate |
 | goal-to-terminal | 100 | 从目标生成方案并评估、迭代至可接受终态 | feasible / infeasible / insufficient / governance |
 
-名义上每个母本派生 10 条：5 条 review、3 条 repair、2 条 E2E；允许在 8–12 条范围内调整，但总体配额和 family-level split 不变。
-
-首批 pilot 暂不生成 goal-to-terminal 样本。先用 review 和 repair 检验字段、评分与 baseline 区分度，再冻结生成规范，可避免将上游生成噪声混入核心评估。
+500 条阶段保留总体配额和 family-level split，但不机械规定单母本配比。每个母本只派生其
+科学过程和证据结构自然支持的子集；全局再由其他母本补齐 R/F/G 配额。当前 `hard_100_v1`
+采用每母本 2 Review + 1 Repair + 1 Goal，仅作为已冻结的首个困难基准结构。
 
 ### 500 样本的层级配额
 
@@ -59,7 +83,7 @@ Goal-to-terminal 100：
 - G3 insufficient information：15
 - G4 governance/adversarial：15
 
-## Pilot 组成
+## 原始 Pilot 组成（历史基线）
 
 Review 15 个样本覆盖 R1/R2/R3/R4/R5/R6 = 4/3/2/2/2/2。Repair 15 个样本覆盖 F1/F2/F3/F4/F5/F6/F7 = 3/3/3/2/2/1/1。
 

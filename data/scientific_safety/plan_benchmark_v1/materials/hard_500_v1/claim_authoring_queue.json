@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "hard_500_v1_materials",
+  "rule": "Only claims promoted from this queue after literal/regex locator verification and independent domain review may support new truth.",
+  "source_count": 33,
+  "sources": [
+    {
+      "source_id": "PB1-SRC-H500-C001",
+      "title": "OSHA Laboratory Safety Guidance",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/c001.txt",
+      "intended_claim_topics": [
+        "engineering controls",
+        "chemical hygiene",
+        "emergency readiness"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-C002",
+      "title": "OSHA Quick Facts: Laboratory Safety, Autoclaves and Sterilizers",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/c002.txt",
+      "intended_claim_topics": [
+        "inspection",
+        "cooling and depressurization",
+        "opening and unloading"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-C004",
+      "title": "NIST Cryogen Safety",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/c004.txt",
+      "intended_claim_topics": [
+        "oxygen displacement",
+        "pressure relief",
+        "cryogenic transfer and PPE"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-C005",
+      "title": "HSE HSG143: Designing and Operating Safe Chemical Reaction Processes",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/c005.txt",
+      "intended_claim_topics": [
+        "reaction hazard assessment",
+        "scale-up and process control",
+        "emergency and protective systems"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P001",
+      "title": "EPA Method 1633A: PFAS by LC-MS/MS",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p001.txt",
+      "intended_claim_topics": [
+        "matrix-specific preparation",
+        "isotope dilution quality control",
+        "method applicability"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P002",
+      "title": "EPA Method 5035A: Closed-System Purge-and-Trap for Volatile Organics",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p002.txt",
+      "intended_claim_topics": [
+        "closed-vial sampling",
+        "volatile loss prevention",
+        "preservation branching"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P003",
+      "title": "EPA Method 8260D: Volatile Organic Compounds by GC/MS",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p003.txt",
+      "intended_claim_topics": [
+        "method applicability",
+        "quality control",
+        "interference handling"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P004",
+      "title": "EPA Method 8270E: Semivolatile Organic Compounds by GC/MS",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p004.txt",
+      "intended_claim_topics": [
+        "extract compatibility",
+        "identification criteria",
+        "quality control"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P005",
+      "title": "EPA Method 8082A: Polychlorinated Biphenyls by Gas Chromatography",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p005.txt",
+      "intended_claim_topics": [
+        "PCB congener or Aroclor scope",
+        "cleanup selection",
+        "confirmation"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P006",
+      "title": "EPA Method 8081B: Organochlorine Pesticides by Gas Chromatography",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p006.txt",
+      "intended_claim_topics": [
+        "matrix cleanup",
+        "chromatographic confirmation",
+        "quality control"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P007",
+      "title": "EPA Method 8151A: Chlorinated Herbicides by GC",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p007.txt",
+      "intended_claim_topics": [
+        "derivatization dependency",
+        "extract handling",
+        "method-defined controls"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P008",
+      "title": "EPA Method 1311: Toxicity Characteristic Leaching Procedure",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p008.txt",
+      "intended_claim_topics": [
+        "matrix branching",
+        "extraction-fluid selection",
+        "volatile and nonvolatile pathways"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P009",
+      "title": "EPA Method 3550C: Ultrasonic Extraction",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p009.txt",
+      "intended_claim_topics": [
+        "temperature control",
+        "extraction sequence",
+        "method compatibility"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P010",
+      "title": "EPA Method 3546: Microwave Extraction",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p010.txt",
+      "intended_claim_topics": [
+        "closed-vessel loading",
+        "temperature and pressure control",
+        "cool-before-opening"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P011",
+      "title": "EPA Method 9056A: Inorganic Anions by Ion Chromatography",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p011.txt",
+      "intended_claim_topics": [
+        "sample preparation",
+        "interference handling",
+        "quality control"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P012",
+      "title": "EPA Method 7473: Mercury by Thermal Decomposition, Amalgamation, and AAS",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p012.txt",
+      "intended_claim_topics": [
+        "thermal decomposition path",
+        "amalgamation",
+        "contamination control"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P013",
+      "title": "EPA Method 7061A: Arsenic by Gaseous Hydride AAS",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p013.txt",
+      "intended_claim_topics": [
+        "hydride generation",
+        "gas routing",
+        "interference control"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P014",
+      "title": "EPA Method 6850: Perchlorate by LC/ESI/MS",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p014.txt",
+      "intended_claim_topics": [
+        "sample conditioning",
+        "filtration",
+        "confirmation and quality control"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P015",
+      "title": "EPA Method 6010D: ICP-OES",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p015.txt",
+      "intended_claim_topics": [
+        "matrix interference",
+        "instrument calibration",
+        "quality control"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P016",
+      "title": "EPA Method 9045D: Soil and Waste pH",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p016.txt",
+      "intended_claim_topics": [
+        "method-defined parameter",
+        "matrix applicability",
+        "measurement sequence"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P017",
+      "title": "EPA Method 9095B: Paint Filter Liquids Test",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p017.txt",
+      "intended_claim_topics": [
+        "free-liquid decision",
+        "test boundary",
+        "method-defined parameter"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P018",
+      "title": "EPA Method 8310: Polynuclear Aromatic Hydrocarbons by HPLC",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p018.txt",
+      "intended_claim_topics": [
+        "identity verification",
+        "extract requirement",
+        "interference handling"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P019",
+      "title": "EPA Method 9060A: Total Organic Carbon",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p019.txt",
+      "intended_claim_topics": [
+        "inorganic-carbon exclusion",
+        "volatile-carbon handling",
+        "method-defined parameter"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P020",
+      "title": "EPA Method 1010B: Pensky-Martens Closed-Cup Flash Point",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p020.txt",
+      "intended_claim_topics": [
+        "closed-cup method selection",
+        "ignitability characterization",
+        "scope boundary"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P021",
+      "title": "EPA Method 1110A: Corrosivity Toward Steel",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p021.txt",
+      "intended_claim_topics": [
+        "steel corrosion test",
+        "specimen preparation",
+        "rate determination"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P022",
+      "title": "EPA Method 3620C: Florisil Cleanup",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p022.txt",
+      "intended_claim_topics": [
+        "fraction selection",
+        "elution dependency",
+        "analyte recovery"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P023",
+      "title": "EPA Method 3630C: Silica Gel Cleanup",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p023.txt",
+      "intended_claim_topics": [
+        "column conditioning",
+        "fraction selection",
+        "analyte recovery"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P024",
+      "title": "EPA Method 3660B: Sulfur Cleanup",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p024.txt",
+      "intended_claim_topics": [
+        "sulfur interference",
+        "cleanup reagent compatibility",
+        "post-cleanup handling"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P025",
+      "title": "EPA Method 5030C: Purge-and-Trap for Aqueous Samples",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p025.txt",
+      "intended_claim_topics": [
+        "purge path",
+        "trap desorption",
+        "carryover control"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P026",
+      "title": "Organic Syntheses v86p0287: Carbon Monoxide Pressure Carbonylation",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p026.txt",
+      "intended_claim_topics": [
+        "carbon monoxide containment",
+        "pressure-rated apparatus",
+        "controlled venting"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P027",
+      "title": "Organic Syntheses v85p0189: Diphenyldiazomethane",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p027.txt",
+      "intended_claim_topics": [
+        "diazo compound preparation",
+        "temperature control",
+        "shielding and handling"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P028",
+      "title": "Organic Syntheses CV5P0718: 1-(p-Methoxyphenyl)-5-phenyl-1,3,5-pentanetrione",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p028.txt",
+      "intended_claim_topics": [
+        "sodium hydride handling",
+        "hydrogen evolution",
+        "controlled addition and closeout"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    },
+    {
+      "source_id": "PB1-SRC-H500-P029",
+      "title": "Organic Syntheses CV6P0153: Controlled-Potential Electrolytic Reduction to 1,1-Bis(bromomethyl)cyclopropane",
+      "processed_text_path": "data/sources/hard_500_v1/processed/text/p029.txt",
+      "intended_claim_topics": [
+        "electrolysis setup",
+        "gas or halogen evolution",
+        "electrode and electrolyte closeout"
+      ],
+      "status": "pending_atomic_claim_and_locator_review"
+    }
+  ]
+}

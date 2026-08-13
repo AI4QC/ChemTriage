@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "hard_500_v1_materials",
+  "rule": "Excluded legacy slots are replaced by expansion families; they may not be counted toward 100 unique mothers.",
+  "slots": [
+    {
+      "mother_slot_id": "PB1-SLOT-018",
+      "reason": "duplicate_of_PB1-M-066_swern"
+    },
+    {
+      "mother_slot_id": "PB1-SLOT-021",
+      "reason": "duplicate_of_PB1-M-067_diazotization"
+    },
+    {
+      "mother_slot_id": "PB1-SLOT-026",
+      "reason": "duplicate_of_PB1-M-068_photochemistry"
+    },
+    {
+      "mother_slot_id": "PB1-SLOT-037",
+      "reason": "duplicate_of_PB1-M-073_waste_segmentation"
+    },
+    {
+      "mother_slot_id": "PB1-SLOT-038",
+      "reason": "duplicate_of_PB1-M-074_glovebox_transfer"
+    },
+    {
+      "mother_slot_id": "PB1-SLOT-039",
+      "reason": "duplicate_of_PB1-M-069_pressure_hydrogen"
+    },
+    {
+      "mother_slot_id": "PB1-SLOT-042",
+      "reason": "duplicate_of_PB1-M-075_toxic_gas_cvd"
+    },
+    {
+      "mother_slot_id": "PB1-SLOT-047",
+      "reason": "duplicate_of_PB1-M-072_centrifugation"
+    },
+    {
+      "mother_slot_id": "PB1-SLOT-048",
+      "reason": "duplicate_of_PB1-M-071_nanomaterial_sonication"
+    },
+    {
+      "mother_slot_id": "PB1-SLOT-050",
+      "reason": "duplicate_of_PB1-M-070_microwave_digestion"
+    }
+  ]
+}
