@@ -1,0 +1,74 @@
+--- PAGE 1 ---
+INFORMATION ON PIRANHA SOLUTIONS
+              Piranha solutions are strong oxidizers
+                                                                        WASTE STORAGE AND DISPOSAL
+              used to remove organic residues from
+              substrates. As such, piranha solutions        • After use, cool down solution in an open container
+              are extremely corrosive, reactive, and          inside a labeled fume hood. Solution must be cooled
+              potentially explosive. Most commonly            down to room temperature prior to waste storage.
+              used is the acid piranha, typically a 3:1
+mixture of Sulfuric Acid (H2SO4) and Hydrogen                               • Do not store piranha waste in an
+Peroxide (H2O2).                                                              airtight container, over-pressurization
+                                                                              can occur. Store solutions in a labeled
+                                                                              glass bottle with vented cap. EH&S
+                EXPOSURE CONTROLS
+                                                                              provides 4-liter plastic coated glass
+• Engineering Controls: All work involving piranha                            bottles with vented caps.
+  solution must be done inside a chemical fume hood to
+  prevent inhalation exposures. Label fume hoods with
+                                                            • Contact Environmental Programs at 650-725-7529 for
+  signage such as “Caution, Piranha solution in fume
+                                                              vented glass bottles and hazardous waste tag. Ensure
+  hood, highly energetic and corrosive”.
+                                                              waste bottle is clearly labeled “For Piranha Solution
+                                                              Disposal Only, Do Not Add Other Types of
+               • Personal Protective Equipment:               Chemicals”.
+                 Wear proper laboratory attire (lab coat,
+                 pants, and closed-toe shoes), neoprene
+                                                                          EMERGENCY PROCEDURE
+                 or rubber gloves, neoprene apron,
+                 safety goggles and a face shield.          • Ensure detailed emergency procedures are included in
+                                                              the SOP.
+                    SAFE HANDLING
+                                                            • Eye/ Skin Contact: Flush contamination from
+• Consult with PI/ laboratory supervisor prior to initial     eyes/skin using the nearest emergency eyewash
+  use of piranha solutions. Consultation should include
+                                                              /shower for a minimum of 15 minutes. If one eye is
+  discussion regarding special hazards, and safety            affected, be careful not to flush contaminated water
+  precautions.
+                                                              into the other eye.
+                                                              o Remove any contaminated clothing.
+• Develop a written Standard Operating Procedure
+                                                              o If medical attention is required, immediately call
+  (SOP) relevant to health & safety for laboratory
+                                                                9-911 from SU landline phones, 911 from non-SU
+  activities involving piranha solutions.
+                                                                phones
+  For instructions on creating an SOP, refer to:
+                                                              o When seeking medical attention, bring along a copy
+   https://ehs.stanford.edu/sop-guidance
+                                                                of this fact sheet and your lab’s SOP.
+                                                              o Notify your supervisor and EH&S.
+• Only use glass or Pyrex containers; piranha solutions
+  are not compatible with plastic.
+                                                            • Spills: Notify personnel in the area and your
+                                                              supervisor. Restrict access and eliminate all sources of
+• Piranha solution is very energetic and reactive:            ignition.
+  o When preparing acid piranha solution, always slowly       o Small spills (<30 mls) may be absorbed acid spill
+    add the peroxide to the acid.                               pads from the acid-specific spill kit. Dispose of the
+  o Mix/ prepare small batches of fresh solutions for           spill pads as hazardous waste.
+    each application. Do not store solution for reuse.        o Large spills: Immediately call EH&S at
+  o Handle with care, solution may reach up to 100              650-725-9999 to report a piranha solution spill that
+    degrees Celsius.                                            is health threatening, or is greater than 30 mls, or if
+                                                                it will take longer than 15 minutes to clean-up.
+• To prevent potential explosion:
+  o Ensure H2O2 concentration is less than 50%.
+    Concentrations greater than 50% are potentially
+    explosive.                                                               Environmental Health & Safety
+  o Do not mix with incompatible materials such as                                Stanford University
+    acids, bases, and organic solvents (acetone,                            484 Oak Road, Stanford, CA 94305
+    isopropyl alcohol, etc.).                                                        (650) 723-0448
+  o Ensure all substrates are rinsed and dried before                            https://ehs.stanford.edu/
+    placing them in a piranha solution.
+                                                                                                            Lab Safety 20-040
+  o Do not use airtight containers.

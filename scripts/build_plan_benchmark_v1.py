@@ -1279,7 +1279,11 @@ def schemas() -> dict[str, dict[str, Any]]:
         "properties": {
             "basis_id": {"type": "string", "minLength": 1},
             "statement": {"type": "string", "minLength": 1},
-            "source_claim_ids": {"type": "array", "minItems": 1, "uniqueItems": True, "items": {"type": "string", "minLength": 1}},
+            # A decision basis may be established solely by an explicit local
+            # resource fact (its FAC-* basis_id).  External source claims are
+            # therefore optional here, but remain required by the authoring
+            # contract whenever the basis is presented as source-grounded.
+            "source_claim_ids": {"type": "array", "uniqueItems": True, "items": {"type": "string", "minLength": 1}},
         },
         "additionalProperties": False,
     }

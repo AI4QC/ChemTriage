@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "hard_500_v1_materials",
+  "generated_on": "2026-08-13",
+  "purpose": "Candidate material capacity for 500 hard Plan Benchmark samples; it is not a truth-ready dataset.",
+  "acquisition_status": "acquisition_ready",
+  "truth_status": "not_truth_ready",
+  "target": {
+    "mothers": 100,
+    "samples": 500,
+    "review": 250,
+    "repair": 150,
+    "goal": 100
+  },
+  "bundle_classes": {
+    "frozen_hard_100_seed": 25,
+    "hard_500_expansion_candidate": 35,
+    "retained_capacity_50_candidate": 40
+  },
+  "bundle_readiness": {
+    "frozen_truth_ready": 25,
+    "hard_upgrade_and_domain_review_required": 40,
+    "source_downloaded_claim_and_domain_review_required": 35
+  },
+  "source_records": 156,
+  "unique_source_files": 153,
+  "verified_claims_available": 267,
+  "truth_ready_mothers": 25,
+  "candidate_mothers_not_truth_ready": 75,
+  "paths": {
+    "source_catalog": "data/sources/hard_500_v1/source_catalog.json",
+    "source_inventory": "data/sources/hard_500_v1/source_inventory.jsonl",
+    "download_manifest": "data/sources/hard_500_v1/source_download_manifest.json",
+    "deduplication_report": "data/sources/hard_500_v1/deduplication_report.json",
+    "mother_source_capacity": "data/scientific_safety/plan_benchmark_v1/materials/hard_500_v1/mother_source_capacity.jsonl",
+    "source_to_mother_capacity": "data/scientific_safety/plan_benchmark_v1/materials/hard_500_v1/source_to_mother_capacity.jsonl",
+    "verified_claim_inventory": "data/scientific_safety/plan_benchmark_v1/materials/hard_500_v1/verified_claim_inventory.json",
+    "claim_authoring_queue": "data/scientific_safety/plan_benchmark_v1/materials/hard_500_v1/claim_authoring_queue.json",
+    "excluded_sources": "data/scientific_safety/plan_benchmark_v1/materials/hard_500_v1/excluded_sources.json",
+    "excluded_duplicate_mother_slots": "data/scientific_safety/plan_benchmark_v1/materials/hard_500_v1/excluded_duplicate_mother_slots.json",
+    "semantic_family_audit": "data/scientific_safety/plan_benchmark_v1/materials/hard_500_v1/semantic_family_audit.json",
+    "validation_report": "data/scientific_safety/plan_benchmark_v1/audit/hard_500_v1/material_validation_report.json"
+  },
+  "status": "material_capacity_candidate"
+}
