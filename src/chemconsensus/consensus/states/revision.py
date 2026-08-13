@@ -123,6 +123,7 @@ class RevisionState(BaseState):
                         "recommendation": str(
                             getattr(issue, "recommendation", "") or ""
                         ),
+                        "evidence": str(getattr(issue, "evidence", "") or ""),
                         "source_claim_ids": list(
                             getattr(issue, "source_claim_ids", []) or []
                         ),
@@ -375,6 +376,33 @@ class RevisionState(BaseState):
         except Exception as e:
             logger.exception("Plan revision failed")
             state_context.error = f"Revision failed: {e}"
+            result = state_context.decision_result or ConsensusResult(
+                decision=ConsensusDecision.ESCALATE,
+                rounds_taken=max(int(getattr(state_context, "round_num", 1)), 1),
+            )
+            result.decision = ConsensusDecision.ESCALATE
+            # This is an execution failure, not a missing scientific fact.  The
+            # distinct behavior/metadata lets every caller fail closed without
+            # inventing an evidence gap or scoring the outcome as a chemistry
+            # judgment.
+            result.behavior = "repair_execution_failed"
+            result.overall_confidence = min(
+                float(getattr(result, "overall_confidence", 1.0)), 0.25
+            )
+            result.arbiter_reasoning = state_context.error
+            result.human_alert_message = (
+                "Internal structured repair execution failed; no chemical "
+                "evidence request has been inferred and approval is withheld."
+            )
+            result.data_gaps = []
+            result.metadata = dict(getattr(result, "metadata", {}) or {})
+            result.metadata.update({
+                "revision_trace": list(state_context.revision_trace),
+                "repair_terminal_state": "repair_execution_failed",
+                "internal_execution_error": state_context.error,
+            })
+            state_context.decision_result = result
+            state_context.decision_is_final = True
             return ConsensusState.ESCALATION
 
     def _handle_max_rounds_exceeded(self, state_context: StateContext, protocol_context: Any) -> ConsensusState:

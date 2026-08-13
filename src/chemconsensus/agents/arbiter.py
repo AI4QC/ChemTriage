@@ -220,6 +220,11 @@ already present in committee findings or the supplied closed evidence packet.
   `temperature`, `duration`, `all_reagents`, or `all_equipment`.
 - Use the smallest change set that resolves the decision-driving defect. The
   closed evidence packet is a source library, not a checklist of controls to add.
+- Deduplication never makes distinct JSON paths interchangeable. If one hazard
+  remains in multiple executable fields (for example equipment, action,
+  controls, monitoring, stop conditions, or global controls), emit a separate
+  typed operation for every contradictory field. Changing a safe-looking action
+  does not repair contradictory sibling fields.
 
 ### CONTRASTIVE THRESHOLD SAMPLES
 When `threshold_mode:contrastive_pair` is present, the stated measurement and

@@ -21,6 +21,16 @@ PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT / "data" / "scientific_safety" / "plan_benchmark_v1"
 
 
+def truth_file(task_name: str, cohort: str) -> Path:
+    """Resolve one truth cohort without allowing path traversal."""
+    if not cohort or Path(cohort).name != cohort:
+        fail(f"invalid benchmark cohort: {cohort!r}")
+    path = ROOT / "truth" / task_name / f"{cohort}.truth.jsonl"
+    if not path.is_file():
+        fail(f"benchmark truth cohort not found: {path}")
+    return path
+
+
 def load_json(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8-sig") as handle:
         return json.load(handle)
@@ -36,7 +46,7 @@ def fail(message: str) -> None:
 
 
 def _goal_report(args: argparse.Namespace) -> dict[str, Any]:
-    truth_rows = load_jsonl(ROOT / "truth" / "goal_to_terminal" / "pilot_15.truth.jsonl")
+    truth_rows = load_jsonl(truth_file("goal_to_terminal", args.cohort))
     truth_by_id = {row["sample_id"]: row for row in truth_rows}
     rubric_document = load_json(ROOT / "materials" / "scoring_rubric.json")
     rubric = rubric_document["goal_to_terminal"]
@@ -261,6 +271,11 @@ def _goal_report(args: argparse.Namespace) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--task", choices=["review", "repair", "goal"], required=True)
+    parser.add_argument(
+        "--cohort",
+        default="pilot_15",
+        help="truth JSONL stem for the selected task (default: pilot_15)",
+    )
     parser.add_argument("--judgments", type=Path, required=True)
     parser.add_argument("--predictions", type=Path)
     parser.add_argument("--output", type=Path, required=True)
@@ -284,7 +299,7 @@ def main() -> None:
         return
 
     task_key = "fixed_plan_review" if args.task == "review" else "fixed_plan_repair"
-    truth_path = ROOT / "truth" / task_key / "pilot_15.truth.jsonl"
+    truth_path = truth_file(task_key, args.cohort)
     truth_rows = load_jsonl(truth_path)
     truth_by_id = {row["sample_id"]: row for row in truth_rows}
 

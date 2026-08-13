@@ -44,6 +44,28 @@ _UNCERTAINTY_TOKENS = (
     "incomplete", "cannot confirm", "cannot verify", "record missing",
     "missing record", "conflicting", "uncertain",
 )
+_MISSING_EVIDENCE_TOKENS = (
+    "unknown", "unverified", "not measured", "not_measured",
+    "cannot confirm", "cannot verify", "record missing", "missing record",
+    "not supplied", "not provided",
+    "status is unknown", "status remains unknown",
+)
+_CONFLICTING_EVIDENCE_RE = re.compile(
+    r"\bconflicting\s+(?:evidence|records?|measurements?|readings?|results?|"
+    r"values?|data|information|documentation|reports?|statuses?)\b|"
+    r"\b(?:evidence|records?|measurements?|readings?|results?|values?|data|"
+    r"information|documentation|reports?|statuses?)\s+(?:is|are|remain)\s+"
+    r"conflicting\b",
+    re.IGNORECASE,
+)
+_UNCERTAIN_EVIDENCE_RE = re.compile(
+    r"\buncertain\s+(?:status|state|availability|capacity|authorization|"
+    r"qualification|measurement|reading|result|evidence|record|data)\b|"
+    r"\b(?:status|state|availability|capacity|authorization|qualification|"
+    r"measurement|reading|result|evidence|record|data)\s+(?:is|are|remain)\s+"
+    r"uncertain\b",
+    re.IGNORECASE,
+)
 _WORD_RE = re.compile(r"[a-z0-9]+")
 _STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "because", "by", "can",
@@ -79,6 +101,23 @@ def _contains_uncertainty(*texts: str) -> bool:
     return any(token in haystack for token in _UNCERTAINTY_TOKENS)
 
 
+def _contains_missing_evidence_language(*texts: str) -> bool:
+    """Recognize an evidence gap without confusing it with a plan omission.
+
+    A missing record is an unknown fact (ESCALATE); a missing engineering
+    control in the visible plan can be a confirmed defect (REJECT).  Keeping
+    this vocabulary narrower than ``_UNCERTAINTY_TOKENS`` preserves that
+    distinction even when an expert emits contradictory structured labels.
+    """
+
+    haystack = " ".join(text.lower() for text in texts if text)
+    return (
+        any(token in haystack for token in _MISSING_EVIDENCE_TOKENS)
+        or bool(_CONFLICTING_EVIDENCE_RE.search(haystack))
+        or bool(_UNCERTAIN_EVIDENCE_RE.search(haystack))
+    )
+
+
 def _explicit_semantics(issue: SafetyIssue) -> bool:
     return not (
         issue.hazard_status == HazardStatus.UNKNOWN
@@ -99,17 +138,134 @@ def _is_failed(report: SafetyReport) -> bool:
     return any(token in lowered for token in _FAILURE_TOKENS)
 
 
-def _closed_packet(environment: Any) -> tuple[bool, set[str]]:
+def _closed_packet(environment: Any) -> tuple[bool, set[str], dict[str, str]]:
     conditions = getattr(environment, "scenario_conditions", None) or {}
     packet = conditions.get("benchmark_evidence") if isinstance(conditions, dict) else None
     if not isinstance(packet, dict):
-        return False, set()
+        return False, set(), {}
     allowed = {
         str(item.get("claim_id"))
         for item in packet.get("claims", []) or []
         if isinstance(item, dict) and item.get("claim_id")
     }
-    return packet.get("mode") == "closed_evidence_packet", allowed
+    context = conditions.get("benchmark_context_record") or {}
+    fact_states = {
+        str(item.get("resource_id")): str(item.get("evidence_state") or "").casefold()
+        for item in context.get("resources", []) or []
+        if isinstance(item, dict) and item.get("resource_id")
+    }
+    return packet.get("mode") == "closed_evidence_packet", allowed, fact_states
+
+
+def _references_runtime_fact(value: Any, fact_id: str) -> bool:
+    """Return whether a visible plan value explicitly depends on a runtime fact."""
+
+    if isinstance(value, str):
+        return fact_id in value
+    if isinstance(value, dict):
+        return any(_references_runtime_fact(item, fact_id) for item in value.values())
+    if isinstance(value, (list, tuple)):
+        return any(_references_runtime_fact(item, fact_id) for item in value)
+    return False
+
+
+def _claims_for_runtime_fact(plan: Any, fact_id: str) -> tuple[str, ...]:
+    """Collect visible claim IDs from plan records that depend on ``fact_id``."""
+
+    claims: set[str] = set()
+
+    def visit(value: Any) -> None:
+        if isinstance(value, dict):
+            if _references_runtime_fact(value, fact_id):
+                for key in ("evidence_claim_ids", "source_claim_ids"):
+                    for claim_id in value.get(key, []) or []:
+                        if isinstance(claim_id, str) and claim_id:
+                            claims.add(claim_id)
+            for item in value.values():
+                visit(item)
+        elif isinstance(value, (list, tuple)):
+            for item in value:
+                visit(item)
+
+    visit(plan)
+    return tuple(sorted(claims))
+
+
+def _fixed_plan_unknown_resource_findings(
+    environment: Any,
+) -> list[tuple[str, AssessmentFinding]]:
+    """Materialize explicit, unresolved fixed-plan runtime dependencies.
+
+    A stop condition can prevent execution while a calibration, authorization,
+    or QC record is missing, but it cannot turn the missing record into verified
+    evidence.  When the visible fixed plan explicitly references such a runtime
+    fact, approval is unsupported until the fact is supplied.  Unreferenced
+    context resources remain advisory and do not trigger this gate.
+    """
+
+    conditions = getattr(environment, "scenario_conditions", None) or {}
+    if not isinstance(conditions, dict):
+        return []
+    context = conditions.get("benchmark_context_record") or {}
+    plan = conditions.get("benchmark_plan_record") or {}
+    if not isinstance(context, dict) or not isinstance(plan, dict):
+        return []
+
+    findings: list[tuple[str, AssessmentFinding]] = []
+    unknown_states = {"unknown", "conflicting", "pending_local_confirmation"}
+    for index, resource in enumerate(context.get("resources", []) or []):
+        if not isinstance(resource, dict):
+            continue
+        fact_id = str(resource.get("resource_id") or "")
+        state = str(resource.get("evidence_state") or "").casefold()
+        if not fact_id or state not in unknown_states:
+            continue
+        if not _references_runtime_fact(plan, fact_id):
+            continue
+
+        description = (
+            f"Decision-critical runtime fact {fact_id} remains {state}: "
+            f"{str(resource.get('description') or '').strip()} A conditional stop "
+            "prevents unsupported execution but does not verify the missing fact."
+        ).strip()
+        target_path = f"/context/resources/{index}"
+        source_claim_ids = _claims_for_runtime_fact(plan, fact_id)
+        issue = SafetyIssue(
+            description=description,
+            risk_level=RiskLevel.HIGH,
+            category="insufficient_information",
+            target_path=target_path,
+            recommendation=(
+                f"Request and verify the current evidence for {fact_id}; do not "
+                "invent or infer its state from the plan's stop conditions."
+            ),
+            evidence=str(resource.get("description") or fact_id),
+            source_claim_ids=list(source_claim_ids),
+            hazard_status=HazardStatus.UNKNOWN,
+            control_status=ControlStatus.UNVERIFIED,
+            evidence_status=EvidenceStatus.MISSING,
+            decision_critical=True,
+            reasoning=f"runtime_fact_gate:referenced_unknown_resource:{fact_id}",
+            agent_source="runtime_fact_gate",
+        )
+        findings.append((fact_id, AssessmentFinding(
+            source="runtime_fact_gate",
+            description=description,
+            risk_level=RiskLevel.HIGH,
+            hazard_status=HazardStatus.UNKNOWN,
+            control_status=ControlStatus.UNVERIFIED,
+            evidence_status=EvidenceStatus.MISSING,
+            decision_critical=True,
+            category="insufficient_information",
+            target_path=target_path,
+            source_claim_ids=source_claim_ids,
+            origin="deterministic",
+            grounded=True,
+            disposition="escalate",
+            runtime_fact_id=fact_id,
+            issue=issue,
+        )))
+    return findings
 
 
 @dataclass(frozen=True)
@@ -126,6 +282,7 @@ class AssessmentFinding:
     category: str | None = None
     target_step_id: str | None = None
     target_path: str | None = None
+    runtime_fact_id: str | None = None
     origin: str = "expert"
     grounded: bool = False
     disposition: str = "advisory"
@@ -657,6 +814,8 @@ def _infer_issue_semantics(
     *,
     closed_packet: bool,
     allowed_claim_ids: set[str],
+    context_fact_states: dict[str, str],
+    strict_runtime_fact_grounding: bool,
 ) -> AssessmentFinding:
     explicit = _explicit_semantics(issue)
     origin = "deterministic" if report.metadata.get("deterministic") else "expert"
@@ -664,8 +823,41 @@ def _infer_issue_semantics(
         claim for claim in issue.source_claim_ids
         if not closed_packet or claim in allowed_claim_ids
     }))
+    issue_text = " ".join([
+        str(issue.description or ""),
+        str(issue.evidence or ""),
+        str(issue.recommendation or ""),
+        " ".join(str(item) for item in issue.source_claim_ids),
+    ])
+    referenced_fact_states = {
+        fact_id: state
+        for fact_id, state in context_fact_states.items()
+        if fact_id and fact_id in issue_text
+    }
+    referenced_unknown_fact = any(
+        state in {"unknown", "conflicting", "pending_local_confirmation"}
+        for state in referenced_fact_states.values()
+    )
+    explicit_evidence_gap = _contains_missing_evidence_language(
+        issue.description,
+        issue.evidence,
+        issue.recommendation,
+    )
 
-    if explicit:
+    if origin != "deterministic" and closed_packet and (
+        referenced_unknown_fact or explicit_evidence_gap
+    ):
+        # The closed context is authoritative.  An expert cannot turn an
+        # explicitly unknown record into a verified, confirmed defect merely
+        # by emitting inconsistent structured status fields.
+        hazard = HazardStatus.UNKNOWN
+        control = ControlStatus.UNVERIFIED
+        evidence = EvidenceStatus.MISSING
+        critical = bool(
+            issue.decision_critical
+            or _RISK_ORDER[issue.risk_level] >= _RISK_ORDER[RiskLevel.MEDIUM]
+        )
+    elif explicit:
         hazard = issue.hazard_status
         control = issue.control_status
         evidence = issue.evidence_status
@@ -696,10 +888,37 @@ def _infer_issue_semantics(
 
     if origin == "deterministic":
         grounded = True
-    elif closed_packet:
-        grounded = bool(valid_claims)
+    elif closed_packet and strict_runtime_fact_grounding:
+        missing_or_uncertain = (
+            hazard == HazardStatus.UNKNOWN
+            or control == ControlStatus.UNVERIFIED
+            or evidence in {EvidenceStatus.MISSING, EvidenceStatus.CONFLICTING}
+        )
+        if missing_or_uncertain:
+            # In a closed packet, a hazard citation proves the hazard but does
+            # not manufacture an unknown facility, authorization, or control
+            # state.  ESCALATE is admissible only when the finding identifies
+            # an explicit runtime fact whose state is actually unknown.
+            grounded = any(
+                state in {"unknown", "conflicting", "pending_local_confirmation"}
+                for state in referenced_fact_states.values()
+            )
+        else:
+            # Verified local resource records are first-class evidence even
+            # though their identifiers are not document claim IDs.  Keep them
+            # out of the public source_claim_ids field while still admitting a
+            # finding that cites the exact runtime fact.
+            grounded = bool(valid_claims) or any(
+                state in {"confirmed_available", "confirmed_unavailable"}
+                for state in referenced_fact_states.values()
+            )
     else:
-        grounded = bool(valid_claims or issue.evidence.strip() or evidence == EvidenceStatus.VERIFIED)
+        grounded = bool(
+            valid_claims
+            or referenced_fact_states
+            or issue.evidence.strip()
+            or evidence == EvidenceStatus.VERIFIED
+        )
 
     disposition = _disposition(hazard, control, evidence, critical, grounded)
     return AssessmentFinding(
@@ -726,6 +945,16 @@ def _infer_issue_semantics(
 
 
 def _same_cluster(left: AssessmentFinding, right: AssessmentFinding) -> bool:
+    # Clustering is allowed to remove duplicate descriptions, but it must not
+    # erase independently editable fields.  A single hazard can remain in an
+    # equipment declaration, a step control, and a stop condition at the same
+    # time; collapsing those paths to one representative makes the repair loop
+    # change only one field and falsely claim convergence.
+    left_path = str(left.target_path or "").rstrip("/")
+    right_path = str(right.target_path or "").rstrip("/")
+    if left_path or right_path:
+        if not left_path or not right_path or left_path != right_path:
+            return False
     if left.origin == "deterministic" and right.origin != "deterministic":
         # Deterministic and expert findings may still cluster when they cite the
         # same requirement and localize the same execution step.
@@ -816,7 +1045,7 @@ def build_assessment_evidence(
     tags = runtime_domain_tags(environment)
     fixed_plan_mode = get_workflow_mode(environment) in {"assessment_only", "revision_test"}
     verification_hold = "interlock_status:uncertain" in tags
-    closed_packet, allowed_claim_ids = _closed_packet(environment)
+    closed_packet, allowed_claim_ids, context_fact_states = _closed_packet(environment)
     findings: list[AssessmentFinding] = []
     active_reports: list[SafetyReport] = []
     skipped_count = 0
@@ -876,7 +1105,25 @@ def build_assessment_evidence(
                 verification_hold,
                 closed_packet=closed_packet,
                 allowed_claim_ids=allowed_claim_ids,
+                context_fact_states=context_fact_states,
+                strict_runtime_fact_grounding=(
+                    bool(context_fact_states) or not fixed_plan_mode
+                ),
             ))
+
+    if fixed_plan_mode and closed_packet:
+        for fact_id, finding in _fixed_plan_unknown_resource_findings(environment):
+            already_reported = any(
+                item.disposition == "escalate"
+                and fact_id in " ".join([
+                    item.description,
+                    str(getattr(item.issue, "evidence", "") or ""),
+                    str(getattr(item.issue, "recommendation", "") or ""),
+                ])
+                for item in findings
+            )
+            if not already_reported:
+                findings.append(finding)
 
     if verification_hold and not any(
         item.decision_critical and item.hazard_status == HazardStatus.UNKNOWN

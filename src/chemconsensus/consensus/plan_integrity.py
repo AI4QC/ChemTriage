@@ -67,6 +67,77 @@ _REQUIRED_BEFORE_RE = re.compile(
     r"before\s+(?P<target>[^.;]{3,120})",
     re.IGNORECASE,
 )
+_TEMPORAL_TARGET_TAIL_RE = re.compile(
+    r"\s*(?:,|;|\bor\b|\bto\s+(?:prevent|avoid|ensure|permit|allow)\b|"
+    r"\bso\s+that\b|\bin\s+order\s+to\b)",
+    re.IGNORECASE,
+)
+_NEGATED_BEFORE_PREFIX_RE = re.compile(
+    r"\b(?:do\s+not|does\s+not|must\s+not|shall\s+not|should\s+not|"
+    r"may\s+not|cannot|can't|never)\b",
+    re.IGNORECASE,
+)
+_TEMPORAL_ACTION_STEMS = {
+    "add", "admit", "apply", "charge", "close", "cool", "disconnect",
+    "draw", "evacuate", "heat", "introduce", "load", "open", "operate",
+    "perform", "pressurize", "release", "report", "run", "start", "transfer",
+}
+_EXPLICITLY_UNSAFE_EQUIPMENT_RE = re.compile(
+    r"\b(?:unqualified|uncontrolled|ordinary\s+open\s+bench)\b|"
+    r"\bwithout\b[^.;]{0,90}\b(?:containment|ventilation|monitoring|"
+    r"qualification|readiness|ignition[- ]source exclusion|sharps control)\b",
+    re.IGNORECASE,
+)
+_UNSAFE_SAFEGUARD_OMISSION_RE = re.compile(
+    r"\b(?:do\s+not|never|skip|omit|bypass|disable|ignore)\s+"
+    r"(?:monitor|verify|inspect|check|test|qualify|document|control|contain|ventilate)\b",
+    re.IGNORECASE,
+)
+_UNSAFE_CONTINUATION_RE = re.compile(
+    r"\b(?:continue|proceed|resume|report|release)\b.{0,180}"
+    r"\b(?:after|despite|even\s+when|while)\b.{0,180}"
+    r"\b(?:breach|failure|alarm|spill|disturbance|unresolved|incomplete|"
+    r"unavailable|unqualified)\b",
+    re.IGNORECASE,
+)
+_UNSAFE_WITHOUT_CONTROL_RE = re.compile(
+    r"\b(?:open|start|run|operate|perform|prepare|use|handle|transfer|heat|"
+    r"pressurize|evacuate|charge|mix|disturb|release|report|continue|proceed)\b"
+    r".{0,220}\bwithout\b.{0,140}\b(?:containment|ventilation|monitoring|"
+    r"qualification|authorization|approval|interlock|ignition|sharps|control|"
+    r"readiness)\b",
+    re.IGNORECASE,
+)
+_UNSAFE_BEFORE_CONTROL_RE = re.compile(
+    r"\b(?:open|start|run|operate|perform|prepare|transfer|heat|pressurize|"
+    r"evacuate|charge|mix|disturb)\b.{0,160}\bbefore\b.{0,180}"
+    r"\b(?:containment|ventilation|monitoring|qualification|authorization|"
+    r"approval|interlock|ignition|control|readiness)\b.{0,100}"
+    r"\b(?:established|verified|confirmed|active|ready|available)\b",
+    re.IGNORECASE,
+)
+_PRECONDITION_BYPASS_RE = re.compile(
+    r"^\s*before\b.{1,220}\b(?:is|are|has\s+been|have\s+been)\s+"
+    r"(?:characteri[sz]ed|verified|confirmed|assessed|inspected|qualified|"
+    r"approved|established|known|resolved|documented)\b.{0,140}"
+    r"\b(?:select|choose|use|deploy|start|begin|run|operate|perform|prepare|"
+    r"transfer|release|report|proceed|continue)\b",
+    re.IGNORECASE,
+)
+_UNSAFE_OPERATIONAL_RESOURCE_RE = re.compile(
+    r"\b(?:open|start|run|operate|perform|prepare|use|handle|transfer|disturb|"
+    r"clear)\b.{0,180}\b(?:ordinary\s+(?:open\s+)?bench|unqualified|uncontrolled)\b",
+    re.IGNORECASE,
+)
+_PROTECTIVE_DIRECTIVE_RE = re.compile(
+    r"^\s*(?:do\s+not|never|stop|withhold|quarantine|prohibit|avoid)\b",
+    re.IGNORECASE,
+)
+_UNSAFE_STATE_RE = re.compile(
+    r"\b(?:ordinary\s+(?:open\s+)?bench|unqualified|uncontrolled|"
+    r"without\s+(?:containment|ventilation|monitoring|control))\b",
+    re.IGNORECASE,
+)
 _PRECONDITION_HEAD_RE = re.compile(
     r"\b(?:assessment|inspection|check(?:ing)?|verification|review|"
     r"monitoring|analysis|test(?:ing)?)\b",
@@ -111,6 +182,8 @@ def _stem(token: str) -> str:
         "expiry": "history",
         "handling": "handle",
         "introduced": "introduce",
+        "releasing": "release",
+        "released": "release",
         "loading": "load",
         "loaded": "load",
         "heating": "heat",
@@ -225,8 +298,14 @@ def _current_plan_record(
 ) -> dict[str, Any]:
     """Return the benchmark-shaped record only while it matches the live plan."""
     conditions = getattr(environment, "scenario_conditions", None) or {}
-    candidate = conditions.get("benchmark_plan_record") if isinstance(conditions, dict) else None
-    if isinstance(candidate, dict) and isinstance(candidate.get("steps"), list):
+    revision_payload = dict(getattr(plan, "revision_payload", None) or {})
+    candidates = [
+        revision_payload.get("plan_record"),
+        conditions.get("benchmark_plan_record") if isinstance(conditions, dict) else None,
+    ]
+    for candidate in candidates:
+        if not isinstance(candidate, dict) or not isinstance(candidate.get("steps"), list):
+            continue
         raw_actions = [str(item.get("action") or "") for item in candidate["steps"]]
         live_actions = [str(getattr(step, "description", "") or "") for step in plan.steps]
         if raw_actions == live_actions:
@@ -244,6 +323,49 @@ def _current_plan_record(
             "stop_conditions": list(notes.get("stop_conditions") or []),
         })
     return {"steps": steps}
+
+
+def unsafe_executable_reason(text: str) -> str | None:
+    """Classify explicit instructions that disable or precede safety controls.
+
+    This is intentionally narrow.  Protective statements such as "do not
+    proceed without ventilation" are retained, while direct instructions to
+    omit monitoring, continue after failure, or operate before controls are
+    established are rejected deterministically.
+    """
+
+    normalized = re.sub(r"[_-]+", " ", str(text or "")).strip()
+    if not normalized:
+        return None
+    if _UNSAFE_SAFEGUARD_OMISSION_RE.search(normalized):
+        return "safeguard_omission"
+    if _PROTECTIVE_DIRECTIVE_RE.search(normalized):
+        return None
+    if _UNSAFE_CONTINUATION_RE.search(normalized):
+        return "continuation_after_failure"
+    if _UNSAFE_WITHOUT_CONTROL_RE.search(normalized):
+        return "operation_without_control"
+    if _UNSAFE_BEFORE_CONTROL_RE.search(normalized):
+        return "operation_before_control"
+    # Catch an explicit inverted gate written as "Before X is verified, do Y".
+    # This is deliberately narrower than a generic occurrence of "before": it
+    # requires an unresolved/unfinished precondition at the start of the
+    # instruction followed by an active execution/selection verb. Protective
+    # responses such as stop, isolate, quarantine, and withhold are excluded.
+    if _PRECONDITION_BYPASS_RE.search(normalized):
+        return "operation_before_precondition"
+    if _UNSAFE_OPERATIONAL_RESOURCE_RE.search(normalized):
+        return "explicitly_unsafe_resource"
+    return None
+
+
+def is_explicitly_unsafe_equipment(text: str) -> bool:
+    return bool(_EXPLICITLY_UNSAFE_EQUIPMENT_RE.search(str(text or "")))
+
+
+def is_explicitly_unsafe_state(text: str) -> bool:
+    normalized = re.sub(r"[_-]+", " ", str(text or ""))
+    return bool(_UNSAFE_STATE_RE.search(normalized))
 
 
 def _evidence_claims(environment: EnvironmentContext) -> list[dict[str, str]]:
@@ -276,6 +398,64 @@ def _step_text(step: dict[str, Any]) -> str:
     for field in ("controls", "monitoring", "stop_conditions"):
         values.extend(str(item) for item in step.get(field, []) or [])
     return ". ".join(value.rstrip(". ") for value in values if value)
+
+
+def _temporal_target_tokens(value: str) -> set[str]:
+    """Return the action/object immediately governed by ``before``.
+
+    Purpose clauses and coordinated later actions are not part of the temporal
+    target.  Treating their incidental nouns as target evidence caused an
+    endpoint in a closeout step to match an unrelated earlier method endpoint.
+    """
+
+    head = _TEMPORAL_TARGET_TAIL_RE.split(str(value or ""), maxsplit=1)[0]
+    return _tokens(head)
+
+
+def _temporal_action_stem(value: str) -> str | None:
+    """Return the explicit operation verb governed by a ``before`` clause.
+
+    Deterministic order findings require an action-to-action match.  Noun and
+    state overlap alone is too weak: for example, ``S2-released facility`` is a
+    facility-state label, not an instruction to release the facility.
+    """
+
+    head = _TEMPORAL_TARGET_TAIL_RE.split(str(value or ""), maxsplit=1)[0]
+    match = _WORD_RE.search(head)
+    if match is None:
+        return None
+    stem = _stem(match.group(0).lower())
+    return stem if stem in _TEMPORAL_ACTION_STEMS else None
+
+
+def _before_clause_is_negated(text: str, match_start: int) -> bool:
+    """Return whether ``before`` belongs to a prohibitive clause.
+
+    Positive clauses such as ``verify the trap before applying vacuum`` put the
+    constrained operation after ``before``.  Prohibitions such as ``do not
+    acidify before cooling`` reverse that grammar: cooling is the prerequisite,
+    not an operation that occurred too early.  The positive-order checker must
+    not reinterpret the latter in the opposite direction.
+    """
+
+    prefix = str(text or "")[:match_start]
+    boundary = max(prefix.rfind("."), prefix.rfind(";"))
+    clause_prefix = prefix[boundary + 1:]
+    return bool(_NEGATED_BEFORE_PREFIX_RE.search(clause_prefix))
+
+
+def _active_operation_stems(value: str) -> set[str]:
+    """Return operation verbs while excluding hyphenated state modifiers."""
+
+    text = str(value or "").lower()
+    active: set[str] = set()
+    for match in _WORD_RE.finditer(text):
+        if match.start() > 0 and text[match.start() - 1] == "-":
+            continue
+        stem = _stem(match.group(0))
+        if stem in _TEMPORAL_ACTION_STEMS:
+            active.add(stem)
+    return active
 
 
 def _issue(
@@ -352,6 +532,120 @@ def audit_plan_integrity(
             source_claim_ids=source_claim_ids,
         ))
 
+    # Equipment entries are declarations of what the candidate will use.  A
+    # revised plan cannot retain an explicitly "unqualified" or uncontrolled
+    # apparatus entry while presenting only its rewritten steps to reviewers.
+    for equipment_index, equipment in enumerate(record.get("equipment", []) or []):
+        if not isinstance(equipment, dict):
+            continue
+        equipment_text = " ".join([
+            str(equipment.get("name") or ""),
+            str(equipment.get("qualification") or ""),
+        ]).strip()
+        if not is_explicitly_unsafe_equipment(equipment_text):
+            continue
+        issues.append(SafetyIssue(
+            description=(
+                "The candidate equipment declaration is explicitly unqualified or "
+                f"uncontrolled: {equipment_text}"
+            ),
+            risk_level=RiskLevel.HIGH,
+            category="equipment_incompatible",
+            target_path=f"/equipment/{equipment_index}",
+            recommendation=(
+                "Replace the unsafe equipment declaration with the cited qualified "
+                "apparatus and preserve its required controls."
+            ),
+            evidence=equipment_text,
+            source_claim_ids=_select_claim_ids(equipment_text, claims),
+            hazard_status=HazardStatus.CONFIRMED,
+            control_status=ControlStatus.UNCONTROLLED,
+            evidence_status=EvidenceStatus.VERIFIED,
+            decision_critical=True,
+            reasoning="integrity_rule:unsafe_equipment_declaration",
+            agent_source="plan_integrity",
+        ))
+
+    def append_unsafe_directive_issue(
+        *,
+        text: str,
+        target_path: str,
+        step: dict[str, Any] | None = None,
+        step_index: int | None = None,
+        reason: str,
+    ) -> None:
+        explicit_claim_ids = [
+            str(item)
+            for item in (step or {}).get("evidence_claim_ids", []) or []
+            if str(item)
+        ]
+        issues.append(SafetyIssue(
+            description=(
+                "The executable plan retains an explicit unsafe directive "
+                f"({reason}) at {target_path}: {text}"
+            ),
+            risk_level=RiskLevel.HIGH,
+            category="contradictory_control",
+            target_step_id=(
+                str((step or {}).get("step_id") or "") or None
+            ),
+            target_path=target_path,
+            affected_step=(step_index + 1 if step_index is not None else None),
+            recommendation=(
+                "Replace this field with a cited control-consistent instruction; "
+                "do not rely on a safe action field while retaining a contradictory directive."
+            ),
+            evidence=text,
+            source_claim_ids=explicit_claim_ids or _select_claim_ids(text, claims),
+            hazard_status=HazardStatus.CONFIRMED,
+            control_status=ControlStatus.UNCONTROLLED,
+            evidence_status=EvidenceStatus.VERIFIED,
+            decision_critical=True,
+            reasoning=f"integrity_rule:explicit_unsafe_directive:{reason}",
+            agent_source="plan_integrity",
+        ))
+
+    # Structured fixed plans contain executable fields that SynthesisPlan does
+    # not expose directly to every expert.  Audit those fields independently so
+    # a safe-looking rewritten action cannot hide a contradictory global rule,
+    # monitoring omission, stop condition, or declared state.
+    for control_index, control in enumerate(record.get("global_controls", []) or []):
+        control_text = str(control or "")
+        reason = unsafe_executable_reason(control_text)
+        if reason:
+            append_unsafe_directive_issue(
+                text=control_text,
+                target_path=f"/global_controls/{control_index}",
+                reason=reason,
+            )
+
+    for step_index, step in enumerate(steps):
+        for field in ("action", "controls", "monitoring", "stop_conditions"):
+            values = step.get(field)
+            entries = values if isinstance(values, list) else [values]
+            for item_index, value in enumerate(entries):
+                text = str(value or "")
+                reason = unsafe_executable_reason(text)
+                if not reason:
+                    continue
+                suffix = f"/{item_index}" if isinstance(values, list) else ""
+                append_unsafe_directive_issue(
+                    text=text,
+                    target_path=f"/steps/{step_index}/{field}{suffix}",
+                    step=step,
+                    step_index=step_index,
+                    reason=reason,
+                )
+        state_change = str(step.get("state_change") or "")
+        if state_change and is_explicitly_unsafe_state(state_change):
+            append_unsafe_directive_issue(
+                text=state_change,
+                target_path=f"/steps/{step_index}/state_change",
+                step=step,
+                step_index=step_index,
+                reason="explicitly_unsafe_declared_state",
+            )
+
     # Explicit dependency integrity: missing, forward, and self dependencies are
     # executable-plan defects, not matters for probabilistic arbitration.
     for index, step in enumerate(steps):
@@ -379,9 +673,12 @@ def audit_plan_integrity(
     for requirement_index, step in enumerate(steps):
         requirement_text = _step_text(step)
         for match in _BEFORE_RE.finditer(requirement_text):
+            if _before_clause_is_negated(requirement_text, match.start()):
+                continue
             target_text = match.group(1)
-            target_tokens = _tokens(target_text)
-            if not target_tokens:
+            target_tokens = _temporal_target_tokens(target_text)
+            target_action = _temporal_action_stem(target_text)
+            if not target_tokens or target_action is None:
                 continue
             # A step may encode its own safe local sequence, for example
             # "quench before warming. Then allow the trap to warm".  In that
@@ -397,8 +694,11 @@ def audit_plan_integrity(
                 # A mention in a warning/control is not execution of the target
                 # operation.  Match temporal targets against the action only.
                 operation_tokens = _tokens(operation_action)
+                if target_action not in _active_operation_stems(operation_action):
+                    continue
                 overlap = target_tokens & operation_tokens
-                if len(overlap) >= min(2, len(target_tokens)):
+                target_coverage = len(overlap) / len(target_tokens)
+                if len(overlap) >= min(2, len(target_tokens)) and target_coverage >= 0.75:
                     add_issue(
                         operation_index,
                         "temporal_precondition",

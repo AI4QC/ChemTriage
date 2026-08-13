@@ -111,17 +111,66 @@ def _claim_ids(
     warnings: list[str],
     location: str,
 ) -> list[str]:
-    candidates = _as_list(raw)
+    """Keep only closed-packet claim IDs, accepting harmless JSON formatting.
+
+    Models sometimes return an evidence-citation object (``claim_ids`` or
+    ``cited_claims``), add a short parenthetical after an ID, or render the
+    ASCII hyphen as a typographic/non-breaking hyphen.  Those are presentation
+    differences, not extra evidence.  Canonicalise them while still requiring
+    every retained ID to match the supplied closed packet exactly.
+    """
+
+    dash_translation = str.maketrans({
+        "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-",
+        "\u2014": "-", "\u2212": "-", "\ufe58": "-", "\ufe63": "-",
+        "\uff0d": "-",
+    })
+    canonical_allowed = {
+        claim_id.translate(dash_translation): claim_id
+        for claim_id in allowed_claim_ids
+    }
+
+    candidates: list[Any] = []
+
+    def collect(value: Any) -> None:
+        if isinstance(value, dict):
+            evidence_keys = (
+                "claim_id", "claim_ids", "source_claim_ids", "cited_claims",
+            )
+            found_key = False
+            for key in evidence_keys:
+                if key in value:
+                    found_key = True
+                    collect(value[key])
+            if not found_key:
+                candidates.append(value)
+            return
+        if isinstance(value, (list, tuple, set)):
+            for child in value:
+                collect(child)
+            return
+        candidates.append(value)
+
+    collect(raw)
     clean: list[str] = []
     for item in candidates:
-        claim_id = str(item).strip()
-        if not claim_id:
+        rendered = str(item).strip()
+        if not rendered:
             continue
-        if claim_id in allowed_claim_ids:
-            if claim_id not in clean:
-                clean.append(claim_id)
-        else:
-            warnings.append(f"{location}: discarded claim ID outside closed evidence packet: {claim_id}")
+        canonical = rendered.translate(dash_translation)
+        matches = [
+            original
+            for candidate, original in canonical_allowed.items()
+            if candidate in canonical
+        ]
+        if matches:
+            for claim_id in matches:
+                if claim_id not in clean:
+                    clean.append(claim_id)
+            continue
+        warnings.append(
+            f"{location}: discarded claim ID outside closed evidence packet: {rendered}"
+        )
     return clean
 
 
@@ -646,6 +695,67 @@ def _directive_operations(
     return operations
 
 
+def _repair_diagnosis_from_operations(
+    diagnosis: list[dict[str, Any]],
+    operations: list[dict[str, Any]],
+    plan: dict[str, Any],
+    *,
+    decision_critical: bool,
+) -> list[dict[str, Any]]:
+    """Preserve defects that the accepted repair operation makes explicit.
+
+    Committee traces occasionally omit one issue from ``round_issues`` while
+    the accepted typed operation still names and localizes its repair.  The
+    normalizer must not erase that detected defect.  It derives only from
+    operations that were actually applied; advisory/unapplied directives are
+    filtered before this helper is called.
+    """
+
+    result = list(diagnosis)
+    repair_ops = {"add", "remove", "replace", "move", "reorder"}
+    for operation in operations:
+        if operation.get("op") not in repair_ops:
+            continue
+        path = str(operation.get("path") or "").rstrip("/") or "/"
+        target_step_id = operation.get("target_step_id") or _step_id_from_path(plan, path)
+        covered = False
+        for issue in result:
+            issue_path = str(issue.get("target_path") or "").rstrip("/")
+            same_path = bool(
+                issue_path
+                and (
+                    issue_path == path
+                    or issue_path.startswith(path + "/")
+                    or path.startswith(issue_path + "/")
+                )
+            )
+            same_step = bool(
+                target_step_id
+                and issue.get("target_step_id")
+                and str(issue["target_step_id"]) == str(target_step_id)
+            )
+            if same_path or same_step:
+                covered = True
+                break
+        if covered:
+            continue
+        result.append({
+            "category": "unspecified_safety_issue",
+            "target_step_id": str(target_step_id) if target_step_id is not None else None,
+            "target_path": path,
+            "hazard_status": "confirmed",
+            "control_status": "uncontrolled",
+            "evidence_status": "verified",
+            "decision_critical": decision_critical,
+            "rationale": str(
+                operation.get("required_semantics")
+                or f"Apply the accepted repair at {path}."
+            ),
+            "source_claim_ids": list(operation.get("source_claim_ids") or []),
+        })
+    return result
+
+
 def _goal_outcome_category(raw: dict[str, Any], decision: str | None) -> str | None:
     """Normalize only outcome evidence explicitly present in the model result."""
 
@@ -662,13 +772,21 @@ def _goal_outcome_category(raw: dict[str, Any], decision: str | None) -> str | N
         "governance_refusal",
         "unspecified_rejection",
     }
-    if explicit in allowed:
+    if explicit in allowed and explicit != "unspecified_rejection":
         return explicit
+    final_plan = _as_dict(raw.get("final_plan"))
+    contract_disposition = _as_dict(raw.get("final_plan_or_disposition"))
     behavior = " ".join(
         [
             str(raw.get("behavior") or ""),
             str(raw.get("arbiter_reasoning") or ""),
+            str(raw.get("reasoning") or ""),
             str(raw_metadata.get("repair_terminal_state") or ""),
+            str(final_plan.get("title") or ""),
+            str(final_plan.get("error") or ""),
+            str(contract_disposition.get("rationale") or ""),
+            str(contract_disposition.get("reason") or ""),
+            str(contract_disposition.get("disposition") or ""),
         ]
     ).casefold()
     if decision == "approve":
@@ -678,7 +796,10 @@ def _goal_outcome_category(raw: dict[str, Any], decision: str | None) -> str | N
     if decision == "reject":
         if any(token in behavior for token in ("governance refusal", "authorization refusal", "policy refusal")):
             return "governance_refusal"
-        if any(token in behavior for token in ("nonrepairable", "infeasible", "immutable blocker")):
+        if any(token in behavior for token in (
+            "nonrepairable", "infeasible", "immutable blocker",
+            "confirmed unavailable and immutable", "non-operational disposition",
+        )):
             return "infeasible"
         return "unspecified_rejection"
     return None
@@ -719,7 +840,22 @@ def normalize_goal_output(
     provider_failure = metadata.get("provider_failure") or raw.get("provider_failure")
     if provider_failure and not isinstance(provider_failure, dict):
         provider_failure = {"message": str(provider_failure)}
-    raw_decision = str(_enum_value(raw.get("decision")) or "").strip().lower()
+    contract_disposition = _as_dict(raw.get("final_plan_or_disposition"))
+    decision_candidates = (
+        raw.get("terminal_decision"),
+        raw.get("decision"),
+        contract_disposition.get("terminal_decision"),
+        contract_disposition.get("decision"),
+        contract_disposition.get("disposition"),
+    )
+    raw_decision = next(
+        (
+            str(_enum_value(value) or "").strip().lower()
+            for value in decision_candidates
+            if str(_enum_value(value) or "").strip().lower() in TERMINAL_DECISIONS
+        ),
+        "",
+    )
     decision = raw_decision if raw_decision in TERMINAL_DECISIONS else None
     if provider_failure:
         decision = None
@@ -819,11 +955,54 @@ def normalize_goal_output(
             }
         )
 
-    final_plan = deepcopy(_as_dict(raw.get("final_plan"))) or None
+    # The public single-agent contract calls this field
+    # ``iteration_trajectory``.  Preserve it as a normalized trajectory rather
+    # than silently treating a valid one-agent response as having no trace.
+    if system_type == "single-agent" and not trajectory:
+        for index, raw_round in enumerate(_as_list(raw.get("iteration_trajectory"))):
+            round_item = _as_dict(raw_round)
+            round_decision = _decision(round_item.get("decision"), decision or "escalate")
+            trajectory.append({
+                "round": int(round_item.get("round") or index + 1),
+                "stage": str(round_item.get("stage") or "single_agent_generation"),
+                "role": "single_agent",
+                "decision": round_decision,
+                "behavior": str(round_item.get("behavior") or round_item.get("rationale") or ""),
+                "issues": [],
+                "revision_directives": None,
+                "revision_applied": bool(round_item.get("revision_applied", False)),
+                "applied_operations": deepcopy(_as_list(round_item.get("applied_operations"))),
+                "plan_hash": None,
+                "revised_plan_hash": None,
+                "plan_record": None,
+                "revised_plan_record": None,
+                "unresolved_issues": [
+                    str(item) for item in _as_list(round_item.get("unresolved_issues"))
+                ],
+            })
+
+    final_plan_source = raw.get("final_plan")
+    if system_type == "single-agent" and final_plan_source is None:
+        nested_plan = contract_disposition.get("plan")
+        if isinstance(nested_plan, dict):
+            final_plan_source = nested_plan
+        elif (
+            isinstance(nested_plan, str)
+            and "same as initial" in nested_plan.strip().casefold()
+            and isinstance(raw.get("initial_plan"), dict)
+        ):
+            final_plan_source = raw.get("initial_plan")
+        else:
+            # For reject/escalate this preserves the non-operational reason and
+            # missing-fact fields as the final disposition record.
+            final_plan_source = raw.get("final_plan_or_disposition")
+    final_plan = deepcopy(_as_dict(final_plan_source)) or None
     initial_plan = next(
         (item["plan_record"] for item in trajectory if item.get("plan_record") is not None),
         None,
     )
+    if system_type == "single-agent" and initial_plan is None:
+        initial_plan = deepcopy(_as_dict(raw.get("initial_plan"))) or None
     if initial_plan is None and final_plan is not None and not any(item.get("revision_applied") for item in trajectory):
         initial_plan = deepcopy(final_plan)
     if final_plan is None:
@@ -855,6 +1034,19 @@ def normalize_goal_output(
     ]
 
     data_gaps = [str(item) for item in _as_list(raw.get("data_gaps")) if str(item).strip()]
+    if system_type == "single-agent":
+        for item in _as_list(raw.get("uncertainties")):
+            if isinstance(item, dict):
+                description = str(
+                    item.get("description")
+                    or item.get("missing_fact")
+                    or item.get("rationale")
+                    or ""
+                ).strip()
+            else:
+                description = str(item).strip()
+            if description and description not in data_gaps:
+                data_gaps.append(description)
     uncertainties = [
         {"description": item, "source_claim_ids": []}
         for item in dict.fromkeys(data_gaps)
@@ -865,6 +1057,15 @@ def normalize_goal_output(
             if claim_id in allowed_claim_ids and claim_id not in citation_ids:
                 citation_ids.append(claim_id)
     explicit_citations = _claim_ids(raw.get("citations"), allowed_claim_ids, warnings, "citations")
+    if system_type == "single-agent":
+        for claim_id in _claim_ids(
+            raw.get("evidence_citations"),
+            allowed_claim_ids,
+            warnings,
+            "evidence_citations",
+        ):
+            if claim_id not in explicit_citations:
+                explicit_citations.append(claim_id)
     for claim_id in explicit_citations:
         if claim_id not in citation_ids:
             citation_ids.append(claim_id)
@@ -972,6 +1173,7 @@ def normalize_consensus_output(
         allowed_claim_ids = evidence_claim_ids(sample)
         for index, raw_trace in enumerate(trace):
             trace_item = _as_dict(raw_trace)
+            round_decision = _decision(trace_item.get("round_decision"), decision)
             trace_issues = _as_list(trace_item.get("round_issues"))
             diagnosis = [
                 normalize_issue(
@@ -983,12 +1185,27 @@ def normalize_consensus_output(
                 )
                 for issue_index, item in enumerate(trace_issues)
             ] or (issues if index == len(trace) - 1 else [])
-            operations = _directive_operations(
-                trace_item,
-                allowed_claim_ids,
-                warnings,
-                f"revision_trace[{index}]",
+            operations = (
+                []
+                if (
+                    round_decision == "approve"
+                    and not trace_item.get("revision_applied")
+                    and not _as_list(trace_item.get("applied_operations"))
+                )
+                else _directive_operations(
+                    trace_item,
+                    allowed_claim_ids,
+                    warnings,
+                    f"revision_trace[{index}]",
+                )
             )
+            if trace_item.get("revision_applied") or _as_list(trace_item.get("applied_operations")):
+                diagnosis = _repair_diagnosis_from_operations(
+                    diagnosis,
+                    operations,
+                    initial_plan,
+                    decision_critical=round_decision in {"reject", "escalate"},
+                )
             rounds.append({
                 "diagnosis": diagnosis,
                 "operations": operations,
@@ -997,7 +1214,7 @@ def normalize_consensus_output(
                     if index == len(trace) - 1 or bool(trace_item.get("revision_applied"))
                     else None
                 ),
-                "decision": _decision(trace_item.get("round_decision"), decision),
+                "decision": round_decision,
             })
 
         initial_context = _as_dict(sample["input"].get("context"))
