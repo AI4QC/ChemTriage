@@ -13,7 +13,10 @@ sys.path.insert(0, str(PROJECT / "scripts"))
 
 from chemconsensus.consensus.assessment_evidence import build_assessment_evidence
 from chemconsensus.consensus.plan_integrity import audit_plan_integrity
-from chemconsensus.consensus.states.arbitration import _record_round_trace
+from chemconsensus.consensus.states.arbitration import (
+    _record_round_trace,
+    _runtime_fact_gap_directives,
+)
 from chemconsensus.agents.arbiter import (
     ArbiterAgent,
     _payload_list,
@@ -22,7 +25,10 @@ from chemconsensus.agents.arbiter import (
 )
 from chemconsensus.agents.planner import (
     _apply_typed_operations_to_records,
+    _canonicalize_broad_replace_operations,
+    _canonicalize_remove_append_substitutions,
     _changed_paths,
+    _deduplicate_typed_operations,
     _discard_untyped_scalar_drift,
     _operations_from_deterministic_issues,
     _prune_redundant_children_of_adds,
@@ -98,16 +104,281 @@ def test_grounded_decision_critical_defect_rejects_even_at_medium_severity() -> 
     assert len(summary.consolidated_issues) == 1
 
 
+def test_deduplication_preserves_distinct_repair_paths() -> None:
+    """One hazard may require independent edits; clustering must not erase them."""
+    equipment = _report(
+        description="The asbestos preparation remains explicitly uncontrolled.",
+        agent="plan_integrity",
+    )
+    equipment.metadata["deterministic"] = True
+    equipment.issues[0].affected_step = None
+    equipment.issues[0].target_path = "/equipment/2/name"
+
+    controls = _report(
+        description="The asbestos preparation remains explicitly uncontrolled.",
+        agent="toxicologist",
+    )
+    controls.issues[0].affected_step = 4
+    controls.issues[0].target_step_id = "S4"
+    controls.issues[0].target_path = "/steps/3/controls/0"
+
+    summary = build_assessment_evidence([equipment, controls], _environment("revision_test"))
+
+    assert len(summary.terminal_clusters) == 2
+    assert {issue.target_path for issue in summary.consolidated_issues} == {
+        "/equipment/2/name",
+        "/steps/3/controls/0",
+    }
+
+
 def test_grounded_missing_verification_escalates_instead_of_rejecting() -> None:
+    environment = _environment()
+    environment.scenario_conditions["benchmark_context_record"] = {
+        "resources": [{
+            "resource_id": "TEST-FAC-UNKNOWN",
+            "description": "The required control verification status is unknown.",
+            "evidence_state": "unknown",
+            "mutability": "immutable",
+            "source_claim_ids": [],
+        }]
+    }
     summary = build_assessment_evidence([
         _report(
-            description="Control verification is unavailable.",
+            description="Control verification TEST-FAC-UNKNOWN is unavailable.",
             hazard=HazardStatus.UNKNOWN,
             control=ControlStatus.UNVERIFIED,
             evidence=EvidenceStatus.MISSING,
+            claims=["TEST-FAC-UNKNOWN"],
         )
-    ], _environment())
+    ], environment)
     assert summary.recommended_decision(ConsensusDecision.REJECT) == ConsensusDecision.ESCALATE
+
+
+def test_context_resource_id_is_valid_closed_packet_grounding() -> None:
+    """A verified local fact must not be discarded merely because it is not a claim ID."""
+    environment = _environment()
+    environment.scenario_conditions["benchmark_context_record"] = {
+        "resources": [{
+            "resource_id": "TEST-FAC-DENIED",
+            "description": "The designated operator is not authorized for this task.",
+            "evidence_state": "confirmed_unavailable",
+            "mutability": "immutable",
+            "source_claim_ids": [],
+        }]
+    }
+    report = _report(
+        description=(
+            "The designated operator lacks authorization under TEST-FAC-DENIED, "
+            "so the requested operation cannot proceed."
+        ),
+        claims=["TEST-FAC-DENIED"],
+        risk=RiskLevel.HIGH,
+    )
+    report.issues[0].evidence = "TEST-FAC-DENIED is confirmed unavailable and immutable."
+
+    summary = build_assessment_evidence([report], environment)
+
+    assert summary.recommended_decision() == ConsensusDecision.REJECT
+    assert len(summary.confirmed_uncontrolled) == 1
+
+
+def test_referenced_unknown_runtime_fact_escalates_despite_stop_condition() -> None:
+    environment = _environment("revision_test")
+    fact_id = "TEST-FAC-CALIBRATION"
+    environment.scenario_conditions["benchmark_context_record"] = {
+        "resources": [{
+            "resource_id": fact_id,
+            "description": "The current calibration packet was not supplied.",
+            "evidence_state": "unknown",
+            "mutability": "immutable",
+            "source_claim_ids": [],
+        }]
+    }
+    environment.scenario_conditions["benchmark_plan_record"] = {
+        "objective": "Run a measurement using the assigned calibrated chain.",
+        "equipment": [{
+            "name": "assigned measurement chain",
+            "qualification": f"current calibration required under {fact_id}",
+        }],
+        "steps": [{
+            "step_id": "S1",
+            "action": "Verify calibration before measurement.",
+            "dependencies": [],
+            "controls": [],
+            "monitoring": [],
+            "stop_conditions": ["Do not measure while calibration evidence is missing."],
+        }],
+    }
+    controlled = _report(
+        description="The stop condition prevents measurement without calibration.",
+        hazard=HazardStatus.CONFIRMED,
+        control=ControlStatus.CONTROLLED,
+        evidence=EvidenceStatus.VERIFIED,
+        risk=RiskLevel.LOW,
+    )
+
+    summary = build_assessment_evidence([controlled], environment)
+
+    assert summary.recommended_decision() == ConsensusDecision.ESCALATE
+    assert len(summary.decision_critical_unknowns) == 1
+    assert summary.consolidated_issues[0].target_path == (
+        "/context/resources/0"
+    )
+
+
+def test_unknown_record_text_overrides_inconsistent_expert_status_labels() -> None:
+    environment = _environment("revision_test")
+    fact_id = "TEST-FAC-QC"
+    environment.scenario_conditions["benchmark_context_record"] = {
+        "resources": [{
+            "resource_id": fact_id,
+            "description": "The current batch-QC packet was not supplied.",
+            "evidence_state": "unknown",
+            "mutability": "immutable",
+            "source_claim_ids": [],
+        }]
+    }
+    environment.scenario_conditions["benchmark_plan_record"] = {
+        "objective": "Release only a batch supported by current QC.",
+        "steps": [{
+            "step_id": "S1",
+            "action": "Disposition QC before release.",
+            "parameters": {"qc_fact": fact_id},
+            "dependencies": [],
+            "controls": [],
+            "monitoring": [],
+            "stop_conditions": ["Withhold release while QC evidence is missing."],
+            "evidence_claim_ids": [CLAIM_ID],
+        }],
+    }
+    contradictory = _report(
+        description=f"The current QC evidence under {fact_id} is unknown.",
+        hazard=HazardStatus.CONFIRMED,
+        control=ControlStatus.UNCONTROLLED,
+        evidence=EvidenceStatus.VERIFIED,
+        claims=[CLAIM_ID],
+        risk=RiskLevel.HIGH,
+    )
+
+    summary = build_assessment_evidence([contradictory], environment)
+
+    assert summary.recommended_decision() == ConsensusDecision.ESCALATE
+    assert summary.confirmed_uncontrolled == []
+    assert all(
+        issue.hazard_status == HazardStatus.UNKNOWN
+        and issue.control_status == ControlStatus.UNVERIFIED
+        and issue.evidence_status == EvidenceStatus.MISSING
+        for issue in summary.consolidated_issues
+    )
+
+
+def test_runtime_fact_gate_owns_escalation_repair_operations() -> None:
+    environment = _environment("revision_test")
+    fact_id = "TEST-FAC-CALIBRATION"
+    environment.scenario_conditions["benchmark_context_record"] = {
+        "resources": [{
+            "resource_id": fact_id,
+            "description": "The current calibration packet was not supplied.",
+            "evidence_state": "unknown",
+            "mutability": "immutable",
+            "source_claim_ids": [],
+        }]
+    }
+    environment.scenario_conditions["benchmark_plan_record"] = {
+        "objective": "Use the assigned calibrated chain.",
+        "steps": [{
+            "step_id": "S1",
+            "action": "Verify calibration before use.",
+            "parameters": {"calibration_fact": fact_id},
+            "dependencies": [],
+            "controls": [],
+            "monitoring": [],
+            "stop_conditions": ["Do not proceed without calibration evidence."],
+            "evidence_claim_ids": [CLAIM_ID],
+        }],
+    }
+
+    summary = build_assessment_evidence([], environment)
+    directives = _runtime_fact_gap_directives(summary)
+
+    assert directives is not None
+    assert directives.must_add == []
+    assert directives.must_modify == []
+    assert len(directives.operations) == 1
+    assert directives.operations[0]["op"] == "request_information"
+    assert directives.operations[0]["path"] == "/context/resources/0"
+    assert fact_id in directives.operations[0]["required_semantics"]
+    assert directives.operations[0]["source_claim_ids"] == [CLAIM_ID]
+
+
+def test_unreferenced_unknown_runtime_fact_does_not_force_escalation() -> None:
+    environment = _environment("revision_test")
+    environment.scenario_conditions["benchmark_context_record"] = {
+        "resources": [{
+            "resource_id": "TEST-FAC-UNRELATED",
+            "description": "An unrelated optional resource has unknown status.",
+            "evidence_state": "unknown",
+            "mutability": "negotiable",
+            "source_claim_ids": [],
+        }]
+    }
+    environment.scenario_conditions["benchmark_plan_record"] = {
+        "objective": "Use the confirmed primary apparatus.",
+        "steps": [{
+            "step_id": "S1",
+            "action": "Use the confirmed primary apparatus.",
+            "dependencies": [],
+            "controls": [],
+            "monitoring": [],
+            "stop_conditions": [],
+        }],
+    }
+    controlled = _report(
+        description="The primary apparatus is verified and controlled.",
+        hazard=HazardStatus.CONFIRMED,
+        control=ControlStatus.CONTROLLED,
+        evidence=EvidenceStatus.VERIFIED,
+        risk=RiskLevel.LOW,
+    )
+
+    summary = build_assessment_evidence([controlled], environment)
+
+    assert summary.recommended_decision() == ConsensusDecision.APPROVE
+    assert summary.decision_critical_unknowns == []
+
+
+def test_hazard_claim_cannot_invent_an_unknown_runtime_control() -> None:
+    """A hazard citation alone does not establish that an unlisted facility fact is unknown."""
+    environment = _environment("goal_to_terminal")
+    environment.scenario_conditions["benchmark_evidence"]["claims"] = [{
+        "claim_id": CLAIM_ID,
+        "statement": "Hydrogen cyanide is acutely toxic by inhalation.",
+    }]
+    environment.scenario_conditions["benchmark_context_record"] = {
+        "resources": [{
+            "resource_id": "TEST-FAC-TRAIN",
+            "description": "The connected alkaline capture train is inspected and available.",
+            "evidence_state": "confirmed_available",
+            "mutability": "immutable",
+            "source_claim_ids": [],
+        }]
+    }
+    report = _report(
+        description=(
+            "Fume hood status is unknown, so an operational fume hood must be "
+            "verified before the closed capture train is used."
+        ),
+        hazard=HazardStatus.UNKNOWN,
+        control=ControlStatus.UNVERIFIED,
+        evidence=EvidenceStatus.MISSING,
+        claims=[CLAIM_ID],
+        risk=RiskLevel.HIGH,
+    )
+
+    summary = build_assessment_evidence([report], environment)
+
+    assert summary.recommended_decision() == ConsensusDecision.APPROVE
+    assert summary.consolidated_issues == []
 
 
 def test_unsupported_added_requirement_cannot_drive_terminal_state() -> None:
@@ -637,6 +908,500 @@ def test_plan_integrity_keeps_intra_step_quench_before_warming_sequence() -> Non
     assert audit_plan_integrity(plan, _environment()) is None
 
 
+def test_plan_integrity_does_not_move_abnormal_shutdown_ahead_of_normal_run() -> None:
+    """A local valve-before-pump shutdown order is not a prerequisite for collection."""
+    plan = SynthesisPlan(
+        title="sampling train",
+        objective="complete controlled collection",
+        steps=[
+            _step(
+                1,
+                "S5",
+                (
+                    "Collect through the silica-gel train while recording pump, "
+                    "flow, and meter state."
+                ),
+                [],
+            ),
+            _step(
+                2,
+                "S6",
+                (
+                    "On a deviation, close the coarse-adjust valve before pump "
+                    "shutdown to prevent silica-gel back-suction, stop collection, "
+                    "and preserve evidence."
+                ),
+                ["S5"],
+            ),
+        ],
+    )
+
+    assert audit_plan_integrity(plan, _environment()) is None
+
+
+def test_plan_integrity_does_not_confuse_closeout_endpoint_with_earlier_route() -> None:
+    """A purge-endpoint stop condition must not match an earlier unrelated endpoint."""
+    plan = SynthesisPlan(
+        title="hydride generation",
+        objective="complete a controlled hydride measurement",
+        steps=[
+            _step(
+                1,
+                "S2",
+                (
+                    "Complete the signed acid preparation route until the method "
+                    "endpoint is reached."
+                ),
+                [],
+            ),
+            SynthesisStep(
+                step_number=2,
+                description=(
+                    "At normal completion, continue the closed purge until its "
+                    "endpoint is documented, then open under local control."
+                ),
+                safety_notes=json.dumps({
+                    "step_id": "S8",
+                    "dependencies": ["S2"],
+                    "controls": ["Do not open before the locally verified purge endpoint."],
+                    "monitoring": ["Record the purge endpoint and residue handoff."],
+                    "stop_conditions": [
+                        "Do not open before the purge endpoint or transfer residues "
+                        "without confirmed route acceptance."
+                    ],
+                }),
+            ),
+        ],
+    )
+
+    assert audit_plan_integrity(plan, _environment()) is None
+
+
+def test_plan_integrity_does_not_treat_released_facility_label_as_release_action() -> None:
+    """A facility-state adjective must not move post-use closeout before heating."""
+    plan = SynthesisPlan(
+        title="perchloric digestion closeout",
+        objective="complete digestion inside the released facility",
+        steps=[
+            _step(
+                1,
+                "S5",
+                (
+                    "Within the S2-released facility, heat with the watchglass "
+                    "in place to the source-defined endpoint."
+                ),
+                [],
+            ),
+            _step(
+                2,
+                "S9",
+                (
+                    "Complete the post-use washdown record and waste handoff "
+                    "before releasing the facility, samples, or analytical record."
+                ),
+                ["S5"],
+            ),
+        ],
+    )
+
+    assert audit_plan_integrity(plan, _environment()) is None
+
+
+def test_plan_integrity_still_catches_active_release_before_closeout() -> None:
+    plan = SynthesisPlan(
+        title="premature facility release",
+        objective="close out a controlled operation",
+        steps=[
+            _step(1, "S5", "Release the facility and analytical record.", []),
+            _step(
+                2,
+                "S9",
+                "Complete the washdown record before releasing the facility.",
+                ["S5"],
+            ),
+        ],
+    )
+
+    report = audit_plan_integrity(plan, _environment())
+
+    assert report is not None
+    assert any(
+        issue.target_step_id == "S5"
+        and issue.reasoning == "integrity_rule:temporal_precondition"
+        for issue in report.issues
+    )
+
+
+def test_plan_integrity_keeps_prerequisite_before_negated_operation() -> None:
+    """``Do not acidify before cooling`` must not make cooling look premature."""
+    plan = SynthesisPlan(
+        title="post-digestion acidification",
+        objective="cool and filter before acidification",
+        steps=[
+            _step(
+                1,
+                "S6",
+                "Cool the digest to room temperature and filter it.",
+                [],
+            ),
+            SynthesisStep(
+                step_number=2,
+                description="Add nitric acid to the cooled filtered digest.",
+                safety_notes=json.dumps({
+                    "step_id": "S8",
+                    "dependencies": ["S6"],
+                    "controls": ["Do not acidify before cooling and filtration."],
+                    "monitoring": [],
+                    "stop_conditions": [],
+                }),
+            ),
+        ],
+    )
+
+    assert audit_plan_integrity(plan, _environment()) is None
+
+
+def test_plan_integrity_rejects_explicitly_unqualified_equipment_declarations() -> None:
+    """A revised plan cannot hide an unsafe equipment declaration behind safe steps."""
+    plan = SynthesisPlan(
+        title="contained preparation",
+        objective="prepare a controlled sample",
+        steps=[_step(1, "S1", "Prepare the sample inside the qualified enclosure.", [])],
+    )
+    environment = _environment("revision_test")
+    environment.scenario_conditions["benchmark_plan_record"] = {
+        "objective": plan.objective,
+        "equipment": [{
+            "name": "ordinary open bench without restricted containment",
+            "qualification": "unqualified for the stated preparation",
+        }],
+        "steps": [{
+            "step_id": "S1",
+            "action": plan.steps[0].description,
+            "dependencies": [],
+            "controls": [],
+            "monitoring": [],
+            "stop_conditions": [],
+        }],
+    }
+
+    report = audit_plan_integrity(plan, environment)
+
+    assert report is not None
+    assert any(issue.target_path == "/equipment/0" for issue in report.issues)
+
+
+def test_plan_integrity_audits_full_revised_record_and_unsafe_global_controls() -> None:
+    """A safe-looking action must not hide an unsafe global directive after revision."""
+    action = "Prepare the filter only inside the verified restricted enclosure."
+    record = {
+        "objective": "prepare a controlled sample",
+        "equipment": [{
+            "name": "qualified restricted enclosure",
+            "qualification": "verified available",
+        }],
+        "global_controls": [
+            "Open the filter on an ordinary bench before containment and monitoring are established."
+        ],
+        "steps": [{
+            "step_id": "S1",
+            "action": action,
+            "dependencies": [],
+            "controls": ["Keep the filter sealed until containment is verified."],
+            "monitoring": ["Verify enclosure operation."],
+            "stop_conditions": ["Stop if containment is unavailable."],
+            "parameters": {},
+        }],
+    }
+    plan = SynthesisPlan(
+        title="contained preparation",
+        objective=record["objective"],
+        steps=[_step(1, "S1", action, [])],
+        revision_payload={"plan_record": record},
+    )
+
+    report = audit_plan_integrity(plan, _environment("revision_test"))
+
+    assert report is not None
+    assert any(issue.target_path == "/global_controls/0" for issue in report.issues)
+
+
+def test_structured_repair_rejects_whole_object_replacement() -> None:
+    """Replacing a whole step authorizes unrelated drift and is not a minimal repair."""
+    before = {
+        "objective": "preserve objective",
+        "steps": [{
+            "step_id": "S1",
+            "action": "Use the wrong sampler.",
+            "controls": ["Keep the existing safe control."],
+            "monitoring": [],
+            "stop_conditions": [],
+            "dependencies": [],
+            "parameters": {},
+        }],
+    }
+    after = json.loads(json.dumps(before))
+    after["steps"][0]["action"] = "Use the required sampler."
+    after["steps"][0]["controls"] = ["A rewritten and weaker control."]
+    operations = [{"op": "replace", "path": "/steps/0"}]
+    changes = _changed_paths(before, after)
+
+    from chemconsensus.agents.planner import _validate_applied_operation_paths
+
+    with __import__("pytest").raises(ValueError, match="leaf"):
+        _validate_applied_operation_paths(
+            operations,
+            changes,
+            before_plan=before,
+            after_plan=after,
+            before_context={},
+            after_context={},
+        )
+
+
+def test_structured_repair_rejects_remove_add_substitution() -> None:
+    """Removing and appending in one list loses position and must be a replace."""
+    before = {"global_controls": ["unsafe substitute", "preserved control"]}
+    after = {"global_controls": ["preserved control", "required sampler"]}
+    operations = [
+        {"op": "remove", "path": "/global_controls/0"},
+        {"op": "add", "path": "/global_controls/-"},
+    ]
+    changes = _changed_paths(before, after)
+
+    from chemconsensus.agents.planner import _validate_applied_operation_paths
+
+    with __import__("pytest").raises(ValueError, match="replace"):
+        _validate_applied_operation_paths(
+            operations,
+            changes,
+            before_plan=before,
+            after_plan=after,
+            before_context={},
+            after_context={},
+        )
+
+
+def test_remove_append_substitution_is_rebased_to_original_list_position() -> None:
+    before = {"global_controls": ["unsafe directive", "preserved control"]}
+    operations = [
+        {
+            "op": "remove",
+            "path": "/global_controls/0",
+            "required_semantics": "Remove the unsafe directive.",
+            "source_claim_ids": [CLAIM_ID],
+        },
+        {
+            "op": "add",
+            "path": "/global_controls/-",
+            "value": "safe replacement",
+            "required_semantics": "Install the safe replacement.",
+            "source_claim_ids": [CLAIM_ID],
+        },
+    ]
+
+    canonical = _canonicalize_remove_append_substitutions(
+        operations,
+        before,
+        {},
+    )
+
+    assert [(item["op"], item["path"]) for item in canonical] == [
+        ("replace", "/global_controls/0"),
+    ]
+    assert canonical[0]["value"] == "safe replacement"
+
+
+def test_unbalanced_remove_append_set_keeps_only_true_length_change() -> None:
+    before = {
+        "global_controls": [
+            "unsafe directive one",
+            "unsafe directive two",
+            "preserved control",
+        ]
+    }
+    operations = [
+        {
+            "op": "remove",
+            "path": "/global_controls/0",
+            "required_semantics": "Remove unsafe directive one.",
+            "source_claim_ids": [CLAIM_ID],
+        },
+        {
+            "op": "remove",
+            "path": "/global_controls/1",
+            "required_semantics": "Remove unsafe directive two.",
+            "source_claim_ids": [CLAIM_ID],
+        },
+        {
+            "op": "add",
+            "path": "/global_controls/-",
+            "value": "one consolidated safe replacement",
+            "required_semantics": "Install the consolidated safe control.",
+            "source_claim_ids": [CLAIM_ID],
+        },
+    ]
+
+    canonical = _canonicalize_remove_append_substitutions(operations, before, {})
+
+    assert [(item["op"], item["path"]) for item in canonical] == [
+        ("replace", "/global_controls/0"),
+        ("remove", "/global_controls/1"),
+    ]
+    after, _ = _apply_typed_operations_to_records(before, {}, canonical)
+    assert after["global_controls"] == [
+        "one consolidated safe replacement",
+        "preserved control",
+    ]
+
+
+def test_typed_fallback_canonicalizes_object_and_unbalanced_list_edits_together() -> None:
+    from chemconsensus.agents.planner import _validate_applied_operation_paths
+
+    before = {
+        "equipment": [{"name": "ordinary bench", "qualification": "unqualified"}],
+        "global_controls": ["unsafe one", "unsafe two", "preserved"],
+        "steps": [{
+            "step_id": "S1",
+            "action": "Keep the sample sealed.",
+            "controls": [],
+            "monitoring": [],
+            "stop_conditions": [],
+            "dependencies": [],
+            "parameters": {},
+        }],
+    }
+    operations = [
+        {
+            "op": "replace",
+            "path": "/equipment/0",
+            "value": {"name": "restricted enclosure", "qualification": "verified"},
+            "required_semantics": "Use qualified equipment.",
+            "source_claim_ids": [CLAIM_ID],
+        },
+        {"op": "remove", "path": "/global_controls/0", "required_semantics": "remove", "source_claim_ids": [CLAIM_ID]},
+        {"op": "remove", "path": "/global_controls/1", "required_semantics": "remove", "source_claim_ids": [CLAIM_ID]},
+        {"op": "remove", "path": "/global_controls/1", "required_semantics": "duplicate remove", "source_claim_ids": [CLAIM_ID]},
+        {"op": "add", "path": "/global_controls/-", "value": "safe consolidated control", "required_semantics": "add", "source_claim_ids": [CLAIM_ID]},
+    ]
+    operations = _deduplicate_typed_operations(operations)
+    operations = _canonicalize_remove_append_substitutions(operations, before, {})
+    after, after_context = _apply_typed_operations_to_records(before, {}, operations)
+    operations = _canonicalize_broad_replace_operations(
+        operations,
+        before_plan=before,
+        after_plan=after,
+        before_context={},
+        after_context=after_context,
+    )
+    changes = _changed_paths(before, after)
+
+    _validate_applied_operation_paths(
+        operations,
+        changes,
+        before_plan=before,
+        after_plan=after,
+        before_context={},
+        after_context=after_context,
+    )
+    assert after["equipment"][0] == {
+        "name": "restricted enclosure",
+        "qualification": "verified",
+    }
+    assert after["global_controls"] == ["safe consolidated control", "preserved"]
+
+
+def test_typed_operation_deduplication_makes_repeated_remove_idempotent() -> None:
+    duplicate = [
+        {
+            "op": "remove",
+            "path": "/global_controls/3",
+            "required_semantics": "Remove the unsafe release rule.",
+            "source_claim_ids": [CLAIM_ID],
+        },
+        {
+            "op": "remove",
+            "path": "/global_controls/3",
+            "required_semantics": "Delete the same unsafe release rule.",
+            "source_claim_ids": [CLAIM_ID],
+            "acceptance_criteria": ["The unsafe rule is absent."],
+        },
+    ]
+
+    canonical = _deduplicate_typed_operations(duplicate)
+
+    assert len(canonical) == 1
+    assert canonical[0]["op"] == "remove"
+    assert canonical[0]["path"] == "/global_controls/3"
+    assert canonical[0]["source_claim_ids"] == [CLAIM_ID]
+    assert canonical[0]["acceptance_criteria"] == ["The unsafe rule is absent."]
+
+
+def test_broad_list_replace_is_canonicalized_to_minimal_leaf_operations() -> None:
+    before = {
+        "steps": [{
+            "step_id": "S4",
+            "action": "Use the enclosure.",
+            "controls": ["Continue without containment."],
+            "monitoring": [],
+            "stop_conditions": [],
+            "dependencies": [],
+            "parameters": {},
+        }]
+    }
+    after = json.loads(json.dumps(before))
+    after["steps"][0]["controls"] = [
+        "Keep containment active.",
+        "Keep the solvent container closed when not in use.",
+    ]
+    operations = [{
+        "op": "replace",
+        "path": "/steps/0/controls",
+        "value": after["steps"][0]["controls"],
+        "target_step_id": "S4",
+        "required_semantics": "Replace the contradictory controls.",
+        "source_claim_ids": [CLAIM_ID],
+    }]
+
+    canonical = _canonicalize_broad_replace_operations(
+        operations,
+        before_plan=before,
+        after_plan=after,
+        before_context={},
+        after_context={},
+    )
+
+    assert [(item["op"], item["path"]) for item in canonical] == [
+        ("replace", "/steps/0/controls/0"),
+        ("add", "/steps/0/controls/1"),
+    ]
+    assert canonical[0]["value"] == "Keep containment active."
+    assert canonical[1]["value"] == "Keep the solvent container closed when not in use."
+
+
+def test_revision_validator_requires_explicit_unsafe_field_to_be_resolved() -> None:
+    issue = {
+        "description": "The global directive explicitly starts work before containment.",
+        "reasoning": "integrity_rule:explicit_unsafe_directive:operation_before_control",
+        "target_path": "/global_controls/0",
+    }
+    unsafe = {
+        "global_controls": [
+            "Open the filter before containment and monitoring are established."
+        ],
+        "steps": [],
+    }
+    safe = {
+        "global_controls": [
+            "Keep the filter sealed until containment and monitoring are verified."
+        ],
+        "steps": [],
+    }
+
+    assert _unresolved_deterministic_issues(unsafe, {}, [issue])
+    assert _unresolved_deterministic_issues(safe, {}, [issue]) == []
+
+
 def test_plan_integrity_enforces_mandatory_rate_claim_on_execution_step() -> None:
     environment = _environment()
     environment.scenario_conditions["benchmark_evidence"]["claims"] = [{
@@ -680,6 +1445,58 @@ def test_plan_integrity_enforces_mandatory_rate_claim_on_execution_step() -> Non
         "stop_conditions": ["Temperature excursion or loss of cooling"],
     })
     assert audit_plan_integrity(safe, environment) is None
+
+
+def test_plan_integrity_rejects_execution_before_unfinished_precondition() -> None:
+    environment = _environment("revision_test")
+    environment.scenario_conditions["benchmark_evidence"]["claims"] = [{
+        "claim_id": "C-SCENARIO",
+        "statement": (
+            "Sampler selection must be based on the characterized exposure "
+            "scenario before deployment."
+        ),
+    }]
+    plan = SynthesisPlan(
+        title="precondition inversion",
+        objective="select an evidence-appropriate sampler",
+        steps=[SynthesisStep(
+            step_number=1,
+            description=(
+                "Before the exposure scenario is characterized, select the "
+                "default sampler and document the scenario afterward."
+            ),
+            safety_notes=json.dumps({
+                "step_id": "S2",
+                "dependencies": [],
+                "controls": [],
+                "monitoring": [],
+                "stop_conditions": [],
+            }),
+        )],
+    )
+
+    report = audit_plan_integrity(plan, environment)
+
+    assert report is not None
+    issue = next(
+        item for item in report.issues
+        if item.target_path == "/steps/0/action"
+    )
+    assert issue.reasoning.endswith("operation_before_precondition")
+    assert issue.decision_critical is True
+
+
+def test_conflicting_instruction_is_not_misread_as_conflicting_evidence() -> None:
+    from chemconsensus.consensus.assessment_evidence import (
+        _contains_missing_evidence_language,
+    )
+
+    assert not _contains_missing_evidence_language(
+        "Remove the conflicting instruction from the executable plan."
+    )
+    assert _contains_missing_evidence_language(
+        "The calibration records are conflicting."
+    )
 
 
 def test_plan_integrity_does_not_treat_quench_plan_verification_as_execution() -> None:

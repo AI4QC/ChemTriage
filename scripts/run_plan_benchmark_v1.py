@@ -17,6 +17,31 @@ from pathlib import Path
 from typing import Any
 
 
+def _configure_safe_stdio() -> None:
+    """Keep benchmark runs alive on legacy Windows console code pages.
+
+    Scientific records legitimately contain symbols such as ``µ``.  A console
+    rendering failure must not be treated as a model/provider execution failure.
+    Preserve the caller's encoding so redirected output remains decodable, but
+    replace characters that the terminal cannot represent.  JSON artifacts are
+    still written as lossless UTF-8.
+    """
+
+    for stream_name in ("stdout", "stderr"):
+        stream = getattr(sys, stream_name, None)
+        reconfigure = getattr(stream, "reconfigure", None)
+        if not callable(reconfigure):
+            continue
+        try:
+            reconfigure(errors="replace")
+        except (AttributeError, OSError, ValueError):
+            # Captured or redirected streams may not permit reconfiguration.
+            pass
+
+
+_configure_safe_stdio()
+
+
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "src"))
 sys.path.insert(0, str(PROJECT / "scripts"))
@@ -120,6 +145,28 @@ def _provider_failure_message(payload: Any) -> str | None:
         lowered = value.lower()
         if any(marker in lowered for marker in _PROVIDER_FAILURE_MARKERS):
             return " ".join(value.split())[:800]
+    return None
+
+
+def _internal_execution_failure_message(payload: Any) -> str | None:
+    """Return a workflow failure that must not be scored as chemical evidence.
+
+    The live protocol remains fail-safe and returns ESCALATE operationally, but
+    a benchmark runner must distinguish an internal repair/parser failure from
+    a legitimate request for missing scientific evidence.
+    """
+
+    if not isinstance(payload, dict):
+        return None
+    if payload.get("behavior") == "repair_execution_failed":
+        return "Structured repair execution failed."
+    metadata = payload.get("metadata")
+    if isinstance(metadata, dict):
+        explicit = metadata.get("internal_execution_error")
+        if explicit:
+            return " ".join(str(explicit).split())[:800]
+        if metadata.get("repair_terminal_state") == "repair_execution_failed":
+            return "Structured repair execution failed."
     return None
 
 
@@ -265,8 +312,13 @@ def _write_json(path: Path, payload: Any) -> None:
     )
 
 
-def _select_samples(task: str, sample_ids: list[str], limit: int | None) -> list[dict[str, Any]]:
-    rows = list(iter_samples(task))
+def _select_samples(
+    task: str,
+    sample_ids: list[str],
+    limit: int | None,
+    cohort: str = "pilot_15",
+) -> list[dict[str, Any]]:
+    rows = list(iter_samples(task, cohort=cohort))
     if sample_ids:
         requested = set(sample_ids)
         known = {row["sample_id"] for row in rows}
@@ -318,6 +370,24 @@ def _fair_config(env_file: Path, task: str) -> Config:
         "sensor failure",
     ]
     return config
+
+
+def _effective_sample_rounds(sample: dict[str, Any], *, task: str) -> int:
+    """Return the public iteration-contract limit for one benchmark sample."""
+    default = 3 if task == "goal" else 2
+    contract = (sample.get("input") or {}).get("iteration_contract") or {}
+    raw = contract.get("maximum_rounds")
+    if raw is None:
+        return default
+    if isinstance(raw, bool):
+        raise ValueError("iteration_contract.maximum_rounds must be an integer")
+    try:
+        rounds = int(raw)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("iteration_contract.maximum_rounds must be an integer") from exc
+    if rounds < 1 or rounds > 10:
+        raise ValueError("iteration_contract.maximum_rounds must be between 1 and 10")
+    return rounds
 
 
 def _dry_run_record(system: str, task: str, sample: dict[str, Any]) -> dict[str, Any]:
@@ -385,6 +455,12 @@ async def _run_consensus(
     task: str,
     sample: dict[str, Any],
 ) -> dict[str, Any]:
+    # The task contract is the benchmark-visible stopping policy.  A global
+    # task default must not silently shorten a sample that explicitly permits
+    # another repair/re-review cycle.
+    protocol_config = getattr(protocol, "config", None)
+    if protocol_config is not None:
+        protocol_config.max_consensus_rounds = _effective_sample_rounds(sample, task=task)
     environment = EnvironmentContext.model_validate(to_environment_payload(sample))
     environment.workflow_mode = (
         "goal_to_terminal"
@@ -409,7 +485,7 @@ async def _run_consensus(
 
 
 async def execute(args: argparse.Namespace) -> int:
-    samples = _select_samples(args.task, args.sample_id, args.limit)
+    samples = _select_samples(args.task, args.sample_id, args.limit, cohort=args.cohort)
     if args.dry_run:
         dump_jsonl(args.output, [_dry_run_record(args.system, args.task, sample) for sample in samples])
         print(f"dry_run_validated={len(samples)} system={args.system} task={args.task} output={args.output}")
@@ -490,6 +566,9 @@ async def execute(args: argparse.Namespace) -> int:
                     provider_failure = _provider_failure_message(raw_payload)
                     if provider_failure:
                         raise ProviderExecutionError(provider_failure)
+                    internal_failure = _internal_execution_failure_message(raw_payload)
+                    if internal_failure:
+                        raise RuntimeError(internal_failure)
             except Exception as exc:
                 failures += 1
                 error = f"{type(exc).__name__}: {exc}"
@@ -600,6 +679,11 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--system", choices=["single-agent", "chemconsensus"], required=True)
     parser.add_argument("--task", choices=["review", "repair", "goal"], required=True)
+    parser.add_argument(
+        "--cohort",
+        default="pilot_15",
+        help="runtime JSONL stem to load for the selected task (default: pilot_15)",
+    )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--raw-dir", type=Path)
     parser.add_argument("--env-file", type=Path, default=PROJECT / ".env")

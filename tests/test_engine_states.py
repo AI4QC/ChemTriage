@@ -1,3 +1,5 @@
+import asyncio
+
 import pytest
 from unittest.mock import AsyncMock, patch, MagicMock
 from chemconsensus.consensus.engine import PlanningState, ReviewState, ArbitrationState, RevisionState, EscalationState, ConsensusState
@@ -190,6 +192,63 @@ async def test_arbitration_approve(mock_protocol, state_context):
         assert next_state == ConsensusState.SUCCESS
         assert state_context.decision_result is not None
         assert state_context.decision_result.decision == ConsensusDecision.APPROVE
+
+
+def test_repair_approval_cannot_carry_executable_typed_operations():
+    from chemconsensus.consensus.states.arbitration import (
+        _repair_approval_contradicts_directives,
+    )
+    from chemconsensus.models.schemas import RevisionDirective
+
+    directives = RevisionDirective(
+        is_feasible=True,
+        operations=[{
+            "op": "replace",
+            "path": "/steps/0/action",
+            "value": "safe",
+            "required_semantics": "Remove the confirmed unsafe action.",
+            "source_claim_ids": ["C1"],
+        }],
+    )
+
+    assert _repair_approval_contradicts_directives(
+        ConsensusDecision.APPROVE,
+        directives,
+    )
+    assert not _repair_approval_contradicts_directives(
+        ConsensusDecision.REJECT,
+        directives,
+    )
+
+
+def test_revision_failure_is_not_reported_as_missing_evidence(
+    mock_protocol,
+    state_context,
+):
+    state = RevisionState()
+    state_context.environment.workflow_mode = "revision_test"
+    state_context.plan = MagicMock()
+    state_context.combined_report = MagicMock()
+    state_context.decision_result = ConsensusResult(
+        decision=ConsensusDecision.REJECT,
+        rounds_taken=1,
+        overall_confidence=0.91,
+    )
+    mock_protocol.demo_mode = False
+    mock_protocol.planner.arevise = AsyncMock(
+        side_effect=ValueError("invalid typed pointer")
+    )
+
+    next_state = asyncio.run(state.execute(mock_protocol, state_context))
+
+    result = state_context.decision_result
+    assert next_state == ConsensusState.ESCALATION
+    assert state_context.decision_is_final is True
+    assert result.behavior == "repair_execution_failed"
+    assert result.data_gaps == []
+    assert result.overall_confidence <= 0.25
+    assert result.metadata["repair_terminal_state"] == "repair_execution_failed"
+    assert "invalid typed pointer" in result.metadata["internal_execution_error"]
 
 @pytest.mark.asyncio
 async def test_revision_returns_to_review(mock_protocol, state_context):

@@ -12,6 +12,9 @@ from chemconsensus.agents.base import AgentError, BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.consensus.plan_integrity import (
     established_precondition_concepts,
+    is_explicitly_unsafe_equipment,
+    is_explicitly_unsafe_state,
+    unsafe_executable_reason,
 )
 from chemconsensus.models.schemas import SynthesisPlan
 from chemconsensus.tools.literature import (
@@ -195,6 +198,10 @@ Rules:
   actively in `action`, `controls`, or `monitoring` before the affected operation.
 - Localize every actual change in a typed operation. Use move/reorder for order
   defects and replace for substitutions or parameter changes.
+- Each replace must target the smallest changed leaf field. Do not replace a
+  whole step, equipment object, or controls/global-controls list. To substitute
+  an existing list item, replace that item at its current index; do not remove
+  it and append the replacement at the end.
 - Every JSON Pointer must use the supplied fixed candidate schema (`action`,
   `controls`, `parameters`, and `/context/...`). Ignore or translate any Arbiter
   pointer containing internal adapter fields such as `description`,
@@ -412,6 +419,265 @@ def _canonicalize_list_append_operations(
     return normalized
 
 
+def _deduplicate_typed_operations(
+    operations: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Merge identical writes/removals so fallback execution is idempotent."""
+    deduplicated: list[dict[str, Any]] = []
+    positions: dict[tuple[str, str, str, str], int] = {}
+    for operation in operations:
+        op = str(operation.get("op") or "")
+        path = str(operation.get("path") or "")
+        source = str(operation.get("from") or "")
+        value_key = ""
+        if op != "remove" and "value" in operation:
+            value_key = json.dumps(
+                operation.get("value"),
+                ensure_ascii=False,
+                sort_keys=True,
+                default=str,
+            )
+        key = (op, path, source, value_key)
+        if key not in positions:
+            positions[key] = len(deduplicated)
+            deduplicated.append(deepcopy(operation))
+            continue
+
+        existing = deduplicated[positions[key]]
+        existing["source_claim_ids"] = list(dict.fromkeys([
+            *[str(item) for item in existing.get("source_claim_ids", []) or [] if str(item)],
+            *[str(item) for item in operation.get("source_claim_ids", []) or [] if str(item)],
+        ]))
+        semantics = list(dict.fromkeys(
+            str(value).strip()
+            for value in (
+                existing.get("required_semantics"),
+                operation.get("required_semantics"),
+            )
+            if str(value or "").strip()
+        ))
+        if semantics:
+            existing["required_semantics"] = " ".join(semantics)
+        criteria = list(dict.fromkeys([
+            *[str(item) for item in existing.get("acceptance_criteria", []) or [] if str(item)],
+            *[str(item) for item in operation.get("acceptance_criteria", []) or [] if str(item)],
+        ]))
+        if criteria:
+            existing["acceptance_criteria"] = criteria
+        if not existing.get("target_step_id") and operation.get("target_step_id"):
+            existing["target_step_id"] = operation.get("target_step_id")
+    return deduplicated
+
+
+def _canonicalize_remove_append_substitutions(
+    operations: list[dict[str, Any]],
+    plan_record: dict[str, Any],
+    context_record: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Preserve list position when an LLM expresses substitution as remove+append.
+
+    A remove followed by an append on the same list silently moves the repaired
+    control to the end and can change precedence. Pair as many removals and
+    additions as possible into positional replacements; any true excess then
+    remains an ordinary length-changing remove or append.
+    """
+    document = {**plan_record, "context": context_record}
+    removals: dict[str, list[tuple[int, dict[str, Any]]]] = {}
+    appends: dict[str, list[tuple[int, dict[str, Any]]]] = {}
+    for operation_index, operation in enumerate(operations):
+        path = str(operation.get("path") or "")
+        if operation.get("op") == "remove" and re.fullmatch(r"/.+/\d+", path):
+            removals.setdefault(path.rsplit("/", 1)[0] or "/", []).append(
+                (operation_index, operation)
+            )
+        elif operation.get("op") == "add" and path.endswith("/-"):
+            appends.setdefault(path[:-2] or "/", []).append((operation_index, operation))
+
+    group_blocks: dict[int, list[dict[str, Any]]] = {}
+    grouped_indices: set[int] = set()
+    for parent in sorted(removals.keys() & appends.keys()):
+        removed = sorted(
+            removals[parent],
+            key=lambda item: int(str(item[1]["path"]).rsplit("/", 1)[1]),
+        )
+        added = appends[parent]
+        if not _pointer_exists(document, parent) or not isinstance(
+            _pointer_value(document, parent), list
+        ):
+            continue
+        pair_count = min(len(removed), len(added))
+        if pair_count == 0 or any("value" not in item[1] for item in added[:pair_count]):
+            continue
+
+        block: list[dict[str, Any]] = []
+        for (_, remove), (_, add) in zip(removed[:pair_count], added[:pair_count]):
+            replacement = deepcopy(add)
+            replacement["op"] = "replace"
+            replacement["path"] = str(remove.get("path") or "")
+            replacement.pop("from", None)
+            replacement["source_claim_ids"] = list(dict.fromkeys([
+                *[str(item) for item in remove.get("source_claim_ids", []) or [] if str(item)],
+                *[str(item) for item in add.get("source_claim_ids", []) or [] if str(item)],
+            ]))
+            semantics = list(dict.fromkeys(
+                str(value).strip()
+                for value in (
+                    remove.get("required_semantics"),
+                    add.get("required_semantics"),
+                )
+                if str(value or "").strip()
+            ))
+            if semantics:
+                replacement["required_semantics"] = " ".join(semantics)
+            criteria = list(dict.fromkeys([
+                *[str(item) for item in remove.get("acceptance_criteria", []) or [] if str(item)],
+                *[str(item) for item in add.get("acceptance_criteria", []) or [] if str(item)],
+            ]))
+            if criteria:
+                replacement["acceptance_criteria"] = criteria
+            if not replacement.get("target_step_id") and remove.get("target_step_id"):
+                replacement["target_step_id"] = remove.get("target_step_id")
+            block.append(replacement)
+
+        # After positional replacements, only genuine list-length changes
+        # remain. Apply removals from highest index to lowest so their original
+        # pointers do not shift underneath one another.
+        block.extend(
+            deepcopy(operation)
+            for _, operation in sorted(
+                removed[pair_count:],
+                key=lambda item: int(str(item[1]["path"]).rsplit("/", 1)[1]),
+                reverse=True,
+            )
+        )
+        block.extend(deepcopy(operation) for _, operation in added[pair_count:])
+        involved = {index for index, _ in [*removed, *added]}
+        anchor = min(involved)
+        group_blocks[anchor] = block
+        grouped_indices.update(involved)
+
+    canonical: list[dict[str, Any]] = []
+    for index, operation in enumerate(operations):
+        if index in group_blocks:
+            canonical.extend(group_blocks[index])
+        elif index not in grouped_indices:
+            canonical.append(deepcopy(operation))
+    return canonical
+
+
+def _pointer_child(path: str, token: str) -> str:
+    escaped = str(token).replace("~", "~0").replace("/", "~1")
+    return (path.rstrip("/") if path != "/" else "") + "/" + escaped
+
+
+def _leaf_diff_operations(
+    before: Any,
+    after: Any,
+    path: str,
+    template: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Describe one broad replacement as deterministic RFC-6902 leaf edits."""
+    if type(before) is not type(after):
+        item = deepcopy(template)
+        item.update({"op": "replace", "path": path, "value": deepcopy(after)})
+        return [item]
+    if isinstance(before, dict):
+        operations: list[dict[str, Any]] = []
+        for key in sorted(before.keys() - after.keys()):
+            item = deepcopy(template)
+            item.pop("value", None)
+            item.update({"op": "remove", "path": _pointer_child(path, key)})
+            operations.append(item)
+        for key in sorted(after.keys() - before.keys()):
+            item = deepcopy(template)
+            item.update({
+                "op": "add",
+                "path": _pointer_child(path, key),
+                "value": deepcopy(after[key]),
+            })
+            operations.append(item)
+        for key in sorted(before.keys() & after.keys()):
+            operations.extend(_leaf_diff_operations(
+                before[key],
+                after[key],
+                _pointer_child(path, key),
+                template,
+            ))
+        return operations
+    if isinstance(before, list):
+        operations = []
+        common = min(len(before), len(after))
+        for index in range(common):
+            operations.extend(_leaf_diff_operations(
+                before[index],
+                after[index],
+                _pointer_child(path, str(index)),
+                template,
+            ))
+        for index in range(len(before) - 1, len(after) - 1, -1):
+            item = deepcopy(template)
+            item.pop("value", None)
+            item.update({"op": "remove", "path": _pointer_child(path, str(index))})
+            operations.append(item)
+        for index in range(common, len(after)):
+            item = deepcopy(template)
+            item.update({
+                "op": "add",
+                "path": _pointer_child(path, str(index)),
+                "value": deepcopy(after[index]),
+            })
+            operations.append(item)
+        return operations
+    if before == after:
+        return []
+    item = deepcopy(template)
+    item.update({"op": "replace", "path": path, "value": deepcopy(after)})
+    return [item]
+
+
+def _canonicalize_broad_replace_operations(
+    operations: list[dict[str, Any]],
+    *,
+    before_plan: dict[str, Any],
+    after_plan: dict[str, Any],
+    before_context: dict[str, Any],
+    after_context: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Split broad Arbiter replacements into the actual minimal field edits.
+
+    Arbiter directives sometimes replace a complete controls list even though
+    the repair contract requires leaf operations.  The directive's value has
+    already been applied and validated at this point; this function only makes
+    its audit trail precise.  Whole-step list replacement remains invalid
+    because reordering stable steps requires explicit move/reorder semantics.
+    """
+    before_document = {**before_plan, "context": before_context}
+    after_document = {**after_plan, "context": after_context}
+    canonical: list[dict[str, Any]] = []
+    for operation in operations:
+        path = str(operation.get("path") or "")
+        if (
+            operation.get("op") != "replace"
+            or path == "/steps"
+            or not _pointer_exists(before_document, path)
+            or not _pointer_exists(after_document, path)
+        ):
+            canonical.append(deepcopy(operation))
+            continue
+        old_value = _pointer_value(before_document, path)
+        new_value = _pointer_value(after_document, path)
+        if not isinstance(old_value, (dict, list)) and not isinstance(new_value, (dict, list)):
+            canonical.append(deepcopy(operation))
+            continue
+        canonical.extend(_leaf_diff_operations(
+            old_value,
+            new_value,
+            path,
+            operation,
+        ))
+    return canonical
+
+
 def _filter_fallback_operations_by_claims(
     operations: Any,
     allowed_claim_ids: set[str],
@@ -497,6 +763,118 @@ def _rebase_stable_step_field_path(
         if isinstance(step, dict) and str(step.get("step_id") or "") == target_step_id:
             return f"/steps/{index}{match.group(1)}"
     return path
+
+
+def _canonicalize_operation_pointer(
+    operation: dict[str, Any],
+    plan_record: dict[str, Any],
+    context_record: dict[str, Any],
+    *,
+    pointer_field: str = "path",
+) -> str:
+    """Resolve common LLM pointer aliases against the fixed-plan schema.
+
+    Structured agents often return a step-relative pointer such as ``/action``
+    together with ``target_step_id=S4``.  Treating that as a root pointer loses
+    information that is already explicit in the typed operation.  Resolve only
+    unambiguous aliases; an empty path without a stable target remains invalid.
+    This keeps the compatibility layer sample-agnostic and fail-closed.
+    """
+
+    raw = str(operation.get(pointer_field) or "").strip()
+    target_step_id = str(operation.get("target_step_id") or "").strip()
+    document = {**plan_record, "context": context_record}
+
+    if target_step_id and raw and not raw.startswith("/") and re.fullmatch(
+        r"(?:description|action|dependencies|controls|monitoring|"
+        r"stop_conditions|parameters|state_change|evidence_claim_ids)"
+        r"(?:/.*)?",
+        raw,
+    ):
+        raw = "/" + raw
+
+    # Some agents leak wrapper names from the prompt or adapter. Strip only
+    # known wrappers and leave all other unknown roots invalid.
+    wrapper_prefixes = (
+        "/candidate_plan",
+        "/initial_plan",
+        "/revised_plan",
+        "/safe_reference_plan",
+    )
+    for prefix in wrapper_prefixes:
+        if raw == prefix:
+            raw = "/"
+            break
+        if raw.startswith(prefix + "/"):
+            raw = raw[len(prefix):]
+            break
+
+    # Translate absolute adapter paths as well as step-relative aliases.
+    raw = re.sub(r"^(/steps/[^/]+)/description(?=/|$)", r"\1/action", raw)
+    raw = re.sub(
+        r"^(/steps/[^/]+)/safety_notes/(dependencies|controls|monitoring|"
+        r"stop_conditions|step_id)(?=/|$)",
+        r"\1/\2",
+        raw,
+    )
+
+    if not raw:
+        # A bare target step denotes that exact stable step only for operations
+        # carrying a complete step value. Scalar/list values remain ambiguous.
+        if target_step_id and isinstance(operation.get("value"), dict):
+            steps = plan_record.get("steps", [])
+            if isinstance(steps, list):
+                for index, step in enumerate(steps):
+                    if isinstance(step, dict) and str(step.get("step_id") or "") == target_step_id:
+                        raw = f"/steps/{index}"
+                        break
+        if not raw:
+            return raw
+
+    # Translate SynthesisPlan adapter fields back to the public fixed schema.
+    aliases = {
+        "/description": "/action",
+        "/safety_notes/dependencies": "/dependencies",
+        "/safety_notes/controls": "/controls",
+        "/safety_notes/monitoring": "/monitoring",
+        "/safety_notes/stop_conditions": "/stop_conditions",
+        "/safety_notes/step_id": "/step_id",
+    }
+    raw = aliases.get(raw, raw)
+
+    step_relative = re.fullmatch(
+        r"/(action|dependencies|controls|monitoring|stop_conditions|parameters|"
+        r"state_change|evidence_claim_ids)(/.*)?",
+        raw,
+    )
+    if target_step_id and step_relative is not None:
+        steps = plan_record.get("steps", [])
+        if isinstance(steps, list):
+            for index, step in enumerate(steps):
+                if isinstance(step, dict) and str(step.get("step_id") or "") == target_step_id:
+                    raw = f"/steps/{index}/{step_relative.group(1)}{step_relative.group(2) or ''}"
+                    break
+
+    # ``/steps/S4/action`` is another frequent stable-id spelling.
+    stable_match = re.fullmatch(r"/steps/([^/]+)(/.*)?", raw)
+    if stable_match and not stable_match.group(1).isdigit():
+        stable_id = stable_match.group(1)
+        steps = plan_record.get("steps", [])
+        if isinstance(steps, list):
+            for index, step in enumerate(steps):
+                if isinstance(step, dict) and str(step.get("step_id") or "") == stable_id:
+                    raw = f"/steps/{index}{stable_match.group(2) or ''}"
+                    break
+
+    # Do not silently manufacture a path: the resolved pointer must at least
+    # address the public document (append targets may not exist yet).
+    if raw.startswith("/") and (
+        _pointer_exists(document, raw)
+        or raw.endswith("/-")
+        or str(operation.get("op") or "") in {"add", "move"}
+    ):
+        return raw
+    return raw
 
 
 def _apply_typed_operations_to_records(
@@ -790,8 +1168,38 @@ def _unresolved_deterministic_issues(
         rule = _deterministic_issue_rule(issue)
         if not rule:
             continue
-        step = _target_step_record(plan_record, issue)
         description = str(issue.get("description") or rule)
+        target_path = str(issue.get("target_path") or "").rstrip("/")
+        document = {**plan_record, "context": context_record}
+
+        # These deterministic findings point to fields outside the legacy
+        # SynthesisStep-only validator. Re-evaluate the current field instead
+        # of treating every non-step target as permanently unresolved.
+        if rule.startswith("unsafe_equipment_declaration"):
+            if _pointer_exists(document, target_path):
+                value = _pointer_value(document, target_path)
+                text = json.dumps(value, ensure_ascii=False, sort_keys=True)
+                if is_explicitly_unsafe_equipment(text):
+                    unresolved.append(description)
+            continue
+        if rule.startswith("explicit_unsafe_directive"):
+            if _pointer_exists(document, target_path):
+                value = _pointer_value(document, target_path)
+                text = (
+                    json.dumps(value, ensure_ascii=False, sort_keys=True)
+                    if isinstance(value, (dict, list))
+                    else str(value or "")
+                )
+                remains_unsafe = (
+                    is_explicitly_unsafe_state(text)
+                    if "explicitly_unsafe_declared_state" in rule
+                    else unsafe_executable_reason(text) is not None
+                )
+                if remains_unsafe:
+                    unresolved.append(description)
+            continue
+
+        step = _target_step_record(plan_record, issue)
         if step is None:
             unresolved.append(description)
             continue
@@ -1039,6 +1447,27 @@ def _validate_applied_operation_paths(
     """Keep repair operations in the benchmark schema and tie each to a diff."""
     before_document = {**before_plan, "context": before_context}
     after_document = {**after_plan, "context": after_context}
+    removed_list_parents = {
+        path.rsplit("/", 1)[0] or "/"
+        for operation in operations
+        if operation.get("op") == "remove"
+        for path in [str(operation.get("path") or "")]
+        if re.fullmatch(r"/.+/\d+", path)
+    }
+    appended_list_parents = {
+        path[:-2] or "/"
+        for operation in operations
+        if operation.get("op") == "add"
+        for path in [str(operation.get("path") or "")]
+        if path.endswith("/-")
+    }
+    paired_substitutions = removed_list_parents & appended_list_parents
+    if paired_substitutions:
+        raise ValueError(
+            "remove/add substitution loses the original list position; use replace "
+            "at the existing item path instead: "
+            + ", ".join(sorted(paired_substitutions))
+        )
     for index, operation in enumerate(operations):
         op = operation["op"]
         path = operation["path"]
@@ -1072,6 +1501,22 @@ def _validate_applied_operation_paths(
         elif op in {"replace", "reorder"}:
             if not _pointer_exists(before_document, path) or not _pointer_exists(after_document, path):
                 raise ValueError(f"operations[{index}] target is outside the benchmark schema: {path}")
+            if op == "replace":
+                old_value = _pointer_value(before_document, path)
+                new_value = _pointer_value(after_document, path)
+                broad_list_path = bool(re.fullmatch(
+                    r"/(?:steps|equipment|materials|global_controls)|"
+                    r"/steps/\d+/(?:controls|monitoring|stop_conditions)",
+                    path,
+                ))
+                if isinstance(old_value, dict) or isinstance(new_value, dict) or (
+                    broad_list_path
+                    and (isinstance(old_value, list) or isinstance(new_value, list))
+                ):
+                    raise ValueError(
+                        f"operations[{index}] replace must target a minimal leaf field, "
+                        f"not a whole object/list: {path}"
+                    )
         elif op == "move":
             if not source_path or not _pointer_exists(before_document, source_path):
                 raise ValueError(f"operations[{index}] move source is invalid: {source_path!r}")
@@ -1254,6 +1699,9 @@ class PlannerAgent(BaseAgent):
         *,
         allowed_operations: set[str],
         allowed_claim_ids: set[str],
+        plan_record: dict[str, Any],
+        context_record: dict[str, Any],
+        discarded_operations: list[dict[str, Any]] | None = None,
     ) -> list[dict[str, Any]]:
         if not isinstance(operations, list):
             raise ValueError("operations must be an array")
@@ -1263,11 +1711,57 @@ class PlannerAgent(BaseAgent):
                 raise ValueError(f"operations[{index}] must be an object")
             operation = dict(raw_operation)
             op = str(operation.get("op") or "").strip().lower()
-            path = str(operation.get("path") or "").strip()
+            operation["op"] = op
+            path = _canonicalize_operation_pointer(
+                operation,
+                plan_record,
+                context_record,
+            )
             if op not in allowed_operations:
                 raise ValueError(f"operations[{index}] uses unsupported op {op!r}")
-            if not path.startswith("/"):
-                raise ValueError(f"operations[{index}] has a non-pointer path {path!r}")
+            if not path and op in {"request_information", "declare_nonrepairable"}:
+                path = "/context"
+            valid_roots = set(plan_record) | {"context"}
+            root_token = _pointer_tokens(path)[0] if path.startswith("/") else ""
+            if (
+                not path.startswith("/")
+                or path == "/"
+                or root_token not in valid_roots
+            ):
+                if discarded_operations is not None:
+                    discarded_operations.append({
+                        "index": index,
+                        "op": op,
+                        "path": str(raw_operation.get("path") or ""),
+                        "target_step_id": operation.get("target_step_id"),
+                        "reason": "unlocalized_or_outside_fixed_schema",
+                    })
+                    continue
+                raise ValueError(
+                    f"operations[{index}] has an unlocalized/out-of-schema path {path!r}"
+                )
+            if op == "move":
+                source = _canonicalize_operation_pointer(
+                    operation,
+                    plan_record,
+                    context_record,
+                    pointer_field="from",
+                )
+                if not source.startswith("/"):
+                    if discarded_operations is not None:
+                        discarded_operations.append({
+                            "index": index,
+                            "op": op,
+                            "path": str(raw_operation.get("path") or ""),
+                            "from": str(raw_operation.get("from") or ""),
+                            "target_step_id": operation.get("target_step_id"),
+                            "reason": "unlocalized_move_source",
+                        })
+                        continue
+                    raise ValueError(
+                        f"operations[{index}] has a non-pointer from path {source!r}"
+                    )
+                operation["from"] = source
             claim_ids = [str(item) for item in operation.get("source_claim_ids", []) if str(item)]
             outside = sorted(set(claim_ids) - allowed_claim_ids)
             if outside:
@@ -1355,12 +1849,22 @@ class PlannerAgent(BaseAgent):
                 terminal_state = str(parsed.get("terminal_state") or "").strip().lower()
                 if terminal_state not in {"revised", "insufficient_evidence", "nonrepairable"}:
                     raise ValueError(f"invalid terminal_state {terminal_state!r}")
+                discarded_invalid_operations: list[dict[str, Any]] = []
                 operations = self._normalize_structured_operations(
                     parsed.get("operations", []),
                     allowed_operations=allowed_operations,
                     allowed_claim_ids=repair_claim_ids,
+                    plan_record=plan_record,
+                    context_record=context_record,
+                    discarded_operations=discarded_invalid_operations,
                 )
                 operations = _canonicalize_list_append_operations(
+                    operations,
+                    plan_record,
+                    context_record,
+                )
+                operations = _deduplicate_typed_operations(operations)
+                operations = _canonicalize_remove_append_substitutions(
                     operations,
                     plan_record,
                     context_record,
@@ -1475,6 +1979,7 @@ class PlannerAgent(BaseAgent):
                     "discarded_untyped_changes": (
                         discarded_drift if terminal_state == "revised" else []
                     ),
+                    "discarded_invalid_operations": discarded_invalid_operations,
                 }
                 return self._synthesis_from_structured_record(
                     revised_plan_record,
@@ -1504,10 +2009,14 @@ class PlannerAgent(BaseAgent):
                     repair_claim_ids,
                 )
             )
+            discarded_invalid_fallback_operations: list[dict[str, Any]] = []
             fallback_operations = self._normalize_structured_operations(
                 filtered_directive_operations,
                 allowed_operations=allowed_operations,
                 allowed_claim_ids=repair_claim_ids,
+                plan_record=plan_record,
+                context_record=context_record,
+                discarded_operations=discarded_invalid_fallback_operations,
             )
             fallback_operations.extend(_operations_from_deterministic_issues(
                 plan_record,
@@ -1520,12 +2029,25 @@ class PlannerAgent(BaseAgent):
                 plan_record,
                 context_record,
             )
+            fallback_operations = _deduplicate_typed_operations(fallback_operations)
+            fallback_operations = _canonicalize_remove_append_substitutions(
+                fallback_operations,
+                plan_record,
+                context_record,
+            )
             if not fallback_operations:
                 raise ValueError("Arbiter supplied no typed fallback operations")
             revised_plan_record, revised_context_record = _apply_typed_operations_to_records(
                 plan_record,
                 context_record,
                 fallback_operations,
+            )
+            fallback_operations = _canonicalize_broad_replace_operations(
+                fallback_operations,
+                before_plan=plan_record,
+                after_plan=revised_plan_record,
+                before_context=context_record,
+                after_context=revised_context_record,
             )
             _validate_structured_plan_record(revised_plan_record)
             if revised_plan_record.get("objective") != plan_record.get("objective"):
@@ -1538,6 +2060,16 @@ class PlannerAgent(BaseAgent):
             fallback_operations = _prune_redundant_children_of_adds(fallback_operations)
             if not fallback_operations or not changes:
                 raise ValueError("typed fallback operations produced no actual change")
+            unresolved_integrity = _unresolved_deterministic_issues(
+                revised_plan_record,
+                revised_context_record,
+                deterministic_issues,
+            )
+            if unresolved_integrity:
+                raise ValueError(
+                    "fallback plan still violates deterministic integrity rules: "
+                    + " | ".join(unresolved_integrity)
+                )
             _validate_applied_operation_paths(
                 fallback_operations,
                 changes,
@@ -1568,6 +2100,9 @@ class PlannerAgent(BaseAgent):
                 "discarded_untyped_changes": [],
                 "deterministic_typed_fallback": True,
                 "discarded_fallback_operations": discarded_fallback_operations,
+                "discarded_invalid_operations": (
+                    discarded_invalid_fallback_operations
+                ),
             }
             return self._synthesis_from_structured_record(
                 revised_plan_record,

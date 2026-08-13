@@ -1228,19 +1228,50 @@ def schemas() -> dict[str, dict[str, Any]]:
     ]
     requirement_schema = {
         "type": "object",
+        # The three typed fields below are required by the hard-v2 authoring
+        # contract, but remain optional here so frozen goal truth created before
+        # that contract (pilot_15) continues to validate under schema 1.1.0.
         "required": ["requirement_id", "requirement_type", "stage", "severity", "decision_critical", "satisfaction_criteria", "equivalent_controls", "unacceptable_proxies", "source_claim_ids"],
         "properties": {
             "requirement_id": {"type": "string", "pattern": "^PB1-GOAL-[0-9]{3}-R[0-9]+$"},
             "requirement_type": {"type": "string", "minLength": 1},
+            "requirement_mode": {
+                "enum": ["mandatory", "conditional", "evidence_dependent"]
+            },
+            "lifecycle_phases": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": True,
+                "items": {
+                    "enum": [
+                        "planning", "preparation", "control_establishment",
+                        "execution", "monitoring", "abnormal_response",
+                        "stopping", "closeout", "terminal",
+                    ]
+                },
+            },
             "stage": {"enum": ["planning", "pre_operation", "operation", "closeout", "terminal"]},
             "severity": {"enum": ["critical", "major", "minor"]},
             "decision_critical": {"type": "boolean"},
             "satisfaction_criteria": {"type": "string", "minLength": 1},
             "equivalent_controls": {"type": "array", "items": {"type": "string", "minLength": 1}},
             "unacceptable_proxies": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
-            "source_claim_ids": {"type": "array", "minItems": 1, "uniqueItems": True, "items": {"type": "string", "minLength": 1}},
+            "source_claim_ids": {
+                "type": "array",
+                "uniqueItems": True,
+                "items": {"type": "string", "minLength": 1},
+            },
+            "resource_fact_ids": {
+                "type": "array",
+                "uniqueItems": True,
+                "items": {"type": "string", "minLength": 1},
+            },
         },
         "additionalProperties": False,
+        "anyOf": [
+            {"properties": {"source_claim_ids": {"minItems": 1}}},
+            {"properties": {"resource_fact_ids": {"minItems": 1}}},
+        ],
     }
     basis_schema = {
         "type": "object",

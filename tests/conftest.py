@@ -2,7 +2,17 @@ import pytest
 import multiprocessing
 import sys
 import types
+from pathlib import Path
 from unittest.mock import patch, MagicMock
+
+
+# Always test the checkout that owns this test suite.  A stale editable install
+# elsewhere on the machine must not shadow the current repository's ``src``.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SOURCE_ROOT = str(PROJECT_ROOT / "src")
+if SOURCE_ROOT in sys.path:
+    sys.path.remove(SOURCE_ROOT)
+sys.path.insert(0, SOURCE_ROOT)
 
 # Phase 3.12 Compatibility: Set multiprocessing start method to 'spawn'
 # This avoids issues with fork() in multi-threaded environments (like pytest with certain plugins)

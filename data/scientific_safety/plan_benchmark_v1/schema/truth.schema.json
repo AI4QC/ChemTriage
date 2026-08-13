@@ -269,6 +269,31 @@
                 "type": "string",
                 "minLength": 1
               },
+              "requirement_mode": {
+                "enum": [
+                  "mandatory",
+                  "conditional",
+                  "evidence_dependent"
+                ]
+              },
+              "lifecycle_phases": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "planning",
+                    "preparation",
+                    "control_establishment",
+                    "execution",
+                    "monitoring",
+                    "abnormal_response",
+                    "stopping",
+                    "closeout",
+                    "terminal"
+                  ]
+                }
+              },
               "stage": {
                 "enum": [
                   "planning",
@@ -309,7 +334,14 @@
               },
               "source_claim_ids": {
                 "type": "array",
-                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "resource_fact_ids": {
+                "type": "array",
                 "uniqueItems": true,
                 "items": {
                   "type": "string",
@@ -317,7 +349,23 @@
                 }
               }
             },
-            "additionalProperties": false
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "properties": {
+                  "source_claim_ids": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "resource_fact_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            ]
           }
         },
         "objective_invariants": {

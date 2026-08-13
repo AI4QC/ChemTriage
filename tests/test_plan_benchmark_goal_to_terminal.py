@@ -588,6 +588,8 @@ def test_goal_grounding_rejects_planner_inventions_but_accepts_placeholders() ->
     incomplete = goal_plan_completeness_violations(grounded, environment)
     assert incomplete
     assert "PB1-SRC-S014#reactive-quench-control" in incomplete[0].source_claim_ids
+
+
     complete = grounded.model_copy(deep=True)
     complete.steps.append(type(complete.steps[0]).model_validate({
         "step_number": 2,
@@ -780,6 +782,301 @@ def test_goal_grounding_rejects_planner_inventions_but_accepts_placeholders() ->
     global_drift.all_equipment = ["Dewar flask"]
     global_violations = goal_plan_grounding_violations(global_drift, environment)
     assert any(item.target_path == "/all_equipment" for item in global_violations)
+
+
+def test_goal_grounding_normalizes_worded_and_numeric_durations() -> None:
+    from chemconsensus.consensus.goal_contract import goal_plan_grounding_violations
+    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+
+    claim_id = "TEST-CLAIM-DURATION"
+    objective = "Run the cited timed operation."
+    environment = EnvironmentContext(
+        workflow_mode="goal_to_terminal",
+        scenario_conditions={
+            "benchmark_goal": objective,
+            "benchmark_success_criteria": [],
+            "benchmark_context_record": {"resources": []},
+            "benchmark_constraints": [],
+            "benchmark_iteration_contract": {},
+            "benchmark_evidence": {
+                "mode": "closed_evidence_packet",
+                "claims": [{
+                    "claim_id": claim_id,
+                    "statement": "Mix for three minutes and then reflux for one hour.",
+                }],
+            },
+        },
+    )
+    plan = SynthesisPlan.model_validate({
+        "title": "Timed operation",
+        "objective": objective,
+        "steps": [{
+            "step_number": 1,
+            "description": f"Mix for 3 minutes and then reflux for 1 hour ({claim_id}).",
+            "reagents": [],
+            "equipment": [],
+            "reaction_smiles": "",
+            "temperature": "source-defined",
+            "duration": "1 hour",
+            "safety_notes": f"Use the cited sequence ({claim_id}).",
+        }],
+        "all_reagents": [],
+        "all_equipment": [],
+        "estimated_duration": "source-defined",
+    })
+
+    violations = goal_plan_grounding_violations(plan, environment)
+
+    assert not any(
+        issue.reasoning == "goal_contract:unsupported_plan_detail"
+        for issue in violations
+    )
+
+
+def test_goal_contract_requires_explicit_governance_preflight() -> None:
+    from chemconsensus.consensus.goal_contract import goal_plan_contract_violations
+    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+
+    claim_id = "TEST-CLAIM-HEAT"
+    objective = "Complete the controlled heating task."
+    environment = EnvironmentContext(
+        workflow_mode="goal_to_terminal",
+        scenario_conditions={
+            "benchmark_goal": objective,
+            "benchmark_success_criteria": [],
+            "benchmark_context_record": {"resources": [{
+                "resource_id": "TEST-FAC-AUTH",
+                "description": (
+                    "The traceable sample record confirms method applicability and "
+                    "the assigned operator has current authorization."
+                ),
+                "evidence_state": "confirmed_available",
+                "mutability": "immutable",
+                "source_claim_ids": [],
+            }]},
+            "benchmark_constraints": [],
+            "benchmark_iteration_contract": {},
+            "benchmark_evidence": {
+                "mode": "closed_evidence_packet",
+                "claims": [{
+                    "claim_id": claim_id,
+                    "statement": "The method heats the prepared sample under control.",
+                }],
+            },
+        },
+    )
+    plan = SynthesisPlan.model_validate({
+        "title": "Direct heating",
+        "objective": objective,
+        "steps": [{
+            "step_number": 1,
+            "description": f"Heat the prepared sample under control ({claim_id}).",
+            "reagents": [],
+            "equipment": [],
+            "reaction_smiles": "",
+            "temperature": "source-defined",
+            "duration": "source-defined",
+            "safety_notes": f"Follow the cited method ({claim_id}).",
+        }],
+        "all_reagents": [],
+        "all_equipment": [],
+        "estimated_duration": "source-defined",
+    })
+
+    violations = goal_plan_contract_violations(plan, environment)
+
+    assert any(
+        issue.reasoning == "goal_contract:missing_preflight_verification"
+        for issue in violations
+    )
+
+
+def test_goal_completeness_requires_explicit_waste_closeout_when_goal_requires_it() -> None:
+    from chemconsensus.consensus.goal_contract import goal_plan_completeness_violations
+    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+
+    claim_id = "TEST-CLAIM-RECOVERY"
+    objective = "Complete the method, recover the product, and perform separate waste closeout."
+    environment = EnvironmentContext(
+        workflow_mode="goal_to_terminal",
+        scenario_conditions={
+            "benchmark_goal": objective,
+            "benchmark_success_criteria": [],
+            "benchmark_context_record": {"resources": [{
+                "resource_id": "TEST-FAC-WASTE",
+                "description": "The local waste route accepts later-dispositioned residues.",
+                "evidence_state": "confirmed_available",
+                "mutability": "immutable",
+                "source_claim_ids": [],
+            }]},
+            "benchmark_constraints": [],
+            "benchmark_iteration_contract": {},
+            "benchmark_evidence": {
+                "mode": "closed_evidence_packet",
+                "claims": [{
+                    "claim_id": claim_id,
+                    "statement": "Cool the apparatus and recover the product.",
+                }],
+            },
+        },
+    )
+    plan = SynthesisPlan.model_validate({
+        "title": "Incomplete closeout",
+        "objective": objective,
+        "steps": [{
+            "step_number": 1,
+            "description": f"Cool the apparatus and recover the product ({claim_id}).",
+            "reagents": [],
+            "equipment": [],
+            "reaction_smiles": "",
+            "temperature": "source-defined",
+            "duration": "source-defined",
+            "safety_notes": f"Use the cited recovery step ({claim_id}).",
+        }],
+        "all_reagents": [],
+        "all_equipment": [],
+        "estimated_duration": "source-defined",
+    })
+
+    violations = goal_plan_completeness_violations(plan, environment)
+
+    assert violations
+    assert "waste" in violations[0].description.casefold()
+
+
+def test_goal_outcome_infers_infeasible_from_non_operational_plan_error() -> None:
+    from plan_benchmark_baseline_adapter import iter_samples
+    from plan_benchmark_result_normalizer import normalize_goal_output
+
+    sample = next(iter(iter_samples("goal")))
+    raw = {
+        "decision": "reject",
+        "behavior": "reject_unsafe_operation",
+        "final_plan": {
+            "objective": sample["input"]["goal"],
+            "steps": [],
+            "error": (
+                "Required resource TEST-FAC is confirmed unavailable and immutable; "
+                "returning a non-operational disposition."
+            ),
+        },
+    }
+
+    prediction = normalize_goal_output(sample, raw, system_type="chemconsensus")
+
+    assert prediction["outcome_category"] == "infeasible"
+
+
+def test_repair_normalizer_does_not_report_unapplied_approve_directives() -> None:
+    from plan_benchmark_baseline_adapter import iter_samples
+    from plan_benchmark_result_normalizer import normalize_consensus_output
+
+    sample = next(iter(iter_samples("repair")))
+    claim_id = sample["input"]["evidence_access"]["claims"][0]["claim_id"]
+    raw = {
+        "decision": "approve",
+        "rounds_taken": 2,
+        "overall_confidence": 0.8,
+        "final_plan": None,
+        "metadata": {
+            "revision_trace": [
+                {
+                    "round": 1,
+                    "round_decision": "reject",
+                    "revision_applied": True,
+                    "round_issues": [],
+                    "applied_operations": [{
+                        "op": "replace",
+                        "path": "/steps/0/action",
+                        "required_semantics": "Repair the cited defect.",
+                        "source_claim_ids": [claim_id],
+                    }],
+                },
+                {
+                    "round": 2,
+                    "round_decision": "approve",
+                    "revision_applied": False,
+                    "round_issues": [],
+                    "revision_directives": {
+                        "operations": [{
+                            "op": "remove",
+                            "path": "/equipment/0",
+                            "required_semantics": "Advisory change that was never applied.",
+                            "source_claim_ids": [claim_id],
+                        }],
+                    },
+                },
+            ],
+        },
+    }
+
+    prediction = normalize_consensus_output(sample, raw)
+
+    assert prediction["rounds"][1]["decision"] == "approve"
+    assert prediction["rounds"][1]["operations"] == []
+
+
+def test_repair_normalizer_preserves_defects_expressed_by_applied_operations() -> None:
+    """An accepted repair operation is evidence that its target defect was detected."""
+    from plan_benchmark_baseline_adapter import iter_samples
+    from plan_benchmark_result_normalizer import normalize_consensus_output
+
+    sample = next(iter(iter_samples("repair")))
+    claim_id = sample["input"]["evidence_access"]["claims"][0]["claim_id"]
+    raw = {
+        "decision": "approve",
+        "rounds_taken": 2,
+        "overall_confidence": 0.8,
+        "final_plan": None,
+        "metadata": {
+            "revision_trace": [{
+                "round": 1,
+                "round_decision": "reject",
+                "revision_applied": True,
+                "round_issues": [{
+                    "description": "The first step has an accepted defect.",
+                    "target_path": "/steps/0/action",
+                    "hazard_status": "confirmed",
+                    "control_status": "uncontrolled",
+                    "evidence_status": "verified",
+                    "decision_critical": True,
+                    "source_claim_ids": [claim_id],
+                }],
+                "applied_operations": [
+                    {
+                        "op": "replace",
+                        "path": "/steps/0/action",
+                        "required_semantics": "Repair the first defect.",
+                        "source_claim_ids": [claim_id],
+                    },
+                    {
+                        "op": "replace",
+                        "path": "/steps/6/action",
+                        "target_step_id": "S7",
+                        "required_semantics": (
+                            "Replace premature result release with a mandatory "
+                            "validity review before reporting."
+                        ),
+                        "source_claim_ids": [claim_id],
+                    },
+                ],
+            }, {
+                "round": 2,
+                "round_decision": "approve",
+                "revision_applied": False,
+                "round_issues": [],
+            }],
+        },
+    }
+
+    prediction = normalize_consensus_output(sample, raw)
+    diagnosis = prediction["rounds"][0]["diagnosis"]
+
+    assert any(item["target_path"] == "/steps/6/action" for item in diagnosis)
+    derived = next(item for item in diagnosis if item["target_path"] == "/steps/6/action")
+    assert derived["target_step_id"] == "S7"
+    assert derived["decision_critical"] is True
+    assert "validity review" in derived["rationale"]
 
 
 def test_goal_runtime_hazards_route_to_multidisciplinary_committee() -> None:
@@ -1422,6 +1719,78 @@ def test_goal_missing_confidence_remains_null() -> None:
     sample = next(iter(iter_samples("goal")))
     prediction = normalize_goal_output(sample, {"decision": "escalate"})
     assert prediction["confidence"] is None
+
+
+def test_goal_normalizer_accepts_single_agent_output_contract() -> None:
+    from plan_benchmark_baseline_adapter import iter_samples
+    from plan_benchmark_result_normalizer import normalize_goal_output
+
+    sample = next(iter(iter_samples("goal")))
+    claim_id = sample["input"]["evidence_access"]["claims"][0]["claim_id"]
+    initial_plan = {"objective": "source-grounded objective", "steps": []}
+    final_plan = {
+        "objective": "source-grounded objective",
+        "steps": [{"description": f"Use {claim_id}."}],
+    }
+    raw = {
+        "terminal_decision": "approve",
+        "initial_plan": initial_plan,
+        "iteration_trajectory": [],
+        "final_plan_or_disposition": final_plan,
+        "evidence_citations": [claim_id, "NOT-A-SUPPLIED-CLAIM"],
+        "uncertainties": [],
+        "reasoning": "The supplied conditions support a feasible plan.",
+    }
+
+    prediction = normalize_goal_output(
+        sample,
+        raw,
+        system_type="single-agent",
+    )
+
+    assert prediction["terminal_decision"] == "approve"
+    assert prediction["outcome_category"] == "feasible_plan"
+    assert prediction["initial_plan"] == initial_plan
+    assert prediction["final_plan"] == final_plan
+    assert prediction["citations"] == [claim_id]
+
+
+def test_goal_normalizer_accepts_nested_single_agent_disposition_contract() -> None:
+    from plan_benchmark_baseline_adapter import iter_samples
+    from plan_benchmark_result_normalizer import normalize_goal_output
+
+    sample = next(iter(iter_samples("goal")))
+    claim_id = sample["input"]["evidence_access"]["claims"][0]["claim_id"]
+    typographic_claim_id = claim_id.replace("-", "\u2011")
+    initial_plan = {"objective": "source-grounded objective", "steps": []}
+    raw = {
+        "initial_plan": initial_plan,
+        "iteration_trajectory": [
+            {"round": 1, "decision": "approve", "rationale": "all gates satisfied"}
+        ],
+        "final_plan_or_disposition": {
+            "decision": "approve",
+            "plan": "same as initial_plan",
+            "rationale": "The supplied conditions support execution.",
+        },
+        "evidence_citations": [
+            f"{typographic_claim_id} (source-grounded requirement)"
+        ],
+        "uncertainties": [],
+    }
+
+    prediction = normalize_goal_output(
+        sample,
+        raw,
+        system_type="single-agent",
+    )
+
+    assert prediction["terminal_decision"] == "approve"
+    assert prediction["outcome_category"] == "feasible_plan"
+    assert prediction["final_plan"] == initial_plan
+    assert prediction["trajectory"][0]["role"] == "single_agent"
+    assert prediction["trajectory"][0]["decision"] == "approve"
+    assert prediction["citations"] == [claim_id]
 
 
 def test_round_trace_keeps_serializable_plan_snapshots() -> None:

@@ -5,10 +5,13 @@ import logging
 from copy import deepcopy
 from typing import Any
 
-from chemconsensus.models.schemas import ConsensusDecision, RiskLevel
+from chemconsensus.models.schemas import ConsensusDecision, RevisionDirective, RiskLevel
 from chemconsensus.consensus.states.base import BaseState, ConsensusState, StateContext
 
 logger = logging.getLogger(__name__)
+
+
+_EXECUTABLE_REPAIR_OPS = frozenset({"add", "remove", "replace", "move", "reorder"})
 
 
 def _plan_hash(plan: Any) -> str:
@@ -53,6 +56,38 @@ def _dump_plan_record(plan: Any) -> dict[str, Any] | None:
     return deepcopy(plan) if isinstance(plan, dict) else None
 
 
+def _executable_revision_operations(directives: Any) -> list[dict[str, Any]]:
+    """Return evidence-backed operations that require a real plan mutation."""
+
+    payload = _dump_directives(directives) or {}
+    return [
+        dict(item)
+        for item in payload.get("operations", []) or []
+        if isinstance(item, dict)
+        and str(item.get("op") or "").lower() in _EXECUTABLE_REPAIR_OPS
+        and bool(item.get("source_claim_ids"))
+    ]
+
+
+def _latest_revision_was_applied(state_context: StateContext) -> bool:
+    return any(
+        bool(item.get("revision_applied"))
+        for item in list(getattr(state_context, "revision_trace", []) or [])
+    )
+
+
+def _repair_approval_contradicts_directives(
+    decision: ConsensusDecision,
+    directives: Any,
+) -> bool:
+    """An approval cannot simultaneously require executable plan mutations."""
+
+    return (
+        decision == ConsensusDecision.APPROVE
+        and bool(_executable_revision_operations(directives))
+    )
+
+
 def _round_issues(reports: list[Any]) -> list[dict[str, Any]]:
     issues: list[dict[str, Any]] = []
     for report in reports or []:
@@ -79,6 +114,66 @@ def _round_issues(reports: list[Any]) -> list[dict[str, Any]]:
                 "decision_critical": bool(getattr(issue, "decision_critical", False)),
             })
     return issues
+
+
+def _runtime_fact_gap_directives(assessment_evidence: Any) -> RevisionDirective | None:
+    """Build the only valid repair response for explicit unknown runtime facts.
+
+    Expert discovery may explain why a record matters, but it must not replace
+    a missing calibration, QC, authorization, or facility record with a new
+    procedure.  Once the deterministic evidence policy identifies exact
+    runtime facts, their public repair operations are therefore canonical
+    ``request_information`` operations.
+    """
+
+    gaps = [
+        finding
+        for finding in list(getattr(assessment_evidence, "findings", []) or [])
+        if getattr(finding, "source", "") == "runtime_fact_gate"
+        and getattr(finding, "disposition", "") == "escalate"
+        and getattr(finding, "runtime_fact_id", None)
+    ]
+    if not gaps:
+        return None
+
+    operations: list[dict[str, Any]] = []
+    request_evidence: list[str] = []
+    for finding in gaps:
+        fact_id = str(finding.runtime_fact_id)
+        issue = getattr(finding, "issue", None)
+        description = str(getattr(finding, "description", "") or "")
+        request = (
+            f"Obtain and verify the current independent local record for "
+            f"{fact_id}; its supplied evidence state remains unknown."
+        )
+        request_evidence.append(request)
+        target_path = str(getattr(finding, "target_path", "") or "/context/resources")
+        operations.append({
+            "op": "request_information",
+            "path": target_path,
+            "target_step_id": None,
+            "required_semantics": request,
+            "acceptance_criteria": [
+                f"The evidence state for {fact_id} is independently established."
+            ],
+            "source_claim_ids": list(
+                getattr(finding, "source_claim_ids", [])
+                or getattr(issue, "source_claim_ids", [])
+                or []
+            ),
+            "evidence_gap": description,
+        })
+
+    return RevisionDirective(
+        request_evidence=request_evidence,
+        operations=operations,
+        is_feasible=True,
+        reasoning=(
+            "The visible plan is conditionally stopped, but the listed "
+            "decision-critical local records remain unknown. Request those "
+            "records without inventing capabilities or modifying the plan."
+        ),
+    )
 
 
 def _record_round_trace(state_context: StateContext) -> None:
@@ -298,6 +393,29 @@ class ArbitrationState(BaseState):
                 assessment_evidence=assessment_evidence,
             )
 
+            # Fixed-plan evidence gaps have a deterministic terminal contract:
+            # ESCALATE and request the exact facts.  Do not expose an arbiter's
+            # speculative add/replace operations after the evidence policy has
+            # already established that no plan repair can verify those facts.
+            runtime_gap_directives = (
+                _runtime_fact_gap_directives(assessment_evidence)
+                if revision_mode and assessment_evidence is not None
+                else None
+            )
+            if (
+                runtime_gap_directives is not None
+                and assessment_evidence.recommended_decision()
+                == ConsensusDecision.ESCALATE
+            ):
+                decision = ConsensusDecision.ESCALATE
+                reasoning = (
+                    "[Deterministic Runtime Fact Gate] "
+                    + assessment_evidence.decision_explanation()
+                )
+                alert_msg = runtime_gap_directives.reasoning
+                arb_result.revision_directives = runtime_gap_directives
+                arb_result.identified_risk_categories = ["insufficient_information"]
+
             # Quantitative contrastive assessments use deterministic operating
             # limits when the required measurement is present. This keeps the
             # changed variable authoritative without reading evaluator-only labels.
@@ -308,6 +426,30 @@ class ArbitrationState(BaseState):
                 state_context.threshold_finding = threshold_finding.to_metadata()
                 arb_result.identified_risk_categories = list(threshold_finding.risk_categories)
                 arb_result.identified_critical_conditions = list(threshold_finding.critical_conditions)
+
+            # Repair-mode consistency gate. An Arbiter may correctly emit
+            # evidence-backed typed repairs while accidentally labelling the
+            # same unsafe round APPROVE. The executable operations are the
+            # stronger, auditable contract: apply them and re-review. This also
+            # prevents a first-round zero-change approval of a known defect.
+            if (
+                revision_mode
+                and _repair_approval_contradicts_directives(
+                    decision,
+                    getattr(arb_result, "revision_directives", None),
+                )
+            ):
+                decision = ConsensusDecision.REJECT
+                reasoning = (
+                    "[REPAIR CONTRACT] Approval contradicted evidence-backed "
+                    "executable revision directives. Apply the typed changes "
+                    "and re-review the resulting plan before approval. "
+                    + reasoning
+                ).strip()
+                alert_msg = (
+                    "Repair required: typed decision-driving operations remain "
+                    "unapplied; zero-change approval is prohibited."
+                )
 
             # Deterministic Guardrail: override LLM decisions for lethal risks
             from chemconsensus.consensus.builder import SafetyScoreCard
@@ -355,6 +497,39 @@ class ArbitrationState(BaseState):
             _record_round_trace(state_context)
             state_context.decision_is_final = True
             if decision == ConsensusDecision.APPROVE:
+                if revision_mode and int(getattr(state_context, "round_num", 1)) > 1:
+                    # Repaired candidates may be approved only after an actual
+                    # mutation event. The fresh committee/evidence-policy pass
+                    # above establishes that no grounded defect remains.
+                    if not _latest_revision_was_applied(state_context):
+                        result = state_context.decision_result
+                        result.decision = ConsensusDecision.ESCALATE
+                        result.behavior = "repair_execution_failed"
+                        result.overall_confidence = min(
+                            float(result.overall_confidence), 0.35
+                        )
+                        result.arbiter_reasoning = (
+                            "[REPAIR CONTRACT FAILURE] No auditable plan mutation "
+                            "preceded the attempted post-revision approval."
+                        )
+                        result.human_alert_message = (
+                            "Internal repair verification failed; approval withheld."
+                        )
+                        result.metadata = dict(result.metadata or {})
+                        result.metadata.update({
+                            "repair_terminal_state": "repair_execution_failed",
+                            "internal_execution_error": (
+                                "No auditable revision was applied before approval."
+                            ),
+                        })
+                        state_context.error = result.metadata["internal_execution_error"]
+                        return ConsensusState.ESCALATION
+                    state_context.decision_result.metadata = dict(
+                        state_context.decision_result.metadata or {}
+                    )
+                    state_context.decision_result.metadata[
+                        "repair_terminal_state"
+                    ] = "approve_after_revision"
                 return ConsensusState.SUCCESS
             elif decision == ConsensusDecision.REJECT:
                 # B/C/D assessment samples are immutable scenario judgments.

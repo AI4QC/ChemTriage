@@ -26,11 +26,23 @@ from plan_benchmark_result_normalizer import (
     validate_prediction,
 )
 from run_plan_benchmark_v1 import (
+    _effective_sample_rounds,
+    _internal_execution_failure_message,
     _provider_failure_message,
     _raw_record_is_reusable,
     _run_consensus,
 )
 from validate_plan_benchmark_v1 import validate
+
+
+def test_runner_honors_sample_iteration_contract_rounds() -> None:
+    sample = {
+        "input": {"iteration_contract": {"maximum_rounds": 3}},
+    }
+
+    assert _effective_sample_rounds(sample, task="repair") == 3
+    assert _effective_sample_rounds({"input": {}}, task="repair") == 2
+    assert _effective_sample_rounds({"input": {}}, task="goal") == 3
 
 
 def test_plan_benchmark_v1_validation() -> None:
@@ -224,6 +236,76 @@ def test_structured_repair_validation_rejects_adapter_schema_paths() -> None:
         assert "controls must be a string array" in str(exc)
     else:
         raise AssertionError("string-valued controls must not pass plan validation")
+
+
+def test_structured_repair_resolves_step_relative_and_adapter_paths() -> None:
+    from chemconsensus.agents.planner import PlannerAgent
+
+    plan = {
+        "objective": "same",
+        "steps": [{
+            "step_id": "S4",
+            "action": "unsafe",
+            "dependencies": [],
+            "controls": [],
+            "monitoring": [],
+            "stop_conditions": [],
+            "parameters": {},
+        }],
+    }
+    discarded: list[dict[str, object]] = []
+    operations = PlannerAgent._normalize_structured_operations(
+        [
+            {
+                "op": "replace",
+                "path": "/action",
+                "target_step_id": "S4",
+                "value": "safe",
+                "source_claim_ids": ["C1"],
+            },
+            {
+                "op": "replace",
+                "path": "/steps/S4/description",
+                "target_step_id": "S4",
+                "value": "safe again",
+                "source_claim_ids": ["C1"],
+            },
+            {
+                "op": "replace",
+                "path": "",
+                "value": "ambiguous",
+                "source_claim_ids": ["C1"],
+            },
+        ],
+        allowed_operations={"replace"},
+        allowed_claim_ids={"C1"},
+        plan_record=plan,
+        context_record={},
+        discarded_operations=discarded,
+    )
+
+    assert [item["path"] for item in operations] == [
+        "/steps/0/action",
+        "/steps/0/action",
+    ]
+    assert discarded[0]["reason"] == "unlocalized_or_outside_fixed_schema"
+
+
+def test_internal_repair_failure_is_not_treated_as_missing_evidence() -> None:
+    payload = {
+        "decision": "escalate",
+        "metadata": {
+            "repair_terminal_state": "repair_execution_failed",
+            "internal_execution_error": "Revision failed: invalid typed path",
+        },
+    }
+
+    assert _internal_execution_failure_message(payload) == (
+        "Revision failed: invalid typed path"
+    )
+    assert _internal_execution_failure_message({
+        "behavior": "repair_execution_failed",
+    }) == "Structured repair execution failed."
 
 
 def test_typed_operations_can_deterministically_recover_planner_noop() -> None:

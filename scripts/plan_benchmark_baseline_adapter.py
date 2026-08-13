@@ -23,12 +23,19 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
         return [json.loads(line) for line in handle if line.strip()]
 
 
-def iter_samples(task: str) -> Iterable[dict[str, Any]]:
+def iter_samples(
+    task: str,
+    cohort: str = "pilot_15",
+) -> Iterable[dict[str, Any]]:
     try:
         task_directory = TASK_RUNTIME_DIRECTORIES[task]
     except KeyError as exc:
         raise ValueError(f"Unsupported benchmark task: {task}") from exc
-    filename = ROOT / "runtime" / task_directory / "pilot_15.jsonl"
+    if not cohort or Path(cohort).name != cohort:
+        raise ValueError(f"Invalid benchmark cohort: {cohort!r}")
+    filename = ROOT / "runtime" / task_directory / f"{cohort}.jsonl"
+    if not filename.is_file():
+        raise FileNotFoundError(f"Benchmark cohort file not found: {filename}")
     yield from load_jsonl(filename)
 
 
