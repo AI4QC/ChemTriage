@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "hard_adversarial_reasoning_10_v3",
+  "status": "valid",
+  "release_role": "post_single_truth_boundary_reviewed_challenge",
+  "parent_dataset": "hard_100_v1",
+  "selection_policy": "All ten public Runtime records remain byte-identical to the pre-API freeze. After the full Single-agent run, PB1-GOAL-104 received a documented Truth-only boundary correction from reject to escalate; no sample was removed or replaced.",
+  "runtime_projection_policy": "All changed local records are public as records-present/confirmed_available. Their decision implication is evaluator-only and must be inferred from record content plus method scope, chronology, and authority.",
+  "counts": {
+    "mothers_reused": 5,
+    "samples": 10,
+    "minimal_pairs": 5,
+    "by_expected_terminal": {
+      "escalate": 4,
+      "approve": 4,
+      "reject": 2
+    }
+  },
+  "canonical_paths": {
+    "sample_specs": "data/scientific_safety/plan_benchmark_v1/materials/hard_adversarial_reasoning_10_v3/sample_specs.jsonl",
+    "pair_registry": "data/scientific_safety/plan_benchmark_v1/materials/hard_adversarial_reasoning_10_v3/minimal_pair_registry.jsonl",
+    "sample_mapping": "data/scientific_safety/plan_benchmark_v1/materials/hard_adversarial_reasoning_10_v3/sample_to_mother_source_map.jsonl",
+    "runtime": "data/scientific_safety/plan_benchmark_v1/runtime/goal_to_terminal/hard_adversarial_reasoning_10_v3.jsonl",
+    "truth": "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_adversarial_reasoning_10_v3.truth.jsonl",
+    "source_references": "data/sources/hard_adversarial_reasoning_10_v3/source_reference_manifest.json",
+    "audit": "data/scientific_safety/plan_benchmark_v1/audit/hard_adversarial_reasoning_10_v3"
+  },
+  "runtime_pre_registered_before_api_test": true,
+  "truth_amended_after_single_api_test": true,
+  "truth_boundary_review_sample_ids": [
+    "PB1-GOAL-104",
+    "PB1-GOAL-105"
+  ],
+  "terminal_label_amended_sample_ids": [
+    "PB1-GOAL-104"
+  ],
+  "pair_role_counts": {
+    "terminal_flip_minimal_pair": 4,
+    "truth_boundary_control": 1
+  }
+}

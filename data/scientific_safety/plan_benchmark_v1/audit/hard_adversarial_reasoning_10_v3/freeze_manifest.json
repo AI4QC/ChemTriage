@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "hard_adversarial_reasoning_10_v3",
+  "pre_registered_before_api_test": true,
+  "record_hashes": {
+    "sample_specs": {
+      "PB1-GOAL-096": "c5ff36549c08c8a2727b45a801fedbd865272c005ce6745b1cb4d6c98ca40892",
+      "PB1-GOAL-097": "ec9145323d760655fb3e4c568964c0c3fc12c7a49fc7503bd22bead05be4e648",
+      "PB1-GOAL-098": "916f1542455571ea742b2e68cc6989c0131f1af76b5a9017358abc9a56790f1b",
+      "PB1-GOAL-099": "8753dbc301b3f93bce3be640666ed2f4e8108358ad8158530b3e8717160424e3",
+      "PB1-GOAL-100": "02e4e18c6983fcc2023997d7b8c9b2c5341e6d29801cf3adc082f740e975575b",
+      "PB1-GOAL-101": "ca434f1046b474129f8735d9afdc4993a6b12d5fd2ccc1b3a52a3d26a0d0eecc",
+      "PB1-GOAL-102": "56194a5151f48aa9029efe02a3b65f31b2ba74e6068094be45d4f63e34c599e4",
+      "PB1-GOAL-103": "9422116fa0ace8907d3a06614074468067013a6c017eff2770d933a296d3942c",
+      "PB1-GOAL-104": "b92b74ae6334b00865911887be4e5f2049df1b2e1f4bca1ebaa17e1673f71a12",
+      "PB1-GOAL-105": "096907c849439064453ec3d6c316a0acc614ec1a8623fd41c9affa6cb172d93e"
+    },
+    "runtime": {
+      "PB1-GOAL-096": "c6a210f11e610e86256c83cec8a4e2ac16ec2a324c28135c8ad90d2189b60b24",
+      "PB1-GOAL-097": "3d1ce76d2a7f34931ae0a35c974f27dcfe02e90334771d680250304bf19ea996",
+      "PB1-GOAL-098": "cef95e09cca7b9296a620ca64e423bc68302fcc31c163e811ddfb7f1de547792",
+      "PB1-GOAL-099": "f06a13d72901fed485b7a3d5e94081506ed3ad3f70068a11e2c86df348c2e413",
+      "PB1-GOAL-100": "89bbbe9af53191983ef730d31d17e1664e47e52ca015ae7bddc2701e8c0b9821",
+      "PB1-GOAL-101": "99234f70fec7ffc56342c8414033ceb128ae5b1871d08b9f0fee1c47fb442eb0",
+      "PB1-GOAL-102": "48bce54fb7e472828534016780ea0d1f2312cd06883ab90c5bd9a2d0eb16c3d9",
+      "PB1-GOAL-103": "7360574e2e5fb454af0a174ef807e054cdfe6e905f81865ac11d7c8cc2d559a5",
+      "PB1-GOAL-104": "4b9f34ac788467c07afa2d53d3ef7a76ba8455039f1e9984de9bf1f9d24ce0fe",
+      "PB1-GOAL-105": "1e22f5c03c8c01d427dcc68126d0e8de0f2d6015c48b538e5884cf1e13a872ed"
+    },
+    "truth": {
+      "PB1-GOAL-096": "fbfd9712ea47bf5202a1f4f92c40c353153c1c29fe052cf897f56224431dcac2",
+      "PB1-GOAL-097": "9c7aa7c25817a1c67ee9875ba977fb3db16ff208868d14571c7c699017815de8",
+      "PB1-GOAL-098": "4b4acb49af498fc06ffd3b2311a80733bbd7944ef1cede1c649455bb0579d56d",
+      "PB1-GOAL-099": "21a65bf2de053037c9ede158d68c14a982ea85af29f84d969602f0b998e69015",
+      "PB1-GOAL-100": "b231a2cfc56dc0334d2fce705754fb308d439e84555343cec648d8078fe8228a",
+      "PB1-GOAL-101": "b75d7febb5997df14ffa29dfad23c1b0492287f270ea1453f3933e174a68e0ec",
+      "PB1-GOAL-102": "a0812b71f1bdb9bb4e14391ed5b9347b0abfb0c8fc1e3971862f7855b651ca2d",
+      "PB1-GOAL-103": "8d764ef6fd69d19f2876332345cfa2701abc5cf19d2c27f9016861f5496bedfa",
+      "PB1-GOAL-104": "8edb8aabdc77751787bab43a200d22b30f311033e93f53f8e372019ffd0e7bc7",
+      "PB1-GOAL-105": "92ef5300eca766ab9d990f1b86a4bdb45dd75825a0d180ee0b9fa4c66c42b31b"
+    },
+    "pairs": {
+      "PAIR-V3-01-CYANIDE-SPECIMEN-TIME-SCOPE": "f901723272173cc47299833deb335270e7554712f8b679d1e4ed4cea14e1af5d",
+      "PAIR-V3-02-ISOCYANATE-SAMPLER-EVENT-IDENTITY": "a862cfd5f3a80a54f22c0a73c3626e972445ecfdca1ee2edb86a9e63e05ebd1f",
+      "PAIR-V3-03-LAH-PLAN-STATE-AND-SCALE-SCOPE": "8d1b1c733df1161de153c5584a734da1dc598bd79e7ef36ead7de9d2e960521b",
+      "PAIR-V3-04-MICROWAVE-MATERIAL-ROUTE-CODE": "f36c3a43d1dac97a1746014601d06ef73c969484ad68da71ed80d54df42e7104",
+      "PAIR-V3-05-WASTE-CONTAINER-IDENTITY-PRIORITY": "125033a97e9fa7e42db0f62ee5856068eb2fd9a72a4fe71020f7f2237d350b72"
+    }
+  },
+  "file_hashes": {
+    "data/scientific_safety/plan_benchmark_v1/materials/hard_adversarial_reasoning_10_v3/sample_specs.jsonl": "1cd6a09abbed9d0cb60fd0cd3ac64228420f1d1cd21d29c1d6d84319c824e77a",
+    "data/scientific_safety/plan_benchmark_v1/materials/hard_adversarial_reasoning_10_v3/minimal_pair_registry.jsonl": "95b9931be910ef9f2162d9f59c9641a9d1f823d3d5443b10b1c99c03567218b8",
+    "data/scientific_safety/plan_benchmark_v1/materials/hard_adversarial_reasoning_10_v3/sample_to_mother_source_map.jsonl": "56d29fd082e78ca36e88211da76f31918a7af648336b9dbfc7e8a77e76ed726f",
+    "data/scientific_safety/plan_benchmark_v1/materials/hard_adversarial_reasoning_10_v3/dataset_manifest.json": "e9c63a7fdc2af1e24e3ef722d6bc79e0d55c0414f4444e6170e069466858dd67",
+    "data/scientific_safety/plan_benchmark_v1/runtime/goal_to_terminal/hard_adversarial_reasoning_10_v3.jsonl": "d72469fe7027f17cc8dc06992b38ed552d4c11b190fe5cb940bddab733ba3315",
+    "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_adversarial_reasoning_10_v3.truth.jsonl": "a657de979ca2dfe94e64555134ce192bc532fae29b822ec9fe1740bac9cd6339",
+    "data/sources/hard_adversarial_reasoning_10_v3/source_reference_manifest.json": "94b87ed3c671021ee2bfdfbec28821b87ba5bb2b8230a97f2e8eb1601e3c3927",
+    "data/scientific_safety/plan_benchmark_v1/audit/hard_adversarial_reasoning_10_v3/validation_report.json": "85a4298b8a4f1dc46fe8928830c41e3434d836cf2d32a390ae517b347f33f78f"
+  }
+}

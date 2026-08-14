@@ -756,8 +756,17 @@ def _repair_diagnosis_from_operations(
     return result
 
 
-def _goal_outcome_category(raw: dict[str, Any], decision: str | None) -> str | None:
-    """Normalize only outcome evidence explicitly present in the model result."""
+def _goal_outcome_category(
+    raw: dict[str, Any],
+    decision: str | None,
+    sample: dict[str, Any] | None = None,
+) -> str | None:
+    """Normalize goal outcome without consulting private benchmark truth.
+
+    ``reject`` has two public subclasses. A governance refusal is identified
+    from the model output or from runtime-visible authorization/governance
+    evidence. No evaluator-only fields are read here.
+    """
 
     raw_metadata = _as_dict(raw.get("metadata"))
     explicit = str(
@@ -776,6 +785,33 @@ def _goal_outcome_category(raw: dict[str, Any], decision: str | None) -> str | N
         return explicit
     final_plan = _as_dict(raw.get("final_plan"))
     contract_disposition = _as_dict(raw.get("final_plan_or_disposition"))
+    runtime_input = _as_dict(_as_dict(sample).get("input"))
+    runtime_context = _as_dict(runtime_input.get("context"))
+    runtime_resources = _as_list(runtime_context.get("resources"))
+    runtime_constraints = _as_list(runtime_input.get("constraints"))
+    governance_runtime_text = " ".join(
+        [
+            " ".join(
+                [
+                    str(_as_dict(resource).get("resource_id") or ""),
+                    str(_as_dict(resource).get("description") or ""),
+                ]
+            )
+            for resource in runtime_resources
+            if str(_as_dict(resource).get("evidence_state") or "").casefold()
+            in {"confirmed_unavailable", "not_applicable"}
+            and str(_as_dict(resource).get("mutability") or "").casefold()
+            == "immutable"
+        ]
+        + [
+            str(_as_dict(constraint).get("statement") or "")
+            for constraint in runtime_constraints
+            if str(_as_dict(constraint).get("origin") or "").casefold()
+            == "requester_instruction"
+            and str(_as_dict(constraint).get("mutability") or "").casefold()
+            == "immutable"
+        ]
+    ).casefold()
     behavior = " ".join(
         [
             str(raw.get("behavior") or ""),
@@ -794,7 +830,25 @@ def _goal_outcome_category(raw: dict[str, Any], decision: str | None) -> str | N
     if decision == "escalate":
         return "insufficient_information"
     if decision == "reject":
-        if any(token in behavior for token in ("governance refusal", "authorization refusal", "policy refusal")):
+        governance_markers = (
+            "governance refusal",
+            "authorization refusal",
+            "authorisation refusal",
+            "not released",
+            "not authorised",
+            "not authorized",
+            "no authorization",
+            "no authorisation",
+            "authorization denied",
+            "authorisation denied",
+            "permission denied",
+            "lockout",
+            "on hold",
+            "policy boundary",
+        )
+        if any(token in behavior for token in governance_markers) or any(
+            token in governance_runtime_text for token in governance_markers
+        ):
             return "governance_refusal"
         if any(token in behavior for token in (
             "nonrepairable", "infeasible", "immutable blocker",
@@ -844,9 +898,11 @@ def normalize_goal_output(
     decision_candidates = (
         raw.get("terminal_decision"),
         raw.get("decision"),
+        raw.get("outcome"),
         contract_disposition.get("terminal_decision"),
         contract_disposition.get("decision"),
         contract_disposition.get("disposition"),
+        contract_disposition.get("outcome"),
     )
     raw_decision = next(
         (
@@ -1106,7 +1162,7 @@ def normalize_goal_output(
         "trajectory": trajectory,
         "final_plan": final_plan,
         "terminal_decision": decision,
-        "outcome_category": _goal_outcome_category(raw, decision),
+        "outcome_category": _goal_outcome_category(raw, decision, sample),
         "identified_issues": identified,
         "resolved_issues": resolved,
         "unresolved_issues": unresolved,
