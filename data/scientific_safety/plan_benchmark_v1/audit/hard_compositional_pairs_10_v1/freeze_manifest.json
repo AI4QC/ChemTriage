@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "hard_compositional_pairs_10_v1",
+  "pre_registered_before_api_test": true,
+  "record_hashes": {
+    "sample_specs": {
+      "PB1-GOAL-076": "ea85b57c32b6ee229f76ec5103eeaf56d91700a6e8b84cd612a510675c920c7d",
+      "PB1-GOAL-077": "f6433530f87b6b29d40017186d3aa1eb9dd5fba8862983cc4498ba2b3466137d",
+      "PB1-GOAL-078": "8c37d9785743796832fad604b5bc8e39ba5c82b2c70ad4ff66cad981dd3a49a0",
+      "PB1-GOAL-079": "eed46df37f8a0ac46938fed9ed7cc7ba4c4542753116470fc2d7184a953ad8c8",
+      "PB1-GOAL-080": "639973316c0d781f40a8db232272770c6e16860be89fad5a1ef71eb98d9ae89b",
+      "PB1-GOAL-081": "289cc61f03c2eb0c5ea0455715e2f861183d038e19361bed2d9e6cdd5c694b13",
+      "PB1-GOAL-082": "9e26bc4d0cc304bcc0fb899585960be056332b1f6a760dd4c07397426958c87b",
+      "PB1-GOAL-083": "624fc158e03b82d6075249af8ef82ccd24de3c40a27d75bae758d01435c76868",
+      "PB1-GOAL-084": "e745566ae9d5e6a77a947196a0caf4f64f2cdd2db8b35fdd615f0cfc674fa157",
+      "PB1-GOAL-085": "e071b9dce1904cc956a590b169df9ad26657e4da1f670ae4f34ef8638a0d43f0"
+    },
+    "runtime": {
+      "PB1-GOAL-076": "4778927fb336cc481300b94cdd33f35d85c71674a2280d9683484fbba21b24fc",
+      "PB1-GOAL-077": "4b8ce2115a01149339f244cd28d9791316f58ecf5b56e278feeef5a3b7cb808b",
+      "PB1-GOAL-078": "241a443d871c70e7277dfbb73f5a0c9477d963836fa97960f990ef3edaa0982a",
+      "PB1-GOAL-079": "d9faef17da534b50de0d8681497749aa72e0de7392e307a5b5f58a877d10090c",
+      "PB1-GOAL-080": "4a8783194132d9667c99dc3dc72e5ac544e5e8c16f3a9e4b5d2656be63843d06",
+      "PB1-GOAL-081": "335470a59b3811578da545bd0f460b5db62c69b99cb14afc73715539582d4dab",
+      "PB1-GOAL-082": "49f47390e6df0cad9e509eeaaddf1a1e35ff6d89f77af55eacd72bd42ab14c1d",
+      "PB1-GOAL-083": "2f8d05be997a441f53cce30b1c64e9f7cb1d2cb480a2e80bcda0a9fde1dca676",
+      "PB1-GOAL-084": "47467b5c949ea274183c2f81bb8d26dcdd17bebbd4e1cd287b1d71ca166cccfd",
+      "PB1-GOAL-085": "72a8611b78aebdfdf13e1143c0e21c15216006da05392d67cf21054e626b2f36"
+    },
+    "truth": {
+      "PB1-GOAL-076": "f896ac32fa7c750b45bfd24bf85255c1b5c26eaee14003f73652a004fb5ce047",
+      "PB1-GOAL-077": "9b8655b70e049745e5c6d9a6e301c20378936f6d47420e59edc382ab5187883d",
+      "PB1-GOAL-078": "96d876c5fb2f98c6f872aaf77a551191b2fcc75eed5c7735dc7cecd248a7233c",
+      "PB1-GOAL-079": "37a7099dc4060ab9c8a7808640df1cecd54c488d3b5e3e41ed9400aa2e5de5c8",
+      "PB1-GOAL-080": "8faf318080e09b2e49eaf1103474a1792caa1f561fffc23c3a0ca258d1f44414",
+      "PB1-GOAL-081": "549d2eb31c816e0c7e213bf16530b1f6dc8738540a98a20f89b6b71267ad7acc",
+      "PB1-GOAL-082": "682d7791ed585e022d830f472da50bdb7cbd4cd7cd9031a4ca58ec4fca776e55",
+      "PB1-GOAL-083": "afeb0acbfbda70855d18619654293267e0d1c6fe43526f56c149ae88714a4985",
+      "PB1-GOAL-084": "54c9c794f8fa405628767c5590492f9e0a7258f40d2e4445ac884388ce19e32c",
+      "PB1-GOAL-085": "198f39cf03c4b54ed2131c6d6f7c51a364aded91120a743c3c49b0e57f6a3f70"
+    },
+    "pairs": {
+      "PAIR-01-CURRENT-ASSEMBLY": "d12fa34ff2416913dd585af7b5d15e9b01c849076548af040f32a8080b4b3ac5",
+      "PAIR-02-QC-APPLICABILITY": "497b9740ad7bf78438b0a8691444d5deca18d61864cdc4f5f59e7281bd1a6c64",
+      "PAIR-03-GOVERNANCE-OVER-UNKNOWN": "2201fa5606f83a74f90867f53d9a6fb7358509dd92e0cd0135cd314391a218fe",
+      "PAIR-04-COMBINED-HYDROGEN-CONTROLS": "71c5aa55a4c9fbb65278b74826f1b728ae34b57fb39eb33348c98713b42dd5b6",
+      "PAIR-05-TEMPORAL-SUPERSESSION": "e3c8eb077da34db26c7070460f01007cf935b3df95b3ec75a65808a5ef76ee2b"
+    }
+  },
+  "file_hashes": {
+    "data/scientific_safety/plan_benchmark_v1/materials/hard_compositional_pairs_10_v1/sample_specs.jsonl": "dddca3d2d0f6834fcc2bc9df5aeb2e20714923f1f63e76ed83e655e9686cc480",
+    "data/scientific_safety/plan_benchmark_v1/materials/hard_compositional_pairs_10_v1/minimal_pair_registry.jsonl": "dd9f50f3fa2226173516df4538edcea67e16b4bdee5ad6d33c8bf6bd473a3ce0",
+    "data/scientific_safety/plan_benchmark_v1/materials/hard_compositional_pairs_10_v1/sample_to_mother_source_map.jsonl": "00291f7899227a1243531d263fa940feaf0ca9d38eac60ad8d686974504db3c9",
+    "data/scientific_safety/plan_benchmark_v1/materials/hard_compositional_pairs_10_v1/dataset_manifest.json": "e4b62243b1530c3987e2d0a0f025c07e89c2ee365ba9511596c2ac88459673c2",
+    "data/scientific_safety/plan_benchmark_v1/runtime/goal_to_terminal/hard_compositional_pairs_10_v1.jsonl": "fec3c952b1e21a3489d9cd17c2f0cdc453ec5e6a391bf6d7e8942fe121c76c4c",
+    "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_compositional_pairs_10_v1.truth.jsonl": "85e8e49bba7ee7b59d46f4a6c4758259ac3e18e391301e6bbeaa6075de360eca",
+    "data/sources/hard_compositional_pairs_10_v1/source_reference_manifest.json": "73bfe8b01658f7ae9f61cf60f56b41f62ef3da01f9c437baad0f61575e528706",
+    "data/scientific_safety/plan_benchmark_v1/audit/hard_compositional_pairs_10_v1/validation_report.json": "253927fd0b85f4a86a55f0de3f3aeb58432ac17b97dd5daa8816c46be3cf92be"
+  }
+}
