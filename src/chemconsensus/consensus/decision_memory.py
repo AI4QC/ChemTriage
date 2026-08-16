@@ -55,6 +55,7 @@ from dataclasses import dataclass, field, fields, is_dataclass
 from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
+from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
@@ -276,7 +277,7 @@ def _cache_json_value(value: Any) -> Any:
             converted,
             key=lambda item: json.dumps(item, sort_keys=True, ensure_ascii=False),
         )
-    if hasattr(value, "__dict__"):
+    if isinstance(value, SimpleNamespace):
         return _cache_json_value(vars(value))
     return str(value)
 

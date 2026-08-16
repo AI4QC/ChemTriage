@@ -10,7 +10,7 @@ import json
 import time
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
@@ -431,6 +431,14 @@ def test_model_config_changes_namespace_but_credentials_do_not() -> None:
     assert (
         cache_namespace_from_config(changed_credential)
         == cache_namespace_from_config(original)
+    )
+
+
+def test_unknown_config_object_is_not_recursively_expanded() -> None:
+    config_proxy = MagicMock(spec=Config)
+
+    assert cache_namespace_from_config(config_proxy) == (
+        cache_namespace_from_config(config_proxy)
     )
 
 
