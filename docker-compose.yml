@@ -29,7 +29,7 @@ services:
     volumes:
       - ./results:/app/results
     entrypoint: ["python", "-m", "chemconsensus.evaluate"]
-    command: ["--demo", "--compare", "--output-json", "/app/results/demo_eval.json"]
+    command: ["--demo", "--baseline", "--output-json", "/app/results/demo_eval.json"]
 
   evaluate-live:
     build: .
@@ -37,7 +37,7 @@ services:
     volumes:
       - ./results:/app/results
     entrypoint: ["python", "-m", "chemconsensus.evaluate"]
-    command: ["--live", "--compare", "--output-json", "/app/results/live_eval.json"]
+    command: ["--live", "--baseline", "--output-json", "/app/results/live_eval.json"]
 
   streamlit:
     build:
