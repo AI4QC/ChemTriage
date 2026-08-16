@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 import logging
 from chemconsensus.models.schemas import ActionDirective, ActionTag
+from chemconsensus.randomness import current_rng
 
 logger = logging.getLogger(__name__)
 
@@ -69,8 +70,7 @@ class MockMQTTGateway(BaseIoTGateway):
 
     async def verify_state(self, directive: ActionDirective) -> bool:
         from rich.console import Console
-        import random
-        success = random.random() > 0.1 # 10% simulated transient physical failure
+        success = current_rng("iot:gateway").random() > 0.1 # 10% simulated transient physical failure
         if success:
             Console().print(f"[bold green][MQTT] VERIFIED: Sensor confirmed {directive.target} state is '{directive.tag.value.upper()}'[/]")
         else:

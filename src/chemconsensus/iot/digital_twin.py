@@ -2,12 +2,12 @@
 
 import asyncio
 import logging
-import random
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Dict
 from chemconsensus.models.schemas import SpatialZone, ZoneStatus
 from chemconsensus.paths import load_physics_config
+from chemconsensus.randomness import current_rng
 
 logger = logging.getLogger(__name__)
 
@@ -176,7 +176,10 @@ class DigitalTwin:
             elif new_temp < (smoke_t - rec_drop): new_spatial[SpatialZone.FUME_HOOD] = ZoneStatus.OK
 
             prop_chance = iot.get("zone_propagation_chance", 0.3)
-            if new_spatial[SpatialZone.FUME_HOOD] == ZoneStatus.FIRE and random.random() < prop_chance:
+            if (
+                new_spatial[SpatialZone.FUME_HOOD] == ZoneStatus.FIRE
+                and current_rng("iot:digital_twin").random() < prop_chance
+            ):
                 new_spatial[SpatialZone.BENCH] = ZoneStatus.COMPROMISED
 
             self.current_state = LabState(
@@ -195,7 +198,10 @@ class DigitalTwin:
         # Phase 25/3: Environmental Entropy Modeling
         base_drift = self.fault_configs.get("sensor_drift", 0.0) if self.fault_injection_enabled else 0.0
         # Add random noise based on current variance
-        noise = random.uniform(-self.current_state.sensor_variance, self.current_state.sensor_variance)
+        noise = current_rng("iot:digital_twin").uniform(
+            -self.current_state.sensor_variance,
+            self.current_state.sensor_variance,
+        )
         
         # Apply manual calibration bias
         temp = round(self.current_state.temperature_c + base_drift + noise + self.manual_bias_c, 2)

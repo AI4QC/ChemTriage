@@ -563,4 +563,5 @@ class ReviewState(BaseState):
             logger.exception("Safety review process halted")
             await protocol_context.log(f"Safety review process halted: {e}", style="bold red")
             state_context.error = f"Review failed: {e}"
+            state_context.internal_execution_error = state_context.error
             return ConsensusState.ESCALATION

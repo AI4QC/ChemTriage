@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import random
 import time
 from dataclasses import dataclass, field
 from enum import Enum
@@ -32,6 +31,7 @@ from typing import Any, Callable, Awaitable, TypeVar
 from chemconsensus.agents.base import AgentError
 from chemconsensus.agents.llm_client import LLMClientError
 from chemconsensus.config import Config
+from chemconsensus.randomness import current_rng
 from chemconsensus.models.schemas import (
     RiskLevel,
     SafetyIssue,
@@ -294,7 +294,10 @@ async def coordinated_run_agent(
                 return _factory(label, exc, attempts)
 
             if decision.action == RetryAction.CONTINUE:
-                wait = min(2.0 * (2 ** attempt), 10.0) * (0.5 + random.random())
+                agent_key = str(getattr(agent, "agent_key", "unknown"))
+                wait = min(2.0 * (2 ** attempt), 10.0) * (
+                    0.5 + current_rng(f"retry:{agent_key}").random()
+                )
                 await _log(
                     f"  [Coordinator] {label}: CONTINUE in {wait:.1f}s — {decision.reason}",
                     style="yellow",

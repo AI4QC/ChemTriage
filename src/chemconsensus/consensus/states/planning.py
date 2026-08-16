@@ -373,7 +373,10 @@ class PlanningState(BaseState):
 
             # Demo mode uses intentionally coarse mock plans; semantic cache reuse
             # across unrelated incidents can leak prior approvals into new cases.
-            if not protocol_context.demo_mode:
+            if (
+                not protocol_context.demo_mode
+                and getattr(protocol_context.config, "decision_memory_enabled", True)
+            ):
                 # --- Phase 1.9: Semantic Cache Check ---
                 if cache_instance.simulator is None:
                     cache_instance.simulator = protocol_context.simulator
@@ -394,4 +397,5 @@ class PlanningState(BaseState):
         except Exception as e:
             await protocol_context.log(f"DEBUG: Planning failed: {e}", style="red")
             state_context.error = f"Planning failed: {e}"
+            state_context.internal_execution_error = state_context.error
             return ConsensusState.ESCALATION

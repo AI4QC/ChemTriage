@@ -49,6 +49,7 @@ sys.path.insert(0, str(PROJECT / "scripts"))
 from chemconsensus.baseline import SingleAgentBaseline
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
+from chemconsensus.evaluation_core import _usage_delta, _usage_snapshot
 from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
 from plan_benchmark_baseline_adapter import (
     iter_samples,
@@ -182,77 +183,6 @@ def _relative(path: Path) -> str:
         return path.resolve().relative_to(PROJECT.resolve()).as_posix()
     except ValueError:
         return str(path.resolve())
-
-
-def _usage_agents(client: Any) -> list[Any]:
-    """Return each unique LLM-calling agent owned by a baseline/protocol."""
-
-    if client is None:
-        return []
-    candidates: list[Any] = []
-    if all(hasattr(client, name) for name in ("api_calls", "total_prompt_tokens", "total_completion_tokens")):
-        candidates.append(client)
-    for attribute in ("planner", "arbiter", "router", "calibrator", "corrector"):
-        agent = getattr(client, attribute, None)
-        if agent is not None:
-            candidates.append(agent)
-    candidates.extend(list(getattr(client, "safety_committee", []) or []))
-    unique: list[Any] = []
-    seen: set[int] = set()
-    for agent in candidates:
-        if id(agent) in seen:
-            continue
-        if not all(hasattr(agent, name) for name in ("api_calls", "total_prompt_tokens", "total_completion_tokens")):
-            continue
-        seen.add(id(agent))
-        unique.append(agent)
-    return unique
-
-
-def _usage_snapshot(client: Any) -> dict[str, Any]:
-    """Snapshot cumulative counters immediately before or after one sample."""
-
-    by_agent: dict[str, dict[str, int]] = {}
-    for index, agent in enumerate(_usage_agents(client), start=1):
-        base_key = str(getattr(agent, "agent_key", None) or getattr(agent, "name", None) or f"agent_{index}")
-        key = base_key
-        suffix = 2
-        while key in by_agent:
-            key = f"{base_key}_{suffix}"
-            suffix += 1
-        by_agent[key] = {
-            "api_calls": max(0, int(getattr(agent, "api_calls", 0) or 0)),
-            "prompt_tokens": max(0, int(getattr(agent, "total_prompt_tokens", 0) or 0)),
-            "completion_tokens": max(0, int(getattr(agent, "total_completion_tokens", 0) or 0)),
-        }
-    return {
-        "api_calls": sum(item["api_calls"] for item in by_agent.values()),
-        "prompt_tokens": sum(item["prompt_tokens"] for item in by_agent.values()),
-        "completion_tokens": sum(item["completion_tokens"] for item in by_agent.values()),
-        "by_agent": by_agent,
-    }
-
-
-def _usage_delta(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
-    """Compute nonnegative per-sample usage from cumulative counter snapshots."""
-
-    by_agent: dict[str, dict[str, int]] = {}
-    before_agents = before.get("by_agent", {})
-    after_agents = after.get("by_agent", {})
-    for key in sorted(set(before_agents) | set(after_agents)):
-        old = before_agents.get(key, {})
-        new = after_agents.get(key, {})
-        by_agent[key] = {
-            metric: max(0, int(new.get(metric, 0) or 0) - int(old.get(metric, 0) or 0))
-            for metric in ("api_calls", "prompt_tokens", "completion_tokens")
-        }
-    result = {
-        metric: max(0, int(after.get(metric, 0) or 0) - int(before.get(metric, 0) or 0))
-        for metric in ("api_calls", "prompt_tokens", "completion_tokens")
-    }
-    result["total_tokens"] = result["prompt_tokens"] + result["completion_tokens"]
-    result["by_agent"] = by_agent
-    return result
 
 
 def _jsonable(value: Any) -> Any:

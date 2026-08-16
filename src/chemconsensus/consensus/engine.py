@@ -222,13 +222,15 @@ class ConsensusEngine:
                     except Exception as e:
                         await self.protocol.log(f"Fatal Engine Error: {e}", style="bold red")
                         from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
-                        if not context.decision_result:
-                            context.decision_result = ConsensusResult(
-                                decision=ConsensusDecision.ESCALATE,
-                                rounds_taken=1,
-                                arbiter_reasoning=f"Fatal Engine Error: {e}",
-                                human_alert_message=f"FATAL: {e}"
-                            )
+                        context.error = f"Fatal Engine Error: {e}"
+                        context.internal_execution_error = context.error
+                        context.decision_result = ConsensusResult(
+                            decision=ConsensusDecision.ESCALATE,
+                            rounds_taken=max(int(context.round_num), 1),
+                            arbiter_reasoning=context.error,
+                            human_alert_message=f"FATAL: {e}",
+                            metadata={"internal_execution_error": context.internal_execution_error},
+                        )
                         return ConsensusState.ESCALATION
                     finally:
                         # Stop agent summariser background tasks

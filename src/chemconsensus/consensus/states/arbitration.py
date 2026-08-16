@@ -584,4 +584,5 @@ class ArbitrationState(BaseState):
         except Exception as e:
             await protocol_context.log(f"Arbitration failed: {e}", style="bold red")
             state_context.error = f"Arbitration failed: {e}"
+            state_context.internal_execution_error = state_context.error
             return ConsensusState.ESCALATION

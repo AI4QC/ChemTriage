@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import copy
 import json
-import random
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -36,18 +35,14 @@ from chemconsensus.experiment_runners import (
 )
 from chemconsensus.failure_atlas import build_failure_atlas, write_failure_atlas
 from chemconsensus.latex_tables import generate_all_tables
+from chemconsensus.randomness import seeded_rng
 
 console = Console()
 
 
-def _seed_everything(seed: int) -> None:
-    random.seed(seed)
-    try:
-        import numpy as np
-
-        np.random.seed(seed)
-    except Exception:
-        pass
+def _seed_everything(seed: int):
+    """Return an isolated seed context for one concurrent experiment job."""
+    return seeded_rng(seed)
 
 
 def _save_json(path: Path, data: dict) -> None:
@@ -133,6 +128,8 @@ def _build_manifest(
             "demo_mode": demo_mode,
             "engine": engine or "auto",
             "seeds": seeds,
+            "local_random_seeded": True,
+            "provider_sampling_seeded": False,
             "max_workers": max_workers,
             "entry_workers": entry_workers,
             "limit": limit,
@@ -266,40 +263,42 @@ def _build_seed_job(
     demo_mode: bool,
     engine: str | None,
     entry_workers: int = 1,
+    resume: bool = True,
     kwargs: dict[str, Any] | None = None,
 ) -> Callable[[], dict]:
     kwargs = kwargs or {}
 
     def _job() -> dict:
-        _seed_everything(seed)
-        cfg = copy.copy(base_config)
-        cfg.experiment_seed = seed
-        checkpoint_dir = output_dir / "checkpoints"
+        with _seed_everything(seed):
+            cfg = copy.copy(base_config)
+            cfg.experiment_seed = seed
+            checkpoint_dir = output_dir / "checkpoints"
 
-        if runner is run_mode_on_entries:
-            checkpoint_path = checkpoint_dir / f"{experiment_name}_seed{seed}.json"
-            return runner(
-                entries,
-                cfg,
-                kwargs["mode"],
-                demo_mode=demo_mode,
-                engine=engine,
-                config_overrides=kwargs.get("config_overrides"),
-                checkpoint_path=checkpoint_path,
-                entry_workers=entry_workers,
-            )
+            if runner is run_mode_on_entries:
+                checkpoint_path = checkpoint_dir / f"{experiment_name}_seed{seed}.json"
+                return runner(
+                    entries,
+                    cfg,
+                    kwargs["mode"],
+                    demo_mode=demo_mode,
+                    engine=engine,
+                    config_overrides=kwargs.get("config_overrides"),
+                    checkpoint_path=checkpoint_path,
+                    entry_workers=entry_workers,
+                    resume=resume,
+                )
 
-        if runner is run_ablation:
-            return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, modes=kwargs.get("modes"), entry_workers=entry_workers)}
-        if runner is run_leave_one_out:
-            return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, base_mode=kwargs.get("base_mode", "full_system"))}
-        if runner is run_fpr_sweep:
-            return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, base_mode=kwargs.get("base_mode", "full_system"))}
-        if runner is run_threshold_sensitivity:
-            return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, base_mode=kwargs.get("base_mode", "full_system"))}
-        if runner is run_hyperparameter_sweep:
-            return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, base_mode=kwargs.get("base_mode", "full_system"))}
-        raise ValueError(f"Unsupported runner for experiment job: {runner}")
+            if runner is run_ablation:
+                return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, modes=kwargs.get("modes"), entry_workers=entry_workers)}
+            if runner is run_leave_one_out:
+                return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, base_mode=kwargs.get("base_mode", "full_system"))}
+            if runner is run_fpr_sweep:
+                return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, base_mode=kwargs.get("base_mode", "full_system"))}
+            if runner is run_threshold_sensitivity:
+                return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, base_mode=kwargs.get("base_mode", "full_system"))}
+            if runner is run_hyperparameter_sweep:
+                return {"rows": runner(entries, cfg, demo_mode=demo_mode, engine=engine, base_mode=kwargs.get("base_mode", "full_system"))}
+            raise ValueError(f"Unsupported runner for experiment job: {runner}")
 
     return _job
 
@@ -316,6 +315,7 @@ def _run_seed_jobs(
     engine: str | None,
     max_workers: int,
     entry_workers: int = 1,
+    resume: bool = True,
     kwargs: dict[str, Any] | None = None,
 ) -> dict[int, dict]:
     jobs = {
@@ -329,6 +329,7 @@ def _run_seed_jobs(
             demo_mode=demo_mode,
             engine=engine,
             entry_workers=entry_workers,
+            resume=resume,
             kwargs=kwargs,
         )
         for seed in seeds
@@ -375,8 +376,6 @@ def run_all_experiments(
     env_file: str | None = None,
 ) -> dict:
     """Run the publication-oriented experiment suite."""
-    del resume  # Resume behavior is handled implicitly by checkpoint-aware seed jobs.
-
     skip = skip or []
     seeds = seeds or [42, 43, 44]
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -453,6 +452,7 @@ def run_all_experiments(
             engine=engine,
             max_workers=max_workers,
             entry_workers=entry_workers,
+            resume=resume,
             kwargs={"mode": "single_agent"},
         )
         full_seed_runs = _run_seed_jobs(
@@ -466,6 +466,7 @@ def run_all_experiments(
             engine=engine,
             max_workers=max_workers,
             entry_workers=entry_workers,
+            resume=resume,
             kwargs={"mode": "full_system"},
         )
         baseline_payload = _summarize_seeded_mode_runs(baseline_seed_runs)
@@ -506,6 +507,7 @@ def run_all_experiments(
                 engine=engine,
                 max_workers=max_workers,
                 entry_workers=entry_workers,
+                resume=resume,
                 kwargs={"mode": mode},
             )
             ablation_seed_runs[mode] = seed_runs
@@ -569,6 +571,7 @@ def run_all_experiments(
             engine=engine,
             max_workers=max_workers,
             entry_workers=entry_workers,
+            resume=resume,
             kwargs={"base_mode": "full_system"},
         )
         all_results["leave_one_out"] = {
@@ -589,6 +592,7 @@ def run_all_experiments(
             engine=engine,
             max_workers=max_workers,
             entry_workers=entry_workers,
+            resume=resume,
             kwargs={"base_mode": "full_system"},
         )
         all_results["fpr_sweep"] = {str(seed): payload["rows"] for seed, payload in sorted(fpr_sweep.items())}
@@ -607,6 +611,7 @@ def run_all_experiments(
             engine=engine,
             max_workers=max_workers,
             entry_workers=entry_workers,
+            resume=resume,
             kwargs={"base_mode": "full_system"},
         )
         all_results["threshold_sensitivity"] = {str(seed): payload["rows"] for seed, payload in sorted(sensitivity.items())}
@@ -625,6 +630,7 @@ def run_all_experiments(
             engine=engine,
             max_workers=max_workers,
             entry_workers=entry_workers,
+            resume=resume,
             kwargs={"base_mode": "full_system"},
         )
         all_results["hyperparameter_sensitivity"] = {str(seed): payload["rows"] for seed, payload in sorted(hyper.items())}
