@@ -68,6 +68,10 @@ Manually removes a specific entry from the cache. Use this to force a re-evaluat
 | `reagent_quantities`| `list[str]` | Yes | Quantities of reagents (e.g., ["10 g"]). |
 | `objective` | `string` | No | Synthesis objective. |
 | `safety_tier` | `string` | No | Safety tier used (default: "industrial"). |
+| `budget_usd` | `number` | No | Laboratory budget used for the cached review; defaults to configuration. |
+| `humidity_percent` | `number` | No | Relative humidity used for the cached review; defaults to configuration. |
+| `temperature_celsius` | `number` | No | Room temperature used for the cached review; defaults to configuration. |
+| `fume_hood_operational` | `boolean` | No | Fume hood state used for the cached review; defaults to configuration. |
 
 #### Tool: `decision_cache_prune`
 
@@ -176,6 +180,10 @@ ChemConsensus 目前通过 FastMCP 接口暴露了**唯一一个**大一统的�
 | `reagent_quantities`| `list[str]` | 是 | 试剂用量列表（例如：["10 g"]）。 |
 | `objective` | `string` | 否 | 合成目标。 |
 | `safety_tier` | `string` | 否 | 使用的安全等级（默认："industrial"）。 |
+| `budget_usd` | `number` | 否 | 缓存审查所用的实验室预算；默认读取配置。 |
+| `humidity_percent` | `number` | 否 | 缓存审查所用的相对湿度；默认读取配置。 |
+| `temperature_celsius` | `number` | 否 | 缓存审查所用的室温；默认读取配置。 |
+| `fume_hood_operational` | `boolean` | 否 | 缓存审查所用的通风橱状态；默认读取配置。 |
 
 #### 工具名称：`decision_cache_prune`
 

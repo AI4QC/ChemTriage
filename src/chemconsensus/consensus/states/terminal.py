@@ -4,6 +4,7 @@ import inspect
 import logging
 from typing import Any
 
+from chemconsensus.consensus.decision_memory import cache_namespace_from_config
 from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult
 from chemconsensus.tools.semantic_cache import cache_instance
 from chemconsensus.consensus.states.base import BaseState, ConsensusState, StateContext
@@ -49,7 +50,7 @@ class SuccessState(BaseState):
         # are intentionally coarse and can alias unrelated incidents.
         if (
             not protocol_context.demo_mode
-            and getattr(protocol_context.config, "decision_memory_enabled", False)
+            and getattr(protocol_context.config, "decision_memory_enabled", True)
             and state_context.plan
             and state_context.decision_result
         ):
@@ -57,7 +58,7 @@ class SuccessState(BaseState):
                 state_context.plan,
                 state_context.environment,
                 state_context.decision_result,
-                namespace=protocol_context.decision_memory.namespace,
+                namespace=cache_namespace_from_config(protocol_context.config),
             )
 
         protocol_context._display_decision(state_context.decision_result.decision, state_context.decision_result.arbiter_reasoning)

@@ -45,7 +45,7 @@ class SystemSentinel:
 
             cache_dir = getattr(self.config, "decision_memory_dir", "memory/decisions")
             cache_ttl = getattr(self.config, "decision_memory_ttl_days", 30)
-            cache_enabled = getattr(self.config, "decision_memory_enabled", False)
+            cache_enabled = getattr(self.config, "decision_memory_enabled", True)
             if cache_enabled:
                 cache = DecisionMemoryCache(
                     memory_dir=cache_dir,

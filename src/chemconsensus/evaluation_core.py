@@ -434,7 +434,7 @@ def run_consensus_entry(
     # across seeds, ablation runs, and repeated evaluations.
     _orig_dm_enabled = getattr(protocol.decision_memory, "enabled", True)
     protocol.decision_memory.enabled = False
-    _orig_cfg_enabled = getattr(protocol.config, "decision_memory_enabled", False)
+    _orig_cfg_enabled = getattr(protocol.config, "decision_memory_enabled", True)
     protocol.config.decision_memory_enabled = False
     # Also disable the semantic (plan-level) cache
     from chemconsensus.tools.semantic_cache import cache_instance as _sc

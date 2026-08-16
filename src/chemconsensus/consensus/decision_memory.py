@@ -21,7 +21,7 @@ be served from either path:
 Safety guardrails
 -----------------
 - Every supported plan and environment field that can affect a review is part
-  of the key.  Trace-only fields and credentials are excluded.
+  of the key. Credentials are excluded.
 - Only ``APPROVE`` / ``REJECT`` are cached.  ``ESCALATE`` and
   ``ACTIVE_PROBE`` are never cached — they indicate uncertainty that must
   be re-evaluated.
@@ -73,7 +73,7 @@ logger = logging.getLogger(__name__)
 
 _DEFAULT_MEMORY_DIR = Path("memory") / "decisions"
 _DEFAULT_TTL_DAYS = 30
-_CACHE_KEY_VERSION = 3
+_CACHE_KEY_VERSION = 4
 # Only cache terminal decisions — ESCALATE / ACTIVE_PROBE carry too much
 # uncertainty to replay safely.
 _CACHEABLE_DECISIONS = {"approve", "reject"}
@@ -106,7 +106,7 @@ _SENSITIVE_NAME_PARTS = ("credential", "password", "secret", "token", "webhook")
 
 
 # ---------------------------------------------------------------------------
-# Data model  (schema version 3)
+# Data model  (schema version 4)
 # ---------------------------------------------------------------------------
 
 
@@ -115,9 +115,9 @@ class DecisionMemory:
     """A single cached committee decision record.
 
     Stored as one JSON object per line in a monthly JSONL file.
-    Schema version 3 uses full structured input keys and records the objective
-    needed for targeted invalidation.  Older entries still parse, but their
-    keys cannot match v3 lookups.
+    Schema version 4 stores the full observable result and the exact context
+    needed for targeted invalidation. Older entries still parse, but their
+    keys cannot match v4 lookups.
     """
 
     key: str
@@ -161,6 +161,15 @@ class DecisionMemory:
     objective: str = ""
     """Plan objective retained for targeted manual invalidation."""
 
+    result_payload: dict[str, Any] = field(default_factory=dict)
+    """Complete JSON-safe ConsensusResult payload returned on a cache hit."""
+
+    namespace: str = ""
+    """Decision-configuration namespace used to build the cache key."""
+
+    environment_payload: dict[str, Any] = field(default_factory=dict)
+    """Exact environment payload used by targeted invalidation."""
+
     created_at: float = field(default_factory=time.time)
     """Unix timestamp when this entry was written."""
 
@@ -187,6 +196,9 @@ class DecisionMemory:
             "overall_confidence": self.overall_confidence,
             "rounds_taken": self.rounds_taken,
             "objective": self.objective,
+            "result_payload": self.result_payload,
+            "namespace": self.namespace,
+            "environment_payload": self.environment_payload,
             "created_at": self.created_at,
             "version": self.version,
         }
@@ -208,6 +220,9 @@ class DecisionMemory:
             overall_confidence=data.get("overall_confidence", 1.0),
             rounds_taken=data.get("rounds_taken", 0),
             objective=data.get("objective", ""),
+            result_payload=data.get("result_payload", {}),
+            namespace=data.get("namespace", ""),
+            environment_payload=data.get("environment_payload", {}),
             created_at=data.get("created_at", 0.0),
             version=data.get("version", 1),
         )
@@ -293,6 +308,22 @@ def cache_namespace_from_config(config: Any) -> str:
 
 def _environment_cache_payload(environment: "EnvironmentContext") -> dict[str, Any]:
     payload = environment.model_dump(mode="json", exclude={"credential_token"})
+    for field_name in ("vision_video_path", "vision_audio_path", "raw_video_path"):
+        raw_path = payload.get(field_name)
+        if not raw_path:
+            continue
+        digest = hashlib.sha256()
+        try:
+            with Path(raw_path).open("rb") as handle:
+                for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                    digest.update(chunk)
+            content_sha256: str | None = digest.hexdigest()
+        except OSError:
+            content_sha256 = None
+        payload[field_name] = {
+            "path": raw_path,
+            "content_sha256": content_sha256,
+        }
     # These orchestration fields are intentionally excluded from model prompts,
     # but they still change which workflow performs the review.
     payload["workflow_mode"] = getattr(environment, "workflow_mode", None)
@@ -304,9 +335,9 @@ def _environment_cache_payload(environment: "EnvironmentContext") -> dict[str, A
 
 
 def _plan_cache_payload(plan: "SynthesisPlan") -> dict[str, Any]:
-    # reasoning/raw_response are traces of how a plan was produced, not inputs
-    # to the committee decision.  Every executable plan field remains.
-    return plan.model_dump(mode="json", exclude={"reasoning", "raw_response"})
+    # Arbiter and calibration prompts serialise the complete plan, including
+    # reasoning/raw_response, so the cache key must see those same inputs.
+    return plan.model_dump(mode="json")
 
 
 class DecisionMemoryCache:
@@ -362,7 +393,7 @@ class DecisionMemoryCache:
         self._index: dict[str, DecisionMemory] | None = None
 
         # Per-session guard: keys already saved this session.
-        self._saved_this_session: set[str] = set()
+        self._saved_this_session: set[tuple[str, str]] = set()
 
         # Tracked background tasks for drain().
         self._pending_tasks: set[asyncio.Task[None]] = set()
@@ -397,7 +428,7 @@ class DecisionMemoryCache:
         return _stable_cache_key(
             "instruction",
             {
-                "instruction": instruction.strip().lower(),
+                "instruction": instruction,
                 "environment": _environment_cache_payload(environment),
             },
             namespace,
@@ -547,20 +578,23 @@ class DecisionMemoryCache:
             else ""
         )
 
-        # Session-level dedup — keyed on the plan key (most selective).
-        if plan_key in self._saved_this_session:
-            logger.debug(
-                "[DecisionCache] skip — already saved key=%s… this session",
-                plan_key[:12],
-            )
-            return
-
         try:
             entry = self._build_entry(
-                plan_key, instr_key, plan, environment, result,
+                plan_key,
+                instr_key,
+                plan,
+                environment,
+                result,
+                namespace=self.namespace,
             )
-            # Acquire lock to serialise writes and keep index consistent.
+            save_key = (plan_key, instr_key)
             async with self._lock:
+                if save_key in self._saved_this_session:
+                    logger.debug(
+                        "[DecisionCache] skip — already saved key=%s… this session",
+                        plan_key[:12],
+                    )
+                    return
                 await asyncio.to_thread(self._append_entry, entry)
                 # Update in-memory index immediately.
                 idx = self._index
@@ -568,10 +602,7 @@ class DecisionMemoryCache:
                     idx[entry.key] = entry
                     if entry.instruction_key:
                         idx[entry.instruction_key] = entry
-
-            self._saved_this_session.add(plan_key)
-            if instr_key:
-                self._saved_this_session.add(instr_key)
+                self._saved_this_session.add(save_key)
 
             logger.info(
                 "[DecisionCache] saved decision=%s key=%s… plan=%r",
@@ -638,10 +669,11 @@ class DecisionMemoryCache:
         Returns the number of entries removed.
         """
         ttl = max_age_days if max_age_days is not None else self.ttl_days
-        removed = await asyncio.to_thread(self._prune_sync, ttl)
-        # Rebuild the in-memory index after pruning.
         async with self._lock:
+            removed = await asyncio.to_thread(self._prune_sync, ttl)
             self._index = await asyncio.to_thread(self._build_index)
+            if removed:
+                self._saved_this_session.clear()
         return removed
 
     def _prune_sync(self, ttl_days: int) -> int:
@@ -682,14 +714,14 @@ class DecisionMemoryCache:
         Returns ``True`` if one or more entries were removed.
         """
         key = self.plan_cache_key(plan, environment, self.namespace)
-        found = await asyncio.to_thread(
-            self._remove_plan_sync, key, plan, environment,
-        )
-        if found:
-            async with self._lock:
+        async with self._lock:
+            found = await asyncio.to_thread(
+                self._remove_plan_sync, key, plan, environment,
+            )
+            if found:
                 if self._index is not None:
                     self._index = await asyncio.to_thread(self._build_index)
-            self._saved_this_session.clear()
+                self._saved_this_session.clear()
         return found
 
     def _remove_plan_sync(
@@ -706,6 +738,7 @@ class DecisionMemoryCache:
             for r in (plan.all_reagents or [])
         )
         expected_tier = _tier_str(environment)
+        expected_environment = _environment_cache_payload(environment)
 
         for path in self._all_jsonl_files():
             try:
@@ -720,7 +753,10 @@ class DecisionMemoryCache:
                         data = json.loads(stripped)
                         entry = DecisionMemory.from_dict(data)
                         metadata_match = (
-                            entry.plan_title.strip().lower() == expected_title
+                            entry.version == _CACHE_KEY_VERSION
+                            and entry.namespace == self.namespace
+                            and entry.environment_payload == expected_environment
+                            and entry.plan_title.strip().lower() == expected_title
                             and entry.reagent_quantities == expected_quantities
                             and entry.safety_tier == expected_tier
                             and (
@@ -792,10 +828,10 @@ class DecisionMemoryCache:
         return self.memory_dir / f"{month_tag}.jsonl"
 
     def _all_jsonl_files(self) -> list[Path]:
-        """All existing JSONL files, newest first."""
+        """All existing JSONL files, oldest first so newer entries win."""
         if not self.memory_dir.exists():
             return []
-        return sorted(self.memory_dir.glob("*.jsonl"), reverse=True)
+        return sorted(self.memory_dir.glob("*.jsonl"))
 
     def _append_entry(self, entry: DecisionMemory) -> None:
         """Append one JSON line to the monthly JSONL file.
@@ -818,6 +854,8 @@ class DecisionMemoryCache:
         plan: "SynthesisPlan",
         environment: "EnvironmentContext",
         result: "ConsensusResult",
+        *,
+        namespace: str = "",
     ) -> DecisionMemory:
         """Distil a ConsensusResult into a lean DecisionMemory record."""
         from chemconsensus.models.schemas import ConsensusDecision
@@ -868,11 +906,14 @@ class DecisionMemoryCache:
             overall_confidence=result.overall_confidence,
             rounds_taken=result.rounds_taken,
             objective=getattr(plan, "objective", "") or "",
+            result_payload=result.model_dump(mode="json"),
+            namespace=namespace,
+            environment_payload=_environment_cache_payload(environment),
         )
 
     @staticmethod
     def _reconstruct_result(entry: DecisionMemory) -> "ConsensusResult":
-        """Build a minimal ConsensusResult from a cached DecisionMemory."""
+        """Restore the complete cached result, with a cache-hit marker."""
         from chemconsensus.models.schemas import (
             ConsensusDecision,
             ConsensusResult,
@@ -880,6 +921,24 @@ class DecisionMemoryCache:
             SafetyIssue,
             SafetyReport,
         )
+
+        cached_date = datetime.fromtimestamp(
+            entry.created_at, tz=timezone.utc,
+        ).date()
+        cache_metadata = {
+            "from_cache": True,
+            "cache_key": entry.key,
+            "instruction_key": entry.instruction_key,
+            "cached_at": entry.created_at,
+            "cache_version": entry.version,
+        }
+        if entry.result_payload:
+            result = ConsensusResult.model_validate(entry.result_payload)
+            result.arbiter_reasoning = (
+                f"[FROM CACHE — {cached_date}] " + result.arbiter_reasoning
+            )
+            result.metadata = {**result.metadata, **cache_metadata}
+            return result
 
         decision_enum = ConsensusDecision(entry.decision)
         overall_risk = RiskLevel.LOW if entry.is_safe else RiskLevel.HIGH
@@ -893,10 +952,6 @@ class DecisionMemoryCache:
             )
             for i in entry.safety_issues_summary
         ]
-
-        cached_date = datetime.fromtimestamp(
-            entry.created_at, tz=timezone.utc,
-        ).date()
 
         cached_report = SafetyReport(
             agent_name="DecisionCache",
@@ -921,11 +976,5 @@ class DecisionMemoryCache:
             ),
             human_alert_message="",
             safety_reports=[cached_report],
-            metadata={
-                "from_cache": True,
-                "cache_key": entry.key,
-                "instruction_key": entry.instruction_key,
-                "cached_at": entry.created_at,
-                "cache_version": entry.version,
-            },
+            metadata=cache_metadata,
         )

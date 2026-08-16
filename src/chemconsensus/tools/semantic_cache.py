@@ -20,9 +20,16 @@ logger = logging.getLogger(__name__)
 class SemanticCache:
     """Caching layer for synthesis plans."""
 
-    def __init__(self, cache_file: str | None = None):
+    def __init__(
+        self,
+        cache_file: str | None = None,
+        simulator: Any | None = None,
+        ttl_days: int = 30,
+    ):
         self.cache_file = cache_file
         self.cache: Dict[str, Any] = {}
+        self.simulator = simulator
+        self.ttl_days = ttl_days
         self._enabled = True
         
         from chemconsensus.tools.surrogate_model import surrogate_registry
@@ -59,6 +66,15 @@ class SemanticCache:
         key = self._generate_key(plan, environment, namespace)
         if key in self.cache:
             data = self.cache[key]
+            try:
+                created_at = datetime.datetime.fromisoformat(data["timestamp"])
+                if created_at.tzinfo is None:
+                    created_at = created_at.replace(tzinfo=datetime.timezone.utc)
+                age = datetime.datetime.now(datetime.timezone.utc) - created_at
+                if age > datetime.timedelta(days=self.ttl_days):
+                    return None
+            except (KeyError, TypeError, ValueError):
+                return None
             if "decision_result" in data:
                 logger.info(f"Semantic cache HIT for plan: {plan.title}")
                 return ConsensusResult.model_validate(data["decision_result"])

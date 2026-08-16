@@ -1,4 +1,4 @@
-"""Tests for DecisionMemoryCache v3 — focused cache-contract coverage.
+"""Tests for DecisionMemoryCache v4 — focused cache-contract coverage.
 
 Run with:  pytest tests/test_decision_memory.py -v
 """
@@ -131,6 +131,40 @@ async def test_plan_save_and_hit(cache: DecisionMemoryCache) -> None:
     assert cached.decision == ConsensusDecision.APPROVE
     assert cached.metadata.get("from_cache") is True
     assert "FROM CACHE" in cached.arbiter_reasoning
+
+
+@pytest.mark.asyncio
+async def test_cache_hit_restores_complete_consensus_result(
+    cache: DecisionMemoryCache,
+) -> None:
+    plan = _make_plan()
+    result = _make_result(plan=plan)
+    result.behavior = "approve_with_precautions"
+    result.identified_risk_categories = ["corrosion"]
+    result.identified_critical_conditions = ["fume_hood_operational"]
+    result.disagreement_points = ["ventilation margin"]
+    result.data_gaps = ["flow-rate measurement"]
+    result.estimated_cost_usd = 0.12
+    result.actual_cost_usd = 0.09
+    result.telemetry_history = [{"temperature_c": 24.0}]
+    result.metadata = {"custom": "preserved"}
+
+    await cache.extract_and_save(plan, _make_env(), result)
+    cached = await cache.lookup(plan, _make_env())
+
+    assert cached is not None
+    assert cached.final_plan == plan
+    assert cached.behavior == "approve_with_precautions"
+    assert cached.identified_risk_categories == ["corrosion"]
+    assert cached.identified_critical_conditions == ["fume_hood_operational"]
+    assert cached.disagreement_points == ["ventilation margin"]
+    assert cached.data_gaps == ["flow-rate measurement"]
+    assert cached.estimated_cost_usd == 0.12
+    assert cached.actual_cost_usd == 0.09
+    assert cached.telemetry_history == [{"temperature_c": 24.0}]
+    assert cached.metadata["custom"] == "preserved"
+    assert cached.metadata["from_cache"] is True
+    assert cached.safety_reports[0].agent_key == "toxicologist"
 
 
 # ======================================================================
@@ -360,16 +394,18 @@ def test_environment_and_workflow_change_both_cache_levels() -> None:
         )
 
 
-def test_credentials_and_trace_text_do_not_change_keys() -> None:
-    """Authentication and generation traces are not decision inputs."""
+def test_credentials_do_not_change_keys_but_plan_prompt_fields_do() -> None:
+    """Credentials are excluded, while fields sent to reviewers stay keyed."""
     env_a = EnvironmentContext(credential_token="token-a")
     env_b = EnvironmentContext(credential_token="token-b")
     plan_a = _make_plan()
     plan_b = plan_a.model_copy(update={"reasoning": "different trace", "raw_response": "raw"})
 
-    assert (
-        DecisionMemoryCache.plan_cache_key(plan_a, env_a)
-        == DecisionMemoryCache.plan_cache_key(plan_b, env_b)
+    assert DecisionMemoryCache.plan_cache_key(plan_a, env_a) != (
+        DecisionMemoryCache.plan_cache_key(plan_b, env_b)
+    )
+    assert DecisionMemoryCache.plan_cache_key(plan_a, env_a) == (
+        DecisionMemoryCache.plan_cache_key(plan_a, env_b)
     )
     assert (
         DecisionMemoryCache.instruction_cache_key("assess", env_a)
@@ -416,8 +452,45 @@ def test_semantic_cache_uses_complete_review_context() -> None:
     assert cache._generate_key(plan, env, "config-b") != original_key
 
 
-def test_decision_memory_disabled_by_default() -> None:
-    assert Config.__dataclass_fields__["decision_memory_enabled"].default is False
+def test_semantic_cache_enforces_ttl(monkeypatch) -> None:
+    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    cache = SemanticCache(ttl_days=1)
+    plan = _make_plan()
+    env = _make_env()
+    cache.set_result(plan, env, _make_result(plan=plan))
+    key = cache._generate_key(plan, env)
+    cache.cache[key]["timestamp"] = "2000-01-01T00:00:00+00:00"
+
+    assert cache.get_result(plan, env) is None
+
+
+def test_semantic_cache_keeps_simulator_constructor_argument() -> None:
+    simulator = object()
+    cache = SemanticCache(simulator=simulator)
+    assert cache.simulator is simulator
+
+
+def test_instruction_key_preserves_case() -> None:
+    env = _make_env()
+    assert DecisionMemoryCache.instruction_cache_key("CO", env) != (
+        DecisionMemoryCache.instruction_cache_key("Co", env)
+    )
+
+
+def test_media_content_change_changes_environment_key(tmp_path: Path) -> None:
+    media = tmp_path / "clip.mp4"
+    media.write_bytes(b"first clip")
+    plan = _make_plan()
+    env = EnvironmentContext(vision_video_path=str(media))
+    first_key = DecisionMemoryCache.plan_cache_key(plan, env)
+
+    media.write_bytes(b"second clip")
+
+    assert DecisionMemoryCache.plan_cache_key(plan, env) != first_key
+
+
+def test_decision_memory_enabled_by_default() -> None:
+    assert Config.__dataclass_fields__["decision_memory_enabled"].default is True
 
 
 # ======================================================================
@@ -437,6 +510,21 @@ async def test_no_double_extract(cache: DecisionMemoryCache) -> None:
 
     stats = await asyncio.to_thread(cache.stats)
     assert stats["total_entries"] == 1
+
+
+@pytest.mark.asyncio
+async def test_same_plan_can_record_two_exact_instruction_keys(
+    cache: DecisionMemoryCache,
+) -> None:
+    plan = _make_plan()
+    env = _make_env()
+    result = _make_result(plan=plan)
+
+    await cache.extract_and_save(plan, env, result, instruction_text="Route A")
+    await cache.extract_and_save(plan, env, result, instruction_text="Route B")
+
+    assert await cache.lookup_by_instruction("Route A", env) is not None
+    assert await cache.lookup_by_instruction("Route B", env) is not None
 
 
 # ======================================================================
@@ -489,6 +577,22 @@ async def test_concurrent_writes_serialised(cache: DecisionMemoryCache) -> None:
                 json.loads(line)  # raises on corruption
 
 
+@pytest.mark.asyncio
+async def test_concurrent_identical_saves_write_once(
+    cache: DecisionMemoryCache,
+) -> None:
+    plan = _make_plan()
+    env = _make_env()
+    result = _make_result(plan=plan)
+
+    await asyncio.gather(
+        *(cache.extract_and_save(plan, env, result) for _ in range(5))
+    )
+
+    stats = await asyncio.to_thread(cache.stats)
+    assert stats["total_entries"] == 1
+
+
 # ======================================================================
 # 10. In-memory index
 # ======================================================================
@@ -513,6 +617,31 @@ async def test_index_built_once_then_o1(cache: DecisionMemoryCache) -> None:
     cached2 = await cache.lookup(plan, env)
     assert cached2 is not None
     assert id(cache._index) == index_id, "Index must not be rebuilt"
+
+
+@pytest.mark.asyncio
+async def test_newer_month_entry_wins_for_same_key(cache_dir: Path) -> None:
+    plan = _make_plan()
+    env = _make_env()
+    key = DecisionMemoryCache.plan_cache_key(plan, env)
+    old_entry = DecisionMemoryCache._build_entry(
+        key, "", plan, env, _make_result(ConsensusDecision.APPROVE, plan),
+    )
+    new_entry = DecisionMemoryCache._build_entry(
+        key, "", plan, env, _make_result(ConsensusDecision.REJECT, plan),
+    )
+    cache_dir.mkdir(parents=True)
+    (cache_dir / "2026-01.jsonl").write_text(
+        json.dumps(old_entry.to_dict()) + "\n", encoding="utf-8",
+    )
+    (cache_dir / "2026-02.jsonl").write_text(
+        json.dumps(new_entry.to_dict()) + "\n", encoding="utf-8",
+    )
+
+    cached = await DecisionMemoryCache(memory_dir=cache_dir).lookup(plan, env)
+
+    assert cached is not None
+    assert cached.decision == ConsensusDecision.REJECT
 
 
 # ======================================================================
@@ -584,6 +713,22 @@ async def test_prune_removes_expired(cache_dir: Path) -> None:
     assert stats_after["live_entries"] == 1
 
 
+@pytest.mark.asyncio
+async def test_prune_allows_same_key_to_be_saved_again(
+    cache: DecisionMemoryCache,
+) -> None:
+    plan = _make_plan()
+    env = _make_env()
+    result = _make_result(plan=plan)
+    await cache.extract_and_save(plan, env, result)
+
+    assert await cache.prune(max_age_days=0) == 1
+    await cache.extract_and_save(plan, env, result)
+
+    stats = await asyncio.to_thread(cache.stats)
+    assert stats["total_entries"] == 1
+
+
 # ======================================================================
 # 13. Invalidate
 # ======================================================================
@@ -635,15 +780,40 @@ async def test_invalidate_reconstructed_plan_uses_stored_metadata(
     assert await cache.lookup(plan, env) is None
 
 
+@pytest.mark.asyncio
+async def test_reconstructed_invalidation_keeps_other_contexts(
+    cache_dir: Path,
+) -> None:
+    plan = _make_plan()
+    env = _make_env()
+    other_env = EnvironmentContext(
+        safety_tier=SafetyTier.INDUSTRIAL,
+        temperature_celsius=35.0,
+    )
+    cache_a = DecisionMemoryCache(memory_dir=cache_dir, namespace="config-a")
+    cache_b = DecisionMemoryCache(memory_dir=cache_dir, namespace="config-b")
+    await cache_a.extract_and_save(plan, env, _make_result(plan=plan))
+    await cache_a.extract_and_save(plan, other_env, _make_result(plan=plan))
+    await cache_b.extract_and_save(plan, env, _make_result(plan=plan))
+
+    reconstructed = plan.model_copy(deep=True)
+    reconstructed.steps[0].description = "(reconstructed for invalidation)"
+
+    assert await cache_a.invalidate(reconstructed, env) is True
+    assert await cache_a.lookup(plan, env) is None
+    assert await cache_a.lookup(plan, other_env) is not None
+    assert await cache_b.lookup(plan, env) is not None
+
+
 # ======================================================================
 # 14. Schema v1 backward compatibility
 # ======================================================================
 
 
 @pytest.mark.asyncio
-async def test_v1_entry_loads_but_misses_v3_key(cache_dir: Path) -> None:
+async def test_v1_entry_loads_but_misses_v4_key(cache_dir: Path) -> None:
     """A v1 entry (no instruction_key, no reagent_quantities) can be
-    deserialised, but won't match a v3 plan-level key because v3 keys
+    deserialised, but won't match a v4 plan-level key because v4 keys
     include all supported structured inputs.  Stale v1 entries expire
     naturally via TTL."""
     v1_data = {
@@ -675,11 +845,11 @@ async def test_v1_entry_loads_but_misses_v3_key(cache_dir: Path) -> None:
     assert entry.instruction_key == ""
     assert entry.reagent_quantities == []
 
-    # But a v3 plan-level lookup produces a different key.
+    # But a v4 plan-level lookup produces a different key.
     plan = _make_plan(reagent_names=["salicylic acid"], reagent_quantities=["10 g"])
     env = _make_env()
     cached = await cache.lookup(plan, env)
-    assert cached is None, "v1 entries should not match v3 keys"
+    assert cached is None, "v1 entries should not match v4 keys"
 
 
 @pytest.mark.asyncio

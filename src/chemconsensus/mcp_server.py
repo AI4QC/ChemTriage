@@ -362,6 +362,10 @@ async def decision_cache_invalidate(
     reagent_quantities: list[str],
     objective: str = "",
     safety_tier: str = "industrial",
+    budget_usd: float | None = None,
+    humidity_percent: float | None = None,
+    temperature_celsius: float | None = None,
+    fume_hood_operational: bool | None = None,
 ) -> str:
     """Invalidate (remove) a specific cached committee decision.
 
@@ -374,6 +378,10 @@ async def decision_cache_invalidate(
         reagent_quantities: List of corresponding quantities (e.g. ["10 g", "5 mL"]).
         objective: Synthesis objective text.
         safety_tier: Safety tier used ("industrial", "academic", "research").
+        budget_usd: Laboratory budget used for the cached review.
+        humidity_percent: Relative humidity used for the cached review.
+        temperature_celsius: Room temperature used for the cached review.
+        fume_hood_operational: Fume hood state used for the cached review.
     """
     import json as _json
     from chemconsensus.consensus.decision_memory import (
@@ -405,7 +413,23 @@ async def decision_cache_invalidate(
         steps=[SynthesisStep(step_number=1, description="(reconstructed for invalidation)", reagents=reagents)],
         all_reagents=reagents,
     )
-    env = EnvironmentContext(safety_tier=SafetyTier(safety_tier))
+    if budget_usd is None:
+        budget_usd = config.lab_budget
+    if humidity_percent is None:
+        humidity_percent = config.lab_humidity
+    if temperature_celsius is None:
+        temperature_celsius = config.lab_temperature
+    if fume_hood_operational is None:
+        fume_hood_operational = config.fume_hood_operational
+
+    env = EnvironmentContext(
+        budget_usd=budget_usd,
+        humidity_percent=humidity_percent,
+        temperature_celsius=temperature_celsius,
+        fume_hood_status="operational" if fume_hood_operational else "broken",
+        glovebox_available=config.glovebox_operational,
+        safety_tier=SafetyTier(safety_tier),
+    )
 
     found = await cache.invalidate(plan, env)
     return _json.dumps(

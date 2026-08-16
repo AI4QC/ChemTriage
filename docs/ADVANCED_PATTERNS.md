@@ -91,13 +91,13 @@ Incrementally compacts large tool outputs between consensus rounds. Unlike full 
 #### 2.4 Decision Memory Cache
 
 **Module**: `consensus/decision_memory.py`
-**Config**: `DECISION_MEMORY_ENABLED` (default: false), `DECISION_MEMORY_TTL_DAYS` (default: 30)
+**Config**: `DECISION_MEMORY_ENABLED` (default: true), `DECISION_MEMORY_TTL_DAYS` (default: 30)
 
-Opt-in replay for an unchanged review context. Two-level SHA-256 keying:
-- **Instruction key**: normalized instruction + full environment + decision configuration
+Replay for an unchanged review context. Two-level SHA-256 keying:
+- **Instruction key**: exact instruction + full environment + decision configuration
 - **Plan key**: full structured plan + full environment + decision configuration
 
-Trace-only fields and credentials do not affect keys. Only `APPROVE`/`REJECT` are cached; `ESCALATE` is never cached. TTL is enforced.
+Credentials do not affect keys. Only `APPROVE`/`REJECT` are cached; `ESCALATE` is never cached. TTL is enforced.
 
 ---
 
@@ -325,7 +325,7 @@ ChemConsensus 集成了 17 项生产级架构模式，分为六大类别。每�
 #### 2.4 决策记忆缓存
 
 **模块**: `consensus/decision_memory.py`
-**配置**: `DECISION_MEMORY_ENABLED`（默认关闭）、`DECISION_MEMORY_TTL_DAYS`（默认30天）
+**配置**: `DECISION_MEMORY_ENABLED`（默认开启）、`DECISION_MEMORY_TTL_DAYS`（默认30天）
 
 只有完整审查上下文不变时才重放。指令键和方案键都包含完整环境与决策配置；仅缓存 APPROVE/REJECT。
 

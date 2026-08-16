@@ -202,7 +202,7 @@ class ConsensusProtocol:
     def _refresh_decision_memory_context(self) -> None:
         """Apply mutable run configuration before each cache lookup."""
         self.decision_memory.enabled = bool(
-            getattr(self.config, "decision_memory_enabled", False)
+            getattr(self.config, "decision_memory_enabled", True)
         )
         self.decision_memory.ttl_days = int(
             getattr(self.config, "decision_memory_ttl_days", 30)
