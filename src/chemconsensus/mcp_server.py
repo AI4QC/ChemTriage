@@ -339,13 +339,17 @@ async def decision_cache_stats() -> str:
     cache effectiveness and determining when to prune.
     """
     import json as _json
-    from chemconsensus.consensus.decision_memory import DecisionMemoryCache
+    from chemconsensus.consensus.decision_memory import (
+        DecisionMemoryCache,
+        cache_namespace_from_config,
+    )
 
     config = Config()
     cache = DecisionMemoryCache(
         memory_dir=config.decision_memory_dir,
         enabled=config.decision_memory_enabled,
         ttl_days=config.decision_memory_ttl_days,
+        namespace=cache_namespace_from_config(config),
     )
     stats = cache.stats()
     return _json.dumps(stats, ensure_ascii=False, indent=2)
@@ -372,7 +376,10 @@ async def decision_cache_invalidate(
         safety_tier: Safety tier used ("industrial", "academic", "research").
     """
     import json as _json
-    from chemconsensus.consensus.decision_memory import DecisionMemoryCache
+    from chemconsensus.consensus.decision_memory import (
+        DecisionMemoryCache,
+        cache_namespace_from_config,
+    )
     from chemconsensus.models.schemas import (
         Reagent,
         SafetyTier,
@@ -385,6 +392,7 @@ async def decision_cache_invalidate(
         memory_dir=config.decision_memory_dir,
         enabled=config.decision_memory_enabled,
         ttl_days=config.decision_memory_ttl_days,
+        namespace=cache_namespace_from_config(config),
     )
 
     reagents = [
@@ -422,13 +430,17 @@ async def decision_cache_prune(max_age_days: int | None = None) -> str:
         max_age_days: Remove entries older than this many days. Defaults to config TTL.
     """
     import json as _json
-    from chemconsensus.consensus.decision_memory import DecisionMemoryCache
+    from chemconsensus.consensus.decision_memory import (
+        DecisionMemoryCache,
+        cache_namespace_from_config,
+    )
 
     config = Config()
     cache = DecisionMemoryCache(
         memory_dir=config.decision_memory_dir,
         enabled=config.decision_memory_enabled,
         ttl_days=config.decision_memory_ttl_days,
+        namespace=cache_namespace_from_config(config),
     )
     removed = await cache.prune(max_age_days=max_age_days)
     stats = cache.stats()

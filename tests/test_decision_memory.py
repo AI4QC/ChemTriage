@@ -1,4 +1,4 @@
-"""Tests for DecisionMemoryCache v2 — comprehensive coverage.
+"""Tests for DecisionMemoryCache v3 — focused cache-contract coverage.
 
 Run with:  pytest tests/test_decision_memory.py -v
 """
@@ -9,6 +9,8 @@ import asyncio
 import json
 import time
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 
@@ -16,7 +18,10 @@ from chemconsensus.consensus.decision_memory import (
     DecisionMemoryCache,
     DecisionMemory,
     _CACHEABLE_DECISIONS,
+    cache_namespace_from_config,
 )
+from chemconsensus.consensus.protocol import ConsensusProtocol
+from chemconsensus.config import Config
 from chemconsensus.models.schemas import (
     ConsensusDecision,
     ConsensusResult,
@@ -29,6 +34,7 @@ from chemconsensus.models.schemas import (
     SynthesisPlan,
     SynthesisStep,
 )
+from chemconsensus.tools.semantic_cache import SemanticCache
 
 
 # ======================================================================
@@ -311,6 +317,109 @@ def test_instruction_key_namespaced() -> None:
     assert plan_key != instr_key
 
 
+def test_plan_key_covers_steps_equipment_and_full_objective() -> None:
+    """Executable plan changes must never reuse an earlier decision."""
+    env = _make_env()
+    original = _make_plan(objective="A" * 80)
+
+    changed_step = original.model_copy(deep=True)
+    changed_step.steps[0].description = "Add slowly under cooling"
+
+    changed_equipment = original.model_copy(deep=True)
+    changed_equipment.all_equipment = ["pressure reactor"]
+
+    changed_objective_suffix = original.model_copy(deep=True)
+    changed_objective_suffix.objective = "A" * 79 + "B"
+
+    original_key = DecisionMemoryCache.plan_cache_key(original, env)
+    assert DecisionMemoryCache.plan_cache_key(changed_step, env) != original_key
+    assert DecisionMemoryCache.plan_cache_key(changed_equipment, env) != original_key
+    assert DecisionMemoryCache.plan_cache_key(changed_objective_suffix, env) != original_key
+
+
+def test_environment_and_workflow_change_both_cache_levels() -> None:
+    """Supported environment/routing inputs affect plan and instruction keys."""
+    plan = _make_plan()
+    original = EnvironmentContext(
+        temperature_celsius=22.0,
+        pressure_bar=1.0,
+        workflow_mode="assessment_only",
+        scenario_conditions={"maximum_pressure_bar": 2.0},
+    )
+    changed_pressure = original.model_copy(update={"pressure_bar": 2.0})
+    changed_workflow = original.model_copy(update={"workflow_mode": "revision_test"})
+
+    for changed in (changed_pressure, changed_workflow):
+        assert (
+            DecisionMemoryCache.plan_cache_key(plan, changed)
+            != DecisionMemoryCache.plan_cache_key(plan, original)
+        )
+        assert (
+            DecisionMemoryCache.instruction_cache_key("assess", changed)
+            != DecisionMemoryCache.instruction_cache_key("assess", original)
+        )
+
+
+def test_credentials_and_trace_text_do_not_change_keys() -> None:
+    """Authentication and generation traces are not decision inputs."""
+    env_a = EnvironmentContext(credential_token="token-a")
+    env_b = EnvironmentContext(credential_token="token-b")
+    plan_a = _make_plan()
+    plan_b = plan_a.model_copy(update={"reasoning": "different trace", "raw_response": "raw"})
+
+    assert (
+        DecisionMemoryCache.plan_cache_key(plan_a, env_a)
+        == DecisionMemoryCache.plan_cache_key(plan_b, env_b)
+    )
+    assert (
+        DecisionMemoryCache.instruction_cache_key("assess", env_a)
+        == DecisionMemoryCache.instruction_cache_key("assess", env_b)
+    )
+
+
+def test_model_config_changes_namespace_but_credentials_do_not() -> None:
+    original = SimpleNamespace(
+        planner_model="model-a",
+        planner_temperature=0.2,
+        physics_engine={"limit": 10},
+        api_key="secret-a",
+        decision_memory_enabled=True,
+    )
+    changed_model = SimpleNamespace(**vars(original))
+    changed_model.planner_model = "model-b"
+    changed_credential = SimpleNamespace(**vars(original))
+    changed_credential.api_key = "secret-b"
+    changed_credential.decision_memory_enabled = False
+
+    assert cache_namespace_from_config(changed_model) != cache_namespace_from_config(original)
+    assert (
+        cache_namespace_from_config(changed_credential)
+        == cache_namespace_from_config(original)
+    )
+
+
+def test_semantic_cache_uses_complete_review_context() -> None:
+    cache = SemanticCache()
+    plan = _make_plan(reagent_quantities=["10 mL", "10 mL"])
+    env = EnvironmentContext(pressure_bar=1.0)
+    original_key = cache._generate_key(plan, env, namespace="config-a")
+
+    changed_step = plan.model_copy(deep=True)
+    changed_step.steps[0].temperature = "80 C"
+    changed_quantity = plan.model_copy(deep=True)
+    changed_quantity.all_reagents[0].quantity = "10 L"
+    changed_environment = env.model_copy(update={"pressure_bar": 3.0})
+
+    assert cache._generate_key(changed_step, env, "config-a") != original_key
+    assert cache._generate_key(changed_quantity, env, "config-a") != original_key
+    assert cache._generate_key(plan, changed_environment, "config-a") != original_key
+    assert cache._generate_key(plan, env, "config-b") != original_key
+
+
+def test_decision_memory_disabled_by_default() -> None:
+    assert Config.__dataclass_fields__["decision_memory_enabled"].default is False
+
+
 # ======================================================================
 # 7. Session-level double-extract guard
 # ======================================================================
@@ -504,17 +613,39 @@ async def test_invalidate_nonexistent(cache: DecisionMemoryCache) -> None:
     assert found is False
 
 
+@pytest.mark.asyncio
+async def test_invalidate_reconstructed_plan_uses_stored_metadata(
+    cache: DecisionMemoryCache,
+) -> None:
+    """The public MCP invalidation shape need not reproduce every plan step."""
+    plan = _make_plan()
+    env = _make_env()
+    await cache.extract_and_save(plan, env, _make_result(plan=plan))
+
+    reconstructed = plan.model_copy(deep=True)
+    reconstructed.steps = [
+        SynthesisStep(
+            step_number=1,
+            description="(reconstructed for invalidation)",
+            reagents=reconstructed.all_reagents,
+        )
+    ]
+
+    assert await cache.invalidate(reconstructed, env) is True
+    assert await cache.lookup(plan, env) is None
+
+
 # ======================================================================
 # 14. Schema v1 backward compatibility
 # ======================================================================
 
 
 @pytest.mark.asyncio
-async def test_v1_entry_loads_but_misses_v2_key(cache_dir: Path) -> None:
+async def test_v1_entry_loads_but_misses_v3_key(cache_dir: Path) -> None:
     """A v1 entry (no instruction_key, no reagent_quantities) can be
-    deserialised, but won't match a v2 plan-level key because v2 keys
-    include quantities.  This is the safe behaviour — stale v1 entries
-    expire naturally via TTL."""
+    deserialised, but won't match a v3 plan-level key because v3 keys
+    include all supported structured inputs.  Stale v1 entries expire
+    naturally via TTL."""
     v1_data = {
         "key": "legacy_v1_key_abc123",
         "decision": "approve",
@@ -544,8 +675,44 @@ async def test_v1_entry_loads_but_misses_v2_key(cache_dir: Path) -> None:
     assert entry.instruction_key == ""
     assert entry.reagent_quantities == []
 
-    # But a v2 plan-level lookup produces a different key (includes quantities)
+    # But a v3 plan-level lookup produces a different key.
     plan = _make_plan(reagent_names=["salicylic acid"], reagent_quantities=["10 g"])
     env = _make_env()
     cached = await cache.lookup(plan, env)
-    assert cached is None, "v1 entries should not match v2 keys (quantity mismatch)"
+    assert cached is None, "v1 entries should not match v3 keys"
+
+
+@pytest.mark.asyncio
+async def test_evaluate_plan_finishes_cache_save_before_return() -> None:
+    """Short-lived asyncio.run callers must not lose the cache write."""
+    plan = _make_plan()
+    env = _make_env()
+    result = _make_result(plan=plan)
+
+    protocol = object.__new__(ConsensusProtocol)
+    protocol.demo_mode = False
+    protocol.config = SimpleNamespace(
+        lab_humidity=45.0,
+        lab_temperature=25.0,
+        lab_budget=1000.0,
+        decision_memory_enabled=True,
+        decision_memory_ttl_days=30,
+        planner_model="test-model",
+    )
+    protocol.decision_memory = SimpleNamespace(
+        enabled=True,
+        ttl_days=30,
+        namespace="",
+        lookup=AsyncMock(return_value=None),
+        extract_and_save=AsyncMock(),
+    )
+    protocol.evaluation_engine = SimpleNamespace(
+        evaluate=AsyncMock(return_value=result),
+    )
+
+    observed = await protocol.evaluate_plan(plan, env)
+
+    assert observed is result
+    protocol.decision_memory.extract_and_save.assert_awaited_once_with(
+        plan, env, result,
+    )

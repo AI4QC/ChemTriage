@@ -25,6 +25,7 @@ class ProtocolServices(Protocol):
     finance_manager: Any
     simulator: Any
     reagent_cache: Any
+    decision_memory: Any
 
     async def log(self, message: str, style: str = "bold", event_type: str | None = None, payload: dict[str, Any] | None = None) -> None: ...
     def _mock_plan(self, instruction: str) -> Any: ...

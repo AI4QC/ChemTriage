@@ -9,19 +9,19 @@ Architecture
 Two-level keying — both stored on every cache entry so that lookups can
 be served from either path:
 
-1. **Instruction key** — ``SHA-256(instruction_text ‖ safety_tier)``.
-   Catches exact-duplicate natural-language requests.  This is checked
-   first in ``arun()`` (the most common entry point).
+1. **Instruction key** — ``SHA-256(instruction_text ‖ full environment ‖
+   decision configuration)``.  Catches exact-duplicate natural-language
+   requests under the same review conditions.  This is checked first in
+   ``arun()`` (the most common entry point).
 
-2. **Plan key** — ``SHA-256(reagent_name:quantity pairs ‖ safety_tier ‖
-   objective_prefix)``.  Catches semantically-equivalent plans generated
-   from different instruction wordings.  This is checked in
-   ``evaluate_plan()`` and when the instruction is already a SynthesisPlan.
+2. **Plan key** — ``SHA-256(full structured plan ‖ full environment ‖
+   decision configuration)``.  This is checked in ``evaluate_plan()`` and
+   when the instruction is already a SynthesisPlan.
 
 Safety guardrails
 -----------------
-- Reagent **quantities** are part of the plan key — so "10 mL" and "10 L"
-  produce different keys (prevents scale-up blindspot).
+- Every supported plan and environment field that can affect a review is part
+  of the key.  Trace-only fields and credentials are excluded.
 - Only ``APPROVE`` / ``REJECT`` are cached.  ``ESCALATE`` and
   ``ACTIVE_PROBE`` are never cached — they indicate uncertainty that must
   be re-evaluated.
@@ -51,8 +51,9 @@ import hashlib
 import json
 import logging
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields, is_dataclass
 from datetime import datetime, timezone
+from enum import Enum
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -72,13 +73,40 @@ logger = logging.getLogger(__name__)
 
 _DEFAULT_MEMORY_DIR = Path("memory") / "decisions"
 _DEFAULT_TTL_DAYS = 30
+_CACHE_KEY_VERSION = 3
 # Only cache terminal decisions — ESCALATE / ACTIVE_PROBE carry too much
 # uncertainty to replay safely.
 _CACHEABLE_DECISIONS = {"approve", "reject"}
 
+# These values either contain credentials or control cache persistence and
+# observability rather than the committee decision itself.
+_CONFIG_CACHE_IGNORED_FIELDS = {
+    "api_key",
+    "cost_tracking_enabled",
+    "cost_tracking_file",
+    "database_url",
+    "decision_memory_dir",
+    "decision_memory_enabled",
+    "decision_memory_ttl_days",
+    "live_dashboard_enabled",
+    "agent_summariser_enabled",
+    "agent_summariser_interval_s",
+    "memory_extraction_enabled",
+    "magic_docs_enabled",
+    "pushplus_token",
+    "pushplus_url",
+    "wechat_webhook_url",
+    "wecom_agentid",
+    "wecom_corpid",
+    "wecom_corpsecret",
+    "wecom_push_url",
+    "wecom_token_url",
+}
+_SENSITIVE_NAME_PARTS = ("credential", "password", "secret", "token", "webhook")
+
 
 # ---------------------------------------------------------------------------
-# Data model  (schema version 2)
+# Data model  (schema version 3)
 # ---------------------------------------------------------------------------
 
 
@@ -87,7 +115,9 @@ class DecisionMemory:
     """A single cached committee decision record.
 
     Stored as one JSON object per line in a monthly JSONL file.
-    Schema version 2 adds ``instruction_key`` and ``reagent_quantities``.
+    Schema version 3 uses full structured input keys and records the objective
+    needed for targeted invalidation.  Older entries still parse, but their
+    keys cannot match v3 lookups.
     """
 
     key: str
@@ -128,10 +158,13 @@ class DecisionMemory:
     rounds_taken: int
     """Number of debate rounds."""
 
+    objective: str = ""
+    """Plan objective retained for targeted manual invalidation."""
+
     created_at: float = field(default_factory=time.time)
     """Unix timestamp when this entry was written."""
 
-    version: int = 2
+    version: int = _CACHE_KEY_VERSION
     """Schema version for forward-compatible migration."""
 
     # -- helpers -----------------------------------------------------------
@@ -153,6 +186,7 @@ class DecisionMemory:
             "safety_tier": self.safety_tier,
             "overall_confidence": self.overall_confidence,
             "rounds_taken": self.rounds_taken,
+            "objective": self.objective,
             "created_at": self.created_at,
             "version": self.version,
         }
@@ -173,6 +207,7 @@ class DecisionMemory:
             safety_tier=data.get("safety_tier", "industrial"),
             overall_confidence=data.get("overall_confidence", 1.0),
             rounds_taken=data.get("rounds_taken", 0),
+            objective=data.get("objective", ""),
             created_at=data.get("created_at", 0.0),
             version=data.get("version", 1),
         )
@@ -187,6 +222,91 @@ def _tier_str(environment: "EnvironmentContext") -> str:
     """Normalise the safety tier to a plain string."""
     tier = getattr(environment, "safety_tier", "industrial")
     return tier.value if hasattr(tier, "value") else str(tier)
+
+
+def _is_sensitive_name(name: str) -> bool:
+    lowered = name.lower()
+    return lowered == "api_key" or any(part in lowered for part in _SENSITIVE_NAME_PARTS)
+
+
+def _cache_json_value(value: Any) -> Any:
+    """Convert supported configuration values to deterministic JSON data."""
+    if value is None or isinstance(value, (bool, int, float, str)):
+        return value
+    if isinstance(value, Enum):
+        return value.value
+    if isinstance(value, Path):
+        return str(value)
+    if hasattr(value, "model_dump"):
+        return _cache_json_value(value.model_dump(mode="python"))
+    if is_dataclass(value) and not isinstance(value, type):
+        return {
+            item.name: _cache_json_value(getattr(value, item.name))
+            for item in fields(value)
+            if item.name not in _CONFIG_CACHE_IGNORED_FIELDS
+            and not _is_sensitive_name(item.name)
+        }
+    if isinstance(value, dict):
+        return {
+            str(key): _cache_json_value(item)
+            for key, item in sorted(value.items(), key=lambda pair: str(pair[0]))
+            if str(key) not in _CONFIG_CACHE_IGNORED_FIELDS
+            and not _is_sensitive_name(str(key))
+        }
+    if isinstance(value, (list, tuple)):
+        return [_cache_json_value(item) for item in value]
+    if isinstance(value, (set, frozenset)):
+        converted = [_cache_json_value(item) for item in value]
+        return sorted(
+            converted,
+            key=lambda item: json.dumps(item, sort_keys=True, ensure_ascii=False),
+        )
+    if hasattr(value, "__dict__"):
+        return _cache_json_value(vars(value))
+    return str(value)
+
+
+def _stable_cache_key(kind: str, payload: Any, namespace: str = "") -> str:
+    raw = json.dumps(
+        {
+            "version": _CACHE_KEY_VERSION,
+            "kind": kind,
+            "namespace": namespace,
+            "payload": payload,
+        },
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def cache_namespace_from_config(config: Any) -> str:
+    """Return the decision-relevant configuration namespace for cache keys.
+
+    The digest changes when model, prompt, physics, routing, or experiment
+    settings change.  Credentials and persistence/observability settings are
+    intentionally omitted.
+    """
+    return _stable_cache_key("configuration", _cache_json_value(config))
+
+
+def _environment_cache_payload(environment: "EnvironmentContext") -> dict[str, Any]:
+    payload = environment.model_dump(mode="json", exclude={"credential_token"})
+    # These orchestration fields are intentionally excluded from model prompts,
+    # but they still change which workflow performs the review.
+    payload["workflow_mode"] = getattr(environment, "workflow_mode", None)
+    payload["dataset_category"] = getattr(environment, "dataset_category", None)
+    payload["internal_routing_tags"] = sorted(
+        getattr(environment, "internal_routing_tags", []) or []
+    )
+    return payload
+
+
+def _plan_cache_payload(plan: "SynthesisPlan") -> dict[str, Any]:
+    # reasoning/raw_response are traces of how a plan was produced, not inputs
+    # to the committee decision.  Every executable plan field remains.
+    return plan.model_dump(mode="json", exclude={"reasoning", "raw_response"})
 
 
 class DecisionMemoryCache:
@@ -227,10 +347,12 @@ class DecisionMemoryCache:
         memory_dir: Path | str | None = None,
         ttl_days: int = _DEFAULT_TTL_DAYS,
         enabled: bool = True,
+        namespace: str = "",
     ) -> None:
         self.memory_dir = Path(memory_dir or _DEFAULT_MEMORY_DIR)
         self.ttl_days = ttl_days
         self.enabled = enabled
+        self.namespace = namespace
 
         # asyncio.Lock — serialises both writes and the initial index build
         self._lock = asyncio.Lock()
@@ -253,35 +375,33 @@ class DecisionMemoryCache:
     def plan_cache_key(
         plan: "SynthesisPlan",
         environment: "EnvironmentContext",
+        namespace: str = "",
     ) -> str:
-        """Plan-level key: SHA-256 of sorted reagent *name:quantity* pairs,
-        safety tier, and objective prefix.
-
-        Including quantities is safety-critical — it prevents a cached
-        ``APPROVE`` for a 10 mL preparation from being served for 10 L.
-        """
-        reagent_tokens = sorted(
-            f"{r.name.lower().strip()}:{(r.quantity or '').lower().strip()}"
-            for r in (plan.all_reagents or [])
+        """Plan-level key for all supported structured review inputs."""
+        return _stable_cache_key(
+            "plan",
+            {
+                "plan": _plan_cache_payload(plan),
+                "environment": _environment_cache_payload(environment),
+            },
+            namespace,
         )
-        tier = _tier_str(environment)
-        objective = (getattr(plan, "objective", "") or "")[:64].lower()
-        raw = f"PLAN|{'|'.join(reagent_tokens)}|{tier}|{objective}"
-        return hashlib.sha256(raw.encode()).hexdigest()
 
     @staticmethod
     def instruction_cache_key(
         instruction: str,
         environment: "EnvironmentContext",
+        namespace: str = "",
     ) -> str:
-        """Instruction-level key: SHA-256 of the raw instruction text
-        (normalised) and safety tier.
-
-        The ``INSTR|`` prefix prevents collisions with plan keys.
-        """
-        tier = _tier_str(environment)
-        raw = f"INSTR|{instruction.strip().lower()}|{tier}"
-        return hashlib.sha256(raw.encode()).hexdigest()
+        """Instruction-level key for text plus supported review inputs."""
+        return _stable_cache_key(
+            "instruction",
+            {
+                "instruction": instruction.strip().lower(),
+                "environment": _environment_cache_payload(environment),
+            },
+            namespace,
+        )
 
     # Backward-compatible alias — tests / external callers that used the old
     # single-key ``cache_key`` keep working.
@@ -290,7 +410,7 @@ class DecisionMemoryCache:
         plan: "SynthesisPlan",
         environment: "EnvironmentContext",
     ) -> str:  # pragma: no cover
-        return self.plan_cache_key(plan, environment)
+        return self.plan_cache_key(plan, environment, self.namespace)
 
     # ==================================================================
     # In-memory index  (lazy, double-checked locking)
@@ -340,7 +460,7 @@ class DecisionMemoryCache:
         """Plan-level lookup.  Returns ``None`` on miss / expiry / error."""
         if not self.enabled:
             return None
-        key = self.plan_cache_key(plan, environment)
+        key = self.plan_cache_key(plan, environment, self.namespace)
         return await self._lookup_by_key(key)
 
     async def lookup_by_instruction(
@@ -351,7 +471,7 @@ class DecisionMemoryCache:
         """Instruction-level lookup.  Returns ``None`` on miss / expiry / error."""
         if not self.enabled:
             return None
-        key = self.instruction_cache_key(instruction, environment)
+        key = self.instruction_cache_key(instruction, environment, self.namespace)
         return await self._lookup_by_key(key)
 
     async def _lookup_by_key(self, key: str) -> "ConsensusResult | None":
@@ -418,9 +538,11 @@ class DecisionMemoryCache:
             )
             return
 
-        plan_key = self.plan_cache_key(plan, environment)
+        plan_key = self.plan_cache_key(plan, environment, self.namespace)
         instr_key = (
-            self.instruction_cache_key(instruction_text, environment)
+            self.instruction_cache_key(
+                instruction_text, environment, self.namespace,
+            )
             if instruction_text
             else ""
         )
@@ -553,48 +675,75 @@ class DecisionMemoryCache:
         plan: "SynthesisPlan",
         environment: "EnvironmentContext",
     ) -> bool:
-        """Remove a specific entry by its plan-level key.
+        """Remove entries matching a plan and environment.
 
-        Returns ``True`` if an entry was found and removed.
+        Exact-key removal is followed by stored plan metadata so the MCP
+        invalidation API can reconstruct a plan without knowing every step.
+        Returns ``True`` if one or more entries were removed.
         """
-        key = self.plan_cache_key(plan, environment)
-        found = await asyncio.to_thread(self._remove_key_sync, key)
+        key = self.plan_cache_key(plan, environment, self.namespace)
+        found = await asyncio.to_thread(
+            self._remove_plan_sync, key, plan, environment,
+        )
         if found:
             async with self._lock:
-                if self._index and key in self._index:
-                    entry = self._index.pop(key, None)
-                    if entry and entry.instruction_key and entry.instruction_key in self._index:
-                        self._index.pop(entry.instruction_key, None)
-            self._saved_this_session.discard(key)
+                if self._index is not None:
+                    self._index = await asyncio.to_thread(self._build_index)
+            self._saved_this_session.clear()
         return found
 
-    def _remove_key_sync(self, key: str) -> bool:
+    def _remove_plan_sync(
+        self,
+        key: str,
+        plan: "SynthesisPlan",
+        environment: "EnvironmentContext",
+    ) -> bool:
         found = False
+        expected_title = (getattr(plan, "title", "") or "").strip().lower()
+        expected_objective = (getattr(plan, "objective", "") or "").strip().lower()
+        expected_quantities = sorted(
+            f"{r.name.lower().strip()}:{(r.quantity or '').lower().strip()}"
+            for r in (plan.all_reagents or [])
+        )
+        expected_tier = _tier_str(environment)
+
         for path in self._all_jsonl_files():
             try:
                 lines = path.read_text(encoding="utf-8").splitlines()
                 kept: list[str] = []
+                removed_from_file = False
                 for line in lines:
                     stripped = line.strip()
                     if not stripped:
                         continue
                     try:
                         data = json.loads(stripped)
-                        if data.get("key") == key:
+                        entry = DecisionMemory.from_dict(data)
+                        metadata_match = (
+                            entry.plan_title.strip().lower() == expected_title
+                            and entry.reagent_quantities == expected_quantities
+                            and entry.safety_tier == expected_tier
+                            and (
+                                not expected_objective
+                                or not entry.objective
+                                or entry.objective.strip().lower() == expected_objective
+                            )
+                        )
+                        if data.get("key") == key or metadata_match:
                             found = True
+                            removed_from_file = True
                             continue  # skip — removed
-                    except json.JSONDecodeError:
+                    except (json.JSONDecodeError, KeyError, TypeError, ValueError):
                         pass
                     kept.append(stripped)
-                if found:
+                if removed_from_file:
                     if kept:
                         path.write_text("\n".join(kept) + "\n", encoding="utf-8")
                     else:
                         path.unlink(missing_ok=True)
-                    return True
             except OSError:
                 continue
-        return False
+        return found
 
     # ==================================================================
     # Stats
@@ -718,6 +867,7 @@ class DecisionMemoryCache:
             safety_tier=_tier_str(environment),
             overall_confidence=result.overall_confidence,
             rounds_taken=result.rounds_taken,
+            objective=getattr(plan, "objective", "") or "",
         )
 
     @staticmethod

@@ -47,8 +47,18 @@ class SuccessState(BaseState):
 
         # Demo mode should not populate the semantic cache because its mock plans
         # are intentionally coarse and can alias unrelated incidents.
-        if not protocol_context.demo_mode and state_context.plan and state_context.decision_result:
-            cache_instance.set_result(state_context.plan, state_context.environment, state_context.decision_result)
+        if (
+            not protocol_context.demo_mode
+            and getattr(protocol_context.config, "decision_memory_enabled", False)
+            and state_context.plan
+            and state_context.decision_result
+        ):
+            cache_instance.set_result(
+                state_context.plan,
+                state_context.environment,
+                state_context.decision_result,
+                namespace=protocol_context.decision_memory.namespace,
+            )
 
         protocol_context._display_decision(state_context.decision_result.decision, state_context.decision_result.arbiter_reasoning)
 

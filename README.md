@@ -261,18 +261,18 @@ RAG 管道通过持久化 ChromaDB 向量数据库 (`data/chroma_db/`) 为代理
 
 ### Decision Memory Cache | 决策记忆缓存
 
-Deterministic, zero-dependency caching of committee conclusions using reagent-quantity-sensitive hashing. Eliminates redundant LLM inference for recurring plans.
+Opt-in, deterministic caching of committee conclusions using the complete structured plan, laboratory environment, and decision configuration. Eliminates redundant LLM inference only when those structured inputs are unchanged.
 
-确定性、零依赖的委员会结论缓存。使用试剂用量敏感哈希，消除重复方案的冗余 LLM 推理。
+显式开启的确定性委员会结论缓存。只有结构化方案、实验室环境和决策配置都未变化时，才会复用结论。
 
 | Level | Key Source | Coverage |
 |-------|-----------|----------|
-| **Instruction Key** | SHA-256(instruction + tier) | ~90% of calls |
-| **Plan Key** | SHA-256(reagent name:qty + tier + objective) | Semantically-equivalent plans |
+| **Instruction Key** | SHA-256(instruction + environment + decision config) | Exact repeated requests |
+| **Plan Key** | SHA-256(structured plan + environment + decision config) | Exact repeated review contexts |
 
-Safety: Only `APPROVE`/`REJECT` cached. `ESCALATE` never cached. 30-day TTL. Quantities are part of the hash — "10 mL" vs "10 L" produce different keys.
+Only `APPROVE`/`REJECT` are cached; `ESCALATE` is never cached. The cache is disabled by default, has a 30-day TTL when enabled, and changes key whenever supported decision inputs change.
 
-安全保障：仅缓存 `APPROVE`/`REJECT`。`ESCALATE` 永不缓存。30天 TTL。用量参与哈希——"10 mL" 与 "10 L" 产生不同键。
+仅缓存 `APPROVE`/`REJECT`，`ESCALATE` 永不缓存。缓存默认关闭；开启后 TTL 为 30 天，任何受支持的决策输入变化都会生成新键。
 
 ---
 
