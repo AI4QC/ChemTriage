@@ -15,6 +15,7 @@ All documents are bilingual (English / Chinese).
 ## Safety & Governance | 安全与治理
 
 - [Governance](GOVERNANCE.md) — Safety thresholds, YAML config, audit trails, "Absolute Zero" principle | 安全阈值、YAML配置、审计追踪、"绝对零度"原则
+- [Secret Handling](SECRET_HANDLING.md) — Credential policy, local hooks, CI scans, leak response | 凭据策略、本地钩子、CI扫描、泄漏响应
 - [MCP Integration](MCP_INTEGRATION.md) — Claude Desktop plugin interface | Claude Desktop 插件接口
 
 ## For Scientists | 面向科研人员
@@ -36,7 +37,7 @@ All documents are bilingual (English / Chinese).
 ## Testing & CI | 测试与持续集成
 
 - Testing & CI details are documented in [Architecture § 11](ARCHITECTURE.md#11-testing--ci) | 测试与CI详情见 [架构文档 § 11](ARCHITECTURE.md#11-测试与持续集成)
-- CI config: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) — 3 Python versions, dry-run, coverage, demo eval, supplier audit | 3个Python版本、干跑、覆盖率、演示评估、供应商审计
+- CI config: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) — secret scans, 3 Python versions, dry-run, coverage, demo eval, supplier audit | 密钥扫描、3个Python版本、干跑、覆盖率、演示评估、供应商审计
 - Integration tests: [`tests/integration/`](../tests/integration/) — E2E consensus cycle + RAG pipeline | 端到端共识循环 + RAG管道
 
 ## Development | 开发
