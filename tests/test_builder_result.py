@@ -6,7 +6,14 @@ from chemconsensus.consensus.builder import (
     build_consensus_result,
     normalize_behavior_for_decision,
 )
-from chemconsensus.models.schemas import ConsensusDecision, PhysicsConfidence, RiskLevel
+from chemconsensus.models.schemas import (
+    ActionDirective,
+    ActionTag,
+    ConsensusDecision,
+    ConsensusResult,
+    PhysicsConfidence,
+    RiskLevel,
+)
 
 
 def _make_state_context():
@@ -62,6 +69,43 @@ def test_build_consensus_result_coerces_model_dump_plan():
 
     assert result.final_plan is not None
     assert result.final_plan.title == "Plan-like"
+
+
+def test_build_consensus_result_preserves_arbiter_output_fields():
+    ctx = _make_state_context()
+    ctx.plan = {
+        "title": "Plan",
+        "objective": "Objective",
+        "steps": [],
+        "all_reagents": [],
+        "all_equipment": [],
+    }
+    action = ActionDirective(tag=ActionTag.VENT, target="hood")
+    arb_result = ConsensusResult(
+        decision=ConsensusDecision.REJECT,
+        rounds_taken=1,
+        recommended_actions=[action],
+        disagreement_points=["temperature margin"],
+        data_gaps=["calorimetry"],
+        estimated_cost_usd=0.25,
+        actual_cost_usd=0.31,
+        suggested_alternatives=["lower-temperature route"],
+    )
+
+    result = build_consensus_result(
+        decision=ConsensusDecision.REJECT,
+        reasoning="unsafe as written",
+        alert_msg="",
+        state_context=ctx,
+        arb_result=arb_result,
+    )
+
+    assert result.recommended_actions == [action]
+    assert result.disagreement_points == ["temperature margin"]
+    assert result.data_gaps == ["calorimetry"]
+    assert result.estimated_cost_usd == 0.25
+    assert result.actual_cost_usd == 0.31
+    assert result.suggested_alternatives == ["lower-temperature route"]
 
 
 @pytest.mark.parametrize(
