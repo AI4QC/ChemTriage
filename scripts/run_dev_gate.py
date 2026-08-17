@@ -76,6 +76,42 @@ def _run(command: list[str], *, dry_run: bool) -> None:
         raise SystemExit(f"command failed ({result.returncode}): {printable}")
 
 
+def _merge_score_reports(paths: list[Path], output: Path) -> None:
+    """Combine one pass's per-cohort reports into the whole development set.
+
+    The comparison tool treats one report as one repeat, and a repeat here is
+    all ten samples. Only the sample list and coverage are combined; the
+    per-cohort aggregates are left out rather than averaged across differing
+    strata, which would invent a number nobody computed.
+    """
+    samples: list[dict] = []
+    missing: list[str] = []
+    complete = True
+    for path in paths:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        samples.extend(report.get("samples", []))
+        coverage = report.get("coverage") or {}
+        missing.extend(coverage.get("missing_sample_ids") or [])
+        complete = complete and coverage.get("complete", True)
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(
+        json.dumps(
+            {
+                "merged_from": [str(path) for path in paths],
+                "coverage": {
+                    "scored": len(samples),
+                    "complete": complete,
+                    "missing_sample_ids": sorted(set(missing)),
+                },
+                "samples": samples,
+            },
+            ensure_ascii=False, indent=2,
+        ) + "\n",
+        encoding="utf-8",
+    )
+
+
 def _spend_usd(raw_dir: Path) -> float:
     """Money actually spent, from the per-call telemetry each sample recorded."""
     total = 0.0
@@ -161,36 +197,41 @@ def main() -> int:
                 if not args.dry_run:
                     spent += _spend_usd(raw_dir)
 
-            merged = pass_dir / "predictions.jsonl"
-            if not args.dry_run:
-                merged.write_text(
-                    "".join(path.read_text(encoding="utf-8") for path in prediction_files),
-                    encoding="utf-8",
-                )
-            else:
-                print(f"    $ cat {' '.join(str(p) for p in prediction_files)} > {merged}")
+            # Judge and score per cohort. Both tools load exactly one cohort's
+            # truth, so a merged two-cohort predictions file is unscoreable and
+            # would fail only after the run had already been paid for.
+            cohort_scores: list[Path] = []
+            for cohort, predictions in zip(DEV_SAMPLES_BY_COHORT, prediction_files):
+                judgments = pass_dir / f"{cohort}.judgments.jsonl"
+                _run([
+                    sys.executable, "scripts/judge_plan_benchmark_v1.py",
+                    "--task", TASK,
+                    "--cohort", cohort,
+                    "--predictions", str(predictions),
+                    "--output", str(judgments),
+                    "--raw-dir", str(pass_dir / f"{cohort}_judge_raw"),
+                    "--env-file", str(judge_env),
+                    # Explicit: the judge otherwise defaults to the condition's
+                    # own arbiter model, changing the grader per condition.
+                    "--model", args.judge_model,
+                ], dry_run=args.dry_run)
 
-            judgments = pass_dir / "judgments.jsonl"
-            _run([
-                sys.executable, "scripts/judge_plan_benchmark_v1.py",
-                "--task", TASK,
-                "--predictions", str(merged),
-                "--output", str(judgments),
-                "--raw-dir", str(pass_dir / "judge_raw"),
-                "--env-file", str(judge_env),
-                # Explicit: the judge otherwise defaults to the condition's own
-                # arbiter model, which would change the grader per condition.
-                "--model", args.judge_model,
-            ], dry_run=args.dry_run)
+                cohort_score = pass_dir / f"{cohort}.score.json"
+                _run([
+                    sys.executable, "scripts/score_plan_benchmark_v1.py",
+                    "--task", TASK,
+                    "--cohort", cohort,
+                    "--judgments", str(judgments),
+                    "--predictions", str(predictions),
+                    "--output", str(cohort_score),
+                ], dry_run=args.dry_run)
+                cohort_scores.append(cohort_score)
 
             score = pass_dir / "score.json"
-            _run([
-                sys.executable, "scripts/score_plan_benchmark_v1.py",
-                "--task", TASK,
-                "--judgments", str(judgments),
-                "--predictions", str(merged),
-                "--output", str(score),
-            ], dry_run=args.dry_run)
+            if args.dry_run:
+                print(f"    # merge {len(cohort_scores)} cohort reports -> {score}")
+            else:
+                _merge_score_reports(cohort_scores, score)
             score_reports.append((condition, score))
 
             if not args.dry_run:

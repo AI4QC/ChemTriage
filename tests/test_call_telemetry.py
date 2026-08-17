@@ -179,3 +179,67 @@ async def test_gateway_failure_is_recorded_before_the_adapter_fallback() -> None
     assert routes == ["litellm", "adapter-native"]
     assert "gateway down" in client.call_records[0]["error"]
     assert client.call_records[1]["error"] is None
+
+
+@pytest.mark.asyncio
+async def test_adapter_route_does_not_claim_the_requested_model() -> None:
+    """Adapters never report a model, so the binding stays unverified.
+
+    Claiming the requested one made `model_matches_request` always True on this
+    route, leaving the validity gate blind to every call that took it.
+    """
+    import litellm
+
+    client = _client("fire_safety")
+
+    with (
+        patch.object(litellm, "acompletion", new=AsyncMock(side_effect=RuntimeError("down"))),
+        patch.object(
+            client.adapters[LLMProvider.OPENAI], "acall",
+            new=AsyncMock(return_value={
+                "content": "{}", "prompt_tokens": 1,
+                "completion_tokens": 2, "cost_usd": 0.0,
+            }),
+        ),
+    ):
+        await client.acall(
+            system_prompt="s", user_message="u",
+            model="gpt-test-sol", provider=LLMProvider.OPENAI, temperature=0.0,
+        )
+
+    adapter_record = client.call_records[-1]
+    assert adapter_record["route"] == "adapter-native"
+    assert adapter_record["actual_model"] is None
+    assert adapter_record["model_matches_request"] is None
+
+
+@pytest.mark.asyncio
+async def test_adapter_route_also_drops_neutral_top_p() -> None:
+    """The GPT-5.6 family rejects top_p; a gateway blip must not hit that."""
+    import litellm
+
+    client = _client("fire_safety")
+    adapter_call = AsyncMock(return_value={
+        "content": "{}", "prompt_tokens": 1, "completion_tokens": 1, "cost_usd": 0.0,
+    })
+
+    with (
+        patch.object(litellm, "acompletion", new=AsyncMock(side_effect=RuntimeError("down"))),
+        patch.object(client.adapters[LLMProvider.OPENAI], "acall", new=adapter_call),
+    ):
+        await client.acall(
+            system_prompt="s", user_message="u", model="gpt-test-sol",
+            provider=LLMProvider.OPENAI, temperature=0.0, top_p=1.0,
+        )
+
+    assert adapter_call.await_args.kwargs["top_p"] is None
+
+
+@pytest.mark.asyncio
+async def test_a_callable_agent_key_is_resolved_per_call() -> None:
+    role = {"value": "fire_safety"}
+    client = LLMClient(Config(api_key="k"), agent_key=lambda: role["value"])
+
+    assert client.agent_key == "fire_safety"
+    role["value"] = "fire_safety_homogeneous_2"
+    assert client.agent_key == "fire_safety_homogeneous_2"

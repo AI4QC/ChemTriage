@@ -233,12 +233,30 @@ def _assert_no_tier_homogenisation(environment: EnvironmentContext) -> None:
         )
 
 
-def _collect_call_records(usage_client: Any) -> list[dict[str, Any]]:
-    """Per-call model telemetry from every agent that owns an LLM client."""
+def _call_record_offsets(usage_client: Any) -> dict[int, int]:
+    """How many calls each agent had logged before a sample starts.
+
+    Agents are constructed once and reused for the whole batch, and
+    ``call_records`` only ever grows, so a sample must read its own slice.
+    Without this every sample inherits all earlier samples' calls, inflating
+    cost and re-reporting one early binding violation on every later sample.
+    """
+    offsets: dict[int, int] = {}
+    for agent in _usage_agents(usage_client):
+        client = getattr(agent, "_llm", agent)
+        offsets[id(agent)] = len(getattr(client, "call_records", []) or [])
+    return offsets
+
+
+def _collect_call_records(
+    usage_client: Any, offsets: dict[int, int] | None = None,
+) -> list[dict[str, Any]]:
+    """Per-call model telemetry logged since ``offsets`` were taken."""
     records: list[dict[str, Any]] = []
     for agent in _usage_agents(usage_client):
         client = getattr(agent, "_llm", agent)
-        records.extend(list(getattr(client, "call_records", []) or []))
+        start = (offsets or {}).get(id(agent), 0)
+        records.extend(list(getattr(client, "call_records", []) or [])[start:])
     return records
 
 
@@ -531,6 +549,7 @@ async def execute(args: argparse.Namespace) -> int:
             started = time.perf_counter()
             usage_client = baseline if baseline is not None else protocol
             usage_before = _usage_snapshot(usage_client)
+            call_offsets = _call_record_offsets(usage_client)
             usage_metrics: dict[str, Any] = {}
             error = ""
             resumed = False
@@ -626,8 +645,9 @@ async def execute(args: argparse.Namespace) -> int:
                         "provider_status": "ok",
                     }
                 )
-                call_records = _collect_call_records(usage_client)
+                call_records = _collect_call_records(usage_client, call_offsets)
                 usage_metrics["calls"] = call_records
+                usage_metrics["condition"] = condition
                 usage_metrics["priced_cost_usd"] = round(sum(
                     estimate_usd(
                         str(item.get("actual_model") or item.get("requested_model") or ""),

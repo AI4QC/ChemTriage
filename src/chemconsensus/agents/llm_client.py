@@ -43,10 +43,10 @@ class LLMClient:
         self,
         config: Config,
         log_fn: Callable[..., None] | None = None,
-        agent_key: str = "unknown",
+        agent_key: "str | Callable[[], str]" = "unknown",
     ):
         self.config = config
-        self.agent_key = agent_key
+        self._agent_key = agent_key
         # One record per outbound call, so an experiment can show which model
         # actually answered for each role rather than which one was requested.
         self.call_records: list[dict[str, Any]] = []
@@ -239,7 +239,7 @@ class LLMClient:
             user_message=user_message,
             model=model,
             temperature=temperature,
-            top_p=top_p,
+            top_p=top_p if (top_p is not None and top_p != 1.0) else None,
             api_key=api_key,
             base_url=base_url,
             max_retries=max_retries,
@@ -249,7 +249,9 @@ class LLMClient:
         self._update_usage(model, resp_data["prompt_tokens"], resp_data["completion_tokens"], resp_data["cost_usd"])
         self._record_call(
             requested_model=model,
-            actual_model=resp_data.get("model") or model,
+            # Adapters do not report a model, so this stays unverified rather
+            # than being credited as a match.
+            actual_model=resp_data.get("model"),
             provider=provider,
             route="adapter-native",
             elapsed_s=time.perf_counter() - started,
@@ -302,6 +304,15 @@ class LLMClient:
         return resp_data["content"]
 
     # ------------------------------------------------------------------ internal
+
+    @property
+    def agent_key(self) -> str:
+        """The owner's current role, resolved late when a callable was given."""
+        return self._agent_key() if callable(self._agent_key) else str(self._agent_key)
+
+    @agent_key.setter
+    def agent_key(self, value: "str | Callable[[], str]") -> None:
+        self._agent_key = value
 
     @staticmethod
     def _bare_model_name(name: Any) -> str:

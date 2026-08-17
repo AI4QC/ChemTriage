@@ -71,6 +71,14 @@ class Run:
                 total += float(value)
         return round(total, 6)
 
+    def conditions_recorded(self) -> set[str]:
+        """Profile names stamped into the samples of this run."""
+        names: set[str] = set()
+        for item in self.report.get("samples", []):
+            recorded = (item.get("run_metrics") or {}).get("condition")
+            names.add(str((recorded or {}).get("profile")) if recorded else "<none>")
+        return names
+
     def binding_violations(self) -> list[dict[str, Any]]:
         found: list[dict[str, Any]] = []
         for item in self.report.get("samples", []):
@@ -234,6 +242,13 @@ def gate_a(conditions: dict[str, Condition]) -> dict[str, Any]:
                     f"{name}/{run.path.name}: {run.execution_failure_count} "
                     "execution failures"
                 )
+            recorded = run.conditions_recorded()
+            if recorded and recorded != {name}:
+                problems.append(
+                    f"{name}/{run.path.name}: samples were produced under "
+                    f"{sorted(recorded)}, not {name!r} — a run without --profile "
+                    "or under another condition cannot be compared here"
+                )
             coverage = run.report.get("coverage") or {}
             if coverage.get("complete") is False:
                 problems.append(
@@ -303,6 +318,13 @@ def main() -> int:
             } if condition.runs else {},
         }
         if name != args.reference:
+            if len(condition.runs) != len(reference.runs):
+                print(
+                    f"  ! {name} has {len(condition.runs)} repeats and "
+                    f"{args.reference} has {len(reference.runs)}; the paired "
+                    "table only covers the overlapping ones"
+                )
+            entry["paired_repeat_count"] = min(len(reference.runs), len(condition.runs))
             entry["paired_vs_reference"] = [
                 paired_table(ref_run, cand_run)
                 for ref_run, cand_run in zip(reference.runs, condition.runs)

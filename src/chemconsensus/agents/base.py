@@ -122,7 +122,12 @@ class BaseAgent(ABC):
         self.capabilities = capabilities or []
         self._client: Any = None
         # LLM client — owns token counters and all provider logic (Phase 2B)
-        self._llm = LLMClient(config, log_fn=self.log, agent_key=self.agent_key)
+        # Read the role live rather than snapshotting it: `corrector` and the
+        # homogeneous-committee builder reassign `agent_key` after construction,
+        # and a stale copy would label every clone's telemetry with one role.
+        self._llm = LLMClient(
+            config, log_fn=self.log, agent_key=lambda: self.agent_key,
+        )
         
         # Load physics engine configuration from Config (Robust Fallback)
         raw_physics = getattr(config, 'physics_engine', {})
@@ -281,14 +286,20 @@ class BaseAgent(ABC):
         """Resolve specific config for this agent instance.
 
         Precedence: an explicit ``config.agent_overrides`` entry wins, then the
-        documented ``<AGENT_KEY>_MODEL`` / ``<AGENT_KEY>_PROVIDER`` environment
-        variables. Resolved per call rather than cached because the registry's
-        diversity policy writes into ``agent_overrides`` after construction.
+        ``AGENT_MODEL_<KEY>`` / ``AGENT_PROVIDER_<KEY>`` environment variables.
+        Resolved per call rather than cached because the registry's diversity
+        policy writes into ``agent_overrides`` after construction.
+
+        The prefix is deliberately not ``<AGENT_KEY>_MODEL``: that form collides
+        with documented variables such as ``PLANNER_MODEL`` and ``ARBITER_MODEL``
+        in ``.env.example``. Since an override outranks the caller's argument,
+        reading those would let an ordinary ``.env`` silently defeat lite-mode
+        routing and the coordinator's fallback-model retry.
         """
         explicit = self.config.agent_overrides.get(self.agent_key)
-        env_prefix = self.agent_key.upper()
-        env_model = os.getenv(f"{env_prefix}_MODEL")
-        env_provider = os.getenv(f"{env_prefix}_PROVIDER")
+        env_key = self.agent_key.upper()
+        env_model = os.getenv(f"AGENT_MODEL_{env_key}")
+        env_provider = os.getenv(f"AGENT_PROVIDER_{env_key}")
         if explicit is None and not env_model and not env_provider:
             return AgentConfig()
         if explicit is None:

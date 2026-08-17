@@ -238,7 +238,10 @@ def test_gate_a_voids_the_run_on_execution_failures() -> None:
 
 
 def test_gate_a_passes_a_clean_run() -> None:
-    conditions = {"cand": _condition("cand", _run(set(SAMPLES)))}
+    run = _run(set(SAMPLES))
+    for item in run.report["samples"]:
+        item["run_metrics"]["condition"] = {"profile": "cand"}
+    conditions = {"cand": _condition("cand", run)}
 
     assert gate_a(conditions)["valid"] is True
 
@@ -258,3 +261,38 @@ def test_a_non_report_file_is_rejected(tmp_path: Path) -> None:
 
     with pytest.raises(SystemExit, match="not a scorer report"):
         _load("cand", path)
+
+
+def _run_with_condition(profile: str | None, **kwargs) -> Run:
+    run = _run(set(SAMPLES), **kwargs)
+    for item in run.report["samples"]:
+        item["run_metrics"]["condition"] = {"profile": profile} if profile else None
+    return run
+
+
+def test_gate_a_rejects_samples_produced_under_another_condition() -> None:
+    conditions = {"M-Hetero-Fixed": _condition(
+        "M-Hetero-Fixed", _run_with_condition("M-Homo-Sol"),
+    )}
+
+    verdict = gate_a(conditions)
+
+    assert verdict["valid"] is False
+    assert "not 'M-Hetero-Fixed'" in verdict["problems"][0]
+
+
+def test_gate_a_rejects_a_run_made_without_a_profile() -> None:
+    """Without --profile nothing binds the roles, so the condition is unproven."""
+    conditions = {"M-Hetero-Fixed": _condition(
+        "M-Hetero-Fixed", _run_with_condition(None),
+    )}
+
+    assert gate_a(conditions)["valid"] is False
+
+
+def test_gate_a_accepts_a_matching_condition() -> None:
+    conditions = {"M-Hetero-Fixed": _condition(
+        "M-Hetero-Fixed", _run_with_condition("M-Hetero-Fixed"),
+    )}
+
+    assert gate_a(conditions)["valid"] is True
