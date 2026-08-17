@@ -359,6 +359,7 @@ class Config:
             llm_retry_backoff=float(os.getenv("LLM_RETRY_BACKOFF", "2.0")),
             llm_request_timeout=float(os.getenv("LLM_REQUEST_TIMEOUT", "60.0")),
             database_url=os.getenv("DATABASE_URL", "postgresql://user:password@localhost/chemconsensus"),
+            strict_model_binding=os.getenv("STRICT_MODEL_BINDING", "false").lower() == "true",
             decision_memory_enabled=os.getenv("DECISION_MEMORY_ENABLED", "true").lower() == "true",
             decision_memory_ttl_days=int(os.getenv("DECISION_MEMORY_TTL_DAYS", "30")),
             decision_memory_dir=os.getenv("DECISION_MEMORY_DIR", "memory/decisions"),

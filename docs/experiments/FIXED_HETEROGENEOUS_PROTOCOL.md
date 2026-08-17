@@ -133,7 +133,16 @@ PB1-GOAL-104  PB1-GOAL-105
 
 `scripts/judge_plan_benchmark_v1.py` 的默认值是 `config.arbiter_model or config.planner_model`，也就是说不传 `--model` 就会跟着被测条件一起变，所以必须显式传 `--model`。
 
-Judge 从被测五条件之外选，OpenRouter 上可用的独立候选：`anthropic/claude-opus-5`、`google/gemini-3.1-pro-preview`、`deepseek/deepseek-v4-pro`。
+选定：**`deepseek/deepseek-v4-pro`**。理由是这个项目是接手的，裁判这一环没有改动的必要：
+
+- 柯翔历史跑批的 `adjudicator_id` 是 `deepseek-v4-pro_semantic_judge_blind_v2_20260720`，即 `model = deepseek-v4-pro`，沿用同一个裁判就不引入新变数；
+- OpenRouter 上不带日期的 `deepseek/deepseek-v4-pro` 实际指向 **0423 快照**（`DeepSeek V4 Pro 0423`，2026-04-24）。`-0813` 是 2026-08-12 才出现的另一个条目。柯翔 7 月 19–20 日跑裁判时 0813 还不存在，所以沿用不带日期的 ID 拿到的就是他当时那份权重，不是同名不同版；
+- 它不属于被测五条件中的任何一个，不存在自评；
+- 三个候选里最便宜（$0.66/$1.98 每百万 token），而裁判要跑 4 条件 × 10 样本 × 3 次 = 120 次。
+
+裁判端不改 `judge_plan_benchmark_v1.py`。它的 `model = args.model or config.arbiter_model or config.planner_model` 是默认值，在柯翔单模型的场景下正确且无害，只在本轮多条件场景才成为风险，所以解法是每次显式传 `--model`，不是改代码。
+
+裁判的 env 文件设 `STRICT_MODEL_BINDING=true`。裁判用 `Config.from_env` 读配置，所以这个开关不改脚本就能生效；否则网关一旦回退，部分样本会被 Claude 打分，而 judgment 记录里看不出来。
 
 `terminal_accuracy` 是确定性主结果；语义分是次要指标。
 
@@ -180,5 +189,5 @@ Single vs MAS 一律表述为完整系统配置比较。单体基线走的是 `p
 ## 9. 开跑前必须查实的事
 
 1. 反代（若使用）认不认 `openai/gpt-5.6-{luna,terra,sol}` 这三个字符串；
-2. Judge 用哪个模型，写进命令行；
+2. ~~Judge 用哪个模型~~ → 已定 `deepseek/deepseek-v4-pro`，见第 5 节；仍需每次显式传 `--model`；
 3. 官方价目表与 `benchmark_profiles.py` 里的数字是否一致。

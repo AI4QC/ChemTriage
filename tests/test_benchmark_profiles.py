@@ -169,3 +169,18 @@ def test_single_agent_profile_binds_the_baseline_role() -> None:
     _apply_profile(config, get_profile("S-Luna"))
 
     assert config.agent_overrides[SINGLE_AGENT_ROLE].model == LUNA
+
+
+def test_strict_model_binding_can_be_set_from_the_environment(monkeypatch) -> None:
+    """Lets the judge run under strict binding without editing its script.
+
+    `judge_plan_benchmark_v1.py` builds its config with `Config.from_env`, so an
+    env file is the only lever that reaches it. Without strict binding a gateway
+    fallback could score some samples with a different model and leave no trace
+    in the judgment records.
+    """
+    monkeypatch.setenv("STRICT_MODEL_BINDING", "true")
+    assert Config.from_env().strict_model_binding is True
+
+    monkeypatch.delenv("STRICT_MODEL_BINDING")
+    assert Config.from_env().strict_model_binding is False
