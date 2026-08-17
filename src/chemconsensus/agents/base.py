@@ -278,8 +278,32 @@ class BaseAgent(ABC):
         return to_str(val)
 
     def _get_agent_config(self) -> Any:
-        """Resolve specific config for this agent instance."""
-        return self.config.agent_overrides.get(self.agent_key, AgentConfig())
+        """Resolve specific config for this agent instance.
+
+        Precedence: an explicit ``config.agent_overrides`` entry wins, then the
+        documented ``<AGENT_KEY>_MODEL`` / ``<AGENT_KEY>_PROVIDER`` environment
+        variables. Resolved per call rather than cached because the registry's
+        diversity policy writes into ``agent_overrides`` after construction.
+        """
+        explicit = self.config.agent_overrides.get(self.agent_key)
+        env_prefix = self.agent_key.upper()
+        env_model = os.getenv(f"{env_prefix}_MODEL")
+        env_provider = os.getenv(f"{env_prefix}_PROVIDER")
+        if explicit is None and not env_model and not env_provider:
+            return AgentConfig()
+        if explicit is None:
+            explicit = AgentConfig()
+        return AgentConfig(
+            provider=(
+                explicit.provider
+                or (LLMProvider.from_string(env_provider) if env_provider else None)
+            ),
+            model=explicit.model or env_model or None,
+            base_url=explicit.base_url,
+            api_key=explicit.api_key,
+            temperature=explicit.temperature,
+            top_p=explicit.top_p,
+        )
 
     def _get_async_openai_client(self, base_url: str | None = None, api_key: str | None = None) -> Any:
         """Get an async OpenAI-compatible client — delegates to LLMClient."""
@@ -351,7 +375,12 @@ class BaseAgent(ABC):
 
         override = self._get_agent_config()
         target_provider = provider or override.provider or self.config.provider
-        target_model = model or override.model
+        # An explicit per-role override outranks the caller's model argument.
+        # Every expert passes `kwargs.get("model") or self.config.safety_model`,
+        # which is never None, so the old `model or override.model` silently
+        # discarded per-role assignment and forced a homogeneous committee.
+        # No existing path sets override.model, so this changes nothing today.
+        target_model = override.model or model
         if not target_model:
             target_model = (
                 self.config.safety_model
