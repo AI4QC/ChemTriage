@@ -4,7 +4,11 @@ from pathlib import Path
 
 from chemconsensus.dataset_audit import audit_scenario_dataset
 from chemconsensus.evaluation_core import aggregate_stratified_metrics, compute_metrics, compute_stratified_metrics
-from chemconsensus.experiments import _collect_failure_cases, _summarize_failure_cases
+from chemconsensus.experiments import (
+    _collect_failure_cases,
+    _commit_scoped_output_dir,
+    _summarize_failure_cases,
+)
 from chemconsensus.failure_atlas import build_failure_atlas
 from chemconsensus.models.schemas import HazardEntry
 
@@ -15,6 +19,19 @@ def _fresh_test_dir(name: str) -> Path:
         shutil.rmtree(root)
     root.mkdir(parents=True)
     return root
+
+
+def test_experiment_output_is_scoped_by_commit() -> None:
+    requested = Path("results/full-suite")
+
+    assert _commit_scoped_output_dir(
+        requested,
+        {"short_commit": "abc1234", "is_dirty": False},
+    ) == Path("results/abc1234/full-suite")
+    assert _commit_scoped_output_dir(
+        requested,
+        {"short_commit": "abc1234", "is_dirty": True},
+    ) == Path("results/abc1234-dirty/full-suite")
 
 
 def test_hazard_entry_preserves_extended_scenario_metadata() -> None:

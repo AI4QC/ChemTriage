@@ -81,6 +81,14 @@ def _git_metadata(repo_root: Path) -> dict[str, Any]:
     }
 
 
+def _commit_scoped_output_dir(output_dir: Path, git_metadata: dict[str, Any]) -> Path:
+    short_commit = git_metadata.get("short_commit")
+    if not short_commit:
+        raise RuntimeError("Experiment output requires a Git commit.")
+    commit_dir = f"{short_commit}-dirty" if git_metadata.get("is_dirty") else short_commit
+    return output_dir.parent / commit_dir / output_dir.name
+
+
 def _count_by(entries: list, attr: str) -> dict[str, int]:
     counts: dict[str, int] = {}
     for entry in entries:
@@ -108,13 +116,13 @@ def _build_manifest(
     limit: int,
     skip: list[str],
     env_file: str | None,
+    git_metadata: dict[str, Any],
 ) -> dict[str, Any]:
-    repo_root = Path(__file__).resolve().parent.parent.parent
     resolved_data_dir = data_dir.resolve() if data_dir.exists() else data_dir
     return {
         "run_id": run_timestamp,
         "timestamp_utc": run_timestamp,
-        "git": _git_metadata(repo_root),
+        "git": git_metadata,
         "dataset": {
             "path": str(data_dir),
             "resolved_path": str(resolved_data_dir),
@@ -378,6 +386,9 @@ def run_all_experiments(
     """Run the publication-oriented experiment suite."""
     skip = skip or []
     seeds = seeds or [42, 43, 44]
+    repo_root = Path(__file__).resolve().parent.parent.parent
+    git_metadata = _git_metadata(repo_root)
+    output_dir = _commit_scoped_output_dir(output_dir, git_metadata)
     output_dir.mkdir(parents=True, exist_ok=True)
     entries = load_entries(data_dir, limit=limit if limit > 0 else None)
     if not entries:
@@ -417,6 +428,7 @@ def run_all_experiments(
         limit=limit,
         skip=skip,
         env_file=env_file,
+        git_metadata=git_metadata,
     )
     _save_json(output_dir / "manifest.json", manifest)
     dataset_audit = audit_scenario_dataset(data_dir)
@@ -664,7 +676,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--live", action="store_true", help="Live mode (real LLM)")
     parser.add_argument("--env-file", type=str, default=None, help="Path to .env file")
     parser.add_argument("--data-dir", type=str, default=str(DEFAULT_DATA_DIR), help="Path to evaluation dataset")
-    parser.add_argument("--output-dir", type=str, default="results", help="Output directory for results")
+    parser.add_argument(
+        "--output-dir",
+        type=str,
+        default="results/full-suite",
+        help="Logical output path ROOT/RUN_NAME; files are stored under ROOT/<commit>/RUN_NAME",
+    )
     parser.add_argument("--engine", type=str, choices=["heuristic", "xtb"], help="Force physics engine")
     parser.add_argument("--limit", type=int, default=0, help="Limit entries (0 = all)")
     parser.add_argument("--workers", type=int, default=3, help="Maximum concurrent seed jobs")

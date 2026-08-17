@@ -9,7 +9,12 @@ from typing import Any
 from chemconsensus.config import Config
 from chemconsensus.evaluation_core import load_entries
 from chemconsensus.experiment_runners import run_mode_on_entries
-from chemconsensus.experiments import _collect_failure_cases, _summarize_failure_cases, _git_metadata
+from chemconsensus.experiments import (
+    _collect_failure_cases,
+    _commit_scoped_output_dir,
+    _git_metadata,
+    _summarize_failure_cases,
+)
 from chemconsensus.failure_atlas import build_failure_atlas, write_failure_atlas
 
 DATA_DIR = Path("data/historical_datasets/legacy_500/stratified_50")
@@ -43,9 +48,11 @@ def seed_full_system_checkpoint(checkpoint_path: Path) -> None:
 
 
 def main() -> int:
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "mode_results").mkdir(parents=True, exist_ok=True)
-    (OUT / "checkpoints").mkdir(parents=True, exist_ok=True)
+    git_metadata = _git_metadata(Path.cwd())
+    output_dir = _commit_scoped_output_dir(OUT, git_metadata)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "mode_results").mkdir(parents=True, exist_ok=True)
+    (output_dir / "checkpoints").mkdir(parents=True, exist_ok=True)
 
     config = Config.from_env(ENV_FILE)
     config.disable_external_search = True
@@ -54,7 +61,7 @@ def main() -> int:
     manifest = {
         "run_id": datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S"),
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-        "git": _git_metadata(Path.cwd()),
+        "git": git_metadata,
         "dataset": {
             "path": str(DATA_DIR),
             "resolved_path": str(DATA_DIR.resolve()),
@@ -67,9 +74,9 @@ def main() -> int:
             "seed": SEED,
             "modes": MODES,
             "entry_workers": ENTRY_WORKERS,
-            "output_dir": str(OUT.resolve()),
+            "output_dir": str(output_dir.resolve()),
             "disable_external_search": True,
-            "checkpoint_dir": str((OUT / "checkpoints").resolve()),
+            "checkpoint_dir": str((output_dir / "checkpoints").resolve()),
         },
         "config": {
             "provider": config.provider.value,
@@ -84,7 +91,7 @@ def main() -> int:
             "env_file": ENV_FILE,
         },
     }
-    write_json(OUT / "manifest.json", manifest)
+    write_json(output_dir / "manifest.json", manifest)
 
     print("=== GLM-5 stratified 50 live core modes (file runner) ===", flush=True)
     print("entries:", len(entries), flush=True)
@@ -95,11 +102,11 @@ def main() -> int:
     all_results = {"manifest": manifest, "modes": {}}
     all_failure_rows = []
 
-    seed_full_system_checkpoint(OUT / "checkpoints" / "full_system.json")
+    seed_full_system_checkpoint(output_dir / "checkpoints" / "full_system.json")
 
     for mode in MODES:
         print(f"\n=== RUN MODE: {mode} ===", flush=True)
-        checkpoint_path = OUT / "checkpoints" / f"{mode}.json"
+        checkpoint_path = output_dir / "checkpoints" / f"{mode}.json"
         start = time.time()
         run_data = run_mode_on_entries(
             entries,
@@ -112,7 +119,7 @@ def main() -> int:
         )
         elapsed = time.time() - start
         run_data["elapsed_wall_seconds"] = round(elapsed, 3)
-        mode_path = OUT / "mode_results" / f"{mode}.json"
+        mode_path = output_dir / "mode_results" / f"{mode}.json"
         write_json(mode_path, run_data)
 
         seed_runs = {SEED: run_data}
@@ -135,26 +142,26 @@ def main() -> int:
         print("summary:", json.dumps(summary, ensure_ascii=False, default=str), flush=True)
         print("mode_tokens:", total_tokens, "planning_failed:", planning_failed, "/", len(rows), "errors:", errors, flush=True)
 
-        write_json(OUT / "all_results_partial.json", all_results)
+        write_json(output_dir / "all_results_partial.json", all_results)
 
     failure_summary = _summarize_failure_cases(all_failure_rows)
     all_results["failure_cases"] = failure_summary
-    write_json(OUT / "failure_cases.json", failure_summary)
-    with open(OUT / "failure_cases.jsonl", "w", encoding="utf-8") as handle:
+    write_json(output_dir / "failure_cases.json", failure_summary)
+    with open(output_dir / "failure_cases.jsonl", "w", encoding="utf-8") as handle:
         for row in all_failure_rows:
             handle.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
 
     atlas = build_failure_atlas(
         all_failure_rows,
         data_dir=DATA_DIR,
-        metadata={"manifest_path": str((OUT / "manifest.json").resolve())},
+        metadata={"manifest_path": str((output_dir / "manifest.json").resolve())},
     )
     all_results["failure_mode_atlas"] = atlas
-    write_failure_atlas(atlas, OUT)
-    write_json(OUT / "all_results.json", all_results)
+    write_failure_atlas(atlas, output_dir)
+    write_json(output_dir / "all_results.json", all_results)
 
     print("\n=== COMPLETE ===", flush=True)
-    print("output:", OUT, flush=True)
+    print("output:", output_dir, flush=True)
     return 0
 
 
