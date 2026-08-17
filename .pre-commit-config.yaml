@@ -18,19 +18,18 @@ repos:
         stages: [pre-push]
 
       - id: no-secrets
-        name: check for hardcoded secrets
-        entry: uv run python -c "
-          import sys, re, pathlib;
-          patterns = [r'(?i)(api[_-]?key|secret|password|token)\s*=\s*[\"'][^\"']{8,}'];
-          bad = [];
-          [bad.extend(f'{f}:{i+1}' for i, l in enumerate(f.read_text(errors='ignore').splitlines())
-           for p in patterns if re.search(p, l) and 'test' not in str(f).lower())
-           for f in pathlib.Path('.').rglob('*.py') if '.venv' not in str(f)];
-          bad and (print('Possible secrets found:', *bad, sep='\n  ') or sys.exit(1))
-          "
+        name: check changed files for secrets
+        entry: uv run python scripts/check_secrets.py
+        language: system
+        pass_filenames: true
+
+      - id: no-secrets-all
+        name: check all tracked files for secrets
+        entry: uv run python scripts/check_secrets.py --all
         language: system
         pass_filenames: false
-        types: [python]
+        always_run: true
+        stages: [pre-push]
 
       - id: no-regenerable-artifacts
         name: no tracked regenerable artifacts
