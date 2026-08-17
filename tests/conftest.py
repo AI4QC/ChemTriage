@@ -23,6 +23,30 @@ except (RuntimeError, AttributeError):
     pass
 
 
+@pytest.fixture(scope="session", autouse=True)
+def isolated_cost_tracker(tmp_path_factory):
+    """Keep the suite away from the developer's persisted spend.
+
+    ``CostTracker`` is a process-wide singleton that restores its running total
+    from ``.chemconsensus_costs.json``. That file is gitignored local state, so
+    on any machine that has actually run the system the balance exceeds the
+    default budget and the wall trips inside an ordinary LLM call — turning
+    unrelated tests red for a reason that has nothing to do with the code.
+    """
+    from chemconsensus.telemetry import cost_tracker as tracker_module
+
+    previous = tracker_module._global_tracker
+    tracker_module._global_tracker = tracker_module.CostTracker(
+        max_budget_usd=float("inf"),
+        tracking_file=str(tmp_path_factory.mktemp("costs") / "costs.json"),
+        enabled=False,
+    )
+    try:
+        yield tracker_module._global_tracker
+    finally:
+        tracker_module._global_tracker = previous
+
+
 @pytest.fixture
 def mock_rag_search():
     """Mock RAG search to prevent networking/model-loading during unit tests."""
