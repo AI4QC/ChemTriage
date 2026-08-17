@@ -141,16 +141,26 @@ class LLMClient:
                     system_prompt, user_message, provider,
                 )
 
+                # Only send top_p when it asks for something. Sending the neutral
+                # 1.0 changes no output, but some model families reject the
+                # parameter outright — the GPT-5.6 family returns
+                # UnsupportedParamsError — which would fail every call. An
+                # explicitly non-neutral value is still sent, so an unsupported
+                # request surfaces as an error rather than being dropped.
+                sampling_kwargs: dict[str, Any] = {}
+                if top_p is not None and top_p != 1.0:
+                    sampling_kwargs["top_p"] = top_p
+
                 response = await litellm.acompletion(
                     model=litellm_model,
                     fallbacks=fallbacks,
                     messages=messages,
                     temperature=temperature,
-                    top_p=top_p if top_p is not None else 1.0,
                     api_key=api_key,
                     base_url=base_url if base_url else None,
                     num_retries=max_retries,
                     timeout=request_timeout,
+                    **sampling_kwargs,
                     **cache_kwargs,
                 )
 

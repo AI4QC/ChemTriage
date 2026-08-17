@@ -113,7 +113,8 @@ def test_single_agent_profile_sets_the_baseline_model() -> None:
     config = Config(api_key="k")
     _apply_profile(config, get_profile("S-Luna"))
     assert config.planner_model == LUNA
-    assert config.agent_overrides == {}
+    # No expert roles: a single-agent condition has no committee to bind.
+    assert set(config.agent_overrides) == {"baseline"}
 
 
 def test_resume_refuses_a_result_from_another_condition() -> None:
@@ -147,3 +148,24 @@ def test_usd_estimate_uses_the_published_rates() -> None:
     assert estimate_usd(SOL, 0, 1_000_000) == pytest.approx(30.0)
     assert estimate_usd(LUNA, 0, 1_000_000) == pytest.approx(0.6)
     assert estimate_usd("unpriced/model", 1_000_000, 1_000_000) == 0.0
+
+
+def test_single_agent_role_key_matches_the_real_baseline() -> None:
+    """`SingleAgentBaseline` derives its key from its display name.
+
+    A rename would leave the baseline reading a stale default model while the
+    profile silently bound nothing.
+    """
+    from benchmark_profiles import SINGLE_AGENT_ROLE
+    from chemconsensus.baseline import SingleAgentBaseline
+
+    assert SingleAgentBaseline(Config(api_key="k")).agent_key == SINGLE_AGENT_ROLE
+
+
+def test_single_agent_profile_binds_the_baseline_role() -> None:
+    from benchmark_profiles import SINGLE_AGENT_ROLE
+
+    config = Config(api_key="k")
+    _apply_profile(config, get_profile("S-Luna"))
+
+    assert config.agent_overrides[SINGLE_AGENT_ROLE].model == LUNA

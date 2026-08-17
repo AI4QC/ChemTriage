@@ -50,7 +50,9 @@ from chemconsensus.baseline import SingleAgentBaseline
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.evaluation_core import _usage_agents, _usage_delta, _usage_snapshot
-from benchmark_profiles import BenchmarkProfile, estimate_usd, get_profile
+from benchmark_profiles import (
+    SINGLE_AGENT_ROLE, BenchmarkProfile, estimate_usd, get_profile,
+)
 from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
 from plan_benchmark_baseline_adapter import (
     iter_samples,
@@ -198,7 +200,12 @@ def _apply_profile(config: Config, profile: BenchmarkProfile) -> None:
         raise SystemExit("profile runs require lite_mode=False; it homogenises every role")
 
     if profile.system == "single-agent":
+        # The baseline passes `config.planner_model` itself; the override makes
+        # the binding hold even if a caller supplies some other model.
         config.planner_model = profile.single_agent_model
+        config.agent_overrides[SINGLE_AGENT_ROLE] = AgentConfig(
+            model=profile.single_agent_model, temperature=profile.temperature,
+        )
         return
 
     config.planner_model = profile.role_models["planner"]

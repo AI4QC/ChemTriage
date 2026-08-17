@@ -47,6 +47,11 @@ EXPERT_ROLES: tuple[str, ...] = (
 # "only the expert backends changed" a true statement about the comparison.
 COMMON_ROLES: dict[str, str] = {"planner": SOL, "router": SOL, "arbiter": SOL}
 
+# `SingleAgentBaseline` derives its agent key from its display name rather than
+# declaring one. A test pins this constant against the real class so a rename
+# fails loudly instead of leaving the baseline on a stale default model.
+SINGLE_AGENT_ROLE = "baseline"
+
 # The tiering is one pre-specified assignment, not a searched or optimal one:
 # adversarial critique on the strongest tier, multi-step process reasoning in
 # the middle, fact and equipment lookup on the cheapest tier.
