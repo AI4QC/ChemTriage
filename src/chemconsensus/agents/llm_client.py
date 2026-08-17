@@ -14,7 +14,7 @@ from typing import Any, Callable
 
 from chemconsensus.config import Config, LLMProvider
 from chemconsensus.errors import failure_registry, FailureEvent
-from chemconsensus.telemetry.cost_tracker import get_global_tracker
+from chemconsensus.telemetry.cost_tracker import BudgetExceededError, get_global_tracker
 from chemconsensus.agents.prompt_cache import PromptCacheManager
 from chemconsensus.agents.adapters import (
     OpenAIAdapter,
@@ -150,6 +150,13 @@ class LLMClient:
 
                 return result
 
+        except BudgetExceededError:
+            # The wall is a deliberate stop, not a transient gateway fault.
+            # `check_budget` runs inside `_update_usage` after a successful
+            # response, so letting it reach the generic handler below made the
+            # client answer a spending limit by paying for a second call
+            # through the native adapter.
+            raise
         except (ImportError, Exception) as exc:
             if isinstance(exc, ImportError):
                 self._log("[AUDIT] LiteLLM gateway not fully initialized. Falling back to native adapters.", style="yellow")
