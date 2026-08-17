@@ -10,7 +10,7 @@ import json
 import time
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
@@ -476,6 +476,83 @@ def test_semantic_cache_keeps_simulator_constructor_argument() -> None:
     simulator = object()
     cache = SemanticCache(simulator=simulator)
     assert cache.simulator is simulator
+
+
+@pytest.mark.asyncio
+async def test_planning_reads_semantic_cache_under_config_namespace() -> None:
+    """PlanningState must scope its semantic-cache read to the config namespace.
+
+    A merge previously restored a pre-fix duplicate read that dropped the
+    namespace and overwrote the namespaced lookup, so every configuration
+    shared one entry.  ``SemanticCache.get_result`` is inert under pytest, so
+    only the call site itself can be asserted here.
+    """
+    from chemconsensus.consensus.states.planning import PlanningState
+    from chemconsensus.consensus.states.base import StateContext
+    from chemconsensus.models.schemas import ActiveAgents
+
+    config = Config(api_key="test-key")
+    protocol = MagicMock()
+    protocol.config = config
+    protocol.demo_mode = False
+    protocol.log = AsyncMock()
+    protocol.router.arun = AsyncMock(
+        return_value=ActiveAgents(activated_experts=["toxicologist"], sif_score=0.5)
+    )
+    protocol.reagent_cache = None
+
+    plan = _make_plan()
+    plan.all_reagents = []
+    context = StateContext(instruction=plan, environment=_make_env())
+    context.round_num = 1
+
+    spy = MagicMock()
+    spy.get_result.return_value = None
+    with (
+        patch("chemconsensus.consensus.states.planning.cache_instance", spy),
+        patch("chemconsensus.tools.linter.SanityLinter") as linter_cls,
+    ):
+        linter_cls.return_value.validate_plan.return_value = (True, "", [])
+        await PlanningState().execute(protocol, context)
+
+    spy.get_result.assert_called_once()
+    namespace = spy.get_result.call_args.kwargs.get("namespace")
+    assert namespace == cache_namespace_from_config(config)
+    assert namespace
+
+
+@pytest.mark.asyncio
+async def test_success_writes_semantic_cache_under_config_namespace() -> None:
+    """SuccessState must scope its semantic-cache write to the same namespace."""
+    from chemconsensus.consensus.states.terminal import SuccessState
+    from chemconsensus.consensus.states.base import StateContext
+
+    config = Config(api_key="test-key")
+    config.memory_extraction_enabled = False
+    protocol = MagicMock()
+    protocol.config = config
+    protocol.demo_mode = False  # the cache write is skipped in demo mode
+    protocol.log = AsyncMock()
+
+    plan = _make_plan()
+    context = StateContext(instruction=plan, environment=_make_env())
+    context.plan = plan
+    context.decision_result = _make_result(plan=plan)
+
+    spy = MagicMock()
+    with (
+        patch("chemconsensus.consensus.states.terminal.cache_instance", spy),
+        patch(
+            "chemconsensus.consensus.states.terminal._run_post_consensus_background",
+            AsyncMock(),
+        ),
+    ):
+        await SuccessState().execute(protocol, context)
+
+    spy.set_result.assert_called_once()
+    namespace = spy.set_result.call_args.kwargs.get("namespace")
+    assert namespace == cache_namespace_from_config(config)
+    assert namespace
 
 
 def test_instruction_key_preserves_case() -> None:

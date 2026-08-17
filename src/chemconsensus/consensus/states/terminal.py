@@ -60,7 +60,6 @@ class SuccessState(BaseState):
                 state_context.decision_result,
                 namespace=cache_namespace_from_config(protocol_context.config),
             )
-            cache_instance.set_result(state_context.plan, state_context.environment, state_context.decision_result)
 
         protocol_context._display_decision(state_context.decision_result.decision, state_context.decision_result.arbiter_reasoning)
 
