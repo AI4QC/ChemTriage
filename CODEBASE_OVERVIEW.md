@@ -3,6 +3,17 @@
 > 生成日期：2026-07-04
 > 用途：帮助新接手项目的人快速理解本仓库的代码结构、核心模块、辅助脚本、数据集与文档位置。
 
+**数据集章节已过期（2026-07-19 起）。** 本文第 6、11 节描述的
+`data/scientific_safety/{mothers,truth_500,wrapped_100}/` 已整体归档到
+`data/historical_datasets/legacy_pre_plan_benchmark_20260719/`，不再参与发现、检索或评分。
+当前活跃数据集是 `data/scientific_safety/plan_benchmark_v1/`，按 fixed-plan review /
+fixed-plan repair / goal-to-terminal 三类任务组织。数据集和当前系统流程请以这两处为准：
+
+- `data/scientific_safety/plan_benchmark_v1/README.md`
+- `ideas/chemconsensus现况汇总/CHEMCONSENSUS_当前完整工作流程与新增组件_20260813.md`
+
+本文的代码结构章节（第 3–5、7–9、12 节）仍然适用。
+
 ---
 
 ## 1. 项目一句话概述
