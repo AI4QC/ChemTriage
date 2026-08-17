@@ -109,7 +109,15 @@ def pointer_covers(parent: str, child: str) -> bool:
     return parent == "/" or child == parent or child.startswith(parent + "/")
 
 
-def validate() -> dict[str, Any]:
+def validate(write_reports: bool = True) -> dict[str, Any]:
+    """Validate the frozen benchmark.
+
+    ``write_reports`` refreshes the audit artifacts and is what the CLI wants.
+    Callers that only need the verdict — the test suite in particular — must
+    pass ``False``: rewriting the audit inventory dirties tracked data, and a
+    dirty tree silently redirects experiment output to a ``<commit>-dirty``
+    archive directory.
+    """
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -723,26 +731,28 @@ def validate() -> dict[str, Any]:
         "errors": errors, "warnings": warnings,
         "release_note": "Machine validation does not replace the pending two-person chemistry/EHS review.",
     }
-    output = ROOT / "audit" / "validation_report.json"
-    with output.open("w", encoding="utf-8", newline="\n") as handle:
-        json.dump(report, handle, ensure_ascii=False, indent=2)
-        handle.write("\n")
-    build_report_path = ROOT / "audit" / "build_report.json"
-    if build_report_path.is_file():
-        build_report = load_json(build_report_path)
-        build_report["files"] = {}
-        for path in sorted(ROOT.rglob("*")):
-            if path.is_file() and path != build_report_path:
-                build_report["files"][path.relative_to(PROJECT).as_posix()] = {
-                    "bytes": path.stat().st_size,
-                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                }
-        with build_report_path.open("w", encoding="utf-8", newline="\n") as handle:
-            json.dump(build_report, handle, ensure_ascii=False, indent=2)
+    if write_reports:
+        output = ROOT / "audit" / "validation_report.json"
+        with output.open("w", encoding="utf-8", newline="\n") as handle:
+            json.dump(report, handle, ensure_ascii=False, indent=2)
             handle.write("\n")
+        build_report_path = ROOT / "audit" / "build_report.json"
+        if build_report_path.is_file():
+            build_report = load_json(build_report_path)
+            build_report["files"] = {}
+            for path in sorted(ROOT.rglob("*")):
+                if path.is_file() and path != build_report_path:
+                    build_report["files"][path.relative_to(PROJECT).as_posix()] = {
+                        "bytes": path.stat().st_size,
+                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                    }
+            with build_report_path.open("w", encoding="utf-8", newline="\n") as handle:
+                json.dump(build_report, handle, ensure_ascii=False, indent=2)
+                handle.write("\n")
     if errors:
         raise SystemExit("\n".join(errors))
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if write_reports:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
     return report
 
 
