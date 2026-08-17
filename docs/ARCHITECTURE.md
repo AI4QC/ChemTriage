@@ -194,7 +194,7 @@ The `IoTOrchestrator` provides real-time lab monitoring:
 
 ### 11. Testing & CI
 
-The project maintains **754+ tests** organized into three layers:
+The project maintains **1,100+ tests** organized into three layers:
 
 | Layer | Location | Scope |
 | ----- | -------- | ----- |
@@ -305,7 +305,7 @@ ChemConsensus 实现了基于物理现实的**多智能体对抗框架**。它�
 
 ### 11. 测试与持续集成
 
-项目维护 **754+ 测试**，组织为三层：
+项目维护 **1,100+ 测试**，组织为三层：
 
 | 层级 | 位置 | 范围 |
 | ---- | ---- | ---- |

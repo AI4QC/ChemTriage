@@ -322,3 +322,22 @@ def test_refresh_supplier_data_scans_multiple_default_directories(tmp_path) -> N
 
     assert refreshed == 6
     assert add_document.call_count == 6
+
+
+def test_sources_have_no_gbk_mojibake() -> None:
+    """Guard against UTF-8 source being rewritten through a GBK console.
+
+    ``consensus/protocol.py`` once shipped 112 such sequences, including the
+    ``SAFETY BREACH`` and health-check log lines. The corrupted text still
+    compiles, so only an explicit check catches it.
+    """
+    # Lead bytes produced when UTF-8 punctuation/emoji is decoded as GBK.
+    markers = ("鈥", "鈹", "鉁", "鈿", "馃")
+    offenders = []
+    for path in (ROOT / "src").rglob("*.py"):
+        text = path.read_text(encoding="utf-8")
+        hits = [m for m in markers if m in text]
+        if hits:
+            offenders.append(f"{path.relative_to(ROOT)}: {hits}")
+
+    assert not offenders, "GBK-mangled source text found:\n" + "\n".join(offenders)

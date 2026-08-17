@@ -46,7 +46,9 @@ def test_runner_honors_sample_iteration_contract_rounds() -> None:
 
 
 def test_plan_benchmark_v1_validation() -> None:
-    assert validate()["status"] == "pass"
+    # write_reports=False: the test wants the verdict, not a refreshed audit
+    # inventory. Writing it would leave tracked benchmark data modified.
+    assert validate(write_reports=False)["status"] == "pass"
 
 
 def test_runtime_samples_translate_to_project_models() -> None:

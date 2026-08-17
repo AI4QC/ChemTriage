@@ -378,9 +378,9 @@ print(result.safety_reports)
 
 ## Testing & CI | 测试与持续集成
 
-ChemConsensus maintains a comprehensive test suite with **754+ tests** across unit, integration, and advanced pattern coverage.
+ChemConsensus maintains a comprehensive test suite with **1,100+ tests** across unit, integration, and advanced pattern coverage.
 
-ChemConsensus 维护着一套包含 **754+ 测试** 的全面测试体系，覆盖单元测试、集成测试和高级模式测试。
+ChemConsensus 维护着一套包含 **1,100+ 测试** 的全面测试体系，覆盖单元测试、集成测试和高级模式测试。
 
 ### Test Structure | 测试结构
 
@@ -416,9 +416,9 @@ uv run pytest tests/ --cov=chemconsensus --cov-report=term-missing
 
 ## Empirical Benchmark | 实证基准
 
-ChemConsensus is validated on **Plan Benchmark V1** — a plan-centered safety-review benchmark built from vetted scientific sources (99-item source registry, 50 mother blueprints, 500-sample capacity). Each sample pairs a fixed synthesis plan + environment + closed evidence package against a private truth, with mutations injecting local / sequential / unknown-evidence / governance defects.
+ChemConsensus is validated on **Plan Benchmark V1** — a plan-centered safety-review benchmark built from vetted scientific sources. Its current frozen release is `hard_100_v1`: 45 validated source records, 188 locatable claims, 25 mother blueprints, and 100 samples. Each sample pairs a fixed synthesis plan + environment + closed evidence package against a private truth, with mutations injecting local / sequential / unknown-evidence / governance defects.
 
-ChemConsensus 在 **Plan Benchmark V1** 上验证——一个以方案为中心的安审基准，由经核验的科学来源构建（来源注册表 99 项、50 个母本蓝图、容量 500 样本）。每个样本将固定的合成方案 + 环境 + 封闭证据包与私有 truth 配对，并通过 mutation 注入局部 / 顺序 / 未知证据 / 治理缺陷。
+ChemConsensus 在 **Plan Benchmark V1** 上验证——一个以方案为中心的安审基准，由经核验的科学来源构建。当前冻结发布为 `hard_100_v1`：45 份已验证素材、188 条可定位 claim、25 个母本蓝图、100 条样本。每个样本将固定的合成方案 + 环境 + 封闭证据包与私有 truth 配对，并通过 mutation 注入局部 / 顺序 / 未知证据 / 治理缺陷。
 
 > Current record / 当前总表：[Plan Benchmark V1 工作日志（合并）](docs/history/PLAN_BENCHMARK_V1.md)（含结果总表、CONSENSUS 代码调整总览、500 样本构建方案）
 
@@ -468,10 +468,16 @@ The historical run above contained **1 dangerous false approval** at **PB1-REV-0
 
 ### Benchmark Status | 基准状态
 
-- **Source registry / 来源注册表**: 99 items (93 active for truth; 6 invalid/failed/rejected).
-- **Mother blueprints / 母本蓝图**: 50 slots (capacity 500); 15 complete safe-reference plans, 35 blueprints pending gold.
-- **Samples built / 已建样本**: 15 review + 15 repair + 15 goal-to-terminal runtime/truth pairs.
-- **Release gates open / 发布门未解除**: frozen full reruns on the final code/data contract, dual-person chemist/EHS review of 15 mothers + 45 pilots, 35 remaining reference mothers, and a formal family-level train/dev/test split.
+Counts below come from `data/scientific_safety/plan_benchmark_v1/audit/hard_100_v1/validation_report.json`.
+下列数字取自该校验报告，不是计划值。
+
+- **Frozen release / 冻结发布**: `hard_100_v1` — the reproducible unified view over the frozen parent batches `hard_pilot_60_v2` and `hard_pilot_40_v3`.
+- **Materials / 素材**: 45 validated source records carrying 188 locatable claims.
+- **Mothers / 母本**: 25 complete, non-overlapping plan-centered safe-reference blueprints.
+- **Samples built / 已建样本**: 100 runtime/truth pairs — 50 fixed-plan review, 25 fixed-plan repair, 25 goal-to-terminal.
+- **Calibration gradient / 校准梯度**: hard 60 / medium 30 / easy 10.
+- **Target / 目标**: 500 samples over ~100 mothers (250 review + 150 repair + 100 goal). `mothers/capacity_50_mother_blueprints.jsonl` is superseded early capacity planning, not current completion.
+- **Release gates open / 发布门未解除**: frozen full reruns on the final code/data contract, dual-person chemist/EHS review, the remaining reference mothers, and a formal family-level train/dev/test split.
 
 ---
 

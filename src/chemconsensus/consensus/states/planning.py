@@ -383,11 +383,6 @@ class PlanningState(BaseState):
                     state_context.environment,
                     namespace=cache_namespace_from_config(protocol_context.config),
                 )
-                # --- Phase 1.9: Semantic Cache Check ---
-                if cache_instance.simulator is None:
-                    cache_instance.simulator = protocol_context.simulator
-
-                cached_result = cache_instance.get_result(state_context.plan, state_context.environment)
                 if cached_result:
                     await protocol_context.log(f"[Cache HIT] Skipping safety review for {getattr(state_context.plan, 'title', 'Untitled Plan')}", style="bold green")
                     state_context.decision_result = cached_result

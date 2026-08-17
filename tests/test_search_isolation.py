@@ -140,3 +140,25 @@ def test_duckduckgo_html_unwraps_redirect_links(monkeypatch) -> None:
             "body": "Product Number A0054 CAS RN 67-64-1 Purity / Analysis Method: >99.5%",
         }
     ]
+
+
+def test_start_method_avoids_fork_when_other_threads_run(monkeypatch) -> None:
+    """Forking a multi-threaded process is unsafe and corrupts the parent.
+
+    The consensus engine reaches search through `asyncio.to_thread`, so the
+    caller is routinely multi-threaded. Forking there duplicates only the
+    calling thread and leaves any lock held elsewhere permanently locked.
+    """
+    monkeypatch.setattr(search.os, "name", "posix")
+
+    monkeypatch.setattr(search.threading, "active_count", lambda: 1)
+    assert search._isolated_start_method() == "fork"
+
+    monkeypatch.setattr(search.threading, "active_count", lambda: 4)
+    assert search._isolated_start_method() == "spawn"
+
+
+def test_start_method_is_spawn_on_windows(monkeypatch) -> None:
+    monkeypatch.setattr(search.os, "name", "nt")
+    monkeypatch.setattr(search.threading, "active_count", lambda: 1)
+    assert search._isolated_start_method() == "spawn"
