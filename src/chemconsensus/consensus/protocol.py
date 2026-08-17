@@ -1,4 +1,4 @@
-"""Consensus Protocol 鈥?orchestrates the Propose-Critique-Refine loop."""
+"""Consensus Protocol — orchestrates the Propose-Critique-Refine loop."""
 
 # NOTE: Committee review and mock/demo logic have been extracted into
 # consensus.committee.CommitteeOrchestrator and consensus.demo.DemoProtocol.
@@ -92,7 +92,7 @@ class ConsensusProtocol:
         self.recalibrator = RealTimeRecalibrator(getattr(config, 'physics_engine', {}))
         self.extractor = ExperienceExtractor("data/knowledge_base/thermo/text/experience")
         
-        # Orchestrator Decomposition 鈥?Delegated Services
+        # Orchestrator Decomposition — Delegated Services
         self.finance_manager = FinanceManager(config, self.planner.physics_config)
         self.comms_manager = CommsManager(config, notifier)
         self.engine = ConsensusEngine(self)
@@ -124,7 +124,7 @@ class ConsensusProtocol:
         self.simulator = ChemicalSimulator(config)
         self.evaluation_engine = EvaluationEngine(self)
 
-        # Decision Memory Cache 鈥?persists committee conclusions for fast replay
+        # Decision Memory Cache — persists committee conclusions for fast replay
         self.decision_memory = DecisionMemoryCache(
             memory_dir=config.decision_memory_dir,
             enabled=config.decision_memory_enabled,
@@ -272,10 +272,10 @@ class ConsensusProtocol:
         # 0. Startup Health Check
         await self.sentinel.run_startup_checks()
         if self.sentinel.is_degraded():
-            await self.log("鈿狅笍 System is running in DEGRADED mode.", style="bold yellow")
+            await self.log("⚠️ System is running in DEGRADED mode.", style="bold yellow")
             await self.log(self.sentinel.get_health_report())
         else:
-            await self.log("鉁?System Health Check Passed.", style="bold green")
+            await self.log("✅ System Health Check Passed.", style="bold green")
 
         if environment is None:
             environment = EnvironmentContext(
@@ -309,9 +309,9 @@ class ConsensusProtocol:
         budget_msg = self.finance_manager.get_summary()
         console.print(f"  [green]{budget_msg}[/green]")
 
-        # 1. Decision Memory Cache 鈥?two-level fast-path lookup.
-        #    Level A: instruction-level key (string instructions 鈥?90% case)
-        #    Level B: plan-level key (SynthesisPlan instructions 鈥?evaluate_plan path)
+        # 1. Decision Memory Cache — two-level fast-path lookup.
+        #    Level A: instruction-level key (string instructions — 90% case)
+        #    Level B: plan-level key (SynthesisPlan instructions — evaluate_plan path)
         _instruction_text: str | None = None
         if not self.demo_mode:
             if isinstance(instruction, str):
@@ -329,12 +329,12 @@ class ConsensusProtocol:
             if cached is not None:
                 await self._emit_event(
                     "CACHE_HIT",
-                    "Decision Memory Cache hit 鈥?skipping full committee analysis.",
+                    "Decision Memory Cache hit — skipping full committee analysis.",
                     payload={"decision": cached.decision.value, "from_cache": True},
                     callback=status_callback,
                 )
                 await self.log(
-                    "鈿?[DecisionCache] Cache HIT 鈥?returning stored decision.",
+                    "⚡ [DecisionCache] Cache HIT — returning stored decision.",
                     style="bold cyan",
                 )
                 return cached
@@ -402,7 +402,7 @@ class ConsensusProtocol:
             })
             
             if result.decision == ConsensusDecision.ESCALATE:
-                await self.log(f"  [Stress Audit] 鈿狅笍 SAFETY BREACH at {level * 100.0}% cooling efficiency.", style="bold red")
+                await self.log(f"  [Stress Audit] ⚠️ SAFETY BREACH at {level * 100.0}% cooling efficiency.", style="bold red")
         
         # Restore original config
         self.config.default_cooling_w = original_cooling
@@ -432,7 +432,7 @@ class ConsensusProtocol:
             cached = await self.decision_memory.lookup(plan, _env)
             if cached is not None:
                 await self.log(
-                    "鈿?[DecisionCache] evaluate_plan HIT 鈥?returning stored result.",
+                    "⚡ [DecisionCache] evaluate_plan HIT — returning stored result.",
                     style="bold cyan",
                 )
                 return cached
@@ -451,7 +451,7 @@ class ConsensusProtocol:
 
         return result
 
-    # 鈹€鈹€ Safety Committee 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+    # ── Safety Committee ──────────────────────────────────────────
 
     async def _committee_review(
         self,
@@ -549,7 +549,7 @@ class ConsensusProtocol:
         self.reputation_manager.update_reputations(reports, final_decision)
         logger.info(f"  [Reputation] Updated scores: {self.reputation_manager.reputations}")
 
-    # 鈹€鈹€ Mock / Demo Mode 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+    # ── Mock / Demo Mode ──────────────────────────────────────────
 
     def _mock_plan(self, instruction: str | SynthesisPlan) -> SynthesisPlan:
         """Generate a mock plan for demo mode (delegates to DemoProtocol)."""
@@ -580,7 +580,7 @@ class ConsensusProtocol:
         """Generate mock arbiter decision (delegates to DemoProtocol)."""
         return await self.demo_protocol.mock_arbiter_review(plan, safety_report, round_number, max_rounds, previous_directives)
 
-    # 鈹€鈹€ Display helpers (delegated to consensus.display) 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+    # ── Display helpers (delegated to consensus.display) ────────
 
     @staticmethod
     def _display_plan_summary(plan: SynthesisPlan) -> None:
