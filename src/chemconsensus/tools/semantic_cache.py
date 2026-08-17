@@ -1,18 +1,18 @@
-"""Semantic Caching for Chemical Synthesis Plans.
+"""Exact-context caching for chemical synthesis plans.
 
-Caches safety reports and arbiter decisions based on synthesis plan similarity
-to reduce latency and API costs.
+Caches safety reports and arbiter decisions only when the complete review
+context is unchanged, reducing latency and API costs without approximate hits.
 """
 
 from __future__ import annotations
 
+import datetime
 import json
 import logging
-import hashlib
 import os
-import datetime
 from typing import Any, Dict, Optional
 
+from chemconsensus.consensus.decision_memory import DecisionMemoryCache
 from chemconsensus.models.schemas import ConsensusResult, SynthesisPlan
 
 logger = logging.getLogger(__name__)
@@ -20,10 +20,16 @@ logger = logging.getLogger(__name__)
 class SemanticCache:
     """Caching layer for synthesis plans."""
 
-    def __init__(self, cache_file: str | None = None, simulator: Any | None = None):
+    def __init__(
+        self,
+        cache_file: str | None = None,
+        simulator: Any | None = None,
+        ttl_days: int = 30,
+    ):
         self.cache_file = cache_file
         self.cache: Dict[str, Any] = {}
         self.simulator = simulator
+        self.ttl_days = ttl_days
         self._enabled = True
         
         from chemconsensus.tools.surrogate_model import surrogate_registry
@@ -32,87 +38,61 @@ class SemanticCache:
         if cache_file:
             self.load()
 
-    def _generate_key(self, plan: SynthesisPlan, environment: Any | None = None) -> str:
-        """Generate a stable semantic hash for a synthesis plan and environment."""
-        # 1. Resolve all reagents to canonical molecular descriptors to follow "Absolute Zero" (name invariance)
-        fingerprints = []
-        try:
-            from rdkit import Chem
-            from rdkit.Chem import AllChem
-            from rdkit.Chem import rdFingerprintGenerator
-            RDKIT_AVAILABLE = True
-        except ImportError:
-            RDKIT_AVAILABLE = False
-            Chem = None
-        
-        for r in plan.all_reagents:
-            # Try to get SMILES via simulator
-            smi = None
-            if self.simulator:
-                smi = self.simulator.parse_smiles(r.name)
-            
-            # Phase 42: Robust identifier resolution
-            mol = None
-            if RDKIT_AVAILABLE:
-                mol = Chem.MolFromSmiles(smi) if smi else None
-                if not mol:
-                    # Late-stage fallback: try to parse name as SMILES directly.
-                    # Suppress RDKit C++ warnings for speculative parses of plain names.
-                    from rdkit import RDLogger as _RDLogger
-                    _RDLogger.DisableLog('rdApp.*')
-                    mol = Chem.MolFromSmiles(r.name)
-                    _RDLogger.EnableLog('rdApp.*')
-            
-            if RDKIT_AVAILABLE and mol:
-                # Phase 2: Industrial-grade Morgan Fingerprint (Radius 2, 2048 bits)
-                morgan_gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
-                fp = morgan_gen.GetFingerprintAsNumPy(mol)
-                fingerprints.append("".join(str(b) for b in fp))
-            else:
-                # Robust fallback: SHA256 of cleaned name ensures consistency without hallucinations
-                fingerprints.append(hashlib.sha256(r.name.lower().strip().encode()).hexdigest())
-        
-        fingerprints.sort() # Ensure reagent order invariance
-        
-        identity = {
-            "objective": plan.objective.lower().strip() if plan.objective else "",
-            "reagents_fingerprint": fingerprints,
-            "steps_count": len(plan.steps),
-            "environment": {}
-        }
-        
-        if environment:
-            identity["environment"] = {
-                "temperature": round(getattr(environment, "temperature_celsius", 22.0), 1),
-                "humidity": round(getattr(environment, "humidity_percent", 45.0), 1),
-                "fume_hood": getattr(environment, "fume_hood_status", "operational"),
-                "glovebox": getattr(environment, "glovebox_available", True),
-            }
-        
-        serialized = json.dumps(identity, sort_keys=True)
-        return hashlib.sha256(serialized.encode()).hexdigest()
+    def _generate_key(
+        self,
+        plan: SynthesisPlan,
+        environment: Any | None = None,
+        namespace: str = "",
+    ) -> str:
+        """Generate the same structured-input key as Decision Memory."""
+        from chemconsensus.models.schemas import EnvironmentContext
 
-    def get_result(self, plan: SynthesisPlan, environment: Any | None = None) -> Optional[ConsensusResult]:
+        resolved_environment = environment or EnvironmentContext()
+        return DecisionMemoryCache.plan_cache_key(
+            plan, resolved_environment, namespace,
+        )
+
+    def get_result(
+        self,
+        plan: SynthesisPlan,
+        environment: Any | None = None,
+        namespace: str = "",
+    ) -> Optional[ConsensusResult]:
         """Retrieve a cached consensus result."""
         # Evaluation and tests must be able to disable semantic replay.
         if not self._enabled or os.environ.get("PYTEST_CURRENT_TEST"):
             return None
             
-        key = self._generate_key(plan, environment)
+        key = self._generate_key(plan, environment, namespace)
         if key in self.cache:
             data = self.cache[key]
+            try:
+                created_at = datetime.datetime.fromisoformat(data["timestamp"])
+                if created_at.tzinfo is None:
+                    created_at = created_at.replace(tzinfo=datetime.timezone.utc)
+                age = datetime.datetime.now(datetime.timezone.utc) - created_at
+                if age > datetime.timedelta(days=self.ttl_days):
+                    return None
+            except (KeyError, TypeError, ValueError):
+                return None
             if "decision_result" in data:
                 logger.info(f"Semantic cache HIT for plan: {plan.title}")
                 return ConsensusResult.model_validate(data["decision_result"])
         return None
 
-    def set_result(self, plan: SynthesisPlan, environment: Any | None, result: ConsensusResult):
+    def set_result(
+        self,
+        plan: SynthesisPlan,
+        environment: Any | None,
+        result: ConsensusResult,
+        namespace: str = "",
+    ):
         """Store a consensus result in cache."""
         if not self._enabled:
             return
         now = datetime.datetime.now(datetime.timezone.utc)
             
-        key = self._generate_key(plan, environment)
+        key = self._generate_key(plan, environment, namespace)
         self.cache[key] = {
             "decision_result": result.model_dump(),
             "timestamp": now.isoformat()

@@ -4,6 +4,7 @@ import inspect
 import logging
 from typing import Any
 
+from chemconsensus.consensus.decision_memory import cache_namespace_from_config
 from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult
 from chemconsensus.tools.semantic_cache import cache_instance
 from chemconsensus.consensus.states.base import BaseState, ConsensusState, StateContext
@@ -53,6 +54,12 @@ class SuccessState(BaseState):
             and state_context.plan
             and state_context.decision_result
         ):
+            cache_instance.set_result(
+                state_context.plan,
+                state_context.environment,
+                state_context.decision_result,
+                namespace=cache_namespace_from_config(protocol_context.config),
+            )
             cache_instance.set_result(state_context.plan, state_context.environment, state_context.decision_result)
 
         protocol_context._display_decision(state_context.decision_result.decision, state_context.decision_result.arbiter_reasoning)

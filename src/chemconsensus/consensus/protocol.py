@@ -44,7 +44,10 @@ from chemconsensus.iot.gateway import BaseIoTGateway
 from chemconsensus.iot.notifier import WeChatNotifier
 from chemconsensus.tools.recalibrator import RealTimeRecalibrator
 from chemconsensus.tools.experience_extractor import ExperienceExtractor
-from chemconsensus.consensus.decision_memory import DecisionMemoryCache
+from chemconsensus.consensus.decision_memory import (
+    DecisionMemoryCache,
+    cache_namespace_from_config,
+)
 
 console = Console(highlight=False, emoji_variant="text")
 logger = logging.getLogger(__name__)
@@ -126,6 +129,7 @@ class ConsensusProtocol:
             memory_dir=config.decision_memory_dir,
             enabled=config.decision_memory_enabled,
             ttl_days=config.decision_memory_ttl_days,
+            namespace=cache_namespace_from_config(config),
         )
         
         # Extracted orchestrators (Phase 4 decomposition)
@@ -194,6 +198,16 @@ class ConsensusProtocol:
             res = callback(message)
             if inspect.isawaitable(res):
                 await res
+
+    def _refresh_decision_memory_context(self) -> None:
+        """Apply mutable run configuration before each cache lookup."""
+        self.decision_memory.enabled = bool(
+            getattr(self.config, "decision_memory_enabled", True)
+        )
+        self.decision_memory.ttl_days = int(
+            getattr(self.config, "decision_memory_ttl_days", 30)
+        )
+        self.decision_memory.namespace = cache_namespace_from_config(self.config)
 
     def _initialize_committee(self, diversity_policy: str | None = None) -> list[BaseAgent]:
         """Dynamically instantiate the safety committee members via Registry."""
@@ -277,6 +291,9 @@ class ConsensusProtocol:
                 environment.temperature_celsius = self.config.lab_temperature
             if environment.budget_usd is None:
                 environment.budget_usd = self.config.lab_budget
+
+        # Config is mutable in supported stress-audit/evaluation workflows.
+        self._refresh_decision_memory_context()
         
         await self._emit_event("INIT_PROTOCOL", "Consensus Protocol Initialized", payload={"instruction": instruction}, callback=status_callback)
 
@@ -332,14 +349,15 @@ class ConsensusProtocol:
         if final_state in [ConsensusState.SUCCESS, ConsensusState.ESCALATION, ConsensusState.ABORTED]:
             result = state_context.decision_result
 
-            # 4. Persist to Decision Memory Cache (tracked background task).
+            # 4. Finish persistence before returning.  arun() is commonly
+            #    called through asyncio.run(), whose loop closes immediately.
             plan_for_cache = result.final_plan if result else None
             if (
                 not self.demo_mode
                 and result is not None
                 and plan_for_cache is not None
             ):
-                self.decision_memory.schedule_save(
+                await self.decision_memory.extract_and_save(
                     plan_for_cache, environment, result,
                     instruction_text=_instruction_text,
                 )
@@ -407,6 +425,7 @@ class ConsensusProtocol:
             temperature_celsius=self.config.lab_temperature,
             budget_usd=self.config.lab_budget,
         )
+        self._refresh_decision_memory_context()
 
         # Cache lookup (plan-level key)
         if not self.demo_mode:
@@ -426,7 +445,7 @@ class ConsensusProtocol:
             and result is not None
             and result.final_plan is not None
         ):
-            self.decision_memory.schedule_save(
+            await self.decision_memory.extract_and_save(
                 result.final_plan, _env, result,
             )
 

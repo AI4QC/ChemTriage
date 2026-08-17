@@ -93,11 +93,11 @@ Incrementally compacts large tool outputs between consensus rounds. Unlike full 
 **Module**: `consensus/decision_memory.py`
 **Config**: `DECISION_MEMORY_ENABLED` (default: true), `DECISION_MEMORY_TTL_DAYS` (default: 30)
 
-Zero-cost replay for recurring plans. Two-level SHA-256 keying:
-- **Instruction key**: raw instruction + safety tier (covers ~90% of calls)
-- **Plan key**: reagent name:quantity pairs + tier + objective (catches semantically-equivalent plans)
+Replay for an unchanged review context. Two-level SHA-256 keying:
+- **Instruction key**: exact instruction + full environment + decision configuration
+- **Plan key**: full structured plan + full environment + decision configuration
 
-Safety: Quantities are part of the hash. Only `APPROVE`/`REJECT` cached. `ESCALATE` never cached. TTL-enforced.
+Credentials do not affect keys. Only `APPROVE`/`REJECT` are cached; `ESCALATE` is never cached. TTL is enforced.
 
 ---
 
@@ -327,7 +327,7 @@ ChemConsensus 集成了 17 项生产级架构模式，分为六大类别。每�
 **模块**: `consensus/decision_memory.py`
 **配置**: `DECISION_MEMORY_ENABLED`（默认开启）、`DECISION_MEMORY_TTL_DAYS`（默认30天）
 
-双级 SHA-256 哈希键的零成本重放。试剂用量参与哈希。仅缓存 APPROVE/REJECT。
+只有完整审查上下文不变时才重放。指令键和方案键都包含完整环境与决策配置；仅缓存 APPROVE/REJECT。
 
 ---
 

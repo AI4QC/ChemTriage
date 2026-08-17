@@ -81,7 +81,7 @@ Each agent role can have its own model and temperature override:
 
 | Environment Variable | Type | Default | Description |
 | -------------------- | ---- | ------- | ----------- |
-| `DECISION_MEMORY_ENABLED` | bool | `true` | Enable committee conclusion caching |
+| `DECISION_MEMORY_ENABLED` | bool | `true` | Enable exact-context committee conclusion caching |
 | `DECISION_MEMORY_TTL_DAYS` | int | `30` | Cache entry time-to-live (days) |
 | `DECISION_MEMORY_DIR` | str | `memory/decisions` | Cache storage directory |
 
@@ -194,7 +194,7 @@ config.agent_overrides["toxicologist"] = AgentConfig(
 
 | 环境变量 | 类型 | 默认值 | 描述 |
 | -------- | ---- | ------ | ---- |
-| `DECISION_MEMORY_ENABLED` | bool | `true` | 启用委员会结论缓存 |
+| `DECISION_MEMORY_ENABLED` | bool | `true` | 启用完整上下文一致时的委员会结论缓存 |
 | `DECISION_MEMORY_TTL_DAYS` | int | `30` | 缓存条目生存时间（天） |
 
 ### 高级模式 — 功能开关

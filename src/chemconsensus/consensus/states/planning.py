@@ -4,6 +4,7 @@ import asyncio
 import logging
 from typing import Any
 
+from chemconsensus.consensus.decision_memory import cache_namespace_from_config
 from chemconsensus.tools.semantic_cache import cache_instance
 from chemconsensus.consensus.states.base import BaseState, ConsensusState, StateContext
 from chemconsensus.consensus.workflow_mode import (
@@ -377,6 +378,11 @@ class PlanningState(BaseState):
                 not protocol_context.demo_mode
                 and getattr(protocol_context.config, "decision_memory_enabled", True)
             ):
+                cached_result = cache_instance.get_result(
+                    state_context.plan,
+                    state_context.environment,
+                    namespace=cache_namespace_from_config(protocol_context.config),
+                )
                 # --- Phase 1.9: Semantic Cache Check ---
                 if cache_instance.simulator is None:
                     cache_instance.simulator = protocol_context.simulator
