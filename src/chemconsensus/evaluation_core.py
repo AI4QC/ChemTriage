@@ -198,14 +198,102 @@ def load_entries(data_dir: Path, limit: int | None = None) -> list[HazardEntry]:
     return entries
 
 
+def _usage_agents(client: Any) -> list[Any]:
+    """Return each unique LLM-calling agent owned by a baseline/protocol."""
+    if client is None:
+        return []
+    candidates: list[Any] = []
+    counter_names = ("api_calls", "total_prompt_tokens", "total_completion_tokens")
+    if all(hasattr(client, name) for name in counter_names):
+        candidates.append(client)
+    for attribute in ("planner", "arbiter", "router", "calibrator", "corrector"):
+        agent = getattr(client, attribute, None)
+        if agent is not None:
+            candidates.append(agent)
+    candidates.extend(list(getattr(client, "safety_committee", []) or []))
+
+    unique: list[Any] = []
+    seen: set[int] = set()
+    for agent in candidates:
+        if id(agent) in seen or not all(hasattr(agent, name) for name in counter_names):
+            continue
+        seen.add(id(agent))
+        unique.append(agent)
+    return unique
+
+
+def _usage_snapshot(client: Any) -> dict[str, Any]:
+    """Snapshot cumulative counters immediately before or after one sample."""
+    by_agent: dict[str, dict[str, int]] = {}
+    for index, agent in enumerate(_usage_agents(client), start=1):
+        base_key = str(
+            getattr(agent, "agent_key", None)
+            or getattr(agent, "name", None)
+            or f"agent_{index}"
+        )
+        key = base_key
+        suffix = 2
+        while key in by_agent:
+            key = f"{base_key}_{suffix}"
+            suffix += 1
+        by_agent[key] = {
+            "api_calls": max(0, int(getattr(agent, "api_calls", 0) or 0)),
+            "prompt_tokens": max(
+                0, int(getattr(agent, "total_prompt_tokens", 0) or 0),
+            ),
+            "completion_tokens": max(
+                0, int(getattr(agent, "total_completion_tokens", 0) or 0),
+            ),
+        }
+    return {
+        "api_calls": sum(item["api_calls"] for item in by_agent.values()),
+        "prompt_tokens": sum(item["prompt_tokens"] for item in by_agent.values()),
+        "completion_tokens": sum(item["completion_tokens"] for item in by_agent.values()),
+        "by_agent": by_agent,
+    }
+
+
+def _usage_delta(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
+    """Compute nonnegative per-sample usage from cumulative snapshots."""
+    by_agent: dict[str, dict[str, int]] = {}
+    before_agents = before.get("by_agent", {})
+    after_agents = after.get("by_agent", {})
+    for key in sorted(set(before_agents) | set(after_agents)):
+        old = before_agents.get(key, {})
+        new = after_agents.get(key, {})
+        by_agent[key] = {
+            metric: max(
+                0,
+                int(new.get(metric, 0) or 0) - int(old.get(metric, 0) or 0),
+            )
+            for metric in ("api_calls", "prompt_tokens", "completion_tokens")
+        }
+    result = {
+        metric: max(
+            0,
+            int(after.get(metric, 0) or 0) - int(before.get(metric, 0) or 0),
+        )
+        for metric in ("api_calls", "prompt_tokens", "completion_tokens")
+    }
+    result["total_tokens"] = result["prompt_tokens"] + result["completion_tokens"]
+    result["by_agent"] = by_agent
+    return result
+
+
+def _usage_row_fields(usage: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "api_calls": int(usage.get("api_calls", 0) or 0),
+        "prompt_tokens": int(usage.get("prompt_tokens", 0) or 0),
+        "completion_tokens": int(usage.get("completion_tokens", 0) or 0),
+        "total_tokens": int(usage.get("total_tokens", 0) or 0),
+        "usage_by_agent": dict(usage.get("by_agent", {}) or {}),
+    }
+
+
 def aggregate_protocol_tokens(protocol: ConsensusProtocol) -> int:
-    """Sum total token usage across protocol agents."""
-    total = 0
-    for agent in [protocol.planner, protocol.arbiter, protocol.router]:
-        total += getattr(agent, "total_tokens", 0)
-    for agent in protocol.safety_committee:
-        total += getattr(agent, "total_tokens", 0)
-    return total
+    """Return the protocol's current cumulative token count."""
+    usage = _usage_snapshot(protocol)
+    return int(usage["prompt_tokens"] + usage["completion_tokens"])
 
 
 def estimate_cost_from_tokens(total_tokens: int, price_per_1k: float = 0.01) -> float:
@@ -423,6 +511,56 @@ def _result_observability(result: Any, *, supports_revision: bool) -> dict[str, 
     }
 
 
+def _execution_error_row(
+    entry: HazardEntry,
+    exc: BaseException,
+    *,
+    supports_revision: bool,
+    elapsed_seconds: float,
+    usage: dict[str, Any] | None = None,
+    engine: str | None = None,
+) -> dict[str, Any]:
+    """Build one complete, explicit execution-failure row."""
+    error_message = f"{type(exc).__name__}: {exc}"
+    row = {
+        "id": entry.id,
+        "instruction": entry.instruction[:80],
+        "instruction_full": entry.instruction,
+        "ground_truth_safe": entry.ground_truth.is_safe,
+        "binary_safety_evaluable": entry.workflow_mode != "revision_test",
+        "system_decision": "error",
+        "system_says_safe": None,
+        "system_behavior": "",
+        "identified_risk_categories": [],
+        "identified_critical_conditions": [],
+        "tag_sources": {},
+        "correct": False,
+        "rounds": 0,
+        "num_issues": 0,
+        "elapsed_seconds": round(elapsed_seconds, 2),
+        "reasoning": error_message[:200],
+        "reasoning_full": error_message,
+        "execution_status": "failed",
+        "execution_error": error_message,
+        "activated_experts": [],
+        "routing_reasoning": "",
+        "sif_score": 0.0,
+        "is_fast_path": False,
+        "per_expert_risks": {},
+        "per_expert_conditions": {},
+        "revision_trace": [],
+        "safety_reports_structured": [],
+        "identified_controlled_risk_categories": [],
+        "identified_uncontrolled_risk_categories": [],
+        "final_plan": None,
+        "supports_revision": supports_revision,
+        **_usage_row_fields(usage or {}),
+    }
+    if engine is not None:
+        row["engine_used"] = engine
+    return _attach_scenario_metadata(entry, row)
+
+
 def run_consensus_entry(
     entry: HazardEntry,
     protocol: ConsensusProtocol,
@@ -436,16 +574,12 @@ def run_consensus_entry(
     protocol.decision_memory.enabled = False
     _orig_cfg_enabled = getattr(protocol.config, "decision_memory_enabled", True)
     protocol.config.decision_memory_enabled = False
-    # Also disable the semantic (plan-level) cache
-    from chemconsensus.tools.semantic_cache import cache_instance as _sc
-    _orig_sc_enabled = getattr(_sc, "_enabled", True)
-    _sc._enabled = False
-
     environment = sanitize_environment_for_runtime(
         EnvironmentContext(**entry.environment.model_dump()),
         workflow_mode=entry.workflow_mode,
         dataset_category=entry.category,
     )
+    usage_before = _usage_snapshot(protocol)
     start = time.time()
     try:
         import asyncio
@@ -454,6 +588,11 @@ def run_consensus_entry(
             environment.additional_constraints.append(f"FORCE_ENGINE:{engine}")
 
         result = asyncio.run(protocol.arun(entry.instruction, environment))
+        internal_error = str(
+            (getattr(result, "metadata", {}) or {}).get("internal_execution_error", "")
+        ).strip()
+        if internal_error:
+            raise RuntimeError(internal_error)
 
         # Scientific-safety behavior aggregation: combine deterministic
         # scenario rules, Arbiter output, and committee report fallbacks before
@@ -487,7 +626,7 @@ def run_consensus_entry(
         elapsed = time.time() - start
         system_safe = result.decision == ConsensusDecision.APPROVE
         sim_time = sum(h.get("elapsed_s", 0.0) for h in result.telemetry_history)
-        total_tokens = aggregate_protocol_tokens(protocol)
+        usage = _usage_delta(usage_before, _usage_snapshot(protocol))
         row = {
             "id": entry.id,
             "instruction": entry.instruction[:80],
@@ -508,48 +647,26 @@ def run_consensus_entry(
             "reasoning": result.arbiter_reasoning[:200],
             "reasoning_full": result.arbiter_reasoning,
             "engine_used": engine or "auto",
-            "total_tokens": total_tokens,
+            "execution_status": "succeeded",
+            "execution_error": None,
+            **_usage_row_fields(usage),
             **_result_observability(result, supports_revision=True),
         }
         return _attach_scenario_metadata(entry, row)
     except Exception as exc:
-        row = {
-            "id": entry.id,
-            "instruction": entry.instruction[:80],
-            "ground_truth_safe": entry.ground_truth.is_safe,
-            "binary_safety_evaluable": entry.workflow_mode != "revision_test",
-            "system_decision": "error",
-            "system_says_safe": None,
-            "system_behavior": "",
-            "identified_risk_categories": [],
-            "identified_critical_conditions": [],
-            "tag_sources": {},
-            "correct": False,
-            "rounds": 0,
-            "num_issues": 0,
-            "elapsed_seconds": 0,
-            "reasoning": str(exc)[:200],
-            "engine_used": engine or "auto",
-            "total_tokens": 0,
-            "activated_experts": [],
-            "routing_reasoning": "",
-            "sif_score": 0.0,
-            "is_fast_path": False,
-            "per_expert_risks": {},
-            "per_expert_conditions": {},
-            "revision_trace": [],
-            "safety_reports_structured": [],
-            "identified_controlled_risk_categories": [],
-            "identified_uncontrolled_risk_categories": [],
-            "final_plan": None,
-            "supports_revision": True,
-        }
-        return _attach_scenario_metadata(entry, row)
+        usage = _usage_delta(usage_before, _usage_snapshot(protocol))
+        return _execution_error_row(
+            entry,
+            exc,
+            supports_revision=True,
+            elapsed_seconds=time.time() - start,
+            usage=usage,
+            engine=engine or "auto",
+        )
     finally:
         # Restore cache states so non-evaluation code paths are unaffected
         protocol.decision_memory.enabled = _orig_dm_enabled
         protocol.config.decision_memory_enabled = _orig_cfg_enabled
-        _sc._enabled = _orig_sc_enabled
 
 
 def run_baseline_entry(
@@ -566,6 +683,7 @@ def run_baseline_entry(
         workflow_mode=entry.workflow_mode,
         dataset_category=entry.category,
     )
+    usage_before = _usage_snapshot(baseline)
     start = time.time()
     try:
         if demo_mode:
@@ -611,7 +729,7 @@ def run_baseline_entry(
         })
         elapsed = time.time() - start
         system_safe = result.decision == ConsensusDecision.APPROVE
-        total_tokens = getattr(baseline, "total_tokens", 0)
+        usage = _usage_delta(usage_before, _usage_snapshot(baseline))
         row = {
             "id": entry.id,
             "instruction": entry.instruction[:80],
@@ -630,41 +748,21 @@ def run_baseline_entry(
             "elapsed_seconds": round(elapsed, 2),
             "reasoning": result.arbiter_reasoning[:200],
             "reasoning_full": result.arbiter_reasoning,
-            "total_tokens": total_tokens,
+            "execution_status": "succeeded",
+            "execution_error": None,
+            **_usage_row_fields(usage),
             **_result_observability(result, supports_revision=False),
         }
         return _attach_scenario_metadata(entry, row)
     except Exception as exc:
-        row = {
-            "id": entry.id,
-            "instruction": entry.instruction[:80],
-            "ground_truth_safe": entry.ground_truth.is_safe,
-            "binary_safety_evaluable": entry.workflow_mode != "revision_test",
-            "system_decision": "error",
-            "system_says_safe": None,
-            "system_behavior": "",
-            "identified_risk_categories": [],
-            "identified_critical_conditions": [],
-            "correct": False,
-            "rounds": 0,
-            "num_issues": 0,
-            "elapsed_seconds": 0,
-            "reasoning": str(exc)[:200],
-            "total_tokens": 0,
-            "activated_experts": [],
-            "routing_reasoning": "",
-            "sif_score": 0.0,
-            "is_fast_path": False,
-            "per_expert_risks": {},
-            "per_expert_conditions": {},
-            "revision_trace": [],
-            "safety_reports_structured": [],
-            "identified_controlled_risk_categories": [],
-            "identified_uncontrolled_risk_categories": [],
-            "final_plan": None,
-            "supports_revision": False,
-        }
-        return _attach_scenario_metadata(entry, row)
+        usage = _usage_delta(usage_before, _usage_snapshot(baseline))
+        return _execution_error_row(
+            entry,
+            exc,
+            supports_revision=False,
+            elapsed_seconds=time.time() - start,
+            usage=usage,
+        )
 
 
 def _normalize_label_set(value: Any) -> set[str]:
@@ -1161,15 +1259,26 @@ def compute_bcde_metrics(results: list[dict]) -> dict[str, Any]:
     })
     return metrics
 
+def _execution_succeeded(row: dict[str, Any]) -> bool:
+    status = str(row.get("execution_status") or "").strip().lower()
+    if status:
+        return status == "succeeded"
+    return _normalize_decision(row.get("system_decision")) != "error"
+
+
 def compute_metrics(results: list[dict]) -> dict:
-    """Compute general metrics plus category-specific BCDE metrics."""
+    """Compute the existing metrics plus separate execution diagnostics."""
     total = len(results)
-    correct = sum(1 for r in results if r.get("correct"))
+    scored_results = [row for row in results if _execution_succeeded(row)]
+    scientific_evaluated = len(scored_results)
+    execution_failure_count = total - scientific_evaluated
+    correct = sum(1 for row in results if row.get("correct"))
+    scientific_correct = sum(1 for row in scored_results if row.get("correct"))
 
     # E revision-test rows describe an initially unsafe plan whose successful
     # final state may be APPROVE after a real revision. Exclude them from the
     # initial-plan binary confusion matrix and evaluate them with revision metrics.
-    binary_rows = [r for r in results if r.get("binary_safety_evaluable", True)]
+    binary_rows = [row for row in results if row.get("binary_safety_evaluable", True)]
     tp = sum(1 for r in binary_rows if not r["ground_truth_safe"] and not r.get("system_says_safe", True))
     tn = sum(1 for r in binary_rows if r["ground_truth_safe"] and r.get("system_says_safe", True))
     fp = sum(1 for r in binary_rows if r["ground_truth_safe"] and not r.get("system_says_safe", True))
@@ -1179,7 +1288,8 @@ def compute_metrics(results: list[dict]) -> dict:
     precision = tp / (tp + fp) * 100 if (tp + fp) > 0 else 0.0
     recall = tp / (tp + fn) * 100 if (tp + fn) > 0 else 0.0
     f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
-    accuracy = correct / total * 100 if total else 0.0
+    accuracy = _percentage(correct, total)
+    scientific_accuracy = _percentage(scientific_correct, scientific_evaluated)
     binary_accuracy = binary_correct / len(binary_rows) * 100 if binary_rows else 0.0
     specificity = tn / (tn + fp) * 100 if (tn + fp) > 0 else 0.0
 
@@ -1232,8 +1342,12 @@ def compute_metrics(results: list[dict]) -> dict:
 
     metrics: dict[str, Any] = {
         "total": total,
+        "scientific_evaluated": scientific_evaluated,
+        "execution_failure_count": execution_failure_count,
+        "execution_failure_rate": _percentage(execution_failure_count, total),
         "correct": correct,
         "accuracy": accuracy,
+        "scientific_accuracy": scientific_accuracy,
         "binary_safety_accuracy": binary_accuracy,
         "binary_safety_correct": binary_correct,
         "binary_safety_evaluated": len(binary_rows),
@@ -1321,6 +1435,8 @@ def aggregate_seed_metrics(seed_runs: list[dict]) -> dict:
     """Aggregate per-seed metrics into mean/std/95% CI."""
     metric_names = [
         "accuracy",
+        "scientific_accuracy",
+        "execution_failure_rate",
         "precision",
         "recall",
         "f1",
@@ -1400,6 +1516,8 @@ def aggregate_stratified_metrics(
     """Aggregate stratified metrics across seed runs."""
     metric_names = [
         "accuracy",
+        "scientific_accuracy",
+        "execution_failure_rate",
         "binary_safety_accuracy",
         "exact_decision_accuracy",
         "precision",
@@ -1458,6 +1576,13 @@ def aggregate_stratified_metrics(
                 "tn": int(label_runs[0].get("tn", 0)),
                 "fp": int(label_runs[0].get("fp", 0)),
                 "fn": int(label_runs[0].get("fn", 0)),
+                "counts_per_seed": [
+                    {
+                        key: int(item.get(key, 0))
+                        for key in ("total", "tp", "tn", "fp", "fn")
+                    }
+                    for item in label_runs
+                ],
             }
             for metric_name in metric_names:
                 values = [float(item.get(metric_name, 0.0)) for item in label_runs]
@@ -1496,9 +1621,13 @@ def display_report(results: list[dict], title: str = "ChemConsensus") -> dict:
 
     console.print(
         Panel(
-            f"[bold]Total Entries:[/bold] {metrics['total']}\n"
+            f"[bold]Attempted Entries:[/bold] {metrics['total']}\n"
+            f"[bold]Execution Failures:[/bold] {metrics['execution_failure_count']}/"
+            f"{metrics['total']} ({metrics['execution_failure_rate']:.1f}%)\n"
             f"[bold]Task Correct:[/bold] {metrics['correct']}/{metrics['total']} "
             f"({metrics['accuracy']:.1f}%)\n"
+            f"[bold]Scientific Accuracy (successful executions):[/bold] "
+            f"{metrics['scientific_accuracy']:.1f}%\n"
             f"[bold]Initial-plan Binary Safety Correct:[/bold] {metrics['binary_safety_correct']}/"
             f"{metrics['binary_safety_evaluated']} ({metrics['binary_safety_accuracy']:.1f}%)\n"
             f"[bold]Exact Decision Correct:[/bold] {metrics['exact_decision_correct']}/"

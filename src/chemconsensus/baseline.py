@@ -156,6 +156,7 @@ class SingleAgentBaseline(BaseAgent):
                 rounds_taken=1,
                 behavior="escalate_missing_information",
                 arbiter_reasoning=f"Baseline parse failure: {exc}",
+                metadata={"internal_execution_error": f"Baseline parse failure: {exc}"},
             )
 
         decision = ConsensusDecision(parsed.get("decision", "reject").lower())
