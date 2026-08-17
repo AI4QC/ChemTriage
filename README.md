@@ -332,7 +332,7 @@ uv run python scripts/ingest_safety_docs.py --fetch-known --sds-dir data/supplie
 uv run chemconsensus
 
 # Batch evaluation on ChemHazard-50 | 批量评估
-uv run chemconsensus-eval --adversarial
+uv run chemconsensus-eval --demo
 
 # Full experiment suite (ablation, leave-one-out, sensitivity) | 全实验套件
 uv run python -m chemconsensus.experiments --demo --output-dir results/
