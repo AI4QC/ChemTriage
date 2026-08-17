@@ -1,9 +1,9 @@
 """Noise Injector — utility for robustness testing of the Sentinel and Digital Twin."""
 
-import random
 import logging
 from typing import Any
 from chemconsensus.tools.physics_loader import physics_cfg
+from chemconsensus.randomness import current_rng
 
 logger = logging.getLogger(__name__)
 
@@ -27,17 +27,18 @@ class SensorNoiseInjector:
     def inject(self, value: float) -> float | None:
         """Apply noise to a single scalar sensor value."""
         # 1. Dropout check
-        if random.random() < self.dropout_prob:
+        rng = current_rng("physics:noise")
+        if rng.random() < self.dropout_prob:
             return None # Simulated data loss
             
         # 2. Accumulated drift (Brownian)
-        self.drift_accum += random.gauss(0.0, self.drift_std)
+        self.drift_accum += rng.gauss(0.0, self.drift_std)
         value += self.drift_accum
         
         # 3. Spike noise
         spike = 0.0
-        if random.random() < self.spike_prob:
-            spike = random.gauss(0.0, self.spike_mag)
+        if rng.random() < self.spike_prob:
+            spike = rng.gauss(0.0, self.spike_mag)
             
         return value + spike
 

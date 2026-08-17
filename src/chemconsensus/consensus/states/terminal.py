@@ -60,6 +60,7 @@ class SuccessState(BaseState):
                 state_context.decision_result,
                 namespace=cache_namespace_from_config(protocol_context.config),
             )
+            cache_instance.set_result(state_context.plan, state_context.environment, state_context.decision_result)
 
         protocol_context._display_decision(state_context.decision_result.decision, state_context.decision_result.arbiter_reasoning)
 
@@ -129,6 +130,11 @@ class EscalationState(BaseState):
                 disagreement_points=disagreement_points,
                 data_gaps=data_gaps,
                 telemetry_history=state_context.trajectory,
+                metadata=(
+                    {"internal_execution_error": state_context.internal_execution_error}
+                    if state_context.internal_execution_error
+                    else {}
+                ),
             )
 
         # Update reputations (even for escalation)

@@ -8,7 +8,6 @@ and potential runaway conditions.
 from __future__ import annotations
 
 import logging
-import random
 import time
 from typing import Any
 try:
@@ -43,6 +42,7 @@ from chemconsensus.tools.physics.base import BasePhysicsSolver
 from chemconsensus.tools.smiles_resolver import SmilesResolver
 from chemconsensus.tools.radical_analyzer import RadicalAnalyzer
 from chemconsensus.tools.thermodynamic_engine import ThermodynamicEngine
+from chemconsensus.randomness import current_rng
 
 # Decoupled Physics Modules
 from chemconsensus.tools.physics import thermo
@@ -393,8 +393,9 @@ class ChemicalSimulator:
         trajectory = []
         
         # Apply stochastic perturbation for Monte Carlo
-        Cp_noise = 1.0 + (random.uniform(-0.05, 0.05) * uncertainty_factor)
-        mass_noise = 1.0 + (random.uniform(-0.025, 0.025) * uncertainty_factor)
+        rng = current_rng("physics:simulator")
+        Cp_noise = 1.0 + (rng.uniform(-0.05, 0.05) * uncertainty_factor)
+        mass_noise = 1.0 + (rng.uniform(-0.025, 0.025) * uncertainty_factor)
         
         env_props = self.physics_config.get("environment_physics", {})
         amb_def = float(env_props.get("ambient_temp_c", 25.0))

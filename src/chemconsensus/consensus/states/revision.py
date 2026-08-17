@@ -376,6 +376,7 @@ class RevisionState(BaseState):
         except Exception as e:
             logger.exception("Plan revision failed")
             state_context.error = f"Revision failed: {e}"
+            state_context.internal_execution_error = state_context.error
             result = state_context.decision_result or ConsensusResult(
                 decision=ConsensusDecision.ESCALATE,
                 rounds_taken=max(int(getattr(state_context, "round_num", 1)), 1),

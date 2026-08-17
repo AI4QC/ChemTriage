@@ -282,6 +282,9 @@ See **[docs/CONFIGURATION.md](docs/CONFIGURATION.md)** for the full configuratio
 
 参阅 **[docs/CONFIGURATION.md](docs/CONFIGURATION.md)** 获取完整配置参考。
 
+Keep real credentials in local `.env` files or the deployment secret store.
+Only commit `.example` templates. See **[docs/SECRET_HANDLING.md](docs/SECRET_HANDLING.md)** for the repository secret policy and leak response workflow.
+
 ### Key Environment Variables | 关键环境变量
 
 ```bash
@@ -332,7 +335,7 @@ uv run python scripts/ingest_safety_docs.py --fetch-known --sds-dir data/supplie
 uv run chemconsensus
 
 # Batch evaluation on ChemHazard-50 | 批量评估
-uv run chemconsensus-eval --adversarial
+uv run chemconsensus-eval --demo
 
 # Full experiment suite (ablation, leave-one-out, sensitivity) | 全实验套件
 uv run python -m chemconsensus.experiments --demo --output-dir results/

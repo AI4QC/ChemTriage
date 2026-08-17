@@ -9,7 +9,6 @@ from __future__ import annotations
 import asyncio
 import logging
 import math
-import random
 from typing import Any, Callable
 
 try:
@@ -23,6 +22,7 @@ from chemconsensus.models.schemas import ActionDirective, EnvironmentContext
 from chemconsensus.tools.physics.narrative_registry import NarrativeHazardRegistry
 from chemconsensus.tools.thermo_fetcher import default_thermo_fetcher
 from chemconsensus.tools.physics import thermo, kinetics, mechanics
+from chemconsensus.randomness import current_rng
 
 logger = logging.getLogger(__name__)
 
@@ -292,10 +292,11 @@ class ThermodynamicEngine:
         mc_cfg = kin_cfg.get("monte_carlo_settings", {})
         ea_unc = mc_cfg.get("ea_uncertainty_factor", 0.1)
         dh_unc = mc_cfg.get("dh_uncertainty_factor", 0.05)  # noqa: F841
+        rng = current_rng("physics:thermodynamics")
 
         for _ in range(num_mc_samples):
-            ea_perturbed = ea * (1.0 + random.uniform(-1.0, 1.0) * ea_unc)
-            dH_perturbed = dH_rxn * (1.0 + random.uniform(-0.05, 0.05))
+            ea_perturbed = ea * (1.0 + rng.uniform(-1.0, 1.0) * ea_unc)
+            dH_perturbed = dH_rxn * (1.0 + rng.uniform(-0.05, 0.05))
 
             k_mc = a_factor * math.exp(-(ea_perturbed) / (r_gas_kj * t_kelvin_initial))
             dur_mc = min(3600.0, max(1.0, -math.log(1.0 - target_conv) / max(k_mc, 1e-6)))

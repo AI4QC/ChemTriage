@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import asyncio
-import random
 from typing import Any
 from enum import Enum
 
 from chemconsensus.agents.base import BaseAgent
 from chemconsensus.config import Config
 from chemconsensus.models.schemas import RiskLevel, SafetyReport
+from chemconsensus.randomness import current_rng
 
 class FailureMode(str, Enum):
     OK = "ok"
@@ -29,7 +29,7 @@ class ChaosMockExpert(BaseAgent):
 
     async def arun(self, *args: Any, **kwargs: Any) -> Any:
         """Execute the expert with potential chaos injection."""
-        if random.random() > self.failure_rate:
+        if current_rng("chaos").random() > self.failure_rate:
             return await self.base_expert.arun(*args, **kwargs)
 
         self.log(f"Injected Failure: {self.failure_mode.value}", style="bold red", event_type="CHAOS_INJECTED")

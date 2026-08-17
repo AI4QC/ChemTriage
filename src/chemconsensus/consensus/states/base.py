@@ -90,6 +90,7 @@ class StateContext:
         # EscalationState checks this before deciding whether to overwrite.
         self.decision_is_final: bool = False
         self.error: Optional[str] = None
+        self.internal_execution_error: Optional[str] = None
 
         # ── Control ─────────────────────────────────────────────
         self.round_num: int = 1

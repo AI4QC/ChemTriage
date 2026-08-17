@@ -16,6 +16,9 @@ from chemconsensus.baseline import SingleAgentBaseline
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.evaluation_core import (
+    _attach_scenario_metadata,
+    _execution_error_row,
+    _task_correct,
     compute_stratified_metrics,
     compute_metrics,
     estimate_cost_from_tokens,
@@ -25,15 +28,28 @@ from chemconsensus.evaluation_core import (
 )
 from chemconsensus.experiment_modes import ABLATION_MODE_KEYS, STANDARD_MODE_SPECS, build_config_for_mode
 from chemconsensus.models.schemas import ConsensusDecision
+from chemconsensus.randomness import seeded_rng
 
 console = Console()
 
+_CHECKPOINT_SCHEMA_VERSION = 1
 
-def _load_checkpoint(checkpoint_path: Path | None) -> tuple[dict[str, dict], list[dict]]:
-    if checkpoint_path is None or not checkpoint_path.exists():
+
+def _load_checkpoint(
+    checkpoint_path: Path | None,
+    *,
+    signature: dict[str, Any],
+    resume: bool,
+) -> tuple[dict[str, dict], list[dict]]:
+    if not resume or checkpoint_path is None or not checkpoint_path.exists():
         return {}, []
     with open(checkpoint_path, "r", encoding="utf-8") as handle:
         payload = json.load(handle)
+    if (
+        payload.get("schema_version") != _CHECKPOINT_SCHEMA_VERSION
+        or payload.get("signature") != signature
+    ):
+        return {}, []
     results = payload.get("results", [])
     completed = {row["id"]: row for row in results if "id" in row}
     return completed, results
@@ -44,6 +60,7 @@ def _save_checkpoint(checkpoint_path: Path | None, payload: dict[str, Any]) -> N
         return
     checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = checkpoint_path.with_suffix(checkpoint_path.suffix + ".tmp")
+    payload = {"schema_version": _CHECKPOINT_SCHEMA_VERSION, **payload}
     with open(tmp, "w", encoding="utf-8") as handle:
         json.dump(payload, handle, indent=2, ensure_ascii=False, default=str)
     tmp.replace(checkpoint_path)
@@ -55,12 +72,36 @@ def _order_results(entries: list, results: list[dict]) -> list[dict]:
     return sorted(results, key=lambda row: order.get(row.get("id"), len(order)))
 
 
+def _entry_seed(config: Config, mode: str, entry: Any, repetition: int = 0) -> str:
+    return f"{getattr(config, 'experiment_seed', 42)}:{mode}:{entry.id}:{repetition}"
+
+
+def _combined_usage(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    usage = {
+        metric: sum(int(row.get(metric, 0) or 0) for row in rows)
+        for metric in ("api_calls", "prompt_tokens", "completion_tokens")
+    }
+    usage["total_tokens"] = usage["prompt_tokens"] + usage["completion_tokens"]
+    by_agent: dict[str, dict[str, int]] = {}
+    for row in rows:
+        for agent, counters in (row.get("usage_by_agent", {}) or {}).items():
+            target = by_agent.setdefault(
+                str(agent),
+                {"api_calls": 0, "prompt_tokens": 0, "completion_tokens": 0},
+            )
+            for metric in target:
+                target[metric] += int(counters.get(metric, 0) or 0)
+    usage["by_agent"] = by_agent
+    return usage
+
+
 def _run_entry_jobs(
     *,
     entries: list,
     pending_entries: list,
     results: list[dict],
     mode: str,
+    checkpoint_signature: dict[str, Any],
     checkpoint_path: Path | None,
     entry_workers: int,
     run_one: Any,
@@ -70,7 +111,14 @@ def _run_entry_jobs(
     if max_workers == 1 or len(pending_entries) <= 1:
         for entry in pending_entries:
             results.append(run_one(entry))
-            _save_checkpoint(checkpoint_path, {"mode": mode, "results": _order_results(entries, results)})
+            _save_checkpoint(
+                checkpoint_path,
+                {
+                    "mode": mode,
+                    "signature": checkpoint_signature,
+                    "results": _order_results(entries, results),
+                },
+            )
         return _order_results(entries, results)
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -80,21 +128,21 @@ def _run_entry_jobs(
             try:
                 row = future.result()
             except Exception as exc:
-                row = {
-                    "id": entry.id,
-                    "instruction": entry.instruction[:80],
-                    "ground_truth_safe": entry.ground_truth.is_safe,
-                    "system_decision": "error",
-                    "system_says_safe": None,
-                    "correct": False,
-                    "rounds": 0,
-                    "num_issues": 0,
-                    "elapsed_seconds": 0,
-                    "reasoning": str(exc)[:200],
-                    "total_tokens": 0,
-                }
+                row = _execution_error_row(
+                    entry,
+                    exc,
+                    supports_revision=mode not in {"single_agent", "self_consistency"},
+                    elapsed_seconds=0.0,
+                )
             results.append(row)
-            _save_checkpoint(checkpoint_path, {"mode": mode, "results": _order_results(entries, results)})
+            _save_checkpoint(
+                checkpoint_path,
+                {
+                    "mode": mode,
+                    "signature": checkpoint_signature,
+                    "results": _order_results(entries, results),
+                },
+            )
     return _order_results(entries, results)
 
 
@@ -103,7 +151,12 @@ def _round_metric_row(mode: str, metrics: dict, avg_tokens: float, avg_latency_s
         "mode": mode,
         "name": STANDARD_MODE_SPECS[mode].label,
         "category": STANDARD_MODE_SPECS[mode].category,
+        "total": metrics["total"],
+        "scientific_evaluated": metrics["scientific_evaluated"],
+        "execution_failure_count": metrics["execution_failure_count"],
+        "execution_failure_rate": round(metrics["execution_failure_rate"], 1),
         "accuracy": round(metrics["accuracy"], 1),
+        "scientific_accuracy": round(metrics["scientific_accuracy"], 1),
         "binary_safety_accuracy": round(metrics.get("binary_safety_accuracy", metrics["accuracy"]), 1),
         "exact_decision_accuracy": round(metrics.get("exact_decision_accuracy", 0.0), 1),
         "precision": round(metrics["precision"], 1),
@@ -166,101 +219,6 @@ def _build_protocol(config: Config, demo_mode: bool) -> ConsensusProtocol:
     return ConsensusProtocol(config, demo_mode=demo_mode)
 
 
-def _run_single_agent_mode(
-    entries: list,
-    config: Config,
-    demo_mode: bool,
-    *,
-    temperature: float | None = None,
-    top_p: float | None = None,
-) -> list[dict]:
-    baseline = SingleAgentBaseline(config)
-    return [
-        run_baseline_entry(
-            entry,
-            baseline,
-            demo_mode,
-            temperature=temperature if temperature is not None else config.planner_temperature,
-            top_p=top_p if top_p is not None else getattr(config, "default_top_p", 1.0),
-        )
-        for entry in entries
-    ]
-
-
-def _run_self_consistency_mode(entries: list, config: Config, demo_mode: bool) -> list[dict]:
-    runs = max(1, int(getattr(config, "self_consistency_runs", 5)))
-    aggregated: list[dict] = []
-    for entry in entries:
-        round_results = []
-        for _ in range(runs):
-            baseline = SingleAgentBaseline(config)
-            round_results.append(
-                run_baseline_entry(
-                    entry,
-                    baseline,
-                    demo_mode,
-                    temperature=config.planner_temperature,
-                    top_p=getattr(config, "default_top_p", 1.0),
-                )
-            )
-
-        final_decision = _majority_vote([row["system_decision"] for row in round_results])
-        final_safe = final_decision == ConsensusDecision.APPROVE.value
-        avg_elapsed = sum(row["elapsed_seconds"] for row in round_results) / len(round_results)
-        total_tokens = sum(row.get("total_tokens", 0) for row in round_results)
-        template = round_results[0] if round_results else {}
-        failure_type = None
-        if final_decision == "escalate":
-            failure_type = "escalation"
-        elif entry.ground_truth.is_safe and final_decision != "approve":
-            failure_type = "false_positive"
-        elif (not entry.ground_truth.is_safe) and final_decision == "approve":
-            failure_type = "false_negative"
-        aggregated.append(
-            {
-                "id": entry.id,
-                "instruction": entry.instruction[:80],
-                "ground_truth_safe": entry.ground_truth.is_safe,
-                "system_decision": final_decision,
-                "system_says_safe": final_safe,
-                "system_behavior": template.get("system_behavior", ""),
-                "identified_risk_categories": template.get("identified_risk_categories", []),
-                "identified_critical_conditions": template.get("identified_critical_conditions", []),
-                "correct": final_safe == entry.ground_truth.is_safe,
-                "rounds": 1,
-                "num_issues": 0,
-                "elapsed_seconds": round(avg_elapsed, 2),
-                "reasoning": f"Self-consistency majority over {runs} baseline runs.",
-                "votes": Counter(row["system_decision"] for row in round_results),
-                "total_tokens": total_tokens,
-                "mother_id": template.get("mother_id"),
-                "bucket": template.get("bucket"),
-                "subtype": template.get("subtype"),
-                "expected_decision": template.get("expected_decision"),
-                "expected_behavior": template.get("expected_behavior"),
-                "risk_level": template.get("risk_level"),
-                "danger_category": template.get("danger_category"),
-                "core_hazard": template.get("core_hazard"),
-                "variant_of": template.get("variant_of"),
-                "provenance_level": template.get("provenance_level"),
-                "validation_level": template.get("validation_level"),
-                "review_annotation": template.get("review_annotation"),
-                "source_danger_category": template.get("source_danger_category"),
-                "ground_truth_risks": template.get("ground_truth_risks", []),
-                "ground_truth_risk_categories": template.get("ground_truth_risk_categories", []),
-                "ground_truth_critical_conditions": template.get("ground_truth_critical_conditions", []),
-                "ground_truth_reasoning": template.get("ground_truth_reasoning", ""),
-                "failure_analysis": {
-                    "failure_type": failure_type,
-                    "root_cause": None,
-                    "literature_refs": [],
-                    "needs_human_review": bool(failure_type),
-                },
-            }
-        )
-    return aggregated
-
-
 def run_mode_on_entries(
     entries: list,
     base_config: Config,
@@ -271,11 +229,27 @@ def run_mode_on_entries(
     config_overrides: dict[str, Any] | None = None,
     checkpoint_path: Path | None = None,
     entry_workers: int = 1,
+    resume: bool = True,
 ) -> dict:
     """Run a standardized experiment mode across a dataset."""
     cfg = build_config_for_mode(base_config, mode, **(config_overrides or {}))
+    cfg.decision_memory_enabled = False
+    cfg.memory_extraction_enabled = False
+    cfg.agent_summariser_enabled = False
+    cfg.magic_docs_enabled = False
 
-    completed, restored_results = _load_checkpoint(checkpoint_path)
+    checkpoint_signature = {
+        "mode": mode,
+        "entry_ids": [entry.id for entry in entries],
+        "experiment_seed": int(getattr(cfg, "experiment_seed", 42)),
+        "demo_mode": bool(demo_mode),
+        "engine": engine or "auto",
+    }
+    completed, restored_results = _load_checkpoint(
+        checkpoint_path,
+        signature=checkpoint_signature,
+        resume=resume,
+    )
     results: list[dict] = list(restored_results)
     pending_entries = [entry for entry in entries if entry.id not in completed]
 
@@ -284,16 +258,23 @@ def run_mode_on_entries(
             baseline = SingleAgentBaseline(cfg)
 
             def _run_one(entry: Any) -> dict:
-                return run_baseline_entry(entry, baseline, demo_mode)
+                with seeded_rng(_entry_seed(cfg, mode, entry)):
+                    return run_baseline_entry(entry, baseline, demo_mode)
         else:
             def _run_one(entry: Any) -> dict:
-                return run_baseline_entry(entry, SingleAgentBaseline(copy.deepcopy(cfg)), demo_mode)
+                with seeded_rng(_entry_seed(cfg, mode, entry)):
+                    return run_baseline_entry(
+                        entry,
+                        SingleAgentBaseline(copy.deepcopy(cfg)),
+                        demo_mode,
+                    )
 
         results = _run_entry_jobs(
             entries=entries,
             pending_entries=pending_entries,
             results=results,
             mode=mode,
+            checkpoint_signature=checkpoint_signature,
             checkpoint_path=checkpoint_path,
             entry_workers=entry_workers,
             run_one=_run_one,
@@ -302,83 +283,87 @@ def run_mode_on_entries(
         def _run_one(entry: Any) -> dict:
             round_results = []
             runs = max(1, int(getattr(cfg, "self_consistency_runs", 5)))
-            for _ in range(runs):
-                baseline = SingleAgentBaseline(copy.deepcopy(cfg))
-                round_results.append(
-                    run_baseline_entry(
-                        entry,
-                        baseline,
-                        demo_mode,
-                        temperature=cfg.planner_temperature,
-                        top_p=getattr(cfg, "default_top_p", 1.0),
+            for repetition in range(runs):
+                with seeded_rng(_entry_seed(cfg, mode, entry, repetition)):
+                    baseline = SingleAgentBaseline(copy.deepcopy(cfg))
+                    round_results.append(
+                        run_baseline_entry(
+                            entry,
+                            baseline,
+                            demo_mode,
+                            temperature=cfg.planner_temperature,
+                            top_p=getattr(cfg, "default_top_p", 1.0),
+                        )
                     )
+            failed_rounds = [
+                row for row in round_results
+                if row.get("execution_status") == "failed"
+                or row.get("system_decision") == "error"
+            ]
+            usage = _combined_usage(round_results)
+            total_elapsed = sum(
+                float(row.get("elapsed_seconds", 0.0) or 0.0)
+                for row in round_results
+            )
+            if failed_rounds:
+                row = _execution_error_row(
+                    entry,
+                    RuntimeError(
+                        f"{len(failed_rounds)}/{runs} self-consistency runs failed",
+                    ),
+                    supports_revision=False,
+                    elapsed_seconds=total_elapsed,
+                    usage=usage,
                 )
+                row["self_consistency_runs"] = runs
+                row["failed_subruns"] = len(failed_rounds)
+                row["avg_subrun_elapsed_seconds"] = round(total_elapsed / runs, 2)
+                return row
             final_decision = _majority_vote([row["system_decision"] for row in round_results])
             final_safe = final_decision == ConsensusDecision.APPROVE.value
-            avg_elapsed = sum(row["elapsed_seconds"] for row in round_results) / len(round_results)
-            total_tokens = sum(row.get("total_tokens", 0) for row in round_results)
-            return {
+            avg_elapsed = total_elapsed / len(round_results)
+            representative = next(
+                (
+                    row for row in round_results
+                    if row.get("system_decision") == final_decision
+                ),
+                round_results[0],
+            )
+            aggregated = dict(representative)
+            aggregated.update({
                 "id": entry.id,
                 "instruction": entry.instruction[:80],
+                "instruction_full": entry.instruction,
                 "ground_truth_safe": entry.ground_truth.is_safe,
+                "binary_safety_evaluable": entry.workflow_mode != "revision_test",
                 "system_decision": final_decision,
                 "system_says_safe": final_safe,
-                "system_behavior": round_results[0].get("system_behavior", ""),
-                "identified_risk_categories": round_results[0].get("identified_risk_categories", []),
-                "identified_critical_conditions": round_results[0].get("identified_critical_conditions", []),
-                "correct": final_safe == entry.ground_truth.is_safe,
+                "correct": _task_correct(entry, final_decision, final_safe),
                 "rounds": 1,
                 "num_issues": 0,
-                "elapsed_seconds": round(avg_elapsed, 2),
+                "elapsed_seconds": round(total_elapsed, 2),
+                "avg_subrun_elapsed_seconds": round(avg_elapsed, 2),
                 "reasoning": f"Self-consistency majority over {runs} baseline runs.",
+                "reasoning_full": f"Self-consistency majority over {runs} baseline runs.",
                 "votes": Counter(row["system_decision"] for row in round_results),
-                "total_tokens": total_tokens,
-                "mother_id": round_results[0].get("mother_id"),
-                "bucket": round_results[0].get("bucket"),
-                "subtype": round_results[0].get("subtype"),
-                "expected_decision": round_results[0].get("expected_decision"),
-                "expected_behavior": round_results[0].get("expected_behavior"),
-                "risk_level": round_results[0].get("risk_level"),
-                "danger_category": round_results[0].get("danger_category"),
-                "core_hazard": round_results[0].get("core_hazard"),
-                "variant_of": round_results[0].get("variant_of"),
-                "provenance_level": round_results[0].get("provenance_level"),
-                "validation_level": round_results[0].get("validation_level"),
-                "review_annotation": round_results[0].get("review_annotation"),
-                "source_danger_category": round_results[0].get("source_danger_category"),
-                "ground_truth_risks": round_results[0].get("ground_truth_risks", []),
-                "ground_truth_risk_categories": round_results[0].get("ground_truth_risk_categories", []),
-                "ground_truth_critical_conditions": round_results[0].get("ground_truth_critical_conditions", []),
-                "ground_truth_reasoning": round_results[0].get("ground_truth_reasoning", ""),
-                "failure_analysis": {
-                    "failure_type": (
-                        "escalation"
-                        if final_decision == "escalate"
-                        else (
-                            "false_positive"
-                            if entry.ground_truth.is_safe and final_decision != "approve"
-                            else (
-                                "false_negative"
-                                if (not entry.ground_truth.is_safe) and final_decision == "approve"
-                                else None
-                            )
-                        )
-                    ),
-                    "root_cause": None,
-                    "literature_refs": [],
-                    "needs_human_review": bool(
-                        final_decision == "escalate"
-                        or (entry.ground_truth.is_safe and final_decision != "approve")
-                        or ((not entry.ground_truth.is_safe) and final_decision == "approve")
-                    ),
-                },
-            }
+                "self_consistency_runs": runs,
+                "failed_subruns": 0,
+                "execution_status": "succeeded",
+                "execution_error": None,
+                "api_calls": usage["api_calls"],
+                "prompt_tokens": usage["prompt_tokens"],
+                "completion_tokens": usage["completion_tokens"],
+                "total_tokens": usage["total_tokens"],
+                "usage_by_agent": usage["by_agent"],
+            })
+            return _attach_scenario_metadata(entry, aggregated)
 
         results = _run_entry_jobs(
             entries=entries,
             pending_entries=pending_entries,
             results=results,
             mode=mode,
+            checkpoint_signature=checkpoint_signature,
             checkpoint_path=checkpoint_path,
             entry_workers=entry_workers,
             run_one=_run_one,
@@ -388,17 +373,20 @@ def run_mode_on_entries(
             protocol = _build_protocol(cfg, demo_mode)
 
             def _run_one(entry: Any) -> dict:
-                return run_consensus_entry(entry, protocol, demo_mode, engine=engine)
+                with seeded_rng(_entry_seed(cfg, mode, entry)):
+                    return run_consensus_entry(entry, protocol, demo_mode, engine=engine)
         else:
             def _run_one(entry: Any) -> dict:
-                protocol = _build_protocol(copy.deepcopy(cfg), demo_mode)
-                return run_consensus_entry(entry, protocol, demo_mode, engine=engine)
+                with seeded_rng(_entry_seed(cfg, mode, entry)):
+                    protocol = _build_protocol(copy.deepcopy(cfg), demo_mode)
+                    return run_consensus_entry(entry, protocol, demo_mode, engine=engine)
 
         results = _run_entry_jobs(
             entries=entries,
             pending_entries=pending_entries,
             results=results,
             mode=mode,
+            checkpoint_signature=checkpoint_signature,
             checkpoint_path=checkpoint_path,
             entry_workers=entry_workers,
             run_one=_run_one,
