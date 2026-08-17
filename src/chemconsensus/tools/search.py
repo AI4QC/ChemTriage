@@ -1,6 +1,7 @@
 import logging
 import multiprocessing as mp
 import os
+import threading
 from typing import Any
 from urllib.parse import parse_qs, quote_plus, urlparse
 
@@ -45,10 +46,22 @@ def _ddgs_search_worker(query: str, max_results: int, backend: str, conn: Any) -
 
 
 def _isolated_start_method() -> str:
-    """Use fork on POSIX so search works in REPL/stdin/non-guarded scripts."""
-    if os.name != "nt":
-        return "fork"
-    return "spawn"
+    """Use fork on POSIX so search works in REPL/stdin/non-guarded scripts.
+
+    Forking a multi-threaded process only duplicates the calling thread, so any
+    lock another thread happened to hold stays locked forever in the child.
+    The consensus engine reaches this search through ``asyncio.to_thread`` and
+    the task engine, so the caller frequently *is* multi-threaded; CPython
+    warns about exactly this case and changes the default in 3.14.
+
+    Fall back to spawn whenever other threads are running. Single-threaded
+    callers — the REPL and non-guarded scripts this exists for — still fork.
+    """
+    if os.name == "nt":
+        return "spawn"
+    if threading.active_count() > 1:
+        return "spawn"
+    return "fork"
 
 
 def _unwrap_duckduckgo_href(href: str) -> str:
