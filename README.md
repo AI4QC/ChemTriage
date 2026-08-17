@@ -338,8 +338,11 @@ uv run chemconsensus
 uv run chemconsensus-eval --demo
 
 # Full experiment suite (ablation, leave-one-out, sensitivity) | 全实验套件
-uv run python -m chemconsensus.experiments --demo --output-dir results/
+uv run python -m chemconsensus.experiments --demo --output-dir results/full-suite
 ```
+
+Experiment outputs are stored under `results/<short-commit>/full-suite/`; timestamps remain in `manifest.json`.
+实验结果保存在 `results/<短提交号>/full-suite/`，时间戳继续记录在 `manifest.json` 中。
 
 ### Run Dashboard (Web UI) | 运行仪表盘（Web界面）
 
