@@ -36,8 +36,22 @@ def mock_chroma_client():
     if "chromadb" not in sys.modules:
         chromadb_stub = types.ModuleType("chromadb")
         chromadb_stub.PersistentClient = MagicMock()
-        with patch.dict(sys.modules, {"chromadb": chromadb_stub}):
+        # Deliberately not patch.dict(sys.modules, ...): it snapshots the whole
+        # mapping and restores it on exit, so every module first imported during
+        # the test is un-imported afterwards. This fixture is auto-injected into
+        # every non-integration test, so the blast radius is the entire suite.
+        # `multiprocessing.heap` is the one that bites: the package attribute
+        # survives while the sys.modules entry does not, so the next import
+        # builds a second module object and pickling a multiprocessing Value
+        # fails with "Can't pickle <class 'multiprocessing.heap.BufferWrapper'>:
+        # it's not the same object as multiprocessing.heap.BufferWrapper".
+        # Insert the stub and remove only that key.
+        sys.modules["chromadb"] = chromadb_stub
+        try:
             yield
+        finally:
+            if sys.modules.get("chromadb") is chromadb_stub:
+                del sys.modules["chromadb"]
         return
     with patch("chromadb.PersistentClient", return_value=MagicMock()):
         yield
