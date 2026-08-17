@@ -711,8 +711,10 @@ If "Historical Accident Reports" are provided in the context:
                     "human_alert_message",
                     "No immediate human intervention required.",
                 ),
+                safety_scorecard=scorecard,
                 risk_entropy_score=round(risk_entropy, 3),
                 revision_directives=directives,
+                recommended_actions=actions,
                 safety_reports=reports if reports else [],
                 suggested_alternatives=alternatives,
             )

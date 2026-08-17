@@ -112,15 +112,24 @@ async def test_active_probe_trigger(mock_config):
             "scenario": "Simulate at 1.5x intended pressure to check vessel integrity.",
             "parameters_to_modify": {"pressure_limit_bar": 7.5}
         },
+        "recommended_actions": [{
+            "tag": "notify",
+            "target": "operator",
+            "intensity": 1.0,
+            "reasoning": "Probe requires operator review."
+        }],
         "safety_scorecard": {"physical_risk": 60, "toxicological_risk": 10, "regulatory_risk": 5}
     }
     
     agent.acall_llm = AsyncMock(return_value=json.dumps(probe_response))
-    
+    expected_scorecard = agent.aggregator.aggregate(reports)
+
     decision = await agent.arun(plan, safety_reports=reports)
     
     # ConsensusDecision is an Enum (str). arun returns ConsensusResult.
     assert decision.decision == "active_probe"
+    assert decision.recommended_actions[0].tag == "notify"
+    assert decision.safety_scorecard == expected_scorecard
 
 @pytest.mark.asyncio
 async def test_attacker_agent_basic(mock_config):
@@ -178,4 +187,3 @@ async def test_redteam_benchmark_summary(mock_config):
         assert report["caught_attacks"] == 2
         assert report["defense_rate_percent"] == pytest.approx(66.6, 0.1)
         assert mock_run.call_count == 3
-
