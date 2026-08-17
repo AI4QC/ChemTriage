@@ -152,6 +152,11 @@ class Config:
     physics_fidelity: str = "heuristic" # or "xtb"
     agent_overrides: dict[str, Any] = field(default_factory=dict)
 
+    # Frozen benchmark conditions must measure the model they declare: drop the
+    # HA fallbacks and treat a substituted model as an error. Off by default so
+    # ordinary runs keep their high-availability behaviour.
+    strict_model_binding: bool = False
+
     # Experiment / ablation controls
     experiment_mode: str = "full_system"
     experiment_seed: int = 42

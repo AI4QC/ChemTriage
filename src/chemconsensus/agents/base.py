@@ -122,7 +122,7 @@ class BaseAgent(ABC):
         self.capabilities = capabilities or []
         self._client: Any = None
         # LLM client — owns token counters and all provider logic (Phase 2B)
-        self._llm = LLMClient(config, log_fn=self.log)
+        self._llm = LLMClient(config, log_fn=self.log, agent_key=self.agent_key)
         
         # Load physics engine configuration from Config (Robust Fallback)
         raw_physics = getattr(config, 'physics_engine', {})

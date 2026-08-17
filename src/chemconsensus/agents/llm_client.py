@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from typing import Any, Callable
 
 from chemconsensus.config import Config, LLMProvider
@@ -38,8 +39,17 @@ class LLMClient:
     Native SDK adapters are used when LiteLLM is not installed or the gateway call fails.
     """
 
-    def __init__(self, config: Config, log_fn: Callable[..., None] | None = None):
+    def __init__(
+        self,
+        config: Config,
+        log_fn: Callable[..., None] | None = None,
+        agent_key: str = "unknown",
+    ):
         self.config = config
+        self.agent_key = agent_key
+        # One record per outbound call, so an experiment can show which model
+        # actually answered for each role rather than which one was requested.
+        self.call_records: list[dict[str, Any]] = []
         self.cost_tracker = get_global_tracker(config)
         # Allow callers to inject their agent's log method for unified logging
         self._log: Callable[..., None] = log_fn or (lambda msg, **_: logger.info(msg))
@@ -83,6 +93,15 @@ class LLMClient:
         request_timeout: float = 60.0,
     ) -> str:
         """Route a single LLM call through the LiteLLM HA gateway with Adapter fallback."""
+        # A frozen benchmark condition must measure the model it declares. Under
+        # strict binding the HA fallbacks are removed and a substituted model is
+        # an error rather than a silent degradation. Normal runs keep the HA
+        # behaviour untouched.
+        # `is True` rather than truthiness: a mock or proxy config must not be
+        # able to switch this on by accident, and a binding gate should only
+        # engage when something set it deliberately.
+        strict_binding = getattr(self.config, "strict_model_binding", False) is True
+        started = time.perf_counter()
         try:
             import litellm
             from chemconsensus.telemetry import get_tracer
@@ -108,6 +127,8 @@ class LLMClient:
             ]
             if litellm_model in fallbacks:
                 fallbacks.remove(litellm_model)
+            if strict_binding:
+                fallbacks = []
 
             with tracer.start_as_current_span("llm_client.acall") as span:
                 span.set_attribute("target_model", litellm_model)
@@ -146,6 +167,22 @@ class LLMClient:
                     pass
 
                 self._update_usage(litellm_model, pt, ct, cost)
+                record = self._record_call(
+                    requested_model=litellm_model,
+                    actual_model=getattr(response, "model", None),
+                    provider=provider,
+                    route="litellm",
+                    elapsed_s=time.perf_counter() - started,
+                    prompt_tokens=pt,
+                    completion_tokens=ct,
+                    cost_usd=cost,
+                )
+                if strict_binding and record["model_matches_request"] is False:
+                    raise LLMClientError(
+                        f"Model binding violated for role '{self.agent_key}': "
+                        f"requested {record['requested_model']!r}, "
+                        f"answered by {record['actual_model']!r}."
+                    )
                 self._log(f"Response via LiteLLM ({len(result)} chars). Tokens: {pt}p/{ct}c. Cost: ${cost:.5f}")
 
                 return result
@@ -157,7 +194,19 @@ class LLMClient:
             # client answer a spending limit by paying for a second call
             # through the native adapter.
             raise
+        except LLMClientError:
+            # A strict-binding violation is the answer, not something to retry
+            # around: falling through to an adapter would hide the substitution.
+            raise
         except (ImportError, Exception) as exc:
+            self._record_call(
+                requested_model=model,
+                actual_model=None,
+                provider=provider,
+                route="litellm",
+                elapsed_s=time.perf_counter() - started,
+                error=f"{type(exc).__name__}: {exc}",
+            )
             if isinstance(exc, ImportError):
                 self._log("[AUDIT] LiteLLM gateway not fully initialized. Falling back to native adapters.", style="yellow")
             else:
@@ -188,8 +237,18 @@ class LLMClient:
         )
 
         self._update_usage(model, resp_data["prompt_tokens"], resp_data["completion_tokens"], resp_data["cost_usd"])
+        self._record_call(
+            requested_model=model,
+            actual_model=resp_data.get("model") or model,
+            provider=provider,
+            route="adapter-native",
+            elapsed_s=time.perf_counter() - started,
+            prompt_tokens=resp_data["prompt_tokens"],
+            completion_tokens=resp_data["completion_tokens"],
+            cost_usd=resp_data["cost_usd"],
+        )
         self._log(f"Response via Adapter ({len(resp_data['content'])} chars).")
-        
+
         return resp_data["content"]
 
     # ----------------------------------------------------------- multimodal calls
@@ -233,6 +292,46 @@ class LLMClient:
         return resp_data["content"]
 
     # ------------------------------------------------------------------ internal
+
+    @staticmethod
+    def _bare_model_name(name: Any) -> str:
+        """Drop any ``provider/`` prefix so requested and actual names compare."""
+        text = str(name or "").strip().lower()
+        return text.rsplit("/", 1)[-1]
+
+    def _record_call(
+        self,
+        *,
+        requested_model: str,
+        actual_model: Any,
+        provider: LLMProvider,
+        route: str,
+        elapsed_s: float,
+        prompt_tokens: int = 0,
+        completion_tokens: int = 0,
+        cost_usd: float = 0.0,
+        error: str | None = None,
+    ) -> dict[str, Any]:
+        requested_bare = self._bare_model_name(requested_model)
+        actual_bare = self._bare_model_name(actual_model)
+        record = {
+            "agent_key": self.agent_key,
+            "requested_model": requested_model,
+            # None means the gateway did not report a model, so the binding is
+            # unverified rather than confirmed matching.
+            "actual_model": str(actual_model) if actual_model else None,
+            "model_matches_request": actual_bare == requested_bare if actual_bare else None,
+            "provider": getattr(provider, "value", str(provider)),
+            "route": route,
+            "prompt_tokens": prompt_tokens,
+            "completion_tokens": completion_tokens,
+            "total_tokens": prompt_tokens + completion_tokens,
+            "cost_usd": cost_usd,
+            "elapsed_s": round(elapsed_s, 4),
+            "error": error,
+        }
+        self.call_records.append(record)
+        return record
 
     def _update_usage(self, model: str, pt: int, ct: int, cost: float = 0.0) -> None:
         """Update token counters and cost tracker."""
