@@ -23,11 +23,16 @@ cd "${SLURM_SUBMIT_DIR:-$PWD}"
 # The proxy has to reach chatgpt.com from the compute node. Many clusters route
 # outbound traffic only from the login node, and that failure looks like every
 # sample dying at once, so it is checked before anything is spent.
-if ! curl -sf -m 20 -o /dev/null https://chatgpt.com/; then
+# Reachability, not a status code. chatgpt.com answers a plain curl with 403
+# (bot protection), so `curl -f` would report a working network as broken. Any
+# HTTP response at all means TLS completed and the request arrived.
+code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' https://chatgpt.com/ || echo 000)
+if [ "$code" = "000" ]; then
   echo "compute node cannot reach chatgpt.com — the proxy will not work here." >&2
   echo "check whether an HTTP(S) proxy env var is required on this cluster." >&2
   exit 1
 fi
+echo "outbound ok (chatgpt.com answered HTTP $code)"
 
 module load python 2>/dev/null || true
 
