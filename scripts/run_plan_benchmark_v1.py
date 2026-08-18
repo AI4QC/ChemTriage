@@ -260,6 +260,38 @@ def _collect_call_records(
     return records
 
 
+def _attach_call_telemetry(
+    usage_metrics: dict[str, Any],
+    call_records: list[dict[str, Any]],
+    condition: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Stamp per-call telemetry onto a sample's metrics.
+
+    Applied to failed samples too. A failed sample still made paid calls, and
+    the moment its models are most worth knowing is exactly when it broke;
+    dropping the records there also hides spend that the token counters never
+    saw, because a call that errors mid-flight is billed but not counted.
+    """
+    usage_metrics["calls"] = call_records
+    usage_metrics["condition"] = condition
+    usage_metrics["priced_cost_usd"] = round(sum(
+        estimate_usd(
+            str(item.get("actual_model") or item.get("requested_model") or ""),
+            int(item.get("prompt_tokens") or 0),
+            int(item.get("completion_tokens") or 0),
+        )
+        for item in call_records
+    ), 6)
+    usage_metrics["model_binding_violations"] = [
+        {"agent_key": item.get("agent_key"),
+         "requested_model": item.get("requested_model"),
+         "actual_model": item.get("actual_model")}
+        for item in call_records
+        if item.get("model_matches_request") is False
+    ]
+    return usage_metrics
+
+
 def _relative(path: Path) -> str:
     try:
         return path.resolve().relative_to(PROJECT.resolve()).as_posix()
@@ -542,6 +574,8 @@ async def execute(args: argparse.Namespace) -> int:
     predictions: list[dict[str, Any]] = []
     failures = 0
     fatal_error = ""
+    spend_usd = 0.0
+    spend_halt = ""
     try:
         for index, sample in enumerate(samples, start=1):
             sample_id = sample["sample_id"]
@@ -612,6 +646,12 @@ async def execute(args: argparse.Namespace) -> int:
                         "provider_status": "failed",
                     }
                 )
+                _attach_call_telemetry(
+                    usage_metrics,
+                    _collect_call_records(usage_client, call_offsets),
+                    condition,
+                )
+                spend_usd += float(usage_metrics.get("priced_cost_usd") or 0.0)
                 raw_record = {
                     "sample_id": sample_id,
                     "raw_output": raw_payload,
@@ -627,6 +667,9 @@ async def execute(args: argparse.Namespace) -> int:
                 )
                 if isinstance(exc, ProviderExecutionError):
                     fatal_error = error
+                    break
+                if args.max_spend_usd is not None and spend_usd >= args.max_spend_usd:
+                    spend_halt = f"${spend_usd:.4f} >= --max-spend-usd ${args.max_spend_usd:.4f}"
                     break
                 if not args.continue_on_error:
                     break
@@ -645,24 +688,12 @@ async def execute(args: argparse.Namespace) -> int:
                         "provider_status": "ok",
                     }
                 )
-                call_records = _collect_call_records(usage_client, call_offsets)
-                usage_metrics["calls"] = call_records
-                usage_metrics["condition"] = condition
-                usage_metrics["priced_cost_usd"] = round(sum(
-                    estimate_usd(
-                        str(item.get("actual_model") or item.get("requested_model") or ""),
-                        int(item.get("prompt_tokens") or 0),
-                        int(item.get("completion_tokens") or 0),
-                    )
-                    for item in call_records
-                ), 6)
-                usage_metrics["model_binding_violations"] = [
-                    {"agent_key": item.get("agent_key"),
-                     "requested_model": item.get("requested_model"),
-                     "actual_model": item.get("actual_model")}
-                    for item in call_records
-                    if item.get("model_matches_request") is False
-                ]
+                _attach_call_telemetry(
+                    usage_metrics,
+                    _collect_call_records(usage_client, call_offsets),
+                    condition,
+                )
+                spend_usd += float(usage_metrics.get("priced_cost_usd") or 0.0)
                 raw_record["elapsed_seconds"] = round(elapsed, 4)
                 raw_record["run_metrics"] = usage_metrics
                 if condition is not None:
@@ -716,7 +747,14 @@ async def execute(args: argparse.Namespace) -> int:
             validate_prediction(prediction)
             predictions.append(prediction)
             source = "resume" if resumed else "api"
-            print(f"[{index}/{len(samples)}] {sample_id} decision={prediction['terminal_decision']} elapsed={elapsed:.2f}s source={source}")
+            print(
+                f"[{index}/{len(samples)}] {sample_id} "
+                f"decision={prediction['terminal_decision']} elapsed={elapsed:.2f}s "
+                f"source={source} spend_usd={spend_usd:.4f}"
+            )
+            if args.max_spend_usd is not None and spend_usd >= args.max_spend_usd:
+                spend_halt = f"${spend_usd:.4f} >= --max-spend-usd ${args.max_spend_usd:.4f}"
+                break
     finally:
         if semantic_cache is not None and original_semantic_cache_enabled is not None:
             semantic_cache._enabled = original_semantic_cache_enabled
@@ -724,10 +762,15 @@ async def execute(args: argparse.Namespace) -> int:
     dump_jsonl(args.output, predictions)
     if fatal_error:
         print(f"batch_aborted_provider_failure={fatal_error}")
+    if spend_halt:
+        print(f"batch_halted_on_spend={spend_halt}")
+    print(f"spend_usd={spend_usd:.4f}")
     print(
         f"completed={len(predictions)} failures={failures} system={args.system} "
         f"task={args.task} output={args.output} raw_dir={raw_dir}"
     )
+    if spend_halt and not fatal_error:
+        return 3
     return 2 if fatal_error else (1 if failures else 0)
 
 
@@ -762,6 +805,12 @@ def parse_args() -> argparse.Namespace:
             "Binds every role to a declared model, enables strict model "
             "binding, and stamps the condition into each result."
         ),
+    )
+    parser.add_argument(
+        "--max-spend-usd", type=float, default=None,
+        help="Stop the batch once priced spend reaches this much. Checked "
+             "between samples, so one sample can overshoot; size it with that "
+             "in mind. Exits 3 when it halts.",
     )
     parser.add_argument("--resume-existing", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
