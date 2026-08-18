@@ -45,8 +45,12 @@ COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo nogit)
 OUT="results/$COMMIT/${TASK}_${COHORT}"
 mkdir -p "$OUT"
 
+# Read what is between the quotes. Stripping the characters of the YAML list
+# syntax instead also strips them from the value: `tr -d ' "-'` turns
+# `- "cluster-abc"` into `clusterabc`, and the proxy answers every request with
+# a 401 that looks like a credential problem rather than a parsing one.
 KEY=$(ssh -p "$LOGIN_PORT" -o BatchMode=yes "$LOGIN_HOST" \
-      "grep -A1 '^api-keys:' ~/.cli-proxy-api/config.yaml | tail -1 | tr -d ' \"-'")
+      "sed -n '/^api-keys:/,/^[^ ]/p' ~/.cli-proxy-api/config.yaml | sed -n 's/^ *- *\"\(.*\)\"/\1/p' | head -1")
 if [ -z "$KEY" ]; then echo "could not read the proxy key from the login node" >&2; exit 1; fi
 
 LOCAL_PORT=$($PY - <<'PYEOF'
