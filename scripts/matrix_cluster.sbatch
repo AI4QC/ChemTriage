@@ -55,9 +55,13 @@ s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.clos
 PYEOF
 )
 
+# No pkill of a previous proxy here. `pkill -f 'cli-proxy-api -config'` matches
+# the very command line that carries it, so the remote shell kills itself and
+# the exec never runs: the job then waits out its whole timeout on a proxy that
+# was never started. A stale proxy is handled by the port being busy instead.
 ssh -p "$LOGIN_PORT" -o BatchMode=yes -o ExitOnForwardFailure=yes \
     -L "$LOCAL_PORT:127.0.0.1:$REMOTE_PROXY_PORT" "$LOGIN_HOST" \
-    "pkill -u \$USER -f 'cli-proxy-api -config' 2>/dev/null; exec ~/bin/cli-proxy-api -config ~/.cli-proxy-api/config.yaml" \
+    "exec ~/bin/cli-proxy-api -config ~/.cli-proxy-api/config.yaml" \
     > "$OUT/proxy.log" 2>&1 &
 SSH_PID=$!
 trap 'kill $SSH_PID 2>/dev/null' EXIT INT TERM
