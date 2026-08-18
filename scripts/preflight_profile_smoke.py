@@ -5,12 +5,17 @@ Answers, against the live gateway and before any samples are spent:
 
 1. do the model identifiers in the profile actually resolve;
 2. does each role reach the model the profile assigns it;
-3. does strict model binding reject a substitution.
+3. does strict model binding reject a substitution;
+4. does the frozen price table still match what the provider charges.
 
 Uses one short throwaway prompt per distinct model, no benchmark sample and no
 truth file. Run it whenever the profile, the gateway or the credentials change.
 
     python scripts/preflight_profile_smoke.py --profile M-Hetero-Fixed --env-file .env
+
+    # price table only, no paid calls
+    python scripts/preflight_profile_smoke.py --profile M-Hetero-Fixed \
+        --env-file .env --check-prices --no-probe
 """
 
 from __future__ import annotations
@@ -20,18 +25,87 @@ import asyncio
 import sys
 from pathlib import Path
 
+import httpx
+
 PROJECT = Path(__file__).resolve().parents[1]
 if str(PROJECT / "src") not in sys.path:
     sys.path.insert(0, str(PROJECT / "src"))
 if str(PROJECT / "scripts") not in sys.path:
     sys.path.insert(0, str(PROJECT / "scripts"))
 
-from benchmark_profiles import SINGLE_AGENT_ROLE, get_profile  # noqa: E402
+from benchmark_profiles import (  # noqa: E402
+    PRICE_USD_PER_MTOK, SINGLE_AGENT_ROLE, get_profile,
+)
 from chemconsensus.agents.registry import AgentRegistry  # noqa: E402
 from chemconsensus.config import Config  # noqa: E402
 from run_plan_benchmark_v1 import _apply_profile  # noqa: E402
 
 PROMPT = "Reply with the single word: ok"
+
+
+def _check_prices(config: Config, models: set[str]) -> bool:
+    """Compare the frozen price table against the provider's own listing.
+
+    A stale rate card produces a plausible-looking number in a finished result
+    rather than an error, so it has to be checked deliberately. The first table
+    committed to this repo was wrong on all three models and survived review;
+    only a real charge disagreeing with the estimate exposed it.
+    """
+    base = (getattr(config, "base_url", "") or "").rstrip("/")
+    if not base:
+        print("BAD price check needs LLM_BASE_URL to be set; cannot verify")
+        return False
+
+    url = f"{base}/models"
+    try:
+        response = httpx.get(
+            url,
+            headers={"Authorization": f"Bearer {config.api_key}"},
+            timeout=30.0,
+        )
+        response.raise_for_status()
+        listing = response.json().get("data") or []
+    except Exception as exc:  # noqa: BLE001 - any failure here means "unverified"
+        print(f"BAD could not read {url}: {type(exc).__name__}: {exc}")
+        return False
+
+    published = {
+        entry.get("id"): entry.get("pricing") or {}
+        for entry in listing
+        if entry.get("id") in models
+    }
+
+    ok = True
+    for model in sorted(models):
+        expected = PRICE_USD_PER_MTOK.get(model)
+        if expected is None:
+            print(f"  BAD {model:<28} not in PRICE_USD_PER_MTOK")
+            ok = False
+            continue
+        pricing = published.get(model)
+        if not pricing:
+            print(f"  BAD {model:<28} not offered by the provider")
+            ok = False
+            continue
+        for field_name, key in (("prompt", "prompt"), ("completion", "completion")):
+            try:
+                live = float(pricing[key]) * 1_000_000
+            except (KeyError, TypeError, ValueError):
+                print(f"  BAD {model:<28} provider reports no {field_name} price")
+                ok = False
+                continue
+            frozen = expected[field_name]
+            # Exact match, not a tolerance: a rate card is a published number,
+            # and "close enough" is how a 2x error stays invisible.
+            if abs(live - frozen) > 1e-9:
+                print(
+                    f"  BAD {model:<28} {field_name}: table=${frozen:.4f}/M "
+                    f"provider=${live:.4f}/M"
+                )
+                ok = False
+            else:
+                print(f"  OK  {model:<28} {field_name}: ${frozen:.4f}/M")
+    return ok
 
 
 async def _probe_role(config: Config, role: str, expected_model: str) -> dict[str, object]:
@@ -84,7 +158,17 @@ async def main() -> int:
         "--roles",
         help="Comma-separated roles to probe. Default: one role per distinct model.",
     )
+    parser.add_argument(
+        "--check-prices", action="store_true",
+        help="Compare the frozen price table against the provider's listing.",
+    )
+    parser.add_argument(
+        "--no-probe", action="store_true",
+        help="Skip the paid probe calls. Useful with --check-prices alone.",
+    )
     args = parser.parse_args()
+    if args.no_probe and not args.check_prices:
+        raise SystemExit("--no-probe leaves nothing to do; add --check-prices")
 
     profile = get_profile(args.profile)
     config = Config.from_env(env_file=args.env_file)
@@ -108,6 +192,19 @@ async def main() -> int:
         targets = {role: model for model, role in targets.items()}
 
     print(f"profile={profile.name} roles={len(targets)} strict_binding={config.strict_model_binding}")
+
+    prices_ok = True
+    if args.check_prices:
+        models = set(profile.role_models.values())
+        if profile.single_agent_model:
+            models.add(profile.single_agent_model)
+        print("price table:")
+        prices_ok = _check_prices(config, models)
+
+    if args.no_probe:
+        print("preflight=pass" if prices_ok else "preflight=fail")
+        return 0 if prices_ok else 1
+
     results = []
     for role, expected in sorted(targets.items()):
         results.append(await _probe_role(config, role, expected))
@@ -131,6 +228,7 @@ async def main() -> int:
         print("BAD roles collapsed onto one model; the condition would measure nothing")
         ok = False
 
+    ok = ok and prices_ok
     print("preflight=pass" if ok else "preflight=fail")
     return 0 if ok else 1
 
