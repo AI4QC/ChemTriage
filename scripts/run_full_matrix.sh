@@ -84,8 +84,12 @@ ENVEOF
 sed 's/^SAFETY_MODEL=.*/SAFETY_MODEL=gpt-5.6-sol/' "$ENVF" > "$OUT/judge.env"
 
 # --- preflight: three tiers must actually answer ----------------------------
-if ! $PY scripts/preflight_profile_smoke.py --profile M-Hetero-Fixed \
-      --env-file "$ENVF" 2>&1 | tee "$OUT/preflight.log" | grep -q "^preflight=pass"; then
+# Written to a file first and grepped after, deliberately. Piping into `grep -q`
+# under `pipefail` reports a failure whenever grep exits on its first match and
+# SIGPIPEs the producer — which is to say, whenever the check passes.
+$PY scripts/preflight_profile_smoke.py --profile M-Hetero-Fixed \
+  --env-file "$ENVF" > "$OUT/preflight.log" 2>&1
+if ! grep -q "^preflight=pass" "$OUT/preflight.log"; then
   echo "preflight failed; not spending a run on it. see $OUT/preflight.log" >&2
   exit 1
 fi
