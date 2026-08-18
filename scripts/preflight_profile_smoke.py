@@ -34,7 +34,7 @@ if str(PROJECT / "scripts") not in sys.path:
     sys.path.insert(0, str(PROJECT / "scripts"))
 
 from benchmark_profiles import (  # noqa: E402
-    PRICE_USD_PER_MTOK, SINGLE_AGENT_ROLE, get_profile,
+    RATE_CARDS, SINGLE_AGENT_ROLE, get_profile,
 )
 from chemconsensus.agents.registry import AgentRegistry  # noqa: E402
 from chemconsensus.config import Config  # noqa: E402
@@ -43,13 +43,17 @@ from run_plan_benchmark_v1 import _apply_profile  # noqa: E402
 PROMPT = "Reply with the single word: ok"
 
 
-def _check_prices(config: Config, models: set[str]) -> bool:
+def _check_prices(config: Config, models: set[str], card: str = "openrouter") -> bool:
     """Compare the frozen price table against the provider's own listing.
 
     A stale rate card produces a plausible-looking number in a finished result
     rather than an error, so it has to be checked deliberately. The first table
     committed to this repo was wrong on all three models and survived review;
     only a real charge disagreeing with the estimate exposed it.
+
+    Checks the OpenRouter card by default: it is the reseller price, the one
+    that can move without notice. The vendor list price is the published rate
+    and is not served by this endpoint.
     """
     base = (getattr(config, "base_url", "") or "").rstrip("/")
     if not base:
@@ -77,9 +81,9 @@ def _check_prices(config: Config, models: set[str]) -> bool:
 
     ok = True
     for model in sorted(models):
-        expected = PRICE_USD_PER_MTOK.get(model)
+        expected = RATE_CARDS[card].get(model)
         if expected is None:
-            print(f"  BAD {model:<28} not in PRICE_USD_PER_MTOK")
+            print(f"  BAD {model:<28} not in the {card!r} rate card")
             ok = False
             continue
         pricing = published.get(model)

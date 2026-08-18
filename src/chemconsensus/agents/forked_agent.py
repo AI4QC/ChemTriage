@@ -82,7 +82,7 @@ class ForkedAgent:
             label=label,
         )
 
-    async def run(self, user_message: str, max_tokens: int = 1024) -> str:
+    async def run(self, user_message: str, max_tokens: int | None = None) -> str:
         """Execute a single query using the forked context.
 
         Returns the raw text response.

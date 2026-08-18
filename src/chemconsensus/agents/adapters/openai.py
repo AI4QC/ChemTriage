@@ -65,7 +65,13 @@ class OpenAIAdapter(BaseLLMAdapter):
                         {"role": "user", "content": user_message},
                     ],
                     temperature=temperature,
-                    top_p=top_p if top_p is not None else 1.0,
+                    # `None` means "do not send it". The caller already drops
+                    # top_p when it is 1.0 because the GPT-5.6 family rejects
+                    # the parameter outright; putting the default back here
+                    # made the fallback route fail on exactly the models the
+                    # gateway route had been fixed to support, so a gateway
+                    # blip became a dead end instead of a second chance.
+                    **({"top_p": top_p} if top_p is not None else {}),
                 )
                 
                 content = response.choices[0].message.content or ""
@@ -124,8 +130,7 @@ class OpenAIAdapter(BaseLLMAdapter):
                         {"role": "user", "content": content_array},
                     ],
                     temperature=temperature,
-                    top_p=top_p if top_p is not None else 1.0,
-                    max_tokens=800,
+                    **({"top_p": top_p} if top_p is not None else {}),
                 )
                 
                 content = response.choices[0].message.content or ""

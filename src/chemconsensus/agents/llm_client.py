@@ -234,17 +234,31 @@ class LLMClient:
             raise LLMClientError(f"No adapter registered for provider: {provider}")
 
         self._log(f"Calling {model} via native {provider.value} adapter...")
-        resp_data = await adapter.acall(
-            system_prompt=system_prompt,
-            user_message=user_message,
-            model=model,
-            temperature=temperature,
-            top_p=top_p if (top_p is not None and top_p != 1.0) else None,
-            api_key=api_key,
-            base_url=base_url,
-            max_retries=max_retries,
-            request_timeout=request_timeout,
-        )
+        try:
+            resp_data = await adapter.acall(
+                system_prompt=system_prompt,
+                user_message=user_message,
+                model=model,
+                temperature=temperature,
+                top_p=top_p if (top_p is not None and top_p != 1.0) else None,
+                api_key=api_key,
+                base_url=base_url,
+                max_retries=max_retries,
+                request_timeout=request_timeout,
+            )
+        except Exception as exc:
+            # The last thing that happens before a sample dies. Without a record
+            # here the run shows a failure with no failing call attached to it:
+            # money spent, nothing to point at.
+            self._record_call(
+                requested_model=model,
+                actual_model=None,
+                provider=provider,
+                route="adapter-native",
+                elapsed_s=time.perf_counter() - started,
+                error=f"{type(exc).__name__}: {exc}",
+            )
+            raise
 
         self._update_usage(model, resp_data["prompt_tokens"], resp_data["completion_tokens"], resp_data["cost_usd"])
         self._record_call(

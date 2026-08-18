@@ -134,7 +134,11 @@ class Config:
     # LLM Retry Settings (Phase 31: Absolute Zero)
     llm_max_retries: int = 3
     llm_retry_backoff: float = 2.0
-    llm_request_timeout: float = 60.0
+    # A hang guard, not a budget. Measured per-call latency on the goal
+    # benchmark: p90 66s, max 176s, so 60s fired on roughly one call in seven
+    # and paid for the retry. Sized to trip only on a connection that is never
+    # coming back.
+    llm_request_timeout: float = 600.0
     
     # Physics Engine (Phase 25: Absolute Zero)
     physics_engine: dict = field(default_factory=dict)
@@ -357,7 +361,7 @@ class Config:
             default_top_p=float(os.getenv("DEFAULT_TOP_P", "1.0")),
             llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "3")),
             llm_retry_backoff=float(os.getenv("LLM_RETRY_BACKOFF", "2.0")),
-            llm_request_timeout=float(os.getenv("LLM_REQUEST_TIMEOUT", "60.0")),
+            llm_request_timeout=float(os.getenv("LLM_REQUEST_TIMEOUT", "600.0")),
             database_url=os.getenv("DATABASE_URL", "postgresql://user:password@localhost/chemconsensus"),
             strict_model_binding=os.getenv("STRICT_MODEL_BINDING", "false").lower() == "true",
             decision_memory_enabled=os.getenv("DECISION_MEMORY_ENABLED", "true").lower() == "true",
