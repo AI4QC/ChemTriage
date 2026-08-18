@@ -59,23 +59,25 @@ s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.clos
 PYEOF
 )
 
-# No pkill of a previous proxy here. `pkill -f 'cli-proxy-api -config'` matches
-# the very command line that carries it, so the remote shell kills itself and
-# the exec never runs: the job then waits out its whole timeout on a proxy that
-# was never started. A stale proxy is handled by the port being busy instead.
-ssh -p "$LOGIN_PORT" -o BatchMode=yes -o ExitOnForwardFailure=yes \
+# The proxy is a long-lived service on the login node, started by
+# scripts/ensure_cluster_proxy.sh, not by this job. Two earlier designs failed
+# here: killing a previous instance with `pkill -f 'cli-proxy-api -config'`
+# matched the command line carrying it and killed the launcher, and starting a
+# fresh one collided with a survivor still holding the port. A job that only
+# forwards has neither problem, and several jobs can share one proxy.
+ssh -p "$LOGIN_PORT" -o BatchMode=yes -o ExitOnForwardFailure=yes -N \
     -L "$LOCAL_PORT:127.0.0.1:$REMOTE_PROXY_PORT" "$LOGIN_HOST" \
-    "exec ~/bin/cli-proxy-api -config ~/.cli-proxy-api/config.yaml" \
     > "$OUT/proxy.log" 2>&1 &
 SSH_PID=$!
 trap 'kill $SSH_PID 2>/dev/null' EXIT INT TERM
 
-for _ in $(seq 1 60); do
+for _ in $(seq 1 30); do
   curl -sf "http://127.0.0.1:$LOCAL_PORT/v1/models" -H "Authorization: Bearer $KEY" >/dev/null && break
   sleep 2
 done
 if ! curl -sf "http://127.0.0.1:$LOCAL_PORT/v1/models" -H "Authorization: Bearer $KEY" >/dev/null; then
-  echo "proxy not reachable through the forward; see $OUT/proxy.log" >&2
+  echo "proxy not reachable through the forward." >&2
+  echo "start it on the login node first: bash scripts/ensure_cluster_proxy.sh" >&2
   exit 1
 fi
 echo "proxy reachable on 127.0.0.1:$LOCAL_PORT (forwarded to $LOGIN_HOST:$REMOTE_PROXY_PORT)"
