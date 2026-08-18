@@ -47,7 +47,7 @@ DEV_SAMPLES_BY_COHORT: dict[str, tuple[str, ...]] = {
     ),
 }
 
-CORE_CONDITIONS = ("S-Luna", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed")
+CORE_CONDITIONS = ("S-Luna", "S-Terra", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed")
 # Judging is decoupled from running: it reads a predictions file, so the same
 # predictions can be re-judged with a different model at any time without
 # re-running anything. Sol is covered by the subscription, and it is also one

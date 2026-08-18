@@ -1560,6 +1560,73 @@ class PlannerAgent(BaseAgent):
     def __init__(self, config: Config):
         super().__init__(config, name="📝 Planner", agent_key="planner")
 
+
+    async def _parse_plan_with_format_retry(
+        self,
+        raw: str,
+        *,
+        system_prompt: str,
+        model: Any,
+        provider: Any,
+        temperature: float,
+        stage: str,
+        format_retries: int | None = None,
+    ) -> "SynthesisPlan":
+        """Parse a plan, re-asking the model to repair its own structure.
+
+        A model that returns `all_reagents` as bare strings has produced valid
+        chemistry in the wrong shape. Rejecting that outright discards a sample
+        that has already been paid for and records it as a system failure, and
+        the same run then has fewer samples than the condition it is compared
+        against — the adjudicator in `judge_plan_benchmark_v1.py` has had a
+        structure-repair pass for exactly this reason since before this change.
+
+        The repair prompt carries the validation error and the previous
+        response, and asks only for the shape to be fixed. Substance is not
+        re-derived, so this does not hand the model a second attempt at the
+        chemistry.
+        """
+        attempts = (
+            self.config.plan_format_retries
+            if format_retries is None
+            else format_retries
+        )
+        last_error: Exception | None = None
+        previous_raw = raw
+        for attempt in range(attempts + 1):
+            try:
+                parsed = self.parse_json_response(previous_raw)
+                return SynthesisPlan(**parsed, raw_response=previous_raw)
+            except Exception as exc:  # noqa: BLE001 - re-raised below when out of attempts
+                last_error = exc
+                if attempt >= attempts:
+                    break
+                self.log(
+                    f"Planner: {stage} response failed validation "
+                    f"({type(exc).__name__}); asking for a structural repair "
+                    f"({attempt + 1}/{attempts}).",
+                    style="yellow",
+                )
+                previous_raw = await self.acall_llm(
+                    system_prompt=system_prompt,
+                    user_message=(
+                        "Repair only the JSON structure of your previous response. "
+                        "Keep every substantive value exactly as it was: the same "
+                        "steps, the same reagents, the same quantities, the same "
+                        "objective. Return one root-level SynthesisPlan object with "
+                        "no markdown and no commentary.\n\n"
+                        "## Validation error\n"
+                        f"{type(exc).__name__}: {exc}\n\n"
+                        "## Your previous response\n"
+                        f"{previous_raw}"
+                    ),
+                    model=model,
+                    provider=provider,
+                    temperature=temperature,
+                )
+        assert last_error is not None
+        raise last_error
+
     async def arun(
         self, 
         instruction: str, 
@@ -1610,8 +1677,18 @@ class PlannerAgent(BaseAgent):
             ),
         )
         try:
-            parsed = self.parse_json_response(raw)
-            plan = SynthesisPlan(**parsed, raw_response=raw)
+            plan = await self._parse_plan_with_format_retry(
+                raw,
+                system_prompt=planner_system_prompt,
+                model=kwargs.get("model") or self.config.planner_model,
+                provider=kwargs.get("provider"),
+                temperature=(
+                    0.0
+                    if kwargs.get("workflow_mode") == "goal_to_terminal"
+                    else self.config.planner_temperature
+                ),
+                stage="plan",
+            )
             if (
                 kwargs.get("workflow_mode") == "goal_to_terminal"
                 and str(plan.error or "").strip().casefold() == "null"
@@ -2256,8 +2333,14 @@ class PlannerAgent(BaseAgent):
             temperature=0.0 if workflow_mode == "goal_to_terminal" else 0.7,
         )
         try:
-            parsed = self.parse_json_response(raw)
-            revised = SynthesisPlan(**parsed, raw_response=raw)
+            revised = await self._parse_plan_with_format_retry(
+                raw,
+                system_prompt=planner_system_prompt,
+                model=kwargs.get("model") or self.config.planner_model,
+                provider=kwargs.get("provider"),
+                temperature=0.0 if workflow_mode == "goal_to_terminal" else 0.7,
+                stage="revision",
+            )
         except (AgentError, Exception) as exc:
             raise AgentError(f"Failed to parse revised plan from LLM response: {exc}") from exc
         self.log(f"Planner: Revised plan '{revised.title}' with {len(revised.steps)} steps.")

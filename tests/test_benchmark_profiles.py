@@ -27,11 +27,26 @@ from chemconsensus.config import Config  # noqa: E402
 from chemconsensus.models.schemas import EnvironmentContext, SafetyTier  # noqa: E402
 
 
-CORE_CONDITIONS = ("S-Luna", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed")
+CORE_CONDITIONS = ("S-Luna", "S-Terra", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed")
 
 
 def test_core_conditions_exist_plus_the_conditional_arm() -> None:
     assert set(PROFILES) == set(CORE_CONDITIONS) | {"M-Homo-Luna"}
+
+
+def test_the_single_agent_line_covers_all_three_tiers() -> None:
+    """Two endpoints do not answer "why not just move up one tier".
+
+    A committee whose accuracy lands between Luna and Sol has to be compared
+    against the cheaper option of running the middle tier alone, so that tier
+    has to have been run.
+    """
+    single = {
+        get_profile(name).single_agent_model
+        for name in PROFILES
+        if get_profile(name).system == "single-agent"
+    }
+    assert single == {LUNA, TERRA, SOL}
 
 
 @pytest.mark.parametrize("name", sorted(PROFILES))

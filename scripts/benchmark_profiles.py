@@ -160,6 +160,15 @@ PROFILES: dict[str, BenchmarkProfile] = {
         single_agent_model=LUNA,
         description="Cheapest single agent. Floor of the accuracy-cost plot.",
     ),
+    "S-Terra": BenchmarkProfile(
+        name="S-Terra",
+        system="single-agent",
+        single_agent_model=TERRA,
+        description="Middle single agent. Without it the single-agent line has "
+                    "only its two endpoints, and a committee that lands between "
+                    "them cannot be placed against the cheaper alternative of "
+                    "simply moving one tier up.",
+    ),
     "S-Sol": BenchmarkProfile(
         name="S-Sol",
         system="single-agent",
