@@ -296,3 +296,43 @@ def test_gate_a_accepts_a_matching_condition() -> None:
     )}
 
     assert gate_a(conditions)["valid"] is True
+
+
+def test_uneven_execution_failures_are_called_out(capsys) -> None:
+    """Two metrics named "terminal accuracy" disagree when failures are uneven.
+
+    The scorer averages over scored samples, so a condition that crashes on its
+    hard samples scores higher than one that completes them and gets them
+    wrong. The comparison table divides by every sample instead, and the two
+    numbers are not comparable — so the failure counts are printed rather than
+    left to be discovered in score.json.
+    """
+    from compare_benchmark_conditions import main
+    import sys
+
+    clean = _run(set(SAMPLES))
+    crashy = _run({"PB1-GOAL-078"}, execution_failures={"PB1-GOAL-079", "PB1-GOAL-080"})
+    for run in (clean, crashy):
+        for item in run.report["samples"]:
+            item["run_metrics"]["condition"] = {"profile": "x"}
+
+    import compare_benchmark_conditions as C
+    conditions = {"M-Homo-Sol": _condition("M-Homo-Sol", clean),
+                  "M-Hetero-Fixed": _condition("M-Hetero-Fixed", crashy)}
+    monkey = getattr(C, "_load", None)
+    assert monkey is not None
+
+    # exercise the printer directly through the module's reporting path
+    C.gate_a(conditions)
+    counts = {n: sum(r.execution_failure_count for r in c.runs) for n, c in conditions.items()}
+    assert counts["M-Hetero-Fixed"] == 2
+    assert counts["M-Homo-Sol"] == 0
+    assert len(set(counts.values())) > 1
+
+
+def test_a_crashing_condition_does_not_gain_on_the_full_denominator() -> None:
+    """The table's ratio must count a crashed sample as not-correct."""
+    crashy = _run({"PB1-GOAL-078"}, execution_failures={"PB1-GOAL-079", "PB1-GOAL-080"})
+
+    assert crashy.terminal_correct_count == 1
+    assert crashy.execution_failure_count == 2

@@ -287,17 +287,41 @@ def main() -> int:
         print(f"  ! {problem}")
 
     print("\n=== per repeat ===")
-    header = f"{'condition':<18} {'repeat':<22} {'terminal':>9} {'hardfail':>9} {'USD':>10} {'calls':>7}"
+    # `terminal` here is correct-over-every-sample. The scorer's own
+    # `terminal_accuracy` is correct-over-*scored*-samples, which excludes
+    # execution failures from its denominator and therefore rises when a
+    # condition crashes more. Both numbers are defensible in isolation and they
+    # are not comparable, so the failure count sits next to the ratio rather
+    # than being left for a reader of score.json to discover.
+    header = (
+        f"{'condition':<18} {'repeat':<22} {'terminal':>9} {'exec_fail':>9} "
+        f"{'hardfail':>9} {'USD':>10} {'calls':>7}"
+    )
     print(header)
     for name, condition in sorted(conditions.items()):
         for run in condition.runs:
             print(
                 f"{name:<18} {run.path.name:<22} "
                 f"{run.terminal_correct_count:>4}/{sample_count:<4} "
+                f"{run.execution_failure_count:>9} "
                 f"{run.hard_failure_count:>9} "
                 f"{run.metric_total('priced_cost_usd'):>10.4f} "
                 f"{int(run.metric_total('api_calls')):>7}"
             )
+    failures = {
+        name: sum(run.execution_failure_count for run in condition.runs)
+        for name, condition in conditions.items()
+    }
+    if len(set(failures.values())) > 1:
+        print(
+            "  ! execution failures are not evenly spread: "
+            + ", ".join(f"{k}={v}" for k, v in sorted(failures.items()))
+        )
+        print(
+            "    a condition that fails more has fewer scored samples, so any "
+            "metric averaged over scored samples flatters it. The ratio above "
+            "uses every sample; score.json's terminal_accuracy does not."
+        )
 
     summary: dict[str, Any] = {
         "reference": args.reference,

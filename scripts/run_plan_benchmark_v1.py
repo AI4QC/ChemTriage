@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -243,13 +244,43 @@ def _internal_execution_failure_message(payload: Any) -> str | None:
     return None
 
 
-def _raw_record_is_reusable(record: Any, condition: dict[str, Any] | None = None) -> bool:
+def _code_version() -> str:
+    """The commit a result was produced by, `-dirty` when the tree was not clean.
+
+    Recorded so a resume cannot silently mix code versions. The condition
+    fingerprint covers models and sampling, which is not the same question: a
+    parser fix changes which samples survive without changing any model.
+    """
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"], cwd=PROJECT,
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain"], cwd=PROJECT,
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+    return f"{commit}-dirty" if dirty else commit
+
+
+def _raw_record_is_reusable(
+    record: Any,
+    condition: dict[str, Any] | None = None,
+    code_version: str | None = None,
+) -> bool:
     if not isinstance(record, dict) or record.get("execution_error"):
         return False
     # A result only belongs to the run that is resuming if it was produced under
     # the same condition. Without this check, changing a role's model and
     # re-running with --resume-existing silently replays the previous models.
     if condition is not None and record.get("condition") != condition:
+        return False
+    # Same models is not the same system. A parser or workflow change alters
+    # which samples survive at all, so reusing across it mixes two systems in
+    # one report with nothing on the surface to show it.
+    if code_version is not None and record.get("code_version") != code_version:
         return False
     payload = record.get("raw_output")
     return bool(payload) and _provider_failure_message(payload) is None
@@ -638,6 +669,7 @@ async def execute(args: argparse.Namespace) -> int:
     # coroutine that never returns, so the batch bound defers to it.
     protocol_parameters["agent_timeout_s"] = float(args.sample_timeout)
     profile = get_profile(args.profile) if args.profile else None
+    code_version = _code_version()
     condition: dict[str, Any] | None = None
     if profile is not None:
         if profile.system != args.system:
@@ -694,7 +726,7 @@ async def execute(args: argparse.Namespace) -> int:
             try:
                 if args.resume_existing and raw_path.exists():
                     existing = json.loads(raw_path.read_text(encoding="utf-8"))
-                    if _raw_record_is_reusable(existing, condition):
+                    if _raw_record_is_reusable(existing, condition, code_version):
                         raw_record = existing
                         raw_payload = existing["raw_output"]
                         elapsed = float(existing.get("elapsed_seconds", 0.0))
@@ -781,6 +813,7 @@ async def execute(args: argparse.Namespace) -> int:
                     "raw_output": raw_payload,
                     "execution_error": error,
                     "failure_class": failure_class,
+                    "code_version": code_version,
                     "run_metrics": usage_metrics,
                 }
                 elapsed = time.perf_counter() - started
@@ -841,6 +874,7 @@ async def execute(args: argparse.Namespace) -> int:
                 )
                 spend_usd += float(usage_metrics.get("priced_cost_usd") or 0.0)
                 raw_record["elapsed_seconds"] = round(elapsed, 4)
+                raw_record["code_version"] = code_version
                 raw_record["run_metrics"] = usage_metrics
                 if condition is not None:
                     raw_record["condition"] = condition
