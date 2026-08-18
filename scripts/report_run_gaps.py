@@ -22,11 +22,13 @@ import json
 from pathlib import Path
 
 # Ordered worst-first: this is the order a reader should deal with them.
-CLASSES = ("provider_fatal", "internal", "provider_transient", "absent")
+CLASSES = ("provider_fatal", "internal", "local_timeout", "provider_transient", "absent")
 
 EXPLAIN = {
     "provider_fatal": "provider refused and will refuse again — fix the account or key first",
     "internal": "this system failed — a result about us, do not paper over it with a re-run",
+    "local_timeout": "our own deadline, not the provider's — raise --request-timeout, "
+                     "a plain re-run hits the same wall",
     "provider_transient": "infrastructure noise — safe to re-run, nothing to conclude",
     "absent": "never attempted, or the batch stopped before reaching it",
 }
@@ -80,6 +82,8 @@ def main() -> int:
             if ids:
                 print(f"  {klass:<19} {len(ids):2d}  {EXPLAIN[klass]}")
                 print(f"    {', '.join(ids)}")
+        # local_timeout is deliberately excluded: re-running it unchanged just
+        # spends the same money to hit the same deadline again.
         gaps = (found.get("provider_transient") or []) + (found.get("absent") or [])
         if gaps:
             refillable[name] = gaps
@@ -92,12 +96,13 @@ def main() -> int:
 
     blocked = {
         name: found for name, found in report.items()
-        if (found.get("internal") or found.get("provider_fatal"))
+        if (found.get("internal") or found.get("provider_fatal")
+            or found.get("local_timeout"))
     }
     if blocked:
         print("\nnot re-runnable without a decision:")
         for name, found in blocked.items():
-            for klass in ("provider_fatal", "internal"):
+            for klass in ("provider_fatal", "internal", "local_timeout"):
                 if found.get(klass):
                     print(f"  {name}: {klass} on {', '.join(found[klass])}")
 

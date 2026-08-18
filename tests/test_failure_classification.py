@@ -73,3 +73,19 @@ def test_a_fatal_signature_outranks_a_transient_one() -> None:
 
 def test_a_clean_payload_is_not_a_failure() -> None:
     assert _classify_failure({"behavior": "escalate_missing_information"}) is None
+
+
+def test_our_own_committee_deadline_is_not_the_providers_fault() -> None:
+    """Hit for real on PB1-GOAL-077 with `agent_timeout_s` at 120s.
+
+    A bare "timed out" marker had classified this as provider noise, which
+    would send a deterministic misconfiguration round the re-run loop forever:
+    the same sample overruns the same locally-derived deadline every time.
+    """
+    payload = {"error": "Committee timed out after 120.0s."}
+
+    assert _classify_failure(payload)[0] == "local_timeout"
+
+
+def test_a_provider_read_timeout_is_still_the_providers_fault() -> None:
+    assert _classify_failure({"error": "read timeout"})[0] == "provider_transient"

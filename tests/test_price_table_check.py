@@ -29,12 +29,23 @@ def _listing(monkeypatch, pricing: dict[str, dict[str, str]]) -> None:
 
 
 def test_matching_prices_pass(monkeypatch) -> None:
+    """OpenRouter resells Sol at $2.50/$15.00; the vendor lists $5.00/$30.00."""
     _listing(monkeypatch, {SOL: {"prompt": "0.0000025", "completion": "0.000015"}})
     assert pre._check_prices(_Config(), {SOL}) is True
 
 
+def test_the_vendor_card_is_not_what_the_reseller_endpoint_verifies(monkeypatch) -> None:
+    """Checking OpenRouter's listing against OpenAI's list price must fail.
+
+    The two cards genuinely disagree on Sol. Silently accepting either would
+    defeat the point of having a check at all.
+    """
+    _listing(monkeypatch, {SOL: {"prompt": "0.0000025", "completion": "0.000015"}})
+    assert pre._check_prices(_Config(), {SOL}, card="openai") is False
+
+
 def test_a_stale_table_fails(monkeypatch) -> None:
-    """The exact case that shipped: table said $5.00/M, provider says $2.50/M."""
+    """A reseller that has stopped discounting: listing now matches list price."""
     _listing(monkeypatch, {SOL: {"prompt": "0.000005", "completion": "0.00003"}})
     assert pre._check_prices(_Config(), {SOL}) is False
 

@@ -24,11 +24,42 @@ LUNA = "openai/gpt-5.6-luna"
 TERRA = "openai/gpt-5.6-terra"
 SOL = "openai/gpt-5.6-sol"
 
-PRICE_USD_PER_MTOK: dict[str, dict[str, float]] = {
-    LUNA: {"prompt": 0.20, "completion": 1.20},
-    TERRA: {"prompt": 2.00, "completion": 12.00},
-    SOL: {"prompt": 2.50, "completion": 15.00},
+# Two gateways can run the identical experiment at different prices, so a rate
+# card is a reporting choice rather than a property of a run. Runs record token
+# counts; dollars are computed afterwards under a named card, which lets one
+# result be reported under either and lets runs from both gateways be compared
+# on one scale.
+#
+# The two cards differ on exactly one model: OpenRouter resells Sol at half
+# OpenAI's list price, while Terra and Luna match. That matters more than it
+# looks — the reference condition is 100% Sol and the heterogeneous condition
+# only 49%, so the card alone moves the headline saving from 38.6% to 44.8% on
+# the same tokens. Report the card, always.
+RATE_CARDS: dict[str, dict[str, dict[str, float]]] = {
+    # Vendor list price. Citable, stable, reproducible by a reader.
+    # openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/
+    "openai": {
+        LUNA: {"prompt": 0.20, "completion": 1.20},
+        TERRA: {"prompt": 2.00, "completion": 12.00},
+        SOL: {"prompt": 5.00, "completion": 30.00},
+    },
+    # Reseller price, read from GET /api/v1/models on 2026-08-18. Verify with
+    # `preflight_profile_smoke.py --check-prices`; a reseller's margin can move.
+    "openrouter": {
+        LUNA: {"prompt": 0.20, "completion": 1.20},
+        TERRA: {"prompt": 2.00, "completion": 12.00},
+        SOL: {"prompt": 2.50, "completion": 15.00},
+    },
 }
+
+# What a bare `estimate_usd` call prices with. The vendor list price is the
+# default because the experiment's own runs go through OpenAI's channel, so
+# those tokens are priced by that card by definition rather than by choice.
+# The OpenRouter card exists to re-price pilot runs that were billed through
+# the reseller, and to keep both gateways comparable on one scale.
+DEFAULT_RATE_CARD = "openai"
+
+PRICE_USD_PER_MTOK: dict[str, dict[str, float]] = RATE_CARDS[DEFAULT_RATE_CARD]
 
 # Every expert the registry can activate. Listed explicitly so a profile that
 # forgets a role fails validation instead of silently inheriting `safety_model`.
@@ -175,9 +206,49 @@ def get_profile(name: str) -> BenchmarkProfile:
         ) from None
 
 
-def estimate_usd(model: str, prompt_tokens: int, completion_tokens: int) -> float:
-    """Spend for one model's token counts, or 0.0 when the price is unknown."""
-    price = PRICE_USD_PER_MTOK.get(model)
+# The same model is named `openai/gpt-5.6-sol` by OpenRouter and `gpt-5.6-sol`
+# by Codex. Pricing must not depend on which gateway answered, so the table is
+# indexed by the bare name as well as the full id.
+_BARE_NAME_INDEX: dict[str, dict[str, dict[str, float]]] = {
+    card: {model.rsplit("/", 1)[-1].lower(): price for model, price in table.items()}
+    for card, table in RATE_CARDS.items()
+}
+
+
+def lookup_price(model: str, card: str = DEFAULT_RATE_CARD) -> dict[str, float] | None:
+    """Rates for a model id, with or without its `provider/` prefix."""
+    table = RATE_CARDS.get(card)
+    if table is None:
+        raise KeyError(f"unknown rate card {card!r}; have {sorted(RATE_CARDS)}")
+    text = str(model or "").strip()
+    if not text:
+        return None
+    return table.get(text) or _BARE_NAME_INDEX[card].get(text.rsplit("/", 1)[-1].lower())
+
+
+def is_priced(model: str, card: str = DEFAULT_RATE_CARD) -> bool:
+    """Whether a run's cost figures can include this model at all.
+
+    Worth asking explicitly: an unpriced model contributes exactly zero to a
+    total that otherwise looks complete, and the whole point of the telemetry
+    is that the dollar figure is computed rather than measured.
+    """
+    return lookup_price(model, card) is not None
+
+
+def estimate_usd(
+    model: str,
+    prompt_tokens: int,
+    completion_tokens: int,
+    card: str = DEFAULT_RATE_CARD,
+) -> float:
+    """List-price cost of one model's token counts, 0.0 when unpriced.
+
+    Computed, never measured. Under a flat-rate subscription the actual outlay
+    is the subscription, and this figure is what those tokens would list for —
+    a distinction that belongs in any write-up using it.
+    """
+    price = lookup_price(model, card)
     if not price:
         return 0.0
     return (

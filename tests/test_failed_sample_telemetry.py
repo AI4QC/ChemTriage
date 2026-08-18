@@ -39,9 +39,10 @@ def test_a_failed_sample_carries_its_calls_and_its_cost() -> None:
 
     assert metrics["calls"] == calls
     assert metrics["condition"] == {"profile": "M-Homo-Luna"}
-    # 41,579 prompt at $2.50/M + 11,925 completion at $15.00/M.
-    # Real token counts from the M-Homo-Luna probe on 2026-08-18.
-    assert metrics["priced_cost_usd"] == 0.282822
+    # Real token counts from the M-Homo-Luna probe on 2026-08-18, priced at
+    # the vendor list rate of $5.00/M prompt and $30.00/M completion.
+    assert metrics["priced_cost_usd"] == 0.565645
+    assert metrics["rate_card"] == "openai"
 
 
 def test_a_binding_violation_on_a_failed_sample_is_still_reported() -> None:
@@ -93,3 +94,30 @@ def test_an_unpriced_model_does_not_silently_price_as_free() -> None:
 
     assert metrics["priced_cost_usd"] == 0.0
     assert metrics["calls"][0]["requested_model"] == "some/unlisted-model"
+
+
+def test_a_codex_style_model_id_is_priced_like_its_openrouter_twin() -> None:
+    """OpenRouter says `openai/gpt-5.6-sol`; Codex says `gpt-5.6-sol`.
+
+    Same model, so the same card must price it. Before this, routing the
+    experiment through a Codex subscription proxy would have priced every
+    single call at zero and reported a complete-looking $0.00 total, silently
+    destroying the one number the whole telemetry exists to produce.
+    """
+    bare: dict = {}
+    prefixed: dict = {}
+    _attach_call_telemetry(bare, [_call("planner", "gpt-5.6-sol", pt=1_000_000, ct=0)], None)
+    _attach_call_telemetry(
+        prefixed, [_call("planner", "openai/gpt-5.6-sol", pt=1_000_000, ct=0)], None,
+    )
+
+    assert bare["priced_cost_usd"] == prefixed["priced_cost_usd"] == 5.0
+    assert bare["unpriced_models"] == []
+
+
+def test_a_model_with_no_published_rate_is_named_not_hidden() -> None:
+    metrics: dict = {}
+    _attach_call_telemetry(metrics, [_call("planner", "some/unlisted-model")], None)
+
+    assert metrics["priced_cost_usd"] == 0.0
+    assert metrics["unpriced_models"] == ["some/unlisted-model"]
