@@ -51,7 +51,8 @@ from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
 from chemconsensus.evaluation_core import _usage_agents, _usage_delta, _usage_snapshot
 from benchmark_profiles import (
-    SINGLE_AGENT_ROLE, BenchmarkProfile, estimate_usd, get_profile,
+    DEFAULT_RATE_CARD, RATE_CARDS, SINGLE_AGENT_ROLE, BenchmarkProfile,
+    estimate_usd, get_profile, is_priced,
 )
 from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
 from plan_benchmark_baseline_adapter import (
@@ -131,13 +132,27 @@ _PROVIDER_TRANSIENT_MARKERS = (
     # this experiment was lost to it and got filed as our own repair bug.
     "connection error",
     "read timeout",
-    "timed out",
+)
+
+# Our own orchestration deadline, not the provider's. `agent_timeout_s` is
+# derived locally from the request timeout, so a committee that overruns it
+# will overrun it again on a re-run of the same sample: this is a setting to
+# raise, not noise to retry around. It was briefly matched by a bare
+# "timed out" marker, which would have sent a deterministic misconfiguration
+# round the re-run loop forever.
+_LOCAL_TIMEOUT_MARKERS = (
+    "committee timed out",
+    "sample timed out",
 )
 _PROVIDER_FAILURE_MARKERS = _PROVIDER_FATAL_MARKERS + _PROVIDER_TRANSIENT_MARKERS
 
 
 class ProviderExecutionError(RuntimeError):
     """A provider failure that will repeat on every sample. Stops the batch."""
+
+
+class LocalTimeoutError(RuntimeError):
+    """This runner's own deadline expired. Raise the timeout, do not re-run."""
 
 
 class TransientProviderError(RuntimeError):
@@ -183,15 +198,20 @@ def _classify_failure(payload: Any) -> tuple[str, str] | None:
     """Whose fault a failed sample is: the provider's, or this system's.
 
     Returned as ``(class, message)`` with class one of ``provider_fatal``,
-    ``provider_transient`` or ``internal``. The provider is checked first and
-    checked against the whole payload, because an infrastructure error that
-    happens to surface inside the revision step is still an infrastructure
-    error; classifying by where it appeared rather than what it was is how a
-    dropped connection ends up recorded as a broken repair.
+    ``local_timeout``, ``provider_transient`` or ``internal``. The provider is
+    checked first and checked against the whole payload, because an
+    infrastructure error that happens to surface inside the revision step is
+    still an infrastructure error; classifying by where it appeared rather than
+    what it was is how a dropped connection ends up recorded as a broken
+    repair. Our own deadline is checked before the provider's, because its
+    message contains the word "timeout" too and it is nobody's fault but ours.
     """
     fatal = _match_markers(payload, _PROVIDER_FATAL_MARKERS)
     if fatal:
         return "provider_fatal", fatal
+    local = _match_markers(payload, _LOCAL_TIMEOUT_MARKERS)
+    if local:
+        return "local_timeout", local
     transient = _match_markers(payload, _PROVIDER_TRANSIENT_MARKERS)
     if transient:
         return "provider_transient", transient
@@ -313,6 +333,7 @@ def _attach_call_telemetry(
     usage_metrics: dict[str, Any],
     call_records: list[dict[str, Any]],
     condition: dict[str, Any] | None,
+    rate_card: str = DEFAULT_RATE_CARD,
 ) -> dict[str, Any]:
     """Stamp per-call telemetry onto a sample's metrics.
 
@@ -323,14 +344,27 @@ def _attach_call_telemetry(
     """
     usage_metrics["calls"] = call_records
     usage_metrics["condition"] = condition
+    # Recorded, never implied: the same tokens cost different amounts under
+    # different cards, so a bare figure is not interpretable without its card.
+    usage_metrics["rate_card"] = rate_card
     usage_metrics["priced_cost_usd"] = round(sum(
         estimate_usd(
             str(item.get("actual_model") or item.get("requested_model") or ""),
             int(item.get("prompt_tokens") or 0),
             int(item.get("completion_tokens") or 0),
+            card=rate_card,
         )
         for item in call_records
     ), 6)
+    # A model missing from the price table adds exactly zero to a total that
+    # still looks complete. Since the reported cost is computed rather than
+    # measured, that silence is the failure mode to guard against.
+    usage_metrics["unpriced_models"] = sorted({
+        str(item.get("actual_model") or item.get("requested_model") or "")
+        for item in call_records
+        if not is_priced(
+            str(item.get("actual_model") or item.get("requested_model") or ""), rate_card)
+    } - {""})
     usage_metrics["model_binding_violations"] = [
         {"agent_key": item.get("agent_key"),
          "requested_model": item.get("requested_model"),
@@ -595,10 +629,14 @@ async def execute(args: argparse.Namespace) -> int:
     args.request_timeout = float(config.llm_request_timeout)
     config.llm_max_retries = args.max_retries
     protocol_parameters = config.physics_engine.setdefault("protocol_parameters", {})
-    protocol_parameters["agent_timeout_s"] = max(
-        float(protocol_parameters.get("agent_timeout_s", 120.0)),
-        args.request_timeout + 30.0,
-    )
+    # `agent_timeout_s` bounds a whole batch of agents, which for a serial batch
+    # runs them one after another with retries. Deriving it from one request's
+    # budget made it fire on healthy samples: measured per-call latency has a
+    # p90 of 66s and a max of 176s, and a timeout does not merely lose the
+    # sample, it truncates a reasoning model mid-thought and hands the workflow
+    # a synthetic verdict. The sample-level deadline is the real guard against a
+    # coroutine that never returns, so the batch bound defers to it.
+    protocol_parameters["agent_timeout_s"] = float(args.sample_timeout)
     profile = get_profile(args.profile) if args.profile else None
     condition: dict[str, Any] | None = None
     if profile is not None:
@@ -631,8 +669,17 @@ async def execute(args: argparse.Namespace) -> int:
     spend_usd = 0.0
     spend_halt = ""
     transient_gaps: list[str] = []
+    transient_attempts: dict[str, int] = {}
+    # Work list rather than a plain iteration: an in-place retry puts the
+    # sample back on the end, so the batch drains everything it can before it
+    # gives up on anything.
+    pending: list[Any] = list(samples)
+    retry_queue = pending
     try:
-        for index, sample in enumerate(samples, start=1):
+        index = 0
+        while pending:
+            sample = pending.pop(0)
+            index += 1
             sample_id = sample["sample_id"]
             raw_path = raw_dir / f"{sample_id}.json"
             started = time.perf_counter()
@@ -684,6 +731,8 @@ async def execute(args: argparse.Namespace) -> int:
                         failure_class, message = classified
                         if failure_class == "provider_fatal":
                             raise ProviderExecutionError(message)
+                        if failure_class == "local_timeout":
+                            raise LocalTimeoutError(message)
                         if failure_class == "provider_transient":
                             raise TransientProviderError(message)
                         raise RuntimeError(message)
@@ -692,8 +741,15 @@ async def execute(args: argparse.Namespace) -> int:
                 error = f"{type(exc).__name__}: {exc}"
                 if isinstance(exc, ProviderExecutionError):
                     failure_class = "provider_fatal"
+                elif isinstance(exc, LocalTimeoutError):
+                    failure_class = "local_timeout"
                 elif isinstance(exc, TransientProviderError):
                     failure_class = "provider_transient"
+                elif _match_markers(error, _LOCAL_TIMEOUT_MARKERS):
+                    failure_class = "local_timeout"
+                elif isinstance(exc, asyncio.TimeoutError):
+                    # --sample-timeout fired: also our own deadline.
+                    failure_class = "local_timeout"
                 else:
                     # An exception raised outside the workflow (a timeout on the
                     # whole sample, a crash in the runner) is still checked for
@@ -717,6 +773,7 @@ async def execute(args: argparse.Namespace) -> int:
                     usage_metrics,
                     _collect_call_records(usage_client, call_offsets),
                     condition,
+                    args.rate_card,
                 )
                 spend_usd += float(usage_metrics.get("priced_cost_usd") or 0.0)
                 raw_record = {
@@ -737,9 +794,20 @@ async def execute(args: argparse.Namespace) -> int:
                     fatal_error = error
                     break
                 if failure_class == "provider_transient":
-                    # Not this sample's verdict and not the next sample's
-                    # problem. Leave the gap and keep going regardless of
-                    # --continue-on-error, which is about our own failures.
+                    # Retry here rather than deferring to a second pass. The
+                    # sample is already paid for either way, so an immediate
+                    # attempt costs the same as a later one and keeps the batch
+                    # complete instead of scheduling a round trip.
+                    if transient_attempts.get(sample_id, 0) < args.retry_transient:
+                        transient_attempts[sample_id] = transient_attempts.get(sample_id, 0) + 1
+                        print(
+                            f"[{index}/{len(samples)}] {sample_id} retrying in place "
+                            f"({transient_attempts[sample_id]}/{args.retry_transient})"
+                        )
+                        retry_queue.append(sample)
+                        continue
+                    # Out of in-place attempts: this is no longer plausibly a
+                    # blip, so leave the gap for a deliberate second pass.
                     transient_gaps.append(sample_id)
                     if args.max_spend_usd is not None and spend_usd >= args.max_spend_usd:
                         spend_halt = f"${spend_usd:.4f} >= --max-spend-usd ${args.max_spend_usd:.4f}"
@@ -769,6 +837,7 @@ async def execute(args: argparse.Namespace) -> int:
                     usage_metrics,
                     _collect_call_records(usage_client, call_offsets),
                     condition,
+                    args.rate_card,
                 )
                 spend_usd += float(usage_metrics.get("priced_cost_usd") or 0.0)
                 raw_record["elapsed_seconds"] = round(elapsed, 4)
@@ -883,8 +952,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--sample-timeout",
         type=float,
-        default=1200.0,
-        help="maximum wall-clock seconds for one complete sample workflow",
+        default=3600.0,
+        help="maximum wall-clock seconds for one complete sample workflow. The "
+             "last resort against a run that will never finish, not a limit on "
+             "how long a sample may think: the slowest observed sample took "
+             "824s, so this trips only on something genuinely stuck.",
     )
     parser.add_argument("--max-retries", type=int, default=3)
     parser.add_argument(
@@ -894,6 +966,17 @@ def parse_args() -> argparse.Namespace:
             "Binds every role to a declared model, enables strict model "
             "binding, and stamps the condition into each result."
         ),
+    )
+    parser.add_argument(
+        "--retry-transient", type=int, default=2,
+        help="In-place retries for a sample lost to provider noise before it "
+             "is left as a gap. Costs the same as re-running it later.",
+    )
+    parser.add_argument(
+        "--rate-card", choices=sorted(RATE_CARDS), default=DEFAULT_RATE_CARD,
+        help="Which published rate card converts token counts into dollars. "
+             "Recorded with every sample; costs from different cards are not "
+             "comparable.",
     )
     parser.add_argument(
         "--max-spend-usd", type=float, default=None,

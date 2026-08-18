@@ -77,6 +77,11 @@ class CommitteeOrchestrator:
         self._select_optimal_tier = select_optimal_tier
         self._emit_event = emit_event
         self.log = log_fn
+        # Set when a deadline fired. A benchmark has to tell an orchestration
+        # timeout apart from a safety opinion; before this the only trace was
+        # the wording of a synthetic report, which is not something downstream
+        # code should have to pattern-match on.
+        self.timed_out = False
 
     async def review(
         self,
@@ -295,7 +300,12 @@ class CommitteeOrchestrator:
                                 emergency_triggered = True
             except asyncio.TimeoutError:
                 logger.warning("Committee review: agents exceeded the %ss deadline.", agent_timeout_s)
-                reports = [SafetyReport(
+                # Append, never replace. Reports already returned by agents that
+                # finished are real findings; discarding them threw away work
+                # that had been paid for and left a deadline masquerading as the
+                # committee's entire opinion.
+                self.timed_out = True
+                reports.append(SafetyReport(
                     agent_name="TimedOutAgent",
                     overall_risk=RiskLevel.HIGH,
                     issues=[SafetyIssue(
@@ -305,7 +315,7 @@ class CommitteeOrchestrator:
                     )],
                     is_safe=False,
                     summary=f"Committee exceeded {agent_timeout_s}s timeout deadline.",
-                )]
+                ))
             except ImportError:
                 # Fallback: run all agents concurrently without partitioning
                 tasks = [_run_agent(label, agent) for label, agent in agents]
@@ -314,6 +324,7 @@ class CommitteeOrchestrator:
                     try:
                         report = await completed_task
                     except asyncio.TimeoutError:
+                        self.timed_out = True
                         reports.append(SafetyReport(
                             agent_name="TimedOutAgent",
                             overall_risk=RiskLevel.HIGH,

@@ -47,7 +47,12 @@ class AnthropicAdapter(BaseLLMAdapter):
             try:
                 response = await client.messages.create(
                     model=model,
-                    max_tokens=4096,
+                    # Anthropic requires this parameter, so it cannot simply be
+                    # dropped the way it is for OpenAI. Set far above the
+                    # observed p90 of ~4.4k: a cap that truncates a reasoning
+                    # model produces a short answer, not an error, and the
+                    # fragment is then scored as though it were complete.
+                    max_tokens=32000,
                     system=system_prompt,
                     messages=[{"role": "user", "content": user_message}],
                     temperature=temperature,
