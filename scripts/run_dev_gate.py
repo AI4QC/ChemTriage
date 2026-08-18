@@ -48,7 +48,12 @@ DEV_SAMPLES_BY_COHORT: dict[str, tuple[str, ...]] = {
 }
 
 CORE_CONDITIONS = ("S-Luna", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed")
-JUDGE_MODEL = "deepseek/deepseek-v4-pro"
+# Judging is decoupled from running: it reads a predictions file, so the same
+# predictions can be re-judged with a different model at any time without
+# re-running anything. Sol is covered by the subscription, and it is also one
+# of the conditions under test — see protocol section 5 on the self-evaluation
+# risk and when a second judge is required.
+JUDGE_MODEL = "gpt-5.6-sol"
 TASK = "goal"
 
 
