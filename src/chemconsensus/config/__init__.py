@@ -133,6 +133,12 @@ class Config:
     
     # LLM Retry Settings (Phase 31: Absolute Zero)
     llm_max_retries: int = 3
+    # Structural repair attempts for a plan the model returned in the wrong
+    # shape. Separate from `llm_max_retries`, which retries a call that failed
+    # to complete: here the call succeeded and the content was fine, only the
+    # JSON shape was wrong, and discarding the sample instead costs a paid run
+    # and leaves the comparison short a sample on one side.
+    plan_format_retries: int = 2
     llm_retry_backoff: float = 2.0
     # A hang guard, not a budget. Measured per-call latency on the goal
     # benchmark: p90 66s, max 176s, so 60s fired on roughly one call in seven
@@ -360,6 +366,7 @@ class Config:
             physics_fidelity=os.getenv("PHYSICS_FIDELITY", "heuristic"),
             default_top_p=float(os.getenv("DEFAULT_TOP_P", "1.0")),
             llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "3")),
+            plan_format_retries=int(os.getenv("PLAN_FORMAT_RETRIES", "2")),
             llm_retry_backoff=float(os.getenv("LLM_RETRY_BACKOFF", "2.0")),
             llm_request_timeout=float(os.getenv("LLM_REQUEST_TIMEOUT", "600.0")),
             database_url=os.getenv("DATABASE_URL", "postgresql://user:password@localhost/chemconsensus"),
