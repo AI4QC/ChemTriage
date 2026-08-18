@@ -143,11 +143,30 @@ def test_price_table_covers_every_model_a_profile_can_request() -> None:
 
 
 def test_usd_estimate_uses_the_published_rates() -> None:
-    # Sol: $5.00 per million prompt tokens, $30.00 per million completion.
-    assert estimate_usd(SOL, 1_000_000, 0) == pytest.approx(5.0)
-    assert estimate_usd(SOL, 0, 1_000_000) == pytest.approx(30.0)
-    assert estimate_usd(LUNA, 0, 1_000_000) == pytest.approx(0.6)
+    """Rates from OpenRouter `GET /api/v1/models`, read 2026-08-18.
+
+    The first table committed here was wrong on all three models and was only
+    caught by comparing a real charge against the estimate. Re-check with
+    `preflight_profile_smoke.py --check-prices` before a paid run.
+    """
+    assert estimate_usd(SOL, 1_000_000, 0) == pytest.approx(2.50)
+    assert estimate_usd(SOL, 0, 1_000_000) == pytest.approx(15.00)
+    assert estimate_usd(TERRA, 1_000_000, 0) == pytest.approx(2.00)
+    assert estimate_usd(TERRA, 0, 1_000_000) == pytest.approx(12.00)
+    assert estimate_usd(LUNA, 1_000_000, 0) == pytest.approx(0.20)
+    assert estimate_usd(LUNA, 0, 1_000_000) == pytest.approx(1.20)
     assert estimate_usd("unpriced/model", 1_000_000, 1_000_000) == 0.0
+
+
+def test_the_sol_to_luna_price_gap_is_pinned() -> None:
+    """The tier gap is the experiment's whole economic premise.
+
+    An earlier table put Sol at 50x Luna; the real gap is 12.5x. That single
+    number decides how much a heterogeneous committee can possibly save, so it
+    is asserted rather than left to whoever reads the table next.
+    """
+    for tokens in ((1_000_000, 0), (0, 1_000_000)):
+        assert estimate_usd(SOL, *tokens) / estimate_usd(LUNA, *tokens) == pytest.approx(12.5)
 
 
 def test_single_agent_role_key_matches_the_real_baseline() -> None:

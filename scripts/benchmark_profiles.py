@@ -5,9 +5,15 @@ One condition per entry. Everything that is allowed to differ between two
 conditions is written here, so a run is reproducible from a profile name plus a
 commit, and two conditions can be compared field by field rather than by trust.
 
-Model identifiers and prices were read from the OpenRouter model listing on
-2026-08-17. Prices are USD per million tokens and exist so a run can report
-spend from its own recorded token counts instead of a remembered rate card.
+Model identifiers and prices come from the OpenRouter model listing, verified
+against `GET /api/v1/models` on 2026-08-18. Prices are USD per million tokens
+and exist so a run can report spend from its own recorded token counts instead
+of a remembered rate card.
+
+The table is frozen rather than fetched so a past run can be re-priced from its
+commit. `scripts/preflight_profile_smoke.py --check-prices` compares it against
+the live listing, because a stale table is only discovered as a wrong number in
+a result otherwise.
 """
 
 from __future__ import annotations
@@ -19,9 +25,9 @@ TERRA = "openai/gpt-5.6-terra"
 SOL = "openai/gpt-5.6-sol"
 
 PRICE_USD_PER_MTOK: dict[str, dict[str, float]] = {
-    LUNA: {"prompt": 0.10, "completion": 0.60},
-    TERRA: {"prompt": 1.00, "completion": 6.00},
-    SOL: {"prompt": 5.00, "completion": 30.00},
+    LUNA: {"prompt": 0.20, "completion": 1.20},
+    TERRA: {"prompt": 2.00, "completion": 12.00},
+    SOL: {"prompt": 2.50, "completion": 15.00},
 }
 
 # Every expert the registry can activate. Listed explicitly so a profile that
