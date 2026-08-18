@@ -102,7 +102,12 @@ Return only the structured outcome requested by the supplied output contract."""
 }
 
 
-_PROVIDER_FAILURE_MARKERS = (
+# A provider failure is never a chemical verdict, but not every provider
+# failure means the same thing. An unpaid account will fail identically on
+# every remaining sample, so the batch should stop. A dropped connection is a
+# missing data point: the sample is a gap to be re-run, and the samples after
+# it are unaffected.
+_PROVIDER_FATAL_MARKERS = (
     "access denied, please make sure your account is in good standing",
     "overdue-payment",
     "arrearage",
@@ -114,16 +119,34 @@ _PROVIDER_FAILURE_MARKERS = (
     "status code: 401",
     "insufficient balance",
     "badrequesterror",
+)
+_PROVIDER_TRANSIENT_MARKERS = (
     "ratelimiterror",
     "serviceunavailableerror",
     "apiconnectionerror",
     "internalservererror",
     "gateway timeout",
+    # openai-python raises APIConnectionError with exactly this text, which
+    # matches none of the class-name markers above. The first paid probe of
+    # this experiment was lost to it and got filed as our own repair bug.
+    "connection error",
+    "read timeout",
+    "timed out",
 )
+_PROVIDER_FAILURE_MARKERS = _PROVIDER_FATAL_MARKERS + _PROVIDER_TRANSIENT_MARKERS
 
 
 class ProviderExecutionError(RuntimeError):
-    """A model-provider failure that invalidates and should stop a batch."""
+    """A provider failure that will repeat on every sample. Stops the batch."""
+
+
+class TransientProviderError(RuntimeError):
+    """A provider failure that says nothing about the sample. Leaves a gap.
+
+    The batch keeps going and the sample is re-run later by a targeted pass,
+    because treating a dropped connection as a result would either void a run
+    that was fine or, worse, score infrastructure noise as chemistry.
+    """
 
 
 def _iter_text_values(payload: Any):
@@ -145,10 +168,36 @@ def _provider_failure_message(payload: Any) -> str | None:
     correct operationally but invalid for benchmarking: an API outage, auth
     failure, or unpaid account is not a chemical verdict.
     """
+    return _match_markers(payload, _PROVIDER_FAILURE_MARKERS)
+
+
+def _match_markers(payload: Any, markers: tuple[str, ...]) -> str | None:
     for value in _iter_text_values(payload):
         lowered = value.lower()
-        if any(marker in lowered for marker in _PROVIDER_FAILURE_MARKERS):
+        if any(marker in lowered for marker in markers):
             return " ".join(value.split())[:800]
+    return None
+
+
+def _classify_failure(payload: Any) -> tuple[str, str] | None:
+    """Whose fault a failed sample is: the provider's, or this system's.
+
+    Returned as ``(class, message)`` with class one of ``provider_fatal``,
+    ``provider_transient`` or ``internal``. The provider is checked first and
+    checked against the whole payload, because an infrastructure error that
+    happens to surface inside the revision step is still an infrastructure
+    error; classifying by where it appeared rather than what it was is how a
+    dropped connection ends up recorded as a broken repair.
+    """
+    fatal = _match_markers(payload, _PROVIDER_FATAL_MARKERS)
+    if fatal:
+        return "provider_fatal", fatal
+    transient = _match_markers(payload, _PROVIDER_TRANSIENT_MARKERS)
+    if transient:
+        return "provider_transient", transient
+    internal = _internal_execution_failure_message(payload)
+    if internal:
+        return "internal", internal
     return None
 
 
@@ -538,7 +587,12 @@ async def execute(args: argparse.Namespace) -> int:
         return 0
 
     config = _fair_config(args.env_file, args.task)
-    config.llm_request_timeout = args.request_timeout
+    # Only override when the flag was actually given. Assigning the parser
+    # default unconditionally silently discarded LLM_REQUEST_TIMEOUT from the
+    # env file, so raising the timeout there had no effect at all.
+    if args.request_timeout is not None:
+        config.llm_request_timeout = args.request_timeout
+    args.request_timeout = float(config.llm_request_timeout)
     config.llm_max_retries = args.max_retries
     protocol_parameters = config.physics_engine.setdefault("protocol_parameters", {})
     protocol_parameters["agent_timeout_s"] = max(
@@ -576,6 +630,7 @@ async def execute(args: argparse.Namespace) -> int:
     fatal_error = ""
     spend_usd = 0.0
     spend_halt = ""
+    transient_gaps: list[str] = []
     try:
         for index, sample in enumerate(samples, start=1):
             sample_id = sample["sample_id"]
@@ -624,15 +679,27 @@ async def execute(args: argparse.Namespace) -> int:
                         timeout=args.sample_timeout,
                     )
                     raw_record = {"sample_id": sample_id, "raw_output": raw_payload}
-                    provider_failure = _provider_failure_message(raw_payload)
-                    if provider_failure:
-                        raise ProviderExecutionError(provider_failure)
-                    internal_failure = _internal_execution_failure_message(raw_payload)
-                    if internal_failure:
-                        raise RuntimeError(internal_failure)
+                    classified = _classify_failure(raw_payload)
+                    if classified is not None:
+                        failure_class, message = classified
+                        if failure_class == "provider_fatal":
+                            raise ProviderExecutionError(message)
+                        if failure_class == "provider_transient":
+                            raise TransientProviderError(message)
+                        raise RuntimeError(message)
             except Exception as exc:
                 failures += 1
                 error = f"{type(exc).__name__}: {exc}"
+                if isinstance(exc, ProviderExecutionError):
+                    failure_class = "provider_fatal"
+                elif isinstance(exc, TransientProviderError):
+                    failure_class = "provider_transient"
+                else:
+                    # An exception raised outside the workflow (a timeout on the
+                    # whole sample, a crash in the runner) is still checked for
+                    # a provider signature before it is blamed on this system.
+                    matched = _match_markers(error, _PROVIDER_TRANSIENT_MARKERS)
+                    failure_class = "provider_transient" if matched else "internal"
                 if baseline is None and protocol is not None and not raw_payload:
                     raw_payload = _snapshot_consensus_state(protocol)
                 usage_metrics = _usage_delta(usage_before, _usage_snapshot(usage_client))
@@ -656,6 +723,7 @@ async def execute(args: argparse.Namespace) -> int:
                     "sample_id": sample_id,
                     "raw_output": raw_payload,
                     "execution_error": error,
+                    "failure_class": failure_class,
                     "run_metrics": usage_metrics,
                 }
                 elapsed = time.perf_counter() - started
@@ -663,11 +731,20 @@ async def execute(args: argparse.Namespace) -> int:
                 _write_json(raw_path, raw_record)
                 print(
                     f"[{index}/{len(samples)}] {sample_id} execution_failed "
-                    f"elapsed={elapsed:.2f}s error={error}"
+                    f"class={failure_class} elapsed={elapsed:.2f}s error={error}"
                 )
-                if isinstance(exc, ProviderExecutionError):
+                if failure_class == "provider_fatal":
                     fatal_error = error
                     break
+                if failure_class == "provider_transient":
+                    # Not this sample's verdict and not the next sample's
+                    # problem. Leave the gap and keep going regardless of
+                    # --continue-on-error, which is about our own failures.
+                    transient_gaps.append(sample_id)
+                    if args.max_spend_usd is not None and spend_usd >= args.max_spend_usd:
+                        spend_halt = f"${spend_usd:.4f} >= --max-spend-usd ${args.max_spend_usd:.4f}"
+                        break
+                    continue
                 if args.max_spend_usd is not None and spend_usd >= args.max_spend_usd:
                     spend_halt = f"${spend_usd:.4f} >= --max-spend-usd ${args.max_spend_usd:.4f}"
                     break
@@ -764,6 +841,12 @@ async def execute(args: argparse.Namespace) -> int:
         print(f"batch_aborted_provider_failure={fatal_error}")
     if spend_halt:
         print(f"batch_halted_on_spend={spend_halt}")
+    if transient_gaps:
+        print(f"transient_gaps={','.join(transient_gaps)}")
+        print(
+            "  these samples have no result through no fault of the system; "
+            "re-run them with --resume-existing to fill the gaps"
+        )
     print(f"spend_usd={spend_usd:.4f}")
     print(
         f"completed={len(predictions)} failures={failures} system={args.system} "
@@ -790,7 +873,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--top-p", type=float, default=1.0)
-    parser.add_argument("--request-timeout", type=float, default=60.0)
+    parser.add_argument(
+        "--request-timeout", type=float, default=None,
+        help="Per-call timeout in seconds. Defaults to LLM_REQUEST_TIMEOUT from "
+             "the env file, or 60 if that is unset. A goal sample can take ten "
+             "minutes of wall clock across two dozen calls, so raise it there "
+             "rather than here if the gateway is slow.",
+    )
     parser.add_argument(
         "--sample-timeout",
         type=float,
@@ -822,7 +911,7 @@ def parse_args() -> argparse.Namespace:
         parser.error("--temperature must be between 0 and 2")
     if not 0.0 < args.top_p <= 1.0:
         parser.error("--top-p must be greater than 0 and at most 1")
-    if args.request_timeout <= 0:
+    if args.request_timeout is not None and args.request_timeout <= 0:
         parser.error("--request-timeout must be greater than 0")
     if args.sample_timeout <= 0:
         parser.error("--sample-timeout must be greater than 0")

@@ -1,0 +1,75 @@
+"""Whose fault a failed sample is decides what happens to the whole run.
+
+Three outcomes, and mixing them up is expensive in both directions. An unpaid
+account must stop the batch. A dropped connection must not: it is a gap to
+re-run, and treating it as a verdict either voids a run that was fine or scores
+infrastructure noise as chemistry. Only a real workflow failure is a result
+about this system.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+from run_plan_benchmark_v1 import _classify_failure  # noqa: E402
+
+
+def test_a_dropped_connection_inside_revision_is_the_providers_fault() -> None:
+    """The exact payload that lost the first paid probe of this experiment.
+
+    It surfaced as `repair_execution_failed`, so it was filed as our own bug.
+    What actually happened was a network blip.
+    """
+    payload = {
+        "behavior": "repair_execution_failed",
+        "metadata": {
+            "internal_execution_error": "Revision failed: Connection error.",
+            "repair_terminal_state": "repair_execution_failed",
+        },
+    }
+
+    assert _classify_failure(payload) == (
+        "provider_transient", "Revision failed: Connection error.",
+    )
+
+
+def test_an_unpaid_account_stops_the_batch() -> None:
+    payload = {"error": "Access denied, please make sure your account is in good standing"}
+
+    klass, _ = _classify_failure(payload)
+
+    assert klass == "provider_fatal"
+
+
+def test_a_rate_limit_is_a_gap_not_a_stop() -> None:
+    payload = {"error": "RateLimitError: too many requests"}
+
+    assert _classify_failure(payload)[0] == "provider_transient"
+
+
+def test_a_real_workflow_failure_still_belongs_to_us() -> None:
+    payload = {
+        "behavior": "repair_execution_failed",
+        "metadata": {"internal_execution_error": "Structured repair produced no plan"},
+    }
+
+    assert _classify_failure(payload)[0] == "internal"
+
+
+def test_a_fatal_signature_outranks_a_transient_one() -> None:
+    """An invalid key that also reports a connection problem is still fatal.
+
+    Retrying it would burn the rest of the batch discovering the same thing.
+    """
+    payload = {"error": "invalid_api_key", "detail": "Connection error."}
+
+    assert _classify_failure(payload)[0] == "provider_fatal"
+
+
+def test_a_clean_payload_is_not_a_failure() -> None:
+    assert _classify_failure({"behavior": "escalate_missing_information"}) is None
