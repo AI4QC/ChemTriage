@@ -49,7 +49,10 @@ sys.path.insert(0, str(PROJECT / "scripts"))
 from chemconsensus.baseline import SingleAgentBaseline
 from chemconsensus.config import Config
 from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.evaluation_core import _usage_delta, _usage_snapshot
+from chemconsensus.evaluation_core import _usage_agents, _usage_delta, _usage_snapshot
+from benchmark_profiles import (
+    SINGLE_AGENT_ROLE, BenchmarkProfile, estimate_usd, get_profile,
+)
 from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
 from plan_benchmark_baseline_adapter import (
     iter_samples,
@@ -171,11 +174,90 @@ def _internal_execution_failure_message(payload: Any) -> str | None:
     return None
 
 
-def _raw_record_is_reusable(record: Any) -> bool:
+def _raw_record_is_reusable(record: Any, condition: dict[str, Any] | None = None) -> bool:
     if not isinstance(record, dict) or record.get("execution_error"):
+        return False
+    # A result only belongs to the run that is resuming if it was produced under
+    # the same condition. Without this check, changing a role's model and
+    # re-running with --resume-existing silently replays the previous models.
+    if condition is not None and record.get("condition") != condition:
         return False
     payload = record.get("raw_output")
     return bool(payload) and _provider_failure_message(payload) is None
+
+
+def _apply_profile(config: Config, profile: BenchmarkProfile) -> None:
+    """Bind a frozen condition onto the config, and refuse silent homogenisation."""
+    from chemconsensus.config import AgentConfig
+
+    profile.validate()
+    config.strict_model_binding = True
+
+    # `lite_mode` and an ACADEMIC safety tier both make `_select_optimal_tier`
+    # hand one model to every agent, which would erase the per-role assignment
+    # without any error. A frozen condition must not run in either state.
+    if getattr(config, "lite_mode", False):
+        raise SystemExit("profile runs require lite_mode=False; it homogenises every role")
+
+    if profile.system == "single-agent":
+        # The baseline passes `config.planner_model` itself; the override makes
+        # the binding hold even if a caller supplies some other model.
+        config.planner_model = profile.single_agent_model
+        config.agent_overrides[SINGLE_AGENT_ROLE] = AgentConfig(
+            model=profile.single_agent_model, temperature=profile.temperature,
+        )
+        return
+
+    config.planner_model = profile.role_models["planner"]
+    config.router_model = profile.role_models["router"]
+    config.arbiter_model = profile.role_models["arbiter"]
+    config.planner_temperature = profile.temperature
+    config.router_temperature = profile.temperature
+    config.arbiter_temperature = profile.temperature
+    config.safety_temperature = profile.temperature
+    config.default_top_p = profile.top_p
+    for role, model in profile.role_models.items():
+        config.agent_overrides[role] = AgentConfig(
+            model=model, temperature=profile.temperature, top_p=profile.top_p,
+        )
+
+
+def _assert_no_tier_homogenisation(environment: EnvironmentContext) -> None:
+    """ACADEMIC routes every agent to the lite model, erasing the profile."""
+    from chemconsensus.models.schemas import SafetyTier
+
+    if environment.safety_tier == SafetyTier.ACADEMIC:
+        raise SystemExit(
+            "sample environment uses SafetyTier.ACADEMIC, which routes every "
+            "role to the lite model and voids the per-role assignment"
+        )
+
+
+def _call_record_offsets(usage_client: Any) -> dict[int, int]:
+    """How many calls each agent had logged before a sample starts.
+
+    Agents are constructed once and reused for the whole batch, and
+    ``call_records`` only ever grows, so a sample must read its own slice.
+    Without this every sample inherits all earlier samples' calls, inflating
+    cost and re-reporting one early binding violation on every later sample.
+    """
+    offsets: dict[int, int] = {}
+    for agent in _usage_agents(usage_client):
+        client = getattr(agent, "_llm", agent)
+        offsets[id(agent)] = len(getattr(client, "call_records", []) or [])
+    return offsets
+
+
+def _collect_call_records(
+    usage_client: Any, offsets: dict[int, int] | None = None,
+) -> list[dict[str, Any]]:
+    """Per-call model telemetry logged since ``offsets`` were taken."""
+    records: list[dict[str, Any]] = []
+    for agent in _usage_agents(usage_client):
+        client = getattr(agent, "_llm", agent)
+        start = (offsets or {}).get(id(agent), 0)
+        records.extend(list(getattr(client, "call_records", []) or [])[start:])
+    return records
 
 
 def _relative(path: Path) -> str:
@@ -330,6 +412,7 @@ def _dry_run_record(system: str, task: str, sample: dict[str, Any]) -> dict[str,
             "prompt": to_single_agent_prompt(sample),
         }
     environment = EnvironmentContext.model_validate(to_environment_payload(sample))
+    _assert_no_tier_homogenisation(environment)
     environment.workflow_mode = (
         "goal_to_terminal"
         if task == "goal"
@@ -392,6 +475,7 @@ async def _run_consensus(
     if protocol_config is not None:
         protocol_config.max_consensus_rounds = _effective_sample_rounds(sample, task=task)
     environment = EnvironmentContext.model_validate(to_environment_payload(sample))
+    _assert_no_tier_homogenisation(environment)
     environment.workflow_mode = (
         "goal_to_terminal"
         if task == "goal"
@@ -429,6 +513,18 @@ async def execute(args: argparse.Namespace) -> int:
         float(protocol_parameters.get("agent_timeout_s", 120.0)),
         args.request_timeout + 30.0,
     )
+    profile = get_profile(args.profile) if args.profile else None
+    condition: dict[str, Any] | None = None
+    if profile is not None:
+        if profile.system != args.system:
+            raise SystemExit(
+                f"profile {profile.name} is a {profile.system} condition, "
+                f"but --system is {args.system}"
+            )
+        _apply_profile(config, profile)
+        condition = profile.fingerprint()
+        print(f"profile={profile.name} strict_model_binding=True")
+
     baseline = SingleAgentBaseline(config) if args.system == "single-agent" else None
     protocol = ConsensusProtocol(config) if args.system == "chemconsensus" else None
 
@@ -453,6 +549,7 @@ async def execute(args: argparse.Namespace) -> int:
             started = time.perf_counter()
             usage_client = baseline if baseline is not None else protocol
             usage_before = _usage_snapshot(usage_client)
+            call_offsets = _call_record_offsets(usage_client)
             usage_metrics: dict[str, Any] = {}
             error = ""
             resumed = False
@@ -461,7 +558,7 @@ async def execute(args: argparse.Namespace) -> int:
             try:
                 if args.resume_existing and raw_path.exists():
                     existing = json.loads(raw_path.read_text(encoding="utf-8"))
-                    if _raw_record_is_reusable(existing):
+                    if _raw_record_is_reusable(existing, condition):
                         raw_record = existing
                         raw_payload = existing["raw_output"]
                         elapsed = float(existing.get("elapsed_seconds", 0.0))
@@ -548,8 +645,31 @@ async def execute(args: argparse.Namespace) -> int:
                         "provider_status": "ok",
                     }
                 )
+                call_records = _collect_call_records(usage_client, call_offsets)
+                usage_metrics["calls"] = call_records
+                usage_metrics["condition"] = condition
+                usage_metrics["priced_cost_usd"] = round(sum(
+                    estimate_usd(
+                        str(item.get("actual_model") or item.get("requested_model") or ""),
+                        int(item.get("prompt_tokens") or 0),
+                        int(item.get("completion_tokens") or 0),
+                    )
+                    for item in call_records
+                ), 6)
+                usage_metrics["model_binding_violations"] = [
+                    {"agent_key": item.get("agent_key"),
+                     "requested_model": item.get("requested_model"),
+                     "actual_model": item.get("actual_model")}
+                    for item in call_records
+                    if item.get("model_matches_request") is False
+                ]
                 raw_record["elapsed_seconds"] = round(elapsed, 4)
                 raw_record["run_metrics"] = usage_metrics
+                if condition is not None:
+                    raw_record["condition"] = condition
+                raw_record["activated_experts"] = list(
+                    (raw_payload.get("metadata") or {}).get("activated_experts") or []
+                )
                 _write_json(raw_path, raw_record)
             elif not usage_metrics:
                 usage_metrics = {
@@ -567,7 +687,13 @@ async def execute(args: argparse.Namespace) -> int:
                 }
             run_metadata = {
                 "system": args.system,
-                "model": config.planner_model if baseline is not None else "chemconsensus-configured-models",
+                "model": (
+                    config.planner_model
+                    if baseline is not None
+                    else (profile.name if profile else "chemconsensus-configured-models")
+                ),
+                "condition": condition,
+                "activated_experts": raw_record.get("activated_experts", []),
                 "provider": str(getattr(config.provider, "value", config.provider)),
                 "temperature": args.temperature if baseline is not None else None,
                 "top_p": args.top_p if baseline is not None else None,
@@ -629,6 +755,14 @@ def parse_args() -> argparse.Namespace:
         help="maximum wall-clock seconds for one complete sample workflow",
     )
     parser.add_argument("--max-retries", type=int, default=3)
+    parser.add_argument(
+        "--profile",
+        help=(
+            "Frozen benchmark condition from scripts/benchmark_profiles.py. "
+            "Binds every role to a declared model, enables strict model "
+            "binding, and stamps the condition into each result."
+        ),
+    )
     parser.add_argument("--resume-existing", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--continue-on-error", action="store_true")

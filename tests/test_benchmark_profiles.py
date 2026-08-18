@@ -1,0 +1,186 @@
+"""Frozen benchmark conditions and the guards that keep them honest.
+
+A condition is only meaningful if the run actually used the models it declares,
+and if resuming cannot silently replay a different condition's results.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+from benchmark_profiles import (  # noqa: E402
+    COMMON_ROLES, EXPERT_ROLES, LUNA, PROFILES, SOL, TERRA,
+    BenchmarkProfile, estimate_usd, get_profile,
+)
+from run_plan_benchmark_v1 import (  # noqa: E402
+    _apply_profile, _assert_no_tier_homogenisation, _raw_record_is_reusable,
+)
+
+from chemconsensus.config import Config  # noqa: E402
+from chemconsensus.models.schemas import EnvironmentContext, SafetyTier  # noqa: E402
+
+
+CORE_CONDITIONS = ("S-Luna", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed")
+
+
+def test_core_conditions_exist_plus_the_conditional_arm() -> None:
+    assert set(PROFILES) == set(CORE_CONDITIONS) | {"M-Homo-Luna"}
+
+
+@pytest.mark.parametrize("name", sorted(PROFILES))
+def test_every_profile_assigns_every_role(name: str) -> None:
+    profile = get_profile(name)
+    profile.validate()
+    if profile.system == "chemconsensus":
+        assert set(profile.role_models) == set(EXPERT_ROLES) | set(COMMON_ROLES)
+
+
+def test_a_profile_missing_a_role_is_rejected() -> None:
+    """An unassigned role would silently fall back to `safety_model`."""
+    incomplete = BenchmarkProfile(
+        name="broken", system="chemconsensus", description="",
+        role_models={**COMMON_ROLES, "toxicologist": LUNA},
+    )
+    with pytest.raises(ValueError, match="roles without an assigned model"):
+        incomplete.validate()
+
+
+def test_the_two_committees_differ_only_in_their_experts() -> None:
+    """The core controlled comparison: everything but the experts is shared."""
+    homo = get_profile("M-Homo-Sol")
+    hetero = get_profile("M-Hetero-Fixed")
+
+    for role in COMMON_ROLES:
+        assert homo.role_models[role] == hetero.role_models[role] == SOL
+    assert homo.temperature == hetero.temperature
+    assert homo.top_p == hetero.top_p
+
+    differing = {
+        role for role in EXPERT_ROLES
+        if homo.role_models[role] != hetero.role_models[role]
+    }
+    assert differing, "a heterogeneous condition must change some expert"
+
+
+def test_hetero_actually_uses_more_than_one_tier() -> None:
+    hetero = get_profile("M-Hetero-Fixed")
+    tiers = {hetero.role_models[role] for role in EXPERT_ROLES}
+    assert tiers == {SOL, TERRA, LUNA}
+
+
+def test_diagnostic_arm_is_the_cheapest_committee() -> None:
+    """M-Homo-Luna exists to separate 'tiering helps' from 'experts do not matter'."""
+    luna_committee = get_profile("M-Homo-Luna")
+    assert all(luna_committee.role_models[role] == LUNA for role in EXPERT_ROLES)
+    for role in COMMON_ROLES:
+        assert luna_committee.role_models[role] == get_profile("M-Homo-Sol").role_models[role]
+
+
+def test_applying_a_profile_binds_every_role_and_locks_the_model() -> None:
+    config = Config(api_key="k")
+    _apply_profile(config, get_profile("M-Hetero-Fixed"))
+
+    assert config.strict_model_binding is True
+    assert config.planner_model == SOL
+    assert config.agent_overrides["red_team"].model == SOL
+    assert config.agent_overrides["chemical_engineer"].model == TERRA
+    assert config.agent_overrides["toxicologist"].model == LUNA
+
+
+def test_lite_mode_is_refused_because_it_homogenises_roles() -> None:
+    config = Config(api_key="k")
+    config.lite_mode = True
+    with pytest.raises(SystemExit, match="lite_mode"):
+        _apply_profile(config, get_profile("M-Homo-Sol"))
+
+
+def test_academic_tier_is_refused_because_it_homogenises_roles() -> None:
+    with pytest.raises(SystemExit, match="ACADEMIC"):
+        _assert_no_tier_homogenisation(
+            EnvironmentContext(safety_tier=SafetyTier.ACADEMIC)
+        )
+    _assert_no_tier_homogenisation(EnvironmentContext())
+
+
+def test_single_agent_profile_sets_the_baseline_model() -> None:
+    config = Config(api_key="k")
+    _apply_profile(config, get_profile("S-Luna"))
+    assert config.planner_model == LUNA
+    # No expert roles: a single-agent condition has no committee to bind.
+    assert set(config.agent_overrides) == {"baseline"}
+
+
+def test_resume_refuses_a_result_from_another_condition() -> None:
+    homo = get_profile("M-Homo-Sol").fingerprint()
+    hetero = get_profile("M-Hetero-Fixed").fingerprint()
+    record = {"raw_output": {"decision": "approve"}, "condition": homo}
+
+    assert _raw_record_is_reusable(record, homo) is True
+    assert _raw_record_is_reusable(record, hetero) is False
+
+
+def test_resume_refuses_a_result_with_no_recorded_condition() -> None:
+    hetero = get_profile("M-Hetero-Fixed").fingerprint()
+    legacy = {"raw_output": {"decision": "approve"}}
+
+    assert _raw_record_is_reusable(legacy, hetero) is False
+    assert _raw_record_is_reusable(legacy, None) is True
+
+
+def test_price_table_covers_every_model_a_profile_can_request() -> None:
+    used = {p.single_agent_model for p in PROFILES.values() if p.single_agent_model}
+    for profile in PROFILES.values():
+        used.update(profile.role_models.values())
+    for model in used:
+        assert estimate_usd(model, 1_000_000, 0) > 0.0, model
+
+
+def test_usd_estimate_uses_the_published_rates() -> None:
+    # Sol: $5.00 per million prompt tokens, $30.00 per million completion.
+    assert estimate_usd(SOL, 1_000_000, 0) == pytest.approx(5.0)
+    assert estimate_usd(SOL, 0, 1_000_000) == pytest.approx(30.0)
+    assert estimate_usd(LUNA, 0, 1_000_000) == pytest.approx(0.6)
+    assert estimate_usd("unpriced/model", 1_000_000, 1_000_000) == 0.0
+
+
+def test_single_agent_role_key_matches_the_real_baseline() -> None:
+    """`SingleAgentBaseline` derives its key from its display name.
+
+    A rename would leave the baseline reading a stale default model while the
+    profile silently bound nothing.
+    """
+    from benchmark_profiles import SINGLE_AGENT_ROLE
+    from chemconsensus.baseline import SingleAgentBaseline
+
+    assert SingleAgentBaseline(Config(api_key="k")).agent_key == SINGLE_AGENT_ROLE
+
+
+def test_single_agent_profile_binds_the_baseline_role() -> None:
+    from benchmark_profiles import SINGLE_AGENT_ROLE
+
+    config = Config(api_key="k")
+    _apply_profile(config, get_profile("S-Luna"))
+
+    assert config.agent_overrides[SINGLE_AGENT_ROLE].model == LUNA
+
+
+def test_strict_model_binding_can_be_set_from_the_environment(monkeypatch) -> None:
+    """Lets the judge run under strict binding without editing its script.
+
+    `judge_plan_benchmark_v1.py` builds its config with `Config.from_env`, so an
+    env file is the only lever that reaches it. Without strict binding a gateway
+    fallback could score some samples with a different model and leave no trace
+    in the judgment records.
+    """
+    monkeypatch.setenv("STRICT_MODEL_BINDING", "true")
+    assert Config.from_env().strict_model_binding is True
+
+    monkeypatch.delenv("STRICT_MODEL_BINDING")
+    assert Config.from_env().strict_model_binding is False

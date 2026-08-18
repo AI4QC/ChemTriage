@@ -288,6 +288,14 @@ class EvaluationEngine:
         )
         metadata = dict(getattr(result, "metadata", {}) or {})
         metadata["tag_sources"] = structured_tags["tag_sources"]
+        # Same keys the state-machine builder emits, so review, repair and goal
+        # runs expose routing under one field instead of three shapes.
+        metadata["activated_experts"] = list(
+            getattr(active_agents, "activated_experts", []) or []
+        )
+        metadata["routing_reasoning"] = getattr(active_agents, "reasoning", "") or ""
+        metadata["sif_score"] = float(getattr(active_agents, "sif_score", 0.0) or 0.0)
+        metadata["is_fast_path"] = bool(getattr(active_agents, "is_fast_path", False))
         if assessment_evidence is not None:
             metadata["assessment_evidence"] = assessment_evidence.to_metadata()
             metadata["arbiter_original_decision"] = getattr(
