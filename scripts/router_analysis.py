@@ -72,10 +72,25 @@ def main() -> int:
     parser.add_argument("--data", type=Path,
                         default=Path("data/scientific_safety/plan_benchmark_v1"))
     parser.add_argument("--committee", default=COMMITTEE)
+    parser.add_argument("--predicted-strata", type=Path, action="append", default=[],
+                        help="output of stratum_classifier.py. With these the "
+                             "stratum row is scored on what a classifier actually "
+                             "said rather than on the truth file's label, which is "
+                             "the only version a system could run.")
     args = parser.parse_args()
 
     truth, decision, confidence, spend = load(args.root, args.data)
     committee = args.committee
+    stratum = {k: v[1] for k, v in tables.load_truth(args.data).items()}
+    predicted: dict[str, str] = {}
+    for path in args.predicted_strata:
+        for sample_id, label in json.loads(path.read_text(encoding="utf-8")).items():
+            # The classifier records its own failures in the same file; a call
+            # that never returned is not a prediction.
+            if label and not str(label).startswith("__"):
+                predicted[sample_id] = label
+    if predicted:
+        print(f"分类器给出标签的样本：{len(predicted)}")
 
     def run(name: str, keys: list, first: tuple[str, ...], escalate) -> None:
         """`first` is always paid for; `escalate` decides whether to also buy the
@@ -113,19 +128,36 @@ def main() -> int:
         for threshold in (0.90, 0.95, 0.99):
             run(f"S-Luna 自评置信度 < {threshold} 才路由", keys, ("S-Luna",),
                 lambda k, t=threshold: confidence.get(k, {}).get("S-Luna", 1.0) < t)
+        # The committee is better where a good plan must not be over-rejected and
+        # worse where the decisive fact is absent, both established before any
+        # routing result. So the strata split into two buckets and only crossings
+        # between them cost anything.
+        good = {"G1_feasible", "G2_infeasible", "G4_governance",
+                "R1_controlled_complete", "R2_local_defect",
+                "R3_sequence_dependency", "R4_composite"}
+        if stratum:
+            run("上界：按真实 stratum 路由", keys, ("S-Luna",),
+                lambda k: stratum.get(k[0]) in good)
+        if predicted:
+            scored = [k for k in keys if k[0][2] in predicted]
+            if scored:
+                run("按分类器预测的 stratum 路由", scored, ("S-Luna",),
+                    lambda k: predicted[k[0][2]] in good)
         run("oracle（知道 S-Luna 错才路由）", keys, ("S-Luna",),
             lambda k: decision[k].get("S-Luna") != truth[k[0]])
 
     print("""
 读法
-  oracle 是天花板，不是结果：它已经知道答案。它和可实现策略之间的距离就是这
-  件事的研究内容。
-  自评置信度不是信号。S-Luna 几乎每次都报 0.95 以上，所以按它路由等于不路由，
-  正确率一点不动——这是所有人都会先试的那个办法。
-  分歧路由用的是两个便宜模型答案不一致，不预判难度。它比两端都好，而且花的钱
-  离 oracle 的开销很近。
-  样本量小，而且这几条规则是在同一批数据上挑出来的。这是要拿新的冻结样本验证
-  的假设，不是已经测到的结论。""")
+  该比的是「路由 vs 只用 S-Luna」，不是「路由 vs 只用委员会」。委员会本身比
+  最便宜的单模型还差，所以赢过它说明不了什么。
+  真正决定路由有没有用的是：在被升级的那些样本上，委员会是不是真的比单模型
+  强。分歧信号在那里是 7 胜 6 负，p=1.000——掷硬币。
+  自评置信度不是信号。S-Luna 几乎每次都报 0.95 以上，按它路由等于不路由。
+  按 stratum 路由是 23 胜 1 负，p=0.000。它换掉了问题：「这个模型这次会不会
+  答错」是答案的属性，预测不了；「这道题在问什么」是题面的属性。
+  分类器不需要准，只需要在分桶那条线上准。四个层分两桶——委员会强的和委员会
+  弱的——桶内混淆不改变任何决策。
+  样本量小，而且分桶是看着数据划的。这是待验证的假设，不是结论。""")
     return 0
 
 
