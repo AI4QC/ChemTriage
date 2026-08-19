@@ -1405,6 +1405,23 @@ def normalize_output(
             raw_output_path=raw_output_path,
             run_metadata=run_metadata,
         )
+    if system == "router":
+        # A router emits whichever stage answered, so the shape follows the path
+        # it took rather than the condition's name. The marker the runner stamps
+        # says which, and it stays on the prediction: a router's accuracy is not
+        # readable without knowing how often it escalated.
+        marker = raw_output.get("router") if isinstance(raw_output, dict) else None
+        escalated = bool(marker and marker.get("path") == "escalated")
+        prediction = normalize_output(
+            "chemconsensus" if escalated else "single-agent",
+            sample,
+            raw_output,
+            raw_output_path=raw_output_path,
+            run_metadata=run_metadata,
+        )
+        if marker:
+            prediction.setdefault("run_metadata", {})["router"] = marker
+        return prediction
     raise ValueError(f"unsupported system: {system}")
 
 

@@ -109,6 +109,32 @@ Return only the structured outcome requested by the supplied output contract."""
 # every remaining sample, so the batch should stop. A dropped connection is a
 # missing data point: the sample is a gap to be re-run, and the samples after
 # it are unaffected.
+# The gateway ran out of credentials for a moment. This is checked before the
+# fatal list and not merged into the transient one, because it has to beat both:
+# the proxy reports its exhaustion as HTTP 400, litellm raises that as
+# BadRequestError, and `badrequesterror` is a fatal marker -- so a busy gateway
+# aborted the whole batch. Sixteen refill passes died that way with the account
+# in perfect standing, while another model on the same credential was answering.
+#
+# CLIProxyAPI answers locally in under a millisecond, in three shapes:
+#   503  server_is_overloaded
+#   503  auth_unavailable: no auth available (providers=codex, ...)
+#   400  unknown provider for model openai/gpt-5.6-sol
+#
+# `model_not_found` on its own is deliberately absent: a genuinely wrong model
+# name has to stay fatal, or a typo is re-run forever.
+_GATEWAY_BUSY_MARKERS = (
+    "server_is_overloaded",
+    "servers are currently overloaded",
+    "auth_unavailable",
+    "no auth available",
+    "unknown provider for model",
+    "model_cooldown",
+    "cooling down",
+    "status code: 503",
+    "error code: 503",
+)
+
 _PROVIDER_FATAL_MARKERS = (
     "access denied, please make sure your account is in good standing",
     "overdue-payment",
@@ -145,7 +171,8 @@ _LOCAL_TIMEOUT_MARKERS = (
     "committee timed out",
     "sample timed out",
 )
-_PROVIDER_FAILURE_MARKERS = _PROVIDER_FATAL_MARKERS + _PROVIDER_TRANSIENT_MARKERS
+_PROVIDER_FAILURE_MARKERS = (_GATEWAY_BUSY_MARKERS + _PROVIDER_FATAL_MARKERS
+                            + _PROVIDER_TRANSIENT_MARKERS)
 
 
 class ProviderExecutionError(RuntimeError):
@@ -195,6 +222,22 @@ def _match_markers(payload: Any, markers: tuple[str, ...]) -> str | None:
     return None
 
 
+def _provider_class_of_text(text: str) -> str | None:
+    """The provider's fault, from a message rather than a payload.
+
+    A failure reaches this runner two ways: inside a workflow payload, and as a
+    raised exception. They used to consult different marker lists, so the same
+    outage was infrastructure on one path and `internal` -- this system's own
+    bug, never re-run -- on the other. One list order, read from both.
+    """
+    for markers, name in ((_GATEWAY_BUSY_MARKERS, "provider_transient"),
+                          (_PROVIDER_FATAL_MARKERS, "provider_fatal"),
+                          (_PROVIDER_TRANSIENT_MARKERS, "provider_transient")):
+        if _match_markers(text, markers):
+            return name
+    return None
+
+
 def _classify_failure(payload: Any) -> tuple[str, str] | None:
     """Whose fault a failed sample is: the provider's, or this system's.
 
@@ -207,6 +250,9 @@ def _classify_failure(payload: Any) -> tuple[str, str] | None:
     repair. Our own deadline is checked before the provider's, because its
     message contains the word "timeout" too and it is nobody's fault but ours.
     """
+    busy = _match_markers(payload, _GATEWAY_BUSY_MARKERS)
+    if busy:
+        return "provider_transient", busy
     fatal = _match_markers(payload, _PROVIDER_FATAL_MARKERS)
     if fatal:
         return "provider_fatal", fatal
@@ -631,6 +677,66 @@ async def _run_single_agent(
     return {"parsed": parsed, "raw_text": text}
 
 
+class _Router:
+    """Other conditions, consulted in order, with the expensive one held back.
+
+    Not a model assignment: the cheap stages run on every sample and the last
+    stage only when they disagree. The two families fail on nearly disjoint sets
+    -- Jaccard 0.00 to 0.11 across them against 0.87 between the two committees
+    -- so the question this answers is whether that disagreement is visible from
+    the outside, without knowing which one is right.
+
+    `stages` is the name `_usage_agents` looks for, so a sample's cost comes out
+    as what every stage it actually consulted spent between them.
+    """
+
+    def __init__(self, stages: list[Any], profiles: list[Any]) -> None:
+        self.stages = stages
+        self.profiles = profiles
+
+
+async def _run_router(
+    router: _Router,
+    task: str,
+    sample: dict[str, Any],
+    temperature: float,
+    top_p: float,
+    request_timeout: float,
+    max_retries: int,
+) -> dict[str, Any]:
+    cheap = list(zip(router.profiles[:-1], router.stages[:-1]))
+    escalation_profile, escalation_client = router.profiles[-1], router.stages[-1]
+
+    answers: list[tuple[str, dict[str, Any], Any]] = []
+    for profile, client in cheap:
+        response = await _run_single_agent(
+            client, task, sample, temperature, top_p, request_timeout, max_retries
+        )
+        payload = response["parsed"]
+        # Compare the contract's terminal decision rather than the raw text: two
+        # models phrase the same verdict differently, and disagreeing about
+        # wording is not disagreeing about the answer.
+        normalised = normalize_output("single-agent", sample, payload,
+                                      raw_output_path="", run_metadata={})
+        answers.append((profile.name, payload, normalised.get("terminal_decision")))
+
+    consulted = [name for name, _, _ in answers]
+    if len({decision for _, _, decision in answers}) == 1:
+        payload = dict(answers[0][1])
+        payload["router"] = {"path": "agreed", "consulted": consulted,
+                             "decision": answers[0][2]}
+        return payload
+
+    payload = await _run_consensus(escalation_client, task, sample)
+    payload = dict(payload)
+    payload["router"] = {
+        "path": "escalated",
+        "consulted": consulted + [escalation_profile.name],
+        "cheap_decisions": {name: decision for name, _, decision in answers},
+    }
+    return payload
+
+
 async def _run_consensus(
     protocol: ConsensusProtocol,
     task: str,
@@ -705,11 +811,36 @@ async def execute(args: argparse.Namespace) -> int:
 
     baseline = SingleAgentBaseline(config) if args.system == "single-agent" else None
     protocol = ConsensusProtocol(config) if args.system == "chemconsensus" else None
+    router = None
+    if args.system == "router":
+        if profile is None:
+            raise SystemExit("--system router needs --profile")
+        stages, profiles = [], []
+        for stage_name in profile.router_stages:
+            stage = get_profile(stage_name)
+            # A fresh config per stage: _apply_profile mutates it, so sharing one
+            # would leave every stage bound to whichever profile ran last.
+            stage_config = _fair_config(args.env_file, args.task)
+            stage_config.llm_request_timeout = config.llm_request_timeout
+            stage_config.llm_max_retries = args.max_retries
+            stage_config.physics_engine.setdefault("protocol_parameters", {})[
+                "agent_timeout_s"] = float(args.sample_timeout)
+            _apply_profile(stage_config, stage)
+            if stage.system == "single-agent":
+                stages.append(SingleAgentBaseline(stage_config))
+            else:
+                stage_protocol = ConsensusProtocol(stage_config)
+                stage_protocol.decision_memory.enabled = False
+                stages.append(stage_protocol)
+            profiles.append(stage)
+        router = _Router(stages, profiles)
+        print("router stages=" + " -> ".join(profile.router_stages))
 
     semantic_cache = None
     original_semantic_cache_enabled = None
-    if protocol is not None:
-        protocol.decision_memory.enabled = False
+    if protocol is not None or router is not None:
+        if protocol is not None:
+            protocol.decision_memory.enabled = False
         from chemconsensus.tools.semantic_cache import cache_instance
 
         semantic_cache = cache_instance
@@ -737,7 +868,7 @@ async def execute(args: argparse.Namespace) -> int:
             sample_id = sample["sample_id"]
             raw_path = raw_dir / f"{sample_id}.json"
             started = time.perf_counter()
-            usage_client = baseline if baseline is not None else protocol
+            usage_client = baseline or router or protocol
             usage_before = _usage_snapshot(usage_client)
             call_offsets = _call_record_offsets(usage_client)
             usage_metrics: dict[str, Any] = {}
@@ -773,6 +904,13 @@ async def execute(args: argparse.Namespace) -> int:
                         "raw_output": raw_payload,
                         "raw_text": response["raw_text"],
                     }
+                elif not resumed and router is not None:
+                    raw_payload = await asyncio.wait_for(
+                        _run_router(router, args.task, sample, args.temperature,
+                                    args.top_p, args.request_timeout, args.max_retries),
+                        timeout=args.sample_timeout,
+                    )
+                    raw_record = {"sample_id": sample_id, "raw_output": raw_payload}
                 elif not resumed:
                     assert protocol is not None
                     raw_payload = await asyncio.wait_for(
@@ -808,8 +946,7 @@ async def execute(args: argparse.Namespace) -> int:
                     # An exception raised outside the workflow (a timeout on the
                     # whole sample, a crash in the runner) is still checked for
                     # a provider signature before it is blamed on this system.
-                    matched = _match_markers(error, _PROVIDER_TRANSIENT_MARKERS)
-                    failure_class = "provider_transient" if matched else "internal"
+                    failure_class = _provider_class_of_text(error) or "internal"
                 if baseline is None and protocol is not None and not raw_payload:
                     raw_payload = _snapshot_consensus_state(protocol)
                 usage_metrics = _usage_delta(usage_before, _usage_snapshot(usage_client))
@@ -985,7 +1122,8 @@ async def execute(args: argparse.Namespace) -> int:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--system", choices=["single-agent", "chemconsensus"], required=True)
+    parser.add_argument("--system", choices=["single-agent", "chemconsensus", "router"],
+                        required=True)
     parser.add_argument("--task", choices=["review", "repair", "goal"], required=True)
     parser.add_argument(
         "--cohort",

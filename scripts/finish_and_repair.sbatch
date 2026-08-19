@@ -46,7 +46,13 @@ answers() {
   esac
 }
 
-echo "=== 0/3 wait for gpt-5.6-sol ==="
+# The cheap conditions make no gpt-5.6-sol calls at all, so they must not queue
+# behind a wait for it. Twenty-one gaps sat idle through one whole outage of a
+# model they never touch.
+echo "=== fill what does not need the scarce model ==="
+CONC=2 ONLY=S-Luna,S-Terra bash "$HOME/refill.sh" || echo "cheap refill returned $?"
+
+echo "=== wait for gpt-5.6-sol ==="
 waited=0
 until answers; do
   if [ "$waited" -ge "$WAIT_MINUTES" ]; then
@@ -59,7 +65,30 @@ until answers; do
 done
 echo "sol answering after ${waited}m"
 
-echo "=== 1/3 fill the remaining gaps ==="
+# The runner on this node carries two hand-applied patches: the merge that keeps
+# a refill from writing its own subset over the whole file, and the markers that
+# classify a proxy with no credential left as infrastructure rather than as this
+# system failing. Both have to be present before anything writes a
+# predictions.jsonl. A previous job ran `git checkout --` on the runner and then
+# died on the next line, which left the tree without the merge; the refill after
+# it truncated four passes to zero.
+echo "=== 0/4 the runner must have both patches ==="
+for patch in "$HOME/patches/patch_merge.py" "$HOME/patches/patch_markers.py"; do
+  [ -f "$patch" ] || { echo "missing $patch"; exit 1; }
+  .venv/bin/python "$patch" || exit 1
+done
+.venv/bin/python - <<'GUARDEOF' || exit 1
+import importlib.util
+spec = importlib.util.spec_from_file_location("r", "scripts/run_plan_benchmark_v1.py")
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+assert hasattr(m, "_merged_with_existing"), "the merge fix is not in the runner"
+payload = {"metadata": {"internal_execution_error":
+                        "Error code: 400 - unknown provider for model openai/gpt-5.6-sol"}}
+assert m._classify_failure(payload)[0] == "provider_transient", "markers missing"
+print("both patches present, code_version =", m._code_version())
+GUARDEOF
+
+echo "=== 1/4 fill the remaining gaps ==="
 CONC=6 bash "$HOME/refill.sh"
 
 echo "=== invalidate scores the refill made stale, then judge ==="
@@ -73,14 +102,14 @@ done
 echo "invalidated=$n"
 bash "$HOME/judge_all.sh"
 
-echo "=== 2/3 take the veto fix ==="
+echo "=== 3/4 take the veto fix ==="
 # Compute nodes have no route out: `git fetch` here waits two minutes for
 # github.com and dies. The login node has one, and the checkout is shared, so
 # fetch over there and check out locally.
 ssh -p 9933 -o BatchMode=yes "$LOGIN" \
   "cd ~/ChemConsensus && git fetch --quiet origin $BRANCH" || { echo "fetch failed"; exit 1; }
-git checkout -- scripts/run_plan_benchmark_v1.py 2>/dev/null || true
-git checkout --quiet FETCH_HEAD || { echo "checkout failed"; exit 1; }
+git rev-parse --verify --quiet FETCH_HEAD >/dev/null || { echo "no FETCH_HEAD"; exit 1; }
+git checkout --quiet --force FETCH_HEAD || { echo "checkout failed"; exit 1; }
 NEW=$(git rev-parse --short HEAD)
 echo "now at $NEW"
 .venv/bin/python - <<'PYEOF' || exit 1
@@ -92,7 +121,7 @@ assert plan_is_task_input(env) is True, "the veto exemption did not come through
 print("veto exemption present")
 PYEOF
 
-echo "=== 3/3 repair again, with the veto exempted ==="
+echo "=== 4/4 repair again, with the veto exempted ==="
 bash scripts/matrix_cluster.sbatch --task repair --cohort hard_100_v1 \
   --repeats 3 --jobs 6 || echo "matrix returned $?"
 
