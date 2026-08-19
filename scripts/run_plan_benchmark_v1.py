@@ -133,6 +133,25 @@ _PROVIDER_TRANSIENT_MARKERS = (
     # this experiment was lost to it and got filed as our own repair bug.
     "connection error",
     "read timeout",
+    # CLIProxyAPI in front of a single Codex credential. When that credential is
+    # in cooldown the proxy answers locally in under a millisecond, and it does
+    # so in three different shapes: 503 `server_is_overloaded`, 503
+    # `auth_unavailable: no auth available`, and -- confusingly -- HTTP 400
+    # `unknown provider for model openai/gpt-5.6-sol`. None of them matched a
+    # marker, so a proxy outage was filed as `internal`, the one class that
+    # means "this system failed, do not paper over it with a re-run". 246 of the
+    # 257 gaps a refill was meant to close came back that way and were neither
+    # retried nor recognised as infrastructure. `model_not_found` on its own is
+    # deliberately not here: a genuinely wrong model name must stay fatal.
+    "server_is_overloaded",
+    "servers are currently overloaded",
+    "auth_unavailable",
+    "no auth available",
+    "unknown provider for model",
+    "model_cooldown",
+    "cooling down",
+    "status code: 503",
+    "error code: 503",
 )
 
 # Our own orchestration deadline, not the provider's. `agent_timeout_s` is

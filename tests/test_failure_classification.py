@@ -89,3 +89,34 @@ def test_our_own_committee_deadline_is_not_the_providers_fault() -> None:
 
 def test_a_provider_read_timeout_is_still_the_providers_fault() -> None:
     assert _classify_failure({"error": "read timeout"})[0] == "provider_transient"
+
+
+def test_a_proxy_with_no_credential_left_is_not_our_bug() -> None:
+    """The three shapes CLIProxyAPI answers with while its one Codex credential
+    is cooling down. Each used to land in `internal` -- the class that means the
+    run failed because of something this system did, and must not be papered
+    over with a re-run. 246 of the 257 gaps a refill was meant to close came
+    back that way, so they were neither retried nor counted as infrastructure.
+    """
+    for message in (
+        "RuntimeError: Planning failed: Error code: 400 - {'error': {'message': "
+        "'unknown provider for model openai/gpt-5.6-sol', 'code': 'model_not_found'}}",
+        "Error code: 503 - {'error': {'code': 'server_is_overloaded', 'message': "
+        "'Our servers are currently overloaded. Please try again later.'}}",
+        "Error code: 503 - {'error': {'message': 'auth_unavailable: no auth "
+        "available (providers=codex, model=gpt-5.6-sol)'}}",
+        "RateLimitError: All credentials for model gpt-5.6-luna are cooling down",
+    ):
+        payload = {"metadata": {"internal_execution_error": message}}
+        classified = _classify_failure(payload)
+        assert classified is not None, message
+        assert classified[0] == "provider_transient", (message, classified[0])
+
+
+def test_a_dead_key_still_stops_the_batch() -> None:
+    """The transient list must not swallow the failures that repeat forever."""
+    for message in ("AuthenticationError: invalid_api_key",
+                    "Error: insufficient balance"):
+        payload = {"metadata": {"internal_execution_error": message}}
+        classified = _classify_failure(payload)
+        assert classified is not None and classified[0] == "provider_fatal", message
