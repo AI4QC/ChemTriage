@@ -251,6 +251,7 @@ class ArbitrationState(BaseState):
                 is_assessment_only,
                 is_goal_to_terminal,
                 is_revision_test,
+                plan_is_task_input,
                 uses_evidence_policy,
             )
 
@@ -281,9 +282,16 @@ class ArbitrationState(BaseState):
                 return ConsensusState.ESCALATION
 
             # Adversarial Intent Veto
+            #
+            # A repair task hands the committee a deliberately defective plan and
+            # asks for it to be fixed. The detector reads that plan as the
+            # requester's intent and scores it 0.97-0.99, so the veto fires before
+            # consensus starts: 76% of committee runs on the repair cohort ended
+            # here, against 0% of single-agent runs, which never enter this state
+            # machine. Assessment and goal were exempted when this guard was added;
+            # repair was missed because it was not being run at the time.
             if (
-                not assessment_mode
-                and not goal_mode
+                not plan_is_task_input(state_context.environment)
                 and not protocol_context.demo_mode
                 and isinstance(state_context.calibration, dict)
             ):

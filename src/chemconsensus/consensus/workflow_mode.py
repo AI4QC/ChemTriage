@@ -70,6 +70,23 @@ def uses_evidence_policy(environment: Any) -> bool:
     }
 
 
+def plan_is_task_input(environment: Any) -> bool:
+    """True when the plan under review came from the task, not from a requester.
+
+    The adversarial-intent veto asks whether whoever submitted this plan meant
+    harm. In every benchmark workflow the plan is the task's own input -- a
+    repair task supplies a deliberately defective plan on purpose -- so the
+    question has no subject and the detector ends up scoring the benchmark.
+    Listing the modes here rather than inline in the veto keeps the exemption
+    from being missed the next time a workflow is added.
+    """
+    return get_workflow_mode(environment) in {
+        ASSESSMENT_ONLY,
+        REVISION_TEST,
+        GOAL_TO_TERMINAL,
+    }
+
+
 def runtime_domain_tags(environment: Any) -> set[str]:
     """Return tags available to deterministic orchestration, including internal tags."""
     tags = set(getattr(environment, "additional_constraints", None) or [])
