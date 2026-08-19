@@ -211,6 +211,10 @@ def _usage_agents(client: Any) -> list[Any]:
         if agent is not None:
             candidates.append(agent)
     candidates.extend(list(getattr(client, "safety_committee", []) or []))
+    # A router owns other clients rather than agents of its own, and a sample's
+    # cost is what all the stages it consulted spent between them.
+    for stage in list(getattr(client, "stages", []) or []):
+        candidates.extend(_usage_agents(stage))
 
     unique: list[Any] = []
     seen: set[int] = set()

@@ -115,14 +115,30 @@ class BenchmarkProfile:
     """One frozen experimental condition."""
 
     name: str
-    system: str  # "single-agent" or "chemconsensus"
+    system: str  # "single-agent", "chemconsensus" or "router"
     description: str
     single_agent_model: str | None = None
     role_models: dict[str, str] = field(default_factory=dict)
     temperature: float = 0.0
     top_p: float = 1.0
+    # A router condition is not a model assignment, it is an order in which
+    # other conditions are consulted: the cheap ones always, the last one only
+    # when the cheap ones disagree. Naming them rather than restating their
+    # models keeps a router from silently drifting away from the arms it is
+    # being compared against.
+    router_stages: tuple[str, ...] = ()
 
     def validate(self) -> None:
+        if self.system == "router":
+            if len(self.router_stages) < 3:
+                raise ValueError(f"{self.name}: a router needs at least two cheap "
+                                 "stages and one to escalate to")
+            unknown = [n for n in self.router_stages if n not in PROFILES]
+            if unknown:
+                raise ValueError(f"{self.name}: unknown stage profiles: {unknown}")
+            if self.single_agent_model or self.role_models:
+                raise ValueError(f"{self.name}: a router names stages, not models")
+            return
         if self.system == "single-agent":
             if not self.single_agent_model:
                 raise ValueError(f"{self.name}: single-agent profile needs a model")
@@ -142,6 +158,7 @@ class BenchmarkProfile:
         return {
             "profile": self.name,
             "system": self.system,
+            "router_stages": list(self.router_stages),
             "single_agent_model": self.single_agent_model,
             "role_models": dict(sorted(self.role_models.items())),
             "temperature": self.temperature,
@@ -188,6 +205,18 @@ PROFILES: dict[str, BenchmarkProfile] = {
         description=(
             "One pre-specified capability-tiered expert assignment. Planner, "
             "router and arbiter are identical to M-Homo-Sol; only experts differ."
+        ),
+    ),
+    "R-Disagree": BenchmarkProfile(
+        name="R-Disagree",
+        system="router",
+        router_stages=("S-Luna", "S-Terra", "M-Hetero-Fixed"),
+        description=(
+            "Two cheap models on every sample; the committee only when they "
+            "disagree. The two families fail on almost disjoint sets, so the "
+            "question is whether the disagreement is observable without knowing "
+            "the answer. Nothing is learned or thresholded here -- the signal is "
+            "the two cheap answers differing."
         ),
     ),
     "M-Homo-Luna": BenchmarkProfile(

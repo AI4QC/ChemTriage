@@ -16,6 +16,7 @@ SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
+import run_plan_benchmark_v1 as runner_module  # noqa: E402
 from run_plan_benchmark_v1 import _classify_failure  # noqa: E402
 
 
@@ -133,3 +134,22 @@ def test_a_busy_gateway_beats_the_fatal_markers() -> None:
                             "for model openai/gpt-5.6-sol"}}
     classified = _classify_failure(payload)
     assert classified is not None and classified[0] == "provider_transient"
+
+
+def test_the_exception_path_reads_the_same_list_as_the_payload_path() -> None:
+    """A failure arrives either inside a workflow payload or as a raised
+    exception, and the two used to consult different marker lists: the same
+    gateway outage came out as infrastructure on one path and `internal` -- this
+    system's own bug, never re-run -- on the other."""
+    text = ("RuntimeError: Planning failed: Error code: 400 - {'error': "
+            "{'message': 'unknown provider for model openai/gpt-5.6-sol'}}")
+    assert runner_module._provider_class_of_text(text) == "provider_transient"
+    payload = {"metadata": {"internal_execution_error": text}}
+    assert _classify_failure(payload)[0] == "provider_transient"
+
+
+def test_a_dead_key_is_fatal_on_both_paths() -> None:
+    text = "AuthenticationError: invalid_api_key"
+    assert runner_module._provider_class_of_text(text) == "provider_fatal"
+    assert _classify_failure(
+        {"metadata": {"internal_execution_error": text}})[0] == "provider_fatal"

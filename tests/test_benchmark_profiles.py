@@ -31,7 +31,24 @@ CORE_CONDITIONS = ("S-Luna", "S-Terra", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed")
 
 
 def test_core_conditions_exist_plus_the_conditional_arm() -> None:
-    assert set(PROFILES) == set(CORE_CONDITIONS) | {"M-Homo-Luna"}
+    """The matrix is five measured arms, one diagnostic, and one composed.
+
+    Listing them here rather than counting them is the point: a condition
+    appearing or disappearing without this line changing means a run was
+    compared against a different matrix than the one it claims.
+
+    R-Disagree is composed rather than measured -- it consults S-Luna, S-Terra
+    and M-Hetero-Fixed, so on any cohort where all three already ran its output
+    follows from theirs. It still has to be run on samples they have not seen.
+    """
+    assert set(PROFILES) == set(CORE_CONDITIONS) | {"M-Homo-Luna", "R-Disagree"}
+
+
+def test_the_router_consults_conditions_the_matrix_measures() -> None:
+    """A router whose stages drifted away from the arms it is reported beside
+    would be answering a different question than the comparison implies."""
+    router = get_profile("R-Disagree")
+    assert all(stage in CORE_CONDITIONS for stage in router.router_stages)
 
 
 def test_the_single_agent_line_covers_all_three_tiers() -> None:
