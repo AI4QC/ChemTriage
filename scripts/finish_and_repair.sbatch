@@ -50,7 +50,7 @@ answers() {
 # behind a wait for it. Twenty-one gaps sat idle through one whole outage of a
 # model they never touch.
 echo "=== fill what does not need the scarce model ==="
-CONC=2 ONLY=S-Luna,S-Terra bash "$HOME/refill.sh" || echo "cheap refill returned $?"
+timeout 900 env CONC=2 ONLY=S-Luna,S-Terra bash "$HOME/refill.sh" || echo "cheap refill returned $? (超时或失败都不影响后面)"
 
 echo "=== wait for gpt-5.6-sol ==="
 waited=0

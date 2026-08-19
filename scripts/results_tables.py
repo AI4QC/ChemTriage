@@ -1,5 +1,20 @@
 #!/usr/bin/env python3
-"""Every table the write-up needs, with the development cohort kept separate.
+"""Terminal accuracy by provenance. NOT the write-up's main table any more.
+
+Superseded by `protocol_report.py`. §9 of the evaluation protocol requires nine
+things reported together and this reports one of them -- and it is the one that
+hides the most. On the frozen goal cohort M-Hetero-Fixed has the highest
+terminal accuracy of any condition, roughly half the semantic score, and a
+hard-failure rate of 40%. Everything here is true and none of it is sufficient.
+
+Kept because terminal correctness is a string comparison against the truth
+files, so it is the one number that does not depend on the judge, which makes it
+the right check when the judge is what is in question. For anything else, read
+the scorer's own output through protocol_report.py.
+
+Original docstring follows.
+
+Every table the write-up needs, with the development cohort kept separate.
 
 `hard_100_v1` was in use while the consensus code was still being changed in
 response to its results; the three Hard30 cohorts were only run after the
