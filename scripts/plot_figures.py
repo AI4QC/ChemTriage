@@ -143,15 +143,25 @@ def fig_stratum(runs, out: Path) -> None:
         strata = strata_by_p[provenance]
         width = 0.82 / len(CONDITIONS)
         for j, condition in enumerate(CONDITIONS):
-            values, positions = [], []
+            values, positions, zeros = [], [], []
             for i, stratum in enumerate(strata):
                 hit, n = _accuracy(runs, provenance=provenance,
                                    stratum=stratum, condition=condition)
                 if n:
+                    y = i - 0.41 + width * (j + 0.5)
                     values.append(hit / n * 100)
-                    positions.append(i - 0.41 + width * (j + 0.5))
+                    positions.append(y)
+                    if hit == 0:
+                        zeros.append(y)
             ax.barh(positions, values, height=width * 0.9,
                     color=COLOR[condition], label=condition if ax is axes[0] else None)
+            # A zero-height bar draws nothing, so 0% would be indistinguishable
+            # from a condition that was never run on this stratum. On the repair
+            # strata the zeroes are the veto, which is the finding.
+            if zeros:
+                ax.barh(zeros, [1.1] * len(zeros), height=width * 0.9,
+                        color=COLOR[condition], alpha=0.55, hatch="///",
+                        edgecolor=COLOR[condition], linewidth=0)
         ax.set_yticks(range(len(strata)))
         ax.set_yticklabels(strata, fontsize=8.5)
         ax.invert_yaxis()
@@ -166,6 +176,7 @@ def fig_stratum(runs, out: Path) -> None:
     fig.suptitle("按 stratum 分：聚合数字会抹掉只在某一类上的差异",
                  color=INK, fontsize=12.5, x=0.02, ha="left", y=1.02)
     fig.text(0.11, -0.012,
+             "斜纹短柱表示该条件在这一层是 0%，与「没有跑过」区分开。"
              "冻结集只有 goal 任务的四个层——review 和 repair 今天报的每个数都来自开发集。",
              fontsize=8.5, color=MUTED)
     _save(fig, out, "per_stratum")
