@@ -46,6 +46,12 @@ answers() {
   esac
 }
 
+# The cheap conditions make no gpt-5.6-sol calls at all, so they must not queue
+# behind a wait for it. Twenty-one gaps sat idle through one whole outage of a
+# model they never touch.
+echo "=== fill what does not need the scarce model ==="
+CONC=2 ONLY=S-Luna,S-Terra bash "$HOME/refill.sh" || echo "cheap refill returned $?"
+
 echo "=== wait for gpt-5.6-sol ==="
 waited=0
 until answers; do
