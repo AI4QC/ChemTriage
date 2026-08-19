@@ -109,6 +109,32 @@ Return only the structured outcome requested by the supplied output contract."""
 # every remaining sample, so the batch should stop. A dropped connection is a
 # missing data point: the sample is a gap to be re-run, and the samples after
 # it are unaffected.
+# The gateway ran out of credentials for a moment. This is checked before the
+# fatal list and not merged into the transient one, because it has to beat both:
+# the proxy reports its exhaustion as HTTP 400, litellm raises that as
+# BadRequestError, and `badrequesterror` is a fatal marker -- so a busy gateway
+# aborted the whole batch. Sixteen refill passes died that way with the account
+# in perfect standing, while another model on the same credential was answering.
+#
+# CLIProxyAPI answers locally in under a millisecond, in three shapes:
+#   503  server_is_overloaded
+#   503  auth_unavailable: no auth available (providers=codex, ...)
+#   400  unknown provider for model openai/gpt-5.6-sol
+#
+# `model_not_found` on its own is deliberately absent: a genuinely wrong model
+# name has to stay fatal, or a typo is re-run forever.
+_GATEWAY_BUSY_MARKERS = (
+    "server_is_overloaded",
+    "servers are currently overloaded",
+    "auth_unavailable",
+    "no auth available",
+    "unknown provider for model",
+    "model_cooldown",
+    "cooling down",
+    "status code: 503",
+    "error code: 503",
+)
+
 _PROVIDER_FATAL_MARKERS = (
     "access denied, please make sure your account is in good standing",
     "overdue-payment",
@@ -133,25 +159,6 @@ _PROVIDER_TRANSIENT_MARKERS = (
     # this experiment was lost to it and got filed as our own repair bug.
     "connection error",
     "read timeout",
-    # CLIProxyAPI in front of a single Codex credential. When that credential is
-    # in cooldown the proxy answers locally in under a millisecond, and it does
-    # so in three different shapes: 503 `server_is_overloaded`, 503
-    # `auth_unavailable: no auth available`, and -- confusingly -- HTTP 400
-    # `unknown provider for model openai/gpt-5.6-sol`. None of them matched a
-    # marker, so a proxy outage was filed as `internal`, the one class that
-    # means "this system failed, do not paper over it with a re-run". 246 of the
-    # 257 gaps a refill was meant to close came back that way and were neither
-    # retried nor recognised as infrastructure. `model_not_found` on its own is
-    # deliberately not here: a genuinely wrong model name must stay fatal.
-    "server_is_overloaded",
-    "servers are currently overloaded",
-    "auth_unavailable",
-    "no auth available",
-    "unknown provider for model",
-    "model_cooldown",
-    "cooling down",
-    "status code: 503",
-    "error code: 503",
 )
 
 # Our own orchestration deadline, not the provider's. `agent_timeout_s` is
@@ -164,7 +171,8 @@ _LOCAL_TIMEOUT_MARKERS = (
     "committee timed out",
     "sample timed out",
 )
-_PROVIDER_FAILURE_MARKERS = _PROVIDER_FATAL_MARKERS + _PROVIDER_TRANSIENT_MARKERS
+_PROVIDER_FAILURE_MARKERS = (_GATEWAY_BUSY_MARKERS + _PROVIDER_FATAL_MARKERS
+                            + _PROVIDER_TRANSIENT_MARKERS)
 
 
 class ProviderExecutionError(RuntimeError):
@@ -226,6 +234,9 @@ def _classify_failure(payload: Any) -> tuple[str, str] | None:
     repair. Our own deadline is checked before the provider's, because its
     message contains the word "timeout" too and it is nobody's fault but ours.
     """
+    busy = _match_markers(payload, _GATEWAY_BUSY_MARKERS)
+    if busy:
+        return "provider_transient", busy
     fatal = _match_markers(payload, _PROVIDER_FATAL_MARKERS)
     if fatal:
         return "provider_fatal", fatal

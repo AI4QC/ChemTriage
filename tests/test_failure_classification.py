@@ -120,3 +120,16 @@ def test_a_dead_key_still_stops_the_batch() -> None:
         payload = {"metadata": {"internal_execution_error": message}}
         classified = _classify_failure(payload)
         assert classified is not None and classified[0] == "provider_fatal", message
+
+
+def test_a_busy_gateway_beats_the_fatal_markers() -> None:
+    """The proxy reports exhaustion as HTTP 400, litellm raises that as
+    BadRequestError, and `badrequesterror` is a fatal marker -- so without an
+    earlier check a busy gateway aborts the whole batch. Sixteen refill passes
+    died this way with the account in good standing."""
+    payload = {"metadata": {"internal_execution_error":
+                            "ProviderExecutionError: Coordinator escalated: "
+                            "BadRequestError: Error code: 400 - unknown provider "
+                            "for model openai/gpt-5.6-sol"}}
+    classified = _classify_failure(payload)
+    assert classified is not None and classified[0] == "provider_transient"
