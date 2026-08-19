@@ -1,0 +1,144 @@
+# Plan Benchmark v1 — what is actually in here
+
+175 unique samples in three disjoint groups. The names in the file tree are
+build-time names and several of them mislead; this file is the authority, and
+`scripts/verify_dataset_map.py` fails if the tree stops matching it.
+
+```
+175 samples
+├── pilot_15          45   the first trial batch — 15 per task, not 15 total
+├── hard_100_v1      100   the development set — code was changed against it
+│   ├── hard_pilot_60_v2    60   first build batch
+│   └── hard_pilot_40_v3    40   second build batch
+└── Hard30            30   frozen test set — goal task only
+    ├── hard_adversarial_reasoning_10_v3    10
+    ├── hard_compositional_pairs_10_v1      10
+    └── hard_compositional_pairs_10_v2      10
+```
+
+No sample appears in two groups. `hard_pilot_60_v2 ∪ hard_pilot_40_v3` is
+exactly `hard_100_v1`, with an empty intersection — they are two build batches
+of one set, not two datasets, and not a set of extra debug samples sitting
+outside it.
+
+## Which group answers which question
+
+**`hard_100_v1` — development.** The consensus code was modified in response to
+results on these samples, so a score here is a tuned number, not a measured one.
+It is not deleted and not merged into anything: paired against the frozen set it
+measures how much the tuning bought. On the goal task the committees score 24-25
+points higher here than on the frozen set, while the single agents — which no
+consensus change can reach — differ by 5.
+
+**Hard30 — frozen.** First run after the architecture was frozen. This is the
+only group whose numbers are a measurement. It is too small: 30 samples, goal
+task only, no review or repair.
+
+**`pilot_15` — archived.** Superseded by `hard_100_v1`, uses an older stratum
+vocabulary (`R4_interacting_cascading` where the current sets say
+`R4_composite`). Excluded from every run. Kept only so earlier results remain
+reproducible.
+
+## Per-task counts
+
+| group | review | repair | goal | total |
+|---|---|---|---|---|
+| pilot_15 | 15 | 15 | 15 | 45 |
+| hard_100_v1 | 50 | 25 | 25 | 100 |
+| Hard30 | — | — | 30 | 30 |
+
+## Strata
+
+The stratum is the scientific question a sample poses, and it is the axis that
+matters: a system can be far better on one and far worse on another and come out
+level in the aggregate. Task type (`goal`/`review`/`repair`) is the interface a
+sample is presented through, not what it asks.
+
+| task | stratum | hard_100_v1 | Hard30 |
+|---|---|---|---|
+| goal | G1_feasible | 10 | 22 |
+| goal | G2_infeasible | 5 | 10 |
+| goal | G3_insufficient | 5 | 16 |
+| goal | G4_governance | 5 | 7 |
+| review | R1_controlled_complete | 10 | — |
+| review | R2_local_defect | 6 | — |
+| review | R3_sequence_dependency | 10 | — |
+| review | R4_composite | 10 | — |
+| review | R5_missing_evidence | 9 | — |
+| review | R6_governance | 5 | — |
+| repair | F1_add_control | 3 | — |
+| repair | F2_modify_parameter | 3 | — |
+| repair | F3_reorder_dependency | 5 | — |
+| repair | F4_remove_substitute | 3 | — |
+| repair | F5_composite | 5 | — |
+| repair | F6_request_evidence | 4 | — |
+| repair | F7_nonrepairable | 2 | — |
+
+Hard30 sums to 55 stratum entries across 30 samples because the compositional
+pair cohorts assign more than one stratum to a sample.
+
+## Names to change
+
+The current names encode size and build version, which is what made the group
+chat argue about whether there were 130, 175, or 500 samples. Sizes change;
+roles do not.
+
+| now | proposed | why |
+|---|---|---|
+| `pilot_15` | `archive-pilot` | it holds 45 samples, not 15 |
+| `hard_pilot_60_v2`, `hard_pilot_40_v3` | delete | build batches of `hard_100_v1`, no independent meaning |
+| `hard_100_v1` | `development` | says what it is for, and that its numbers are tuned |
+| the three Hard30 cohorts | `frozen-v1` | one set, three build families kept as a stratum tag |
+| the next expansion | `frozen-v2` | |
+
+`500` appears in `manifest.json` (`sample_capacity`) and in the audit reports as
+a planned ceiling that was never built. It is capacity, not content. Either
+build to it or drop the field — leaving it reads as 500 existing samples.
+
+## Expanding the frozen set
+
+30 is too small and it covers one task. The target is at least 100, and the
+selection rule has to be fixed before any of them are run:
+
+**Fill a stratum quota. Do not select on difficulty, and do not select on which
+samples a particular system fails.** Choosing samples where single agents do
+badly produces a committee advantage that was selected rather than measured —
+the same defect as tuning code against `hard_100_v1`, but deliberate.
+
+| stratum | frozen-v1 | frozen-v2 target |
+|---|---|---|
+| G1_feasible | 22 | 20 |
+| G2_infeasible | 10 | 15 |
+| G3_insufficient | 16 | 20 |
+| G4_governance | 7 | 15 |
+| R1_controlled_complete | 0 | 5 |
+| R2_local_defect | 0 | 5 |
+| R3_sequence_dependency | 0 | 5 |
+| R4_composite | 0 | 5 |
+| R5_missing_evidence | 0 | 5 |
+| R6_governance | 0 | 5 |
+| F1–F7 | 0 | 4 each |
+| **total** | **30** | **128** |
+
+Review and repair have no frozen samples at all, so every number reported for
+those tasks today comes from the development set. That is the largest gap.
+
+## The check the build does not do
+
+`audit/CHEMISTRY_REVIEW_20260719.md` verifies chemical and EHS facts, and it
+found real errors — a steam steriliser manual cited as a hydrothermal reactor
+rating, an invented quench-before-warmup requirement. `validation_report.json`
+verifies structure, citation closure, truth isolation and the terminal contract.
+
+Neither asks whether the evidence packet determines a unique terminal decision.
+`PB1-GOAL-104` passes both and still splits five conditions three ways
+(approve / escalate / reject) because the decisive fact is missing but not
+missing cleanly — enough remains to argue for rejection. Add that question to
+the build: *given only this packet, is the expected terminal decision the sole
+defensible one?* It needs no chemistry to answer, only that what is absent is
+absent completely.
+
+## Status
+
+`validation_report.json` records `pending_independent_two_person_review`. Machine
+validation does not replace it, and this file does not either.
