@@ -265,6 +265,28 @@ def _code_version() -> str:
     return f"{commit}-dirty" if dirty else commit
 
 
+def _merged_with_existing(
+    path: Path, predictions: list[dict[str, Any]], resuming: bool
+) -> list[dict[str, Any]]:
+    """A targeted re-run fills a run's gaps; it does not replace the run.
+
+    `--sample-id` narrows the batch to the ids that are missing, so the batch's
+    own results are a subset of the file it writes. Writing that subset would
+    delete every sample the re-run was not asked about -- which is most of them,
+    and which cost real money. Merge on sample_id instead, this batch winning.
+    """
+    if not resuming or not path.is_file():
+        return predictions
+    merged: dict[str, dict[str, Any]] = {}
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        if line.strip():
+            row = json.loads(line)
+            merged[row["sample_id"]] = row
+    for row in predictions:
+        merged[row["sample_id"]] = row
+    return list(merged.values())
+
+
 def _raw_record_is_reusable(
     record: Any,
     condition: dict[str, Any] | None = None,
@@ -939,7 +961,8 @@ async def execute(args: argparse.Namespace) -> int:
         if semantic_cache is not None and original_semantic_cache_enabled is not None:
             semantic_cache._enabled = original_semantic_cache_enabled
 
-    dump_jsonl(args.output, predictions)
+    written = _merged_with_existing(args.output, predictions, args.resume_existing)
+    dump_jsonl(args.output, written)
     if fatal_error:
         print(f"batch_aborted_provider_failure={fatal_error}")
     if spend_halt:
@@ -952,7 +975,7 @@ async def execute(args: argparse.Namespace) -> int:
         )
     print(f"spend_usd={spend_usd:.4f}")
     print(
-        f"completed={len(predictions)} failures={failures} system={args.system} "
+        f"completed={len(predictions)} written={len(written)} failures={failures} system={args.system} "
         f"task={args.task} output={args.output} raw_dir={raw_dir}"
     )
     if spend_halt and not fatal_error:
