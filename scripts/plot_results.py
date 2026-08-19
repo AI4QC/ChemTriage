@@ -48,7 +48,7 @@ def _style(ax) -> None:
 
 def load(root: Path) -> dict[str, list[tuple[dict[str, Any], Path]]]:
     runs: dict[str, list[tuple[dict[str, Any], Path]]] = defaultdict(list)
-    for score in sorted(root.glob("*/r*/score.json")):
+    for score in sorted(root.rglob("score.json")):
         condition = score.parent.parent.name
         runs[condition].append(
             (json.loads(score.read_text(encoding="utf-8")), score.parent / "raw")
@@ -143,7 +143,7 @@ def fig_spread(runs, out: Path) -> None:
 def fig_rounds_cost(root: Path, out: Path) -> None:
     """Cost against consensus rounds — the variable that actually moves it."""
     points: dict[str, list[tuple[int, float]]] = defaultdict(list)
-    for path in root.glob("*/r*/raw/*.json"):
+    for path in root.rglob("raw/*.json"):
         condition = path.parent.parent.parent.name
         if not condition.startswith("M-"):
             continue
