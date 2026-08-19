@@ -89,7 +89,9 @@ print("both patches present, code_version =", m._code_version())
 GUARDEOF
 
 echo "=== 1/4 fill the remaining gaps ==="
-CONC=6 bash "$HOME/refill.sh"
+REFILL_BUDGET=${REFILL_BUDGET:-10800}
+timeout "$REFILL_BUDGET" env CONC=3 bash "$HOME/refill.sh" \
+  || echo "refill 用完 ${REFILL_BUDGET}s 预算（剩余缺口留给下一轮），继续往下走"
 
 echo "=== invalidate scores the refill made stale, then judge ==="
 n=0
