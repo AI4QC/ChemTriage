@@ -121,3 +121,30 @@ def test_a_model_with_no_published_rate_is_named_not_hidden() -> None:
 
     assert metrics["priced_cost_usd"] == 0.0
     assert metrics["unpriced_models"] == ["some/unlisted-model"]
+
+
+def test_a_record_from_other_code_is_not_reused() -> None:
+    """Same models is not the same system.
+
+    The condition fingerprint covers models and sampling. A parser or workflow
+    change alters which samples survive without touching either, so resuming
+    across one silently mixes two systems into a single report.
+    """
+    from run_plan_benchmark_v1 import _raw_record_is_reusable
+
+    condition = {"profile": "M-Hetero-Fixed"}
+    record = {"raw_output": {"decision": "approve"}, "condition": condition,
+              "code_version": "abc1234"}
+
+    assert _raw_record_is_reusable(record, condition, "abc1234") is True
+    assert _raw_record_is_reusable(record, condition, "def5678") is False
+
+
+def test_a_record_predating_version_stamping_is_not_reused() -> None:
+    """Unstamped means unknown, and unknown is not a match."""
+    from run_plan_benchmark_v1 import _raw_record_is_reusable
+
+    condition = {"profile": "M-Hetero-Fixed"}
+    record = {"raw_output": {"decision": "approve"}, "condition": condition}
+
+    assert _raw_record_is_reusable(record, condition, "abc1234") is False

@@ -104,6 +104,7 @@ if ! grep -q "^preflight=pass" "$OUT/preflight.log"; then
 fi
 echo "preflight passed"
 
+run_pids=()
 for rep in $(seq 1 "$REPEATS"); do
   for cond in ${CONDITIONS//,/ }; do
     while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do sleep 5; done
@@ -117,9 +118,13 @@ for rep in $(seq 1 "$REPEATS"); do
         --output "$d/predictions.jsonl" --raw-dir "$d/raw" > "$d/run.log" 2>&1
       echo "done $cond r$rep exit=$?"
     ) &
+    run_pids+=($!)
   done
 done
-wait
+# `wait` with no argument also waits on the SSH forward, which is `ssh -N` and
+# never exits: the judging job stayed RUNNING for two hours after its last
+# sample finished. Wait for the batch's own children only.
+wait ${run_pids[@]+"${run_pids[@]}"}
 echo "matrix complete"
 
 for rep in $(seq 1 "$REPEATS"); do

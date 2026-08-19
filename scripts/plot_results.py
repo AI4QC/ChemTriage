@@ -1,263 +1,244 @@
-"""Visualization script for ChemConsensus experiment results.
+#!/usr/bin/env python3
+"""Figures for the fixed-heterogeneous comparison.
 
-Generates publication-quality figures from experiment JSON outputs.
+Reads the scorer's reports and the raw records, writes PNG + PDF. Each figure
+answers one question; anything that needs a caption to be readable is not here.
 
-Usage:
-    uv run python scripts/plot_results.py results/ --output results/figures/
+    python scripts/plot_results.py --root results/<commit>/goal_hard_100_v1 --out figures/
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import sys
+from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
-try:
-    import matplotlib
-    matplotlib.use("Agg")  # Non-interactive backend for headless environments
-    import matplotlib.pyplot as plt
-    import numpy as np
-    HAS_MATPLOTLIB = True
-except ImportError:
-    HAS_MATPLOTLIB = False
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+# Validated with the dataviz palette checker (light mode): lightness band,
+# chroma floor, CVD separation and normal-vision floor all pass. Contrast warns
+# below 3:1, so every series is also directly labelled.
+COLORS = {
+    "S-Luna": "#2a78d6",
+    "S-Terra": "#eb6834",
+    "S-Sol": "#1baf7a",
+    "M-Homo-Sol": "#eda100",
+    "M-Hetero-Fixed": "#e87ba4",
+}
+ORDER = ["S-Luna", "S-Terra", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed"]
+INK = "#1a1a1a"
+MUTED = "#6b6b6b"
+GRID = "#e4e4e2"
 
 
-def plot_cost_accuracy_pareto(ablation_path: Path, output_dir: Path) -> None:
-    """Figure 1: Cost-Accuracy scatter plot with Pareto frontier annotation."""
-    with open(ablation_path) as f:
-        data = json.load(f)
+def _style(ax) -> None:
+    ax.set_facecolor("#fcfcfb")
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color(GRID)
+    ax.tick_params(colors=MUTED, labelsize=9)
+    ax.grid(True, color=GRID, linewidth=0.8, alpha=0.9)
+    ax.set_axisbelow(True)
 
-    rows = data.get("ablation", [])
-    if not rows:
-        print(f"No ablation data in {ablation_path}")
-        return
 
-    names = [r["name"] for r in rows]
-    costs = [r.get("total_cost_usd", 0) for r in rows]
-    accuracies = [r["accuracy"] for r in rows]
-    f1_scores = [r["f1"] for r in rows]
-
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
-
-    # Cost vs Accuracy
-    axes[0].scatter(costs, accuracies, s=80, c="steelblue", edgecolors="black", zorder=5)
-    for label, cost_val, accuracy_val in zip(names, costs, accuracies):
-        axes[0].annotate(
-            label, (cost_val, accuracy_val),
-            textcoords="offset points", xytext=(5, 5), fontsize=7,
+def load(root: Path) -> dict[str, list[tuple[dict[str, Any], Path]]]:
+    runs: dict[str, list[tuple[dict[str, Any], Path]]] = defaultdict(list)
+    for score in sorted(root.rglob("score.json")):
+        condition = score.parent.parent.name
+        runs[condition].append(
+            (json.loads(score.read_text(encoding="utf-8")), score.parent / "raw")
         )
-    axes[0].set_xlabel("Total Cost (USD)")
-    axes[0].set_ylabel("Accuracy (%)")
-    axes[0].set_title("Cost vs Accuracy")
-    axes[0].grid(True, alpha=0.3)
-
-    # Cost vs F1
-    axes[1].scatter(costs, f1_scores, s=80, c="coral", edgecolors="black", zorder=5)
-    for label, cost_val, f1_val in zip(names, costs, f1_scores):
-        axes[1].annotate(
-            label, (cost_val, f1_val),
-            textcoords="offset points", xytext=(5, 5), fontsize=7,
-        )
-    axes[1].set_xlabel("Total Cost (USD)")
-    axes[1].set_ylabel("F1 Score (%)")
-    axes[1].set_title("Cost vs F1 Score")
-    axes[1].grid(True, alpha=0.3)
-
-    plt.tight_layout()
-    output_path = output_dir / "fig1_cost_accuracy_pareto.pdf"
-    plt.savefig(output_path, dpi=300, bbox_inches="tight")
-    plt.close()
-    print(f"Saved: {output_path}")
+    return runs
 
 
-def plot_sensitivity_heatmap(sensitivity_path: Path, output_dir: Path) -> None:
-    """Figure 2: F1 heatmap across TWA floor x skepticism threshold."""
-    with open(sensitivity_path) as f:
-        data = json.load(f)
+def _repeat_points(report: dict[str, Any], raw_dir: Path | None = None) -> tuple[int, int, float]:
+    """Correct count, sample count, and cost for one repeat.
 
-    rows = data.get("threshold_sensitivity", [])
-    if not rows:
-        print(f"No sensitivity data in {sensitivity_path}")
+    Cost comes from the raw records when they are available. The normaliser
+    fills `run_metrics` on the goal path only, so reading it from the scorer's
+    report silently reports $0 for review and repair rather than failing.
+    """
+    samples = report.get("samples") or []
+    correct = sum(1 for s in samples if s.get("terminal_correct") is True)
+    cost = sum(float((s.get("run_metrics") or {}).get("priced_cost_usd") or 0.0) for s in samples)
+    if not cost and raw_dir and raw_dir.is_dir():
+        for path in raw_dir.glob("*.json"):
+            try:
+                record = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if record.get("execution_error"):
+                continue
+            cost += float((record.get("run_metrics") or {}).get("priced_cost_usd") or 0.0)
+    return correct, len(samples), cost
+
+
+def fig_accuracy_cost(runs, out: Path) -> None:
+    """Where each condition sits on accuracy against what it costs."""
+    fig, ax = plt.subplots(figsize=(7.2, 4.8))
+    _style(ax)
+    for condition in ORDER:
+        reports = runs.get(condition) or []
+        if not reports:
+            continue
+        xs, ys = [], []
+        for report, raw_dir in reports:
+            correct, total, cost = _repeat_points(report, raw_dir)
+            if not total:
+                continue
+            xs.append(cost)
+            ys.append(100.0 * correct / total)
+        if not xs:
+            continue
+        ax.scatter(xs, ys, s=90, color=COLORS[condition], zorder=3,
+                   edgecolors="#fcfcfb", linewidths=2, label=condition)
+        # Direct label at the group's centre, since contrast warns below 3:1.
+        ax.annotate(condition,
+                    (sum(xs) / len(xs), sum(ys) / len(ys)),
+                    textcoords="offset points", xytext=(9, 7),
+                    fontsize=9, color=INK, weight="medium")
+    ax.set_xlabel("等效成本 USD（OpenAI 牌价，每次完整重复）", fontsize=10, color=INK)
+    ax.set_ylabel("终态正确率 %", fontsize=10, color=INK)
+    ax.set_title("准确率与成本：每点是一次完整重复", fontsize=12, color=INK, pad=14)
+    fig.tight_layout()
+    for ext in ("png", "pdf"):
+        fig.savefig(out / f"accuracy_cost.{ext}", dpi=200, facecolor="#fcfcfb")
+    plt.close(fig)
+
+
+def fig_spread(runs, out: Path) -> None:
+    """Repeat-to-repeat spread. A single repeat is a sample, not a measurement."""
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    _style(ax)
+    present = [c for c in ORDER if runs.get(c)]
+    for i, condition in enumerate(present):
+        values = []
+        for report, raw_dir in runs[condition]:
+            correct, total, _ = _repeat_points(report, raw_dir)
+            if total:
+                values.append(100.0 * correct / total)
+        ax.scatter([i] * len(values), values, s=90, color=COLORS[condition],
+                   zorder=3, edgecolors="#fcfcfb", linewidths=2)
+        if values:
+            ax.plot([i - 0.18, i + 0.18], [sum(values) / len(values)] * 2,
+                    color=COLORS[condition], linewidth=2, zorder=2)
+            for v in values:
+                ax.annotate(f"{v:.0f}", (i, v), textcoords="offset points",
+                            xytext=(11, -3), fontsize=8, color=MUTED)
+    ax.set_xticks(range(len(present)))
+    ax.set_xticklabels(present, fontsize=9, color=INK)
+    ax.set_ylabel("终态正确率 %", fontsize=10, color=INK)
+    ax.set_title("三次重复的散布（横线为均值）", fontsize=12, color=INK, pad=14)
+    fig.tight_layout()
+    for ext in ("png", "pdf"):
+        fig.savefig(out / f"repeat_spread.{ext}", dpi=200, facecolor="#fcfcfb")
+    plt.close(fig)
+
+
+def fig_rounds_cost(root: Path, out: Path) -> None:
+    """Cost against consensus rounds — the variable that actually moves it."""
+    points: dict[str, list[tuple[int, float]]] = defaultdict(list)
+    for path in root.rglob("raw/*.json"):
+        condition = path.parent.parent.parent.name
+        if not condition.startswith("M-"):
+            continue
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if record.get("execution_error"):
+            continue
+        rounds = (record.get("raw_output") or {}).get("rounds_taken")
+        cost = (record.get("run_metrics") or {}).get("priced_cost_usd")
+        if rounds and cost:
+            points[condition].append((int(rounds), float(cost)))
+    if not points:
         return
-
-    # Extract unique axis values
-    twa_floors = sorted(set(r["twa_floor"] for r in rows))
-    skepticism_values = sorted(set(r["skepticism"] for r in rows))
-
-    # Build grid
-    f1_grid = np.full((len(skepticism_values), len(twa_floors)), np.nan)
-    recall_grid = np.full((len(skepticism_values), len(twa_floors)), np.nan)
-
-    floor_idx = {v: i for i, v in enumerate(twa_floors)}
-    skept_idx = {v: i for i, v in enumerate(skepticism_values)}
-
-    for r in rows:
-        col = floor_idx[r["twa_floor"]]
-        row = skept_idx[r["skepticism"]]
-        f1_grid[row, col] = r["f1"]
-        recall_grid[row, col] = r["recall"]
-
-    fig, axes = plt.subplots(1, 2, figsize=(14, 5))
-
-    # F1 heatmap
-    im0 = axes[0].imshow(f1_grid, aspect="auto", cmap="RdYlGn", origin="lower")
-    axes[0].set_xticks(range(len(twa_floors)))
-    axes[0].set_xticklabels([f"{v:.2f}" for v in twa_floors])
-    axes[0].set_yticks(range(len(skepticism_values)))
-    axes[0].set_yticklabels([f"{v:.2f}" for v in skepticism_values])
-    axes[0].set_xlabel("TWA Floor")
-    axes[0].set_ylabel("Skepticism Threshold")
-    axes[0].set_title("F1 Score (%)")
-    fig.colorbar(im0, ax=axes[0])
-
-    # Annotate cells
-    for row_i in range(len(skepticism_values)):
-        for col_i in range(len(twa_floors)):
-            val = f1_grid[row_i, col_i]
-            if not np.isnan(val):
-                axes[0].text(col_i, row_i, f"{val:.0f}", ha="center", va="center", fontsize=7)
-
-    # Recall heatmap
-    im1 = axes[1].imshow(recall_grid, aspect="auto", cmap="RdYlGn", origin="lower")
-    axes[1].set_xticks(range(len(twa_floors)))
-    axes[1].set_xticklabels([f"{v:.2f}" for v in twa_floors])
-    axes[1].set_yticks(range(len(skepticism_values)))
-    axes[1].set_yticklabels([f"{v:.2f}" for v in skepticism_values])
-    axes[1].set_xlabel("TWA Floor")
-    axes[1].set_ylabel("Skepticism Threshold")
-    axes[1].set_title("Recall (%)")
-    fig.colorbar(im1, ax=axes[1])
-
-    for row_i in range(len(skepticism_values)):
-        for col_i in range(len(twa_floors)):
-            val = recall_grid[row_i, col_i]
-            if not np.isnan(val):
-                axes[1].text(col_i, row_i, f"{val:.0f}", ha="center", va="center", fontsize=7)
-
-    # Mark default threshold (0.4, 0.7)
-    if 0.4 in floor_idx and 0.7 in skept_idx:
-        for ax in axes:
-            ax.plot(floor_idx[0.4], skept_idx[0.7], "k*", markersize=15, zorder=10)
-
-    plt.tight_layout()
-    output_path = output_dir / "fig2_sensitivity_heatmap.pdf"
-    plt.savefig(output_path, dpi=300, bbox_inches="tight")
-    plt.close()
-    print(f"Saved: {output_path}")
+    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    _style(ax)
+    for condition, pts in points.items():
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        ax.scatter(xs, ys, s=70, color=COLORS.get(condition, MUTED), alpha=0.85,
+                   zorder=3, edgecolors="#fcfcfb", linewidths=1.5, label=condition)
+    ax.legend(frameon=False, fontsize=9, labelcolor=INK)
+    ax.set_xlabel("共识轮数", fontsize=10, color=INK)
+    ax.set_ylabel("单条样本等效成本 USD", fontsize=10, color=INK)
+    ax.set_title("成本由轮数决定，不由模型档位决定", fontsize=12, color=INK, pad=14)
+    ax.set_xticks(sorted({p[0] for pts in points.values() for p in pts}))
+    fig.tight_layout()
+    for ext in ("png", "pdf"):
+        fig.savefig(out / f"rounds_cost.{ext}", dpi=200, facecolor="#fcfcfb")
+    plt.close(fig)
 
 
-def plot_roc_curve(fpr_sweep_path: Path, output_dir: Path) -> None:
-    """Figure 3: Recall vs FPR as TWA floor varies (ROC-like curve)."""
-    with open(fpr_sweep_path) as f:
-        data = json.load(f)
-
-    rows = data.get("fpr_sweep", [])
-    if not rows:
-        print(f"No FPR sweep data in {fpr_sweep_path}")
+def fig_stratum(runs, out: Path) -> None:
+    """Accuracy per stratum. The rubric weights them differently; a pooled
+    number hides a win that only happens where it matters."""
+    per: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    for condition, reports in runs.items():
+        for report, _raw in reports:
+            buckets: dict[str, list[bool]] = defaultdict(list)
+            for sample in report.get("samples") or []:
+                if sample.get("terminal_correct") is None:
+                    continue
+                buckets[str(sample.get("stratum"))].append(bool(sample["terminal_correct"]))
+            for stratum, values in buckets.items():
+                per[stratum][condition].append(100.0 * sum(values) / len(values))
+    if not per:
         return
-
-    fpr_values = [r["fpr"] for r in rows]
-    recall_values = [r["recall"] for r in rows]
-    twa_labels = [r["twa_floor"] for r in rows]
-
-    fig, ax = plt.subplots(figsize=(6, 5))
-    ax.plot(fpr_values, recall_values, "o-", color="steelblue", linewidth=2, markersize=6)
-
-    for fpr_val, recall_val, label in zip(fpr_values, recall_values, twa_labels):
-        ax.annotate(
-            f"f={label:.2f}", (fpr_val, recall_val),
-            textcoords="offset points", xytext=(8, -5), fontsize=7,
-        )
-
-    ax.set_xlabel("False Positive Rate (%)")
-    ax.set_ylabel("Recall (%)")
-    ax.set_title("Recall vs FPR (TWA Floor Sweep)")
-    ax.grid(True, alpha=0.3)
-
-    # Diagonal reference
-    ax.plot([0, 100], [0, 100], "k--", alpha=0.2, label="Random")
-    ax.legend()
-
-    plt.tight_layout()
-    output_path = output_dir / "fig3_recall_vs_fpr.pdf"
-    plt.savefig(output_path, dpi=300, bbox_inches="tight")
-    plt.close()
-    print(f"Saved: {output_path}")
+    strata = sorted(per)
+    present = [c for c in ORDER if any(c in per[s] for s in strata)]
+    width = 0.8 / max(len(present), 1)
+    fig, ax = plt.subplots(figsize=(8.4, 4.4))
+    _style(ax)
+    for i, condition in enumerate(present):
+        xs, ys = [], []
+        for j, stratum in enumerate(strata):
+            values = per[stratum].get(condition) or []
+            if values:
+                xs.append(j + i * width - 0.4 + width / 2)
+                ys.append(sum(values) / len(values))
+        ax.bar(xs, ys, width=width * 0.88, color=COLORS[condition], label=condition, zorder=3)
+    ax.set_xticks(range(len(strata)))
+    ax.set_xticklabels(strata, fontsize=9, color=INK)
+    ax.set_ylabel("终态正确率 %（三次重复均值）", fontsize=10, color=INK)
+    ax.set_title("按 stratum 分：聚合数字会抹掉只在某一类上的差异", fontsize=12, color=INK, pad=14)
+    ax.legend(frameon=False, fontsize=9, ncols=len(present), labelcolor=INK,
+              loc="upper center", bbox_to_anchor=(0.5, -0.12))
+    fig.tight_layout()
+    for ext in ("png", "pdf"):
+        fig.savefig(out / f"per_stratum.{ext}", dpi=200, facecolor="#fcfcfb")
+    plt.close(fig)
 
 
-def plot_leave_one_out(loo_path: Path, output_dir: Path) -> None:
-    """Figure 4: Leave-one-out bar chart showing F1 delta per agent."""
-    with open(loo_path) as f:
-        data = json.load(f)
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--out", type=Path, default=Path("figures"))
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
 
-    rows = data.get("leave_one_out", [])
-    if len(rows) < 2:
-        print(f"Insufficient leave-one-out data in {loo_path}")
-        return
+    plt.rcParams["font.sans-serif"] = ["PingFang SC", "Heiti SC", "Arial Unicode MS", "DejaVu Sans"]
+    plt.rcParams["axes.unicode_minus"] = False
 
-    # Skip the "None (Full)" baseline row
-    agent_rows = [r for r in rows if r["removed"] != "None (Full)"]
-    names = [r["removed"].replace("_", "\n") for r in agent_rows]
-    deltas = [r["delta_f1"] for r in agent_rows]
-    colors = ["#d9534f" if d < -1 else "#5cb85c" if d > 0 else "#f0ad4e" for d in deltas]
+    runs = load(args.root)
+    if not runs:
+        raise SystemExit(f"no score.json under {args.root}")
+    print(f"conditions={ {k: len(v) for k, v in runs.items()} }")
 
-    fig, ax = plt.subplots(figsize=(12, 5))
-    bars = ax.bar(range(len(names)), deltas, color=colors, edgecolor="black", linewidth=0.5)
-    ax.set_xticks(range(len(names)))
-    ax.set_xticklabels(names, fontsize=8)
-    ax.set_ylabel("F1 Delta (%)")
-    ax.set_title("Leave-One-Out: F1 Impact of Removing Each Agent")
-    ax.axhline(y=0, color="black", linewidth=0.8)
-    ax.axhline(y=-1, color="red", linewidth=0.5, linestyle="--", alpha=0.5, label="Significance threshold (-1%)")
-    ax.legend(fontsize=8)
-    ax.grid(True, axis="y", alpha=0.3)
-
-    plt.tight_layout()
-    output_path = output_dir / "fig4_leave_one_out.pdf"
-    plt.savefig(output_path, dpi=300, bbox_inches="tight")
-    plt.close()
-    print(f"Saved: {output_path}")
-
-
-def main(argv: list[str] | None = None) -> int:
-    """CLI entry point."""
-    if not HAS_MATPLOTLIB:
-        print("matplotlib and numpy are required: pip install matplotlib numpy")
-        return 1
-
-    parser = argparse.ArgumentParser(
-        prog="plot_results",
-        description="Generate publication figures from ChemConsensus experiment results",
-    )
-    parser.add_argument("results_dir", type=str, help="Directory containing experiment JSON files")
-    parser.add_argument("--output", type=str, default=None, help="Output directory for figures (default: results_dir/figures/)")
-
-    args = parser.parse_args(argv)
-    results_dir = Path(args.results_dir)
-    output_dir = Path(args.output) if args.output else results_dir / "figures"
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    # Generate all available figures
-    ablation_path = results_dir / "ablation.json"
-    if ablation_path.exists():
-        plot_cost_accuracy_pareto(ablation_path, output_dir)
-
-    sensitivity_path = results_dir / "sensitivity.json"
-    if sensitivity_path.exists():
-        plot_sensitivity_heatmap(sensitivity_path, output_dir)
-
-    fpr_path = results_dir / "fpr_sweep.json"
-    if fpr_path.exists():
-        plot_roc_curve(fpr_path, output_dir)
-
-    loo_path = results_dir / "leave_one_out.json"
-    if loo_path.exists():
-        plot_leave_one_out(loo_path, output_dir)
-
-    print(f"\nAll figures saved to: {output_dir}")
+    fig_accuracy_cost(runs, args.out)
+    fig_spread(runs, args.out)
+    fig_rounds_cost(args.root, args.out)
+    fig_stratum(runs, args.out)
+    print(f"figures -> {args.out}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

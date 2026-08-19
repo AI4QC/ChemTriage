@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -308,6 +309,40 @@ def normalize_judgment(
     }
 
 
+BLINDED_FIELDS = frozenset({
+    "run_metadata", "raw_output_path", "system", "system_type", "model",
+    "provider",
+    # `run_metrics` began as token counts, which are harmless. Per-call
+    # telemetry later added `condition` (the profile name and its role-model
+    # map) and `calls[].actual_model` to it, so the adjudicator's input named
+    # the condition outright.
+    "run_metrics",
+})
+
+# Anything that would tell the adjudicator which arm produced a prediction.
+# Checked rather than assumed: the field list above is a denylist, and a
+# denylist fails open — a new field is exposed by default, which is exactly how
+# `run_metrics` came to name its own condition.
+_IDENTITY_MARKERS = re.compile(
+    r"(?i)(gpt-5\.6-(?:sol|terra|luna)|deepseek|claude-|gemini-|"
+    r"\bM-Homo\b|\bM-Hetero\b|\bS-Luna\b|\bS-Terra\b|\bS-Sol\b|"
+    r"single_agent_model|role_models)"
+)
+
+
+def _blind_prediction(prediction: dict) -> dict:
+    """Strip identity from a prediction, then verify none survived."""
+    blinded = {k: v for k, v in prediction.items() if k not in BLINDED_FIELDS}
+    leak = _IDENTITY_MARKERS.search(json.dumps(blinded, ensure_ascii=False))
+    if leak:
+        raise ValueError(
+            f"{prediction.get('sample_id')}: adjudicator input still names the "
+            f"condition or a model ({leak.group(0)!r}). Blinding is part of the "
+            "measurement, so this stops the run rather than scoring it."
+        )
+    return blinded
+
+
 async def run(args: argparse.Namespace) -> int:
     task_directories = {
         "review": "fixed_plan_review",
@@ -364,11 +399,7 @@ async def run(args: argparse.Namespace) -> int:
         # Blind the adjudicator to system/model identity and filesystem artifacts.
         # These fields are useful for experiment bookkeeping but must not affect
         # semantic scoring.
-        prediction_for_judge = {
-            key: value
-            for key, value in prediction_map[sample_id].items()
-            if key not in {"run_metadata", "raw_output_path", "system", "system_type", "model", "provider"}
-        }
+        prediction_for_judge = _blind_prediction(prediction_map[sample_id])
         if prediction_for_judge.get("provider_failure"):
             raise ValueError(f"{sample_id}: provider failure is not a scoreable chemical prediction")
         dimensions = (

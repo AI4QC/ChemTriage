@@ -1,0 +1,102 @@
+#!/bin/bash
+#SBATCH --job-name=finish-and-repair
+#SBATCH --partition=cpu
+#SBATCH --cpus-per-task=8
+#SBATCH --time=36:00:00
+#SBATCH --output=slurm-far-%j.out
+#SBATCH --error=slurm-far-%j.err
+#
+# The two things still owed, in the only order that works.
+#
+#   1. Fill the remaining gaps at the current HEAD. A resume reuses a raw record
+#      only when the code version matches, so this has to finish before the tree
+#      moves -- otherwise every already-paid sample gets bought again.
+#   2. Then take the veto fix and re-run repair.
+#
+# It waits for the upstream to come back first. The previous attempt started
+# while sol and terra were answering `server_is_overloaded`, which the proxy
+# relays as `unknown provider for model openai/gpt-5.6-sol`; every sample failed
+# in three seconds and the batch spent $2.95 to fill eleven gaps out of 257.
+set -uo pipefail
+cd "$HOME/ChemConsensus"
+
+LOGIN=172.16.108.7
+BRANCH="${BRANCH:-claude/full-matrix-runner}"
+WAIT_MINUTES="${WAIT_MINUTES:-720}"
+
+KEY=$(ssh -p 9933 -o BatchMode=yes "$LOGIN" \
+  "sed -n '/^api-keys:/,/^[^ ]/p' ~/.cli-proxy-api/config.yaml | sed -n 's/^ *- *\"\(.*\)\"/\1/p' | head -1")
+[ -n "$KEY" ] || { echo "no proxy key"; exit 1; }
+PORT=$(.venv/bin/python -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")
+ssh -p 9933 -o BatchMode=yes -o ExitOnForwardFailure=yes -N -L "$PORT:127.0.0.1:8317" "$LOGIN" &
+SSH_PID=$!
+trap 'kill $SSH_PID 2>/dev/null' EXIT INT TERM
+sleep 5
+
+# The expensive models are the ones that go away, so ask for the expensive one.
+answers() {
+  local body
+  body=$(curl -s -m 180 "http://127.0.0.1:$PORT/v1/chat/completions" \
+    -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+    -d '{"model":"gpt-5.6-sol","messages":[{"role":"user","content":"reply ok"}]}')
+  case "$body" in
+    *server_is_overloaded*|*unknown\ provider*|*model_not_found*|"") return 1;;
+    *\"content\"*) return 0;;
+    *) return 1;;
+  esac
+}
+
+echo "=== 0/3 wait for gpt-5.6-sol ==="
+waited=0
+until answers; do
+  if [ "$waited" -ge "$WAIT_MINUTES" ]; then
+    echo "sol still unavailable after ${WAIT_MINUTES}m, giving up without spending"
+    exit 1
+  fi
+  sleep 300
+  waited=$((waited + 5))
+  echo "  ${waited}m ..."
+done
+echo "sol answering after ${waited}m"
+
+echo "=== 1/3 fill the remaining gaps ==="
+CONC=6 bash "$HOME/refill.sh"
+
+echo "=== invalidate scores the refill made stale, then judge ==="
+n=0
+for pred in results/main/*/*/*/predictions.jsonl; do
+  d=$(dirname "$pred")
+  if [ -s "$d/score.json" ] && [ "$pred" -nt "$d/score.json" ]; then
+    rm -f "$d/score.json"; n=$((n+1))
+  fi
+done
+echo "invalidated=$n"
+bash "$HOME/judge_all.sh"
+
+echo "=== 2/3 take the veto fix ==="
+# Compute nodes have no route out: `git fetch` here waits two minutes for
+# github.com and dies. The login node has one, and the checkout is shared, so
+# fetch over there and check out locally.
+ssh -p 9933 -o BatchMode=yes "$LOGIN" \
+  "cd ~/ChemConsensus && git fetch --quiet origin $BRANCH" || { echo "fetch failed"; exit 1; }
+git checkout -- scripts/run_plan_benchmark_v1.py 2>/dev/null || true
+git checkout --quiet FETCH_HEAD || { echo "checkout failed"; exit 1; }
+NEW=$(git rev-parse --short HEAD)
+echo "now at $NEW"
+.venv/bin/python - <<'PYEOF' || exit 1
+import types
+from chemconsensus.consensus.workflow_mode import REVISION_TEST, plan_is_task_input
+env = types.SimpleNamespace(workflow_mode=REVISION_TEST, internal_routing_tags=[],
+                            additional_constraints=[])
+assert plan_is_task_input(env) is True, "the veto exemption did not come through"
+print("veto exemption present")
+PYEOF
+
+echo "=== 3/3 repair again, with the veto exempted ==="
+bash scripts/matrix_cluster.sbatch --task repair --cohort hard_100_v1 \
+  --repeats 3 --jobs 6 || echo "matrix returned $?"
+
+.venv/bin/python scripts/veto_rate.py --before results/main/repair_hard_100_v1 \
+  --after "results/$NEW/repair_hard_100_v1" || true
+.venv/bin/python scripts/report_main_gaps.py | tail -3
+echo FAR_DONE
