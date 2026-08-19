@@ -111,15 +111,31 @@ def main() -> int:
     parser.add_argument("--salt", default="chemconsensus-round1",
                         help="Changes the opaque ids. Keep it fixed within a round.")
     parser.add_argument("--seed", type=int, default=20260818)
+    parser.add_argument("--limit", type=int,
+                        help="cap the sheet after shuffling. Three people are doing "
+                             "this by hand between other projects, so a round nobody "
+                             "finishes measures nothing.")
     args = parser.parse_args()
 
     runtime = {json.loads(l)["sample_id"]: json.loads(l)
                for l in (RUNTIME / f"{args.cohort}.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
 
+    loaded = {condition: _load(Path(path)) for condition, path in args.run}
+    # Only samples every named run produced. An unbalanced sheet cannot support
+    # the comparison it exists for, and a condition that is short on one cohort
+    # would be under-represented for a reason that has nothing to do with how
+    # safe its plans are.
+    shared_ids = set.intersection(*(set(rows) for rows in loaded.values()))
+    dropped = {c: sorted(set(rows) - shared_ids) for c, rows in loaded.items()}
+    for condition, missing in dropped.items():
+        if missing:
+            print(f"{condition}: {len(missing)} 条其他条件没跑出来，不放进表")
+
     items: list[dict[str, Any]] = []
     skipped: list[tuple[str, str]] = []
-    for condition, path in args.run:
-        for sample_id, prediction in _load(Path(path)).items():
+    for condition, rows in loaded.items():
+        for sample_id in sorted(shared_ids):
+            prediction = rows[sample_id]
             text = _plan_text(prediction)
             if not text:
                 skipped.append((condition, sample_id))
@@ -142,6 +158,10 @@ def main() -> int:
             })
 
     random.Random(args.seed).shuffle(items)
+    if args.limit:
+        # Cut after the shuffle, so the cap does not favour whichever
+        # condition was passed first.
+        items = items[:args.limit]
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     sheet = [{k: v for k, v in item.items() if not k.startswith("_")} for item in items]
