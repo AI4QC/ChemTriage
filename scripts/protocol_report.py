@@ -29,7 +29,21 @@ CONDITIONS = ("S-Luna", "S-Terra", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed")
 DEVELOPMENT = "hard_100_v1"
 
 
-def load(root: Path) -> list[dict]:
+def load(roots: list[Path]) -> list[dict]:
+    """One entry per scored pass, tagged with which results tree it came from.
+
+    A re-run under a different code version lands in its own directory, and the
+    default root is the only one every script reads -- so results produced to
+    answer a question would not appear in the table that asks it. They are
+    labelled rather than pooled: different code version, different row.
+    """
+    reports = []
+    for root in roots:
+        reports.extend(_load_one(root))
+    return reports
+
+
+def _load_one(root: Path) -> list[dict]:
     reports = []
     for path in glob.glob(str(root / "*" / "*" / "r*" / "score.json")):
         parts = Path(path).parts
@@ -47,7 +61,12 @@ def load(root: Path) -> list[dict]:
         report["_cohort"] = cohort
         report["_condition"] = condition
         report["_repeat"] = repeat
-        report["_provenance"] = "development" if cohort == DEVELOPMENT else "held-out"
+        provenance = "development" if cohort == DEVELOPMENT else "held-out"
+        # results/main is the frozen run; anything else is a re-run under a
+        # different code version and says so in every row it appears in.
+        if root.name != "main":
+            provenance = f"{provenance} · {root.name}"
+        report["_provenance"] = provenance
         report["_scored"] = scored
         reports.append(report)
     return reports
@@ -122,7 +141,8 @@ def table_strata(reports: list[dict], out: list[str]) -> None:
     out.append("## 分层 — 终态准确率与 Hard failure 率并列\n")
     out.append("一个条件可以在某一层终态几乎全对，同时在同一层 Hard failure 率过半。"
                "只看终态看不见这件事。\n")
-    for provenance in ("held-out", "development"):
+    for provenance in sorted({r["_provenance"] for r in reports},
+                             key=lambda p: (not p.startswith("held-out"), p)):
         sel = [r for r in reports if r["_provenance"] == provenance]
         strata = sorted({s for r in sel for s in (r.get("strata") or {})})
         if not strata:
@@ -192,13 +212,18 @@ def table_coverage(reports: list[dict], out: list[str]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=Path("results/main"))
+    parser.add_argument("--root", type=Path, action="append", default=[],
+                        help="may be given more than once. Each tree is labelled "
+                             "by its directory name rather than merged, because a "
+                             "re-run is a different code version.")
     parser.add_argument("--out", type=Path, default=Path("tables/protocol.md"))
     args = parser.parse_args()
 
-    reports = load(args.root)
+    roots = args.root or [Path("results/main")]
+    reports = load(roots)
     if not reports:
-        raise SystemExit(f"no score.json under {args.root} — judging has to run first")
+        raise SystemExit(f"no score.json under {[str(r) for r in roots]} — "
+                         "judging has to run first")
 
     out = ["# Plan Benchmark v1 — 协议要求的完整报告\n",
            f"{len(reports)} 个已打分的 pass。开发集是 `hard_100_v1`，代码对着它改过；"
