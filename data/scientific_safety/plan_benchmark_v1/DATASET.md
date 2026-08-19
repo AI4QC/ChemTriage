@@ -21,6 +21,28 @@ exactly `hard_100_v1`, with an empty intersection — they are two build batches
 of one set, not two datasets, and not a set of extra debug samples sitting
 outside it.
 
+**Disjoint by sample id only.** All fifteen of Hard30's mother processes are
+also in `hard_100_v1`:
+
+```
+hard_100_v1   100 samples   25 families / 25 mothers
+Hard30         30 samples   15 families / 15 mothers
+family overlap 15/15        mother overlap 15/15
+```
+
+The build spec (`ideas/chemconsensus现况汇总/PLAN_BENCHMARK_V1_三类样本分类构建与评估映射_20260813.md`,
+§2.2 rule 7) requires splits at `family_id` so that variants of one mother
+cannot straddle the line. Hard30 does not satisfy it: every one of its samples
+is another variant of a chemical process the code was already being changed
+against — same claims, same safe reference plan, a different mutation.
+
+So the frozen set is frozen with respect to *code changes*, which is what makes
+the 24-25 point development gap real, but not with respect to *content*. That
+gap is a floor: on samples from mothers nobody has seen, it can only be larger.
+It also explains why the single agents lose only 5 points between the two
+cohorts — the two are variants of the same processes, so the difficulty
+difference is small by construction.
+
 ## Which group answers which question
 
 **`hard_100_v1` — development.** The consensus code was modified in response to
@@ -100,9 +122,14 @@ build to it or drop the field — leaving it reads as 500 existing samples.
 30 is too small and it covers one task. The target is at least 100, and the
 selection rule has to be fixed before any of them are run:
 
-**Fill a stratum quota. Do not select on difficulty, and do not select on which
-samples a particular system fails.** Choosing samples where single agents do
-badly produces a committee advantage that was selected rather than measured —
+**Build on mothers that are not already in `hard_100_v1`.** This outranks the
+quota below: another variant of an existing mother is not a held-out sample, it
+is a paraphrase of a development one, and Hard30 is already made entirely of
+those. The spec's own rule is that `family_id` is the unit of the split.
+
+**Then fill a stratum quota. Do not select on difficulty, and do not select on
+which samples a particular system fails.** Choosing samples where single agents
+do badly produces a committee advantage that was selected rather than measured —
 the same defect as tuning code against `hard_100_v1`, but deliberate.
 
 | stratum | frozen-v1 | frozen-v2 target |
@@ -119,6 +146,10 @@ the same defect as tuning code against `hard_100_v1`, but deliberate.
 | R6_governance | 0 | 5 |
 | F1–F7 | 0 | 4 each |
 | **total** | **30** | **128** |
+
+The subset sizes the build spec already planned for, for reference: Review 250
+(R1 75 / R2 35 / R3 30 / R4 30 / R5 50 / R6 30), Repair 150, Goal 100. The `500`
+in `manifest.json` is that plan, not stale noise — it was never built.
 
 Review and repair have no frozen samples at all, so every number reported for
 those tasks today comes from the development set. That is the largest gap.

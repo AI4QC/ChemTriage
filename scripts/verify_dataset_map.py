@@ -78,6 +78,34 @@ def main() -> int:
     if len(total) != 175:
         problems.append(f"DATASET.md says 175 unique samples, found {len(total)}")
 
+    # The groups are disjoint by sample id and not by content. The build spec
+    # splits at family_id; Hard30 does not, and DATASET.md says so. This asserts
+    # the overlap is still what the document describes rather than letting it
+    # drift in either direction unnoticed.
+    def mothers(cohorts: dict[str, int]) -> set[str]:
+        found: set[str] = set()
+        for cohort in cohorts:
+            for task in TASKS:
+                path = TRUTH / task / f"{cohort}.truth.jsonl"
+                if not path.is_file():
+                    continue
+                for line in path.open(encoding="utf-8-sig"):
+                    if line.strip():
+                        row = json.loads(line)
+                        if row.get("mother_id"):
+                            found.add(row["mother_id"])
+        return found
+
+    development = mothers(GROUPS["hard_100_v1"])
+    frozen = mothers(GROUPS["Hard30"])
+    shared = development & frozen
+    if shared != frozen:
+        problems.append(
+            f"DATASET.md says every Hard30 mother is also in hard_100_v1; "
+            f"{len(frozen - development)} are not: {sorted(frozen - development)[:5]}")
+    print(f"   mothers — development {len(development)}, frozen {len(frozen)}, "
+          f"shared {len(shared)}")
+
     for line in problems:
         print(f"FAIL {line}")
     if problems:
