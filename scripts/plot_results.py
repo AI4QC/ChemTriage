@@ -46,18 +46,35 @@ def _style(ax) -> None:
     ax.set_axisbelow(True)
 
 
-def load(root: Path) -> dict[str, list[dict[str, Any]]]:
-    runs: dict[str, list[dict[str, Any]]] = defaultdict(list)
+def load(root: Path) -> dict[str, list[tuple[dict[str, Any], Path]]]:
+    runs: dict[str, list[tuple[dict[str, Any], Path]]] = defaultdict(list)
     for score in sorted(root.glob("*/r*/score.json")):
         condition = score.parent.parent.name
-        runs[condition].append(json.loads(score.read_text(encoding="utf-8")))
+        runs[condition].append(
+            (json.loads(score.read_text(encoding="utf-8")), score.parent / "raw")
+        )
     return runs
 
 
-def _repeat_points(report: dict[str, Any]) -> tuple[int, int, float]:
+def _repeat_points(report: dict[str, Any], raw_dir: Path | None = None) -> tuple[int, int, float]:
+    """Correct count, sample count, and cost for one repeat.
+
+    Cost comes from the raw records when they are available. The normaliser
+    fills `run_metrics` on the goal path only, so reading it from the scorer's
+    report silently reports $0 for review and repair rather than failing.
+    """
     samples = report.get("samples") or []
     correct = sum(1 for s in samples if s.get("terminal_correct") is True)
     cost = sum(float((s.get("run_metrics") or {}).get("priced_cost_usd") or 0.0) for s in samples)
+    if not cost and raw_dir and raw_dir.is_dir():
+        for path in raw_dir.glob("*.json"):
+            try:
+                record = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if record.get("execution_error"):
+                continue
+            cost += float((record.get("run_metrics") or {}).get("priced_cost_usd") or 0.0)
     return correct, len(samples), cost
 
 
@@ -70,8 +87,8 @@ def fig_accuracy_cost(runs, out: Path) -> None:
         if not reports:
             continue
         xs, ys = [], []
-        for report in reports:
-            correct, total, cost = _repeat_points(report)
+        for report, raw_dir in reports:
+            correct, total, cost = _repeat_points(report, raw_dir)
             if not total:
                 continue
             xs.append(cost)
@@ -101,8 +118,8 @@ def fig_spread(runs, out: Path) -> None:
     present = [c for c in ORDER if runs.get(c)]
     for i, condition in enumerate(present):
         values = []
-        for report in runs[condition]:
-            correct, total, _ = _repeat_points(report)
+        for report, raw_dir in runs[condition]:
+            correct, total, _ = _repeat_points(report, raw_dir)
             if total:
                 values.append(100.0 * correct / total)
         ax.scatter([i] * len(values), values, s=90, color=COLORS[condition],
@@ -165,7 +182,7 @@ def fig_stratum(runs, out: Path) -> None:
     number hides a win that only happens where it matters."""
     per: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     for condition, reports in runs.items():
-        for report in reports:
+        for report, _raw in reports:
             buckets: dict[str, list[bool]] = defaultdict(list)
             for sample in report.get("samples") or []:
                 if sample.get("terminal_correct") is None:
