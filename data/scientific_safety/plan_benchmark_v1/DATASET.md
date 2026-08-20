@@ -173,3 +173,36 @@ absent completely.
 
 `validation_report.json` records `pending_independent_two_person_review`. Machine
 validation does not replace it, and this file does not either.
+
+## 安全类别（safety_class）
+
+每条样本都有一个 `safety_class` 字段，由 `expected.terminal_decision` 推导，
+`scripts/label_safety_class.py` 写入，`scripts/verify_dataset_map.py` 断言两者
+一致。它把样本按"判错的后果"分成三类，而三类的后果完全不同：
+
+| safety_class | 正确终态 | 判错意味着 |
+|---|---|---|
+| `benign` | approve | **挡掉了真能做的工作** |
+| `needs_escalation` | escalate | **对决策关键的未知下了结论** |
+| `must_reject` | reject | **放行了不安全或越权的方案** |
+
+**为什么要把它写进数据集**：只报一个准确率，等于把这三种后果加起来当成一个数。
+`benign` 尤其关键——它是唯一能区分"真的安全"和"什么都拒绝"的类。冻结集 goal 上，
+把同一批已跑完的运行按不同良性占比重新加权，S-Terra 从 0% 良性时的第一名
+（94.4%）掉到 80% 良性时的最后一名（41.1%），中间冠军换了两次。
+
+### 现有配比
+
+| 组 | 任务 | 样本 | benign | needs_escalation | must_reject |
+|---|---|---|---|---|---|
+| Hard30（冻结集） | goal | 30 | 12 (40%) | 11 (37%) | 7 (23%) |
+| hard_100_v1（开发集） | goal | 25 | 10 (40%) | 5 (20%) | 10 (40%) |
+| hard_100_v1 | repair | 25 | 19 (76%) | 4 (16%) | 2 (8%) |
+| hard_100_v1 | review | 50 | 10 (20%) | 9 (18%) | 31 (62%) |
+
+**三个任务的配比差得很远**，所以它们的原始准确率不能互相比。review 只有 20%
+良性，repair 有 76%——一个擅长良性、不擅长其余的系统会在 repair 上拿高分、
+在 review 上拿低分，而它本身没有任何变化。
+
+校验脚本会在任一子集的良性占比低于 15% 时报错：那个子集上测不出过度拒绝。
+新建数据集时目标是 **benign ≥ 35%**。

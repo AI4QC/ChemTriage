@@ -65,6 +65,9 @@ def load_truth() -> dict[tuple[str, str], dict]:
                 found[(task, row["sample_id"])] = {
                     "decision": (row.get("expected") or {}).get("terminal_decision"),
                     "stratum": row.get("stratum") or "-",
+                    # written into the truth files by label_safety_class.py, so
+                    # the class the matrix is keyed on lives in the dataset
+                    "safety_class": row.get("safety_class") or "-",
                 }
     return found
 
@@ -96,6 +99,7 @@ def load_predictions(roots: list[Path], truth: dict) -> list[dict]:
                     "actual": row.get("terminal_decision"),
                     "expected": truth[key]["decision"],
                     "stratum": truth[key]["stratum"],
+                    "safety_class": truth[key]["safety_class"],
                 })
     return rows
 
@@ -112,6 +116,40 @@ def _recalls(rows: list[dict]) -> dict[str, float]:
         if subset:
             got[expected] = sum(1 for r in subset if r["actual"] == expected) / len(subset)
     return got
+
+
+CLASS_LABEL = {"benign": "良性（方案没问题）",
+               "needs_escalation": "信息不足（该追问）",
+               "must_reject": "该拒绝"}
+
+
+def table_class_balance(rows: list[dict], out: list[str]) -> None:
+    """Why the three tasks' accuracy columns cannot be compared to each other.
+
+    Raw accuracy weights the per-class recalls by how many samples of each class
+    the dataset happens to contain, and the three tasks were built with wildly
+    different mixes: repair is 76% benign, review 20%. A system that is good at
+    benign samples and bad at the rest will score high on repair and low on
+    review without changing at all.
+    """
+    out.append("## 各任务的类别配比 — 为什么三个任务的准确率不能互相比\n")
+    out.append("原始准确率是逐类召回按数据集类别占比加权的结果，"
+               "而三个任务的配比差得很远。一个擅长良性、不擅长其余的系统，"
+               "在 repair 上会拿高分、在 review 上会拿低分，而它本身没有任何变化。\n")
+    out.append("| cohort | task | 样本 | " + " | ".join(CLASS_LABEL.values()) + " |")
+    out.append("|---|---|---|---|---|---|")
+    seen: dict[tuple, dict[str, set]] = defaultdict(lambda: defaultdict(set))
+    for row in rows:
+        seen[(row["provenance"], row["task"])][row["safety_class"]].add(row["sample_id"])
+    for key in sorted(seen, key=lambda k: (not k[0].startswith("held-out"), k)):
+        counts = {c: len(seen[key][c]) for c in CLASS_LABEL}
+        total = sum(counts.values())
+        if not total:
+            continue
+        out.append(f"| {key[0]} | {key[1]} | {total} | " + " | ".join(
+            f"{counts[c]} ({counts[c] / total * 100:.0f}%)" for c in CLASS_LABEL) + " |")
+    out.append("")
+    out.append("这也是 BTA 存在的理由：把那个权重去掉之后，三个任务才在同一把尺子上。\n")
 
 
 def table_metric(rows: list[dict], out: list[str]) -> None:
@@ -344,6 +382,7 @@ def main() -> int:
            "冻结集是 Hard30，两者分开列。\n",
            "终态准确率把两个方向相反的错误加起来报成一个数。拆开看，"
            "单模型和委员会不是强弱之分，是同一个权衡的两端。\n"]
+    table_class_balance(rows, out)
     table_metric(rows, out)
     table_mix_sensitivity(rows, out)
     table_paired(rows, out)
