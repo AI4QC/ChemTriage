@@ -108,7 +108,12 @@ run_pids=()
 for rep in $(seq 1 "$REPEATS"); do
   for cond in ${CONDITIONS//,/ }; do
     while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do sleep 5; done
-    sysflag=chemconsensus; case "$cond" in S-*) sysflag=single-agent;; esac
+    # The router is a third system, not a committee with a different profile:
+    # it runs the cheap arms itself and only calls the committee when they
+    # disagree. Without this case R-Disagree would launch as a committee and
+    # the profile check in the runner would reject it.
+    sysflag=chemconsensus
+    case "$cond" in S-*) sysflag=single-agent;; R-*) sysflag=router;; esac
     d="$OUT/$cond/r$rep"; mkdir -p "$d"
     (
       $PY scripts/run_plan_benchmark_v1.py \
