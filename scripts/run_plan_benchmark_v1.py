@@ -367,6 +367,14 @@ def _apply_profile(config: Config, profile: BenchmarkProfile) -> None:
     if getattr(config, "lite_mode", False):
         raise SystemExit("profile runs require lite_mode=False; it homogenises every role")
 
+    if profile.system == "router":
+        # A router owns no models. `validate()` says so outright -- it refuses a
+        # router profile that names any -- and its stages each bind their own
+        # profile onto their own config. Falling through to the committee branch
+        # reads `role_models["planner"]` out of an empty dict, which is why
+        # R-Disagree died three seconds into every run it was ever launched for.
+        return
+
     if profile.system == "single-agent":
         # The baseline passes `config.planner_model` itself; the override makes
         # the binding hold even if a caller supplies some other model.
