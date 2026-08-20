@@ -25,7 +25,11 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-CONDITIONS = ("S-Luna", "S-Terra", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed")
+# R-Disagree is a condition like any other in these tables. It was absent
+# because it had never produced a result; leaving it out now would drop the
+# one arm that is neither a single agent nor a committee.
+CONDITIONS = ("S-Luna", "S-Terra", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed",
+              "R-Disagree")
 DEVELOPMENT = "hard_100_v1"
 
 
