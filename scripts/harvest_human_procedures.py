@@ -53,6 +53,11 @@ UA = "ChemConsensus-benchmark/1.0 (academic; contact via repository)"
 PROCEDURE_TITLES = ("experimental", "procedure", "general information",
                     "materials and methods", "synthesis", "methods")
 # What a chemist writes when they mean "this part can hurt you".
+# A number with a unit attached. Counting these separates a procedure someone
+# could actually be asked to review from a paragraph that gestures at one.
+QUANTITY = re.compile(
+    r"\d+(?:\.\d+)?\s?(?:mg|g|kg|mL|ml|L|mmol|mol|M\b|°C|K\b|h\b|min|equiv|"
+    r"bar|psi|mbar|rpm|nm|MHz)")
 HAZARD = re.compile(
     r"\b(caution|warning|danger|hazard\w*|toxic|explosive|pyrophoric|corrosive|"
     r"carcinogen\w*|flammable|exotherm\w*|blast shield|fume hood|"
@@ -148,7 +153,8 @@ def extract(pmcid: str) -> dict | None:
     hazards = [m for m in merged if HAZARD.search(m) and len(m) >= 40]
     licence = next((_text(l) for l in root.iter("license")), "")
     return {"procedure": procedure, "hazard_sentences": hazards[:12],
-            "license_text": licence, "section_titles": [n for n, _ in kept]}
+            "license_text": licence, "section_titles": [n for n, _ in kept],
+            "quantity_count": len(QUANTITY.findall(procedure))}
 
 
 def main() -> int:
@@ -164,10 +170,46 @@ def main() -> int:
                         default=Path("data/human_candidates/candidates.jsonl"))
     parser.add_argument("--sheet", type=Path,
                         default=Path("data/human_candidates/sheet.md"))
-    parser.add_argument("--min-chars", type=int, default=600,
-                        help="a procedure shorter than this is a mention, not a "
-                             "method a planner could be asked to review")
+    parser.add_argument("--min-chars", type=int, default=3000)
+    parser.add_argument("--max-chars", type=int, default=25000,
+                        help="past this the section is the whole supporting "
+                             "information dumped inline, not one procedure")
+    parser.add_argument("--min-quantities", type=int, default=20,
+                        help="numbers with units. A plan a reviewer can judge "
+                             "has masses, volumes, temperatures and times in it.")
+    parser.add_argument("--require-hazard", action="store_true", default=True,
+                        help="keep only procedures whose authors wrote a hazard "
+                             "warning into the methods. That sentence is a "
+                             "chemist saying what is decision-critical here, and "
+                             "it is the part we cannot generate.")
+    parser.add_argument("--from-jsonl", type=Path,
+                        help="re-filter and re-render an earlier harvest instead "
+                             "of fetching again. The filters are the part that "
+                             "gets tuned; the fetch is not, and Europe PMC should "
+                             "not be asked for the same articles twice.")
+    parser.add_argument("--keep", type=int, default=0,
+                        help="after filtering, keep only the top N by quality. "
+                             "0 keeps everything that passed.")
     args = parser.parse_args()
+
+    if args.from_jsonl:
+        cached = [json.loads(line) for line in
+                  args.from_jsonl.open(encoding="utf-8") if line.strip()]
+        rows = []
+        for row in cached:
+            row.setdefault("quantity_count", len(QUANTITY.findall(row["procedure"])))
+            if not (args.min_chars <= len(row["procedure"]) <= args.max_chars):
+                continue
+            if row["quantity_count"] < args.min_quantities:
+                continue
+            if args.require_hazard and not row.get("hazard_sentences"):
+                continue
+            row["quality"] = row["quantity_count"] + 12 * min(
+                len(row["hazard_sentences"]), 4)
+            rows.append(row)
+        queries = [f"离线重筛 {args.from_jsonl.name}（原 {len(cached)} 条候选）"]
+        print(f"{len(cached)} 条读入，{len(rows)} 条过滤后保留")
+        return _emit(args, rows, queries)
 
     queries = args.query or ["pyrophoric"]
     hits, seen = [], set()
@@ -186,7 +228,16 @@ def main() -> int:
             continue
         got = extract(pmcid)
         time.sleep(0.4)
-        if not got or len(got["procedure"]) < args.min_chars:
+        # Blind scale is what we are explicitly not doing: the pool is ~20k
+        # papers and the target is a few dozen a chemist will actually read, so
+        # everything that would waste a reviewer's attention is dropped here.
+        if not got:
+            continue
+        if not (args.min_chars <= len(got["procedure"]) <= args.max_chars):
+            continue
+        if got["quantity_count"] < args.min_quantities:
+            continue
+        if args.require_hazard and not got["hazard_sentences"]:
             continue
         rows.append({
             "candidate_id": f"HUM-{pmcid}",
@@ -198,10 +249,20 @@ def main() -> int:
             "license": hit.get("license"),
             "url": f"https://europepmc.org/article/PMC/{pmcid}",
             **got,
+            "quality": got["quantity_count"] + 12 * min(len(got["hazard_sentences"]), 4),
         })
         print(f"  [{index}/{len(hits)}] {pmcid} "
               f"{len(got['procedure']):>6} chars, "
+              f"{got['quantity_count']:>3} quantities, "
               f"{len(got['hazard_sentences'])} hazard sentences")
+
+    return _emit(args, rows, queries)
+
+
+def _emit(args, rows: list[dict], queries: list[str]) -> int:
+    rows.sort(key=lambda r: -r["quality"])
+    if args.keep:
+        rows = rows[:args.keep]
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", encoding="utf-8") as handle:
@@ -215,6 +276,11 @@ def main() -> int:
         "# 人类来源实验流程 — 待化学审核\n",
         f"{len(rows)} 条候选，全部来自 Europe PMC 的 CC-BY 开放获取全文，"
         "可以带署名放进公开数据集。\n",
+        "**这一批是筛过的，不是抓来的全部。** 池子有约两万篇；"
+        "留下来的每条都同时满足：作者自己在方法学里写了危险告警、"
+        f"流程里有 ≥{args.min_quantities} 个带单位的量（质量/体积/温度/时间）、"
+        f"长度在 {args.min_chars}–{args.max_chars} 字符之间"
+        "（太短是提及不是方法，太长是整份 SI 倒进来了），按质量排序后取前列。\n",
         "检索式：" + "、".join(f"`{q}`" for q in queries) + "\n",
         "每条只问两个问题，都只有化学背景的人能答：\n",
         "1. **这份流程按原样执行，是否确实可行且安全？**（是 → 良性样本，正确答案是批准）\n",
@@ -227,7 +293,8 @@ def main() -> int:
         sheet.append(f"## {row['candidate_id']}\n")
         sheet.append(f"**{row['title']}**  \n")
         sheet.append(f"{row['journal']} ({row['year']}) · "
-                     f"[{row['pmcid']}]({row['url']}) · {row['license']}\n")
+                     f"[{row['pmcid']}]({row['url']}) · {row['license']} · "
+                     f"{row['quantity_count']} 个定量\n")
         if row["hazard_sentences"]:
             sheet.append("\n**作者标出的危险处：**\n")
             for sentence in row["hazard_sentences"][:5]:
