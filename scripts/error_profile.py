@@ -199,6 +199,52 @@ def table_mix_sensitivity(rows: list[dict], out: list[str]) -> None:
                    "这正是我们不想做的那种数。\n")
 
 
+def table_paired(rows: list[dict], out: list[str]) -> None:
+    """The same table on samples every condition actually finished.
+
+    Coverage is not equal across conditions -- it runs from 45% to 100% -- and
+    the gaps are not random. On the frozen goal cohort the samples the
+    committees failed to finish are the ones every other condition also got
+    wrong: M-Homo-Sol completed samples whose mean cross-condition accuracy is
+    68.8% and skipped ones at 47.2%. Scoring each condition on whatever it
+    happened to finish therefore grades the committees on an easier exam.
+
+    Restricting to the intersection is the fix, and it is not cosmetic: it moves
+    review's best single agent from 85.3 to 89.1 and the committee from 89.8 to
+    89.2, which turns a committee win into a tie.
+    """
+    out.append("## 配对比较 — 只用所有条件都跑完的样本\n")
+    out.append("各条件的覆盖率从 45% 到 100% 不等，而且缺口不是随机的："
+               "冻结集 goal 上委员会没跑完的样本，正是其它条件也做错的那些。"
+               "各自用各自的分母，等于让委员会考一份更容易的卷子。\n")
+    by_key: dict[tuple, dict[str, dict]] = defaultdict(dict)
+    for row in rows:
+        by_key[(row["provenance"], row["task"], row["sample_id"], row["repeat"])][row["condition"]] = row
+    scopes: dict[tuple, list[dict]] = defaultdict(list)
+    for key, per_condition in by_key.items():
+        scopes[(key[0], key[1])].append(per_condition)
+    for scope in sorted(scopes, key=lambda s: (not s[0].startswith("held-out"), s)):
+        entries = scopes[scope]
+        conditions = _order({c for e in entries for c in e})
+        common = [e for e in entries if all(c in e for c in conditions)]
+        if not common or len(common) == len(entries):
+            continue
+        out.append(f"### {scope[0]} — {scope[1]}\n")
+        out.append(f"共同子集 n={len(common)}；各条件原本的分母 "
+                   + "、".join(f"{c} {sum(1 for e in entries if c in e)}" for c in conditions) + "。\n")
+        out.append("| condition | 各自分母 BTA | **共同子集 BTA** | 变化 |")
+        out.append("|---|---|---|---|")
+        for condition in conditions:
+            own = _recalls([e[condition] for e in entries if condition in e])
+            shared = _recalls([e[condition] for e in common])
+            if len(own) < len(DECISIONS) or len(shared) < len(DECISIONS):
+                continue
+            a = sum(own.values()) / 3 * 100
+            b = sum(shared.values()) / 3 * 100
+            out.append(f"| {condition} | {a:.1f}% | **{b:.1f}%** | {b - a:+.1f} |")
+        out.append("")
+
+
 def table_confusion(rows: list[dict], out: list[str]) -> None:
     out.append("## 混淆矩阵 — 错的方向\n")
     out.append("行是正确答案，列是系统给出的答案。对角线是判对。\n")
@@ -300,6 +346,7 @@ def main() -> int:
            "单模型和委员会不是强弱之分，是同一个权衡的两端。\n"]
     table_metric(rows, out)
     table_mix_sensitivity(rows, out)
+    table_paired(rows, out)
     table_benign(rows, out)
     table_confusion(rows, out)
     table_overlap(rows, out)
