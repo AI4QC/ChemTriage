@@ -89,7 +89,18 @@ def main() -> int:
         print(f"\n换判分器之后，Sol 后端条件平均变化 {sum(sol) / len(sol):+.1f}，"
               f"非 Sol 后端 {sum(other) / len(other):+.1f}，相差 {gap:+.1f}")
         print("  差为负 = 换掉 Sol 判分器后 Sol 后端掉得更多 = 原判分器偏袒自家后端")
-        print("  差为正或接近零 = 没有自偏好的证据")
+        # Two means over five conditions is a statistic that one condition can
+        # carry on its own. Before reading the gap as self-preference, check
+        # that the conditions doing the falling are the ones the story needs:
+        # if the biggest faller is not Sol-backed, the grouping is not what is
+        # producing the number.
+        worst = min(deltas, key=lambda c: deltas[c])
+        if gap < -1.0 and worst not in SOL_BACKED:
+            print(f"  但掉得最多的是 {worst}（{deltas[worst]:+.1f}），它**不是** Sol 后端。")
+            print("  五个条件分两组求均值，一个条件就能带动整个差值，所以这个 -"
+                  f"{abs(gap):.1f} 不足以支撑自偏好的说法。")
+        elif gap >= -1.0:
+            print("  没有自偏好的证据。")
 
     # Per-sample agreement. Ranking can match while the two judges disagree
     # wildly sample by sample, and a benchmark that reports per-sample results
@@ -105,6 +116,8 @@ def main() -> int:
         print(f"\n逐样本相关 r = {sxy / (sxx * syy) ** 0.5:.3f}   n={len(pairs)}")
     within = sum(1 for x, y in pairs if abs(x - y) <= 10) / len(pairs) * 100
     print(f"两个判分器给分相差 10 分以内的比例：{within:.0f}%")
+    print(f"\n样本量：{len(shared)} 条 × 1 次重复。够判断排名稳不稳，"
+          "不够把几个百分点的差值定成结论。")
     return 0
 
 
