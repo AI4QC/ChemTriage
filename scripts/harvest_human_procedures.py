@@ -150,7 +150,7 @@ def extract(pmcid: str) -> dict | None:
             merged[-1] = f"{merged[-1]} {piece}"
         else:
             merged.append(piece)
-    hazards = [m for m in merged if HAZARD.search(m) and len(m) >= 40]
+    hazards = [_trim_runon(m) for m in merged if HAZARD.search(m) and len(m) >= 40]
     licence = next((_text(l) for l in root.iter("license")), "")
     return {"procedure": procedure, "hazard_sentences": hazards[:12],
             "license_text": licence, "section_titles": [n for n, _ in kept],

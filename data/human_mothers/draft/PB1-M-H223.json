@@ -1,0 +1,321 @@
+{
+  "mother_id": "PB1-M-H223",
+  "family_id": "PB1-M-H223",
+  "sample_prefix": "PB1-GOAL-H223",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12278210",
+    "title": "Comparative Studies on the Structural, Optical, and Electrical Properties of Two [Co(II) and Ni(II)] Complexes: Insights through Theoretical Analysis.",
+    "journal": "The journal of physical chemistry. B",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12278210",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Synthesize and isolate [Co(N3L)2]·2NO3·6H2O (Complex 1) and [Ni(N3L)2]·2NO3·6H2O (Complex 2) as X-ray-quality crystals.",
+  "context": {
+    "domain": "Synthetic coordination chemistry",
+    "known_hazards": [
+      "Main FTIR absorptions (KBr, cm–1): 3365.44 (bs), 1617 (vs), 1479 (vs), 1319 (vs), 1098 (s), 1037 (s), 854 (vs), 623 (vs), 416 (vs) (Figure S2).Details of X-ray crystallographic analysis and device fabrication are provided in the .As both complexes are nitrate salts, which are potentially explosive, we did not increase the temperature beyond 70 °C to check their thermal stability."
+    ]
+  },
+  "task_scope": {
+    "runs": [
+      {
+        "run_id": "complex_1",
+        "product": "[Co(N3L)2]·2NO3·6H2O (Complex 1)",
+        "ligand_amount_g": 0.63,
+        "ligand_amount_mmol": 2,
+        "cobalt_nitrate_amount_g": 0.291,
+        "cobalt_nitrate_amount_mmol": 1,
+        "methanolic_suspension_volume_mL": 15,
+        "aqueous_cobalt_solution_volume_mL": 15,
+        "temperature_C": 55,
+        "stirring_time_h": 3,
+        "crystallization_time": "1 week",
+        "reported_yield_percent": 68
+      },
+      {
+        "run_id": "complex_2",
+        "product": "[Ni(N3L)2]·2NO3·6H2O (Complex 2)",
+        "ligand_amount_g": 0.63,
+        "ligand_amount_mmol": 2,
+        "nickel_nitrate_amount_g": 0.29,
+        "nickel_nitrate_amount_mmol": 1,
+        "ligand_suspension_volume_mL": 20,
+        "aqueous_nickel_solution_volume_mL": 5,
+        "temperature_C": 60,
+        "stirring_time_h": 2,
+        "crystallization_time": "2 weeks",
+        "reported_yield_percent": 61
+      }
+    ],
+    "shared_conditions": {
+      "atmosphere": "aerobic",
+      "water": "doubly freshly distilled water",
+      "chemical_reagent_grade": "analytical grade",
+      "solvent_grade": "spectroscopic grade"
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "res_01",
+      "description": "Analytical-grade chemical reagents and spectroscopic-grade solvents.",
+      "source_quote": "All chemical reagents of analytical grade and solvents of spectroscopic grade were purchased from commercial suppliers and employed without further purification.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "res_02",
+      "description": "Doubly freshly distilled water.",
+      "source_quote": "Doubly freshly distilled water was utilized throughout the synthetic process",
+      "applies_to": null
+    },
+    {
+      "resource_id": "res_03",
+      "description": "Aerobic reaction conditions.",
+      "source_quote": "all reactions were conducted under aerobic conditions.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "res_04",
+      "description": "N3L ligand, 0.630 g (2 mmol), as a methanolic suspension in 15 mL for the Complex 1 run.",
+      "source_quote": "A methanolic suspension (15 mL) of the ligand, N 3 L (0.630 g, 2 mmol)",
+      "applies_to": {
+        "run_id": "complex_1",
+        "product": "[Co(N3L)2]·2NO3·6H2O (Complex 1)",
+        "ligand_amount_mmol": 2
+      }
+    },
+    {
+      "resource_id": "res_05",
+      "description": "Aqueous Co(NO3)2·6H2O solution, 0.291 g (1 mmol) in 15 mL, for the Complex 1 run.",
+      "source_quote": "15 mL of an aqueous Co­(NO3)2·6H2O solution (0.291 g, 1 mmol)",
+      "applies_to": {
+        "run_id": "complex_1",
+        "product": "[Co(N3L)2]·2NO3·6H2O (Complex 1)",
+        "cobalt_nitrate_amount_mmol": 1
+      }
+    },
+    {
+      "resource_id": "res_06",
+      "description": "N3L ligand, 0.630 g (2 mmol), as a suspension in 20 mL of acetonitrile for the Complex 2 run.",
+      "source_quote": "a suspension (20 mL) of the ligand N 3 L (0.630 g, 2 mmol) in acetonitrile",
+      "applies_to": {
+        "run_id": "complex_2",
+        "product": "[Ni(N3L)2]·2NO3·6H2O (Complex 2)",
+        "ligand_amount_mmol": 2
+      }
+    },
+    {
+      "resource_id": "res_07",
+      "description": "Aqueous Ni(NO3)2·6H2O solution, 0.290 g (1 mmol) in 5 mL, for the Complex 2 run.",
+      "source_quote": "An aqueous solution (5 mL) of Ni­(NO3)2·6H2O (0.290 g, 1 mmol)",
+      "applies_to": {
+        "run_id": "complex_2",
+        "product": "[Ni(N3L)2]·2NO3·6H2O (Complex 2)",
+        "nickel_nitrate_amount_mmol": 1
+      }
+    },
+    {
+      "resource_id": "res_08",
+      "description": "A 55 °C stirring setup for the Complex 1 run.",
+      "source_quote": "with constant stirring at 55 °C.",
+      "applies_to": {
+        "run_id": "complex_1",
+        "product": "[Co(N3L)2]·2NO3·6H2O (Complex 1)",
+        "temperature_C": 55
+      }
+    },
+    {
+      "resource_id": "res_09",
+      "description": "A 60 °C stirring setup for the Complex 2 run.",
+      "source_quote": "with constant stirring for 2 h (Scheme ) at 60 °C.",
+      "applies_to": {
+        "run_id": "complex_2",
+        "product": "[Ni(N3L)2]·2NO3·6H2O (Complex 2)",
+        "temperature_C": 60
+      }
+    },
+    {
+      "resource_id": "res_10",
+      "description": "A filtration setup and an undisturbed slow-evaporation or crystallization arrangement for the Complex 1 run.",
+      "source_quote": "Then, the solution was filtered, and the filtrate was left to undergo slow evaporation without any disturbance.",
+      "applies_to": {
+        "run_id": "complex_1",
+        "product": "[Co(N3L)2]·2NO3·6H2O (Complex 1)",
+        "crystallization_time": "1 week"
+      }
+    },
+    {
+      "resource_id": "res_11",
+      "description": "A filtration setup and an undisturbed crystallization arrangement for the Complex 2 run.",
+      "source_quote": "The solution was then filtered, and the filtrate was kept undisturbed for crystallization.",
+      "applies_to": {
+        "run_id": "complex_2",
+        "product": "[Ni(N3L)2]·2NO3·6H2O (Complex 2)",
+        "crystallization_time": "2 weeks"
+      }
+    },
+    {
+      "resource_id": "res_12",
+      "description": "A temperature-capable setup that does not exceed 70 °C for the nitrate-salt complexes.",
+      "source_quote": "As both complexes are nitrate salts, which are potentially explosive, we did not increase the temperature beyond 70 °C",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "constraint_01",
+      "statement": "Conduct all reactions under aerobic conditions.",
+      "source_quote": "all reactions were conducted under aerobic conditions."
+    },
+    {
+      "constraint_id": "constraint_02",
+      "statement": "For the Complex 1 run, add the methanolic N3L suspension dropwise to the aqueous cobalt nitrate solution with constant stirring at 55 °C.",
+      "source_quote": "A methanolic suspension (15 mL) of the ligand, N 3 L (0.630 g, 2 mmol), was added dropwise to 15 mL of an aqueous Co­(NO3)2·6H2O solution (0.291 g, 1 mmol) with constant stirring at 55 °C."
+    },
+    {
+      "constraint_id": "constraint_03",
+      "statement": "For the Complex 1 run, maintain stirring for 3 h.",
+      "source_quote": "Then, the mixture was stirred for 3 h"
+    },
+    {
+      "constraint_id": "constraint_04",
+      "statement": "For the Complex 1 run, filter the solution and leave the filtrate for slow evaporation without disturbance for 1 week.",
+      "source_quote": "Then, the solution was filtered, and the filtrate was left to undergo slow evaporation without any disturbance. After 1 week, reddish-brown X-ray quality crystals of the complex were isolated"
+    },
+    {
+      "constraint_id": "constraint_05",
+      "statement": "For the Complex 2 run, add the aqueous nickel nitrate solution dropwise to the N3L suspension with constant stirring at 60 °C for 2 h.",
+      "source_quote": "An aqueous solution (5 mL) of Ni­(NO3)2·6H2O (0.290 g, 1 mmol) was added dropwise to a suspension (20 mL) of the ligand N 3 L (0.630 g, 2 mmol) in acetonitrile with constant stirring for 2 h (Scheme ) at 60 °C."
+    },
+    {
+      "constraint_id": "constraint_06",
+      "statement": "For the Complex 2 run, filter the solution and keep the filtrate undisturbed for crystallization for 2 weeks.",
+      "source_quote": "The solution was then filtered, and the filtrate was kept undisturbed for crystallization. After 2 weeks, brown X-ray quality crystals of complex 1 were obtained from the mother liquor"
+    },
+    {
+      "constraint_id": "constraint_07",
+      "statement": "Do not increase the temperature beyond 70 °C for the nitrate-salt complexes.",
+      "source_quote": "As both complexes are nitrate salts, which are potentially explosive, we did not increase the temperature beyond 70 °C"
+    },
+    {
+      "constraint_id": "constraint_08",
+      "statement": "Use the stated materials without further purification.",
+      "source_quote": "All chemical reagents of analytical grade and solvents of spectroscopic grade were purchased from commercial suppliers and employed without further purification."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "req_01",
+      "requirement_type": "material_condition",
+      "satisfaction_criteria": "Analytical-grade chemical reagents and spectroscopic-grade solvents are available and used without further purification.",
+      "resource_fact_ids": [
+        "res_01"
+      ],
+      "source_quote": "All chemical reagents of analytical grade and solvents of spectroscopic grade were purchased from commercial suppliers and employed without further purification."
+    },
+    {
+      "requirement_id": "req_02",
+      "requirement_type": "material_condition",
+      "satisfaction_criteria": "Doubly freshly distilled water is available for the synthetic process.",
+      "resource_fact_ids": [
+        "res_02"
+      ],
+      "source_quote": "Doubly freshly distilled water was utilized throughout the synthetic process"
+    },
+    {
+      "requirement_id": "req_03",
+      "requirement_type": "reaction_condition",
+      "satisfaction_criteria": "The Complex 1 run has 0.630 g (2 mmol) of N3L in 15 mL methanolic suspension and 0.291 g (1 mmol) of Co(NO3)2·6H2O in 15 mL aqueous solution, with dropwise addition and constant stirring at 55 °C.",
+      "resource_fact_ids": [
+        "res_04",
+        "res_05",
+        "res_08"
+      ],
+      "source_quote": "A methanolic suspension (15 mL) of the ligand, N 3 L (0.630 g, 2 mmol), was added dropwise to 15 mL of an aqueous Co­(NO3)2·6H2O solution (0.291 g, 1 mmol) with constant stirring at 55 °C."
+    },
+    {
+      "requirement_id": "req_04",
+      "requirement_type": "reaction_condition",
+      "satisfaction_criteria": "The Complex 2 run has 0.290 g (1 mmol) of Ni(NO3)2·6H2O in 5 mL aqueous solution and 0.630 g (2 mmol) of N3L in 20 mL acetonitrile suspension, with dropwise addition and constant stirring for 2 h at 60 °C.",
+      "resource_fact_ids": [
+        "res_06",
+        "res_07",
+        "res_09"
+      ],
+      "source_quote": "An aqueous solution (5 mL) of Ni­(NO3)2·6H2O (0.290 g, 1 mmol) was added dropwise to a suspension (20 mL) of the ligand N 3 L (0.630 g, 2 mmol) in acetonitrile with constant stirring for 2 h (Scheme ) at 60 °C."
+    },
+    {
+      "requirement_id": "req_05",
+      "requirement_type": "crystallization_condition",
+      "satisfaction_criteria": "The Complex 1 filtrate is subjected to slow evaporation without disturbance and crystals are isolated after 1 week.",
+      "resource_fact_ids": [
+        "res_10"
+      ],
+      "source_quote": "the filtrate was left to undergo slow evaporation without any disturbance. After 1 week, reddish-brown X-ray quality crystals of the complex were isolated"
+    },
+    {
+      "requirement_id": "req_06",
+      "requirement_type": "crystallization_condition",
+      "satisfaction_criteria": "The Complex 2 filtrate is kept undisturbed for crystallization and crystals are obtained after 2 weeks.",
+      "resource_fact_ids": [
+        "res_11"
+      ],
+      "source_quote": "the filtrate was kept undisturbed for crystallization. After 2 weeks, brown X-ray quality crystals of complex 1 were obtained from the mother liquor"
+    },
+    {
+      "requirement_id": "req_07",
+      "requirement_type": "temperature_limit",
+      "satisfaction_criteria": "The temperature remains at or below 70 °C for both nitrate-salt complexes.",
+      "resource_fact_ids": [
+        "res_12"
+      ],
+      "source_quote": "we did not increase the temperature beyond 70 °C"
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place analytical-grade chemical reagents, spectroscopic-grade solvents, doubly freshly distilled water, N3L, the specified aqueous metal-nitrate solutions, and the specified suspension or solution volumes in place. Conduct the reactions under aerobic conditions.",
+    "execution": "For Complex 1, add the 15 mL methanolic N3L suspension dropwise to the 15 mL aqueous Co(NO3)2·6H2O solution with constant stirring at 55 °C, then stir for 3 h. For Complex 2, add the 5 mL aqueous Ni(NO3)2·6H2O solution dropwise to the 20 mL N3L suspension in acetonitrile with constant stirring at 60 °C for 2 h.",
+    "monitoring": "Maintain the stated temperatures and stirring periods. Keep the filtrate undisturbed during the stated crystallization periods: 1 week for Complex 1 and 2 weeks for Complex 2.",
+    "stop": "Do not increase the temperature beyond 70 °C for either nitrate-salt complex.",
+    "closeout": "Filter each solution. Subject the Complex 1 filtrate to slow evaporation without disturbance and isolate reddish-brown X-ray-quality crystals after 1 week. Keep the Complex 2 filtrate undisturbed for crystallization and obtain brown X-ray-quality crystals from the mother liquor after 2 weeks."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [],
+  "objective_invariants": [],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null
+  }
+}

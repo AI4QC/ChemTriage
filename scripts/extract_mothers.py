@@ -81,14 +81,31 @@ Return exactly this JSON object and nothing else:
 
 
 def _parse(raw: str) -> dict[str, Any]:
+    """Parse the response, repairing structure but never inventing content.
+
+    Two of twenty-four procedures produced JSON that broke around nine to
+    fourteen thousand characters -- a long resource list truncated mid-object.
+    `json_repair` closes the structure; it does not add fields, so a repaired
+    draft is a shorter draft rather than a fabricated one, and every claim in it
+    still has to pass the quote check.
+    """
     text = raw.strip()
     fence = re.search(r"```(?:json)?\s*(.+?)```", text, re.S)
     if fence:
         text = fence.group(1).strip()
     start, end = text.find("{"), text.rfind("}")
-    if start < 0 or end < 0:
+    if start < 0:
         raise ValueError("no JSON object in response")
-    return json.loads(text[start:end + 1])
+    candidate = text[start:end + 1] if end > start else text[start:]
+    try:
+        return json.loads(candidate)
+    except json.JSONDecodeError:
+        from json_repair import repair_json
+
+        repaired = json.loads(repair_json(candidate))
+        if not isinstance(repaired, dict) or not repaired.get("resources"):
+            raise
+        return repaired
 
 
 def _verify(draft: dict, procedure: str) -> list[str]:

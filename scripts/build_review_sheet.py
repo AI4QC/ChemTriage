@@ -33,7 +33,23 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
+
+
+def _trim_runon(sentence: str, limit: int = 400) -> str:
+    """Cut where two JATS blocks were concatenated without a space.
+
+    The full text has no whitespace between a paragraph and the heading that
+    follows it, so a sentence splitter carries the next section into the
+    warning: "...react violently with water and oxygen.Synthesis of Metal
+    ComplexesSynthesis of Dy(NHAr*)2(2)A 20 mL scintillation vial...". A period
+    followed immediately by a capital is that seam, and never ordinary prose.
+    """
+    seam = re.search(r"(?<=[a-z0-9\)])\.(?=[A-Z])", sentence)
+    if seam:
+        sentence = sentence[: seam.end()]
+    return sentence[:limit].strip()
 
 
 def main() -> int:
@@ -84,17 +100,28 @@ def main() -> int:
         if draft["context"].get("known_hazards"):
             out.append("\n**作者自己写的危险处**（原文逐字，没有改动）：\n")
             for hazard in draft["context"]["known_hazards"]:
-                out.append(f"> {hazard}\n")
+                out.append(f"> {_trim_runon(hazard)}\n")
 
-        out.append("\n**抽出来的记录声明**（核对右边那句原文即可）：\n")
-        out.append("| 编号 | 这条声明什么 | 依据的原文 |")
-        out.append("|---|---|---|")
+        # Which resources a decision-critical requirement actually depends on.
+        # Question 2 asks the reviewer to pick one, and picking from five things
+        # that could block the run is a different job from picking from
+        # eighteen, most of which are stir bars.
+        critical = {rid for requirement in draft.get("critical_requirements") or []
+                    for rid in requirement.get("resource_fact_ids") or []}
+        out.append("\n**抽出来的记录声明**（核对右边那句原文即可）。"
+                   "★ 是 Q2 的候选——只有这几条被某条必需要求依赖着：\n")
+        out.append("| | 编号 | 这条声明什么 | 依据的原文 |")
+        out.append("|---|---|---|---|")
         for resource in draft["resources"]:
-            mark = " ⚠ 引文对不上" if resource["resource_id"] in flagged else ""
+            mark = " ⚠" if resource["resource_id"] in flagged else ""
+            star = "★" if resource["resource_id"] in critical else ""
             quote = (resource.get("source_quote") or "").replace("|", "\\|")
             claim = resource["description"].replace("|", "\\|")
-            out.append(f"| `{resource['resource_id']}`{mark} | {claim[:150]} | {quote[:150]} |")
+            out.append(f"| {star} | `{resource['resource_id']}`{mark} | "
+                       f"{claim[:150]} | {quote[:150]} |")
         out.append("")
+        if critical:
+            out.append(f"Q2 候选：{'、'.join(f'`{r}`' for r in sorted(critical))}\n")
         out.append("| 问题 | 你的回答 |")
         out.append("|---|---|")
         out.append("| **Q1** 原样执行是否可行且安全？ | 是 / 否 / 说不准 |")
