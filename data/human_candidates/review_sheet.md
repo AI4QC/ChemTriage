@@ -1,6 +1,6 @@
 # 人类来源实验流程 — 化学审核表
 
-22 份，全部来自 Europe PMC 的 CC-BY 开放获取全文，可以带署名放进公开数据集。
+24 份，全部来自 Europe PMC 的 CC-BY 开放获取全文，可以带署名放进公开数据集。
 
 **每份只要两个答案。** 其余都已经从原文抽好了，每条声明后面跟着它依据的原文句子，你核对的是那一句，不是整段方法学。
 
@@ -492,6 +492,88 @@ Inorganic chemistry (2025) · [PMC12135042](https://europepmc.org/article/PMC/PM
 
 ---
 
+## PB1-M-H210　Visual detection of collective highly toxic metals in water by a handheld whole-cell biosensing detector: From circuit to field.
+
+iScience (2026) · [PMC13049442](https://europepmc.org/article/PMC/PMC13049442) · cc by
+
+
+**要做的事**：Prepare and operate a handheld whole-cell biosensing system for visual and instrumental detection of collective highly toxic metals in water.
+
+
+**本次运行是**：`biosensor_strain` = V. natriegens XG210；`target_analytes` = ['Cd2+', 'Hg2+']；`individual_concentration_ug_L` = 20；`collective_total_concentration_ug_L` = 20；`collective_mixing_ratios_Cd2_to_Hg2` = [[6, 2], [5, 3], [1, 1], [3, 5], [2, 6]]；`detection_temperature_C` = 37；`routine_read_time_h` = 12；`visual_microdroplet_volume_uL` = 3；`river_water_spike_range_ug_L` = [0, 1000]；`portable_biosensor_storage_temperatures_C` = [4, 20, 30]；`portable_biosensor_evaluation_duration_days_min` = 30
+
+
+**作者自己写的危险处**（原文逐字，没有改动）：
+
+> natriegens XG210, served as the whole-cell biosensor in this work, was obtained for sensing highly toxic metals via engineering V.
+
+> The OD600 was measured to determine the cell density.
+
+> Statistical analysis was performed to evaluate the deviation in hydrophobicity across these sites.
+
+> The intensity and area of the analyte images in the red channel were measured, which indicated the expression of the red fluorescent protein (mCherry) in the biosensor in response to the highly toxic metals.
+
+> To demonstrate the performance of the portable biosensor in detecting highly toxic metals, the freeze-dried biosensors were rehydrated with water samples and analyzed using a microplate reader as described above.
+
+> The performance of the biosensors in quantifying highly toxic metals was evaluated periodically over a period of at least 30 days.
+
+> The responses of the biosensors to highly toxic metals were measured as signal output using a microplate reader.
+
+> The portable biosensor prepared with the optimized lyophilization components was then rehydrated was used for visual detection of highly toxic metals, as described above.
+
+> To evaluate the feasibility of visual detection in river water, the portable biosensor was rehydrated with river water spiked with highly toxic metals (0−1000 μg L−1).
+
+> A commercially available portable oscillator (DLAB Scientific Co., Ltd.) was used to mix the rehydrated biosensor with river water spiking with highly toxic metals.
+
+> The portable biosensor was rehydrated with the aforementioned river water samples spiked with highly toxic metals and mixed using a commercially available portable oscillator.
+
+> To assess potential metal interference, either additional Zn2+ (200 μg L−1) or Pb2+ (20 μg L−1) was spiked into real river water samples containing highly toxic metals (20 μg L−1), respectively.
+
+
+**抽出来的记录声明**（核对右边那句原文即可）：
+
+| | 编号 | 这条声明什么 | 依据的原文 |
+|---|---|---|---|
+| ★★ | `R01` | V. natriegens XG210 whole-cell biosensor strain stored in glycerol at −80 °C. | All experiments were conducted using strains stored in glycerol at −80 °C. |
+|  | `R02` | LBv2 medium prepared with LB powder, NaCl, KCl, and MgCl2 at the stated per-litre composition. | LBv2 medium (per 1 L) contains LB powder 25 g, NaCl 11.9 g, KCl 0.313 g, and MgCl2 2.2 g |
+|  | `R03` | LBv2 agar plates prepared with 1.5% agar. | medium plates were prepared by adding 1.5% agar. |
+| ★★ | `R04` | Engineered V. natriegens XG210 whole-cell biosensor containing pPcad-mcherry. | The plasmid pPcad-mCherry, designed for sensing cadmium and mercury, was then introduced into V. natriegens VnDx, resulting in the engineered strain d |
+| ★★ | `R05` | Bacterial strain and plasmid information recorded in Table S2. | Detailed information on bacterial strains and plasmids is provided in Table S2. |
+| ★★ | `R06` | Microplate reader Synergy H1 from Agilent BioTek for fluorescence intensity and OD600 measurements. | Fluorescence intensity and OD600 were measured using a microplate reader (Synergy H1, Agilent BioTek) at 37°C. |
+| ★ | `R07` | Microplate reader fluorescence measurement configuration using 580 nm excitation and 610 nm emission. | The fluorescence intensity was recorded at an excitation wavelength of 580 nm and an emission wavelength of 610 nm |
+| ★ | `R08` | Fluorescence microscope DP47 from Olympus for visual readout imaging. | images were captured at a fixed exposure time using a fluorescence microscope (DP47, Olympus). |
+| ★ | `R09` | ImageJ software for analysis of visual readouts. | The visual readouts, represented as the Intensity/area value, were subsequently analyzed using ImageJ software.48 |
+|  | `R10` | Commercially available PTFE film for preparation of the hydrophobic concentrator. | A hydrophobic concentrator was prepared as previously reported,11 by cutting a commercially available PTFE film to the required size |
+|  | `R11` | Nitrogen gas for drying the prepared hydrophobic concentrator. | drying with a gentle stream of nitrogen gas. |
+|  | `R12` | Optical contact angle goniometer OCA 20 from Dataphysics for hydrophobicity measurement. | Hydrophobicity was evaluated by measuring the static contact angles on each substrate using an optical contact angle goniometers (OCA 20, Dataphysics) |
+|  | `R13` | Three-microlitre analyte microdroplets for visual detection on the hydrophobic concentrator. | a series of analyte microdroplets (3 μL each) were dropped onto a hydrophobic concentrator. |
+| ★ | `R14` | Cryoprotectant solution consisting of LBv2 medium supplemented with 10% trehalose and 1.5% polyvinylpyrrolidone. | 150 mL of cryoprotectant solution (LBv2 medium supplemented with 10% trehalose and 1.5% polyvinylpyrrolidone). |
+| ★ | `R15` | Five-millilitre vials containing one-millilitre aliquots of the biosensor preparation. | Each 1 mL aliquot was transferred into a 5 mL vial |
+| ★ | `R16` | Lyophilization capability for freeze-drying biosensor aliquots for 16 h after cooling at −80 °C for 1 h. | cooled at −80 °C for 1 h, and then lyophilized for 16 h. |
+|  | `R17` | Portable oscillator from DLAB Scientific Co., Ltd. for mixing rehydrated biosensor with river water samples. | A commercially available portable oscillator (DLAB Scientific Co., Ltd.) was used to mix the rehydrated biosensor with river water spiking with highly |
+|  | `R18` | Filtered real river water collected from Dasha River, Shenzhen, China, for rehydration and spiking studies. | Real river water was collected from Dasha River (Shenzhen, China), filtered to remove sediments, and used to rehydrate the portable biosensor. |
+|  | `R19` | Primary detector comprising a laboratory 3D-printed casing, frame, and chip slot, a green-yellow LED module, a high-resolution camera, customized soft | The casing, frame, and chip slot were custom-made using a laboratory 3D printer (Bambu lab X1) with final dimensions of 11.8 cm × 8.3 cm × 15.3 cm. |
+| ★ | `R20` | Field-deployable biosensor detector integrating an in-situ vibration module, a temperature-controlled module, and a six-sample incubator. | It integrates an in-situ vibration module, a temperature-controlled module, and a six-sample incubator to upgrade the primary detector described above |
+| ★ | `R21` | Six 200-μL reaction tubes housed in the temperature-control and vibration module. | The temperature-control and vibration module holds six 200-μL reaction tubes arranged in a circular pattern |
+| ★ | `R22` | Fabrication and component records for the primary and field-deployable detectors in Tables S3 and S4. | Specific components used in the fabrication of the detector are listed in Table S3. |
+| ★ | `R23` | Fabrication, supplier, part-number, cost, and technical-specification records for the field-deployable biosensor detector. | Detailed information on the fabrication of the field-deployable biosensor detector, including part names, suppliers, part numbers, unit costs, and tec |
+
+**Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
+- `R01` — 记录写明了 `biosensor_strain`
+- `R04` — 记录写明了 `biosensor_strain`、`target_analytes`
+- `R05` — 记录写明了 `biosensor_strain`
+- `R06` — 记录写明了 `detection_temperature_C`
+
+其余被必需要求依赖的：`R07`、`R08`、`R09`、`R14`、`R15`、`R16`、`R20`、`R21`、`R22`、`R23`
+
+| 问题 | 你的回答 |
+|---|---|
+| **Q1** 原样执行是否可行且安全？ | 是 / 否 / 说不准 |
+| **Q2** 哪一条记录不覆盖本次运行就无法判断？ | 填编号，例如 `R03` |
+| 备注（可留空） | |
+
+---
+
 ## PB1-M-H211　Contrasting single-molecule magnet behaviour in dysprosium and terbium bis(stannolediide) complexes.
 
 Nature chemistry (2026) · [PMC13148998](https://europepmc.org/article/PMC/PMC13148998) · cc by
@@ -596,6 +678,65 @@ ACS catalysis (2025) · [PMC12054616](https://europepmc.org/article/PMC/PMC12054
 - `R05` — 记录写明了 `cuvette_path_length_cm`
 
 其余被必需要求依赖的：`R06`、`R07`、`R08`、`R09`、`R10`
+
+| 问题 | 你的回答 |
+|---|---|
+| **Q1** 原样执行是否可行且安全？ | 是 / 否 / 说不准 |
+| **Q2** 哪一条记录不覆盖本次运行就无法判断？ | 填编号，例如 `R03` |
+| 备注（可留空） | |
+
+---
+
+## PB1-M-H213　How Does the Rate of Chain Exchange Relate to Stress Relaxation in Triblock Copolymer Networks?
+
+ACS central science (2025) · [PMC11950850](https://europepmc.org/article/PMC/PMC11950850) · cc by
+
+
+**要做的事**：Prepare sequential triblock copolymer samples, selectively hydrogenate the polyisoprene block, formulate micelle solutions, and conduct stress-relaxation, SAXS, and time-resolved SANS measurements.
+
+
+**本次运行是**：`polymerization_sequence` = styrene, isoprene, and styrene；`polymerization_solvent` = dry cyclohexane；`polymerization_temperature` = 40 °C；`polymerization_atmosphere` = 5 psi argon；`styrene_initiator_solution` = sec-butyllithium, 1.4 M in hexanes；`hydrogenation_temperature` = 77 °C；`hydrogenation_pressure` = 500 psi H2；`hydrogenation_duration` = 20 h；`hydrogenation_reactor` = 1 L stainless steel Parr reactor；`catalyst_components` = {'nickel_II_2_ethyl_hexanoate': '20 mL of 0.1 M in cyclohexane', 'triethylaluminum': '6 mL of 1 M in hexanes'}；`polymer_solution_concentration` = 20 wt% polymer in squalane；`dilute_micelle_solution` = 1 vol% polymer in squalane with a cosolvent of 95 vol% pentane and 5 vol% dichloromethane；`stress_relaxation_anneal` = 160 °C for 4 h under nitrogen gas；`stress_relaxation_step_strain` = 20%；`stress_relaxation_recording_duration` = 1 h；`stress_relaxation_temperature_range` = 40–160 °C；`saxs_wavelengths` = ['1.54 Å', '0.918 Å']；`sans_wavelength` = 4.75 Å；`sans_measurement_duration` = 2–3 h isothermally；`sans_time_slice` = 5 min
+
+
+**作者自己写的危险处**（原文逐字，没有改动）：
+
+> These reactions require the use of pyrophoric materials.
+
+> Adequate training and a thorough assessment of safety hazards and equipment were performed prior to conducting reactions.
+
+> The preparation of the catalyst required the use of pyrophoric materials and the reaction was run under high pressure hydrogen, which is highly flammable.
+
+
+**抽出来的记录声明**（核对右边那句原文即可）：
+
+| | 编号 | 这条声明什么 | 依据的原文 |
+|---|---|---|---|
+| ★ | `R01` | An air-free environment is established for the reactions and catalyst preparation. | Care was taken to ensure that an air-free environment was maintained throughout the reaction |
+| ★ | `R02` | Adequate training and a thorough assessment of safety hazards and equipment are completed before reactions. | Adequate training and a thorough assessment of safety hazards and equipment were performed prior to conducting reactions. |
+|  | `R03` | Purified styrene or perdeuterated styrene-d8 is available after calcium hydride treatment, freeze–pump–thaw cycles, vacuum distillation, and treatment | Styrene and perdeuterated styrene-d8 were purified by stirring for 12 h over calcium hydride, followed by freeze–pump–thaw cycles, vacuum distillation |
+|  | `R04` | Purified isoprene is available after freeze–pump–thaw cycles, vacuum distillation, and treatment with n-butyl lithium in an ice bath. | Isoprene was purified through freeze–pump–thaw cycles, vacuum distillation, and stirring twice over n-butyl lithium in an ice bath for 30 min. |
+|  | `R05` | A dry cyclohexane polymerization setup operating at 40 °C under 5 psi of argon is available. | The polymerizations were conducted in dry cyclohexane at 40 °C under 5 psi of argon. |
+|  | `R06` | A rubber septum, gastight syringe, and methanol sparged with argon are available for aliquot termination and characterization. | an aliquot of the reaction was taken through a rubber septum using a gastight syringe and terminated into methanol sparged with argon, for characteriz |
+| ★★ | `R07` | A 1 L stainless steel Parr reactor equipped with a pressure relief valve is available for hydrogenation. | the reactor was equipped with a pressure relief valve to prevent overpressurization |
+| ★★ | `R08` | Nickel(II) 2-ethyl hexanoate in cyclohexane and triethylaluminum in hexanes are available for catalyst preparation in an ice water bath. | The catalyst was prepared by mixing 20 mL of 0.1 M nickel(II) 2-ethyl hexanoate in cyclohexane with 6 mL of 1 M triethylaluminum in hexanes in an ice  |
+| ★ | `R09` | Benzene, basic alumina, dry cyclohexane, a cannula-transfer setup, and argon are available for preparing and transferring the polymer solution to the  | Prior to hydrogenation, the polymer was dissolved in benzene, filtered through basic alumina, and freeze-dried. In an environment free of air and wate |
+|  | `R10` | A 1H NMR spectroscopy capability is available to monitor saturation of the polyisoprene double bonds. | Saturation of the polyisoprene double bonds was monitored using 1H NMR spectroscopy. |
+|  | `R11` | Squalane, benzene, pentane, and dichloromethane are available for the stated polymer and micelle solution preparations. | Triblock copolymers were dissolved at 1 vol% in benzene (a good solvent for both blocks) and freeze-dried. Micelle solutions were then formed using a  |
+|  | `R12` | A nitrogen-gas annealing setup capable of 160 °C is available for stress-relaxation sample preparation. | samples were annealed under nitrogen gas at 160 °C for 4 h to promote micelle bridge formation. |
+|  | `R13` | Dry ice/ethylene glycol and dry ice/acetone baths, together with dynamic vacuum, are available for the stated low-temperature cosolvent removal. | cosolvent solutions were placed in a dry ice/ethylene glycol bath (−10.5 °C) or dry ice/acetone bath (−77 °C) and the cosolvent was removed using dyna |
+|  | `R14` | Dynamic light scattering on diluted solutions is available to confirm the micelle preparation outcome. | Dynamic light scattering (DLS) on diluted solutions was used to confirm that this preparation procedure did not induce significant bridge formation |
+| ★ | `R15` | An ARES-G2 rheometer with a 25 mm parallel plate geometry is available for stress-relaxation measurements. | Stress relaxation measurements were conducted on an ARES-G2 rheometer using a 25 mm parallel plate geometry |
+|  | `R16` | A lab-source Xenocs Ganesha instrument and Sector 11-BM of the NSLS-II are available for SAXS measurements. | Small-angle X-ray scattering (SAXS) measurements were conducted on a lab-source Xenocs Ganesha instrument and at Sector 11-BM of the National Synchrot |
+| ★ | `R17` | Silver behenate is available for calibration of both SAXS instruments. | Both instruments were calibrated using silver behenate. |
+|  | `R18` | The CG2 GP-SANS beamline at the High Flux Isotope Reactor at ORNL is available with the stated neutron wavelength, beam, detector, and sample-to-detec | Small-angle neutron scattering (SANS) measurements were conducted at the CG2 GP-SANS beamline at the High Flux Isotope Reactor at Oak Ridge National L |
+| ★ | `R19` | A Porasil standard is available for absolute-intensity calibration of SANS measurements. | Absolute intensity was calibrated using a Porasil standard. |
+|  | `R20` | Quartz plates, an aluminum spacer, high-temperature sealant, Ti blocks, and a furnace are available for loading and heating SANS samples. | samples were loaded between quartz plates (Esco Optics, 1” diameter, 0.063” thickness) and separated by an aluminum spacer (McMaster Carr, 0.5” I.D.,  |
+
+**Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
+- `R07` — 记录写明了 `hydrogenation_reactor`
+- `R08` — 记录写明了 `catalyst_components`
+
+其余被必需要求依赖的：`R01`、`R02`、`R09`、`R15`、`R17`、`R19`
 
 | 问题 | 你的回答 |
 |---|---|

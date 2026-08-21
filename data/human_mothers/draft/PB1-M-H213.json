@@ -1,0 +1,384 @@
+{
+  "mother_id": "PB1-M-H213",
+  "family_id": "sequential_anionic_polymerization_selective_hydrogenation_micelle_scattering",
+  "sample_prefix": "PB1-GOAL-H213",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC11950850",
+    "title": "How Does the Rate of Chain Exchange Relate to Stress Relaxation in Triblock Copolymer Networks?",
+    "journal": "ACS central science",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC11950850",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare sequential triblock copolymer samples, selectively hydrogenate the polyisoprene block, formulate micelle solutions, and conduct stress-relaxation, SAXS, and time-resolved SANS measurements.",
+  "context": {
+    "domain": "Polymer synthesis, polymer solution preparation, rheology, and scattering characterization",
+    "known_hazards": [
+      "These reactions require the use of pyrophoric materials.",
+      "Adequate training and a thorough assessment of safety hazards and equipment were performed prior to conducting reactions.",
+      "The preparation of the catalyst required the use of pyrophoric materials and the reaction was run under high pressure hydrogen, which is highly flammable."
+    ]
+  },
+  "task_scope": {
+    "polymerization_sequence": "styrene, isoprene, and styrene",
+    "polymerization_solvent": "dry cyclohexane",
+    "polymerization_temperature": "40 °C",
+    "polymerization_atmosphere": "5 psi argon",
+    "styrene_initiator_solution": "sec-butyllithium, 1.4 M in hexanes",
+    "hydrogenation_temperature": "77 °C",
+    "hydrogenation_pressure": "500 psi H2",
+    "hydrogenation_duration": "20 h",
+    "hydrogenation_reactor": "1 L stainless steel Parr reactor",
+    "catalyst_components": {
+      "nickel_II_2_ethyl_hexanoate": "20 mL of 0.1 M in cyclohexane",
+      "triethylaluminum": "6 mL of 1 M in hexanes"
+    },
+    "polymer_solution_concentration": "20 wt% polymer in squalane",
+    "dilute_micelle_solution": "1 vol% polymer in squalane with a cosolvent of 95 vol% pentane and 5 vol% dichloromethane",
+    "stress_relaxation_anneal": "160 °C for 4 h under nitrogen gas",
+    "stress_relaxation_step_strain": "20%",
+    "stress_relaxation_recording_duration": "1 h",
+    "stress_relaxation_temperature_range": "40–160 °C",
+    "saxs_wavelengths": [
+      "1.54 Å",
+      "0.918 Å"
+    ],
+    "sans_wavelength": "4.75 Å",
+    "sans_measurement_duration": "2–3 h isothermally",
+    "sans_time_slice": "5 min"
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "An air-free environment is established for the reactions and catalyst preparation.",
+      "source_quote": "Care was taken to ensure that an air-free environment was maintained throughout the reaction",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "Adequate training and a thorough assessment of safety hazards and equipment are completed before reactions.",
+      "source_quote": "Adequate training and a thorough assessment of safety hazards and equipment were performed prior to conducting reactions.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R03",
+      "description": "Purified styrene or perdeuterated styrene-d8 is available after calcium hydride treatment, freeze–pump–thaw cycles, vacuum distillation, and treatment with butylethylmagnesium.",
+      "source_quote": "Styrene and perdeuterated styrene-d8 were purified by stirring for 12 h over calcium hydride, followed by freeze–pump–thaw cycles, vacuum distillation, and stirring twice over butylethylmagnesium at 40 °C for 1 h.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R04",
+      "description": "Purified isoprene is available after freeze–pump–thaw cycles, vacuum distillation, and treatment with n-butyl lithium in an ice bath.",
+      "source_quote": "Isoprene was purified through freeze–pump–thaw cycles, vacuum distillation, and stirring twice over n-butyl lithium in an ice bath for 30 min.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "A dry cyclohexane polymerization setup operating at 40 °C under 5 psi of argon is available.",
+      "source_quote": "The polymerizations were conducted in dry cyclohexane at 40 °C under 5 psi of argon.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R06",
+      "description": "A rubber septum, gastight syringe, and methanol sparged with argon are available for aliquot termination and characterization.",
+      "source_quote": "an aliquot of the reaction was taken through a rubber septum using a gastight syringe and terminated into methanol sparged with argon, for characterization.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R07",
+      "description": "A 1 L stainless steel Parr reactor equipped with a pressure relief valve is available for hydrogenation.",
+      "source_quote": "the reactor was equipped with a pressure relief valve to prevent overpressurization",
+      "applies_to": {
+        "hydrogenation_reactor": "1 L stainless steel Parr reactor"
+      }
+    },
+    {
+      "resource_id": "R08",
+      "description": "Nickel(II) 2-ethyl hexanoate in cyclohexane and triethylaluminum in hexanes are available for catalyst preparation in an ice water bath.",
+      "source_quote": "The catalyst was prepared by mixing 20 mL of 0.1 M nickel(II) 2-ethyl hexanoate in cyclohexane with 6 mL of 1 M triethylaluminum in hexanes in an ice water bath.",
+      "applies_to": {
+        "catalyst_components": {
+          "nickel_II_2_ethyl_hexanoate": "20 mL of 0.1 M in cyclohexane",
+          "triethylaluminum": "6 mL of 1 M in hexanes"
+        }
+      }
+    },
+    {
+      "resource_id": "R09",
+      "description": "Benzene, basic alumina, dry cyclohexane, a cannula-transfer setup, and argon are available for preparing and transferring the polymer solution to the Parr reactor.",
+      "source_quote": "Prior to hydrogenation, the polymer was dissolved in benzene, filtered through basic alumina, and freeze-dried. In an environment free of air and water, the polymer was redissolved in dry cyclohexane and cannula transferred into a 1 L stainless steel Parr reactor under 5 psi of argon.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "A 1H NMR spectroscopy capability is available to monitor saturation of the polyisoprene double bonds.",
+      "source_quote": "Saturation of the polyisoprene double bonds was monitored using 1H NMR spectroscopy.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "Squalane, benzene, pentane, and dichloromethane are available for the stated polymer and micelle solution preparations.",
+      "source_quote": "Triblock copolymers were dissolved at 1 vol% in benzene (a good solvent for both blocks) and freeze-dried. Micelle solutions were then formed using a cosolvent method, where polymers were dispersed in squalane and a cosolvent of 95 vol% pentane and 5 vol% dichloromethane",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "A nitrogen-gas annealing setup capable of 160 °C is available for stress-relaxation sample preparation.",
+      "source_quote": "samples were annealed under nitrogen gas at 160 °C for 4 h to promote micelle bridge formation.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "Dry ice/ethylene glycol and dry ice/acetone baths, together with dynamic vacuum, are available for the stated low-temperature cosolvent removal.",
+      "source_quote": "cosolvent solutions were placed in a dry ice/ethylene glycol bath (−10.5 °C) or dry ice/acetone bath (−77 °C) and the cosolvent was removed using dynamic vacuum.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "Dynamic light scattering on diluted solutions is available to confirm the micelle preparation outcome.",
+      "source_quote": "Dynamic light scattering (DLS) on diluted solutions was used to confirm that this preparation procedure did not induce significant bridge formation",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "An ARES-G2 rheometer with a 25 mm parallel plate geometry is available for stress-relaxation measurements.",
+      "source_quote": "Stress relaxation measurements were conducted on an ARES-G2 rheometer using a 25 mm parallel plate geometry",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "A lab-source Xenocs Ganesha instrument and Sector 11-BM of the NSLS-II are available for SAXS measurements.",
+      "source_quote": "Small-angle X-ray scattering (SAXS) measurements were conducted on a lab-source Xenocs Ganesha instrument and at Sector 11-BM of the National Synchrotron Light Source – II (NSLS-II) at Brookhaven National Laboratory (BNL).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R17",
+      "description": "Silver behenate is available for calibration of both SAXS instruments.",
+      "source_quote": "Both instruments were calibrated using silver behenate.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R18",
+      "description": "The CG2 GP-SANS beamline at the High Flux Isotope Reactor at ORNL is available with the stated neutron wavelength, beam, detector, and sample-to-detector configurations.",
+      "source_quote": "Small-angle neutron scattering (SANS) measurements were conducted at the CG2 GP-SANS beamline at the High Flux Isotope Reactor at Oak Ridge National Laboratory (ORNL). These experiments used λ = 4.75 Å, an 8 mm diameter beam, a sample-to-detector distance of 15 m, a 1 m2 area detector with 8 × 4 mm2 pixel resolution, and an off-center beamstop",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R19",
+      "description": "A Porasil standard is available for absolute-intensity calibration of SANS measurements.",
+      "source_quote": "Absolute intensity was calibrated using a Porasil standard.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R20",
+      "description": "Quartz plates, an aluminum spacer, high-temperature sealant, Ti blocks, and a furnace are available for loading and heating SANS samples.",
+      "source_quote": "samples were loaded between quartz plates (Esco Optics, 1” diameter, 0.063” thickness) and separated by an aluminum spacer (McMaster Carr, 0.5” I.D., 0.75” O.D., 0.032” thickness). Samples were sealed using a high-temperature sealant, and loaded into Ti blocks housed within a furnace.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "The reaction environment remains air-free throughout the reaction.",
+      "source_quote": "Care was taken to ensure that an air-free environment was maintained throughout the reaction"
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "All materials are appropriately quenched after use.",
+      "source_quote": "all materials were appropriately quenched after use"
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "Polymerizations are conducted in dry cyclohexane at 40 °C under 5 psi of argon.",
+      "source_quote": "The polymerizations were conducted in dry cyclohexane at 40 °C under 5 psi of argon."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "The sec-butyllithium initiator is mixed with cyclohexane for 1 h before purified styrene monomer is added.",
+      "source_quote": "The sec-butyllithium initiator (1.4 M in hexanes) was allowed to mix with cyclohexane for 1 h prior to addition of purified styrene monomer."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "The first styrene block reacts for more than 12 h, the isoprene block is stirred for 6 h, and the final styrene block reacts for at least 12 h.",
+      "source_quote": "After more than 12 h, an aliquot of the reaction was taken through a rubber septum using a gastight syringe and terminated into methanol sparged with argon, for characterization. The purified isoprene was then added to the reactor and stirred for 6 h. Finally, additional purified styrene monomer was added and allowed to react for at least 12 h."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "Selective hydrogenation is conducted at 77 °C and 500 psi H2 for 20 h.",
+      "source_quote": "The polyisoprene block was selectively hydrogenated using a nickel/aluminum catalyst at 77 °C and 500 psi H2 for 20 h."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "The polymer is redissolved and transferred under an environment free of air and water and under 5 psi of argon.",
+      "source_quote": "In an environment free of air and water, the polymer was redissolved in dry cyclohexane and cannula transferred into a 1 L stainless steel Parr reactor under 5 psi of argon."
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "The catalyst components are mixed in an ice water bath.",
+      "source_quote": "The catalyst was prepared by mixing 20 mL of 0.1 M nickel(II) 2-ethyl hexanoate in cyclohexane with 6 mL of 1 M triethylaluminum in hexanes in an ice water bath."
+    },
+    {
+      "constraint_id": "C09",
+      "statement": "The catalyst is deactivated by stirring with 8 wt% citric acid in distilled water for 24 h.",
+      "source_quote": "the catalyst was deactivated by stirring with 8 wt % citric acid in distilled water for 24 h"
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Solutions are prepared at 20 wt% polymer in squalane, except that TR-SANS dSEPdS polymer concentrations are calculated on a volume basis at 18 vol%.",
+      "source_quote": "All solutions were prepared to a concentration of 20 wt % polymer in squalane. For TR-SANS measurements, where dSEPdS polymers were used, concentrations were instead calculated on a volume basis (18 vol%)"
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Micelles are formed as a dilute 1 vol% solution using a cosolvent of 95 vol% pentane and 5 vol% dichloromethane.",
+      "source_quote": "a cosolvent of 95 vol% pentane and 5 vol% dichloromethane to form a dilute (1 vol%) solution"
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "Stress-relaxation measurements use a 20% step strain, record stress as a function of time for 1 h, operate under N2 gas flow, and allow 10 min equilibration at each new temperature.",
+      "source_quote": "A step strain of 20% was applied and the stress as a function of time was recorded for 1 h. All measurements were conducted under a N2 gas flow and allowed to equilibrate at each new temperature for 10 min prior to data collection."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "For TR-SANS, the first five minutes after loading are neglected for sample thermal equilibration.",
+      "source_quote": "After loading, the first five minutes of time was neglected to allow for sample thermal equilibration."
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "TR-SANS measurements are conducted isothermally for 2–3 h and data are time-sliced and averaged over every 5 min.",
+      "source_quote": "TR-SANS measurements were conducted isothermally for 2–3 h and data were time-sliced and averaged over every 5 min."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "environment",
+      "satisfaction_criteria": "The reaction and catalyst-preparation environments are maintained air-free, and the hydrogenation polymer solution is handled in an environment free of air and water.",
+      "resource_fact_ids": [
+        "R01",
+        "R02",
+        "R09"
+      ],
+      "source_quote": "Care was taken to ensure that an air-free environment was maintained throughout the reaction"
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "qualification",
+      "satisfaction_criteria": "Adequate training and a thorough assessment of safety hazards and equipment are documented before reactions are conducted.",
+      "resource_fact_ids": [
+        "R02"
+      ],
+      "source_quote": "Adequate training and a thorough assessment of safety hazards and equipment were performed prior to conducting reactions."
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "equipment",
+      "satisfaction_criteria": "The hydrogenation reactor is a 1 L stainless steel Parr reactor equipped with a pressure relief valve before hydrogenation is run.",
+      "resource_fact_ids": [
+        "R07"
+      ],
+      "source_quote": "the reactor was equipped with a pressure relief valve to prevent overpressurization"
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "process_condition",
+      "satisfaction_criteria": "The nickel/aluminum-catalyzed hydrogenation is run at 77 °C and 500 psi H2 for 20 h.",
+      "resource_fact_ids": [
+        "R07",
+        "R08"
+      ],
+      "source_quote": "The polyisoprene block was selectively hydrogenated using a nickel/aluminum catalyst at 77 °C and 500 psi H2 for 20 h."
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "equipment_and_condition",
+      "satisfaction_criteria": "Stress relaxation is performed on an ARES-G2 rheometer using a 25 mm parallel plate geometry, under N2 gas flow, with a 20% step strain and 1 h recording period.",
+      "resource_fact_ids": [
+        "R15"
+      ],
+      "source_quote": "Stress relaxation measurements were conducted on an ARES-G2 rheometer using a 25 mm parallel plate geometry"
+    },
+    {
+      "requirement_id": "Q06",
+      "requirement_type": "calibration",
+      "satisfaction_criteria": "The SAXS instruments are calibrated using silver behenate and SANS absolute intensity is calibrated using a Porasil standard.",
+      "resource_fact_ids": [
+        "R17",
+        "R19"
+      ],
+      "source_quote": "Both instruments were calibrated using silver behenate."
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Document training and the assessment of safety hazards and equipment. Prepare the stated purified monomers, dry solvents, air-free reaction environment, polymerization setup, hydrogenation reactor with pressure relief valve, catalyst materials, solution-preparation equipment, measurement instruments, calibration standards, and SANS sample-cell components.",
+    "execution": "Conduct the sequential styrene–isoprene–styrene polymerization in dry cyclohexane at 40 °C under 5 psi argon, perform selective hydrogenation at 77 °C and 500 psi H2 for 20 h, and prepare polymer and micelle solutions at the stated concentrations and solvent compositions.",
+    "monitoring": "Monitor polyisoprene double-bond saturation using 1H NMR spectroscopy, use DLS to assess bridge formation in diluted solutions, equilibrate rheology samples for 10 min at each new temperature, and collect and time-slice scattering data using the stated configurations and intervals.",
+    "stop": "Terminate polymerization with methanol, terminate aliquots into methanol sparged with argon, and deactivate the hydrogenation catalyst by stirring with 8 wt% citric acid in distilled water for 24 h.",
+    "closeout": "Precipitate and dry the polymer under vacuum, extract and filter the hydrogenation organic layer through basic alumina before methanol precipitation and vacuum drying, and appropriately quench all materials after use."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [],
+  "objective_invariants": [],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "reference_problems": []
+  },
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R07",
+        "shared_keys": [
+          "hydrogenation_reactor"
+        ]
+      },
+      {
+        "resource_id": "R08",
+        "shared_keys": [
+          "catalyst_components"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R07",
+      "R08",
+      "R09",
+      "R15",
+      "R17",
+      "R19"
+    ]
+  }
+}
