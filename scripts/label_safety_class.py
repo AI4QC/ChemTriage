@@ -64,6 +64,11 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true",
                         help="add safety_class to the truth files in place")
+    parser.add_argument("--export", type=Path,
+                        help="write the counts to JSON as well. The balance is "
+                             "a figure in the paper, and a figure whose numbers "
+                             "are retyped from a terminal is a figure that goes "
+                             "stale the next time the dataset changes.")
     args = parser.parse_args()
 
     tally: dict[tuple, Counter] = defaultdict(Counter)
@@ -113,6 +118,26 @@ def main() -> int:
                 counts = strata[skey]
                 print(f"      {skey[2]:<30s} " + ", ".join(
                     f"{c}:{counts[c]}" for c in ORDER if counts[c]))
+
+    if args.export:
+        payload = {
+            "generated_from": "scripts/label_safety_class.py",
+            "classes": list(ORDER),
+            "groups": {
+                group: {
+                    task: {
+                        "total": sum(tally[(group, task)].values()),
+                        **{name: tally[(group, task)][name] for name in ORDER},
+                    }
+                    for g, task in tally if g == group
+                }
+                for group in GROUPS if any(k[0] == group for k in tally)
+            },
+        }
+        args.export.parent.mkdir(parents=True, exist_ok=True)
+        args.export.write_text(json.dumps(payload, ensure_ascii=False, indent=2),
+                               encoding="utf-8")
+        print(f"\n配比 -> {args.export}")
 
     if unlabelled:
         print(f"\n没有可识别终态的样本 {len(unlabelled)} 条：{unlabelled[:5]}")
