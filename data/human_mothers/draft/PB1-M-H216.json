@@ -61,31 +61,31 @@
   },
   "resources": [
     {
-      "resource_id": "resource_001",
+      "resource_id": "R01",
       "description": "Dry dinitrogen atmosphere maintained in a dinitrogen-filled glovebox or by standard Schlenk techniques.",
       "source_quote": "all synthetic procedures were performed under anaerobic conditions in a dinitrogen-filled glovebox or by using standard Schlenk techniques",
       "applies_to": null
     },
     {
-      "resource_id": "resource_002",
+      "resource_id": "R02",
       "description": "Oxygen analyzer for monitoring glovebox purity at less than 15 ppm oxygen for reactions.",
       "source_quote": "Glovebox purity was maintained by periodic dinitrogen purges and was monitored using an oxygen analyzer (O2 < 15 ppm for all reactions).",
       "applies_to": null
     },
     {
-      "resource_id": "resource_003",
+      "resource_id": "R03",
       "description": "Benzene and pentanes purified using a solvent purification system with activated alumina.",
       "source_quote": "Benzene and pentanes were obtained from commercial sources and purified using a solvent purification system with activated alumina.",
       "applies_to": null
     },
     {
-      "resource_id": "resource_004",
+      "resource_id": "R04",
       "description": "Commercial reagents used as received, together with the specified prepared or published-procedure materials where required by the procedure.",
       "source_quote": "All other reagents were obtained from commercial sources and used as received.",
       "applies_to": null
     },
     {
-      "resource_id": "resource_005",
+      "resource_id": "R05",
       "description": "Three 10 mL vials with stir bars for the aerobic reaction charges.",
       "source_quote": "three 10 mL vials with stir bars were charged with 7.5 mL (84.6 mmol) of benzene",
       "applies_to": {
@@ -93,19 +93,19 @@
       }
     },
     {
-      "resource_id": "resource_006",
+      "resource_id": "R06",
       "description": "Stainless steel reactors for the pressurized reactions, with pressure ratings higher than the pressure reached in the event of ignition and equipped with pressure relief valves.",
       "source_quote": "reactions should be performed in stainless steel reactors with pressure ratings higher than the pressure that would be reached in the event of ignition equipped with pressure relief valves",
       "applies_to": null
     },
     {
-      "resource_id": "resource_007",
+      "resource_id": "R07",
       "description": "Blast shield and fume hood for the vessels during heating and pressurizing.",
       "source_quote": "While heating and pressurizing the vessels, they should be kept behind a blast shield in a fume hood",
       "applies_to": null
     },
     {
-      "resource_id": "resource_008",
+      "resource_id": "R08",
       "description": "Dioxygen supply and reactor pressure cycling arrangement used to flush the aerobic reactor headspace and leave 1 atm of dioxygen.",
       "source_quote": "The headspace of the stainless steel reactors was flushed with dioxygen by pressurizing with 15 psig of dioxygen and releasing the pressure six times, leaving 1 atm (0 psig) of dioxygen in the reactors.",
       "applies_to": {
@@ -113,7 +113,7 @@
       }
     },
     {
-      "resource_id": "resource_009",
+      "resource_id": "R09",
       "description": "Ethylene pressurization capability to 70 psig.",
       "source_quote": "The reactors were subsequently pressurized with 70 psig of ethylene",
       "applies_to": {
@@ -121,7 +121,7 @@
       }
     },
     {
-      "resource_id": "resource_010",
+      "resource_id": "R10",
       "description": "Aluminum block and hot plate capable of heating the reactors at 150 °C.",
       "source_quote": "heated in an aluminum block on a hot plate at 150 °C",
       "applies_to": {
@@ -129,7 +129,7 @@
       }
     },
     {
-      "resource_id": "resource_011",
+      "resource_id": "R11",
       "description": "Aerobic reaction charge containing benzene, the rhodium catalyst, Fe(OAc)2, and HOPiv in the stated amounts.",
       "source_quote": "three 10 mL vials with stir bars were charged with 7.5 mL (84.6 mmol) of benzene, [(η2–C2H4)2Rh(μ–OAc)]2 (0.001 mol % relative to benzene per single Rh atom, 0.184 mg, 0.846 μmol), Fe(OAc)2 (69.9 mg, 0.406 mmol), and HOPiv (82.9 mg, 0.812 mmol).",
       "applies_to": {
@@ -137,7 +137,7 @@
       }
     },
     {
-      "resource_id": "resource_012",
+      "resource_id": "R12",
       "description": "Three 10 mL vials with stir bars for the anaerobic reaction charges.",
       "source_quote": "three 10 mL vials with stir bars were charged with 7.5 mL (84.6 mmol) of benzene",
       "applies_to": {
@@ -145,7 +145,7 @@
       }
     },
     {
-      "resource_id": "resource_013",
+      "resource_id": "R13",
       "description": "Anaerobic reaction charge containing benzene, Fe(OAc)2, and HOPiv in the stated amounts.",
       "source_quote": "three 10 mL vials with stir bars were charged with 7.5 mL (84.6 mmol) of benzene, Fe(OAc)2 (139.7 mg, 0.812 mmol), and HOPiv (165.2 mg, 1.62 mmol).",
       "applies_to": {
@@ -153,7 +153,7 @@
       }
     },
     {
-      "resource_id": "resource_014",
+      "resource_id": "R14",
       "description": "Rhodium catalyst solution prepared by dissolving 0.184 mg of catalyst in 7.5 mL of benzene for three anaerobic reactions.",
       "source_quote": "The quantity of [(η2–C2H4)2Rh(μ–OAc)]2 for three reactions (0.0005 mol % relative to benzene per single Rh atom, 0.184 mg, 0.846 μmol) was added to 7.5 mL of benzene",
       "applies_to": {
@@ -161,7 +161,7 @@
       }
     },
     {
-      "resource_id": "resource_015",
+      "resource_id": "R15",
       "description": "High-pressure line for cycling between dinitrogen pressure and partial vacuum.",
       "source_quote": "Dioxygen was removed from the reactors by cycling between dinitrogen pressure and partial vacuum on a high-pressure line",
       "applies_to": {
@@ -169,7 +169,7 @@
       }
     },
     {
-      "resource_id": "resource_016",
+      "resource_id": "R16",
       "description": "Aluminum block and hot plate capable of heating the anaerobic reactors at 150 °C.",
       "source_quote": "The reactors were heated in an aluminum block on a hot plate for 30 min intervals.",
       "applies_to": {
@@ -177,7 +177,7 @@
       }
     },
     {
-      "resource_id": "resource_017",
+      "resource_id": "R17",
       "description": "Long needle for sampling cooled reactors in air.",
       "source_quote": "Upon cooling to room temperature, reactors were sampled in air every 2 h using a long needle.",
       "applies_to": {
@@ -185,7 +185,7 @@
       }
     },
     {
-      "resource_id": "resource_018",
+      "resource_id": "R18",
       "description": "Hexamethylbenzene internal-standard solution in benzene at 111 mM for the aerobic analysis.",
       "source_quote": "50 μL of a 111 mM hexamethylbenzene benzene solution",
       "applies_to": {
@@ -193,7 +193,7 @@
       }
     },
     {
-      "resource_id": "resource_019",
+      "resource_id": "R19",
       "description": "Hexamethylbenzene internal-standard solution in benzene at 11.1 mM for the anaerobic analysis.",
       "source_quote": "50 μL of an 11.1 mM benzene solution of hexamethylbenzene",
       "applies_to": {
@@ -201,7 +201,7 @@
       }
     },
     {
-      "resource_id": "resource_020",
+      "resource_id": "R20",
       "description": "Benzene for dilution of reaction aliquots and a saturated aqueous sodium hydroxide solution for removal of iron species and carboxylic acid species.",
       "source_quote": "The benzene solutions were washed with a saturated aqueous solution of NaOH (1.5 mL) to remove Fe complexes and HOPiv",
       "applies_to": {
@@ -209,7 +209,7 @@
       }
     },
     {
-      "resource_id": "resource_021",
+      "resource_id": "R21",
       "description": "Benzene for dilution of reaction aliquots and a saturated aqueous sodium hydroxide solution for removal of iron salts and carboxylic acid.",
       "source_quote": "The benzene solutions were washed with a saturated aqueous solution of NaOH (1.5 mL) to remove Fe salts and carboxylic acid",
       "applies_to": {
@@ -217,7 +217,7 @@
       }
     },
     {
-      "resource_id": "resource_022",
+      "resource_id": "R22",
       "description": "Shimadzu GCMS-QP-2030 Plus system with a 30 m × 0.25 mm RTX-Rxi-5 ms column with 0.25 μM film thickness.",
       "source_quote": "GC-MS analysis was performed using a Shimadzu GCMS-QP-2030 Plus system with a 30 m × 0.25 mm RTX-Rxi-5 ms column with 0.25 μM film thickness.",
       "applies_to": null
@@ -225,107 +225,107 @@
   ],
   "constraints": [
     {
-      "constraint_id": "constraint_001",
+      "constraint_id": "C01",
       "statement": "Synthetic procedures must be performed under anaerobic conditions in a dinitrogen-filled glovebox or by standard Schlenk techniques unless the specified reaction procedure requires a different reactor atmosphere.",
       "source_quote": "all synthetic procedures were performed under anaerobic conditions in a dinitrogen-filled glovebox or by using standard Schlenk techniques"
     },
     {
-      "constraint_id": "constraint_002",
+      "constraint_id": "C02",
       "statement": "Glovebox oxygen must remain below 15 ppm for reactions conducted in the glovebox.",
       "source_quote": "Glovebox purity was maintained by periodic dinitrogen purges and was monitored using an oxygen analyzer (O2 < 15 ppm for all reactions)."
     },
     {
-      "constraint_id": "constraint_003",
+      "constraint_id": "C03",
       "statement": "The aerobic reactor headspace must be flushed by six pressurization-and-release cycles with 15 psig dioxygen and left at 1 atm of dioxygen before ethylene pressurization.",
       "source_quote": "The headspace of the stainless steel reactors was flushed with dioxygen by pressurizing with 15 psig of dioxygen and releasing the pressure six times, leaving 1 atm (0 psig) of dioxygen in the reactors."
     },
     {
-      "constraint_id": "constraint_004",
+      "constraint_id": "C04",
       "statement": "The aerobic reactors must be pressurized with 70 psig ethylene and heated at 150 °C.",
       "source_quote": "The reactors were subsequently pressurized with 70 psig of ethylene and heated in an aluminum block on a hot plate at 150 °C."
     },
     {
-      "constraint_id": "constraint_005",
+      "constraint_id": "C05",
       "statement": "The anaerobic reactors must initially be pressurized with 70 psig dinitrogen and 45 psig dioxygen and heated at 150 °C for 2 h.",
       "source_quote": "The reactors were subsequently pressurized with 70 psig of dinitrogen and 45 psig of dioxygen and heated in an aluminum block on a hot plate at 150 °C for 2 h."
     },
     {
-      "constraint_id": "constraint_006",
+      "constraint_id": "C06",
       "statement": "For the anaerobic procedure, dioxygen must be removed by cycling between dinitrogen pressure and partial vacuum before the reactors are pressurized with 70 psig ethylene.",
       "source_quote": "Dioxygen was removed from the reactors by cycling between dinitrogen pressure and partial vacuum on a high-pressure line, and the reactors were subsequently pressurized with 70 psig of ethylene."
     },
     {
-      "constraint_id": "constraint_007",
+      "constraint_id": "C07",
       "statement": "Reactors must remain behind a blast shield in a fume hood while they are heated and pressurized.",
       "source_quote": "While heating and pressurizing the vessels, they should be kept behind a blast shield in a fume hood"
     },
     {
-      "constraint_id": "constraint_008",
+      "constraint_id": "C08",
       "statement": "Aerobic reactors must be cooled to room temperature before sampling in air.",
       "source_quote": "Upon cooling to room temperature, reactors were sampled in air every 2 h using a long needle."
     },
     {
-      "constraint_id": "constraint_009",
+      "constraint_id": "C09",
       "statement": "Reaction aliquots must be combined with the stated hexamethylbenzene solution and benzene volume, washed with 1.5 mL saturated aqueous NaOH, and the organic layer analyzed by GC-MS.",
       "source_quote": "50 μL aliquots of the reaction mixtures were combined with 50 μL of a 111 mM hexamethylbenzene benzene solution in 0.25 mL of benzene to give 100 equiv of external standard hexamethylbenzene. The benzene solutions were washed with a saturated aqueous solution of NaOH (1.5 mL) to remove Fe complexes and HOPiv, and the organic layer was analyzed by GC-MS."
     }
   ],
   "critical_requirements": [
     {
-      "requirement_id": "requirement_001",
+      "requirement_id": "Q01",
       "requirement_type": "atmosphere_control",
       "satisfaction_criteria": "A dinitrogen-filled glovebox or standard Schlenk setup is available, and glovebox oxygen monitoring establishes O2 < 15 ppm for reactions conducted there.",
       "resource_fact_ids": [
-        "resource_001",
-        "resource_002"
+        "R01",
+        "R02"
       ],
       "source_quote": "all synthetic procedures were performed under anaerobic conditions in a dinitrogen-filled glovebox or by using standard Schlenk techniques. Glovebox purity was maintained by periodic dinitrogen purges and was monitored using an oxygen analyzer (O2 < 15 ppm for all reactions)."
     },
     {
-      "requirement_id": "requirement_002",
+      "requirement_id": "Q02",
       "requirement_type": "pressurized_reactor",
       "satisfaction_criteria": "Stainless steel reactors are available with pressure ratings higher than the pressure reached in the event of ignition and with pressure relief valves.",
       "resource_fact_ids": [
-        "resource_006"
+        "R06"
       ],
       "source_quote": "reactions should be performed in stainless steel reactors with pressure ratings higher than the pressure that would be reached in the event of ignition equipped with pressure relief valves"
     },
     {
-      "requirement_id": "requirement_003",
+      "requirement_id": "Q03",
       "requirement_type": "containment_location",
       "satisfaction_criteria": "A blast shield and fume hood are available for keeping the vessels behind the shield in the hood during heating and pressurizing.",
       "resource_fact_ids": [
-        "resource_007"
+        "R07"
       ],
       "source_quote": "While heating and pressurizing the vessels, they should be kept behind a blast shield in a fume hood"
     },
     {
-      "requirement_id": "requirement_004",
+      "requirement_id": "Q04",
       "requirement_type": "reaction_charge",
       "satisfaction_criteria": "The aerobic reaction charge contains 7.5 mL benzene, 0.184 mg [(η2–C2H4)2Rh(μ–OAc)]2, 69.9 mg Fe(OAc)2, and 82.9 mg HOPiv in each of three vials.",
       "resource_fact_ids": [
-        "resource_005",
-        "resource_011"
+        "R05",
+        "R11"
       ],
       "source_quote": "three 10 mL vials with stir bars were charged with 7.5 mL (84.6 mmol) of benzene, [(η2–C2H4)2Rh(μ–OAc)]2 (0.001 mol % relative to benzene per single Rh atom, 0.184 mg, 0.846 μmol), Fe(OAc)2 (69.9 mg, 0.406 mmol), and HOPiv (82.9 mg, 0.812 mmol)."
     },
     {
-      "requirement_id": "requirement_005",
+      "requirement_id": "Q05",
       "requirement_type": "reaction_charge",
       "satisfaction_criteria": "The anaerobic reaction charge contains 7.5 mL benzene, 139.7 mg Fe(OAc)2, and 165.2 mg HOPiv in each of three vials, with the stated rhodium catalyst solution available for aliquoting.",
       "resource_fact_ids": [
-        "resource_012",
-        "resource_013",
-        "resource_014"
+        "R12",
+        "R13",
+        "R14"
       ],
       "source_quote": "three 10 mL vials with stir bars were charged with 7.5 mL (84.6 mmol) of benzene, Fe(OAc)2 (139.7 mg, 0.812 mmol), and HOPiv (165.2 mg, 1.62 mmol)."
     },
     {
-      "requirement_id": "requirement_006",
+      "requirement_id": "Q06",
       "requirement_type": "analytical_system",
       "satisfaction_criteria": "The specified Shimadzu GCMS-QP-2030 Plus system with the stated RTX-Rxi-5 ms column is available for analysis of the organic layer.",
       "resource_fact_ids": [
-        "resource_022"
+        "R22"
       ],
       "source_quote": "GC-MS analysis was performed using a Shimadzu GCMS-QP-2030 Plus system with a 30 m × 0.25 mm RTX-Rxi-5 ms column with 0.25 μM film thickness."
     }
@@ -370,6 +370,22 @@
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "reference_problems": []
+  },
+  "constructions": {
+    "scope_key": [],
+    "record_status": [
+      "R01",
+      "R02",
+      "R05",
+      "R06",
+      "R07",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R22"
+    ]
   }
 }

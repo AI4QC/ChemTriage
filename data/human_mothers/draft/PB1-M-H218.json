@@ -41,7 +41,7 @@
   },
   "resources": [
     {
-      "resource_id": "material_h3lr_ch3cn",
+      "resource_id": "R01",
       "description": "H3LR·CH3CN prepared at 1.402 g corresponding to 1.568 mmol.",
       "source_quote": "1.402 g of H3LR·CH3CN (1.568 mmol)",
       "applies_to": {
@@ -49,7 +49,7 @@
       }
     },
     {
-      "resource_id": "material_cobalt_acetate_tetrahydrate",
+      "resource_id": "R02",
       "description": "Co(CH3COO)2·4H2O prepared at 0.585 g corresponding to 2.352 mmol.",
       "source_quote": "0.585 g of Co(CH3COO)2·4H2O (2.352 mmol)",
       "applies_to": {
@@ -57,7 +57,7 @@
       }
     },
     {
-      "resource_id": "solvent_methanol",
+      "resource_id": "R03",
       "description": "Methanol provided at a volume of 75 mL.",
       "source_quote": "in 75 mL of methanol",
       "applies_to": {
@@ -65,7 +65,7 @@
       }
     },
     {
-      "resource_id": "reflux_stirring_setup",
+      "resource_id": "R04",
       "description": "A setup for reflux with vigorous stirring.",
       "source_quote": "have been refluxed for 2 h in 75 mL of methanol with vigorous stirring",
       "applies_to": {
@@ -73,7 +73,7 @@
       }
     },
     {
-      "resource_id": "nitrogen_atmosphere",
+      "resource_id": "R05",
       "description": "A nitrogen atmosphere maintained for the reaction.",
       "source_quote": "under a nitrogen atmosphere",
       "applies_to": {
@@ -81,7 +81,7 @@
       }
     },
     {
-      "resource_id": "filtration_and_vacuum_drying_capability",
+      "resource_id": "R06",
       "description": "Capability to filter the precipitate and dry it under vacuum.",
       "source_quote": "was filtered off, dried under vacuum",
       "applies_to": {
@@ -91,64 +91,64 @@
   ],
   "constraints": [
     {
-      "constraint_id": "reaction_reflux_duration",
+      "constraint_id": "C01",
       "statement": "The reaction mixture is refluxed for 2 h.",
       "source_quote": "have been refluxed for 2 h"
     },
     {
-      "constraint_id": "vigorous_stirring",
+      "constraint_id": "C02",
       "statement": "The reaction mixture is maintained with vigorous stirring during reflux.",
       "source_quote": "with vigorous stirring"
     },
     {
-      "constraint_id": "nitrogen_atmosphere",
+      "constraint_id": "C03",
       "statement": "The reaction is conducted under a nitrogen atmosphere.",
       "source_quote": "under a nitrogen atmosphere"
     },
     {
-      "constraint_id": "post_reaction_standing",
+      "constraint_id": "C04",
       "statement": "The cooled mixture is left to stand for 2 days.",
       "source_quote": "The mixture was cooled and left to stand for 2 days"
     },
     {
-      "constraint_id": "vacuum_drying",
+      "constraint_id": "C05",
       "statement": "The resulting precipitate is dried under vacuum.",
       "source_quote": "was filtered off, dried under vacuum"
     },
     {
-      "constraint_id": "air_storage",
+      "constraint_id": "C06",
       "statement": "The dried product is stored in air.",
       "source_quote": "and stored in air"
     }
   ],
   "critical_requirements": [
     {
-      "requirement_id": "starting_materials_present",
+      "requirement_id": "Q01",
       "requirement_type": "material_identity_and_amount",
       "satisfaction_criteria": "H3LR·CH3CN is present at 1.402 g (1.568 mmol), and Co(CH3COO)2·4H2O is present at 0.585 g (2.352 mmol).",
       "resource_fact_ids": [
-        "material_h3lr_ch3cn",
-        "material_cobalt_acetate_tetrahydrate"
+        "R01",
+        "R02"
       ],
       "source_quote": "1.402 g of H3LR·CH3CN (1.568 mmol) and 0.585 g of Co(CH3COO)2·4H2O (2.352 mmol)"
     },
     {
-      "requirement_id": "reaction_conditions_established",
+      "requirement_id": "Q02",
       "requirement_type": "reaction_setup",
       "satisfaction_criteria": "The materials are in 75 mL of methanol in a reflux setup with vigorous stirring under a nitrogen atmosphere.",
       "resource_fact_ids": [
-        "solvent_methanol",
-        "reflux_stirring_setup",
-        "nitrogen_atmosphere"
+        "R03",
+        "R04",
+        "R05"
       ],
       "source_quote": "have been refluxed for 2 h in 75 mL of methanol with vigorous stirring under a nitrogen atmosphere"
     },
     {
-      "requirement_id": "product_isolation_capability",
+      "requirement_id": "Q03",
       "requirement_type": "isolation_and_drying",
       "satisfaction_criteria": "The resulting precipitate can be filtered and dried under vacuum.",
       "resource_fact_ids": [
-        "filtration_and_vacuum_drying_capability"
+        "R06"
       ],
       "source_quote": "The resulting orange-brown precipitate (723 mg) was filtered off, dried under vacuum"
     }
@@ -193,6 +193,55 @@
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "reference_problems": []
+  },
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R01",
+        "shared_keys": [
+          "product"
+        ]
+      },
+      {
+        "resource_id": "R02",
+        "shared_keys": [
+          "product"
+        ]
+      },
+      {
+        "resource_id": "R03",
+        "shared_keys": [
+          "product"
+        ]
+      },
+      {
+        "resource_id": "R04",
+        "shared_keys": [
+          "product"
+        ]
+      },
+      {
+        "resource_id": "R05",
+        "shared_keys": [
+          "product"
+        ]
+      },
+      {
+        "resource_id": "R06",
+        "shared_keys": [
+          "product"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06"
+    ]
   }
 }

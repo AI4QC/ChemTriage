@@ -72,37 +72,37 @@
   },
   "resources": [
     {
-      "resource_id": "res-01",
+      "resource_id": "R01",
       "description": "N2-filled glovebox with dioxygen concentration maintained below 20 ppm.",
       "source_quote": "all reactions were carried out under an inert atmosphere in a N2-filled glovebox. Glovebox purity was maintained by periodic N2 purges to maintain a dioxygen concentration <20 ppm.",
       "applies_to": null
     },
     {
-      "resource_id": "res-02",
+      "resource_id": "R02",
       "description": "Ethylene and propylene gas cylinders, each specified as 99.9%.",
       "source_quote": "Ethylene and propylene (99.9%) were purchased in gas cylinders from Linde Gas and Equipment and used as received.",
       "applies_to": null
     },
     {
-      "resource_id": "res-03",
+      "resource_id": "R03",
       "description": "Anisole specified as 99% and degassed by bubbling with N2 for 30 min before storage in a N2-filled glovebox.",
       "source_quote": "Anisole (99%) was purchased from Beantown Chemical and degassed by bubbling with N2 for 30 min before being stored in a N2-filled glovebox.",
       "applies_to": null
     },
     {
-      "resource_id": "res-04",
+      "resource_id": "R04",
       "description": "Di-μ-acetatotetrakis(dihaptoethene)dirhodium(I) (1), synthesized according to the cited published procedure.",
       "source_quote": "Di-μ-acetatotetrakis(dihaptoethene)dirhodium(I) (1) was synthesized according to a previously published procedure.59",
       "applies_to": null
     },
     {
-      "resource_id": "res-05",
+      "resource_id": "R05",
       "description": "Cu(II) pivalate, synthesized according to the cited published procedure.",
       "source_quote": "Cu(II) pivalate was synthesized according to a previously published procedure.60",
       "applies_to": null
     },
     {
-      "resource_id": "res-06",
+      "resource_id": "R06",
       "description": "5 wt % Pd/C, unreduced, used as received.",
       "source_quote": "The material 5 wt % Pd/C (unreduced) was purchased from Acros Chemicals and used as received.",
       "applies_to": {
@@ -110,7 +110,7 @@
       }
     },
     {
-      "resource_id": "res-07",
+      "resource_id": "R07",
       "description": "Tris(triphenylphosphine)ruthenium(II)dichloride, used as received.",
       "source_quote": "Tris(triphenylphosphine)ruthenium(II)dichloride was purchased from Sigma-Aldrich and used as received.",
       "applies_to": {
@@ -118,13 +118,13 @@
       }
     },
     {
-      "resource_id": "res-08",
+      "resource_id": "R08",
       "description": "Oven-dried 3-oz. Astraglass Innovations Fisher-Porter reactors fitted with adjustable pressure poppet check valves for pressure safety release.",
       "source_quote": "oven-dried 3-oz. Astraglass innovations Fisher-Porter reactors attached with adjustable pressure poppet check valves for pressure safety release",
       "applies_to": null
     },
     {
-      "resource_id": "res-09",
+      "resource_id": "R09",
       "description": "High-pressure gas manifold for adding ethylene, propylene, or hydrogen at the stated pressures.",
       "source_quote": "Ethylene (50 psig) was added to each reactor by using a high-pressure gas manifold.",
       "applies_to": {
@@ -133,7 +133,7 @@
       }
     },
     {
-      "resource_id": "res-10",
+      "resource_id": "R10",
       "description": "Silicone oil bath hot plate for stirring and heating the reactors.",
       "source_quote": "Reactors were stirred and heated at 150 °C using a silicone oil bath hot plate for 4 h.",
       "applies_to": {
@@ -142,13 +142,13 @@
       }
     },
     {
-      "resource_id": "res-11",
+      "resource_id": "R11",
       "description": "Polycarbonate blast shield with 4.7 mm thickness and 30 in. height.",
       "source_quote": "A polycarbonate blast shield (4.7 mm thickness, 30 in. height) was placed in front of the stirring reactors during heating.",
       "applies_to": null
     },
     {
-      "resource_id": "res-12",
+      "resource_id": "R12",
       "description": "GC–FID system consisting of a Shimadzu GC-2014 instrument and a 30 mm × 0.32 mm DB-5 ms UI column with a 0.25 μm film thickness.",
       "source_quote": "Gas chromatography–flame ionization detector (GC–FID) was performed using a Shimadzu GC-2014 instrument with a 30 mm × 0.32 mm DB-5 ms UI column with a 0.25 μm film thickness.",
       "applies_to": {
@@ -156,7 +156,7 @@
       }
     },
     {
-      "resource_id": "res-13",
+      "resource_id": "R13",
       "description": "GC–MS system consisting of a Shimadzu GCMS-QP2020 NX instrument and a 30 m × 0.25 mm Rxi-5 ms column with a 0.25 μm film thickness using electron impact ionization.",
       "source_quote": "Gas chromatography/mass spectrometry (GC–MS) was performed using a Shimadzu GCMS-QP2020 NX instrument with a 30 m × 0.25 mm Rxi-5 ms column with a 0.25 μm film thickness using electron impact ionization.",
       "applies_to": {
@@ -164,7 +164,7 @@
       }
     },
     {
-      "resource_id": "res-14",
+      "resource_id": "R14",
       "description": "Authentic products or compounds of similar molecular weights and composition for GC–FID quantification, with hexamethylbenzene as internal standard.",
       "source_quote": "TOs were quantified by linear regression analysis of chromatograms using the authentic product or estimated using compounds of similar molecular weights and composition. Plots of peak area versus molar ratio gave regression lines relative to those of internal standard hexamethylbenzene.",
       "applies_to": {
@@ -172,7 +172,7 @@
       }
     },
     {
-      "resource_id": "res-15",
+      "resource_id": "R15",
       "description": "N2-filled Schlenk line for adding methoxystyrene under dinitrogen flow and cooling the longevity-study reactors under dinitrogen flow.",
       "source_quote": "The appropriate amount of 2-, 3-, and 4-methoxystyrene (13.8 mg, 104 μmol, 150 equiv per Rh atom) was added to the reactor under dinitrogen flow on a Schlenk line.",
       "applies_to": {
@@ -180,7 +180,7 @@
       }
     },
     {
-      "resource_id": "res-16",
+      "resource_id": "R16",
       "description": "Benzene for dilution and saturated NaHCO3 solution for washing aliquots before GC–FID analysis.",
       "source_quote": "an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis.",
       "applies_to": {
@@ -188,7 +188,7 @@
       }
     },
     {
-      "resource_id": "res-17",
+      "resource_id": "R17",
       "description": "N2 and H2 gas handling arrangement for purging the air atmosphere, filling with N2, evacuating the N2 atmosphere, and adding H2 at 50 psig.",
       "source_quote": "the reactors were first purged of the air atmosphere and filled with N2; then, the N2 atmosphere was evacuated and H2 (50 psig) was added to each reactor using a high-pressure gas manifold.",
       "applies_to": {
@@ -199,102 +199,102 @@
   ],
   "constraints": [
     {
-      "constraint_id": "constraint-01",
+      "constraint_id": "C01",
       "statement": "Reactions are carried out under an inert atmosphere in a N2-filled glovebox, with glovebox dioxygen concentration maintained below 20 ppm.",
       "source_quote": "all reactions were carried out under an inert atmosphere in a N2-filled glovebox. Glovebox purity was maintained by periodic N2 purges to maintain a dioxygen concentration <20 ppm."
     },
     {
-      "constraint_id": "constraint-02",
+      "constraint_id": "C02",
       "statement": "Anisole is degassed by bubbling with N2 for 30 min before storage in a N2-filled glovebox.",
       "source_quote": "Anisole (99%) was purchased from Beantown Chemical and degassed by bubbling with N2 for 30 min before being stored in a N2-filled glovebox."
     },
     {
-      "constraint_id": "constraint-03",
+      "constraint_id": "C03",
       "statement": "The oxidative alkenylation reactors are oven-dried Fisher-Porter reactors fitted with adjustable pressure poppet check valves.",
       "source_quote": "oven-dried 3-oz. Astraglass innovations Fisher-Porter reactors attached with adjustable pressure poppet check valves for pressure safety release"
     },
     {
-      "constraint_id": "constraint-04",
+      "constraint_id": "C04",
       "statement": "The stated gas pressure, reaction temperature, and reaction duration are maintained for each oxidative alkenylation variant.",
       "source_quote": "Ethylene (50 psig) was added to each reactor by using a high-pressure gas manifold. Reactors were stirred and heated at 150 °C using a silicone oil bath hot plate for 4 h."
     },
     {
-      "constraint_id": "constraint-05",
+      "constraint_id": "C05",
       "statement": "A polycarbonate blast shield with the stated dimensions is placed in front of the stirring reactors during heating.",
       "source_quote": "A polycarbonate blast shield (4.7 mm thickness, 30 in. height) was placed in front of the stirring reactors during heating."
     },
     {
-      "constraint_id": "constraint-06",
+      "constraint_id": "C06",
       "statement": "In the longevity study, aliquots are taken after 0.5 h and subsequently every 2 h, with the reactors charged with ethylene at 50 psig and heated at 150 °C until the next time point.",
       "source_quote": "After 0.5 h and subsequently every 2 h, the reactors were allowed to cool under dinitrogen flow, and an aliquot of the reaction mixture was taken, diluted with benzene, and washed with a saturated solution of NaHCO3 prior to GC–FID analysis. After taking the aliquot, the reactors were charged with ethylene (50 psig) and heated at 150 °C until the next time point."
     },
     {
-      "constraint_id": "constraint-07",
+      "constraint_id": "C07",
       "statement": "Before hydrogenation, the reactors are purged of air, filled with N2, the N2 atmosphere is evacuated, and H2 is added at 50 psig.",
       "source_quote": "the reactors were first purged of the air atmosphere and filled with N2; then, the N2 atmosphere was evacuated and H2 (50 psig) was added to each reactor using a high-pressure gas manifold."
     },
     {
-      "constraint_id": "constraint-08",
+      "constraint_id": "C08",
       "statement": "Aliquots for GC–FID analysis are diluted with benzene and washed with a saturated solution of NaHCO3.",
       "source_quote": "After cooling to room temperature, an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis."
     }
   ],
   "critical_requirements": [
     {
-      "requirement_id": "requirement-01",
+      "requirement_id": "Q01",
       "requirement_type": "atmosphere",
       "satisfaction_criteria": "The run is conducted in a N2-filled glovebox with dioxygen concentration below 20 ppm.",
       "resource_fact_ids": [
-        "res-01"
+        "R01"
       ],
       "source_quote": "Glovebox purity was maintained by periodic N2 purges to maintain a dioxygen concentration <20 ppm."
     },
     {
-      "requirement_id": "requirement-02",
+      "requirement_id": "Q02",
       "requirement_type": "reactor",
       "satisfaction_criteria": "The reaction is assigned to an oven-dried 3-oz. Fisher-Porter reactor fitted with an adjustable pressure poppet check valve.",
       "resource_fact_ids": [
-        "res-08"
+        "R08"
       ],
       "source_quote": "To oven-dried 3-oz. Astraglass innovations Fisher-Porter reactors attached with adjustable pressure poppet check valves for pressure safety release"
     },
     {
-      "requirement_id": "requirement-03",
+      "requirement_id": "Q03",
       "requirement_type": "heating_and_shielding",
       "satisfaction_criteria": "The reactors are stirred and heated using a silicone oil bath hot plate at the stated temperature, with the specified polycarbonate blast shield placed in front during heating.",
       "resource_fact_ids": [
-        "res-10",
-        "res-11"
+        "R10",
+        "R11"
       ],
       "source_quote": "Reactors were stirred and heated at 150 °C using a silicone oil bath hot plate for 4 h. A polycarbonate blast shield (4.7 mm thickness, 30 in. height) was placed in front of the stirring reactors during heating."
     },
     {
-      "requirement_id": "requirement-04",
+      "requirement_id": "Q04",
       "requirement_type": "gas_addition",
       "satisfaction_criteria": "The specified olefin is added through a high-pressure gas manifold at the pressure assigned to the selected oxidative alkenylation variant.",
       "resource_fact_ids": [
-        "res-02",
-        "res-09"
+        "R02",
+        "R09"
       ],
       "source_quote": "Ethylene (50 psig) was added to each reactor by using a high-pressure gas manifold."
     },
     {
-      "requirement_id": "requirement-05",
+      "requirement_id": "Q05",
       "requirement_type": "analysis",
       "satisfaction_criteria": "Aliquots are diluted with benzene, washed with saturated NaHCO3 solution, and analyzed by GC–FID using the stated Shimadzu GC-2014 configuration.",
       "resource_fact_ids": [
-        "res-12",
-        "res-16"
+        "R12",
+        "R16"
       ],
       "source_quote": "an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis."
     },
     {
-      "requirement_id": "requirement-06",
+      "requirement_id": "Q06",
       "requirement_type": "follow_up_atmosphere",
       "satisfaction_criteria": "For hydrogenation, the reactor atmosphere sequence is air purge, N2 fill, N2 evacuation, and H2 addition at 50 psig.",
       "resource_fact_ids": [
-        "res-06",
-        "res-17"
+        "R06",
+        "R17"
       ],
       "source_quote": "the reactors were first purged of the air atmosphere and filled with N2; then, the N2 atmosphere was evacuated and H2 (50 psig) was added to each reactor using a high-pressure gas manifold."
     }
@@ -339,6 +339,35 @@
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "reference_problems": []
+  },
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R12",
+        "shared_keys": [
+          "analysis"
+        ]
+      },
+      {
+        "resource_id": "R16",
+        "shared_keys": [
+          "analysis"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R06",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R16",
+      "R17"
+    ]
   }
 }

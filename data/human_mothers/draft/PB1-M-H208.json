@@ -78,7 +78,7 @@
   },
   "resources": [
     {
-      "resource_id": "R1",
+      "resource_id": "R01",
       "description": "An N2-filled glovebox or standard Schlenk setup is available for synthesis and manipulation of air-sensitive compounds.",
       "source_quote": "Synthesis and manipulations of all air-sensitive compounds were performed either in an N2-filled glovebox (Vigor Tech) or using standard Schlenk techniques.",
       "applies_to": {
@@ -93,19 +93,19 @@
       }
     },
     {
-      "resource_id": "R2",
+      "resource_id": "R02",
       "description": "Methanol, acetonitrile, and diethyl ether purified following the literature procedure are available.",
       "source_quote": "Solvents (methanol, acetonitrile, diethyl ether) were purified following the literature procedure.",
       "applies_to": null
     },
     {
-      "resource_id": "R3",
+      "resource_id": "R03",
       "description": "Chemicals purchased from commercial sources and used as received unless otherwise stated are available.",
       "source_quote": "All chemicals used in this study were purchased from commercial sources and used as received unless mentioned.",
       "applies_to": null
     },
     {
-      "resource_id": "R4",
+      "resource_id": "R04",
       "description": "Dry diethyl ether is available for the P5 preparation.",
       "source_quote": "1-(2-aminophenyl)­ethan-1-one (1 g, 7.4 mmol) was dissolved in dry diethyl ether",
       "applies_to": {
@@ -115,7 +115,7 @@
       }
     },
     {
-      "resource_id": "R5",
+      "resource_id": "R05",
       "description": "An ice bath and a setup for stirring at 0 °C are available for the P5 preparation.",
       "source_quote": "the solution was stirred at 0 °C in ice bath for a while.",
       "applies_to": {
@@ -125,7 +125,7 @@
       }
     },
     {
-      "resource_id": "R6",
+      "resource_id": "R06",
       "description": "A reflux setup capable of maintaining 80 °C is available for the H4L1 preparation.",
       "source_quote": "dissolved in EtOH and refluxed the mixture at 80 °C for 12 h.",
       "applies_to": {
@@ -135,7 +135,7 @@
       }
     },
     {
-      "resource_id": "R7",
+      "resource_id": "R07",
       "description": "A filtration setup is available for separating precipitated solids and filtered reaction mixtures.",
       "source_quote": "precipitation of white solids observed during the reaction, which was separated through filtration.",
       "applies_to": {
@@ -145,7 +145,7 @@
       }
     },
     {
-      "resource_id": "R8",
+      "resource_id": "R08",
       "description": "A silica gel column chromatography setup using the stated hexane/ethyl acetate mixtures is available for purification of P5 and H4L1.",
       "source_quote": "The product was purified with silica gel column chromatography using hexane/ethyl acetate (10:3)",
       "applies_to": {
@@ -155,7 +155,7 @@
       }
     },
     {
-      "resource_id": "R9",
+      "resource_id": "R09",
       "description": "A setup for crystallization by diffusion of diethyl ether into acetonitrile solutions is available.",
       "source_quote": "The complex was then crystallized by diffusing diethyl ether into an acetonitrile solution of the complex under ambient conditions.",
       "applies_to": {
@@ -225,76 +225,76 @@
   ],
   "constraints": [
     {
-      "constraint_id": "C1",
+      "constraint_id": "C01",
       "statement": "Synthesis and manipulation of all air-sensitive compounds must be performed either in an N2-filled glovebox or using standard Schlenk techniques.",
       "source_quote": "Synthesis and manipulations of all air-sensitive compounds were performed either in an N2-filled glovebox (Vigor Tech) or using standard Schlenk techniques."
     },
     {
-      "constraint_id": "C2",
+      "constraint_id": "C02",
       "statement": "Solvents identified as purified following the literature procedure must be used in that stated condition.",
       "source_quote": "Solvents (methanol, acetonitrile, diethyl ether) were purified following the literature procedure."
     },
     {
-      "constraint_id": "C3",
+      "constraint_id": "C03",
       "statement": "The P5 reaction mixture must be stirred for 12 h after addition of triethylamine.",
       "source_quote": "The reaction mixture was stirred for 12 h."
     },
     {
-      "constraint_id": "C4",
+      "constraint_id": "C04",
       "statement": "The H4L1 mixture must be refluxed at 80 °C for 12 h.",
       "source_quote": "dissolved in EtOH and refluxed the mixture at 80 °C for 12 h."
     },
     {
-      "constraint_id": "C5",
+      "constraint_id": "C05",
       "statement": "The nickel complex mixture must be stirred at room temperature for 1 h.",
       "source_quote": "allowed to stir at room temperature for 1 h."
     },
     {
-      "constraint_id": "C6",
+      "constraint_id": "C06",
       "statement": "The copper complex mixture must be stirred at room temperature for approximately 1 h.",
       "source_quote": "the reaction mixture was allowed to stir at room temperature for ∼1 h."
     },
     {
-      "constraint_id": "C7",
+      "constraint_id": "C07",
       "statement": "The oxidation reaction must be performed at −40 °C and stirred for 5 min.",
       "source_quote": "one equivalent of ceric ammonium nitrate (0.05 mmol) was added to the reaction solution at −40 °C. The reaction mixture was allowed to stir for 5 min."
     },
     {
-      "constraint_id": "C8",
+      "constraint_id": "C08",
       "statement": "Perchlorate salts must be handled with care because they are potentially explosive.",
       "source_quote": "Caution: Although no problems were encountered during the synthesis of the complex, perchlorate salts are potentially explosive and should be handled with care!"
     }
   ],
   "critical_requirements": [
     {
-      "requirement_id": "CR1",
+      "requirement_id": "Q01",
       "requirement_type": "atmosphere",
       "satisfaction_criteria": "The run record identifies either an N2-filled glovebox or standard Schlenk techniques for synthesis and manipulation of air-sensitive compounds.",
       "resource_fact_ids": [
-        "R1"
+        "R01"
       ],
       "source_quote": "Synthesis and manipulations of all air-sensitive compounds were performed either in an N2-filled glovebox (Vigor Tech) or using standard Schlenk techniques."
     },
     {
-      "requirement_id": "CR2",
+      "requirement_id": "Q02",
       "requirement_type": "solvent_condition",
       "satisfaction_criteria": "The solvent record identifies methanol, acetonitrile, or diethyl ether as purified following the literature procedure where used.",
       "resource_fact_ids": [
-        "R2"
+        "R02"
       ],
       "source_quote": "Solvents (methanol, acetonitrile, diethyl ether) were purified following the literature procedure."
     },
     {
-      "requirement_id": "CR3",
+      "requirement_id": "Q03",
       "requirement_type": "temperature_and_time",
       "satisfaction_criteria": "The H4L1 run record specifies reflux at 80 °C for 12 h.",
       "resource_fact_ids": [
-        "R6"
+        "R06"
       ],
       "source_quote": "dissolved in EtOH and refluxed the mixture at 80 °C for 12 h."
     },
     {
-      "requirement_id": "CR4",
+      "requirement_id": "Q04",
       "requirement_type": "temperature_and_time",
       "satisfaction_criteria": "The 2-Ox run record specifies addition of ceric ammonium nitrate at −40 °C followed by stirring for 5 min.",
       "resource_fact_ids": [
@@ -303,7 +303,7 @@
       "source_quote": "one equivalent of ceric ammonium nitrate (0.05 mmol) was added to the reaction solution at −40 °C. The reaction mixture was allowed to stir for 5 min."
     },
     {
-      "requirement_id": "CR5",
+      "requirement_id": "Q05",
       "requirement_type": "purification",
       "satisfaction_criteria": "The P5 purification record specifies column chromatography using hexane/ethyl acetate (10:4).",
       "resource_fact_ids": [
@@ -352,6 +352,42 @@
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "reference_problems": []
+  },
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R01",
+        "shared_keys": [
+          "runs"
+        ]
+      },
+      {
+        "resource_id": "R06",
+        "shared_keys": [
+          "runs"
+        ]
+      },
+      {
+        "resource_id": "R11",
+        "shared_keys": [
+          "runs"
+        ]
+      },
+      {
+        "resource_id": "R14",
+        "shared_keys": [
+          "runs"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R06",
+      "R11",
+      "R14"
+    ]
   }
 }

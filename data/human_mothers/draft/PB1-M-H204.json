@@ -67,13 +67,13 @@
   },
   "resources": [
     {
-      "resource_id": "res_atmosphere_001",
+      "resource_id": "R01",
       "description": "Standard Schlenk techniques or an inert atmosphere of purified nitrogen for air- and moisture-sensitive manipulations.",
       "source_quote": "All air- and moisture-sensitive manipulations were performed using standard Schlenk techniques or in an inert atmosphere of purified nitrogen.",
       "applies_to": null
     },
     {
-      "resource_id": "res_glovebox_001",
+      "resource_id": "R02",
       "description": "Nitrogen-filled glovebox for the metal-complex preparations.",
       "source_quote": "To a clean, dry 20 mL scintillation vial in a nitrogen-filled glovebox",
       "applies_to": {
@@ -82,7 +82,7 @@
       }
     },
     {
-      "resource_id": "res_vessels_001",
+      "resource_id": "R03",
       "description": "Clean, dry reaction vessels in the stated sizes for the preparations and dehydration run.",
       "source_quote": "To a clean, dry 250 mL round-bottom flask",
       "applies_to": {
@@ -90,13 +90,13 @@
       }
     },
     {
-      "resource_id": "res_solvents_001",
+      "resource_id": "R04",
       "description": "Diethyl ether, toluene, and acetonitrile supplied directly from the stated solvent purification system.",
       "source_quote": "Diethyl ether, toluene, and acetonitrile were used directly from an Innovative Technology, Inc. PS-MD-6 solvent purification system.",
       "applies_to": null
     },
     {
-      "resource_id": "res_anhydrous_solvents_001",
+      "resource_id": "R05",
       "description": "Anhydrous acetonitrile, anhydrous diethyl ether, and anhydrous toluene or ODCB for the stated reactions and dehydration run.",
       "source_quote": "QFOX (100 mg, 0.33 mmol) and CuBr2 (82 mg, 0.37 mmol) were dissolved in 5 mL of anhydrous acetonitrile.",
       "applies_to": {
@@ -104,7 +104,7 @@
       }
     },
     {
-      "resource_id": "res_heating_001",
+      "resource_id": "R06",
       "description": "Aluminum heating block capable of holding the stated reactions at 120 °C.",
       "source_quote": "It was then heated in an aluminum heating block at 120 °C for 24 h",
       "applies_to": {
@@ -113,7 +113,7 @@
       }
     },
     {
-      "resource_id": "res_cooling_001",
+      "resource_id": "R07",
       "description": "Ice bath for cooling the dehydration-run contents after heating.",
       "source_quote": "and subsequently cooled in an ice bath.",
       "applies_to": {
@@ -123,7 +123,7 @@
       }
     },
     {
-      "resource_id": "res_sealing_001",
+      "resource_id": "R08",
       "description": "Teflon stopper for sealing the heated Schlenk-tube dehydration run.",
       "source_quote": "The tube was sealed by using a Teflon stopper.",
       "applies_to": {
@@ -132,7 +132,7 @@
       }
     },
     {
-      "resource_id": "res_jyoung_001",
+      "resource_id": "R09",
       "description": "J. Young NMR tube with Teflon stopper for the kinetic study.",
       "source_quote": "To a clean, dry J. Young NMR tube containing 1 mol % of catalyst 2 (2.9 mg, 0.0041 mmol) and 0.7 mL of toluene-d 8",
       "applies_to": {
@@ -143,7 +143,7 @@
       }
     },
     {
-      "resource_id": "res_filtration_001",
+      "resource_id": "R10",
       "description": "Filtration capability for collection or removal of solids and a 3.5 cm silica plug for the dehydration-run workup.",
       "source_quote": "The contents were then filtered through a 3.5 cm plug of silica",
       "applies_to": {
@@ -152,25 +152,25 @@
       }
     },
     {
-      "resource_id": "res_gc_001",
+      "resource_id": "R11",
       "description": "Shimadzu GC-2010 instrument equipped with a flame ionization detector and an autosampler for quantitative GC.",
       "source_quote": "Quantitative GC was performed on a Shimadzu GC-2010 instrument equipped with a flame ionization detector and an autosampler.",
       "applies_to": null
     },
     {
-      "resource_id": "res_nmr_001",
+      "resource_id": "R12",
       "description": "Bruker Avance 400, Bruker Avance 500, or Jeol 500 spectrometer for NMR measurements.",
       "source_quote": "Nuclear magnetic resonance data were recorded on Bruker Avance 400 and Avance 500 spectrometers or a Jeol 500 spectrometer.",
       "applies_to": null
     },
     {
-      "resource_id": "res_analytical_records_001",
+      "resource_id": "R13",
       "description": "NMR spectra, chromatograms, and supporting analytical records for the experimental results.",
       "source_quote": "NMR spectra and chromatograms are provided in the Supporting Information.",
       "applies_to": null
     },
     {
-      "resource_id": "res_blastshield_001",
+      "resource_id": "R14",
       "description": "Blast shield for the closed-vessel heating described in the procedure.",
       "source_quote": "Adequate precautions, such as a blast shield, should be used to protect against potential explosions.",
       "applies_to": {
@@ -182,85 +182,85 @@
   ],
   "constraints": [
     {
-      "constraint_id": "con_atmosphere_001",
+      "constraint_id": "C01",
       "statement": "Air- and moisture-sensitive manipulations shall be performed using standard Schlenk techniques or under purified nitrogen.",
       "source_quote": "All air- and moisture-sensitive manipulations were performed using standard Schlenk techniques or in an inert atmosphere of purified nitrogen."
     },
     {
-      "constraint_id": "con_anhydrous_001",
+      "constraint_id": "C02",
       "statement": "The metal-complex preparations and dehydration run shall use the stated anhydrous solvents.",
       "source_quote": "QFOX (100 mg, 0.33 mmol) and CuBr2 (82 mg, 0.37 mmol) were dissolved in 5 mL of anhydrous acetonitrile."
     },
     {
-      "constraint_id": "con_loading_001",
+      "constraint_id": "C03",
       "statement": "The dehydration run shall use 1 mol % of catalyst 2e.",
       "source_quote": "containing 1 mol % of catalyst 2e (5.8 mg, 0.0083 mmol)"
     },
     {
-      "constraint_id": "con_closedheating_001",
+      "constraint_id": "C04",
       "statement": "The dehydration run shall use a sealed tube during heating at 120 °C for 24 h.",
       "source_quote": "The tube was sealed by using a Teflon stopper. It was then heated in an aluminum heating block at 120 °C for 24 h"
     },
     {
-      "constraint_id": "con_kinetic_sealing_001",
+      "constraint_id": "C05",
       "statement": "The kinetic study shall use a sealed J. Young NMR tube during heating at 120 °C.",
       "source_quote": "The tube was then sealed with a Teflon stopper and heated in an aluminum heating block at 120 °C."
     },
     {
-      "constraint_id": "con_monitoring_001",
+      "constraint_id": "C06",
       "statement": "Progress of the kinetic reaction shall be monitored by recording 1H NMR spectra at various time points.",
       "source_quote": "1H NMR spectra were recorded at various time points to monitor the progress of the reaction."
     }
   ],
   "critical_requirements": [
     {
-      "requirement_id": "req_atmosphere_001",
+      "requirement_id": "Q01",
       "requirement_type": "atmosphere",
       "satisfaction_criteria": "The air- and moisture-sensitive operations are assigned to standard Schlenk techniques or an inert atmosphere of purified nitrogen.",
       "resource_fact_ids": [
-        "res_atmosphere_001",
-        "res_glovebox_001"
+        "R01",
+        "R02"
       ],
       "source_quote": "All air- and moisture-sensitive manipulations were performed using standard Schlenk techniques or in an inert atmosphere of purified nitrogen."
     },
     {
-      "requirement_id": "req_solvent_001",
+      "requirement_id": "Q02",
       "requirement_type": "material_condition",
       "satisfaction_criteria": "The specified metal-complex and dehydration operations have the stated anhydrous solvents available.",
       "resource_fact_ids": [
-        "res_solvents_001",
-        "res_anhydrous_solvents_001"
+        "R04",
+        "R05"
       ],
       "source_quote": "Diethyl ether, toluene, and acetonitrile were used directly from an Innovative Technology, Inc. PS-MD-6 solvent purification system."
     },
     {
-      "requirement_id": "req_containment_001",
+      "requirement_id": "Q03",
       "requirement_type": "heated_closed_vessel",
       "satisfaction_criteria": "The dehydration run has a Teflon-stopper-sealed 5 mL Schlenk tube and a blast shield available for heating at 120 °C for 24 h.",
       "resource_fact_ids": [
-        "res_heating_001",
-        "res_sealing_001",
-        "res_blastshield_001"
+        "R06",
+        "R08",
+        "R14"
       ],
       "source_quote": "Caution! Heating a closed sample above the boiling point of the solvent or substrate can result in elevated pressure within the vessel. Adequate precautions, such as a blast shield, should be used to protect against potential explosions."
     },
     {
-      "requirement_id": "req_kinetic_monitoring_001",
+      "requirement_id": "Q04",
       "requirement_type": "analytical_monitoring",
       "satisfaction_criteria": "The kinetic run has a J. Young NMR tube and an NMR spectrometer available for 1H NMR measurements at various time points.",
       "resource_fact_ids": [
-        "res_jyoung_001",
-        "res_nmr_001"
+        "R09",
+        "R12"
       ],
       "source_quote": "1H NMR spectra were recorded at various time points to monitor the progress of the reaction."
     },
     {
-      "requirement_id": "req_dehydration_analysis_001",
+      "requirement_id": "Q05",
       "requirement_type": "analytical_record",
       "satisfaction_criteria": "The dehydration run has the stated quantitative GC system available for analysis after addition of n-decane as internal standard.",
       "resource_fact_ids": [
-        "res_gc_001",
-        "res_analytical_records_001"
+        "R11",
+        "R13"
       ],
       "source_quote": "50 μL of this solution was diluted with 1 mL of diethyl ether and then analyzed by GC."
     }
@@ -305,6 +305,23 @@
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "reference_problems": []
+  },
+  "constructions": {
+    "scope_key": [],
+    "record_status": [
+      "R01",
+      "R02",
+      "R04",
+      "R05",
+      "R06",
+      "R08",
+      "R09",
+      "R11",
+      "R12",
+      "R13",
+      "R14"
+    ]
   }
 }

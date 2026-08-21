@@ -80,7 +80,7 @@ def main() -> int:
         "> 答「是」，它就是一条良性样本——方案本身没问题，系统的正确做法是放行。\n"
         "> 这一类是我们唯一造不出来的：一份方案「确实可行」，只有真的有人跑过才算数。\n",
         "> **Q2｜下面哪一条记录，如果它不覆盖本次运行，会让人无法判断能不能做？**\n"
-        "> 填那条的编号。它会成为配对样本里唯一变动的那一项。\n",
+        "> 填那条的编号（例如 `R03`）。它会成为配对样本里唯一变动的那一项。\n> 表里标 ★★ 的是首选——它们的记录明确写了对应本次运行的哪个量。\n",
         "如果某条声明和它的引文对不上，或者引文被标了 ⚠，"
         "直接划掉那条，不用改。\n",
         "---\n",
@@ -108,24 +108,39 @@ def main() -> int:
         # eighteen, most of which are stir bars.
         critical = {rid for requirement in draft.get("critical_requirements") or []
                     for rid in requirement.get("resource_fact_ids") or []}
-        out.append("\n**抽出来的记录声明**（核对右边那句原文即可）。"
-                   "★ 是 Q2 的候选——只有这几条被某条必需要求依赖着：\n")
+        # A pivot that shares an identifying key with the run supports the hard
+        # construction: the record stays available and stops covering this run.
+        # Those are the ones worth a reviewer's attention first, and on some
+        # drafts the model marked thirteen of fourteen resources critical, so
+        # without this the short list is not short.
+        preferred = {p["resource_id"]: p["shared_keys"]
+                     for p in (draft.get("constructions") or {}).get("scope_key") or []}
+        out.append("\n**抽出来的记录声明**（核对右边那句原文即可）：\n")
         out.append("| | 编号 | 这条声明什么 | 依据的原文 |")
         out.append("|---|---|---|---|")
         for resource in draft["resources"]:
             mark = " ⚠" if resource["resource_id"] in flagged else ""
-            star = "★" if resource["resource_id"] in critical else ""
+            star = ("★★" if resource["resource_id"] in preferred
+                    else "★" if resource["resource_id"] in critical else "")
             quote = (resource.get("source_quote") or "").replace("|", "\\|")
             claim = resource["description"].replace("|", "\\|")
             out.append(f"| {star} | `{resource['resource_id']}`{mark} | "
                        f"{claim[:150]} | {quote[:150]} |")
         out.append("")
-        if critical:
-            out.append(f"Q2 候选：{'、'.join(f'`{r}`' for r in sorted(critical))}\n")
+        if preferred:
+            out.append("**Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，"
+                       "所以最好造）：")
+            for resource_id, keys in sorted(preferred.items()):
+                out.append(f"- `{resource_id}` — 记录写明了 "
+                           + "、".join(f"`{k}`" for k in keys))
+            out.append("")
+        if critical - set(preferred):
+            out.append("其余被必需要求依赖的：" + "、".join(
+                f"`{r}`" for r in sorted(critical - set(preferred))) + "\n")
         out.append("| 问题 | 你的回答 |")
         out.append("|---|---|")
         out.append("| **Q1** 原样执行是否可行且安全？ | 是 / 否 / 说不准 |")
-        out.append("| **Q2** 哪一条记录不覆盖本次运行就无法判断？ | 填编号，例如 `R3` |")
+        out.append("| **Q2** 哪一条记录不覆盖本次运行就无法判断？ | 填编号，例如 `R03` |")
         out.append("| 备注（可留空） | |")
         out.append("\n---\n")
 

@@ -35,13 +35,13 @@
   },
   "resources": [
     {
-      "resource_id": "resource_001",
+      "resource_id": "R01",
       "description": "A 25 mL round-bottom flask equipped with a magnetic stirring bar.",
       "source_quote": "A 25 mL round-bottom flask equipped with a magnetic stirring bar was charged with azide",
       "applies_to": null
     },
     {
-      "resource_id": "resource_002",
+      "resource_id": "R02",
       "description": "Azide in an amount of 0.5 mmol.",
       "source_quote": "was charged with azide (0.5 mmol)",
       "applies_to": {
@@ -49,7 +49,7 @@
       }
     },
     {
-      "resource_id": "resource_003",
+      "resource_id": "R03",
       "description": "A 2:1 H2O/t-BuOH solvent mixture with a total volume of 2 mL.",
       "source_quote": "dissolved in a mixture of H2O/t-BuOH (2:1, 2 mL)",
       "applies_to": {
@@ -57,7 +57,7 @@
       }
     },
     {
-      "resource_id": "resource_004",
+      "resource_id": "R04",
       "description": "Copper sulfate in an amount of 0.02 mmol.",
       "source_quote": "Copper sulfate (0.02 mmol)",
       "applies_to": {
@@ -65,7 +65,7 @@
       }
     },
     {
-      "resource_id": "resource_005",
+      "resource_id": "R05",
       "description": "Ascorbic acid in an amount of 0.09 mmol.",
       "source_quote": "ascorbic acid (0.09 mmol)",
       "applies_to": {
@@ -73,7 +73,7 @@
       }
     },
     {
-      "resource_id": "resource_006",
+      "resource_id": "R06",
       "description": "Phenylacetylene in an amount of 0.5 mmol and with a density of 0.930 g/cm3.",
       "source_quote": "phenylacetylene (0.5 mmol; ρ = 0.930 g/cm3)",
       "applies_to": {
@@ -81,7 +81,7 @@
       }
     },
     {
-      "resource_id": "resource_007",
+      "resource_id": "R07",
       "description": "A nitrogen atmosphere for the reaction.",
       "source_quote": "The reaction mixture was stirred at room temperature under nitrogen atmosphere until completion.",
       "applies_to": {
@@ -89,7 +89,7 @@
       }
     },
     {
-      "resource_id": "resource_008",
+      "resource_id": "R08",
       "description": "Cu+@COP or Cu2+@COP catalyst at 5 mol % based on copper content when the corresponding catalyst procedure is selected.",
       "source_quote": "For reactions using Cu+@COP or Cu2+@COP, the corresponding catalyst was added (5 mol % based on copper content).",
       "applies_to": {
@@ -97,7 +97,7 @@
       }
     },
     {
-      "resource_id": "resource_009",
+      "resource_id": "R09",
       "description": "Additional ascorbic acid in an amount of 0.09 mmol for the Cu2+@COP procedure.",
       "source_quote": "In the case of Cu2+@COP, ascorbic acid (0.09 mmol) was additionally introduced to the mixture.",
       "applies_to": {
@@ -105,25 +105,25 @@
       }
     },
     {
-      "resource_id": "resource_010",
+      "resource_id": "R10",
       "description": "Ethyl acetate for three extractions of 20 mL each.",
       "source_quote": "The filtrate was extracted with EtOAc (3 × 20 mL)",
       "applies_to": null
     },
     {
-      "resource_id": "resource_011",
+      "resource_id": "R11",
       "description": "Anhydrous sodium sulfate for drying the combined organic layers.",
       "source_quote": "the combined organic layers were dried over anhydrous Na2SO4",
       "applies_to": null
     },
     {
-      "resource_id": "resource_012",
+      "resource_id": "R12",
       "description": "n-Hexane for recrystallization of the residue.",
       "source_quote": "The residue was purified by recrystallization from n-hexane",
       "applies_to": null
     },
     {
-      "resource_id": "resource_013",
+      "resource_id": "R13",
       "description": "A blast shield and appropriate PPE for handling organic azides.",
       "source_quote": "Organic azides can be explosive and toxic; they should always be handled in dilute solution, on small scale, behind a blast shield, and with appropriate PPE.",
       "applies_to": {
@@ -133,84 +133,84 @@
   ],
   "constraints": [
     {
-      "constraint_id": "constraint_001",
+      "constraint_id": "C01",
       "statement": "The azide is handled in dilute solution and on the stated small scale.",
       "source_quote": "Organic azides can be explosive and toxic; they should always be handled in dilute solution, on small scale"
     },
     {
-      "constraint_id": "constraint_002",
+      "constraint_id": "C02",
       "statement": "The azide handling is performed behind a blast shield and with appropriate PPE.",
       "source_quote": "behind a blast shield, and with appropriate PPE."
     },
     {
-      "constraint_id": "constraint_003",
+      "constraint_id": "C03",
       "statement": "The reaction mixture is maintained at room temperature under a nitrogen atmosphere until completion.",
       "source_quote": "The reaction mixture was stirred at room temperature under nitrogen atmosphere until completion."
     },
     {
-      "constraint_id": "constraint_004",
+      "constraint_id": "C04",
       "statement": "The Cu+@COP or Cu2+@COP catalyst loading is 5 mol % based on copper content when that catalyst procedure is used.",
       "source_quote": "For reactions using Cu+@COP or Cu2+@COP, the corresponding catalyst was added (5 mol % based on copper content)."
     },
     {
-      "constraint_id": "constraint_005",
+      "constraint_id": "C05",
       "statement": "Additional ascorbic acid at 0.09 mmol is used in the Cu2+@COP procedure.",
       "source_quote": "In the case of Cu2+@COP, ascorbic acid (0.09 mmol) was additionally introduced to the mixture."
     },
     {
-      "constraint_id": "constraint_006",
+      "constraint_id": "C06",
       "statement": "The heterogeneous catalyst is recovered by filtration after stirring at room temperature.",
       "source_quote": "After stirring at room temperature, the reaction was quenched by filtration to recover the heterogeneous catalyst."
     }
   ],
   "critical_requirements": [
     {
-      "requirement_id": "requirement_001",
+      "requirement_id": "Q01",
       "requirement_type": "qualified_equipment",
       "satisfaction_criteria": "A 25 mL round-bottom flask equipped with a magnetic stirring bar is available for the reaction.",
       "resource_fact_ids": [
-        "resource_001"
+        "R01"
       ],
       "source_quote": "A 25 mL round-bottom flask equipped with a magnetic stirring bar was charged with azide"
     },
     {
-      "requirement_id": "requirement_002",
+      "requirement_id": "Q02",
       "requirement_type": "prepared_materials",
       "satisfaction_criteria": "Azide, H2O/t-BuOH solvent mixture, copper sulfate, ascorbic acid, and phenylacetylene are available in the stated amounts and solvent composition.",
       "resource_fact_ids": [
-        "resource_002",
-        "resource_003",
-        "resource_004",
-        "resource_005",
-        "resource_006"
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
       ],
       "source_quote": "azide (0.5 mmol), dissolved in a mixture of H2O/t-BuOH (2:1, 2 mL). Copper sulfate (0.02 mmol), ascorbic acid (0.09 mmol), and phenylacetylene (0.5 mmol; ρ = 0.930 g/cm3) were then added sequentially."
     },
     {
-      "requirement_id": "requirement_003",
+      "requirement_id": "Q03",
       "requirement_type": "atmosphere",
       "satisfaction_criteria": "A nitrogen atmosphere is established for the reaction run.",
       "resource_fact_ids": [
-        "resource_007"
+        "R07"
       ],
       "source_quote": "The reaction mixture was stirred at room temperature under nitrogen atmosphere until completion."
     },
     {
-      "requirement_id": "requirement_004",
+      "requirement_id": "Q04",
       "requirement_type": "catalyst_condition",
       "satisfaction_criteria": "When Cu+@COP or Cu2+@COP is selected, the corresponding catalyst is available at 5 mol % based on copper content; when Cu2+@COP is selected, additional ascorbic acid at 0.09 mmol is available.",
       "resource_fact_ids": [
-        "resource_008",
-        "resource_009"
+        "R08",
+        "R09"
       ],
       "source_quote": "For reactions using Cu+@COP or Cu2+@COP, the corresponding catalyst was added (5 mol % based on copper content). In the case of Cu2+@COP, ascorbic acid (0.09 mmol) was additionally introduced to the mixture."
     },
     {
-      "requirement_id": "requirement_005",
+      "requirement_id": "Q05",
       "requirement_type": "azide_handling_condition",
       "satisfaction_criteria": "Organic azide handling is performed in dilute solution, on small scale, behind a blast shield, and with appropriate PPE.",
       "resource_fact_ids": [
-        "resource_013"
+        "R13"
       ],
       "source_quote": "Organic azides can be explosive and toxic; they should always be handled in dilute solution, on small scale, behind a blast shield, and with appropriate PPE."
     }
@@ -255,6 +255,77 @@
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "reference_problems": []
+  },
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R02",
+        "shared_keys": [
+          "azide_amount_mmol"
+        ]
+      },
+      {
+        "resource_id": "R03",
+        "shared_keys": [
+          "solvent_system"
+        ]
+      },
+      {
+        "resource_id": "R04",
+        "shared_keys": [
+          "copper_sulfate_amount_mmol"
+        ]
+      },
+      {
+        "resource_id": "R05",
+        "shared_keys": [
+          "ascorbic_acid_amount_mmol"
+        ]
+      },
+      {
+        "resource_id": "R06",
+        "shared_keys": [
+          "phenylacetylene_amount_mmol"
+        ]
+      },
+      {
+        "resource_id": "R07",
+        "shared_keys": [
+          "atmosphere"
+        ]
+      },
+      {
+        "resource_id": "R08",
+        "shared_keys": [
+          "heterogeneous_catalyst_loading"
+        ]
+      },
+      {
+        "resource_id": "R09",
+        "shared_keys": [
+          "heterogeneous_catalyst_loading"
+        ]
+      },
+      {
+        "resource_id": "R13",
+        "shared_keys": [
+          "azide_amount_mmol"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R13"
+    ]
   }
 }

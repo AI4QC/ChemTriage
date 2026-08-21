@@ -43,19 +43,19 @@
   },
   "resources": [
     {
-      "resource_id": "res_001",
+      "resource_id": "R01",
       "description": "Purified nitrogen atmosphere provided in a glovebox or by Schlenk techniques.",
       "source_quote": "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques.",
       "applies_to": null
     },
     {
-      "resource_id": "res_002",
+      "resource_id": "R02",
       "description": "A 20 mL scintillation vial.",
       "source_quote": "A 20 mL scintillation vial was charged with crystals of Dy­(NHAr*)2Cl (1)",
       "applies_to": null
     },
     {
-      "resource_id": "res_003",
+      "resource_id": "R03",
       "description": "Crystals of Dy(NHAr*)2Cl (1), 272.8 mg, 0.22 mmol, 1 equivalent.",
       "source_quote": "crystals of Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv)",
       "applies_to": {
@@ -63,7 +63,7 @@
       }
     },
     {
-      "resource_id": "res_004",
+      "resource_id": "R04",
       "description": "THF, 5 mL for the initial charge.",
       "source_quote": "THF (5 mL)",
       "applies_to": {
@@ -71,25 +71,25 @@
       }
     },
     {
-      "resource_id": "res_005",
+      "resource_id": "R05",
       "description": "A magnetic stir bar.",
       "source_quote": "and a magnetic stir bar.",
       "applies_to": null
     },
     {
-      "resource_id": "res_006",
+      "resource_id": "R06",
       "description": "A liquid nitrogen-cooled cold well.",
       "source_quote": "The vial was placed in a liquid nitrogen-cooled cold well until the solution froze.",
       "applies_to": null
     },
     {
-      "resource_id": "res_007",
+      "resource_id": "R07",
       "description": "A magnetic stir plate.",
       "source_quote": "the vial was removed from the cold well to a magnetic stir plate.",
       "applies_to": null
     },
     {
-      "resource_id": "res_008",
+      "resource_id": "R08",
       "description": "KC8, 61.9 mg, 0.45 mmol, 2 equivalents, suspended in THF.",
       "source_quote": "a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL)",
       "applies_to": {
@@ -97,7 +97,7 @@
       }
     },
     {
-      "resource_id": "res_009",
+      "resource_id": "R09",
       "description": "THF, 2 mL, for the KC8 suspension.",
       "source_quote": "in THF (2 mL)",
       "applies_to": {
@@ -105,25 +105,25 @@
       }
     },
     {
-      "resource_id": "res_010",
+      "resource_id": "R10",
       "description": "A vacuum system for removal of volatiles.",
       "source_quote": "The volatiles were removed in vacuo",
       "applies_to": null
     },
     {
-      "resource_id": "res_011",
+      "resource_id": "R11",
       "description": "n-Hexane dried over CaH2, sparged with dinitrogen, and passed through alumina.",
       "source_quote": "Hexamethyldisiloxane and n-hexane were dried over CaH2 and, after sparging with dinitrogen, were passed through alumina.",
       "applies_to": null
     },
     {
-      "resource_id": "res_012",
+      "resource_id": "R12",
       "description": "Celite and a pipette filter for two filtration operations.",
       "source_quote": "filtered twice through Celite using a pipette filter.",
       "applies_to": null
     },
     {
-      "resource_id": "res_013",
+      "resource_id": "R13",
       "description": "A -35 °C freezer for overnight crystallization.",
       "source_quote": "Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight",
       "applies_to": {
@@ -132,7 +132,7 @@
       }
     },
     {
-      "resource_id": "res_014",
+      "resource_id": "R14",
       "description": "Single-crystal X-ray diffraction capability for structural examination.",
       "source_quote": "The structure is from single-crystal X-ray diffraction.",
       "applies_to": null
@@ -140,72 +140,72 @@
   ],
   "constraints": [
     {
-      "constraint_id": "con_001",
+      "constraint_id": "C01",
       "statement": "All manipulations are performed under a purified nitrogen atmosphere in either a glovebox or using Schlenk techniques.",
       "source_quote": "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques."
     },
     {
-      "constraint_id": "con_002",
+      "constraint_id": "C02",
       "statement": "The reaction is stirred for 1 hour at room temperature.",
       "source_quote": "The reaction was stirred for 1 h at room temperature."
     },
     {
-      "constraint_id": "con_003",
+      "constraint_id": "C03",
       "statement": "The concentrated n-hexane solution of 2 is chilled at -35 °C overnight for crystal growth.",
       "source_quote": "Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight"
     },
     {
-      "constraint_id": "con_004",
+      "constraint_id": "C04",
       "statement": "The product crystals contain one THF molecule per metal complex.",
       "source_quote": "The crystals contain one THF molecule per metal complex."
     }
   ],
   "critical_requirements": [
     {
-      "requirement_id": "req_001",
+      "requirement_id": "Q01",
       "requirement_type": "atmosphere",
       "satisfaction_criteria": "The run is conducted under purified nitrogen in a glovebox or using Schlenk techniques.",
       "resource_fact_ids": [
-        "res_001"
+        "R01"
       ],
       "source_quote": "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques."
     },
     {
-      "requirement_id": "req_002",
+      "requirement_id": "Q02",
       "requirement_type": "starting_material",
       "satisfaction_criteria": "The charge contains crystals of Dy(NHAr*)2Cl (1) at 272.8 mg and 0.22 mmol.",
       "resource_fact_ids": [
-        "res_002",
-        "res_003"
+        "R02",
+        "R03"
       ],
       "source_quote": "crystals of Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv)"
     },
     {
-      "requirement_id": "req_003",
+      "requirement_id": "Q03",
       "requirement_type": "reducing_agent",
       "satisfaction_criteria": "The charge contains a suspension of KC8 at 61.9 mg and 0.45 mmol in 2 mL of THF.",
       "resource_fact_ids": [
-        "res_008",
-        "res_009"
+        "R08",
+        "R09"
       ],
       "source_quote": "a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added."
     },
     {
-      "requirement_id": "req_004",
+      "requirement_id": "Q04",
       "requirement_type": "reaction_condition",
       "satisfaction_criteria": "The reaction is stirred for 1 hour at room temperature.",
       "resource_fact_ids": [
-        "res_007"
+        "R07"
       ],
       "source_quote": "The reaction was stirred for 1 h at room temperature."
     },
     {
-      "requirement_id": "req_005",
+      "requirement_id": "Q05",
       "requirement_type": "crystallization",
       "satisfaction_criteria": "A concentrated n-hexane solution of 2 is chilled in a -35 °C freezer overnight.",
       "resource_fact_ids": [
-        "res_011",
-        "res_013"
+        "R11",
+        "R13"
       ],
       "source_quote": "Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight"
     }
@@ -250,6 +250,46 @@
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "reference_problems": []
+  },
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R03",
+        "shared_keys": [
+          "starting_material_amount_mmol"
+        ]
+      },
+      {
+        "resource_id": "R08",
+        "shared_keys": [
+          "reducing_agent_amount_mmol"
+        ]
+      },
+      {
+        "resource_id": "R09",
+        "shared_keys": [
+          "addition_thf_volume_ml"
+        ]
+      },
+      {
+        "resource_id": "R13",
+        "shared_keys": [
+          "crystallization_duration",
+          "crystallization_temperature"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R07",
+      "R08",
+      "R09",
+      "R11",
+      "R13"
+    ]
   }
 }

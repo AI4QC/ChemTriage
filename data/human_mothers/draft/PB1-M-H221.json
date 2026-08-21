@@ -34,7 +34,7 @@
   },
   "resources": [
     {
-      "resource_id": "res-001",
+      "resource_id": "R01",
       "description": "Oven-dried Schlenk tube for preparation of the TEMPONa solution.",
       "source_quote": "An oven-dried Schlenk tube was charged with freshly cleaned (with dry pentane) elemental sodium metal",
       "applies_to": {
@@ -42,7 +42,7 @@
       }
     },
     {
-      "resource_id": "res-002",
+      "resource_id": "R02",
       "description": "Freshly cleaned elemental sodium metal, cleaned with dry pentane, at the stated preparation scale.",
       "source_quote": "freshly cleaned (with dry pentane) elemental sodium metal (0.44 × g, 19 mmol, 1.4 equiv.)",
       "applies_to": {
@@ -50,7 +50,7 @@
       }
     },
     {
-      "resource_id": "res-003",
+      "resource_id": "R03",
       "description": "Heating gun capable of producing a 200 °C sodium mirror.",
       "source_quote": "which was then melted to sodium mirror using a heating gun at 200 °C",
       "applies_to": {
@@ -58,7 +58,7 @@
       }
     },
     {
-      "resource_id": "res-004",
+      "resource_id": "R04",
       "description": "Dry THF, TEMPO, naphthalene, and argon atmosphere for TEMPONa solution preparation.",
       "source_quote": "dry THF (16 mL), TEMPO (2.12 × g, 13.6 mmol, 1 equiv.), and naphthalene (170 mg, 0.700 mmol, 0.1 equiv.) were added under argon atmosphere",
       "applies_to": {
@@ -67,13 +67,13 @@
       }
     },
     {
-      "resource_id": "res-005",
+      "resource_id": "R05",
       "description": "Refrigerated argon storage for the prepared TEMPONa solution for several days without significant decomposition.",
       "source_quote": "TEMPONa solution can be stored under argon for several days in the fridge without any significant decomposition",
       "applies_to": null
     },
     {
-      "resource_id": "res-006",
+      "resource_id": "R06",
       "description": "Oven-dried 20 mL Schlenk tube for the meta-C–H azidation run.",
       "source_quote": "To an oven-dried 20 mL Schlenk tube",
       "applies_to": {
@@ -81,7 +81,7 @@
       }
     },
     {
-      "resource_id": "res-007",
+      "resource_id": "R07",
       "description": "Dearomatized pyridine and 1-azido-1λ3-benzo[d][1,2]iodaoxol-3(1H)-one A at the stated azidation scale.",
       "source_quote": "dearomatized pyridine (0.4 mmol, 1.0 equiv.) and 1-azido-1λ3-benzo[d][1,2]iodaoxol-3(1H)-one A (1.0 mmol, 2.5 equiv.) were added",
       "applies_to": {
@@ -90,7 +90,7 @@
       }
     },
     {
-      "resource_id": "res-008",
+      "resource_id": "R08",
       "description": "Septum, vacuum connection, and argon supply for three vacuum-and-argon-flush cycles.",
       "source_quote": "The vial was sealed with a septum and put under vacuum, followed by flushing with Ar gas 3 times",
       "applies_to": {
@@ -98,7 +98,7 @@
       }
     },
     {
-      "resource_id": "res-009",
+      "resource_id": "R09",
       "description": "Tert-butyl methylether, 4.0 mL at 0.1 M, for the azidation mixture under argon protection.",
       "source_quote": "Tert-butyl methylether (4.0 mL, 0.1 M) was added to the mixture under Ar protection",
       "applies_to": {
@@ -106,7 +106,7 @@
       }
     },
     {
-      "resource_id": "res-010",
+      "resource_id": "R10",
       "description": "Water bath maintained at 40 °C for the azidation reaction.",
       "source_quote": "The reaction mixture was heated with a water bath at 40 °C",
       "applies_to": {
@@ -114,7 +114,7 @@
       }
     },
     {
-      "resource_id": "res-011",
+      "resource_id": "R11",
       "description": "Freshly prepared TEMPONa solution, 0.71 mL, 1.5 equivalents, 0.85 M in THF, and a syringe for its dropwise addition.",
       "source_quote": "Freshly prepared TEMPONa-solution (0.71 mL, 1.5 equiv., 0.85 M in THF) was added dropwise via syringe",
       "applies_to": {
@@ -122,7 +122,7 @@
       }
     },
     {
-      "resource_id": "res-012",
+      "resource_id": "R12",
       "description": "Anti-blast shield for the azidation reaction.",
       "source_quote": "For safety reasons, the reaction was carried out behind an anti-blast shield.",
       "applies_to": {
@@ -130,7 +130,7 @@
       }
     },
     {
-      "resource_id": "res-013",
+      "resource_id": "R13",
       "description": "Filtration setup and ethyl acetate for three 5 mL washes of the azidation reaction.",
       "source_quote": "The reaction was filtered and washed with ethyl acetate (5 mL × 3).",
       "applies_to": {
@@ -138,13 +138,13 @@
       }
     },
     {
-      "resource_id": "res-014",
+      "resource_id": "R14",
       "description": "Rotary evaporator operated under reduced pressure for solvent removal.",
       "source_quote": "the organic solvent was removed with a rotary evaporator under reduced pressure",
       "applies_to": null
     },
     {
-      "resource_id": "res-015",
+      "resource_id": "R15",
       "description": "MeCN, 2.0 mL, and 6 N HCl, 4.0 mL, for treatment of the colloidal residue at 60 °C.",
       "source_quote": "MeCN (2.0 mL) and 6 N HCl (4.0 mL) were then added to the residue and stirred at 60 °C for 12 h.",
       "applies_to": {
@@ -152,7 +152,7 @@
       }
     },
     {
-      "resource_id": "res-016",
+      "resource_id": "R16",
       "description": "Saturated aqueous Na2CO3 solution, dichloromethane, MgSO4, filtration equipment, and silica gel column chromatography materials for azidation workup and purification.",
       "source_quote": "the reaction mixture was basified with saturated Na2CO3 aqueous solution and extracted with dichloromethane (50 mL, 3 times). The combined organic phase was dried over MgSO4 and filtered. The solvent was removed under reduced pressure and the residue was purified by column chromatography on silica gel",
       "applies_to": {
@@ -160,7 +160,7 @@
       }
     },
     {
-      "resource_id": "res-017",
+      "resource_id": "R17",
       "description": "Oven-dried 5 mL Schlenk tube, pyridinyl azide from the azidation step, and dry ethyl acetate, 3.0 mL, for ring enlargement.",
       "source_quote": "To an oven-dried 5 mL Schlenk tube, pyridinyl azide (0.15 mmol, 1.0 equiv.) obtained through the azidation step was dissolved in 3.0 mL dry ethyl acetate",
       "applies_to": {
@@ -168,7 +168,7 @@
       }
     },
     {
-      "resource_id": "res-018",
+      "resource_id": "R18",
       "description": "Diethyl amine, 0.3 mmol, 2.0 equivalents, and argon atmosphere for ring enlargement.",
       "source_quote": "diethyl amine (0.3 mmol, 2.0 equiv.) was added under Ar atmosphere",
       "applies_to": {
@@ -176,7 +176,7 @@
       }
     },
     {
-      "resource_id": "res-019",
+      "resource_id": "R19",
       "description": "Sealing, vacuum, and argon-flushing equipment for three argon flushes in the ring-enlargement procedure.",
       "source_quote": "The vial was then sealed and put under vacuum, followed by flushing with Ar gas (3 times).",
       "applies_to": {
@@ -184,7 +184,7 @@
       }
     },
     {
-      "resource_id": "res-020",
+      "resource_id": "R20",
       "description": "Photoreactor, stirrer, and fan for 20-hour ring-enlargement irradiation with the temperature maintained below 30 °C.",
       "source_quote": "The tube was placed in a photoreactor, stirred and irradiated for 20 h. The temperature was maintained below 30 °C using a fan.",
       "applies_to": {
@@ -192,7 +192,7 @@
       }
     },
     {
-      "resource_id": "res-021",
+      "resource_id": "R21",
       "description": "TLC capability for monitoring ring-enlargement reaction completion.",
       "source_quote": "After completion of the reaction, as monitored by TLC",
       "applies_to": {
@@ -200,7 +200,7 @@
       }
     },
     {
-      "resource_id": "res-022",
+      "resource_id": "R22",
       "description": "Silica gel column chromatography materials, EtOAc/MeOH eluent, dichloromethane, and a 0.2 μm Nylon membrane filter for ring-enlargement product processing.",
       "source_quote": "The residue was purified by column chromatography (EtOAc/MeOH) on silica gel, to give the desired product. The concentrated product was dissolved in dichloromethane, then filtered with Nylon membrane filter (0.2 μm).",
       "applies_to": {
@@ -208,7 +208,7 @@
       }
     },
     {
-      "resource_id": "res-023",
+      "resource_id": "R23",
       "description": "Oven-dried 5 mL Schlenk tube, pyridinyl azide from the azidation step, dry ethyl acetate, 3.0 mL, and argon atmosphere for C–H insertion.",
       "source_quote": "To an oven-dried 5 mL Schlenk tube, pyridinyl azide (0.15 mmol, 1.0 equiv.) obtained through the azidation step was dissolved in 3.0 mL dry ethyl acetate under Ar atmosphere.",
       "applies_to": {
@@ -216,7 +216,7 @@
       }
     },
     {
-      "resource_id": "res-024",
+      "resource_id": "R24",
       "description": "Photoreactor, stirrer, and fan for 48-hour C–H-insertion irradiation with the temperature maintained below 30 °C.",
       "source_quote": "The tube was then placed in a photoreactor, stirred, and irradiated for 48 h. The temperature was maintained below 30 °C using a fan.",
       "applies_to": {
@@ -224,7 +224,7 @@
       }
     },
     {
-      "resource_id": "res-025",
+      "resource_id": "R25",
       "description": "TLC capability for monitoring C–H-insertion reaction completion.",
       "source_quote": "After the completion of the reaction, as monitored by TLC",
       "applies_to": {
@@ -232,7 +232,7 @@
       }
     },
     {
-      "resource_id": "res-026",
+      "resource_id": "R26",
       "description": "Silica gel column chromatography materials with pentane/EtOAc eluent for C–H-insertion product purification.",
       "source_quote": "The residue was purified by column chromatography (pentane/EtOAc) on silica gel to give the pure product.",
       "applies_to": {
@@ -242,119 +242,119 @@
   ],
   "constraints": [
     {
-      "constraint_id": "con-001",
+      "constraint_id": "C01",
       "statement": "The TEMPONa preparation uses freshly cleaned elemental sodium and dry pentane for the cleaning operation.",
       "source_quote": "freshly cleaned (with dry pentane) elemental sodium metal"
     },
     {
-      "constraint_id": "con-002",
+      "constraint_id": "C02",
       "statement": "The TEMPONa preparation uses a sodium mirror formed at 200 °C and is cooled to room temperature before the listed additions.",
       "source_quote": "which was then melted to sodium mirror using a heating gun at 200 °C. The Schlenk tube was cooled to rt"
     },
     {
-      "constraint_id": "con-003",
+      "constraint_id": "C03",
       "statement": "The TEMPONa preparation is conducted under argon and is stirred at room temperature until a persistent blue-black color is obtained.",
       "source_quote": "were added under argon atmosphere. The reaction mixture was stirred at room temperature until a blue-black color persisted (generally 1–2 h)."
     },
     {
-      "constraint_id": "con-004",
+      "constraint_id": "C04",
       "statement": "The azidation vessel is sealed with a septum, placed under vacuum, and flushed with argon three times before ether addition.",
       "source_quote": "The vial was sealed with a septum and put under vacuum, followed by flushing with Ar gas 3 times."
     },
     {
-      "constraint_id": "con-005",
+      "constraint_id": "C05",
       "statement": "The TEMPONa solution is added under argon protection, dropwise over 30 minutes, and the azidation mixture is stirred at 40 °C for a further 30 minutes.",
       "source_quote": "Freshly prepared TEMPONa-solution (0.71 mL, 1.5 equiv., 0.85 M in THF) was added dropwise via syringe over the period of 30 min. Then, the reaction mixture was stirred at 40 °C for another 30 min."
     },
     {
-      "constraint_id": "con-006",
+      "constraint_id": "C06",
       "statement": "The azidation reaction is carried out behind an anti-blast shield.",
       "source_quote": "For safety reasons, the reaction was carried out behind an anti-blast shield."
     },
     {
-      "constraint_id": "con-007",
+      "constraint_id": "C07",
       "statement": "The ring-enlargement procedure uses three argon flushes after sealing and vacuum treatment.",
       "source_quote": "The vial was then sealed and put under vacuum, followed by flushing with Ar gas (3 times)."
     },
     {
-      "constraint_id": "con-008",
+      "constraint_id": "C08",
       "statement": "The ring-enlargement reaction is irradiated for 20 hours and maintained below 30 °C using a fan.",
       "source_quote": "The tube was placed in a photoreactor, stirred and irradiated for 20 h. The temperature was maintained below 30 °C using a fan."
     },
     {
-      "constraint_id": "con-009",
+      "constraint_id": "C09",
       "statement": "The C–H-insertion reaction is irradiated for 48 hours and maintained below 30 °C using a fan.",
       "source_quote": "The tube was then placed in a photoreactor, stirred, and irradiated for 48 h. The temperature was maintained below 30 °C using a fan."
     },
     {
-      "constraint_id": "con-010",
+      "constraint_id": "C10",
       "statement": "Ring-enlargement and C–H-insertion completion is determined by TLC before solvent removal.",
       "source_quote": "After completion of the reaction, as monitored by TLC, the solvent was removed under reduced pressure."
     }
   ],
   "critical_requirements": [
     {
-      "requirement_id": "req-001",
+      "requirement_id": "Q01",
       "requirement_type": "containment",
       "satisfaction_criteria": "The azidation run is documented as conducted behind an anti-blast shield.",
       "resource_fact_ids": [
-        "res-012"
+        "R12"
       ],
       "source_quote": "For safety reasons, the reaction was carried out behind an anti-blast shield."
     },
     {
-      "requirement_id": "req-002",
+      "requirement_id": "Q02",
       "requirement_type": "atmosphere",
       "satisfaction_criteria": "The azidation vessel record shows septum sealing, vacuum treatment, and three argon flushes before addition of tert-butyl methylether.",
       "resource_fact_ids": [
-        "res-008"
+        "R08"
       ],
       "source_quote": "The vial was sealed with a septum and put under vacuum, followed by flushing with Ar gas 3 times"
     },
     {
-      "requirement_id": "req-003",
+      "requirement_id": "Q03",
       "requirement_type": "material",
       "satisfaction_criteria": "Freshly prepared TEMPONa solution is available at 0.85 M in THF and the 0.71 mL addition is recorded.",
       "resource_fact_ids": [
-        "res-011"
+        "R11"
       ],
       "source_quote": "Freshly prepared TEMPONa-solution (0.71 mL, 1.5 equiv., 0.85 M in THF)"
     },
     {
-      "requirement_id": "req-004",
+      "requirement_id": "Q04",
       "requirement_type": "temperature",
       "satisfaction_criteria": "The azidation reaction record shows a 40 °C water bath, 30-minute dropwise TEMPONa addition, and a further 30 minutes of stirring at 40 °C.",
       "resource_fact_ids": [
-        "res-010",
-        "res-011"
+        "R10",
+        "R11"
       ],
       "source_quote": "The reaction mixture was heated with a water bath at 40 °C. Freshly prepared TEMPONa-solution (0.71 mL, 1.5 equiv., 0.85 M in THF) was added dropwise via syringe over the period of 30 min. Then, the reaction mixture was stirred at 40 °C for another 30 min."
     },
     {
-      "requirement_id": "req-005",
+      "requirement_id": "Q05",
       "requirement_type": "irradiation",
       "satisfaction_criteria": "The ring-enlargement run record shows photoreactor irradiation for 20 hours with the temperature maintained below 30 °C using a fan.",
       "resource_fact_ids": [
-        "res-020"
+        "R20"
       ],
       "source_quote": "The tube was placed in a photoreactor, stirred and irradiated for 20 h. The temperature was maintained below 30 °C using a fan."
     },
     {
-      "requirement_id": "req-006",
+      "requirement_id": "Q06",
       "requirement_type": "irradiation",
       "satisfaction_criteria": "The C–H-insertion run record shows photoreactor irradiation for 48 hours with the temperature maintained below 30 °C using a fan.",
       "resource_fact_ids": [
-        "res-024"
+        "R24"
       ],
       "source_quote": "The tube was then placed in a photoreactor, stirred, and irradiated for 48 h. The temperature was maintained below 30 °C using a fan."
     },
     {
-      "requirement_id": "req-007",
+      "requirement_id": "Q07",
       "requirement_type": "completion_record",
       "satisfaction_criteria": "TLC monitoring is recorded for reaction completion before solvent removal in the photochemical procedures.",
       "resource_fact_ids": [
-        "res-021",
-        "res-025"
+        "R21",
+        "R25"
       ],
       "source_quote": "After completion of the reaction, as monitored by TLC, the solvent was removed under reduced pressure."
     }
@@ -399,6 +399,69 @@
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "reference_problems": []
+  },
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R08",
+        "shared_keys": [
+          "azidation_dearomatized_pyridine_mmol"
+        ]
+      },
+      {
+        "resource_id": "R10",
+        "shared_keys": [
+          "azidation_dearomatized_pyridine_mmol"
+        ]
+      },
+      {
+        "resource_id": "R11",
+        "shared_keys": [
+          "azidation_TEMPONa_solution_mL"
+        ]
+      },
+      {
+        "resource_id": "R12",
+        "shared_keys": [
+          "azidation_dearomatized_pyridine_mmol"
+        ]
+      },
+      {
+        "resource_id": "R20",
+        "shared_keys": [
+          "ring_enlargement_pyridinyl_azide_mmol"
+        ]
+      },
+      {
+        "resource_id": "R21",
+        "shared_keys": [
+          "ring_enlargement_pyridinyl_azide_mmol"
+        ]
+      },
+      {
+        "resource_id": "R24",
+        "shared_keys": [
+          "C_H_insertion_pyridinyl_azide_mmol"
+        ]
+      },
+      {
+        "resource_id": "R25",
+        "shared_keys": [
+          "C_H_insertion_pyridinyl_azide_mmol"
+        ]
+      }
+    ],
+    "record_status": [
+      "R08",
+      "R10",
+      "R11",
+      "R12",
+      "R20",
+      "R21",
+      "R24",
+      "R25"
+    ]
   }
 }

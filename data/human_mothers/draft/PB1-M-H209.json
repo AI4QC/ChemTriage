@@ -70,43 +70,43 @@
   },
   "resources": [
     {
-      "resource_id": "resource_argon_glovebox",
+      "resource_id": "R01",
       "description": "An argon-filled MBRAUN glovebox with an atmosphere below 0.1 ppm O2 and below 0.1 ppm H2O.",
       "source_quote": "All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O",
       "applies_to": null
     },
     {
-      "resource_id": "resource_dried_thf",
+      "resource_id": "R02",
       "description": "THF refluxed over potassium for several days and subsequently dried further over a Na/K alloy.",
       "source_quote": "Tetrahydrofuran (THF) was refluxed over potassium for several days and subsequently dried further over a Na/K alloy.",
       "applies_to": null
     },
     {
-      "resource_id": "resource_dried_ether",
+      "resource_id": "R03",
       "description": "Diethyl ether dried by refluxing over a Na/K alloy.",
       "source_quote": "Diethyl ether (Et2O) was dried by refluxing over a Na/K alloy.",
       "applies_to": null
     },
     {
-      "resource_id": "resource_dried_hexane",
+      "resource_id": "R04",
       "description": "n-Hexane dried over calcium hydride.",
       "source_quote": "n Hexane was dried over calcium hydride.",
       "applies_to": null
     },
     {
-      "resource_id": "resource_solvent_water_oxygen_test",
+      "resource_id": "R05",
       "description": "Potassium benzophenone radical solution for testing solvents for the presence of water and oxygen in the glovebox.",
       "source_quote": "the solvents were tested for the presence of water and oxygen in the glovebox by the addition of one drop of potassium benzophenone radical solution to 2 mL of the solvent of interest.",
       "applies_to": null
     },
     {
-      "resource_id": "resource_synthesis_reagents",
+      "resource_id": "R06",
       "description": "TbCl3 and LiCH2SiMe3 solution in pentane at 0.1 M, purchased from Sigma-Aldrich and used as received; KCH2SiMe3, tosyl azide, H2NAr*, KNHAr*, and KC8 synthesized according to literature procedures.",
       "source_quote": "Terbium chloride (TbCl3) and (trimethylsilyl)­methyllithium (LiCH2SiMe3) solution in pentane (0.1 M) were purchased from Sigma-Aldrich and used as received. (Trimethylsilyl)­methylpotassium (KCH2SiMe3), tosyl azide (C7H7N3O2S), H2NAr*, KNHAr*, and potassium graphite (KC8) were synthesized according to literature procedures.",
       "applies_to": null
     },
     {
-      "resource_id": "resource_cold_well",
+      "resource_id": "R07",
       "description": "A cold well capable of cooling materials and reaction vessels to −78 °C.",
       "source_quote": "solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well",
       "applies_to": {
@@ -117,7 +117,7 @@
       }
     },
     {
-      "resource_id": "resource_reaction_vials",
+      "resource_id": "R08",
       "description": "A 4 mL vial and a 20 mL vial for synthesis 1, and a 20 mL vial for synthesis 2.",
       "source_quote": "In a 4 mL vial, solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well and was subsequently added to a 20 mL vial",
       "applies_to": {
@@ -128,13 +128,13 @@
       }
     },
     {
-      "resource_id": "resource_reduced_pressure_vacuum",
+      "resource_id": "R09",
       "description": "Equipment for evaporation to dryness under reduced pressure and drying under dynamic vacuum.",
       "source_quote": "the reaction mixture was evaporated to dryness under reduced pressure",
       "applies_to": null
     },
     {
-      "resource_id": "resource_crystallization_temperature_control",
+      "resource_id": "R10",
       "description": "Temperature-controlled provision at −35 °C for concentrated n-hexane crystallization over 3 days.",
       "source_quote": "Yellow, block-shaped crystals of 1, suitable for single-crystal X-ray diffraction analysis, were grown from a concentrated n hexane solution at −35 °C after 3 d.",
       "applies_to": {
@@ -146,19 +146,19 @@
       }
     },
     {
-      "resource_id": "resource_needle_syringe_operator",
+      "resource_id": "R11",
       "description": "An operator using proper needle and syringe techniques for handling LiCH2SiMe3 solutions.",
       "source_quote": "LiCH2SiMe3 solutions are pyrophoric and corrosive and must be handled by using proper needle and syringe techniques.",
       "applies_to": null
     },
     {
-      "resource_id": "resource_xray_diffractometer",
+      "resource_id": "R12",
       "description": "An XtaLAB Synergy, Dualflex, and HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device.",
       "source_quote": "Data for 1 and 2 were collected on a XtaLAB Synergy, Dualflex, and HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device",
       "applies_to": null
     },
     {
-      "resource_id": "resource_uv_vis_spectrometer",
+      "resource_id": "R13",
       "description": "An Agilent Cary 60 spectrometer and 1 cm quartz cuvettes for UV–vis measurements.",
       "source_quote": "The UV–vis spectra were collected with an Agilent Cary 60 spectrometer at ambient temperature from 220 to 1100 nm. Samples were prepared in an argon-filled glovebox and filtered into 1 cm quartz cuvettes.",
       "applies_to": {
@@ -171,19 +171,19 @@
       }
     },
     {
-      "resource_id": "resource_ftir_spectrometer",
+      "resource_id": "R14",
       "description": "An Agilent Cary 630 FTIR spectrometer for recording IR spectra on crushed crystalline solids under an inert nitrogen atmosphere.",
       "source_quote": "The IR spectra were recorded with an Agilent Cary 630 FTIR spectrometer on crushed crystalline solids under an inert nitrogen atmosphere.",
       "applies_to": null
     },
     {
-      "resource_id": "resource_elemental_analyzer",
+      "resource_id": "R15",
       "description": "A PerkinElmer 2400 Series II CHNS/O analyzer and airtight container for transferring sealed samples.",
       "source_quote": "Elemental analysis was carried out with a PerkinElmer 2400 Series II CHNS/O analyzer.",
       "applies_to": null
     },
     {
-      "resource_id": "resource_magnetic_measurement_system",
+      "resource_id": "R16",
       "description": "A Quantum Design MPMS3 SQUID magnetometer with sealed airtight samples prepared using eicosane or octadecane.",
       "source_quote": "Magnetic susceptibility data were collected on a Quantum Design MPMS3 superconducting quantum interference device (SQUID) magnetometer.",
       "applies_to": null
@@ -191,113 +191,113 @@
   ],
   "constraints": [
     {
-      "constraint_id": "constraint_inert_atmosphere",
+      "constraint_id": "C01",
       "statement": "All manipulations must be performed in an argon-filled MBRAUN glovebox with O2 and H2O each below 0.1 ppm.",
       "source_quote": "All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O"
     },
     {
-      "constraint_id": "constraint_smallest_practical_scale",
+      "constraint_id": "C02",
       "statement": "The manipulations must use the smallest practical scale.",
       "source_quote": "and on the smallest practical scale following the procedures described below."
     },
     {
-      "constraint_id": "constraint_solvent_condition",
+      "constraint_id": "C03",
       "statement": "The solvents used must be dried as stated and tested for water and oxygen in the glovebox.",
       "source_quote": "In all cases, the solvents were tested for the presence of water and oxygen in the glovebox"
     },
     {
-      "constraint_id": "constraint_synthesis_1_cooling",
+      "constraint_id": "C04",
       "statement": "For synthesis 1, TbCl3 must be cooled at −78 °C for 30 min before addition to the precooled KNHAr* suspension.",
       "source_quote": "solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well and was subsequently added to a 20 mL vial with a stirring, precooled (−78 °C) suspension of KNHAr*"
     },
     {
-      "constraint_id": "constraint_synthesis_1_stirring",
+      "constraint_id": "C05",
       "statement": "For synthesis 1, the mixture must be stirred at room temperature for 16 h.",
       "source_quote": "After stirring at room temperature for 16 h"
     },
     {
-      "constraint_id": "constraint_synthesis_1_crystallization",
+      "constraint_id": "C06",
       "statement": "Crystals of 1 must be grown from a concentrated n-hexane solution at −35 °C for 3 days.",
       "source_quote": "Yellow, block-shaped crystals of 1, suitable for single-crystal X-ray diffraction analysis, were grown from a concentrated n hexane solution at −35 °C after 3 d."
     },
     {
-      "constraint_id": "constraint_synthesis_2_cooling",
+      "constraint_id": "C07",
       "statement": "For synthesis 2, crystalline 1 must be dissolved in THF at −78 °C and stirred at −78 °C for 30 min before KC8 is added.",
       "source_quote": "crystalline solids of 1 (430.3 mg, 0.3622 mmol, 1 equiv) were dissolved in 8 mL of THF at −78 °C and were allowed to stir at −78 °C in a cold well for 30 min before KC8 (97.9 mg, 0.724 mmol, 2 equiv) was added"
     },
     {
-      "constraint_id": "constraint_synthesis_2_crystallization",
+      "constraint_id": "C08",
       "statement": "Crystals of 2 must be obtained from a concentrated n-hexane solution at −35 °C for 3 days.",
       "source_quote": "Dark brown, block-shaped crystals suitable for single-crystal X-ray diffraction analysis of 2 were obtained from a concentrated n hexane solution at −35 °C after 3 d."
     },
     {
-      "constraint_id": "constraint_compound_2_storage",
+      "constraint_id": "C09",
       "statement": "Crystals of 2 must be stored under an inert argon atmosphere at −35 °C.",
       "source_quote": "Crystals of 2 are stored under an inert argon atmosphere at −35 °C"
     },
     {
-      "constraint_id": "constraint_uv_vis_sample_atmosphere",
+      "constraint_id": "C10",
       "statement": "UV–vis samples must be prepared in an argon-filled glovebox and filtered into 1 cm quartz cuvettes.",
       "source_quote": "Samples were prepared in an argon-filled glovebox and filtered into 1 cm quartz cuvettes."
     }
   ],
   "critical_requirements": [
     {
-      "requirement_id": "requirement_inert_glovebox",
+      "requirement_id": "Q01",
       "requirement_type": "atmosphere",
       "satisfaction_criteria": "The run is conducted in an argon-filled MBRAUN glovebox with O2 below 0.1 ppm and H2O below 0.1 ppm.",
       "resource_fact_ids": [
-        "resource_argon_glovebox"
+        "R01"
       ],
       "source_quote": "All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O"
     },
     {
-      "requirement_id": "requirement_solvent_verification",
+      "requirement_id": "Q02",
       "requirement_type": "material_condition",
       "satisfaction_criteria": "Each solvent is dried as stated and tested for water and oxygen by adding one drop of potassium benzophenone radical solution to 2 mL of solvent in the glovebox.",
       "resource_fact_ids": [
-        "resource_dried_thf",
-        "resource_dried_ether",
-        "resource_dried_hexane",
-        "resource_solvent_water_oxygen_test"
+        "R02",
+        "R03",
+        "R04",
+        "R05"
       ],
       "source_quote": "the solvents were tested for the presence of water and oxygen in the glovebox by the addition of one drop of potassium benzophenone radical solution to 2 mL of the solvent of interest."
     },
     {
-      "requirement_id": "requirement_needle_syringe_technique",
+      "requirement_id": "Q03",
       "requirement_type": "handling_technique",
       "satisfaction_criteria": "LiCH2SiMe3 solutions are handled using proper needle and syringe techniques.",
       "resource_fact_ids": [
-        "resource_needle_syringe_operator"
+        "R11"
       ],
       "source_quote": "LiCH2SiMe3 solutions are pyrophoric and corrosive and must be handled by using proper needle and syringe techniques."
     },
     {
-      "requirement_id": "requirement_synthesis_1_charge",
+      "requirement_id": "Q04",
       "requirement_type": "material_quantity",
       "satisfaction_criteria": "Synthesis 1 is charged with 168.8 mg of TbCl3, 681.5 mg of KNHAr*, and 15 mL of Et2O.",
       "resource_fact_ids": [
-        "resource_synthesis_reagents",
-        "resource_reaction_vials"
+        "R06",
+        "R08"
       ],
       "source_quote": "solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well and was subsequently added to a 20 mL vial with a stirring, precooled (−78 °C) suspension of KNHAr* (681.5 mg, 1.272 mmol, 2 equiv) in 15 mL of Et2O."
     },
     {
-      "requirement_id": "requirement_synthesis_2_charge",
+      "requirement_id": "Q05",
       "requirement_type": "material_quantity",
       "satisfaction_criteria": "Synthesis 2 is charged with 430.3 mg of crystalline 1, 8 mL of THF initially, an additional 3 mL of cold THF, and 97.9 mg of KC8.",
       "resource_fact_ids": [
-        "resource_synthesis_reagents",
-        "resource_cold_well"
+        "R06",
+        "R07"
       ],
       "source_quote": "crystalline solids of 1 (430.3 mg, 0.3622 mmol, 1 equiv) were dissolved in 8 mL of THF at −78 °C and were allowed to stir at −78 °C in a cold well for 30 min before KC8 (97.9 mg, 0.724 mmol, 2 equiv) was added directly to the stirring solution. The reaction was subsequently diluted with an additional 3 mL of cold THF"
     },
     {
-      "requirement_id": "requirement_xray_instrument",
+      "requirement_id": "Q06",
       "requirement_type": "qualified_equipment",
       "satisfaction_criteria": "Single-crystal X-ray data are collected using the stated XtaLAB Synergy, Dualflex, and HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device.",
       "resource_fact_ids": [
-        "resource_xray_diffractometer"
+        "R12"
       ],
       "source_quote": "Data for 1 and 2 were collected on a XtaLAB Synergy, Dualflex, and HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device"
     }
@@ -344,6 +344,35 @@
       "critical_requirements/requirement_synthesis_2_charge: 引文不在原文里 — crystalline solids of 1 (430.3 mg, 0.3622 mmol, 1 equiv) were dissolve"
     ],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "reference_problems": []
+  },
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R07",
+        "shared_keys": [
+          "synthesis_1"
+        ]
+      },
+      {
+        "resource_id": "R08",
+        "shared_keys": [
+          "synthesis_1"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R11",
+      "R12"
+    ]
   }
 }

@@ -73,37 +73,37 @@
   },
   "resources": [
     {
-      "resource_id": "res-01",
+      "resource_id": "R01",
       "description": "A dry N2 atmosphere with standard Schlenk techniques or a glovebox under a recirculating Ar atmosphere is available for the synthetic procedures.",
       "source_quote": "all synthetic procedures were performed under a dry N2 atmosphere using standard Schlenk techniques or in a glovebox under a recirculating Ar atmosphere",
       "applies_to": null
     },
     {
-      "resource_id": "res-02",
+      "resource_id": "R02",
       "description": "Glassware predried at 150 °C in an oven and subsequently heated with a heat gun under vacuum is available.",
       "source_quote": "Prior to use, glassware was predried in an oven at 150 °C, then heated with a heat gun under vacuum.",
       "applies_to": null
     },
     {
-      "resource_id": "res-03",
+      "resource_id": "R03",
       "description": "C6D6 stored in the glovebox over activated 4 Å molecular sieves is available.",
       "source_quote": "C6D6 (purchased from Apollo Scientific or Sigma-Aldrich) was stored in the glovebox over activated molecular sieves (4 Å).",
       "applies_to": null
     },
     {
-      "resource_id": "res-04",
+      "resource_id": "R04",
       "description": "Hexane dried in a solvent purification system, degassed, and stored under an inert atmosphere over activated 4 Å molecular sieves is available.",
       "source_quote": "Hexane (purchased from Sigma-Aldrich) was dried in a solvent purification system (Innovative Technology, PS-Micro), degassed, and stored under an inert atmosphere over activated 4 Å molecular sieves.",
       "applies_to": null
     },
     {
-      "resource_id": "res-05",
+      "resource_id": "R05",
       "description": "Cumene dried over sodium and benzophenone, distilled under a N2 atmosphere, and stored over activated 4 Å molecular sieves is available.",
       "source_quote": "Cumene (purchased from Acros Organics) was dried over sodium and benzophenone, distilled under a N2 atmosphere, and stored over activated 4 Å molecular sieves prior to use.",
       "applies_to": null
     },
     {
-      "resource_id": "res-06",
+      "resource_id": "R06",
       "description": "TMEDA dried over calcium hydride powder, distilled under a N2 atmosphere, and stored over activated 4 Å molecular sieves is available.",
       "source_quote": "N,N,N′,N′-tetramethylethylenediamine (TMEDA, purchased from Alfa Aesar) and N,N,N′,N″,N″-pentamethyldiethylenetriamine (PMDETA, purchased from Sigma-Aldrich) were both dried over calcium hydride powder, distilled under a N2 atmosphere, and stored over activated 4 Å molecular sieves prior to use.",
       "applies_to": {
@@ -111,7 +111,7 @@
       }
     },
     {
-      "resource_id": "res-07",
+      "resource_id": "R07",
       "description": "PMDETA dried over calcium hydride powder, distilled under a N2 atmosphere, and stored over activated 4 Å molecular sieves is available.",
       "source_quote": "N,N,N′,N′-tetramethylethylenediamine (TMEDA, purchased from Alfa Aesar) and N,N,N′,N″,N″-pentamethyldiethylenetriamine (PMDETA, purchased from Sigma-Aldrich) were both dried over calcium hydride powder, distilled under a N2 atmosphere, and stored over activated 4 Å molecular sieves prior to use.",
       "applies_to": {
@@ -119,37 +119,37 @@
       }
     },
     {
-      "resource_id": "res-08",
+      "resource_id": "R08",
       "description": "nBuLi and KOtBu purchased from Sigma-Aldrich and used as received are available.",
       "source_quote": "nBuLi and KOtBu were purchased from Sigma-Aldrich and used as received.",
       "applies_to": null
     },
     {
-      "resource_id": "res-09",
+      "resource_id": "R09",
       "description": "nBuNa and MOtAm (M = Rb, Cs) synthesized according to known literature procedures are available.",
       "source_quote": "nBuNa and MOtAm (M = Rb, Cs) were synthesized according to known literature procedures.",
       "applies_to": null
     },
     {
-      "resource_id": "res-10",
+      "resource_id": "R10",
       "description": "A Schlenk line with a trap and Schlenk tubes is available for the stated manipulations.",
       "source_quote": "its use in the Schlenk line trap",
       "applies_to": null
     },
     {
-      "resource_id": "res-11",
+      "resource_id": "R11",
       "description": "An AV300 or AV400 MHz spectrometer is available for the stated NMR measurements.",
       "source_quote": "1H, 13C­{1H}, COSY, and DOSY NMR spectra were recorded on an AV300 or AV400 MHz spectrometer.",
       "applies_to": null
     },
     {
-      "resource_id": "res-12",
+      "resource_id": "R12",
       "description": "Flame-dried J Young’s NMR tubes are available for DOSY studies.",
       "source_quote": "Flame-dried J Young’s NMR tubes were used for all DOSY studies.",
       "applies_to": null
     },
     {
-      "resource_id": "res-13",
+      "resource_id": "R13",
       "description": "A syringe is available for the stated dropwise additions of nBuLi.",
       "source_quote": "nBuLi (0.7 mL, 1 mmol, 1.51 M in hexanes) dropwise via syringe.",
       "applies_to": {
@@ -157,7 +157,7 @@
       }
     },
     {
-      "resource_id": "res-14",
+      "resource_id": "R14",
       "description": "A glovebox freezer capable of storage at –30 °C is available for product 2·PMDETA.",
       "source_quote": "The product was stored in the glovebox freezer at – 30 °C.",
       "applies_to": {
@@ -165,7 +165,7 @@
       }
     },
     {
-      "resource_id": "res-15",
+      "resource_id": "R15",
       "description": "A glovebox capable of storage at –20 °C is available for the crystallization studies of 1·TMEDA, 3·PMDETA, 4·PMDETA, and 5·PMDETA.",
       "source_quote": "which was stored in the glovebox at – 20 °C.",
       "applies_to": {
@@ -173,7 +173,7 @@
       }
     },
     {
-      "resource_id": "res-16",
+      "resource_id": "R16",
       "description": "A filtration setup and vacuum drying capability are available for isolation of the solid products.",
       "source_quote": "The mixture was filtered and the collected solid was washed with aliquots of hexane (3 × 5 mL) and dried in vacuo",
       "applies_to": null
@@ -181,84 +181,84 @@
   ],
   "constraints": [
     {
-      "constraint_id": "con-01",
+      "constraint_id": "C01",
       "statement": "Synthetic procedures are performed under a dry N2 atmosphere using standard Schlenk techniques or in a glovebox under a recirculating Ar atmosphere.",
       "source_quote": "all synthetic procedures were performed under a dry N2 atmosphere using standard Schlenk techniques or in a glovebox under a recirculating Ar atmosphere"
     },
     {
-      "constraint_id": "con-02",
+      "constraint_id": "C02",
       "statement": "Glassware is predried in an oven at 150 °C and then heated with a heat gun under vacuum before use.",
       "source_quote": "Prior to use, glassware was predried in an oven at 150 °C, then heated with a heat gun under vacuum."
     },
     {
-      "constraint_id": "con-03",
+      "constraint_id": "C03",
       "statement": "Manipulations are performed on the smallest practical scale.",
       "source_quote": "All manipulations were performed on the smallest practical scale following the procedures described in the experimental section."
     },
     {
-      "constraint_id": "con-04",
+      "constraint_id": "C04",
       "statement": "The stated solvent and ligand preparation and storage conditions are preserved before use.",
       "source_quote": "Hexane (purchased from Sigma-Aldrich) was dried in a solvent purification system (Innovative Technology, PS-Micro), degassed, and stored under an inert atmosphere over activated 4 Å molecular sieves. Cumene (purchased from Acros Organics) was dried over sodium and benzophenone, distilled under a N2 atmosphere, and stored over activated 4 Å molecular sieves prior to use. N,N,N′,N′-tetramethylethylenediamine (TMEDA, purchased from Alfa Aesar) and N,N,N′,N″,N″-pentamethyldiethylenetriamine (PMDETA, purchased from Sigma-Aldrich) were both dried over calcium hydride powder, distilled under a N2 atmosphere, and stored over activated 4 Å molecular sieves prior to use."
     },
     {
-      "constraint_id": "con-05",
+      "constraint_id": "C05",
       "statement": "The reported reagent quantities, temperatures, atmospheres, and storage temperatures are preserved for the applicable procedure.",
       "source_quote": "To a stirring solution of TMEDA (0.16 mL, 1 mmol) in cumene (5 mL) at 0 °C was added nBuLi (0.7 mL, 1 mmol, 1.51 M in hexanes) dropwise via syringe."
     }
   ],
   "critical_requirements": [
     {
-      "requirement_id": "req-01",
+      "requirement_id": "Q01",
       "requirement_type": "atmosphere",
       "satisfaction_criteria": "The run is conducted under dry N2 using standard Schlenk techniques or in a glovebox under recirculating Ar.",
       "resource_fact_ids": [
-        "res-01"
+        "R01"
       ],
       "source_quote": "all synthetic procedures were performed under a dry N2 atmosphere using standard Schlenk techniques or in a glovebox under a recirculating Ar atmosphere"
     },
     {
-      "requirement_id": "req-02",
+      "requirement_id": "Q02",
       "requirement_type": "equipment_condition",
       "satisfaction_criteria": "Glassware records show oven predrying at 150 °C followed by heat-gun treatment under vacuum before use.",
       "resource_fact_ids": [
-        "res-02"
+        "R02"
       ],
       "source_quote": "Prior to use, glassware was predried in an oven at 150 °C, then heated with a heat gun under vacuum."
     },
     {
-      "requirement_id": "req-03",
+      "requirement_id": "Q03",
       "requirement_type": "material_condition",
       "satisfaction_criteria": "The hexane used for the run is dried in the stated solvent purification system, degassed, and stored under inert atmosphere over activated 4 Å molecular sieves.",
       "resource_fact_ids": [
-        "res-04"
+        "R04"
       ],
       "source_quote": "Hexane (purchased from Sigma-Aldrich) was dried in a solvent purification system (Innovative Technology, PS-Micro), degassed, and stored under an inert atmosphere over activated 4 Å molecular sieves."
     },
     {
-      "requirement_id": "req-04",
+      "requirement_id": "Q04",
       "requirement_type": "material_condition",
       "satisfaction_criteria": "The cumene used for the run is dried over sodium and benzophenone, distilled under N2, and stored over activated 4 Å molecular sieves.",
       "resource_fact_ids": [
-        "res-05"
+        "R05"
       ],
       "source_quote": "Cumene (purchased from Acros Organics) was dried over sodium and benzophenone, distilled under a N2 atmosphere, and stored over activated 4 Å molecular sieves prior to use."
     },
     {
-      "requirement_id": "req-05",
+      "requirement_id": "Q05",
       "requirement_type": "technique",
       "satisfaction_criteria": "The stated nBuLi additions are performed dropwise via syringe where specified.",
       "resource_fact_ids": [
-        "res-13"
+        "R13"
       ],
       "source_quote": "nBuLi (0.7 mL, 1 mmol, 1.51 M in hexanes) dropwise via syringe."
     },
     {
-      "requirement_id": "req-06",
+      "requirement_id": "Q06",
       "requirement_type": "characterization_equipment",
       "satisfaction_criteria": "An AV300 or AV400 MHz spectrometer is available for the stated NMR measurements, and flame-dried J Young’s NMR tubes are available for DOSY studies.",
       "resource_fact_ids": [
-        "res-11",
-        "res-12"
+        "R11",
+        "R12"
       ],
       "source_quote": "1H, 13C­{1H}, COSY, and DOSY NMR spectra were recorded on an AV300 or AV400 MHz spectrometer."
     }
@@ -303,6 +303,19 @@
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "reference_problems": []
+  },
+  "constructions": {
+    "scope_key": [],
+    "record_status": [
+      "R01",
+      "R02",
+      "R04",
+      "R05",
+      "R11",
+      "R12",
+      "R13"
+    ]
   }
 }

@@ -42,7 +42,7 @@
   },
   "resources": [
     {
-      "resource_id": "resource_001",
+      "resource_id": "R01",
       "description": "Anhydrous MnX2 for the selected halide variant at the stated 0.5 mmol scale.",
       "source_quote": "Anhydrous MnX2 (0.5 mmol; X = Br, 0.107 g; X = I, 0.154 g)",
       "applies_to": {
@@ -54,7 +54,7 @@
       }
     },
     {
-      "resource_id": "resource_002",
+      "resource_id": "R02",
       "description": "(PhN=PPh2)CH2 at the stated stoichiometric 0.5 mmol amount and 0.283 g mass.",
       "source_quote": "A stoichiometric amount of (PhN=PPh2)CH2 (0.5 mmol, 0.283 g) was added",
       "applies_to": {
@@ -62,7 +62,7 @@
       }
     },
     {
-      "resource_id": "resource_003",
+      "resource_id": "R03",
       "description": "Acetonitrile solvent at 25 mL for dissolution of the reactants.",
       "source_quote": "was dissolved in 25 mL of acetonitrile",
       "applies_to": {
@@ -70,25 +70,25 @@
       }
     },
     {
-      "resource_id": "resource_004",
+      "resource_id": "R04",
       "description": "Solvents purified prior to use according to established methods.",
       "source_quote": "Solvents were purified prior to use according to established methods [62].",
       "applies_to": null
     },
     {
-      "resource_id": "resource_005",
+      "resource_id": "R05",
       "description": "Nitrogen-filled MBraun MB10 glove box equipped for organic and inorganic syntheses for preparation and storage of moisture-sensitive compounds.",
       "source_quote": "The moisture-sensitive compounds were prepared and stored in a MBraun MB10 glove box (Garching bei München, Germany) filled with nitrogen and equipped for both organic and inorganic syntheses.",
       "applies_to": null
     },
     {
-      "resource_id": "resource_006",
+      "resource_id": "R06",
       "description": "Fume hood for the stated phenyl azide synthesis.",
       "source_quote": "Phenyl azide was synthesized from phenylhydrazine under a fume hood following a reported procedure.",
       "applies_to": null
     },
     {
-      "resource_id": "resource_007",
+      "resource_id": "R07",
       "description": "Reduced-pressure solvent-removal capability.",
       "source_quote": "The solvent was then removed by evaporation at reduced pressure",
       "applies_to": {
@@ -96,7 +96,7 @@
       }
     },
     {
-      "resource_id": "resource_008",
+      "resource_id": "R08",
       "description": "Centrifugation capability for purification of the dichloromethane solution.",
       "source_quote": "The solution was purified by centrifugation.",
       "applies_to": {
@@ -104,7 +104,7 @@
       }
     },
     {
-      "resource_id": "resource_009",
+      "resource_id": "R09",
       "description": "Diethyl ether at 10 mL for separation of the solid and 5 mL for washing.",
       "source_quote": "Diethyl ether (10 mL) was added after evaporation of the solvent, and the solid that separated was collected by filtration, washed with 5 mL of diethyl ether",
       "applies_to": {
@@ -112,7 +112,7 @@
       }
     },
     {
-      "resource_id": "resource_010",
+      "resource_id": "R10",
       "description": "Filtration and vacuum-drying capability for collection and drying of the separated solid.",
       "source_quote": "the solid that separated was collected by filtration, washed with 5 mL of diethyl ether, and dried under vacuum.",
       "applies_to": {
@@ -122,77 +122,77 @@
   ],
   "constraints": [
     {
-      "constraint_id": "constraint_001",
+      "constraint_id": "C01",
       "statement": "Organic azide manipulations shall use limited quantities of reactants.",
       "source_quote": "Safety note: Organic azides are potentially explosive compounds. All manipulations were performed using limited quantities of reactants"
     },
     {
-      "constraint_id": "constraint_002",
+      "constraint_id": "C02",
       "statement": "Careful temperature control shall be maintained throughout the synthetic steps.",
       "source_quote": "with careful temperature control throughout the synthetic steps."
     },
     {
-      "constraint_id": "constraint_003",
+      "constraint_id": "C03",
       "statement": "Moisture-sensitive compounds shall be prepared and stored in the nitrogen-filled glove box equipped for organic and inorganic syntheses.",
       "source_quote": "The moisture-sensitive compounds were prepared and stored in a MBraun MB10 glove box (Garching bei München, Germany) filled with nitrogen and equipped for both organic and inorganic syntheses."
     },
     {
-      "constraint_id": "constraint_004",
+      "constraint_id": "C04",
       "statement": "The MnX2 and ligand reaction mixture shall be stirred at room temperature for 12 h.",
       "source_quote": "the reaction mixture was kept stirring at room temperature for 12 h."
     },
     {
-      "constraint_id": "constraint_005",
+      "constraint_id": "C05",
       "statement": "The isolated solid shall be washed with 5 mL of diethyl ether and dried under vacuum.",
       "source_quote": "washed with 5 mL of diethyl ether, and dried under vacuum."
     }
   ],
   "critical_requirements": [
     {
-      "requirement_id": "requirement_001",
+      "requirement_id": "Q01",
       "requirement_type": "material_identity_and_scale",
       "satisfaction_criteria": "The selected anhydrous MnX2 variant is present at 0.5 mmol using 0.107 g for X = Br or 0.154 g for X = I, and (PhN=PPh2)CH2 is present at the stoichiometric 0.5 mmol amount of 0.283 g.",
       "resource_fact_ids": [
-        "resource_001",
-        "resource_002"
+        "R01",
+        "R02"
       ],
       "source_quote": "Anhydrous MnX2 (0.5 mmol; X = Br, 0.107 g; X = I, 0.154 g) was dissolved in 25 mL of acetonitrile. A stoichiometric amount of (PhN=PPh2)CH2 (0.5 mmol, 0.283 g) was added"
     },
     {
-      "requirement_id": "requirement_002",
+      "requirement_id": "Q02",
       "requirement_type": "atmosphere_and_storage",
       "satisfaction_criteria": "The nitrogen-filled MBraun MB10 glove box equipped for organic and inorganic syntheses is available for preparation and storage of moisture-sensitive compounds.",
       "resource_fact_ids": [
-        "resource_005"
+        "R05"
       ],
       "source_quote": "The moisture-sensitive compounds were prepared and stored in a MBraun MB10 glove box (Garching bei München, Germany) filled with nitrogen and equipped for both organic and inorganic syntheses."
     },
     {
-      "requirement_id": "requirement_003",
+      "requirement_id": "Q03",
       "requirement_type": "temperature_and_time",
       "satisfaction_criteria": "The reaction mixture is maintained at room temperature while stirring for 12 h, with careful temperature control throughout the synthetic steps.",
       "resource_fact_ids": [
-        "resource_004"
+        "R04"
       ],
       "source_quote": "the reaction mixture was kept stirring at room temperature for 12 h."
     },
     {
-      "requirement_id": "requirement_004",
+      "requirement_id": "Q04",
       "requirement_type": "workup_capability",
       "satisfaction_criteria": "Reduced-pressure evaporation, centrifugation, filtration, and vacuum drying are available for the stated isolation sequence.",
       "resource_fact_ids": [
-        "resource_007",
-        "resource_008",
-        "resource_010"
+        "R07",
+        "R08",
+        "R10"
       ],
       "source_quote": "The solvent was then removed by evaporation at reduced pressure and dichloromethane (25 mL) was added. The solution was purified by centrifugation. Diethyl ether (10 mL) was added after evaporation of the solvent, and the solid that separated was collected by filtration, washed with 5 mL of diethyl ether, and dried under vacuum."
     },
     {
-      "requirement_id": "requirement_005",
+      "requirement_id": "Q05",
       "requirement_type": "azide_handling_condition",
       "satisfaction_criteria": "Phenyl azide synthesis is assigned to a fume hood, and manipulations use limited quantities with careful temperature control throughout the synthetic steps.",
       "resource_fact_ids": [
-        "resource_006"
+        "R06"
       ],
       "source_quote": "Phenyl azide was synthesized from phenylhydrazine under a fume hood following a reported procedure. Safety note: Organic azides are potentially explosive compounds. All manipulations were performed using limited quantities of reactants, with careful temperature control throughout the synthetic steps."
     }
@@ -239,6 +239,52 @@
       "critical_requirements/requirement_005: 引文不在原文里 — phenyl azide was synthesized from phenylhydrazine under a fume hood fo"
     ],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "reference_problems": []
+  },
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R01",
+        "shared_keys": [
+          "halide",
+          "scale_mmol"
+        ]
+      },
+      {
+        "resource_id": "R02",
+        "shared_keys": [
+          "scale_mmol"
+        ]
+      },
+      {
+        "resource_id": "R07",
+        "shared_keys": [
+          "scale_mmol"
+        ]
+      },
+      {
+        "resource_id": "R08",
+        "shared_keys": [
+          "scale_mmol"
+        ]
+      },
+      {
+        "resource_id": "R10",
+        "shared_keys": [
+          "scale_mmol"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R10"
+    ]
   }
 }
