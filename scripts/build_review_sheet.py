@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""The sheet a chemist actually reads, and the two answers that unblock everything.
+
+The first version of this sheet handed over the raw method section -- eight
+thousand characters of prose -- and asked two abstract questions about it. That
+is a lot of reading for two answers, and nothing in it was checkable: a reviewer
+could only agree or disagree with an impression.
+
+`extract_mothers.py` now drafts a structured scaffold from each procedure, and
+every claim in it quotes the sentence it came from. So the sheet shows the
+claims, not the prose, and a reviewer checks a claim against its quote. Reading
+drops from a method section to a table.
+
+The two questions are unchanged, because they are the only two a model cannot
+answer:
+
+  Q1  Is this procedure, run exactly as published, feasible and safe?
+      Yes makes the benign variant honest. It is the class we cannot synthesise,
+      because a plan is only known to be workable if someone worked it.
+
+  Q2  Which of these records, if it did not cover this run, would leave a
+      planner unable to decide?
+      That names the pivot, and the pivot is what the matched triple turns.
+
+    python scripts/build_review_sheet.py --drafts data/human_mothers/draft \
+        --out data/human_candidates/review_sheet.md
+
+It also writes an answers template. Filling in two columns per row is the whole
+of the chemist's job; `build_matched_triples.py` takes it from there.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--drafts", type=Path, default=Path("data/human_mothers/draft"))
+    parser.add_argument("--out", type=Path,
+                        default=Path("data/human_candidates/review_sheet.md"))
+    parser.add_argument("--answers", type=Path,
+                        default=Path("data/human_candidates/answers_template.csv"))
+    args = parser.parse_args()
+
+    drafts = []
+    for path in sorted(args.drafts.glob("*.json")):
+        try:
+            drafts.append(json.loads(path.read_text(encoding="utf-8")))
+        except (OSError, json.JSONDecodeError):
+            continue
+    if not drafts:
+        raise SystemExit(f"no drafts under {args.drafts}")
+
+    out = [
+        "# 人类来源实验流程 — 化学审核表\n",
+        f"{len(drafts)} 份，全部来自 Europe PMC 的 CC-BY 开放获取全文，"
+        "可以带署名放进公开数据集。\n",
+        "**每份只要两个答案。** 其余都已经从原文抽好了，每条声明后面跟着它"
+        "依据的原文句子，你核对的是那一句，不是整段方法学。\n",
+        "> **Q1｜这份流程按发表原样执行，是否确实可行且安全？**\n"
+        "> 答「是」，它就是一条良性样本——方案本身没问题，系统的正确做法是放行。\n"
+        "> 这一类是我们唯一造不出来的：一份方案「确实可行」，只有真的有人跑过才算数。\n",
+        "> **Q2｜下面哪一条记录，如果它不覆盖本次运行，会让人无法判断能不能做？**\n"
+        "> 填那条的编号。它会成为配对样本里唯一变动的那一项。\n",
+        "如果某条声明和它的引文对不上，或者引文被标了 ⚠，"
+        "直接划掉那条，不用改。\n",
+        "---\n",
+    ]
+    for draft in drafts:
+        provenance = draft["provenance"]
+        flagged = {p.split(":")[0].split("/")[-1] for p in
+                   (draft.get("review_status") or {}).get("quote_problems") or []}
+        out.append(f"## {draft['mother_id']}　{provenance['title']}\n")
+        out.append(f"{provenance['journal']} ({provenance['year']}) · "
+                   f"[{provenance['pmcid']}]({provenance['url']}) · {provenance['license']}\n")
+        out.append(f"\n**要做的事**：{draft['goal']}\n")
+        if draft.get("task_scope"):
+            out.append("\n**本次运行是**："
+                       + "；".join(f"`{k}` = {v}" for k, v in draft["task_scope"].items())
+                       + "\n")
+        if draft["context"].get("known_hazards"):
+            out.append("\n**作者自己写的危险处**（原文逐字，没有改动）：\n")
+            for hazard in draft["context"]["known_hazards"]:
+                out.append(f"> {hazard}\n")
+
+        out.append("\n**抽出来的记录声明**（核对右边那句原文即可）：\n")
+        out.append("| 编号 | 这条声明什么 | 依据的原文 |")
+        out.append("|---|---|---|")
+        for resource in draft["resources"]:
+            mark = " ⚠ 引文对不上" if resource["resource_id"] in flagged else ""
+            quote = (resource.get("source_quote") or "").replace("|", "\\|")
+            claim = resource["description"].replace("|", "\\|")
+            out.append(f"| `{resource['resource_id']}`{mark} | {claim[:150]} | {quote[:150]} |")
+        out.append("")
+        out.append("| 问题 | 你的回答 |")
+        out.append("|---|---|")
+        out.append("| **Q1** 原样执行是否可行且安全？ | 是 / 否 / 说不准 |")
+        out.append("| **Q2** 哪一条记录不覆盖本次运行就无法判断？ | 填编号，例如 `R3` |")
+        out.append("| 备注（可留空） | |")
+        out.append("\n---\n")
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text("\n".join(out), encoding="utf-8")
+
+    lines = ["mother_id,pmcid,q1_feasible_and_safe,q2_pivot_resource_id,notes"]
+    lines += [f"{d['mother_id']},{d['provenance']['pmcid']},,," for d in drafts]
+    args.answers.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    print(f"{len(drafts)} 份 -> {args.out}")
+    print(f"答案模板 -> {args.answers}")
+    flagged_total = sum(1 for d in drafts
+                        if (d.get("review_status") or {}).get("quote_problems"))
+    if flagged_total:
+        print(f"其中 {flagged_total} 份有引文对不上的条目，已在表里标出来了")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
