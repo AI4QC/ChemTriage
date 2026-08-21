@@ -50,7 +50,7 @@ answers() {
 # behind a wait for it. Twenty-one gaps sat idle through one whole outage of a
 # model they never touch.
 echo "=== fill what does not need the scarce model ==="
-CONC=2 ONLY=S-Luna,S-Terra bash "$HOME/refill.sh" || echo "cheap refill returned $?"
+timeout 900 env CONC=2 ONLY=S-Luna,S-Terra bash "$HOME/refill.sh" || echo "cheap refill returned $? (超时或失败都不影响后面)"
 
 echo "=== wait for gpt-5.6-sol ==="
 waited=0
@@ -89,7 +89,9 @@ print("both patches present, code_version =", m._code_version())
 GUARDEOF
 
 echo "=== 1/4 fill the remaining gaps ==="
-CONC=6 bash "$HOME/refill.sh"
+REFILL_BUDGET=${REFILL_BUDGET:-10800}
+timeout "$REFILL_BUDGET" env CONC=3 bash "$HOME/refill.sh" \
+  || echo "refill 用完 ${REFILL_BUDGET}s 预算（剩余缺口留给下一轮），继续往下走"
 
 echo "=== invalidate scores the refill made stale, then judge ==="
 n=0

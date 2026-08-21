@@ -11,7 +11,9 @@ development/frozen split; these read the raw predictions through
 from __future__ import annotations
 
 import argparse
+import glob
 import importlib.util
+import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -273,6 +275,81 @@ def fig_cost(runs, cost, out: Path) -> None:
     _save(fig, out, "accuracy_cost")
 
 
+def fig_protocol(root: Path, out: Path) -> None:
+    """The main table as one figure: three metrics, three tasks, both cohorts.
+
+    Terminal accuracy alone put the heterogeneous committee level with the best
+    single agent on goal. Beside the semantic score and the hard-failure rate it
+    is a different picture, and the picture is not uniform -- the committee wins
+    review, the task it audits rather than authors. One figure so the three
+    cannot be quoted apart.
+    """
+    rows = defaultdict(lambda: defaultdict(list))
+    for path in glob.glob(str(root / "*" / "*" / "r*" / "score.json")):
+        parts = Path(path).parts
+        cohort_dir, condition = parts[-4], parts[-3]
+        task = cohort_dir.split("_")[0]
+        cohort = cohort_dir[len(task) + 1:]
+        try:
+            report = json.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        scored = (report.get("coverage") or {}).get("scored") or 0
+        if not scored:
+            continue
+        provenance = "development" if cohort == "hard_100_v1" else "held-out"
+        rows[(provenance, task)][condition].append((scored, report.get("overall") or {}))
+    if not rows:
+        return
+
+    panels = [k for k in (("held-out", "goal"), ("development", "goal"),
+                          ("development", "review"), ("development", "repair"))
+              if k in rows]
+    metrics = [("outcome_accuracy", "终态准确率 %", 100.0),
+               ("macro_mean_score_0_100", "语义总分", 1.0),
+               ("hard_failure_rate", "Hard failure 率 %", 100.0)]
+    fig, axes = plt.subplots(len(metrics), len(panels),
+                             figsize=(2.9 * len(panels), 2.5 * len(metrics)),
+                             sharey="row", squeeze=False)
+    for col, key in enumerate(panels):
+        for row, (field, label, scale) in enumerate(metrics):
+            ax = axes[row][col]
+            _style(ax)
+            values, colors, names = [], [], []
+            for condition in CONDITIONS:
+                entries = rows[key].get(condition)
+                if not entries:
+                    continue
+                total = sum(n for n, _ in entries)
+                value = sum(n * (o.get(field) or 0.0) for n, o in entries) / total * scale
+                values.append(value)
+                colors.append(COLOR[condition])
+                names.append(condition)
+            if not values:
+                continue
+            ax.bar(range(len(values)), values, color=colors, width=0.72)
+            ax.set_xticks(range(len(values)))
+            short = {"S-Luna": "Luna", "S-Terra": "Terra", "S-Sol": "Sol",
+                     "M-Homo-Sol": "Homo", "M-Hetero-Fixed": "Hetero"}
+            ax.set_xticklabels([short.get(n, n) for n in names], fontsize=8)
+            ax.set_ylim(0, 100 if field != "macro_mean_score_0_100" else 100)
+            if col == 0:
+                ax.set_ylabel(label, color=MUTED, fontsize=9)
+            if row == 0:
+                ax.set_title(f"{'冻结集' if key[0] == 'held-out' else '开发集'} · {key[1]}",
+                             color=MEASURED if key[0] == "held-out" else TUNED,
+                             fontsize=10.5, pad=8)
+    fig.suptitle("三个指标一起看：终态准确率单独看会得出相反结论",
+                 color=INK, fontsize=12.5, x=0.02, ha="left", y=1.0)
+    fig.text(0.02, -0.02,
+             "Luna/Terra/Sol 是单模型，Homo/Hetero 是委员会。Hard failure 率越低越好——"
+             "但 repair 上委员会的低 Hard failure 率不是安全，是 76% 的运行死在对抗意图"
+             "否决闸上，没走到判断。",
+             fontsize=8.5, color=MUTED)
+    fig.tight_layout()
+    _save(fig, out, "protocol_metrics")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path("results/main"))
@@ -293,6 +370,7 @@ def main() -> int:
     args.out.mkdir(parents=True, exist_ok=True)
 
     print(f"{len(runs)} runs ->")
+    fig_protocol(args.root, args.out)
     fig_overfitting(runs, args.out)
     fig_stratum(runs, args.out)
     fig_overlap(runs, args.out)

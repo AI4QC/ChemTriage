@@ -288,3 +288,5 @@ NEW_SESSION_HANDOFF_20260720.md
 #   cleanup_archive/    : stray/dead/duplicate/legacy-dataset files pending final cleanup
 tests_archive/
 cleanup_archive/
+tables/
+data/human_candidates/

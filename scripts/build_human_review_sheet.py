@@ -111,6 +111,11 @@ def main() -> int:
     parser.add_argument("--salt", default="chemconsensus-round1",
                         help="Changes the opaque ids. Keep it fixed within a round.")
     parser.add_argument("--seed", type=int, default=20260818)
+    parser.add_argument("--merge", type=Path, action="append", default=[],
+                        help="fold in other rounds' sheet.jsonl and re-shuffle. "
+                             "One sheet per cohort means the first third of the "
+                             "combined file is all one cohort, and that ordering "
+                             "leaks where an item came from just as a label would.")
     parser.add_argument("--limit", type=int,
                         help="cap the sheet after shuffling. Three people are doing "
                              "this by hand between other projects, so a round nobody "

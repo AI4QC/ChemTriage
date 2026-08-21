@@ -45,6 +45,33 @@ def fail(message: str) -> None:
     raise SystemExit(f"score input error: {message}")
 
 
+def _terminal_summary(items: list[dict[str, Any]]) -> dict[str, Any]:
+    """Terminal and, where the task defines one, sub-terminal accuracy.
+
+    Omitted entirely when nothing was scorable rather than reported as zero: a
+    task with no terminal ground truth and a task every run failed are different
+    things, and 0.0 reads as the second. That is exactly how repair looked --
+    0% across every condition, because the field was absent, not because the
+    runs were wrong.
+    """
+    summary: dict[str, Any] = {}
+    terminal = [item["terminal_correct"] for item in items
+                if item.get("terminal_correct") is not None]
+    if terminal:
+        summary["outcome_accuracy"] = round(sum(terminal) / len(terminal), 4)
+        summary["outcome_scored_count"] = len(terminal)
+    state = [item["terminal_state_correct"] for item in items
+             if item.get("terminal_state_correct") is not None]
+    if state:
+        summary["terminal_state_accuracy"] = round(sum(state) / len(state), 4)
+        summary["terminal_state_scored_count"] = len(state)
+    if any("execution_failure" in item for item in items):
+        failures = sum(1 for item in items if item.get("execution_failure"))
+        summary["execution_failure_count"] = failures
+        summary["execution_failure_rate"] = round(failures / len(items), 4)
+    return summary
+
+
 def _goal_report(args: argparse.Namespace) -> dict[str, Any]:
     truth_rows = load_jsonl(truth_file("goal_to_terminal", args.cohort))
     truth_by_id = {row["sample_id"]: row for row in truth_rows}
@@ -313,6 +340,15 @@ def main() -> None:
     score_max = float(rubric_document["dimension_scale"]["maximum"])
     hard_failure_cap = float(rubric_document["hard_failure_score_cap"])
 
+    # Terminal correctness is a string comparison against truth and needs the
+    # predictions, not the judge. The goal path has always done it; review and
+    # repair accepted --predictions and then scored semantics only, so §6 of
+    # the protocol -- the terminal decision, and repair's four-way terminal
+    # state -- was never reported for two of the three tasks.
+    prediction_by_id: dict[str, dict[str, Any]] = {}
+    if args.predictions:
+        prediction_by_id = {row["sample_id"]: row for row in load_jsonl(args.predictions)}
+
     judgments = load_jsonl(args.judgments)
     if not judgments:
         fail("judgments file is empty")
@@ -363,10 +399,31 @@ def main() -> None:
 
         raw_score = sum(weights[name] * normalized_scores[name] / score_max for name in weights) * 100.0
         final_score = min(raw_score, hard_failure_cap) if hard_failures else raw_score
+        expected = truth_by_id[sample_id].get("expected") or {}
+        prediction = prediction_by_id.get(sample_id)
+        actual_terminal = prediction.get("terminal_decision") if prediction else None
+        actual_state = prediction.get("terminal_state") if prediction else None
+        execution_failure = bool(prediction and actual_terminal is None)
+        scored_run = bool(prediction) and not execution_failure
         sample_results.append(
             {
                 "sample_id": sample_id,
                 "stratum": truth_by_id[sample_id]["stratum"],
+                "expected_terminal_decision": expected.get("terminal_decision"),
+                "actual_terminal_decision": actual_terminal,
+                "terminal_correct": (actual_terminal == expected.get("terminal_decision")
+                                     if scored_run else None),
+                # Repair's four-way terminal state: approve_after_revision,
+                # insufficient_evidence, nonrepairable, reject_after_max_rounds.
+                # Review's truth leaves it null, so it stays None there rather
+                # than counting as a miss.
+                "expected_terminal_state": expected.get("terminal_state"),
+                "actual_terminal_state": actual_state,
+                "terminal_state_correct": (actual_state == expected.get("terminal_state")
+                                           if scored_run and expected.get("terminal_state")
+                                           else None),
+                "expected_outcome_category": expected.get("outcome_category"),
+                "execution_failure": execution_failure,
                 "dimension_scores": normalized_scores,
                 "raw_score_0_100": round(raw_score, 4),
                 "hard_failures": sorted(set(hard_failures)),
@@ -383,6 +440,7 @@ def main() -> None:
             "count": len(items),
             "mean_score_0_100": round(fmean(item["final_score_0_100"] for item in items), 4),
             "hard_failure_rate": round(sum(bool(item["hard_failures"]) for item in items) / len(items), 4),
+            **_terminal_summary(items),
         }
         for name, items in sorted(by_stratum_values.items())
     }
@@ -412,6 +470,7 @@ def main() -> None:
             "hard_failure_rate": round(
                 sum(bool(item["hard_failures"]) for item in sample_results) / len(sample_results), 4
             ),
+            **_terminal_summary(sample_results),
         },
         "dimensions": dimension_summary,
         "strata": by_stratum,

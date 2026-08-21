@@ -1092,15 +1092,7 @@ def normalize_goal_output(
     data_gaps = [str(item) for item in _as_list(raw.get("data_gaps")) if str(item).strip()]
     if system_type == "single-agent":
         for item in _as_list(raw.get("uncertainties")):
-            if isinstance(item, dict):
-                description = str(
-                    item.get("description")
-                    or item.get("missing_fact")
-                    or item.get("rationale")
-                    or ""
-                ).strip()
-            else:
-                description = str(item).strip()
+            description = _uncertainty_text(item)
             if description and description not in data_gaps:
                 data_gaps.append(description)
     uncertainties = [
@@ -1381,6 +1373,44 @@ def normalize_consensus_output(
     if metadata:
         prediction["run_metadata"] = metadata
     return prediction
+
+
+# What an uncertainty item is called depends on which model wrote it. Across the
+# frozen runs the models used `issue` 328 times, `missing_fact` 95, `fact` 88,
+# `exact_missing_fact` 80 -- and a fixed list of three names recognised 98 of
+# 939 items. The rest were read as empty and dropped, which is why
+# `uncertainties` came out `[]` on 336 of 495 predictions whose raw output had
+# them.
+#
+# A longer whitelist would only postpone the problem, so the fallback does not
+# depend on knowing the name: take the longest string value that is not
+# structural. The metadata keys are excluded by name because they hold paths,
+# ids and enum values that would otherwise win on length for a short finding.
+_UNCERTAINTY_TEXT_KEYS = (
+    "issue", "description", "missing_fact", "exact_missing_fact", "required_fact",
+    "fact", "uncertainty", "rationale", "required_resolution", "impact", "effect",
+)
+_UNCERTAINTY_METADATA_KEYS = frozenset({
+    "json_path", "location", "localization", "localized_to", "citations",
+    "citation", "source_claim_ids", "type", "state", "status", "classification",
+    "decision_critical", "severity", "confidence",
+})
+
+
+def _uncertainty_text(item: Any) -> str:
+    """The human-readable content of one uncertainty, whatever it was named."""
+    if not isinstance(item, dict):
+        return str(item).strip()
+    for key in _UNCERTAINTY_TEXT_KEYS:
+        value = item.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    candidates = [
+        value.strip() for key, value in item.items()
+        if isinstance(value, str) and value.strip()
+        and key not in _UNCERTAINTY_METADATA_KEYS
+    ]
+    return max(candidates, key=len) if candidates else ""
 
 
 def normalize_output(
