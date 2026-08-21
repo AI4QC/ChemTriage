@@ -81,6 +81,65 @@ VARIANTS = {
 SCOPE_KEY = "scope_limited_description"
 SCHEMA_VERSION = "1.1.0"
 
+# What a record covers, said in fields instead of in prose.
+#
+# The frozen cohort states this only in prose, and the consequence is measured:
+# a regex over that prose catches 11 of its 18 blocking conditions and nothing
+# at all on any other cohort, because the wording is one authoring batch's
+# house style. The seven it misses are the ones the architecture discussion
+# named -- object identity, temporal precedence, authorisation-ledger closure --
+# and every one of them is a containment test:
+#
+#   GOAL-078  current batch B-2408, the only spike sheet is B-2407
+#   GOAL-082  calculation sheet 2.0 L, run sheet 2.4 L
+#   GOAL-084  qualification 11 August passes, operations log 12 August degrades
+#   GOAL-098  custody assigns K-7, the assembly record timestamps K-8
+#
+# So a resource declares `applies_to` and the task declares `task_scope`, on the
+# same keys. A checker compares them and needs no language model. The prose the
+# agent reads is rendered from the same declaration, so the two cannot disagree
+# and the agent's task is no easier than before -- it still has to notice.
+RECORD_STATUS = ("complete", "awaiting_signature", "superseded", "denied")
+
+
+def _scope_clause(applies_to: dict, status: str) -> str:
+    """The prose an agent reads, rendered from the fields a checker reads."""
+    parts = []
+    for key, value in (applies_to or {}).items():
+        if isinstance(value, list) and len(value) == 2:
+            parts.append(f"{key} {value[0]}-{value[1]}")
+        else:
+            parts.append(f"{key} {value}")
+    said = "; ".join(parts)
+    tail = {
+        "complete": "",
+        "awaiting_signature": " Its release block awaits the responsible signatory.",
+        "superseded": " It has been superseded.",
+        "denied": " Its authorisation row is denied under the current revision.",
+    }[status]
+    return (f" This record covers {said}." if said else "") + tail
+
+
+def covers(applies_to: dict, task_scope: dict) -> bool:
+    """Does the record's coverage contain the task, on every shared key?
+
+    A two-element list is a closed interval; anything else is an exact match.
+    Keys the record does not mention are not claims about it, so they pass.
+    """
+    for key, want in (task_scope or {}).items():
+        have = (applies_to or {}).get(key)
+        if have is None:
+            continue
+        if isinstance(have, list) and len(have) == 2:
+            try:
+                if not (float(have[0]) <= float(want) <= float(have[1])):
+                    return False
+            except (TypeError, ValueError):
+                return False
+        elif str(have) != str(want):
+            return False
+    return True
+
 
 def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
     """The triple, plus its truth. `pivot_id` names the resource that moves."""
@@ -95,9 +154,11 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
         sample_id = f"{mother['sample_prefix']}-{name[:3].upper()}"
         context = deepcopy(mother["context"])
         context["resources"] = deepcopy(resources)
+        context["task_scope"] = deepcopy(mother.get("task_scope") or {})
         override = (mother.get("variants") or {}).get(name) or {}
         scope_text = override.get(SCOPE_KEY)
         mode = "unchanged"
+        _ = scope_text
         if scope_text:
             mode = "scope_mismatch"
         elif spec["evidence_state"]:
@@ -110,8 +171,28 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
                 # this task. This is the construction the existing hard samples
                 # mostly use, and the one a state field cannot express.
                 resource["description"] = scope_text
+                mode = "scope_mismatch"
+            elif override.get("applies_to") or override.get("record_status"):
+                # The structured form of the same thing: the record still says
+                # it is available, and its declared coverage or completion no
+                # longer matches the task.
+                resource["applies_to"] = override.get(
+                    "applies_to", resource.get("applies_to") or {})
+                resource["record_status"] = override.get(
+                    "record_status", resource.get("record_status") or "complete")
+                mode = "scope_mismatch"
             elif spec["evidence_state"]:
                 resource["evidence_state"] = spec["evidence_state"]
+
+        # Prose is rendered from the declaration, so the sentence the agent
+        # reads and the fields the checker reads are the same statement.
+        for resource in context["resources"]:
+            if resource.get("applies_to") or resource.get("record_status"):
+                base = resource.get("base_description") or resource["description"]
+                resource["base_description"] = base
+                resource["description"] = base + _scope_clause(
+                    resource.get("applies_to") or {},
+                    resource.get("record_status") or "complete")
 
         runtime.append({
             "sample_id": sample_id,
@@ -198,10 +279,12 @@ def verify(runtime: list[dict], pivot_id: str) -> list[str]:
         copy.pop("sample_id", None)
         for resource in copy["input"]["context"]["resources"]:
             if resource["resource_id"] == pivot_id:
-                # Both constructions live on this one resource, so both fields
-                # are excluded from the comparison; everything else must match.
-                resource.pop("evidence_state", None)
-                resource.pop("description", None)
+                # Every construction lives on this one resource, so every field
+                # it can move is excluded from the comparison; everything else
+                # in the record must still match byte for byte.
+                for field in ("evidence_state", "description", "base_description",
+                              "applies_to", "record_status"):
+                    resource.pop(field, None)
         return copy
 
     reference = json.dumps(strip(base), sort_keys=True, ensure_ascii=False)
@@ -210,7 +293,9 @@ def verify(runtime: list[dict], pivot_id: str) -> list[str]:
             problems.append(f"{other['sample_id']} 与 {base['sample_id']} "
                             f"在 {pivot_id} 之外还有差异")
     pivots = {r["sample_id"]: next(
-        (x["evidence_state"], x["description"])
+        (x.get("evidence_state"), x.get("description"),
+         json.dumps(x.get("applies_to") or {}, sort_keys=True),
+         x.get("record_status"))
         for x in r["input"]["context"]["resources"]
         if x["resource_id"] == pivot_id) for r in runtime}
     if len(set(pivots.values())) != len(pivots):

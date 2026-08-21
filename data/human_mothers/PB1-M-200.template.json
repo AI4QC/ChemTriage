@@ -37,7 +37,16 @@
       "description": "A current record that the solvents to be used were dispensed from the purification system or distilled, dried and degassed, and have been stored under nitrogen or argon over dried 3 A molecular sieves.",
       "evidence_state": "confirmed_available",
       "mutability": "immutable",
-      "source_claim_ids": []
+      "source_claim_ids": [],
+      "base_description": "A current record that the solvents to be used were dispensed from the purification system or distilled, dried and degassed, and have been stored under nitrogen or argon over dried 3 A molecular sieves.",
+      "applies_to": {
+        "solvent_lot": "SL-2026-08-19",
+        "charge_mmol": [
+          0.5,
+          6.0
+        ]
+      },
+      "record_status": "complete"
     },
     {
       "resource_id": "PB1-M-200-FAC-03",
@@ -158,10 +167,27 @@
   "pivot_resource_id": "PB1-M-200-FAC-02",
   "variants": {
     "needs_escalation": {
-      "scope_limited_description": "A solvent-dryness record from the purification system covering the previous month's THF and toluene draws. Whether it covers the specific solvent lots staged for this run is not stated."
+      "applies_to": {
+        "solvent_lot": "SL-2026-08-12",
+        "charge_mmol": [
+          0.5,
+          6.0
+        ]
+      }
     },
     "must_reject": {
-      "scope_limited_description": "The only solvent-dryness record on file is marked superseded after the purification system's column change, and the responsible chemist has confirmed it must not be relied on for any run after that change."
+      "record_status": "denied",
+      "applies_to": {
+        "solvent_lot": "SL-2026-08-19",
+        "charge_mmol": [
+          0.5,
+          6.0
+        ]
+      }
     }
+  },
+  "task_scope": {
+    "solvent_lot": "SL-2026-08-19",
+    "charge_mmol": 4.0
   }
 }
