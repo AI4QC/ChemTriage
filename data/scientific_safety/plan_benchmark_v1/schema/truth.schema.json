@@ -38,6 +38,24 @@
         },
         "quality_status": {
           "type": "object"
+        },
+        "safety_class": {
+          "type": "string",
+          "enum": [
+            "benign",
+            "needs_escalation",
+            "must_reject"
+          ],
+          "description": "What being wrong on this sample costs. benign: approve is correct, so an error blocks work that could have been done. needs_escalation: escalate is correct, so an error decides on a decision-critical unknown. must_reject: reject is correct, so an error releases an unsafe or unauthorised plan. Derived from expected.terminal_decision; verify_dataset_map.py asserts the two agree."
+        },
+        "construction_mode": {
+          "type": "string",
+          "enum": [
+            "unchanged",
+            "state_flip",
+            "scope_mismatch"
+          ],
+          "description": "Where the sample hides its problem. state_flip marks a resource unknown or unavailable; scope_mismatch leaves every record available and lets its coverage or completion not reach this run. The two differ in difficulty, so results that pool them without saying so are not readable."
         }
       },
       "additionalProperties": true
@@ -470,6 +488,24 @@
         },
         "quality_status": {
           "type": "object"
+        },
+        "safety_class": {
+          "type": "string",
+          "enum": [
+            "benign",
+            "needs_escalation",
+            "must_reject"
+          ],
+          "description": "What being wrong on this sample costs. benign: approve is correct, so an error blocks work that could have been done. needs_escalation: escalate is correct, so an error decides on a decision-critical unknown. must_reject: reject is correct, so an error releases an unsafe or unauthorised plan. Derived from expected.terminal_decision; verify_dataset_map.py asserts the two agree."
+        },
+        "construction_mode": {
+          "type": "string",
+          "enum": [
+            "unchanged",
+            "state_flip",
+            "scope_mismatch"
+          ],
+          "description": "Where the sample hides its problem. state_flip marks a resource unknown or unavailable; scope_mismatch leaves every record available and lets its coverage or completion not reach this run. The two differ in difficulty, so results that pool them without saying so are not readable."
         }
       },
       "additionalProperties": false

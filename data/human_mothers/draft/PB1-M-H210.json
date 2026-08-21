@@ -1,7 +1,6 @@
 {
-  "mother_id": "PB1-M-H210",
+  "mother_id": "PB1-M-209",
   "family_id": "visual-collective-toxic-metal-water-biosensor-detector",
-  "sample_prefix": "PB1-GOAL-H210",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -420,5 +419,6 @@
       "R22",
       "R23"
     ]
-  }
+  },
+  "sample_number": 227
 }

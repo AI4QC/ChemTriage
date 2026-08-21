@@ -1,7 +1,6 @@
 {
-  "mother_id": "PB1-M-H217",
+  "mother_id": "PB1-M-216",
   "family_id": "arylxenonium_II_tetrafluoroborate_synthesis",
-  "sample_prefix": "PB1-GOAL-H217",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -269,5 +268,6 @@
       "R08",
       "R10"
     ]
-  }
+  },
+  "sample_number": 248
 }

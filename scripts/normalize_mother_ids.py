@@ -117,12 +117,21 @@ def normalize(draft: dict) -> tuple[dict, list[str]]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--drafts", type=Path, default=Path("data/human_mothers/draft"))
+    parser.add_argument("--first-mother", type=int, default=200,
+                        help="the schema pins ids to three digits, so mother and "
+                             "sample numbers are allocated rather than derived "
+                             "from a name. Existing samples use 1-105 and "
+                             "mothers 1-75; 200 leaves room for both.")
     args = parser.parse_args()
 
     total = with_scope = broken = 0
     pruned_total = [0]
-    for path in sorted(args.drafts.glob("*.json")):
+    for index, path in enumerate(sorted(args.drafts.glob("*.json"))):
         draft = json.loads(path.read_text(encoding="utf-8"))
+        # Three consecutive sample numbers per mother, one per variant.
+        draft["mother_id"] = f"PB1-M-{args.first_mother + index:03d}"
+        draft["sample_number"] = args.first_mother + index * 3
+        draft.pop("sample_prefix", None)
         draft, problems = normalize(draft)
         status = draft.setdefault("review_status", {})
         status["reference_problems"] = problems

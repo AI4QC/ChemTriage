@@ -1,7 +1,6 @@
 {
-  "mother_id": "PB1-M-H211",
+  "mother_id": "PB1-M-210",
   "family_id": "PB1-M-H211",
-  "sample_prefix": "PB1-GOAL-H211",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -458,6 +457,7 @@
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
     "reference_problems": [],
+    "pruned_applies_to": 0,
     "provisional_note": "枢轴 R17 由脚本挑的，不是化学家挑的；扰动的键是 ['magnetometry_temperature_range']。仅用于跑通管线。"
   },
   "constructions": {
@@ -492,6 +492,7 @@
       "R18"
     ]
   },
+  "sample_number": 230,
   "variants": {
     "needs_escalation": {
       "applies_to": {

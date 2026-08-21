@@ -1,7 +1,6 @@
 {
-  "mother_id": "PB1-M-H211",
+  "mother_id": "PB1-M-210",
   "family_id": "PB1-M-H211",
-  "sample_prefix": "PB1-GOAL-H211",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -491,5 +490,6 @@
       "R17",
       "R18"
     ]
-  }
+  },
+  "sample_number": 230
 }

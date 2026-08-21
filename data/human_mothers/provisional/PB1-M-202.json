@@ -1,7 +1,6 @@
 {
-  "mother_id": "PB1-M-H203",
+  "mother_id": "PB1-M-202",
   "family_id": "PB1-M-H203",
-  "sample_prefix": "PB1-GOAL-H203",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -290,6 +289,7 @@
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
     "reference_problems": [],
+    "pruned_applies_to": 0,
     "provisional_note": "枢轴 R01 由脚本挑的，不是化学家挑的；扰动的键是 ['tertiary_amine_n_oxide_amount_mmol', 'tertiary_amine_n_oxide_equiv']。仅用于跑通管线。"
   },
   "constructions": {
@@ -352,6 +352,7 @@
       "R14"
     ]
   },
+  "sample_number": 206,
   "variants": {
     "needs_escalation": {
       "applies_to": {

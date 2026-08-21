@@ -1,7 +1,6 @@
 {
-  "mother_id": "PB1-M-H215",
+  "mother_id": "PB1-M-214",
   "family_id": "manganese_halide_phosphanimine_complex_synthesis",
-  "sample_prefix": "PB1-GOAL-H215",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -282,5 +281,6 @@
       "R08",
       "R10"
     ]
-  }
+  },
+  "sample_number": 242
 }

@@ -1,7 +1,6 @@
 {
-  "mother_id": "PB1-M-H201",
+  "mother_id": "PB1-M-200",
   "family_id": "dy_nharstar_2_synthesis",
-  "sample_prefix": "PB1-GOAL-H201",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -252,6 +251,7 @@
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
     "reference_problems": [],
+    "pruned_applies_to": 0,
     "provisional_note": "枢轴 R03 由脚本挑的，不是化学家挑的；扰动的键是 ['starting_material_amount_mmol']。仅用于跑通管线。"
   },
   "constructions": {
@@ -293,6 +293,7 @@
       "R13"
     ]
   },
+  "sample_number": 200,
   "variants": {
     "needs_escalation": {
       "applies_to": {

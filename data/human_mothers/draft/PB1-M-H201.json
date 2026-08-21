@@ -1,7 +1,6 @@
 {
-  "mother_id": "PB1-M-H201",
+  "mother_id": "PB1-M-200",
   "family_id": "dy_nharstar_2_synthesis",
-  "sample_prefix": "PB1-GOAL-H201",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -292,5 +291,6 @@
       "R11",
       "R13"
     ]
-  }
+  },
+  "sample_number": 200
 }

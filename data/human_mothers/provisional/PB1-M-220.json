@@ -1,7 +1,6 @@
 {
-  "mother_id": "PB1-M-H221",
+  "mother_id": "PB1-M-220",
   "family_id": "PB1-M-H221",
-  "sample_prefix": "PB1-GOAL-H221",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -401,6 +400,7 @@
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
     "reference_problems": [],
+    "pruned_applies_to": 0,
     "provisional_note": "枢轴 R08 由脚本挑的，不是化学家挑的；扰动的键是 ['azidation_dearomatized_pyridine_mmol']。仅用于跑通管线。"
   },
   "constructions": {
@@ -465,6 +465,7 @@
       "R25"
     ]
   },
+  "sample_number": 260,
   "variants": {
     "needs_escalation": {
       "applies_to": {

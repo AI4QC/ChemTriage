@@ -1,7 +1,6 @@
 {
-  "mother_id": "PB1-M-H215",
+  "mother_id": "PB1-M-214",
   "family_id": "manganese_halide_phosphanimine_complex_synthesis",
-  "sample_prefix": "PB1-GOAL-H215",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -236,9 +235,8 @@
     ],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": [
-      "剪掉 1 条不可比对的 applies_to 值（整句话或嵌套结构）"
-    ],
+    "reference_problems": [],
+    "pruned_applies_to": 0,
     "provisional_note": "枢轴 R01 由脚本挑的，不是化学家挑的；扰动的键是 ['scale_mmol']。仅用于跑通管线。"
   },
   "constructions": {
@@ -285,6 +283,7 @@
       "R10"
     ]
   },
+  "sample_number": 242,
   "variants": {
     "needs_escalation": {
       "applies_to": {

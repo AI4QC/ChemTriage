@@ -1,7 +1,6 @@
 {
-  "mother_id": "PB1-M-H219",
+  "mother_id": "PB1-M-218",
   "family_id": "inverse-sandwich rare-earth metal complex synthesis",
-  "sample_prefix": "PB1-GOAL-H219",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -348,5 +347,6 @@
       "R14",
       "R16"
     ]
-  }
+  },
+  "sample_number": 254
 }

@@ -1,7 +1,6 @@
 {
-  "mother_id": "PB1-M-H209",
+  "mother_id": "PB1-M-208",
   "family_id": "inert-atmosphere-terbium-complex-synthesis",
-  "sample_prefix": "PB1-GOAL-H209",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -339,5 +338,6 @@
       "R11",
       "R12"
     ]
-  }
+  },
+  "sample_number": 224
 }
