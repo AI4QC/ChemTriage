@@ -92,17 +92,13 @@
       "resource_id": "R08",
       "description": "Cu+@COP or Cu2+@COP catalyst at 5 mol % based on copper content when the corresponding catalyst procedure is selected.",
       "source_quote": "For reactions using Cu+@COP or Cu2+@COP, the corresponding catalyst was added (5 mol % based on copper content).",
-      "applies_to": {
-        "heterogeneous_catalyst_loading": "5 mol % based on copper content when Cu+@COP or Cu2+@COP is used"
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R09",
       "description": "Additional ascorbic acid in an amount of 0.09 mmol for the Cu2+@COP procedure.",
       "source_quote": "In the case of Cu2+@COP, ascorbic acid (0.09 mmol) was additionally introduced to the mixture.",
-      "applies_to": {
-        "heterogeneous_catalyst_loading": "5 mol % based on copper content when Cu2+@COP is used"
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R10",
@@ -256,7 +252,8 @@
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
     "scope_key": [
@@ -294,18 +291,6 @@
         "resource_id": "R07",
         "shared_keys": [
           "atmosphere"
-        ]
-      },
-      {
-        "resource_id": "R08",
-        "shared_keys": [
-          "heterogeneous_catalyst_loading"
-        ]
-      },
-      {
-        "resource_id": "R09",
-        "shared_keys": [
-          "heterogeneous_catalyst_loading"
         ]
       },
       {

@@ -109,23 +109,13 @@
       "resource_id": "R07",
       "description": "A cold well capable of cooling materials and reaction vessels to −78 °C.",
       "source_quote": "solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well",
-      "applies_to": {
-        "synthesis_1": {
-          "TbCl3_mass_mg": 168.8,
-          "TbCl3_amount_mmol": 0.636
-        }
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R08",
       "description": "A 4 mL vial and a 20 mL vial for synthesis 1, and a 20 mL vial for synthesis 2.",
       "source_quote": "In a 4 mL vial, solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well and was subsequently added to a 20 mL vial",
-      "applies_to": {
-        "synthesis_1": {
-          "TbCl3_mass_mg": 168.8,
-          "TbCl3_amount_mmol": 0.636
-        }
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R09",
@@ -137,13 +127,7 @@
       "resource_id": "R10",
       "description": "Temperature-controlled provision at −35 °C for concentrated n-hexane crystallization over 3 days.",
       "source_quote": "Yellow, block-shaped crystals of 1, suitable for single-crystal X-ray diffraction analysis, were grown from a concentrated n hexane solution at −35 °C after 3 d.",
-      "applies_to": {
-        "crystallization": {
-          "compound": "1",
-          "temperature_C": -35,
-          "duration_days": 3
-        }
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R11",
@@ -161,14 +145,7 @@
       "resource_id": "R13",
       "description": "An Agilent Cary 60 spectrometer and 1 cm quartz cuvettes for UV–vis measurements.",
       "source_quote": "The UV–vis spectra were collected with an Agilent Cary 60 spectrometer at ambient temperature from 220 to 1100 nm. Samples were prepared in an argon-filled glovebox and filtered into 1 cm quartz cuvettes.",
-      "applies_to": {
-        "characterization": {
-          "UV_vis_range_nm": [
-            220,
-            1100
-          ]
-        }
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R14",
@@ -345,23 +322,11 @@
     ],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
-    "scope_key": [
-      {
-        "resource_id": "R07",
-        "shared_keys": [
-          "synthesis_1"
-        ]
-      },
-      {
-        "resource_id": "R08",
-        "shared_keys": [
-          "synthesis_1"
-        ]
-      }
-    ],
+    "scope_key": [],
     "record_status": [
       "R01",
       "R02",

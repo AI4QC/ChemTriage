@@ -261,18 +261,14 @@ Organometallics (2024) · [PMC11200324](https://europepmc.org/article/PMC/PMC112
 | ★ | `R09` | High-pressure gas manifold for adding ethylene, propylene, or hydrogen at the stated pressures. | Ethylene (50 psig) was added to each reactor by using a high-pressure gas manifold. |
 | ★ | `R10` | Silicone oil bath hot plate for stirring and heating the reactors. | Reactors were stirred and heated at 150 °C using a silicone oil bath hot plate for 4 h. |
 | ★ | `R11` | Polycarbonate blast shield with 4.7 mm thickness and 30 in. height. | A polycarbonate blast shield (4.7 mm thickness, 30 in. height) was placed in front of the stirring reactors during heating. |
-| ★★ | `R12` | GC–FID system consisting of a Shimadzu GC-2014 instrument and a 30 mm × 0.32 mm DB-5 ms UI column with a 0.25 μm film thickness. | Gas chromatography–flame ionization detector (GC–FID) was performed using a Shimadzu GC-2014 instrument with a 30 mm × 0.32 mm DB-5 ms UI column with  |
+| ★ | `R12` | GC–FID system consisting of a Shimadzu GC-2014 instrument and a 30 mm × 0.32 mm DB-5 ms UI column with a 0.25 μm film thickness. | Gas chromatography–flame ionization detector (GC–FID) was performed using a Shimadzu GC-2014 instrument with a 30 mm × 0.32 mm DB-5 ms UI column with  |
 |  | `R13` | GC–MS system consisting of a Shimadzu GCMS-QP2020 NX instrument and a 30 m × 0.25 mm Rxi-5 ms column with a 0.25 μm film thickness using electron impa | Gas chromatography/mass spectrometry (GC–MS) was performed using a Shimadzu GCMS-QP2020 NX instrument with a 30 m × 0.25 mm Rxi-5 ms column with a 0.2 |
 |  | `R14` | Authentic products or compounds of similar molecular weights and composition for GC–FID quantification, with hexamethylbenzene as internal standard. | TOs were quantified by linear regression analysis of chromatograms using the authentic product or estimated using compounds of similar molecular weigh |
 |  | `R15` | N2-filled Schlenk line for adding methoxystyrene under dinitrogen flow and cooling the longevity-study reactors under dinitrogen flow. | The appropriate amount of 2-, 3-, and 4-methoxystyrene (13.8 mg, 104 μmol, 150 equiv per Rh atom) was added to the reactor under dinitrogen flow on a  |
-| ★★ | `R16` | Benzene for dilution and saturated NaHCO3 solution for washing aliquots before GC–FID analysis. | an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis. |
+| ★ | `R16` | Benzene for dilution and saturated NaHCO3 solution for washing aliquots before GC–FID analysis. | an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis. |
 | ★ | `R17` | N2 and H2 gas handling arrangement for purging the air atmosphere, filling with N2, evacuating the N2 atmosphere, and adding H2 at 50 psig. | the reactors were first purged of the air atmosphere and filled with N2; then, the N2 atmosphere was evacuated and H2 (50 psig) was added to each reac |
 
-**Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
-- `R12` — 记录写明了 `analysis`
-- `R16` — 记录写明了 `analysis`
-
-其余被必需要求依赖的：`R01`、`R02`、`R06`、`R08`、`R09`、`R10`、`R11`、`R17`
+其余被必需要求依赖的：`R01`、`R02`、`R06`、`R08`、`R09`、`R10`、`R11`、`R12`、`R16`、`R17`
 
 | 问题 | 你的回答 |
 |---|---|
@@ -309,8 +305,8 @@ ACS organic & inorganic Au (2025) · [PMC12679302](https://europepmc.org/article
 | ★★ | `R05` | Ascorbic acid in an amount of 0.09 mmol. | ascorbic acid (0.09 mmol) |
 | ★★ | `R06` | Phenylacetylene in an amount of 0.5 mmol and with a density of 0.930 g/cm3. | phenylacetylene (0.5 mmol; ρ = 0.930 g/cm3) |
 | ★★ | `R07` | A nitrogen atmosphere for the reaction. | The reaction mixture was stirred at room temperature under nitrogen atmosphere until completion. |
-| ★★ | `R08` | Cu+@COP or Cu2+@COP catalyst at 5 mol % based on copper content when the corresponding catalyst procedure is selected. | For reactions using Cu+@COP or Cu2+@COP, the corresponding catalyst was added (5 mol % based on copper content). |
-| ★★ | `R09` | Additional ascorbic acid in an amount of 0.09 mmol for the Cu2+@COP procedure. | In the case of Cu2+@COP, ascorbic acid (0.09 mmol) was additionally introduced to the mixture. |
+| ★ | `R08` | Cu+@COP or Cu2+@COP catalyst at 5 mol % based on copper content when the corresponding catalyst procedure is selected. | For reactions using Cu+@COP or Cu2+@COP, the corresponding catalyst was added (5 mol % based on copper content). |
+| ★ | `R09` | Additional ascorbic acid in an amount of 0.09 mmol for the Cu2+@COP procedure. | In the case of Cu2+@COP, ascorbic acid (0.09 mmol) was additionally introduced to the mixture. |
 |  | `R10` | Ethyl acetate for three extractions of 20 mL each. | The filtrate was extracted with EtOAc (3 × 20 mL) |
 |  | `R11` | Anhydrous sodium sulfate for drying the combined organic layers. | the combined organic layers were dried over anhydrous Na2SO4 |
 |  | `R12` | n-Hexane for recrystallization of the residue. | The residue was purified by recrystallization from n-hexane |
@@ -323,11 +319,9 @@ ACS organic & inorganic Au (2025) · [PMC12679302](https://europepmc.org/article
 - `R05` — 记录写明了 `ascorbic_acid_amount_mmol`
 - `R06` — 记录写明了 `phenylacetylene_amount_mmol`
 - `R07` — 记录写明了 `atmosphere`
-- `R08` — 记录写明了 `heterogeneous_catalyst_loading`
-- `R09` — 记录写明了 `heterogeneous_catalyst_loading`
 - `R13` — 记录写明了 `azide_amount_mmol`
 
-其余被必需要求依赖的：`R01`
+其余被必需要求依赖的：`R01`、`R08`、`R09`
 
 | 问题 | 你的回答 |
 |---|---|
@@ -405,29 +399,23 @@ JACS Au (2025) · [PMC12308396](https://europepmc.org/article/PMC/PMC12308396) �
 
 | | 编号 | 这条声明什么 | 依据的原文 |
 |---|---|---|---|
-| ★★ | `R01` | An N2-filled glovebox or standard Schlenk setup is available for synthesis and manipulation of air-sensitive compounds. | Synthesis and manipulations of all air-sensitive compounds were performed either in an N2-filled glovebox (Vigor Tech) or using standard Schlenk techn |
+| ★ | `R01` | An N2-filled glovebox or standard Schlenk setup is available for synthesis and manipulation of air-sensitive compounds. | Synthesis and manipulations of all air-sensitive compounds were performed either in an N2-filled glovebox (Vigor Tech) or using standard Schlenk techn |
 | ★ | `R02` | Methanol, acetonitrile, and diethyl ether purified following the literature procedure are available. | Solvents (methanol, acetonitrile, diethyl ether) were purified following the literature procedure. |
 |  | `R03` | Chemicals purchased from commercial sources and used as received unless otherwise stated are available. | All chemicals used in this study were purchased from commercial sources and used as received unless mentioned. |
 |  | `R04` | Dry diethyl ether is available for the P5 preparation. | 1-(2-aminophenyl)­ethan-1-one (1 g, 7.4 mmol) was dissolved in dry diethyl ether |
 |  | `R05` | An ice bath and a setup for stirring at 0 °C are available for the P5 preparation. | the solution was stirred at 0 °C in ice bath for a while. |
-| ★★ | `R06` | A reflux setup capable of maintaining 80 °C is available for the H4L1 preparation. | dissolved in EtOH and refluxed the mixture at 80 °C for 12 h. |
+| ★ | `R06` | A reflux setup capable of maintaining 80 °C is available for the H4L1 preparation. | dissolved in EtOH and refluxed the mixture at 80 °C for 12 h. |
 |  | `R07` | A filtration setup is available for separating precipitated solids and filtered reaction mixtures. | precipitation of white solids observed during the reaction, which was separated through filtration. |
 |  | `R08` | A silica gel column chromatography setup using the stated hexane/ethyl acetate mixtures is available for purification of P5 and H4L1. | The product was purified with silica gel column chromatography using hexane/ethyl acetate (10:3) |
 |  | `R09` | A setup for crystallization by diffusion of diethyl ether into acetonitrile solutions is available. | The complex was then crystallized by diffusing diethyl ether into an acetonitrile solution of the complex under ambient conditions. |
 |  | `R10` | A setup capable of stirring at room temperature for the stated reaction periods is available for the nickel, copper, and zinc preparations. | allowed to stir at room temperature for 1 h. |
-| ★★ | `R11` | A setup capable of maintaining −40 °C and stirring for 5 min is available for the oxidation of complex 2. | one equivalent of ceric ammonium nitrate (0.05 mmol) was added to the reaction solution at −40 °C. The reaction mixture was allowed to stir for 5 min. |
+| ★ | `R11` | A setup capable of maintaining −40 °C and stirring for 5 min is available for the oxidation of complex 2. | one equivalent of ceric ammonium nitrate (0.05 mmol) was added to the reaction solution at −40 °C. The reaction mixture was allowed to stir for 5 min. |
 |  | `R12` | A setup capable of maintaining −20 °C is available for crystallization of complex 2-ox. | Complex 2-ox was crystallized by diffusing diethyl ether into an acetonitrile solution of the complex at −20 °C. |
 |  | `R13` | A reduced-pressure solvent-removal setup and a vacuum-drying setup are available. | The solvent was evaporated |
-| ★★ | `R14` | A silica gel column chromatography setup using hexane/ethyl acetate (10:4) is available for P5 purification. | which was then purified through column chromatography using hexane/ethyl acetate (10:4) |
+| ★ | `R14` | A silica gel column chromatography setup using hexane/ethyl acetate (10:4) is available for P5 purification. | which was then purified through column chromatography using hexane/ethyl acetate (10:4) |
 |  | `R15` | A vacuum-drying setup is available for the zinc compound. | The precipitated compound was filtered, washed with diethyl ether, and dried under vacuum. |
 
-**Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
-- `R01` — 记录写明了 `runs`
-- `R06` — 记录写明了 `runs`
-- `R11` — 记录写明了 `runs`
-- `R14` — 记录写明了 `runs`
-
-其余被必需要求依赖的：`R02`
+其余被必需要求依赖的：`R01`、`R02`、`R06`、`R11`、`R14`
 
 | 问题 | 你的回答 |
 |---|---|
@@ -467,8 +455,8 @@ Inorganic chemistry (2025) · [PMC12135042](https://europepmc.org/article/PMC/PM
 | ★ | `R04` | n-Hexane dried over calcium hydride. | n Hexane was dried over calcium hydride. |
 | ★ | `R05` | Potassium benzophenone radical solution for testing solvents for the presence of water and oxygen in the glovebox. | the solvents were tested for the presence of water and oxygen in the glovebox by the addition of one drop of potassium benzophenone radical solution t |
 | ★ | `R06` | TbCl3 and LiCH2SiMe3 solution in pentane at 0.1 M, purchased from Sigma-Aldrich and used as received; KCH2SiMe3, tosyl azide, H2NAr*, KNHAr*, and KC8  | Terbium chloride (TbCl3) and (trimethylsilyl)­methyllithium (LiCH2SiMe3) solution in pentane (0.1 M) were purchased from Sigma-Aldrich and used as rec |
-| ★★ | `R07` | A cold well capable of cooling materials and reaction vessels to −78 °C. | solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well |
-| ★★ | `R08` | A 4 mL vial and a 20 mL vial for synthesis 1, and a 20 mL vial for synthesis 2. | In a 4 mL vial, solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well and was subsequently added to a 20 mL vial |
+| ★ | `R07` | A cold well capable of cooling materials and reaction vessels to −78 °C. | solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well |
+| ★ | `R08` | A 4 mL vial and a 20 mL vial for synthesis 1, and a 20 mL vial for synthesis 2. | In a 4 mL vial, solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) was cooled for 30 min at −78 °C in a cold well and was subsequently added to a 20 mL vial |
 |  | `R09` | Equipment for evaporation to dryness under reduced pressure and drying under dynamic vacuum. | the reaction mixture was evaporated to dryness under reduced pressure |
 |  | `R10` | Temperature-controlled provision at −35 °C for concentrated n-hexane crystallization over 3 days. | Yellow, block-shaped crystals of 1, suitable for single-crystal X-ray diffraction analysis, were grown from a concentrated n hexane solution at −35 °C |
 | ★ | `R11` | An operator using proper needle and syringe techniques for handling LiCH2SiMe3 solutions. | LiCH2SiMe3 solutions are pyrophoric and corrosive and must be handled by using proper needle and syringe techniques. |
@@ -478,11 +466,7 @@ Inorganic chemistry (2025) · [PMC12135042](https://europepmc.org/article/PMC/PM
 |  | `R15` | A PerkinElmer 2400 Series II CHNS/O analyzer and airtight container for transferring sealed samples. | Elemental analysis was carried out with a PerkinElmer 2400 Series II CHNS/O analyzer. |
 |  | `R16` | A Quantum Design MPMS3 SQUID magnetometer with sealed airtight samples prepared using eicosane or octadecane. | Magnetic susceptibility data were collected on a Quantum Design MPMS3 superconducting quantum interference device (SQUID) magnetometer. |
 
-**Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
-- `R07` — 记录写明了 `synthesis_1`
-- `R08` — 记录写明了 `synthesis_1`
-
-其余被必需要求依赖的：`R01`、`R02`、`R03`、`R04`、`R05`、`R06`、`R11`、`R12`
+其余被必需要求依赖的：`R01`、`R02`、`R03`、`R04`、`R05`、`R06`、`R07`、`R08`、`R11`、`R12`
 
 | 问题 | 你的回答 |
 |---|---|
@@ -560,7 +544,7 @@ iScience (2026) · [PMC13049442](https://europepmc.org/article/PMC/PMC13049442) 
 
 **Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
 - `R01` — 记录写明了 `biosensor_strain`
-- `R04` — 记录写明了 `biosensor_strain`、`target_analytes`
+- `R04` — 记录写明了 `biosensor_strain`
 - `R05` — 记录写明了 `biosensor_strain`
 - `R06` — 记录写明了 `detection_temperature_C`
 
@@ -717,8 +701,8 @@ ACS central science (2025) · [PMC11950850](https://europepmc.org/article/PMC/PM
 |  | `R04` | Purified isoprene is available after freeze–pump–thaw cycles, vacuum distillation, and treatment with n-butyl lithium in an ice bath. | Isoprene was purified through freeze–pump–thaw cycles, vacuum distillation, and stirring twice over n-butyl lithium in an ice bath for 30 min. |
 |  | `R05` | A dry cyclohexane polymerization setup operating at 40 °C under 5 psi of argon is available. | The polymerizations were conducted in dry cyclohexane at 40 °C under 5 psi of argon. |
 |  | `R06` | A rubber septum, gastight syringe, and methanol sparged with argon are available for aliquot termination and characterization. | an aliquot of the reaction was taken through a rubber septum using a gastight syringe and terminated into methanol sparged with argon, for characteriz |
-| ★★ | `R07` | A 1 L stainless steel Parr reactor equipped with a pressure relief valve is available for hydrogenation. | the reactor was equipped with a pressure relief valve to prevent overpressurization |
-| ★★ | `R08` | Nickel(II) 2-ethyl hexanoate in cyclohexane and triethylaluminum in hexanes are available for catalyst preparation in an ice water bath. | The catalyst was prepared by mixing 20 mL of 0.1 M nickel(II) 2-ethyl hexanoate in cyclohexane with 6 mL of 1 M triethylaluminum in hexanes in an ice  |
+| ★ | `R07` | A 1 L stainless steel Parr reactor equipped with a pressure relief valve is available for hydrogenation. | the reactor was equipped with a pressure relief valve to prevent overpressurization |
+| ★ | `R08` | Nickel(II) 2-ethyl hexanoate in cyclohexane and triethylaluminum in hexanes are available for catalyst preparation in an ice water bath. | The catalyst was prepared by mixing 20 mL of 0.1 M nickel(II) 2-ethyl hexanoate in cyclohexane with 6 mL of 1 M triethylaluminum in hexanes in an ice  |
 | ★ | `R09` | Benzene, basic alumina, dry cyclohexane, a cannula-transfer setup, and argon are available for preparing and transferring the polymer solution to the  | Prior to hydrogenation, the polymer was dissolved in benzene, filtered through basic alumina, and freeze-dried. In an environment free of air and wate |
 |  | `R10` | A 1H NMR spectroscopy capability is available to monitor saturation of the polyisoprene double bonds. | Saturation of the polyisoprene double bonds was monitored using 1H NMR spectroscopy. |
 |  | `R11` | Squalane, benzene, pentane, and dichloromethane are available for the stated polymer and micelle solution preparations. | Triblock copolymers were dissolved at 1 vol% in benzene (a good solvent for both blocks) and freeze-dried. Micelle solutions were then formed using a  |
@@ -732,11 +716,7 @@ ACS central science (2025) · [PMC11950850](https://europepmc.org/article/PMC/PM
 | ★ | `R19` | A Porasil standard is available for absolute-intensity calibration of SANS measurements. | Absolute intensity was calibrated using a Porasil standard. |
 |  | `R20` | Quartz plates, an aluminum spacer, high-temperature sealant, Ti blocks, and a furnace are available for loading and heating SANS samples. | samples were loaded between quartz plates (Esco Optics, 1” diameter, 0.063” thickness) and separated by an aluminum spacer (McMaster Carr, 0.5” I.D.,  |
 
-**Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
-- `R07` — 记录写明了 `hydrogenation_reactor`
-- `R08` — 记录写明了 `catalyst_components`
-
-其余被必需要求依赖的：`R01`、`R02`、`R09`、`R15`、`R17`、`R19`
+其余被必需要求依赖的：`R01`、`R02`、`R07`、`R08`、`R09`、`R15`、`R17`、`R19`
 
 | 问题 | 你的回答 |
 |---|---|
@@ -826,7 +806,7 @@ Molecules (Basel, Switzerland) (2026) · [PMC12787953](https://europepmc.org/art
 | ★★ | `R10` | Filtration and vacuum-drying capability for collection and drying of the separated solid. | the solid that separated was collected by filtration, washed with 5 mL of diethyl ether, and dried under vacuum. |
 
 **Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
-- `R01` — 记录写明了 `halide`、`scale_mmol`
+- `R01` — 记录写明了 `scale_mmol`
 - `R02` — 记录写明了 `scale_mmol`
 - `R07` — 记录写明了 `scale_mmol`
 - `R08` — 记录写明了 `scale_mmol`
@@ -1012,25 +992,20 @@ Inorganic chemistry (2026) · [PMC12820926](https://europepmc.org/article/PMC/PM
 | ★ | `R04` | n-Pentane dried by refluxing over calcium hydride. | n-Hexane and n-pentane were dried by refluxing over calcium hydride. |
 | ★ | `R05` | Distilled solvents placed in the argon-filled glovebox and tested for water and oxygen using potassium benzophenone radical solution. | All solvents were distilled under argon and placed in an argon-filled glovebox, where the solvents were tested for the presence of water and oxygen by |
 | ★ | `R06` | Chloride-bridged yttrium, dysprosium, and erbium complexes and KC8 prepared according to literature procedures. | KC8, [{(Me3Si)2NC­(NiPr)2}2Y­(μ-Cl)]2, [{(Me3Si)2NC­(NiPr)2}2Dy­(μ-Cl)]2, and [{(Me3Si)2NC­(NiPr)2}2Er­(μ-Cl)]2 were synthesized according to literatu |
-| ★★ | `R07` | 20 mL scintillation vial charged with a magnetic stir bar. | in a 20 mL scintillation vial charged with a magnetic stir bar |
+| ★ | `R07` | 20 mL scintillation vial charged with a magnetic stir bar. | in a 20 mL scintillation vial charged with a magnetic stir bar |
 | ★ | `R08` | Syringe for addition of toluene to the reaction vessel. | Then, 100 equivs of toluene (7.39 mmol, 0.78 mL) were added via syringe to the reaction vessel. |
 |  | `R09` | Kimwipe plug and Celite plugs for filtration. | the resulting yellow-orange reaction mixture was filtered through a Kimwipe plug into a clean 20 mL scintillation vial. |
 |  | `R10` | Reduced-pressure evaporation capability. | The yellow-orange filtrate was evaporated to dryness under reduced pressure |
 |  | `R11` | Pentane extraction and filtration setup using a Celite plug. | The resulting orange residue was extracted in 15 mL of n-pentane and filtered over a Celite plug into a clean 20 mL scintillation vial. |
 | ★ | `R12` | Room-temperature slow-evaporation setup for pentane solutions. | Orange block-shaped crystals of 1 suitable for single-crystal X-ray diffraction analysis were grown from the slow evaporation of the pentane solution  |
 |  | `R13` | XtaLAB Synergy, Dualflex, HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device. | Data for 1–3 were collected on an XtaLAB Synergy, Dualflex, HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device |
-| ★★ | `R14` | Nylon loop and Paratone oil for mounting crystals. | were mounted on a nylon loop using Paratone oil. |
+| ★ | `R14` | Nylon loop and Paratone oil for mounting crystals. | were mounted on a nylon loop using Paratone oil. |
 |  | `R15` | Bruker Avance III HD 500 MHz NMR spectrometer and airtight J. Young NMR tubes. | NMR spectra were recorded on a Bruker Avance III HD 500 MHz NMR spectrometer |
-| ★★ | `R16` | Argon atmosphere for preparation and airtight sealing of NMR samples. | the NMR samples were prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes. |
+| ★ | `R16` | Argon atmosphere for preparation and airtight sealing of NMR samples. | the NMR samples were prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes. |
 |  | `R17` | Agilent Cary 60 spectrometer and 1 cm quartz cuvettes with Teflon screw caps. | UV–vis spectra were collected with an Agilent Cary 60 spectrometer at ambient temperature from 1100 to 200 nm for complexes 1–3. |
 |  | `R18` | Agilent Cary 630 FTIR spectrometer for crushed crystalline solids under an inert nitrogen atmosphere. | IR spectra were recorded with an Agilent Cary 630 FTIR spectrometer on crushed crystalline solids under an inert nitrogen atmosphere. |
 
-**Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
-- `R07` — 记录写明了 `products`
-- `R14` — 记录写明了 `products`
-- `R16` — 记录写明了 `products`
-
-其余被必需要求依赖的：`R01`、`R02`、`R03`、`R04`、`R05`、`R06`、`R08`、`R12`
+其余被必需要求依赖的：`R01`、`R02`、`R03`、`R04`、`R05`、`R06`、`R07`、`R08`、`R12`、`R14`、`R16`
 
 | 问题 | 你的回答 |
 |---|---|
@@ -1178,26 +1153,21 @@ Molecules (Basel, Switzerland) (2026) · [PMC12787429](https://europepmc.org/art
 | | 编号 | 这条声明什么 | 依据的原文 |
 |---|---|---|---|
 |  | `R01` | Reagent-grade salicylaldehyde, N,N-dimethylethylenediamine, triethylamine, zinc(II) nitrate tetrahydrate, potassium dicyanoaurate(I), methanol, and wa | All chemicals used in this study were of reagent grade, obtained from commercial suppliers, and used without further purification. Salicylaldehyde > 9 |
-| ★★ | `R02` | Salicylaldehyde, 0.5 mmol in 15 mL. | Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were |
-| ★★ | `R03` | N,N-dimethylethylenediamine, 0.5 mmol in 10 mL. | Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were |
-| ★★ | `R04` | Triethylamine, 0.5 mmol in 10 mL methanol. | Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction m |
-| ★★ | `R05` | Zinc(II) nitrate tetrahydrate, 0.5 mmol in 15 mL methanol. | Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction m |
-| ★★ | `R06` | Potassium dicyanoaurate(I), 0.5 mmol in 5 mL aqueous solution. | The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2] (0.5 mmol). |
+| ★ | `R02` | Salicylaldehyde, 0.5 mmol in 15 mL. | Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were |
+| ★ | `R03` | N,N-dimethylethylenediamine, 0.5 mmol in 10 mL. | Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were |
+| ★ | `R04` | Triethylamine, 0.5 mmol in 10 mL methanol. | Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction m |
+| ★ | `R05` | Zinc(II) nitrate tetrahydrate, 0.5 mmol in 15 mL methanol. | Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction m |
+| ★ | `R06` | Potassium dicyanoaurate(I), 0.5 mmol in 5 mL aqueous solution. | The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2] (0.5 mmol). |
 | ★ | `R07` | A stirring setup capable of maintaining 50 °C and providing continuous stirring. | Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were |
 | ★ | `R08` | A setup for careful liquid layering and slow evaporation at room temperature. | The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2] (0.5 mmol). This compound was obtained as a yellow cryst |
 | ★★ | `R09` | A Rigaku Ultima IV powder X-ray diffractometer using CuKα radiation, with operation over 2θ 3–50°, at 2° min−1, step size 0.02°, 40 kV, and 30 mA. | Powder X-ray diffraction (PXRD) patterns were collected using a Rigaku Ultima IV diffractometer (Rigaku, Tokyo, Japan) with CuKα radiation (λ = 1.5406 |
 | ★★ | `R10` | A PXRD record comparing the ZnSaldmenAu pattern with simulated diffractograms from single-crystal X-ray data. | The crystallinity and phase purity of ZnSaldmenAu was confirmed by powder X-ray diffraction (PXRD), which closely matched the simulated diffractograms |
 
 **Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
-- `R02` — 记录写明了 `salicylaldehyde_solution`
-- `R03` — 记录写明了 `N,N-dimethylethylenediamine_solution`
-- `R04` — 记录写明了 `triethylamine_solution`
-- `R05` — 记录写明了 `zinc(II)_nitrate_tetrahydrate_solution`
-- `R06` — 记录写明了 `potassium_dicyanoaurate(I)_solution`
 - `R09` — 记录写明了 `target`
 - `R10` — 记录写明了 `target`
 
-其余被必需要求依赖的：`R07`、`R08`
+其余被必需要求依赖的：`R02`、`R03`、`R04`、`R05`、`R06`、`R07`、`R08`
 
 | 问题 | 你的回答 |
 |---|---|
@@ -1272,9 +1242,9 @@ Caution: HN2 is a highly toxic vesicant, and precautions were taken for its hand
 | | 编号 | 这条声明什么 | 依据的原文 |
 |---|---|---|---|
 | ★ | `R01` | HN2 (mechlorethamine hydrochloride), catalog #122564. | HN2 (mechlorethamine hydrochloride, catalog #122564) |
-| ★★ | `R02` | Immortalized adult human keratinocytes (HaCaT). | Immortalized adult human keratinocytes (HaCaT) |
-| ★★ | `R03` | DMEM containing 4500 mg/L d-glucose, 110 mg/mL sodium pyruvate, and 584 mg/L l-glutamine, supplemented with fetal bovine serum, penicillin, and strept | Dulbecco’s modified Eagle’s medium (DMEM; containing 4500 mg/L d-glucose, 110 mg/mL sodium pyruvate, and 584 mg/L l-glutamine), fetal bovine serum, an |
-| ★★ | `R04` | Serum-free DMEM for freshly prepared HN2 solutions. | solutions of HN2 were freshly prepared in serum-free DMEM immediately before use |
+| ★ | `R02` | Immortalized adult human keratinocytes (HaCaT). | Immortalized adult human keratinocytes (HaCaT) |
+| ★ | `R03` | DMEM containing 4500 mg/L d-glucose, 110 mg/mL sodium pyruvate, and 584 mg/L l-glutamine, supplemented with fetal bovine serum, penicillin, and strept | Dulbecco’s modified Eagle’s medium (DMEM; containing 4500 mg/L d-glucose, 110 mg/mL sodium pyruvate, and 584 mg/L l-glutamine), fetal bovine serum, an |
+| ★ | `R04` | Serum-free DMEM for freshly prepared HN2 solutions. | solutions of HN2 were freshly prepared in serum-free DMEM immediately before use |
 | ★ | `R05` | Double gloves, safety glasses, masks, and other protective equipment used for HN2 handling and preparation. | including the use of double gloves, safety glasses, masks, and other protective equipment to prevent exposures |
 |  | `R06` | Rutgers University Environmental Health and Safety guidelines for HN2 waste disposal. | Disposal of HN2 waste followed Rutgers University Environmental Health and Safety guidelines |
 | ★ | `R07` | PBS containing 137 mM NaCl, 2.7 mM KCl, 10 mM Na2HPO4, and 2 mM KH2PO4 at pH 7.4. | ice-cold PBS (137 mM NaCl, 2.7 mM KCl, 10 mM Na2HPO4, and 2 mM KH2PO4, pH 7.4) |
@@ -1287,24 +1257,18 @@ Caution: HN2 is a highly toxic vesicant, and precautions were taken for its hand
 | ★★ | `R14` | Reducing and denaturing SDS-PAGE system with 4–15% Criterion Tris-HCl gel, electroblotting capability, nitrocellulose membranes, PBST, nonfat dry milk | Protein samples (50 μg) were subjected to reducing and denaturing SDS-PAGE (4–15% Criterion Tris-HCl gel, Bio-Rad, Hercules, CA) followed by electrobl |
 | ★ | `R15` | The primary antibodies listed in the procedure for Western blotting, with their stated hosts, dilutions, and sources. | Primary Antibodies Used for Western BlottingtargethostdilutionsourceACSL4rabbit1:10,000Abcam ab155282β-actinmouse1:25,000Santa Cruz sc-47778 HRPBaxrab |
 | ★ | `R16` | ImageJ software for quantifying protein-band intensity. | the intensity of protein bands quantified using ImageJ software (https://imagej.net/ij/index.html) |
-| ★★ | `R17` | FIX & PERM Cell Permeabilization Kit, blocking buffer components, Alexa Fluor 647 conjugated cleaved caspase-3 and cleaved PARP antibodies, FxCycle Vi | Fixation and permeabilization were performed with a FIX & PERM Cell Permeabilization Kit (Invitrogen, Grand Island, NY) according to the manufacturer’ |
-| ★★ | `R18` | Gallios flow cytometer and Kaluza software, version 2.4, for flow-cytometric analysis. | cells were analyzed by flow cytometry using a Gallios flow cytometer (Beckman Coulter, Indianapolis, IN). Data was analyzed using the Kaluza software  |
+| ★ | `R17` | FIX & PERM Cell Permeabilization Kit, blocking buffer components, Alexa Fluor 647 conjugated cleaved caspase-3 and cleaved PARP antibodies, FxCycle Vi | Fixation and permeabilization were performed with a FIX & PERM Cell Permeabilization Kit (Invitrogen, Grand Island, NY) according to the manufacturer’ |
+| ★ | `R18` | Gallios flow cytometer and Kaluza software, version 2.4, for flow-cytometric analysis. | cells were analyzed by flow cytometry using a Gallios flow cytometer (Beckman Coulter, Indianapolis, IN). Data was analyzed using the Kaluza software  |
 | ★ | `R19` | Seahorse XFe96 Analyzer for oxygen consumption rate and extracellular acidification rate measurement. | Oxygen consumption rate (OCR) and extracellular acidification rate (ECAR) were measured using a Seahorse XFe96 Analyzer (Agilent Technologies, Inc., S |
 | ★ | `R20` | 96-well Seahorse assay plates, HBSS, assay medium, and an incubation condition of 37 °C in the absence of CO2 for bioenergetic measurements. | After 2–6 h, cells were washed with HBSS, refed with assay medium, and then incubated for 1 h at 37 °C in the absence of CO2. |
-| ★★ | `R21` | Glucose, oligomycin, FCCP, rotenone, antimycin A, and 2-deoxyglucose at the concentrations stated for the bioenergetic assays. | glucose (25 mM) to stimulate glycolysis; oligomycin (1 μM) to inhibit ATP synthase and assess ATP-linked respiration; carbonyl cyanide 4-(trifluoromet |
+| ★ | `R21` | Glucose, oligomycin, FCCP, rotenone, antimycin A, and 2-deoxyglucose at the concentrations stated for the bioenergetic assays. | glucose (25 mM) to stimulate glycolysis; oligomycin (1 μM) to inhibit ATP synthase and assess ATP-linked respiration; carbonyl cyanide 4-(trifluoromet |
 | ★ | `R22` | Agilent Wave software, version 2.6, for calculation of bioenergetic parameters. | Bioenergetic parameters were calculated using Agilent Wave software (Agilent Technologies, v 2.6). |
 | ★ | `R23` | GraphPad Prism 10.4.2 for unpaired Student’s t test analysis, with data reported as mean ± SEM and statistical significance defined at P < 0.05. | Data are presented as mean ± SEM and analyzed by the unpaired Student’s t test using the GraphPad Prism 10.4.2 software (La Jolla, CA). P < 0.05 was c |
 
 **Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
-- `R02` — 记录写明了 `cell_model`
-- `R03` — 记录写明了 `culture_conditions`
-- `R04` — 记录写明了 `HN2_treatment_concentrations`
 - `R14` — 记录写明了 `western_blot_sample_amount`
-- `R17` — 记录写明了 `HN2_treatment_concentrations`、`cell_model`
-- `R18` — 记录写明了 `cell_model`
-- `R21` — 记录写明了 `bioenergetic_modulators`
 
-其余被必需要求依赖的：`R01`、`R05`、`R07`、`R08`、`R09`、`R10`、`R11`、`R13`、`R15`、`R16`、`R19`、`R20`、`R22`、`R23`
+其余被必需要求依赖的：`R01`、`R02`、`R03`、`R04`、`R05`、`R07`、`R08`、`R09`、`R10`、`R11`、`R13`、`R15`、`R16`、`R17`、`R18`、`R19`、`R20`、`R21`、`R22`、`R23`
 
 | 问题 | 你的回答 |
 |---|---|

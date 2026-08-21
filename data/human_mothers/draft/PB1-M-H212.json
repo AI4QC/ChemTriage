@@ -89,11 +89,7 @@
       "applies_to": {
         "compound": "1",
         "concentration_mM": 1,
-        "volume_mL": 1.5,
-        "solvent": [
-          "methanol",
-          "TFE"
-        ]
+        "volume_mL": 1.5
       }
     },
     {
@@ -109,12 +105,7 @@
       "description": "PAA, PhPAA, and H2O2 available for the stated additions of 10 equiv of PAA, 10 equiv of PhPAA, and 3.2 equiv of H2O2.",
       "source_quote": "While recording UV/visible absorption, 10 equiv of PAA, 10 equiv of PhPAA, and 3.2 equiv of H2O2, or 10 equiv of PhPAA alone, were added, and the reactions were monitored over 30 min.",
       "applies_to": {
-        "compound": "1",
-        "addition_equivalents": {
-          "PAA": 10,
-          "PhPAA": 10,
-          "H2O2": 3.2
-        }
+        "compound": "1"
       }
     },
     {
@@ -138,55 +129,31 @@
       "resource_id": "R06",
       "description": "A blast shield for reactions or handling involving peracids or H2O2.",
       "source_quote": "All reactions or handling involving peracids or H2O2 should be carried out behind a blast shield as a precaution, using open vessels and while wearing appropriate safety equipment.",
-      "applies_to": {
-        "materials": [
-          "peracids",
-          "H2O2"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R07",
       "description": "Open vessels for reactions or handling involving peracids or H2O2.",
       "source_quote": "All reactions or handling involving peracids or H2O2 should be carried out behind a blast shield as a precaution, using open vessels and while wearing appropriate safety equipment.",
-      "applies_to": {
-        "materials": [
-          "peracids",
-          "H2O2"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R08",
       "description": "Appropriate safety equipment for reactions or handling involving peracids or H2O2.",
       "source_quote": "All reactions or handling involving peracids or H2O2 should be carried out behind a blast shield as a precaution, using open vessels and while wearing appropriate safety equipment.",
-      "applies_to": {
-        "materials": [
-          "peracids",
-          "H2O2"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R09",
       "description": "Individuals suitably trained in handling potentially explosive compounds.",
       "source_quote": "Generally, all manipulations should be performed only by individuals suitably trained in handling potentially explosive compounds.",
-      "applies_to": {
-        "materials": [
-          "peracids",
-          "H2O2"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R10",
       "description": "Peroxide test strips and solid NaHSO3 or another suitable reducing agent for solutions that potentially contain H2O2 before drying or concentrating.",
       "source_quote": "Prior to drying or concentrating, the presence of H2O2 should be tested using peroxide test strips, followed by neutralization with solid NaHSO3 or another suitable reducing agent.",
-      "applies_to": {
-        "materials": [
-          "H2O2"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R11",
@@ -203,11 +170,7 @@
       "applies_to": {
         "compound": "4",
         "concentration_mM": 1,
-        "volume_mL": 1.5,
-        "solvent": [
-          "MeOH",
-          "TFE"
-        ]
+        "volume_mL": 1.5
       }
     },
     {
@@ -215,11 +178,7 @@
       "description": "Formaldehyde or phenol available for addition at 10 equiv.",
       "source_quote": "While recording UV/visible absorption, 10 equiv. of formaldehyde or phenol were added, and the reaction was monitored over 30 min.",
       "applies_to": {
-        "compound": "4",
-        "addition_equivalents": {
-          "formaldehyde": 10,
-          "phenol": 10
-        }
+        "compound": "4"
       }
     },
     {
@@ -245,10 +204,6 @@
       "source_quote": "HPLC separations were performed on an Agilent 1100 series instrument equipped with an analytical XB-C18 Kinetex 5 μm, 250 mm × 4.6 mm column. The UV detector was set at λ = 250 nm. A water/acetonitrile mixture (60:40) was employed as the eluent, with a constant flow rate of 0.7 mL/min.",
       "applies_to": {
         "analysis": "HPLC separations",
-        "eluent_ratio": {
-          "water": 60,
-          "acetonitrile": 40
-        },
         "flow_rate_mL_per_min": 0.7,
         "UV_detector_wavelength_nm": 250
       }
@@ -404,7 +359,8 @@
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
     "scope_key": [

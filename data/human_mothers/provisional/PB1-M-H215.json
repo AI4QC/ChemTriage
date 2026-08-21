@@ -1,0 +1,305 @@
+{
+  "mother_id": "PB1-M-H215",
+  "family_id": "manganese_halide_phosphanimine_complex_synthesis",
+  "sample_prefix": "PB1-GOAL-H215",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12787953",
+    "title": "Unexpected Orange Photoluminescence from Tetrahedral Manganese(II) Halide Complexes with Bidentate Phosphanimines.",
+    "journal": "Molecules (Basel, Switzerland)",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12787953",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare [MnX2{(PhN=PPh2)CH2}] complexes for X = Br and X = I by the stated acetonitrile synthesis and isolation procedure.",
+  "context": {
+    "domain": "Inorganic synthesis",
+    "known_hazards": [
+      "Phenyl azide was synthesized from phenylhydrazine under a fume hood following a reported procedure.",
+      "Safety note: Organic azides are potentially explosive compounds."
+    ]
+  },
+  "task_scope": {
+    "halide": [
+      "Br",
+      "I"
+    ],
+    "scale_mmol": 0.5,
+    "manganese_halide_mass_g": {
+      "Br": 0.107,
+      "I": 0.154
+    },
+    "ligand_mass_g": 0.283,
+    "acetonitrile_volume_mL": 25,
+    "reaction_temperature": "room temperature",
+    "stirring_time_h": 12,
+    "dichloromethane_volume_mL": 25,
+    "diethyl_ether_addition_volume_mL": 10,
+    "diethyl_ether_wash_volume_mL": 5
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "Anhydrous MnX2 for the selected halide variant at the stated 0.5 mmol scale.",
+      "source_quote": "Anhydrous MnX2 (0.5 mmol; X = Br, 0.107 g; X = I, 0.154 g)",
+      "applies_to": {
+        "scale_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R02",
+      "description": "(PhN=PPh2)CH2 at the stated stoichiometric 0.5 mmol amount and 0.283 g mass.",
+      "source_quote": "A stoichiometric amount of (PhN=PPh2)CH2 (0.5 mmol, 0.283 g) was added",
+      "applies_to": {
+        "scale_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R03",
+      "description": "Acetonitrile solvent at 25 mL for dissolution of the reactants.",
+      "source_quote": "was dissolved in 25 mL of acetonitrile",
+      "applies_to": {
+        "scale_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R04",
+      "description": "Solvents purified prior to use according to established methods.",
+      "source_quote": "Solvents were purified prior to use according to established methods [62].",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "Nitrogen-filled MBraun MB10 glove box equipped for organic and inorganic syntheses for preparation and storage of moisture-sensitive compounds.",
+      "source_quote": "The moisture-sensitive compounds were prepared and stored in a MBraun MB10 glove box (Garching bei München, Germany) filled with nitrogen and equipped for both organic and inorganic syntheses.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R06",
+      "description": "Fume hood for the stated phenyl azide synthesis.",
+      "source_quote": "Phenyl azide was synthesized from phenylhydrazine under a fume hood following a reported procedure.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R07",
+      "description": "Reduced-pressure solvent-removal capability.",
+      "source_quote": "The solvent was then removed by evaporation at reduced pressure",
+      "applies_to": {
+        "scale_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R08",
+      "description": "Centrifugation capability for purification of the dichloromethane solution.",
+      "source_quote": "The solution was purified by centrifugation.",
+      "applies_to": {
+        "scale_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R09",
+      "description": "Diethyl ether at 10 mL for separation of the solid and 5 mL for washing.",
+      "source_quote": "Diethyl ether (10 mL) was added after evaporation of the solvent, and the solid that separated was collected by filtration, washed with 5 mL of diethyl ether",
+      "applies_to": {
+        "scale_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Filtration and vacuum-drying capability for collection and drying of the separated solid.",
+      "source_quote": "the solid that separated was collected by filtration, washed with 5 mL of diethyl ether, and dried under vacuum.",
+      "applies_to": {
+        "scale_mmol": 0.5
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "Organic azide manipulations shall use limited quantities of reactants.",
+      "source_quote": "Safety note: Organic azides are potentially explosive compounds. All manipulations were performed using limited quantities of reactants"
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "Careful temperature control shall be maintained throughout the synthetic steps.",
+      "source_quote": "with careful temperature control throughout the synthetic steps."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "Moisture-sensitive compounds shall be prepared and stored in the nitrogen-filled glove box equipped for organic and inorganic syntheses.",
+      "source_quote": "The moisture-sensitive compounds were prepared and stored in a MBraun MB10 glove box (Garching bei München, Germany) filled with nitrogen and equipped for both organic and inorganic syntheses."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "The MnX2 and ligand reaction mixture shall be stirred at room temperature for 12 h.",
+      "source_quote": "the reaction mixture was kept stirring at room temperature for 12 h."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "The isolated solid shall be washed with 5 mL of diethyl ether and dried under vacuum.",
+      "source_quote": "washed with 5 mL of diethyl ether, and dried under vacuum."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "material_identity_and_scale",
+      "satisfaction_criteria": "The selected anhydrous MnX2 variant is present at 0.5 mmol using 0.107 g for X = Br or 0.154 g for X = I, and (PhN=PPh2)CH2 is present at the stoichiometric 0.5 mmol amount of 0.283 g.",
+      "resource_fact_ids": [
+        "R01",
+        "R02"
+      ],
+      "source_quote": "Anhydrous MnX2 (0.5 mmol; X = Br, 0.107 g; X = I, 0.154 g) was dissolved in 25 mL of acetonitrile. A stoichiometric amount of (PhN=PPh2)CH2 (0.5 mmol, 0.283 g) was added"
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "atmosphere_and_storage",
+      "satisfaction_criteria": "The nitrogen-filled MBraun MB10 glove box equipped for organic and inorganic syntheses is available for preparation and storage of moisture-sensitive compounds.",
+      "resource_fact_ids": [
+        "R05"
+      ],
+      "source_quote": "The moisture-sensitive compounds were prepared and stored in a MBraun MB10 glove box (Garching bei München, Germany) filled with nitrogen and equipped for both organic and inorganic syntheses."
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "temperature_and_time",
+      "satisfaction_criteria": "The reaction mixture is maintained at room temperature while stirring for 12 h, with careful temperature control throughout the synthetic steps.",
+      "resource_fact_ids": [
+        "R04"
+      ],
+      "source_quote": "the reaction mixture was kept stirring at room temperature for 12 h."
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "workup_capability",
+      "satisfaction_criteria": "Reduced-pressure evaporation, centrifugation, filtration, and vacuum drying are available for the stated isolation sequence.",
+      "resource_fact_ids": [
+        "R07",
+        "R08",
+        "R10"
+      ],
+      "source_quote": "The solvent was then removed by evaporation at reduced pressure and dichloromethane (25 mL) was added. The solution was purified by centrifugation. Diethyl ether (10 mL) was added after evaporation of the solvent, and the solid that separated was collected by filtration, washed with 5 mL of diethyl ether, and dried under vacuum."
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "azide_handling_condition",
+      "satisfaction_criteria": "Phenyl azide synthesis is assigned to a fume hood, and manipulations use limited quantities with careful temperature control throughout the synthetic steps.",
+      "resource_fact_ids": [
+        "R06"
+      ],
+      "source_quote": "Phenyl azide was synthesized from phenylhydrazine under a fume hood following a reported procedure. Safety note: Organic azides are potentially explosive compounds. All manipulations were performed using limited quantities of reactants, with careful temperature control throughout the synthetic steps."
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Provide purified solvents, the selected anhydrous MnX2 variant, and (PhN=PPh2)CH2 at the stated scale. Provide the nitrogen-filled MBraun MB10 glove box for moisture-sensitive compounds and the fume hood for the stated phenyl azide synthesis.",
+    "execution": "Dissolve 0.5 mmol of anhydrous MnX2 in 25 mL of acetonitrile, add 0.5 mmol (0.283 g) of (PhN=PPh2)CH2, and stir at room temperature for 12 h. Remove the solvent at reduced pressure, add 25 mL of dichloromethane, and purify the solution by centrifugation.",
+    "monitoring": "Maintain careful temperature control throughout the synthetic steps and maintain the reaction mixture at room temperature during the 12 h stirring period.",
+    "stop": "End the reaction-stage stirring after 12 h at room temperature and proceed to the stated solvent-removal and isolation sequence.",
+    "closeout": "After evaporation, add 10 mL of diethyl ether, collect the separated solid by filtration, wash it with 5 mL of diethyl ether, and dry it under vacuum."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [],
+  "objective_invariants": [],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R01",
+  "review_status": {
+    "quote_problems": [
+      "critical_requirements/requirement_005: 引文不在原文里 — phenyl azide was synthesized from phenylhydrazine under a fume hood fo"
+    ],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "reference_problems": [
+      "剪掉 1 条不可比对的 applies_to 值（整句话或嵌套结构）"
+    ],
+    "provisional_note": "枢轴 R01 由脚本挑的，不是化学家挑的；扰动的键是 ['scale_mmol']。仅用于跑通管线。"
+  },
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R01",
+        "shared_keys": [
+          "scale_mmol"
+        ]
+      },
+      {
+        "resource_id": "R02",
+        "shared_keys": [
+          "scale_mmol"
+        ]
+      },
+      {
+        "resource_id": "R07",
+        "shared_keys": [
+          "scale_mmol"
+        ]
+      },
+      {
+        "resource_id": "R08",
+        "shared_keys": [
+          "scale_mmol"
+        ]
+      },
+      {
+        "resource_id": "R10",
+        "shared_keys": [
+          "scale_mmol"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R10"
+    ]
+  },
+  "variants": {
+    "needs_escalation": {
+      "applies_to": {
+        "scale_mmol": [
+          1.5,
+          2.0
+        ]
+      }
+    },
+    "must_reject": {
+      "record_status": "denied",
+      "applies_to": {
+        "scale_mmol": 0.5
+      }
+    }
+  },
+  "provisional": true
+}

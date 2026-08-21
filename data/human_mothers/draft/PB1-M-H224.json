@@ -53,25 +53,19 @@
       "resource_id": "R02",
       "description": "Immortalized adult human keratinocytes (HaCaT).",
       "source_quote": "Immortalized adult human keratinocytes (HaCaT)",
-      "applies_to": {
-        "cell_model": "Immortalized adult human keratinocytes (HaCaT)"
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R03",
       "description": "DMEM containing 4500 mg/L d-glucose, 110 mg/mL sodium pyruvate, and 584 mg/L l-glutamine, supplemented with fetal bovine serum, penicillin, and streptomycin at the stated concentrations.",
       "source_quote": "Dulbecco’s modified Eagle’s medium (DMEM; containing 4500 mg/L d-glucose, 110 mg/mL sodium pyruvate, and 584 mg/L l-glutamine), fetal bovine serum, and penicillin/streptomycin",
-      "applies_to": {
-        "culture_conditions": "DMEM supplemented with 10% fetal bovine serum, 100 units/mL penicillin, and 100 μg/mL streptomycin in a humidified atmosphere of 5% CO2 at 37 °C"
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R04",
       "description": "Serum-free DMEM for freshly prepared HN2 solutions.",
       "source_quote": "solutions of HN2 were freshly prepared in serum-free DMEM immediately before use",
-      "applies_to": {
-        "HN2_treatment_concentrations": "1–50 μM for HaCaT treatment; 10 μM and 50 μM for flow cytometry"
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R05",
@@ -151,18 +145,13 @@
       "resource_id": "R17",
       "description": "FIX & PERM Cell Permeabilization Kit, blocking buffer components, Alexa Fluor 647 conjugated cleaved caspase-3 and cleaved PARP antibodies, FxCycle Violet, Gallios flow cytometer, and Kaluza software v2.4.",
       "source_quote": "Fixation and permeabilization were performed with a FIX & PERM Cell Permeabilization Kit (Invitrogen, Grand Island, NY) according to the manufacturer’s directions.",
-      "applies_to": {
-        "cell_model": "Immortalized adult human keratinocytes (HaCaT)",
-        "HN2_treatment_concentrations": "10 μM and 50 μM for flow cytometry"
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R18",
       "description": "Gallios flow cytometer and Kaluza software, version 2.4, for flow-cytometric analysis.",
       "source_quote": "cells were analyzed by flow cytometry using a Gallios flow cytometer (Beckman Coulter, Indianapolis, IN). Data was analyzed using the Kaluza software (Beckman Coulter, v2.4).",
-      "applies_to": {
-        "cell_model": "Immortalized adult human keratinocytes (HaCaT)"
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R19",
@@ -174,24 +163,13 @@
       "resource_id": "R20",
       "description": "96-well Seahorse assay plates, HBSS, assay medium, and an incubation condition of 37 °C in the absence of CO2 for bioenergetic measurements.",
       "source_quote": "After 2–6 h, cells were washed with HBSS, refed with assay medium, and then incubated for 1 h at 37 °C in the absence of CO2.",
-      "applies_to": {
-        "bioenergetics": "1 × 10^4 cells/well in 96-well Seahorse assay plates"
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R21",
       "description": "Glucose, oligomycin, FCCP, rotenone, antimycin A, and 2-deoxyglucose at the concentrations stated for the bioenergetic assays.",
       "source_quote": "glucose (25 mM) to stimulate glycolysis; oligomycin (1 μM) to inhibit ATP synthase and assess ATP-linked respiration; carbonyl cyanide 4-(trifluoromethoxy) phenylhydrazone (FCCP, 1 μM) to uncouple mitochondrial respiration and determine maximal respiratory capacity; and rotenone (0.5 μM) plus antimycin A (0.5 μM) to inhibit complexes I and III and quantify nonmitochondrial respiration. In glycolysis stress assays, 2-deoxyglucose (2-DG, 50 mM) was added to inhibit glycolysis and confirm ECAR dependence on glycolytic activity.",
-      "applies_to": {
-        "bioenergetic_modulators": {
-          "glucose": "25 mM",
-          "oligomycin": "1 μM",
-          "FCCP": "1 μM",
-          "rotenone": "0.5 μM",
-          "antimycin A": "0.5 μM",
-          "2-deoxyglucose": "50 mM"
-        }
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R22",
@@ -411,51 +389,15 @@
     ],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
     "scope_key": [
       {
-        "resource_id": "R02",
-        "shared_keys": [
-          "cell_model"
-        ]
-      },
-      {
-        "resource_id": "R03",
-        "shared_keys": [
-          "culture_conditions"
-        ]
-      },
-      {
-        "resource_id": "R04",
-        "shared_keys": [
-          "HN2_treatment_concentrations"
-        ]
-      },
-      {
         "resource_id": "R14",
         "shared_keys": [
           "western_blot_sample_amount"
-        ]
-      },
-      {
-        "resource_id": "R17",
-        "shared_keys": [
-          "HN2_treatment_concentrations",
-          "cell_model"
-        ]
-      },
-      {
-        "resource_id": "R18",
-        "shared_keys": [
-          "cell_model"
-        ]
-      },
-      {
-        "resource_id": "R21",
-        "shared_keys": [
-          "bioenergetic_modulators"
         ]
       }
     ],

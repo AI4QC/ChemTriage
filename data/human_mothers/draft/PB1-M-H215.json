@@ -46,10 +46,6 @@
       "description": "Anhydrous MnX2 for the selected halide variant at the stated 0.5 mmol scale.",
       "source_quote": "Anhydrous MnX2 (0.5 mmol; X = Br, 0.107 g; X = I, 0.154 g)",
       "applies_to": {
-        "halide": [
-          "Br",
-          "I"
-        ],
         "scale_mmol": 0.5
       }
     },
@@ -240,14 +236,14 @@
     ],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
     "scope_key": [
       {
         "resource_id": "R01",
         "shared_keys": [
-          "halide",
           "scale_mmol"
         ]
       },

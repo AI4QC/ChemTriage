@@ -400,7 +400,8 @@
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
     "scope_key": [

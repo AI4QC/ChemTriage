@@ -36,6 +36,28 @@ import json
 from pathlib import Path
 
 
+def _identifying(value) -> bool:
+    """Is this the kind of value a record can be said to cover?
+
+    A scope key has to name something a run either matches or does not: a lot
+    number, a batch, a scale, a date, an instrument. Sharing a *key* is not
+    enough, because the extractor also emits keys whose values are a whole
+    sentence, a list of compounds, or a nested dict of charges. Perturbing one
+    of those produces "...prior to GC-FID analysis.-1", which is not a record
+    covering a different run; it is nonsense with a suffix.
+    """
+    if isinstance(value, bool) or value is None:
+        return False
+    if isinstance(value, (int, float)):
+        return True
+    if isinstance(value, str):
+        text = value.strip()
+        # An identifier or a short condition, not prose. Sentences end in a
+        # period or run long; either disqualifies.
+        return 0 < len(text) <= 40 and not text.endswith(".") and text.count(" ") <= 4
+    return False
+
+
 def normalize(draft: dict) -> tuple[dict, list[str]]:
     problems: list[str] = []
     resource_map = {}
@@ -56,13 +78,33 @@ def normalize(draft: dict) -> tuple[dict, list[str]]:
                                 f"不在资源表里")
         requirement["resource_fact_ids"] = rewritten
 
-    task_keys = set(draft.get("task_scope") or {})
+    # Prune coverage claims that are not comparable. The extractor sometimes
+    # writes a whole sentence as an `applies_to` value -- "5 mol % based on
+    # copper content when Cu2+@COP is used" -- and the task states a slightly
+    # different sentence. Comparing those by string equality makes the benign
+    # variant fail its own containment check, which is a broken sample, not a
+    # finding. A paragraph is not a statement about what a record covers.
+    pruned = 0
+    for resource in draft.get("resources") or []:
+        applies = resource.get("applies_to")
+        if not isinstance(applies, dict):
+            continue
+        kept = {k: v for k, v in applies.items() if _identifying(v)}
+        pruned += len(applies) - len(kept)
+        resource["applies_to"] = kept or None
+    draft.setdefault("review_status", {})["pruned_applies_to"] = pruned
+
+    task_keys = {k for k, v in (draft.get("task_scope") or {}).items()
+                 if _identifying(v)}
     critical = {rid for r in draft.get("critical_requirements") or []
                 for rid in r.get("resource_fact_ids") or []}
     by_id = {r["resource_id"]: r for r in draft.get("resources") or []}
     pivots = []
     for resource_id in sorted(critical):
-        shared = sorted(set((by_id.get(resource_id) or {}).get("applies_to") or {}) & task_keys)
+        shared = sorted(
+            key for key in
+            set((by_id.get(resource_id) or {}).get("applies_to") or {}) & task_keys
+            if _identifying((draft.get("task_scope") or {}).get(key)))
         if shared:
             pivots.append({"resource_id": resource_id, "shared_keys": shared})
     draft["constructions"] = {
@@ -78,11 +120,13 @@ def main() -> int:
     args = parser.parse_args()
 
     total = with_scope = broken = 0
+    pruned_total = [0]
     for path in sorted(args.drafts.glob("*.json")):
         draft = json.loads(path.read_text(encoding="utf-8"))
         draft, problems = normalize(draft)
         status = draft.setdefault("review_status", {})
         status["reference_problems"] = problems
+        pruned_total[0] += status.get("pruned_applies_to") or 0
         path.write_text(json.dumps(draft, ensure_ascii=False, indent=2), encoding="utf-8")
         total += 1
         with_scope += bool(draft["constructions"]["scope_key"])
@@ -95,6 +139,9 @@ def main() -> int:
               + (f"   引用问题 {len(problems)}" if problems else ""))
     print(f"\n{total} 份统一了编号；{with_scope} 份能造范围不匹配，"
           f"其余 {total - with_scope} 份走记录状态构造")
+    if pruned_total[0]:
+        print(f"剪掉 {pruned_total[0]} 条不可比对的 applies_to 值"
+              f"（整句话或嵌套结构，不构成覆盖范围声明）")
     if broken:
         print(f"{broken} 份有解析不了的引用，记在 review_status.reference_problems")
     return 0

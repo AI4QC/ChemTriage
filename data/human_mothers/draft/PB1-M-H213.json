@@ -92,20 +92,13 @@
       "resource_id": "R07",
       "description": "A 1 L stainless steel Parr reactor equipped with a pressure relief valve is available for hydrogenation.",
       "source_quote": "the reactor was equipped with a pressure relief valve to prevent overpressurization",
-      "applies_to": {
-        "hydrogenation_reactor": "1 L stainless steel Parr reactor"
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R08",
       "description": "Nickel(II) 2-ethyl hexanoate in cyclohexane and triethylaluminum in hexanes are available for catalyst preparation in an ice water bath.",
       "source_quote": "The catalyst was prepared by mixing 20 mL of 0.1 M nickel(II) 2-ethyl hexanoate in cyclohexane with 6 mL of 1 M triethylaluminum in hexanes in an ice water bath.",
-      "applies_to": {
-        "catalyst_components": {
-          "nickel_II_2_ethyl_hexanoate": "20 mL of 0.1 M in cyclohexane",
-          "triethylaluminum": "6 mL of 1 M in hexanes"
-        }
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R09",
@@ -353,23 +346,11 @@
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
-    "scope_key": [
-      {
-        "resource_id": "R07",
-        "shared_keys": [
-          "hydrogenation_reactor"
-        ]
-      },
-      {
-        "resource_id": "R08",
-        "shared_keys": [
-          "catalyst_components"
-        ]
-      }
-    ],
+    "scope_key": [],
     "record_status": [
       "R01",
       "R02",

@@ -81,16 +81,7 @@
       "resource_id": "R01",
       "description": "An N2-filled glovebox or standard Schlenk setup is available for synthesis and manipulation of air-sensitive compounds.",
       "source_quote": "Synthesis and manipulations of all air-sensitive compounds were performed either in an N2-filled glovebox (Vigor Tech) or using standard Schlenk techniques.",
-      "applies_to": {
-        "runs": [
-          "P5",
-          "H4L1",
-          "(Me4N)[NiII(HL1)] (1)",
-          "(Me4N)[CuII(HL1)]·H2O (2)",
-          "[CuIII(HL1)(CH3OH)] (2-Ox)",
-          "[Zn(H2L2)]Cl2 (3)"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R02",
@@ -108,93 +99,55 @@
       "resource_id": "R04",
       "description": "Dry diethyl ether is available for the P5 preparation.",
       "source_quote": "1-(2-aminophenyl)­ethan-1-one (1 g, 7.4 mmol) was dissolved in dry diethyl ether",
-      "applies_to": {
-        "runs": [
-          "P5"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R05",
       "description": "An ice bath and a setup for stirring at 0 °C are available for the P5 preparation.",
       "source_quote": "the solution was stirred at 0 °C in ice bath for a while.",
-      "applies_to": {
-        "runs": [
-          "P5"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R06",
       "description": "A reflux setup capable of maintaining 80 °C is available for the H4L1 preparation.",
       "source_quote": "dissolved in EtOH and refluxed the mixture at 80 °C for 12 h.",
-      "applies_to": {
-        "runs": [
-          "H4L1"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R07",
       "description": "A filtration setup is available for separating precipitated solids and filtered reaction mixtures.",
       "source_quote": "precipitation of white solids observed during the reaction, which was separated through filtration.",
-      "applies_to": {
-        "runs": [
-          "(Me4N)[NiII(HL1)] (1)"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R08",
       "description": "A silica gel column chromatography setup using the stated hexane/ethyl acetate mixtures is available for purification of P5 and H4L1.",
       "source_quote": "The product was purified with silica gel column chromatography using hexane/ethyl acetate (10:3)",
-      "applies_to": {
-        "runs": [
-          "H4L1"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R09",
       "description": "A setup for crystallization by diffusion of diethyl ether into acetonitrile solutions is available.",
       "source_quote": "The complex was then crystallized by diffusing diethyl ether into an acetonitrile solution of the complex under ambient conditions.",
-      "applies_to": {
-        "runs": [
-          "(Me4N)[NiII(HL1)] (1)"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R10",
       "description": "A setup capable of stirring at room temperature for the stated reaction periods is available for the nickel, copper, and zinc preparations.",
       "source_quote": "allowed to stir at room temperature for 1 h.",
-      "applies_to": {
-        "runs": [
-          "(Me4N)[NiII(HL1)] (1)",
-          "(Me4N)[CuII(HL1)]·H2O (2)",
-          "[Zn(H2L2)]Cl2 (3)"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R11",
       "description": "A setup capable of maintaining −40 °C and stirring for 5 min is available for the oxidation of complex 2.",
       "source_quote": "one equivalent of ceric ammonium nitrate (0.05 mmol) was added to the reaction solution at −40 °C. The reaction mixture was allowed to stir for 5 min.",
-      "applies_to": {
-        "runs": [
-          "[CuIII(HL1)(CH3OH)] (2-Ox)"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R12",
       "description": "A setup capable of maintaining −20 °C is available for crystallization of complex 2-ox.",
       "source_quote": "Complex 2-ox was crystallized by diffusing diethyl ether into an acetonitrile solution of the complex at −20 °C.",
-      "applies_to": {
-        "runs": [
-          "[CuIII(HL1)(CH3OH)] (2-Ox)"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R13",
@@ -206,21 +159,13 @@
       "resource_id": "R14",
       "description": "A silica gel column chromatography setup using hexane/ethyl acetate (10:4) is available for P5 purification.",
       "source_quote": "which was then purified through column chromatography using hexane/ethyl acetate (10:4)",
-      "applies_to": {
-        "runs": [
-          "P5"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R15",
       "description": "A vacuum-drying setup is available for the zinc compound.",
       "source_quote": "The precipitated compound was filtered, washed with diethyl ether, and dried under vacuum.",
-      "applies_to": {
-        "runs": [
-          "[Zn(H2L2)]Cl2 (3)"
-        ]
-      }
+      "applies_to": null
     }
   ],
   "constraints": [
@@ -353,35 +298,11 @@
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
-    "scope_key": [
-      {
-        "resource_id": "R01",
-        "shared_keys": [
-          "runs"
-        ]
-      },
-      {
-        "resource_id": "R06",
-        "shared_keys": [
-          "runs"
-        ]
-      },
-      {
-        "resource_id": "R11",
-        "shared_keys": [
-          "runs"
-        ]
-      },
-      {
-        "resource_id": "R14",
-        "shared_keys": [
-          "runs"
-        ]
-      }
-    ],
+    "scope_key": [],
     "record_status": [
       "R01",
       "R02",

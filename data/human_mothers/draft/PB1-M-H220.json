@@ -94,24 +94,13 @@
       "resource_id": "R05",
       "description": "Elementar UNICUBE CHNS analyzer with helium as the carrier gas for elemental analysis of synthesized samples.",
       "source_quote": "elemental analyses (C, H, N) were performed on an Elementar UNICUBE CHNS analyzer (Elementar Analysensysteme GmbH, Langenselbold, Germany), with helium as the carrier gas.",
-      "applies_to": {
-        "elements": [
-          "C",
-          "H",
-          "N"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R06",
       "description": "Cary 630 FTIR from Agilent Technologies using KBr pellets for spectra recorded from 400 to 4000 cm−1.",
       "source_quote": "Fourier-Transform Infrared (FTIR) spectra were recorded on a Cary 630 FTIR from Agilent Technologies (Santa Clara, CA, USA), using KBr pellets, in the range of 400 to 4000 cm−1.",
-      "applies_to": {
-        "wavenumber_range_cm−1": [
-          400,
-          4000
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R07",
@@ -124,12 +113,6 @@
       "description": "Aqueous AO7 and MO dye solutions prepared at 15, 30, 45, or 60 mg/L by dilution from a 200 mg/L stock dye solution.",
       "source_quote": "Dye solutions of different concentrations, 15, 30, 45, 60 mg/L, were prepared by dilutions from a stock dye solution with a concentration of 200 mg/L.",
       "applies_to": {
-        "dye_solution_concentrations_mg_per_L": [
-          15,
-          30,
-          45,
-          60
-        ],
         "stock_dye_solution_concentration_mg_per_L": 200
       }
     },
@@ -173,13 +156,7 @@
       "resource_id": "R13",
       "description": "Synthesized coordination polymers CP1–CP3 available for photocatalytic performance testing.",
       "source_quote": "The photocatalytic performances of the complexes CP1–CP3 were investigated for the degradation of two organic dyes at room temperature, in a UV chamber with a 500 W Hg lamp providing 546 nm irradiation.",
-      "applies_to": {
-        "complexes": [
-          "CP1",
-          "CP2",
-          "CP3"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R14",
@@ -362,7 +339,8 @@
     ],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
     "scope_key": [],

@@ -114,11 +114,7 @@
       "resource_id": "R07",
       "description": "20 mL scintillation vial charged with a magnetic stir bar.",
       "source_quote": "in a 20 mL scintillation vial charged with a magnetic stir bar",
-      "applies_to": {
-        "products": [
-          "1"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R08",
@@ -169,73 +165,37 @@
       "resource_id": "R13",
       "description": "XtaLAB Synergy, Dualflex, HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device.",
       "source_quote": "Data for 1–3 were collected on an XtaLAB Synergy, Dualflex, HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device",
-      "applies_to": {
-        "products": [
-          "1",
-          "2",
-          "3"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R14",
       "description": "Nylon loop and Paratone oil for mounting crystals.",
       "source_quote": "were mounted on a nylon loop using Paratone oil.",
-      "applies_to": {
-        "products": [
-          "1",
-          "2",
-          "3"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R15",
       "description": "Bruker Avance III HD 500 MHz NMR spectrometer and airtight J. Young NMR tubes.",
       "source_quote": "NMR spectra were recorded on a Bruker Avance III HD 500 MHz NMR spectrometer",
-      "applies_to": {
-        "products": [
-          "1",
-          "2",
-          "3"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R16",
       "description": "Argon atmosphere for preparation and airtight sealing of NMR samples.",
       "source_quote": "the NMR samples were prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes.",
-      "applies_to": {
-        "products": [
-          "1",
-          "2",
-          "3"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R17",
       "description": "Agilent Cary 60 spectrometer and 1 cm quartz cuvettes with Teflon screw caps.",
       "source_quote": "UV–vis spectra were collected with an Agilent Cary 60 spectrometer at ambient temperature from 1100 to 200 nm for complexes 1–3.",
-      "applies_to": {
-        "products": [
-          "1",
-          "2",
-          "3"
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R18",
       "description": "Agilent Cary 630 FTIR spectrometer for crushed crystalline solids under an inert nitrogen atmosphere.",
       "source_quote": "IR spectra were recorded with an Agilent Cary 630 FTIR spectrometer on crushed crystalline solids under an inert nitrogen atmosphere.",
-      "applies_to": {
-        "products": [
-          "1",
-          "2",
-          "3"
-        ]
-      }
+      "applies_to": null
     }
   ],
   "constraints": [
@@ -370,29 +330,11 @@
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
-    "scope_key": [
-      {
-        "resource_id": "R07",
-        "shared_keys": [
-          "products"
-        ]
-      },
-      {
-        "resource_id": "R14",
-        "shared_keys": [
-          "products"
-        ]
-      },
-      {
-        "resource_id": "R16",
-        "shared_keys": [
-          "products"
-        ]
-      }
-    ],
+    "scope_key": [],
     "record_status": [
       "R01",
       "R02",

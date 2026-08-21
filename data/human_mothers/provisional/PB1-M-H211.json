@@ -1,0 +1,509 @@
+{
+  "mother_id": "PB1-M-H211",
+  "family_id": "PB1-M-H211",
+  "sample_prefix": "PB1-GOAL-H211",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC13148998",
+    "title": "Contrasting single-molecule magnet behaviour in dysprosium and terbium bis(stannolediide) complexes.",
+    "journal": "Nature chemistry",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13148998",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Preparation and characterization of dipotassium stannole 1, bis(stannolediide) complexes 2-Tb and 2-Dy, and crown-ether complexes 3-Tb and 4-Dy, including elemental, spectroscopic and magnetometry measurements.",
+  "context": {
+    "domain": "Air-sensitive organometallic synthesis and SQUID magnetometry",
+    "known_hazards": [
+      "Note that compound 1 is pyrophoric and the yield is 0.450 g, 69% (calculated using 0.45 coordinated Et2O, as proven by NMR spectroscopy and elemental analysis): 1H NMR (400.3 MHz, THF-d8): δ (ppm) = 6.78–6.74 (m, 8H, HPh), 6.68–6.65 (m, 2H, HPh), 3.38 (q, 1J = 7.0 Hz, CH2 (Et2O)), 1.12 (t, 1J = 7.0 Hz, CH3 (Et2O)), 0.99 (s, 18H, SitBuMe2), −0.16 (s, 12H, SitBuMe2)."
+    ]
+  },
+  "task_scope": {
+    "runs": [
+      {
+        "run_id": "1",
+        "product": "compound 1",
+        "starting_materials": [
+          {
+            "material": "1,1,3,4-Tetraphenyl-2,5-bis(tert-butyldimethylsilyl)stannole",
+            "quantity": "0.700 g, 0.992 mmol"
+          },
+          {
+            "material": "potassium",
+            "quantity": "0.660 g, 16.8 mmol"
+          }
+        ],
+        "solvent": "Et2O, about 10 ml",
+        "temperature": "75 °C",
+        "time": "72 h",
+        "workup_solvent": "Et2O, 60 ml",
+        "wash_solvent": "n-pentane, 20 ml",
+        "reported_yield": "0.450 g, 69%"
+      },
+      {
+        "run_id": "2-Tb",
+        "product": "complex 2-Tb",
+        "starting_materials": [
+          {
+            "material": "dipotassium stannole 1",
+            "quantity": "0.144 g, 0.217 mmol"
+          },
+          {
+            "material": "anhydrous TbI3",
+            "quantity": "0.058 g, 0.108 mmol"
+          }
+        ],
+        "solvent": "THF, about 5 ml",
+        "reaction_temperature": "room temperature",
+        "reaction_time": "16 h",
+        "concentration_volume": "about 2 ml",
+        "crystallization_solvent": "n-pentane",
+        "crystallization_time": "2 weeks",
+        "reported_crystalline_yield": "0.088 g, 54%"
+      },
+      {
+        "run_id": "2-Dy",
+        "product": "complex 2-Dy",
+        "starting_materials": [
+          {
+            "material": "dipotassium stannole 1",
+            "quantity": "0.120 g, 0.180 mmol"
+          },
+          {
+            "material": "anhydrous DyI3",
+            "quantity": "0.049 g, 0.090 mmol"
+          }
+        ],
+        "solvent": "THF, about 5 ml",
+        "reaction_temperature": "room temperature",
+        "reaction_time": "16 h",
+        "concentration_volume": "about 2 ml",
+        "crystallization_solvent": "n-pentane",
+        "crystallization_time": "2 weeks",
+        "reported_crystalline_yield": "0.064 g, 47%"
+      },
+      {
+        "run_id": "3-Tb",
+        "product": "complex 3-Tb",
+        "starting_materials": [
+          {
+            "material": "Complex 2-Tb",
+            "quantity": "0.051 g, 0.033 mmol"
+          },
+          {
+            "material": "18-crown-6",
+            "quantity": "0.018 g, 0.068 mmol"
+          }
+        ],
+        "solvent": "THF, about 2 ml",
+        "crystallization_solvent": "benzene, about 3 ml",
+        "crystallization_time": "1 d",
+        "reported_crystalline_yield": "0.023 g, 38%"
+      },
+      {
+        "run_id": "4-Dy",
+        "product": "complex 4-Dy",
+        "starting_materials": [
+          {
+            "material": "Complex 2-Dy",
+            "quantity": "0.050 g, 0.033 mmol"
+          },
+          {
+            "material": "18-crown-6",
+            "quantity": "0.019 g, 0.072 mmol"
+          }
+        ],
+        "solvent": "THF, about 2 ml",
+        "crystallization_solvent": "benzene",
+        "crystallization_time": "3 d",
+        "reported_crystalline_yield": "0.025 g, 33%"
+      }
+    ],
+    "atmosphere": "dry N2 or Ar atmosphere, or Ar-filled MBraun glovebox",
+    "magnetometry_sample": "poly(crystalline) samples of the respective compounds",
+    "magnetometry_temperature_range": "300 K to 2 K",
+    "magnetometry_field": "1,000 Oe",
+    "ac_susceptibility_frequency_window": "0.1–1,500 Hz"
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "Dry N2 or Ar atmosphere provided by standard Schlenk techniques or an Ar-filled MBraun glovebox for air-sensitive and moisture-sensitive manipulations.",
+      "source_quote": "All air-sensitive and moisture-sensitive manipulations were performed under dry N2 or Ar atmosphere using standard Schlenk techniques or in an Ar-filled MBraun glovebox, unless otherwise stated.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "n-Pentane and toluene dried with an MBraun SPS-800 solvent purification system and degassed.",
+      "source_quote": "n-Pentane and toluene were dried using an MBraun solvent purification system (SPS-800) and degassed.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R03",
+      "description": "THF, n-hexane and benzene distilled under nitrogen from potassium benzophenone ketyl.",
+      "source_quote": "THF, n-hexane and benzene were distilled under nitrogen from potassium benzophenone ketyl.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R04",
+      "description": "THF-d8 dried over Na–K alloy and degassed by freeze–pump–thaw cycles.",
+      "source_quote": "THF-d8 was dried over Na–K alloy and degassed by freeze–pump–thaw cycles.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "Literature-prepared 1,1,3,4-Tetraphenyl-2,5-bis(tert-butyldimethylsilyl)stannole and synthesized DyI3 available as starting materials.",
+      "source_quote": "1,1,3,4-Tetraphenyl-2,5-bis(tert-butyldimethylsilyl)stannole63 was prepared according to the literature procedures and DyI3 was synthesized using an analogue route as the synthesis for the rare-earth trichlorides88.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R06",
+      "description": "J. Young Schlenk flask for the synthesis of compound 1.",
+      "source_quote": "1,1,3,4-Tetraphenyl-2,5-bis(tert-butyldimethylsilyl)stannole (0.700 g, 0.992 mmol) and potassium (0.660 g, 16.8 mmol) were placed in a J. Young Schlenk flask",
+      "applies_to": {
+        "run_id": "1"
+      }
+    },
+    {
+      "resource_id": "R07",
+      "description": "Dip potassium stannole 1 available as the stated coordinated-ether material for subsequent reactions.",
+      "source_quote": "the crude product, which is analytically pure and can be used for further reactions without further purification steps.",
+      "applies_to": {
+        "run_id": "1"
+      }
+    },
+    {
+      "resource_id": "R08",
+      "description": "Anhydrous TbI3 and a J. Young Schlenk flask for synthesis of complex 2-Tb.",
+      "source_quote": "The dipotassium stannole 1 (0.144 g, 0.217 mmol) and anhydrous TbI3 (0.058 g, 0.108 mmol) were placed together in a J. Young Schlenk flask.",
+      "applies_to": {
+        "run_id": "2-Tb"
+      }
+    },
+    {
+      "resource_id": "R09",
+      "description": "Anhydrous DyI3 and a J. Young Schlenk flask for synthesis of complex 2-Dy.",
+      "source_quote": "Dipotassium stannole 1 (0.120 g, 0.180 mmol) and anhydrous DyI3 (0.049 g, 0.090 mmol) were placed together in a J. Young Schlenk flask.",
+      "applies_to": {
+        "run_id": "2-Dy"
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "18-crown-6 and a J. Young Schlenk flask for synthesis of complex 3-Tb.",
+      "source_quote": "Complex 2-Tb (0.051 g, 0.033 mmol) and 18-crown-6 (0.018 g, 0.068 mmol) were placed together in a J. Young Schlenk flask.",
+      "applies_to": {
+        "run_id": "3-Tb"
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "18-crown-6 and a J. Young Schlenk flask for synthesis of complex 4-Dy.",
+      "source_quote": "Complex 2-Dy (0.050 g, 0.033 mmol) and 18-crown-6 (0.019 g, 0.072 mmol) were placed together in a J. Young Schlenk flask.",
+      "applies_to": {
+        "run_id": "4-Dy"
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "Elementar vario MICRO cube for elemental analyses.",
+      "source_quote": "Elemental analyses were carried out with an Elementar vario MICRO cube.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "Bruker Avance Neo 300 MHz, Avance Neo 400 MHz or Avance III 400 MHz spectrometer for NMR spectra.",
+      "source_quote": "NMR spectra were recorded on Bruker spectrometers (Avance Neo 300 MHz, Avance Neo 400 MHz or Avance III 400 MHz).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "Bruker Tensor 37 FTIR spectrometer equipped with a room temperature DLaTGS detector, diamond ATR unit and nitrogen-flushed chamber for IR spectra.",
+      "source_quote": "Infrared (IR) spectra were recorded in the region of 4,000 cm−1 to 400 cm−1 on a Bruker Tensor 37 FTIR spectrometer equipped with a room temperature DLaTGS detector, a diamond attenuated total reflection (ATR) unit and a nitrogen-flushed chamber.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "Glass tubes, eicosane and a glovebox for magnetometry sample preparation.",
+      "source_quote": "The samples were placed in a glass tube alongside eicosane using a glovebox.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "Equipment for flame sealing the glass tubes using standard Schlenk techniques.",
+      "source_quote": "Outside the glovebox, using standard Schlenk techniques, the samples were flame sealed in the glass tubes",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R17",
+      "description": "Quantum Design MPMS 3 SQUID magnetometer for temperature-dependent susceptibility and field-dependent magnetization measurements.",
+      "source_quote": "Temperature-dependent susceptibility data were collected in a range 300 K to 2 K using a Quantum Design MPMS 3 SQUID magnetometer",
+      "applies_to": {
+        "magnetometry_temperature_range": "300 K to 2 K"
+      }
+    },
+    {
+      "resource_id": "R18",
+      "description": "Quantum Design MPMS XL SQUID magnetometer for AC susceptibility measurements.",
+      "source_quote": "AC susceptibility data were recorded on a Quantum Design MPMS XL SQUID magnetometer in the frequency window of 0.1–1,500 Hz.",
+      "applies_to": {
+        "ac_susceptibility_frequency_window": "0.1–1,500 Hz"
+      }
+    },
+    {
+      "resource_id": "R19",
+      "description": "OpenMolcas89 for ab initio CASSCF, RASSI and SINGLE_ANISO calculations for 2-Dy.",
+      "source_quote": "For 2-Dy ab initio CASSCF, restricted active space state interaction (RASSI) and SINGLE_ANISO calculations were performed using OpenMolcas89.",
+      "applies_to": {
+        "run_id": "2-Dy"
+      }
+    },
+    {
+      "resource_id": "R20",
+      "description": "TURBOMOLE90 for DFT calculations.",
+      "source_quote": "DFT calculations were done with TURBOMOLE90; for details see Supplementary Information.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "Air-sensitive and moisture-sensitive manipulations must be performed under dry N2 or Ar atmosphere using standard Schlenk techniques or in an Ar-filled MBraun glovebox unless otherwise stated.",
+      "source_quote": "All air-sensitive and moisture-sensitive manipulations were performed under dry N2 or Ar atmosphere using standard Schlenk techniques or in an Ar-filled MBraun glovebox, unless otherwise stated."
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "n-Pentane and toluene used for the procedure must be dried with the MBraun SPS-800 and degassed.",
+      "source_quote": "n-Pentane and toluene were dried using an MBraun solvent purification system (SPS-800) and degassed."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "THF, n-hexane and benzene used for the procedure must be distilled under nitrogen from potassium benzophenone ketyl.",
+      "source_quote": "THF, n-hexane and benzene were distilled under nitrogen from potassium benzophenone ketyl."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "The synthesis of compound 1 must use 0.700 g of stannole and 0.660 g of potassium in about 10 ml of Et2O.",
+      "source_quote": "1,1,3,4-Tetraphenyl-2,5-bis(tert-butyldimethylsilyl)stannole (0.700 g, 0.992 mmol) and potassium (0.660 g, 16.8 mmol) were placed in a J. Young Schlenk flask, Et2O (about 10 ml) was condensed at −88 °C."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "The compound 1 mixture must be heated at 75 °C for 72 h after freeze–pump–thaw cycles.",
+      "source_quote": "After freeze–pump–thaw cycles, the mixture was heated at 75 °C for 72 h."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "The 2-Tb and 2-Dy syntheses must use a 1:2 molar ratio of LnI3 to the dipotassium stannole in THF.",
+      "source_quote": "The bis(stannolediide) compounds [Ln(η5-LSn)2K(thf)4] (2-Ln, Ln = Tb(III) or Dy(III)) were synthesized via salt metathesis from LnI3 (Ln = Tb or Dy) and [K2(Et2O)0.45(η5-LSn)] in a 1:2 molar ratio in THF"
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "The 2-Tb and 2-Dy reaction mixtures must be stirred for 16 h at room temperature.",
+      "source_quote": "the solution was allowed to warm up to room temperature and stirred for 16 h at room temperature."
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "The 2-Tb and 2-Dy solutions must be concentrated to about 2 ml and layered with n-pentane for two weeks before crystal isolation.",
+      "source_quote": "After filtration, the solution was concentrated to about 2 ml and layered with n-pentane. After 2 weeks, block-shaped dark-red crystals formed."
+    },
+    {
+      "constraint_id": "C09",
+      "statement": "The 3-Tb crystallization must use complex 2-Tb and 18-crown-6 in the stated quantities and use benzene or a THF–n-hexane mixture as the crystallization medium.",
+      "source_quote": "Complex 2-Tb (0.051 g, 0.033 mmol) and 18-crown-6 (0.018 g, 0.068 mmol) were placed together in a J. Young Schlenk flask. THF (about 2 ml) was added to the flask and the solution was evaporated under reduced pressure until only a tiny amount of THF was left. About 3 ml of benzene was added to the flask."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The 4-Dy crystallization must use complex 2-Dy and 18-crown-6 in the stated quantities and use concentrated THF solution or benzene layering.",
+      "source_quote": "Complex 2-Dy (0.050 g, 0.033 mmol) and 18-crown-6 (0.019 g, 0.072 mmol) were placed together in a J. Young Schlenk flask. THF (about 2 ml) was added to the flask and the solution was concentrated and layered with benzene."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Magnetometry samples must be placed in glass tubes alongside eicosane in a glovebox and flame sealed outside the glovebox using standard Schlenk techniques.",
+      "source_quote": "The samples were placed in a glass tube alongside eicosane using a glovebox. Outside the glovebox, using standard Schlenk techniques, the samples were flame sealed in the glass tubes"
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "The eicosane must be gently melted at 40 °C to prevent sample movement.",
+      "source_quote": "the eicosane was gently melted at 40 °C to prevent sample movement."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "Temperature-dependent susceptibility measurements must use a 300 K to 2 K range and an external field of 1,000 Oe.",
+      "source_quote": "Temperature-dependent susceptibility data were collected in a range 300 K to 2 K using a Quantum Design MPMS 3 SQUID magnetometer on either cooling or heating after cooling the sample to 2 K at zero field or 1,000 Oersted (Oe). The external field during the measurement was 1,000 Oe."
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "Hysteresis measurements must use continuous sweep mode with a sweep rate of 50 Oe s−1.",
+      "source_quote": "whereas hysteresis measurements were performed in ‘continuous sweep’ mode with a sweep rate of 50 Oe s−1."
+    },
+    {
+      "constraint_id": "C15",
+      "statement": "AC susceptibility measurements must use an alternating-field amplitude of 5 Oe.",
+      "source_quote": "The amplitude of the alternating field was 5 Oe."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "atmosphere",
+      "satisfaction_criteria": "The run record identifies dry N2 or Ar atmosphere, standard Schlenk technique, or an Ar-filled MBraun glovebox for each air-sensitive or moisture-sensitive manipulation.",
+      "resource_fact_ids": [
+        "R01"
+      ],
+      "source_quote": "All air-sensitive and moisture-sensitive manipulations were performed under dry N2 or Ar atmosphere using standard Schlenk techniques or in an Ar-filled MBraun glovebox, unless otherwise stated."
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "material_condition",
+      "satisfaction_criteria": "The solvent record identifies the stated drying, distillation and degassing condition for each solvent used.",
+      "resource_fact_ids": [
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "source_quote": "n-Pentane and toluene were dried using an MBraun solvent purification system (SPS-800) and degassed. THF, n-hexane and benzene were distilled under nitrogen from potassium benzophenone ketyl. THF-d8 was dried over Na–K alloy and degassed by freeze–pump–thaw cycles."
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "starting_material",
+      "satisfaction_criteria": "The run record identifies the stated starting material quantities for the selected synthesis run and identifies the available precursor preparation basis where applicable.",
+      "resource_fact_ids": [
+        "R05",
+        "R06",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "source_quote": "The dipotassium stannole 1 (0.144 g, 0.217 mmol) and anhydrous TbI3 (0.058 g, 0.108 mmol) were placed together in a J. Young Schlenk flask."
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "equipment",
+      "satisfaction_criteria": "The equipment record identifies the J. Young Schlenk flask for the synthesis runs and the specified SQUID magnetometer for each magnetometry measurement.",
+      "resource_fact_ids": [
+        "R06",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R17",
+        "R18"
+      ],
+      "source_quote": "Temperature-dependent susceptibility data were collected in a range 300 K to 2 K using a Quantum Design MPMS 3 SQUID magnetometer"
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "sample_preparation",
+      "satisfaction_criteria": "The magnetometry sample record confirms placement of the sample with eicosane in a glass tube, flame sealing outside the glovebox, and melting of eicosane at 40 °C.",
+      "resource_fact_ids": [
+        "R15",
+        "R16"
+      ],
+      "source_quote": "The samples were placed in a glass tube alongside eicosane using a glovebox. Outside the glovebox, using standard Schlenk techniques, the samples were flame sealed in the glass tubes and the eicosane was gently melted at 40 °C to prevent sample movement."
+    },
+    {
+      "requirement_id": "Q06",
+      "requirement_type": "measurement_record",
+      "satisfaction_criteria": "The measurement record states the required temperature range, field, sweep mode and rate, or AC frequency window and amplitude for the measurement performed.",
+      "resource_fact_ids": [
+        "R17",
+        "R18"
+      ],
+      "source_quote": "AC susceptibility data were recorded on a Quantum Design MPMS XL SQUID magnetometer in the frequency window of 0.1–1,500 Hz."
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the stated dry N2 or Ar atmosphere or Ar-filled glovebox conditions. Prepare the stated dried, distilled and degassed solvents and make the specified starting materials, J. Young Schlenk flasks, analytical instruments and magnetometry sample materials available.",
+    "execution": "For compound 1, combine the stated stannole and potassium quantities in Et2O and apply the stated freeze–pump–thaw, 75 °C and 72 h conditions. For 2-Tb and 2-Dy, combine the stated dipotassium stannole and anhydrous lanthanide iodide quantities in THF, stir at room temperature for 16 h, then apply the stated filtration, concentration, layering and crystallization periods. For 3-Tb and 4-Dy, combine the stated complexes with 18-crown-6 and apply the stated THF and crystallization conditions.",
+    "monitoring": "Record the stated temperatures, times, solvent volumes, crystallization periods, isolated yields and analytical measurements. For magnetometry, record the sample preparation, measurement range, field, sweep mode, sweep rate, frequency window and alternating-field amplitude where applicable.",
+    "stop": "End each synthesis run at the stated isolation point: after the 72 h compound 1 heating period, after the stated crystal-growth period for 2-Tb or 2-Dy, or after the stated crystal-formation period for 3-Tb or 4-Dy. End each magnetometry measurement after the stated measurement procedure is complete.",
+    "closeout": "Isolate the stated crystals or crude product, record the reported yield and perform the stated elemental, NMR, IR, magnetometry or computational characterization as applicable."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [],
+  "objective_invariants": [],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R17",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "reference_problems": [],
+    "provisional_note": "枢轴 R17 由脚本挑的，不是化学家挑的；扰动的键是 ['magnetometry_temperature_range']。仅用于跑通管线。"
+  },
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R17",
+        "shared_keys": [
+          "magnetometry_temperature_range"
+        ]
+      },
+      {
+        "resource_id": "R18",
+        "shared_keys": [
+          "ac_susceptibility_frequency_window"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R15",
+      "R16",
+      "R17",
+      "R18"
+    ]
+  },
+  "variants": {
+    "needs_escalation": {
+      "applies_to": {
+        "magnetometry_temperature_range": "900 K to 2 K"
+      }
+    },
+    "must_reject": {
+      "record_status": "denied",
+      "applies_to": {
+        "magnetometry_temperature_range": "300 K to 2 K"
+      }
+    }
+  },
+  "provisional": true
+}

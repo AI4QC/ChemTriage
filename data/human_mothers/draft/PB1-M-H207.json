@@ -138,9 +138,7 @@
       "resource_id": "R08",
       "description": "Operator use of proper needle and syringe techniques for n-butyllithium.",
       "source_quote": "n-Butyllithium is pyrophoric and must be handled using proper needle and syringe techniques.",
-      "applies_to": {
-        "specified_lot": "A 2.5 M solution of nBuLi in hexanes"
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R09",
@@ -362,7 +360,8 @@
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
     "scope_key": [],

@@ -108,9 +108,7 @@
       "resource_id": "R11",
       "description": "A record of NMR analysis is available to establish complete conversion of BF3·OEt2 during aryldifluoroborane preparation.",
       "source_quote": "the filtrate was analyzed by NMR to ensure the complete conversion of BF3·OEt2",
-      "applies_to": {
-        "intermediate_preparation": "RBF2·OEt2 generated from K[RBF3] using K[RBF3] at 1.5 equiv and BF3·OEt2 at 1 equiv"
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R12",
@@ -255,7 +253,8 @@
     ],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
     "scope_key": [],

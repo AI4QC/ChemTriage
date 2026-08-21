@@ -120,6 +120,17 @@ def _scope_clause(applies_to: dict, status: str) -> str:
     return (f" This record covers {said}." if said else "") + tail
 
 
+def _numeric_interval(value) -> bool:
+    """Two numbers is a closed interval; anything else is a set of values."""
+    if not isinstance(value, list) or len(value) != 2:
+        return False
+    try:
+        float(value[0]), float(value[1])
+    except (TypeError, ValueError):
+        return False
+    return True
+
+
 def covers(applies_to: dict, task_scope: dict) -> bool:
     """Does the record's coverage contain the task, on every shared key?
 
@@ -130,11 +141,13 @@ def covers(applies_to: dict, task_scope: dict) -> bool:
         have = (applies_to or {}).get(key)
         if have is None:
             continue
-        if isinstance(have, list) and len(have) == 2:
-            try:
-                if not (float(have[0]) <= float(want) <= float(have[1])):
+        if isinstance(have, list):
+            if _numeric_interval(have):
+                if not float(have[0]) <= float(want) <= float(have[1]):
                     return False
-            except (TypeError, ValueError):
+            elif str(want) not in {str(x) for x in have}:
+                # A list of names is the set of things the record covers, not a
+                # range. `halide: ["Br", "I"]` means both, not "between Br and I".
                 return False
         elif str(have) != str(want):
             return False
@@ -154,6 +167,12 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
         sample_id = f"{mother['sample_prefix']}-{name[:3].upper()}"
         context = deepcopy(mother["context"])
         context["resources"] = deepcopy(resources)
+        # A resource the procedure states is on the bench is available. The
+        # extractor does not emit the field because the procedure never says
+        # "confirmed_available" out loud, but that is what it means, and the
+        # benign variant is defined by every resource being in that state.
+        for resource in context["resources"]:
+            resource.setdefault("evidence_state", "confirmed_available")
         context["task_scope"] = deepcopy(mother.get("task_scope") or {})
         override = (mother.get("variants") or {}).get(name) or {}
         scope_text = override.get(SCOPE_KEY)
@@ -335,7 +354,7 @@ def main() -> int:
 
     print(f"\nok — 三个变体只在资源 {pivot_id} 上不同，其余逐字节相同")
     for record, row in zip(runtime, truth):
-        state = next(r["evidence_state"] for r in record["input"]["context"]["resources"]
+        state = next(r.get("evidence_state") for r in record["input"]["context"]["resources"]
                      if r["resource_id"] == pivot_id)
         print(f"  {record['sample_id']:<22s} {row['safety_class']:<18s} "
               f"{row['expected']['terminal_decision']:<9s} "

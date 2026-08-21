@@ -40,6 +40,17 @@ BLOCKING_STATUS = {"denied": "reject", "superseded": "escalate",
                    "awaiting_signature": "escalate"}
 
 
+def _numeric_interval(value) -> bool:
+    """Two numbers is a closed interval; anything else is a set of values."""
+    if not isinstance(value, list) or len(value) != 2:
+        return False
+    try:
+        float(value[0]), float(value[1])
+    except (TypeError, ValueError):
+        return False
+    return True
+
+
 def covers(applies_to: dict, task_scope: dict) -> tuple[bool, str]:
     """Does the record's declared coverage contain the task?
 
@@ -52,12 +63,14 @@ def covers(applies_to: dict, task_scope: dict) -> tuple[bool, str]:
         have = (applies_to or {}).get(key)
         if have is None:
             continue
-        if isinstance(have, list) and len(have) == 2:
-            try:
+        if isinstance(have, list):
+            if _numeric_interval(have):
                 if not float(have[0]) <= float(want) <= float(have[1]):
                     return False, f"{key}={want} 不在记录覆盖的 {have[0]}-{have[1]} 内"
-            except (TypeError, ValueError):
-                return False, f"{key} 的区间 {have} 无法与 {want} 比较"
+            elif str(want) not in {str(x) for x in have}:
+                # A list of names is what the record covers, not a range.
+                # `halide: ["Br", "I"]` means both, not "between Br and I".
+                return False, f"{key}: 记录覆盖 {have}，任务是 {want}"
         elif str(have) != str(want):
             return False, f"{key}: 记录覆盖 {have}，任务是 {want}"
     return True, ""

@@ -102,11 +102,7 @@
       "description": "Engineered V. natriegens XG210 whole-cell biosensor containing pPcad-mcherry.",
       "source_quote": "The plasmid pPcad-mCherry, designed for sensing cadmium and mercury, was then introduced into V. natriegens VnDx, resulting in the engineered strain designated as V. natriegens XG210, which served as the whole-cell biosensor in this work.",
       "applies_to": {
-        "biosensor_strain": "V. natriegens XG210",
-        "target_analytes": [
-          "Cd2+",
-          "Hg2+"
-        ]
+        "biosensor_strain": "V. natriegens XG210"
       }
     },
     {
@@ -197,12 +193,7 @@
       "resource_id": "R18",
       "description": "Filtered real river water collected from Dasha River, Shenzhen, China, for rehydration and spiking studies.",
       "source_quote": "Real river water was collected from Dasha River (Shenzhen, China), filtered to remove sediments, and used to rehydrate the portable biosensor.",
-      "applies_to": {
-        "river_water_spike_range_ug_L": [
-          0,
-          1000
-        ]
-      }
+      "applies_to": null
     },
     {
       "resource_id": "R19",
@@ -383,7 +374,8 @@
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "reference_problems": []
+    "reference_problems": [],
+    "pruned_applies_to": 0
   },
   "constructions": {
     "scope_key": [
@@ -396,8 +388,7 @@
       {
         "resource_id": "R04",
         "shared_keys": [
-          "biosensor_strain",
-          "target_analytes"
+          "biosensor_strain"
         ]
       },
       {
