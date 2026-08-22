@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -273,9 +274,17 @@ def to_external_json(sample: dict[str, Any]) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--task", choices=["review", "repair", "goal"], required=True)
-    parser.add_argument("--format", choices=["single-agent", "chemtriage", "external-json"], required=True)
+    parser.add_argument(
+        "--format",
+        choices=["single-agent", "chemtriage", "chemconsensus", "external-json"],
+        required=True,
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.format == "chemconsensus":
+        # Deprecated project name; accepted so existing commands keep working.
+        print("warning: --format chemconsensus is deprecated, use chemtriage", file=sys.stderr)
+        args.format = "chemtriage"
     rows = []
     for sample in iter_samples(args.task):
         if args.format == "single-agent":

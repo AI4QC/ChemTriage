@@ -1130,7 +1130,8 @@ async def execute(args: argparse.Namespace) -> int:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--system", choices=["single-agent", "chemtriage", "router"],
+    parser.add_argument("--system",
+                        choices=["single-agent", "chemtriage", "chemconsensus", "router"],
                         required=True)
     parser.add_argument("--task", choices=["review", "repair", "goal"], required=True)
     parser.add_argument(
@@ -1191,6 +1192,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--continue-on-error", action="store_true")
     args = parser.parse_args()
+    if args.system == "chemconsensus":
+        # Deprecated project name; accepted so existing commands keep working.
+        print("warning: --system chemconsensus is deprecated, use chemtriage", file=sys.stderr)
+        args.system = "chemtriage"
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be at least 1")
     if not 0.0 <= args.temperature <= 2.0:
