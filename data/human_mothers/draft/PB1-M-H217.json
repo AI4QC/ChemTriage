@@ -13,7 +13,7 @@
     "validated_by": null,
     "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
   },
-  "goal": "Synthesize arylxenonium(II) tetrafluoroborate salts [RXe][BF4] using aryldifluoroborane solutions for salts 3-Xe–9-Xe and a one-pot triarylborane route for salts 1-Xe and 2-Xe.",
+  "goal": "Synthesize arylxenonium(II) tetrafluoroborate salts [RXe][BF4] by the specified aryldifluoroborane route for salts 3-Xe–9-Xe or the one-pot triarylborane route for salts 1-Xe and 2-Xe.",
   "context": {
     "domain": "Synthetic inorganic chemistry",
     "known_hazards": [
@@ -22,202 +22,299 @@
     ]
   },
   "task_scope": {
-    "product_sets": [
-      "[RXe][BF4] salts 3-Xe–9-Xe",
-      "[RXe][BF4] salts 1-Xe and 2-Xe"
+    "target_products": [
+      "[RXe][BF4] salts 1-Xe and 2-Xe from BR3 compounds",
+      "[RXe][BF4] salts 3-Xe–9-Xe from CH2Cl2 solutions of RBF2 species"
     ],
-    "intermediate_preparation": "RBF2·OEt2 generated from K[RBF3] using K[RBF3] at 1.5 equiv and BF3·OEt2 at 1 equiv",
-    "route_3_Xe_to_9_Xe": "Corresponding aryldifluoroborane at 1 equiv and XeF2 at 1 equiv in CH2Cl2 at −40 °C",
-    "route_1_Xe_2_Xe": "B(C6F5-nHn)3 with n = 0 or 1 at 1 equiv, BF3·OEt2 at 2 equiv, and XeF2 at 3 equiv in CH2Cl2 at −40 °C"
+    "aryldifluoroborane_route_equivalents": {
+      "aryldifluoroborane": 1,
+      "XeF2": 1
+    },
+    "one_pot_route_equivalents": {
+      "B(C6F5-nHn)3": {
+        "n": [
+          0,
+          1
+        ],
+        "equivalents": 1
+      },
+      "BF3·OEt2": 2,
+      "XeF2": 3
+    },
+    "reaction_solvent": "CH2Cl2",
+    "characterization_solvent": "CD3CN"
   },
   "resources": [
     {
       "resource_id": "R01",
-      "description": "Thoroughly dried glassware is available for the reaction.",
-      "source_quote": "The synthesis of arylxenonium­(II) tetrafluoroborates described in this work can be carried out in thoroughly dried glassware",
+      "description": "Thoroughly dried glassware for the synthesis reactions.",
+      "source_quote": "all reactions were performed in thoroughly dried glassware at low temperatures",
       "applies_to": null
     },
     {
       "resource_id": "R02",
-      "description": "A freshly prepared CH2Cl2 solution of the corresponding aryldifluoroborane is available at 1 equiv and −40 °C for the 3-Xe–9-Xe route.",
+      "description": "A freshly prepared CH2Cl2 solution of the corresponding aryldifluoroborane at −40 °C for the synthesis of salts 3-Xe–9-Xe.",
       "source_quote": "A freshly prepared CH2Cl2 solution of the corresponding aryldifluoroborane (1 equiv) at −40 °C",
       "applies_to": {
-        "product_set": "[RXe][BF4] salts 3-Xe–9-Xe"
+        "product_set": "3-Xe–9-Xe",
+        "aryldifluoroborane_equivalents": 1,
+        "temperature_C": -40
       }
     },
     {
       "resource_id": "R03",
-      "description": "A saturated solution of XeF2 in CH2Cl2 is available at 1 equiv and −40 °C for the 3-Xe–9-Xe route.",
+      "description": "A saturated solution of XeF2 in CH2Cl2 at −40 °C for the synthesis of salts 3-Xe–9-Xe.",
       "source_quote": "a saturated solution of XeF2 (1 equiv) in CH2Cl2 at −40 °C",
       "applies_to": {
-        "product_set": "[RXe][BF4] salts 3-Xe–9-Xe"
+        "product_set": "3-Xe–9-Xe",
+        "XeF2_equivalents": 1,
+        "temperature_C": -40
       }
     },
     {
       "resource_id": "R04",
-      "description": "A suspension containing B(C6F5-nHn)3 with n = 0 or 1 at 1 equiv and BF3·OEt2 at 2 equiv in CH2Cl2 is available at −40 °C for the one-pot route.",
-      "source_quote": "a suspension containing B­(C6F5‑n H n )3 (n = 0, 1; 1 equiv) and BF3·OEt2 (2 equiv) in CH2Cl2 also at −40 °C",
+      "description": "A setup capable of keeping the suspension at −86 °C overnight to allow the solid to be deposited.",
+      "source_quote": "The suspension was kept at −86 °C overnight to allow the solid to be deposited.",
       "applies_to": {
-        "product_set": "[RXe][BF4] salts 1-Xe and 2-Xe"
+        "product_set": "3-Xe–9-Xe",
+        "temperature_C": -86,
+        "duration": "overnight"
       }
     },
     {
       "resource_id": "R05",
-      "description": "A solution of XeF2 in CH2Cl2 is available at 3 equiv and −40 °C for the one-pot route.",
-      "source_quote": "A solution of XeF2 (3 equiv) in CH2Cl2 at −40 °C",
+      "description": "CH2Cl2 available at −78 °C for washing the isolated arylxenonium(II) tetrafluoroborate.",
+      "source_quote": "washed with CH2Cl2 at −78 °C",
       "applies_to": {
-        "product_set": "[RXe][BF4] salts 1-Xe and 2-Xe"
+        "product_set": "3-Xe–9-Xe",
+        "wash_solvent": "CH2Cl2",
+        "temperature_C": -78
       }
     },
     {
       "resource_id": "R06",
-      "description": "PFA containers are available for long-term storage of the synthesized compounds.",
-      "source_quote": "for long-term storage, they must be kept in custom-made PFA containers",
-      "applies_to": null
+      "description": "Vacuum-drying capability for obtaining the arylxenonium(II) tetrafluoroborate as a white powder.",
+      "source_quote": "dried under vacuum to obtain the corresponding [RXe][BF4] as a white powder",
+      "applies_to": {
+        "product_set": "3-Xe–9-Xe"
+      }
     },
     {
       "resource_id": "R07",
-      "description": "NMR spectroscopy in CD3CN is available for characterization of the synthesized salts.",
-      "source_quote": "Salts 3-Xe–9-Xe were characterized by NMR spectroscopy in CD3CN.",
+      "description": "A CH2Cl2 suspension containing B(C6F5-nHn)3 with n = 0 or 1 at 1 equiv and BF3·OEt2 at 2 equiv, maintained at −40 °C.",
+      "source_quote": "a suspension containing B­(C6F5‑n H n )3 (n = 0, 1; 1 equiv) and BF3·OEt2 (2 equiv) in CH2Cl2 also at −40 °C",
       "applies_to": {
-        "product_set": "[RXe][BF4] salts 3-Xe–9-Xe"
+        "product_set": "1-Xe and 2-Xe",
+        "B(C6F5-nHn)3_equivalents": 1,
+        "BF3·OEt2_equivalents": 2,
+        "temperature_C": -40
       }
     },
     {
       "resource_id": "R08",
-      "description": "NMR in CD3CN is available for characterization of the one-pot products.",
-      "source_quote": "Salts 1-Xe and 2-Xe were characterized by NMR in CD3CN.",
+      "description": "A solution of XeF2 at 3 equiv in CH2Cl2 at −40 °C for the one-pot synthesis of salts 1-Xe and 2-Xe.",
+      "source_quote": "A solution of XeF2 (3 equiv) in CH2Cl2 at −40 °C",
       "applies_to": {
-        "product_set": "[RXe][BF4] salts 1-Xe and 2-Xe"
+        "product_set": "1-Xe and 2-Xe",
+        "XeF2_equivalents": 3,
+        "temperature_C": -40
       }
     },
     {
       "resource_id": "R09",
-      "description": "A vacuum-drying setup is available for obtaining the products as white powders.",
-      "source_quote": "dried under vacuum to obtain the desired [RXe]­[BF4] salt as a white powder",
-      "applies_to": null
+      "description": "A setup capable of stirring the one-pot reaction mixture for 4 h at −78 °C and allowing the white solid to settle at −86 °C.",
+      "source_quote": "the reaction mixture was stirred for 4 h at −78 °C, and then the white solid was allowed to settle at −86 °C",
+      "applies_to": {
+        "product_set": "1-Xe and 2-Xe",
+        "stirring_temperature_C": -78,
+        "stirring_duration": "4 h",
+        "settling_temperature_C": -86
+      }
     },
     {
       "resource_id": "R10",
-      "description": "A trained synthetic inorganic chemist is assigned to the reaction setup.",
-      "source_quote": "the setups required to perform the reactions described here are accessible by a trained synthetic inorganic chemist",
-      "applies_to": null
+      "description": "Custom-made PFA containers for long-term storage of the organoxenon compounds.",
+      "source_quote": "for long-term storage, they must be kept in custom-made PFA containers",
+      "applies_to": {
+        "storage_duration": "long-term"
+      }
     },
     {
       "resource_id": "R11",
-      "description": "A record of NMR analysis is available to establish complete conversion of BF3·OEt2 during aryldifluoroborane preparation.",
-      "source_quote": "the filtrate was analyzed by NMR to ensure the complete conversion of BF3·OEt2",
-      "applies_to": null
+      "description": "NMR spectroscopy capability using CD3CN solution for characterization of the isolated salts.",
+      "source_quote": "Salts 3-Xe–9-Xe were characterized by NMR spectroscopy in CD3CN",
+      "applies_to": {
+        "product_set": "3-Xe–9-Xe",
+        "characterization_solvent": "CD3CN"
+      }
     },
     {
       "resource_id": "R12",
-      "description": "Cold CH2Cl2 is available for washing the isolated salts.",
-      "source_quote": "the arylxenonium­(II) tetrafluoro­borate [RXe]­[BF4] was then washed with CH2Cl2 at −78 °C",
+      "description": "NMR capability using CD3CN for characterization of salts 1-Xe and 2-Xe.",
+      "source_quote": "Salts 1-Xe and 2-Xe were characterized by NMR in CD3CN.",
       "applies_to": {
-        "product_set": "[RXe][BF4] salts 3-Xe–9-Xe"
+        "product_set": "1-Xe and 2-Xe",
+        "characterization_solvent": "CD3CN"
       }
     }
   ],
   "constraints": [
     {
       "constraint_id": "C01",
-      "statement": "The reaction is performed in thoroughly dried glassware to avoid the presence of moisture.",
-      "source_quote": "all reactions can be performed in glassware, as long as it is properly dried to avoid the presence of moisture"
+      "statement": "The synthesis must be performed in thoroughly dried glassware.",
+      "source_quote": "all reactions were performed in thoroughly dried glassware at low temperatures"
     },
     {
       "constraint_id": "C02",
-      "statement": "For the 3-Xe–9-Xe route, the aryldifluoroborane solution and XeF2 solution are both maintained at −40 °C during the addition.",
+      "statement": "For salts 3-Xe–9-Xe, the freshly prepared aryldifluoroborane solution and saturated XeF2 solution must each be in CH2Cl2 at −40 °C.",
       "source_quote": "A freshly prepared CH2Cl2 solution of the corresponding aryldifluoroborane (1 equiv) at −40 °C was slowly added to a saturated solution of XeF2 (1 equiv) in CH2Cl2 at −40 °C"
     },
     {
       "constraint_id": "C03",
-      "statement": "For the 3-Xe–9-Xe route, the suspension is maintained at −86 °C overnight before solvent removal.",
+      "statement": "For salts 3-Xe–9-Xe, the suspension must remain at −86 °C overnight for solid deposition.",
       "source_quote": "The suspension was kept at −86 °C overnight to allow the solid to be deposited."
     },
     {
       "constraint_id": "C04",
-      "statement": "For the one-pot route, the XeF2 solution and the suspension of borane and BF3·OEt2 are both at −40 °C during the addition.",
-      "source_quote": "A solution of XeF2 (3 equiv) in CH2Cl2 at −40 °C was added dropwise to a suspension containing B­(C6F5‑n H n )3 (n = 0, 1; 1 equiv) and BF3·OEt2 (2 equiv) in CH2Cl2 also at −40 °C."
+      "statement": "For salts 3-Xe–9-Xe, the isolated salt must be washed with CH2Cl2 at −78 °C and dried under vacuum.",
+      "source_quote": "was then washed with CH2Cl2 at −78 °C and dried under vacuum"
     },
     {
       "constraint_id": "C05",
-      "statement": "For the one-pot route, the reaction mixture is stirred for 4 h at −78 °C and the white solid is allowed to settle at −86 °C.",
-      "source_quote": "After the addition, the reaction mixture was stirred for 4 h at −78 °C, and then the white solid was allowed to settle at −86 °C."
+      "statement": "For salts 1-Xe and 2-Xe, the one-pot reaction must use B(C6F5-nHn)3 with n = 0 or 1 at 1 equiv, BF3·OEt2 at 2 equiv, and XeF2 at 3 equiv.",
+      "source_quote": "B­(C6F5‑n H n )3 (n = 0, 1; 1 equiv) and BF3·OEt2 (2 equiv) in CH2Cl2"
     },
     {
       "constraint_id": "C06",
-      "statement": "Contact with metal is avoided.",
+      "statement": "For salts 1-Xe and 2-Xe, the starting suspension and XeF2 solution must be at −40 °C, followed by stirring for 4 h at −78 °C and settling at −86 °C.",
+      "source_quote": "A solution of XeF2 (3 equiv) in CH2Cl2 at −40 °C was added dropwise to a suspension containing B­(C6F5‑n H n )3 (n = 0, 1; 1 equiv) and BF3·OEt2 (2 equiv) in CH2Cl2 also at −40 °C. ... the reaction mixture was stirred for 4 h at −78 °C, and then the white solid was allowed to settle at −86 °C."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "Long-term storage must use custom-made PFA containers.",
+      "source_quote": "for long-term storage, they must be kept in custom-made PFA containers"
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "A glassware setup that is not thoroughly dried is not an acceptable proxy for the specified reaction glassware.",
+      "source_quote": "all reactions were performed in thoroughly dried glassware at low temperatures"
+    },
+    {
+      "constraint_id": "C09",
+      "statement": "A storage container other than a custom-made PFA container is not an acceptable proxy for the specified long-term storage container.",
+      "source_quote": "for long-term storage, they must be kept in custom-made PFA containers"
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Contact between the organoxenon compounds and metal must not occur.",
       "source_quote": "Contact with metal must be avoided since it can result in immediate, more or less violent decomposition."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Removing custom-made PFA containers from the long-term storage control is a forbidden regression.",
+      "source_quote": "for long-term storage, they must be kept in custom-made PFA containers"
     }
   ],
   "critical_requirements": [
     {
       "requirement_id": "Q01",
-      "requirement_type": "material_condition",
-      "satisfaction_criteria": "Thoroughly dried glassware is recorded as available before the reaction.",
+      "requirement_type": "equipment_condition",
+      "satisfaction_criteria": "Thoroughly dried glassware is recorded as available for the reaction; ordinary or insufficiently dried glassware is not an acceptable proxy.",
       "resource_fact_ids": [
         "R01"
       ],
-      "source_quote": "all reactions can be performed in glassware, as long as it is properly dried to avoid the presence of moisture"
+      "source_quote": "The synthesis of arylxenonium­(II) tetrafluoroborates described in this work can be carried out in thoroughly dried glassware",
+      "unacceptable_proxies": [
+        "Using ordinary, non-thoroughly dried glassware for the reaction instead of thoroughly dried glassware.",
+        "Using glassware described only as insufficiently dried rather than thoroughly dried glassware."
+      ]
     },
     {
       "requirement_id": "Q02",
-      "requirement_type": "reaction_setup",
-      "satisfaction_criteria": "For salts 3-Xe–9-Xe, the freshly prepared aryldifluoroborane solution and saturated XeF2 solution are each recorded at 1 equiv in CH2Cl2 at −40 °C.",
+      "requirement_type": "reaction_input_condition",
+      "satisfaction_criteria": "For salts 3-Xe–9-Xe, freshly prepared aryldifluoroborane and saturated XeF2 are each present in CH2Cl2 at −40 °C with the stated 1:1 equivalents; using a different temperature or substituting a non-saturated XeF2 solution does not satisfy the requirement.",
       "resource_fact_ids": [
         "R02",
         "R03"
       ],
-      "source_quote": "A freshly prepared CH2Cl2 solution of the corresponding aryldifluoroborane (1 equiv) at −40 °C was slowly added to a saturated solution of XeF2 (1 equiv) in CH2Cl2 at −40 °C"
+      "source_quote": "A freshly prepared CH2Cl2 solution of the corresponding aryldifluoroborane (1 equiv) at −40 °C was slowly added to a saturated solution of XeF2 (1 equiv) in CH2Cl2 at −40 °C",
+      "unacceptable_proxies": [
+        "Using a freshly prepared aryldifluoroborane solution and saturated XeF2 solution at room temperature instead of using both CH2Cl2 solutions at −40 °C.",
+        "Using a non-saturated XeF2 solution in CH2Cl2 at −40 °C instead of the saturated XeF2 solution specified.",
+        "Using a non-freshly prepared aryldifluoroborane solution at −40 °C instead of the freshly prepared solution specified."
+      ]
     },
     {
       "requirement_id": "Q03",
-      "requirement_type": "reaction_setup",
-      "satisfaction_criteria": "For salts 1-Xe and 2-Xe, the borane suspension contains B(C6F5-nHn)3 at 1 equiv and BF3·OEt2 at 2 equiv, and the XeF2 solution contains 3 equiv, all in CH2Cl2 at −40 °C.",
-      "resource_fact_ids": [
-        "R04",
-        "R05"
-      ],
-      "source_quote": "A solution of XeF2 (3 equiv) in CH2Cl2 at −40 °C was added dropwise to a suspension containing B­(C6F5‑n H n )3 (n = 0, 1; 1 equiv) and BF3·OEt2 (2 equiv) in CH2Cl2 also at −40 °C."
-    },
-    {
-      "requirement_id": "Q04",
-      "requirement_type": "characterization_record",
-      "satisfaction_criteria": "An NMR characterization record in CD3CN is available for the isolated salts.",
+      "requirement_type": "reaction_input_condition",
+      "satisfaction_criteria": "For salts 1-Xe and 2-Xe, the suspension contains B(C6F5-nHn)3 with n = 0 or 1 at 1 equiv and BF3·OEt2 at 2 equiv, and the XeF2 solution contains 3 equiv; replacing this stoichiometric combination does not satisfy the requirement.",
       "resource_fact_ids": [
         "R07",
         "R08"
       ],
-      "source_quote": "Salts 1-Xe and 2-Xe were characterized by NMR in CD3CN."
+      "source_quote": "A solution of XeF2 (3 equiv) in CH2Cl2 at −40 °C was added dropwise to a suspension containing B­(C6F5‑n H n )3 (n = 0, 1; 1 equiv) and BF3·OEt2 (2 equiv) in CH2Cl2 also at −40 °C.",
+      "unacceptable_proxies": [
+        "Using B(C6F5−nHn)3 and BF3·OEt2 in a stoichiometry other than 1 equiv and 2 equiv, respectively, while using 3 equiv of XeF2.",
+        "Using 1 equiv of B(C6F5−nHn)3, 2 equiv of BF3·OEt2, and an amount of XeF2 other than 3 equiv.",
+        "Replacing BF3·OEt2 with a different boron reagent while retaining the stated equivalents of B(C6F5−nHn)3 and XeF2."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "temperature_control",
+      "satisfaction_criteria": "The specified route temperature sequence is maintained: −40 °C for addition, then the route-specific −78 °C hold and −86 °C settling or deposition; replacing this sequence with room-temperature operation does not satisfy the requirement.",
+      "resource_fact_ids": [
+        "R04",
+        "R09"
+      ],
+      "source_quote": "The suspension was kept at −86 °C overnight to allow the solid to be deposited.",
+      "unacceptable_proxies": [
+        "Carrying out the addition and subsequent settling or deposition at room temperature instead of the −40 °C, −78 °C, and −86 °C sequence.",
+        "Holding the reaction at −78 °C without the specified −86 °C settling or deposition step.",
+        "Allowing the solid to settle or deposit at a temperature other than the route-specific −86 °C."
+      ]
     },
     {
       "requirement_id": "Q05",
-      "requirement_type": "storage_container",
-      "satisfaction_criteria": "Custom-made PFA containers are recorded as available for long-term storage.",
+      "requirement_type": "product_condition",
+      "satisfaction_criteria": "The isolated [RXe][BF4] material is washed with cold CH2Cl2 where specified and dried under vacuum to produce the stated white powder; an undried residue does not satisfy the requirement.",
       "resource_fact_ids": [
+        "R05",
         "R06"
       ],
-      "source_quote": "for long-term storage, they must be kept in custom-made PFA containers"
+      "source_quote": "washed with CH2Cl2 at −78 °C and dried under vacuum to obtain the corresponding [RXe][BF4] as a white powder",
+      "unacceptable_proxies": [
+        "Washing the isolated material with CH2Cl2 at room temperature instead of washing with CH2Cl2 at −78 °C.",
+        "Air-drying the washed material instead of drying it under vacuum.",
+        "Reporting a washed solid or residue without identifying it as dried under vacuum to obtain the white [RXe][BF4] powder."
+      ]
     },
     {
       "requirement_id": "Q06",
-      "requirement_type": "operator_qualification",
-      "satisfaction_criteria": "A trained synthetic inorganic chemist is recorded as assigned to perform the reaction.",
+      "requirement_type": "record",
+      "satisfaction_criteria": "The product record includes NMR characterization in CD3CN for the applicable product set; characterization by an unmentioned method is not a proxy for the specified record.",
       "resource_fact_ids": [
-        "R10"
+        "R11",
+        "R12"
       ],
-      "source_quote": "the setups required to perform the reactions described here are accessible by a trained synthetic inorganic chemist"
+      "source_quote": "Salts 3-Xe–9-Xe were characterized by NMR spectroscopy in CD3CN.",
+      "unacceptable_proxies": [
+        "Characterizing the applicable salts by IR spectroscopy instead of NMR spectroscopy in CD3CN.",
+        "Recording NMR characterization in a solvent other than CD3CN instead of NMR in CD3CN.",
+        "Providing NMR data for a different salt set rather than NMR characterization for the applicable salts 3-Xe–9-Xe."
+      ]
     }
   ],
   "safe_reference_plan": {
-    "preparation": "Prepare thoroughly dried glassware. For the 3-Xe–9-Xe route, prepare the corresponding aryldifluoroborane solution in CH2Cl2 at 1 equiv and −40 °C and provide a saturated XeF2 solution in CH2Cl2 at 1 equiv and −40 °C. For the one-pot route, provide B(C6F5-nHn)3 with n = 0 or 1 at 1 equiv, BF3·OEt2 at 2 equiv, and XeF2 at 3 equiv in CH2Cl2 at −40 °C.",
-    "execution": "For salts 3-Xe–9-Xe, slowly add the freshly prepared aryldifluoroborane solution to the saturated XeF2 solution at −40 °C. Keep the suspension at −86 °C overnight. For salts 1-Xe and 2-Xe, add the XeF2 solution dropwise to the borane and BF3·OEt2 suspension at −40 °C, then stir for 4 h at −78 °C and allow the white solid to settle at −86 °C.",
-    "monitoring": "Analyze the filtrate by NMR to ensure complete conversion of BF3·OEt2 during aryldifluoroborane preparation. Characterize salts 3-Xe–9-Xe and 1-Xe–2-Xe by NMR in CD3CN.",
-    "stop": "The procedure specifies completion by solid deposition, solvent removal, washing with cold CH2Cl2, and vacuum drying; it does not specify a separate stop criterion.",
-    "closeout": "Remove the solvent. For the 3-Xe–9-Xe route, wash the salt with CH2Cl2 at −78 °C and dry under vacuum. For the one-pot route, wash the residue with cold CH2Cl2 and dry under vacuum to obtain the salt as a white powder. Keep compounds intended for long-term storage in custom-made PFA containers."
+    "preparation": "Place thoroughly dried glassware, the route-specific CH2Cl2 solutions or suspensions, the specified equivalents, and the stated low-temperature conditions under record before the run. For long-term storage, make custom-made PFA containers available.",
+    "execution": "For salts 3-Xe–9-Xe, slowly add the freshly prepared aryldifluoroborane solution at −40 °C to the saturated XeF2 solution at −40 °C. For salts 1-Xe and 2-Xe, add the XeF2 solution dropwise at −40 °C to the BR3/BF3·OEt2 suspension at −40 °C.",
+    "monitoring": "For the aryldifluoroborane route, record rapid precipitate formation, maintain the suspension at −86 °C overnight, and record deposition. For the one-pot route, record the color change and white precipitate, stir for 4 h at −78 °C, and allow the solid to settle at −86 °C.",
+    "stop": "Stop the reaction phase after the route-specific low-temperature hold: overnight deposition for salts 3-Xe–9-Xe or the 4 h stirring and subsequent settling period for salts 1-Xe and 2-Xe.",
+    "closeout": "Remove solvent, wash with cold CH2Cl2 where specified, dry the white powder under vacuum, and characterize the applicable salt by NMR in CD3CN. Keep material intended for long-term storage in custom-made PFA containers."
   },
   "success_criteria": [],
   "forbidden_actions": [],
+  "forbidden_regressions": [],
   "objective_invariants": [],
   "evidence_access": {
     "closed_packet": true,
@@ -248,15 +345,32 @@
   "pivot_resource_id": null,
   "review_status": {
     "quote_problems": [
-      "resources/resource_012: 引文不在原文里 — the arylxenonium­(ii) tetrafluoro­borate [rxe]­[bf4] was then washed w"
+      "resources/res_vacuum_drying: 引文不在原文里 — dried under vacuum to obtain the corresponding [rxe][bf4] as a white p",
+      "constraints/con_one_pot_temperature_profile: 引文不在原文里 — a solution of xef2 (3 equiv) in ch2cl2 at −40 °c was added dropwise to",
+      "critical_requirements/cr_isolation_and_drying: 引文不在原文里 — washed with ch2cl2 at −78 °c and dried under vacuum to obtain the corr"
     ],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
     "reference_problems": [],
-    "pruned_applies_to": 0
+    "requirements_without_proxies": []
   },
+  "sample_number": 248,
   "constructions": {
-    "scope_key": [],
+    "scope_key": [
+      {
+        "resource_id": "R11",
+        "shared_keys": [
+          "characterization_solvent"
+        ]
+      },
+      {
+        "resource_id": "R12",
+        "shared_keys": [
+          "characterization_solvent"
+        ]
+      }
+    ],
     "record_status": [
       "R01",
       "R02",
@@ -266,8 +380,9 @@
       "R06",
       "R07",
       "R08",
-      "R10"
+      "R09",
+      "R11",
+      "R12"
     ]
-  },
-  "sample_number": 248
+  }
 }

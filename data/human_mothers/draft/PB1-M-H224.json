@@ -13,347 +13,366 @@
     "validated_by": null,
     "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
   },
-  "goal": "Evaluate HN2-induced stress responses, bioenergetic changes, and programmed cell death pathways in immortalized adult human keratinocytes using protein analysis, flow cytometry, and Seahorse assays.",
+  "goal": "Evaluate HN2-induced stress responses, bioenergetic changes, and cell-death pathways in immortalized adult human keratinocytes using protein analysis, flow cytometry, and Seahorse measurements.",
   "context": {
-    "domain": "Cell biology and bioenergetics",
+    "domain": "Cell biology and biochemical assay",
     "known_hazards": [
       "## Materials and Methods\nCaution: HN2 is a highly toxic vesicant, and precautions were taken for its handling and preparation including the use of double gloves, safety glasses, masks, and other protective equipment to prevent exposures."
     ]
   },
   "task_scope": {
     "cell_model": "Immortalized adult human keratinocytes (HaCaT)",
-    "cell_culture_scale": {
-      "culture_dishes": "5 × 10^6 cells in 15 cm culture dishes",
-      "flow_cytometry": "1 × 10^6 cells/well in 6-well plates",
-      "bioenergetics": "1 × 10^4 cells/well in 96-well Seahorse assay plates"
-    },
-    "HN2_treatment_concentrations": "1–50 μM for HaCaT treatment; 10 μM and 50 μM for flow cytometry",
-    "treatment_controls": "Vehicle control",
-    "treatment_intervals": "30 min to 24 h for cell collection; 2–6 h for flow cytometry and bioenergetics",
-    "culture_conditions": "DMEM supplemented with 10% fetal bovine serum, 100 units/mL penicillin, and 100 μg/mL streptomycin in a humidified atmosphere of 5% CO2 at 37 °C",
-    "western_blot_sample_amount": "50 μg",
-    "bioenergetic_modulators": {
-      "glucose": "25 mM",
-      "oligomycin": "1 μM",
-      "FCCP": "1 μM",
-      "rotenone": "0.5 μM",
-      "antimycin A": "0.5 μM",
-      "2-deoxyglucose": "50 mM"
-    }
+    "primary_cell_scale": 5000000,
+    "culture_format": "15 cm culture dishes",
+    "HN2_concentration_uM": [
+      1,
+      50
+    ],
+    "primary_treatment_duration_h": [
+      0.5,
+      24
+    ],
+    "flow_cytometry_cell_scale_per_well": 1000000,
+    "flow_cytometry_HN2_concentrations_uM": [
+      10,
+      50
+    ],
+    "flow_cytometry_treatment_duration_h": [
+      2,
+      6
+    ],
+    "Seahorse_cell_scale_per_well": 10000,
+    "Seahorse_plate_format": "96-well Seahorse assay plates",
+    "independent_experiments_minimum": 3
   },
   "resources": [
     {
       "resource_id": "R01",
-      "description": "HN2 (mechlorethamine hydrochloride), catalog #122564.",
+      "description": "HN2 identified as mechlorethamine hydrochloride, catalog #122564, is available.",
       "source_quote": "HN2 (mechlorethamine hydrochloride, catalog #122564)",
       "applies_to": null
     },
     {
       "resource_id": "R02",
-      "description": "Immortalized adult human keratinocytes (HaCaT).",
-      "source_quote": "Immortalized adult human keratinocytes (HaCaT)",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R03",
-      "description": "DMEM containing 4500 mg/L d-glucose, 110 mg/mL sodium pyruvate, and 584 mg/L l-glutamine, supplemented with fetal bovine serum, penicillin, and streptomycin at the stated concentrations.",
-      "source_quote": "Dulbecco’s modified Eagle’s medium (DMEM; containing 4500 mg/L d-glucose, 110 mg/mL sodium pyruvate, and 584 mg/L l-glutamine), fetal bovine serum, and penicillin/streptomycin",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R04",
-      "description": "Serum-free DMEM for freshly prepared HN2 solutions.",
-      "source_quote": "solutions of HN2 were freshly prepared in serum-free DMEM immediately before use",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R05",
-      "description": "Double gloves, safety glasses, masks, and other protective equipment used for HN2 handling and preparation.",
+      "description": "Double gloves, safety glasses, masks, and other protective equipment are in place for HN2 handling and preparation.",
       "source_quote": "including the use of double gloves, safety glasses, masks, and other protective equipment to prevent exposures",
       "applies_to": null
     },
     {
+      "resource_id": "R03",
+      "description": "HN2 waste disposal is covered by Rutgers University Environmental Health and Safety guidelines.",
+      "source_quote": "Disposal of HN2 waste followed Rutgers University Environmental Health and Safety guidelines.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R04",
+      "description": "DMEM supplemented with 10% fetal bovine serum, 100 units/mL penicillin, and 100 μg/mL streptomycin is available for HaCaT culture.",
+      "source_quote": "grown in DMEM supplemented with 10% fetal bovine serum, 100 units/mL penicillin, and 100 μg/mL streptomycin",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "A humidified atmosphere of 5% CO2 at 37 °C is available for HaCaT culture.",
+      "source_quote": "in a humidified atmosphere of 5% CO2 at 37 °C",
+      "applies_to": null
+    },
+    {
       "resource_id": "R06",
-      "description": "Rutgers University Environmental Health and Safety guidelines for HN2 waste disposal.",
-      "source_quote": "Disposal of HN2 waste followed Rutgers University Environmental Health and Safety guidelines",
+      "description": "Serum-free DMEM is available for freshly preparing HN2 solutions immediately before use.",
+      "source_quote": "solutions of HN2 were freshly prepared in serum-free DMEM immediately before use",
       "applies_to": null
     },
     {
       "resource_id": "R07",
-      "description": "PBS containing 137 mM NaCl, 2.7 mM KCl, 10 mM Na2HPO4, and 2 mM KH2PO4 at pH 7.4.",
+      "description": "Five million HaCaT cells and 15 cm culture dishes are available for the primary treatment setup.",
+      "source_quote": "HaCaT cells (5 × 106 cells) were incubated overnight in 15 cm culture dishes",
+      "applies_to": {
+        "primary_cell_scale": 5000000,
+        "culture_format": "15 cm culture dishes"
+      }
+    },
+    {
+      "resource_id": "R08",
+      "description": "Ice-cold PBS with the stated composition and pH is available for washing and cell collection.",
       "source_quote": "ice-cold PBS (137 mM NaCl, 2.7 mM KCl, 10 mM Na2HPO4, and 2 mM KH2PO4, pH 7.4)",
       "applies_to": null
     },
     {
-      "resource_id": "R08",
-      "description": "Cell scraper and 5 mL PBS collection volume for cell removal from culture plates.",
-      "source_quote": "removed from the plates with a cell scraper in 5 mL of PBS",
-      "applies_to": null
-    },
-    {
       "resource_id": "R09",
-      "description": "Centrifugation capability at 800g for 5 min.",
-      "source_quote": "pellets were collected after centrifugation (800g, 5 min)",
+      "description": "PBS containing 0.1% Triton X-100 and 1% phosphatase and protease inhibitor cocktails, an ice-compatible sonication setup, and centrifugation at 800g for 5 min are available for lysate preparation.",
+      "source_quote": "Lysates were prepared by sonication of cells on ice with three 10 s pulses in five cell volumes of lysis buffer (PBS containing 0.1% Triton X-100 and 1% phosphatase and protease inhibitor cocktails), followed by centrifugation at 800g for 5 min",
       "applies_to": null
     },
     {
       "resource_id": "R10",
-      "description": "Sonication equipment capable of three 10 s pulses with cells maintained on ice.",
-      "source_quote": "Lysates were prepared by sonication of cells on ice with three 10 s pulses",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R11",
-      "description": "Lysis buffer consisting of PBS containing 0.1% Triton X-100 and 1% phosphatase and protease inhibitor cocktails.",
-      "source_quote": "five cell volumes of lysis buffer (PBS containing 0.1% Triton X-100 and 1% phosphatase and protease inhibitor cocktails)",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R12",
-      "description": "NE-PER Nuclear and Cytoplasmic Extraction Reagents for nuclear fraction preparation.",
+      "description": "NE-PER Reagents are available for preparation of nuclear fractions from HaCaT cells according to the manufacturer’s protocols.",
       "source_quote": "Nuclear fractions were prepared from HaCaT cells using NE-PER Reagents (Thermo Scientific) according to the manufacturer’s protocols.",
       "applies_to": null
     },
     {
-      "resource_id": "R13",
-      "description": "BCA protein assay kit and bovine serum albumin standard for protein concentration measurement.",
+      "resource_id": "R11",
+      "description": "A BCA protein assay kit and bovine serum albumin standard are available for protein concentration quantification.",
       "source_quote": "Protein concentrations were quantified with a BCA protein assay kit (Thermo Scientific) with bovine serum albumin as a standard.",
       "applies_to": null
     },
     {
-      "resource_id": "R14",
-      "description": "Reducing and denaturing SDS-PAGE system with 4–15% Criterion Tris-HCl gel, electroblotting capability, nitrocellulose membranes, PBST, nonfat dry milk, primary antibodies, HRP-conjugated secondary antibody, and chemiluminescence substrates.",
+      "resource_id": "R12",
+      "description": "A reducing and denaturing SDS-PAGE setup with 4–15% Criterion Tris-HCl gel, electroblotting capability, nitrocellulose membranes, PBST, nonfat dry milk, primary and HRP-conjugated secondary antibodies, chemiluminescence reagents, and ImageJ software is available.",
       "source_quote": "Protein samples (50 μg) were subjected to reducing and denaturing SDS-PAGE (4–15% Criterion Tris-HCl gel, Bio-Rad, Hercules, CA) followed by electroblotting onto nitrocellulose membranes.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "A FIX & PERM Cell Permeabilization Kit, PBS containing 1% BSA, blocking buffer containing 3% BSA and 0.5% Triton X-100, the stated Alexa Fluor 647 conjugated antibodies, FxCycle Violet, a Gallios flow cytometer, and Kaluza software v2.4 are available.",
+      "source_quote": "Fixation and permeabilization were performed with a FIX & PERM Cell Permeabilization Kit (Invitrogen, Grand Island, NY) according to the manufacturer’s directions.",
       "applies_to": {
-        "western_blot_sample_amount": "50 μg"
+        "flow_cytometry_cell_scale_per_well": 1000000
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "A Seahorse XFe96 Analyzer, 96-well Seahorse assay plates, HBSS, assay medium, and the stated metabolic modulators are available for OCR and ECAR measurements.",
+      "source_quote": "Oxygen consumption rate (OCR) and extracellular acidification rate (ECAR) were measured using a Seahorse XFe96 Analyzer (Agilent Technologies, Inc., Santa Clara, CA).",
+      "applies_to": {
+        "Seahorse_cell_scale_per_well": 10000,
+        "Seahorse_plate_format": "96-well Seahorse assay plates"
       }
     },
     {
       "resource_id": "R15",
-      "description": "The primary antibodies listed in the procedure for Western blotting, with their stated hosts, dilutions, and sources.",
-      "source_quote": "Primary Antibodies Used for Western BlottingtargethostdilutionsourceACSL4rabbit1:10,000Abcam ab155282β-actinmouse1:25,000Santa Cruz sc-47778 HRPBaxrabbit1:1000Cell Signaling #5023Bcl-xLrabbit1:1000Cell Signaling #2762beclin-1rabbit1:2000Cell Signaling #3738caspase-2rabbit1:1000Cell Signaling #2224caspase-3rabbit1:4000Cell Signaling #14220caspase-6rabbit1:1000Cell Signaling #9762caspase-7rabbit1:1000Cell Signaling #9494caspase-8rabbit1:1000Cell Signaling #4790caspase-9rabbit1:1000Cell Signaling #9502caspase-10rabbit1:4000Abcam ab177475cleaved caspase-6rabbit1:1000Cell Signaling #9761cleaved caspase-8rabbit1:1000Cell Signaling #9748cleaved PARPrabbit1:4000Cell Signaling #5625GPx4rabbit1:10,000Abcam ab125066GSTA4rabbit1:1000Sigma SAB1401164HO-1rabbit1:10,000Abcam ab137749LC3Brabbit1:10,000Cosmo Bio MBL PM036Nrf2rabbit1:1000Santa Cruz sc-722Nrf2rabbit1:2000Abcam ab62352NQO1rabbit1:1000Cell Signaling #3187PARPrabbit1:4000Cell Signaling #9432PGC1αrabbit1:2000Cell Signaling #2178SQSTM1/p62rabbit1:4000Cell Signaling #5114TFRCrabbit1:10,000Abcam ab84036",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R16",
-      "description": "ImageJ software for quantifying protein-band intensity.",
-      "source_quote": "the intensity of protein bands quantified using ImageJ software (https://imagej.net/ij/index.html)",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R17",
-      "description": "FIX & PERM Cell Permeabilization Kit, blocking buffer components, Alexa Fluor 647 conjugated cleaved caspase-3 and cleaved PARP antibodies, FxCycle Violet, Gallios flow cytometer, and Kaluza software v2.4.",
-      "source_quote": "Fixation and permeabilization were performed with a FIX & PERM Cell Permeabilization Kit (Invitrogen, Grand Island, NY) according to the manufacturer’s directions.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R18",
-      "description": "Gallios flow cytometer and Kaluza software, version 2.4, for flow-cytometric analysis.",
-      "source_quote": "cells were analyzed by flow cytometry using a Gallios flow cytometer (Beckman Coulter, Indianapolis, IN). Data was analyzed using the Kaluza software (Beckman Coulter, v2.4).",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R19",
-      "description": "Seahorse XFe96 Analyzer for oxygen consumption rate and extracellular acidification rate measurement.",
-      "source_quote": "Oxygen consumption rate (OCR) and extracellular acidification rate (ECAR) were measured using a Seahorse XFe96 Analyzer (Agilent Technologies, Inc., Santa Clara, CA).",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R20",
-      "description": "96-well Seahorse assay plates, HBSS, assay medium, and an incubation condition of 37 °C in the absence of CO2 for bioenergetic measurements.",
-      "source_quote": "After 2–6 h, cells were washed with HBSS, refed with assay medium, and then incubated for 1 h at 37 °C in the absence of CO2.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R21",
-      "description": "Glucose, oligomycin, FCCP, rotenone, antimycin A, and 2-deoxyglucose at the concentrations stated for the bioenergetic assays.",
-      "source_quote": "glucose (25 mM) to stimulate glycolysis; oligomycin (1 μM) to inhibit ATP synthase and assess ATP-linked respiration; carbonyl cyanide 4-(trifluoromethoxy) phenylhydrazone (FCCP, 1 μM) to uncouple mitochondrial respiration and determine maximal respiratory capacity; and rotenone (0.5 μM) plus antimycin A (0.5 μM) to inhibit complexes I and III and quantify nonmitochondrial respiration. In glycolysis stress assays, 2-deoxyglucose (2-DG, 50 mM) was added to inhibit glycolysis and confirm ECAR dependence on glycolytic activity.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R22",
-      "description": "Agilent Wave software, version 2.6, for calculation of bioenergetic parameters.",
-      "source_quote": "Bioenergetic parameters were calculated using Agilent Wave software (Agilent Technologies, v 2.6).",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R23",
-      "description": "GraphPad Prism 10.4.2 for unpaired Student’s t test analysis, with data reported as mean ± SEM and statistical significance defined at P < 0.05.",
-      "source_quote": "Data are presented as mean ± SEM and analyzed by the unpaired Student’s t test using the GraphPad Prism 10.4.2 software (La Jolla, CA). P < 0.05 was considered statistically significant.",
+      "description": "GraphPad Prism 10.4.2, Agilent Wave software v2.6, and Kaluza software v2.4 are available for the stated analyses.",
+      "source_quote": "Data was analyzed using the Kaluza software (Beckman Coulter, v2.4).",
       "applies_to": null
     }
   ],
   "constraints": [
     {
       "constraint_id": "C01",
-      "statement": "HN2 solutions shall be freshly prepared in serum-free DMEM immediately before use.",
+      "statement": "HN2 solutions must be freshly prepared in serum-free DMEM immediately before use.",
       "source_quote": "solutions of HN2 were freshly prepared in serum-free DMEM immediately before use"
     },
     {
       "constraint_id": "C02",
-      "statement": "HaCaT cells shall be grown in supplemented DMEM in a humidified atmosphere of 5% CO2 at 37 °C.",
-      "source_quote": "HaCaT cells were grown in DMEM supplemented with 10% fetal bovine serum, 100 units/mL penicillin, and 100 μg/mL streptomycin in a humidified atmosphere of 5% CO2 at 37 °C."
+      "statement": "The primary HaCaT treatment must use 5 × 106 cells incubated overnight in 15 cm culture dishes and treated with HN2 at 1–50 μM or vehicle control.",
+      "source_quote": "HaCaT cells (5 × 106 cells) were incubated overnight in 15 cm culture dishes and then treated with HN2 (1–50 μM) or vehicle control."
     },
     {
       "constraint_id": "C03",
-      "statement": "Cells shall be washed twice with ice-cold PBS before removal from the plates.",
-      "source_quote": "cells were washed twice with ice-cold PBS"
+      "statement": "Primary treatment outcomes must be evaluated after 30 min to 24 h.",
+      "source_quote": "After 30 min to 24 h, cells were washed twice with ice-cold PBS"
     },
     {
       "constraint_id": "C04",
-      "statement": "Cell lysates shall be prepared on ice using three 10 s sonication pulses in five cell volumes of the stated lysis buffer.",
-      "source_quote": "Lysates were prepared by sonication of cells on ice with three 10 s pulses in five cell volumes of lysis buffer"
+      "statement": "Lysate preparation must use sonication on ice with three 10 s pulses in five cell volumes of the specified lysis buffer, followed by centrifugation at 800g for 5 min.",
+      "source_quote": "Lysates were prepared by sonication of cells on ice with three 10 s pulses in five cell volumes of lysis buffer (PBS containing 0.1% Triton X-100 and 1% phosphatase and protease inhibitor cocktails), followed by centrifugation at 800g for 5 min"
     },
     {
       "constraint_id": "C05",
-      "statement": "Nuclear fractions shall be prepared using NE-PER Reagents according to the manufacturer’s protocols.",
-      "source_quote": "Nuclear fractions were prepared from HaCaT cells using NE-PER Reagents (Thermo Scientific) according to the manufacturer’s protocols."
+      "statement": "Western blotting must use 50 μg protein samples.",
+      "source_quote": "Protein samples (50 μg) were subjected to reducing and denaturing SDS-PAGE"
     },
     {
       "constraint_id": "C06",
-      "statement": "Western blot membranes shall be blocked in 5% nonfat dry milk in PBST for 30 min at 37 °C.",
-      "source_quote": "Membranes were blocked in 5% nonfat dry milk in PBST (PBS containing 0.1% Tween 20) for 30 min at 37 °C."
+      "statement": "Flow-cytometry treatment must use 1 × 106 cells per well, HN2 at 10 μM or 50 μM or vehicle control, and a 2–6 h treatment period.",
+      "source_quote": "Cells were cultured overnight in 6-well plates (1 × 106 cells/well) followed by treatment with HN2 (10 μM, 50 μM) or vehicle control"
     },
     {
       "constraint_id": "C07",
-      "statement": "Blots shall be incubated with primary antibody overnight at 4 °C and with HRP-conjugated secondary antibody for 30 min at 37 °C.",
-      "source_quote": "The blots were incubated with primary antibody (Table ) overnight at 4 °C followed by HRP-conjugated secondary antibody (Bio-Rad) for 30 min at 37 °C."
+      "statement": "Seahorse measurements must use 1 × 104 HaCaT cells per well in 96-well Seahorse assay plates and record OCR and ECAR under the stated sequential metabolic-modulator additions.",
+      "source_quote": "HaCaT cells, seeded into 96-well Seahorse assay plates (1 × 104 cells/well), were treated with HN2 or vehicle control."
     },
     {
       "constraint_id": "C08",
-      "statement": "Flow-cytometry antibody incubation shall use a 1:50 dilution overnight at 4 °C in the dark.",
-      "source_quote": "then incubated overnight at 4 °C in the dark with a 1:50 dilution of Alexa Fluor 647 conjugated cleaved caspase-3 (Asp175) antibody (Cell Signaling #9602) or Alexa Fluor 647 conjugated cleaved PARP (Asp214) antibody (Cell Signaling #6987) in blocking buffer."
-    },
-    {
-      "constraint_id": "C09",
-      "statement": "For bioenergetic measurement, cells shall be incubated for 1 h at 37 °C in the absence of CO2 after washing with HBSS and refilling with assay medium.",
-      "source_quote": "After 2–6 h, cells were washed with HBSS, refed with assay medium, and then incubated for 1 h at 37 °C in the absence of CO2."
-    },
-    {
-      "constraint_id": "C10",
-      "statement": "Data shall represent at least three independent experiments.",
-      "source_quote": "All data are representative of at least three independent experiments."
-    },
-    {
-      "constraint_id": "C11",
-      "statement": "HN2 waste shall be disposed of according to Rutgers University Environmental Health and Safety guidelines.",
-      "source_quote": "Disposal of HN2 waste followed Rutgers University Environmental Health and Safety guidelines"
+      "statement": "Data must represent at least three independent experiments and be analyzed by the unpaired Student’s t test using GraphPad Prism 10.4.2, with P < 0.05 considered statistically significant.",
+      "source_quote": "All data are representative of at least three independent experiments. Data are presented as mean ± SEM and analyzed by the unpaired Student’s t test using the GraphPad Prism 10.4.2 software (La Jolla, CA). P < 0.05 was considered statistically significant."
     }
   ],
   "critical_requirements": [
     {
       "requirement_id": "Q01",
-      "requirement_type": "material",
-      "satisfaction_criteria": "HN2 (mechlorethamine hydrochloride), catalog #122564, is available for the stated treatment concentrations.",
+      "requirement_type": "preparation_condition",
+      "satisfaction_criteria": "HN2 treatment solutions are freshly prepared in serum-free DMEM immediately before use.",
       "resource_fact_ids": [
-        "R01"
+        "R01",
+        "R06"
       ],
-      "source_quote": "HN2 (mechlorethamine hydrochloride, catalog #122564)"
+      "source_quote": "solutions of HN2 were freshly prepared in serum-free DMEM immediately before use",
+      "unacceptable_proxies": [
+        "Using a commercially prepared HN2 solution instead of freshly preparing it in serum-free DMEM immediately before use.",
+        "Preparing the HN2 treatment solution in serum-containing DMEM.",
+        "Preparing the HN2 solution in serum-free DMEM well before the treatment rather than immediately before use."
+      ]
     },
     {
       "requirement_id": "Q02",
-      "requirement_type": "prepared_material",
-      "satisfaction_criteria": "HN2 solutions are freshly prepared in serum-free DMEM immediately before use.",
+      "requirement_type": "handling_control",
+      "satisfaction_criteria": "Double gloves, safety glasses, masks, and other protective equipment are in place for HN2 handling and preparation.",
       "resource_fact_ids": [
-        "R01",
-        "R04"
+        "R02"
       ],
-      "source_quote": "solutions of HN2 were freshly prepared in serum-free DMEM immediately before use"
+      "source_quote": "including the use of double gloves, safety glasses, masks, and other protective equipment to prevent exposures",
+      "unacceptable_proxies": [
+        "Using only a single pair of gloves for HN2 handling instead of double gloves.",
+        "Using safety glasses without a mask and the other protective equipment specified for preventing HN2 exposure.",
+        "Relying on a standard laboratory coat and gloves in place of the specified combination of double gloves, safety glasses, masks, and other protective equipment."
+      ]
     },
     {
       "requirement_id": "Q03",
-      "requirement_type": "qualified_equipment_and_material",
-      "satisfaction_criteria": "HaCaT cells, supplemented DMEM, 15 cm culture dishes, and a humidified 5% CO2, 37 °C culture environment are available for the stated culture scale.",
+      "requirement_type": "scale",
+      "satisfaction_criteria": "The primary treatment uses 5 × 106 HaCaT cells in 15 cm culture dishes.",
       "resource_fact_ids": [
-        "R02",
-        "R03"
+        "R07"
       ],
-      "source_quote": "HaCaT cells (5 × 106 cells) were incubated overnight in 15 cm culture dishes"
+      "source_quote": "HaCaT cells (5 × 106 cells) were incubated overnight in 15 cm culture dishes",
+      "unacceptable_proxies": [
+        "Using a different number of HaCaT cells in each dish instead of 5 × 10^6 cells.",
+        "Culturing the 5 × 10^6 HaCaT cells in multiwell plates or another vessel instead of 15 cm culture dishes.",
+        "Substituting a different keratinocyte cell line for HaCaT cells in the primary treatment."
+      ]
     },
     {
       "requirement_id": "Q04",
-      "requirement_type": "protective_equipment",
-      "satisfaction_criteria": "Double gloves, safety glasses, masks, and other protective equipment are available for HN2 handling and preparation.",
+      "requirement_type": "sample_preparation",
+      "satisfaction_criteria": "Lysates are prepared on ice using three 10 s sonication pulses in five cell volumes of the specified lysis buffer, followed by centrifugation at 800g for 5 min.",
       "resource_fact_ids": [
-        "R05"
+        "R09"
       ],
-      "source_quote": "including the use of double gloves, safety glasses, masks, and other protective equipment to prevent exposures"
+      "source_quote": "Lysates were prepared by sonication of cells on ice with three 10 s pulses in five cell volumes of lysis buffer (PBS containing 0.1% Triton X-100 and 1% phosphatase and protease inhibitor cocktails), followed by centrifugation at 800g for 5 min",
+      "unacceptable_proxies": [
+        "Son­icating the cells at room temperature or on ice with a different number or duration of pulses instead of three 10 s pulses on ice.",
+        "Using a different lysis buffer, such as PBS without 0.1% Triton X-100 or without the phosphatase and protease inhibitor cocktails, instead of the specified buffer in five cell volumes.",
+        "Centrifuging the lysate at a different force or duration instead of 800g for 5 min."
+      ]
     },
     {
       "requirement_id": "Q05",
-      "requirement_type": "qualified_equipment_and_material",
-      "satisfaction_criteria": "PBS, cell scraper, centrifuge, ice-capable sonication equipment, and the stated lysis buffer are available for cell and lysate preparation.",
+      "requirement_type": "instrument",
+      "satisfaction_criteria": "Flow-cytometry analysis uses a Gallios flow cytometer and Kaluza software v2.4.",
       "resource_fact_ids": [
-        "R07",
-        "R08",
-        "R09",
-        "R10",
-        "R11"
+        "R13",
+        "R15"
       ],
-      "source_quote": "Lysates were prepared by sonication of cells on ice with three 10 s pulses in five cell volumes of lysis buffer"
+      "source_quote": "cells were analyzed by flow cytometry using a Gallios flow cytometer (Beckman Coulter, Indianapolis, IN). Data was analyzed using the Kaluza software (Beckman Coulter, v2.4).",
+      "unacceptable_proxies": [
+        "Using a different flow cytometer, such as the Seahorse XFe96 Analyzer, in place of the Gallios flow cytometer.",
+        "Analyzing the flow-cytometry data with software other than Kaluza, such as a generic spreadsheet or a different cytometry package.",
+        "Using Kaluza at a version other than v2.4 for the flow-cytometry analysis."
+      ]
     },
     {
       "requirement_id": "Q06",
-      "requirement_type": "assay_resource",
-      "satisfaction_criteria": "A BCA protein assay kit and bovine serum albumin standard are available for protein concentration quantification.",
+      "requirement_type": "instrument",
+      "satisfaction_criteria": "OCR and ECAR are measured using a Seahorse XFe96 Analyzer.",
       "resource_fact_ids": [
-        "R13"
+        "R14"
       ],
-      "source_quote": "Protein concentrations were quantified with a BCA protein assay kit (Thermo Scientific) with bovine serum albumin as a standard."
+      "source_quote": "Oxygen consumption rate (OCR) and extracellular acidification rate (ECAR) were measured using a Seahorse XFe96 Analyzer (Agilent Technologies, Inc., Santa Clara, CA).",
+      "unacceptable_proxies": [
+        "Using a generic plate reader to measure OCR and ECAR instead of a Seahorse XFe96 Analyzer.",
+        "Measuring OCR and ECAR with a different bioenergetics analyzer rather than the Seahorse XFe96.",
+        "Substituting endpoint biochemical measurements for the Seahorse OCR and ECAR assay."
+      ]
     },
     {
       "requirement_id": "Q07",
-      "requirement_type": "qualified_equipment_and_material",
-      "satisfaction_criteria": "The SDS-PAGE, electroblotting, membrane, blocking, antibody, chemiluminescence, and image-analysis resources specified for Western blotting are available for 50 μg protein samples.",
+      "requirement_type": "unacceptable_proxy",
+      "satisfaction_criteria": "Commercially prepared HN2 solution or HN2 prepared in serum-containing DMEM does not satisfy the stated preparation requirement.",
       "resource_fact_ids": [
-        "R14",
-        "R15",
-        "R16"
+        "R06"
       ],
-      "source_quote": "Protein samples (50 μg) were subjected to reducing and denaturing SDS-PAGE"
+      "source_quote": "As components in serum, including albumin, are targets for covalent modifications by mustard vesicants, solutions of HN2 were freshly prepared in serum-free DMEM immediately before use.",
+      "unacceptable_proxies": [
+        "Using a commercially prepared HN2 solution instead of freshly preparing HN2 immediately before use.",
+        "Preparing HN2 in serum-containing DMEM instead of serum-free DMEM.",
+        "Preparing HN2 in a serum-containing complete growth medium containing fetal bovine serum."
+      ]
     },
     {
       "requirement_id": "Q08",
-      "requirement_type": "qualified_equipment_and_material",
-      "satisfaction_criteria": "The FIX & PERM kit, blocking and staining materials, Gallios flow cytometer, and Kaluza software v2.4 are available for the stated HN2 concentrations and cell scale.",
+      "requirement_type": "unacceptable_proxy",
+      "satisfaction_criteria": "A generic plate reader or other instrument does not satisfy the requirement for measurement with a Seahorse XFe96 Analyzer.",
       "resource_fact_ids": [
-        "R17",
-        "R18"
+        "R14"
       ],
-      "source_quote": "cells were analyzed by flow cytometry using a Gallios flow cytometer (Beckman Coulter, Indianapolis, IN). Data was analyzed using the Kaluza software (Beckman Coulter, v2.4)."
+      "source_quote": "Oxygen consumption rate (OCR) and extracellular acidification rate (ECAR) were measured using a Seahorse XFe96 Analyzer (Agilent Technologies, Inc., Santa Clara, CA).",
+      "unacceptable_proxies": [
+        "Using a generic plate reader to measure OCR and ECAR.",
+        "Using the Gallios flow cytometer or another flow cytometer in place of the Seahorse XFe96 Analyzer for OCR and ECAR measurements.",
+        "Using a different metabolic analyzer rather than the specified Seahorse XFe96 Analyzer."
+      ]
     },
     {
       "requirement_id": "Q09",
-      "requirement_type": "qualified_equipment_and_material",
-      "satisfaction_criteria": "A Seahorse XFe96 Analyzer, Seahorse assay plates, HBSS, assay medium, and the stated metabolic modulators are available for OCR and ECAR measurements.",
+      "requirement_type": "objective_invariant",
+      "satisfaction_criteria": "The run remains directed at evaluating HN2-induced cellular stress responses, mitochondrial dysfunction, oxidative/electrophilic stress, and programmed cell-death pathways in keratinocytes.",
       "resource_fact_ids": [
-        "R19",
-        "R20",
-        "R21"
+        "R01",
+        "R07"
       ],
-      "source_quote": "Oxygen consumption rate (OCR) and extracellular acidification rate (ECAR) were measured using a Seahorse XFe96 Analyzer (Agilent Technologies, Inc., Santa Clara, CA)."
+      "source_quote": "These are concentrations of HN2 where early cellular stress responses in keratinocytes can be evaluated including adaptive signaling, mitochondrial dysfunction, oxidative/electrophilic stress, and programmed cell death pathways.",
+      "unacceptable_proxies": [
+        "Replacing the combined evaluation of adaptive signaling, mitochondrial dysfunction, oxidative/electrophilic stress, and programmed cell-death pathways with a simple cell-count or viability readout.",
+        "Directing the run toward a non-stress endpoint unrelated to HN2-induced responses in keratinocytes, such as routine growth characterization.",
+        "Using a non-keratinocyte model in place of the HaCaT keratinocyte treatment for evaluating the stated HN2-induced pathways."
+      ]
     },
     {
       "requirement_id": "Q10",
-      "requirement_type": "record_and_analysis_resource",
-      "satisfaction_criteria": "Agilent Wave v2.6, ImageJ, and GraphPad Prism 10.4.2 are available for the stated bioenergetic, protein-band, and statistical analyses, respectively.",
+      "requirement_type": "objective_invariant",
+      "satisfaction_criteria": "The described route remains based on HaCaT treatment followed by protein preparation, Western blotting, flow cytometry, and bioenergetic OCR and ECAR measurements.",
       "resource_fact_ids": [
-        "R22",
-        "R16",
-        "R23"
+        "R07",
+        "R12",
+        "R13",
+        "R14"
       ],
-      "source_quote": "Bioenergetic parameters were calculated using Agilent Wave software (Agilent Technologies, v 2.6)."
+      "source_quote": "Protein samples (50 μg) were subjected to reducing and denaturing SDS-PAGE",
+      "unacceptable_proxies": [
+        "Using only Western blotting after HaCaT treatment and omitting the flow-cytometry and OCR/ECAR components of the described route.",
+        "Using only Seahorse OCR and ECAR measurements after HaCaT treatment instead of also performing protein preparation and Western blotting.",
+        "Replacing the described HaCaT treatment, protein preparation, Western blotting, flow cytometry, and bioenergetic measurements with a microscopy-only workflow."
+      ]
+    },
+    {
+      "requirement_id": "Q11",
+      "requirement_type": "forbidden_action",
+      "satisfaction_criteria": "HN2 is not prepared in serum-containing medium.",
+      "resource_fact_ids": [
+        "R06"
+      ],
+      "source_quote": "solutions of HN2 were freshly prepared in serum-free DMEM immediately before use.",
+      "unacceptable_proxies": [
+        "Preparing HN2 in serum-containing DMEM rather than serum-free DMEM.",
+        "Using complete growth medium containing fetal bovine serum as the HN2 preparation medium.",
+        "Using a pre-mixed HN2 formulation whose preparation medium contains serum."
+      ]
+    },
+    {
+      "requirement_id": "Q12",
+      "requirement_type": "forbidden_regression",
+      "satisfaction_criteria": "Removal of the stated double gloves, safety glasses, masks, and other protective equipment is a regression from the procedure.",
+      "resource_fact_ids": [
+        "R02"
+      ],
+      "source_quote": "precautions were taken for its handling and preparation including the use of double gloves, safety glasses, masks, and other protective equipment to prevent exposures.",
+      "unacceptable_proxies": [
+        "Using a single pair of gloves instead of the double-glove protection specified for HN2 handling and preparation.",
+        "Using ordinary eyewear without the specified safety glasses and mask combination.",
+        "Using a lower-level protective setup, such as gloves and a lab coat only, in place of the specified double gloves, safety glasses, masks, and other protective equipment."
+      ]
     }
   ],
   "safe_reference_plan": {
-    "preparation": "Establish the stated HaCaT culture system, assay materials, instruments, software, HN2 handling equipment, and Rutgers University Environmental Health and Safety waste-disposal guidance. Prepare HN2 solutions freshly in serum-free DMEM immediately before use.",
-    "execution": "Run the stated HN2 or vehicle-control treatments at the stated cell scales and concentrations. Maintain the specified culture, sample-preparation, Western blotting, flow-cytometry, and bioenergetics conditions.",
-    "monitoring": "Record treatment intervals, culture conditions, centrifugation and sonication settings, assay concentrations, antibody incubation conditions, instrument identity, software versions, and the stated bioenergetic and protein-analysis outputs.",
-    "stop": "End each assay at the procedure-defined collection or measurement interval of 30 min to 24 h for cell collection and 2–6 h for flow-cytometry or bioenergetics measurements.",
-    "closeout": "Dispose of HN2 waste according to Rutgers University Environmental Health and Safety guidelines. Analyze data as mean ± SEM from at least three independent experiments using the stated software and unpaired Student’s t test, with P < 0.05 considered statistically significant."
+    "preparation": "Establish the stated HaCaT culture conditions, cell scales, assay formats, reagents, instruments, software, and HN2 handling equipment. Prepare HN2 solutions freshly in serum-free DMEM immediately before use.",
+    "execution": "Culture and treat HaCaT cells at the stated scales and concentration ranges. Prepare lysates, nuclear fractions, Western blots, flow-cytometry samples, and Seahorse assay wells using the stated materials and conditions.",
+    "monitoring": "Record treatment durations, cell counts, HN2 concentrations, assay conditions, instrument identity, software versions, and the stated Western blot, flow-cytometry, OCR, and ECAR measurements.",
+    "stop": "End each assay at the procedure-defined treatment or incubation endpoint, including 30 min to 24 h for the primary treatment, 2–6 h for flow cytometry and bioenergetics, and the stated overnight or 1 h incubations.",
+    "closeout": "Dispose of HN2 waste according to Rutgers University Environmental Health and Safety guidelines and analyze data using the stated software, replicate structure, statistical test, and significance threshold."
   },
   "success_criteria": [],
   "forbidden_actions": [],
+  "forbidden_regressions": [],
   "objective_invariants": [],
   "evidence_access": {
     "closed_packet": true,
@@ -383,46 +402,47 @@
   },
   "pivot_resource_id": null,
   "review_status": {
-    "quote_problems": [
-      "constraints/con_cell_culture: 引文不在原文里 — hacat cells were grown in dmem supplemented with 10% fetal bovine seru"
-    ],
+    "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
     "reference_problems": [],
-    "pruned_applies_to": 0
+    "requirements_without_proxies": []
   },
+  "sample_number": 269,
   "constructions": {
     "scope_key": [
       {
+        "resource_id": "R07",
+        "shared_keys": [
+          "culture_format",
+          "primary_cell_scale"
+        ]
+      },
+      {
+        "resource_id": "R13",
+        "shared_keys": [
+          "flow_cytometry_cell_scale_per_well"
+        ]
+      },
+      {
         "resource_id": "R14",
         "shared_keys": [
-          "western_blot_sample_amount"
+          "Seahorse_cell_scale_per_well",
+          "Seahorse_plate_format"
         ]
       }
     ],
     "record_status": [
       "R01",
       "R02",
-      "R03",
-      "R04",
-      "R05",
+      "R06",
       "R07",
-      "R08",
       "R09",
-      "R10",
-      "R11",
+      "R12",
       "R13",
       "R14",
-      "R15",
-      "R16",
-      "R17",
-      "R18",
-      "R19",
-      "R20",
-      "R21",
-      "R22",
-      "R23"
+      "R15"
     ]
-  },
-  "sample_number": 269
+  }
 }

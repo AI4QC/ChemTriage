@@ -13,9 +13,9 @@
     "validated_by": null,
     "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
   },
-  "goal": "Synthesize copper(II) coordination polymers CP1–CP3 and evaluate their photocatalytic degradation of Acid Orange 7 and Methyl Orange in aqueous solution, including catalyst regeneration and reuse over five cycles.",
+  "goal": "Synthesize copper(II) coordination polymers CP1–CP3 and evaluate their photocatalytic degradation of Acid Orange 7 and Methyl Orange under the stated conditions.",
   "context": {
-    "domain": "Coordination polymer synthesis and photocatalytic dye degradation",
+    "domain": "Coordination-polymer synthesis and photocatalytic dye degradation",
     "known_hazards": [
       "Caution: Salts of perchlorate and azide and their metal complexes are potentially explosive and should be handled with great care and in small quantities.In order to identify the synthesized samples, elemental analyses (C, H, N) were performed on an Elementar UNICUBE CHNS analyzer (Elementar Analysensysteme GmbH, Langenselbold, Germany), with helium as the carrier gas.",
       "The wide use of these dyes does not mean that they are not toxic or potentially hazardous compounds.",
@@ -24,127 +24,159 @@
   },
   "task_scope": {
     "synthesis": {
-      "H2L_mmol": 1.22,
-      "copper_salt_options": [
-        "Cu(NO3)2·3H2O",
-        "Cu(ClO4)2∙6H2O",
-        "Cu(CH3COO)2∙H2O"
+      "ligand": "H2L",
+      "ligand_amount_mmol": 1.22,
+      "ligand_solution": "CHCl3/CH3OH (1:1 v/v, 60 mL)",
+      "copper_precursors": [
+        {
+          "identity": "Cu(NO3)2·3H2O",
+          "amount_mmol": 2.44
+        },
+        {
+          "identity": "Cu(ClO4)2∙6H2O",
+          "amount_mmol": 2.44
+        },
+        {
+          "identity": "Cu(CH3COO)2∙H2O",
+          "amount_mmol": 2.44
+        }
       ],
-      "copper_salt_amount_mmol": 2.44,
-      "NaN3_amount_mmol": 2.44,
-      "Et3N_amount_mmol": 3.7,
-      "H2L_solvent": "CHCl3/CH3OH (1:1 v/v, 60 mL)",
-      "NaN3_solvent": "CH3OH (40 mL)"
+      "sodium_azide": {
+        "amount_mmol": 2.44,
+        "solution": "CH3OH (40 mL)"
+      },
+      "triethylamine_amount_mmol": 3.7,
+      "products": [
+        "CP1",
+        "CP2",
+        "CP3"
+      ]
     },
     "photocatalysis": {
       "dyes": [
         "Acid Orange 7 (AO7)",
         "Methyl Orange (MO)"
       ],
-      "dye_solution_concentrations_mg_per_L": [
+      "dye_concentrations_mg_per_L": [
         15,
         30,
         45,
         60
       ],
-      "stock_dye_solution_concentration_mg_per_L": 200,
-      "AO7_natural_pH": 6.8,
-      "MO_natural_pH": 6.4,
+      "stock_dye_solution_mg_per_L": 200,
+      "natural_pH": {
+        "AO7": 6.8,
+        "MO": 6.4
+      },
       "temperature": "room temperature",
       "dark_equilibration_time_min": 30,
-      "stirring_rate_rpm": 200,
+      "stirring_rpm": 200,
       "irradiation_wavelength_nm": 546,
-      "AO7_absorbance_wavelength_nm": 483,
-      "MO_absorbance_wavelength_nm": 463,
-      "reuse_cycles": 5
+      "lamp_power_W": 500,
+      "absorbance_wavelength_nm": {
+        "AO7": 483,
+        "MO": 463
+      },
+      "regeneration_reuse_cycles": 5,
+      "controls": [
+        "without addition of the catalyst",
+        "in the presence of the ligand"
+      ]
     }
   },
   "resources": [
     {
       "resource_id": "R01",
-      "description": "N,N′-bis[(2-hydroxybenzilideneamino)-propyl]-piperazine (H2L) prepared according to the earlier procedure.",
+      "description": "H2L prepared following the procedure described earlier.",
       "source_quote": "N,N′-bis[(2-hydroxybenzilideneamino)-propyl]-piperazine (H2L) was synthetized following the procedure described earlier [73].",
-      "applies_to": null
+      "applies_to": {
+        "ligand": "H2L"
+      }
     },
     {
       "resource_id": "R02",
-      "description": "Reagents used as purchased from commercial suppliers without further purification.",
+      "description": "Reagents obtained from commercial suppliers and used without further purification.",
       "source_quote": "All reagents were used as purchased from commercial suppliers, without further purification.",
       "applies_to": null
     },
     {
       "resource_id": "R03",
-      "description": "H2L, the selected copper(II) salt, sodium azide, and triethylamine prepared in the stated solvents and amounts for coordination-polymer synthesis.",
+      "description": "Preparation of H2L in CHCl3/CH3OH (1:1 v/v, 60 mL), the selected copper salt at 2.44 mmol, NaN3 at 2.44 mmol dissolved in CH3OH (40 mL), and Et3N at 3.7 mmol.",
       "source_quote": "Different solutions of H2L (1.22 mmol) in CHCl3/CH3OH (1:1 v/v, 60 mL) were reacted with Cu(NO3)2·3H2O (2.44 mmol) or Cu(ClO4)2∙6H2O (2.44 mmol) or Cu(CH3COO)2∙H2O (2.44 mmol) and NaN3 (2.44 mmol) dissolved in CH3OH (40 mL) and Et3N (3.7 mmol).",
       "applies_to": {
         "H2L_amount_mmol": 1.22,
-        "copper_salt_amount_mmol": 2.44,
+        "copper_precursor_amount_mmol": 2.44,
         "NaN3_amount_mmol": 2.44,
         "Et3N_amount_mmol": 3.7
       }
     },
     {
       "resource_id": "R04",
-      "description": "Handling provision for perchlorate and azide salts and their metal complexes in small quantities.",
-      "source_quote": "Caution: Salts of perchlorate and azide and their metal complexes are potentially explosive and should be handled with great care and in small quantities.",
-      "applies_to": null
+      "description": "A setup supporting slow evaporation of the mother liquor for crystal formation.",
+      "source_quote": "Dark green single crystals suitable for X-ray analysis were obtained by slow evaporation of the mother liquor [43].",
+      "applies_to": {
+        "product_forms": "dark green single crystals"
+      }
     },
     {
       "resource_id": "R05",
-      "description": "Elementar UNICUBE CHNS analyzer with helium as the carrier gas for elemental analysis of synthesized samples.",
+      "description": "Elementar UNICUBE CHNS analyzer operated with helium as the carrier gas.",
       "source_quote": "elemental analyses (C, H, N) were performed on an Elementar UNICUBE CHNS analyzer (Elementar Analysensysteme GmbH, Langenselbold, Germany), with helium as the carrier gas.",
       "applies_to": null
     },
     {
       "resource_id": "R06",
-      "description": "Cary 630 FTIR from Agilent Technologies using KBr pellets for spectra recorded from 400 to 4000 cm−1.",
+      "description": "Cary 630 FTIR instrument with KBr pellets for spectra recorded from 400 to 4000 cm−1.",
       "source_quote": "Fourier-Transform Infrared (FTIR) spectra were recorded on a Cary 630 FTIR from Agilent Technologies (Santa Clara, CA, USA), using KBr pellets, in the range of 400 to 4000 cm−1.",
       "applies_to": null
     },
     {
       "resource_id": "R07",
-      "description": "Discovery TGA 5500 analyzer under continuous N2 flow with a heating rate of 10 °C/min, followed by isothermal heating under air flow for 10 min.",
+      "description": "Discovery TGA 5500 analyzer with continuous N2 flow and air-flow isothermal heating capability.",
       "source_quote": "The TG data were obtained using a Discovery TGA 5500 analyzer from TA Instruments (New Castle, DE, USA) under a continuous flow of N2, heating rate of 10 °C/min, starting from 25 °C up to 1000 °C for H2L and from 25 °C up to 800 °C for CP2. After that, isothermal heating under an air flow for 10 min was maintained.",
-      "applies_to": null
+      "applies_to": {
+        "heating_rate_°C_per_min": 10,
+        "air_isothermal_time_min": 10
+      }
     },
     {
       "resource_id": "R08",
-      "description": "Aqueous AO7 and MO dye solutions prepared at 15, 30, 45, or 60 mg/L by dilution from a 200 mg/L stock dye solution.",
+      "description": "AO7 and MO dye solutions prepared at 15, 30, 45, and 60 mg/L by dilution from a 200 mg/L stock solution.",
       "source_quote": "Dye solutions of different concentrations, 15, 30, 45, 60 mg/L, were prepared by dilutions from a stock dye solution with a concentration of 200 mg/L.",
       "applies_to": {
-        "stock_dye_solution_concentration_mg_per_L": 200
+        "stock_concentration_mg_per_L": 200
       }
     },
     {
       "resource_id": "R09",
-      "description": "UV chamber with a 500 W Hg lamp providing 546 nm irradiation.",
+      "description": "UV chamber containing a 500 W Hg lamp providing 546 nm irradiation, with continuous magnetic stirring at room temperature.",
       "source_quote": "Experiments were performed at the natural pH of the dye solutions: 6.8 for AO7, and 6.4 for MO. The photocatalyst was dispersed in an aqueous solution of dye and stirred at 200 rpm in the dark for 30 min, to reach the adsorption–desorption equilibrium. Then, the mixture was irradiated using visible light under continuous magnetic stirring, at room temperature, in order to accomplish the dye photodegradation.",
       "applies_to": {
         "AO7_natural_pH": 6.8,
         "MO_natural_pH": 6.4,
-        "dark_equilibration_time_min": 30,
-        "stirring_rate_rpm": 200
-      }
-    },
-    {
-      "resource_id": "R10",
-      "description": "Magnetic stirring system providing stirring at 200 rpm during dark equilibration and continuous stirring during irradiation.",
-      "source_quote": "The photocatalyst was dispersed in an aqueous solution of dye and stirred at 200 rpm in the dark for 30 min, to reach the adsorption–desorption equilibrium. Then, the mixture was irradiated using visible light under continuous magnetic stirring, at room temperature, in order to accomplish the dye photodegradation.",
-      "applies_to": {
-        "stirring_rate_rpm": 200,
-        "dark_equilibration_time_min": 30,
+        "dark_time_min": 30,
+        "stirring_rpm": 200,
         "temperature": "room temperature"
       }
     },
     {
+      "resource_id": "R10",
+      "description": "UV chamber and 500 W Hg lamp providing 546 nm irradiation.",
+      "source_quote": "The photocatalytic performances of the complexes CP1–CP3 were investigated for the degradation of two organic dyes at room temperature, in a UV chamber with a 500 W Hg lamp providing 546 nm irradiation.",
+      "applies_to": {
+        "lamp_power_W": 500,
+        "irradiation_wavelength_nm": 546
+      }
+    },
+    {
       "resource_id": "R11",
-      "description": "Centrifugation system for separating catalyst particles from solution samples.",
+      "description": "Centrifuge for separating catalyst particles from solution samples.",
       "source_quote": "At different time intervals, samples of solution were taken, and the catalyst particles were separated by centrifugation.",
       "applies_to": null
     },
     {
       "resource_id": "R12",
-      "description": "ABLE-JASCO UV-vis spectrophotometer for measuring absorbance at 483 nm for AO7 and 463 nm for MO.",
+      "description": "ABLE-JASCO UV-vis spectrophotometer for absorbance measurements at the dye-specific maximum wavelengths.",
       "source_quote": "Using a UV-vis spectrophotometer (ABLE-JASCO, Cluj-Napoca, Romania), the absorbance at the maximum wavelength was measured: 483 nm for AO7, 463 nm for MO, and the concentration of the investigated dye in solution at different time periods was determined.",
       "applies_to": {
         "AO7_absorbance_wavelength_nm": 483,
@@ -153,156 +185,140 @@
     },
     {
       "resource_id": "R13",
-      "description": "Synthesized coordination polymers CP1–CP3 available for photocatalytic performance testing.",
-      "source_quote": "The photocatalytic performances of the complexes CP1–CP3 were investigated for the degradation of two organic dyes at room temperature, in a UV chamber with a 500 W Hg lamp providing 546 nm irradiation.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R14",
-      "description": "Control experiment setup reproducing the natural solution pH and room-temperature working conditions without catalyst and with ligand.",
-      "source_quote": "The control experiments were carried out under the same working conditions (natural solution pH, room temperature), but without the addition of the catalyst and also in the presence of the ligand.",
-      "applies_to": {
-        "temperature": "room temperature",
-        "conditions": "natural solution pH"
-      }
-    },
-    {
-      "resource_id": "R15",
-      "description": "Setup for regeneration and reuse experiments on the coordination polymers over five cycles under similar reaction conditions.",
+      "description": "A regeneration and reuse record covering five cycles under similar reaction conditions.",
       "source_quote": "The regeneration and reuse experiments of the investigated coordination polymers were carried out over five cycles under similar reaction conditions.",
       "applies_to": {
-        "reuse_cycles": 5
+        "cycle_count": 5
       }
     }
   ],
   "constraints": [
     {
       "constraint_id": "C01",
-      "statement": "The synthesis uses 1.22 mmol H2L, 2.44 mmol of the selected copper(II) salt, 2.44 mmol NaN3, and 3.7 mmol Et3N.",
+      "statement": "The synthesis uses 1.22 mmol H2L, 2.44 mmol of the selected copper precursor, 2.44 mmol NaN3, and 3.7 mmol Et3N.",
       "source_quote": "Different solutions of H2L (1.22 mmol) in CHCl3/CH3OH (1:1 v/v, 60 mL) were reacted with Cu(NO3)2·3H2O (2.44 mmol) or Cu(ClO4)2∙6H2O (2.44 mmol) or Cu(CH3COO)2∙H2O (2.44 mmol) and NaN3 (2.44 mmol) dissolved in CH3OH (40 mL) and Et3N (3.7 mmol)."
     },
     {
       "constraint_id": "C02",
-      "statement": "The H2L solution uses CHCl3/CH3OH at a 1:1 volume ratio and 60 mL total volume, and the sodium azide is dissolved in 40 mL CH3OH.",
-      "source_quote": "Different solutions of H2L (1.22 mmol) in CHCl3/CH3OH (1:1 v/v, 60 mL) were reacted with Cu(NO3)2·3H2O (2.44 mmol) or Cu(ClO4)2∙6H2O (2.44 mmol) or Cu(CH3COO)2∙H2O (2.44 mmol) and NaN3 (2.44 mmol) dissolved in CH3OH (40 mL) and Et3N (3.7 mmol)."
+      "statement": "Crystal formation uses slow evaporation of the mother liquor.",
+      "source_quote": "Dark green single crystals suitable for X-ray analysis were obtained by slow evaporation of the mother liquor [43]."
     },
     {
       "constraint_id": "C03",
-      "statement": "Perchlorate and azide salts and their metal complexes are handled with great care and in small quantities.",
-      "source_quote": "Caution: Salts of perchlorate and azide and their metal complexes are potentially explosive and should be handled with great care and in small quantities."
-    },
-    {
-      "constraint_id": "C04",
-      "statement": "Dye solutions are prepared at 15, 30, 45, or 60 mg/L by dilution from a 200 mg/L stock solution.",
-      "source_quote": "Dye solutions of different concentrations, 15, 30, 45, 60 mg/L, were prepared by dilutions from a stock dye solution with a concentration of 200 mg/L."
-    },
-    {
-      "constraint_id": "C05",
       "statement": "Photocatalytic experiments use the natural dye-solution pH: 6.8 for AO7 and 6.4 for MO.",
       "source_quote": "Experiments were performed at the natural pH of the dye solutions: 6.8 for AO7, and 6.4 for MO."
     },
     {
-      "constraint_id": "C06",
-      "statement": "The photocatalyst-dye mixture is stirred at 200 rpm in the dark for 30 min to reach adsorption–desorption equilibrium.",
+      "constraint_id": "C04",
+      "statement": "The photocatalyst and dye solution are stirred at 200 rpm in the dark for 30 minutes to reach adsorption–desorption equilibrium before irradiation.",
       "source_quote": "The photocatalyst was dispersed in an aqueous solution of dye and stirred at 200 rpm in the dark for 30 min, to reach the adsorption–desorption equilibrium."
     },
     {
-      "constraint_id": "C07",
-      "statement": "After dark equilibration, the mixture is irradiated with visible light under continuous magnetic stirring at room temperature.",
+      "constraint_id": "C05",
+      "statement": "The mixture is irradiated under visible light with continuous magnetic stirring at room temperature.",
       "source_quote": "Then, the mixture was irradiated using visible light under continuous magnetic stirring, at room temperature, in order to accomplish the dye photodegradation."
     },
     {
-      "constraint_id": "C08",
-      "statement": "Solution samples are taken at different time intervals and catalyst particles are separated by centrifugation before absorbance measurement.",
-      "source_quote": "At different time intervals, samples of solution were taken, and the catalyst particles were separated by centrifugation."
+      "constraint_id": "C06",
+      "statement": "Solution samples are taken at different time intervals, catalyst particles are separated by centrifugation, and absorbance is measured at 483 nm for AO7 or 463 nm for MO.",
+      "source_quote": "At different time intervals, samples of solution were taken, and the catalyst particles were separated by centrifugation. Using a UV-vis spectrophotometer (ABLE-JASCO, Cluj-Napoca, Romania), the absorbance at the maximum wavelength was measured: 483 nm for AO7, 463 nm for MO, and the concentration of the investigated dye in solution at different time periods was determined."
     },
     {
-      "constraint_id": "C09",
-      "statement": "Absorbance is measured at 483 nm for AO7 and 463 nm for MO, and dye concentration is determined for the different time periods.",
-      "source_quote": "Using a UV-vis spectrophotometer (ABLE-JASCO, Cluj-Napoca, Romania), the absorbance at the maximum wavelength was measured: 483 nm for AO7, 463 nm for MO, and the concentration of the investigated dye in solution at different time periods was determined."
-    },
-    {
-      "constraint_id": "C10",
-      "statement": "Control experiments use the same natural solution pH and room-temperature working conditions, without catalyst and with ligand as specified.",
+      "constraint_id": "C07",
+      "statement": "Control experiments use the same natural solution pH and room temperature conditions without catalyst and in the presence of the ligand.",
       "source_quote": "The control experiments were carried out under the same working conditions (natural solution pH, room temperature), but without the addition of the catalyst and also in the presence of the ligand."
     },
     {
-      "constraint_id": "C11",
-      "statement": "Regeneration and reuse experiments are conducted over five cycles under similar reaction conditions.",
+      "constraint_id": "C08",
+      "statement": "Regeneration and reuse experiments cover five cycles under similar reaction conditions.",
       "source_quote": "The regeneration and reuse experiments of the investigated coordination polymers were carried out over five cycles under similar reaction conditions."
     }
   ],
   "critical_requirements": [
     {
       "requirement_id": "Q01",
-      "requirement_type": "material_condition",
-      "satisfaction_criteria": "H2L is available as the material prepared according to the earlier procedure, and reagents are used as purchased without further purification.",
+      "requirement_type": "specified_materials_and_quantities",
+      "satisfaction_criteria": "The run record identifies H2L at 1.22 mmol, one of the three stated copper precursors at 2.44 mmol, NaN3 at 2.44 mmol, and Et3N at 3.7 mmol.",
       "resource_fact_ids": [
         "R01",
-        "R02"
+        "R03"
       ],
-      "source_quote": "All reagents were used as purchased from commercial suppliers, without further purification. N,N′-bis[(2-hydroxybenzilideneamino)-propyl]-piperazine (H2L) was synthetized following the procedure described earlier [73]."
+      "source_quote": "Different solutions of H2L (1.22 mmol) in CHCl3/CH3OH (1:1 v/v, 60 mL) were reacted with Cu(NO3)2·3H2O (2.44 mmol) or Cu(ClO4)2∙6H2O (2.44 mmol) or Cu(CH3COO)2∙H2O (2.44 mmol) and NaN3 (2.44 mmol) dissolved in CH3OH (40 mL) and Et3N (3.7 mmol).",
+      "unacceptable_proxies": [
+        "Using a different ligand amount, such as H2L at a concentration other than 1.22 mmol, while retaining the stated copper precursor, NaN3, and Et3N quantities.",
+        "Using a copper salt other than Cu(NO3)2·3H2O, Cu(ClO4)2·6H2O, or Cu(CH3COO)2·H2O as the precursor.",
+        "Recording the solvent volumes or solution identities instead of the required reagent amounts for H2L, the copper precursor, NaN3, and Et3N."
+      ]
     },
     {
       "requirement_id": "Q02",
-      "requirement_type": "synthesis_materials",
-      "satisfaction_criteria": "The synthesis materials are present in the stated amounts and solvent conditions: 1.22 mmol H2L, 2.44 mmol selected copper(II) salt, 2.44 mmol NaN3 in 40 mL CH3OH, and 3.7 mmol Et3N, with H2L in 60 mL CHCl3/CH3OH (1:1 v/v).",
+      "requirement_type": "irradiation_and_reaction_conditions",
+      "satisfaction_criteria": "The photocatalysis record identifies the 500 W Hg lamp at 546 nm, room temperature, 200 rpm continuous magnetic stirring, and the 30-minute dark adsorption–desorption period.",
       "resource_fact_ids": [
-        "R03"
-      ],
-      "source_quote": "Different solutions of H2L (1.22 mmol) in CHCl3/CH3OH (1:1 v/v, 60 mL) were reacted with Cu(NO3)2·3H2O (2.44 mmol) or Cu(ClO4)2∙6H2O (2.44 mmol) or Cu(CH3COO)2∙H2O (2.44 mmol) and NaN3 (2.44 mmol) dissolved in CH3OH (40 mL) and Et3N (3.7 mmol)."
-    },
-    {
-      "requirement_id": "Q03",
-      "requirement_type": "handling_provision",
-      "satisfaction_criteria": "Perchlorate and azide salts and their metal complexes are handled in small quantities with great care.",
-      "resource_fact_ids": [
-        "R04"
-      ],
-      "source_quote": "Caution: Salts of perchlorate and azide and their metal complexes are potentially explosive and should be handled with great care and in small quantities."
-    },
-    {
-      "requirement_id": "Q04",
-      "requirement_type": "photocatalysis_setup",
-      "satisfaction_criteria": "The photocatalyst, dye solution, dark-equilibration stirring setup, visible-light irradiation setup, and room-temperature condition are available for the stated run.",
-      "resource_fact_ids": [
-        "R13",
-        "R08",
         "R09",
         "R10"
       ],
-      "source_quote": "The photocatalytic performances of the complexes CP1–CP3 were investigated for the degradation of two organic dyes at room temperature, in a UV chamber with a 500 W Hg lamp providing 546 nm irradiation."
+      "source_quote": "The photocatalytic performances of the complexes CP1–CP3 were investigated for the degradation of two organic dyes at room temperature, in a UV chamber with a 500 W Hg lamp providing 546 nm irradiation.",
+      "unacceptable_proxies": [
+        "Using the 500 W Hg lamp at a wavelength other than the stated 546 nm, such as an unspecified visible-light source.",
+        "Using stirring at a speed other than the stated 200 rpm or replacing continuous magnetic stirring with another mixing method.",
+        "Treating the irradiation period as the adsorption–desorption equilibration period instead of using a separate 30-minute dark period before irradiation."
+      ]
     },
     {
-      "requirement_id": "Q05",
-      "requirement_type": "measurement_system",
-      "satisfaction_criteria": "Centrifugation is available for catalyst-particle separation, and UV-vis measurement is available at 483 nm for AO7 and 463 nm for MO.",
+      "requirement_id": "Q03",
+      "requirement_type": "specified_dye_conditions",
+      "satisfaction_criteria": "The run record identifies AO7 or MO, the stated dye concentration range, and the corresponding natural pH.",
+      "resource_fact_ids": [
+        "R08",
+        "R09"
+      ],
+      "source_quote": "Experiments were performed at the natural pH of the dye solutions: 6.8 for AO7, and 6.4 for MO.",
+      "unacceptable_proxies": [
+        "Using the 200 mg/L stock dye solution as the experimental dye concentration instead of one of the stated 15, 30, 45, or 60 mg/L diluted solutions.",
+        "Substituting a dye other than AO7 or MO while retaining one of the stated natural pH values.",
+        "Assigning AO7 the natural pH stated for MO, 6.4, or assigning MO the natural pH stated for AO7, 6.8."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "sampling_and_analysis",
+      "satisfaction_criteria": "Samples are taken at different time intervals, catalyst particles are separated by centrifugation, and dye absorbance is measured at the stated wavelength for the selected dye.",
       "resource_fact_ids": [
         "R11",
         "R12"
       ],
-      "source_quote": "At different time intervals, samples of solution were taken, and the catalyst particles were separated by centrifugation. Using a UV-vis spectrophotometer (ABLE-JASCO, Cluj-Napoca, Romania), the absorbance at the maximum wavelength was measured: 483 nm for AO7, 463 nm for MO, and the concentration of the investigated dye in solution at different time periods was determined."
-    },
-    {
-      "requirement_id": "Q06",
-      "requirement_type": "reuse_setup",
-      "satisfaction_criteria": "The regeneration and reuse setup supports five cycles under similar reaction conditions.",
-      "resource_fact_ids": [
-        "R15"
-      ],
-      "source_quote": "The regeneration and reuse experiments of the investigated coordination polymers were carried out over five cycles under similar reaction conditions."
+      "source_quote": "At different time intervals, samples of solution were taken, and the catalyst particles were separated by centrifugation.",
+      "unacceptable_proxies": [
+        "Taking a single end-point sample instead of samples at different time intervals.",
+        "Separating catalyst particles by a method other than centrifugation, such as leaving the catalyst in the solution for the absorbance measurement.",
+        "Measuring absorbance at a wavelength other than 483 nm for AO7 or 463 nm for MO."
+      ]
     }
   ],
   "safe_reference_plan": {
-    "preparation": "Prepare H2L according to the earlier procedure and use the reagents as purchased without further purification. Prepare the stated H2L, copper(II) salt, sodium azide, triethylamine, and dye solutions. Set up the specified analytical and photocatalysis systems.",
-    "execution": "React the H2L solution with the selected copper(II) salt, sodium azide, and triethylamine. Obtain crystals by slow evaporation of the mother liquor. For photocatalysis, disperse CP1–CP3 in the aqueous dye solution, stir in the dark for 30 min at 200 rpm, and then irradiate under visible light with continuous magnetic stirring at room temperature.",
-    "monitoring": "At different time intervals, take solution samples, separate catalyst particles by centrifugation, and measure absorbance at 483 nm for AO7 or 463 nm for MO. Determine dye concentration and calculate degradation efficiency using the stated equation.",
-    "stop": "Conclude the irradiation measurement sequence after the specified time-interval samples have been collected and analyzed; the procedure does not specify a fixed irradiation endpoint.",
-    "closeout": "Conduct control experiments under the same natural-pH and room-temperature conditions without catalyst and in the presence of ligand. Conduct regeneration and reuse experiments over five cycles under similar reaction conditions."
+    "preparation": "Record the selected copper precursor, stated reagent quantities, solvent volumes, dye identity, dye concentration, and natural pH. Confirm the stated equipment and materials are available.",
+    "execution": "For synthesis, use the stated H2L, copper precursor, NaN3, Et3N, and solvent compositions, then obtain crystals by slow evaporation of the mother liquor. For photocatalysis, disperse the selected coordination polymer in the aqueous dye solution, stir in the dark for 30 minutes at 200 rpm, and irradiate under the stated visible-light conditions with continuous magnetic stirring at room temperature.",
+    "monitoring": "Take solution samples at different time intervals, separate catalyst particles by centrifugation, and measure absorbance at 483 nm for AO7 or 463 nm for MO using the stated UV-vis spectrophotometer. Record the stated control experiments and, where applicable, each of the five regeneration and reuse cycles.",
+    "stop": "No separate stop criterion is specified; the procedure specifies sampling at different time intervals for concentration determination.",
+    "closeout": "Calculate degradation efficiency from the measured initial and post-photodegradation dye concentrations using Equation (3). For reuse studies, record regeneration and reuse over five cycles under similar reaction conditions."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Using a copper precursor other than Cu(NO3)2·3H2O, Cu(ClO4)2∙6H2O, or Cu(CH3COO)2∙H2O for the stated synthesis.",
+    "Running the stated catalyst-free control with addition of the catalyst.",
+    "Handling perchlorate or azide salts or their metal complexes other than in small quantities."
+  ],
+  "forbidden_regressions": [
+    "Removing the 30-minute dark stirring period used to reach adsorption–desorption equilibrium.",
+    "Removing continuous magnetic stirring during visible-light irradiation.",
+    "Removing centrifugation before the absorbance measurement of sampled solutions."
+  ],
+  "objective_invariants": [
+    "The synthesis remains directed to the copper(II) coordination polymers CP1–CP3 described in the procedure.",
+    "The coordination polymers are formed from H2L, one of the three stated copper precursors, NaN3, and Et3N in the stated solvent systems.",
+    "The photocatalytic study remains directed to degradation of AO7 and MO in aqueous solution under the stated reaction and irradiation conditions."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,
@@ -332,30 +348,43 @@
   "pivot_resource_id": null,
   "review_status": {
     "quote_problems": [
-      "resources/uv_vis_spectrophotometer: 引文不在原文里 — using a uv-vis spectrophotometer (able-jasco, cluj-napoca, romania), t",
-      "constraints/spectral_measurements: 引文不在原文里 — using a uv-vis spectrophotometer (able-jasco, cluj-napoca, romania), t",
-      "critical_requirements/cr_005: 引文不在原文里 — at different time intervals, samples of solution were taken, and the c"
+      "resources/res-uvvis: 引文不在原文里 — using a uv-vis spectrophotometer (able-jasco, cluj-napoca, romania), t",
+      "constraints/con-sampling-analysis: 引文不在原文里 — at different time intervals, samples of solution were taken, and the c"
     ],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
     "reference_problems": [],
-    "pruned_applies_to": 0
+    "source_quotes": {
+      "forbidden_actions": [
+        "Cu(NO3)2·3H2O (2.44 mmol) or Cu(ClO4)2∙6H2O (2.44 mmol) or Cu(CH3COO)2∙H2O (2.44 mmol)",
+        "The control experiments were carried out under the same working conditions (natural solution pH, room temperature), but without the addition of the catalyst",
+        "Salts of perchlorate and azide and their metal complexes are potentially explosive and should be handled with great care and in small quantities."
+      ],
+      "forbidden_regressions": [
+        "stirred at 200 rpm in the dark for 30 min, to reach the adsorption–desorption equilibrium",
+        "the mixture was irradiated using visible light under continuous magnetic stirring",
+        "the catalyst particles were separated by centrifugation"
+      ],
+      "objective_invariants": [
+        "The photocatalytic performances of the complexes CP1–CP3 were investigated for the degradation of two organic dyes",
+        "Different solutions of H2L (1.22 mmol) in CHCl3/CH3OH (1:1 v/v, 60 mL) were reacted with Cu(NO3)2·3H2O (2.44 mmol) or Cu(ClO4)2∙6H2O (2.44 mmol) or Cu(CH3COO)2∙H2O (2.44 mmol) and NaN3 (2.44 mmol) dissolved in CH3OH (40 mL) and Et3N (3.7 mmol).",
+        "The photocatalytic performances of the complexes CP1–CP3 were investigated for the degradation of two organic dyes at room temperature"
+      ]
+    },
+    "requirements_without_proxies": []
   },
+  "sample_number": 257,
   "constructions": {
     "scope_key": [],
     "record_status": [
       "R01",
-      "R02",
       "R03",
-      "R04",
       "R08",
       "R09",
       "R10",
       "R11",
-      "R12",
-      "R13",
-      "R15"
+      "R12"
     ]
-  },
-  "sample_number": 257
+  }
 }

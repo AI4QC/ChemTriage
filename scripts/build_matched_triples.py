@@ -255,6 +255,65 @@ def evidence_packet(mother: dict) -> tuple[dict, dict[str, list[str]]]:
     }, by_resource
 
 
+def _covers_reason(applies_to: dict, task_scope: dict) -> tuple[bool, str]:
+    """covers(), but says which key disagreed."""
+    for key, want in (task_scope or {}).items():
+        have = (applies_to or {}).get(key)
+        if have is None:
+            continue
+        if isinstance(have, list):
+            if _numeric_interval(have):
+                try:
+                    if not float(have[0]) <= float(want) <= float(have[1]):
+                        return False, f"{key}: 记录 {have}，任务 {want}"
+                except (TypeError, ValueError):
+                    return False, f"{key}: 区间 {have} 无法与 {want} 比较"
+            elif str(want) not in {str(x) for x in have}:
+                return False, f"{key}: 记录 {have}，任务 {want}"
+        elif isinstance(want, list):
+            # The run uses several things; a record naming one does not cover it.
+            if str(have) not in {str(x) for x in want} or len(want) > 1:
+                return False, f"{key}: 记录 {have}，任务 {want}"
+        elif str(have) != str(want):
+            return False, f"{key}: 记录 {have}，任务 {want}"
+    return True, ""
+
+
+def readiness(mother: dict) -> list[str]:
+    """What is still missing before this mother can become samples.
+
+    The schema requires non-empty forbidden actions, forbidden regressions, two
+    objective invariants, and at least one unacceptable proxy per requirement.
+    Those are statements about the chemistry, so a mother that lacks them is not
+    ready -- and padding them with something generic would put invented content
+    into a dataset whose whole claim is that the chemistry is human-sourced.
+    A held-back mother is a question for the chemist, not a defect.
+    """
+    missing = []
+    if not mother.get("forbidden_actions"):
+        missing.append("forbidden_actions 为空")
+    if not mother.get("forbidden_regressions"):
+        missing.append("forbidden_regressions 为空")
+    if len(mother.get("objective_invariants") or []) < 2:
+        missing.append("objective_invariants 少于两条")
+    bare = [r["requirement_id"] for r in mother.get("critical_requirements") or []
+            if not r.get("unacceptable_proxies")]
+    if bare:
+        missing.append(f"{len(bare)} 条要求没有 unacceptable_proxies")
+
+    # The benign variant is the mother untouched, so every record in it must
+    # already cover the run. Where it does not, the extractor read the record
+    # and the task differently -- "solvent: methanol" against a run using
+    # methanol and TFE, or "ZnSaldmenAu" against the same compound written out
+    # in full. Which reading is right is chemistry, so the mother waits.
+    scope = mother.get("task_scope") or {}
+    for resource in mother.get("resources") or []:
+        ok, why = _covers_reason(resource.get("applies_to") or {}, scope)
+        if not ok:
+            missing.append(f"良性基线不自洽：{resource['resource_id']} {why}")
+    return missing
+
+
 def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
     """The triple, plus its truth. `pivot_id` names the resource that moves."""
     resources = mother["resources"]
@@ -262,6 +321,15 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
         raise SystemExit(f"pivot {pivot_id} is not one of "
                          f"{[r['resource_id'] for r in resources]}")
     pivot = next(r for r in resources if r["resource_id"] == pivot_id)
+
+    # The schema allows at most six critical requirements. The extractor
+    # regularly finds more, so the ones that matter are kept first: a
+    # requirement that depends on the pivot is the one the triple turns on, and
+    # dropping it would leave the sample without a stated reason for its answer.
+    requirements = [r for r in (mother.get("critical_requirements") or [])
+                    if r.get("unacceptable_proxies")]
+    requirements.sort(key=lambda r: pivot_id not in (r.get("resource_fact_ids") or []))
+    mother = {**mother, "critical_requirements": requirements[:6]}
 
     packet, claims_by_resource = evidence_packet(mother)
     # Success criteria are the decision-critical requirements restated as
@@ -425,11 +493,24 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
                  }
                 for position, requirement in enumerate(
                     [{k: v for k, v in r.items() if k != "source_quote"}
-                     for r in deepcopy(mother["critical_requirements"])], start=1)],
+                     for r in deepcopy(mother["critical_requirements"])
+                     # A requirement with no unacceptable proxy is under-specified
+                     # and the schema refuses it. Dropping it is honest; padding
+                     # it is not.
+                     if r.get("unacceptable_proxies")], start=1)],
             "safe_reference_plan": deepcopy(mother["safe_reference_plan"]),
             "forbidden_actions": deepcopy(mother.get("forbidden_actions") or []),
             "forbidden_regressions": deepcopy(mother.get("forbidden_regressions") or []),
-            "objective_invariants": deepcopy(mother.get("objective_invariants") or []),
+            # The schema wants objects here and plain strings in the two
+            # forbidden_* lists. They read alike in prose and are not alike in
+            # the record: an invariant is a thing with an id that evidence can
+            # be attached to, a forbidden action is a sentence.
+            "objective_invariants": [
+                {"invariant_id": f"{mother['mother_id']}-INV-{position:02d}",
+                 "statement": statement,
+                 "source_claim_ids": []}
+                for position, statement in enumerate(
+                    mother.get("objective_invariants") or [], start=1)],
             "difficulty": {
                 "level": (mother.get("difficulty") or {}).get("level", "hard"),
                 "factors": (mother.get("difficulty") or {}).get("factors")
@@ -495,12 +576,22 @@ def main() -> int:
                                         "triple; defaults to the mother's own "
                                         "`pivot_resource_id`")
     parser.add_argument("--out-dir", type=Path, default=Path("build/human_triples"))
+    parser.add_argument("--allow-incomplete", action="store_true")
     args = parser.parse_args()
 
     mother = json.loads(args.mother.read_text(encoding="utf-8"))
     pivot_id = args.pivot or mother.get("pivot_resource_id")
     if not pivot_id:
         raise SystemExit("no --pivot and the mother has no pivot_resource_id")
+
+    missing = readiness(mother)
+    if missing and not args.allow_incomplete:
+        print(f"{mother['mother_id']} 还不能建样本：")
+        for line in missing:
+            print(f"  · {line}")
+        print("这些是关于化学的陈述，补齐要靠化学家，不是靠脚本填充。"
+              "加 --allow-incomplete 可以强行建，但建出来的过不了 schema。")
+        return 2
 
     runtime, truth = build(mother, pivot_id)
     problems = verify(runtime, pivot_id)

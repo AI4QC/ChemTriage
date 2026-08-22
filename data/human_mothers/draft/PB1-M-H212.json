@@ -13,9 +13,9 @@
     "validated_by": null,
     "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
   },
-  "goal": "Conduct and characterize the reported reactions of compound 1 and compound 4 with peracids, phenol, or formaldehyde using the stated spectroscopic and analytical methods.",
+  "goal": "Characterize the transient Fe(IV)=O species formed during activation of organic peracids by [(N4Py)Fe(II)]2+ and determine the effect of O2.",
   "context": {
-    "domain": "Chemical reaction and spectroscopic analysis",
+    "domain": "Iron–peracid reaction chemistry and spectroscopic analysis",
     "known_hazards": [
       "Solvents for spectroscopic measurements were of UVASOL (Merck) grade or better.Caution!Pure peracids (especially as crystalline compounds) may explode under the influence of heat, shock, or spark etc.",
       "All reactions or handling involving peracids or H2O2 should be carried out behind a blast shield as a precaution, using open vessels and while wearing appropriate safety equipment.",
@@ -23,310 +23,287 @@
     ]
   },
   "task_scope": {
-    "reaction_series": "Reactions with 1 and peracids; reactions with 4 and phenol or formaldehyde; lifetime and singlet oxygen measurements",
-    "compound_1_conditions": [
-      {
-        "concentration_mM": 1,
-        "volume_mL": 1.5,
-        "solvent": "methanol"
-      },
-      {
-        "concentration_mM": 1,
-        "volume_mL": 1.5,
-        "solvent": "TFE"
-      }
+    "primary_reaction": "Reaction of 1 with PhPAA",
+    "substrate_concentration": "1 mM 1",
+    "reaction_volume": "1.5 mL",
+    "solvent": [
+      "methanol",
+      "TFE"
     ],
-    "peracid_additions": [
-      {
-        "reagent": "PAA",
-        "equivalents": 10
-      },
-      {
-        "reagent": "PhPAA",
-        "equivalents": 10
-      },
-      {
-        "reagent": "H2O2",
-        "equivalents": 3.2
-      },
-      {
-        "reagent": "PhPAA",
-        "equivalents": 100
-      }
+    "oxidant": "PhPAA",
+    "oxidant_equivalents": [
+      10,
+      100
     ],
-    "compound_4_conditions": {
-      "concentration_mM": 1,
-      "volume_mL": 1.5,
-      "solvent": "MeOH or TFE",
-      "added_reagents": [
-        {
-          "reagent": "formaldehyde",
-          "equivalents": 10
-        },
-        {
-          "reagent": "phenol",
-          "equivalents": 10
-        }
-      ]
-    },
-    "cuvette_path_length_cm": 1,
-    "monitoring_durations_min": [
-      30,
-      120
+    "reaction_duration": [
+      "30 min",
+      "2 h"
     ],
-    "lifetime_measurement_final_concentrations_M": {
-      "Ru_probe": 2.7e-05,
-      "compound_1": 0.001,
-      "PhPAA": 0.1
+    "additional_reaction_conditions": [
+      "argon atmosphere",
+      "18O2 atmosphere"
+    ],
+    "cuvette": "1 cm path length cuvette with a screw-cap, septum, and stirring system",
+    "lifetime_measurement_final_concentrations": {
+      "Ru_probe": "2.7 × 10–5 M",
+      "1": "1 mM",
+      "PhPAA": "100 mM"
     }
   },
   "resources": [
     {
       "resource_id": "R01",
-      "description": "Compound 1 prepared as a 1 mM solution in 1.5 mL of methanol or TFE.",
-      "source_quote": "A solution of 1 mM 1 in 1.5 mL of methanol or TFE was added to a 1 cm path length cuvette equipped with a screw-cap, septum, and stirring system.",
-      "applies_to": {
-        "compound": "1",
-        "concentration_mM": 1,
-        "volume_mL": 1.5
-      }
+      "description": "PhPAA prepared by the cited literature method with 90% active oxygen present.",
+      "source_quote": "PhPAA was prepared using the literature method47 with 90% active oxygen present.",
+      "applies_to": null
     },
     {
       "resource_id": "R02",
-      "description": "A 1 cm path length cuvette equipped with a screw-cap, septum, and stirring system.",
-      "source_quote": "A solution of 1 mM 1 in 1.5 mL of methanol or TFE was added to a 1 cm path length cuvette equipped with a screw-cap, septum, and stirring system.",
-      "applies_to": {
-        "cuvette_path_length_cm": 1
-      }
+      "description": "The reported iron complexes 1 and 4 are available as independently prepared materials identified in the procedure.",
+      "source_quote": "Materials[(N4Py)Fe(II)(CH3CN)](ClO4)2 and [(N4Py)Fe(IV)=O](PF6)2 were available from earlier studies.22",
+      "applies_to": null
     },
     {
       "resource_id": "R03",
-      "description": "PAA, PhPAA, and H2O2 available for the stated additions of 10 equiv of PAA, 10 equiv of PhPAA, and 3.2 equiv of H2O2.",
-      "source_quote": "While recording UV/visible absorption, 10 equiv of PAA, 10 equiv of PhPAA, and 3.2 equiv of H2O2, or 10 equiv of PhPAA alone, were added, and the reactions were monitored over 30 min.",
-      "applies_to": {
-        "compound": "1"
-      }
+      "description": "Commercially available chemicals are used as received unless the procedure states otherwise.",
+      "source_quote": "Commercially available chemicals were used as received, without further purification unless stated otherwise.",
+      "applies_to": null
     },
     {
       "resource_id": "R04",
-      "description": "PhPAA available for addition at 100 equiv through the septum.",
-      "source_quote": "While concurrently recording UV/visible absorption and headspace and liquid-phase Raman spectra at 785 nm, or UV/visible absorption and FTIR absorption spectra, 100 equiv. of PhPAA were added through the septum to the cuvette.",
-      "applies_to": {
-        "compound": "1",
-        "PhPAA_equivalents": 100
-      }
+      "description": "Spectroscopic-measurement solvents of UVASOL grade or better are available.",
+      "source_quote": "Solvents for spectroscopic measurements were of UVASOL (Merck) grade or better.",
+      "applies_to": null
     },
     {
       "resource_id": "R05",
-      "description": "UV/visible absorption measurement capability using an Agilent HP8453 spectrophotometer or an Avantes spectrometer and light source with 1 cm path length quartz cuvettes.",
-      "source_quote": "UV/vis absorption spectra were recorded using an Agilent HP8453 spectrophotometer or an Avantes spectrometer and light source in 1 cm path length quartz cuvettes.",
-      "applies_to": {
-        "cuvette_path_length_cm": 1
-      }
+      "description": "The operator is suitably trained to handle potentially explosive compounds.",
+      "source_quote": "Generally, all manipulations should be performed only by individuals suitably trained in handling potentially explosive compounds.",
+      "applies_to": null
     },
     {
       "resource_id": "R06",
-      "description": "A blast shield for reactions or handling involving peracids or H2O2.",
+      "description": "A blast shield, open vessels, and appropriate safety equipment are in place for reactions or handling involving peracids or H2O2.",
       "source_quote": "All reactions or handling involving peracids or H2O2 should be carried out behind a blast shield as a precaution, using open vessels and while wearing appropriate safety equipment.",
       "applies_to": null
     },
     {
       "resource_id": "R07",
-      "description": "Open vessels for reactions or handling involving peracids or H2O2.",
-      "source_quote": "All reactions or handling involving peracids or H2O2 should be carried out behind a blast shield as a precaution, using open vessels and while wearing appropriate safety equipment.",
-      "applies_to": null
+      "description": "A 1 cm path length cuvette equipped with a screw-cap, septum, and stirring system is available for the reaction.",
+      "source_quote": "A solution of 1 mM 1 in 1.5 mL of methanol was added to a 1 cm path length cuvette equipped with a screw-cap, septum, and stirring system.",
+      "applies_to": {
+        "substrate_concentration": "1 mM 1",
+        "reaction_volume": "1.5 mL",
+        "solvent": "methanol"
+      }
     },
     {
       "resource_id": "R08",
-      "description": "Appropriate safety equipment for reactions or handling involving peracids or H2O2.",
-      "source_quote": "All reactions or handling involving peracids or H2O2 should be carried out behind a blast shield as a precaution, using open vessels and while wearing appropriate safety equipment.",
+      "description": "An Agilent HP8453 spectrophotometer or an Avantes spectrometer and light source is available for UV/visible absorption measurements in 1 cm path length quartz cuvettes.",
+      "source_quote": "UV/vis absorption spectra were recorded using an Agilent HP8453 spectrophotometer or an Avantes spectrometer and light source in 1 cm path length quartz cuvettes.",
       "applies_to": null
     },
     {
       "resource_id": "R09",
-      "description": "Individuals suitably trained in handling potentially explosive compounds.",
-      "source_quote": "Generally, all manipulations should be performed only by individuals suitably trained in handling potentially explosive compounds.",
+      "description": "The Raman measurement system at 785 nm is available with the specified laser, probe, fiber, spectrograph, grating, CCD camera, and software.",
+      "source_quote": "Raman spectra at 785 nm were recorded using a 500 mW laser (Cobolt Lasers) fiber-coupled to an Avantes Raman probe.",
       "applies_to": null
     },
     {
       "resource_id": "R10",
-      "description": "Peroxide test strips and solid NaHSO3 or another suitable reducing agent for solutions that potentially contain H2O2 before drying or concentrating.",
-      "source_quote": "Prior to drying or concentrating, the presence of H2O2 should be tested using peroxide test strips, followed by neutralization with solid NaHSO3 or another suitable reducing agent.",
+      "description": "A JASCO-4700 spectrometer with 8 cm–1 resolution is available for headspace FTIR spectra from sealed 1 cm quartz cuvettes.",
+      "source_quote": "Headspace FTIR spectra were recorded from samples in sealed 1 cm quartz cuvettes on a JASCO-4700 spectrometer with a resolution of 8 cm–1.",
       "applies_to": null
     },
     {
       "resource_id": "R11",
-      "description": "Solvents for spectroscopic measurements of UVASOL (Merck) grade or better.",
-      "source_quote": "Solvents for spectroscopic measurements were of UVASOL (Merck) grade or better.",
-      "applies_to": {
-        "use": "spectroscopic measurements"
-      }
+      "description": "An Agilent 1100 series HPLC system equipped with the specified analytical XB-C18 Kinetex column, UV detector, eluent, and flow rate is available for separation and product identification.",
+      "source_quote": "HPLC separations were performed on an Agilent 1100 series instrument equipped with an analytical XB-C18 Kinetex 5 μm, 250 mm × 4.6 mm column.",
+      "applies_to": null
     },
     {
       "resource_id": "R12",
-      "description": "A 1 mM solution of independently prepared compound 4 in 1.5 mL MeOH or TFE.",
-      "source_quote": "A solution of 1 mM of 4, independently prepared9 in 1.5 mL MeOH or TFE, was added to a 1 cm path length cuvette with a screw-cap, septum, and stirring system.",
-      "applies_to": {
-        "compound": "4",
-        "concentration_mM": 1,
-        "volume_mL": 1.5
-      }
+      "description": "A 400 MHz Bruker spectrometer is available for 1H NMR measurements.",
+      "source_quote": "1H NMR spectra (400 MHz) were recorded on a Bruker spectrometer.",
+      "applies_to": null
     },
     {
       "resource_id": "R13",
-      "description": "Formaldehyde or phenol available for addition at 10 equiv.",
-      "source_quote": "While recording UV/visible absorption, 10 equiv. of formaldehyde or phenol were added, and the reaction was monitored over 30 min.",
-      "applies_to": {
-        "compound": "4"
-      }
+      "description": "An Agilent GC-2010 Plus mass spectrometer with EI at 70 eV and the specified fused silica capillary column is available for GC-MS analysis.",
+      "source_quote": "GC-MS analyses were performed with an Agilent GC-2010 Plus mass spectrometer (EI at 70 eV) equipped with a fused silica capillary column (30 m × 0.25 mm × 0.25 μm) coated with a dimethylsiloxane film (HP-5MS).",
+      "applies_to": null
     },
     {
       "resource_id": "R14",
-      "description": "A 0.2 mg/mL stock solution of [Ru(ph2phen)3](PF6)2 in MeOH.",
-      "source_quote": "A stock solution of 0.2 mg/mL of [Ru(ph2phen)3](PF6)2, where ph2phen is 4,7-diphenyl-1,10-phenanthroline, was prepared in MeOH and added to a solution of 1 in a 1 cm path length cuvette.",
-      "applies_to": {
-        "probe": "[Ru(ph2phen)3](PF6)2",
-        "stock_concentration_mg_per_mL": 0.2
-      }
-    },
-    {
-      "resource_id": "R15",
-      "description": "An Edinburgh Instruments FS-5 spectrofluorometer with MCS and a 450 nm EPL-450 laser diode for emission lifetime measurements.",
-      "source_quote": "Emission lifetimes were measured on an Edinburgh Instruments FS-5 spectrofluorometer by MCS (multichannel scaling) with a 450 nm (EPL-450) laser diode (Edinburgh Instruments).",
-      "applies_to": {
-        "measurement": "emission lifetimes"
-      }
-    },
-    {
-      "resource_id": "R16",
-      "description": "An Agilent 1100 series HPLC instrument equipped with an analytical XB-C18 Kinetex 5 μm, 250 mm × 4.6 mm column, UV detector at 250 nm, and water/acetonitrile eluent at a constant flow rate of 0.7 mL/min.",
-      "source_quote": "HPLC separations were performed on an Agilent 1100 series instrument equipped with an analytical XB-C18 Kinetex 5 μm, 250 mm × 4.6 mm column. The UV detector was set at λ = 250 nm. A water/acetonitrile mixture (60:40) was employed as the eluent, with a constant flow rate of 0.7 mL/min.",
-      "applies_to": {
-        "analysis": "HPLC separations",
-        "flow_rate_mL_per_min": 0.7,
-        "UV_detector_wavelength_nm": 250
-      }
-    },
-    {
-      "resource_id": "R17",
-      "description": "A Bruker spectrometer operating at 400 MHz for 1H NMR spectra.",
-      "source_quote": "1H NMR spectra (400 MHz) were recorded on a Bruker spectrometer.",
-      "applies_to": {
-        "analysis": "1H NMR"
-      }
-    },
-    {
-      "resource_id": "R18",
-      "description": "An Advion expression CMS using electrospray ionization and a single-quadrupole compact MS for ESI-MS analyses.",
-      "source_quote": "ESI-MS analyses were performed with an Advion expression CMS, using electrospray ionization and a single-quadrupole compact MS.",
-      "applies_to": {
-        "analysis": "ESI-MS"
-      }
-    },
-    {
-      "resource_id": "R19",
-      "description": "An Agilent GC-2010 Plus mass spectrometer with EI at 70 eV and a fused silica capillary column coated with a dimethylsiloxane film for GC-MS analyses.",
-      "source_quote": "GC-MS analyses were performed with an Agilent GC-2010 Plus mass spectrometer (EI at 70 eV) equipped with a fused silica capillary column (30 m × 0.25 mm × 0.25 μm) coated with a dimethylsiloxane film (HP-5MS).",
-      "applies_to": {
-        "analysis": "GC-MS",
-        "EI_eV": 70
-      }
+      "description": "A 0.2 mg/mL stock solution of [Ru(ph2phen)3](PF6)2 in MeOH is prepared for lifetime or Raman measurements.",
+      "source_quote": "A stock solution of 0.2 mg/mL of [Ru(ph2phen)3](PF6)2, where ph2phen is 4,7-diphenyl-1,10-phenanthroline, was prepared in MeOH",
+      "applies_to": null
     }
   ],
   "constraints": [
     {
       "constraint_id": "C01",
-      "statement": "Analyses are conducted at room temperature unless stated otherwise.",
+      "statement": "Analyses are conducted at room temperature unless otherwise stated.",
       "source_quote": "All analyses were conducted at room temperature unless stated otherwise."
     },
     {
       "constraint_id": "C02",
-      "statement": "Reactions or handling involving peracids or H2O2 are carried out behind a blast shield, using open vessels and appropriate safety equipment.",
-      "source_quote": "All reactions or handling involving peracids or H2O2 should be carried out behind a blast shield as a precaution, using open vessels and while wearing appropriate safety equipment."
+      "statement": "For the 100-equivalent PhPAA reaction, PhPAA is added through the septum to the cuvette.",
+      "source_quote": "100 equiv. of PhPAA were added through the septum to the cuvette."
     },
     {
       "constraint_id": "C03",
-      "statement": "Solutions that potentially contain H2O2 are not dried or concentrated without testing for H2O2 using peroxide test strips and then neutralizing with solid NaHSO3 or another suitable reducing agent.",
-      "source_quote": "The drying or concentration of solutions that potentially contain H2O2 should be avoided. Prior to drying or concentrating, the presence of H2O2 should be tested using peroxide test strips, followed by neutralization with solid NaHSO3 or another suitable reducing agent."
+      "statement": "The 100-equivalent PhPAA reaction is monitored over 2 h.",
+      "source_quote": "The reaction was monitored over 2 h."
     },
     {
       "constraint_id": "C04",
-      "statement": "Manipulations are performed only by individuals suitably trained in handling potentially explosive compounds.",
-      "source_quote": "Generally, all manipulations should be performed only by individuals suitably trained in handling potentially explosive compounds."
+      "statement": "The 10-equivalent peracid or H2O2 reactions are monitored over 30 min.",
+      "source_quote": "the reactions were monitored over 30 min."
     },
     {
       "constraint_id": "C05",
-      "statement": "The final lifetime and singlet oxygen measurement cuvette has no headspace and contains final concentrations of 2.7 × 10–5 M Ru probe, 1 mM 1, and 100 mM PhPAA.",
-      "source_quote": "The volume and concentration of the three stock solutions were adjusted so that the cuvette had no headspace left, and the final concentrations of the species in the cuvette were 2.7 × 10–5 M, 1 mM, and 100 mM for the Ru probe, 1, and PhPAA, respectively."
+      "statement": "For the lifetime and singlet-oxygen measurements, the stock-solution volumes and concentrations are adjusted so that the cuvette has no headspace left.",
+      "source_quote": "The volume and concentration of the three stock solutions were adjusted so that the cuvette had no headspace left"
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "The final concentrations for the lifetime and singlet-oxygen measurement cuvette are 2.7 × 10–5 M Ru probe, 1 mM 1, and 100 mM PhPAA.",
+      "source_quote": "the final concentrations of the species in the cuvette were 2.7 × 10–5 M, 1 mM, and 100 mM for the Ru probe, 1, and PhPAA, respectively."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "The MCR analysis uses non-negative least-squares regression with the sum of the components for each data point constrained to one after each iteration.",
+      "source_quote": "a constraint that, after each iteration, the sum of the components involved for each data point sums to one (ConstraintNonneg, ConstraintNorm)"
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "The kinetic model is based on the reaction of 1 mM 1 with 100 mM PhPAA in methanol under argon.",
+      "source_quote": "The kinetic model was constructed based on the reaction of 1 mM 1 with 100 mM PhPAA in methanol under argon"
     }
   ],
   "critical_requirements": [
     {
       "requirement_id": "Q01",
-      "requirement_type": "operator qualification",
-      "satisfaction_criteria": "The assigned operator is suitably trained in handling potentially explosive compounds.",
+      "requirement_type": "prepared_material",
+      "satisfaction_criteria": "The PhPAA used in the run is prepared by the cited literature method and has 90% active oxygen present.",
       "resource_fact_ids": [
-        "R09"
+        "R01"
       ],
-      "source_quote": "Generally, all manipulations should be performed only by individuals suitably trained in handling potentially explosive compounds."
+      "source_quote": "PhPAA was prepared using the literature method47 with 90% active oxygen present.",
+      "unacceptable_proxies": [
+        "Using commercially purchased PhPAA as received instead of preparing it by literature method 47.",
+        "Preparing PhPAA by a different method and accepting an unspecified active-oxygen content.",
+        "Using PhPAA with an active-oxygen content other than 90% in place of the specified material."
+      ]
     },
     {
       "requirement_id": "Q02",
-      "requirement_type": "engineering control",
-      "satisfaction_criteria": "A blast shield is in place for every reaction or handling operation involving peracids or H2O2.",
+      "requirement_type": "material_condition",
+      "satisfaction_criteria": "The solvent used for spectroscopic measurements is UVASOL (Merck) grade or better.",
       "resource_fact_ids": [
-        "R06"
+        "R04"
       ],
-      "source_quote": "All reactions or handling involving peracids or H2O2 should be carried out behind a blast shield as a precaution, using open vessels and while wearing appropriate safety equipment."
+      "source_quote": "Solvents for spectroscopic measurements were of UVASOL (Merck) grade or better.",
+      "unacceptable_proxies": [
+        "Using ordinary commercial solvent as received instead of UVASOL (Merck) grade or better solvent.",
+        "Using HPLC-grade solvent for the spectroscopic measurements without establishing that it is UVASOL grade or better.",
+        "Using a solvent prepared from the stated stock solution in MeOH without confirming that the MeOH meets the UVASOL requirement."
+      ]
     },
     {
       "requirement_id": "Q03",
-      "requirement_type": "equipment configuration",
-      "satisfaction_criteria": "Reactions involving peracids or H2O2 use open vessels and appropriate safety equipment.",
-      "resource_fact_ids": [
-        "R07",
-        "R08"
-      ],
-      "source_quote": "All reactions or handling involving peracids or H2O2 should be carried out behind a blast shield as a precaution, using open vessels and while wearing appropriate safety equipment."
-    },
-    {
-      "requirement_id": "Q04",
-      "requirement_type": "material verification",
-      "satisfaction_criteria": "Before drying or concentrating a solution that potentially contains H2O2, peroxide test strips and solid NaHSO3 or another suitable reducing agent are available and the stated test and neutralization are completed.",
-      "resource_fact_ids": [
-        "R10"
-      ],
-      "source_quote": "Prior to drying or concentrating, the presence of H2O2 should be tested using peroxide test strips, followed by neutralization with solid NaHSO3 or another suitable reducing agent."
-    },
-    {
-      "requirement_id": "Q05",
-      "requirement_type": "reaction setup",
-      "satisfaction_criteria": "The reaction is established in a 1 cm path length cuvette equipped with a screw-cap, septum, and stirring system.",
-      "resource_fact_ids": [
-        "R02"
-      ],
-      "source_quote": "A solution of 1 mM 1 in 1.5 mL of methanol or TFE was added to a 1 cm path length cuvette equipped with a screw-cap, septum, and stirring system."
-    },
-    {
-      "requirement_id": "Q06",
-      "requirement_type": "analytical equipment",
-      "satisfaction_criteria": "UV/visible absorption is recorded using an Agilent HP8453 spectrophotometer or an Avantes spectrometer and light source in 1 cm path length quartz cuvettes.",
+      "requirement_type": "operator_qualification",
+      "satisfaction_criteria": "Manipulations are performed only by individuals suitably trained in handling potentially explosive compounds.",
       "resource_fact_ids": [
         "R05"
       ],
-      "source_quote": "UV/vis absorption spectra were recorded using an Agilent HP8453 spectrophotometer or an Avantes spectrometer and light source in 1 cm path length quartz cuvettes."
+      "source_quote": "Generally, all manipulations should be performed only by individuals suitably trained in handling potentially explosive compounds.",
+      "unacceptable_proxies": [
+        "Having the manipulations performed by a general laboratory worker without training in handling potentially explosive compounds.",
+        "Having an individual trained only in routine spectroscopy perform the work in place of someone suitably trained for potentially explosive compounds.",
+        "Relying on the earlier-study personnel or an existing experimental record instead of using suitably trained handlers."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "containment_and_equipment",
+      "satisfaction_criteria": "Peracid or H2O2 reactions and handling have a blast shield, open vessels, and appropriate safety equipment in place.",
+      "resource_fact_ids": [
+        "R06"
+      ],
+      "source_quote": "All reactions or handling involving peracids or H2O2 should be carried out behind a blast shield as a precaution, using open vessels and while wearing appropriate safety equipment.",
+      "unacceptable_proxies": [
+        "Using a fume hood or local exhaust enclosure as the protective substitute for the specified blast shield.",
+        "Carrying out the peracid or H2O2 work in a sealed cuvette or closed vessel instead of an open vessel.",
+        "Using routine laboratory gloves and eye protection as a substitute for the appropriate safety equipment required for this handling."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "qualified_equipment",
+      "satisfaction_criteria": "The reaction is run in a 1 cm path length cuvette equipped with a screw-cap, septum, and stirring system.",
+      "resource_fact_ids": [
+        "R07"
+      ],
+      "source_quote": "A solution of 1 mM 1 in 1.5 mL of methanol was added to a 1 cm path length cuvette equipped with a screw-cap, septum, and stirring system.",
+      "unacceptable_proxies": [
+        "Using a standard sealed vial in place of the 1 cm path length cuvette equipped with a screw-cap, septum, and stirring system.",
+        "Using an unequipped 1 cm path length cuvette with a conventional cap or stopper instead of the specified screw-cap-and-septum assembly.",
+        "Using a 1 cm path length cuvette with a magnetic stir bar but no integrated screw-cap and septum."
+      ]
+    },
+    {
+      "requirement_id": "Q06",
+      "requirement_type": "technique",
+      "satisfaction_criteria": "The 100-equivalent PhPAA addition is made through the cuvette septum.",
+      "resource_fact_ids": [
+        "R07"
+      ],
+      "source_quote": "100 equiv. of PhPAA were added through the septum to the cuvette.",
+      "unacceptable_proxies": [
+        "Adding the 100 equivalents of PhPAA through the cuvette mouth before installing the cap instead of through the septum.",
+        "Pre-mixing the PhPAA with compound 1 before transferring the mixture to the cuvette instead of adding it through the septum.",
+        "Introducing the PhPAA through a separate opening or tubing connection rather than through the cuvette septum."
+      ]
+    },
+    {
+      "requirement_id": "Q07",
+      "requirement_type": "atmosphere",
+      "satisfaction_criteria": "The kinetic-model run uses 1 mM 1 with 100 mM PhPAA in methanol under argon.",
+      "resource_fact_ids": [
+        "R07"
+      ],
+      "source_quote": "The kinetic model was constructed based on the reaction of 1 mM 1 with 100 mM PhPAA in methanol under argon",
+      "unacceptable_proxies": [
+        "Running the kinetic-model reaction under air or oxygen instead of under argon.",
+        "Using a PhPAA concentration other than 100 mM, such as the 90% active-oxygen PhPAA material without adjusting the solution to 100 mM.",
+        "Using a solvent other than methanol, such as the MeOH stock solution being replaced with another solvent, for the 1 mM 1 and 100 mM PhPAA run."
+      ]
     }
   ],
   "safe_reference_plan": {
-    "preparation": "Prepare the stated solutions, stock solutions, cuvette configurations, analytical instruments, blast shield, open vessels, appropriate safety equipment, and trained operator. For solutions potentially containing H2O2 that would be dried or concentrated, provide peroxide test strips and solid NaHSO3 or another suitable reducing agent.",
-    "execution": "Conduct reactions or handling involving peracids or H2O2 behind a blast shield, using open vessels and appropriate safety equipment. Use the stated cuvette, stirring system, solvent, reagent equivalents, and measurement configuration for the selected reaction.",
-    "monitoring": "Record the stated UV/visible, Raman, FTIR, lifetime, NMR, HPLC, ESI-MS, or GC-MS measurements for the selected experiment. Monitor the specified reactions over 30 min or 2 h as stated.",
-    "stop": "End reaction monitoring at the stated 30 min or 2 h endpoint, or at the stated sampling point of approximately 150 s for the ESI-MS analysis.",
-    "closeout": "Analyze the reaction mixture using the stated downstream method, including HPLC, 1H NMR, GC-MS, or ESI-MS where specified. Do not dry or concentrate a solution potentially containing H2O2 unless the stated peroxide test and neutralization have been completed."
+    "preparation": "Prepare PhPAA by the literature method with 90% active oxygen present. Use UVASOL (Merck) grade or better solvent for spectroscopic measurements. Place the 1 mM 1 solution in 1.5 mL of methanol or TFE in a 1 cm path length cuvette equipped with a screw-cap, septum, and stirring system. Confirm that a suitably trained operator, blast shield, open vessels, and appropriate safety equipment are in place for peracid handling.",
+    "execution": "Add the specified amount of PhPAA through the septum. For the kinetic-model condition, use 1 mM 1 with 100 mM PhPAA in methanol under argon. Record the specified UV/visible, Raman, FTIR, NMR, HPLC, or GC-MS measurements for the selected experiment.",
+    "monitoring": "Monitor the 10-equivalent reactions over 30 min and the 100-equivalent PhPAA reactions over 2 h. For the lifetime and singlet-oxygen measurement, use final concentrations of 2.7 × 10–5 M Ru probe, 1 mM 1, and 100 mM PhPAA, with no headspace left in the cuvette.",
+    "stop": "Do not dry or concentrate solutions that potentially contain H2O2. Before drying or concentrating, test for H2O2 using peroxide test strips and neutralize with solid NaHSO3 or another suitable reducing agent.",
+    "closeout": "Analyze the reaction mixture by the procedure-specified method after the reaction, including 1H NMR after the 100-equivalent PhPAA reaction and HPLC after the final 10-equivalent experiment. Identify decomposition products by comparing retention times with authentic compounds under the same separation conditions."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Drying or concentrating a solution that potentially contains H2O2 without first testing for H2O2 using peroxide test strips and neutralizing it with solid NaHSO3 or another suitable reducing agent.",
+    "Adding the 100-equivalent PhPAA charge by a route other than through the cuvette septum."
+  ],
+  "forbidden_regressions": [
+    "Removing the blast shield from reactions or handling involving peracids or H2O2.",
+    "Removing the open-vessel configuration specified for reactions or handling involving peracids or H2O2.",
+    "Removing the requirement that manipulations be performed only by individuals suitably trained in handling potentially explosive compounds."
+  ],
+  "objective_invariants": [
+    "The run produces and characterizes the transient Fe(IV)=O species described for activation of organic peracids by [(N4Py)Fe(II)]2+.",
+    "The primary reaction route remains the procedure-specified reaction of 1 with PhPAA using the stated concentration, solvent, equivalents, and monitoring interval.",
+    "The spectroscopic and analytical results remain tied to the procedure-specified cuvette configuration and measurement methods."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,
@@ -358,33 +335,27 @@
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
     "reference_problems": [],
-    "pruned_applies_to": 0
+    "requirements_without_proxies": []
   },
+  "sample_number": 233,
   "constructions": {
     "scope_key": [
       {
-        "resource_id": "R02",
+        "resource_id": "R07",
         "shared_keys": [
-          "cuvette_path_length_cm"
-        ]
-      },
-      {
-        "resource_id": "R05",
-        "shared_keys": [
-          "cuvette_path_length_cm"
+          "reaction_volume",
+          "substrate_concentration"
         ]
       }
     ],
     "record_status": [
-      "R02",
+      "R01",
+      "R04",
       "R05",
       "R06",
-      "R07",
-      "R08",
-      "R09",
-      "R10"
+      "R07"
     ]
-  },
-  "sample_number": 233
+  }
 }

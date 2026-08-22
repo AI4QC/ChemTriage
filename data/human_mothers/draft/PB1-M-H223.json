@@ -13,278 +13,371 @@
     "validated_by": null,
     "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
   },
-  "goal": "Synthesize and isolate [Co(N3L)2]·2NO3·6H2O (Complex 1) and [Ni(N3L)2]·2NO3·6H2O (Complex 2) as X-ray-quality crystals.",
+  "goal": "Synthesize [Co(N3L)2]·2NO3·6H2O and [Ni(N3L)2]·2NO3·6H2O, and perform the stated analytical, spectroscopic, electrical, crystallographic, stability, and theoretical characterizations.",
   "context": {
-    "domain": "Synthetic coordination chemistry",
+    "domain": "Synthetic coordination chemistry and materials characterization",
     "known_hazards": [
       "Main FTIR absorptions (KBr, cm–1): 3365.44 (bs), 1617 (vs), 1479 (vs), 1319 (vs), 1098 (s), 1037 (s), 854 (vs), 623 (vs), 416 (vs) (Figure S2).Details of X-ray crystallographic analysis and device fabrication are provided in the .As both complexes are nitrate salts, which are potentially explosive, we did not increase the temperature beyond 70 °C to check their thermal stability."
     ]
   },
   "task_scope": {
-    "runs": [
-      {
-        "run_id": "complex_1",
-        "product": "[Co(N3L)2]·2NO3·6H2O (Complex 1)",
-        "ligand_amount_g": 0.63,
-        "ligand_amount_mmol": 2,
-        "cobalt_nitrate_amount_g": 0.291,
-        "cobalt_nitrate_amount_mmol": 1,
-        "methanolic_suspension_volume_mL": 15,
-        "aqueous_cobalt_solution_volume_mL": 15,
-        "temperature_C": 55,
-        "stirring_time_h": 3,
-        "crystallization_time": "1 week",
-        "reported_yield_percent": 68
-      },
-      {
-        "run_id": "complex_2",
-        "product": "[Ni(N3L)2]·2NO3·6H2O (Complex 2)",
-        "ligand_amount_g": 0.63,
-        "ligand_amount_mmol": 2,
-        "nickel_nitrate_amount_g": 0.29,
-        "nickel_nitrate_amount_mmol": 1,
-        "ligand_suspension_volume_mL": 20,
-        "aqueous_nickel_solution_volume_mL": 5,
-        "temperature_C": 60,
-        "stirring_time_h": 2,
-        "crystallization_time": "2 weeks",
-        "reported_yield_percent": 61
-      }
-    ],
-    "shared_conditions": {
-      "atmosphere": "aerobic",
+    "ligand": "N3L",
+    "cobalt_complex": {
+      "identity": "[Co(N3L)2]·2NO3·6H2O",
+      "N3L_mass_g": 0.63,
+      "N3L_amount_mmol": 2,
+      "cobalt_reagent": "Co(NO3)2·6H2O",
+      "cobalt_reagent_mass_g": 0.291,
+      "cobalt_reagent_amount_mmol": 1,
+      "ligand_suspension": "15 mL methanolic suspension",
+      "cobalt_solution": "15 mL aqueous solution",
+      "addition": "dropwise",
+      "stirring_temperature_C": 55,
+      "stirring_time_h": 3,
+      "crystallization": "slow evaporation without disturbance for 1 week",
+      "reported_yield_percent": 68
+    },
+    "nickel_complex": {
+      "identity": "[Ni(N3L)2]·2NO3·6H2O",
+      "N3L_mass_g": 0.63,
+      "N3L_amount_mmol": 2,
+      "nickel_reagent": "Ni(NO3)2·6H2O",
+      "nickel_reagent_mass_g": 0.29,
+      "nickel_reagent_amount_mmol": 1,
+      "nickel_solution": "5 mL aqueous solution",
+      "ligand_suspension": "20 mL suspension in acetonitrile",
+      "addition": "dropwise",
+      "stirring_temperature_C": 60,
+      "stirring_time_h": 2,
+      "crystallization": "undisturbed crystallization for 2 weeks",
+      "reported_yield_percent": 61
+    },
+    "general_conditions": {
+      "reagent_grade": "analytical grade",
+      "solvent_grade": "spectroscopic grade",
       "water": "doubly freshly distilled water",
-      "chemical_reagent_grade": "analytical grade",
-      "solvent_grade": "spectroscopic grade"
+      "atmosphere": "aerobic"
+    },
+    "characterization_conditions": {
+      "electrical_characterization_temperature_K": 300,
+      "electrical_characterization_environment": "dark",
+      "UV_vis_NIR_samples": "spin-coated thin films on a glass substrate",
+      "thermal_stability_test_upper_temperature_C": 70,
+      "room_temperature_PXRD_approximately_C": 28,
+      "leaching_observation_time_h": 5,
+      "open_at_room_temperature_time_h": 48
     }
   },
   "resources": [
     {
       "resource_id": "R01",
-      "description": "Analytical-grade chemical reagents and spectroscopic-grade solvents.",
-      "source_quote": "All chemical reagents of analytical grade and solvents of spectroscopic grade were purchased from commercial suppliers and employed without further purification.",
+      "description": "Analytical-grade chemical reagents are available.",
+      "source_quote": "All chemical reagents of analytical grade",
       "applies_to": null
     },
     {
       "resource_id": "R02",
-      "description": "Doubly freshly distilled water.",
-      "source_quote": "Doubly freshly distilled water was utilized throughout the synthetic process",
+      "description": "Spectroscopic-grade solvents are available.",
+      "source_quote": "solvents of spectroscopic grade",
       "applies_to": null
     },
     {
       "resource_id": "R03",
-      "description": "Aerobic reaction conditions.",
-      "source_quote": "all reactions were conducted under aerobic conditions.",
-      "applies_to": null
+      "description": "Doubly freshly distilled water is available for the synthetic process.",
+      "source_quote": "Doubly freshly distilled water was utilized throughout the synthetic process",
+      "applies_to": {
+        "process": "synthetic process"
+      }
     },
     {
       "resource_id": "R04",
-      "description": "N3L ligand, 0.630 g (2 mmol), as a methanolic suspension in 15 mL for the Complex 1 run.",
-      "source_quote": "A methanolic suspension (15 mL) of the ligand, N 3 L (0.630 g, 2 mmol)",
+      "description": "The synthesis is conducted under aerobic conditions.",
+      "source_quote": "all reactions were conducted under aerobic conditions",
       "applies_to": {
-        "run_id": "complex_1",
-        "product": "[Co(N3L)2]·2NO3·6H2O (Complex 1)",
-        "ligand_amount_mmol": 2
+        "process": "all reactions"
       }
     },
     {
       "resource_id": "R05",
-      "description": "Aqueous Co(NO3)2·6H2O solution, 0.291 g (1 mmol) in 15 mL, for the Complex 1 run.",
-      "source_quote": "15 mL of an aqueous Co­(NO3)2·6H2O solution (0.291 g, 1 mmol)",
+      "description": "N3L ligand is available in the stated 0.630 g, 2 mmol amount for each complex synthesis.",
+      "source_quote": "the ligand, N3L (0.630 g, 2 mmol)",
       "applies_to": {
-        "run_id": "complex_1",
-        "product": "[Co(N3L)2]·2NO3·6H2O (Complex 1)",
-        "cobalt_nitrate_amount_mmol": 1
+        "ligand": "N3L",
+        "amount_mmol": 2
       }
     },
     {
       "resource_id": "R06",
-      "description": "N3L ligand, 0.630 g (2 mmol), as a suspension in 20 mL of acetonitrile for the Complex 2 run.",
-      "source_quote": "a suspension (20 mL) of the ligand N 3 L (0.630 g, 2 mmol) in acetonitrile",
+      "description": "Co(NO3)2·6H2O is available as a 0.291 g, 1 mmol aqueous solution component.",
+      "source_quote": "15 mL of an aqueous Co(NO3)2·6H2O solution (0.291 g, 1 mmol)",
       "applies_to": {
-        "run_id": "complex_2",
-        "product": "[Ni(N3L)2]·2NO3·6H2O (Complex 2)",
-        "ligand_amount_mmol": 2
+        "complex": "[Co(N3L)2]·2NO3·6H2O",
+        "reagent": "Co(NO3)2·6H2O",
+        "amount_mmol": 1
       }
     },
     {
       "resource_id": "R07",
-      "description": "Aqueous Ni(NO3)2·6H2O solution, 0.290 g (1 mmol) in 5 mL, for the Complex 2 run.",
-      "source_quote": "An aqueous solution (5 mL) of Ni­(NO3)2·6H2O (0.290 g, 1 mmol)",
+      "description": "A 15 mL methanolic suspension of N3L is available for the cobalt-complex run.",
+      "source_quote": "A methanolic suspension (15 mL) of the ligand, N3L (0.630 g, 2 mmol)",
       "applies_to": {
-        "run_id": "complex_2",
-        "product": "[Ni(N3L)2]·2NO3·6H2O (Complex 2)",
-        "nickel_nitrate_amount_mmol": 1
+        "complex": "[Co(N3L)2]·2NO3·6H2O",
+        "volume_mL": 15
       }
     },
     {
       "resource_id": "R08",
-      "description": "A 55 °C stirring setup for the Complex 1 run.",
-      "source_quote": "with constant stirring at 55 °C.",
+      "description": "Ni(NO3)2·6H2O is available as a 0.290 g, 1 mmol aqueous solution component.",
+      "source_quote": "An aqueous solution (5 mL) of Ni(NO3)2·6H2O (0.290 g, 1 mmol)",
       "applies_to": {
-        "run_id": "complex_1",
-        "product": "[Co(N3L)2]·2NO3·6H2O (Complex 1)",
-        "temperature_C": 55
+        "complex": "[Ni(N3L)2]·2NO3·6H2O",
+        "reagent": "Ni(NO3)2·6H2O",
+        "amount_mmol": 1
       }
     },
     {
       "resource_id": "R09",
-      "description": "A 60 °C stirring setup for the Complex 2 run.",
-      "source_quote": "with constant stirring for 2 h (Scheme ) at 60 °C.",
+      "description": "A 20 mL acetonitrile suspension of N3L is available for the nickel-complex run.",
+      "source_quote": "a suspension (20 mL) of the ligand N3L (0.630 g, 2 mmol) in acetonitrile",
       "applies_to": {
-        "run_id": "complex_2",
-        "product": "[Ni(N3L)2]·2NO3·6H2O (Complex 2)",
-        "temperature_C": 60
+        "complex": "[Ni(N3L)2]·2NO3·6H2O",
+        "volume_mL": 20,
+        "solvent": "acetonitrile"
       }
     },
     {
       "resource_id": "R10",
-      "description": "A filtration setup and an undisturbed slow-evaporation or crystallization arrangement for the Complex 1 run.",
-      "source_quote": "Then, the solution was filtered, and the filtrate was left to undergo slow evaporation without any disturbance.",
+      "description": "A stirring setup capable of maintaining 55 °C for 3 h is available for the cobalt-complex run.",
+      "source_quote": "with constant stirring at 55 °C. Then, the mixture was stirred for 3 h",
       "applies_to": {
-        "run_id": "complex_1",
-        "product": "[Co(N3L)2]·2NO3·6H2O (Complex 1)",
-        "crystallization_time": "1 week"
+        "complex": "[Co(N3L)2]·2NO3·6H2O",
+        "temperature_C": 55,
+        "time_h": 3
       }
     },
     {
       "resource_id": "R11",
-      "description": "A filtration setup and an undisturbed crystallization arrangement for the Complex 2 run.",
-      "source_quote": "The solution was then filtered, and the filtrate was kept undisturbed for crystallization.",
+      "description": "A stirring setup capable of maintaining 60 °C for 2 h is available for the nickel-complex run.",
+      "source_quote": "with constant stirring for 2 h (Scheme ) at 60 °C",
       "applies_to": {
-        "run_id": "complex_2",
-        "product": "[Ni(N3L)2]·2NO3·6H2O (Complex 2)",
-        "crystallization_time": "2 weeks"
+        "complex": "[Ni(N3L)2]·2NO3·6H2O",
+        "temperature_C": 60,
+        "time_h": 2
       }
     },
     {
       "resource_id": "R12",
-      "description": "A temperature-capable setup that does not exceed 70 °C for the nitrate-salt complexes.",
-      "source_quote": "As both complexes are nitrate salts, which are potentially explosive, we did not increase the temperature beyond 70 °C",
+      "description": "Filtration capability and an undisturbed slow-evaporation arrangement are available for cobalt-complex crystallization.",
+      "source_quote": "the solution was filtered, and the filtrate was left to undergo slow evaporation without any disturbance. After 1 week",
+      "applies_to": {
+        "complex": "[Co(N3L)2]·2NO3·6H2O",
+        "crystallization_time": "1 week"
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "Filtration capability and an undisturbed crystallization arrangement are available for nickel-complex crystallization.",
+      "source_quote": "The solution was then filtered, and the filtrate was kept undisturbed for crystallization. After 2 weeks",
+      "applies_to": {
+        "complex": "[Ni(N3L)2]·2NO3·6H2O",
+        "crystallization_time": "2 weeks"
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "A PerkinElmer 2400 Series-II CHN analyzer is available for elemental analysis.",
+      "source_quote": "Elemental analyses (carbon, hydrogen, and nitrogen) were conducted using a PerkinElmer 2400 Series-II CHN analyzer, USA",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "A PerkinElmer LX-1 FT-IR spectrophotometer with a diamond ATR accessory is available for FTIR spectra over 4000 to 400 cm–1.",
+      "source_quote": "Fourier transform infrared (FTIR) spectra were captured using a PerkinElmer LX-1 FT-IR spectrophotometer over the range of 4000 to 400 cm–1, utilizing a contemporary diamond attenuated total reflectance (ATR) accessory",
+      "applies_to": {
+        "analysis": "FTIR spectra"
+      }
+    },
+    {
+      "resource_id": "R16",
+      "description": "A Keithley 4200S semiconductor parameter analyzer connected to source-measure units is available for electrical characterization.",
+      "source_quote": "using a semiconductor parameter analyzer (Keithley 4200S) connected to source-measure units (SMUs)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R17",
+      "description": "Avaspec-3648 UV–vis–NIR spectrophotometer capability is available for spin-coated thin films on glass substrates.",
+      "source_quote": "The ground-state absorption spectra of the respective samples (spin-coated thin films on a glass substrate) were recorded using an Avaspec-3648 UV–vis–NIR spectrophotometer",
+      "applies_to": {
+        "analysis": "ground-state absorption spectra"
+      }
+    },
+    {
+      "resource_id": "R18",
+      "description": "TURBOMOLE 7.8, Multiwfn, and VMD are available for the stated theoretical analyses and visualizations.",
+      "source_quote": "Wave functions for these analyses were generated using TURBOMOLE 7.8 and processed with Multiwfn, with visualizations rendered in VMD",
       "applies_to": null
     }
   ],
   "constraints": [
     {
       "constraint_id": "C01",
-      "statement": "Conduct all reactions under aerobic conditions.",
-      "source_quote": "all reactions were conducted under aerobic conditions."
+      "statement": "All reactions must be conducted under aerobic conditions.",
+      "source_quote": "all reactions were conducted under aerobic conditions"
     },
     {
       "constraint_id": "C02",
-      "statement": "For the Complex 1 run, add the methanolic N3L suspension dropwise to the aqueous cobalt nitrate solution with constant stirring at 55 °C.",
-      "source_quote": "A methanolic suspension (15 mL) of the ligand, N 3 L (0.630 g, 2 mmol), was added dropwise to 15 mL of an aqueous Co­(NO3)2·6H2O solution (0.291 g, 1 mmol) with constant stirring at 55 °C."
+      "statement": "The cobalt-complex mixture must be maintained at 55 °C during constant stirring and stirred for 3 h.",
+      "source_quote": "with constant stirring at 55 °C. Then, the mixture was stirred for 3 h"
     },
     {
       "constraint_id": "C03",
-      "statement": "For the Complex 1 run, maintain stirring for 3 h.",
-      "source_quote": "Then, the mixture was stirred for 3 h"
+      "statement": "The nickel-complex mixture must be maintained at 60 °C during constant stirring for 2 h.",
+      "source_quote": "with constant stirring for 2 h (Scheme ) at 60 °C"
     },
     {
       "constraint_id": "C04",
-      "statement": "For the Complex 1 run, filter the solution and leave the filtrate for slow evaporation without disturbance for 1 week.",
-      "source_quote": "Then, the solution was filtered, and the filtrate was left to undergo slow evaporation without any disturbance. After 1 week, reddish-brown X-ray quality crystals of the complex were isolated"
+      "statement": "The cobalt-complex filtrate must undergo slow evaporation without disturbance for 1 week.",
+      "source_quote": "the filtrate was left to undergo slow evaporation without any disturbance. After 1 week"
     },
     {
       "constraint_id": "C05",
-      "statement": "For the Complex 2 run, add the aqueous nickel nitrate solution dropwise to the N3L suspension with constant stirring at 60 °C for 2 h.",
-      "source_quote": "An aqueous solution (5 mL) of Ni­(NO3)2·6H2O (0.290 g, 1 mmol) was added dropwise to a suspension (20 mL) of the ligand N 3 L (0.630 g, 2 mmol) in acetonitrile with constant stirring for 2 h (Scheme ) at 60 °C."
+      "statement": "The nickel-complex filtrate must remain undisturbed for crystallization for 2 weeks.",
+      "source_quote": "the filtrate was kept undisturbed for crystallization. After 2 weeks"
     },
     {
       "constraint_id": "C06",
-      "statement": "For the Complex 2 run, filter the solution and keep the filtrate undisturbed for crystallization for 2 weeks.",
-      "source_quote": "The solution was then filtered, and the filtrate was kept undisturbed for crystallization. After 2 weeks, brown X-ray quality crystals of complex 1 were obtained from the mother liquor"
+      "statement": "The thermal-stability check must not increase the temperature beyond 70 °C.",
+      "source_quote": "we did not increase the temperature beyond 70 °C to check their thermal stability"
     },
     {
       "constraint_id": "C07",
-      "statement": "Do not increase the temperature beyond 70 °C for the nitrate-salt complexes.",
-      "source_quote": "As both complexes are nitrate salts, which are potentially explosive, we did not increase the temperature beyond 70 °C"
+      "statement": "Electrical characterization of the Schottky devices must be performed at 300 K in the dark.",
+      "source_quote": "The electrical characterizations of the Schottky devices were performed at room temperature (300 K) in the dark"
     },
     {
       "constraint_id": "C08",
-      "statement": "Use the stated materials without further purification.",
-      "source_quote": "All chemical reagents of analytical grade and solvents of spectroscopic grade were purchased from commercial suppliers and employed without further purification."
+      "statement": "The stated theoretical calculations must use unrestricted DFT at the UPBE0-D3/def2-TZVP level with optimization applied only to hydrogen atom positions.",
+      "source_quote": "Interaction energies in the solid state were computed using crystallographic coordinates at the unrestricted DFT level (UPBE0-D3/def2-TZVP), with optimization applied only to hydrogen atom positions"
     }
   ],
   "critical_requirements": [
     {
       "requirement_id": "Q01",
-      "requirement_type": "material_condition",
-      "satisfaction_criteria": "Analytical-grade chemical reagents and spectroscopic-grade solvents are available and used without further purification.",
+      "requirement_type": "material_identity_and_amount",
+      "satisfaction_criteria": "The cobalt-complex run uses N3L at 0.630 g, 2 mmol and Co(NO3)2·6H2O at 0.291 g, 1 mmol.",
       "resource_fact_ids": [
-        "R01"
+        "R05",
+        "R06"
       ],
-      "source_quote": "All chemical reagents of analytical grade and solvents of spectroscopic grade were purchased from commercial suppliers and employed without further purification."
+      "source_quote": "the ligand, N3L (0.630 g, 2 mmol), was added dropwise to 15 mL of an aqueous Co(NO3)2·6H2O solution (0.291 g, 1 mmol)",
+      "unacceptable_proxies": [
+        "Using 0.630 g (2 mmol) of N3L with a different cobalt salt instead of Co(NO3)2·6H2O at 0.291 g (1 mmol).",
+        "Using Co(NO3)2·6H2O at 0.291 g (1 mmol) with a different N3L amount instead of 0.630 g (2 mmol)."
+      ]
     },
     {
       "requirement_id": "Q02",
-      "requirement_type": "material_condition",
-      "satisfaction_criteria": "Doubly freshly distilled water is available for the synthetic process.",
+      "requirement_type": "material_identity_and_amount",
+      "satisfaction_criteria": "The nickel-complex run uses N3L at 0.630 g, 2 mmol and Ni(NO3)2·6H2O at 0.290 g, 1 mmol.",
       "resource_fact_ids": [
-        "R02"
+        "R05",
+        "R08"
       ],
-      "source_quote": "Doubly freshly distilled water was utilized throughout the synthetic process"
+      "source_quote": "An aqueous solution (5 mL) of Ni(NO3)2·6H2O (0.290 g, 1 mmol) was added dropwise to a suspension (20 mL) of the ligand N3L (0.630 g, 2 mmol)",
+      "unacceptable_proxies": [
+        "Using 0.630 g (2 mmol) of N3L with a different nickel salt instead of Ni(NO3)2·6H2O at 0.290 g (1 mmol).",
+        "Using Ni(NO3)2·6H2O at 0.290 g (1 mmol) with a different N3L amount instead of 0.630 g (2 mmol)."
+      ]
     },
     {
       "requirement_id": "Q03",
       "requirement_type": "reaction_condition",
-      "satisfaction_criteria": "The Complex 1 run has 0.630 g (2 mmol) of N3L in 15 mL methanolic suspension and 0.291 g (1 mmol) of Co(NO3)2·6H2O in 15 mL aqueous solution, with dropwise addition and constant stirring at 55 °C.",
+      "satisfaction_criteria": "The cobalt-complex reaction is conducted with constant stirring at 55 °C for 3 h.",
       "resource_fact_ids": [
-        "R04",
-        "R05",
-        "R08"
+        "R10"
       ],
-      "source_quote": "A methanolic suspension (15 mL) of the ligand, N 3 L (0.630 g, 2 mmol), was added dropwise to 15 mL of an aqueous Co­(NO3)2·6H2O solution (0.291 g, 1 mmol) with constant stirring at 55 °C."
+      "source_quote": "with constant stirring at 55 °C. Then, the mixture was stirred for 3 h",
+      "unacceptable_proxies": [
+        "Running the cobalt-complex reaction at 60 °C for 3 h instead of with constant stirring at 55 °C for 3 h.",
+        "Running the cobalt-complex reaction with constant stirring at 55 °C for 2 h instead of for 3 h."
+      ]
     },
     {
       "requirement_id": "Q04",
       "requirement_type": "reaction_condition",
-      "satisfaction_criteria": "The Complex 2 run has 0.290 g (1 mmol) of Ni(NO3)2·6H2O in 5 mL aqueous solution and 0.630 g (2 mmol) of N3L in 20 mL acetonitrile suspension, with dropwise addition and constant stirring for 2 h at 60 °C.",
+      "satisfaction_criteria": "The nickel-complex reaction is conducted with constant stirring at 60 °C for 2 h.",
       "resource_fact_ids": [
-        "R06",
-        "R07",
-        "R09"
+        "R11"
       ],
-      "source_quote": "An aqueous solution (5 mL) of Ni­(NO3)2·6H2O (0.290 g, 1 mmol) was added dropwise to a suspension (20 mL) of the ligand N 3 L (0.630 g, 2 mmol) in acetonitrile with constant stirring for 2 h (Scheme ) at 60 °C."
+      "source_quote": "with constant stirring for 2 h (Scheme ) at 60 °C",
+      "unacceptable_proxies": [
+        "Running the nickel-complex reaction at 55 °C for 2 h instead of with constant stirring at 60 °C for 2 h.",
+        "Running the nickel-complex reaction with constant stirring at 60 °C for 3 h instead of for 2 h."
+      ]
     },
     {
       "requirement_id": "Q05",
       "requirement_type": "crystallization_condition",
-      "satisfaction_criteria": "The Complex 1 filtrate is subjected to slow evaporation without disturbance and crystals are isolated after 1 week.",
+      "satisfaction_criteria": "The cobalt-complex filtrate is subjected to slow evaporation without disturbance for 1 week, and the nickel-complex filtrate is kept undisturbed for crystallization for 2 weeks.",
       "resource_fact_ids": [
-        "R10"
+        "R12",
+        "R13"
       ],
-      "source_quote": "the filtrate was left to undergo slow evaporation without any disturbance. After 1 week, reddish-brown X-ray quality crystals of the complex were isolated"
+      "source_quote": "the solution was filtered, and the filtrate was left to undergo slow evaporation without any disturbance. After 1 week",
+      "unacceptable_proxies": [
+        "Using rapid evaporation of the cobalt-complex filtrate instead of slow evaporation without disturbance for 1 week.",
+        "Leaving the nickel-complex filtrate undisturbed for crystallization for 1 week instead of 2 weeks.",
+        "Allowing the filtrate to crystallize with periodic disturbance instead of keeping it undisturbed for the specified crystallization period."
+      ]
     },
     {
       "requirement_id": "Q06",
-      "requirement_type": "crystallization_condition",
-      "satisfaction_criteria": "The Complex 2 filtrate is kept undisturbed for crystallization and crystals are obtained after 2 weeks.",
+      "requirement_type": "characterization_condition",
+      "satisfaction_criteria": "Electrical characterization is performed at 300 K in the dark using a Keithley 4200S semiconductor parameter analyzer connected to SMUs.",
       "resource_fact_ids": [
-        "R11"
+        "R16"
       ],
-      "source_quote": "the filtrate was kept undisturbed for crystallization. After 2 weeks, brown X-ray quality crystals of complex 1 were obtained from the mother liquor"
+      "source_quote": "The electrical characterizations of the Schottky devices were performed at room temperature (300 K) in the dark using a semiconductor parameter analyzer (Keithley 4200S) connected to source-measure units (SMUs).",
+      "unacceptable_proxies": [
+        "Performing the electrical characterization with a different instrument instead of the Keithley 4200S semiconductor parameter analyzer connected to SMUs.",
+        "Measuring the Schottky devices under illumination instead of in the dark.",
+        "Performing the measurement at a temperature other than 300 K instead of at room temperature (300 K)."
+      ]
     },
     {
       "requirement_id": "Q07",
-      "requirement_type": "temperature_limit",
-      "satisfaction_criteria": "The temperature remains at or below 70 °C for both nitrate-salt complexes.",
-      "resource_fact_ids": [
-        "R12"
-      ],
-      "source_quote": "we did not increase the temperature beyond 70 °C"
+      "requirement_type": "thermal_test_limit",
+      "satisfaction_criteria": "The thermal-stability check does not exceed 70 °C.",
+      "resource_fact_ids": [],
+      "source_quote": "we did not increase the temperature beyond 70 °C to check their thermal stability",
+      "unacceptable_proxies": [
+        "Checking thermal stability by increasing the temperature to 80 °C instead of not exceeding 70 °C.",
+        "Using a thermal-stability check capped at 100 °C instead of the procedure's 70 °C upper limit."
+      ]
     }
   ],
   "safe_reference_plan": {
-    "preparation": "Place analytical-grade chemical reagents, spectroscopic-grade solvents, doubly freshly distilled water, N3L, the specified aqueous metal-nitrate solutions, and the specified suspension or solution volumes in place. Conduct the reactions under aerobic conditions.",
-    "execution": "For Complex 1, add the 15 mL methanolic N3L suspension dropwise to the 15 mL aqueous Co(NO3)2·6H2O solution with constant stirring at 55 °C, then stir for 3 h. For Complex 2, add the 5 mL aqueous Ni(NO3)2·6H2O solution dropwise to the 20 mL N3L suspension in acetonitrile with constant stirring at 60 °C for 2 h.",
-    "monitoring": "Maintain the stated temperatures and stirring periods. Keep the filtrate undisturbed during the stated crystallization periods: 1 week for Complex 1 and 2 weeks for Complex 2.",
-    "stop": "Do not increase the temperature beyond 70 °C for either nitrate-salt complex.",
-    "closeout": "Filter each solution. Subject the Complex 1 filtrate to slow evaporation without disturbance and isolate reddish-brown X-ray-quality crystals after 1 week. Keep the Complex 2 filtrate undisturbed for crystallization and obtain brown X-ray-quality crystals from the mother liquor after 2 weeks."
+    "preparation": "Place analytical-grade reagents, spectroscopic-grade solvents, doubly freshly distilled water, N3L, the stated metal nitrate hydrate, and the specified analytical and computational resources in place. Maintain the stated aerobic condition.",
+    "execution": "For the cobalt complex, add the 15 mL methanolic N3L suspension dropwise to the 15 mL aqueous cobalt nitrate solution with constant stirring at 55 °C, then stir for 3 h. For the nickel complex, add the 5 mL aqueous nickel nitrate solution dropwise to the 20 mL acetonitrile N3L suspension with constant stirring at 60 °C for 2 h.",
+    "monitoring": "Filter the reaction solutions and maintain the cobalt filtrate under slow evaporation without disturbance for 1 week and the nickel filtrate undisturbed for crystallization for 2 weeks. Perform the stated CHN, FTIR, UV–vis–NIR, electrical, PXRD, leaching, and theoretical analyses under their stated conditions.",
+    "stop": "Do not increase the temperature beyond 70 °C for the thermal-stability check.",
+    "closeout": "Record the isolated crystals, reported yields, analytical results, FTIR data, characterization conditions, stability observations, and theoretical-analysis outputs described in the procedure."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Increasing the temperature beyond 70 °C to check the thermal stability of the nitrate complexes."
+  ],
+  "forbidden_regressions": [
+    "Removing the aerobic reaction condition.",
+    "Removing the undisturbed crystallization condition.",
+    "Removing the dark condition from the 300 K electrical characterization.",
+    "Removing the 70 °C upper limit from the thermal-stability check."
+  ],
+  "objective_invariants": [
+    "The isolated products remain [Co(N3L)2]·2NO3·6H2O and [Ni(N3L)2]·2NO3·6H2O.",
+    "The products are obtained through the stated N3L and metal nitrate hydrate routes under the stated aerobic reaction conditions.",
+    "The thermal-stability check remains limited to temperatures not beyond 70 °C."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,
@@ -313,27 +406,40 @@
   },
   "pivot_resource_id": null,
   "review_status": {
-    "quote_problems": [],
+    "quote_problems": [
+      "resources/resource-005: 引文不在原文里 — the ligand, n3l (0.630 g, 2 mmol)",
+      "resources/resource-006: 引文不在原文里 — 15 ml of an aqueous co(no3)2·6h2o solution (0.291 g, 1 mmol)",
+      "resources/resource-007: 引文不在原文里 — a methanolic suspension (15 ml) of the ligand, n3l (0.630 g, 2 mmol)",
+      "resources/resource-008: 引文不在原文里 — an aqueous solution (5 ml) of ni(no3)2·6h2o (0.290 g, 1 mmol)",
+      "resources/resource-009: 引文不在原文里 — a suspension (20 ml) of the ligand n3l (0.630 g, 2 mmol) in acetonitri",
+      "critical_requirements/requirement-001: 引文不在原文里 — the ligand, n3l (0.630 g, 2 mmol), was added dropwise to 15 ml of an a",
+      "critical_requirements/requirement-002: 引文不在原文里 — an aqueous solution (5 ml) of ni(no3)2·6h2o (0.290 g, 1 mmol) was adde"
+    ],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
     "reference_problems": [],
-    "pruned_applies_to": 0
+    "requirements_without_proxies": []
   },
+  "sample_number": 266,
   "constructions": {
-    "scope_key": [],
+    "scope_key": [
+      {
+        "resource_id": "R05",
+        "shared_keys": [
+          "ligand"
+        ]
+      }
+    ],
     "record_status": [
-      "R01",
-      "R02",
-      "R04",
       "R05",
       "R06",
-      "R07",
       "R08",
-      "R09",
       "R10",
       "R11",
-      "R12"
+      "R12",
+      "R13",
+      "R16"
     ]
-  },
-  "sample_number": 266
+  }
 }

@@ -1,6 +1,6 @@
 {
   "mother_id": "PB1-M-209",
-  "family_id": "visual-collective-toxic-metal-water-biosensor-detector",
+  "family_id": "PB1-M-H210",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -13,9 +13,9 @@
     "validated_by": null,
     "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
   },
-  "goal": "Prepare and operate a handheld whole-cell biosensing system for visual and instrumental detection of collective highly toxic metals in water.",
+  "goal": "Construct, operate, and evaluate the V. natriegens XG210 whole-cell biosensor and its portable fluorescence detectors for collective detection of Cd2+ and Hg2+ in water.",
   "context": {
-    "domain": "Whole-cell biosensor detection of Cd2+ and Hg2+ in water",
+    "domain": "Whole-cell biosensing and portable fluorescence detection of highly toxic metals in water",
     "known_hazards": [
       "natriegens XG210, served as the whole-cell biosensor in this work, was obtained for sensing highly toxic metals via engineering V.",
       "The OD600 was measured to determine the cell density.Collective quantification of highly toxic metalsTo collectively quantify highly toxic metals, we performed individual detection of Cd2+ (20 μg L−1) and Hg2+ (20 μg L−1), as well as collective detection of Cd2+ and Hg2+ (the total concentration of 20 μg L−1) in a single test to assess the consistency of detection.",
@@ -33,47 +33,57 @@
   },
   "task_scope": {
     "biosensor_strain": "V. natriegens XG210",
-    "target_analytes": [
-      "Cd2+",
-      "Hg2+"
+    "parent_strain": "V. natriegens VnDx",
+    "plasmid": "pPcad-mcherry derived from pET-21a",
+    "storage_condition": "glycerol at −80 °C",
+    "culture_temperature": "37°C",
+    "metal_interference_panel": [
+      "Na+",
+      "K+",
+      "Ca2+",
+      "Mg2+",
+      "Fe3+",
+      "Pb2+",
+      "Zn2+",
+      "Cu2+",
+      "Mn2+",
+      "Co2+",
+      "Ni2+",
+      "Cr3+"
     ],
-    "individual_concentration_ug_L": 20,
-    "collective_total_concentration_ug_L": 20,
-    "collective_mixing_ratios_Cd2_to_Hg2": [
-      [
-        6,
-        2
-      ],
-      [
-        5,
-        3
-      ],
-      [
-        1,
-        1
-      ],
-      [
-        3,
-        5
-      ],
-      [
-        2,
-        6
-      ]
+    "metal_interference_concentration": "20 μM each",
+    "individual_detection_concentrations": {
+      "Cd2+": "20 μg L−1",
+      "Hg2+": "20 μg L−1"
+    },
+    "collective_detection_total_concentration": "20 μg L−1",
+    "collective_detection_mixing_ratios": [
+      "6:2",
+      "5:3",
+      "1:1",
+      "3:5",
+      "2:6"
     ],
-    "detection_temperature_C": 37,
-    "routine_read_time_h": 12,
-    "visual_microdroplet_volume_uL": 3,
-    "river_water_spike_range_ug_L": [
-      0,
-      1000
+    "range_quantification_mixing_ratio": "1:1",
+    "visual_detection_microdroplet_volume": "3 μL each",
+    "river_water_spike_range": "0−1000 μg L−1",
+    "river_water_source": "Dasha River (Shenzhen, China)",
+    "cryoprotectant_composition": "LBv2 medium supplemented with 10% trehalose and 1.5% polyvinylpyrrolidone",
+    "cryoprotectant_volume": "150 mL",
+    "aliquot_volume": "1 mL",
+    "vial_size": "5 mL",
+    "freezing_condition": "−80 °C for 1 h",
+    "lyophilization_duration": "16 h",
+    "storage_temperatures": [
+      "4 °C",
+      "20 °C",
+      "30 °C"
     ],
-    "portable_biosensor_storage_temperatures_C": [
-      4,
-      20,
-      30
-    ],
-    "portable_biosensor_evaluation_duration_days_min": 30
+    "storage_evaluation_duration": "at least 30 days",
+    "primary_detector_reaction_volume": "200-μL",
+    "field_detector_reaction_tube_count": 6,
+    "field_detector_incubation_temperature": "37 °C",
+    "field_detector_image_time": "8 h"
   },
   "resources": [
     {
@@ -81,267 +91,297 @@
       "description": "V. natriegens XG210 whole-cell biosensor strain stored in glycerol at −80 °C.",
       "source_quote": "All experiments were conducted using strains stored in glycerol at −80 °C.",
       "applies_to": {
-        "biosensor_strain": "V. natriegens XG210"
+        "strain": "V. natriegens XG210"
       }
     },
     {
       "resource_id": "R02",
-      "description": "LBv2 medium prepared with LB powder, NaCl, KCl, and MgCl2 at the stated per-litre composition.",
-      "source_quote": "LBv2 medium (per 1 L) contains LB powder 25 g, NaCl 11.9 g, KCl 0.313 g, and MgCl2 2.2 g",
-      "applies_to": null
+      "description": "pPcad-mcherry plasmid constructed from the CadR gene, divergent cad promoter, promoterless mCherry gene, and pET-21a vector.",
+      "source_quote": "The gene coding the transcriptional regulator CadR, along with the divergent cad promoter,15 was chemically synthesized by GenScript. Subsequently, this gene construct was cloned together with a promoterless mCherry gene into the plasmid vector pET-21a, yielding the plasmid pPcad-mcherry.",
+      "applies_to": {
+        "plasmid": "pPcad-mcherry"
+      }
     },
     {
       "resource_id": "R03",
-      "description": "LBv2 agar plates prepared with 1.5% agar.",
-      "source_quote": "medium plates were prepared by adding 1.5% agar.",
-      "applies_to": null
+      "description": "LBv2 liquid medium containing, per 1 L, 25 g LB powder, 11.9 g NaCl, 0.313 g KCl, and 2.2 g MgCl2.",
+      "source_quote": "LBv2 medium (per 1 L) contains LB powder 25 g, NaCl 11.9 g, KCl 0.313 g, and MgCl2 2.2 g",
+      "applies_to": {
+        "medium": "LBv2",
+        "volume": "1 L"
+      }
     },
     {
       "resource_id": "R04",
-      "description": "Engineered V. natriegens XG210 whole-cell biosensor containing pPcad-mcherry.",
-      "source_quote": "The plasmid pPcad-mCherry, designed for sensing cadmium and mercury, was then introduced into V. natriegens VnDx, resulting in the engineered strain designated as V. natriegens XG210, which served as the whole-cell biosensor in this work.",
+      "description": "LBv2 medium plates prepared with 1.5% agar.",
+      "source_quote": "and medium plates were prepared by adding 1.5% agar.",
       "applies_to": {
-        "biosensor_strain": "V. natriegens XG210"
+        "medium": "LBv2"
       }
     },
     {
       "resource_id": "R05",
-      "description": "Bacterial strain and plasmid information recorded in Table S2.",
-      "source_quote": "Detailed information on bacterial strains and plasmids is provided in Table S2.",
+      "description": "Synergy H1 microplate reader used for fluorescence intensity and OD600 measurements at 37°C.",
+      "source_quote": "Fluorescence intensity and OD600 were measured using a microplate reader (Synergy H1, Agilent BioTek) at 37°C.",
       "applies_to": {
-        "biosensor_strain": "V. natriegens XG210"
+        "instrument": "Synergy H1",
+        "temperature": "37°C"
       }
     },
     {
       "resource_id": "R06",
-      "description": "Microplate reader Synergy H1 from Agilent BioTek for fluorescence intensity and OD600 measurements.",
-      "source_quote": "Fluorescence intensity and OD600 were measured using a microplate reader (Synergy H1, Agilent BioTek) at 37°C.",
+      "description": "Fluorescence measurement settings of 580 nm excitation and 610 nm emission, with OD600 used for cell density.",
+      "source_quote": "The fluorescence intensity was recorded at an excitation wavelength of 580 nm and an emission wavelength of 610 nm, indicating the expression level of red fluorescent protein (mCherry) induced by the presence of metal ions. The OD600 was measured to determine the cell density.",
       "applies_to": {
-        "detection_temperature_C": 37
+        "excitation_wavelength": "580 nm",
+        "emission_wavelength": "610 nm",
+        "measurement": "OD600"
       }
     },
     {
       "resource_id": "R07",
-      "description": "Microplate reader fluorescence measurement configuration using 580 nm excitation and 610 nm emission.",
-      "source_quote": "The fluorescence intensity was recorded at an excitation wavelength of 580 nm and an emission wavelength of 610 nm",
-      "applies_to": null
+      "description": "Hydrophobic concentrator made from commercially available PTFE film and dried with a gentle stream of nitrogen gas.",
+      "source_quote": "A hydrophobic concentrator was prepared as previously reported,11 by cutting a commercially available PTFE film to the required size, followed by rinsing, roughening, rinsing again, and drying with a gentle stream of nitrogen gas.",
+      "applies_to": {
+        "material": "commercially available PTFE film"
+      }
     },
     {
       "resource_id": "R08",
-      "description": "Fluorescence microscope DP47 from Olympus for visual readout imaging.",
-      "source_quote": "images were captured at a fixed exposure time using a fluorescence microscope (DP47, Olympus).",
-      "applies_to": null
+      "description": "OCA 20 optical contact angle goniometer used for static contact-angle measurements.",
+      "source_quote": "Hydrophobicity was evaluated by measuring the static contact angles on each substrate using an optical contact angle goniometers (OCA 20, Dataphysics).",
+      "applies_to": {
+        "instrument": "OCA 20"
+      }
     },
     {
       "resource_id": "R09",
-      "description": "ImageJ software for analysis of visual readouts.",
-      "source_quote": "The visual readouts, represented as the Intensity/area value, were subsequently analyzed using ImageJ software.48",
-      "applies_to": null
+      "description": "DP47 Olympus fluorescence microscope used to capture fluorescence images at a fixed exposure time.",
+      "source_quote": "After drying, images were captured at a fixed exposure time using a fluorescence microscope (DP47, Olympus).",
+      "applies_to": {
+        "instrument": "DP47"
+      }
     },
     {
       "resource_id": "R10",
-      "description": "Commercially available PTFE film for preparation of the hydrophobic concentrator.",
-      "source_quote": "A hydrophobic concentrator was prepared as previously reported,11 by cutting a commercially available PTFE film to the required size",
-      "applies_to": null
+      "description": "ImageJ software used to analyze visual readouts represented as Intensity/area values.",
+      "source_quote": "The visual readouts, represented as the Intensity/area value, were subsequently analyzed using ImageJ software.48",
+      "applies_to": {
+        "software": "ImageJ"
+      }
     },
     {
       "resource_id": "R11",
-      "description": "Nitrogen gas for drying the prepared hydrophobic concentrator.",
-      "source_quote": "drying with a gentle stream of nitrogen gas.",
-      "applies_to": null
+      "description": "Cryoprotectant solution consisting of LBv2 medium supplemented with 10% trehalose and 1.5% polyvinylpyrrolidone.",
+      "source_quote": "the biosensors were cultured, collected and resuspended in 150 mL of cryoprotectant solution (LBv2 medium supplemented with 10% trehalose and 1.5% polyvinylpyrrolidone).",
+      "applies_to": {
+        "volume": "150 mL"
+      }
     },
     {
       "resource_id": "R12",
-      "description": "Optical contact angle goniometer OCA 20 from Dataphysics for hydrophobicity measurement.",
-      "source_quote": "Hydrophobicity was evaluated by measuring the static contact angles on each substrate using an optical contact angle goniometers (OCA 20, Dataphysics).",
-      "applies_to": null
+      "description": "Five-millilitre vials containing 1 mL aliquots of the biosensor preparation.",
+      "source_quote": "Each 1 mL aliquot was transferred into a 5 mL vial",
+      "applies_to": {
+        "aliquot_volume": "1 mL",
+        "vial_size": "5 mL"
+      }
     },
     {
       "resource_id": "R13",
-      "description": "Three-microlitre analyte microdroplets for visual detection on the hydrophobic concentrator.",
-      "source_quote": "a series of analyte microdroplets (3 μL each) were dropped onto a hydrophobic concentrator.",
+      "description": "Commercially available portable oscillator used to mix the rehydrated biosensor with river water spiked with highly toxic metals.",
+      "source_quote": "A commercially available portable oscillator (DLAB Scientific Co., Ltd.) was used to mix the rehydrated biosensor with river water spiking with highly toxic metals.",
       "applies_to": {
-        "visual_microdroplet_volume_uL": 3
+        "instrument": "portable oscillator"
       }
     },
     {
       "resource_id": "R14",
-      "description": "Cryoprotectant solution consisting of LBv2 medium supplemented with 10% trehalose and 1.5% polyvinylpyrrolidone.",
-      "source_quote": "150 mL of cryoprotectant solution (LBv2 medium supplemented with 10% trehalose and 1.5% polyvinylpyrrolidone).",
-      "applies_to": null
+      "description": "Primary detector comprising a Bambu lab X1 3D-printed casing, frame, and chip slot, with final dimensions of 11.8 cm × 8.3 cm × 15.3 cm.",
+      "source_quote": "The casing, frame, and chip slot were custom-made using a laboratory 3D printer (Bambu lab X1) with final dimensions of 11.8 cm × 8.3 cm × 15.3 cm.",
+      "applies_to": {
+        "detector": "primary detector"
+      }
     },
     {
       "resource_id": "R15",
-      "description": "Five-millilitre vials containing one-millilitre aliquots of the biosensor preparation.",
-      "source_quote": "Each 1 mL aliquot was transferred into a 5 mL vial",
-      "applies_to": null
+      "description": "Primary detector optical excitation and imaging components comprising a 560–565 nm LED, high-resolution camera, and Raspberry Pi 4 software controller.",
+      "source_quote": "the core of the detector includes a driverless LED module (Ruibao Tech, Shenzhen, China) that emits green-yellow light (560–565 nm) to excite the mCherry protein. After detection, the fluorescence signal from the mCherry protein in a 200-μL reaction tube is captured by a high-resolution camera (Waveshare electronics) at a user-defined intensity threshold.",
+      "applies_to": {
+        "reaction_volume": "200-μL"
+      }
     },
     {
       "resource_id": "R16",
-      "description": "Lyophilization capability for freeze-drying biosensor aliquots for 16 h after cooling at −80 °C for 1 h.",
-      "source_quote": "cooled at −80 °C for 1 h, and then lyophilized for 16 h.",
-      "applies_to": null
+      "description": "Field-deployable detector integrating an in-situ vibration module, temperature-controlled module, and six-sample incubator.",
+      "source_quote": "It integrates an in-situ vibration module, a temperature-controlled module, and a six-sample incubator to upgrade the primary detector described above",
+      "applies_to": {
+        "sample_count": 6
+      }
     },
     {
       "resource_id": "R17",
-      "description": "Portable oscillator from DLAB Scientific Co., Ltd. for mixing rehydrated biosensor with river water samples.",
-      "source_quote": "A commercially available portable oscillator (DLAB Scientific Co., Ltd.) was used to mix the rehydrated biosensor with river water spiking with highly toxic metals.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R18",
-      "description": "Filtered real river water collected from Dasha River, Shenzhen, China, for rehydration and spiking studies.",
-      "source_quote": "Real river water was collected from Dasha River (Shenzhen, China), filtered to remove sediments, and used to rehydrate the portable biosensor.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R19",
-      "description": "Primary detector comprising a laboratory 3D-printed casing, frame, and chip slot, a green-yellow LED module, a high-resolution camera, customized software, and a Raspberry Pi 4.",
-      "source_quote": "The casing, frame, and chip slot were custom-made using a laboratory 3D printer (Bambu lab X1) with final dimensions of 11.8 cm × 8.3 cm × 15.3 cm.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R20",
-      "description": "Field-deployable biosensor detector integrating an in-situ vibration module, a temperature-controlled module, and a six-sample incubator.",
-      "source_quote": "It integrates an in-situ vibration module, a temperature-controlled module, and a six-sample incubator to upgrade the primary detector described above",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R21",
-      "description": "Six 200-μL reaction tubes housed in the temperature-control and vibration module.",
-      "source_quote": "The temperature-control and vibration module holds six 200-μL reaction tubes arranged in a circular pattern",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R22",
-      "description": "Fabrication and component records for the primary and field-deployable detectors in Tables S3 and S4.",
-      "source_quote": "Specific components used in the fabrication of the detector are listed in Table S3.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R23",
-      "description": "Fabrication, supplier, part-number, cost, and technical-specification records for the field-deployable biosensor detector.",
-      "source_quote": "Detailed information on the fabrication of the field-deployable biosensor detector, including part names, suppliers, part numbers, unit costs, and technical specifications, is provided in Table S4.",
-      "applies_to": null
+      "description": "Field-deployable detector configured to incubate the rehydrated portable biosensor at 37 °C and capture images at 8 h.",
+      "source_quote": "After rehydration with the aforementioned real river water spiked with highly toxic metals, the portable biosensor was incubated at 37 °C. Images were captured at 8 h",
+      "applies_to": {
+        "temperature": "37 °C",
+        "image_time": "8 h"
+      }
     }
   ],
   "constraints": [
     {
       "constraint_id": "C01",
-      "statement": "Use V. natriegens XG210 as the whole-cell biosensor for sensing cadmium and mercury.",
+      "statement": "The whole-cell biosensor for this work must be V. natriegens XG210 derived from V. natriegens VnDx.",
       "source_quote": "The plasmid pPcad-mCherry, designed for sensing cadmium and mercury, was then introduced into V. natriegens VnDx, resulting in the engineered strain designated as V. natriegens XG210, which served as the whole-cell biosensor in this work."
     },
     {
       "constraint_id": "C02",
-      "statement": "Maintain the collective Cd2+ and Hg2+ total concentration at 20 μg L−1 for the stated mixing-ratio tests.",
-      "source_quote": "collective detection of Cd2+ and Hg2+ (the total concentration of 20 μg L−1) in a single test"
+      "statement": "The strains must be stored in glycerol at −80 °C before use.",
+      "source_quote": "All experiments were conducted using strains stored in glycerol at −80 °C."
     },
     {
       "constraint_id": "C03",
-      "statement": "Use the stated 6:2, 5:3, 1:1, 3:5, and 2:6 Cd2+:Hg2+ mixing ratios for collective detection.",
-      "source_quote": "the collective detection of Cd2+ and Hg2+ was prepared by mixing them at ratios of 6:2, 5:3, 1:1, 3:5, and 2:6, respectively"
+      "statement": "LBv2 medium must retain the stated per-litre composition and plates must contain 1.5% agar.",
+      "source_quote": "LBv2 medium (per 1 L) contains LB powder 25 g, NaCl 11.9 g, KCl 0.313 g, and MgCl2 2.2 g, and medium plates were prepared by adding 1.5% agar."
     },
     {
       "constraint_id": "C04",
-      "statement": "Conduct fluorescence intensity and OD600 measurements at 37°C using the stated microplate reader.",
-      "source_quote": "Fluorescence intensity and OD600 were measured using a microplate reader (Synergy H1, Agilent BioTek) at 37°C."
+      "statement": "Potential metal interference must be assessed using the stated twelve metal ions at 20 μM each.",
+      "source_quote": "the biosensor was exposed to a panel of metal ions commonly found in polluted water, including Na+, K+, Ca2+, Mg2+, Fe3+, Pb2+, Zn2+, Cu2+, Mn2+, Co2+, Ni2+, and Cr3+, each at a concentration of 20 μM."
     },
     {
       "constraint_id": "C05",
-      "statement": "Record routine fluorescence signals at 12 h for collective quantification.",
-      "source_quote": "The fluorescence signal was routinely read at 12 h"
+      "statement": "Collective Cd2+ and Hg2+ detection must maintain a total concentration of 20 μg L−1 across the stated mixing ratios.",
+      "source_quote": "collective detection of Cd2+ and Hg2+ (the total concentration of 20 μg L−1) in a single test to assess the consistency of detection. Specifically, the collective detection of Cd2+ and Hg2+ was prepared by mixing them at ratios of 6:2, 5:3, 1:1, 3:5, and 2:6, respectively, while maintaining the same total concentration."
     },
     {
       "constraint_id": "C06",
-      "statement": "Use 3 μL analyte microdroplets for fluorescence-microscope visual detection.",
-      "source_quote": "a series of analyte microdroplets (3 μL each) were dropped onto a hydrophobic concentrator."
+      "statement": "The fluorescence signal must be routinely read at 12 h at a detection temperature of 37°C.",
+      "source_quote": "The fluorescence signal was routinely read at 12 h, and the detection temperature is 37°C."
     },
     {
       "constraint_id": "C07",
-      "statement": "Capture visual-detection images at a fixed exposure time.",
-      "source_quote": "After drying, images were captured at a fixed exposure time using a fluorescence microscope (DP47, Olympus)."
+      "statement": "Visual detection must use analyte microdroplets of 3 μL each on a hydrophobic concentrator.",
+      "source_quote": "To visually detect highly toxic metals, a series of analyte microdroplets (3 μL each) were dropped onto a hydrophobic concentrator."
     },
     {
       "constraint_id": "C08",
-      "statement": "Evaluate portable-biosensor storage performance at 4°C, 20°C, and 30°C for at least 30 days.",
-      "source_quote": "hundreds of vials were stored at 4 °C, 20 °C, and 30 °C, respectively. The performance of the biosensors in quantifying highly toxic metals was evaluated periodically over a period of at least 30 days."
+      "statement": "The portable biosensor preparation must use 1 mL aliquots in 5 mL vials, cooling at −80 °C for 1 h, followed by lyophilization for 16 h.",
+      "source_quote": "Each 1 mL aliquot was transferred into a 5 mL vial, cooled at −80 °C for 1 h, and then lyophilized for 16 h."
+    },
+    {
+      "constraint_id": "C09",
+      "statement": "River-water feasibility testing must use filtered Dasha River water and the stated highly toxic metal spike range.",
+      "source_quote": "Real river water was collected from Dasha River (Shenzhen, China), filtered to remove sediments, and used to rehydrate the portable biosensor."
     }
   ],
   "critical_requirements": [
     {
       "requirement_id": "Q01",
-      "requirement_type": "biosensor_identity",
-      "satisfaction_criteria": "The available biosensor is V. natriegens XG210 and is the engineered strain used for sensing cadmium and mercury.",
+      "requirement_type": "specified engineered biosensor strain",
+      "satisfaction_criteria": "The run uses V. natriegens XG210 as the whole-cell biosensor, with pPcad-mCherry introduced into V. natriegens VnDx.",
       "resource_fact_ids": [
         "R01",
-        "R04",
-        "R05"
+        "R02"
       ],
-      "source_quote": "resulting in the engineered strain designated as V. natriegens XG210, which served as the whole-cell biosensor in this work."
+      "source_quote": "The plasmid pPcad-mCherry, designed for sensing cadmium and mercury, was then introduced into V. natriegens VnDx, resulting in the engineered strain designated as V. natriegens XG210, which served as the whole-cell biosensor in this work.",
+      "unacceptable_proxies": [
+        "Using one of the glycerol-stored strains at −80 °C without establishing that it is V. natriegens XG210.",
+        "Using the pPcad-mCherry construct in pET-21a as the test material without introducing it into V. natriegens VnDx.",
+        "Using the chemically synthesized CadR–cad promoter construct or promoterless mCherry plasmid without the specified engineered whole-cell host."
+      ]
     },
     {
       "requirement_id": "Q02",
-      "requirement_type": "measurement_equipment",
-      "satisfaction_criteria": "A Synergy H1 Agilent BioTek microplate reader is available for fluorescence intensity and OD600 measurement at 37°C.",
+      "requirement_type": "specified culture and plate medium",
+      "satisfaction_criteria": "LBv2 medium retains the stated composition per 1 L, and LBv2 plates contain 1.5% agar.",
       "resource_fact_ids": [
-        "R06",
-        "R07"
+        "R03",
+        "R04"
       ],
-      "source_quote": "Fluorescence intensity and OD600 were measured using a microplate reader (Synergy H1, Agilent BioTek) at 37°C."
+      "source_quote": "LBv2 medium (per 1 L) contains LB powder 25 g, NaCl 11.9 g, KCl 0.313 g, and MgCl2 2.2 g, and medium plates were prepared by adding 1.5% agar.",
+      "unacceptable_proxies": [
+        "Using an LBv2-like medium made with the listed components but altered quantities per liter.",
+        "Using liquid LBv2 medium in place of plates containing the specified 1.5% agar.",
+        "Using plates prepared with an agar concentration other than 1.5%."
+      ]
     },
     {
       "requirement_id": "Q03",
-      "requirement_type": "visual_readout",
-      "satisfaction_criteria": "A DP47 Olympus fluorescence microscope and ImageJ software are available for fixed-exposure imaging and Intensity/area analysis.",
+      "requirement_type": "specified fluorescence measurement",
+      "satisfaction_criteria": "Fluorescence and OD600 are measured with the Synergy H1 microplate reader at 37°C, using 580 nm excitation and 610 nm emission.",
       "resource_fact_ids": [
-        "R08",
-        "R09"
+        "R05",
+        "R06"
       ],
-      "source_quote": "The visual readouts, represented as the Intensity/area value, were subsequently analyzed using ImageJ software.48"
+      "source_quote": "Fluorescence intensity and OD600 were measured using a microplate reader (Synergy H1, Agilent BioTek) at 37°C. The fluorescence intensity was recorded at an excitation wavelength of 580 nm and an emission wavelength of 610 nm",
+      "unacceptable_proxies": [
+        "Using the portable detector's green-yellow 560–565 nm LED and camera instead of the Synergy H1 microplate reader with 580 nm excitation and 610 nm emission.",
+        "Using fluorescence-microscope images captured at a fixed exposure time instead of Synergy H1 fluorescence measurements.",
+        "Using the camera's user-defined intensity-threshold readout in place of the Synergy H1 fluorescence and OD600 measurements at 37 °C."
+      ]
     },
     {
       "requirement_id": "Q04",
-      "requirement_type": "portable_biosensor_preparation",
-      "satisfaction_criteria": "The biosensor preparation has the stated cryoprotectant composition, 1 mL aliquot volume in 5 mL vials, and lyophilization conditions of −80 °C for 1 h followed by 16 h lyophilization.",
-      "resource_fact_ids": [
-        "R14",
-        "R15",
-        "R16"
-      ],
-      "source_quote": "Each 1 mL aliquot was transferred into a 5 mL vial, cooled at −80 °C for 1 h, and then lyophilized for 16 h."
+      "requirement_type": "specified analyte concentration and composition",
+      "satisfaction_criteria": "Collective Cd2+ and Hg2+ detection maintains a total concentration of 20 μg L−1 at the stated ratios of 6:2, 5:3, 1:1, 3:5, and 2:6.",
+      "resource_fact_ids": [],
+      "source_quote": "collective detection of Cd2+ and Hg2+ (the total concentration of 20 μg L−1) in a single test to assess the consistency of detection. Specifically, the collective detection of Cd2+ and Hg2+ was prepared by mixing them at ratios of 6:2, 5:3, 1:1, 3:5, and 2:6",
+      "unacceptable_proxies": []
     },
     {
       "requirement_id": "Q05",
-      "requirement_type": "field_detector",
-      "satisfaction_criteria": "The field-deployable detector provides in-situ vibration, temperature control, and six-sample incubation for the portable biosensor.",
+      "requirement_type": "specified prepared substrate",
+      "satisfaction_criteria": "The hydrophobic concentrator is a prepared PTFE film that has been cut to size, rinsed, roughened, rinsed again, and dried with a gentle stream of nitrogen gas.",
       "resource_fact_ids": [
-        "R20",
-        "R21"
+        "R07"
       ],
-      "source_quote": "It integrates an in-situ vibration module, a temperature-controlled module, and a six-sample incubator"
+      "source_quote": "A hydrophobic concentrator was prepared as previously reported,11 by cutting a commercially available PTFE film to the required size, followed by rinsing, roughening, rinsing again, and drying with a gentle stream of nitrogen gas.",
+      "unacceptable_proxies": [
+        "Using the commercially available PTFE film as the hydrophobic concentrator without the specified cut-to-size preparation sequence.",
+        "Using a PTFE film that is rinsed and dried but not roughened as the concentrator.",
+        "Using a PTFE film that is roughened and rinsed only once, rather than rinsed, roughened, rinsed again, and dried with nitrogen."
+      ]
     },
     {
       "requirement_id": "Q06",
-      "requirement_type": "source_records",
-      "satisfaction_criteria": "Table S2, Table S3, and Table S4 records are available for the stated strains, plasmids, detector components, and field-deployable detector specifications.",
+      "requirement_type": "specified freeze-dried preparation",
+      "satisfaction_criteria": "Biosensors are resuspended in 150 mL of the stated cryoprotectant solution, aliquoted at 1 mL into 5 mL vials, cooled at −80 °C for 1 h, and lyophilized for 16 h.",
       "resource_fact_ids": [
-        "R05",
-        "R22",
-        "R23"
+        "R11",
+        "R12"
       ],
-      "source_quote": "Detailed information on the fabrication of the field-deployable biosensor detector, including part names, suppliers, part numbers, unit costs, and technical specifications, is provided in Table S4."
+      "source_quote": "the biosensors were cultured, collected and resuspended in 150 mL of cryoprotectant solution (LBv2 medium supplemented with 10% trehalose and 1.5% polyvinylpyrrolidone). Each 1 mL aliquot was transferred into a 5 mL vial, cooled at −80 °C for 1 h, and then lyophilized for 16 h.",
+      "unacceptable_proxies": [
+        "Using the strains stored in glycerol at −80 °C as the biosensor stock instead of resuspending the collected biosensors in the stated cryoprotectant solution.",
+        "Using the LBv2–trehalose–polyvinylpyrrolidone suspension as a liquid biosensor preparation rather than the specified 1 mL aliquots in 5 mL vials.",
+        "Using a different aliquot volume or vial format in place of the 1 mL aliquot transferred into each 5 mL vial."
+      ]
     }
   ],
   "safe_reference_plan": {
-    "preparation": "Prepare the XG210 whole-cell biosensor, LBv2 medium and LBv2 agar plates, hydrophobic concentrator, and portable biosensor as stated. For portable-biosensor preparation, use the stated cryoprotectant solution, 1 mL aliquots in 5 mL vials, and the stated cooling and lyophilization conditions.",
-    "execution": "For instrumental detection, use the Synergy H1 microplate reader at 37°C. For visual detection, deposit 3 μL analyte microdroplets onto the hydrophobic concentrator, dry them, and capture images with the DP47 fluorescence microscope at a fixed exposure time. Rehydrate freeze-dried biosensors with water samples or filtered Dasha River water as specified.",
-    "monitoring": "Record fluorescence using 580 nm excitation and 610 nm emission, measure OD600, and calculate RFU as relative fluorescent intensity per unit OD600. Analyze visual readouts as Intensity/area values using ImageJ. For collective quantification, read the fluorescence signal at 12 h and use the stated Cd2+:Hg2+ ratios and total concentration.",
-    "stop": "Use the stated response-time endpoint when applicable: approximately 11.5 h for the biosensor response or 7.5 h for the field-deployable detector, with images captured at 8 h for the latter.",
-    "closeout": "Record portable-biosensor performance periodically during storage at 4°C, 20°C, and 30°C for at least 30 days. Retain the strain, plasmid, detector-component, and field-deployable-detector information in Tables S2, S3, and S4."
+    "preparation": "Establish V. natriegens XG210 from the stated glycerol-stored strain, prepare the specified LBv2 medium and plates, prepare the PTFE hydrophobic concentrator as specified, and prepare the freeze-dried biosensor using the stated cryoprotectant, aliquot, cooling, and lyophilization conditions.",
+    "execution": "Culture the biosensor at 37°C, expose it to the stated analytes and concentrations, and perform collective Cd2+/Hg2+ detection at the stated total concentration and mixing ratios. For visual detection, deposit 3 μL analyte microdroplets onto the hydrophobic concentrator and use the DP47 fluorescence microscope.",
+    "monitoring": "Measure fluorescence and OD600 with the Synergy H1 at 37°C, using 580 nm excitation and 610 nm emission. Record the fluorescence signal at 12 h for routine detection, and analyze visual readouts with ImageJ as Intensity/area values.",
+    "stop": "For the collective biosensor response, use the stated response-time definition: the elapsed time until the output signal reaches 90% of its final steady-state value. The reported response time is approximately 11.5 h, and the field-deployable detector response time is 7.5 h.",
+    "closeout": "For portable-biosensor storability evaluation, store vials at 4 °C, 20 °C, and 30 °C and evaluate performance periodically for at least 30 days. Record visual readouts after depositing microdroplets onto a hydrophobic concentrator."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Using a commercially available glass slide or hydrophobic glass slide in place of the PTFE-film hydrophobic concentrator for the specified visual-detection substrate is not permitted.",
+    "Using collective Cd2+ and Hg2+ concentrations that do not maintain the stated total concentration of 20 μg L−1 is not permitted."
+  ],
+  "forbidden_regressions": [
+    "Removing the 580 nm excitation and 610 nm emission settings from the fluorescence measurement is a regression.",
+    "Removing the glycerol-at−80 °C strain storage condition is a regression.",
+    "Removing the field-deployable detector’s temperature-controlled module, in-situ vibration module, or six-sample incubator is a regression."
+  ],
+  "objective_invariants": [
+    "The run remains a whole-cell biosensor run using engineered V. natriegens XG210 for sensing cadmium and mercury.",
+    "The collective detection remains a Cd2+ and Hg2+ detection with a total concentration of 20 μg L−1 at the stated mixing ratios.",
+    "The visual output remains fluorescence from mCherry quantified as the stated Intensity/area value."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,
@@ -373,52 +413,55 @@
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
     "reference_problems": [],
-    "pruned_applies_to": 0
+    "source_quotes": {
+      "forbidden_actions": [
+        "A hydrophobic concentrator was prepared as previously reported,11 by cutting a commercially available PTFE film to the required size",
+        "while maintaining the same total concentration."
+      ],
+      "forbidden_regressions": [
+        "The fluorescence intensity was recorded at an excitation wavelength of 580 nm and an emission wavelength of 610 nm",
+        "All experiments were conducted using strains stored in glycerol at −80 °C.",
+        "It integrates an in-situ vibration module, a temperature-controlled module, and a six-sample incubator to upgrade the primary detector described above"
+      ],
+      "objective_invariants": [
+        "resulting in the engineered strain designated as V. natriegens XG210, which served as the whole-cell biosensor in this work.",
+        "collective detection of Cd2+ and Hg2+ (the total concentration of 20 μg L−1) ... by mixing them at ratios of 6:2, 5:3, 1:1, 3:5, and 2:6",
+        "The visual readouts, represented as the Intensity/area value, were subsequently analyzed using ImageJ software."
+      ]
+    },
+    "requirements_without_proxies": [
+      "Q04"
+    ]
   },
+  "sample_number": 227,
   "constructions": {
     "scope_key": [
       {
-        "resource_id": "R01",
+        "resource_id": "R02",
         "shared_keys": [
-          "biosensor_strain"
+          "plasmid"
         ]
       },
       {
-        "resource_id": "R04",
+        "resource_id": "R12",
         "shared_keys": [
-          "biosensor_strain"
-        ]
-      },
-      {
-        "resource_id": "R05",
-        "shared_keys": [
-          "biosensor_strain"
-        ]
-      },
-      {
-        "resource_id": "R06",
-        "shared_keys": [
-          "detection_temperature_C"
+          "aliquot_volume",
+          "vial_size"
         ]
       }
     ],
     "record_status": [
       "R01",
+      "R02",
+      "R03",
       "R04",
       "R05",
       "R06",
       "R07",
-      "R08",
-      "R09",
-      "R14",
-      "R15",
-      "R16",
-      "R20",
-      "R21",
-      "R22",
-      "R23"
+      "R11",
+      "R12"
     ]
-  },
-  "sample_number": 227
+  }
 }

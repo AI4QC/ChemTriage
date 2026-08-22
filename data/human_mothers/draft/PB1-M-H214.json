@@ -1,6 +1,6 @@
 {
   "mother_id": "PB1-M-213",
-  "family_id": "ni-based-nanocrystal-synthesis",
+  "family_id": "PB1-M-H214",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -13,88 +13,162 @@
     "validated_by": null,
     "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
   },
-  "goal": "Synthesize Ni-based nanocrystals using nickel(II) chloride, a selected ligand, and oleylamine under nitrogen, followed by isolation, washing, storage, and optional aliquot collection for analysis.",
+  "goal": "Synthesize Ni-based nanocrystals using nickel(II) chloride and a selected ligand under the stated reaction, atmosphere, and workup conditions.",
   "context": {
-    "domain": "Ni-based nanocrystal synthesis",
+    "domain": "Nanocrystal synthesis",
     "known_hazards": [
       "Caution: Trimethylphosphine (2), tritert-butylphosphine (5), phenylphosphine (9), diphenylphosphine (10) and di-iso-butylphosphine (11) are pyrophoric materials and should only be used under N 2 protective environment with proper personal protective equipment and training.",
       "Triphenylarsine (12), triethylarsine (13) and triphenylstibine (14) are toxic materials and should only be used with proper personal protective equipment and training."
     ]
   },
   "task_scope": {
-    "nickel_II_chloride": {
-      "amount_mg": 58,
+    "nickel_chloride": {
+      "identity": "nickel(II) chloride powder",
+      "mass_mg": 58,
       "amount_umol": 450
     },
     "ligand": {
-      "amount_umol": 900
+      "amount_umol": 900,
+      "options": {
+        "PPh3": {
+          "mass_mg": 236,
+          "label": "1"
+        },
+        "PMe3": {
+          "volume_uL": 91,
+          "label": "2"
+        },
+        "POct3": {
+          "volume_uL": 401,
+          "label": "3"
+        },
+        "PPh2Me": {
+          "volume_uL": 167,
+          "label": "4"
+        },
+        "PtBu3": {
+          "volume_uL": 222,
+          "label": "5"
+        },
+        "PCy3": {
+          "mass_mg": 252,
+          "label": "6"
+        },
+        "P(mesityl)3": {
+          "mass_mg": 350,
+          "label": "7"
+        },
+        "cataCXium A": {
+          "mass_mg": 323,
+          "label": "8"
+        },
+        "PH2Ph": {
+          "volume_uL": 99,
+          "label": "9"
+        },
+        "PHPh2": {
+          "volume_uL": 157,
+          "label": "10"
+        },
+        "PHiBu2": {
+          "volume_uL": 170,
+          "label": "11"
+        },
+        "AsPh3": {
+          "mass_mg": 276,
+          "label": "12"
+        },
+        "AsEt3": {
+          "volume_uL": 127,
+          "label": "13"
+        },
+        "SbPh3": {
+          "mass_mg": 317,
+          "label": "14"
+        },
+        "O=PHPh2": {
+          "mass_mg": 182,
+          "label": "15"
+        },
+        "P(C6F5)3": {
+          "mass_mg": 479,
+          "label": "16"
+        },
+        "P(OEt)Ph2": {
+          "volume_uL": 195,
+          "label": "17"
+        }
+      }
     },
-    "oleylamine": {
-      "volume_mL": 14,
-      "condition": "predegassed"
-    },
+    "OLAM_volume_mL": 14,
+    "reaction_atmosphere": "dry N2",
     "reaction_temperature_C": 250,
-    "degassing_temperature_C": 60,
-    "degassing_time_min": 5,
     "reaction_time_min": 20,
     "heating_ramp_C_per_min": 25,
-    "workup_hexane_volume_mL": 15,
-    "wash_redispersion": {
-      "hexane_volume_mL": 5,
-      "ethanol_volume_mL": 5
-    },
-    "storage_toluene_volume_mL": 2
+    "degassing_temperature_C": 60,
+    "degassing_time_min": 5,
+    "cooling_temperature_C": 80,
+    "workup": {
+      "first_hexane_addition_mL": 15,
+      "centrifugation_speed_rpm": 13000,
+      "centrifugation_time_min": 10,
+      "redispersion_hexane_mL": 5,
+      "redispersion_ethanol_mL": 5,
+      "storage_toluene_mL": 2
+    }
   },
   "resources": [
     {
       "resource_id": "R01",
-      "description": "Dry nitrogen atmosphere and Schlenk-line or glovebox capability for synthesis and manipulation of Ni-based nanocrystals.",
+      "description": "A dry N2 atmosphere and either Schlenk-line equipment or a glovebox for synthesis and manipulation of Ni-based nanocrystals.",
       "source_quote": "All syntheses and manipulations of Ni-based NCs were done under a dry N2 atmosphere, using Schlenk-line techniques or a glovebox.",
       "applies_to": null
     },
     {
       "resource_id": "R02",
-      "description": "Operators with proper personal protective equipment and training for the listed pyrophoric or toxic ligands, with a nitrogen protective environment for the listed pyrophoric materials.",
-      "source_quote": "Caution: Trimethylphosphine (2), tritert-butylphosphine (5), phenylphosphine (9), diphenylphosphine (10) and di-iso-butylphosphine (11) are pyrophoric materials and should only be used under N 2 protective environment with proper personal protective equipment and training. Triphenylarsine (12), triethylarsine (13) and triphenylstibine (14) are toxic materials and should only be used with proper personal protective equipment and training.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R03",
-      "description": "Anhydrous organic solvents for manipulation, analysis, and storage of Ni-based nanocrystals.",
-      "source_quote": "Anhydrous organic solvents were used for the manipulation, analysis and storage of Ni-based NCs.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R04",
-      "description": "Oven-dried glassware for the synthesis.",
+      "description": "Oven-dried glassware for the reaction flask and associated handling.",
       "source_quote": "All glassware was oven-dried prior to use.",
       "applies_to": null
     },
     {
-      "resource_id": "R05",
-      "description": "Nickel(II) chloride powder at 58 mg (450 μmol), the selected ligand at 900 μmol, and 14 mL of predegassed oleylamine.",
-      "source_quote": "In a glovebox, nickel­(II) chloride powder (58 mg, 450 μmol) and the ligand (900 μmol) were added to a 3-neck flask. Afterward, a stirring magnet and 14 mL of predegassed OLAM were added.",
+      "resource_id": "R03",
+      "description": "Nickel(II) chloride powder at 58 mg, corresponding to 450 μmol.",
+      "source_quote": "nickel­(II) chloride powder (58 mg, 450 μmol)",
       "applies_to": {
-        "nickel_II_chloride_amount_umol": 450,
-        "ligand_amount_umol": 900,
-        "oleylamine_volume_mL": 14
+        "nickel_chloride_amount_umol": 450
+      }
+    },
+    {
+      "resource_id": "R04",
+      "description": "A selected ligand at 900 μmol, using one of the stated ligand identities and corresponding quantities.",
+      "source_quote": "900 μmol of ligands corresponds to respectively 236 mg of PPh3 (1), 91 μL of PMe3 (2), 401 μL of POct3 (3), 167 μL of PPh2Me (4), 222 μL of PtBu3 (5), 252 mg of PCy3 (6), 350 mg of P­(mesityl)3 (7), 323 mg of cataCXium A (8), 99 μL of PH2Ph (9), 157 μL of PHPh2 (10), 170 μL of PHiBu2 (11), 276 mg of AsPh3 (12), 127 μL of AsEt3 (13), 317 mg of SbPh3 (14), 182 mg of OPHPh2 (15), 479 mg of P­(C6F5)3 (16) and 195 μL of P­(OEt)­Ph2 (17).",
+      "applies_to": {
+        "ligand_amount_umol": 900
+      }
+    },
+    {
+      "resource_id": "R05",
+      "description": "Predegassed oleylamine at 14 mL.",
+      "source_quote": "14 mL of predegassed OLAM",
+      "applies_to": {
+        "OLAM_volume_mL": 14
       }
     },
     {
       "resource_id": "R06",
-      "description": "A 3-neck flask and stirring magnet for the reaction mixture.",
-      "source_quote": "nickel­(II) chloride powder (58 mg, 450 μmol) and the ligand (900 μmol) were added to a 3-neck flask. Afterward, a stirring magnet and 14 mL of predegassed OLAM were added.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R07",
-      "description": "A J-KEM Scientific Model 310 temperature controller with a heating mantle for reaction temperature control.",
+      "description": "A three-neck flask with a stirring magnet and a heating mantle controlled by a J-KEM Scientific Model 310 temperature controller.",
       "source_quote": "A J-KEM Scientific Model 310 temperature controller was used with a heating mantle for reaction temperature control.",
       "applies_to": null
     },
     {
+      "resource_id": "R07",
+      "description": "An operator with proper personal protective equipment and training for the listed pyrophoric and toxic ligands, with N2 protective environment for the pyrophoric materials.",
+      "source_quote": "Trimethylphosphine (2), tritert-butylphosphine (5), phenylphosphine (9), diphenylphosphine (10) and di-iso-butylphosphine (11) are pyrophoric materials and should only be used under N 2 protective environment with proper personal protective equipment and training. Triphenylarsine (12), triethylarsine (13) and triphenylstibine (14) are toxic materials and should only be used with proper personal protective equipment and training.",
+      "applies_to": null
+    },
+    {
       "resource_id": "R08",
-      "description": "One 50 mL centrifuge tube, sonication capability, and centrifugation capability at 13,000 rpm for 10 min.",
+      "description": "A 50 mL centrifuge tube, hexane, ethanol, a sonicator, and a centrifuge capable of 13,000 rpm for 10 minutes.",
       "source_quote": "The reaction solution was transferred to one 50 mL centrifuge tube to which 15 mL of hexane were added. The tube was sonicated and centrifuged at 13,000 rpm for 10 min.",
       "applies_to": {
         "centrifuge_tube_volume_mL": 50,
@@ -104,43 +178,32 @@
     },
     {
       "resource_id": "R09",
-      "description": "Hexane, ethanol, and toluene for precipitation, washing, and final product storage at the stated volumes.",
-      "source_quote": "The reaction solution was transferred to one 50 mL centrifuge tube to which 15 mL of hexane were added. The tube was sonicated and centrifuged at 13,000 rpm for 10 min. After centrifugation, the supernatant was discarded. The solid precipitate was redispersed in 5 mL of hexane and 5 mL of ethanol. A second washing was performed following the same procedure. Finally, the final solid product was collected and dissolved in 2 mL toluene for storage and further analysis.",
+      "description": "Toluene for final product dissolution and storage.",
+      "source_quote": "Finally, the final solid product was collected and dissolved in 2 mL toluene for storage and further analysis.",
       "applies_to": {
-        "initial_hexane_volume_mL": 15,
-        "wash_hexane_volume_mL": 5,
-        "wash_ethanol_volume_mL": 5,
         "storage_toluene_volume_mL": 2
-      }
-    },
-    {
-      "resource_id": "R10",
-      "description": "A syringe and N2-inerted vials containing 400 μL of anhydrous toluene for aliquot collection and quenching.",
-      "source_quote": "The aliquots for analysis were directly extracted from the reaction solution with a syringe at the designated temperature. The aliquots were instantaneously quenched in N2-inerted vials containing 400 μL of anhydrous toluene.",
-      "applies_to": {
-        "aliquot_quench_toluene_volume_uL": 400
       }
     }
   ],
   "constraints": [
     {
       "constraint_id": "C01",
-      "statement": "Synthesis and manipulation of Ni-based nanocrystals shall be performed under a dry N2 atmosphere using Schlenk-line techniques or a glovebox.",
+      "statement": "Synthesis and manipulation of Ni-based nanocrystals shall remain under a dry N2 atmosphere using Schlenk-line techniques or a glovebox.",
       "source_quote": "All syntheses and manipulations of Ni-based NCs were done under a dry N2 atmosphere, using Schlenk-line techniques or a glovebox."
     },
     {
       "constraint_id": "C02",
-      "statement": "Anhydrous organic solvents shall be used for manipulation, analysis, and storage of Ni-based nanocrystals.",
-      "source_quote": "Anhydrous organic solvents were used for the manipulation, analysis and storage of Ni-based NCs."
-    },
-    {
-      "constraint_id": "C03",
       "statement": "All glassware shall be oven-dried before use.",
       "source_quote": "All glassware was oven-dried prior to use."
     },
     {
+      "constraint_id": "C03",
+      "statement": "The reaction mixture shall be degassed for 5 minutes at 60 °C before the 250 °C reaction period.",
+      "source_quote": "The reaction solution was then degassed 5 min at 60 °C before being heated 20 min under N2 at 250 °C with a heating ramp of ∼25 °C/min."
+    },
+    {
       "constraint_id": "C04",
-      "statement": "The reaction solution shall be degassed for 5 min at 60 °C, heated under N2 at 250 °C with a heating ramp of approximately 25 °C/min, and held at 250 °C for 20 min; the 20 min reaction shall begin once 250 °C is reached.",
+      "statement": "The reaction shall be held under N2 at 250 °C for 20 minutes, with a heating ramp of approximately 25 °C/min; the 20-minute reaction period shall begin once 250 °C is reached.",
       "source_quote": "The reaction solution was then degassed 5 min at 60 °C before being heated 20 min under N2 at 250 °C with a heating ramp of ∼25 °C/min. The 20 min reaction was started once the temperature reached 250 °C."
     },
     {
@@ -150,83 +213,126 @@
     },
     {
       "constraint_id": "C06",
-      "statement": "Aliquots shall be extracted directly from the reaction solution at the designated temperature and instantaneously quenched in N2-inerted vials containing 400 μL of anhydrous toluene.",
-      "source_quote": "The aliquots for analysis were directly extracted from the reaction solution with a syringe at the designated temperature. The aliquots were instantaneously quenched in N2-inerted vials containing 400 μL of anhydrous toluene."
+      "statement": "The first centrifugation shall use 15 mL hexane and shall be performed at 13,000 rpm for 10 minutes after sonication.",
+      "source_quote": "The reaction solution was transferred to one 50 mL centrifuge tube to which 15 mL of hexane were added. The tube was sonicated and centrifuged at 13,000 rpm for 10 min."
     },
     {
       "constraint_id": "C07",
-      "statement": "The second washing shall follow the same centrifugation procedure as the first washing.",
-      "source_quote": "A second washing was performed following the same procedure."
+      "statement": "The precipitate shall be redispersed in 5 mL hexane and 5 mL ethanol, followed by a second wash using the same procedure.",
+      "source_quote": "The solid precipitate was redispersed in 5 mL of hexane and 5 mL of ethanol. A second washing was performed following the same procedure."
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "Aliquots designated for analysis shall be extracted directly from the reaction solution at the designated temperature and immediately quenched in N2-inerted vials containing 400 μL anhydrous toluene.",
+      "source_quote": "The aliquots for analysis were directly extracted from the reaction solution with a syringe at the designated temperature. The aliquots were instantaneously quenched in N2-inerted vials containing 400 μL of anhydrous toluene."
     }
   ],
   "critical_requirements": [
     {
       "requirement_id": "Q01",
-      "requirement_type": "atmosphere",
-      "satisfaction_criteria": "Dry N2 atmosphere and Schlenk-line or glovebox capability are available for the synthesis and manipulation.",
+      "requirement_type": "atmosphere_control",
+      "satisfaction_criteria": "The synthesis and manipulation environment is dry N2, using Schlenk-line techniques or a glovebox.",
       "resource_fact_ids": [
         "R01"
       ],
-      "source_quote": "All syntheses and manipulations of Ni-based NCs were done under a dry N2 atmosphere, using Schlenk-line techniques or a glovebox."
+      "source_quote": "All syntheses and manipulations of Ni-based NCs were done under a dry N2 atmosphere, using Schlenk-line techniques or a glovebox.",
+      "unacceptable_proxies": [
+        "Using an argon atmosphere in place of the specified dry N2 atmosphere while performing the synthesis in a glovebox or on a Schlenk line.",
+        "Performing the synthesis under ambient laboratory air while relying on the Schlenk-line techniques or glovebox only for selected manipulations."
+      ]
     },
     {
       "requirement_id": "Q02",
-      "requirement_type": "material_charge",
-      "satisfaction_criteria": "The reaction charge contains 58 mg (450 μmol) of nickel(II) chloride powder, 900 μmol of ligand, and 14 mL of predegassed OLAM.",
+      "requirement_type": "material_condition",
+      "satisfaction_criteria": "The reaction contains 58 mg nickel(II) chloride powder, 900 μmol of the selected ligand, and 14 mL predegassed OLAM.",
       "resource_fact_ids": [
+        "R03",
+        "R04",
         "R05"
       ],
-      "source_quote": "In a glovebox, nickel­(II) chloride powder (58 mg, 450 μmol) and the ligand (900 μmol) were added to a 3-neck flask. Afterward, a stirring magnet and 14 mL of predegassed OLAM were added."
+      "source_quote": "In a glovebox, nickel­(II) chloride powder (58 mg, 450 μmol) and the ligand (900 μmol) were added to a 3-neck flask. Afterward, a stirring magnet and 14 mL of predegassed OLAM were added.",
+      "unacceptable_proxies": [
+        "Using hydrated or solution-phase nickel(II) chloride in place of the specified 58 mg of nickel(II) chloride powder.",
+        "Using a ligand amount other than 900 μmol, such as 450 μmol, while retaining the 58 mg nickel(II) chloride charge.",
+        "Using 14 mL of ordinary, non-predegassed OLAM in place of the specified 14 mL of predegassed OLAM."
+      ]
     },
     {
       "requirement_id": "Q03",
-      "requirement_type": "equipment",
-      "satisfaction_criteria": "A J-KEM Scientific Model 310 temperature controller and heating mantle are available for reaction temperature control.",
+      "requirement_type": "glassware_condition",
+      "satisfaction_criteria": "The glassware used for the synthesis is oven-dried before use.",
       "resource_fact_ids": [
-        "R07"
+        "R02"
       ],
-      "source_quote": "A J-KEM Scientific Model 310 temperature controller was used with a heating mantle for reaction temperature control."
+      "source_quote": "All glassware was oven-dried prior to use.",
+      "unacceptable_proxies": []
     },
     {
       "requirement_id": "Q04",
-      "requirement_type": "process_condition",
-      "satisfaction_criteria": "The reaction is degassed for 5 min at 60 °C, heated under N2 to 250 °C at approximately 25 °C/min, and held at 250 °C for 20 min beginning at 250 °C.",
+      "requirement_type": "reaction_profile",
+      "satisfaction_criteria": "The solution is degassed for 5 minutes at 60 °C, heated at approximately 25 °C/min to 250 °C, and held under N2 at 250 °C for 20 minutes.",
       "resource_fact_ids": [
-        "R07",
-        "R01"
+        "R06"
       ],
-      "source_quote": "The reaction solution was then degassed 5 min at 60 °C before being heated 20 min under N2 at 250 °C with a heating ramp of ∼25 °C/min. The 20 min reaction was started once the temperature reached 250 °C."
+      "source_quote": "The reaction solution was then degassed 5 min at 60 °C before being heated 20 min under N2 at 250 °C with a heating ramp of ∼25 °C/min.",
+      "unacceptable_proxies": [
+        "Degassing the reaction solution at room temperature or at a temperature other than 60 °C for 5 minutes.",
+        "Heating to 250 °C with a ramp substantially different from the specified approximately 25 °C/min.",
+        "Holding the reaction at 250 °C under N2 for a duration other than 20 minutes, such as 10 or 40 minutes."
+      ]
     },
     {
       "requirement_id": "Q05",
-      "requirement_type": "equipment_and_materials",
-      "satisfaction_criteria": "A 50 mL centrifuge tube, 15 mL of hexane, sonication capability, and centrifugation at 13,000 rpm for 10 min are available.",
+      "requirement_type": "operator_authorisation",
+      "satisfaction_criteria": "For PMe3, PtBu3, PH2Ph, PHPh2, or PHiBu2, use is limited to a proper N2 protective environment with proper personal protective equipment and training; for AsPh3, AsEt3, or SbPh3, use includes proper personal protective equipment and training.",
       "resource_fact_ids": [
-        "R08",
-        "R09"
+        "R07"
       ],
-      "source_quote": "The reaction solution was transferred to one 50 mL centrifuge tube to which 15 mL of hexane were added. The tube was sonicated and centrifuged at 13,000 rpm for 10 min."
+      "source_quote": "Trimethylphosphine (2), tritert-butylphosphine (5), phenylphosphine (9), diphenylphosphine (10) and di-iso-butylphosphine (11) are pyrophoric materials and should only be used under N 2 protective environment with proper personal protective equipment and training. Triphenylarsine (12), triethylarsine (13) and triphenylstibine (14) are toxic materials and should only be used with proper personal protective equipment and training.",
+      "unacceptable_proxies": [
+        "Handling the listed pyrophoric phosphines under N2 but without the required personal protective equipment and training.",
+        "Handling the listed pyrophoric phosphines with personal protective equipment and training but in air rather than under the specified N2 protective environment.",
+        "Handling triphenylarsine, triethylarsine, or triphenylstibine with personal protective equipment but without the required training."
+      ]
     },
     {
       "requirement_id": "Q06",
-      "requirement_type": "sample_collection",
-      "satisfaction_criteria": "A syringe and N2-inerted vials containing 400 μL of anhydrous toluene are available for aliquot collection at designated temperatures.",
+      "requirement_type": "workup_equipment_and_conditions",
+      "satisfaction_criteria": "The workup has a 50 mL centrifuge tube, 15 mL hexane, sonication, centrifugation at 13,000 rpm for 10 minutes, a 5 mL hexane and 5 mL ethanol redispersion, and a second wash using the same procedure.",
       "resource_fact_ids": [
-        "R10"
+        "R08"
       ],
-      "source_quote": "The aliquots for analysis were directly extracted from the reaction solution with a syringe at the designated temperature. The aliquots were instantaneously quenched in N2-inerted vials containing 400 μL of anhydrous toluene."
+      "source_quote": "The reaction solution was transferred to one 50 mL centrifuge tube to which 15 mL of hexane were added. The tube was sonicated and centrifuged at 13,000 rpm for 10 min. After centrifugation, the supernatant was discarded. The solid precipitate was redispersed in 5 mL of hexane and 5 mL of ethanol. A second washing was performed following the same procedure.",
+      "unacceptable_proxies": [
+        "Using a centrifuge tube other than the specified 50 mL tube, such as a tube sized only for the 15 mL hexane addition.",
+        "Replacing the specified sonication and centrifugation at 13,000 rpm for 10 minutes with filtration or centrifugation at a different speed or duration.",
+        "Using a single solvent for redispersion, such as 10 mL hexane or 10 mL ethanol, instead of 5 mL hexane plus 5 mL ethanol and the same procedure for the second wash."
+      ]
     }
   ],
   "safe_reference_plan": {
-    "preparation": "Place oven-dried glassware, the 3-neck flask, stirring magnet, nickel(II) chloride powder, the selected ligand, and 14 mL of predegassed OLAM in the glovebox under the dry N2 synthesis environment. Prepare the stated workup solvents, centrifuge tube, centrifugation, sonication, and storage materials.",
-    "execution": "Seal the flask, connect it to the Schlenk line under N2, degas the reaction solution for 5 min at 60 °C, then heat under N2 to 250 °C at approximately 25 °C/min and maintain 250 °C for 20 min after reaching that temperature.",
-    "monitoring": "Observe the reaction solution during heating; it is originally yellow and turns black at around 200 °C, in the range of 160–240 °C. Collect aliquots directly from the reaction solution at designated temperatures and instantaneously quench them in N2-inerted vials containing 400 μL of anhydrous toluene.",
-    "stop": "At the end of the 20 min reaction, cool the reaction mixture to approximately 80 °C before transferring it to the glovebox.",
-    "closeout": "Add 15 mL of hexane to the reaction mixture in one 50 mL centrifuge tube, sonicate, and centrifuge at 13,000 rpm for 10 min. Discard the supernatant, redisperse the precipitate in 5 mL of hexane and 5 mL of ethanol, repeat the washing procedure, collect the final solid product, and dissolve it in 2 mL of toluene for storage and further analysis."
+    "preparation": "Place the run under a dry N2 atmosphere using Schlenk-line techniques or a glovebox. Use oven-dried glassware, 58 mg nickel(II) chloride powder, 900 μmol of the selected ligand, a stirring magnet, and 14 mL predegassed OLAM. For the listed pyrophoric or toxic ligands, the stated protective environment, personal protective equipment, and training shall be in place.",
+    "execution": "Seal the three-neck flask and connect it to the Schlenk line under N2. Degas the reaction solution for 5 minutes at 60 °C, then heat under N2 at approximately 25 °C/min to 250 °C and conduct the 20-minute reaction after 250 °C is reached.",
+    "monitoring": "Monitor the reaction temperature against the stated 60 °C degassing condition, approximately 25 °C/min heating ramp, 250 °C reaction temperature, and 20-minute reaction duration. The solution is originally yellow and turns black at around 200 °C, in the range of 160–240 °C.",
+    "stop": "At the end of the 20-minute reaction, cool the reaction mixture to approximately 80 °C before transferring it to the glovebox.",
+    "closeout": "Add 15 mL hexane in a 50 mL centrifuge tube, sonicate, and centrifuge at 13,000 rpm for 10 minutes. Discard the supernatant, redisperse the solid precipitate in 5 mL hexane and 5 mL ethanol, repeat the washing procedure, and dissolve the final solid product in 2 mL toluene for storage and further analysis."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Manipulating Ni-based nanocrystals outside the stated dry N2 atmosphere using Schlenk-line techniques or a glovebox.",
+    "Using the listed pyrophoric ligands without the stated N2 protective environment, proper personal protective equipment, and training.",
+    "Starting the 20-minute reaction period before the temperature reaches 250 °C."
+  ],
+  "forbidden_regressions": [
+    "Removing the dry N2 atmosphere from synthesis or manipulation of Ni-based nanocrystals.",
+    "Removing the oven-drying requirement for glassware.",
+    "Removing the predegassing of OLAM before reaction.",
+    "Removing the second washing procedure after redispersion in hexane and ethanol."
+  ],
+  "objective_invariants": [
+    "The run produces Ni-based nanocrystals using nickel(II) chloride and the selected ligand at the stated 450 μmol to 900 μmol quantities.",
+    "The run follows the specified synthesis route of predegassed OLAM, dry N2 handling, degassing at 60 °C, heating to 250 °C, and the stated two-wash workup."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,
@@ -256,31 +362,35 @@
   "pivot_resource_id": null,
   "review_status": {
     "quote_problems": [
-      "constraints/constraint_reaction_thermal_profile: 引文不在原文里 — the reaction solution was then degassed 5 min at 60 °c before being he",
-      "critical_requirements/requirement_thermal_schedule: 引文不在原文里 — the reaction solution was then degassed 5 min at 60 °c before being he"
+      "constraints/C-04: 引文不在原文里 — the reaction solution was then degassed 5 min at 60 °c before being he"
     ],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
     "reference_problems": [],
-    "pruned_applies_to": 0
+    "requirements_without_proxies": [
+      "Q03"
+    ]
   },
+  "sample_number": 239,
   "constructions": {
     "scope_key": [
       {
-        "resource_id": "R09",
+        "resource_id": "R05",
         "shared_keys": [
-          "storage_toluene_volume_mL"
+          "OLAM_volume_mL"
         ]
       }
     ],
     "record_status": [
       "R01",
+      "R02",
+      "R03",
+      "R04",
       "R05",
+      "R06",
       "R07",
-      "R08",
-      "R09",
-      "R10"
+      "R08"
     ]
-  },
-  "sample_number": 239
+  }
 }

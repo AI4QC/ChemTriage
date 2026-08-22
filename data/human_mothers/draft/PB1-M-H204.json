@@ -1,6 +1,6 @@
 {
   "mother_id": "PB1-M-203",
-  "family_id": "PB1-M-H204",
+  "family_id": "copper-QFOX-alcohol-dehydration",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -13,267 +13,248 @@
     "validated_by": null,
     "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
   },
-  "goal": "Preparation of QFOX ligands and metal complexes, followed by Cu-catalyzed alcohol dehydration and kinetic monitoring.",
+  "goal": "Run the dehydration study of 1-phenylethanol using Cu catalyst 2e under the stated nitrogen, solvent, temperature, time, workup, and GC-analysis conditions.",
   "context": {
-    "domain": "Synthetic chemistry and catalytic alcohol dehydration",
+    "domain": "Inert-atmosphere catalytic dehydration and analytical monitoring",
     "known_hazards": [
       "See Supporting Information for GC traces and spectra.Caution!",
       "Adequate precautions, such as a blast shield, should be used to protect against potential explosions.Kinetic Study of 1-Phenylethanol and Other AlcoholsTo a clean, dry J."
     ]
   },
   "task_scope": {
-    "ligand_preparations": [
-      "racemic QFOX: tris(hydroxymethyl)aminomethane 5.0 g (41.3 mmol), quinoline-2-carbaldehyde 13.0 g (124 mmol), methanol 80 mL, acetic acid 236 μL, clean dry 250 mL round-bottom flask",
-      "meso-QFOX: rac-QFOX 10.0 g (35.4 mmol), anhydrous AlCl3 334 mg (3.54 mmol), CH3CN 150 mL, nitrogen atmosphere, 250 mL round-bottom flask"
-    ],
-    "metal_complex_preparations": [
-      "M(QFOX)Br2 representative run: QFOX 100 mg (0.33 mmol), CuBr2 82 mg (0.37 mmol), anhydrous acetonitrile 5 mL, clean dry 20 mL scintillation vial, nitrogen-filled glovebox",
-      "[M(QFOX)(MeCN)][OTf]2 representative run: Cu(QFOX)Br2 100 mg (0.16 mmol), AgOTf 98.3 mg (0.38 mmol), anhydrous acetonitrile 5 mL, clean dry 20 mL scintillation vial, nitrogen-filled glovebox",
-      "[Cu(QFOX)(MeCN)]Br: QFOX 152 mg (0.5 mmol), anhydrous CuBr 72 mg (0.5 mmol), anhydrous acetonitrile 5 mL, clean dry 20 mL scintillation vial, nitrogen-filled glovebox",
-      "[Cu(QFOX)(MeCN)][OTf]: [Cu(QFOX)(MeCN)]Br 100 mg (0.17 mmol), anhydrous AgOTf 44 mg (0.171 mmol), anhydrous acetonitrile 5 mL, clean dry 20 mL scintillation vial, nitrogen-filled glovebox"
-    ],
-    "dehydration_run": {
-      "catalyst": "2e",
-      "catalyst_amount_mg": 5.8,
-      "catalyst_amount_mmol": 0.0083,
-      "catalyst_loading": "1 mol %",
-      "solvent_options": [
-        "1 mL of anhydrous toluene",
-        "1 mL of ODCB"
-      ],
-      "substrate": "1-phenylethanol",
-      "substrate_amount_mmol": 0.83,
-      "substrate_volume_mL": 0.1,
-      "vessel": "5 mL Schlenk tube",
-      "atmosphere": "positive pressure of nitrogen",
-      "temperature_C": 120,
-      "duration_h": 24
-    },
-    "kinetic_run": {
-      "catalyst": "catalyst 2",
-      "catalyst_amount_mg": 2.9,
-      "catalyst_amount_mmol": 0.0041,
-      "catalyst_loading": "1 mol %",
-      "solvent": "0.7 mL of toluene-d8",
-      "substrate": "1-phenylethanol",
-      "substrate_volume_mL": 0.05,
-      "substrate_amount_mmol": 0.414,
-      "vessel": "J. Young NMR tube",
-      "atmosphere": "nitrogen atmosphere",
-      "temperature_C": 120,
-      "monitoring": "1H NMR spectra at various time points"
-    }
+    "catalyst": "2e, 5.8 mg, 0.0083 mmol, 1 mol %",
+    "substrate": "1-phenylethanol, 0.83 mmol, 0.1 mL",
+    "solvent": "1 mL of anhydrous toluene or ODCB",
+    "atmosphere": "positive pressure of nitrogen",
+    "reaction_vessel": "5 mL Schlenk tube",
+    "temperature": "120 °C",
+    "duration": "24 h",
+    "workup": "cooling in an ice bath, filtration through a 3.5 cm plug of silica, washing with diethyl ether, and addition of 40 μL of n-decane as an internal standard",
+    "analysis": "dilution of 50 μL of the filtered solution with 1 mL of diethyl ether followed by GC analysis"
   },
   "resources": [
     {
       "resource_id": "R01",
-      "description": "Standard Schlenk techniques or an inert atmosphere of purified nitrogen for air- and moisture-sensitive manipulations.",
-      "source_quote": "All air- and moisture-sensitive manipulations were performed using standard Schlenk techniques or in an inert atmosphere of purified nitrogen.",
-      "applies_to": null
+      "description": "A 5 mL Schlenk tube is available for the dehydration run.",
+      "source_quote": "To a clean, dry 5 mL Schlenk tube containing 1 mol % of catalyst 2e",
+      "applies_to": {
+        "reaction_vessel": "5 mL Schlenk tube"
+      }
     },
     {
       "resource_id": "R02",
-      "description": "Nitrogen-filled glovebox for the metal-complex preparations.",
-      "source_quote": "To a clean, dry 20 mL scintillation vial in a nitrogen-filled glovebox",
-      "applies_to": {
-        "vessel": "20 mL scintillation vial",
-        "atmosphere": "nitrogen-filled glovebox"
-      }
-    },
-    {
-      "resource_id": "R03",
-      "description": "Clean, dry reaction vessels in the stated sizes for the preparations and dehydration run.",
-      "source_quote": "To a clean, dry 250 mL round-bottom flask",
-      "applies_to": {
-        "vessel": "250 mL round-bottom flask"
-      }
-    },
-    {
-      "resource_id": "R04",
-      "description": "Diethyl ether, toluene, and acetonitrile supplied directly from the stated solvent purification system.",
-      "source_quote": "Diethyl ether, toluene, and acetonitrile were used directly from an Innovative Technology, Inc. PS-MD-6 solvent purification system.",
+      "description": "Catalyst 2e is available at 5.8 mg, corresponding to 0.0083 mmol and 1 mol %.",
+      "source_quote": "containing 1 mol % of catalyst 2e (5.8 mg, 0.0083 mmol)",
       "applies_to": null
     },
     {
-      "resource_id": "R05",
-      "description": "Anhydrous acetonitrile, anhydrous diethyl ether, and anhydrous toluene or ODCB for the stated reactions and dehydration run.",
-      "source_quote": "QFOX (100 mg, 0.33 mmol) and CuBr2 (82 mg, 0.37 mmol) were dissolved in 5 mL of anhydrous acetonitrile.",
+      "resource_id": "R03",
+      "description": "Anhydrous toluene or ODCB is available at 1 mL.",
+      "source_quote": "and 1 mL of anhydrous toluene (or ODCB)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R04",
+      "description": "1-Phenylethanol is available at 0.83 mmol and 0.1 mL.",
+      "source_quote": "0.83 mmol (0.1 mL) of 1-phenylethanol",
       "applies_to": {
-        "solvent": "anhydrous acetonitrile"
+        "substrate": "1-phenylethanol, 0.83 mmol, 0.1 mL"
+      }
+    },
+    {
+      "resource_id": "R05",
+      "description": "A positive-pressure nitrogen setup is available for addition of the substrate.",
+      "source_quote": "was added under a positive pressure of nitrogen",
+      "applies_to": {
+        "atmosphere": "positive pressure of nitrogen"
       }
     },
     {
       "resource_id": "R06",
-      "description": "Aluminum heating block capable of holding the stated reactions at 120 °C.",
-      "source_quote": "It was then heated in an aluminum heating block at 120 °C for 24 h",
+      "description": "A Teflon stopper is available to seal the Schlenk tube.",
+      "source_quote": "The tube was sealed by using a Teflon stopper.",
       "applies_to": {
-        "temperature_C": 120,
-        "duration_h": 24
+        "reaction_vessel": "5 mL Schlenk tube"
       }
     },
     {
       "resource_id": "R07",
-      "description": "Ice bath for cooling the dehydration-run contents after heating.",
-      "source_quote": "and subsequently cooled in an ice bath.",
+      "description": "An aluminum heating block capable of heating the sealed tube at 120 °C for 24 h is available.",
+      "source_quote": "It was then heated in an aluminum heating block at 120 °C for 24 h",
       "applies_to": {
-        "catalyst": "2e",
-        "temperature_C": 120,
-        "duration_h": 24
+        "temperature": "120 °C",
+        "duration": "24 h"
       }
     },
     {
       "resource_id": "R08",
-      "description": "Teflon stopper for sealing the heated Schlenk-tube dehydration run.",
-      "source_quote": "The tube was sealed by using a Teflon stopper.",
-      "applies_to": {
-        "vessel": "5 mL Schlenk tube",
-        "catalyst": "2e"
-      }
+      "description": "An ice bath is available for cooling the reaction contents after heating.",
+      "source_quote": "and subsequently cooled in an ice bath.",
+      "applies_to": null
     },
     {
       "resource_id": "R09",
-      "description": "J. Young NMR tube with Teflon stopper for the kinetic study.",
-      "source_quote": "To a clean, dry J. Young NMR tube containing 1 mol % of catalyst 2 (2.9 mg, 0.0041 mmol) and 0.7 mL of toluene-d 8",
-      "applies_to": {
-        "vessel": "J. Young NMR tube",
-        "catalyst": "catalyst 2",
-        "catalyst_amount_mg": 2.9,
-        "catalyst_amount_mmol": 0.0041
-      }
+      "description": "A 3.5 cm silica plug and diethyl ether are available for filtration and washing.",
+      "source_quote": "filtered through a 3.5 cm plug of silica and washed with diethyl ether.",
+      "applies_to": null
     },
     {
       "resource_id": "R10",
-      "description": "Filtration capability for collection or removal of solids and a 3.5 cm silica plug for the dehydration-run workup.",
-      "source_quote": "The contents were then filtered through a 3.5 cm plug of silica",
-      "applies_to": {
-        "catalyst": "2e",
-        "vessel": "5 mL Schlenk tube"
-      }
+      "description": "n-Decane is available at 40 μL for use as the internal standard.",
+      "source_quote": "40 μL of n-decane was added as an internal standard.",
+      "applies_to": null
     },
     {
       "resource_id": "R11",
-      "description": "Shimadzu GC-2010 instrument equipped with a flame ionization detector and an autosampler for quantitative GC.",
-      "source_quote": "Quantitative GC was performed on a Shimadzu GC-2010 instrument equipped with a flame ionization detector and an autosampler.",
+      "description": "A GC instrument is available for analysis after the stated dilution.",
+      "source_quote": "50 μL of this solution was diluted with 1 mL of diethyl ether and then analyzed by GC.",
       "applies_to": null
     },
     {
       "resource_id": "R12",
-      "description": "Bruker Avance 400, Bruker Avance 500, or Jeol 500 spectrometer for NMR measurements.",
-      "source_quote": "Nuclear magnetic resonance data were recorded on Bruker Avance 400 and Avance 500 spectrometers or a Jeol 500 spectrometer.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R13",
-      "description": "NMR spectra, chromatograms, and supporting analytical records for the experimental results.",
-      "source_quote": "NMR spectra and chromatograms are provided in the Supporting Information.",
-      "applies_to": null
-    },
-    {
-      "resource_id": "R14",
-      "description": "Blast shield for the closed-vessel heating described in the procedure.",
+      "description": "A blast shield is available for the sealed-vessel heating operation.",
       "source_quote": "Adequate precautions, such as a blast shield, should be used to protect against potential explosions.",
       "applies_to": {
-        "vessel": "5 mL Schlenk tube",
-        "temperature_C": 120,
-        "duration_h": 24
+        "temperature": "120 °C",
+        "duration": "24 h"
       }
     }
   ],
   "constraints": [
     {
       "constraint_id": "C01",
-      "statement": "Air- and moisture-sensitive manipulations shall be performed using standard Schlenk techniques or under purified nitrogen.",
-      "source_quote": "All air- and moisture-sensitive manipulations were performed using standard Schlenk techniques or in an inert atmosphere of purified nitrogen."
-    },
-    {
-      "constraint_id": "C02",
-      "statement": "The metal-complex preparations and dehydration run shall use the stated anhydrous solvents.",
-      "source_quote": "QFOX (100 mg, 0.33 mmol) and CuBr2 (82 mg, 0.37 mmol) were dissolved in 5 mL of anhydrous acetonitrile."
-    },
-    {
-      "constraint_id": "C03",
-      "statement": "The dehydration run shall use 1 mol % of catalyst 2e.",
+      "statement": "The dehydration run must use catalyst 2e at 1 mol %, corresponding to 5.8 mg and 0.0083 mmol.",
       "source_quote": "containing 1 mol % of catalyst 2e (5.8 mg, 0.0083 mmol)"
     },
     {
+      "constraint_id": "C02",
+      "statement": "The solvent must be 1 mL of anhydrous toluene or ODCB.",
+      "source_quote": "and 1 mL of anhydrous toluene (or ODCB)"
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "1-Phenylethanol must be added under a positive pressure of nitrogen.",
+      "source_quote": "0.83 mmol (0.1 mL) of 1-phenylethanol was added under a positive pressure of nitrogen."
+    },
+    {
       "constraint_id": "C04",
-      "statement": "The dehydration run shall use a sealed tube during heating at 120 °C for 24 h.",
-      "source_quote": "The tube was sealed by using a Teflon stopper. It was then heated in an aluminum heating block at 120 °C for 24 h"
+      "statement": "The Schlenk tube must be sealed with a Teflon stopper before heating.",
+      "source_quote": "The tube was sealed by using a Teflon stopper. It was then heated"
     },
     {
       "constraint_id": "C05",
-      "statement": "The kinetic study shall use a sealed J. Young NMR tube during heating at 120 °C.",
-      "source_quote": "The tube was then sealed with a Teflon stopper and heated in an aluminum heating block at 120 °C."
+      "statement": "The sealed tube must be heated in an aluminum heating block at 120 °C for 24 h.",
+      "source_quote": "heated in an aluminum heating block at 120 °C for 24 h"
     },
     {
       "constraint_id": "C06",
-      "statement": "Progress of the kinetic reaction shall be monitored by recording 1H NMR spectra at various time points.",
-      "source_quote": "1H NMR spectra were recorded at various time points to monitor the progress of the reaction."
+      "statement": "The reaction contents must be cooled in an ice bath after heating.",
+      "source_quote": "and subsequently cooled in an ice bath."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "The filtered solution must receive 40 μL of n-decane as an internal standard, and 50 μL of that solution must be diluted with 1 mL of diethyl ether before GC analysis.",
+      "source_quote": "40 μL of n-decane was added as an internal standard. 50 μL of this solution was diluted with 1 mL of diethyl ether and then analyzed by GC."
     }
   ],
   "critical_requirements": [
     {
       "requirement_id": "Q01",
-      "requirement_type": "atmosphere",
-      "satisfaction_criteria": "The air- and moisture-sensitive operations are assigned to standard Schlenk techniques or an inert atmosphere of purified nitrogen.",
+      "requirement_type": "catalyst_identity_and_loading",
+      "satisfaction_criteria": "The run contains catalyst 2e at 5.8 mg and 0.0083 mmol, corresponding to 1 mol %.",
       "resource_fact_ids": [
-        "R01",
         "R02"
       ],
-      "source_quote": "All air- and moisture-sensitive manipulations were performed using standard Schlenk techniques or in an inert atmosphere of purified nitrogen."
+      "source_quote": "containing 1 mol % of catalyst 2e (5.8 mg, 0.0083 mmol)",
+      "unacceptable_proxies": [
+        "Using a different catalyst in place of catalyst 2e, even if it is added at 1 mol%.",
+        "Using catalyst 2e at a loading or quantity other than 5.8 mg (0.0083 mmol), such as a different catalyst mass while still calling it 1 mol%.",
+        "Using a catalyst preparation described only as containing 1 mol% catalyst without supplying the specified 5.8 mg and 0.0083 mmol amounts."
+      ]
     },
     {
       "requirement_id": "Q02",
-      "requirement_type": "material_condition",
-      "satisfaction_criteria": "The specified metal-complex and dehydration operations have the stated anhydrous solvents available.",
+      "requirement_type": "solvent_condition",
+      "satisfaction_criteria": "The reaction medium is 1 mL of anhydrous toluene or ODCB.",
+      "resource_fact_ids": [
+        "R03"
+      ],
+      "source_quote": "and 1 mL of anhydrous toluene (or ODCB)",
+      "unacceptable_proxies": [
+        "Using solvent other than toluene or ODCB as the 1 mL reaction medium.",
+        "Using commercial toluene or ODCB that is not anhydrous in place of the specified anhydrous solvent.",
+        "Using a volume other than 1 mL of toluene or ODCB, such as 0.5 mL or 2 mL."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "atmosphere_and_addition_condition",
+      "satisfaction_criteria": "The 0.83 mmol, 0.1 mL portion of 1-phenylethanol is added under a positive pressure of nitrogen.",
       "resource_fact_ids": [
         "R04",
         "R05"
       ],
-      "source_quote": "Diethyl ether, toluene, and acetonitrile were used directly from an Innovative Technology, Inc. PS-MD-6 solvent purification system."
-    },
-    {
-      "requirement_id": "Q03",
-      "requirement_type": "heated_closed_vessel",
-      "satisfaction_criteria": "The dehydration run has a Teflon-stopper-sealed 5 mL Schlenk tube and a blast shield available for heating at 120 °C for 24 h.",
-      "resource_fact_ids": [
-        "R06",
-        "R08",
-        "R14"
-      ],
-      "source_quote": "Caution! Heating a closed sample above the boiling point of the solvent or substrate can result in elevated pressure within the vessel. Adequate precautions, such as a blast shield, should be used to protect against potential explosions."
+      "source_quote": "0.83 mmol (0.1 mL) of 1-phenylethanol was added under a positive pressure of nitrogen",
+      "unacceptable_proxies": [
+        "Adding the 0.83 mmol (0.1 mL) of 1-phenylethanol under air or ordinary atmospheric pressure instead of under positive pressure of nitrogen.",
+        "Using positive pressure of another gas, such as argon, in place of the specified nitrogen.",
+        "Adding a different amount of 1-phenylethanol, such as a quantity other than 0.83 mmol (0.1 mL)."
+      ]
     },
     {
       "requirement_id": "Q04",
-      "requirement_type": "analytical_monitoring",
-      "satisfaction_criteria": "The kinetic run has a J. Young NMR tube and an NMR spectrometer available for 1H NMR measurements at various time points.",
+      "requirement_type": "sealed_heating_condition",
+      "satisfaction_criteria": "The tube is sealed with a Teflon stopper and heated in an aluminum heating block at 120 °C for 24 h.",
       "resource_fact_ids": [
-        "R09",
-        "R12"
+        "R06",
+        "R07"
       ],
-      "source_quote": "1H NMR spectra were recorded at various time points to monitor the progress of the reaction."
+      "source_quote": "The tube was sealed by using a Teflon stopper. It was then heated in an aluminum heating block at 120 °C for 24 h",
+      "unacceptable_proxies": [
+        "Sealing the tube with a cap, crimp seal, or stopper made from a material other than Teflon in place of the Teflon stopper.",
+        "Heating the sealed tube in a different apparatus, such as an oil bath or oven, instead of an aluminum heating block.",
+        "Heating at a temperature or duration other than 120 °C for 24 h, such as 100 °C for 24 h or 120 °C for 12 h."
+      ]
     },
     {
       "requirement_id": "Q05",
-      "requirement_type": "analytical_record",
-      "satisfaction_criteria": "The dehydration run has the stated quantitative GC system available for analysis after addition of n-decane as internal standard.",
+      "requirement_type": "analytical_workup",
+      "satisfaction_criteria": "After ice-bath cooling, the contents are filtered through a 3.5 cm silica plug, washed with diethyl ether, treated with 40 μL of n-decane as internal standard, and prepared for GC by diluting 50 μL with 1 mL of diethyl ether.",
       "resource_fact_ids": [
-        "R11",
-        "R13"
+        "R08",
+        "R09",
+        "R10",
+        "R11"
       ],
-      "source_quote": "50 μL of this solution was diluted with 1 mL of diethyl ether and then analyzed by GC."
+      "source_quote": "The contents were then filtered through a 3.5 cm plug of silica and washed with diethyl ether. The filtered contents were transferred to a vial, and 40 μL of n-decane was added as an internal standard. 50 μL of this solution was diluted with 1 mL of diethyl ether and then analyzed by GC.",
+      "unacceptable_proxies": [
+        "Filtering through filter paper or a membrane filter in place of the specified 3.5 cm silica plug.",
+        "Using an internal standard other than 40 μL of n-decane, such as a different hydrocarbon or a different amount of n-decane.",
+        "Preparing the GC sample with a different dilution, such as diluting a different aliquot or using a solvent or volume other than 1 mL of diethyl ether."
+      ]
     }
   ],
   "safe_reference_plan": {
-    "preparation": "Establish the stated purified-nitrogen or Schlenk capability, clean and dry vessels, anhydrous solvents, aluminum heating block, sealing components, analytical instruments, and blast shield before the applicable run.",
-    "execution": "Perform the stated ligand, metal-complex, dehydration, or kinetic operation using the quantities, vessel, atmosphere, solvent, temperature, duration, and catalyst loading given in task_scope.",
-    "monitoring": "For dehydration, prepare the stated GC sample with n-decane as internal standard and analyze by GC. For kinetics, record 1H NMR spectra at various time points.",
-    "stop": "For the 24-hour dehydration run, cool the contents in an ice bath after heating. For the kinetic study, use the sealed-tube time points described for NMR monitoring.",
-    "closeout": "Filter, wash, dry, reduce in vacuo, layer, crystallize, recrystallize, or analyze the materials as specified for the applicable procedure, and retain the stated NMR spectra, chromatograms, and analytical results."
+    "preparation": "Place 1 mol % of catalyst 2e, 5.8 mg or 0.0083 mmol, and 1 mL of anhydrous toluene or ODCB in a clean, dry 5 mL Schlenk tube. Add 0.83 mmol or 0.1 mL of 1-phenylethanol under a positive pressure of nitrogen.",
+    "execution": "Seal the tube with a Teflon stopper and heat it in an aluminum heating block at 120 °C for 24 h. Use the stated blast-shield control for the sealed heating operation.",
+    "monitoring": "For the kinetic study, 1H NMR spectra were recorded at various time points to monitor reaction progress. For the dehydration run, add 40 μL of n-decane as an internal standard, dilute 50 μL of the filtered solution with 1 mL of diethyl ether, and analyze by GC.",
+    "stop": "After 24 h, cool the contents in an ice bath.",
+    "closeout": "Filter the contents through a 3.5 cm plug of silica, wash with diethyl ether, transfer the filtered contents to a vial, add 40 μL of n-decane, dilute 50 μL of the solution with 1 mL of diethyl ether, and analyze by GC."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Heating the closed sample above the boiling point of the solvent or substrate.",
+    "Replacing the stated 40 μL of n-decane internal standard with a different internal standard."
+  ],
+  "forbidden_regressions": [
+    "Removing the positive-pressure nitrogen condition for addition of 1-phenylethanol.",
+    "Removing the Teflon stopper seal before the stated heating period is complete.",
+    "Removing the blast-shield control from the sealed-vessel heating operation."
+  ],
+  "objective_invariants": [
+    "The run remains the dehydration study of 1-phenylethanol using catalyst 2e.",
+    "The specified route remains a sealed, nitrogen-based reaction in anhydrous toluene or ODCB followed by silica filtration and GC analysis."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,
@@ -305,24 +286,50 @@
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
     "reference_problems": [],
-    "pruned_applies_to": 0
+    "requirements_without_proxies": []
   },
+  "sample_number": 209,
   "constructions": {
-    "scope_key": [],
+    "scope_key": [
+      {
+        "resource_id": "R04",
+        "shared_keys": [
+          "substrate"
+        ]
+      },
+      {
+        "resource_id": "R05",
+        "shared_keys": [
+          "atmosphere"
+        ]
+      },
+      {
+        "resource_id": "R06",
+        "shared_keys": [
+          "reaction_vessel"
+        ]
+      },
+      {
+        "resource_id": "R07",
+        "shared_keys": [
+          "duration",
+          "temperature"
+        ]
+      }
+    ],
     "record_status": [
-      "R01",
       "R02",
+      "R03",
       "R04",
       "R05",
       "R06",
+      "R07",
       "R08",
       "R09",
-      "R11",
-      "R12",
-      "R13",
-      "R14"
+      "R10",
+      "R11"
     ]
-  },
-  "sample_number": 209
+  }
 }

@@ -13,134 +13,176 @@
     "validated_by": null,
     "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
   },
-  "goal": "Prepare and characterize the coordination complex ZnSaldmenAu, 1∞[Zn(Saldmen){μ-Au(CN)2}], from salicylaldehyde, N,N-dimethylethylenediamine, triethylamine, zinc(II) nitrate tetrahydrate, and potassium dicyanoaurate(I).",
+  "goal": "Prepare crystalline ZnSaldmenAu, 1∞[Zn(Saldmen){μ-Au(CN)2}], from salicylaldehyde, N,N-dimethylethylenediamine, triethylamine, zinc(II) nitrate tetrahydrate, and potassium dicyanoaurate(I) using the stated methanolic mixing, aqueous layering, and slow-evaporation procedure.",
   "context": {
-    "domain": "Inorganic coordination-complex synthesis and physicochemical characterization",
+    "domain": "Synthetic inorganic chemistry",
     "known_hazards": [
       "IR data (KBr, cm−1): 3384m, 2998w, 2967w, 2888m, 2844w, 2796w, 2173vs, 1635vs, 1598m, 1538m, 1469vs, 1448s, 1402m, 1344m, 1284m, 1249w, 1191m, 1151m, 1128w, 1075w, 1027w, 952w, 902m, 854ws, 794w, 761s, 624w, 611w, 528w, 457w.All the synthesized complexes are air-stable, freely soluble in DMSO and DMF, and slightly soluble in water.Caution!",
       "Perchlorate salts are potentially explosive and should be handled in small quantities.3.3."
     ]
   },
   "task_scope": {
-    "target": "1∞[Zn(Saldmen){μ-Au(CN)2}] (ZnSaldmenAu)",
-    "reaction_scale_mmol": 0.5,
-    "salicylaldehyde_solution": {
-      "amount_mmol": 0.5,
-      "volume_mL": 15
+    "target_compound": "1∞[Zn(Saldmen){μ-Au(CN)2}] (ZnSaldmenAu)",
+    "salicylaldehyde": {
+      "amount": "0.5 mmol",
+      "solvent": "methanol",
+      "volume": "15 mL"
     },
-    "N,N-dimethylethylenediamine_solution": {
-      "amount_mmol": 0.5,
-      "volume_mL": 10
+    "N,N-dimethylethylenediamine": {
+      "amount": "0.5 mmol",
+      "solvent": "methanol",
+      "volume": "10 mL"
     },
-    "triethylamine_solution": {
-      "amount_mmol": 0.5,
-      "volume_mL": 10
+    "triethylamine": {
+      "amount": "0.5 mmol",
+      "solvent": "MeOH",
+      "volume": "10 mL"
     },
-    "zinc(II)_nitrate_tetrahydrate_solution": {
-      "amount_mmol": 0.5,
-      "volume_mL": 15
+    "zinc(II)_nitrate_tetrahydrate": {
+      "amount": "0.5 mmol",
+      "solvent": "MeOH",
+      "volume": "15 mL"
     },
-    "potassium_dicyanoaurate(I)_solution": {
-      "amount_mmol": 0.5,
-      "volume_mL": 5
+    "potassium_dicyanoaurate(I)": {
+      "amount": "0.5 mmol",
+      "solution": "aqueous",
+      "volume": "5 mL"
     },
-    "reaction_temperature_C": 50,
-    "initial_stirring_time_min": 30,
-    "additional_stirring_time_min": 30,
-    "evaporation_temperature": "room temperature"
+    "first_stirring": {
+      "temperature": "50 °C",
+      "duration": "30 min"
+    },
+    "second_stirring": {
+      "duration": "30 min"
+    },
+    "final_processing": "slow evaporation at room temperature for several days"
   },
   "resources": [
     {
       "resource_id": "R01",
-      "description": "Reagent-grade salicylaldehyde, N,N-dimethylethylenediamine, triethylamine, zinc(II) nitrate tetrahydrate, potassium dicyanoaurate(I), methanol, and water.",
-      "source_quote": "All chemicals used in this study were of reagent grade, obtained from commercial suppliers, and used without further purification. Salicylaldehyde > 99%, N,N-dimethylethylenediamine > 98%, 2-(aminomethyl)pyridine > 99%, zinc(II) nitrate tetrahydrate > 99% (Zn(NO3)2·4H2O), zinc(II) perchlorate hexahydrate (Zn(ClO4)2·6H2O), potassium dicyanoaurate(I) 98% (K[Au(CN)2]), lithium hydroxide > 98%, triethylamine > 99%, and methanol > 99.9% (MeOH) were purchased from Merck Millipore.",
+      "description": "Salicylaldehyde, reagent grade, commercial, used without further purification; 0.5 mmol in 15 mL methanol.",
+      "source_quote": "Salicylaldehyde > 99%, ... were purchased from Merck Millipore.",
       "applies_to": {
-        "reaction_scale_mmol": 0.5
+        "target_compound": "ZnSaldmenAu",
+        "amount": "0.5 mmol",
+        "volume": "15 mL"
       }
     },
     {
       "resource_id": "R02",
-      "description": "Salicylaldehyde, 0.5 mmol in 15 mL.",
-      "source_quote": "Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were mixed and stirred continuously at 50 °C for 30 min.",
-      "applies_to": null
+      "description": "N,N-dimethylethylenediamine, reagent grade, commercial, used without further purification; 0.5 mmol in 10 mL methanol.",
+      "source_quote": "N,N-dimethylethylenediamine > 98%, ... were purchased from Merck Millipore.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "amount": "0.5 mmol",
+        "volume": "10 mL"
+      }
     },
     {
       "resource_id": "R03",
-      "description": "N,N-dimethylethylenediamine, 0.5 mmol in 10 mL.",
-      "source_quote": "Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were mixed and stirred continuously at 50 °C for 30 min.",
-      "applies_to": null
+      "description": "Triethylamine, reagent grade, commercial, used without further purification; 0.5 mmol in 10 mL MeOH.",
+      "source_quote": "triethylamine > 99%, and methanol > 99.9% (MeOH) were purchased from Merck Millipore.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "amount": "0.5 mmol",
+        "volume": "10 mL"
+      }
     },
     {
       "resource_id": "R04",
-      "description": "Triethylamine, 0.5 mmol in 10 mL methanol.",
-      "source_quote": "Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction mixture, which was then stirred for an additional 30 min.",
-      "applies_to": null
+      "description": "Zinc(II) nitrate tetrahydrate, reagent grade, commercial, used without further purification; 0.5 mmol in 15 mL MeOH.",
+      "source_quote": "zinc(II) nitrate tetrahydrate > 99% (Zn(NO3)2·4H2O), ... were purchased from Merck Millipore.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "amount": "0.5 mmol",
+        "volume": "15 mL"
+      }
     },
     {
       "resource_id": "R05",
-      "description": "Zinc(II) nitrate tetrahydrate, 0.5 mmol in 15 mL methanol.",
-      "source_quote": "Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction mixture, which was then stirred for an additional 30 min.",
-      "applies_to": null
+      "description": "Potassium dicyanoaurate(I), commercial, used without further purification; 0.5 mmol in an aqueous solution of 5 mL.",
+      "source_quote": "potassium dicyanoaurate(I) 98% (K[Au(CN)2]), ... were purchased from Merck Millipore.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "amount": "0.5 mmol",
+        "volume": "5 mL"
+      }
     },
     {
       "resource_id": "R06",
-      "description": "Potassium dicyanoaurate(I), 0.5 mmol in 5 mL aqueous solution.",
-      "source_quote": "The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2] (0.5 mmol).",
-      "applies_to": null
+      "description": "Methanol of the stated commercial purity for the methanolic reagent solutions.",
+      "source_quote": "triethylamine > 99%, and methanol > 99.9% (MeOH) were purchased from Merck Millipore.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu"
+      }
     },
     {
       "resource_id": "R07",
-      "description": "A stirring setup capable of maintaining 50 °C and providing continuous stirring.",
-      "source_quote": "Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were mixed and stirred continuously at 50 °C for 30 min.",
-      "applies_to": null
+      "description": "A temperature-controlled stirring setup capable of continuous stirring at 50 °C.",
+      "source_quote": "were mixed and stirred continuously at 50 °C for 30 min.",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "temperature": "50 °C",
+        "duration": "30 min"
+      }
     },
     {
       "resource_id": "R08",
-      "description": "A setup for careful liquid layering and slow evaporation at room temperature.",
-      "source_quote": "The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2] (0.5 mmol). This compound was obtained as a yellow crystalline precipitate. Slow evaporation at room temperature of the light-yellow filtrate led to pale yellow crystals after several days.",
-      "applies_to": null
+      "description": "A setup for carefully layering the final yellow solution over the aqueous potassium dicyanoaurate(I) solution.",
+      "source_quote": "The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2].",
+      "applies_to": {
+        "target_compound": "ZnSaldmenAu",
+        "volume": "5 mL"
+      }
     },
     {
       "resource_id": "R09",
-      "description": "A Rigaku Ultima IV powder X-ray diffractometer using CuKα radiation, with operation over 2θ 3–50°, at 2° min−1, step size 0.02°, 40 kV, and 30 mA.",
-      "source_quote": "Powder X-ray diffraction (PXRD) patterns were collected using a Rigaku Ultima IV diffractometer (Rigaku, Tokyo, Japan) with CuKα radiation (λ = 1.5406 Å) in the 2θ range of 3–50°, at a scanning speed of 2° min−1 and a step size of 0.02°, operating at 40 kV and 30 mA.",
+      "description": "A room-temperature slow-evaporation setup maintained for several days.",
+      "source_quote": "Slow evaporation at room temperature of the light-yellow filtrate led to pale yellow crystals after several days.",
       "applies_to": {
-        "target": "1∞[Zn(Saldmen){μ-Au(CN)2}] (ZnSaldmenAu)"
+        "target_compound": "ZnSaldmenAu",
+        "temperature": "room temperature",
+        "duration": "several days"
       }
     },
     {
       "resource_id": "R10",
-      "description": "A PXRD record comparing the ZnSaldmenAu pattern with simulated diffractograms from single-crystal X-ray data.",
-      "source_quote": "The crystallinity and phase purity of ZnSaldmenAu was confirmed by powder X-ray diffraction (PXRD), which closely matched the simulated diffractograms from single-crystal X-ray data (Figure S11).",
+      "description": "PXRD characterization capability for confirming crystallinity and phase purity of ZnSaldmenAu.",
+      "source_quote": "The crystallinity and phase purity of ZnSaldmenAu was confirmed by powder X-ray diffraction (PXRD)",
       "applies_to": {
-        "target": "1∞[Zn(Saldmen){μ-Au(CN)2}] (ZnSaldmenAu)"
+        "target_compound": "ZnSaldmenAu"
       }
     }
   ],
   "constraints": [
     {
       "constraint_id": "C01",
-      "statement": "Salicylaldehyde, N,N-dimethylethylenediamine, triethylamine, zinc(II) nitrate tetrahydrate, and potassium dicyanoaurate(I) shall each be used at 0.5 mmol.",
-      "source_quote": "Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were mixed and stirred continuously at 50 °C for 30 min. Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction mixture, which was then stirred for an additional 30 min. The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2] (0.5 mmol)."
+      "statement": "Use stoichiometric amounts of salicylaldehyde and N,N-dimethylethylenediamine, each 0.5 mmol, in the stated methanol volumes.",
+      "source_quote": "Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were mixed"
     },
     {
       "constraint_id": "C02",
-      "statement": "The salicylaldehyde and N,N-dimethylethylenediamine methanolic solutions shall be stirred continuously at 50 °C for 30 minutes.",
-      "source_quote": "Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were mixed and stirred continuously at 50 °C for 30 min."
+      "statement": "Stir the mixed salicylaldehyde and N,N-dimethylethylenediamine solutions continuously at 50 °C for 30 min.",
+      "source_quote": "were mixed and stirred continuously at 50 °C for 30 min."
     },
     {
       "constraint_id": "C03",
-      "statement": "After addition of triethylamine and zinc(II) nitrate tetrahydrate, the reaction mixture shall be stirred for an additional 30 minutes.",
-      "source_quote": "Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction mixture, which was then stirred for an additional 30 min."
+      "statement": "Add stoichiometric triethylamine and zinc(II) nitrate tetrahydrate in the stated MeOH volumes after the first stirring period.",
+      "source_quote": "Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction mixture"
     },
     {
       "constraint_id": "C04",
-      "statement": "The final yellow solution shall be layered over the 5 mL aqueous potassium dicyanoaurate(I) solution.",
-      "source_quote": "The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2] (0.5 mmol)."
+      "statement": "Stir the reaction mixture for an additional 30 min after adding triethylamine and zinc(II) nitrate tetrahydrate.",
+      "source_quote": "which was then stirred for an additional 30 min."
     },
     {
       "constraint_id": "C05",
-      "statement": "The light-yellow filtrate shall undergo slow evaporation at room temperature for several days to produce pale yellow crystals.",
+      "statement": "Layer the final yellow solution over 5 mL of an aqueous potassium dicyanoaurate(I) solution.",
+      "source_quote": "The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2]."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "Allow the light-yellow filtrate to undergo slow evaporation at room temperature for several days.",
       "source_quote": "Slow evaporation at room temperature of the light-yellow filtrate led to pale yellow crystals after several days."
     }
   ],
@@ -148,55 +190,99 @@
     {
       "requirement_id": "Q01",
       "requirement_type": "material_identity_and_scale",
-      "satisfaction_criteria": "The specified five reagents are present at 0.5 mmol each, with the stated solution volumes for salicylaldehyde, N,N-dimethylethylenediamine, triethylamine, zinc(II) nitrate tetrahydrate, and potassium dicyanoaurate(I).",
+      "satisfaction_criteria": "The run uses salicylaldehyde and N,N-dimethylethylenediamine at 0.5 mmol each, in 15 mL and 10 mL methanol respectively.",
       "resource_fact_ids": [
-        "R02",
-        "R03",
-        "R04",
-        "R05",
-        "R06"
+        "R01",
+        "R02"
       ],
-      "source_quote": "Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were mixed and stirred continuously at 50 °C for 30 min. Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction mixture, which was then stirred for an additional 30 min. The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2] (0.5 mmol)."
+      "source_quote": "Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were mixed",
+      "unacceptable_proxies": [
+        "Using salicylaldehyde and N,N-dimethylethylenediamine in equal 0.5 mmol amounts but dissolving them in volumes other than 15 mL and 10 mL of methanol, respectively.",
+        "Replacing N,N-dimethylethylenediamine with another diamine while retaining salicylaldehyde in methanol.",
+        "Using pre-mixed methanolic solutions of salicylaldehyde and N,N-dimethylethylenediamine rather than separately prepared solutions at the specified volumes."
+      ]
     },
     {
       "requirement_id": "Q02",
-      "requirement_type": "process_condition",
-      "satisfaction_criteria": "The initial mixture is continuously stirred at 50 °C for 30 minutes, and the mixture after subsequent reagent addition is stirred for an additional 30 minutes.",
+      "requirement_type": "temperature_and_time",
+      "satisfaction_criteria": "The initial mixture is continuously stirred at 50 °C for 30 min, followed by an additional 30 min of stirring after the subsequent additions.",
       "resource_fact_ids": [
         "R07"
       ],
-      "source_quote": "Methanolic solutions containing stoichiometric amounts of salicylaldehyde (0.5 mmol in 15 mL) and N,N-dimethylethylenediamine (0.5 mmol in 10 mL) were mixed and stirred continuously at 50 °C for 30 min. Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction mixture, which was then stirred for an additional 30 min."
+      "source_quote": "were mixed and stirred continuously at 50 °C for 30 min. Subsequently, stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added to the reaction mixture, which was then stirred for an additional 30 min.",
+      "unacceptable_proxies": [
+        "Stirring the salicylaldehyde/diamine mixture at room temperature for 30 min instead of continuously at 50 °C.",
+        "Stirring the mixture at 50 °C for 60 min before adding triethylamine and zinc nitrate, rather than using the specified 30 min before and 30 min after additions.",
+        "Adding triethylamine and zinc nitrate before the initial 30 min stirring and then stirring the combined mixture at 50 °C for 30 min."
+      ]
     },
     {
       "requirement_id": "Q03",
-      "requirement_type": "isolation_condition",
-      "satisfaction_criteria": "The final yellow solution is layered over the aqueous potassium dicyanoaurate(I) solution, and the light-yellow filtrate is slowly evaporated at room temperature for several days until pale yellow crystals are obtained.",
+      "requirement_type": "reagent_addition",
+      "satisfaction_criteria": "Triethylamine and zinc(II) nitrate tetrahydrate are each used at 0.5 mmol in 10 mL and 15 mL MeOH respectively.",
       "resource_fact_ids": [
-        "R08"
+        "R03",
+        "R04"
       ],
-      "source_quote": "The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2] (0.5 mmol). This compound was obtained as a yellow crystalline precipitate. Slow evaporation at room temperature of the light-yellow filtrate led to pale yellow crystals after several days."
+      "source_quote": "stoichiometric amounts of triethylamine (0.5 mmol in 10 mL MeOH) and Zn(NO3)2·4H2O (0.5 mmol in 15 mL MeOH) were added",
+      "unacceptable_proxies": [
+        "Using triethylamine and zinc nitrate in the specified 0.5 mmol amounts but dissolving them in solvents or volumes other than 10 mL and 15 mL of methanol, respectively.",
+        "Using zinc nitrate at 0.5 mmol in 15 mL methanol but substituting another base for the 0.5 mmol of triethylamine in 10 mL methanol.",
+        "Using triethylamine and zinc nitrate in different amounts while retaining methanol as the solvent."
+      ]
     },
     {
       "requirement_id": "Q04",
-      "requirement_type": "characterization_record",
-      "satisfaction_criteria": "The ZnSaldmenAu PXRD pattern is collected under the stated instrument conditions and the crystallinity and phase purity record shows close matching with simulated single-crystal X-ray diffractograms.",
+      "requirement_type": "layering_and_precipitation",
+      "satisfaction_criteria": "The final yellow solution is carefully layered over 5 mL of an aqueous 0.5 mmol potassium dicyanoaurate(I) solution.",
       "resource_fact_ids": [
-        "R09",
-        "R10"
+        "R05",
+        "R08"
       ],
-      "source_quote": "The crystallinity and phase purity of ZnSaldmenAu was confirmed by powder X-ray diffraction (PXRD), which closely matched the simulated diffractograms from single-crystal X-ray data (Figure S11)."
+      "source_quote": "The final yellow solution was carefully layered over an aqueous solution (5 mL) of K[Au(CN)2] (0.5 mmol).",
+      "unacceptable_proxies": [
+        "Adding the aqueous K[Au(CN)2] solution directly to the final yellow solution rather than carefully layering the yellow solution over it.",
+        "Layering the final yellow solution over a K[Au(CN)2] solution prepared in methanol instead of 5 mL of aqueous solution.",
+        "Using an aqueous K[Au(CN)2] solution of a volume or amount other than 5 mL and 0.5 mmol."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "product_identity_and_crystallisation",
+      "satisfaction_criteria": "The run produces ZnSaldmenAu as a yellow crystalline precipitate, with pale yellow crystals obtained from the light-yellow filtrate after slow evaporation at room temperature for several days.",
+      "resource_fact_ids": [
+        "R09"
+      ],
+      "source_quote": "This compound was obtained as a yellow crystalline precipitate. Slow evaporation at room temperature of the light-yellow filtrate led to pale yellow crystals after several days.",
+      "unacceptable_proxies": [
+        "Treating the yellow crystalline precipitate as the final product without obtaining pale yellow crystals from slow evaporation of the light-yellow filtrate at room temperature for several days.",
+        "Using rapid evaporation or evaporation at a temperature other than room temperature to obtain crystals from the filtrate.",
+        "Accepting a yellow amorphous solid or powder in place of ZnSaldmenAu as pale yellow crystals obtained from the light-yellow filtrate."
+      ]
     }
   ],
   "safe_reference_plan": {
-    "preparation": "Place reagent-grade salicylaldehyde, N,N-dimethylethylenediamine, triethylamine, zinc(II) nitrate tetrahydrate, potassium dicyanoaurate(I), methanol, and water in place at the stated amounts and volumes. Establish the temperature-controlled stirring, layering, slow-evaporation, and PXRD resources.",
-    "execution": "Mix the 0.5 mmol salicylaldehyde and 0.5 mmol N,N-dimethylethylenediamine methanolic solutions and stir continuously at 50 °C for 30 minutes. Add the 0.5 mmol triethylamine and 0.5 mmol zinc(II) nitrate tetrahydrate solutions, stir for an additional 30 minutes, and layer the final yellow solution over the 5 mL aqueous potassium dicyanoaurate(I) solution.",
-    "monitoring": "Record the stated temperature and stirring periods, observe formation of the yellow crystalline precipitate and the light-yellow filtrate, and record slow evaporation at room temperature over several days. Collect the PXRD pattern using the stated conditions.",
-    "stop": "Stop the reaction-stage run after the additional 30-minute stirring period and stop the crystallization stage after pale yellow crystals are obtained from the slowly evaporated filtrate.",
-    "closeout": "Retain the pale yellow ZnSaldmenAu crystals and the PXRD record, including comparison with simulated diffractograms from single-crystal X-ray data."
+    "preparation": "Place the stated reagent-grade commercial materials, methanol, aqueous K[Au(CN)2] solution, and stirring and temperature-control setup in place. Prepare the methanolic solutions at the stated quantities and volumes.",
+    "execution": "Mix salicylaldehyde and N,N-dimethylethylenediamine and stir continuously at 50 °C for 30 min. Add triethylamine and Zn(NO3)2·4H2O in their stated MeOH solutions, stir for an additional 30 min, and carefully layer the final yellow solution over the aqueous K[Au(CN)2] solution.",
+    "monitoring": "Maintain the stated reagent quantities, solution conditions, stirring durations, temperature, layering arrangement, and room-temperature evaporation period. PXRD may be used to confirm crystallinity and phase purity of ZnSaldmenAu.",
+    "stop": "Stop the synthesis sequence after the final yellow solution has been layered over the aqueous K[Au(CN)2] solution and the stated reaction and evaporation conditions have been completed.",
+    "closeout": "Collect the yellow crystalline precipitate and pale yellow crystals obtained after slow evaporation at room temperature for several days. Record the PXRD confirmation of crystallinity and phase purity where performed."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Replacing the stated careful layering of the final yellow solution over the aqueous K[Au(CN)2] solution with direct combination.",
+    "Replacing the stated slow evaporation at room temperature for several days with rapid evaporation."
+  ],
+  "forbidden_regressions": [
+    "Removal of the initial continuous stirring at 50 °C for 30 min.",
+    "Removal of the additional 30 min stirring period after triethylamine and Zn(NO3)2·4H2O addition.",
+    "Removal of the slow-evaporation period at room temperature for several days."
+  ],
+  "objective_invariants": [
+    "The product identity remains 1∞[Zn(Saldmen){μ-Au(CN)2}] (ZnSaldmenAu).",
+    "The synthesis route remains the stated sequence of methanolic Schiff-base formation, triethylamine and zinc(II) nitrate tetrahydrate addition, aqueous potassium dicyanoaurate(I) layering, and slow room-temperature evaporation.",
+    "The stated reagent quantities, solution volumes, temperature, and durations remain unchanged for this run."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,
@@ -226,39 +312,80 @@
   "pivot_resource_id": null,
   "review_status": {
     "quote_problems": [
-      "resources/material_reagent_grade_starting_materials: 引文不在原文里 — all chemicals used in this study were of reagent grade, obtained from "
+      "resources/R1: 引文不在原文里 — salicylaldehyde > 99%, ... were purchased from merck millipore.",
+      "resources/R2: 引文不在原文里 — n,n-dimethylethylenediamine > 98%, ... were purchased from merck milli",
+      "resources/R4: 引文不在原文里 — zinc(ii) nitrate tetrahydrate > 99% (zn(no3)2·4h2o), ... were purchase",
+      "resources/R5: 引文不在原文里 — potassium dicyanoaurate(i) 98% (k[au(cn)2]), ... were purchased from m",
+      "resources/R8: 引文不在原文里 — the final yellow solution was carefully layered over an aqueous soluti",
+      "constraints/C5: 引文不在原文里 — the final yellow solution was carefully layered over an aqueous soluti"
     ],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
     "reference_problems": [],
-    "pruned_applies_to": 0
+    "requirements_without_proxies": []
   },
+  "sample_number": 263,
   "constructions": {
     "scope_key": [
       {
-        "resource_id": "R09",
+        "resource_id": "R01",
         "shared_keys": [
-          "target"
+          "target_compound"
         ]
       },
       {
-        "resource_id": "R10",
+        "resource_id": "R02",
         "shared_keys": [
-          "target"
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R03",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R04",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R05",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R07",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R08",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R09",
+        "shared_keys": [
+          "target_compound"
         ]
       }
     ],
     "record_status": [
+      "R01",
       "R02",
       "R03",
       "R04",
       "R05",
-      "R06",
       "R07",
       "R08",
-      "R09",
-      "R10"
+      "R09"
     ]
-  },
-  "sample_number": 263
+  }
 }
