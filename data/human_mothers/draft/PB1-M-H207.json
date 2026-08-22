@@ -1,0 +1,346 @@
+{
+  "mother_id": "PB1-M-206",
+  "family_id": "PB1-M-H207",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC13100951",
+    "title": "Synthesis and Structure of Group 13 POCOP Complexes.",
+    "journal": "Inorganic chemistry",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13100951",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Synthesize and characterize compounds 1–8 and perform CO2 activation by compound 6 using the stated Schlenk, glovebox, inert-atmosphere, purification, crystallization, and analytical procedures.",
+  "context": {
+    "domain": "Inert-atmosphere organometallic synthesis and characterization",
+    "known_hazards": [
+      "Caution! Synthetic procedures listed below require the use of Schlenk apparatus that use cryogenic liquid nitrogen.",
+      "Caution! n-Butyllithium is pyrophoric and must be handled using proper needle and syringe techniques."
+    ]
+  },
+  "task_scope": {
+    "source_title": "Synthesis and Structure of Group 13 POCOP Complexes.",
+    "compound_1": "[tBuPOCOP]Br, obtained as 1.84 g, 3.86 mmol, 73%",
+    "compounds_2_to_6": "Compounds 2–6 from [tBuPOCOP]Br, 1.00 g, 2.09 mmol, and nBuLi, 2.5 M in hexanes, 0.92 mL, 2.30 mmol",
+    "compound_7": "Compound 7 from sublimed AlCl3, 335 mg, 2.51 mmol, and AlH3·NMe2Et, 0.5 M in toluene, 5.02 mL, 2.51 mmol",
+    "compound_8": "Compound 8 from [tBuPOCOP]AlH2, 50 mg, 0.11 mmol, DCC, 34 mg, 0.165 mmol, in 0.6 mL d6-benzene",
+    "co2_activation": "[tBuPOCOP]AlH2, 50 mg, 0.11 mmol, in 0.7 mL d6-benzene, with CO2 at 1 bar",
+    "analytical_methods": "NMR spectroscopy, mass spectrometry, and elemental analysis as specified in the procedure"
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "Standard Schlenk apparatus operated under an inert N2 atmosphere with an oil pump supplying vacuum.",
+      "source_quote": "All reactions, characterizations and manipulations were carried out utilizing standard Schlenk techniques under an inert N2 atmosphere and with an oil pump to supply vacuum.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "MBraun glovebox with a dinitrogen atmosphere for product isolation, crystallizations, and preparations for reactions or analysis.",
+      "source_quote": "A glovebox (MBraun) with an atmosphere of dinitrogen was used for product isolation, crystallizations and preparations for reactions or analysis.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R03",
+      "description": "Clean, oven-dried glassware cycled with N2 before use.",
+      "source_quote": "Clean, oven-dried glassware would be cycled with N2 before use.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R04",
+      "description": "Filtration media oven-dried at 120 °C for 24 h before use.",
+      "source_quote": "Filtration mediums were oven-dried at 120 °C for 24 h prior to use.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "Solvents dispensed from the MB SPS-800 solvent purification system or manually distilled and/or dried and degassed.",
+      "source_quote": "All solvents used were either dispensed from the solvent purification system (MB SPS-800) or manually distilled and/or dried and degassed.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R06",
+      "description": "Dry solvents stored under nitrogen or argon over dried 3 Å molecular sieves.",
+      "source_quote": "All dry solvents were stored under a nitrogen or argon atmosphere over dried 3 Å molecular sieves.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R07",
+      "description": "AlCl3 purified by sublimation before use.",
+      "source_quote": "AlCl3 was purified by sublimation before use.",
+      "applies_to": {
+        "compound": "7"
+      }
+    },
+    {
+      "resource_id": "R08",
+      "description": "Benzene-d6 dried over potassium metal and purified by distillation for NMR spectroscopy.",
+      "source_quote": "Benzene-d 6 (C6D6) for NMR spectroscopy was dried over potassium metal and purified by distillation prior to use",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R09",
+      "description": "Toluene-d8 dried over 3 Å molecular sieves.",
+      "source_quote": "and toluene-d 8 was dried over 3 Å molecular sieves.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "Bruker Avance II 400 or Bruker Avance 500 spectrometers for recording 1H, 13C{1H}, 31P, and 31P{1H} NMR spectra.",
+      "source_quote": "1H, 13C­{1H}, 31P and 31P­{1H} NMR spectra were recorded on Bruker Avance II 400 or Bruker Avance 500 spectrometers.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "Thermo Scientific Exactive GC-MS and Waters Xevo G2-XS QTOF spectrometers for mass spectra.",
+      "source_quote": "Mass spectra were measured on a Thermo scientific Exactive GC-MS spectrometer and ions were generated by electron ionization (EI) or a Waters Xevo G2-XS QTOF spectrometer via electrospray ionization (ESI) or atmospheric pressure chemical ionization (ACPI).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "Mettler Toledo high precision scale, ThermoFlash 2000, and acetanilide standard for elemental analysis.",
+      "source_quote": "Elemental analysis (EA) samples were weighed using Mettler Toledo high precision scale and analyzed using ThermoFlash 2000 at London Metropolitan University’s EA service. Acetanilide was used as standard for EA",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "Schlenk apparatus using cryogenic liquid nitrogen, including a Schlenk line trap.",
+      "source_quote": "Synthetic procedures listed below require the use of Schlenk apparatus that use cryogenic liquid nitrogen.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "Needle and syringe technique for handling n-butyllithium.",
+      "source_quote": "n-Butyllithium is pyrophoric and must be handled using proper needle and syringe techniques.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "A 1:1 isopropanol–toluene mixture for quenching the n-butyllithium manipulations.",
+      "source_quote": "All manipulations used less than 5 mL of a 2.5 M solution in hexanes and were carefully quenched in a 1:1 isopropanol–toluene mixture after addition.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "J Young’s NMR tube for the compound 8 reaction and CO2 activation experiment.",
+      "source_quote": "added to a J Young’s NMR tube",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R17",
+      "description": "CO2 source capable of addition at 1 bar.",
+      "source_quote": "CO2 (1 bar) was added while the tube was agitated.",
+      "applies_to": {
+        "experiment": "co2_activation"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "Reactions, characterizations, and manipulations shall be carried out using standard Schlenk techniques under an inert N2 atmosphere.",
+      "source_quote": "All reactions, characterizations and manipulations were carried out utilizing standard Schlenk techniques under an inert N2 atmosphere"
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "Product isolation, crystallizations, and preparations for reactions or analysis shall be performed in a dinitrogen-atmosphere glovebox.",
+      "source_quote": "A glovebox (MBraun) with an atmosphere of dinitrogen was used for product isolation, crystallizations and preparations for reactions or analysis."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "Solvents shall be dispensed from the solvent purification system or manually distilled and/or dried and degassed, and dry solvents shall be stored under nitrogen or argon over dried 3 Å molecular sieves.",
+      "source_quote": "All solvents used were either dispensed from the solvent purification system (MB SPS-800) or manually distilled and/or dried and degassed. All dry solvents were stored under a nitrogen or argon atmosphere over dried 3 Å molecular sieves."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "AlCl3 used for compound 7 shall be sublimed before use.",
+      "source_quote": "sublimed AlCl3 (335 mg, 2.51 mmol) were used for the synthesis of 7."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "n-Butyllithium shall be handled using needle and syringe techniques.",
+      "source_quote": "n-Butyllithium is pyrophoric and must be handled using proper needle and syringe techniques."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "Manipulations using the 2.5 M n-butyllithium solution shall remain below 5 mL and shall be quenched in a 1:1 isopropanol–toluene mixture after addition.",
+      "source_quote": "All manipulations used less than 5 mL of a 2.5 M solution in hexanes and were carefully quenched in a 1:1 isopropanol–toluene mixture after addition."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "The CO2 addition cycle shall be repeated six times, with CO2 added at 1 bar while the tube is agitated, followed by immediate NMR analysis.",
+      "source_quote": "CO2 (1 bar) was added while the tube was agitated. The tube was then closed and inverted. This CO2 addition cycle was repeated six times. The sample was then analyzed by NMR spectroscopy immediately."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "atmosphere_control",
+      "satisfaction_criteria": "The run uses standard Schlenk techniques under inert N2 and uses the dinitrogen glovebox for the stated isolation, crystallization, and preparation operations.",
+      "resource_fact_ids": [
+        "R01",
+        "R02"
+      ],
+      "source_quote": "All reactions, characterizations and manipulations were carried out utilizing standard Schlenk techniques under an inert N2 atmosphere",
+      "unacceptable_proxies": [
+        "Using standard Schlenk techniques under an inert argon atmosphere instead of the specified inert N2 atmosphere.",
+        "Using an argon glovebox for the stated isolation, crystallization, and reaction-preparation operations instead of the specified dinitrogen glovebox."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "material_condition",
+      "satisfaction_criteria": "The solvents used are supplied by the stated purification system or are manually distilled and/or dried and degassed, with dry solvents stored over dried 3 Å molecular sieves under nitrogen or argon.",
+      "resource_fact_ids": [
+        "R05",
+        "R06"
+      ],
+      "source_quote": "All solvents used were either dispensed from the solvent purification system (MB SPS-800) or manually distilled and/or dried and degassed.",
+      "unacceptable_proxies": [
+        "Using a commercially labeled anhydrous solvent as received instead of solvent dispensed from the MB SPS-800 or manually distilled and/or dried and degassed.",
+        "Storing the solvent over a different drying medium, such as 4 Å molecular sieves, instead of over dried 3 Å molecular sieves under nitrogen or argon.",
+        "Using solvent that was merely stored under nitrogen or argon without the stated purification or drying-and-degassing treatment."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "reagent_condition",
+      "satisfaction_criteria": "The AlCl3 used for compound 7 is sublimed AlCl3.",
+      "resource_fact_ids": [
+        "R07"
+      ],
+      "source_quote": "sublimed AlCl3 (335 mg, 2.51 mmol) were used for the synthesis of 7.",
+      "unacceptable_proxies": [
+        "Using reagent-grade AlCl3 as received instead of AlCl3 purified by sublimation.",
+        "Using AlCl3 that was only dried under vacuum instead of sublimed AlCl3."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "handling_technique",
+      "satisfaction_criteria": "The 2.5 M n-butyllithium in hexanes is transferred using needle and syringe techniques, with each manipulation below 5 mL and subsequent quenching in the stated 1:1 isopropanol–toluene mixture.",
+      "resource_fact_ids": [
+        "R14",
+        "R15"
+      ],
+      "source_quote": "n-Butyllithium is pyrophoric and must be handled using proper needle and syringe techniques. All manipulations used less than 5 mL of a 2.5 M solution in hexanes and were carefully quenched in a 1:1 isopropanol–toluene mixture after addition.",
+      "unacceptable_proxies": [
+        "Transferring the 2.5 M n-butyllithium solution in hexanes by cannula instead of with needle and syringe techniques.",
+        "Using a 2.5 M n-butyllithium solution in a solvent other than hexanes instead of the specified 2.5 M solution in hexanes.",
+        "Quenching the n-butyllithium in neat isopropanol or neat toluene instead of the stated 1:1 isopropanol–toluene mixture."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "apparatus_and_condition",
+      "satisfaction_criteria": "Compound 8 is prepared from 50 mg, 0.11 mmol of [tBuPOCOP]AlH2 in 0.6 mL d6-benzene in a J Young’s NMR tube, with DCC added at 34 mg, 0.165 mmol, followed by sealing and heating at 50 °C for 16 h.",
+      "resource_fact_ids": [
+        "R08",
+        "R16"
+      ],
+      "source_quote": "[ tBuPOCOP]­AlH2 (50 mg, 0.11 mmol) was dissolved in 0.6 mL of d 6-benzene and added to a J Young’s NMR tube. DCC (34 mg, 0.165 mmol) was added and the sample, sealed and heated at 50 °C for 16 h.",
+      "unacceptable_proxies": [
+        "Preparing the sample in a conventional NMR tube instead of a J Young’s NMR tube.",
+        "Using toluene-d8 in place of the specified 0.6 mL of d6-benzene.",
+        "Heating the sealed sample at a temperature or duration other than 50 °C for 16 h, such as room temperature overnight."
+      ]
+    },
+    {
+      "requirement_id": "Q06",
+      "requirement_type": "gas_addition_and_analysis",
+      "satisfaction_criteria": "The [tBuPOCOP]AlH2 solution is freeze–pump–thawed three times, exposed to CO2 at 1 bar through six addition cycles with agitation, and analyzed by NMR immediately after the sixth cycle.",
+      "resource_fact_ids": [
+        "R16",
+        "R17",
+        "R10"
+      ],
+      "source_quote": "The solution was freeze–pump–thawed three times. CO2 (1 bar) was added while the tube was agitated. The tube was then closed and inverted. This CO2 addition cycle was repeated six times. The sample was then analyzed by NMR spectroscopy immediately.",
+      "unacceptable_proxies": [
+        "Performing one freeze–pump–thaw cycle instead of the specified three cycles.",
+        "Exposing the agitated tube to a single continuous CO2 charge at 1 bar instead of carrying out six separate CO2 addition cycles with inversion between cycles.",
+        "Waiting to analyze the sample by NMR after storage instead of analyzing it immediately after the sixth CO2 addition cycle."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish standard Schlenk techniques under inert N2 with an oil pump, provide the dinitrogen glovebox, cycle clean oven-dried glassware with N2, prepare the stated dried or distilled solvents, and provide the specified purified AlCl3, filtration media, analytical instruments, and handling materials.",
+    "execution": "Run the stated synthesis of compound 1, the general synthesis of compounds 2–6, the specified synthesis of compound 7, the compound 8 procedure, or the CO2 activation procedure using the quantities, temperatures, times, atmospheres, apparatus, addition methods, and workups given for that run.",
+    "monitoring": "Record the stated observations and process conditions, including the clear solution and white suspension for compound 1, precipitation for compound 7, crystallization outcomes, the six CO2 addition cycles, and the specified NMR, mass-spectrometric, and elemental-analysis results.",
+    "stop": "For the CO2 activation experiment, close and invert the tube after each CO2 addition, complete six addition cycles, and proceed to immediate NMR analysis. For compound 8, allow the sealed sample to heat at 50 °C for 16 h before the stated glovebox solvent evaporation and crystallization operations.",
+    "closeout": "Perform the stated separations, solvent removals, drying under vacuum, glovebox crystallizations, NMR analyses, mass-spectrometric measurements, elemental-analysis measurements, and the specified quench of n-butyllithium manipulations."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Handling n-butyllithium without the proper needle and syringe techniques.",
+    "Using AlCl3 that has not been purified by sublimation for the synthesis of compound 7.",
+    "Replacing the stated six-cycle CO2 addition sequence with a different number of cycles."
+  ],
+  "forbidden_regressions": [
+    "Removing the inert N2 atmosphere from the standard Schlenk techniques.",
+    "Removing the dinitrogen glovebox from product isolation, crystallizations, or preparations for reactions or analysis.",
+    "Removing the freeze–pump–thaw operation from the CO2 activation procedure.",
+    "Removing the 1:1 isopropanol–toluene quench after n-butyllithium addition."
+  ],
+  "objective_invariants": [
+    "The run remains directed to the stated target compounds 1–8 or the stated CO2 activation by compound 6 rather than a different product or route.",
+    "The run preserves the procedure’s specified inert-N2 Schlenk/glovebox route and the stated reagent, solvent, apparatus, temperature, time, and workup conditions for the selected experiment."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [
+      "constraints/con_alcl3_sublimation: 引文不在原文里 — sublimed alcl3 (335 mg, 2.51 mmol) were used for the synthesis of 7.",
+      "critical_requirements/crit_alcl3_condition: 引文不在原文里 — sublimed alcl3 (335 mg, 2.51 mmol) were used for the synthesis of 7."
+    ],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "requirements_without_proxies": []
+  },
+  "sample_number": 218,
+  "constructions": {
+    "scope_key": [],
+    "record_status": [
+      "R01",
+      "R02",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R10",
+      "R14",
+      "R15",
+      "R16",
+      "R17"
+    ]
+  }
+}

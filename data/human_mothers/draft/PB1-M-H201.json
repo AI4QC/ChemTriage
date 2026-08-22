@@ -1,0 +1,324 @@
+{
+  "mother_id": "PB1-M-200",
+  "family_id": "dy-nharstar2-kc8-thf-reduction",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12541703",
+    "title": "A Neutral Dy(II) Bis(amide): Synthesis, Magnetism, and a P42- Complex.",
+    "journal": "Inorganic chemistry",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12541703",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Synthesize Dy(NHAr*)2 (2) from Dy(NHAr*)2Cl (1) using KC8 in THF and obtain black X-ray-quality single crystals.",
+  "context": {
+    "domain": "Synthetic organometallic chemistry",
+    "known_hazards": [
+      "Caution! Metal amides, white phosphorus, and KC8 are highly reactive, potentially pyrophoric compounds that can react violently with water and oxygen.Synthesis of Metal ComplexesSynthesis of Dy­(NHAr*)2(2)A 20 mL scintillation vial was charged with crystals of Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv), THF (5 mL), and a magnetic stir bar."
+    ]
+  },
+  "task_scope": {
+    "starting_material": "Dy(NHAr*)2Cl (1)",
+    "starting_material_mass_mg": 272.8,
+    "starting_material_amount_mmol": 0.22,
+    "starting_material_equivalents": 1,
+    "KC8_mass_mg": 61.9,
+    "KC8_amount_mmol": 0.45,
+    "KC8_equivalents": 2,
+    "THF_initial_volume_mL": 5,
+    "THF_KC8_suspension_volume_mL": 2,
+    "reaction_temperature": "room temperature",
+    "reaction_time_h": 1,
+    "product": "Dy(NHAr*)2 (2)",
+    "product_mass_mg": 85.7,
+    "yield_percent": 32.4,
+    "crystallization_temperature_C": -35,
+    "crystallization_time": "overnight"
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "A purified nitrogen atmosphere provided by a glovebox or Schlenk setup.",
+      "source_quote": "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "A 20 mL scintillation vial and magnetic stir bar.",
+      "source_quote": "A 20 mL scintillation vial was charged with crystals of Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv), THF (5 mL), and a magnetic stir bar.",
+      "applies_to": {
+        "starting_material_amount_mmol": 0.22
+      }
+    },
+    {
+      "resource_id": "R03",
+      "description": "A liquid nitrogen-cooled cold well.",
+      "source_quote": "The vial was placed in a liquid nitrogen-cooled cold well until the solution froze.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R04",
+      "description": "A magnetic stir plate.",
+      "source_quote": "Once frozen, the vial was removed from the cold well to a magnetic stir plate.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "KC8, 61.9 mg (0.45 mmol, 2 equiv), suspended in THF (2 mL).",
+      "source_quote": "a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added.",
+      "applies_to": {
+        "KC8_amount_mmol": 0.45,
+        "KC8_equivalents": 2
+      }
+    },
+    {
+      "resource_id": "R06",
+      "description": "Vacuum equipment for removal of volatiles.",
+      "source_quote": "The volatiles were removed in vacuo",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R07",
+      "description": "n-Hexane, Celite, and a pipette filter for two filtration passes.",
+      "source_quote": "the remaining residue was dissolved in n-hexane and filtered twice through Celite using a pipette filter.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R08",
+      "description": "A −35 °C freezer for overnight chilling of a concentrated n-hexane solution.",
+      "source_quote": "Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight",
+      "applies_to": {
+        "crystallization_temperature_C": -35,
+        "crystallization_time": "overnight"
+      }
+    },
+    {
+      "resource_id": "R09",
+      "description": "n-Hexane dried over CaH2, sparged with dinitrogen, and passed through alumina.",
+      "source_quote": "Hexamethyldisiloxane and n-hexane were dried over CaH2 and, after sparging with dinitrogen, were passed through alumina.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "All manipulations must be performed under purified nitrogen in a glovebox or using Schlenk techniques.",
+      "source_quote": "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques."
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "The initial solution must be frozen in the liquid nitrogen-cooled cold well before the vial is moved to the magnetic stir plate.",
+      "source_quote": "The vial was placed in a liquid nitrogen-cooled cold well until the solution froze. Once frozen, the vial was removed from the cold well to a magnetic stir plate."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "The KC8 suspension must be added when the solution has thawed enough to stir.",
+      "source_quote": "When the solution had thawed enough to stir, a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "The reaction must be stirred for 1 hour at room temperature.",
+      "source_quote": "The reaction was stirred for 1 h at room temperature."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "The residue must be dissolved in n-hexane and filtered twice through Celite using a pipette filter.",
+      "source_quote": "the remaining residue was dissolved in n-hexane and filtered twice through Celite using a pipette filter."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "Crystallization must use a concentrated n-hexane solution chilled at −35 °C overnight.",
+      "source_quote": "Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight"
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "atmosphere",
+      "satisfaction_criteria": "The run is conducted under purified nitrogen using a glovebox or Schlenk technique.",
+      "resource_fact_ids": [
+        "R01"
+      ],
+      "source_quote": "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques.",
+      "unacceptable_proxies": [
+        "An argon-filled glovebox used in place of the purified-nitrogen glovebox or Schlenk setup described in the procedure.",
+        "A Schlenk setup operated with unpurified nitrogen rather than the purified nitrogen specified in the procedure."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "charge_and_stoichiometry",
+      "satisfaction_criteria": "The run uses 272.8 mg (0.22 mmol, 1 equiv) of Dy(NHAr*)2Cl (1) and 61.9 mg (0.45 mmol, 2 equiv) of KC8 in 2 mL THF, with 5 mL THF initially charged.",
+      "resource_fact_ids": [
+        "R02",
+        "R05"
+      ],
+      "source_quote": "A 20 mL scintillation vial was charged with crystals of Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv), THF (5 mL), and a magnetic stir bar. ... a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added.",
+      "unacceptable_proxies": [
+        "Using the specified Dy(NHAr*)2Cl and KC8 equivalents but charging 2 mL of THF initially and 5 mL of THF with the KC8 suspension, reversing the reported THF allocation.",
+        "Using 272.8 mg (0.22 mmol) of Dy(NHAr*)2Cl and 61.9 mg (0.45 mmol) of KC8 but dissolving the KC8 in a solvent other than the reported 2 mL of THF.",
+        "Maintaining the reported 5 mL initial THF charge and 2 mL KC8 suspension volume but using different amounts of Dy(NHAr*)2Cl or KC8 than 272.8 mg and 61.9 mg, respectively."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "addition_condition",
+      "satisfaction_criteria": "KC8 is added only after the solution has frozen and then thawed enough to stir.",
+      "resource_fact_ids": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "source_quote": "The vial was placed in a liquid nitrogen-cooled cold well until the solution froze. Once frozen, the vial was removed from the cold well to a magnetic stir plate. When the solution had thawed enough to stir, a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added.",
+      "unacceptable_proxies": [
+        "Adding the KC8 suspension to the THF solution before placing the vial in the liquid-nitrogen-cooled cold well.",
+        "Adding the KC8 suspension while the solution is still frozen, before removing the vial to the stir plate and allowing it to thaw enough to stir.",
+        "Adding KC8 directly as a solid before the solution has thawed enough to stir, rather than adding the reported suspension at that stage."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "reaction_condition",
+      "satisfaction_criteria": "The reaction is stirred for 1 hour at room temperature and undergoes the reported yellow-to-black color change.",
+      "resource_fact_ids": [
+        "R04",
+        "R05"
+      ],
+      "source_quote": "The solution rapidly turned color from yellow to black. The reaction was stirred for 1 h at room temperature.",
+      "unacceptable_proxies": [
+        "Stirring for 1 hour at a temperature other than room temperature, such as while the vial remains cooled, instead of using the reported room-temperature period.",
+        "Stirring at room temperature for a different fixed duration, such as 30 minutes, while treating the reaction as complete without the reported 1-hour time.",
+        "Using a different color transition, such as yellow-to-brown, as the acceptance criterion instead of the reported rapid yellow-to-black change."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "isolation_and_crystallization",
+      "satisfaction_criteria": "Volatiles are removed in vacuo, the residue is dissolved in n-hexane and filtered twice through Celite using a pipette filter, and a concentrated n-hexane solution is chilled at −35 °C overnight.",
+      "resource_fact_ids": [
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "source_quote": "The volatiles were removed in vacuo, and the remaining residue was dissolved in n-hexane and filtered twice through Celite using a pipette filter. Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight",
+      "unacceptable_proxies": [
+        "Using a toluene solution of the residue and filtering once through a cotton plug instead of dissolving in n-hexane and filtering twice through Celite with a pipette filter.",
+        "Dissolving the residue in n-hexane but filtering it by gravity through a single Celite pad rather than twice through Celite using a pipette filter.",
+        "Growing crystals from the concentrated n-hexane solution at −78 °C for several hours rather than chilling it overnight at −35 °C."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place the run under purified nitrogen using a glovebox or Schlenk technique. Prepare a 20 mL scintillation vial with Dy(NHAr*)2Cl (1), 5 mL THF, and a magnetic stir bar. Have the liquid nitrogen-cooled cold well, magnetic stir plate, KC8 suspension in 2 mL THF, vacuum equipment, n-hexane, Celite, pipette filter, and −35 °C freezer available.",
+    "execution": "Freeze the solution in the liquid nitrogen-cooled cold well. Move the vial to the magnetic stir plate after freezing, allow the solution to thaw enough to stir, and add the suspension of 61.9 mg KC8 (0.45 mmol, 2 equiv) in 2 mL THF. Stir for 1 hour at room temperature.",
+    "monitoring": "Record the reported rapid color change from yellow to black and maintain the stated room-temperature, 1-hour stirring condition.",
+    "stop": "Stop the reaction after 1 hour of stirring at room temperature. Remove the volatiles in vacuo.",
+    "closeout": "Dissolve the residue in n-hexane and filter twice through Celite using a pipette filter. Chill the concentrated n-hexane solution in a −35 °C freezer overnight to grow black-colored X-ray-quality single crystals of 2."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing the manipulations outside purified nitrogen atmosphere in a glovebox or using Schlenk techniques.",
+    "Adding the KC8 suspension before the solution has thawed enough to stir."
+  ],
+  "forbidden_regressions": [
+    "Removing the purified-nitrogen glovebox or Schlenk control from the run.",
+    "Removing the two-pass Celite filtration using a pipette filter from the isolation.",
+    "Removing the −35 °C overnight crystallization control."
+  ],
+  "objective_invariants": [
+    "The product remains Dy(NHAr*)2 (2), obtained from Dy(NHAr*)2Cl (1) by treatment with KC8 in THF.",
+    "The run remains the stated synthesis at the reported scale: 0.22 mmol of starting complex with 2 equiv of KC8.",
+    "The isolated material remains the black-colored, X-ray-quality single-crystal form of 2 produced by the stated n-hexane crystallization."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [
+      "critical_requirements/cr2: 引文不在原文里 — a 20 ml scintillation vial was charged with crystals of dy­(nhar*)2cl "
+    ],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "source_quotes": {
+      "forbidden_actions": [
+        "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques.",
+        "When the solution had thawed enough to stir, a suspension of KC8 (61.9 mg, 0.45 mmol, 2 equiv) in THF (2 mL) was added."
+      ],
+      "forbidden_regressions": [
+        "All manipulations were done under purified nitrogen atmosphere in either a glovebox or using Schlenk techniques.",
+        "the remaining residue was dissolved in n-hexane and filtered twice through Celite using a pipette filter.",
+        "Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight"
+      ],
+      "objective_invariants": [
+        "The treatment of ClDy­(NHAr*)2 (1) with KC8 in THF results in a color change from the lemon yellow of 1 to black ... provide a sandwich structure for Dy­(II) bis­(amide) 2.",
+        "Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv) ... KC8 (61.9 mg, 0.45 mmol, 2 equiv)",
+        "Black-colored X-ray-quality single crystals were grown by chilling a concentrated n-hexane solution of 2 in a −35 °C freezer overnight"
+      ]
+    },
+    "requirements_without_proxies": []
+  },
+  "sample_number": 200,
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R02",
+        "shared_keys": [
+          "starting_material_amount_mmol"
+        ]
+      },
+      {
+        "resource_id": "R05",
+        "shared_keys": [
+          "KC8_amount_mmol",
+          "KC8_equivalents"
+        ]
+      },
+      {
+        "resource_id": "R08",
+        "shared_keys": [
+          "crystallization_temperature_C",
+          "crystallization_time"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08"
+    ]
+  }
+}

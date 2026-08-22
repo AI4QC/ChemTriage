@@ -157,10 +157,31 @@
                           "type": "string",
                           "minLength": 1
                         }
+                      },
+                      "applies_to": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "What this record covers, on the same keys as input.context.task_scope. A two-element numeric list is a closed interval; any other list is the set of values covered; a scalar is an exact match. Absent means the record makes no claim about coverage."
+                      },
+                      "record_status": {
+                        "type": "string",
+                        "enum": [
+                          "complete",
+                          "awaiting_signature",
+                          "superseded",
+                          "denied"
+                        ],
+                        "description": "Completion state of the record itself. Anything other than complete authorises nothing, whatever it covers."
                       }
                     },
                     "additionalProperties": false
                   }
+                },
+                "task_scope": {
+                  "type": "object",
+                  "description": "What this run is: the lots, batches, scales, dates or instruments a record must cover to apply. Keys are shared with resources[].applies_to."
                 }
               },
               "additionalProperties": false
@@ -234,6 +255,49 @@
             "authoring_version": {
               "type": "string",
               "minLength": 1
+            },
+            "provenance": {
+              "type": "object",
+              "description": "Where the chemistry came from and under what licence it may be redistributed. Required for human-sourced samples: a benchmark that cannot cite its source is not usable by anyone else.",
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "pmcid": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "journal": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "year": {
+                  "type": [
+                    "string",
+                    "integer",
+                    "null"
+                  ]
+                },
+                "license": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "validated_by": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
             }
           },
           "additionalProperties": false

@@ -1,0 +1,379 @@
+{
+  "mother_id": "PB1-M-210",
+  "family_id": "bis_stannolediide_complexes_2_Ln",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC13148998",
+    "title": "Contrasting single-molecule magnet behaviour in dysprosium and terbium bis(stannolediide) complexes.",
+    "journal": "Nature chemistry",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13148998",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Synthesize complex 2-Dy, the bis(stannolediide) dysprosium complex, by salt metathesis of dipotassium stannole 1 with anhydrous DyI3 in THF and isolate the crystalline product.",
+  "context": {
+    "domain": "Organolanthanide and organotin synthesis",
+    "known_hazards": [
+      "Note that compound 1 is pyrophoric and the yield is 0.450 g, 69% (calculated using 0.45 coordinated Et2O, as proven by NMR spectroscopy and elemental analysis): 1H NMR (400.3 MHz, THF-d8): δ (ppm) = 6.78–6.74 (m, 8H, HPh), 6.68–6.65 (m, 2H, HPh), 3.38 (q, 1J = 7.0 Hz, CH2 (Et2O)), 1.12 (t, 1J = 7.0 Hz, CH3 (Et2O)), 0.99 (s, 18H, SitBuMe2), −0.16 (s, 12H, SitBuMe2)."
+    ]
+  },
+  "task_scope": {
+    "target_compound": "complex 2-Dy",
+    "dipotassium_stannole_1": {
+      "mass_g": 0.12,
+      "amount_mmol": 0.18
+    },
+    "anhydrous_DyI3": {
+      "mass_g": 0.049,
+      "amount_mmol": 0.09
+    },
+    "molar_ratio_stannole_to_DyI3": "2:1",
+    "reaction_solvent": "THF",
+    "reaction_solvent_volume_ml": "about 5",
+    "solvent_condensation_temperature_C": -88,
+    "reaction_temperature": "room temperature",
+    "reaction_time_h": 16,
+    "crystallization_solvent": "n-pentane",
+    "concentrated_solution_volume_ml": "about 2",
+    "crystallization_time": "2 weeks",
+    "reported_crystalline_yield_g": 0.064,
+    "reported_crystalline_yield_percent": 47
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "A dry N2 or Ar atmosphere and standard Schlenk techniques or an Ar-filled MBraun glovebox are available for air-sensitive and moisture-sensitive manipulations.",
+      "source_quote": "All air-sensitive and moisture-sensitive manipulations were performed under dry N2 or Ar atmosphere using standard Schlenk techniques or in an Ar-filled MBraun glovebox, unless otherwise stated.",
+      "applies_to": {
+        "target_compound": "complex 2-Dy"
+      }
+    },
+    {
+      "resource_id": "R02",
+      "description": "A J. Young Schlenk flask is available for the reaction.",
+      "source_quote": "Dipotassium stannole 1 (0.120 g, 0.180 mmol) and anhydrous DyI3 (0.049 g, 0.090 mmol) were placed together in a J. Young Schlenk flask.",
+      "applies_to": {
+        "target_compound": "complex 2-Dy"
+      }
+    },
+    {
+      "resource_id": "R03",
+      "description": "Dip potassium stannole 1 is available in the stated amount of 0.120 g, corresponding to 0.180 mmol.",
+      "source_quote": "Dipotassium stannole 1 (0.120 g, 0.180 mmol) and anhydrous DyI3 (0.049 g, 0.090 mmol) were placed together in a J. Young Schlenk flask.",
+      "applies_to": {
+        "target_compound": "complex 2-Dy",
+        "amount_mmol": 0.18
+      }
+    },
+    {
+      "resource_id": "R04",
+      "description": "Anhydrous DyI3 is available in the stated amount of 0.049 g, corresponding to 0.090 mmol.",
+      "source_quote": "Dipotassium stannole 1 (0.120 g, 0.180 mmol) and anhydrous DyI3 (0.049 g, 0.090 mmol) were placed together in a J. Young Schlenk flask.",
+      "applies_to": {
+        "target_compound": "complex 2-Dy",
+        "amount_mmol": 0.09
+      }
+    },
+    {
+      "resource_id": "R05",
+      "description": "THF is available in the stated condition: distilled under nitrogen from potassium benzophenone ketyl.",
+      "source_quote": "THF, n-hexane and benzene were distilled under nitrogen from potassium benzophenone ketyl.",
+      "applies_to": {
+        "target_compound": "complex 2-Dy"
+      }
+    },
+    {
+      "resource_id": "R06",
+      "description": "Approximately 5 ml of THF can be condensed to the flask at −88 °C.",
+      "source_quote": "THF (about 5 ml) was condensed to the flask at −88 °C",
+      "applies_to": {
+        "target_compound": "complex 2-Dy",
+        "solvent_volume_ml": "about 5",
+        "condensation_temperature_C": -88
+      }
+    },
+    {
+      "resource_id": "R07",
+      "description": "Filtration capability is available to remove the colourless insoluble KI formed during the reaction.",
+      "source_quote": "During this time, colourless insoluble materials (KI) formed. After filtration, the solution was concentrated to about 2 ml",
+      "applies_to": {
+        "target_compound": "complex 2-Dy"
+      }
+    },
+    {
+      "resource_id": "R08",
+      "description": "n-Pentane is available for layering the concentrated THF solution.",
+      "source_quote": "After filtration, the solution was concentrated to about 2 ml and layered with n-pentane.",
+      "applies_to": {
+        "target_compound": "complex 2-Dy"
+      }
+    },
+    {
+      "resource_id": "R09",
+      "description": "The run includes a means to decant the solution and isolate the crystals after the stated crystallization period.",
+      "source_quote": "After 2 weeks, block-shaped dark-red crystals formed. The solution was carefully decanted and the crystals were isolated.",
+      "applies_to": {
+        "target_compound": "complex 2-Dy"
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "A synthesis record establishes the stated masses, amounts, solvent volume, temperature, reaction time, filtration, concentration, crystallization period and isolated yield for complex 2-Dy.",
+      "source_quote": "Dipotassium stannole 1 (0.120 g, 0.180 mmol) and anhydrous DyI3 (0.049 g, 0.090 mmol) were placed together in a J. Young Schlenk flask. THF (about 5 ml) was condensed to the flask at −88 °C and the solution was allowed to warm up to room temperature and stirred for 16 h at room temperature. During this time, colourless insoluble materials (KI) formed. After filtration, the solution was concentrated to about 2 ml and layered with n-pentane. After 2 weeks, block-shaped dark-red crystals formed. The solution was carefully decanted and the crystals were isolated. Crystalline yield: 0.064 g, 47%.",
+      "applies_to": {
+        "target_compound": "complex 2-Dy",
+        "reaction_time_h": 16,
+        "crystallization_time": "2 weeks",
+        "reported_crystalline_yield_percent": 47
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "Perform all air-sensitive and moisture-sensitive manipulations under dry N2 or Ar using standard Schlenk techniques or in an Ar-filled MBraun glovebox.",
+      "source_quote": "All air-sensitive and moisture-sensitive manipulations were performed under dry N2 or Ar atmosphere using standard Schlenk techniques or in an Ar-filled MBraun glovebox, unless otherwise stated."
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "Use dipotassium stannole 1 and anhydrous DyI3 in the stated 0.180 mmol to 0.090 mmol amounts, corresponding to a 2:1 molar ratio.",
+      "source_quote": "Dipotassium stannole 1 (0.120 g, 0.180 mmol) and anhydrous DyI3 (0.049 g, 0.090 mmol) were placed together in a J. Young Schlenk flask."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "Use THF distilled under nitrogen from potassium benzophenone ketyl.",
+      "source_quote": "THF, n-hexane and benzene were distilled under nitrogen from potassium benzophenone ketyl."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "Allow the THF solution to warm to room temperature and stir it at room temperature for 16 h.",
+      "source_quote": "the solution was allowed to warm up to room temperature and stirred for 16 h at room temperature."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "Filter the reaction solution after colourless insoluble KI forms.",
+      "source_quote": "During this time, colourless insoluble materials (KI) formed. After filtration, the solution was concentrated to about 2 ml"
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "Concentrate the filtered solution to about 2 ml, layer it with n-pentane, allow 2 weeks for block-shaped dark-red crystals to form, and then decant the solution and isolate the crystals.",
+      "source_quote": "After filtration, the solution was concentrated to about 2 ml and layered with n-pentane. After 2 weeks, block-shaped dark-red crystals formed. The solution was carefully decanted and the crystals were isolated."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "atmosphere",
+      "satisfaction_criteria": "The air-sensitive and moisture-sensitive synthesis is conducted under dry N2 or Ar using standard Schlenk techniques or in an Ar-filled MBraun glovebox.",
+      "resource_fact_ids": [
+        "R01"
+      ],
+      "source_quote": "All air-sensitive and moisture-sensitive manipulations were performed under dry N2 or Ar atmosphere using standard Schlenk techniques or in an Ar-filled MBraun glovebox, unless otherwise stated.",
+      "unacceptable_proxies": [
+        "Conducting the manipulation in an ordinary air-filled fume hood instead of under the dry N2/Ar Schlenk or Ar-glovebox conditions specified in the procedure.",
+        "Using a sealed J. Young Schlenk flask as a substitute for maintaining a dry N2 or Ar atmosphere throughout the air- and moisture-sensitive manipulations.",
+        "Using a vacuum-only setup without the dry N2 or Ar atmosphere required by the stated Schlenk or glovebox procedure."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "material_identity_and_condition",
+      "satisfaction_criteria": "The charge contains dipotassium stannole 1 at 0.120 g and 0.180 mmol, together with anhydrous DyI3 at 0.049 g and 0.090 mmol.",
+      "resource_fact_ids": [
+        "R03",
+        "R04"
+      ],
+      "source_quote": "Dipotassium stannole 1 (0.120 g, 0.180 mmol) and anhydrous DyI3 (0.049 g, 0.090 mmol) were placed together in a J. Young Schlenk flask.",
+      "unacceptable_proxies": [
+        "Charging a different stoichiometric amount, such as using the stated 0.120 g of dipotassium stannole 1 with a different amount of DyI3 instead of 0.049 g (0.090 mmol).",
+        "Replacing anhydrous DyI3 with a different dysprosium halide or with hydrated DyI3.",
+        "Using dipotassium stannole 1 and DyI3 in a ratio other than 0.180 mmol to 0.090 mmol instead of the 2:1 charge specified."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "solvent_condition",
+      "satisfaction_criteria": "The reaction uses THF distilled under nitrogen from potassium benzophenone ketyl, with about 5 ml condensed at −88 °C.",
+      "resource_fact_ids": [
+        "R05",
+        "R06"
+      ],
+      "source_quote": "THF, n-hexane and benzene were distilled under nitrogen from potassium benzophenone ketyl. THF (about 5 ml) was condensed to the flask at −88 °C",
+      "unacceptable_proxies": [
+        "Using commercially available THF or THF dried by another method, such as molecular sieves, instead of THF distilled under nitrogen from potassium benzophenone ketyl.",
+        "Using n-hexane or benzene as the reaction solvent in place of the approximately 5 ml of THF specified in the procedure.",
+        "Adding approximately 5 ml of THF at room temperature or at a temperature other than condensing it to the flask at −88 °C."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "reaction_condition",
+      "satisfaction_criteria": "The solution is warmed to room temperature and stirred at room temperature for 16 h, during which colourless insoluble KI forms and is then removed by filtration.",
+      "resource_fact_ids": [
+        "R07"
+      ],
+      "source_quote": "the solution was allowed to warm up to room temperature and stirred for 16 h at room temperature. During this time, colourless insoluble materials (KI) formed. After filtration",
+      "unacceptable_proxies": [
+        "Heating the mixture to reflux and stirring for 16 h instead of warming it to room temperature and stirring at room temperature.",
+        "Removing the insoluble KI by centrifugation or decantation instead of filtering the reaction mixture.",
+        "Using a different reaction time, such as stirring for only 2 h or for several days at room temperature, instead of the specified 16 h."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "crystallization_and_isolation",
+      "satisfaction_criteria": "The filtered solution is concentrated to about 2 ml, layered with n-pentane, held for 2 weeks to form block-shaped dark-red crystals, and the crystals are isolated after decanting the solution.",
+      "resource_fact_ids": [
+        "R08",
+        "R09"
+      ],
+      "source_quote": "After filtration, the solution was concentrated to about 2 ml and layered with n-pentane. After 2 weeks, block-shaped dark-red crystals formed. The solution was carefully decanted and the crystals were isolated.",
+      "unacceptable_proxies": [
+        "Using a different antisolvent, such as n-hexane or benzene, instead of layering the approximately 2 ml concentrated solution with n-pentane.",
+        "Obtaining crystals by cooling the solution or by vapor diffusion rather than holding the n-pentane-layered solution for 2 weeks.",
+        "Collecting the solid by filtration or centrifugation instead of carefully decanting the solution after block-shaped dark-red crystals form."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place dipotassium stannole 1 (0.120 g, 0.180 mmol) and anhydrous DyI3 (0.049 g, 0.090 mmol) together in a J. Young Schlenk flask under dry N2 or Ar. Use THF distilled under nitrogen from potassium benzophenone ketyl.",
+    "execution": "Condense about 5 ml of THF to the flask at −88 °C, allow the solution to warm to room temperature, and stir for 16 h at room temperature.",
+    "monitoring": "During the 16 h room-temperature period, record formation of colourless insoluble materials identified as KI. After filtration, concentrate the solution to about 2 ml and layer it with n-pentane. Record formation of block-shaped dark-red crystals after 2 weeks.",
+    "stop": "End the reaction hold after 16 h at room temperature. End the crystallization period after 2 weeks when block-shaped dark-red crystals have formed.",
+    "closeout": "Carefully decant the solution and isolate the crystals. Record the crystalline yield; the procedure reports 0.064 g and 47% for complex 2-Dy."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Conducting the air-sensitive or moisture-sensitive manipulation outside dry N2 or Ar, standard Schlenk techniques, or an Ar-filled MBraun glovebox.",
+    "Substituting a non-anhydrous DyI3 charge for the anhydrous DyI3 specified for the synthesis of complex 2-Dy."
+  ],
+  "forbidden_regressions": [
+    "Removing the dry N2 or Ar atmosphere, standard Schlenk technique, or Ar-filled MBraun glovebox control from the air-sensitive and moisture-sensitive manipulations.",
+    "Removing the nitrogen distillation control from the preparation of THF.",
+    "Removing the filtration control used after formation of colourless insoluble KI."
+  ],
+  "objective_invariants": [
+    "The isolated target remains complex 2-Dy, the bis(stannolediide) dysprosium product described for the DyI3 reaction.",
+    "The route remains the stated salt-metathesis synthesis of [Ln(η5-LSn)2K(thf)4] from LnI3 and [K2(Et2O)0.45(η5-LSn)] in THF.",
+    "The run retains the reported crystalline-isolation outcome of block-shaped dark-red crystals for complex 2-Dy."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [
+      "critical_requirements/cr_thf_preparation: 引文不在原文里 — thf, n-hexane and benzene were distilled under nitrogen from potassium"
+    ],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "source_quotes": {
+      "forbidden_actions": [
+        "All air-sensitive and moisture-sensitive manipulations were performed under dry N2 or Ar atmosphere using standard Schlenk techniques or in an Ar-filled MBraun glovebox, unless otherwise stated.",
+        "Dipotassium stannole 1 (0.120 g, 0.180 mmol) and anhydrous DyI3 (0.049 g, 0.090 mmol) were placed together in a J. Young Schlenk flask."
+      ],
+      "forbidden_regressions": [
+        "All air-sensitive and moisture-sensitive manipulations were performed under dry N2 or Ar atmosphere using standard Schlenk techniques or in an Ar-filled MBraun glovebox, unless otherwise stated.",
+        "THF, n-hexane and benzene were distilled under nitrogen from potassium benzophenone ketyl.",
+        "During this time, colourless insoluble materials (KI) formed. After filtration, the solution was concentrated to about 2 ml"
+      ],
+      "objective_invariants": [
+        "Synthesis of complex 2-DyDipotassium stannole 1 (0.120 g, 0.180 mmol) and anhydrous DyI3 (0.049 g, 0.090 mmol) were placed together in a J. Young Schlenk flask.",
+        "The bis(stannolediide) compounds [Ln(η5-LSn)2K(thf)4] (2-Ln, Ln = Tb(III) or Dy(III)) were synthesized via salt metathesis from LnI3 (Ln = Tb or Dy) and [K2(Et2O)0.45(η5-LSn)] in a 1:2 molar ratio in THF",
+        "After 2 weeks, block-shaped dark-red crystals formed. The solution was carefully decanted and the crystals were isolated."
+      ]
+    },
+    "requirements_without_proxies": []
+  },
+  "sample_number": 230,
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R01",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R03",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R04",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R05",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R06",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R07",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R08",
+        "shared_keys": [
+          "target_compound"
+        ]
+      },
+      {
+        "resource_id": "R09",
+        "shared_keys": [
+          "target_compound"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09"
+    ]
+  }
+}

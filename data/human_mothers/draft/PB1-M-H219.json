@@ -1,0 +1,352 @@
+{
+  "mother_id": "PB1-M-218",
+  "family_id": "inverse-sandwich-rare-earth-metal-complexes-toluene-dianion",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12820926",
+    "title": "Inverse-Sandwich Rare Earth Metal Complexes Comprising a Planar Toluene Dianion.",
+    "journal": "Inorganic chemistry",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12820926",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare and characterize the toluene-bridged rare earth metal complexes 1–3 described in the procedure.",
+  "context": {
+    "domain": "Air-sensitive rare earth organometallic synthesis and characterization",
+    "known_hazards": [
+      "Caution! KC8 is corrosive and extremely pyrophoric under ambient conditions."
+    ]
+  },
+  "task_scope": {
+    "products": [
+      "[{(Me3Si)2NC(NiPr)2}2Y]2(μ-η6:η6-C6H5Me) (1)",
+      "[{(Me3Si)2NC(NiPr)2}2Dy]2(μ-η6:η6-C6H5Me) (2)",
+      "[{(Me3Si)2NC(NiPr)2}2Er]2(μ-η6:η6-C6H5Me) (3)"
+    ],
+    "reaction_route": "Reduction of the chloride-bridged RE complexes using KC8 in diethyl ether in the presence of excess toluene",
+    "scales": {
+      "1": {
+        "chloride_bridged_Y_complex_mg": 103.1,
+        "chloride_bridged_Y_complex_mmol": 0.0739,
+        "diethyl_ether_mL": 3,
+        "toluene_equiv": 100,
+        "toluene_mmol": 7.39,
+        "toluene_mL": 0.78,
+        "KC8_mg": 69.9,
+        "KC8_mmol": 0.517,
+        "KC8_equiv": 7.0
+      },
+      "2": {
+        "chloride_bridged_Dy_complex_mg": 89.3,
+        "toluene_equiv": 100,
+        "toluene_mmol": 5.79,
+        "toluene_mL": 0.62,
+        "KC8_mg": 54.6,
+        "KC8_mmol": 0.404,
+        "KC8_equiv": 7.0
+      },
+      "3": {
+        "chloride_bridged_Er_complex_mg": 93.2,
+        "toluene_mmol": 6.006,
+        "toluene_mL": 0.64,
+        "KC8_mg": 56.8,
+        "KC8_mmol": 0.42,
+        "KC8_equiv": 7.0
+      }
+    },
+    "crystalline_yields": {
+      "1": "33%",
+      "2": "46%",
+      "3": "59%"
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "Argon-filled MBraun glovebox maintaining an atmosphere of less than 0.1 ppm O2 and less than 0.1 ppm H2O.",
+      "source_quote": "All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "Toluene, diethyl ether, n-hexane, and n-pentane dried by the stated reflux treatments, distilled under argon, and placed in the argon-filled glovebox.",
+      "source_quote": "Toluene was dried by refluxing over potassium for several days. Diethyl ether was dried by refluxing over a Na/K alloy. n-Hexane and n-pentane were dried by refluxing over calcium hydride. All solvents were distilled under argon and placed in an argon-filled glovebox",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R03",
+      "description": "Potassium benzophenone radical solution for testing solvent water and oxygen content.",
+      "source_quote": "the solvents were tested for the presence of water and oxygen by the addition of one drop of a potassium benzophenone radical solution to 2 mL of the solvent of interest",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R04",
+      "description": "YCl3, DyCl3, and ErCl3 purchased from Sigma-Aldrich and used as received.",
+      "source_quote": "YCl3, DyCl3, and ErCl3 were purchased from Sigma-Aldrich and used as received.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "Lithium bis(trimethylsilyl)amide dissolved in toluene, filtered through a Celite plug, dried, and recrystallized from toluene at −35 °C.",
+      "source_quote": "Lithium bis­(trimethylsilyl)­amide, Li­[N­(SiMe3)2], was purchased from Sigma-Aldrich, dissolved in toluene, filtered through a Celite plug, dried, and recrystallized from toluene at −35 °C.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R06",
+      "description": "Lithium salt of the N,N′-diisopropyl-N″-bis(trimethylsilyl)guanidinate anion synthesized through addition of lithium bis(trimethylsilyl)amide to an n-hexane solution of N,N′-diisopropylcarbodiimide.",
+      "source_quote": "The lithium salt of the N,N′-diisopropyl-N″-bis­(trimethylsilyl)­guanidinate anion, Li­(Me3Si)2NC­(NiPr)2, was synthesized through the addition of Li­[N­(SiMe3)2] to an n-hexane solution of N,N′-diisopropylcarbodiimde following a literature procedure.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R07",
+      "description": "KC8 and the chloride-bridged Y, Dy, and Er complexes synthesized according to literature procedures.",
+      "source_quote": "KC8, [{(Me3Si)2NC­(NiPr)2}2Y­(μ-Cl)]2, [{(Me3Si)2NC­(NiPr)2}2Dy­(μ-Cl)]2, and [{(Me3Si)2NC­(NiPr)2}2Er­(μ-Cl)]2 were synthesized according to literature procedures.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R08",
+      "description": "A clean 20 mL scintillation vial charged with a magnetic stir bar for the synthesis of 1.",
+      "source_quote": "in 3 mL of diethyl ether in a 20 mL scintillation vial charged with a magnetic stir bar",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R09",
+      "description": "Kimwipe and Celite plugs for filtration of the reaction mixture and pentane extracts.",
+      "source_quote": "the resulting yellow-orange reaction mixture was filtered through a Kimwipe plug",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "XtaLAB Synergy, Dualflex, HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device and operated with Cu Kα radiation.",
+      "source_quote": "Data for 1–3 were collected on an XtaLAB Synergy, Dualflex, HyPix diffractometer equipped with an Oxford Cryosystems low-temperature device",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "Bruker Avance III HD 500 MHz NMR spectrometer and airtight J. Young NMR tubes.",
+      "source_quote": "NMR spectra were recorded on a Bruker Avance III HD 500 MHz NMR spectrometer",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "Agilent Cary 60 spectrometer and 1 cm quartz cuvettes outfitted with Teflon screw caps.",
+      "source_quote": "UV–vis spectra were collected with an Agilent Cary 60 spectrometer",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "Agilent Cary 630 FTIR spectrometer for crushed crystalline solids under an inert nitrogen atmosphere.",
+      "source_quote": "IR spectra were recorded with an Agilent Cary 630 FTIR spectrometer on crushed crystalline solids under an inert nitrogen atmosphere.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "Quantum Design MPMS3 superconducting quantum interference device magnetometer.",
+      "source_quote": "Magnetic susceptibility data were collected on a Quantum Design MPMS3 superconducting quantum interference device (SQUID) magnetometer.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "PerkinElmer 2400 Series II CHNS/O analyzer and tin sample holders.",
+      "source_quote": "Elemental analysis was carried out with a PerkinElmer 2400 Series II CHNS/O analyzer.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "All manipulations must be performed in an argon-filled MBraun glovebox with less than 0.1 ppm O2 and less than 0.1 ppm H2O.",
+      "source_quote": "All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O."
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "KC8 manipulations must be conducted on a small practical scale.",
+      "source_quote": "All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O, and on a small practical scale following the procedures described below."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "Solvents used in the run must have been dried by the stated treatment, distilled under argon, placed in the glovebox, and tested for water and oxygen.",
+      "source_quote": "All solvents were distilled under argon and placed in an argon-filled glovebox, where the solvents were tested for the presence of water and oxygen"
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "The reaction variants must use 100 equivalents of toluene and 7.0 equivalents of KC8 relative to the stated chloride-bridged complex.",
+      "source_quote": "Then, 100 equivs of toluene (7.39 mmol, 0.78 mL) were added via syringe to the reaction vessel. KC8 (69.9 mg, 0.517 mmol, 7.0 equiv) was added"
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "Crystals must be grown from slow evaporation of a pentane solution at room temperature.",
+      "source_quote": "Orange block-shaped crystals of 1 suitable for single-crystal X-ray diffraction analysis were grown from the slow evaporation of the pentane solution at room temperature"
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "NMR samples must be prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes.",
+      "source_quote": "the NMR samples were prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "UV–vis samples must be prepared in an argon-filled glovebox and filtered into 1 cm quartz cuvettes outfitted with a Teflon screw cap.",
+      "source_quote": "Samples were prepared in an argon-filled glovebox and filtered into 1 cm quartz cuvettes outfitted with a Teflon screw cap."
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "Crystalline material must remain under an argon atmosphere because it degrades within 10 minutes under an ambient atmosphere even when covered in Paratone oil.",
+      "source_quote": "The crystalline material degrades within 10 min under an ambient atmosphere, even when covered in Paratone oil."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "inert-atmosphere",
+      "satisfaction_criteria": "The run is conducted in the specified argon-filled MBraun glovebox at less than 0.1 ppm O2 and less than 0.1 ppm H2O.",
+      "resource_fact_ids": [
+        "R01"
+      ],
+      "source_quote": "All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O.",
+      "unacceptable_proxies": [
+        "Conducting the run in a nitrogen-filled glovebox rather than the specified argon-filled MBraun glovebox.",
+        "Performing the manipulations on a Schlenk line under argon rather than in the specified MBraun glovebox.",
+        "Using an argon glovebox without maintaining the stated <0.1 ppm O2 and <0.1 ppm H2O atmosphere."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "material-condition",
+      "satisfaction_criteria": "The reaction solvents are dried by the stated reflux treatments, distilled under argon, placed in the glovebox, and tested for water and oxygen.",
+      "resource_fact_ids": [
+        "R02",
+        "R03"
+      ],
+      "source_quote": "Toluene was dried by refluxing over potassium for several days. Diethyl ether was dried by refluxing over a Na/K alloy. n-Hexane and n-pentane were dried by refluxing over calcium hydride.",
+      "unacceptable_proxies": []
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "material-and-operating-condition",
+      "satisfaction_criteria": "KC8 is manipulated in the argon-filled glovebox and on the small practical scale stated by the procedure.",
+      "resource_fact_ids": [
+        "R01",
+        "R07"
+      ],
+      "source_quote": "Caution! KC8 is corrosive and extremely pyrophoric under ambient conditions. All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O, and on a small practical scale",
+      "unacceptable_proxies": []
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "route-and-stoichiometry",
+      "satisfaction_criteria": "The chloride-bridged RE complex is reduced with 7.0 equivalents of KC8 in diethyl ether in the presence of 100 equivalents of toluene.",
+      "resource_fact_ids": [
+        "R07",
+        "R08"
+      ],
+      "source_quote": "the reduction of the chloride-bridged RE complexes, [{(Me3Si)2NC­(NiPr)2}2RE­(μ-Cl)]2, using the strong reductant potassium graphite (KC8) in diethyl ether in the presence of excess toluene",
+      "unacceptable_proxies": []
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "sample-containment",
+      "satisfaction_criteria": "NMR samples are prepared under argon and sealed in airtight J. Young NMR tubes, and crystalline products remain under argon during storage or transfer.",
+      "resource_fact_ids": [
+        "R11",
+        "R01"
+      ],
+      "source_quote": "Owing to the air sensitivity of compounds 1–3, the NMR samples were prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes.",
+      "unacceptable_proxies": []
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the argon-filled MBraun glovebox atmosphere at less than 0.1 ppm O2 and less than 0.1 ppm H2O. Place dried, argon-distilled, tested solvents and the stated synthesized or purchased materials in the glovebox. Charge the stated 20 mL scintillation vial with a magnetic stir bar for variant 1.",
+    "execution": "Conduct the small-practical-scale reduction of the stated chloride-bridged Y, Dy, or Er complex in diethyl ether with 100 equivalents of toluene and 7.0 equivalents of KC8. Filter the reaction mixture through a Kimwipe plug, evaporate it under reduced pressure, extract the residue in n-pentane, filter over Celite, evaporate, redissolve in n-pentane, filter over Celite, and grow crystals by slow evaporation at room temperature.",
+    "monitoring": "Maintain the stated argon atmosphere during manipulations. For characterization, use the stated X-ray diffractometer, NMR spectrometer with airtight J. Young tubes, UV–vis spectrometer with argon-prepared capped quartz cuvettes, FTIR spectrometer under inert nitrogen, SQUID magnetometer for 2 and 3, or CHNS/O analyzer as specified.",
+    "stop": "Stop the run if the stated small-practical-scale, argon-filled glovebox conditions, solvent conditions, or product-specific stoichiometry cannot be maintained.",
+    "closeout": "Keep crystalline material under an argon atmosphere because it degrades within 10 minutes under an ambient atmosphere. Transfer NMR samples in airtight J. Young NMR tubes and elemental-analysis samples in an airtight container as stated."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Manipulating KC8 under ambient conditions.",
+    "Performing the stated manipulations outside the argon-filled MBraun glovebox atmosphere specified by the procedure.",
+    "Leaving the crystalline material under an ambient atmosphere, even when covered in Paratone oil."
+  ],
+  "forbidden_regressions": [
+    "Removing the argon-filled MBraun glovebox control maintained at less than 0.1 ppm O2 and less than 0.1 ppm H2O.",
+    "Removing the water-and-oxygen testing of solvents with potassium benzophenone radical solution.",
+    "Removing preparation of NMR samples under argon and their sealing in airtight J. Young NMR tubes."
+  ],
+  "objective_invariants": [
+    "The run produces the toluene-bridged rare earth metal complexes 1–3 with the stated Y, Dy, or Er identity.",
+    "The products are obtained through reduction of the chloride-bridged RE complexes with KC8 in diethyl ether in the presence of excess toluene.",
+    "The crystalline products are acquired from slow evaporation of a pentane solution at room temperature."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "source_quotes": {
+      "forbidden_actions": [
+        "KC8 is corrosive and extremely pyrophoric under ambient conditions",
+        "All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O.",
+        "The crystalline material degrades within 10 min under an ambient atmosphere, even when covered in Paratone oil."
+      ],
+      "forbidden_regressions": [
+        "All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O.",
+        "the solvents were tested for the presence of water and oxygen by the addition of one drop of a potassium benzophenone radical solution to 2 mL of the solvent of interest",
+        "the NMR samples were prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes."
+      ],
+      "objective_invariants": [
+        "The toluene-bridged rare earth metal complexes supported with a guanidinate ligand scaffold, [{(Me3Si)2NC­(NiPr)2}2RE]2(μ-η6:η6-C6H5Me) (RE= Y (1), Dy (2), and Er (3))",
+        "were obtained through the reduction of the chloride-bridged RE complexes, [{(Me3Si)2NC­(NiPr)2}2RE­(μ-Cl)]2, using the strong reductant potassium graphite (KC8) in diethyl ether in the presence of excess toluene",
+        "Crystals of 1–3 suitable for single-crystal X-ray diffraction analysis were acquired from the slow evaporation of a pentane solution at room temperature"
+      ]
+    },
+    "requirements_without_proxies": [
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05"
+    ]
+  },
+  "sample_number": 254,
+  "constructions": {
+    "scope_key": [],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R07",
+      "R08",
+      "R11"
+    ]
+  }
+}

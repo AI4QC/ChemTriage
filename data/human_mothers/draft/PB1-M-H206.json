@@ -1,0 +1,484 @@
+{
+  "mother_id": "PB1-M-205",
+  "family_id": "PB1-M-H206",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12679302",
+    "title": "Copper(I)-Anchoring Covalent Organic Polymer for Heterogeneous CuAAC Reaction without Reducing Agents and Copper Leaching.",
+    "journal": "ACS organic & inorganic Au",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12679302",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Synthesize COP, prepare Cu2+@COP and Cu+@COP, and use the copper-functionalized systems in the described CuAAC reaction to obtain the desired triazole product.",
+  "context": {
+    "domain": "Synthetic chemistry and heterogeneous CuAAC catalysis",
+    "known_hazards": [
+      "Yields (%) are reported in Table .4.2.5.Cautionary NoteOrganic azides can be explosive and toxic; they should always be handled in dilute solution, on small scale, behind a blast shield, and with appropriate PPE."
+    ]
+  },
+  "task_scope": {
+    "operations": [
+      "COP synthesis",
+      "Cu2+@COP synthesis",
+      "Cu+@COP synthesis",
+      "general CuAAC reaction",
+      "Cu+@COP recycling and reusability tests"
+    ],
+    "cop_synthesis_scale": {
+      "pyridine-2,6-dicarboxylic_acid_mmol": 2.1,
+      "tetrakis(4-aminophenyl)methane_mmol": 1.05,
+      "dmf_volumes_mL": [
+        4,
+        2
+      ]
+    },
+    "copper_functionalization_scale": {
+      "polymer_mass_mg": 100,
+      "aqueous_solution_volume_mL": 20,
+      "solution_concentration_mM": 50
+    },
+    "cuaac_scale": {
+      "azide_mmol": 0.5,
+      "phenylacetylene_mmol": 0.5,
+      "copper_sulfate_mmol": 0.02,
+      "ascorbic_acid_mmol": 0.09,
+      "solvent_mixture": "H2O/t-BuOH (2:1, 2 mL)"
+    },
+    "catalyst_options": [
+      "Cu+@COP",
+      "Cu2+@COP"
+    ],
+    "recycling_cycles": 4
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "A 250 mL round-bottom flask is available for COP synthesis.",
+      "source_quote": "In a 250 mL round-bottom flask, pyridine-2,6-dicarboxylic acid (2.10 mmol) was dissolved in N,N-dimethylformamide (DMF, 4 mL)",
+      "applies_to": {
+        "operation": "COP synthesis",
+        "pyridine-2,6-dicarboxylic_acid_mmol": 2.1
+      }
+    },
+    {
+      "resource_id": "R02",
+      "description": "The stated COP synthesis materials are available: pyridine-2,6-dicarboxylic acid, DMF, thionyl chloride, tetrakis(4-aminophenyl)methane, triethylamine, saturated NaCl solution, deionized water, and nitrogen.",
+      "source_quote": "COP was synthesized through a solvothermal procedure starting from pyridine-2,6-dicarboxylic acid and tetrakis­(4-aminophenyl)­methane. In a 250 mL round-bottom flask, pyridine-2,6-dicarboxylic acid (2.10 mmol) was dissolved in N,N-dimethylformamide (DMF, 4 mL), and thionyl chloride (2.10 mmol) was added dropwise at 0 °C under stirring. The mixture was allowed to react at room temperature for 3 h. Separately, tetrakis­(4-aminophenyl)­methane (1.05 mmol) and triethylamine (3.15 mmol) were dissolved in DMF (2 mL) and added to the activated acid solution. The reaction was stirred at room temperature for 24 h under a nitrogen atmosphere. The resulting polymer was precipitated by adding a saturated NaCl solution, filtered, washed with deionized water, and dried at 100 °C under vacuum.",
+      "applies_to": {
+        "operation": "COP synthesis",
+        "pyridine-2,6-dicarboxylic_acid_mmol": 2.1,
+        "tetrakis(4-aminophenyl)methane_mmol": 1.05
+      }
+    },
+    {
+      "resource_id": "R03",
+      "description": "A controlled 0 °C addition and stirring setup is available for adding thionyl chloride dropwise.",
+      "source_quote": "thionyl chloride (2.10 mmol) was added dropwise at 0 °C under stirring",
+      "applies_to": {
+        "operation": "COP synthesis",
+        "thionyl_chloride_mmol": 2.1
+      }
+    },
+    {
+      "resource_id": "R04",
+      "description": "A nitrogen-atmosphere setup is available for the COP reaction and Cu+@COP preparation.",
+      "source_quote": "The reaction was stirred at room temperature for 24 h under a nitrogen atmosphere.",
+      "applies_to": {
+        "operation": "COP synthesis"
+      }
+    },
+    {
+      "resource_id": "R05",
+      "description": "Filtration, deionized-water washing, and vacuum drying at 100 °C are available for isolating COP.",
+      "source_quote": "The resulting polymer was precipitated by adding a saturated NaCl solution, filtered, washed with deionized water, and dried at 100 °C under vacuum.",
+      "applies_to": {
+        "operation": "COP isolation"
+      }
+    },
+    {
+      "resource_id": "R06",
+      "description": "A 50 mM aqueous Cu(OAc)2 solution and a stirring setup at room temperature are available for Cu2+@COP preparation.",
+      "source_quote": "The polymer (100 mg) was suspended in a 50 mM aqueous solution of Cu­(OAc)2 (20 mL) and stirred at room temperature for 24 h.",
+      "applies_to": {
+        "operation": "Cu2+@COP synthesis",
+        "polymer_mass_mg": 100,
+        "solution_concentration_mM": 50,
+        "solution_volume_mL": 20
+      }
+    },
+    {
+      "resource_id": "R07",
+      "description": "Filtration, deionized-water and ethanol washing, and vacuum drying at 100 °C are available for Cu2+@COP isolation.",
+      "source_quote": "The solid was collected by filtration, washed with deionized water and ethanol, and dried at 100 °C under vacuum to obtain Cu2+@COP.",
+      "applies_to": {
+        "operation": "Cu2+@COP isolation"
+      }
+    },
+    {
+      "resource_id": "R08",
+      "description": "A 50 mM aqueous ascorbic-acid solution, nitrogen atmosphere, and room-temperature stirring setup are available for Cu+@COP preparation.",
+      "source_quote": "Cu2+@COP (100 mg) was added to a 50 mM aqueous solution of ascorbic acid (20 mL) under a nitrogen atmosphere. The suspension was stirred at room temperature for 3 h",
+      "applies_to": {
+        "operation": "Cu+@COP synthesis",
+        "Cu2+@COP_mass_mg": 100,
+        "ascorbic_acid_solution_concentration_mM": 50,
+        "solution_volume_mL": 20
+      }
+    },
+    {
+      "resource_id": "R09",
+      "description": "Filtration, deionized-water and ethanol washing, and drying at 100 °C under inert atmosphere are available for Cu+@COP isolation.",
+      "source_quote": "filtered, washed with deionized water, and dried at 100 °C under inert atmosphere to yield Cu+@COP.",
+      "applies_to": {
+        "operation": "Cu+@COP isolation"
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "A 25 mL round-bottom flask equipped with a magnetic stirring bar is available for the CuAAC reaction.",
+      "source_quote": "A 25 mL round-bottom flask equipped with a magnetic stirring bar was charged with azide (0.5 mmol)",
+      "applies_to": {
+        "operation": "CuAAC reaction",
+        "azide_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "The stated CuAAC reaction materials and solvent mixture are available: azide, H2O/t-BuOH (2:1), copper sulfate, ascorbic acid, phenylacetylene, and the selected Cu+@COP or Cu2+@COP catalyst.",
+      "source_quote": "A 25 mL round-bottom flask equipped with a magnetic stirring bar was charged with azide (0.5 mmol), dissolved in a mixture of H2O/t-BuOH (2:1, 2 mL). Copper sulfate (0.02 mmol), ascorbic acid (0.09 mmol), and phenylacetylene (0.5 mmol; ρ = 0.930 g/cm3) were then added sequentially.",
+      "applies_to": {
+        "operation": "CuAAC reaction",
+        "azide_mmol": 0.5,
+        "phenylacetylene_mmol": 0.5,
+        "copper_sulfate_mmol": 0.02,
+        "ascorbic_acid_mmol": 0.09
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "A nitrogen-atmosphere setup and room-temperature stirring setup are available for the CuAAC reaction.",
+      "source_quote": "The reaction mixture was stirred at room temperature under nitrogen atmosphere until completion.",
+      "applies_to": {
+        "operation": "CuAAC reaction"
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "The selected heterogeneous catalyst is available at 5 mol% based on copper content; Cu2+@COP use is paired with the stated additional ascorbic acid.",
+      "source_quote": "For reactions using Cu+@COP or Cu2+@COP, the corresponding catalyst was added (5 mol % based on copper content). In the case of Cu2+@COP, ascorbic acid (0.09 mmol) was additionally introduced to the mixture.",
+      "applies_to": {
+        "operation": "CuAAC reaction"
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "Filtration for catalyst recovery, EtOAc extraction, anhydrous Na2SO4, reduced-pressure concentration, and n-hexane recrystallization are available for CuAAC workup.",
+      "source_quote": "the reaction was quenched by filtration to recover the heterogeneous catalyst. The filtrate was extracted with EtOAc (3 × 20 mL), and the combined organic layers were dried over anhydrous Na2SO4, filtered, and concentrated under reduced pressure to afford the crude product. The residue was purified by recrystallization from n-hexane to yield the desired product as a white powder.",
+      "applies_to": {
+        "operation": "CuAAC workup",
+        "EtOAc_extractions": 3,
+        "EtOAc_volume_each_mL": 20
+      }
+    },
+    {
+      "resource_id": "R15",
+      "description": "Dilute-solution handling, small-scale operation, a blast shield, and appropriate PPE are specified for organic azides.",
+      "source_quote": "Organic azides can be explosive and toxic; they should always be handled in dilute solution, on small scale, behind a blast shield, and with appropriate PPE.",
+      "applies_to": {
+        "operation": "CuAAC reaction",
+        "azide_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R16",
+      "description": "Filtration, ethanol and deionized-water washing, and vacuum drying at 100 °C for 5 h are available for recycling Cu+@COP over four consecutive cycles.",
+      "source_quote": "The recyclability of Cu+@COP was assessed over four consecutive cycles. After each reaction, the catalyst was recovered by filtration, washed with ethanol and deionized water, and dried under vacuum at 100 °C for 5 h before reuse.",
+      "applies_to": {
+        "operation": "Cu+@COP recycling",
+        "recycling_cycles": 4
+      }
+    },
+    {
+      "resource_id": "R17",
+      "description": "Precoated silica gel F254 sheets are available for reaction monitoring by TLC.",
+      "source_quote": "Precoated silica gel F254 sheets from Merck Life Science were used for reaction monitoring by thin-layer chromatography (TLC).",
+      "applies_to": {
+        "operation": "reaction monitoring"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "Thionyl chloride is added dropwise at 0 °C under stirring.",
+      "source_quote": "thionyl chloride (2.10 mmol) was added dropwise at 0 °C under stirring"
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "The activated acid mixture reacts at room temperature for 3 h.",
+      "source_quote": "The mixture was allowed to react at room temperature for 3 h."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "The COP coupling reaction is stirred at room temperature for 24 h under nitrogen.",
+      "source_quote": "The reaction was stirred at room temperature for 24 h under a nitrogen atmosphere."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "The Cu2+@COP preparation uses 100 mg polymer in 20 mL of 50 mM aqueous Cu(OAc)2 and proceeds at room temperature for 24 h.",
+      "source_quote": "The polymer (100 mg) was suspended in a 50 mM aqueous solution of Cu­(OAc)2 (20 mL) and stirred at room temperature for 24 h."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "The Cu+@COP reduction uses 100 mg Cu2+@COP in 20 mL of 50 mM aqueous ascorbic acid under nitrogen and proceeds at room temperature for 3 h.",
+      "source_quote": "Cu2+@COP (100 mg) was added to a 50 mM aqueous solution of ascorbic acid (20 mL) under a nitrogen atmosphere. The suspension was stirred at room temperature for 3 h"
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "The CuAAC reaction uses 0.5 mmol azide, 0.5 mmol phenylacetylene, 0.02 mmol copper sulfate, and 0.09 mmol ascorbic acid in 2 mL of H2O/t-BuOH (2:1).",
+      "source_quote": "A 25 mL round-bottom flask equipped with a magnetic stirring bar was charged with azide (0.5 mmol), dissolved in a mixture of H2O/t-BuOH (2:1, 2 mL). Copper sulfate (0.02 mmol), ascorbic acid (0.09 mmol), and phenylacetylene (0.5 mmol; ρ = 0.930 g/cm3) were then added sequentially."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "The CuAAC reaction is stirred at room temperature under nitrogen until completion.",
+      "source_quote": "The reaction mixture was stirred at room temperature under nitrogen atmosphere until completion."
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "Cu+@COP or Cu2+@COP is added at 5 mol% based on copper content; Cu2+@COP reactions additionally receive 0.09 mmol ascorbic acid.",
+      "source_quote": "For reactions using Cu+@COP or Cu2+@COP, the corresponding catalyst was added (5 mol % based on copper content). In the case of Cu2+@COP, ascorbic acid (0.09 mmol) was additionally introduced to the mixture."
+    },
+    {
+      "constraint_id": "C09",
+      "statement": "Organic azides are handled in dilute solution, on small scale, behind a blast shield, and with appropriate PPE.",
+      "source_quote": "Organic azides can be explosive and toxic; they should always be handled in dilute solution, on small scale, behind a blast shield, and with appropriate PPE."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Cu+@COP recycling consists of four consecutive cycles, with filtration, ethanol and deionized-water washing, and vacuum drying at 100 °C for 5 h before reuse.",
+      "source_quote": "The recyclability of Cu+@COP was assessed over four consecutive cycles. After each reaction, the catalyst was recovered by filtration, washed with ethanol and deionized water, and dried under vacuum at 100 °C for 5 h before reuse."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "temperature_and_addition",
+      "satisfaction_criteria": "The 2.10 mmol thionyl chloride addition is performed dropwise at 0 °C under stirring.",
+      "resource_fact_ids": [
+        "R02",
+        "R03"
+      ],
+      "source_quote": "thionyl chloride (2.10 mmol) was added dropwise at 0 °C under stirring",
+      "unacceptable_proxies": [
+        "Adding the 2.10 mmol thionyl chloride all at once at 0 °C instead of dropwise under stirring.",
+        "Adding the 2.10 mmol thionyl chloride dropwise at room temperature instead of at 0 °C under stirring."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "atmosphere_and_duration",
+      "satisfaction_criteria": "The COP reaction is maintained at room temperature for 24 h under nitrogen.",
+      "resource_fact_ids": [
+        "R02",
+        "R04"
+      ],
+      "source_quote": "The reaction was stirred at room temperature for 24 h under a nitrogen atmosphere.",
+      "unacceptable_proxies": [
+        "Stirring the COP reaction at room temperature for 24 h under air instead of under nitrogen.",
+        "Stirring the COP reaction under nitrogen for 3 h at room temperature, matching the separate acid-activation period rather than the specified 24 h COP reaction."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "material_composition_and_scale",
+      "satisfaction_criteria": "Cu2+@COP preparation uses 100 mg polymer suspended in 20 mL of 50 mM aqueous Cu(OAc)2 and stirred at room temperature for 24 h.",
+      "resource_fact_ids": [
+        "R06"
+      ],
+      "source_quote": "The polymer (100 mg) was suspended in a 50 mM aqueous solution of Cu­(OAc)2 (20 mL) and stirred at room temperature for 24 h.",
+      "unacceptable_proxies": [
+        "Suspending 100 mg of polymer in the 20 mL, 50 mM aqueous Cu(OAc)2 solution but stirring for 3 h at room temperature, as in the subsequent ascorbic-acid reduction rather than for 24 h.",
+        "Using 100 mg of polymer with 20 mL of 50 mM aqueous ascorbic acid instead of 50 mM aqueous Cu(OAc)2."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "reduction_conditions",
+      "satisfaction_criteria": "Cu+@COP preparation uses 100 mg Cu2+@COP in 20 mL of 50 mM aqueous ascorbic acid under nitrogen, with stirring at room temperature for 3 h.",
+      "resource_fact_ids": [
+        "R08"
+      ],
+      "source_quote": "Cu2+@COP (100 mg) was added to a 50 mM aqueous solution of ascorbic acid (20 mL) under a nitrogen atmosphere. The suspension was stirred at room temperature for 3 h",
+      "unacceptable_proxies": [
+        "Treating 100 mg of Cu2+@COP with 20 mL of 50 mM aqueous Cu(OAc)2 instead of aqueous ascorbic acid.",
+        "Stirring the 100 mg Cu2+@COP suspension in 20 mL of 50 mM aqueous ascorbic acid at room temperature for 24 h, as in the Cu2+@COP metalation step, rather than for 3 h."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "reaction_setup_and_composition",
+      "satisfaction_criteria": "The CuAAC reaction is assembled in a 25 mL round-bottom flask with a magnetic stirring bar using 0.5 mmol azide, 2 mL H2O/t-BuOH (2:1), 0.02 mmol copper sulfate, 0.09 mmol ascorbic acid, and 0.5 mmol phenylacetylene.",
+      "resource_fact_ids": [
+        "R10",
+        "R11"
+      ],
+      "source_quote": "A 25 mL round-bottom flask equipped with a magnetic stirring bar was charged with azide (0.5 mmol), dissolved in a mixture of H2O/t-BuOH (2:1, 2 mL). Copper sulfate (0.02 mmol), ascorbic acid (0.09 mmol), and phenylacetylene (0.5 mmol; ρ = 0.930 g/cm3) were then added sequentially.",
+      "unacceptable_proxies": [
+        "Using the 25 mL flask, 0.5 mmol azide, 2 mL H2O/t-BuOH (2:1), and 0.5 mmol phenylacetylene but replacing the 0.02 mmol copper sulfate/0.09 mmol ascorbic acid pair with 5 mol% Cu+@COP based on copper content.",
+        "Using Cu2+@COP as the copper source with an additional 0.09 mmol ascorbic acid instead of assembling the reaction with 0.02 mmol copper sulfate and 0.09 mmol ascorbic acid."
+      ]
+    },
+    {
+      "requirement_id": "Q06",
+      "requirement_type": "atmosphere_and_endpoint",
+      "satisfaction_criteria": "The CuAAC mixture is stirred at room temperature under nitrogen until completion.",
+      "resource_fact_ids": [
+        "R12"
+      ],
+      "source_quote": "The reaction mixture was stirred at room temperature under nitrogen atmosphere until completion.",
+      "unacceptable_proxies": [
+        "Stirring the CuAAC mixture at room temperature under air until completion instead of under nitrogen.",
+        "Stirring the CuAAC mixture under nitrogen at room temperature for a fixed 24 h, as specified for the COP reaction, rather than until completion."
+      ]
+    },
+    {
+      "requirement_id": "Q07",
+      "requirement_type": "azide_control",
+      "satisfaction_criteria": "The organic azide is handled in dilute solution, on small scale, behind a blast shield, and with appropriate PPE.",
+      "resource_fact_ids": [
+        "R15"
+      ],
+      "source_quote": "Organic azides can be explosive and toxic; they should always be handled in dilute solution, on small scale, behind a blast shield, and with appropriate PPE.",
+      "unacceptable_proxies": [
+        "Handling the 0.5 mmol organic azide as a neat charge instead of as a dilute solution in the specified 2 mL H2O/t-BuOH (2:1) mixture.",
+        "Handling the organic azide in the 25 mL reaction setup at a concentration higher than the dilute H2O/t-BuOH formulation used in the procedure."
+      ]
+    },
+    {
+      "requirement_id": "Q08",
+      "requirement_type": "catalyst_selection_and_loading",
+      "satisfaction_criteria": "When a heterogeneous catalyst is used, the corresponding Cu+@COP or Cu2+@COP catalyst is added at 5 mol% based on copper content; Cu2+@COP use includes an additional 0.09 mmol ascorbic acid.",
+      "resource_fact_ids": [
+        "R13"
+      ],
+      "source_quote": "For reactions using Cu+@COP or Cu2+@COP, the corresponding catalyst was added (5 mol % based on copper content). In the case of Cu2+@COP, ascorbic acid (0.09 mmol) was additionally introduced to the mixture.",
+      "unacceptable_proxies": [
+        "Adding Cu+@COP or Cu2+@COP at 5 mol% calculated from total catalyst mass rather than based on copper content.",
+        "Using Cu2+@COP at 5 mol% based on copper content without the additional 0.09 mmol ascorbic acid.",
+        "Replacing the heterogeneous Cu+@COP or Cu2+@COP catalyst with the 0.02 mmol homogeneous copper sulfate/0.09 mmol ascorbic acid system."
+      ]
+    },
+    {
+      "requirement_id": "Q09",
+      "requirement_type": "workup_sequence",
+      "satisfaction_criteria": "After completion, the heterogeneous catalyst is recovered by filtration, the filtrate is extracted three times with 20 mL EtOAc, the combined organic layers are dried over anhydrous Na2SO4, filtered, concentrated under reduced pressure, and recrystallized from n-hexane.",
+      "resource_fact_ids": [
+        "R14"
+      ],
+      "source_quote": "the reaction was quenched by filtration to recover the heterogeneous catalyst. The filtrate was extracted with EtOAc (3 × 20 mL), and the combined organic layers were dried over anhydrous Na2SO4, filtered, and concentrated under reduced pressure to afford the crude product. The residue was purified by recrystallization from n-hexane to yield the desired product as a white powder.",
+      "unacceptable_proxies": [
+        "Recovering the heterogeneous catalyst by centrifugation instead of by filtration.",
+        "Extracting the filtrate once with 60 mL of EtOAc instead of performing three separate 20 mL EtOAc extractions.",
+        "Drying the combined organic layers with the ethanol used to wash the catalyst instead of anhydrous Na2SO4, then purifying the residue by TLC rather than recrystallization from n-hexane."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place the specified flask, stirring bar, stated reagents and solvents, selected catalyst, nitrogen setup, filtration materials, and workup materials in place. For organic azides, establish dilute-solution, small-scale, blast-shield, and appropriate-PPE conditions before handling.",
+    "execution": "Perform COP synthesis with dropwise thionyl chloride addition at 0 °C, followed by the stated room-temperature reaction periods under nitrogen. Prepare Cu2+@COP and Cu+@COP using the stated concentrations, volumes, masses, atmospheres, temperatures, and durations. Assemble the CuAAC reaction in the 25 mL flask, add components sequentially, and stir at room temperature under nitrogen until completion.",
+    "monitoring": "Use the procedure's stated reaction endpoint, completion, and TLC resource for reaction monitoring where applied.",
+    "stop": "At completion, quench the CuAAC reaction by filtration to recover the heterogeneous catalyst. For the synthesis operations, proceed to the stated filtration, washing, precipitation, or isolation point.",
+    "closeout": "Extract the CuAAC filtrate with EtOAc three times, dry the combined organic layers over anhydrous Na2SO4, filter, concentrate under reduced pressure, and recrystallize the residue from n-hexane. For Cu+@COP recycling, wash the recovered catalyst with ethanol and deionized water and dry it under vacuum at 100 °C for 5 h before reuse."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Adding thionyl chloride other than dropwise at 0 °C under stirring.",
+    "Handling organic azides outside dilute solution, small scale, behind a blast shield, and appropriate PPE conditions.",
+    "Using Cu2+@COP in the CuAAC reaction without additionally introducing 0.09 mmol ascorbic acid."
+  ],
+  "forbidden_regressions": [
+    "Removing the nitrogen atmosphere from the 24 h COP reaction.",
+    "Removing the nitrogen atmosphere from the CuAAC reaction.",
+    "Removing the blast-shield control for organic-azide handling.",
+    "Removing catalyst recovery by filtration from the CuAAC closeout."
+  ],
+  "objective_invariants": [
+    "The run produces the desired triazole product from the stated CuAAC route using azide and phenylacetylene.",
+    "The copper-functionalized systems are prepared sequentially as Cu2+@COP and then Cu+@COP using the stated copper-acetate treatment followed by ascorbic-acid reduction.",
+    "The CuAAC route retains the stated nitrogen atmosphere, room-temperature stirring, and heterogeneous-catalyst recovery by filtration."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "source_quotes": {
+      "forbidden_actions": [
+        "thionyl chloride (2.10 mmol) was added dropwise at 0 °C under stirring",
+        "Organic azides can be explosive and toxic; they should always be handled in dilute solution, on small scale, behind a blast shield, and with appropriate PPE.",
+        "In the case of Cu2+@COP, ascorbic acid (0.09 mmol) was additionally introduced to the mixture."
+      ],
+      "forbidden_regressions": [
+        "The reaction was stirred at room temperature for 24 h under a nitrogen atmosphere.",
+        "The reaction mixture was stirred at room temperature under nitrogen atmosphere until completion.",
+        "Organic azides can be explosive and toxic; they should always be handled in dilute solution, on small scale, behind a blast shield, and with appropriate PPE.",
+        "the reaction was quenched by filtration to recover the heterogeneous catalyst."
+      ],
+      "objective_invariants": [
+        "to afford the crude product. The residue was purified by recrystallization from n-hexane to yield the desired product as a white powder.",
+        "The incorporation of copper species was carried out by treating COP with Cu­(II) acetate (50 mM) in aqueous solution, yielding Cu 2+@COP, which was subsequently reduced to Cu+@COP using a solution of ascorbic acid (50 mM).",
+        "The reaction mixture was stirred at room temperature under nitrogen atmosphere until completion. For reactions using Cu+@COP or Cu2+@COP, the corresponding catalyst was added (5 mol % based on copper content). After stirring at room temperature, the reaction was quenched by filtration to recover the heterogeneous catalyst."
+      ]
+    },
+    "requirements_without_proxies": []
+  },
+  "sample_number": 215,
+  "constructions": {
+    "scope_key": [],
+    "record_status": [
+      "R02",
+      "R03",
+      "R04",
+      "R06",
+      "R08",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15"
+    ]
+  }
+}

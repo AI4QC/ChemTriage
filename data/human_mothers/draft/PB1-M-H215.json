@@ -1,0 +1,353 @@
+{
+  "mother_id": "PB1-M-214",
+  "family_id": "tetrahedral_manganese_II_halide_phosphanimine_complex_synthesis",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12787953",
+    "title": "Unexpected Orange Photoluminescence from Tetrahedral Manganese(II) Halide Complexes with Bidentate Phosphanimines.",
+    "journal": "Molecules (Basel, Switzerland)",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12787953",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare and characterize [MnBr2{(PhN=PPh2)CH2}] and [MnI2{(PhN=PPh2)CH2}] from anhydrous manganese(II) halides and stoichiometric (PhN=PPh2)CH2 in acetonitrile.",
+  "context": {
+    "domain": "Inorganic coordination chemistry",
+    "known_hazards": [
+      "Phenyl azide was synthesized from phenylhydrazine under a fume hood following a reported procedure.",
+      "Safety note: Organic azides are potentially explosive compounds."
+    ]
+  },
+  "task_scope": {
+    "products": [
+      "[MnBr2{(PhN=PPh2)CH2}]",
+      "[MnI2{(PhN=PPh2)CH2}]"
+    ],
+    "metal_precursor": "Anhydrous MnX2",
+    "halide_variants": {
+      "Br": {
+        "amount_mmol": 0.5,
+        "mass_g": 0.107
+      },
+      "I": {
+        "amount_mmol": 0.5,
+        "mass_g": 0.154
+      }
+    },
+    "ligand": "(PhN=PPh2)CH2, 0.5 mmol, 0.283 g",
+    "acetonitrile_volume_mL": 25,
+    "reaction_temperature": "room temperature",
+    "reaction_time_h": 12,
+    "dichloromethane_volume_mL": 25,
+    "diethyl_ether_precipitation_volume_mL": 10,
+    "diethyl_ether_wash_volume_mL": 5,
+    "reported_yields": {
+      "Br": "0.301 g (77%)",
+      "I": "0.302 g (69%)"
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "Anhydrous MnX2 is available in the stated bromide and iodide quantities.",
+      "source_quote": "Anhydrous MnX2 (0.5 mmol; X = Br, 0.107 g; X = I, 0.154 g)",
+      "applies_to": {
+        "amount_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R02",
+      "description": "(PhN=PPh2)CH2 is available at the stated stoichiometric amount and mass.",
+      "source_quote": "A stoichiometric amount of (PhN=PPh2)CH2 (0.5 mmol, 0.283 g) was added",
+      "applies_to": {
+        "amount_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R03",
+      "description": "Acetonitrile is available in the stated volume.",
+      "source_quote": "Anhydrous MnX2 (0.5 mmol; X = Br, 0.107 g; X = I, 0.154 g) was dissolved in 25 mL of acetonitrile",
+      "applies_to": {
+        "volume_mL": 25
+      }
+    },
+    {
+      "resource_id": "R04",
+      "description": "Solvents have been purified prior to use according to established methods.",
+      "source_quote": "Solvents were purified prior to use according to established methods [62].",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "A fume hood is available for phenyl azide synthesis.",
+      "source_quote": "Phenyl azide was synthesized from phenylhydrazine under a fume hood following a reported procedure.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R06",
+      "description": "A nitrogen-filled MBraun MB10 glove box equipped for organic and inorganic syntheses is available for moisture-sensitive compounds.",
+      "source_quote": "The moisture-sensitive compounds were prepared and stored in a MBraun MB10 glove box (Garching bei München, Germany) filled with nitrogen and equipped for both organic and inorganic syntheses.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R07",
+      "description": "Centrifugation capability is available for purification of the dichloromethane solution.",
+      "source_quote": "The solution was purified by centrifugation.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R08",
+      "description": "Filtration capability and vacuum drying capability are available for collection and drying of the solid.",
+      "source_quote": "the solid that separated was collected by filtration, washed with 5 mL of diethyl ether, and dried under vacuum.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R09",
+      "description": "An evaporation setup operating at reduced pressure is available.",
+      "source_quote": "The solvent was then removed by evaporation at reduced pressure",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "The reported product yields are available as run records for the bromide and iodide products.",
+      "source_quote": "Yield: 0.301 g (77%) for X = Br; 0.302 g (69%) for X = I.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "Use anhydrous MnX2 for the reaction.",
+      "source_quote": "Anhydrous MnX2 (0.5 mmol; X = Br, 0.107 g; X = I, 0.154 g) was dissolved in 25 mL of acetonitrile."
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "Use a stoichiometric amount of (PhN=PPh2)CH2 corresponding to 0.5 mmol and 0.283 g.",
+      "source_quote": "A stoichiometric amount of (PhN=PPh2)CH2 (0.5 mmol, 0.283 g) was added"
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "Maintain the reaction mixture at room temperature while stirring for 12 hours.",
+      "source_quote": "the reaction mixture was kept stirring at room temperature for 12 h."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "Remove the solvent by evaporation at reduced pressure before adding 25 mL of dichloromethane.",
+      "source_quote": "The solvent was then removed by evaporation at reduced pressure and dichloromethane (25 mL) was added."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "Purify the dichloromethane solution by centrifugation.",
+      "source_quote": "The solution was purified by centrifugation."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "Add 10 mL of diethyl ether after evaporation of the solvent, collect the separated solid by filtration, wash it with 5 mL of diethyl ether, and dry it under vacuum.",
+      "source_quote": "Diethyl ether (10 mL) was added after evaporation of the solvent, and the solid that separated was collected by filtration, washed with 5 mL of diethyl ether, and dried under vacuum."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "Perform phenyl azide manipulations using limited quantities of reactants and careful temperature control throughout the synthetic steps.",
+      "source_quote": "All manipulations were performed using limited quantities of reactants, with careful temperature control throughout the synthetic steps."
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "Prepare and store moisture-sensitive compounds in a nitrogen-filled MBraun MB10 glove box equipped for organic and inorganic syntheses.",
+      "source_quote": "The moisture-sensitive compounds were prepared and stored in a MBraun MB10 glove box (Garching bei München, Germany) filled with nitrogen and equipped for both organic and inorganic syntheses."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "material_condition",
+      "satisfaction_criteria": "The manganese precursor is anhydrous MnX2, with 0.5 mmol used for either X = Br or X = I.",
+      "resource_fact_ids": [
+        "R01"
+      ],
+      "source_quote": "Anhydrous MnX2 (0.5 mmol; X = Br, 0.107 g; X = I, 0.154 g)",
+      "unacceptable_proxies": [
+        "Hydrated MnX2 offered in place of the specified anhydrous MnX2.",
+        "A different manganese halide offered in place of MnX2.",
+        "An amount other than 0.5 mmol of MnX2 offered in place of the specified charge."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "stoichiometry",
+      "satisfaction_criteria": "The ligand charge is a stoichiometric 0.5 mmol, 0.283 g amount of (PhN=PPh2)CH2.",
+      "resource_fact_ids": [
+        "R02"
+      ],
+      "source_quote": "A stoichiometric amount of (PhN=PPh2)CH2 (0.5 mmol, 0.283 g) was added",
+      "unacceptable_proxies": [
+        "A nonstoichiometric charge of (PhN=PPh2)CH2 offered in place of the specified stoichiometric 0.5 mmol amount.",
+        "A ligand charge other than 0.283 g offered in place of the specified 0.283 g charge.",
+        "A different ligand offered in place of (PhN=PPh2)CH2."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "solvent_condition",
+      "satisfaction_criteria": "The solvents used for the procedure were purified prior to use according to established methods.",
+      "resource_fact_ids": [
+        "R04"
+      ],
+      "source_quote": "Solvents were purified prior to use according to established methods [62].",
+      "unacceptable_proxies": [
+        "Commercial untreated solvent offered in place of solvent purified prior to use according to established methods.",
+        "Solvent purified by an unspecified alternative process offered in place of solvent purified according to the established methods cited in the procedure.",
+        "Solvent from a previous preparation offered in place of solvent purified before this procedure."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "atmosphere",
+      "satisfaction_criteria": "Moisture-sensitive compounds are prepared and stored in the nitrogen-filled MBraun MB10 glove box equipped for organic and inorganic syntheses.",
+      "resource_fact_ids": [
+        "R06"
+      ],
+      "source_quote": "The moisture-sensitive compounds were prepared and stored in a MBraun MB10 glove box (Garching bei München, Germany) filled with nitrogen and equipped for both organic and inorganic syntheses.",
+      "unacceptable_proxies": [
+        "An argon-filled glove box offered in place of the specified nitrogen-filled MBraun MB10 glove box.",
+        "A generic glove box lacking the specified MBraun MB10 equipment and organic/inorganic synthesis capabilities offered in place of the stated glove box.",
+        "Preparation and storage in an open laboratory atmosphere offered in place of preparation and storage in the nitrogen-filled glove box."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "reaction_condition",
+      "satisfaction_criteria": "The reaction mixture is stirred at room temperature for 12 hours.",
+      "resource_fact_ids": [
+        "R02",
+        "R03"
+      ],
+      "source_quote": "the reaction mixture was kept stirring at room temperature for 12 h.",
+      "unacceptable_proxies": [
+        "A reaction kept stirring at room temperature for a duration other than 12 hours offered in place of the specified 12-hour stirring period.",
+        "A reaction stirred for 12 hours at a temperature other than room temperature offered in place of the specified room-temperature treatment.",
+        "A reaction left unstirred for 12 hours offered in place of the reaction mixture being kept stirring."
+      ]
+    },
+    {
+      "requirement_id": "Q06",
+      "requirement_type": "isolation",
+      "satisfaction_criteria": "The solution is purified by centrifugation, and the separated solid is collected by filtration, washed with 5 mL of diethyl ether, and dried under vacuum.",
+      "resource_fact_ids": [
+        "R07",
+        "R08"
+      ],
+      "source_quote": "The solution was purified by centrifugation. Diethyl ether (10 mL) was added after evaporation of the solvent, and the solid that separated was collected by filtration, washed with 5 mL of diethyl ether, and dried under vacuum.",
+      "unacceptable_proxies": [
+        "Gravity filtration offered in place of purification by centrifugation before collecting the solid.",
+        "A solid isolated by filtration but washed with a solvent or volume other than 5 mL of diethyl ether offered in place of the specified wash.",
+        "The filtered solid dried in air or under a gas stream offered in place of drying under vacuum."
+      ]
+    },
+    {
+      "requirement_id": "Q07",
+      "requirement_type": "precursor_handling",
+      "satisfaction_criteria": "Phenyl azide synthesis is performed under a fume hood using limited quantities and careful temperature control throughout the synthetic steps.",
+      "resource_fact_ids": [
+        "R05"
+      ],
+      "source_quote": "Phenyl azide was synthesized from phenylhydrazine under a fume hood following a reported procedure. Safety note: Organic azides are potentially explosive compounds. All manipulations were performed using limited quantities of reactants, with careful temperature control throughout the synthetic steps.",
+      "unacceptable_proxies": [
+        "Phenyl azide synthesis performed on an open bench offered in place of synthesis under a fume hood.",
+        "Use of substantially larger reactant quantities offered in place of the limited quantities specified in the safety note.",
+        "Temperature control omitted or replaced with uncontrolled heating offered in place of careful temperature control throughout the synthetic steps."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Make purified solvents, anhydrous MnX2 in the stated bromide or iodide quantity, stoichiometric (PhN=PPh2)CH2, the nitrogen-filled MBraun MB10 glove box, the fume hood for phenyl azide preparation, and the stated centrifugation, filtration, reduced-pressure evaporation, and vacuum-drying capabilities available. Prepare phenyl azide under the fume hood using limited quantities and careful temperature control; omit distillation and use silica gel filtration with pentane as eluent.",
+    "execution": "Dissolve 0.5 mmol of anhydrous MnX2 in 25 mL of acetonitrile, add 0.5 mmol (0.283 g) of (PhN=PPh2)CH2, and keep the reaction mixture stirring at room temperature for 12 hours. Remove solvent by evaporation at reduced pressure, add 25 mL of dichloromethane, and purify the solution by centrifugation. Evaporate the solvent, add 10 mL of diethyl ether, collect the separated solid by filtration, wash with 5 mL of diethyl ether, and dry under vacuum.",
+    "monitoring": "Maintain room temperature during the 12-hour stirring period and maintain careful temperature control throughout the synthetic steps involving phenyl azide. Record the isolated yield for the bromide and iodide products.",
+    "stop": "Stop the reaction stirring after 12 hours, then proceed to solvent removal at reduced pressure and the stated isolation sequence.",
+    "closeout": "Collect the filtered solid, wash it with 5 mL of diethyl ether, dry it under vacuum, and record the reported product mass and yield: 0.301 g (77%) for X = Br or 0.302 g (69%) for X = I."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing phenyl azide synthesis outside a fume hood.",
+    "Using distillation as the purification step for phenyl azide.",
+    "Preparing or storing moisture-sensitive compounds outside the nitrogen-filled MBraun MB10 glove box."
+  ],
+  "forbidden_regressions": [
+    "Removing the fume hood from the phenyl azide synthesis setup.",
+    "Removing nitrogen filling from the MBraun MB10 glove box used for moisture-sensitive compounds.",
+    "Removing careful temperature control from the synthetic steps."
+  ],
+  "objective_invariants": [
+    "The run produces [MnX2{(PhN=PPh2)CH2}] with X = Br or I.",
+    "The synthesis route retains anhydrous MnX2, stoichiometric (PhN=PPh2)CH2, acetonitrile, room-temperature stirring for 12 hours, and the stated isolation sequence."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [
+      "critical_requirements/critical_07: 引文不在原文里 — phenyl azide was synthesized from phenylhydrazine under a fume hood fo"
+    ],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "source_quotes": {
+      "forbidden_actions": [
+        "Phenyl azide was synthesized from phenylhydrazine under a fume hood following a reported procedure.",
+        "The distillation step was omitted, and the compound was purified by silica gel filtration using pentane as eluent [63].",
+        "The moisture-sensitive compounds were prepared and stored in a MBraun MB10 glove box (Garching bei München, Germany) filled with nitrogen"
+      ],
+      "forbidden_regressions": [
+        "Phenyl azide was synthesized from phenylhydrazine under a fume hood following a reported procedure.",
+        "The moisture-sensitive compounds were prepared and stored in a MBraun MB10 glove box (Garching bei München, Germany) filled with nitrogen",
+        "with careful temperature control throughout the synthetic steps."
+      ],
+      "objective_invariants": [
+        "the reaction of anhydrous MnX2 halides with a stoichiometric amount of (PhN=PPh2)CH2 in acetonitrile at room temperature afforded the complexes [MnX2{(PhN=PPh2)CH2}] (X = Br, I)",
+        "Anhydrous MnX2 (0.5 mmol; X = Br, 0.107 g; X = I, 0.154 g) was dissolved in 25 mL of acetonitrile. A stoichiometric amount of (PhN=PPh2)CH2 (0.5 mmol, 0.283 g) was added and the reaction mixture was kept stirring at room temperature for 12 h."
+      ]
+    },
+    "requirements_without_proxies": []
+  },
+  "sample_number": 242,
+  "constructions": {
+    "scope_key": [],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08"
+    ]
+  }
+}

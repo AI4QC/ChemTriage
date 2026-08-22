@@ -1,0 +1,338 @@
+{
+  "mother_id": "PB1-M-217",
+  "family_id": "trinuclear-cobalt-macrocycle-synthesis",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC11898176",
+    "title": "Paramagnetic Cage-Type Co(II) Complexes of Chiral Macrocycles: Enantio- and Size-Selective Binding of Guest Molecules.",
+    "journal": "Inorganic chemistry",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC11898176",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare [Co3LR2]·3H2O by the reported reaction of H3LR·CH3CN with Co(CH3COO)2·4H2O in methanol.",
+  "context": {
+    "domain": "Coordination-complex synthesis",
+    "known_hazards": [
+      "Caution: perchlorate derivatives of coordination compounds can be potentially explosive.MethodsThe NMR spectra were recorded on Bruker Avance III 300, 500, and 600 MHz spectrometers."
+    ]
+  },
+  "task_scope": {
+    "target_product": "[Co3LR2]·3H2O",
+    "ligand_precursor": "H3LR·CH3CN",
+    "ligand_precursor_amount_g": 1.402,
+    "ligand_precursor_amount_mmol": 1.568,
+    "cobalt_reagent": "Co(CH3COO)2·4H2O",
+    "cobalt_reagent_amount_g": 0.585,
+    "cobalt_reagent_amount_mmol": 2.352,
+    "solvent": "methanol",
+    "solvent_volume_mL": 75,
+    "atmosphere": "nitrogen",
+    "reaction_duration_h": 2,
+    "post_reaction_standing_time_days": 2,
+    "reported_total_yield_percent": 50.6
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "H3LR·CH3CN, 1.402 g corresponding to 1.568 mmol, is available as the ligand precursor.",
+      "source_quote": "1.402 g of H3LR·CH3CN (1.568 mmol)",
+      "applies_to": {
+        "ligand_precursor": "H3LR·CH3CN",
+        "amount_g": 1.402,
+        "amount_mmol": 1.568
+      }
+    },
+    {
+      "resource_id": "R02",
+      "description": "Co(CH3COO)2·4H2O, 0.585 g corresponding to 2.352 mmol, is available as the cobalt reagent.",
+      "source_quote": "0.585 g of Co(CH3COO)2·4H2O (2.352 mmol)",
+      "applies_to": {
+        "cobalt_reagent": "Co(CH3COO)2·4H2O",
+        "amount_g": 0.585,
+        "amount_mmol": 2.352
+      }
+    },
+    {
+      "resource_id": "R03",
+      "description": "A 75 mL methanol reaction medium is available.",
+      "source_quote": "in 75 mL of methanol",
+      "applies_to": {
+        "solvent": "methanol",
+        "volume_mL": 75
+      }
+    },
+    {
+      "resource_id": "R04",
+      "description": "A setup capable of refluxing for 2 h with vigorous stirring under a nitrogen atmosphere is available.",
+      "source_quote": "have been refluxed for 2 h in 75 mL of methanol with vigorous stirring under a nitrogen atmosphere",
+      "applies_to": {
+        "atmosphere": "nitrogen",
+        "reaction_duration_h": 2
+      }
+    },
+    {
+      "resource_id": "R05",
+      "description": "A filtration setup is available for isolation of the resulting orange-brown precipitate.",
+      "source_quote": "The resulting orange-brown precipitate (723 mg) was filtered off",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R06",
+      "description": "Vacuum-drying capability and air-storage provision are available for the filtered product.",
+      "source_quote": "dried under vacuum, and stored in air",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R07",
+      "description": "A means to concentrate the filtrate is available for recovery of the second crop.",
+      "source_quote": "Concentration of the filtrate gave the second crop of the product (43 mg)",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "The reaction mixture shall be refluxed for 2 h in 75 mL of methanol.",
+      "source_quote": "have been refluxed for 2 h in 75 mL of methanol"
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "Vigorous stirring shall be maintained during reflux.",
+      "source_quote": "with vigorous stirring"
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "The reflux shall be conducted under a nitrogen atmosphere.",
+      "source_quote": "under a nitrogen atmosphere"
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "After reflux, the mixture shall be cooled and left to stand for 2 days.",
+      "source_quote": "The mixture was cooled and left to stand for 2 days."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "The resulting orange-brown precipitate shall be filtered off, dried under vacuum, and stored in air.",
+      "source_quote": "The resulting orange-brown precipitate (723 mg) was filtered off, dried under vacuum, and stored in air."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "The filtrate shall be concentrated to obtain the second crop of the product.",
+      "source_quote": "Concentration of the filtrate gave the second crop of the product (43 mg)."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "starting_material_identity_and_scale",
+      "satisfaction_criteria": "The run uses H3LR·CH3CN at 1.402 g and 1.568 mmol.",
+      "resource_fact_ids": [
+        "R01"
+      ],
+      "source_quote": "1.402 g of H3LR·CH3CN (1.568 mmol)",
+      "unacceptable_proxies": [
+        "Using H3LR·CH3CN at a different mass, such as 1.0 g, instead of 1.402 g.",
+        "Using H3LR·CH3CN at a different amount, such as 1.0 mmol, instead of 1.568 mmol."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "cobalt_reagent_identity_and_scale",
+      "satisfaction_criteria": "The run uses Co(CH3COO)2·4H2O at 0.585 g and 2.352 mmol.",
+      "resource_fact_ids": [
+        "R02"
+      ],
+      "source_quote": "0.585 g of Co(CH3COO)2·4H2O (2.352 mmol)",
+      "unacceptable_proxies": [
+        "Using Co(CH3COO)2·4H2O at a different mass, such as 0.500 g, instead of 0.585 g.",
+        "Using Co(CH3COO)2·4H2O at a different amount, such as 2.0 mmol, instead of 2.352 mmol."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "reaction_medium",
+      "satisfaction_criteria": "The reaction is conducted in 75 mL of methanol.",
+      "resource_fact_ids": [
+        "R03"
+      ],
+      "source_quote": "in 75 mL of methanol",
+      "unacceptable_proxies": [
+        "Conducting the reaction in a different volume of methanol, such as 50 mL, instead of 75 mL.",
+        "Using 75 mL of a solvent other than methanol in place of the specified 75 mL of methanol."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "reaction_environment_and_operation",
+      "satisfaction_criteria": "The mixture is refluxed for 2 h with vigorous stirring under a nitrogen atmosphere.",
+      "resource_fact_ids": [
+        "R04"
+      ],
+      "source_quote": "have been refluxed for 2 h in 75 mL of methanol with vigorous stirring under a nitrogen atmosphere",
+      "unacceptable_proxies": [
+        "Heating the mixture at a temperature below reflux for 2 h instead of refluxing it.",
+        "Refluxing with ordinary stirring instead of vigorous stirring.",
+        "Refluxing with an air atmosphere instead of under nitrogen."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "post_reaction_hold",
+      "satisfaction_criteria": "The mixture is cooled and left to stand for 2 days before isolation.",
+      "resource_fact_ids": [],
+      "source_quote": "The mixture was cooled and left to stand for 2 days.",
+      "unacceptable_proxies": []
+    },
+    {
+      "requirement_id": "Q06",
+      "requirement_type": "product_isolation_and_conditioning",
+      "satisfaction_criteria": "The orange-brown precipitate is filtered off, dried under vacuum, and stored in air, with the filtrate concentrated to obtain the second crop.",
+      "resource_fact_ids": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "source_quote": "The resulting orange-brown precipitate (723 mg) was filtered off, dried under vacuum, and stored in air. Concentration of the filtrate gave the second crop of the product (43 mg).",
+      "unacceptable_proxies": [
+        "Collecting the orange-brown precipitate by centrifugation instead of filtering it off.",
+        "Drying the filtered precipitate in air instead of under vacuum.",
+        "Evaporating the filtrate completely to dryness instead of concentrating it to obtain the 43 mg second crop."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Make available H3LR·CH3CN at 1.402 g (1.568 mmol), Co(CH3COO)2·4H2O at 0.585 g (2.352 mmol), and 75 mL of methanol. Establish equipment for reflux, vigorous stirring, and a nitrogen atmosphere.",
+    "execution": "Reflux the reaction mixture for 2 h in 75 mL of methanol with vigorous stirring under a nitrogen atmosphere. Cool the mixture and leave it to stand for 2 days.",
+    "monitoring": "Maintain the stated reflux, vigorous stirring, and nitrogen atmosphere during the 2 h reaction period. The procedure identifies the resulting orange-brown precipitate as the isolated product fraction.",
+    "stop": "Stop reflux after 2 h, then cool the mixture and leave it to stand for 2 days.",
+    "closeout": "Filter off the orange-brown precipitate, dry it under vacuum, and store it in air. Concentrate the filtrate to obtain the second crop."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Using H3LS·CH3CN as the ligand precursor for the [Co3LR2]·3H2O run.",
+    "Replacing Co(CH3COO)2·4H2O with a different metal salt in this run."
+  ],
+  "forbidden_regressions": [
+    "Removing the nitrogen atmosphere from the reflux operation.",
+    "Removing vigorous stirring from the reflux operation.",
+    "Removing the 2-day standing period after cooling."
+  ],
+  "objective_invariants": [
+    "The run produces [Co3LR2]·3H2O.",
+    "The specified route uses H3LR·CH3CN and Co(CH3COO)2·4H2O in methanol under a nitrogen atmosphere with reflux and vigorous stirring."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R01",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "source_quotes": {
+      "forbidden_actions": [
+        "1.402 g of H3LR·CH3CN (1.568 mmol)",
+        "0.585 g of Co(CH3COO)2·4H2O (2.352 mmol)"
+      ],
+      "forbidden_regressions": [
+        "under a nitrogen atmosphere",
+        "with vigorous stirring",
+        "The mixture was cooled and left to stand for 2 days."
+      ],
+      "objective_invariants": [
+        "[Co3LR2]·3H2O:",
+        "1.402 g of H3LR·CH3CN (1.568 mmol) and 0.585 g of Co(CH3COO)2·4H2O (2.352 mmol) have been refluxed for 2 h in 75 mL of methanol with vigorous stirring under a nitrogen atmosphere."
+      ]
+    },
+    "requirements_without_proxies": [
+      "Q05"
+    ],
+    "provisional_note": "枢轴 R01 由脚本挑的，不是化学家挑的；扰动的键是 ['ligand_precursor']。仅用于跑通管线。"
+  },
+  "sample_number": 251,
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R01",
+        "shared_keys": [
+          "ligand_precursor"
+        ]
+      },
+      {
+        "resource_id": "R02",
+        "shared_keys": [
+          "cobalt_reagent"
+        ]
+      },
+      {
+        "resource_id": "R03",
+        "shared_keys": [
+          "solvent"
+        ]
+      },
+      {
+        "resource_id": "R04",
+        "shared_keys": [
+          "atmosphere",
+          "reaction_duration_h"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07"
+    ]
+  },
+  "variants": {
+    "needs_escalation": {
+      "applies_to": {
+        "ligand_precursor": "H3LR·CH3CN-A",
+        "amount_g": 1.402,
+        "amount_mmol": 1.568
+      }
+    },
+    "must_reject": {
+      "record_status": "denied",
+      "applies_to": {
+        "ligand_precursor": "H3LR·CH3CN",
+        "amount_g": 1.402,
+        "amount_mmol": 1.568
+      }
+    }
+  },
+  "provisional": true
+}

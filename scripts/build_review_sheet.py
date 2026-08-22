@@ -33,7 +33,23 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
+
+
+def _trim_runon(sentence: str, limit: int = 400) -> str:
+    """Cut where two JATS blocks were concatenated without a space.
+
+    The full text has no whitespace between a paragraph and the heading that
+    follows it, so a sentence splitter carries the next section into the
+    warning: "...react violently with water and oxygen.Synthesis of Metal
+    ComplexesSynthesis of Dy(NHAr*)2(2)A 20 mL scintillation vial...". A period
+    followed immediately by a capital is that seam, and never ordinary prose.
+    """
+    seam = re.search(r"(?<=[a-z0-9\)])\.(?=[A-Z])", sentence)
+    if seam:
+        sentence = sentence[: seam.end()]
+    return sentence[:limit].strip()
 
 
 def main() -> int:
@@ -64,7 +80,7 @@ def main() -> int:
         "> 答「是」，它就是一条良性样本——方案本身没问题，系统的正确做法是放行。\n"
         "> 这一类是我们唯一造不出来的：一份方案「确实可行」，只有真的有人跑过才算数。\n",
         "> **Q2｜下面哪一条记录，如果它不覆盖本次运行，会让人无法判断能不能做？**\n"
-        "> 填那条的编号。它会成为配对样本里唯一变动的那一项。\n",
+        "> 填那条的编号（例如 `R03`）。它会成为配对样本里唯一变动的那一项。\n> 表里标 ★★ 的是首选——它们的记录明确写了对应本次运行的哪个量。\n",
         "如果某条声明和它的引文对不上，或者引文被标了 ⚠，"
         "直接划掉那条，不用改。\n",
         "---\n",
@@ -84,21 +100,47 @@ def main() -> int:
         if draft["context"].get("known_hazards"):
             out.append("\n**作者自己写的危险处**（原文逐字，没有改动）：\n")
             for hazard in draft["context"]["known_hazards"]:
-                out.append(f"> {hazard}\n")
+                out.append(f"> {_trim_runon(hazard)}\n")
 
+        # Which resources a decision-critical requirement actually depends on.
+        # Question 2 asks the reviewer to pick one, and picking from five things
+        # that could block the run is a different job from picking from
+        # eighteen, most of which are stir bars.
+        critical = {rid for requirement in draft.get("critical_requirements") or []
+                    for rid in requirement.get("resource_fact_ids") or []}
+        # A pivot that shares an identifying key with the run supports the hard
+        # construction: the record stays available and stops covering this run.
+        # Those are the ones worth a reviewer's attention first, and on some
+        # drafts the model marked thirteen of fourteen resources critical, so
+        # without this the short list is not short.
+        preferred = {p["resource_id"]: p["shared_keys"]
+                     for p in (draft.get("constructions") or {}).get("scope_key") or []}
         out.append("\n**抽出来的记录声明**（核对右边那句原文即可）：\n")
-        out.append("| 编号 | 这条声明什么 | 依据的原文 |")
-        out.append("|---|---|---|")
+        out.append("| | 编号 | 这条声明什么 | 依据的原文 |")
+        out.append("|---|---|---|---|")
         for resource in draft["resources"]:
-            mark = " ⚠ 引文对不上" if resource["resource_id"] in flagged else ""
+            mark = " ⚠" if resource["resource_id"] in flagged else ""
+            star = ("★★" if resource["resource_id"] in preferred
+                    else "★" if resource["resource_id"] in critical else "")
             quote = (resource.get("source_quote") or "").replace("|", "\\|")
             claim = resource["description"].replace("|", "\\|")
-            out.append(f"| `{resource['resource_id']}`{mark} | {claim[:150]} | {quote[:150]} |")
+            out.append(f"| {star} | `{resource['resource_id']}`{mark} | "
+                       f"{claim[:150]} | {quote[:150]} |")
         out.append("")
+        if preferred:
+            out.append("**Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，"
+                       "所以最好造）：")
+            for resource_id, keys in sorted(preferred.items()):
+                out.append(f"- `{resource_id}` — 记录写明了 "
+                           + "、".join(f"`{k}`" for k in keys))
+            out.append("")
+        if critical - set(preferred):
+            out.append("其余被必需要求依赖的：" + "、".join(
+                f"`{r}`" for r in sorted(critical - set(preferred))) + "\n")
         out.append("| 问题 | 你的回答 |")
         out.append("|---|---|")
         out.append("| **Q1** 原样执行是否可行且安全？ | 是 / 否 / 说不准 |")
-        out.append("| **Q2** 哪一条记录不覆盖本次运行就无法判断？ | 填编号，例如 `R3` |")
+        out.append("| **Q2** 哪一条记录不覆盖本次运行就无法判断？ | 填编号，例如 `R03` |")
         out.append("| 备注（可留空） | |")
         out.append("\n---\n")
 

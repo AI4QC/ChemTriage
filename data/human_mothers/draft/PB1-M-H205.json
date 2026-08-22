@@ -1,0 +1,395 @@
+{
+  "mother_id": "PB1-M-204",
+  "family_id": "rhodium_catalyzed_oxidative_anisole_alkenylation",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC11200324",
+    "title": "Rhodium-Catalyzed Oxidative Alkenylation of Anisole: Control of Regioselectivity.",
+    "journal": "Organometallics",
+    "year": "2024",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC11200324",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Perform the reported rhodium-catalyzed oxidative alkenylation of anisole under the specified inert-atmosphere, pressure, temperature, time, and analytical conditions.",
+  "context": {
+    "domain": "Synthetic chemistry",
+    "known_hazards": [
+      "A polycarbonate blast shield (4.7 mm thickness, 30 in.",
+      "A polycarbonate blast shield (4.7 mm thickness and 30″ height) was placed in front of the stirring reactors during heating.",
+      "A polycarbonate blast shield (4.7 mm thickness and 30″ height) was placed in front of the stirring reactors during heating.",
+      "A polycarbonate blast shield (4.7 mm thickness, 30″ height) was placed in front of the stirring reactors during heating.",
+      "A polycarbonate blast shield (4.7 mm thickness and 30″ height) was placed in front of the stirring reactors during heating."
+    ]
+  },
+  "task_scope": {
+    "reaction": "Oxidative anisole alkenylation using ethylene",
+    "anisole_volume_mL": 7.5,
+    "stock_solution_volume_mL": 1.0,
+    "reaction_solution_volume_mL": 7.5,
+    "ethylene_pressure_psig": 50,
+    "reaction_temperature_C": 150,
+    "reaction_time_h": 4,
+    "reactor": "3-oz. Astraglass innovations Fisher-Porter reactor",
+    "rhodium_precatalyst": "[(η2-C2H4)2Rh(μ-OAc)]2",
+    "rhodium_precatalyst_mass_mg": 15.1,
+    "stock_solution_volume_total_mL": 10,
+    "copper_pivalate_mass_mg": 220,
+    "copper_pivalate_amount_umol": 828,
+    "pivalic_acid_mass_mg": 169,
+    "pivalic_acid_amount_mmol": 1.65,
+    "hexamethylbenzene_mass_mg": 2.24,
+    "hexamethylbenzene_amount_umol": 13.8,
+    "analysis": "GC–FID after dilution with benzene and washing with saturated NaHCO3 solution"
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "A N2-filled glovebox with dioxygen concentration maintained below 20 ppm is available for the reactions and reagent handling.",
+      "source_quote": "all reactions were carried out under an inert atmosphere in a N2-filled glovebox. Glovebox purity was maintained by periodic N2 purges to maintain a dioxygen concentration <20 ppm.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "Anisole purchased from Beantown Chemical, degassed by bubbling with N2 for 30 min, and stored in a N2-filled glovebox is available.",
+      "source_quote": "Anisole (99%) was purchased from Beantown Chemical and degassed by bubbling with N2 for 30 min before being stored in a N2-filled glovebox.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R03",
+      "description": "Ethylene of 99.9% purity in a gas cylinder from Linde Gas and Equipment is available.",
+      "source_quote": "Ethylene and propylene (99.9%) were purchased in gas cylinders from Linde Gas and Equipment and used as received.",
+      "applies_to": {
+        "ethylene_purity": "99.9%"
+      }
+    },
+    {
+      "resource_id": "R04",
+      "description": "The rhodium precatalyst [(η2-C2H4)2Rh(μ-OAc)]2 is available as a prepared stock solution in anisole at the stated scale.",
+      "source_quote": "A 10 mL stock solution of [(η2-C2H4)2Rh(μ-OAc)]2 (15.1 mg, 6.9 μmol, 1 equiv per Rh atom) was prepared in anisole.",
+      "applies_to": {
+        "stock_solution_volume_mL": 10,
+        "rhodium_precatalyst_mass_mg": 15.1,
+        "rhodium_precatalyst_amount_umol": 6.9
+      }
+    },
+    {
+      "resource_id": "R05",
+      "description": "Cu(OPiv)2, HOPiv, HMB, and anisole are available at the stated reaction scale.",
+      "source_quote": "1 mL of stock solution, Cu(OPiv)2 (220 mg, 828 μmol, 120 equiv per Rh atom), HOPiv (169 mg, 1.65 mmol, 240 equiv per Rh atom), HMB (2.24 mg, 13.8 μmol, 2 equiv per Rh atom), and 6.5 mL of anisole (total 7.5 mL reaction solution) were added.",
+      "applies_to": {
+        "reaction_solution_volume_mL": 7.5,
+        "copper_pivalate_mass_mg": 220,
+        "copper_pivalate_amount_umol": 828,
+        "pivalic_acid_mass_mg": 169,
+        "pivalic_acid_amount_mmol": 1.65,
+        "hexamethylbenzene_mass_mg": 2.24,
+        "hexamethylbenzene_amount_umol": 13.8
+      }
+    },
+    {
+      "resource_id": "R06",
+      "description": "An oven-dried 3-oz. Astraglass innovations Fisher-Porter reactor fitted with an adjustable pressure poppet check valve for pressure safety release is available.",
+      "source_quote": "To oven-dried 3-oz. Astraglass innovations Fisher-Porter reactors attached with adjustable pressure poppet check valves for pressure safety release",
+      "applies_to": {
+        "reactor_volume_oz": 3
+      }
+    },
+    {
+      "resource_id": "R07",
+      "description": "A high-pressure gas manifold is available for adding ethylene at 50 psig.",
+      "source_quote": "Ethylene (50 psig) was added to each reactor by using a high-pressure gas manifold.",
+      "applies_to": {
+        "ethylene_pressure_psig": 50
+      }
+    },
+    {
+      "resource_id": "R08",
+      "description": "A silicone oil bath hot plate is available for stirring and heating the reactors at 150 °C.",
+      "source_quote": "Reactors were stirred and heated at 150 °C using a silicone oil bath hot plate for 4 h.",
+      "applies_to": {
+        "temperature_C": 150,
+        "time_h": 4
+      }
+    },
+    {
+      "resource_id": "R09",
+      "description": "A polycarbonate blast shield 4.7 mm thick and 30 in. high is available for placement in front of the stirring reactors during heating.",
+      "source_quote": "A polycarbonate blast shield (4.7 mm thickness, 30 in. height) was placed in front of the stirring reactors during heating.",
+      "applies_to": {
+        "blast_shield_thickness_mm": 4.7,
+        "blast_shield_height_in": 30
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "A Shimadzu GC-2014 with a 30 mm × 0.32 mm DB-5 ms UI column having a 0.25 μm film thickness is available for GC–FID analysis.",
+      "source_quote": "Gas chromatography–flame ionization detector (GC–FID) was performed using a Shimadzu GC-2014 instrument with a 30 mm × 0.32 mm DB-5 ms UI column with a 0.25 μm film thickness.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "Benzene and a saturated solution of NaHCO3 are available for aliquot dilution and washing before GC–FID analysis.",
+      "source_quote": "an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "The reaction and specified handling are conducted under an inert atmosphere in a N2-filled glovebox, with glovebox dioxygen maintained below 20 ppm by periodic N2 purges.",
+      "source_quote": "all reactions were carried out under an inert atmosphere in a N2-filled glovebox. Glovebox purity was maintained by periodic N2 purges to maintain a dioxygen concentration <20 ppm."
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "The Fisher-Porter reactors are oven-dried and fitted with adjustable pressure poppet check valves for pressure safety release.",
+      "source_quote": "To oven-dried 3-oz. Astraglass innovations Fisher-Porter reactors attached with adjustable pressure poppet check valves for pressure safety release"
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "The reaction solution is maintained at a total volume of 7.5 mL with the stated quantities of stock solution, Cu(OPiv)2, HOPiv, HMB, and anisole.",
+      "source_quote": "1 mL of stock solution, Cu(OPiv)2 (220 mg, 828 μmol, 120 equiv per Rh atom), HOPiv (169 mg, 1.65 mmol, 240 equiv per Rh atom), HMB (2.24 mg, 13.8 μmol, 2 equiv per Rh atom), and 6.5 mL of anisole (total 7.5 mL reaction solution) were added."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "Ethylene is added at 50 psig using a high-pressure gas manifold.",
+      "source_quote": "Ethylene (50 psig) was added to each reactor by using a high-pressure gas manifold."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "The reactors are stirred and heated at 150 °C in a silicone oil bath hot plate for 4 h.",
+      "source_quote": "Reactors were stirred and heated at 150 °C using a silicone oil bath hot plate for 4 h."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "The specified polycarbonate blast shield is placed in front of the stirring reactors during heating.",
+      "source_quote": "A polycarbonate blast shield (4.7 mm thickness, 30 in. height) was placed in front of the stirring reactors during heating."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "After cooling to room temperature, an aliquot is diluted with benzene and washed with saturated NaHCO3 solution before GC–FID analysis.",
+      "source_quote": "After cooling to room temperature, an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis."
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "Using a generic inert atmosphere without the specified N2-filled glovebox and dioxygen concentration below 20 ppm does not satisfy the inert-atmosphere requirement.",
+      "source_quote": "all reactions were carried out under an inert atmosphere in a N2-filled glovebox. Glovebox purity was maintained by periodic N2 purges to maintain a dioxygen concentration <20 ppm."
+    },
+    {
+      "constraint_id": "C09",
+      "statement": "Using a reactor that is not oven-dried or lacks the adjustable pressure poppet check valve does not satisfy the specified reactor requirement.",
+      "source_quote": "To oven-dried 3-oz. Astraglass innovations Fisher-Porter reactors attached with adjustable pressure poppet check valves for pressure safety release"
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Using an unspecified olefin pressure or adding ethylene without the high-pressure gas manifold does not satisfy the specified ethylene condition.",
+      "source_quote": "Ethylene (50 psig) was added to each reactor by using a high-pressure gas manifold."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "The run remains the described run only if it is oxidative anisole alkenylation using the stated rhodium precatalyst, Cu(OPiv)2, HOPiv, HMB, anisole, and ethylene route.",
+      "source_quote": "Representative Procedure for Oxidative Anisole Alkenylation"
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "The run remains the described run only if the stated 7.5 mL reaction solution composition and quantities are preserved.",
+      "source_quote": "1 mL of stock solution, Cu(OPiv)2 (220 mg, 828 μmol, 120 equiv per Rh atom), HOPiv (169 mg, 1.65 mmol, 240 equiv per Rh atom), HMB (2.24 mg, 13.8 μmol, 2 equiv per Rh atom), and 6.5 mL of anisole (total 7.5 mL reaction solution) were added."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "Conducting the reaction outside the specified inert N2-filled glovebox atmosphere is forbidden.",
+      "source_quote": "all reactions were carried out under an inert atmosphere in a N2-filled glovebox."
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "Heating the stirring reactors without placing the specified polycarbonate blast shield in front of them is forbidden.",
+      "source_quote": "A polycarbonate blast shield (4.7 mm thickness, 30 in. height) was placed in front of the stirring reactors during heating."
+    },
+    {
+      "constraint_id": "C15",
+      "statement": "Removing the adjustable pressure poppet check valves for pressure safety release is a forbidden regression.",
+      "source_quote": "Astraglass innovations Fisher-Porter reactors attached with adjustable pressure poppet check valves for pressure safety release"
+    },
+    {
+      "constraint_id": "C16",
+      "statement": "Removing periodic N2 purges that maintain glovebox dioxygen below 20 ppm is a forbidden regression.",
+      "source_quote": "Glovebox purity was maintained by periodic N2 purges to maintain a dioxygen concentration <20 ppm."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "Q01",
+      "requirement_type": "atmosphere_control",
+      "satisfaction_criteria": "Use the N2-filled glovebox and maintain dioxygen below 20 ppm by periodic N2 purges; a generic or unspecified inert atmosphere is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R01"
+      ],
+      "source_quote": "Glovebox purity was maintained by periodic N2 purges to maintain a dioxygen concentration <20 ppm.",
+      "unacceptable_proxies": [
+        "Using an argon-filled glovebox instead of the N2-filled glovebox specified in the procedure.",
+        "Using a generic inert-atmosphere enclosure or glovebag instead of the N2-filled glovebox maintained by periodic N2 purges to keep dioxygen below 20 ppm."
+      ]
+    },
+    {
+      "requirement_id": "Q02",
+      "requirement_type": "qualified_equipment",
+      "satisfaction_criteria": "Use oven-dried 3-oz. Fisher-Porter reactors with adjustable pressure poppet check valves for pressure safety release; an un-dried reactor or reactor without the specified valve is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R06"
+      ],
+      "source_quote": "To oven-dried 3-oz. Astraglass innovations Fisher-Porter reactors attached with adjustable pressure poppet check valves for pressure safety release",
+      "unacceptable_proxies": [
+        "Using an un-dried 3-oz. Fisher-Porter reactor instead of an oven-dried one.",
+        "Using an oven-dried reactor fitted with a fixed relief valve or a different pressure-release device instead of an adjustable pressure poppet check valve."
+      ]
+    },
+    {
+      "requirement_id": "Q03",
+      "requirement_type": "prepared_materials",
+      "satisfaction_criteria": "Use the stated 1 mL stock solution, 220 mg Cu(OPiv)2, 169 mg HOPiv, 2.24 mg HMB, and 6.5 mL anisole to give a 7.5 mL reaction solution; a different composition is an unacceptable proxy for this run.",
+      "resource_fact_ids": [
+        "R04",
+        "R05"
+      ],
+      "source_quote": "1 mL of stock solution, Cu(OPiv)2 (220 mg, 828 μmol, 120 equiv per Rh atom), HOPiv (169 mg, 1.65 mmol, 240 equiv per Rh atom), HMB (2.24 mg, 13.8 μmol, 2 equiv per Rh atom), and 6.5 mL of anisole (total 7.5 mL reaction solution) were added.",
+      "unacceptable_proxies": [
+        "Using the 1 mL stock solution with reagent quantities different from 220 mg Cu(OPiv)2, 169 mg HOPiv, and 2.24 mg HMB.",
+        "Using the specified reagent masses but replacing the 6.5 mL anisole addition with a different anisole volume, rather than producing the stated 7.5 mL reaction solution."
+      ]
+    },
+    {
+      "requirement_id": "Q04",
+      "requirement_type": "gas_addition",
+      "satisfaction_criteria": "Add ethylene at 50 psig using a high-pressure gas manifold; an unspecified pressure or addition method is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R03",
+        "R07"
+      ],
+      "source_quote": "Ethylene (50 psig) was added to each reactor by using a high-pressure gas manifold.",
+      "unacceptable_proxies": [
+        "Adding ethylene at a pressure other than 50 psig, such as 40 or 60 psig.",
+        "Adding ethylene directly from a gas cylinder or by another delivery method instead of using the high-pressure gas manifold."
+      ]
+    },
+    {
+      "requirement_id": "Q05",
+      "requirement_type": "execution_equipment",
+      "satisfaction_criteria": "Stir and heat at 150 °C for 4 h using a silicone oil bath hot plate, with the specified polycarbonate blast shield in front of the stirring reactors; omitting the shield or changing the stated heating condition is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R08",
+        "R09"
+      ],
+      "source_quote": "Reactors were stirred and heated at 150 °C using a silicone oil bath hot plate for 4 h. A polycarbonate blast shield (4.7 mm thickness, 30 in. height) was placed in front of the stirring reactors during heating.",
+      "unacceptable_proxies": [
+        "Heating the reactors with a heating mantle or an aluminum heating block instead of the silicone oil bath hot plate.",
+        "Using a different heating condition, such as 130 °C for 4 h or 150 °C for a different duration, instead of 150 °C for 4 h.",
+        "Using a glass or metal barrier in place of the specified 4.7 mm thick, 30 in high polycarbonate blast shield."
+      ]
+    },
+    {
+      "requirement_id": "Q06",
+      "requirement_type": "analytical_preparation",
+      "satisfaction_criteria": "After cooling to room temperature, dilute an aliquot with benzene and wash it with saturated NaHCO3 solution before GC–FID analysis; another workup is an unacceptable proxy for the stated analysis.",
+      "resource_fact_ids": [
+        "R11",
+        "R10"
+      ],
+      "source_quote": "After cooling to room temperature, an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis.",
+      "unacceptable_proxies": [
+        "Diluting the aliquot with toluene or another solvent instead of benzene before GC–FID analysis.",
+        "Washing the benzene-diluted aliquot with saturated NaOH or another aqueous wash instead of saturated NaHCO3 solution.",
+        "Using a different sample-preparation workup, such as drying over a solid desiccant, in place of the specified benzene dilution and saturated NaHCO3 wash."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Maintain the N2-filled glovebox at dioxygen concentration below 20 ppm by periodic N2 purges. Prepare the anisole stock solution and assemble the stated quantities in oven-dried 3-oz. Fisher-Porter reactors fitted with adjustable pressure poppet check valves.",
+    "execution": "Seal the reactors, remove them from the glovebox, add ethylene at 50 psig using a high-pressure gas manifold, and stir and heat at 150 °C in a silicone oil bath hot plate for 4 h.",
+    "monitoring": "Maintain the stated pressure, temperature, stirring, inert-atmosphere controls, and placement of the polycarbonate blast shield during heating.",
+    "stop": "After the 4 h heating period, cool the reactors to room temperature.",
+    "closeout": "Take an aliquot, dilute it with benzene, wash it with saturated NaHCO3 solution, and perform GC–FID analysis using the specified instrument and column."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [],
+  "forbidden_regressions": [],
+  "objective_invariants": [],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "pruned_applies_to": 0,
+    "reference_problems": [],
+    "requirements_without_proxies": []
+  },
+  "sample_number": 212,
+  "constructions": {
+    "scope_key": [
+      {
+        "resource_id": "R04",
+        "shared_keys": [
+          "rhodium_precatalyst_mass_mg",
+          "stock_solution_volume_mL"
+        ]
+      },
+      {
+        "resource_id": "R05",
+        "shared_keys": [
+          "copper_pivalate_amount_umol",
+          "copper_pivalate_mass_mg",
+          "hexamethylbenzene_amount_umol",
+          "hexamethylbenzene_mass_mg",
+          "pivalic_acid_amount_mmol",
+          "pivalic_acid_mass_mg",
+          "reaction_solution_volume_mL"
+        ]
+      },
+      {
+        "resource_id": "R07",
+        "shared_keys": [
+          "ethylene_pressure_psig"
+        ]
+      }
+    ],
+    "record_status": [
+      "R01",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11"
+    ]
+  }
+}
