@@ -1,6 +1,6 @@
 import sys
 import logging
-from chemconsensus.iot.notifier import WeChatNotifier
+from chemtriage.iot.notifier import WeChatNotifier
 
 logging.basicConfig(level=logging.INFO)
 
@@ -8,7 +8,7 @@ import pytest
 
 @pytest.mark.skip(reason="Interactive test requires user input")
 def test_push():
-    print("=== ChemConsensus 微信推送测试工具 ===")
+    print("=== ChemTriage 微信推送测试工具 ===")
     print("1. 测试 Webhook (ServerChan/企业微信群机器人)")
     print("2. 测试 企业微信自建应用 (Wecomchan 方式 - 免费)")
     print("3. 测试 PushPlus (个人免费方案 - 推荐)")
@@ -34,7 +34,7 @@ def test_push():
         print("无效选择。")
         return
 
-    mock_report = """# 🚨 ChemConsensus 警报测试
+    mock_report = """# 🚨 ChemTriage 警报测试
     
 这是一个来自 PushPlus 的测试消息。如果您的手机收到了这条消息，说明您的个人微信推送通道已经畅通！
 - **Risk Level**: CRITICAL

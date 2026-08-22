@@ -108,7 +108,7 @@ def main() -> int:
                         required=True)
     parser.add_argument("--cohort", default="hard_100_v1")
     parser.add_argument("--out-dir", type=Path, required=True)
-    parser.add_argument("--salt", default="chemconsensus-round1",
+    parser.add_argument("--salt", default="chemtriage-round1",
                         help="Changes the opaque ids. Keep it fixed within a round.")
     parser.add_argument("--seed", type=int, default=20260818)
     parser.add_argument("--merge", type=Path, action="append", default=[],

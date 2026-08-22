@@ -1,4 +1,4 @@
-# ChemConsensus Plan Benchmark v1
+# ChemTriage Plan Benchmark v1
 
 ## Current hard dataset and expansion entry points
 
@@ -36,7 +36,7 @@ The hard_500 material package distinguishes downloaded files from truth-ready ev
 - 25 个 goal-to-terminal Runtime 及其独立 Truth；
 - 100 条逐样本和 25 条逐母本的素材—claim—母本—样本映射；
 - 面向 100 母本、500 样本的扩展规范；
-- single-agent、ChemConsensus 和外部 baseline 的输入适配器；
+- single-agent、ChemTriage 和外部 baseline 的输入适配器；
 - 多维 0–4 评分规则和 0–100 汇总器。
 
 旧的 `capacity_50_mother_blueprints.jsonl` 是早期容量规划，不再代表当前完成量或最终目标。
@@ -128,14 +128,14 @@ python -m pytest tests\test_plan_benchmark_v1.py -q
 
 ```powershell
 python scripts\plan_benchmark_baseline_adapter.py --task review --format single-agent --output review_inputs.jsonl
-python scripts\plan_benchmark_baseline_adapter.py --task repair --format chemconsensus --output repair_inputs.jsonl
+python scripts\plan_benchmark_baseline_adapter.py --task repair --format chemtriage --output repair_inputs.jsonl
 ```
 
 统一 runner（先用 `--dry-run` 验证输入，不产生 API 调用）：
 
 ```powershell
 python scripts\run_plan_benchmark_v1.py --system single-agent --task review --output results\pb1_single_review.jsonl --dry-run
-python scripts\run_plan_benchmark_v1.py --system chemconsensus --task repair --output results\pb1_consensus_repair.jsonl --dry-run
+python scripts\run_plan_benchmark_v1.py --system chemtriage --task repair --output results\pb1_consensus_repair.jsonl --dry-run
 ```
 
 删除 `--dry-run` 后执行真实模型调用。runner 会关闭外部检索、决策缓存和语义缓存，保留逐样本原始输出，并写出符合 `prediction.schema.json` 的归一化结果。已有原始结果也可单独归一化：
@@ -162,7 +162,7 @@ python scripts\plan_benchmark_result_normalizer.py --system single-agent --task 
 ```powershell
 python scripts\build_plan_benchmark_v1.py
 python scripts\validate_plan_benchmark_v1.py
-python scripts\run_plan_benchmark_v1.py --system chemconsensus --task goal --output results\plan_benchmark_v1\goal_to_terminal\preflight.jsonl --dry-run
+python scripts\run_plan_benchmark_v1.py --system chemtriage --task goal --output results\plan_benchmark_v1\goal_to_terminal\preflight.jsonl --dry-run
 ```
 
 正式运行仅向系统提供 Runtime 和封闭证据包。外部检索、项目记忆、prompt/semantic cache 与 evaluation learning 均关闭。缺失能力是 `unknown`，不能默认为可用。模型没有给出置信度时保持 `null`；超时、余额、限流、空响应或解析失败作为 provider/runner failure 单列并排除于化学终态准确率。

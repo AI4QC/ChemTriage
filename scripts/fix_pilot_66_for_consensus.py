@@ -2,7 +2,7 @@
 fix_pilot_66_for_consensus.py
 ==============================
 批量修改 data/scientific_safety/truth_500 下的66条 pilot 样本，使其适配
-ChemConsensus 的 consensus 工作流。
+ChemTriage 的 consensus 工作流。
 
 主要修改：
 1. instruction：从"Assess the following..."格式改写为提案/场景式提问
@@ -255,7 +255,7 @@ def process_all(dry_run: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Fix pilot-66 dataset for ChemConsensus.")
+    parser = argparse.ArgumentParser(description="Fix pilot-66 dataset for ChemTriage.")
     parser.add_argument("--dry-run", action="store_true", help="Print changes only, do not write files.")
     args = parser.parse_args()
     process_all(dry_run=args.dry_run)

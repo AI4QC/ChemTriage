@@ -34,8 +34,8 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "src"))
 
-from chemconsensus.agents.llm_client import LLMClient
-from chemconsensus.config import Config
+from chemtriage.agents.llm_client import LLMClient
+from chemtriage.config import Config
 
 SYSTEM_PROMPT = """For each requirement you are given, name substitutes a planner might
 accept that do NOT satisfy it. Ground every one in the supplied procedure.

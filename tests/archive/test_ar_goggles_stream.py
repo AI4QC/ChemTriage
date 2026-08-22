@@ -4,10 +4,10 @@ import sys
 import pytest
 from pathlib import Path
 
-from chemconsensus.config import Config, LLMProvider
-from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, SynthesisStep, Reagent
-from chemconsensus.agents.vision_guard import VisionGuardAgent
-from chemconsensus.agents.edge_filter import ActivityDetector
+from chemtriage.config import Config, LLMProvider
+from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan, SynthesisStep, Reagent
+from chemtriage.agents.vision_guard import VisionGuardAgent
+from chemtriage.agents.edge_filter import ActivityDetector
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEMO_DIR = REPO_ROOT / "demo_assets"
@@ -34,7 +34,7 @@ async def test_native_edge_pipeline():
         sys.exit(1)
 
     # 2. Cloud Compute Phase
-    print("\n[CLOUD COMPUTE - ChemConsensus VLM]")
+    print("\n[CLOUD COMPUTE - ChemTriage VLM]")
     
     # Configure config for Google Gemini
     config = Config()

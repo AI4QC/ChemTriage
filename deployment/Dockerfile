@@ -1,4 +1,4 @@
-# ChemConsensus Docker Image
+# ChemTriage Docker Image
 # Multi-stage build for minimal image size
 
 FROM python:3.12-slim AS base
@@ -35,6 +35,6 @@ HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
 EXPOSE 8501
 
 # Default: run Streamlit dashboard
-CMD ["python", "-m", "streamlit", "run", "src/chemconsensus/dashboard.py", \
+CMD ["python", "-m", "streamlit", "run", "src/chemtriage/dashboard.py", \
      "--server.port=8501", "--server.address=0.0.0.0", \
      "--server.headless=true"]

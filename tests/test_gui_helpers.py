@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from chemconsensus.config import Config
-from chemconsensus.gui.helpers import (
+from chemtriage.config import Config
+from chemtriage.gui.helpers import (
     build_runtime_components,
     extract_template_description,
     find_agent_report,
@@ -9,17 +9,17 @@ from chemconsensus.gui.helpers import (
     get_decision_banner,
     get_template_dir,
 )
-from chemconsensus.models.schemas import ConsensusDecision, RiskLevel, SafetyReport
+from chemtriage.models.schemas import ConsensusDecision, RiskLevel, SafetyReport
 
 
 def test_get_template_dir_prefers_env(monkeypatch):
-    monkeypatch.setenv("CHEMCONSENSUS_DATA_DIR", "/tmp/chem-data")
+    monkeypatch.setenv("CHEMTRIAGE_DATA_DIR", "/tmp/chem-data")
     template_dir = get_template_dir(Path("/ignored"))
     assert template_dir == Path("/tmp/chem-data/templates")
 
 
 def test_get_template_dir_falls_back_to_project_root(monkeypatch, tmp_path):
-    monkeypatch.delenv("CHEMCONSENSUS_DATA_DIR", raising=False)
+    monkeypatch.delenv("CHEMTRIAGE_DATA_DIR", raising=False)
     template_dir = get_template_dir(tmp_path)
     assert template_dir == tmp_path / "data" / "templates"
 

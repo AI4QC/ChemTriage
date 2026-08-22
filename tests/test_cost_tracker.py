@@ -4,7 +4,7 @@ import sys
 # Ensure src in path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../src')))
 
-from chemconsensus.telemetry.cost_tracker import CostTracker, BudgetExceededError
+from chemtriage.telemetry.cost_tracker import CostTracker, BudgetExceededError
 
 temp_tracker_file = "/tmp/test_tracker.json"
 if os.path.exists(temp_tracker_file):

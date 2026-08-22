@@ -1,8 +1,8 @@
 import asyncio
 from unittest.mock import AsyncMock, MagicMock
 
-from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
-from chemconsensus.models.schemas import EnvironmentContext, Reagent, SynthesisPlan, SynthesisStep
+from chemtriage.agents.instrument_manager import InstrumentManagerAgent
+from chemtriage.models.schemas import EnvironmentContext, Reagent, SynthesisPlan, SynthesisStep
 
 
 def test_instrument_manager_queries_instrument_and_regulation_guidelines() -> None:

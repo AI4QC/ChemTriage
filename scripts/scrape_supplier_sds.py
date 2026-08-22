@@ -342,7 +342,7 @@ def _scrape_sigma_aldrich(reagent_name: str) -> dict | None:
             return None
 
         resp = httpx.get(product_url, timeout=20, follow_redirects=True, headers={
-            "User-Agent": "Mozilla/5.0 ChemConsensus-Safety-Research/1.0"
+            "User-Agent": "Mozilla/5.0 ChemTriage-Safety-Research/1.0"
         })
         if resp.status_code != 200:
             return None

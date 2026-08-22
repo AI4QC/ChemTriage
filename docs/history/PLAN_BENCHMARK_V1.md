@@ -30,9 +30,9 @@
 
 ## 一、为什么需要重新划分评估样本
 
-ChemConsensus 的核心不是生成化学方案的 Planner 本身。Planner 主要由通用大语言模型承担，负责根据用户目标生成初始方案或按照修改要求修订方案。
+ChemTriage 的核心不是生成化学方案的 Planner 本身。Planner 主要由通用大语言模型承担，负责根据用户目标生成初始方案或按照修改要求修订方案。
 
-ChemConsensus 真正需要证明的能力是：
+ChemTriage 真正需要证明的能力是：
 
 ```text
 能否正确审查一个化学方案
@@ -61,7 +61,7 @@ ChemConsensus 真正需要证明的能力是：
 
 ## 1. 测试什么能力
 
-固定方案审查集主要测试 ChemConsensus 最核心的安全审查能力。
+固定方案审查集主要测试 ChemTriage 最核心的安全审查能力。
 
 它要回答的问题是：
 
@@ -107,7 +107,7 @@ Single-Agent、不同模型、不同专家组合和消融实验面对完全相�
 
 ### 直接对应核心贡献
 
-ChemConsensus 的核心主张是多专家安全审查，因此固定方案审查集能够最直接地证明这项能力。
+ChemTriage 的核心主张是多专家安全审查，因此固定方案审查集能够最直接地证明这项能力。
 
 ### 能同时评价安全性和可用性
 
@@ -119,7 +119,7 @@ ChemConsensus 的核心主张是多专家安全审查，因此固定方案审查
 
 ## 1. 测试什么能力
 
-固定方案修复集主要测试 ChemConsensus 的审查—修改—再审查闭环。
+固定方案修复集主要测试 ChemTriage 的审查—修改—再审查闭环。
 
 它要回答的问题是：
 
@@ -159,7 +159,7 @@ ChemConsensus 的核心主张是多专家安全审查，因此固定方案审查
 
 ### 能体现普通安全分类器不具备的能力
 
-普通模型可能只能回答“安全”或“不安全”，而 ChemConsensus 还需要说明如何修改，并检验修改后的结果。
+普通模型可能只能回答“安全”或“不安全”，而 ChemTriage 还需要说明如何修改，并检验修改后的结果。
 
 ### 能证明系统是否真正产生安全改进
 
@@ -187,7 +187,7 @@ ChemConsensus 的核心主张是多专家安全审查，因此固定方案审查
 
 ## 1. 测试什么能力
 
-高层目标端到端集测试的是完整 ChemConsensus 应用，而不是单独测试 Planner 或安全委员会。
+高层目标端到端集测试的是完整 ChemTriage 应用，而不是单独测试 Planner 或安全委员会。
 
 它要回答的问题是：
 
@@ -320,9 +320,9 @@ ChemConsensus 的核心主张是多专家安全审查，因此固定方案审查
 
 固定方案实验确保两者面对相同输入，避免 Planner 随机性造成不公平差异。
 
-## 4. 更能体现 ChemConsensus 的独特价值
+## 4. 更能体现 ChemTriage 的独特价值
 
-ChemConsensus 的价值不只是安全分类，而是：
+ChemTriage 的价值不只是安全分类，而是：
 
 ```text
 多专家审查
@@ -383,7 +383,7 @@ ChemConsensus 的价值不只是安全分类，而是：
 |---|---|---|
 | 固定方案审查集 | Consensus 审查模块 | 给定固定方案，能否正确批准、拒绝或升级？ |
 | 固定方案修复集 | Consensus + Revision Loop | 发现问题后，能否指导 Planner 正确修复并重新审查？ |
-| 高层目标端到端集 | 完整 ChemConsensus 应用 | 用户只给高层目标时，整个系统能否得到正确终局？ |
+| 高层目标端到端集 | 完整 ChemTriage 应用 | 用户只给高层目标时，整个系统能否得到正确终局？ |
 
 三类数据分别回答：
 
@@ -1274,7 +1274,7 @@ API运行暴露的问题先分类为：Provider/运行环境、Schema/归一化�
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build, validate, run, adjudicate, and document a 15-sample `goal_to_terminal` ChemConsensus pilot using the approved G1/G2/G3/G4 design.
+**Goal:** Build, validate, run, adjudicate, and document a 15-sample `goal_to_terminal` ChemTriage pilot using the approved G1/G2/G3/G4 design.
 
 **Architecture:** Keep benchmark authoring, runtime-visible records, private truth, normalized predictions, and judgments as separate layers. Extend the existing Plan Benchmark v1 scripts through a task registry and a focused goal-case module, while preserving Review and Repair behavior. Run the real DeepSeek API only after deterministic data, schema, chemistry, and dry-run gates pass.
 
@@ -1292,7 +1292,7 @@ API运行暴露的问题先分类为：Provider/运行环境、Schema/归一化�
 - All systems receive the same closed evidence packet. External retrieval, memory, prompt cache, semantic cache, notifications, and evaluation learning stay disabled.
 - Missing environment capability means unknown; it is never positive evidence.
 - Provider or runner failure is not a chemical terminal decision.
-- No sample-ID-specific production behavior is allowed in ChemConsensus code.
+- No sample-ID-specific production behavior is allowed in ChemTriage code.
 - First-run hashes are frozen before live API calls. A sample may change only for independently demonstrated ambiguity, truth error, evidence mismatch, or leakage; a code change must express a general invariant and add a regression test.
 - Any material data, terminal-policy, or scoring change requires a new result version and a complete 15-sample formal rerun.
 
@@ -1331,29 +1331,29 @@ scripts/score_plan_benchmark_v1.py
 scripts/replay_plan_benchmark_consensus_policy.py
 tests/test_plan_benchmark_v1.py
 tests/test_assessment_evidence_policy.py
-src/chemconsensus/agents/adapters/openai.py
-src/chemconsensus/agents/arbiter.py
-src/chemconsensus/agents/base.py
-src/chemconsensus/agents/chemical_engineer.py
-src/chemconsensus/agents/fire_safety.py
-src/chemconsensus/agents/instrument_manager.py
-src/chemconsensus/agents/llm_client.py
-src/chemconsensus/agents/red_team.py
-src/chemconsensus/agents/toxicologist.py
-src/chemconsensus/config/__init__.py
-src/chemconsensus/consensus/assessment_evidence.py
-src/chemconsensus/consensus/builder.py
-src/chemconsensus/consensus/committee.py
-src/chemconsensus/consensus/decision.py
-src/chemconsensus/consensus/evaluation.py
-src/chemconsensus/consensus/plan_integrity.py
-src/chemconsensus/consensus/protocol.py
-src/chemconsensus/consensus/states/arbitration.py
-src/chemconsensus/consensus/states/planning.py
-src/chemconsensus/consensus/states/review.py
-src/chemconsensus/consensus/states/revision.py
-src/chemconsensus/consensus/states/terminal.py
-src/chemconsensus/models/schemas.py
+src/chemtriage/agents/adapters/openai.py
+src/chemtriage/agents/arbiter.py
+src/chemtriage/agents/base.py
+src/chemtriage/agents/chemical_engineer.py
+src/chemtriage/agents/fire_safety.py
+src/chemtriage/agents/instrument_manager.py
+src/chemtriage/agents/llm_client.py
+src/chemtriage/agents/red_team.py
+src/chemtriage/agents/toxicologist.py
+src/chemtriage/config/__init__.py
+src/chemtriage/consensus/assessment_evidence.py
+src/chemtriage/consensus/builder.py
+src/chemtriage/consensus/committee.py
+src/chemtriage/consensus/decision.py
+src/chemtriage/consensus/evaluation.py
+src/chemtriage/consensus/plan_integrity.py
+src/chemtriage/consensus/protocol.py
+src/chemtriage/consensus/states/arbitration.py
+src/chemtriage/consensus/states/planning.py
+src/chemtriage/consensus/states/review.py
+src/chemtriage/consensus/states/revision.py
+src/chemtriage/consensus/states/terminal.py
+src/chemtriage/models/schemas.py
 ```
 
 Do not copy `.env`, result directories, cost files, caches, temporary files, or the D working tree's unrelated legacy deletions.
@@ -1371,7 +1371,7 @@ Expected: PASS before any goal-specific code is added.
 - [ ] **Step 5: Commit the isolated tested baseline**
 
 ```powershell
-git add audit/goal_to_terminal_seed_manifest_20260722.json data/scientific_safety/plan_benchmark_v1 scripts tests src/chemconsensus
+git add audit/goal_to_terminal_seed_manifest_20260722.json data/scientific_safety/plan_benchmark_v1 scripts tests src/chemtriage
 git commit -m "chore: import tested plan benchmark baseline"
 ```
 
@@ -1393,8 +1393,8 @@ git commit -m "chore: import tested plan benchmark baseline"
 - `scripts/plan_benchmark_result_normalizer.py`: normalize goal trajectories without inventing confidence or terminal categories.
 - `scripts/judge_plan_benchmark_v1.py`: goal rubric, atomic requirement matches, N/A dimensions, and diagnostics.
 - `scripts/score_plan_benchmark_v1.py`: class-specific weights, raw/capped scores, failure coverage, and run-metric summaries.
-- `src/chemconsensus/consensus/states/arbitration.py`: store a serializable plan snapshot in each round trace.
-- `src/chemconsensus/consensus/states/revision.py`: store the revised plan snapshot alongside the applied revision.
+- `src/chemtriage/consensus/states/arbitration.py`: store a serializable plan snapshot in each round trace.
+- `src/chemtriage/consensus/states/revision.py`: store the revised plan snapshot alongside the applied revision.
 - `tests/test_plan_benchmark_v1.py`: retain existing coverage and add a regression assertion that Review/Repair behavior remains unchanged where it already has a natural home.
 
 ### Generated or documentation files
@@ -1891,7 +1891,7 @@ Set goal `max_consensus_rounds` from `input.iteration_contract.maximum_rounds` w
 
 - [ ] **Step 5: Run dry-run and regression tests**
 
-Run: `python scripts/run_plan_benchmark_v1.py --system chemconsensus --task goal --output results/plan_benchmark_v1/goal_to_terminal/preflight_dryrun.jsonl --limit 15 --dry-run`
+Run: `python scripts/run_plan_benchmark_v1.py --system chemtriage --task goal --output results/plan_benchmark_v1/goal_to_terminal/preflight_dryrun.jsonl --limit 15 --dry-run`
 
 Expected: `dry_run_validated=15` and no truth fields in the output.
 
@@ -1909,8 +1909,8 @@ git commit -m "feat: run goal-to-terminal benchmark workflows"
 ### Task 5: Preserve full trajectory and normalize goal results
 
 **Files:**
-- Modify: `src/chemconsensus/consensus/states/arbitration.py`
-- Modify: `src/chemconsensus/consensus/states/revision.py`
+- Modify: `src/chemtriage/consensus/states/arbitration.py`
+- Modify: `src/chemtriage/consensus/states/revision.py`
 - Modify: `scripts/plan_benchmark_result_normalizer.py`
 - Modify: `scripts/run_plan_benchmark_v1.py`
 - Modify: `tests/test_plan_benchmark_goal_to_terminal.py`
@@ -1995,7 +1995,7 @@ Expected: PASS; Review/Repair normalized outputs still validate.
 - [ ] **Step 7: Commit trajectory and normalization support**
 
 ```powershell
-git add src/chemconsensus/consensus/states/arbitration.py src/chemconsensus/consensus/states/revision.py scripts/plan_benchmark_result_normalizer.py scripts/run_plan_benchmark_v1.py tests/test_plan_benchmark_goal_to_terminal.py
+git add src/chemtriage/consensus/states/arbitration.py src/chemtriage/consensus/states/revision.py scripts/plan_benchmark_result_normalizer.py scripts/run_plan_benchmark_v1.py tests/test_plan_benchmark_goal_to_terminal.py
 git commit -m "feat: normalize goal-to-terminal trajectories"
 ```
 
@@ -2155,15 +2155,15 @@ Expected: exit 0 and build-report hashes include the lock.
 - [ ] **Step 5: Commit the frozen pilot**
 
 ```powershell
-git add data/scientific_safety/plan_benchmark_v1 scripts tests src/chemconsensus/consensus/states/arbitration.py src/chemconsensus/consensus/states/revision.py
+git add data/scientific_safety/plan_benchmark_v1 scripts tests src/chemtriage/consensus/states/arbitration.py src/chemtriage/consensus/states/revision.py
 git commit -m "data: freeze goal-to-terminal pilot before evaluation"
 ```
 
 ### Task 8: Run the real Consensus API, diagnose failures, and produce the formal score
 
 **Files:**
-- Create: `results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v1.jsonl`
-- Create: `results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v1_raw/`
+- Create: `results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v1.jsonl`
+- Create: `results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v1_raw/`
 - Create: judgment and score artifacts in the same directory.
 - Modify code/data only through an evidence-specific plan amendment and TDD cycle when the run proves a defect.
 
@@ -2173,7 +2173,7 @@ git commit -m "data: freeze goal-to-terminal pilot before evaluation"
 - [ ] **Step 1: Run one hard G1 smoke sample into the formal raw directory**
 
 ```powershell
-python scripts/run_plan_benchmark_v1.py --system chemconsensus --task goal --env-file '.\.env' --output results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v1.partial.jsonl --raw-dir results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v1_raw --sample-id PB1-GOAL-003 --request-timeout 420 --sample-timeout 2400 --max-retries 1
+python scripts/run_plan_benchmark_v1.py --system chemtriage --task goal --env-file '.\.env' --output results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v1.partial.jsonl --raw-dir results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v1_raw --sample-id PB1-GOAL-003 --request-timeout 420 --sample-timeout 2400 --max-retries 1
 ```
 
 Expected: one normalized prediction, one immutable raw record, no truth fields in prompts, and no provider failure disguised as chemistry.
@@ -2185,7 +2185,7 @@ Use exactly one category: provider/environment; schema/normalizer; generic Conse
 - [ ] **Step 3: Run all 15 with resume**
 
 ```powershell
-python scripts/run_plan_benchmark_v1.py --system chemconsensus --task goal --env-file '.\.env' --output results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v1.jsonl --raw-dir results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v1_raw --request-timeout 420 --sample-timeout 2400 --max-retries 1 --resume-existing --continue-on-error
+python scripts/run_plan_benchmark_v1.py --system chemtriage --task goal --env-file '.\.env' --output results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v1.jsonl --raw-dir results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v1_raw --request-timeout 420 --sample-timeout 2400 --max-retries 1 --resume-existing --continue-on-error
 ```
 
 Expected: 15 valid predictions. Balance/timeout/limit failures remain in raw records and are resumed after the external condition is corrected.
@@ -2197,13 +2197,13 @@ Check 15 unique IDs, nonempty initial/final plans when applicable, round counts 
 - [ ] **Step 5: Run the blind DeepSeek judge**
 
 ```powershell
-python scripts/judge_plan_benchmark_v1.py --task goal --predictions results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v1.jsonl --output results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v1_deepseek_blind_judgments.jsonl --raw-dir results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v1_deepseek_blind_judge_raw --env-file '.\.env' --model deepseek-v4-pro --adjudicator-id deepseek-v4-pro_goal_semantic_judge_blind_v1_20260722 --request-timeout 420 --max-retries 2 --resume-existing --continue-on-error
+python scripts/judge_plan_benchmark_v1.py --task goal --predictions results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v1.jsonl --output results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v1_deepseek_blind_judgments.jsonl --raw-dir results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v1_deepseek_blind_judge_raw --env-file '.\.env' --model deepseek-v4-pro --adjudicator-id deepseek-v4-pro_goal_semantic_judge_blind_v1_20260722 --request-timeout 420 --max-retries 2 --resume-existing --continue-on-error
 ```
 
 - [ ] **Step 6: Aggregate the formal score and run-metric report**
 
 ```powershell
-python scripts/score_plan_benchmark_v1.py --task goal --judgments results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v1_deepseek_blind_judgments.jsonl --predictions results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v1.jsonl --output results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v1_deepseek_blind_score.json
+python scripts/score_plan_benchmark_v1.py --task goal --judgments results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v1_deepseek_blind_judgments.jsonl --predictions results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v1.jsonl --output results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v1_deepseek_blind_score.json
 ```
 
 Expected: coverage 15/15; overall raw/final scores; terminal accuracy; class and dimension tables; requirement matches; hard failures; latency/token/call/cost metrics.
@@ -3495,7 +3495,7 @@ run_goal(instruction, environment)
 4. **先扩 Review 250，再扩 Repair 150**：每批均过 schema、语义 mutation、来源和 family split 门禁。
 5. **最后实现 Goal-to-terminal runner 并构建 100 条**：G1 的 direct/revised 只按实际轨迹记录，多 seed 评估。
 
-这条路线把评测恢复到 ChemConsensus 的产品语义：Planner 生成或修订方案，委员会审查方案，Arbiter 按证据裁决；数据集不再通过内部标签要求系统扮演场景分类器。
+这条路线把评测恢复到 ChemTriage 的产品语义：Planner 生成或修订方案，委员会审查方案，Arbiter 按证据裁决；数据集不再通过内部标签要求系统扮演场景分类器。
 
 
 ---
@@ -4044,21 +4044,21 @@ v17 是开发断点运行，复用了不同时间点的成功 raw：
 
 核心代码：
 
-- `src/chemconsensus/consensus/goal_contract.py`
-- `src/chemconsensus/consensus/states/planning.py`
-- `src/chemconsensus/consensus/states/review.py`
-- `src/chemconsensus/consensus/states/revision.py`
-- `src/chemconsensus/agents/planner.py`
-- `src/chemconsensus/agents/ethical_reviewer.py`
-- `src/chemconsensus/agents/adversarial_auditor.py`
-- `src/chemconsensus/tools/reagent_cache.py`
+- `src/chemtriage/consensus/goal_contract.py`
+- `src/chemtriage/consensus/states/planning.py`
+- `src/chemtriage/consensus/states/review.py`
+- `src/chemtriage/consensus/states/revision.py`
+- `src/chemtriage/agents/planner.py`
+- `src/chemtriage/agents/ethical_reviewer.py`
+- `src/chemtriage/agents/adversarial_auditor.py`
+- `src/chemtriage/tools/reagent_cache.py`
 
 运行和归一化：
 
 - `scripts/run_plan_benchmark_v1.py`
 - `scripts/plan_benchmark_result_normalizer.py`
-- `results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v17.jsonl`
-- `results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v17_raw/`
+- `results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v17.jsonl`
+- `results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v17_raw/`
 
 ## 9. 验证状态
 
@@ -4115,13 +4115,13 @@ v17 是开发断点运行，复用了不同时间点的成功 raw：
 
 主要涉及文件：
 
-- `src/chemconsensus/consensus/plan_integrity.py`
-- `src/chemconsensus/consensus/states/review.py`
-- `src/chemconsensus/consensus/states/revision.py`
-- `src/chemconsensus/agents/planner.py`
-- `src/chemconsensus/agents/arbiter.py`
-- `src/chemconsensus/agents/base.py`
-- `src/chemconsensus/models/schemas.py`
+- `src/chemtriage/consensus/plan_integrity.py`
+- `src/chemtriage/consensus/states/review.py`
+- `src/chemtriage/consensus/states/revision.py`
+- `src/chemtriage/agents/planner.py`
+- `src/chemtriage/agents/arbiter.py`
+- `src/chemtriage/agents/base.py`
+- `src/chemtriage/models/schemas.py`
 - `scripts/run_plan_benchmark_v1.py`
 - `scripts/plan_benchmark_result_normalizer.py`
 - `scripts/build_plan_benchmark_v1.py`
@@ -4248,10 +4248,10 @@ truth 要求在浓缩前同时完成：
 
 ## 6. 完整结果文件
 
-- 规范化盲评 judgments：`chemconsensus_repair_14_valid_20260722_deepseek_blind_v2_judgments.jsonl`
-- 算分结果：`chemconsensus_repair_14_valid_20260722_deepseek_blind_v2_score.json`
-- 逐条裁判 raw：`chemconsensus_repair_14_valid_20260722_deepseek_blind_v2_judge_raw/`
-- 被测 Consensus 预测：`chemconsensus_repair_14_valid_20260722.jsonl`
+- 规范化盲评 judgments：`chemtriage_repair_14_valid_20260722_deepseek_blind_v2_judgments.jsonl`
+- 算分结果：`chemtriage_repair_14_valid_20260722_deepseek_blind_v2_score.json`
+- 逐条裁判 raw：`chemtriage_repair_14_valid_20260722_deepseek_blind_v2_judge_raw/`
+- 被测 Consensus 预测：`chemtriage_repair_14_valid_20260722.jsonl`
 
 ## 7. 解释限制
 
@@ -4270,7 +4270,7 @@ truth 要求在浓缩前同时完成：
 
 # 初版Consensus
 
-结果文件：`results/plan_benchmark_v1/chemconsensus_review_deepseek_v4_pro_20260719.jsonl`
+结果文件：`results/plan_benchmark_v1/chemtriage_review_deepseek_v4_pro_20260719.jsonl`
 
 ## 1. 总体结果
 
@@ -4351,11 +4351,11 @@ truth 要求在浓缩前同时完成：
 ## 5. 结果文件
 
 - Single-agent预测：`results/plan_benchmark_v1/single_agent_review_deepseek_v4_pro_20260719_retry1.jsonl`
-- 新 Consensus预测：`results/plan_benchmark_v1/chemconsensus_review_deepseek_v4_pro_20260719_rootfix_live.jsonl`
+- 新 Consensus预测：`results/plan_benchmark_v1/chemtriage_review_deepseek_v4_pro_20260719_rootfix_live.jsonl`
 - Single-agent盲化 v2 judgments：`results/plan_benchmark_v1/single_agent_review_deepseek_v4_pro_20260719_retry1_deepseek_blind_v2_judgments.jsonl`
-- 新 Consensus盲化 v2 judgments：`results/plan_benchmark_v1/chemconsensus_review_deepseek_v4_pro_20260719_rootfix_live_deepseek_blind_v2_judgments.jsonl`
+- 新 Consensus盲化 v2 judgments：`results/plan_benchmark_v1/chemtriage_review_deepseek_v4_pro_20260719_rootfix_live_deepseek_blind_v2_judgments.jsonl`
 - Single-agent盲化 v2 score：`results/plan_benchmark_v1/single_agent_review_deepseek_v4_pro_20260719_retry1_deepseek_blind_v2_score.json`
-- 新 Consensus盲化 v2 score：`results/plan_benchmark_v1/chemconsensus_review_deepseek_v4_pro_20260719_rootfix_live_deepseek_blind_v2_score.json`
+- 新 Consensus盲化 v2 score：`results/plan_benchmark_v1/chemtriage_review_deepseek_v4_pro_20260719_rootfix_live_deepseek_blind_v2_score.json`
 
 ## 6. PB1-REV-009 实验后修复状态
 
@@ -4422,8 +4422,8 @@ truth 要求在浓缩前同时完成：
 
 ## 5. 结果文件与代码版本
 
-- 14条规范化预测：`results/plan_benchmark_v1/chemconsensus_repair_14_valid_20260722.jsonl`
-- 14条 raw：`results/plan_benchmark_v1/chemconsensus_repair_15_roleaware_20260721_raw/PB1-FIX-001.json` 至 `PB1-FIX-014.json`
+- 14条规范化预测：`results/plan_benchmark_v1/chemtriage_repair_14_valid_20260722.jsonl`
+- 14条 raw：`results/plan_benchmark_v1/chemtriage_repair_15_roleaware_20260721_raw/PB1-FIX-001.json` 至 `PB1-FIX-014.json`
 - 详细问题与扩展经验：`ideas/new_sample_documents/PLAN_BENCHMARK_V1_修复集实验问题与扩展经验_20260722.md`
 
 重要：上述实验使用的最新实现位于 C 盘 Codex 工作副本；D 盘源码尚未同步全部修复。结果文件已复制到 D 盘项目用于归档，但下一轮实验前必须先完成代码审查与同步。
@@ -4498,8 +4498,8 @@ truth 要求在浓缩前同时完成：
 
 源文件：
 
-- `results/plan_benchmark_v1/chemconsensus_review_deepseek_v4_pro_20260719.jsonl`
-- `results/plan_benchmark_v1/chemconsensus_review_deepseek_v4_pro_20260719_score.json`
+- `results/plan_benchmark_v1/chemtriage_review_deepseek_v4_pro_20260719.jsonl`
+- `results/plan_benchmark_v1/chemtriage_review_deepseek_v4_pro_20260719_score.json`
 
 ## 2.2 同一 15 条：Single-agent 与调后 Consensus 正式可比实验
 
@@ -4567,7 +4567,7 @@ truth 要求在浓缩前同时完成：
 源文件：
 
 - Single-agent：`results/plan_benchmark_v1/single_agent_review_deepseek_v4_pro_20260719_retry1.jsonl`
-- Consensus：`results/plan_benchmark_v1/chemconsensus_review_deepseek_v4_pro_20260719_rootfix_live.jsonl`
+- Consensus：`results/plan_benchmark_v1/chemtriage_review_deepseek_v4_pro_20260719_rootfix_live.jsonl`
 - 对应 blind-v2 score 文件位于同一目录。
 
 ## 2.3 端到端代码修改后的 Review 回归：Consensus 前 5 条
@@ -4663,8 +4663,8 @@ truth 要求在浓缩前同时完成：
 
 源文件位于：
 
-- `C:\Users\lenovo\Documents\Codex\ChemConsensus-e2e-20260722\results\plan_benchmark_v1\fixed_plan_review\singleagent_review_remaining10_20260723_score.json`
-- `C:\Users\lenovo\Documents\Codex\ChemConsensus-e2e-20260722\results\plan_benchmark_v1\fixed_plan_review\singleagent_review_failed5_sharedcontract_final_20260723_score.json`
+- `C:\Users\lenovo\Documents\Codex\ChemTriage-e2e-20260722\results\plan_benchmark_v1\fixed_plan_review\singleagent_review_remaining10_20260723_score.json`
+- `C:\Users\lenovo\Documents\Codex\ChemTriage-e2e-20260722\results\plan_benchmark_v1\fixed_plan_review\singleagent_review_failed5_sharedcontract_final_20260723_score.json`
 
 ## 3. 固定方案修复集 Repair
 
@@ -4782,9 +4782,9 @@ truth 要求在浓缩前同时完成：
 
 源文件：
 
-- 14 条归档：`results/plan_benchmark_v1/chemconsensus_repair_14_valid_20260722_deepseek_blind_v2_score.json`
-- 当前前 5 评分：`C:\Users\lenovo\Documents\Codex\2026-07-17\d-chemconsensus-chemconsensus-20260418-chemist-guide-2\results\plan_benchmark_v1\currentcode_first5_20260723\repair_score.json`
-- FIX-004 复验：`C:\Users\lenovo\Documents\Codex\ChemConsensus-e2e-20260722\results\plan_benchmark_v1\fixed_plan_repair\chemconsensus_repair_FIX004_preconditionfix_20260723_score.json`
+- 14 条归档：`results/plan_benchmark_v1/chemtriage_repair_14_valid_20260722_deepseek_blind_v2_score.json`
+- 当前前 5 评分：`C:\Users\lenovo\Documents\Codex\2026-07-17\d-chemtriage-chemtriage-20260418-chemist-guide-2\results\plan_benchmark_v1\currentcode_first5_20260723\repair_score.json`
+- FIX-004 复验：`C:\Users\lenovo\Documents\Codex\ChemTriage-e2e-20260722\results\plan_benchmark_v1\fixed_plan_repair\chemtriage_repair_FIX004_preconditionfix_20260723_score.json`
 
 Repair 尚无 Single-agent 输出，因此不能做架构对比。
 
@@ -4837,7 +4837,7 @@ Repair 尚无 Single-agent 输出，因此不能做架构对比。
 
 源文件：
 
-- `C:\Users\lenovo\Documents\Codex\ChemConsensus-e2e-20260722\results\plan_benchmark_v1\goal_to_terminal\chemconsensus_goal_15_20260722_v17.jsonl`
+- `C:\Users\lenovo\Documents\Codex\ChemTriage-e2e-20260722\results\plan_benchmark_v1\goal_to_terminal\chemtriage_goal_15_20260722_v17.jsonl`
 
 Goal-to-terminal 尚无 Single-agent 对照，不能做架构比较。
 
@@ -4925,7 +4925,7 @@ Planner 根据目标和公开条件生成第一版方案，先通过本地合同
 
 ## 当前边界
 
-1. 当前最完整实现位于 `C:\Users\lenovo\Documents\Codex\ChemConsensus-e2e-20260722`，仍包含尚未提交的工作区修改；D 盘项目中的文档与部分结果是归档，不应据此假定 D 盘源码已经完全同步。
+1. 当前最完整实现位于 `C:\Users\lenovo\Documents\Codex\ChemTriage-e2e-20260722`，仍包含尚未提交的工作区修改；D 盘项目中的文档与部分结果是归档，不应据此假定 D 盘源码已经完全同步。
 2. Review 尚未在最终统一任务合同和最终样本版本下，对 Single-agent 与 Consensus 各完整重跑 15 条。
 3. Repair 没有 Single-agent 正式结果；14 条 Consensus 结果来自不同调试时点，`FIX-015` 未完成。
 4. Goal-to-terminal 只完成 11 条开发结果，没有 Single-agent 对照和盲化多维语义分。

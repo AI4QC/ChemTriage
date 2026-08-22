@@ -6,7 +6,7 @@
 # out is why the first attempt failed every call with connection refused on
 # 127.0.0.1:8317.
 set -uo pipefail
-cd "$HOME/ChemConsensus"
+cd "$HOME/ChemTriage"
 LOGIN=172.16.108.7
 
 KEY=$(ssh -p 9933 -o BatchMode=yes "$LOGIN" \

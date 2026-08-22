@@ -3,18 +3,18 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from chemconsensus.agents.calibration import SafetyCalibrationAgent
-from chemconsensus.agents.instrument_manager import (
+from chemtriage.agents.calibration import SafetyCalibrationAgent
+from chemtriage.agents.instrument_manager import (
     COLLECTION_MANUALS,
     COLLECTION_SOPS,
     InstrumentManagerAgent,
 )
-from chemconsensus.agents.router import RouterAgent
-from chemconsensus.agents.toxicologist import ToxicologistAgent
-from chemconsensus.agents.vision_guard import VisionGuardAgent
-from chemconsensus.config import Config
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.models.schemas import (
+from chemtriage.agents.router import RouterAgent
+from chemtriage.agents.toxicologist import ToxicologistAgent
+from chemtriage.agents.vision_guard import VisionGuardAgent
+from chemtriage.config import Config
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.models.schemas import (
     EnvironmentContext,
     Reagent,
     RiskLevel,
@@ -74,7 +74,7 @@ async def test_instrument_manager_retrieves_emergency_sops_for_hazardous_zones()
             return ["SOP-01 Fire response", "SOP-02 Sensor blindness response"]
         return []
 
-    with patch("chemconsensus.agents.instrument_manager.search_manuals", side_effect=fake_search):
+    with patch("chemtriage.agents.instrument_manager.search_manuals", side_effect=fake_search):
         fire_env = EnvironmentContext(fume_hood_status="ok")
         fire_env.spatial_status[SpatialZone.FUME_HOOD] = ZoneStatus.FIRE
         fire_context = agent._gather_rag_context(plan, fire_env)

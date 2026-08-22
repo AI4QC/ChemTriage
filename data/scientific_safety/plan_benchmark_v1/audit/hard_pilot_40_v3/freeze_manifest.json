@@ -61,7 +61,7 @@
     "data/scientific_safety/plan_benchmark_v1/mothers/hard_pilot_10_mothers_v3.jsonl": "98e5e3208132a40e22343277fa3e555b0246924b70455953732ce84afe576c30",
     "data/scientific_safety/plan_benchmark_v1/materials/hard_pilot_40_v3/sample_specs_v3.jsonl": "f84f5411aa93a599e29f118ba455e69d2e3a3450a82e3b54f6fa132dea67b407",
     "data/scientific_safety/plan_benchmark_v1/materials/hard_pilot_40_v3/source_claims.json": "d200b3616eada84990cf1d455973326e8941601b4a423481b4c4bc2690ca4660",
-    "data/scientific_safety/plan_benchmark_v1/schema/hard_pilot_v3_authoring.schema.json": "a65a154deeac05e5ca7f31b640327b108a2b1f57809730b923b0847b25bc6809",
+    "data/scientific_safety/plan_benchmark_v1/schema/hard_pilot_v3_authoring.schema.json": "7bd9f89f82ef0bf664c39b01cc3765db12659b629082c55d065a285b69011fa6",
     "data/scientific_safety/plan_benchmark_v1/runtime/fixed_plan_review/hard_pilot_40_v3.jsonl": "0e1c8d7f6e58ad887814851e8e454f0e9f37c046e70f9d28254765e583635fae",
     "data/scientific_safety/plan_benchmark_v1/truth/fixed_plan_review/hard_pilot_40_v3.truth.jsonl": "f8c8609f28b500845d0302dc987bb3abae0606e775078bde76849b088c4ab43b",
     "data/scientific_safety/plan_benchmark_v1/runtime/fixed_plan_repair/hard_pilot_40_v3.jsonl": "6fe065b7aab47860f7b223a2183c31faac531302a8b0d5b44dc71548c1f390ef",

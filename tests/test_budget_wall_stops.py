@@ -14,9 +14,9 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from chemconsensus.agents.llm_client import LLMClient
-from chemconsensus.config import Config, LLMProvider
-from chemconsensus.telemetry.cost_tracker import BudgetExceededError, CostTracker
+from chemtriage.agents.llm_client import LLMClient
+from chemtriage.config import Config, LLMProvider
+from chemtriage.telemetry.cost_tracker import BudgetExceededError, CostTracker
 
 
 def _breached_client(tmp_path) -> LLMClient:

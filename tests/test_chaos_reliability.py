@@ -1,10 +1,10 @@
 import pytest
 import asyncio
 from unittest.mock import MagicMock, AsyncMock
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.config import Config
-from chemconsensus.agents.chaos_expert import ChaosMockExpert, FailureMode
-from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext, SafetyTier, SafetyReport, RiskLevel, ConsensusDecision
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.config import Config
+from chemtriage.agents.chaos_expert import ChaosMockExpert, FailureMode
+from chemtriage.models.schemas import SynthesisPlan, EnvironmentContext, SafetyTier, SafetyReport, RiskLevel, ConsensusDecision
 
 @pytest.fixture
 def mock_config():

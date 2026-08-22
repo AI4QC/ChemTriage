@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import MagicMock, patch
-from chemconsensus.consensus.finance import FinanceManager as BudgetManager
+from chemtriage.consensus.finance import FinanceManager as BudgetManager
 
 @pytest.fixture
 def mock_config():
@@ -28,8 +28,8 @@ def test_check_estimate_pass(mock_config):
     environment.budget_usd = 1.0
     
     # Mock the external cost estimator to return 0.5
-    with patch("chemconsensus.consensus.finance.estimate_consensus_cost") as mock_est:
-        from chemconsensus.models.schemas import ConsensusResult
+    with patch("chemtriage.consensus.finance.estimate_consensus_cost") as mock_est:
+        from chemtriage.models.schemas import ConsensusResult
         mock_est.return_value = MagicMock(spec=ConsensusResult)
         mock_est.return_value.estimated_cost_usd = 0.5
         
@@ -42,8 +42,8 @@ def test_check_estimate_fail(mock_config):
     environment = MagicMock()
     environment.budget_usd = 0.1
     
-    with patch("chemconsensus.consensus.finance.estimate_consensus_cost") as mock_est:
-        from chemconsensus.models.schemas import ConsensusResult
+    with patch("chemtriage.consensus.finance.estimate_consensus_cost") as mock_est:
+        from chemtriage.models.schemas import ConsensusResult
         mock_est.return_value = MagicMock(spec=ConsensusResult)
         mock_est.return_value.estimated_cost_usd = 0.5
         

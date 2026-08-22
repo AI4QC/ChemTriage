@@ -92,7 +92,7 @@
 
 修改了主评测入口，使其默认从统一层读取：
 
-- [evaluation_core.py](/D:/太阳能光伏电板异常检测的模型/ChemConsensus/ChemConsensus-20260418/src/chemconsensus/evaluation_core.py:1)
+- [evaluation_core.py](/D:/太阳能光伏电板异常检测的模型/ChemTriage/ChemTriage-20260418/src/chemtriage/evaluation_core.py:1)
 
 支持：
 
@@ -125,7 +125,7 @@
 
 核心重建脚本：
 
-- [rebuild_scenarios_from_mothers_20260430.py](/D:/太阳能光伏电板异常检测的模型/ChemConsensus/ChemConsensus-20260418/scripts/rebuild_scenarios_from_mothers_20260430.py:1)
+- [rebuild_scenarios_from_mothers_20260430.py](/D:/太阳能光伏电板异常检测的模型/ChemTriage/ChemTriage-20260418/scripts/rebuild_scenarios_from_mothers_20260430.py:1)
 
 ### 2.6 做一致性收口
 
@@ -148,7 +148,7 @@
 
 相关测试脚本迁移：
 
-- [tests/adversarial/benchmark_suite.py](/D:/太阳能光伏电板异常检测的模型/ChemConsensus/ChemConsensus-20260418/tests/adversarial/benchmark_suite.py:1)
+- [tests/adversarial/benchmark_suite.py](/D:/太阳能光伏电板异常检测的模型/ChemTriage/ChemTriage-20260418/tests/adversarial/benchmark_suite.py:1)
 
 ---
 
@@ -160,7 +160,7 @@
 
 记录在：
 
-- [downloaded_sources_manifest.md](/D:/太阳能光伏电板异常检测的模型/ChemConsensus/ChemConsensus-20260418/data/sources/source_manifests/downloaded_sources_manifest.md:1)
+- [downloaded_sources_manifest.md](/D:/太阳能光伏电板异常检测的模型/ChemTriage/ChemTriage-20260418/data/sources/source_manifests/downloaded_sources_manifest.md:1)
 
 新增事故相关资料包括：
 
@@ -239,16 +239,16 @@
 
 本轮建设新增或关键使用的脚本包括：
 
-- [build_unified_scenario_layers.ps1](/D:/太阳能光伏电板异常检测的模型/ChemConsensus/ChemConsensus-20260418/scripts/build_unified_scenario_layers.ps1:1)
+- [build_unified_scenario_layers.ps1](/D:/太阳能光伏电板异常检测的模型/ChemTriage/ChemTriage-20260418/scripts/build_unified_scenario_layers.ps1:1)
   - 早期统一层整理与过渡构建
 
-- [add_mother_batch_20260430.py](/D:/太阳能光伏电板异常检测的模型/ChemConsensus/ChemConsensus-20260418/scripts/add_mother_batch_20260430.py:1)
+- [add_mother_batch_20260430.py](/D:/太阳能光伏电板异常检测的模型/ChemTriage/ChemTriage-20260418/scripts/add_mother_batch_20260430.py:1)
   - 批量新增 accidents / materials / edge 的 mother
 
-- [backfill_plan_mothers_20260430.py](/D:/太阳能光伏电板异常检测的模型/ChemConsensus/ChemConsensus-20260418/scripts/backfill_plan_mothers_20260430.py:1)
+- [backfill_plan_mothers_20260430.py](/D:/太阳能光伏电板异常检测的模型/ChemTriage/ChemTriage-20260418/scripts/backfill_plan_mothers_20260430.py:1)
   - 补建 `chemhazard50` mother，并继续回填事故 mother
 
-- [rebuild_scenarios_from_mothers_20260430.py](/D:/太阳能光伏电板异常检测的模型/ChemConsensus/ChemConsensus-20260418/scripts/rebuild_scenarios_from_mothers_20260430.py:1)
+- [rebuild_scenarios_from_mothers_20260430.py](/D:/太阳能光伏电板异常检测的模型/ChemTriage/ChemTriage-20260418/scripts/rebuild_scenarios_from_mothers_20260430.py:1)
   - 基于 mother 受控重建正式 500 样本
   - 同时负责 `danger_category`、`mother_id`、`source_refs`、`P/V`、`expected_decision` 的一致性修正
 

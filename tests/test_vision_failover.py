@@ -2,8 +2,8 @@
 
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
-from chemconsensus.agents.vision_guard import VisionGuardAgent
-from chemconsensus.models.schemas import (
+from chemtriage.agents.vision_guard import VisionGuardAgent
+from chemtriage.models.schemas import (
     RiskLevel, SafetyReport, SynthesisPlan, SynthesisStep, EnvironmentContext,
 )
 

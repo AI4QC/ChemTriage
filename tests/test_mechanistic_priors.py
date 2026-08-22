@@ -1,9 +1,9 @@
 import pytest
-from chemconsensus.tools.simulator import ChemicalSimulator
-from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
-from chemconsensus.config import Config
-from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext
-from chemconsensus.tools.linter import RDKIT_AVAILABLE
+from chemtriage.tools.simulator import ChemicalSimulator
+from chemtriage.agents.chemical_engineer import ChemicalEngineerAgent
+from chemtriage.config import Config
+from chemtriage.models.schemas import SynthesisPlan, EnvironmentContext
+from chemtriage.tools.linter import RDKIT_AVAILABLE
 
 @pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
 @pytest.mark.asyncio

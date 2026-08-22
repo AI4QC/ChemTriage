@@ -13,8 +13,8 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from chemconsensus.agents.llm_client import LLMClient, LLMClientError
-from chemconsensus.config import Config, LLMProvider
+from chemtriage.agents.llm_client import LLMClient, LLMClientError
+from chemtriage.config import Config, LLMProvider
 
 
 def _client(agent_key: str, *, strict: bool = False) -> LLMClient:

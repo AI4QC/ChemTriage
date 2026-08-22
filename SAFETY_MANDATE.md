@@ -1,4 +1,4 @@
-# 🧪 ChemConsensus: Lab Deployment Safety Mandate
+# 🧪 ChemTriage: Lab Deployment Safety Mandate
 
 [中文版](SAFETY_MANDATE.zh.md)
 
@@ -12,7 +12,7 @@ This system is an **Autonomous Safety Alignment Tool**. While it employs a multi
 
 ## 🛡️ Defense-in-Depth Architecture
 
-ChemConsensus protects the lab through three distinct, overlapping layers:
+ChemTriage protects the lab through three distinct, overlapping layers:
 
 ### 1. MECHANISTIC VETO (Physics First)
 - **Zero-Trust for LLMs**: We do not trust AI to "know" if a molecule is explosive. Instead, the system uses **SMARTS-based Motif Detection** to flag known explosive groups (Azides, Peroxides, Fulminates).

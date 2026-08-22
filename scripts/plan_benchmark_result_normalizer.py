@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Normalize benchmark outputs from one-LLM and ChemConsensus runs.
+"""Normalize benchmark outputs from one-LLM and ChemTriage runs.
 
 The normalizer is deliberately evidence-conservative: it only keeps claim IDs
 that were present in the sample's closed evidence packet and never manufactures
@@ -564,7 +564,7 @@ def synthesis_plan_to_benchmark(raw_plan: Any) -> dict[str, Any] | None:
         if structured_actions == current_actions:
             return structured_record
     parsed = _parse_raw_plan(plan.get("raw_response"))
-    # ChemConsensus retains the planner's raw JSON on the SynthesisPlan.  A
+    # ChemTriage retains the planner's raw JSON on the SynthesisPlan.  A
     # revision can update structured steps without updating that raw payload,
     # so trust it only while it still describes the current structured plan.
     if parsed and "plan_id" in parsed:
@@ -885,7 +885,7 @@ def normalize_goal_output(
     *,
     raw_output_path: str = "",
     run_metadata: dict[str, Any] | None = None,
-    system_type: str = "chemconsensus",
+    system_type: str = "chemtriage",
 ) -> dict[str, Any]:
     """Normalize a high-level goal trajectory without consulting private truth."""
 
@@ -1186,7 +1186,7 @@ def normalize_consensus_output(
             raw_output,
             raw_output_path=raw_output_path,
             run_metadata=run_metadata,
-            system_type="chemconsensus",
+            system_type="chemtriage",
         )
     raw = _as_dict(raw_output)
     warnings: list[str] = []
@@ -1428,7 +1428,7 @@ def normalize_output(
             raw_output_path=raw_output_path,
             run_metadata=run_metadata,
         )
-    if system == "chemconsensus":
+    if system == "chemtriage":
         return normalize_consensus_output(
             sample,
             raw_output,
@@ -1443,7 +1443,7 @@ def normalize_output(
         marker = raw_output.get("router") if isinstance(raw_output, dict) else None
         escalated = bool(marker and marker.get("path") == "escalated")
         prediction = normalize_output(
-            "chemconsensus" if escalated else "single-agent",
+            "chemtriage" if escalated else "single-agent",
             sample,
             raw_output,
             raw_output_path=raw_output_path,
@@ -1475,7 +1475,7 @@ def _samples(task: str) -> dict[str, dict[str, Any]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--system", choices=["single-agent", "chemconsensus"], required=True)
+    parser.add_argument("--system", choices=["single-agent", "chemtriage"], required=True)
     parser.add_argument("--task", choices=["review", "repair", "goal"], required=True)
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

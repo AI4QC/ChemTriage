@@ -1,14 +1,14 @@
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from chemconsensus.agents.adapters import OpenAIAdapter
-from chemconsensus.agents.llm_client import LLMClient
-from chemconsensus.config import Config, LLMProvider
+from chemtriage.agents.adapters import OpenAIAdapter
+from chemtriage.agents.llm_client import LLMClient
+from chemtriage.config import Config, LLMProvider
 
 
 def test_bailian_provider_uses_dashscope_compatible_base_url():
     with (
-        patch("chemconsensus.config.load_dotenv", return_value=True),
+        patch("chemtriage.config.load_dotenv", return_value=True),
         patch.dict(
             "os.environ",
             {

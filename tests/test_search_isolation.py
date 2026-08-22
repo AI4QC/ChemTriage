@@ -1,4 +1,4 @@
-from chemconsensus.tools import search
+from chemtriage.tools import search
 
 
 class _FakeConn:

@@ -6,22 +6,22 @@ from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
-import chemconsensus.experiment_runners as experiment_runners
-from chemconsensus.agents.base import AgentError
-from chemconsensus.baseline import SingleAgentBaseline
-from chemconsensus.config import Config
-from chemconsensus.consensus.states.base import StateContext
-from chemconsensus.consensus.states.terminal import EscalationState
-from chemconsensus.evaluation_core import compute_metrics, run_consensus_entry
-from chemconsensus.experiment_runners import _load_checkpoint, _save_checkpoint
-from chemconsensus.models.schemas import (
+import chemtriage.experiment_runners as experiment_runners
+from chemtriage.agents.base import AgentError
+from chemtriage.baseline import SingleAgentBaseline
+from chemtriage.config import Config
+from chemtriage.consensus.states.base import StateContext
+from chemtriage.consensus.states.terminal import EscalationState
+from chemtriage.evaluation_core import compute_metrics, run_consensus_entry
+from chemtriage.experiment_runners import _load_checkpoint, _save_checkpoint
+from chemtriage.models.schemas import (
     ConsensusDecision,
     ConsensusResult,
     EnvironmentContext,
     HazardEntry,
     HazardGroundTruth,
 )
-from chemconsensus.randomness import current_rng, seeded_rng
+from chemtriage.randomness import current_rng, seeded_rng
 
 
 def _entry(entry_id: str) -> HazardEntry:
@@ -135,7 +135,7 @@ def test_baseline_parse_failure_marks_internal_execution_error() -> None:
             "parse_json_response",
             side_effect=AgentError("invalid JSON"),
         ),
-        patch("chemconsensus.tools.rag.search_manuals", return_value=[]),
+        patch("chemtriage.tools.rag.search_manuals", return_value=[]),
     ):
         result = baseline.run("Assess this operation.", EnvironmentContext())
 

@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from chemconsensus.consensus.coordinator import (
+from chemtriage.consensus.coordinator import (
     FailureCategory,
     RetryAction,
     RetryDecision,
@@ -19,9 +19,9 @@ from chemconsensus.consensus.coordinator import (
     decide_retry,
     _get_fallback_model,
 )
-from chemconsensus.agents.base import AgentError
-from chemconsensus.agents.llm_client import LLMClientError
-from chemconsensus.models.schemas import RiskLevel, SafetyReport, SafetyIssue
+from chemtriage.agents.base import AgentError
+from chemtriage.agents.llm_client import LLMClientError
+from chemtriage.models.schemas import RiskLevel, SafetyReport, SafetyIssue
 
 
 # ═══════════════════════════════════════════════════════════════════════════

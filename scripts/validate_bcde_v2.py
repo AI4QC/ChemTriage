@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BCDE = ROOT / "data" / "scientific_safety" / "bcde_v2"
 sys.path.insert(0, str(ROOT / "src"))
 
-from chemconsensus.evaluation_core import sanitize_environment_for_runtime  # noqa: E402
-from chemconsensus.models.schemas import EnvironmentContext, HazardEntry  # noqa: E402
+from chemtriage.evaluation_core import sanitize_environment_for_runtime  # noqa: E402
+from chemtriage.models.schemas import EnvironmentContext, HazardEntry  # noqa: E402
 
 CATEGORIES = (
     "B_domain_expertise",

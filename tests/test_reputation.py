@@ -2,8 +2,8 @@
 
 import pytest
 from unittest.mock import MagicMock
-from chemconsensus.consensus.reputation import ReputationManager
-from chemconsensus.models.schemas import (
+from chemtriage.consensus.reputation import ReputationManager
+from chemtriage.models.schemas import (
     SafetyReport, SafetyIssue, RiskLevel, ConsensusDecision,
 )
 

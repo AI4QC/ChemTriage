@@ -1,6 +1,6 @@
 from unittest.mock import patch
 
-from chemconsensus.tools.fisher_adapter import (
+from chemtriage.tools.fisher_adapter import (
     enrich_fisher_candidate,
     parse_fisher_product_page_html,
     search_fisher_catalog,
@@ -115,7 +115,7 @@ def test_enrich_fisher_candidate_merges_page_details() -> None:
         "cas_number": "67-64-1",
     }
 
-    with patch("chemconsensus.tools.fisher_adapter.fetch_fisher_page_html", return_value=FISHER_SAMPLE_HTML):
+    with patch("chemtriage.tools.fisher_adapter.fetch_fisher_page_html", return_value=FISHER_SAMPLE_HTML):
         enriched = enrich_fisher_candidate(candidate)
 
     assert enriched["package_sizes"] == ["1 L", "4 L"]
@@ -265,7 +265,7 @@ def test_search_fisher_catalog_parses_product_links() -> None:
     </body></html>
     """
 
-    with patch("chemconsensus.tools.fisher_adapter.requests.get") as get:
+    with patch("chemtriage.tools.fisher_adapter.requests.get") as get:
         get.return_value.ok = True
         get.return_value.text = search_html
         search_fisher_catalog.cache_clear()

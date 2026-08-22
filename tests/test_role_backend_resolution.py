@@ -12,9 +12,9 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from chemconsensus.agents.fire_safety import FireSafetyAgent
-from chemconsensus.agents.toxicologist import ToxicologistAgent
-from chemconsensus.config import AgentConfig, Config, LLMProvider
+from chemtriage.agents.fire_safety import FireSafetyAgent
+from chemtriage.agents.toxicologist import ToxicologistAgent
+from chemtriage.config import AgentConfig, Config, LLMProvider
 
 
 def _config() -> Config:
@@ -115,7 +115,7 @@ async def test_documented_env_vars_are_not_hijacked(monkeypatch) -> None:
     monkeypatch.setenv("PLANNER_MODEL", "should-not-be-used-as-an-override")
     monkeypatch.setenv("FIRE_SAFETY_MODEL", "should-not-be-used-either")
 
-    from chemconsensus.agents.planner import PlannerAgent
+    from chemtriage.agents.planner import PlannerAgent
 
     assert PlannerAgent(_config())._get_agent_config().model is None
     assert FireSafetyAgent(_config())._get_agent_config().model is None

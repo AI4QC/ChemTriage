@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from chemconsensus.tools.persistent_repl import REPLManager, REPLSession
+from chemtriage.tools.persistent_repl import REPLManager, REPLSession
 
 
 class TestREPLSession:

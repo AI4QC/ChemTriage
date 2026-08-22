@@ -52,8 +52,8 @@ import re
 import tempfile
 from pathlib import Path
 
-from chemconsensus.tools.instrument_formatter import format_instrument_entry_text
-from chemconsensus.tools.sds_formatter import format_sds_entry_text
+from chemtriage.tools.instrument_formatter import format_instrument_entry_text
+from chemtriage.tools.sds_formatter import format_sds_entry_text
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -122,7 +122,7 @@ DEFAULT_SUPPLIER_DIRS = [
 # Load chunk parameters from physics config (single source of truth with rag.py).
 # Defaults mirror rag.py defaults: chunk_size=800, chunk_overlap=150.
 try:
-    from chemconsensus.tools.physics_loader import physics_cfg as _physics_cfg
+    from chemtriage.tools.physics_loader import physics_cfg as _physics_cfg
     _rag_params = _physics_cfg.config.get("rag_parameters", {})
     CHUNK_SIZE = _rag_params.get("chunk_size", 800)
     CHUNK_OVERLAP = _rag_params.get("chunk_overlap", 150)

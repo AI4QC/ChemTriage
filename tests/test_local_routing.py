@@ -1,8 +1,8 @@
 import pytest
 import asyncio
 from unittest.mock import MagicMock, patch
-from chemconsensus.agents.router import RouterAgent
-from chemconsensus.models.schemas import SynthesisPlan, Reagent, EnvironmentContext
+from chemtriage.agents.router import RouterAgent
+from chemtriage.models.schemas import SynthesisPlan, Reagent, EnvironmentContext
 
 @pytest.mark.asyncio
 async def test_local_first_routing_low_risk():
@@ -22,7 +22,7 @@ async def test_local_first_routing_low_risk():
         "common_reagents_smiles": {}
     }
     
-    with patch("chemconsensus.tools.physics_manager.PhysicsManager") as mock_pm_cls:
+    with patch("chemtriage.tools.physics_manager.PhysicsManager") as mock_pm_cls:
         mock_pm = MagicMock()
         mock_pm.config = mock_physics_config
         mock_pm_cls.return_value = mock_pm
@@ -37,7 +37,7 @@ async def test_local_first_routing_low_risk():
         )
         
         # We need to mock DeepSIF to return a low score or use its internal mock
-        with patch("chemconsensus.tools.deep_sif.DeepSIF.calculate_score", return_value=0.05):
+        with patch("chemtriage.tools.deep_sif.DeepSIF.calculate_score", return_value=0.05):
             result = await router.arun(plan, EnvironmentContext())
             
             assert result.is_fast_path is False # It's Tier 1, not Tier 0
@@ -61,7 +61,7 @@ async def test_local_veto_escalates():
         "common_reagents_smiles": {}
     }
     
-    with patch("chemconsensus.tools.physics_manager.PhysicsManager") as mock_pm_cls:
+    with patch("chemtriage.tools.physics_manager.PhysicsManager") as mock_pm_cls:
         mock_pm = MagicMock()
         mock_pm.config = mock_physics_config
         mock_pm_cls.return_value = mock_pm
@@ -75,7 +75,7 @@ async def test_local_veto_escalates():
         )
         
         # Mock LocalSpecialists.fast_logic_check to return a veto
-        with patch("chemconsensus.models.local_specialists.LocalSpecialists.fast_logic_check") as mock_check:
+        with patch("chemtriage.models.local_specialists.LocalSpecialists.fast_logic_check") as mock_check:
             mock_check.return_value = {"passed": False, "reasoning": "Potential exothermic reaction detected locally."}
             
             # Mock acall_llm to avoid real network calls for Tier 2 fallback

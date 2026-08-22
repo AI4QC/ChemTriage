@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from chemconsensus.models.schemas import RiskLevel
-from chemconsensus.tools.approval_gate import ApprovalDecision, ApprovalMode, ToolApprovalGate
-from chemconsensus.tools.risk_classifier import ToolRiskClassifier
+from chemtriage.models.schemas import RiskLevel
+from chemtriage.tools.approval_gate import ApprovalDecision, ApprovalMode, ToolApprovalGate
+from chemtriage.tools.risk_classifier import ToolRiskClassifier
 
 
 # ── ToolApprovalGate Tests ──────────────────────────────────────────────

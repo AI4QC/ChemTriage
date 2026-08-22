@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import AsyncMock, patch
-from chemconsensus.consensus.decision import DecisionEngine
-from chemconsensus.models.schemas import SafetyReport, SafetyIssue, RiskLevel, ConsensusDecision, PhysicsConfidence
+from chemtriage.consensus.decision import DecisionEngine
+from chemtriage.models.schemas import SafetyReport, SafetyIssue, RiskLevel, ConsensusDecision, PhysicsConfidence
 
 def test_twa_floor_confidence():
     config = {"decision_settings": {"twa_floor_confidence": 0.4}}
@@ -28,7 +28,7 @@ def test_twa_redline_expert_veto():
     assert "redline veto" in reasoning.lower()
 
 def test_twa_infrastructure_blindness():
-    from chemconsensus.models.schemas import SafetyIssue
+    from chemtriage.models.schemas import SafetyIssue
     config = {"decision_settings": {"blindbox_penalty_factor": 0.5}}
     engine = DecisionEngine(config)
     

@@ -1,14 +1,14 @@
 # Nature Communications Outline (Draft)
 
 ## Working title options
-1. **ChemConsensus: A Physics-Informed Multi-Agent Consensus Framework for Safe and Reliable Chemical Synthesis Planning**
+1. **ChemTriage: A Physics-Informed Multi-Agent Consensus Framework for Safe and Reliable Chemical Synthesis Planning**
 2. **Reliable AI for Chemical Synthesis via Multi-Agent Deliberation and Mechanistic Safety Validation**
 3. **From Single-Shot Generation to Scientific Deliberation: A Consensus Architecture for Safe Synthesis Design**
 
 ---
 
 ## One-sentence central claim
-ChemConsensus improves synthesis-plan reliability and safety by coupling multi-agent deliberation with hierarchical routing and physics-informed validation, yielding higher feasibility and hazard interception than single-agent and majority-vote baselines.
+ChemTriage improves synthesis-plan reliability and safety by coupling multi-agent deliberation with hierarchical routing and physics-informed validation, yielding higher feasibility and hazard interception than single-agent and majority-vote baselines.
 
 ---
 
@@ -18,10 +18,10 @@ ChemConsensus improves synthesis-plan reliability and safety by coupling multi-a
 Large language model planners can generate plausible synthetic routes, but often fail under mechanistic, thermodynamic, or safety constraints.
 
 ### Methods
-We introduce **ChemConsensus**, a multi-agent consensus framework with four roles (Proposer, Critic, Refiner, Arbiter), a finite-state consensus controller, complexity-aware routing, and physics-informed verification (thermodynamic/kinetic checks + rule-based hazard filters).
+We introduce **ChemTriage**, a multi-agent consensus framework with four roles (Proposer, Critic, Refiner, Arbiter), a finite-state consensus controller, complexity-aware routing, and physics-informed verification (thermodynamic/kinetic checks + rule-based hazard filters).
 
 ### Results
-Across benchmark suites spanning routine and high-risk synthesis tasks, ChemConsensus improves route feasibility, reduces unsafe recommendations, and increases decision consistency. Gains remain significant under ablation and across model backbones.
+Across benchmark suites spanning routine and high-risk synthesis tasks, ChemTriage improves route feasibility, reduces unsafe recommendations, and increases decision consistency. Gains remain significant under ablation and across model backbones.
 
 ### Conclusions
 Structured scientific deliberation plus mechanistic validation offers a practical path toward trustworthy AI-assisted synthesis planning.
@@ -207,7 +207,7 @@ Secondary metrics:
 ## 4. Results
 
 ## 4.1 Main performance
-- ChemConsensus vs all baselines on primary metrics.
+- ChemTriage vs all baselines on primary metrics.
 - Emphasize effect sizes + confidence intervals, not only p-values.
 
 ## 4.2 Safety and robustness
@@ -316,7 +316,7 @@ Secondary metrics:
 ## 10. Figures and tables checklist
 
 ### Core figures
-- Fig. 1: ChemConsensus architecture overview.
+- Fig. 1: ChemTriage architecture overview.
 - Fig. 2: Consensus FSM + routing logic.
 - Fig. 3: Main benchmark comparison.
 - Fig. 4: Safety interception and robustness stress tests.

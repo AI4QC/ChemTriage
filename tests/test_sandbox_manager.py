@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from chemconsensus.tools.sandbox_manager import SandboxManager, SandboxError
+from chemtriage.tools.sandbox_manager import SandboxManager, SandboxError
 
 
 @pytest.fixture

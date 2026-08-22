@@ -30,7 +30,7 @@ Hard30         30 samples   15 families / 15 mothers
 family overlap 15/15        mother overlap 15/15
 ```
 
-The build spec (`ideas/chemconsensus现况汇总/PLAN_BENCHMARK_V1_三类样本分类构建与评估映射_20260813.md`,
+The build spec (`ideas/chemtriage现况汇总/PLAN_BENCHMARK_V1_三类样本分类构建与评估映射_20260813.md`,
 §2.2 rule 7) requires splits at `family_id` so that variants of one mother
 cannot straddle the line. Hard30 does not satisfy it: every one of its samples
 is another variant of a chemical process the code was already being changed

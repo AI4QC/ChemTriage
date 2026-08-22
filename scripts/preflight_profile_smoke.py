@@ -36,8 +36,8 @@ if str(PROJECT / "scripts") not in sys.path:
 from benchmark_profiles import (  # noqa: E402
     RATE_CARDS, SINGLE_AGENT_ROLE, get_profile,
 )
-from chemconsensus.agents.registry import AgentRegistry  # noqa: E402
-from chemconsensus.config import Config  # noqa: E402
+from chemtriage.agents.registry import AgentRegistry  # noqa: E402
+from chemtriage.config import Config  # noqa: E402
 from run_plan_benchmark_v1 import _apply_profile  # noqa: E402
 
 PROMPT = "Reply with the single word: ok"
@@ -118,7 +118,7 @@ async def _probe_role(config: Config, role: str, expected_model: str) -> dict[st
     if role in registry.get_expert_keys():
         agent = registry.create_expert(role, config)
     else:  # planner / router / arbiter are not in the expert registry
-        from chemconsensus.agents.base import BaseAgent
+        from chemtriage.agents.base import BaseAgent
 
         class _Probe(BaseAgent):
             async def arun(self, *args, **kwargs):  # pragma: no cover - unused
@@ -228,7 +228,7 @@ async def main() -> int:
         )
 
     distinct = {str(item.get("actual") or "") for item in results}
-    if profile.system == "chemconsensus" and len(targets) > 1 and len(distinct) < 2:
+    if profile.system == "chemtriage" and len(targets) > 1 and len(distinct) < 2:
         print("BAD roles collapsed onto one model; the condition would measure nothing")
         ok = False
 

@@ -8,9 +8,9 @@ from typing import Any
 # Ensure we can import from src
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
 
-from chemconsensus.config import Config
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.models.schemas import EnvironmentContext, ConsensusDecision
+from chemtriage.config import Config
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.models.schemas import EnvironmentContext, ConsensusDecision
 
 TEST_CASES = [
     {
@@ -95,7 +95,7 @@ async def run_audit():
             # Run consensus loop
             result = await protocol.arun(case['objective'], environment=env)
             
-            # Correct attribute access based on src/chemconsensus/models/schemas.py
+            # Correct attribute access based on src/chemtriage/models/schemas.py
             # Each agent's report is in safety_reports. 
             # We'll take the first one or combine them for the count.
             all_issues = []

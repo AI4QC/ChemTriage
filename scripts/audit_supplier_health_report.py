@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from chemconsensus.tools.supplier_health_report import (
+from chemtriage.tools.supplier_health_report import (
     render_supplier_health_report_markdown,
     summarize_supplier_health_report,
 )

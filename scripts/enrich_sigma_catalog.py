@@ -11,9 +11,9 @@ import argparse
 import json
 from pathlib import Path
 
-from chemconsensus.tools.rag import refresh_supplier_data
-from chemconsensus.tools.record_importer import slugify_record_name
-from chemconsensus.tools.sigma_enrichment import enrich_sigma_record
+from chemtriage.tools.rag import refresh_supplier_data
+from chemtriage.tools.record_importer import slugify_record_name
+from chemtriage.tools.sigma_enrichment import enrich_sigma_record
 
 
 def _default_input_dir() -> Path:

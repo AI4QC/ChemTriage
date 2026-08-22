@@ -20,7 +20,7 @@ class TestRAGPipelineIntegration:
 
     def test_ingest_and_query_roundtrip(self, tmp_path):
         """Documents ingested into a temp collection should be retrievable."""
-        from chemconsensus.tools.rag import (
+        from chemtriage.tools.rag import (
             _chunk_text, RAGResult, _RRF_K,
         )
 
@@ -58,7 +58,7 @@ class TestRAGPipelineIntegration:
 
     def test_rrf_fusion_combines_sources(self):
         """RRF should merge results from two ranked lists without duplicates."""
-        from chemconsensus.tools.rag import _RRF_K
+        from chemtriage.tools.rag import _RRF_K
 
         k = _RRF_K
         # Simulate two ranked lists
@@ -82,7 +82,7 @@ class TestRAGPipelineIntegration:
 
     def test_chunk_text_overlap(self):
         """Chunks should overlap correctly."""
-        from chemconsensus.tools.rag import _chunk_text
+        from chemtriage.tools.rag import _chunk_text
 
         text = "A" * 100
         chunks = _chunk_text(text, chunk_size=30, overlap=10)
@@ -96,7 +96,7 @@ class TestRAGPipelineIntegration:
 
     def test_chunk_text_invalid_params(self):
         """Invalid chunk parameters should raise ValueError."""
-        from chemconsensus.tools.rag import _chunk_text
+        from chemtriage.tools.rag import _chunk_text
 
         with pytest.raises(ValueError, match="chunk_size must be positive"):
             _chunk_text("hello", chunk_size=0)

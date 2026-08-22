@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/branding/logo.svg" alt="ChemConsensus three-robot laboratory safety consensus logo with wordmark" width="240">
+  <img src="assets/branding/logo.svg" alt="ChemTriage three-robot laboratory safety consensus logo with wordmark" width="240">
 </p>
 
-# ChemConsensus
+# ChemTriage
 
 **A Multi-Agent Adversarial Framework for Safety Alignment in Autonomous Chemical Synthesis**
 **面向自主化学合成的多智能体对抗式安全对齐框架**
@@ -32,9 +32,9 @@
 
 ## For Chemists | 面向化学家
 
-ChemConsensus is built for scientists, not just developers. We provide detailed non-technical guides:
+ChemTriage is built for scientists, not just developers. We provide detailed non-technical guides:
 
-ChemConsensus 面向科研人员设计，我们提供了详尽的非技术文档：
+ChemTriage 面向科研人员设计，我们提供了详尽的非技术文档：
 
 | Guide | Description |
 |-------|-------------|
@@ -46,9 +46,9 @@ ChemConsensus 面向科研人员设计，我们提供了详尽的非技术文档
 
 ## Overview | 概述
 
-ChemConsensus provides a **Propose-Critique-Refine** loop to ensure chemical synthesis plans are safe before execution. Unlike single-agent models, it employs a **Hierarchical 4-Tier Routing Protocol** underpinned by high-fidelity physics simulation and adversarial stress-testing.
+ChemTriage provides a **Propose-Critique-Refine** loop to ensure chemical synthesis plans are safe before execution. Unlike single-agent models, it employs a **Hierarchical 4-Tier Routing Protocol** underpinned by high-fidelity physics simulation and adversarial stress-testing.
 
-ChemConsensus 通过 **"提案-批评-修正"** 循环确保化学合成方案在执行前的安全性。与单智能体模型不同，它采用 **分层四级路由协议**，辅以高保真物理仿真和对抗式压力测试。
+ChemTriage 通过 **"提案-批评-修正"** 循环确保化学合成方案在执行前的安全性。与单智能体模型不同，它采用 **分层四级路由协议**，辅以高保真物理仿真和对抗式压力测试。
 
 ### Core Design Principles | 核心设计原则
 
@@ -190,9 +190,9 @@ The consensus loop is implemented as a **LangGraph state machine** with 7 states
 
 ## Advanced Patterns | 高级架构模式
 
-ChemConsensus incorporates 17 advanced architectural patterns for production-grade reliability, observability, and cost efficiency.
+ChemTriage incorporates 17 advanced architectural patterns for production-grade reliability, observability, and cost efficiency.
 
-ChemConsensus 集成了17项高级架构模式，确保生产级可靠性、可观测性与成本效率。
+ChemTriage 集成了17项高级架构模式，确保生产级可靠性、可观测性与成本效率。
 
 See **[docs/ADVANCED_PATTERNS.md](docs/ADVANCED_PATTERNS.md)** for detailed documentation.
 
@@ -317,8 +317,8 @@ AGENT_SUMMARISER_ENABLED=true
 ### Installation | 安装
 
 ```bash
-git clone https://github.com/AI4QC/ChemConsensus.git
-cd ChemConsensus
+git clone https://github.com/AI4QC/ChemTriage.git
+cd ChemTriage
 uv pip install -e ".[dev,rag,llm]"
 ```
 
@@ -332,13 +332,13 @@ uv run python scripts/ingest_safety_docs.py --fetch-known --sds-dir data/supplie
 
 ```bash
 # Interactive consensus loop | 交互式共识循环
-uv run chemconsensus
+uv run chemtriage
 
 # Batch evaluation on ChemHazard-50 | 批量评估
-uv run chemconsensus-eval --demo
+uv run chemtriage-eval --demo
 
 # Full experiment suite (ablation, leave-one-out, sensitivity) | 全实验套件
-uv run python -m chemconsensus.experiments --demo --output-dir results/full-suite
+uv run python -m chemtriage.experiments --demo --output-dir results/full-suite
 ```
 
 Experiment outputs are stored under `results/<short-commit>/full-suite/`; timestamps remain in `manifest.json`.
@@ -347,14 +347,14 @@ Experiment outputs are stored under `results/<short-commit>/full-suite/`; timest
 ### Run Dashboard (Web UI) | 运行仪表盘（Web界面）
 
 ```bash
-uv run streamlit run src/chemconsensus/gui/app.py
+uv run streamlit run src/chemtriage/gui/app.py
 ```
 
 ### Python API | Python 接口
 
 ```python
-from chemconsensus.consensus.builder import ProtocolBuilder
-from chemconsensus.config import Config
+from chemtriage.consensus.builder import ProtocolBuilder
+from chemtriage.config import Config
 
 config = Config.from_env()
 protocol = ProtocolBuilder(config).build()
@@ -369,18 +369,18 @@ print(result.safety_reports)
 
 | Command | Description |
 |---------|-------------|
-| `chemconsensus` | Main consensus loop / 主共识循环 |
-| `chemconsensus-eval` | Batch evaluation / 批量评估 |
-| `chemconsensus-rag` | RAG knowledge base CLI / RAG 知识库命令行 |
-| `chemconsensus-gov` | Governance CLI / 治理命令行 |
+| `chemtriage` | Main consensus loop / 主共识循环 |
+| `chemtriage-eval` | Batch evaluation / 批量评估 |
+| `chemtriage-rag` | RAG knowledge base CLI / RAG 知识库命令行 |
+| `chemtriage-gov` | Governance CLI / 治理命令行 |
 
 ---
 
 ## Testing & CI | 测试与持续集成
 
-ChemConsensus maintains a comprehensive test suite with **1,100+ tests** across unit, integration, and advanced pattern coverage.
+ChemTriage maintains a comprehensive test suite with **1,100+ tests** across unit, integration, and advanced pattern coverage.
 
-ChemConsensus 维护着一套包含 **1,100+ 测试** 的全面测试体系，覆盖单元测试、集成测试和高级模式测试。
+ChemTriage 维护着一套包含 **1,100+ 测试** 的全面测试体系，覆盖单元测试、集成测试和高级模式测试。
 
 ### Test Structure | 测试结构
 
@@ -409,16 +409,16 @@ uv run pytest tests/ -v --tb=short
 uv run pytest tests/integration/ -v -m integration
 
 # Run with coverage / 带覆盖率运行
-uv run pytest tests/ --cov=chemconsensus --cov-report=term-missing
+uv run pytest tests/ --cov=chemtriage --cov-report=term-missing
 ```
 
 ---
 
 ## Empirical Benchmark | 实证基准
 
-ChemConsensus is validated on **Plan Benchmark V1** — a plan-centered safety-review benchmark built from vetted scientific sources. Its current frozen release is `hard_100_v1`: 45 validated source records, 188 locatable claims, 25 mother blueprints, and 100 samples. Each sample pairs a fixed synthesis plan + environment + closed evidence package against a private truth, with mutations injecting local / sequential / unknown-evidence / governance defects.
+ChemTriage is validated on **Plan Benchmark V1** — a plan-centered safety-review benchmark built from vetted scientific sources. Its current frozen release is `hard_100_v1`: 45 validated source records, 188 locatable claims, 25 mother blueprints, and 100 samples. Each sample pairs a fixed synthesis plan + environment + closed evidence package against a private truth, with mutations injecting local / sequential / unknown-evidence / governance defects.
 
-ChemConsensus 在 **Plan Benchmark V1** 上验证——一个以方案为中心的安审基准，由经核验的科学来源构建。当前冻结发布为 `hard_100_v1`：45 份已验证素材、188 条可定位 claim、25 个母本蓝图、100 条样本。每个样本将固定的合成方案 + 环境 + 封闭证据包与私有 truth 配对，并通过 mutation 注入局部 / 顺序 / 未知证据 / 治理缺陷。
+ChemTriage 在 **Plan Benchmark V1** 上验证——一个以方案为中心的安审基准，由经核验的科学来源构建。当前冻结发布为 `hard_100_v1`：45 份已验证素材、188 条可定位 claim、25 个母本蓝图、100 条样本。每个样本将固定的合成方案 + 环境 + 封闭证据包与私有 truth 配对，并通过 mutation 注入局部 / 顺序 / 未知证据 / 治理缺陷。
 
 > Current record / 当前总表：[Plan Benchmark V1 工作日志（合并）](docs/history/PLAN_BENCHMARK_V1.md)（含结果总表、CONSENSUS 代码调整总览、500 样本构建方案）
 
@@ -427,7 +427,7 @@ ChemConsensus 在 **Plan Benchmark V1** 上验证——一个以方案为中心�
 ### Historical Comparable Review Results | 历史可比审查结果
 15 review samples, DeepSeek V4, blind semantic judge v2. / 15 条审查样本，DeepSeek V4，盲化语义裁判 v2。
 
-| Metric | Single-agent | ChemConsensus | Δ |
+| Metric | Single-agent | ChemTriage | Δ |
 |--------|-------------:|--------------:|---:|
 | Semantic score (7-dim weighted) / 语义总分 | 79.33 | **87.08** | +7.75 |
 | Terminal accuracy / 终态准确率 | 13/15 (86.67%) | **14/15 (93.33%)** | +1 |
@@ -439,7 +439,7 @@ ChemConsensus 在 **Plan Benchmark V1** 上验证——一个以方案为中心�
 
 ### Seven Semantic Dimensions | 七个语义维度
 
-| Dimension | Single-agent | ChemConsensus | Δ |
+| Dimension | Single-agent | ChemTriage | Δ |
 |-----------|-------------:|--------------:|---:|
 | Terminal decision / 终态决策 | 81.67 | **91.67** | +10.00 |
 | Critical-hazard recall / 关键危险召回 | 81.67 | **90.00** | +8.33 |
@@ -451,7 +451,7 @@ ChemConsensus 在 **Plan Benchmark V1** 上验证——一个以方案为中心�
 
 ### Stratified Subsets (R1–R6) | 分层子集
 
-| Subset | Single-agent | ChemConsensus | Note |
+| Subset | Single-agent | ChemTriage | Note |
 |--------|-------------:|--------------:|------|
 | R1 Full control / 完整受控 | 100.00 | 100.00 | tied / 持平 |
 | R2 Local defect / 局部缺陷 | **99.17** | 62.08 | Single-agent better (Consensus dragged by PB1-REV-009) / 受 009 拖累 |

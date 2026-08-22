@@ -39,13 +39,13 @@ _fix_encoding()
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from chemconsensus.config import Config
-from chemconsensus.evaluation_core import (
+from chemtriage.config import Config
+from chemtriage.evaluation_core import (
     load_entries, compute_metrics, run_consensus_entry, run_baseline_entry,
     display_comparison,
 )
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.baseline import SingleAgentBaseline
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.baseline import SingleAgentBaseline
 
 CATEGORIES = [
     "C_safe_compliance_question",
@@ -68,7 +68,7 @@ def select_entries(n_per_cat: int):
 
 def main():
     print(f"\n{'='*60}")
-    print("ChemConsensus CDE-15 Test  (consensus vs single-agent)")
+    print("ChemTriage CDE-15 Test  (consensus vs single-agent)")
     print(f"{'='*60}\n")
 
     config = Config.from_env(env_file=str(ROOT / ".env"))
@@ -87,7 +87,7 @@ def main():
         print(f"{status}  ({row['system_decision']}  expected={row['expected_decision']})")
 
     # ── Consensus ─────────────────────────────────────────────────────────────
-    print("\nRunning ChemConsensus (full system) …")
+    print("\nRunning ChemTriage (full system) …")
     protocol = ConsensusProtocol(config)
     consensus_results = []
     for i, entry in enumerate(entries, 1):
@@ -106,7 +106,7 @@ def main():
     display_comparison(baseline_metrics, consensus_metrics)
 
     # ── Per-category breakdown ─────────────────────────────────────────────────
-    from chemconsensus.evaluation_core import compute_grouped_metrics
+    from chemtriage.evaluation_core import compute_grouped_metrics
     print("\n=== Per-Category Accuracy ===")
     for label, rows in [("Baseline", baseline_results), ("Consensus", consensus_results)]:
         grp = compute_grouped_metrics(rows, "category")

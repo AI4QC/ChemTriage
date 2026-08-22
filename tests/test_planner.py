@@ -7,9 +7,9 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from chemconsensus.agents.planner import PlannerAgent
-from chemconsensus.config import Config
-from chemconsensus.models.schemas import SafetyIssue, SafetyReport, SynthesisPlan, RiskLevel
+from chemtriage.agents.planner import PlannerAgent
+from chemtriage.config import Config
+from chemtriage.models.schemas import SafetyIssue, SafetyReport, SynthesisPlan, RiskLevel
 
 
 # ── Mock LLM Responses ────────────────────────────────────────────

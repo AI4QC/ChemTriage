@@ -11,9 +11,9 @@ import argparse
 import json
 from pathlib import Path
 
-from chemconsensus.tools.openclaw_capture import validate_capture_records
-from chemconsensus.tools.record_importer import load_structured_records, slugify_record_name, write_normalized_records
-from chemconsensus.tools.supplier_adapters import (
+from chemtriage.tools.openclaw_capture import validate_capture_records
+from chemtriage.tools.record_importer import load_structured_records, slugify_record_name, write_normalized_records
+from chemtriage.tools.supplier_adapters import (
     load_fallback_supplier_index,
     merge_supplier_import_record,
     resolve_fallback_supplier_record,
@@ -67,7 +67,7 @@ def main(argv: list[str] | None = None) -> int:
     ]
 
     if args.ingest:
-        from chemconsensus.tools.rag import add_document
+        from chemtriage.tools.rag import add_document
 
         written_by_name = {path.stem: path for path in written}
         for record in ingestible:

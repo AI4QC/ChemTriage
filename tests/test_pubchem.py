@@ -6,7 +6,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from chemconsensus.tools.pubchem import (
+from chemtriage.tools.pubchem import (
     CompoundInfo,
     PubChemError,
     ToxicityData,
@@ -97,7 +97,7 @@ GHS_RESPONSE = {
 class TestGetCompoundByName:
     """Tests for get_compound_by_name."""
 
-    @patch("chemconsensus.tools.pubchem.requests.get")
+    @patch("chemtriage.tools.pubchem.requests.get")
     def test_lookup_water(self, mock_get: MagicMock) -> None:
         """Should correctly parse water from PubChem response."""
         mock_resp = MagicMock()
@@ -114,7 +114,7 @@ class TestGetCompoundByName:
         assert result.iupac_name == "oxidane"
         assert result.canonical_smiles == "O"
 
-    @patch("chemconsensus.tools.pubchem.requests.get")
+    @patch("chemtriage.tools.pubchem.requests.get")
     def test_lookup_ethanol(self, mock_get: MagicMock) -> None:
         """Should correctly parse ethanol from PubChem response."""
         mock_resp = MagicMock()
@@ -128,7 +128,7 @@ class TestGetCompoundByName:
         assert result.cid == 702
         assert result.molecular_formula == "C2H6O"
 
-    @patch("chemconsensus.tools.pubchem.requests.get")
+    @patch("chemtriage.tools.pubchem.requests.get")
     def test_unknown_compound_raises(self, mock_get: MagicMock) -> None:
         """Should raise PubChemError for unknown compounds."""
         import requests as req
@@ -148,7 +148,7 @@ class TestGetCompoundByName:
 class TestGetToxicity:
     """Tests for get_toxicity."""
 
-    @patch("chemconsensus.tools.pubchem.requests.get")
+    @patch("chemtriage.tools.pubchem.requests.get")
     def test_returns_toxicity_data(self, mock_get: MagicMock) -> None:
         """Should parse GHS data from PUG View."""
         mock_resp = MagicMock()
@@ -163,7 +163,7 @@ class TestGetToxicity:
         assert result.signal_word == "Danger"
         assert any("H225" in h for h in result.hazard_statements)
 
-    @patch("chemconsensus.tools.pubchem.requests.get")
+    @patch("chemtriage.tools.pubchem.requests.get")
     def test_handles_missing_data(self, mock_get: MagicMock) -> None:
         """Should return empty ToxicityData when PubChem has no data."""
         mock_resp = MagicMock()
@@ -180,7 +180,7 @@ class TestGetToxicity:
 class TestGetSafetyInfo:
     """Tests for get_safety_info."""
 
-    @patch("chemconsensus.tools.pubchem.requests.get")
+    @patch("chemtriage.tools.pubchem.requests.get")
     def test_handles_no_data(self, mock_get: MagicMock) -> None:
         """Should return empty SafetyInfo when no data is available."""
         mock_resp = MagicMock()

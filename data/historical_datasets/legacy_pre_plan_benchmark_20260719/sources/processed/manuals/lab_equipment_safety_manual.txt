@@ -1,6 +1,6 @@
 =============================================
 LABORATORY EQUIPMENT SAFETY AND OPERATING MANUAL
-Compiled for ChemConsensus Instrument Manager
+Compiled for ChemTriage Instrument Manager
 =============================================
 
 --- CHAPTER 1: ROTARY EVAPORATOR ---

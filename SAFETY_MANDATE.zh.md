@@ -1,4 +1,4 @@
-# 🧪 ChemConsensus：实验室部署安全指令
+# 🧪 ChemTriage：实验室部署安全指令
 
 [English Version](SAFETY_MANDATE.md)
 
@@ -12,7 +12,7 @@
 
 ## 🛡️ 纵深防御架构
 
-ChemConsensus 通过三个独立的、重叠的层级来保护实验室：
+ChemTriage 通过三个独立的、重叠的层级来保护实验室：
 
 ### 1. 机制性否决 (Mechanistic Veto - 物理优先)
 

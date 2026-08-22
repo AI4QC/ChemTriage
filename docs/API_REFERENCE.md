@@ -8,12 +8,12 @@
 
 ## English
 
-Complete inventory of all Python packages and modules in ChemConsensus (`src/chemconsensus/`).
+Complete inventory of all Python packages and modules in ChemTriage (`src/chemtriage/`).
 
 ### Package Structure Overview
 
 ```text
-src/chemconsensus/
+src/chemtriage/
   agents/          30 modules — LLM agents (13 parallel + meta + arbiter + infra)
   consensus/       28 modules — State machine, orchestration, advanced patterns
   tools/           60+ modules — Physics, RAG, chemistry, suppliers, governance
@@ -171,10 +171,10 @@ The 13-member safety committee plus infrastructure agents.
 
 | Command | Module | Description |
 | ------- | ------ | ----------- |
-| `chemconsensus` | `main.py` | Interactive consensus loop |
-| `chemconsensus-eval` | `evaluate.py` | Batch evaluation on ChemHazard-50 |
-| `chemconsensus-rag` | `rag_cli.py` | RAG knowledge base CLI |
-| `chemconsensus-gov` | `governance_cli.py` | Governance configuration CLI |
+| `chemtriage` | `main.py` | Interactive consensus loop |
+| `chemtriage-eval` | `evaluate.py` | Batch evaluation on ChemHazard-50 |
+| `chemtriage-rag` | `rag_cli.py` | RAG knowledge base CLI |
+| `chemtriage-gov` | `governance_cli.py` | Governance configuration CLI |
 
 ---
 
@@ -182,7 +182,7 @@ The 13-member safety committee plus infrastructure agents.
 
 ## 中文
 
-ChemConsensus (`src/chemconsensus/`) 全部 Python 包与模块清单。
+ChemTriage (`src/chemtriage/`) 全部 Python 包与模块清单。
 
 ### 包结构概览
 
@@ -236,7 +236,7 @@ ChemConsensus (`src/chemconsensus/`) 全部 Python 包与模块清单。
 
 | 命令 | 描述 |
 | ---- | ---- |
-| `chemconsensus` | 交互式共识循环 |
-| `chemconsensus-eval` | ChemHazard-50 批量评估 |
-| `chemconsensus-rag` | RAG 知识库 CLI |
-| `chemconsensus-gov` | 治理配置 CLI |
+| `chemtriage` | 交互式共识循环 |
+| `chemtriage-eval` | ChemHazard-50 批量评估 |
+| `chemtriage-rag` | RAG 知识库 CLI |
+| `chemtriage-gov` | 治理配置 CLI |

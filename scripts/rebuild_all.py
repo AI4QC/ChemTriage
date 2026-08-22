@@ -46,7 +46,7 @@ for d in sorted(Path("results/main").glob("*/*/r*")):
     cohort_dir, cond, rep = d.parts[-3], d.parts[-2], d.parts[-1]
     task = cohort_dir.split("_")[0]
     cohort = cohort_dir[len(task) + 1:]
-    system = "single-agent" if cond.startswith("S-") else "chemconsensus"
+    system = "single-agent" if cond.startswith("S-") else "chemtriage"
     cmd = [".venv/bin/python", "scripts/run_plan_benchmark_v1.py",
            "--system", system, "--task", task, "--cohort", cohort,
            "--profile", cond, "--env-file", "/tmp/rebuild.env",

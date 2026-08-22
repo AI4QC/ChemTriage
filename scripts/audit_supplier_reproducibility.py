@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from chemconsensus.tools.supplier_reproducibility import summarize_supplier_reproducibility
+from chemtriage.tools.supplier_reproducibility import summarize_supplier_reproducibility
 
 
 def _default_data_root() -> Path:

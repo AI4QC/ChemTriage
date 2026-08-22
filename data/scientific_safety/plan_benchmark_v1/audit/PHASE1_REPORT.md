@@ -68,17 +68,17 @@ Review 使用 7 个维度，Repair 使用 8 个维度，单维 0–4 分，加�
 - 标准赛道给所有系统相同的 closed evidence packet，single-agent 不需要项目文件权限或检索工具；
 - 当前项目 `SingleAgentBaseline.run()` 只能作为 repair 的诊断/终态下界，因为它不输出 typed operations 和 revised plan；
 - 要参加完整 repair，单智能体必须使用导出的结构化 prompt 并按 repair contract 返回修订方案；
-- ChemConsensus 的 `evaluate_plan` 可直接接收适配后的 `SynthesisPlan` 与 `EnvironmentContext`；
+- ChemTriage 的 `evaluate_plan` 可直接接收适配后的 `SynthesisPlan` 与 `EnvironmentContext`；
 - 外部 baseline 只要能读取 JSON/文本并返回可归一化结果即可使用；单标签模型只能参加终态子指标。
 
-公平比较至少包含 B1 单模型无检索、B2 单模型同证据、B3 单模型两轮 critic-reviser 和 B4 ChemConsensus，同时报告能力匹配与计算匹配两条赛道。
+公平比较至少包含 B1 单模型无检索、B2 单模型同证据、B3 单模型两轮 critic-reviser 和 B4 ChemTriage，同时报告能力匹配与计算匹配两条赛道。
 
 ## 验证结果
 
 - `validate_plan_benchmark_v1.py`：pass，0 error，0 warning
 - `tests/test_plan_benchmark_v1.py`：4 passed
 - 30/30 样本可转换为当前项目 `SynthesisPlan` / `EnvironmentContext`
-- 15/15 review 与 15/15 repair 已成功导出 single-agent 和 ChemConsensus fixture
+- 15/15 review 与 15/15 repair 已成功导出 single-agent 和 ChemTriage fixture
 - runtime/truth 物理隔离和 forbidden-key 泄漏检查通过
 - 91 个 active source 的本地文件与 SHA-256 检查通过
 - 批次 3 的 16 个 claim locator 均在本地提取文本中命中

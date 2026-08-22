@@ -23,8 +23,8 @@ from run_plan_benchmark_v1 import (  # noqa: E402
     _apply_profile, _assert_no_tier_homogenisation, _raw_record_is_reusable,
 )
 
-from chemconsensus.config import Config  # noqa: E402
-from chemconsensus.models.schemas import EnvironmentContext, SafetyTier  # noqa: E402
+from chemtriage.config import Config  # noqa: E402
+from chemtriage.models.schemas import EnvironmentContext, SafetyTier  # noqa: E402
 
 
 CORE_CONDITIONS = ("S-Luna", "S-Terra", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed")
@@ -70,14 +70,14 @@ def test_the_single_agent_line_covers_all_three_tiers() -> None:
 def test_every_profile_assigns_every_role(name: str) -> None:
     profile = get_profile(name)
     profile.validate()
-    if profile.system == "chemconsensus":
+    if profile.system == "chemtriage":
         assert set(profile.role_models) == set(EXPERT_ROLES) | set(COMMON_ROLES)
 
 
 def test_a_profile_missing_a_role_is_rejected() -> None:
     """An unassigned role would silently fall back to `safety_model`."""
     incomplete = BenchmarkProfile(
-        name="broken", system="chemconsensus", description="",
+        name="broken", system="chemtriage", description="",
         role_models={**COMMON_ROLES, "toxicologist": LUNA},
     )
     with pytest.raises(ValueError, match="roles without an assigned model"):
@@ -217,7 +217,7 @@ def test_single_agent_role_key_matches_the_real_baseline() -> None:
     profile silently bound nothing.
     """
     from benchmark_profiles import SINGLE_AGENT_ROLE
-    from chemconsensus.baseline import SingleAgentBaseline
+    from chemtriage.baseline import SingleAgentBaseline
 
     assert SingleAgentBaseline(Config(api_key="k")).agent_key == SINGLE_AGENT_ROLE
 

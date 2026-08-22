@@ -1,9 +1,9 @@
 import pytest
 from unittest.mock import patch, MagicMock
 
-from chemconsensus.agents.router import RouterAgent
-from chemconsensus.config import Config
-from chemconsensus.models.schemas import SynthesisPlan, SynthesisStep, EnvironmentContext, ActiveAgents
+from chemtriage.agents.router import RouterAgent
+from chemtriage.config import Config
+from chemtriage.models.schemas import SynthesisPlan, SynthesisStep, EnvironmentContext, ActiveAgents
 
 @pytest.fixture
 def mock_config():

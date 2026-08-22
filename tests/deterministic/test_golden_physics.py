@@ -9,7 +9,7 @@ could go undetected.
 import json
 import pytest
 
-from chemconsensus.paths import REACTION_RULES_PATH, REAGENT_SMILES_PATH, THERMO_DB_PATH
+from chemtriage.paths import REACTION_RULES_PATH, REAGENT_SMILES_PATH, THERMO_DB_PATH
 
 
 @pytest.fixture(scope="module")
@@ -92,8 +92,8 @@ class TestReactionMatching:
     @pytest.fixture
     def engine(self):
         """Create a ReactionEngine with default config."""
-        from chemconsensus.config import Config
-        from chemconsensus.tools.reaction_engine import ReactionEngine
+        from chemtriage.config import Config
+        from chemtriage.tools.reaction_engine import ReactionEngine
         from unittest.mock import MagicMock
         config = MagicMock(spec=Config)
         return ReactionEngine(config)

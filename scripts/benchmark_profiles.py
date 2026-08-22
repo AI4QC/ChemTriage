@@ -115,7 +115,7 @@ class BenchmarkProfile:
     """One frozen experimental condition."""
 
     name: str
-    system: str  # "single-agent", "chemconsensus" or "router"
+    system: str  # "single-agent", "chemtriage" or "router"
     description: str
     single_agent_model: str | None = None
     role_models: dict[str, str] = field(default_factory=dict)
@@ -194,13 +194,13 @@ PROFILES: dict[str, BenchmarkProfile] = {
     ),
     "M-Homo-Sol": BenchmarkProfile(
         name="M-Homo-Sol",
-        system="chemconsensus",
+        system="chemtriage",
         role_models=_homogeneous(SOL),
         description="Committee with every expert on the strongest tier.",
     ),
     "M-Hetero-Fixed": BenchmarkProfile(
         name="M-Hetero-Fixed",
-        system="chemconsensus",
+        system="chemtriage",
         role_models={**COMMON_ROLES, **_HETERO_EXPERTS},
         description=(
             "One pre-specified capability-tiered expert assignment. Planner, "
@@ -221,7 +221,7 @@ PROFILES: dict[str, BenchmarkProfile] = {
     ),
     "M-Homo-Luna": BenchmarkProfile(
         name="M-Homo-Luna",
-        system="chemconsensus",
+        system="chemtriage",
         role_models=_homogeneous(LUNA),
         description=(
             "Conditional diagnostic arm. Cheapest committee: separates 'tiering "

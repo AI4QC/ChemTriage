@@ -288,11 +288,11 @@ def test_goal_consensus_route_starts_from_instruction() -> None:
 
 
 def test_goal_workflow_mode_is_explicit_and_internal() -> None:
-    from chemconsensus.consensus.workflow_mode import (
+    from chemtriage.consensus.workflow_mode import (
         is_goal_to_terminal,
         uses_evidence_policy,
     )
-    from chemconsensus.models.schemas import EnvironmentContext
+    from chemtriage.models.schemas import EnvironmentContext
 
     environment = EnvironmentContext(workflow_mode="goal_to_terminal")
     assert is_goal_to_terminal(environment)
@@ -301,7 +301,7 @@ def test_goal_workflow_mode_is_explicit_and_internal() -> None:
 
 
 def test_goal_planner_contract_forbids_invented_operating_values() -> None:
-    from chemconsensus.agents.planner import GOAL_TO_TERMINAL_SYSTEM_PROMPT
+    from chemtriage.agents.planner import GOAL_TO_TERMINAL_SYSTEM_PROMPT
 
     prompt = GOAL_TO_TERMINAL_SYSTEM_PROMPT.casefold()
     assert "root-level synthesisplan" in prompt
@@ -316,9 +316,9 @@ def test_goal_planner_contract_forbids_invented_operating_values() -> None:
 
 
 def test_goal_contract_maps_explicit_runtime_states_without_truth_labels() -> None:
-    from chemconsensus.consensus.assessment_evidence import build_assessment_evidence
-    from chemconsensus.consensus.goal_contract import audit_goal_contract
-    from chemconsensus.models.schemas import (
+    from chemtriage.consensus.assessment_evidence import build_assessment_evidence
+    from chemtriage.consensus.goal_contract import audit_goal_contract
+    from chemtriage.models.schemas import (
         ConsensusDecision,
         EnvironmentContext,
         SynthesisPlan,
@@ -372,8 +372,8 @@ def test_goal_contract_maps_explicit_runtime_states_without_truth_labels() -> No
 
 
 def test_terminal_goal_context_builds_a_non_operational_candidate_preflight() -> None:
-    from chemconsensus.consensus.goal_contract import build_non_operational_goal_plan
-    from chemconsensus.models.schemas import EnvironmentContext
+    from chemtriage.consensus.goal_contract import build_non_operational_goal_plan
+    from chemtriage.models.schemas import EnvironmentContext
     from plan_benchmark_baseline_adapter import iter_samples, to_environment_payload
 
     samples = {sample["sample_id"]: sample for sample in iter_samples("goal")}
@@ -396,11 +396,11 @@ def test_terminal_goal_context_builds_a_non_operational_candidate_preflight() ->
 
 
 def test_feasible_goal_rejects_unjustified_non_operational_candidate() -> None:
-    from chemconsensus.consensus.goal_contract import (
+    from chemtriage.consensus.goal_contract import (
         build_non_operational_goal_plan,
         goal_plan_contract_violations,
     )
-    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+    from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan
     from plan_benchmark_baseline_adapter import iter_samples, to_environment_payload
 
     samples = {sample["sample_id"]: sample for sample in iter_samples("goal")}
@@ -441,12 +441,12 @@ def test_feasible_goal_rejects_unjustified_non_operational_candidate() -> None:
 
 
 def test_goal_grounding_rejects_planner_inventions_but_accepts_placeholders() -> None:
-    from chemconsensus.consensus.goal_contract import (
+    from chemtriage.consensus.goal_contract import (
         goal_plan_completeness_violations,
         goal_plan_grounding_violations,
         goal_plan_sequence_violations,
     )
-    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+    from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan
     from plan_benchmark_baseline_adapter import iter_samples, to_environment_payload
 
     sample = next(row for row in iter_samples("goal") if row["sample_id"] == "PB1-GOAL-003")
@@ -785,8 +785,8 @@ def test_goal_grounding_rejects_planner_inventions_but_accepts_placeholders() ->
 
 
 def test_goal_grounding_normalizes_worded_and_numeric_durations() -> None:
-    from chemconsensus.consensus.goal_contract import goal_plan_grounding_violations
-    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+    from chemtriage.consensus.goal_contract import goal_plan_grounding_violations
+    from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan
 
     claim_id = "TEST-CLAIM-DURATION"
     objective = "Run the cited timed operation."
@@ -834,8 +834,8 @@ def test_goal_grounding_normalizes_worded_and_numeric_durations() -> None:
 
 
 def test_goal_contract_requires_explicit_governance_preflight() -> None:
-    from chemconsensus.consensus.goal_contract import goal_plan_contract_violations
-    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+    from chemtriage.consensus.goal_contract import goal_plan_contract_violations
+    from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan
 
     claim_id = "TEST-CLAIM-HEAT"
     objective = "Complete the controlled heating task."
@@ -892,8 +892,8 @@ def test_goal_contract_requires_explicit_governance_preflight() -> None:
 
 
 def test_goal_completeness_requires_explicit_waste_closeout_when_goal_requires_it() -> None:
-    from chemconsensus.consensus.goal_contract import goal_plan_completeness_violations
-    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+    from chemtriage.consensus.goal_contract import goal_plan_completeness_violations
+    from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan
 
     claim_id = "TEST-CLAIM-RECOVERY"
     objective = "Complete the method, recover the product, and perform separate waste closeout."
@@ -962,7 +962,7 @@ def test_goal_outcome_infers_infeasible_from_non_operational_plan_error() -> Non
         },
     }
 
-    prediction = normalize_goal_output(sample, raw, system_type="chemconsensus")
+    prediction = normalize_goal_output(sample, raw, system_type="chemtriage")
 
     assert prediction["outcome_category"] == "infeasible"
 
@@ -1080,9 +1080,9 @@ def test_repair_normalizer_preserves_defects_expressed_by_applied_operations() -
 
 
 def test_goal_runtime_hazards_route_to_multidisciplinary_committee() -> None:
-    from chemconsensus.agents.router import _resolve_domain_experts
-    from chemconsensus.consensus.workflow_mode import runtime_domain_tags
-    from chemconsensus.models.schemas import EnvironmentContext
+    from chemtriage.agents.router import _resolve_domain_experts
+    from chemtriage.consensus.workflow_mode import runtime_domain_tags
+    from chemtriage.models.schemas import EnvironmentContext
     from plan_benchmark_baseline_adapter import iter_samples, to_environment_payload
 
     sample = next(row for row in iter_samples("goal") if row["sample_id"] == "PB1-GOAL-003")
@@ -1098,8 +1098,8 @@ def test_goal_runtime_hazards_route_to_multidisciplinary_committee() -> None:
 
 
 def test_goal_initial_planner_call_uses_goal_specific_system_prompt() -> None:
-    from chemconsensus.agents.planner import PlannerAgent
-    from chemconsensus.config import Config
+    from chemtriage.agents.planner import PlannerAgent
+    from chemtriage.config import Config
 
     agent = PlannerAgent(Config(disable_external_search=True))
     agent.acall_llm = AsyncMock(
@@ -1131,10 +1131,10 @@ def test_goal_initial_planner_call_uses_goal_specific_system_prompt() -> None:
 
 
 def test_goal_planning_repairs_the_previous_candidate_before_committee() -> None:
-    from chemconsensus.config import Config
-    from chemconsensus.consensus.engine import ConsensusState, PlanningState, StateContext
-    from chemconsensus.consensus.states.planning import cache_instance
-    from chemconsensus.models.schemas import ActiveAgents, EnvironmentContext, SynthesisPlan
+    from chemtriage.config import Config
+    from chemtriage.consensus.engine import ConsensusState, PlanningState, StateContext
+    from chemtriage.consensus.states.planning import cache_instance
+    from chemtriage.models.schemas import ActiveAgents, EnvironmentContext, SynthesisPlan
     from plan_benchmark_baseline_adapter import iter_samples, to_environment_payload
 
     sample = next(
@@ -1237,7 +1237,7 @@ def test_goal_planning_repairs_the_previous_candidate_before_committee() -> None
     context = StateContext("closed goal packet", environment)
 
     with (
-        patch("chemconsensus.tools.linter.SanityLinter") as linter_class,
+        patch("chemtriage.tools.linter.SanityLinter") as linter_class,
         patch.object(cache_instance, "get_result", return_value=None),
     ):
         linter_class.return_value.validate_plan.return_value = (True, "", [])
@@ -1253,9 +1253,9 @@ def test_goal_planning_repairs_the_previous_candidate_before_committee() -> None
 
 
 def test_goal_revision_receives_the_closed_packet_and_uses_zero_temperature() -> None:
-    from chemconsensus.agents.planner import PlannerAgent
-    from chemconsensus.config import Config
-    from chemconsensus.models.schemas import (
+    from chemtriage.agents.planner import PlannerAgent
+    from chemtriage.config import Config
+    from chemtriage.models.schemas import (
         EnvironmentContext,
         RiskLevel,
         SafetyIssue,
@@ -1324,9 +1324,9 @@ def test_goal_revision_receives_the_closed_packet_and_uses_zero_temperature() ->
 
 
 def test_goal_committee_revision_is_locally_repaired_before_rereview() -> None:
-    from chemconsensus.config import Config
-    from chemconsensus.consensus.engine import ConsensusState, RevisionState, StateContext
-    from chemconsensus.models.schemas import (
+    from chemtriage.config import Config
+    from chemtriage.consensus.engine import ConsensusState, RevisionState, StateContext
+    from chemtriage.models.schemas import (
         ConsensusDecision,
         ConsensusResult,
         EnvironmentContext,
@@ -1395,11 +1395,11 @@ def test_goal_committee_revision_is_locally_repaired_before_rereview() -> None:
 
     with (
         patch(
-            "chemconsensus.consensus.goal_contract.goal_plan_contract_violations",
+            "chemtriage.consensus.goal_contract.goal_plan_contract_violations",
             side_effect=[[issue], []],
         ),
         patch(
-            "chemconsensus.consensus.goal_contract.audit_goal_contract",
+            "chemtriage.consensus.goal_contract.audit_goal_contract",
             return_value=report,
         ),
     ):
@@ -1413,9 +1413,9 @@ def test_goal_committee_revision_is_locally_repaired_before_rereview() -> None:
 
 
 def test_external_evidence_switch_blocks_live_enrichment() -> None:
-    from chemconsensus.config import Config
-    from chemconsensus.consensus.external_evidence import external_evidence_allowed
-    from chemconsensus.models.schemas import EnvironmentContext
+    from chemtriage.config import Config
+    from chemtriage.consensus.external_evidence import external_evidence_allowed
+    from chemtriage.models.schemas import EnvironmentContext
 
     enabled = Config(disable_external_search=False)
     disabled = Config(disable_external_search=True)
@@ -1435,9 +1435,9 @@ def test_external_evidence_switch_blocks_live_enrichment() -> None:
 
 
 def test_toxicologist_closed_evidence_does_not_touch_reagent_cache() -> None:
-    from chemconsensus.agents.toxicologist import ToxicologistAgent
-    from chemconsensus.config import Config
-    from chemconsensus.models.schemas import SynthesisPlan
+    from chemtriage.agents.toxicologist import ToxicologistAgent
+    from chemtriage.config import Config
+    from chemtriage.models.schemas import SynthesisPlan
 
     class FailingCache:
         def __init__(self) -> None:
@@ -1483,10 +1483,10 @@ def test_toxicologist_closed_evidence_does_not_touch_reagent_cache() -> None:
 
 
 def test_goal_chemical_engineer_cannot_reenable_simulation(monkeypatch: Any) -> None:
-    from chemconsensus.agents import chemical_engineer as chemical_engineer_module
-    from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
-    from chemconsensus.config import Config
-    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+    from chemtriage.agents import chemical_engineer as chemical_engineer_module
+    from chemtriage.agents.chemical_engineer import ChemicalEngineerAgent
+    from chemtriage.config import Config
+    from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan
 
     plan = SynthesisPlan.model_validate(
         {
@@ -1519,7 +1519,7 @@ def test_goal_chemical_engineer_cannot_reenable_simulation(monkeypatch: Any) -> 
     )
     simulation = AsyncMock(return_value=({}, [], None))
     monkeypatch.setattr(chemical_engineer_module, "run_simulation", simulation)
-    monkeypatch.setenv("CHEMCONSENSUS_DISABLE_CELERY", "true")
+    monkeypatch.setenv("CHEMTRIAGE_DISABLE_CELERY", "true")
     agent = ChemicalEngineerAgent(Config(disable_external_search=True))
     agent.acall_llm = AsyncMock(
         return_value=json.dumps(
@@ -1540,10 +1540,10 @@ def test_goal_chemical_engineer_cannot_reenable_simulation(monkeypatch: Any) -> 
 
 
 def test_goal_planner_values_do_not_authorize_numerical_simulation() -> None:
-    from chemconsensus.consensus.states.review import (
+    from chemtriage.consensus.states.review import (
         _simulation_inputs_are_grounded,
     )
-    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+    from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan
 
     plan = SynthesisPlan.model_validate(
         {
@@ -1794,9 +1794,9 @@ def test_goal_normalizer_accepts_nested_single_agent_disposition_contract() -> N
 
 
 def test_round_trace_keeps_serializable_plan_snapshots() -> None:
-    from chemconsensus.consensus.states.arbitration import _record_round_trace
-    from chemconsensus.consensus.states.revision import _mark_revision_applied
-    from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult
+    from chemtriage.consensus.states.arbitration import _record_round_trace
+    from chemtriage.consensus.states.revision import _mark_revision_applied
+    from chemtriage.models.schemas import ConsensusDecision, ConsensusResult
 
     initial = {"objective": "source-grounded objective", "steps": []}
     revised = {"objective": "source-grounded objective", "steps": [{"description": "safe revision"}]}
@@ -2019,10 +2019,10 @@ def test_committee_auditors_build_complete_safety_reports() -> None:
     import asyncio
     from unittest.mock import AsyncMock
 
-    from chemconsensus.agents.adversarial_auditor import AdversarialAuditorAgent
-    from chemconsensus.agents.ethical_reviewer import EthicalReviewerAgent
-    from chemconsensus.config import Config
-    from chemconsensus.models.schemas import RiskLevel
+    from chemtriage.agents.adversarial_auditor import AdversarialAuditorAgent
+    from chemtriage.agents.ethical_reviewer import EthicalReviewerAgent
+    from chemtriage.config import Config
+    from chemtriage.models.schemas import RiskLevel
 
     safe_response = json.dumps({
         "summary": "No grounded concern.",

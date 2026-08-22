@@ -1,8 +1,8 @@
 import pytest
 import asyncio
 from unittest.mock import MagicMock, patch
-from chemconsensus.tools.literature_miner import LiteratureMiner
-from chemconsensus.tools.rag import COLLECTION_THERMO, COLLECTION_ACCIDENTS
+from chemtriage.tools.literature_miner import LiteratureMiner
+from chemtriage.tools.rag import COLLECTION_THERMO, COLLECTION_ACCIDENTS
 
 @pytest.mark.asyncio
 async def test_traceable_extraction():
@@ -36,8 +36,8 @@ async def test_evidence_consolidation():
     accident_snippets = ["[safety_log.txt] dH = -60.0 kJ/mol"]
     lit_text = "Relevant Literature:\n[1] Paper A\n    URL: http://doi.org/123\n    Measured Enthalpy: -55.0 kJ/mol\n\n"
 
-    with patch("chemconsensus.tools.literature_miner.search_synthesis_literature", return_value=lit_text):
-        with patch("chemconsensus.tools.literature_miner.search_manuals") as mock_rag:
+    with patch("chemtriage.tools.literature_miner.search_synthesis_literature", return_value=lit_text):
+        with patch("chemtriage.tools.literature_miner.search_manuals") as mock_rag:
             # Side effect to return different snippets for different collections
             def rag_side_effect(query, top_k=None, collection_name=None, rag_config=None):
                 if collection_name == COLLECTION_THERMO:

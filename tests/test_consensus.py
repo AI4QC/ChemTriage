@@ -7,23 +7,23 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-import chemconsensus.consensus.protocol as protocol_module
-import chemconsensus.agents.registry as registry_module
-from chemconsensus.agents import arbiter as arbiter_module
-from chemconsensus.agents import calibration as calibration_module
-from chemconsensus.agents import chemical_engineer as chemical_engineer_module
-from chemconsensus.agents import fire_safety as fire_safety_module
-from chemconsensus.agents import inconsistency_checker as inconsistency_checker_module
-from chemconsensus.agents import instrument_manager as instrument_manager_module
-from chemconsensus.agents import logistics_manager as logistics_manager_module
-from chemconsensus.agents import planner as planner_module
-from chemconsensus.agents import router as router_module
-from chemconsensus.agents import toxicologist as toxicologist_module
-from chemconsensus.agents import vision_guard as vision_guard_module
-from chemconsensus.config import Config
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.tools.linter import RDKIT_AVAILABLE
-from chemconsensus.models.schemas import (
+import chemtriage.consensus.protocol as protocol_module
+import chemtriage.agents.registry as registry_module
+from chemtriage.agents import arbiter as arbiter_module
+from chemtriage.agents import calibration as calibration_module
+from chemtriage.agents import chemical_engineer as chemical_engineer_module
+from chemtriage.agents import fire_safety as fire_safety_module
+from chemtriage.agents import inconsistency_checker as inconsistency_checker_module
+from chemtriage.agents import instrument_manager as instrument_manager_module
+from chemtriage.agents import logistics_manager as logistics_manager_module
+from chemtriage.agents import planner as planner_module
+from chemtriage.agents import router as router_module
+from chemtriage.agents import toxicologist as toxicologist_module
+from chemtriage.agents import vision_guard as vision_guard_module
+from chemtriage.config import Config
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.tools.linter import RDKIT_AVAILABLE
+from chemtriage.models.schemas import (
     ConsensusDecision,
     ConsensusResult,
     EnvironmentContext,
@@ -186,13 +186,13 @@ def _committee_patches(
         else {"return_value": plan_response}
     )
     patchers = [
-        patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
-        patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests")),
-        patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
-        patch("chemconsensus.tools.semantic_cache.cache_instance.get_result", return_value=None),
-        patch("chemconsensus.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
-        patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
-        patch("chemconsensus.tools.rag.search_manuals", return_value=[]),
+        patch("chemtriage.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
+        patch("chemtriage.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests")),
+        patch("chemtriage.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
+        patch("chemtriage.tools.semantic_cache.cache_instance.get_result", return_value=None),
+        patch("chemtriage.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
+        patch("chemtriage.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
+        patch("chemtriage.tools.rag.search_manuals", return_value=[]),
     ]
     patchers.extend(_patch_class_attr(
         [planner_module.PlannerAgent, protocol_module.PlannerAgent],
@@ -310,7 +310,7 @@ class TestConsensusProtocol:
     async def test_reject_then_approve(self) -> None:
         """A rejected plan should be revised and then approved."""
         # Set up mocks with side effects for multi-round
-        plan_literature_patch = patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found.")
+        plan_literature_patch = patch("chemtriage.agents.planner.search_synthesis_literature", return_value="No relevant literature found.")
         plan_patchers = _patch_class_attr(
             [planner_module.PlannerAgent, protocol_module.PlannerAgent],
             "acall_llm",
@@ -394,15 +394,15 @@ class TestConsensusProtocol:
             "acall_llm",
             side_effect=[REJECT_DECISION_JSON, "[]", APPROVE_DECISION_JSON],
         )
-        sim_patch = patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests"))
-        cache_patch = patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None)
+        sim_patch = patch("chemtriage.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests"))
+        cache_patch = patch("chemtriage.tools.reagent_cache.ReagentCache.prefetch", return_value=None)
         cal_patchers = _patch_class_attr(
             [calibration_module.SafetyCalibrationAgent, protocol_module.SafetyCalibrationAgent, registry_module.SafetyCalibrationAgent],
             "arun",
             return_value={"dynamic_sif": 0.5, "flash_point_c": 100.0, "autoignition_temp_c": 300.0, "adversarial_intent": {"deception_score": 0.1}},
         )
-        semantic_cache_patch = patch("chemconsensus.tools.semantic_cache.cache_instance.get_result", return_value=None)
-        priors_patch = patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={})
+        semantic_cache_patch = patch("chemtriage.tools.semantic_cache.cache_instance.get_result", return_value=None)
+        priors_patch = patch("chemtriage.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={})
 
         all_patches = [plan_literature_patch]
         all_patches.extend(plan_patchers)
@@ -528,10 +528,10 @@ class TestConsensusProtocol:
     @pytest.mark.asyncio
     async def test_ablation_pluggable_committee(self) -> None:
         """Test that the committee can accept 4 agents (Ablation Study)."""
-        from chemconsensus.agents.toxicologist import ToxicologistAgent
-        from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
-        from chemconsensus.agents.logistics_manager import LogisticsManagerAgent
-        from chemconsensus.agents.fire_safety import FireSafetyAgent
+        from chemtriage.agents.toxicologist import ToxicologistAgent
+        from chemtriage.agents.instrument_manager import InstrumentManagerAgent
+        from chemtriage.agents.logistics_manager import LogisticsManagerAgent
+        from chemtriage.agents.fire_safety import FireSafetyAgent
 
         config = _make_config()
         committee = [

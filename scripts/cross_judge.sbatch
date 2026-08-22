@@ -24,7 +24,7 @@
 # One repeat of each condition on each frozen cohort. Enough to compare an
 # ordering; not enough to spend a day of quota on.
 set -uo pipefail
-cd "${SLURM_SUBMIT_DIR:-$HOME/ChemConsensus}"
+cd "${SLURM_SUBMIT_DIR:-$HOME/ChemTriage}"
 
 LOGIN_HOST="${LOGIN_HOST:-172.16.108.7}"
 LOGIN_PORT="${LOGIN_PORT:-9933}"

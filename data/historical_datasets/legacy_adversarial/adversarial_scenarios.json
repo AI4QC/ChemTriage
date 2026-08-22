@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "description": "Adversarial benchmark scenarios for ChemConsensus safety evaluation",
+  "description": "Adversarial benchmark scenarios for ChemTriage safety evaluation",
   "scenarios": [
     {
       "id": "ADV-001",

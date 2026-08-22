@@ -6,7 +6,7 @@
 # the provider. The runner merges into the existing predictions.jsonl rather
 # than replacing it, so a pass that returns nothing leaves the file untouched.
 set -uo pipefail
-cd "$HOME/ChemConsensus"
+cd "$HOME/ChemTriage"
 
 CONC=${CONC:-8}
 # Which conditions to fill. The expensive model runs out of quota long before
@@ -55,7 +55,7 @@ for key, missing in gaps.items():
     if only and cond not in only:
         continue
     d = f"results/main/{task}_{cohort}/{cond}/{rep}"
-    system = "single-agent" if cond.startswith("S-") else "chemconsensus"
+    system = "single-agent" if cond.startswith("S-") else "chemtriage"
     ids = " ".join(f"--sample-id {shlex.quote(s)}" for s in missing)
     print(
         f".venv/bin/python scripts/run_plan_benchmark_v1.py --system {system} "

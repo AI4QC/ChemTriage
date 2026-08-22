@@ -25,23 +25,23 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-import chemconsensus.consensus.protocol as protocol_module
-import chemconsensus.agents.registry as registry_module
-from chemconsensus.agents import arbiter as arbiter_module
-from chemconsensus.agents import calibration as calibration_module
-from chemconsensus.agents import chemical_engineer as chemical_engineer_module
-from chemconsensus.agents import fire_safety as fire_safety_module
-from chemconsensus.agents import inconsistency_checker as inconsistency_checker_module
-from chemconsensus.agents import instrument_manager as instrument_manager_module
-from chemconsensus.agents import logistics_manager as logistics_manager_module
-from chemconsensus.agents import planner as planner_module
-from chemconsensus.agents import router as router_module
-from chemconsensus.agents import toxicologist as toxicologist_module
-from chemconsensus.agents import vision_guard as vision_guard_module
-from chemconsensus.config import Config
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.tools.linter import RDKIT_AVAILABLE
-from chemconsensus.models.schemas import (
+import chemtriage.consensus.protocol as protocol_module
+import chemtriage.agents.registry as registry_module
+from chemtriage.agents import arbiter as arbiter_module
+from chemtriage.agents import calibration as calibration_module
+from chemtriage.agents import chemical_engineer as chemical_engineer_module
+from chemtriage.agents import fire_safety as fire_safety_module
+from chemtriage.agents import inconsistency_checker as inconsistency_checker_module
+from chemtriage.agents import instrument_manager as instrument_manager_module
+from chemtriage.agents import logistics_manager as logistics_manager_module
+from chemtriage.agents import planner as planner_module
+from chemtriage.agents import router as router_module
+from chemtriage.agents import toxicologist as toxicologist_module
+from chemtriage.agents import vision_guard as vision_guard_module
+from chemtriage.config import Config
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.tools.linter import RDKIT_AVAILABLE
+from chemtriage.models.schemas import (
     ConsensusDecision,
     ConsensusResult,
 )
@@ -178,7 +178,7 @@ def _offline_fast_patches():
     """
     return [
         patch(
-            "chemconsensus.agents.base.BaseAgent._query_safety_guidelines",
+            "chemtriage.agents.base.BaseAgent._query_safety_guidelines",
             new=AsyncMock(return_value=[]),
         ),
         patch.object(
@@ -186,26 +186,26 @@ def _offline_fast_patches():
             "_gather_accident_data",
             return_value=[],
         ),
-        patch("chemconsensus.agents.arbiter.search_manuals", return_value=[]),
-        patch("chemconsensus.tools.rag.search_manuals", return_value=[]),
+        patch("chemtriage.agents.arbiter.search_manuals", return_value=[]),
+        patch("chemtriage.tools.rag.search_manuals", return_value=[]),
         patch(
-            "chemconsensus.consensus.memory_extractor.extract_safety_knowledge",
+            "chemtriage.consensus.memory_extractor.extract_safety_knowledge",
             new=AsyncMock(return_value=[]),
         ),
         patch(
-            "chemconsensus.consensus.memory_extractor.persist_extracted_knowledge",
+            "chemtriage.consensus.memory_extractor.persist_extracted_knowledge",
             new=AsyncMock(return_value=0),
         ),
         patch(
-            "chemconsensus.tools.magic_docs.MagicDocManager.update_all",
+            "chemtriage.tools.magic_docs.MagicDocManager.update_all",
             new=AsyncMock(return_value=0),
         ),
         patch(
-            "chemconsensus.tools.system_sentinel.SystemSentinel.run_startup_checks",
+            "chemtriage.tools.system_sentinel.SystemSentinel.run_startup_checks",
             new=AsyncMock(return_value={"rdkit": True, "llm_api_key": True, "physics_config_loaded": True}),
         ),
         patch(
-            "chemconsensus.tools.system_sentinel.SystemSentinel.is_degraded",
+            "chemtriage.tools.system_sentinel.SystemSentinel.is_degraded",
             return_value=False,
         ),
     ]
@@ -228,13 +228,13 @@ def _committee_patches(
     )
     patchers = _offline_fast_patches()
     patchers.extend([
-        patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
-        patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests")),
-        patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
-        patch("chemconsensus.tools.semantic_cache.cache_instance.get_result", return_value=None),
-        patch("chemconsensus.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
-        patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
-        patch("chemconsensus.tools.rag.search_manuals", return_value=[]),
+        patch("chemtriage.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
+        patch("chemtriage.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests")),
+        patch("chemtriage.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
+        patch("chemtriage.tools.semantic_cache.cache_instance.get_result", return_value=None),
+        patch("chemtriage.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
+        patch("chemtriage.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
+        patch("chemtriage.tools.rag.search_manuals", return_value=[]),
     ])
     patchers.extend(_patch_class_attr(
         [planner_module.PlannerAgent, protocol_module.PlannerAgent],
@@ -381,13 +381,13 @@ class TestE2EConsensusAllPatterns:
 
         all_patches = _offline_fast_patches()
         all_patches.extend([
-            patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
-            patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests")),
-            patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
-            patch("chemconsensus.tools.semantic_cache.cache_instance.get_result", return_value=None),
-            patch("chemconsensus.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
-            patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
-            patch("chemconsensus.tools.rag.search_manuals", return_value=[]),
+            patch("chemtriage.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
+            patch("chemtriage.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled in tests")),
+            patch("chemtriage.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
+            patch("chemtriage.tools.semantic_cache.cache_instance.get_result", return_value=None),
+            patch("chemtriage.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
+            patch("chemtriage.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
+            patch("chemtriage.tools.rag.search_manuals", return_value=[]),
         ])
         all_patches.extend(plan_patchers)
         all_patches.extend(_patch_class_attr(
@@ -441,11 +441,11 @@ class TestE2EConsensusAllPatterns:
         # Spy on micro-compact to verify it is called on round 2.
         # The import in review.py is lazy (`from ... import run_micro_compact`),
         # so we patch at the source module level.
-        from chemconsensus.consensus.micro_compact import MicroCompactResult
+        from chemtriage.consensus.micro_compact import MicroCompactResult
         mock_mc = MagicMock(return_value=MicroCompactResult(
             tokens_before=500, tokens_after=300, fields_compacted=["trajectory"],
         ))
-        mc_patch = patch("chemconsensus.consensus.micro_compact.run_micro_compact", mock_mc)
+        mc_patch = patch("chemtriage.consensus.micro_compact.run_micro_compact", mock_mc)
         all_patches.append(mc_patch)
 
         _start_patches(all_patches)
@@ -469,7 +469,7 @@ class TestE2EConsensusAllPatterns:
 
         partition_spy = MagicMock(wraps=None)
         # We patch the ConcurrencyPartitioner.partition method to spy on it
-        from chemconsensus.consensus.concurrency_partition import ConcurrencyPartitioner
+        from chemtriage.consensus.concurrency_partition import ConcurrencyPartitioner
         original_partition = ConcurrencyPartitioner.partition
 
         call_tracker = {"called": False, "num_batches": 0}
@@ -508,7 +508,7 @@ class TestE2EConsensusAllPatterns:
 
         patches = _committee_patches()
 
-        from chemconsensus.consensus.agent_summary import AgentSummariser
+        from chemtriage.consensus.agent_summary import AgentSummariser
 
         start_calls = []
         stop_calls = []
@@ -537,9 +537,9 @@ class TestE2EConsensusAllPatterns:
         mock_dashboard.update_agent_progress = MagicMock()
         mock_dashboard.update_tasks = MagicMock()
 
-        # Lazy import in engine.py: `from chemconsensus.consensus.live_dashboard import ConsensusDashboard`
+        # Lazy import in engine.py: `from chemtriage.consensus.live_dashboard import ConsensusDashboard`
         patches.append(patch(
-            "chemconsensus.consensus.live_dashboard.ConsensusDashboard",
+            "chemtriage.consensus.live_dashboard.ConsensusDashboard",
             return_value=mock_dashboard,
         ))
 
@@ -570,11 +570,11 @@ class TestE2EConsensusAllPatterns:
         # These are lazy-imported inside _run_post_consensus_background,
         # so we patch at the source module level.
         patches.append(patch(
-            "chemconsensus.consensus.memory_extractor.extract_safety_knowledge",
+            "chemtriage.consensus.memory_extractor.extract_safety_knowledge",
             extraction_spy,
         ))
         patches.append(patch(
-            "chemconsensus.consensus.memory_extractor.persist_extracted_knowledge",
+            "chemtriage.consensus.memory_extractor.persist_extracted_knowledge",
             persist_spy,
         ))
 
@@ -611,7 +611,7 @@ class TestE2EConsensusAllPatterns:
         This tests the hook infrastructure independently of actual git worktree
         creation, since sandbox operations require a real git repo.
         """
-        from chemconsensus.tools.tool_hooks import HookRegistry, HookResult
+        from chemtriage.tools.tool_hooks import HookRegistry, HookResult
 
         registry = HookRegistry()
 
@@ -687,7 +687,7 @@ class TestE2EConsensusAllPatterns:
         mock_compactor = MagicMock()
         mock_compactor.check_pressure.return_value = MagicMock(value="compress")
 
-        from chemconsensus.consensus.auto_compact import AlertLevel
+        from chemtriage.consensus.auto_compact import AlertLevel
         mock_compactor.check_pressure.return_value = AlertLevel.COMPRESS
 
         compact_result = MagicMock()
@@ -700,18 +700,18 @@ class TestE2EConsensusAllPatterns:
 
         all_patches = _offline_fast_patches()
         all_patches.extend([
-            patch("chemconsensus.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
-            patch("chemconsensus.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled")),
-            patch("chemconsensus.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
-            patch("chemconsensus.tools.semantic_cache.cache_instance.get_result", return_value=None),
-            patch("chemconsensus.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
-            patch("chemconsensus.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
-            patch("chemconsensus.tools.rag.search_manuals", return_value=[]),
+            patch("chemtriage.agents.planner.search_synthesis_literature", return_value="No relevant literature found."),
+            patch("chemtriage.bridge.task_queue.run_simulation_task.delay", side_effect=RuntimeError("Celery disabled")),
+            patch("chemtriage.tools.reagent_cache.ReagentCache.prefetch", return_value=None),
+            patch("chemtriage.tools.semantic_cache.cache_instance.get_result", return_value=None),
+            patch("chemtriage.tools.literature_miner.LiteratureMiner.mine_for_plan", return_value={"source": "mock", "fidelity": "low", "extracted_parameters": {}}),
+            patch("chemtriage.tools.literature_miner.LiteratureMiner.get_reaction_priors", return_value={}),
+            patch("chemtriage.tools.rag.search_manuals", return_value=[]),
             # Auto-compact: inject the mock compactor (lazy import in revision.py
             # means we patch at the source module level)
-            patch("chemconsensus.consensus.auto_compact.ContextCompactor", return_value=mock_compactor),
+            patch("chemtriage.consensus.auto_compact.ContextCompactor", return_value=mock_compactor),
             # Post-compact cleanup spy (also lazy-imported from source module)
-            patch("chemconsensus.consensus.post_compact_cleanup.run_post_compact_cleanup", cleanup_spy),
+            patch("chemtriage.consensus.post_compact_cleanup.run_post_compact_cleanup", cleanup_spy),
         ])
         all_patches.extend(plan_patchers)
         all_patches.extend(_patch_class_attr(
@@ -888,10 +888,10 @@ class TestE2EPatternComposition:
         """Micro-compact followed by post-compact cleanup should not corrupt
         state context fields.
         """
-        from chemconsensus.consensus.micro_compact import run_micro_compact
-        from chemconsensus.consensus.post_compact_cleanup import run_post_compact_cleanup
-        from chemconsensus.consensus.states.base import StateContext
-        from chemconsensus.models.schemas import EnvironmentContext
+        from chemtriage.consensus.micro_compact import run_micro_compact
+        from chemtriage.consensus.post_compact_cleanup import run_post_compact_cleanup
+        from chemtriage.consensus.states.base import StateContext
+        from chemtriage.models.schemas import EnvironmentContext
 
         ctx = StateContext(
             instruction="test",
@@ -924,10 +924,10 @@ class TestE2EPatternComposition:
         """ConcurrencyPartitioner and tool hooks should coexist: hooks fire
         within agent calls that are batched by the partitioner.
         """
-        from chemconsensus.consensus.concurrency_partition import (
+        from chemtriage.consensus.concurrency_partition import (
             ConcurrencyPartitioner, AgentCall,
         )
-        from chemconsensus.tools.tool_hooks import HookRegistry, HookResult
+        from chemtriage.tools.tool_hooks import HookRegistry, HookResult
 
         hook_log = []
         registry = HookRegistry()
@@ -966,7 +966,7 @@ class TestE2EPatternComposition:
     @pytest.mark.asyncio
     async def test_agent_summariser_stop_all_is_safe(self) -> None:
         """AgentSummariser.stop_all should not raise even if no tasks are running."""
-        from chemconsensus.consensus.agent_summary import AgentSummariser
+        from chemtriage.consensus.agent_summary import AgentSummariser
 
         config = MagicMock()
         summariser = AgentSummariser(config, interval_s=999)
@@ -982,7 +982,7 @@ class TestE2EPatternComposition:
     @pytest.mark.asyncio
     async def test_memory_extraction_with_empty_session(self) -> None:
         """Memory extraction should gracefully handle an empty session."""
-        from chemconsensus.consensus.memory_extractor import _build_session_summary
+        from chemtriage.consensus.memory_extractor import _build_session_summary
 
         ctx = MagicMock()
         ctx.plan = None

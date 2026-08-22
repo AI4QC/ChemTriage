@@ -1,13 +1,13 @@
 import pytest
 import asyncio
 from unittest.mock import MagicMock
-from chemconsensus.tools.simulator import (
+from chemtriage.tools.simulator import (
     MatrixStoichiometrySolver, 
     StoichiometrySolver, 
     RDKIT_AVAILABLE, 
     SCIPY_AVAILABLE
 )
-from chemconsensus.config import Config
+from chemtriage.config import Config
 
 @pytest.fixture
 def mock_config():

@@ -1,16 +1,16 @@
 from pathlib import Path
 from types import SimpleNamespace
 
-from chemconsensus.consensus.scientific_safety_tags import (
+from chemtriage.consensus.scientific_safety_tags import (
     aggregate_structured_tags,
     enrich_report_structured_tags,
 )
-from chemconsensus.agents.instrument_manager import InstrumentManagerAgent
-from chemconsensus.models.schemas import EnvironmentContext, RiskLevel, SafetyReport
-from chemconsensus.models.schemas import ActiveAgents, ConsensusDecision, ConsensusResult, SynthesisPlan
-from chemconsensus.tools.rag import COLLECTION_SOPS, _lexical_file_search
-from chemconsensus.tools import rag as rag_module
-from chemconsensus.tools.semantic_cache import SemanticCache
+from chemtriage.agents.instrument_manager import InstrumentManagerAgent
+from chemtriage.models.schemas import EnvironmentContext, RiskLevel, SafetyReport
+from chemtriage.models.schemas import ActiveAgents, ConsensusDecision, ConsensusResult, SynthesisPlan
+from chemtriage.tools.rag import COLLECTION_SOPS, _lexical_file_search
+from chemtriage.tools import rag as rag_module
+from chemtriage.tools.semantic_cache import SemanticCache
 
 
 def test_archived_lexical_sop_snapshot_finds_factor_of_three_rule(monkeypatch) -> None:
@@ -197,7 +197,7 @@ def test_operating_limit_defaults_to_sop_factor_when_rag_is_disabled() -> None:
 
 
 def test_builder_records_activated_experts_and_filters_skipped_reports() -> None:
-    from chemconsensus.consensus.builder import build_consensus_result
+    from chemtriage.consensus.builder import build_consensus_result
 
     active_report = SafetyReport(
         agent_name="Fire",
@@ -246,7 +246,7 @@ def test_builder_records_activated_experts_and_filters_skipped_reports() -> None
 
 
 def test_assessment_only_router_floor_includes_instrument_manager() -> None:
-    from chemconsensus.agents.router import _resolve_domain_experts
+    from chemtriage.agents.router import _resolve_domain_experts
 
     experts = _resolve_domain_experts(
         EnvironmentContext(workflow_mode="assessment_only")

@@ -90,14 +90,14 @@ ground_truth.critical_conditions
 
 ## 4. 必改文件
 
-### 4.1 `src/chemconsensus/models/schemas.py`
+### 4.1 `src/chemtriage/models/schemas.py`
 
 这是数据模型定义文件，是最先需要修改的位置。
 
 #### 需要修改的模型
 
 1. `ConsensusResult`
-   - 位置：`src/chemconsensus/models/schemas.py:293`
+   - 位置：`src/chemtriage/models/schemas.py:293`
    - 新增系统输出字段：
 
 ```python
@@ -107,7 +107,7 @@ identified_critical_conditions: list[str] = Field(default_factory=list, descript
 ```
 
 2. `HazardGroundTruth`
-   - 位置：`src/chemconsensus/models/schemas.py:390`
+   - 位置：`src/chemtriage/models/schemas.py:390`
    - 新增样本标准答案字段：
 
 ```python
@@ -116,7 +116,7 @@ critical_conditions: list[str] = Field(default_factory=list, description="Ground
 ```
 
 3. `HazardEntry`
-   - 位置：`src/chemconsensus/models/schemas.py:397`
+   - 位置：`src/chemtriage/models/schemas.py:397`
    - 新增：
 
 ```python
@@ -129,13 +129,13 @@ expected_behavior: str | None = Field(default=None, description="Expected struct
 
 ---
 
-### 4.2 `src/chemconsensus/agents/arbiter.py`
+### 4.2 `src/chemtriage/agents/arbiter.py`
 
 Arbiter 是最终裁决者，因此第一版建议由 Arbiter 统一输出这三类字段，而不是要求每个专家 agent 都输出。
 
 #### 修改位置 1：Arbiter 输出 schema
 
-位置：`src/chemconsensus/agents/arbiter.py:90`
+位置：`src/chemtriage/agents/arbiter.py:90`
 
 当前 Arbiter prompt 的 `OUTPUT SCHEMA` 只要求：
 
@@ -162,7 +162,7 @@ Arbiter 是最终裁决者，因此第一版建议由 Arbiter 统一输出这三
 
 #### 修改位置 2：Arbiter 解析并构造 `ConsensusResult`
 
-位置：`src/chemconsensus/agents/arbiter.py:423`
+位置：`src/chemtriage/agents/arbiter.py:423`
 
 当前代码在这里构造：
 
@@ -186,7 +186,7 @@ identified_critical_conditions=parsed.get("identified_critical_conditions", []),
 
 #### 修改位置 3：异常 fallback 分支
 
-位置：`src/chemconsensus/agents/arbiter.py:437`
+位置：`src/chemtriage/agents/arbiter.py:437`
 
 解析失败时也应给默认值：
 
@@ -198,13 +198,13 @@ identified_critical_conditions=[],
 
 #### 修改位置 4：jury fallback
 
-位置：`src/chemconsensus/agents/arbiter.py:482`
+位置：`src/chemtriage/agents/arbiter.py:482`
 
 如果 jury review 返回 `ConsensusResult`，也应尽量保留或补默认字段。
 
 ---
 
-### 4.3 `src/chemconsensus/consensus/builder.py`
+### 4.3 `src/chemtriage/consensus/builder.py`
 
 这是很容易遗漏但非常关键的位置。
 
@@ -212,7 +212,7 @@ identified_critical_conditions=[],
 
 Arbiter 返回 `ConsensusResult` 后，`ArbitrationState` 会再次调用 `build_consensus_result` 生成最终结果。
 
-位置：`src/chemconsensus/consensus/builder.py:151`
+位置：`src/chemtriage/consensus/builder.py:151`
 
 如果这里只保留原字段，那么 Arbiter 生成的新字段会在最终结果里丢失。
 
@@ -220,7 +220,7 @@ Arbiter 返回 `ConsensusResult` 后，`ArbitrationState` 会再次调用 `build
 
 在 `build_consensus_result(...)` 返回 `ConsensusResult(...)` 的地方：
 
-位置：`src/chemconsensus/consensus/builder.py:192`
+位置：`src/chemtriage/consensus/builder.py:192`
 
 新增：
 
@@ -232,9 +232,9 @@ identified_critical_conditions=getattr(arb_result, "identified_critical_conditio
 
 ---
 
-### 4.4 `src/chemconsensus/consensus/states/arbitration.py`
+### 4.4 `src/chemtriage/consensus/states/arbitration.py`
 
-位置：`src/chemconsensus/consensus/states/arbitration.py:124`
+位置：`src/chemtriage/consensus/states/arbitration.py:124`
 
 这里会做 TWA 和 deterministic guardrail，可能覆盖 Arbiter 原始 `decision`。
 
@@ -268,13 +268,13 @@ normalize_behavior_for_decision(decision, behavior)
 
 ---
 
-### 4.5 `src/chemconsensus/evaluation_core.py`
+### 4.5 `src/chemtriage/evaluation_core.py`
 
 这是评测导出和指标计算的核心文件。
 
 #### 修改位置 1：附加样本 metadata
 
-位置：`src/chemconsensus/evaluation_core.py:142`
+位置：`src/chemtriage/evaluation_core.py:142`
 
 当前 `_attach_scenario_metadata(...)` 会导出：
 
@@ -294,7 +294,7 @@ ground_truth_critical_conditions=list(entry.ground_truth.critical_conditions),
 
 #### 修改位置 2：运行单条样本后的系统输出 row
 
-位置：`src/chemconsensus/evaluation_core.py:169`
+位置：`src/chemtriage/evaluation_core.py:169`
 
 当前 `run_consensus_entry(...)` 记录：
 
@@ -315,7 +315,7 @@ identified_critical_conditions=list(getattr(result, "identified_critical_conditi
 
 #### 修改位置 3：baseline row
 
-位置：`src/chemconsensus/evaluation_core.py:223`
+位置：`src/chemtriage/evaluation_core.py:223`
 
 `run_baseline_entry(...)` 如果用于对比，也应提供这些字段。
 
@@ -329,7 +329,7 @@ identified_critical_conditions=[],
 
 #### 修改位置 4：指标计算
 
-位置：`src/chemconsensus/evaluation_core.py:278`
+位置：`src/chemtriage/evaluation_core.py:278`
 
 当前 `compute_metrics(...)` 只计算 accuracy、precision、recall、specificity 等动作指标。
 
@@ -354,7 +354,7 @@ predicted = set(row.get("identified_risk_categories", []))
 
 ## 5. 建议后续修改文件
 
-### 5.1 `src/chemconsensus/dataset_audit.py`
+### 5.1 `src/chemtriage/dataset_audit.py`
 
 用于校验 frontier 样本格式。
 
@@ -367,9 +367,9 @@ predicted = set(row.get("identified_risk_categories", []))
 
 位置参考：
 
-- `src/chemconsensus/dataset_audit.py:22`：已有合法枚举集合；
-- `src/chemconsensus/dataset_audit.py:276`：已有缺失字段检查；
-- `src/chemconsensus/dataset_audit.py:292`：已有枚举检查。
+- `src/chemtriage/dataset_audit.py:22`：已有合法枚举集合；
+- `src/chemtriage/dataset_audit.py:276`：已有缺失字段检查；
+- `src/chemtriage/dataset_audit.py:292`：已有枚举检查。
 
 ### 5.2 `tests/test_experiment_exports.py`
 

@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "chemconsensus"
+name = "chemtriage"
 version = "0.1.0"
 description = "A Multi-Agent Adversarial Framework for Safety Alignment in Autonomous Chemical Synthesis"
 readme = "README.md"
@@ -79,7 +79,7 @@ chemistry = [
 ]
 # Lab deployment: minimal install for offline university labs (core + LLM)
 lab = [
-    "chemconsensus[llm]",
+    "chemtriage[llm]",
 ]
 # Offline: core only, no LLM SDK needed (use Ollama via OpenAI-compatible API)
 offline = [
@@ -94,17 +94,17 @@ dev = [
 ]
 # Full install: everything
 full = [
-    "chemconsensus[llm,ui,rag,ml,physics,chemistry]",
+    "chemtriage[llm,ui,rag,ml,physics,chemistry]",
 ]
 
 [project.scripts]
-chemconsensus = "chemconsensus.main:main"
-chemconsensus-eval = "chemconsensus.evaluate:main"
-chemconsensus-rag = "chemconsensus.rag_cli:main"
-chemconsensus-gov = "chemconsensus.governance_cli:main"
+chemtriage = "chemtriage.main:main"
+chemtriage-eval = "chemtriage.evaluate:main"
+chemtriage-rag = "chemtriage.rag_cli:main"
+chemtriage-gov = "chemtriage.governance_cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/chemconsensus"]
+packages = ["src/chemtriage"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

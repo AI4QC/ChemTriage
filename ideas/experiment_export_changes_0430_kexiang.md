@@ -6,10 +6,10 @@
 
 ### 1. 代码文件
 
-- `src/chemconsensus/models/schemas.py`
-- `src/chemconsensus/evaluation_core.py`
-- `src/chemconsensus/experiment_runners.py`
-- `src/chemconsensus/experiments.py`
+- `src/chemtriage/models/schemas.py`
+- `src/chemtriage/evaluation_core.py`
+- `src/chemtriage/experiment_runners.py`
+- `src/chemtriage/experiments.py`
 
 ### 2. 测试文件
 
@@ -19,7 +19,7 @@
 
 ### 1. `HazardEntry` 保留场景扩展元数据
 
-在 `src/chemconsensus/models/schemas.py` 中，为 `HazardEntry` 增加并保留了以下字段：
+在 `src/chemtriage/models/schemas.py` 中，为 `HazardEntry` 增加并保留了以下字段：
 
 - `mother_id`
 - `bucket`
@@ -43,7 +43,7 @@
 
 ### 2. `load_entries()` 正式适配 `data/historical_datasets/legacy_500/scenarios/`
 
-在 `src/chemconsensus/evaluation_core.py` 中完成：
+在 `src/chemtriage/evaluation_core.py` 中完成：
 
 - 默认数据目录切换到 `data/historical_datasets/legacy_500/scenarios`
 - 支持 5 个场景桶的分桶加载：
@@ -60,7 +60,7 @@
 
 ### 3. 每条结果自动附带场景元数据
 
-在 `src/chemconsensus/evaluation_core.py` 中新增场景元数据挂接逻辑，并接入：
+在 `src/chemtriage/evaluation_core.py` 中新增场景元数据挂接逻辑，并接入：
 
 - `run_consensus_entry()`
 - `run_baseline_entry()`
@@ -88,7 +88,7 @@
 
 ### 4. 增加 `failure_analysis` 预留结构
 
-在 `src/chemconsensus/evaluation_core.py` 和 `src/chemconsensus/experiment_runners.py` 中增加了 `failure_analysis` 字段。
+在 `src/chemtriage/evaluation_core.py` 和 `src/chemtriage/experiment_runners.py` 中增加了 `failure_analysis` 字段。
 
 当前支持自动识别的类型包括：
 
@@ -116,7 +116,7 @@
 
 ### 5. 增加分层指标
 
-在 `src/chemconsensus/evaluation_core.py`、`src/chemconsensus/experiment_runners.py`、`src/chemconsensus/experiments.py` 中增加了分层统计逻辑。
+在 `src/chemtriage/evaluation_core.py`、`src/chemtriage/experiment_runners.py`、`src/chemtriage/experiments.py` 中增加了分层统计逻辑。
 
 当前支持三类分层：
 
@@ -153,7 +153,7 @@
 
 ### 6. 增加 `manifest.json`
 
-在 `src/chemconsensus/experiments.py` 中新增 `manifest` 自动导出。
+在 `src/chemtriage/experiments.py` 中新增 `manifest` 自动导出。
 
 每次运行 `run_all_experiments()` 时，输出目录都会自动生成：
 
@@ -203,7 +203,7 @@
 
 ### 7. 增加失败案例自动导出
 
-在 `src/chemconsensus/experiments.py` 中新增失败案例筛选与导出逻辑。
+在 `src/chemtriage/experiments.py` 中新增失败案例筛选与导出逻辑。
 
 当前会自动导出的案例类型包括：
 
@@ -259,7 +259,7 @@
 
 ### 8. `self_consistency` 结果补齐元数据
 
-在 `src/chemconsensus/experiment_runners.py` 中补齐了 `self_consistency` 聚合结果的元数据字段和 `failure_analysis` 字段。
+在 `src/chemtriage/experiment_runners.py` 中补齐了 `self_consistency` 聚合结果的元数据字段和 `failure_analysis` 字段。
 
 作用：
 

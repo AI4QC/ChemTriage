@@ -2631,7 +2631,7 @@ def _default_claim_path() -> Path:
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Validate ChemConsensus hard-pilot-60 v2 authoring data."
+        description="Validate ChemTriage hard-pilot-60 v2 authoring data."
     )
     parser.add_argument("--mothers", nargs="+", type=Path, required=True)
     parser.add_argument(

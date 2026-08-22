@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: chemconsensus
+      POSTGRES_DB: chemtriage
     ports:
       - "5432:5432"
     volumes:
@@ -15,20 +15,20 @@ services:
       - "6379:6379"
     volumes:
       - redis_data:/data
-  chemconsensus:
+  chemtriage:
     build: .
     env_file: .env
     volumes:
       - ./results:/app/results
       - ./data:/app/data
-    entrypoint: ["python", "-m", "chemconsensus.main"]
+    entrypoint: ["python", "-m", "chemtriage.main"]
     command: ["--help"]
 
   evaluate-demo:
     build: .
     volumes:
       - ./results:/app/results
-    entrypoint: ["python", "-m", "chemconsensus.evaluate"]
+    entrypoint: ["python", "-m", "chemtriage.evaluate"]
     command: ["--demo", "--baseline", "--output-json", "/app/results/demo_eval.json"]
 
   evaluate-live:
@@ -36,7 +36,7 @@ services:
     env_file: .env
     volumes:
       - ./results:/app/results
-    entrypoint: ["python", "-m", "chemconsensus.evaluate"]
+    entrypoint: ["python", "-m", "chemtriage.evaluate"]
     command: ["--live", "--baseline", "--output-json", "/app/results/live_eval.json"]
 
   streamlit:

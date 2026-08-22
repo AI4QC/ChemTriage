@@ -36,7 +36,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    from chemconsensus.tools.commercial_db import CommercialReagentDB
+    from chemtriage.tools.commercial_db import CommercialReagentDB
 
     db = CommercialReagentDB(data_root=args.data_root)
     stats = db.summary_stats()

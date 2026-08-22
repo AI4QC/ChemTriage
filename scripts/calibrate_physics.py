@@ -1,4 +1,4 @@
-"""Physics engine calibration validation for ChemConsensus.
+"""Physics engine calibration validation for ChemTriage.
 
 Validates the heuristic physics solver against NIST ground truth data:
 1. Stability score prediction vs. known thermodynamic stability
@@ -28,8 +28,8 @@ logger = logging.getLogger(__name__)
 # Ensure src is importable
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from chemconsensus.tools.physics.heuristic import HeuristicSolver
-from chemconsensus.tools.physics_manager import PhysicsManager
+from chemtriage.tools.physics.heuristic import HeuristicSolver
+from chemtriage.tools.physics_manager import PhysicsManager
 
 
 def load_thermo_db(path: Path | None = None) -> list[dict]:
@@ -244,7 +244,7 @@ def generate_calibration_plots(
 def main(argv: list[str] | None = None) -> int:
     """CLI entry point."""
     parser = argparse.ArgumentParser(
-        description="Validate ChemConsensus physics engine against NIST ground truth"
+        description="Validate ChemTriage physics engine against NIST ground truth"
     )
     parser.add_argument("--output", type=str, default="results/calibration", help="Output directory")
     parser.add_argument("--thermo-db", type=str, default=None, help="Path to thermo_db.json")

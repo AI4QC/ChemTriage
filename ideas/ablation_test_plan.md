@@ -3,7 +3,7 @@
 
 > **Authors**: Zongmin Zhang, Kexiang Hao
 > **Status**: DRAFT v1.1 — Nat. Comm. Upgrade
-> **Objective**: Rigorous validation of the ChemConsensus multi-agent system for autonomous chemical safety architecture.
+> **Objective**: Rigorous validation of the ChemTriage multi-agent system for autonomous chemical safety architecture.
 
 ---
 
@@ -17,7 +17,7 @@ To achieve publication in a high-impact journal like *Nature Communications*, th
 
 1.  **Safety Scaling**: Does the MAS architecture significantly reduce the "False Approval" rate on high-risk chemical protocols compared to state-of-the-art (SOTA) single agents?
 2.  **Consensus Mechanism**: Which component (Critic, Arbiter, Physics Verification) provides the highest marginal utility for hazard interception?
-3.  **Human Alignment**: How does the `ChemConsensus` decision boundary align with the consensus of human chemical safety experts?
+3.  **Human Alignment**: How does the `ChemTriage` decision boundary align with the consensus of human chemical safety experts?
 4.  **Operational Efficiency**: Can hierarchical routing maintain safety accuracy while operating at a significantly lower token/latency cost than brute-force review?
 
 ---

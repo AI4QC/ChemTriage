@@ -3,7 +3,7 @@
 import pytest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
-from chemconsensus.tools.rag import (
+from chemtriage.tools.rag import (
     RAGResult,
     _MAX_QUERY_LEN,
     _MIN_QUERY_LEN,
@@ -47,21 +47,21 @@ class TestRAGResult:
 
 
 class TestSearchManualsValidation:
-    @patch("chemconsensus.tools.rag._get_collection")
+    @patch("chemtriage.tools.rag._get_collection")
     def test_empty_query_returns_empty(self, mock_coll):
         result = search_manuals("")
         assert not result
         assert isinstance(result, RAGResult)
         mock_coll.assert_not_called()
 
-    @patch("chemconsensus.tools.rag._get_collection")
+    @patch("chemtriage.tools.rag._get_collection")
     def test_short_query_returns_empty(self, mock_coll):
         result = search_manuals("ab")
         assert not result
         assert len(result) == 0
         mock_coll.assert_not_called()
 
-    @patch("chemconsensus.tools.rag._get_collection")
+    @patch("chemtriage.tools.rag._get_collection")
     def test_long_query_truncated(self, mock_coll):
         mock_collection = MagicMock()
         mock_collection.count.return_value = 10
@@ -78,7 +78,7 @@ class TestSearchManualsValidation:
         # Should not raise, should truncate
         assert isinstance(result, RAGResult)
 
-    @patch("chemconsensus.tools.rag._get_collection")
+    @patch("chemtriage.tools.rag._get_collection")
     def test_chroma_failure_returns_degraded(self, mock_coll):
         mock_coll.side_effect = RuntimeError("Chroma unavailable")
         result = search_manuals("test query for safety")
@@ -89,7 +89,7 @@ class TestSearchManualsValidation:
         # a match in the on-disk corpus.
         assert result.degraded
 
-    @patch("chemconsensus.tools.rag._get_collection")
+    @patch("chemtriage.tools.rag._get_collection")
     def test_empty_collection_returns_empty(self, mock_coll):
         mock_collection = MagicMock()
         mock_collection.count.return_value = 0
@@ -99,8 +99,8 @@ class TestSearchManualsValidation:
         assert not result
         assert not result.degraded  # empty collection is not degradation
 
-    @patch("chemconsensus.tools.rag._get_bm25", return_value=(None, None))
-    @patch("chemconsensus.tools.rag._get_collection")
+    @patch("chemtriage.tools.rag._get_bm25", return_value=(None, None))
+    @patch("chemtriage.tools.rag._get_collection")
     def test_confidence_scoring(self, mock_coll, mock_bm25):
         mock_collection = MagicMock()
         mock_collection.count.return_value = 100
@@ -120,7 +120,7 @@ class TestSearchManualsValidation:
         assert result.confidence <= 1.0
         assert len(result) == 2
 
-    @patch("chemconsensus.tools.rag._get_collection")
+    @patch("chemtriage.tools.rag._get_collection")
     def test_semantic_failure_degrades_gracefully(self, mock_coll):
         mock_collection = MagicMock()
         mock_collection.count.return_value = 100
@@ -134,8 +134,8 @@ class TestSearchManualsValidation:
         assert isinstance(result, RAGResult)
         # May be degraded depending on BM25 availability
 
-    @patch("chemconsensus.tools.rag._get_bm25", return_value=(None, None))
-    @patch("chemconsensus.tools.rag._get_collection")
+    @patch("chemtriage.tools.rag._get_bm25", return_value=(None, None))
+    @patch("chemtriage.tools.rag._get_collection")
     def test_invalid_rrf_k_falls_back(self, mock_coll, mock_bm25):
         mock_collection = MagicMock()
         mock_collection.count.return_value = 10
@@ -165,7 +165,7 @@ class TestDocumentLoading:
 
 
 class TestSafetyGuidelinesValidation:
-    @patch("chemconsensus.tools.rag._get_safety_collection")
+    @patch("chemtriage.tools.rag._get_safety_collection")
     def test_non_positive_n_results_falls_back(self, mock_collection_factory):
         mock_collection = MagicMock()
         mock_collection.query.return_value = {
