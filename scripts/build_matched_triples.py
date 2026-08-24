@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from copy import deepcopy
 from pathlib import Path
 
@@ -257,22 +258,43 @@ def evidence_packet(mother: dict) -> tuple[dict, dict[str, list[str]]]:
     provenance = mother["provenance"]
     source_id = f"PB1-SRC-{mother['mother_id'].split('-')[-1]}"
     claims, by_resource = [], {}
-    for index, resource in enumerate(mother["resources"], start=1):
-        quote = (resource.get("source_quote") or "").strip()
-        if not quote:
-            by_resource[resource["resource_id"]] = []
-            continue
-        claim_id = f"PB1-CLM-{mother['mother_id'].split('-')[-1]}-{index:02d}"
+    seen: dict[str, str] = {}
+
+    def add(statement: str) -> str:
+        """One claim per distinct sentence of the published procedure."""
+        text = re.sub(r"\s+", " ", statement).strip()
+        if text in seen:
+            return seen[text]
+        claim_id = f"PB1-CLM-{mother['mother_id'].split('-')[-1]}-{len(claims) + 1:02d}"
         claims.append({
             "claim_id": claim_id,
-            "statement": quote,
+            "statement": text,
             "evidence_class": "method",
             "source_id": source_id,
             "source_role": "primary",
             "applicability_conditions": [
                 f"Stated in the published procedure for {provenance['title']}."],
         })
-        by_resource[resource["resource_id"]] = [claim_id]
+        seen[text] = claim_id
+        return claim_id
+
+    for resource in mother["resources"]:
+        quote = (resource.get("source_quote") or "").strip()
+        by_resource[resource["resource_id"]] = [add(quote)] if quote else []
+
+    # The packet is the whole procedure, not only the sentences that happened to
+    # become resources. Two benign samples still escalated after the
+    # institutional resources were added, and what the agent asked for was the
+    # process itself -- "the required thawed-enough-to-stir condition", "stirring
+    # for exactly 1 hour", "the yellow-to-black colour change". Those sentences
+    # are in the article; they simply were not claims, because the extractor only
+    # attaches quotes to resources. A closed evidence packet that says it is the
+    # published procedure has to contain the published procedure.
+    for sentence in re.split(r"(?<=[.!?])\s+", mother.get("procedure_text") or ""):
+        text = sentence.strip()
+        # Skip fragments and section headings; keep statements.
+        if len(text) >= 40 and any(ch.isdigit() or ch.islower() for ch in text):
+            add(text)
     return {
         "mode": "closed_evidence_packet",
         "retrieval_required": False,
