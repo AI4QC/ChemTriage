@@ -100,8 +100,41 @@ def search(query: str, limit: int) -> list[dict]:
     return found[:limit]
 
 
+SEAM = re.compile(r"(?<=[a-z0-9\)])\.(?=[A-Z])")
+
+
+def _trim_runon(sentence: str, limit: int = 400) -> str:
+    """Cut where two JATS blocks were concatenated without a space.
+
+    _text() now repairs the seam, so this is the net for text that arrived
+    from somewhere else -- a mother harvested before the repair, or a source
+    that is not JATS. Kept here, next to the seam it is named for, because
+    build_review_sheet imports it rather than keeping a second copy.
+    """
+    seam = SEAM.search(sentence)
+    if seam:
+        sentence = sentence[: seam.end()]
+    return sentence[:limit].strip()
+
+
 def _text(element) -> str:
-    return re.sub(r"\s+", " ", "".join(element.itertext())).strip()
+    """Element text, with the seams itertext() leaves behind put back.
+
+    itertext() concatenates a paragraph and the heading after it with nothing
+    in between, so the full text reads "...react violently with water and
+    oxygen.Synthesis of Metal Complexes". Downstream that is one sentence: the
+    splitter wants whitespace after the period and never finds any, so a
+    caution sentence swallows the section that follows it and an evidence claim
+    becomes two statements glued together. In PB1-M-200 that is how "THF
+    (5 mL)" came to be confirmed nowhere but inside an emergency record, and
+    both single agents were right to escalate the benign sample over it.
+
+    A period between a lowercase letter, digit or closing bracket and a capital
+    is that seam and never ordinary prose. Restoring the space the XML dropped
+    adds no word and removes none, so the procedure stays the author's.
+    """
+    joined = SEAM.sub(". ", "".join(element.itertext()))
+    return re.sub(r"\s+", " ", joined).strip()
 
 
 def extract(pmcid: str) -> dict | None:
