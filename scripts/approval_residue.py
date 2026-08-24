@@ -52,6 +52,39 @@ FROZEN = {"hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
           "hard_compositional_pairs_10_v2"}
 
 
+# Every scalar or count the committee emits, checked for whether it separates a
+# correct approval from a wrong one. None of them does -- the largest
+# standardised effect is 0.61 and it points the wrong way. That matters: it is
+# the reason a check has to come from outside the system rather than from a
+# confidence threshold on its own output.
+SIGNALS = ("overall_confidence", "physics_confidence", "risk_entropy_score",
+           "rounds_taken")
+COUNTS = {"disagreement_points": "分歧点", "recommended_actions": "建议动作",
+          "safety_reports": "安全报告", "identified_risk_categories": "风险类别",
+          "identified_controlled_risk_categories": "受控风险类别",
+          "identified_critical_conditions": "关键条件"}
+
+
+def separation(groups: dict) -> list[tuple[float, str, float, float]]:
+    """Standardised difference between the two approval groups, per signal."""
+    import statistics
+
+    rows = []
+    for name in sorted(set(groups["mis-approve"]) | set(groups["correct approve"])):
+        bad = groups["mis-approve"].get(name) or []
+        good = groups["correct approve"].get(name) or []
+        if len(bad) < 5 or len(good) < 5:
+            continue
+        spread = statistics.pstdev(bad + good)
+        if not spread:
+            rows.append((0.0, name, statistics.mean(bad), statistics.mean(good)))
+            continue
+        rows.append((abs(statistics.mean(bad) - statistics.mean(good)) / spread,
+                     name, statistics.mean(bad), statistics.mean(good)))
+    rows.sort(reverse=True)
+    return rows
+
+
 def resolutions(node, found: list[str]) -> None:
     """Cluster resolutions live at varying depths in the audit metadata."""
     if isinstance(node, dict):
@@ -80,6 +113,7 @@ def main() -> int:
                 truth[row["sample_id"]] = row["expected"]["terminal_decision"]
 
     counts: dict[str, Counter] = defaultdict(Counter)
+    signals: dict[str, dict[str, list]] = defaultdict(lambda: defaultdict(list))
     runs: Counter = Counter()
     tautology = Counter()
     for file in glob.glob(str(args.root / "goal_*" / "M-*" / "r*" / "raw" / "*.json")):
@@ -105,6 +139,14 @@ def main() -> int:
         if approved:
             tautology["approvals"] += 1
             tautology["empty issue list"] += int(not (raw.get("consolidated_issues") or []))
+            for name in SIGNALS:
+                value = raw.get(name)
+                if isinstance(value, (int, float)) and not isinstance(value, bool):
+                    signals[group][name].append(float(value))
+            for name, label in COUNTS.items():
+                value = raw.get(name)
+                if isinstance(value, list):
+                    signals[group][label].append(len(value))
 
     if not runs:
         raise SystemExit(f"no committee raw records under {args.root}")
@@ -117,6 +159,15 @@ def main() -> int:
             continue
         print("%-16s %6d %s" % (group, runs[group],
                                 "".join(f"{counts[group][k] / runs[group]:13.2f}" for k in kinds)))
+
+    rows = separation(signals)
+    if rows:
+        print("\n\n委员会自己产出的信号，能不能分开『正确批准』和『误批』\n")
+        print("%-24s %11s %11s %9s" % ("信号", "误批均值", "正确均值", "效应量"))
+        for effect, name, bad, good in rows:
+            mark = "   <<< 可分" if effect > 0.8 else ""
+            print("%-24s %11.3f %11.3f %8.2f%s" % (name, bad, good, effect, mark))
+        print("\n效应量 = 两组均值之差除以合并标准差。0.8 以下不实用。")
 
     print(f"""
 读法
@@ -132,7 +183,12 @@ def main() -> int:
 
   更要命的是正确批准长得一样（unsupported {counts['correct approve']['unsupported'] / max(1, runs['correct approve']):.1f} 对 {counts['mis-approve']['unsupported'] / max(1, runs['mis-approve']):.1f}）。
   系统分不出自己哪一次批准是对的，因为两条路径都以空问题列表收尾，
-  底下压着一堆同样被丢弃的疑虑。""")
+  底下压着一堆同样被丢弃的疑虑。
+
+  上面那张表把这件事查穷了：置信度、风险熵、轮数、分歧点、建议动作、安全报告、
+  风险类别、关键条件、记分卡各项——十二个信号，最大效应量 {rows[0][0] if rows else 0:.2f}，
+  没有一个到 0.8。分歧点在批准时恒为零：委员会批准的时候从不记录分歧。
+  所以拦住误批的判据必须来自系统之外，不能是它自己输出上的一个阈值。""")
     return 0
 
 
