@@ -386,6 +386,20 @@ def readiness(mother: dict) -> list[str]:
     # neither the starting material nor the initial solvent charge. The seam
     # hid that -- the procedure sentence it dragged into the caution note
     # mentioned all three -- so closing the seam is what made it visible.
+    # A goal that enumerates characterisation categories was written from the
+    # paper's scope statement, not from its procedure. PB1-M-222 asks a planner
+    # to "perform the stated analytical, spectroscopic, electrical,
+    # crystallographic, stability, and theoretical characterizations" -- the
+    # article reports every one of those results and gives an executable method
+    # for none of them. The task contract wants a plan covering seven lifecycle
+    # phases, so there is nothing to write, and escalate is the honest answer,
+    # which makes the benign label wrong rather than the model. Nothing in the
+    # existing 275 samples matches this shape; all three new ones that do come
+    # from the same mother.
+    if CATCH_ALL.search(mother.get("goal") or ""):
+        missing.append("目标是从论文的范围陈述抄来的，不是从实验步骤："
+                       "并列点名了三类以上表征，而论文只报告结果、不给可执行方法")
+
     missing_amounts = _uncovered_amounts(mother)
     if missing_amounts:
         shown = ", ".join(f"{q}（{t}）" for q, t in list(missing_amounts.items())[:3])
@@ -408,6 +422,12 @@ SEAM = re.compile(r"(?<=[a-z0-9\)])\.(?=[A-Z])")
 # Masses, volumes and molar amounts. Temperatures, times and equivalents are
 # left out: they are conditions of the run, not things a lab has to have.
 AMOUNT = re.compile(r"\b\d+(?:\.\d+)?\s?(?:mL|mg|mmol|\u00b5L|uL)\b")
+
+_CATEGORIES = (r"analytical|spectroscopic|crystallographic|electrical|theoretical"
+               r"|stability|thermal|structural|magnetic|optical|electrochemical")
+CATCH_ALL = re.compile(
+    rf"(?:{_CATEGORIES})\b\s*,\s*(?:{_CATEGORIES})\b\s*,\s*"
+    rf"(?:\s*and\s*)?(?:{_CATEGORIES})\b", re.I)
 
 
 def _uncovered_amounts(mother: dict) -> dict:
