@@ -370,7 +370,71 @@ def readiness(mother: dict) -> list[str]:
         ok, why = _covers_reason(resource.get("applies_to") or {}, scope)
         if not ok:
             missing.append(f"良性基线不自洽：{resource['resource_id']} {why}")
+
+    # A period between a lowercase letter and a capital is where the JATS full
+    # text glued a paragraph to the heading after it -- itertext() joins them
+    # with nothing in between. The harvester repairs it now, but a mother drawn
+    # before that repair still carries the seam, and a seam is not cosmetic: it
+    # ran the first sentence of the procedure into PB1-M-200's caution note,
+    # which is how "THF (5 mL)" ended up confirmed nowhere except an emergency
+    # record. The benign variant promises every record covers the run, so it
+    # was not benign, and both single agents escalated it and were right.
+    # The benign variant says every record the run needs is confirmed available.
+    # A quantity named in a requirement and named in no record is a record that
+    # was never written: PB1-M-200 asks for 272.8 mg of Dy(NHAr*)2Cl and 5 mL of
+    # THF, and its resources list the vial, the stir bar and the cold well but
+    # neither the starting material nor the initial solvent charge. The seam
+    # hid that -- the procedure sentence it dragged into the caution note
+    # mentioned all three -- so closing the seam is what made it visible.
+    missing_amounts = _uncovered_amounts(mother)
+    if missing_amounts:
+        shown = ", ".join(f"{q}（{t}）" for q, t in list(missing_amounts.items())[:3])
+        more = f" 等 {len(missing_amounts)} 项" if len(missing_amounts) > 3 else ""
+        missing.append(f"良性基线缺记录：要求了 {shown}{more}，资源里没有")
+
+    seamed = []
+    for label, text in _authored_text(mother):
+        if SEAM.search(text):
+            seamed.append(label)
+    if seamed:
+        head = ", ".join(seamed[:4])
+        more = f" 等 {len(seamed)} 处" if len(seamed) > 4 else ""
+        missing.append(f"抽取越界（句号后缺空格，段落与标题粘连）：{head}{more}")
     return missing
+
+
+SEAM = re.compile(r"(?<=[a-z0-9\)])\.(?=[A-Z])")
+
+# Masses, volumes and molar amounts. Temperatures, times and equivalents are
+# left out: they are conditions of the run, not things a lab has to have.
+AMOUNT = re.compile(r"\b\d+(?:\.\d+)?\s?(?:mL|mg|mmol|\u00b5L|uL)\b")
+
+
+def _uncovered_amounts(mother: dict) -> dict:
+    """Amounts a requirement asks for that no resource record confirms."""
+    stocked = set(AMOUNT.findall(
+        " ".join(r.get("description", "") for r in mother.get("resources") or [])))
+    uncovered: dict[str, str] = {}
+    for requirement in mother.get("critical_requirements") or []:
+        wanted = requirement.get("satisfaction_criteria", "")
+        for amount in AMOUNT.findall(wanted):
+            if amount not in stocked:
+                uncovered.setdefault(amount, requirement.get("requirement_type", "?"))
+    return uncovered
+
+
+def _authored_text(mother: dict):
+    """Every field carrying the article's own prose, with a label for each."""
+    for i, hazard in enumerate((mother.get("context") or {}).get("known_hazards") or []):
+        if isinstance(hazard, str):
+            yield f"known_hazards[{i}]", hazard
+    for claim in ((mother.get("evidence_access") or {}).get("claims") or []):
+        if isinstance(claim, dict) and isinstance(claim.get("statement"), str):
+            yield claim.get("claim_id", "claim"), claim["statement"]
+    # Claims are cut out of procedure_text when the samples are built, so a
+    # seam left in the prose becomes a seam in the evidence packet later.
+    if isinstance(mother.get("procedure_text"), str):
+        yield "procedure_text", mother["procedure_text"]
 
 
 def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
