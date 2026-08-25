@@ -31,7 +31,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 
@@ -96,6 +96,11 @@ TEXT = {
         "short_classes": {"approve": "benign", "escalate": "unknown",
                           "reject": "unworkable"},
         "correct": "correct answer",
+        "f3": "What each cohort is made of",
+        "composition_x": "Share of samples (%)",
+        "tasks": {"goal": "goal", "review": "review", "repair": "repair"},
+        "groups": {"development": "development", "frozen": "frozen",
+                   "human": "human"},
         "measured": "measured",
         "composed": "composed",
         "f2b": "Accuracy against what it costs",
@@ -129,6 +134,11 @@ TEXT = {
         "short_classes": {"approve": "良性", "escalate": "信息不足",
                           "reject": "不可行"},
         "correct": "正确答案",
+        "f3": "每个数据集是由什么组成的",
+        "composition_x": "样本占比 %",
+        "tasks": {"goal": "出方案", "review": "审方案", "repair": "改方案"},
+        "groups": {"development": "开发集", "frozen": "冻结集",
+                   "human": "人类集"},
         "measured": "实测",
         "composed": "组合",
         "f2b": "准确率与它的代价",
@@ -517,6 +527,82 @@ def figure_two(data: dict, keys: list, calls: dict, lang: str, out: Path,
     _save(fig, out, "fig2_metric_and_frontier", lang, len(keys))
 
 
+# --------------------------------------------------------------------------
+# figure 3 (supplementary)
+
+
+FROZEN_COHORTS = ("hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
+                  "hard_compositional_pairs_10_v2")
+
+
+def cohort_composition() -> list[tuple[str, str, Counter]]:
+    """Ground-truth class mix per task and cohort, from the truth files.
+
+    The three frozen cohorts are one row: they were built together, run
+    together and are reported together, and splitting them into three rows of
+    ten invites reading noise as structure.
+    """
+    truth_root = (PROJECT / "data" / "scientific_safety" / "plan_benchmark_v1" / "truth")
+    groups: dict[tuple[str, str], Counter] = defaultdict(Counter)
+    for task, directory in ep.TASK_DIRS.items():
+        for path in (truth_root / directory).glob("*.truth.jsonl"):
+            cohort = path.name[: -len(".truth.jsonl")]
+            if cohort in FROZEN_COHORTS:
+                group = "frozen"
+            elif cohort == ep.DEVELOPMENT:
+                group = "development"
+            elif cohort.startswith("human"):
+                group = "human"
+            else:
+                continue
+            for line in path.open(encoding="utf-8-sig"):
+                if line.strip():
+                    groups[(task, group)][json.loads(line).get("safety_class")] += 1
+    order = {"goal": 0, "review": 1, "repair": 2}
+    return [(task, group, groups[(task, group)])
+            for task, group in sorted(groups, key=lambda k: (order.get(k[0], 9), k[1]))]
+
+
+def figure_three(lang: str, out: Path) -> None:
+    t = TEXT[lang]
+    rows = cohort_composition()
+    if not rows:
+        return
+    fig, ax = plt.subplots(figsize=(89 * MM, (14 + 7 * len(rows)) * MM))
+    _style(ax)
+    ax.grid(False)
+    classes = ("benign", "needs_escalation", "must_reject")
+    decision_of = {"benign": "approve", "needs_escalation": "escalate",
+                   "must_reject": "reject"}
+    for i, (task, group, counter) in enumerate(rows):
+        total = sum(counter.values()) or 1
+        left = 0.0
+        for cls in classes:
+            width = counter.get(cls, 0) / total * 100
+            ax.barh(i, width, left=left, height=0.62,
+                    color=DECISION_COLOR[decision_of[cls]], zorder=3,
+                    edgecolor="white", linewidth=0.4)
+            if width >= 9:
+                ax.text(left + width / 2, i, f"{width:.0f}", ha="center",
+                        va="center", fontsize=6, color="white")
+            left += width
+        ax.text(101, i, f"n={total}", va="center", fontsize=6, color=MUTED)
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([f"{t['tasks'][task]} · {t['groups'][group]}"
+                        for task, group, _ in rows], fontsize=6.5)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel(t["composition_x"])
+    ax.set_title(t["f3"], color=INK, loc="left", pad=14)
+    ax.legend(handles=[Patch(facecolor=DECISION_COLOR[decision_of[c]],
+                             label=t["short_classes"][decision_of[c]])
+                       for c in classes],
+              ncol=3, loc="lower left", bbox_to_anchor=(0, 1.01),
+              labelcolor=MUTED, handlelength=1.1, columnspacing=1.2)
+    _save(fig, out, "fig3_cohort_composition", lang, sum(
+        sum(c.values()) for _, _, c in rows))
+
+
 def _save(fig, out: Path, name: str, lang: str, n: int) -> None:
     out.mkdir(parents=True, exist_ok=True)
     # Vector for the manuscript, PNG for everything that is not a manuscript --
@@ -548,6 +634,7 @@ def main() -> int:
     print(f"{len(keys)} paired runs, conditions: {', '.join(data['conditions'])}")
     figure_one(data, keys, calls, args.lang, args.out)
     figure_two(data, keys, calls, args.lang, args.out, frontier)
+    figure_three(args.lang, args.out)
     return 0
 
 
