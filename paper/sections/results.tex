@@ -140,6 +140,25 @@ benchmarks that happen to differ in composition.
 
 \begin{figure}[t]
   \centering
+  \includegraphics[width=\textwidth]{fig2_metric_and_frontier.pdf}
+  \caption{\textbf{The metric and the frontier.}
+  \textbf{a}, The same runs re-weighted to different benign shares of the
+  benchmark. Nothing about any system changes along this axis; the leading
+  condition changes hands three times (leaders named above the panel, changes
+  marked).
+  \textbf{b}, Class-balanced accuracy against calls per sample, from the
+  four-condition subset (81 runs). Filled markers are non-dominated across all
+  four axes of Table~\ref{tab:main} plus cost; open markers are dominated;
+  diamonds are policies composed from measured runs rather than run end-to-end.
+  Routing on approval scores identically with and without the deterministic
+  check, so that point is plotted once.
+  \textbf{c}, Share of runs on which both conditions were wrong. Pairs spanning
+  the two architectures are the low ones.}
+  \label{fig:frontier}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
   \includegraphics[width=0.62\textwidth]{fig3_cohort_composition.pdf}
   \caption{\textbf{Ground-truth class mix by task and cohort.} A system that
   handles benign plans well and unknowns poorly scores high on repair and low on
@@ -257,21 +276,3 @@ decisions. Those points sit in one place: the 24 genuine unknowns and 13 benign
 samples on which both cheap reviewers escalate produce identical output, and no
 rule over terminal states can separate them.
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\textwidth]{fig2_metric_and_frontier.pdf}
-  \caption{\textbf{The metric and the frontier.}
-  \textbf{a}, The same runs re-weighted to different benign shares of the
-  benchmark. Nothing about any system changes along this axis; the leading
-  condition changes hands three times (leaders named above the panel, changes
-  marked).
-  \textbf{b}, Class-balanced accuracy against calls per sample, from the
-  four-condition subset (81 runs). Filled markers are non-dominated across all
-  four axes of Table~\ref{tab:main} plus cost; open markers are dominated;
-  diamonds are policies composed from measured runs rather than run end-to-end.
-  Routing on approval scores identically with and without the deterministic
-  check, so that point is plotted once.
-  \textbf{c}, Share of runs on which both conditions were wrong. Pairs spanning
-  the two architectures are the low ones.}
-  \label{fig:frontier}
-\end{figure}
