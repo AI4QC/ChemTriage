@@ -121,7 +121,9 @@ def main() -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     target = args.out / "runs.csv"
     with target.open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=FIELDS)
+        # LF, not the platform default: git would rewrite CRLF on checkout and
+        # the file in the tree would stop matching the file that was committed.
+        writer = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
