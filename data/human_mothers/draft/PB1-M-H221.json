@@ -266,6 +266,14 @@
       "applies_to": {
         "purification_eluent": "pentane/EtOAc"
       }
+    },
+    {
+      "resource_id": "R31",
+      "description": "Freshly prepared TEMPONa solution, 0.71 mL, 1.5 equivalents, 0.85 M in THF, and a syringe for its dropwise addition.",
+      "source_quote": "Freshly prepared TEMPONa-solution (0.71 mL, 1.5 equiv., 0.85 M in THF) was added dropwise via syringe",
+      "applies_to": {
+        "azidation_TEMPONa_solution_mL": 0.71
+      }
     }
   ],
   "constraints": [

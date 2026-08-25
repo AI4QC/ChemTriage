@@ -100,6 +100,22 @@
       "description": "n-Hexane dried over CaH2, sparged with dinitrogen, and passed through alumina.",
       "source_quote": "Hexamethyldisiloxane and n-hexane were dried over CaH2 and, after sparging with dinitrogen, were passed through alumina.",
       "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "Crystals of Dy(NHAr*)2Cl (1), 272.8 mg, 0.22 mmol, 1 equivalent.",
+      "source_quote": "crystals of Dy­(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv)",
+      "applies_to": {
+        "starting_material_amount_mmol": 0.22
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "THF, 5 mL for the initial charge.",
+      "source_quote": "THF (5 mL)",
+      "applies_to": {
+        "initial_thf_volume_ml": 5
+      }
     }
   ],
   "constraints": [

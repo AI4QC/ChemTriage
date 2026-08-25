@@ -209,6 +209,44 @@
       "applies_to": {
         "operation": "reaction monitoring"
       }
+    },
+    {
+      "resource_id": "R18",
+      "description": "Ethyl acetate for three extractions of 20 mL each.",
+      "source_quote": "The filtrate was extracted with EtOAc (3 × 20 mL)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R19",
+      "description": "Azide in an amount of 0.5 mmol.",
+      "source_quote": "was charged with azide (0.5 mmol)",
+      "applies_to": {
+        "azide_amount_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R20",
+      "description": "A 2:1 H2O/t-BuOH solvent mixture with a total volume of 2 mL.",
+      "source_quote": "dissolved in a mixture of H2O/t-BuOH (2:1, 2 mL)",
+      "applies_to": {
+        "solvent_system": "H2O/t-BuOH (2:1, 2 mL)"
+      }
+    },
+    {
+      "resource_id": "R21",
+      "description": "Copper sulfate in an amount of 0.02 mmol.",
+      "source_quote": "Copper sulfate (0.02 mmol)",
+      "applies_to": {
+        "copper_sulfate_amount_mmol": 0.02
+      }
+    },
+    {
+      "resource_id": "R22",
+      "description": "Ascorbic acid in an amount of 0.09 mmol.",
+      "source_quote": "ascorbic acid (0.09 mmol)",
+      "applies_to": {
+        "ascorbic_acid_amount_mmol": 0.09
+      }
     }
   ],
   "constraints": [

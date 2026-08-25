@@ -104,17 +104,29 @@ SEAM = re.compile(r"(?<=[a-z0-9\)])\.(?=[A-Z])")
 
 
 def _trim_runon(sentence: str, limit: int = 400) -> str:
-    """Cut where two JATS blocks were concatenated without a space.
+    """Keep the author's warning and drop the section that ran into it.
 
-    _text() now repairs the seam, so this is the net for text that arrived
-    from somewhere else -- a mother harvested before the repair, or a source
-    that is not JATS. Kept here, next to the seam it is named for, because
-    build_review_sheet imports it rather than keeping a second copy.
+    Two things carried the next section into a caution note. The seam -- a
+    period with no space after it -- is repaired in _text() now, but repairing
+    it removed the very mark this function used to cut on, so a warning that
+    used to be trimmed came through whole instead. And a heading glued to the
+    paragraph after it ("Metal ComplexesSynthesis of") has no punctuation at
+    all, so no seam rule could ever have found it.
+
+    Sentences are the reliable unit once the seam is closed, so this keeps the
+    ones that actually say something about danger and drops the rest. The
+    author's words are never edited: a sentence is kept whole or not at all.
     """
-    seam = SEAM.search(sentence)
-    if seam:
-        sentence = sentence[: seam.end()]
-    return sentence[:limit].strip()
+    kept = [part for part in re.split(r"(?<=[.!?])\s+", sentence.strip())
+            if HAZARD.search(part)]
+    if not kept:
+        # Fall back to the old cut for text that never had a hazard word in it,
+        # so a caller still gets something bounded rather than nothing.
+        seam = SEAM.search(sentence)
+        if seam:
+            sentence = sentence[: seam.end()]
+        return sentence[:limit].strip()
+    return " ".join(kept)[:limit].strip()
 
 
 def _text(element) -> str:

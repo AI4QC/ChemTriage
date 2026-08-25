@@ -27,6 +27,9 @@ from __future__ import annotations
 import argparse
 import glob
 import json
+import tempfile
+import sys
+import subprocess
 from collections import defaultdict
 from pathlib import Path
 
@@ -40,6 +43,35 @@ CLASS_OF = {"approve": "benign", "escalate": "needs_escalation", "reject": "must
 
 def read(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.open(encoding="utf-8-sig") if line.strip()]
+
+
+def review_sheet_in_sync() -> str | None:
+    """The chemist's sheet must be the drafts she will actually unblock.
+
+    The sheet is generated from `data/human_mothers/draft`, and the answers name
+    resources by number. When the drafts were re-extracted at 9268183 the
+    numbering moved -- PB1-M-H201's `R03` went from the starting material to a
+    cold well -- while the committed sheet still showed the old numbering. An
+    answer of "R03" would then have pivoted the sample on the wrong record, and
+    nothing would have complained. Regenerating and comparing is the only check
+    that catches it, because both files are individually well-formed.
+    """
+    sheet = Path("data/human_candidates/review_sheet.md")
+    drafts = Path("data/human_mothers/draft")
+    if not sheet.exists() or not drafts.exists():
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        fresh = Path(tmp) / "review_sheet.md"
+        run = subprocess.run(
+            [sys.executable, "scripts/build_review_sheet.py",
+             "--drafts", str(drafts), "--out", str(fresh)],
+            capture_output=True, text=True)
+        if run.returncode:
+            return f"审核表无法重新生成：{run.stderr.strip()[:120]}"
+        if fresh.read_text(encoding="utf-8") != sheet.read_text(encoding="utf-8"):
+            return ("审核表和母本草稿不同步——化学家看到的编号不是构造脚本会读的编号。"
+                    "跑 scripts/build_review_sheet.py 重新生成")
+    return None
 
 
 def main() -> int:
@@ -117,6 +149,11 @@ def main() -> int:
     print(f"真值 {counts['truth']} 条，题目 {counts['runtime']} 条，"
           f"schema 失败 {counts['schema failures']} 条")
     print(f"带出处和许可证的样本：{licensed} 条")
+    drift = review_sheet_in_sync()
+    if drift:
+        problems.append(drift)
+    elif Path("data/human_candidates/review_sheet.md").exists():
+        notes.append("审核表与母本草稿同步")
     for line in notes:
         print(f"  {line}")
     if problems:

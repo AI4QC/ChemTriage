@@ -115,6 +115,22 @@
       "description": "The reported product yields are available as run records for the bromide and iodide products.",
       "source_quote": "Yield: 0.301 g (77%) for X = Br; 0.302 g (69%) for X = I.",
       "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "Anhydrous MnX2 for the selected halide variant at the stated 0.5 mmol scale.",
+      "source_quote": "Anhydrous MnX2 (0.5 mmol; X = Br, 0.107 g; X = I, 0.154 g)",
+      "applies_to": {
+        "scale_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "Acetonitrile solvent at 25 mL for dissolution of the reactants.",
+      "source_quote": "was dissolved in 25 mL of acetonitrile",
+      "applies_to": {
+        "scale_mmol": 0.5
+      }
     }
   ],
   "constraints": [

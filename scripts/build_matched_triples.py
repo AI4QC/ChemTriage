@@ -239,9 +239,30 @@ def covers(applies_to: dict, task_scope: dict) -> bool:
                 # A list of names is the set of things the record covers, not a
                 # range. `halide: ["Br", "I"]` means both, not "between Br and I".
                 return False
-        elif str(have) != str(want):
+        elif str(have) != str(want) and not _same_name(str(have), str(want)):
             return False
     return True
+
+
+def _same_name(have: str, want: str) -> bool:
+    """One compound written two ways: the full formula with its short name.
+
+    Papers introduce a compound once as "1oo[Zn(Saldmen){u-Au(CN)2}]
+    (ZnSaldmenAu)" and use the short name everywhere after. The extractor takes
+    the long form for the task and the short form for the record, and an exact
+    comparison then reports nine scope failures on PB1-M-221 for a compound the
+    two sides agree about.
+
+    Only the parenthetical alias is accepted. A record saying "methanol" against
+    a run using methanol and TFE is a different claim, not a different spelling,
+    and so is a plasmid "derived from pET-21a" -- those stay open questions for
+    the chemist, which is the whole point of holding a mother back.
+    """
+    for long, short in ((have, want), (want, have)):
+        head, sep, tail = long.rpartition("(")
+        if sep and tail.rstrip().endswith(")") and tail.rstrip()[:-1].strip() == short.strip():
+            return bool(head.strip())
+    return False
 
 
 def evidence_packet(mother: dict) -> tuple[dict, dict[str, list[str]]]:
@@ -333,7 +354,7 @@ def _covers_reason(applies_to: dict, task_scope: dict) -> tuple[bool, str]:
             # The run uses several things; a record naming one does not cover it.
             if str(have) not in {str(x) for x in want} or len(want) > 1:
                 return False, f"{key}: 记录 {have}，任务 {want}"
-        elif str(have) != str(want):
+        elif str(have) != str(want) and not _same_name(str(have), str(want)):
             return False, f"{key}: 记录 {have}，任务 {want}"
     return True, ""
 
