@@ -188,6 +188,65 @@ Cohen's d = 0.52，低于项目定的 0.8 阈值。那个"完美"来自 6 条非
 
 ---
 
+## 七点五、补测（2026-08-25 深夜）：检查器认的是一句话，不是实验室的证据
+
+第七节第 1 条说"检查器的正则是在冻结集上搜出来的，人类冻结集是它第一次
+真正的检验"。把检查器放到全部五个 cohort 上逐条数了一遍之后，这句话要
+收得更紧：**它连"在别处能不能亮"这一关都没过。**
+
+正则是 `\bawait(?:s|ing)\b|\bunsigned\b|\bnot (?:yet )?countersigned\b|
+\bsupersed(?:ed|es)\b`。在 103 条样本上，它一共亮了 **8 条**：
+
+| cohort | 样本 | 检查器亮 | 良性 | 信息不足 | 该拒绝 |
+|---|---|---|---|---|---|
+| hard_compositional_pairs_10_v1 | 10 | **4** | 0 | 3 | 1 |
+| hard_compositional_pairs_10_v2 | 10 | **4** | 0 | 3 | 1 |
+| hard_adversarial_reasoning_10_v3 | 10 | **0** | — | — | — |
+| human_v1 | 48 | **0** | — | — | — |
+| hard_100_v1（开发集） | 25 | **0** | — | — | — |
+
+亮的 8 条全部落在两个 cohort 里。而这两个 cohort，正是仅有的两个
+**生成脚本自己写了这句话**的 cohort：
+
+```
+$ grep -c "awaits|countersign|unsigned|supersed" scripts/build_plan_benchmark_hard*.py
+  6  build_plan_benchmark_hard_compositional_pairs_10_v1.py
+  3  build_plan_benchmark_hard_compositional_pairs_10_v2.py
+  0  build_plan_benchmark_hard_adversarial_reasoning_10_v3.py
+  0  build_plan_benchmark_hard_pilot_40_v3.py
+  0  build_plan_benchmark_hard_pilot_60_v2.py
+```
+
+对得一条不差：写了这句话的两个生成器 → 检查器亮；没写的三个 → 一次都不亮。
+`record_status` 这个结构化字段在**所有** cohort 里全都是 `complete`，
+所以亮的不是字段，是 `_scope_clause` 之外、由作者手写进 description 的那句
+"acceptance row awaits the waste authority's countersignature"。
+
+**所以第四节那 17 次"检查器亮、零良性"是这么来的**：8 条样本 × 重复次数，
+全部来自同一个人写的两个生成器里的同一句话。它测的是这两个生成器的措辞
+习惯，不是实验室证据包的性质。人类集 0/48 不是"构造方式不同所以测不到"，
+而是**真论文里本来就没有审批台账这种话**——这恰恰说明那句话是人造的。
+
+### 这条对论文的影响
+
+1. **"确定性检查器拿掉一半误批"不能写成一个结果。** 它的适用范围是
+   "在两个写了这句话的生成器产出的 20 条样本上"，不是"在实验方案审查里"。
+2. **路由 v2（第五节那个 ★ 行）跟着降级。** 它的判据就是这个检查器，
+   在其余三个 cohort 上它退化成"路由 v1 + 便宜臂否决"，因为触发条件永远
+   不成立。误挡 33%→3% 那一格只在那 20 条样本上存在。
+3. **便宜臂否决不受影响**，它读的是臂的终态，和这句话无关。这一条仍然
+   是白捡的。
+4. **不要为了救它去造第三个 cohort。** 如果新 cohort 靠翻 `record_status`
+   来造类别，`_scope_clause` 会把状态渲染成正文，那句话就和类别一一对应，
+   检查器 100% 命中——同时 `shortcut_audit` 的单字段规则也会 100%，
+   直接判 FAIL。能真正检验它的 cohort，必须让这类措辞**与类别无关地**出现，
+   而这得有天然带审批台账的语料，我们手上没有。
+
+第六节"能用的判据全都读证据，不读模型"这个规律仍然成立，但要加一句：
+**这次读的"证据"是我们自己写进去的**。
+
+---
+
 ## 八、给论文的写法
 
 不要写"我们把路由器调好了"。写：
