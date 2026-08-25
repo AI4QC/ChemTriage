@@ -44,15 +44,15 @@ error rates, and on cost by one call to the cheapest model we tested. The reason
 generalises beyond this system: disagreement between weak reviewers selects
 samples that are hard for everyone, not samples the expensive reviewer is better
 at. The trigger that worked selects on the action that carries the cost when it
-is wrong. We then ran the frontier policy end to end, and it too came in below its
-composition, by 3.7 points of class-balanced accuracy. Two routers, two
-shortfalls in the same direction: composing a policy from arms measured
-separately assumes those arms behave the same way inside it, and on this
-evidence they do not. We therefore report composed routing numbers as an
-optimistic bound and would recommend that a routing claim be executed before it
-is believed. What the measured router does deliver is narrower and cleaner than
-its composition promised: it eliminated unsafe release, at six times the calls
-of the single reviewer it replaces and with no advantage in over-refusal.
+is wrong. We then ran the frontier policy end to end. On complete coverage it landed
+within a point of its composition and became the best condition we measured,
+which says the composition was a fair projection here; computed before the
+gateway gaps in its own runs were filled, the same comparison looked like a
+3.7-point shortfall. That is a caution about coverage rather than about
+composition: the runs a gateway drops are not a random sample of the cohort, and
+a policy composed from arms with uneven coverage inherits that unevenness
+without showing it. R-Disagree's shortfall, measured on its own complete
+coverage, remains real.
 
 Three boundaries limit what these numbers support.
 

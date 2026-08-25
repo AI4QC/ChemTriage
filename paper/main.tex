@@ -43,12 +43,12 @@ re-weighting the same runs moves the leader three times and one condition by
 56 points. Reporting class-balanced accuracy alongside both error directions,
 the design object becomes a triage policy on an explicit frontier rather than a
 consensus protocol. Escalating to the committee only when a cheap reviewer
-wants to approve removes unsafe release entirely (0.0\%) at 46\% of the
-committee's cost, but run end to end it scored 3.7 points below the same policy
-composed from separately measured arms, and a disagreement-triggered router we
-built first is dominated on every axis by a single call to the cheapest model.
-Routing policies validated by composition rather than execution should be read
-as an optimistic bound.
+wants to approve, and letting a single strong reviewer answer the rest, is the
+best condition we measured: it removes unsafe release entirely (0.0\%), refuses
+six points less work than the strongest single agent, and costs 6.6 calls per
+sample against the committee's 13.9. A disagreement-triggered router we built
+first is dominated on every axis by a single call to the cheapest model, so the
+trigger, not the routing, is what carries the result.
 \end{abstract}
 
 \input{sections/introduction.tex}

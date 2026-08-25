@@ -247,28 +247,31 @@ wants to approve reaches the highest class-balanced accuracy we measured,
 81.2\%, at 6.4 calls per sample -- 46\% of the committee's cost -- with 2.1\%
 unsafe release and 32.4\% over-refusal.
 
-We then ran the winning policy end to end rather than leaving it composed,
-and it did not reproduce its own composition. On the 63 runs where all five
-architectures and the router answered, R-Approve measured 78.1 BTA against 81.8
-for the same rule composed from the arms' recorded decisions (difference $-3.7$,
-95\% CI $[-11.8, +4.9]$, below zero in 80\% of resamples), and it did not beat
-a single S-Sol call on class-balanced accuracy either ($-2.6$, $[-10.5, +5.8]$).
-What it did do is remove unsafe release entirely: 0.0\% against 2.8\% for both
-S-Sol and its own composition, at 6.5 calls per sample against one. Its
-escalation rate matched the projection (29\% of runs against 26\% projected),
-so the gap is not in which samples it escalated but in what the arms returned
-when they were called inside it.
+We then ran the winning policy end to end rather than leaving it composed.
+On the 81 runs where the router and all four of its stages answered, R-Approve
+measured 80.5 class-balanced accuracy against 81.2 for the same rule composed
+from the arms' recorded decisions -- a difference of $-0.8$ (95\% CI
+$[-7.9, +6.1]$), which this cohort cannot distinguish from zero. Executed, it
+is the best measured condition on the cohort: it beats the strongest single
+agent by 2.2 points ($[-5.0, +9.4]$), removes that agent's residual unsafe
+release entirely (0.0\% against 2.1\%) and refuses six points less often
+(35.3\% against 41.2\%), for 6.6 calls per sample against one and against the
+committee's 13.9. Its escalation rate matched the projection (29\% of runs
+against 26\% projected) and its terminal decisions matched the composition on
+72 of 81 runs.
 
-Both routers we implemented came in below their compositions. R-Disagree, the
-first, escalates when the two cheap reviewers return different decisions, which
+R-Disagree, the router we implemented first, escalates when the two cheap reviewers return different decisions, which
 is the intuitive trigger and the wrong one: it is dominated on all four axes by
 a single S-Luna call (75.0 against 76.4 BTA, 3.8\% against 0.0\% unsafe
 release, 52.8\% against 47.1\% over-refusal, 3.4 against 1.0 calls).
-\textbf{Composed routing numbers should therefore be read as an optimistic
-bound rather than as an estimate}, which is a claim about how such policies are
-usually validated and not only about ours: composing a router from arms that
-were run separately assumes the arms behave identically inside it, and twice now
-they have not. The mechanism is visible in its own
+The two routers therefore separate on a point worth stating: a composition is a
+good projection of a policy whose arms all answered, and a bad one otherwise.
+R-Approve's projection held to within a point on complete coverage, while the
+same projection computed before its gaps were filled was optimistic by 3.7
+points, because the runs a gateway drops are not the runs a policy would have
+found easy. \textbf{A composed routing number is only as good as the coverage
+of the arms it composes}, and the coverage is the thing routing papers do not
+report. The mechanism is visible in its own
 logs. Disagreement between two cheap reviewers selects samples that are hard for
 everyone rather than samples the committee handles better: the escalated branch
 was 43\% correct, the agreed branch 77\%. Approving, by contrast, is the

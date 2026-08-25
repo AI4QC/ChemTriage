@@ -215,8 +215,12 @@ def main() -> int:
     # The measured router, on the runs where it and the five architectures all
     # answered. It is a separate pass because including it in the table above
     # would shrink the architecture comparison to answer a different question.
-    router_data, router_keys, router_calls = pf.paired_runs(
-        roots, pf.ARCHITECTURES + ("R-Approve",))
+    # The router's own stages plus itself. M-Homo-Sol is not a stage of this
+    # policy and is not a comparator for it, so requiring it to have answered
+    # would discard 11 runs for a reason unrelated to the question -- and the
+    # runs it lost were lost non-randomly.
+    ROUTER_SET = ("S-Luna", "S-Terra", "S-Sol", "M-Hetero-Fixed", "R-Approve")
+    router_data, router_keys, router_calls = pf.paired_runs(roots, ROUTER_SET)
     if "R-Approve" in router_data["conditions"] and router_keys:
         rby, rex = router_data["by_key"], router_data["expected"]
         rfam: dict[str, list] = defaultdict(list)
