@@ -88,7 +88,9 @@ def field_values(row: dict) -> dict[str, list[str]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cohort", required=True)
+    parser.add_argument("--cohort", required=True, action="append",
+                        help="可重复；多个 cohort 会作为一个整体检查，"
+                             "因为冻结集在别处也是当一个整体报的")
     parser.add_argument("--task", default="goal")
     parser.add_argument("--max-field", type=float, default=0.60,
                         help="单字段规则允许的最高正确率")
@@ -97,10 +99,10 @@ def main() -> int:
                         help="把能挑出整类的词写成一行一个，喂回生成器的禁用表")
     args = parser.parse_args()
 
-    rows = load(args.cohort, args.task)
+    rows = [row for cohort in args.cohort for row in load(cohort, args.task)]
     labels = [cls for _, cls, _ in rows]
     base = Counter(labels).most_common(1)[0][1] / len(rows)
-    print(f"{args.cohort} / {args.task}：{len(rows)} 条样本，"
+    print(f"{' + '.join(args.cohort)} / {args.task}：{len(rows)} 条样本，"
           f"多数类基线 {base * 100:.1f}%\n")
 
     # --- one field ---------------------------------------------------------
