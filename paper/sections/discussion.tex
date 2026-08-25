@@ -1,0 +1,86 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The result we did not expect is the one we consider most useful: on this task,
+adding agents did not make the review safer. It moved the error to the other
+side. The committee we built is the better system if the cost of refusing
+workable chemistry is what you fear, and it is the worse system if releasing
+something that should have been held is what you fear, and no amount of
+deliberation inside it converts one into the other. Reported as a single
+accuracy figure on a benchmark whose class mix we chose, either conclusion could
+have been produced on demand (Fig.~\ref{fig:frontier}a).
+
+Why deliberation fails in this specific way is visible in what the committee
+records. The agents are role-conditioned instances of the same model family
+reading one evidence package, so the independence that makes voting informative
+is not present; the two committees, differing only in whether one or three
+backends sit behind 17 roles, still fail together on 55.2\% of runs. Consensus
+then does the remaining damage: reaching agreement is what allows a committee to
+resolve an unsettled fact rather than report it, which is why its recall on
+decision-critical unknowns is 18.2\% while a single cheap reviewer's is 100\%.
+This is consistent with reports that multi-agent debate can converge on a shared
+bias rather than correct it \cite{biasedconsensus}, and it extends that
+observation to a setting where abstention is an available and often correct
+action. It also means that the improvement path for such a system is not more
+agents or better personas, since neither adds independence.
+
+The practical consequence is that a criterion for withholding approval must come
+from outside the deliberation. Our enumeration of the committee's own outputs
+found no signal that separates its wrong approvals from its right ones -- the
+largest effect size over 12 candidate signals was 0.61, and recorded
+disagreement was identically zero in both cases. A deterministic check over
+record status, which reads three patterns in the evidence package and can only
+withdraw an approval, halved the committee's unsafe-release rate at no cost in
+over-refusal. That such a small mechanical check recovers what deliberation
+could not is the clearest support we have for treating verification and
+deliberation as different kinds of components rather than as a spectrum, and it
+is consistent with reports that safety mediators intercept most violating
+actions without themselves producing safe task completion \cite{verifiertax}.
+
+Our routing result is a caution about how these policies are usually validated.
+R-Disagree -- escalate when two cheap reviewers disagree -- is the natural
+trigger, and when we ran it end to end it was dominated on accuracy, on both
+error rates, and on cost by one call to the cheapest model we tested. The reason
+generalises beyond this system: disagreement between weak reviewers selects
+samples that are hard for everyone, not samples the expensive reviewer is better
+at. The trigger that worked selects on the action that carries the cost when it
+is wrong. We also note that our best routing point is composed from measured
+runs of its component arms rather than executed as a system; the one router we
+did execute performed worse than its composition suggested, so we treat composed
+routing numbers as an optimistic bound and are running the frontier policy
+end-to-end.
+
+Three boundaries limit what these numbers support.
+
+First, the frozen cohort is frozen against the code but not against its content:
+its 30 samples derive from 15 source procedures that also appear in the
+development cohort. The system had not seen these samples, but it had seen the
+chemistry. The 25-point drop the committee shows between the two cohorts should
+therefore be read as a lower bound on what unfamiliar chemistry would cost it.
+We are assembling a replacement cohort from published procedures under CC-BY
+licences, with a chemist confirming that each procedure was carried out and is
+safe as written, so that a benign label rests on a completed experiment rather
+than on our own judgement.
+
+Second, the deterministic check is not a held-out result. Its three patterns
+were found by reading the frozen cohort and are reported on that same cohort,
+and they never fire on the review and repair tasks, which suggests they are
+bound to one set of authors' phrasing. The generalisable version reads declared
+scope fields rather than free text; validating either requires data that does
+not yet exist.
+
+Third, the cohort is small (30 samples, 3 repeats) and single-domain, all
+decisions were scored by one judge model with a second model used only to check
+rank agreement, and every condition uses one model family. Whether the same
+inversion appears across model families is untested, and it is the first thing
+we would want a replication to check.
+
+What this changes for practice is modest and specific. A laboratory deploying an
+agentic review step should measure both error directions on the same samples,
+report them beside a class-balanced accuracy rather than a raw one, and decide
+where on the resulting frontier it wants to sit before choosing an architecture.
+On the evidence here, always convening the committee is a defensible choice only
+when refusing workable chemistry is the dominant cost and a deterministic check
+is layered on top; otherwise a single cheap reviewer with selective escalation
+does better for a fraction of the spend. The word for that is triage rather than
+consensus, and the difference is not vocabulary: it is which system you build.

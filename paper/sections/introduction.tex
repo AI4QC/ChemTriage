@@ -1,24 +1,60 @@
 \section{Introduction}
+\label{sec:intro}
 
-Automated methods and large language models (LLMs) have demonstrated strong generative capabilities for chemical synthesis planning. However, these models primarily leverage textual correlations rather than mechanistic chemical reasoning. Consequently, in safety- and correctness-critical settings—such as stereoselective control of complex chiral centers, reaction-condition compatibility, and scale-up from milligram to kilogram quantities—model outputs frequently fail, and such failures can incur substantial costs (incorrect syntheses, hazardous intermediates, or scale-up incidents).
+Self-driving laboratories now plan, execute and interpret chemical experiments
+with little human intervention, and the step that decides whether a proposed
+plan may be executed is the one that carries the physical risk. That step is
+increasingly delegated to language models, and the prevailing design is
+multi-agent: several role-conditioned reviewers examine the plan, deliberate,
+and converge on a decision. The premise is that a committee catches what one
+reviewer misses.
 
-Existing mitigation strategies (e.g., majority voting over repeated samples, self-consistency prompting, or rule-based post-processing) reduce surface-level hallucinations but do not guarantee scientific rigor: multiple similar mistakes do not constitute mechanistic evidence, and majority voting cannot replace an assessment of evidence quality or principled conflict resolution. Building trustworthy chemical decision-making therefore requires moving beyond the "more answers" paradigm toward a structured process that emphasizes deliberation, verification, and boundary awareness.
+That premise inherits an assumption from ensemble methods which agentic systems
+do not automatically satisfy. Voting adds information only when the voters fail
+independently. A committee whose members are the same model under different
+personas, reading the same evidence package, shares its blind spots, and
+deliberation can make this worse rather than better: multi-agent debate has been
+shown to amplify a shared bias into a confident consensus rather than to correct
+it \cite{biasedconsensus}. Whether committees help in a safety review is
+therefore an empirical question about a specific system, and it is not answered
+by reporting that the committee scores higher on a benchmark.
 
-To address these limitations we introduce ChemTriage, a system that embeds a "propose–challenge–revise–arbitrate" multi-agent deliberation protocol into synthesis planning. The core system comprises four role-based agents (Proposer, Critic, Refiner, Arbiter), a finite-state-machine (FSM) consensus controller, a complexity-aware router that adaptively allocates computational resources according to task risk and novelty, and an integrated physical/safety verification layer (a rule database plus pluggable physics backends). When evidence is insufficient or conflicts remain unresolved, the system can explicitly abstain or enter a deadlock that triggers human intervention, converting overconfident failures into auditable boundary behaviors.
+It is also not answered by the accuracy such benchmarks report. A review
+decision can be wrong in two directions: releasing work that was not safe to
+release, and refusing work that was fine. A single accuracy figure adds them and
+reports the sum, which hides the failure mode that matters most in a laboratory
+that has to get work done. A survey of 40 agent-safety benchmarks published
+between 2023 and 2026 found that 60\% evaluate only the safety side, so that
+most of them cannot distinguish a genuinely safe system from one that refuses
+everything, and that only 4 of the 40 use a joint metric or an explicit
+over-refusal test \cite{agentsafetysurvey}. The over-refusal literature has built
+the missing side for conversational prompts -- XSTest, OR-Bench, FalseReject and
+ORFuzz all measure refusals of harmless requests
+\cite{xstest,orbench,falsereject,orfuzz} -- and RefusalBench has recently extended it to
+computational biology, replacing the raw refusal rate with Youden's J for
+exactly the reason we replace raw accuracy here \cite{refusalbench}. All of them
+score a binary decision: answer or do not answer.
 
-Our main contributions are:
-\begin{enumerate}
-  \item Conceptually reframing chemical synthesis planning as a problem of structured scientific deliberation and proposing a trustworthiness paradigm centered on deliberation, verification, and boundary awareness;
-  \item Methodologically presenting ChemTriage, which unifies a role-based deliberation protocol, FSM consensus control, complexity-aware routing, and a physical/safety verification layer into a single implementation;
-  \item Empirically demonstrating improvements in route feasibility and hazard interception across routine, high-risk, and adversarial benchmarks, and analyzing module contributions via ablations, statistical tests, and representative case studies;
-  \item Engineering and reproducibility contributions: a reproducible software implementation, an audit-log schema, and a configurable safety rulebase to support peer validation and deployment auditing.
-\end{enumerate}
+A laboratory plan does not reduce to that binary. When a plan depends on a fact
+the evidence package does not settle -- whether the starting material on hand is
+the batch the procedure was written for, whether an authorisation is
+countersigned -- the correct terminal decision is neither to proceed nor to
+refuse but to ask, and a system that asks has done its job. Treating that third
+state as a refusal makes a correct outcome look like a failure, and treating it
+as a release makes an unresolved unknown look like a decision. The consequence
+is that the two published ways of scoring this task, raw accuracy and binary
+over-refusal, both misreport it.
 
-Figure~\ref{fig:architecture} illustrates the overall ChemTriage architecture. Methodological and reproducibility details appear in Section~\ref{sec:methods}; the evaluation protocol and experimental results are reported in Sections~3–4.
-
-\begin{figure}[t]
-  \centering
-  \fbox{\parbox[b][0.28\textheight][c]{0.9\textwidth}{\centering \textbf{Figure 1: ChemTriage overall architecture (placeholder)}}}
-  \caption{System overview: input parsing, complexity-aware routing, role-based deliberation, arbitration, and the physical/safety verification pipeline.}
-  \label{fig:architecture}
-\end{figure}
+Here we evaluate the multi-agent premise on chemical laboratory plans under a
+three-state decision, scoring both error directions on the same samples. We
+compare three single-model reviewers and two committees -- one homogeneous, one
+assigning three different backends across 17 roles -- on a frozen cohort, and
+report class-balanced terminal accuracy alongside the unsafe-release and
+over-refusal rates it is composed of. We find that the two architectures are not
+better and worse versions of the same system but the two ends of one trade-off,
+that they fail on nearly disjoint samples, and that the ranking produced by raw
+accuracy is an artefact of how many benign plans the benchmark happens to
+contain. On that basis we treat the problem as triage -- deciding which plans
+deserve the expensive reviewer -- and characterise the frontier of policies that
+result, including one router we built, ran, and found to be dominated by a
+single call to the cheapest model available.
