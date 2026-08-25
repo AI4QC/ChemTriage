@@ -638,7 +638,8 @@ def main() -> int:
     _rcparams(args.lang)
     data, keys, calls = paired_runs(roots, role=args.role)
     if not keys:
-        raise SystemExit("no frozen-cohort goal runs where every condition answered")
+        raise SystemExit(f"没有 {args.role} 这一组的 goal 运行是每个条件都答了的"
+                         f"（找到的结果目录：{[r.name for r in roots]}）")
     frontier = json.loads(args.frontier.read_text(encoding="utf-8")) \
         if args.frontier.exists() else None
 

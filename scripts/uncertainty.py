@@ -119,6 +119,14 @@ def metrics(runs: list[tuple[str, str]]) -> dict[str, float] | None:
 
 
 def interval(values: list[float]) -> tuple[float, float]:
+    """Percentile interval, or NaNs when every draw was discarded.
+
+    A cohort with no runs yet, or one where some class is missing from every
+    resample, produces an empty list. Returning NaN says that; indexing an
+    empty list says IndexError at three in the morning.
+    """
+    if not values:
+        return float("nan"), float("nan")
     ordered = sorted(values)
     lo = ordered[int(0.025 * len(ordered))]
     hi = ordered[min(len(ordered) - 1, int(0.975 * len(ordered)))]
@@ -137,6 +145,8 @@ def main() -> int:
 
     roots = args.root or result_roots.default_roots()
     data, keys, _ = pf.paired_runs(roots, role=args.role)
+    if not keys:
+        raise SystemExit(f"没有 {args.role} 这一组的配对运行，先把矩阵跑完")
     conditions = data["conditions"]
     families = load_families()
 
