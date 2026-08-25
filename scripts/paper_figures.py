@@ -53,8 +53,15 @@ def _load(name: str):
 
 
 ep = _load("error_profile")
+default_roots = _load("result_roots").default_roots
 
-CONDITIONS = ("S-Luna", "S-Terra", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed", "R-Approve")
+# Figure 1 compares architectures, so the paired subset is the intersection of
+# these five and nothing else. A router is a policy over them: including it in
+# the intersection would shrink the architecture comparison (70 runs to 63)
+# to answer a different question. The routers appear in Figure 2b, on their own
+# coverage, through tables/frontier.json.
+ARCHITECTURES = ("S-Luna", "S-Terra", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed")
+CONDITIONS = ARCHITECTURES + ("R-Approve", "R-Disagree")
 DECISIONS = ("approve", "escalate", "reject")
 
 # One hue per condition, the same assignment `plot_figures.py` uses, so a colour
@@ -161,23 +168,24 @@ TEXT = {
 # the measured conditions already occupy those points.
 STRATEGY_LABEL = {
     "en": {"luna": "Luna", "terra": "Terra", "sol": "Sol", "committee": "Hetero",
-           "committee+checker": "Hetero + checker", "route": "route on approve",
-           "route+checker": "route + checker", "r-disagree": "R-Disagree"},
+           "committee+checker": "Hetero + checker", "route": "route (composed)",
+           "r-approve": "route (measured)", "r-disagree": "R-Disagree (measured)"},
     "zh": {"luna": "Luna", "terra": "Terra", "sol": "Sol", "committee": "Hetero",
-           "committee+checker": "Hetero + 检查器", "route": "有人说批准就升级",
-           "route+checker": "路由 + 检查器", "r-disagree": "R-Disagree"},
+           "committee+checker": "Hetero + 检查器", "route": "路由（组合）",
+           "r-approve": "路由（实测）", "r-disagree": "R-Disagree（实测）"},
 }
 # Which measured condition a strategy is, when it is one -- so a point keeps the
 # colour that system has in every other panel.
 STRATEGY_CONDITION = {"luna": "S-Luna", "terra": "S-Terra", "sol": "S-Sol",
-                      "committee": "M-Hetero-Fixed", "r-disagree": "R-Disagree"}
+                      "committee": "M-Hetero-Fixed", "r-disagree": "R-Disagree",
+                      "r-approve": "R-Approve"}
 MEASURED_KEYS = frozenset(STRATEGY_CONDITION)
 # Hand placement, because four of these points sit within a few percent of each
 # other and matplotlib has no idea which label may cross which panel edge.
 STRATEGY_OFFSET = {"luna": (5, 2), "terra": (5, -9), "sol": (5, 2),
-                   "committee": (5, 3), "committee+checker": (-6, -9),
-                   "route": (-6, 3), "route+checker": (5, -9),
-                   "r-disagree": (5, 3)}
+                   "committee": (5, 2), "committee+checker": (5, 2),
+                   "route": (-6, 4), "route+checker": (5, -9),
+                   "r-disagree": (6, -3), "r-approve": (6, -3)}
 
 LATIN = ["Arial", "Helvetica", "DejaVu Sans"]
 
@@ -242,7 +250,8 @@ def _panel(ax, letter: str, x: float = -0.13) -> None:
 # data
 
 
-def paired_runs(roots: list[Path]) -> tuple[dict, list, dict]:
+def paired_runs(roots: list[Path], conditions: tuple[str, ...] = ARCHITECTURES,
+                role: str = "held-out") -> tuple[dict, list, dict]:
     """Frozen-cohort goal runs, restricted to samples every condition answered.
 
     Returns (by_key, keys, calls). A key is one sample in one repeat, which is
@@ -250,7 +259,7 @@ def paired_runs(roots: list[Path]) -> tuple[dict, list, dict]:
     """
     truth = ep.load_truth()
     rows = [r for r in ep.load_predictions(roots, truth)
-            if r["task"] == "goal" and r["provenance"].startswith("held-out")]
+            if r["task"] == "goal" and r["provenance"].startswith(role)]
     by_key: dict[tuple, dict[str, str]] = defaultdict(dict)
     for row in rows:
         by_key[(row["sample_id"], row["repeat"])][row["condition"]] = row["actual"]
@@ -267,7 +276,7 @@ def paired_runs(roots: list[Path]) -> tuple[dict, list, dict]:
                     if n:
                         calls[path.parts[-3]].append(int(n))
 
-    present = [c for c in CONDITIONS if any(c in v for v in by_key.values())]
+    present = [c for c in conditions if any(c in v for v in by_key.values())]
     keys = [k for k, v in by_key.items() if all(c in v for c in present)]
     expected = {k: truth[("goal", k[0])]["decision"] for k in by_key}
     return {"by_key": by_key, "expected": expected, "conditions": present}, keys, calls
@@ -618,16 +627,19 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, action="append", default=[])
     parser.add_argument("--lang", choices=("en", "zh"), default="en")
+    parser.add_argument("--role", default="held-out",
+                        choices=("held-out", "human", "development"),
+                        help="哪一组 cohort。两个留出集不是同一个实验，不合并")
     parser.add_argument("--out", type=Path, default=PROJECT / "figures")
     parser.add_argument("--frontier", type=Path, default=PROJECT / "tables" / "frontier.json")
     args = parser.parse_args()
 
-    roots = args.root or [PROJECT / "results" / "main", PROJECT / "results" / "82813ff"]
-    roots = [r for r in roots if r.exists()]
+    roots = args.root or default_roots()
     _rcparams(args.lang)
-    data, keys, calls = paired_runs(roots)
+    data, keys, calls = paired_runs(roots, role=args.role)
     if not keys:
-        raise SystemExit("no frozen-cohort goal runs where every condition answered")
+        raise SystemExit(f"没有 {args.role} 这一组的 goal 运行是每个条件都答了的"
+                         f"（找到的结果目录：{[r.name for r in roots]}）")
     frontier = json.loads(args.frontier.read_text(encoding="utf-8")) \
         if args.frontier.exists() else None
 

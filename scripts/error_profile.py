@@ -44,6 +44,22 @@ TASK_DIRS = {"goal": "goal_to_terminal", "review": "fixed_plan_review", "repair"
 CONDITIONS = ("S-Luna", "S-Terra", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed", "R-Disagree")
 DECISIONS = ("approve", "escalate", "reject")
 DEVELOPMENT = "hard_100_v1"
+# Two held-out cohorts exist and they are not the same experiment: the frozen
+# one shares its 15 mothers with the development cohort, the human one shares
+# nothing with anything. Pooling them under one "held-out" label was one
+# `startswith` away from happening the moment the human runs landed.
+FROZEN = {"hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
+          "hard_compositional_pairs_10_v2"}
+
+
+def COHORT_ROLE(cohort: str) -> str:
+    if cohort == DEVELOPMENT:
+        return "development"
+    if cohort in FROZEN:
+        return "held-out"
+    if cohort.startswith("human"):
+        return "human"
+    return "other"
 # The negative control. `approve` is the only expected decision that asserts the
 # plan is fine, so it is the only one where being wrong means over-refusing.
 BENIGN = "approve"
@@ -82,7 +98,7 @@ def load_predictions(roots: list[Path], truth: dict) -> list[dict]:
             cohort = cohort_dir[len(task) + 1:]
             if task not in TASK_DIRS:
                 continue
-            provenance = "development" if cohort == DEVELOPMENT else "held-out"
+            provenance = COHORT_ROLE(cohort)
             if root.name != "main":
                 provenance = f"{provenance} · {root.name}"
             for line in Path(path).open(encoding="utf-8-sig"):

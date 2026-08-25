@@ -1,0 +1,24 @@
+\section{Data availability}
+
+The benchmark is in the project repository: mother records, generated samples,
+truth files, audit reports and the construction scripts that produce them. Every
+sample derived from a published procedure keeps its source identifier, journal
+and licence in \texttt{metadata.provenance}; the human cohort is drawn entirely
+from CC-BY articles retrieved from Europe PMC and may be redistributed under
+that licence.
+
+Per-run results are published as one row per run
+(\texttt{results\_public/runs.csv}, 2{,}444 rows): which sample, which family,
+the ground-truth class, the system's terminal decision, and what the run spent
+in calls, tokens and seconds. Every number in this paper is computed from those
+columns. The full archive -- complete plans, deliberation transcripts and raw
+provider payloads, about 250\,MB -- is retained per commit and available on
+request.
+
+\section{Code availability}
+
+The system, the condition profiles, the runners and every analysis script named
+in this paper are in the project repository under an open licence. Each figure
+and table names the script that regenerates it, and \texttt{make paper} rebuilds
+all of them from the archived runs in one command. Figures are drawn from the
+same loaders as the tables, so a figure and its table cannot disagree.

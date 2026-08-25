@@ -303,3 +303,7 @@ paper/*.fls
 paper/*.log
 paper/*.out
 paper/main.pdf
+
+# Cost ledger and gap reports are per-run local state, not results.
+.chemconsensus_costs.json
+gaps.json

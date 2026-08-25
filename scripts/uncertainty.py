@@ -43,6 +43,10 @@ _mf = importlib.util.spec_from_file_location("method_frontier", PROJECT / "scrip
 mfrontier = importlib.util.module_from_spec(_mf)
 _mf.loader.exec_module(mfrontier)
 
+_rr = importlib.util.spec_from_file_location("result_roots", PROJECT / "scripts" / "result_roots.py")
+result_roots = importlib.util.module_from_spec(_rr)
+_rr.loader.exec_module(result_roots)
+
 DECISIONS = ("approve", "escalate", "reject")
 # The contrasts the paper makes a claim about. Anything else is a number
 # without a sentence attached to it.
@@ -115,6 +119,14 @@ def metrics(runs: list[tuple[str, str]]) -> dict[str, float] | None:
 
 
 def interval(values: list[float]) -> tuple[float, float]:
+    """Percentile interval, or NaNs when every draw was discarded.
+
+    A cohort with no runs yet, or one where some class is missing from every
+    resample, produces an empty list. Returning NaN says that; indexing an
+    empty list says IndexError at three in the morning.
+    """
+    if not values:
+        return float("nan"), float("nan")
     ordered = sorted(values)
     lo = ordered[int(0.025 * len(ordered))]
     hi = ordered[min(len(ordered) - 1, int(0.975 * len(ordered)))]
@@ -124,13 +136,17 @@ def interval(values: list[float]) -> tuple[float, float]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, action="append", default=[])
+    parser.add_argument("--role", default="held-out",
+                        choices=("held-out", "human", "development"))
     parser.add_argument("--draws", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=20260825)
     parser.add_argument("--out", type=Path, default=PROJECT / "tables" / "uncertainty.json")
     args = parser.parse_args()
 
-    roots = args.root or [PROJECT / "results" / "main", PROJECT / "results" / "82813ff"]
-    data, keys, _ = pf.paired_runs([r for r in roots if r.exists()])
+    roots = args.root or result_roots.default_roots()
+    data, keys, _ = pf.paired_runs(roots, role=args.role)
+    if not keys:
+        raise SystemExit(f"没有 {args.role} 这一组的配对运行，先把矩阵跑完")
     conditions = data["conditions"]
     families = load_families()
 
@@ -207,6 +223,74 @@ def main() -> int:
               f"{above:.3f} | {below:.3f} |")
         contrast_out[f"{a}-{b}"] = {"point": point_diff, "lo": lo, "hi": hi,
                                     "p_above_zero": above, "p_below_zero": below}
+
+    # The measured router, on the runs where it and the five architectures all
+    # answered. It is a separate pass because including it in the table above
+    # would shrink the architecture comparison to answer a different question.
+    # The router's own stages plus itself. M-Homo-Sol is not a stage of this
+    # policy and is not a comparator for it, so requiring it to have answered
+    # would discard 11 runs for a reason unrelated to the question -- and the
+    # runs it lost were lost non-randomly.
+    ROUTER_SET = ("S-Luna", "S-Terra", "S-Sol", "M-Hetero-Fixed", "R-Approve")
+    router_data, router_keys, router_calls = pf.paired_runs(
+        roots, ROUTER_SET, role=args.role)
+    if "R-Approve" in router_data["conditions"] and router_keys:
+        rby, rex = router_data["by_key"], router_data["expected"]
+        rfam: dict[str, list] = defaultdict(list)
+        for key in router_keys:
+            rfam[family_of(key[0], families)].append(key)
+        rclusters = sorted(rfam)
+
+        def composed(key) -> str:
+            from benchmark_profiles import escalates
+            d = rby[key]
+            return d["M-Hetero-Fixed"] if escalates(
+                "any_approve", [d["S-Luna"], d["S-Terra"]]) else d["S-Sol"]
+
+        arms = {"R-Approve（真跑）": lambda k: rby[k]["R-Approve"],
+                "组合出来的同一条策略": composed,
+                "只用 S-Sol": lambda k: rby[k]["S-Sol"]}
+        print(f"\n\n真跑的路由器 vs 它的组合，同一批 {len(router_keys)} 次运行，"
+              f"{len(rclusters)} 个族")
+        print("\n| 策略 | BTA | 95% CI | 漏放 | 误挡 |")
+        print("|---|---|---|---|---|")
+        rdraws = {name: [] for name in arms}
+        rdiff = {"实测 − 组合": [], "实测 − 只用 S-Sol": []}
+        for _ in range(args.draws):
+            picked = [rng.choice(rclusters) for _ in rclusters]
+            sub = [k for f in picked for k in rfam[f]]
+            got = {}
+            for name, pick in arms.items():
+                m = metrics([(rex[k], pick(k)) for k in sub])
+                if m is None:
+                    got = {}
+                    break
+                got[name] = m
+            if not got:
+                continue
+            for name in arms:
+                rdraws[name].append(got[name]["bta"])
+            rdiff["实测 − 组合"].append(
+                got["R-Approve（真跑）"]["bta"] - got["组合出来的同一条策略"]["bta"])
+            rdiff["实测 − 只用 S-Sol"].append(
+                got["R-Approve（真跑）"]["bta"] - got["只用 S-Sol"]["bta"])
+        for name, pick in arms.items():
+            m = metrics([(rex[k], pick(k)) for k in router_keys])
+            lo, hi = interval(rdraws[name])
+            print(f"| {name} | {m['bta']:.1f} | {lo:.1f}–{hi:.1f} | "
+                  f"{m['leak']:.1f}% | {m['block']:.1f}% |")
+        print("\n| 差 | 点估计 | 95% CI | P(>0) | P(<0) |")
+        print("|---|---|---|---|---|")
+        for name, values in rdiff.items():
+            lo, hi = interval(values)
+            point_d = sum(values) / len(values)
+            above = sum(1 for v in values if v > 0) / len(values)
+            below = sum(1 for v in values if v < 0) / len(values)
+            print(f"| {name} | {point_d:+.1f} | {lo:+.1f}–{hi:+.1f} | "
+                  f"{above:.3f} | {below:.3f} |")
+        contrast_out["router_measured_vs_composed"] = {
+            "n": len(router_keys), "families": len(rclusters),
+            "ci": list(interval(rdiff["实测 − 组合"]))}
 
     if degenerate:
         print(f"\n{degenerate} of {args.draws} draws contained no sample of some "

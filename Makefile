@@ -1,4 +1,4 @@
-.PHONY: paper help setup pull-models start stop logs test clean supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
+.PHONY: paper check-refs help setup pull-models start stop logs test clean supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
 
 # ─── ChemTriage 高校实验室部署 Makefile ─────────────────────
 
@@ -104,6 +104,9 @@ paper: ## 从 results/ 重算论文的每一张表、每一张图和每一个区
 	@echo "== 编译 =="
 	cd paper && latexmk -pdf -interaction=nonstopmode main.tex >/dev/null
 	@echo "paper/main.pdf"
+
+check-refs: ## 核对每条引用在 arXiv 上确实存在，且题目和作者没写错
+	$(PY) scripts/verify_references.py
 
 clean: ## 清理 Docker 资源 (保留模型数据)
 	cd deployment && docker compose down --rmi local

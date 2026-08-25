@@ -24,10 +24,11 @@ decision can be wrong in two directions: releasing work that was not safe to
 release, and refusing work that was fine. A single accuracy figure adds them and
 reports the sum, which hides the failure mode that matters most in a laboratory
 that has to get work done. A survey of 40 agent-safety benchmarks published
-between 2023 and 2026 found that 60\% evaluate only the safety side, so that
-most of them cannot distinguish a genuinely safe system from one that refuses
-everything, and that only 4 of the 40 use a joint metric or an explicit
-over-refusal test \cite{agentsafetysurvey}. The over-refusal literature has built
+between 2023 and 2026 found that 24 of them score the unsafe side alone. On such
+a benchmark a reviewer that refuses every request is indistinguishable from one
+that is actually safe, because nothing in the score is sensitive to the work it
+turned away. Four of the 40 pair that score with a utility measure or test
+over-refusal directly \cite{agentsafetysurvey}. The over-refusal literature has built
 the missing side for conversational prompts -- XSTest, OR-Bench, FalseReject and
 ORFuzz all measure refusals of harmless requests
 \cite{xstest,orbench,falsereject,orfuzz} -- and RefusalBench has recently extended it to

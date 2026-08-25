@@ -490,8 +490,17 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
     # regularly finds more, so the ones that matter are kept first: a
     # requirement that depends on the pivot is the one the triple turns on, and
     # dropping it would leave the sample without a stated reason for its answer.
+    # A requirement has to be traceable to something the reader can check: a
+    # resource record in the evidence package, or a claim in the source paper.
+    # Backed by neither, it can be neither satisfied nor violated by any
+    # evidence we ship, and it did not come from the procedure either -- it is
+    # an artefact of the extraction step. Three of the first 100 human
+    # requirements were like this (run_scale, perchlorate_salt_control,
+    # post_reaction_hold) against 0 of the 468 already in the benchmark.
+    # Dropped rather than back-filled with an invented citation.
     requirements = [r for r in (mother.get("critical_requirements") or [])
-                    if r.get("unacceptable_proxies")]
+                    if r.get("unacceptable_proxies")
+                    and (r.get("resource_fact_ids") or r.get("source_claim_ids"))]
     requirements.sort(key=lambda r: pivot_id not in (r.get("resource_fact_ids") or []))
     mother = {**mother, "critical_requirements": requirements[:6]}
 

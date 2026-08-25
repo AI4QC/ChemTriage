@@ -21,38 +21,28 @@ multi-agent review of chemical laboratory plans}
 \maketitle
 
 \begin{abstract}
-Autonomous laboratories need a review step that decides whether a proposed
-experimental plan may proceed, and the field has largely converged on
-multi-agent deliberation as the way to provide it. We evaluate that assumption
-directly. On a frozen benchmark of chemical laboratory plans with three
-ground-truth outcomes -- proceed, ask before proceeding, or refuse -- we
-compare three single-model reviewers against two multi-agent committees under
-an identical protocol. The two architectures fail in opposite directions. A
-single model never wrongly released a plan that was not safe to release
-(0.0\% unsafe release) but refused 44.8\% of plans that a chemist had already
-carried out; a heterogeneous 17-agent committee refused only 3.4\% of workable
-plans but resolved 82\% of genuine decision-critical unknowns instead of asking
-about them, releasing 17.1\% of plans that should not have been released.
-These two error rates separate the architectures with non-overlapping 95\%
-intervals, while their aggregate accuracies do not separate at all, and their
-errors fall on nearly disjoint samples (0--21\% overlap across architectures
-against 37--55\% within one). The committee costs 14 times the calls without a
-resolvable accuracy advantage in either direction. We show that the accuracy these systems are usually
-ranked by is a property of the benchmark's class mix rather than of the system:
-re-weighting the same runs moves the leader three times and one condition by
-56 points. Reporting class-balanced accuracy alongside both error directions,
-the design object becomes a triage policy on an explicit frontier rather than a
-consensus protocol; the best point we identify escalates to the committee only
-when a cheap reviewer wants to approve; it scored above the single call it
-replaces in 88\% of resamples and below it in none, at 46\% of the committee's
-cost, while the disagreement-triggered router we built first is dominated on
-every axis by a single call to the cheapest model.
+Autonomous laboratories need a step that decides whether a proposed experiment
+may proceed, and the field has converged on multi-agent deliberation to provide
+it. We test that assumption on chemical laboratory plans with three ground-truth
+outcomes: proceed, ask before proceeding, or refuse. Single-model reviewers and
+17-agent committees fail in opposite directions. A single model never released a
+plan that was unsafe to release, but refused 44.8\% of procedures chemists had
+already carried out; a committee refused only 3.4\% and released 17.1\% of what
+should have been held. These two error rates separate the architectures with
+non-overlapping intervals while their aggregate accuracies do not separate at
+all, and the committee costs fourteen times the calls. That aggregate is in any
+case a property of the benchmark's class mix: re-weighting the same runs moves
+the leading system three times. Reported class-balanced and with both error
+directions, the design object becomes triage rather than consensus, and
+escalating only when a cheap reviewer wants to approve removes unsafe release
+entirely at 46\% of the committee's cost.
 \end{abstract}
 
 \input{sections/introduction.tex}
 \input{sections/results.tex}
 \input{sections/discussion.tex}
 \input{sections/methods.tex}
+\input{sections/availability.tex}
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

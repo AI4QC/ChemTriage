@@ -42,6 +42,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from benchmark_profiles import escalates  # noqa: E402
+from result_roots import default_roots  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1] / "data" / "scientific_safety" / "plan_benchmark_v1"
 FROZEN = {"hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
@@ -95,7 +96,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=Path("tables/frontier.json"))
     args = parser.parse_args()
 
-    truth, environment, decisions, calls = load(args.root or [Path("results/main")])
+    truth, environment, decisions, calls = load(args.root or default_roots())
     needed = ("S-Luna", "S-Terra", "S-Sol", "M-Hetero-Fixed")
     keys = [k for k in decisions if all(c in decisions[k] for c in needed)]
     if not keys:
@@ -171,10 +172,16 @@ def main() -> int:
                            else decisions[k]["S-Sol"]),
             cheap_pair + routed_share * committee + (1 - routed_share) * single)
 
-    router_keys = [k for k in decisions if "R-Disagree" in decisions[k]]
-    if router_keys:
-        measure("r-disagree", "R-Disagree（真跑）", lambda k: decisions[k]["R-Disagree"],
-                mean_calls("R-Disagree", router_keys), sample=router_keys)
+    # The two routers that were run end to end, each on its own coverage. They
+    # are the reason the composed rows above are labelled composed: R-Disagree
+    # came in below its composition and so did R-Approve, by 1.6 points, which
+    # makes "composed" an optimistic bound rather than an estimate.
+    for name, label in (("R-Disagree", "R-Disagree（真跑）"),
+                        ("R-Approve", "R-Approve（真跑）")):
+        router_keys = [k for k in decisions if name in decisions[k]]
+        if router_keys:
+            measure(name.lower(), label, lambda k, n=name: decisions[k][n],
+                    mean_calls(name, router_keys), sample=router_keys)
 
     print(f"冻结集 goal，n={len(keys)}\n")
     print("%-32s %8s %9s %9s %11s" % ("策略", "BTA", "漏放率", "误挡率", "调用/样本"))

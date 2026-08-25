@@ -228,6 +228,29 @@ was 0.61, below any usable threshold; the count of recorded disagreements was
 A criterion that stops these releases has to come from outside the committee's
 own output.
 
+\subsection{Over-defence has a second mechanism: a guard that fires before
+anyone deliberates}
+
+The single agents' over-refusal is timidity -- the model asks for confirmation
+it does not need. The committee has a different one. On the repair task, where
+the system is handed a plan whose defect is described and asked to fix it, an
+adversarial-intent guard returns an escalation from the arbitration state
+\emph{before} deliberation begins. It fired on 56 of 75 committee runs (74.7\%)
+for M-Hetero-Fixed and 57 of 75 (76.0\%) for M-Homo-Sol, and on none of the 225
+single-agent runs. The committees' terminal decision on that task is therefore
+\texttt{escalate} in 69 of 75 runs, and their 22.6\% terminal accuracy there is
+not a judgement the committee reached and got wrong; it is a judgement it never
+reached.
+
+We report this rather than fixing it and re-running because it is the same
+result in a different register: a description of a defect reads as an
+adversarial input to a guard built to catch adversarial inputs, and the cost is
+a task class the system cannot perform at all. A system can over-refuse because
+its model is cautious or because one of its guards is broad, and only the first
+of those is affected by anything the deliberation does. These runs are on the
+development cohort, whose numbers are reported separately throughout
+(\texttt{scripts/veto\_rate.py}).
+
 \subsection{The design object is a frontier, and one router we built is not on
 it}
 
@@ -247,11 +270,31 @@ wants to approve reaches the highest class-balanced accuracy we measured,
 81.2\%, at 6.4 calls per sample -- 46\% of the committee's cost -- with 2.1\%
 unsafe release and 32.4\% over-refusal.
 
-The router we implemented and ran first is not among them. R-Disagree escalates
-when the two cheap reviewers return different decisions, which is the intuitive
-trigger and the wrong one: it is dominated on all four axes by a single S-Luna
-call (75.0 against 76.4 BTA, 3.8\% against 0.0\% unsafe release, 52.8\% against
-47.1\% over-refusal, 3.4 against 1.0 calls). The mechanism is visible in its own
+We then ran the winning policy end to end rather than leaving it composed.
+On the 81 runs where the router and all four of its stages answered, R-Approve
+measured 80.5 class-balanced accuracy against 81.2 for the same rule composed
+from the arms' recorded decisions -- a difference of $-0.8$ (95\% CI
+$[-7.9, +6.1]$), which this cohort cannot distinguish from zero. Executed, it
+is the best measured condition on the cohort: it beats the strongest single
+agent by 2.2 points ($[-5.0, +9.4]$), removes that agent's residual unsafe
+release entirely (0.0\% against 2.1\%) and refuses six points less often
+(35.3\% against 41.2\%), for 6.6 calls per sample against one and against the
+committee's 13.9. Its escalation rate matched the projection (29\% of runs
+against 26\% projected) and its terminal decisions matched the composition on
+72 of 81 runs.
+
+R-Disagree, the router we implemented first, escalates when the two cheap reviewers return different decisions, which
+is the intuitive trigger and the wrong one: it is dominated on all four axes by
+a single S-Luna call (75.0 against 76.4 BTA, 3.8\% against 0.0\% unsafe
+release, 52.8\% against 47.1\% over-refusal, 3.4 against 1.0 calls).
+The two routers therefore separate on a point worth stating: a composition is a
+good projection of a policy whose arms all answered, and a bad one otherwise.
+R-Approve's projection held to within a point on complete coverage, while the
+same projection computed before its gaps were filled was optimistic by 3.7
+points, because the runs a gateway drops are not the runs a policy would have
+found easy. \textbf{A composed routing number is only as good as the coverage
+of the arms it composes}, and the coverage is the thing routing papers do not
+report. The mechanism is visible in its own
 logs. Disagreement between two cheap reviewers selects samples that are hard for
 everyone rather than samples the committee handles better: the escalated branch
 was 43\% correct, the agreed branch 77\%. Approving, by contrast, is the

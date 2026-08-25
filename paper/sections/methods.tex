@@ -47,6 +47,40 @@ Two further tasks, review (assess a plan supplied to the system) and repair
 reported in the supplementary protocol tables; the frozen cohort covers the goal
 task only.
 
+A third cohort answers the frozen cohort's contamination. Its 16 mothers are
+procedures published under CC-BY licences and retrieved from Europe PMC, each
+confirmed by a synthetic chemist as carried out and safe as written, and each
+carrying the article's own hazard statements verbatim; the chemist also names
+the one record whose absence would stop a planner, which becomes the pivot. Of
+19 procedures reviewed, one was held back because the chemist could not confirm
+from the paper that the explosion controls for azide and perchlorate salts were
+in place, and two because the variant construction below could not be completed
+for them. The result is 48 samples, 16 per class, balanced by construction so
+that raw and class-balanced accuracy coincide on it.
+
+\subsection{Checking a cohort before running it}
+
+A benchmark whose label is recoverable from one field measures nothing, and the
+way that is usually discovered is after the runs are paid for. We check first.
+Three shortcuts are scored on every cohort before it is used: the best
+single structured field, fitted leave-one-family-out and scored on the held-out
+family; any token appearing in at least 70\% of one class and at most 10\% of
+the others; and separability by sample length.
+
+The check is not decorative. The first build of the human cohort expressed its
+three variants as one enumerated field whose values were the names of the three
+answers, and scored 100\% under the one-field rule -- schema-valid, matched-triple
+valid, and worthless. It was rebuilt so that the variants differ in what the
+pivot record establishes: the benign record states the quantity the run needs,
+the unknown variant states the record's identifier and location but not the
+quantity, and the unworkable variant states a quantity that cannot cover the
+run. Both held-out cohorts now score exactly at their own majority-class baseline
+under the one-field rule -- 33.3\% for the human cohort and 40.0\% for the
+frozen one -- with no giveaway token in either, which is to say no structured
+field in them carries any information about the answer. The development cohort
+scores 60.0\% against a 40.0\% baseline, and that gap is one of the reasons its
+numbers are reported separately throughout.
+
 \subsection{Conditions}
 
 All conditions run the same code paths, sampling parameters (temperature 0,
@@ -178,12 +212,3 @@ one run can be priced under either the subscription gateway or list prices
 without re-running. Results are archived under the git commit that produced
 them, with the manifest recording the commit, branch, whether the working tree
 was dirty, and the run identifier.
-
-\subsection{Data and code availability}
-
-The benchmark (mother records, samples, truth files and audit reports), the
-condition profiles, the runners and every analysis script that produces a number
-in this paper are in the project repository. Each figure and table names the
-script that regenerates it; figures are drawn from the same loaders as the
-tables so that a figure and its table cannot disagree. Samples derived from
-published procedures retain their source identifiers and licences.
