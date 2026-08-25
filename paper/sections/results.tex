@@ -256,7 +256,11 @@ logs. Disagreement between two cheap reviewers selects samples that are hard for
 everyone rather than samples the committee handles better: the escalated branch
 was 43\% correct, the agreed branch 77\%. Approving, by contrast, is the
 decision that carries a cost when it is wrong, and a cheap reviewer wanting to
-approve identified benign samples 21 times out of 22 on this cohort.
+approve identified benign samples on every run where it fired (21 of 21),
+while a cheap reviewer wanting to reject identified a non-benign sample on
+every run where that fired (23 of 23). Both are zero-event observations at
+n\,$\approx$\,20, so they bound the error rate near 13\% rather than at zero;
+the trigger is chosen for its direction, not for a perfect record.
 
 Both method claims survive the same bootstrap better than the architecture
 comparison does, because both are paired improvements on the same runs rather
