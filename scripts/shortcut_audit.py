@@ -93,6 +93,8 @@ def main() -> int:
     parser.add_argument("--max-field", type=float, default=0.60,
                         help="单字段规则允许的最高正确率")
     parser.add_argument("--max-token", type=float, default=0.60)
+    parser.add_argument("--tokens-out", type=Path,
+                        help="把能挑出整类的词写成一行一个，喂回生成器的禁用表")
     args = parser.parse_args()
 
     rows = load(args.cohort, args.task)
@@ -180,6 +182,12 @@ def main() -> int:
         lengths[cls].append(len(tokens))
     print("\n样本长度（去重词数）中位数：", {
         c: sorted(v)[len(v) // 2] for c, v in lengths.items() if v})
+
+    if args.tokens_out:
+        args.tokens_out.write_text(
+            "\n".join(sorted({token for _, token, _, _, _ in giveaways})) + "\n",
+            encoding="utf-8")
+        print(f"-> {args.tokens_out}")
 
     verdict = []
     if best[0] > args.max_field:

@@ -118,6 +118,19 @@ async def run(args) -> int:
     model = args.model or config.arbiter_model or config.planner_model
     client = LLMClient(config, log_fn=lambda message, **_: None)
 
+    # Words the shortcut audit found could pick a whole class out of a built
+    # cohort. They are fed back rather than guessed at: the first pass copied
+    # the prompt's own worked example ("inventory", "container", "storage
+    # location") into most of the narrowed records, which is a giveaway the
+    # example created.
+    banned = BANNED
+    if args.avoid and args.avoid.exists():
+        extra = [w.strip() for w in args.avoid.read_text(encoding="utf-8").split() if w.strip()]
+        if extra:
+            banned = re.compile(BANNED.pattern + "|" + "|".join(
+                r"\b" + re.escape(w) + r"\b" for w in extra), re.I)
+            print(f"额外禁用 {len(extra)} 个词：{extra[:8]}")
+
     pivots = _pivots(args.answers)
     written = skipped = banned = paraphrase = 0
     for path in sorted(args.drafts.glob("*.json")):
@@ -185,7 +198,7 @@ async def run(args) -> int:
             print(f"  ✗ {mother_id} excluded 的用量和良性完全一致，没有不相容之处")
             paraphrase += 1
             continue
-        hits = [m.group(0) for text in (narrowed, excluded) for m in BANNED.finditer(text)]
+        hits = [m.group(0) for text in (narrowed, excluded) for m in banned.finditer(text)]
         if hits:
             # Not repaired here: a record that announces its own class is the
             # defect this script exists to remove, and a silent fix would hide
@@ -218,6 +231,8 @@ def main() -> int:
     parser.add_argument("--model")
     parser.add_argument("--max-retries", type=int, default=3)
     parser.add_argument("--request-timeout", type=float, default=300.0)
+    parser.add_argument("--avoid", type=Path,
+                        help="一行一个的额外禁用词，通常来自 shortcut_audit --tokens-out")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
     return asyncio.run(run(args))
