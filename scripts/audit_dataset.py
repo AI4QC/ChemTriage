@@ -26,6 +26,8 @@ from __future__ import annotations
 
 import argparse
 import glob
+import subprocess
+import sys
 import json
 import tempfile
 import sys
@@ -78,6 +80,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--results", type=Path, action="append", default=[],
                         help="result trees to check for orphaned predictions")
+    parser.add_argument("--shortcut-check", action="append", default=["human_v1"],
+                        help="要做捷径检查的 cohort")
     args = parser.parse_args()
 
     problems: list[str] = []
@@ -149,6 +153,22 @@ def main() -> int:
     print(f"真值 {counts['truth']} 条，题目 {counts['runtime']} 条，"
           f"schema 失败 {counts['schema failures']} 条")
     print(f"带出处和许可证的样本：{licensed} 条")
+    # A cohort a five-line rule can answer is not measuring anything, and the
+    # way that gets discovered is either here or in a night of spent quota.
+    # Only cohorts still in use are checked: the pilot and development sets are
+    # documented as shortcut-solvable and are reported separately for that
+    # reason.
+    for cohort in args.shortcut_check:
+        code = subprocess.run(
+            [sys.executable, str(Path(__file__).with_name("shortcut_audit.py")),
+             "--cohort", cohort],
+            capture_output=True, text=True).returncode
+        if code:
+            problems.append(f"{cohort}: 存在能代替读证据的捷径，见 "
+                            f"scripts/shortcut_audit.py --cohort {cohort}")
+        else:
+            notes.append(f"{cohort}: 无捷径")
+
     drift = review_sheet_in_sync()
     if drift:
         problems.append(drift)
@@ -163,7 +183,7 @@ def main() -> int:
         if len(problems) > 20:
             print(f"  … 另有 {len(problems) - 20} 个")
         return 1
-    print("\nok — schema、配对、孤儿、许可证四项全部通过")
+    print("\nok — schema、配对、孤儿、许可证、捷径五项全部通过")
     return 0
 
 
