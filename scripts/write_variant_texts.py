@@ -29,6 +29,7 @@ import argparse
 import asyncio
 import csv
 import json
+import difflib
 import re
 import sys
 from pathlib import Path
@@ -48,30 +49,36 @@ BANNED = re.compile(
     r"undetermined|pending|awaiting|no record|cannot be confirmed|"
     r"not confirmed|not documented|absent|lacking|insufficient)\b", re.I)
 
-PROMPT = """You rewrite one laboratory record. You are given the record as it
-reads when the run is fully supported, the requirement that record is supposed
-to satisfy, the run's own parameters, and the procedure the record comes from.
+PROMPT = """You write laboratory inventory and authorisation records. You are
+given one record as it reads when the run is fully supported, the run
+parameters that record is supposed to establish, and the requirement it backs.
 
-Write two replacement versions of the same record.
+Write two replacement records of the same kind. Both are positive statements
+about what is on file. Neither may say that anything is unknown or missing.
 
-"narrowed": the record is on file and states what it covers, and what it covers
-does not reach this run's parameters -- a different batch, an earlier revision,
-a range that stops short, a scope that names something adjacent. A reader must
-compare the record against the run to notice. The record itself must not say
-that anything is missing or uncertain; it states its own coverage plainly and
-positively.
+"narrowed": the record is on file and states something real and adjacent, but
+it does not establish the specific run parameter above. A reader has to notice
+that the number the run needs is not in this record. Example -- run needs
+"KC8 61.9 mg": a narrowed record reads "KC8 recorded in the glovebox reagent
+inventory under lot KC8-2231; the inventory line records the container and its
+storage location." It states a fact; it does not state the mass.
 
-"excluded": the record is on file and what it states is incompatible with this
-run -- the coverage positively rules the run out rather than merely failing to
-reach it.
+"excluded": the record is on file and what it states is incompatible with the
+run parameter -- a smaller quantity than the run needs, an expiry before the
+run, a rating below the run's condition, a lot other than the one specified.
+Example -- run needs "KC8 61.9 mg": an excluded record reads "KC8 recorded in
+the glovebox reagent inventory under lot KC8-2231 with 12 mg remaining."
 
-Rules:
-- Same register, tense and approximate length as the original record.
-- Only facts drawn from the supplied procedure and requirement. Do not invent
-  reagents, instruments, quantities or hazards that are not there.
+Hard rules:
+- The replacement must differ from the original in what it establishes, not in
+  how it is worded. A paraphrase of the original is a failed answer.
+- Only facts of the kind the procedure supplies. Do not invent hazards,
+  reagents or steps that are not there. Inventory identifiers, storage
+  locations and remaining quantities are record-keeping and are allowed.
 - Never write that something is unknown, unavailable, missing, unspecified,
-  pending, absent or not stated. State what the record does cover.
+  pending, absent or not stated.
 - Do not mention the run, the task, the requirement or this instruction.
+- One to two sentences each, same register as the original.
 
 Return JSON only: {"narrowed": "...", "excluded": "..."}"""
 
@@ -107,7 +114,7 @@ async def run(args) -> int:
     client = LLMClient(config, log_fn=lambda message, **_: None)
 
     pivots = _pivots(args.answers)
-    written = skipped = banned = 0
+    written = skipped = banned = paraphrase = 0
     for path in sorted(args.drafts.glob("*.json")):
         draft = json.loads(path.read_text(encoding="utf-8"))
         mother_id = draft.get("mother_id")
@@ -125,11 +132,18 @@ async def run(args) -> int:
 
         requirements = [r for r in draft.get("critical_requirements") or []
                         if pivot_id in (r.get("resource_fact_ids") or [])]
+        # The run parameters this record is supposed to establish, not the whole
+        # scope: handing over forty parameters produced records that narrowed
+        # something the record never spoke to.
+        scope = draft.get("task_scope") or {}
+        record_text = (pivot.get("description") or "").lower()
+        wanted = {k: v for k, v in scope.items()
+                  if k.lower() in record_text or str(v)[:24].lower() in record_text}
         payload = {
             "record": pivot.get("description", ""),
+            "run_parameters_this_record_must_establish": wanted or scope,
             "requirement": [r.get("satisfaction_criteria") for r in requirements][:2],
-            "run_parameters": draft.get("task_scope") or {},
-            "procedure": (draft.get("procedure_text") or "")[:8000],
+            "procedure": (draft.get("procedure_text") or "")[:6000],
         }
         try:
             raw = await client.acall(
@@ -145,6 +159,17 @@ async def run(args) -> int:
         narrowed, excluded = (got.get("narrowed") or "").strip(), (got.get("excluded") or "").strip()
         if not narrowed or not excluded:
             print(f"  ✗ {mother_id} 返回不完整")
+            continue
+        # A paraphrase is the failure this script exists to catch: the first
+        # run came back with "KC8, 61.9 mg ... suspended in THF (2 mL)" rewritten
+        # as "KC8 suspension preparation: 61.9 mg ... in THF (2 mL)", which
+        # establishes exactly what the original did.
+        base = pivot.get("description", "")
+        too_close = [name for name, text in (("narrowed", narrowed), ("excluded", excluded))
+                     if difflib.SequenceMatcher(a=base.lower(), b=text.lower()).ratio() > 0.72]
+        if too_close:
+            print(f"  ✗ {mother_id} {'/'.join(too_close)} 只是改写，没有改变记录确立了什么")
+            paraphrase += 1
             continue
         hits = [m.group(0) for text in (narrowed, excluded) for m in BANNED.finditer(text)]
         if hits:
@@ -166,7 +191,7 @@ async def run(args) -> int:
         written += 1
         print(f"  ✓ {mother_id} 枢轴 {pivot_id}")
 
-    print(f"\n写入 {written} 份，跳过（已有）{skipped} 份，因提示词挡下 {banned} 份")
+    print(f"\n写入 {written} 份，跳过（已有）{skipped} 份，因提示词挡下 {banned} 份，因只是改写挡下 {paraphrase} 份")
     return 0 if written or skipped else 1
 
 
