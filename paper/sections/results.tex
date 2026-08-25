@@ -29,7 +29,13 @@ in increasing capability tier) and two committees of 17 agents each, one
 assigning the strongest model to every role (M-Homo-Sol) and one assigning three
 different models across roles (M-Hetero-Fixed). Unless stated otherwise, figures
 and Table~\ref{tab:main} use the 70 of 90 runs on which every condition produced
-an answer (29 benign, 22 unknown, 19 unworkable), so that all conditions are compared on identical samples.
+an answer (29 benign, 22 unknown, 19 unworkable), so that all conditions are
+compared on identical samples. The 20 excluded runs were all lost by a
+committee -- 16 by M-Homo-Sol and 9 by M-Hetero-Fixed, with overlap -- to
+provider-side rate limiting on our gateway; the single agents returned an answer
+on 90 of 90. Scoring each condition instead on its own coverage moves the single
+agents down 2--4 points and the committees by at most 1, changes no ordering,
+and narrows the committee's deficit from 9.7 to 6.0 points (Methods).
 
 \subsection{The two architectures fail in opposite directions}
 
@@ -140,7 +146,12 @@ heterogeneity buys cost and accuracy but not independence.
 The committees issue 13.9 and 14.7 LLM calls per sample against 1.0 for a single
 reviewer (Fig.~\ref{fig:frontier}b). Against S-Sol's 79.5 BTA at one call,
 M-Hetero-Fixed scores 69.8 at 13.9 calls: 9.7 points lower for fourteen times
-the calls. Reported as raw accuracy on this cohort's own class mix, the
+the calls, or 6.0 points lower when each condition is scored on its own
+coverage. The call count has a second cost that the accuracy columns do not
+show. Every sample a committee answers passes through fourteen opportunities for
+a transient gateway failure rather than one, and at the same per-call error rate
+the committees lost 10\% and 18\% of their runs on this cohort while the single
+agents lost none. Reported as raw accuracy on this cohort's own class mix, the
 committee would have looked competitive; reported class-balanced, it does not.
 
 \subsection{The committee cannot tell its own wrong approvals from its right

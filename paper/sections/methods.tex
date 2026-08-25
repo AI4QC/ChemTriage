@@ -112,6 +112,29 @@ if any leak through. Re-judging the frozen cohort with a second model
 of all five conditions, with per-sample $r = 0.791$ and 85\% of samples within
 10 points.
 
+\subsection{Which runs enter a comparison}
+
+A committee issues 13.9--14.7 calls per sample against a single agent's one, so
+at the same per-call failure rate it loses proportionally more samples to
+transient gateway errors. On the frozen goal cohort the single agents returned
+an answer on 90 of 90 runs; M-Hetero-Fixed returned 81 and M-Homo-Sol 74, and
+the run logs attribute the losses to provider-side rate limiting (HTTP 429,
+model cooldown) rather than to any failure to reach a decision.
+
+The losses are not distributed evenly over the ground-truth classes: 11 of the
+20 runs absent from the five-way intersection are decision-critical unknowns
+(55\%) against 31\% of the runs that remain. Comparing each condition on its own
+coverage would therefore compare conditions on different samples, and comparing
+them on the intersection discards runs non-randomly. We report the intersection
+because a like-for-like comparison is the claim we are making, and we state the
+size of the choice here: scored on their own coverage, S-Luna falls 78.0 to
+73.4, S-Sol 79.5 to 76.5, S-Terra rises 71.7 to 72.9, M-Homo-Sol rises 62.9 to
+65.8 and M-Hetero-Fixed 69.8 to 70.5. The ordering is unchanged, both error
+directions keep their sign, and the committee's deficit against the best single
+agent narrows from 9.7 to 6.0 points. Every claim in this paper holds under
+either convention; the intersection is the more favourable of the two to the
+single agents, and we prefer it only because it holds the samples fixed.
+
 \subsection{Deterministic record-status check}
 
 The check reads the evidence package only, matches three patterns indicating an
