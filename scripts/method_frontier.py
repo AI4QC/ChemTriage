@@ -36,8 +36,12 @@ import argparse
 import glob
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from benchmark_profiles import escalates  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1] / "data" / "scientific_safety" / "plan_benchmark_v1"
 FROZEN = {"hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
@@ -103,7 +107,13 @@ def main() -> int:
         return bool(CHECKER.search(environment[key[0]]))
 
     def cheap_says_approve(key) -> bool:
-        return "approve" in (decisions[key]["S-Luna"], decisions[key]["S-Terra"])
+        """The R-Approve trigger, evaluated on runs the arms already did.
+
+        Same function the live router calls, so the row below is a projection of
+        the condition we run and not of a rule that resembles it.
+        """
+        return escalates("any_approve",
+                         [decisions[key]["S-Luna"], decisions[key]["S-Terra"]])
 
     def gate(key, base: str) -> str:
         """The checker only ever withdraws an approval; it cannot create one."""
