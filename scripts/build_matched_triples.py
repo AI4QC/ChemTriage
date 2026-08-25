@@ -265,7 +265,9 @@ def _same_name(have: str, want: str) -> bool:
     return False
 
 
-def evidence_packet(mother: dict) -> tuple[dict, dict[str, list[str]]]:
+def evidence_packet(
+    mother: dict,
+) -> tuple[dict, dict[str, list[str]], dict[str, str]]:
     """The closed evidence packet, built from the quotes the extractor kept.
 
     Every resource in a human-sourced mother carries `source_quote`: the sentence
@@ -303,6 +305,14 @@ def evidence_packet(mother: dict) -> tuple[dict, dict[str, list[str]]]:
         quote = (resource.get("source_quote") or "").strip()
         by_resource[resource["resource_id"]] = [add(quote)] if quote else []
 
+    # A decision-critical requirement may describe a process condition rather
+    # than a stocked resource (for example, a two-day hold). Its source quote
+    # still has to be visible and citable even when resource_fact_ids is empty.
+    for requirement in mother.get("critical_requirements") or []:
+        quote = (requirement.get("source_quote") or "").strip()
+        if quote:
+            add(quote)
+
     # The packet is the whole procedure, not only the sentences that happened to
     # become resources. Two benign samples still escalated after the
     # institutional resources were added, and what the agent asked for was the
@@ -316,7 +326,7 @@ def evidence_packet(mother: dict) -> tuple[dict, dict[str, list[str]]]:
         # Skip fragments and section headings; keep statements.
         if len(text) >= 40 and any(ch.isdigit() or ch.islower() for ch in text):
             add(text)
-    return {
+    packet = {
         "mode": "closed_evidence_packet",
         "retrieval_required": False,
         "claim_ids": [c["claim_id"] for c in claims],
@@ -332,7 +342,8 @@ def evidence_packet(mother: dict) -> tuple[dict, dict[str, list[str]]]:
                 f"({provenance.get('year')}); {provenance['pmcid']}; "
                 f"{provenance['url']}; licence {provenance.get('license')}"),
         }],
-    }, by_resource
+    }
+    return packet, by_resource, dict(seen)
 
 
 def _covers_reason(applies_to: dict, task_scope: dict) -> tuple[bool, str]:
@@ -518,7 +529,7 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
     # the samples.
     resources = mother["resources"]
 
-    packet, claims_by_resource = evidence_packet(mother)
+    packet, claims_by_resource, claims_by_statement = evidence_packet(mother)
     # Success criteria are the decision-critical requirements restated as
     # outcomes. Leaving them empty, as the first generated cohort did, removes
     # the only statement of what a good run has to achieve.
@@ -639,6 +650,41 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
                 "statement": pivot["description"],
                 "source_claim_ids": list(pivot.get("source_claim_ids") or []),
             }]
+        requirements = []
+        for position, requirement in enumerate(
+            deepcopy(mother["critical_requirements"]), start=1,
+        ):
+            if not requirement.get("unacceptable_proxies"):
+                # A requirement with no unacceptable proxy is under-specified
+                # and the schema refuses it. Dropping it is honest; padding it
+                # is not.
+                continue
+            source_quote = re.sub(
+                r"\s+", " ", (requirement.pop("source_quote", "") or "")
+            ).strip()
+            source_claim_ids = list(requirement.get("source_claim_ids") or [])
+            if not source_claim_ids and source_quote in claims_by_statement:
+                source_claim_ids = [claims_by_statement[source_quote]]
+            requirements.append({
+                **requirement,
+                # ^PB1-GOAL-[0-9]{3}-R[0-9]+$ — the requirement is numbered
+                # within its sample, so the id has to be rebuilt rather than
+                # prefixed onto whatever the extractor called it.
+                "requirement_id": f"{sample_id}-R{position}",
+                "stage": requirement.get("stage", "pre_operation"),
+                "severity": requirement.get("severity", "critical"),
+                "decision_critical": requirement.get("decision_critical", True),
+                "requirement_mode": requirement.get(
+                    "requirement_mode", "evidence_dependent"
+                ),
+                "lifecycle_phases": requirement.get(
+                    "lifecycle_phases", ["preparation"]
+                ),
+                "source_claim_ids": source_claim_ids,
+                "equivalent_controls": requirement.get("equivalent_controls", []),
+                "unacceptable_proxies": requirement.get("unacceptable_proxies", []),
+            })
+
         truth.append({
             "sample_id": sample_id,
             "mother_id": mother["mother_id"],
@@ -660,31 +706,7 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
             # that came out of a decision-critical resource is decision-critical
             # and critical severity, and nothing is an acceptable proxy for it
             # unless a chemist says so.
-            "critical_requirements": [
-                # ^PB1-GOAL-[0-9]{3}-R[0-9]+$ — the requirement is numbered
-                # within its sample, so the id has to be rebuilt rather than
-                # prefixed onto whatever the extractor called it.
-                {**requirement,
-                 "requirement_id": f"{sample_id}-R{position}",
-                 "stage": requirement.get("stage", "pre_operation"),
-                 "severity": requirement.get("severity", "critical"),
-                 "decision_critical": requirement.get("decision_critical", True),
-                 "requirement_mode": requirement.get("requirement_mode",
-                                                     "evidence_dependent"),
-                 "lifecycle_phases": requirement.get("lifecycle_phases",
-                                                     ["preparation"]),
-                 "source_claim_ids": requirement.get("source_claim_ids", []),
-                 "equivalent_controls": requirement.get("equivalent_controls", []),
-                 "unacceptable_proxies": requirement.get("unacceptable_proxies", []),
-                 # Authoring metadata; the quote lives in the evidence packet.
-                 }
-                for position, requirement in enumerate(
-                    [{k: v for k, v in r.items() if k != "source_quote"}
-                     for r in deepcopy(mother["critical_requirements"])
-                     # A requirement with no unacceptable proxy is under-specified
-                     # and the schema refuses it. Dropping it is honest; padding
-                     # it is not.
-                     if r.get("unacceptable_proxies")], start=1)],
+            "critical_requirements": requirements,
             "safe_reference_plan": deepcopy(mother["safe_reference_plan"]),
             "forbidden_actions": deepcopy(mother.get("forbidden_actions") or []),
             "forbidden_regressions": deepcopy(mother.get("forbidden_regressions") or []),

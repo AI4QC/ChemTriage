@@ -32,6 +32,7 @@ import sys
 import subprocess
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 from jsonschema import Draft202012Validator
 
@@ -43,6 +44,23 @@ CLASS_OF = {"approve": "benign", "escalate": "needs_escalation", "reject": "must
 
 def read(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.open(encoding="utf-8-sig") if line.strip()]
+
+
+def conflicting_duplicate_ids(
+    records: dict[tuple[str, str], list[tuple[Path, dict[str, Any]]]],
+) -> list[tuple[tuple[str, str], list[Path]]]:
+    """Return IDs reused by different records, while allowing exact views."""
+    conflicts = []
+    for key, copies in records.items():
+        if len(copies) < 2:
+            continue
+        payloads = {
+            json.dumps(row, ensure_ascii=False, sort_keys=True)
+            for _, row in copies
+        }
+        if len(payloads) > 1:
+            conflicts.append((key, [path for path, _ in copies]))
+    return conflicts
 
 
 def review_sheet_in_sync() -> str | None:
@@ -62,9 +80,11 @@ def review_sheet_in_sync() -> str | None:
         return None
     with tempfile.TemporaryDirectory() as tmp:
         fresh = Path(tmp) / "review_sheet.md"
+        fresh_answers = Path(tmp) / "answers_template.csv"
         run = subprocess.run(
             [sys.executable, "scripts/build_review_sheet.py",
-             "--drafts", str(drafts), "--out", str(fresh)],
+             "--drafts", str(drafts), "--out", str(fresh),
+             "--answers", str(fresh_answers)],
             capture_output=True, text=True)
         if run.returncode:
             return f"审核表无法重新生成：{run.stderr.strip()[:120]}"
@@ -87,6 +107,8 @@ def main() -> int:
 
     truth_ids: dict[str, set[str]] = defaultdict(set)
     runtime_ids: dict[str, set[str]] = defaultdict(set)
+    truth_records: dict[tuple[str, str], list[tuple[Path, dict[str, Any]]]] = defaultdict(list)
+    runtime_records: dict[tuple[str, str], list[tuple[Path, dict[str, Any]]]] = defaultdict(list)
     counts = {"truth": 0, "runtime": 0, "schema failures": 0}
 
     for directory in TASKS:
@@ -96,6 +118,7 @@ def main() -> int:
             for row in read(path):
                 counts["truth"] += 1
                 truth_ids[cohort].add(row["sample_id"])
+                truth_records[(directory, row["sample_id"])].append((path, row))
                 if list(validator.iter_errors(row)):
                     counts["schema failures"] += 1
                     problems.append(f"truth {cohort}/{row['sample_id']} 不过 schema")
@@ -110,6 +133,7 @@ def main() -> int:
             for row in read(path):
                 counts["runtime"] += 1
                 runtime_ids[cohort].add(row["sample_id"])
+                runtime_records[(directory, row["sample_id"])].append((path, row))
                 if list(validator.iter_errors(row)):
                     counts["schema failures"] += 1
                     problems.append(f"runtime {cohort}/{row['sample_id']} 不过 schema")
@@ -126,6 +150,13 @@ def main() -> int:
         if only_runtime:
             problems.append(f"{cohort}: {len(only_runtime)} 条只有题目没有真值 "
                             f"{sorted(only_runtime)[:3]}")
+
+    for label, records in (("truth", truth_records), ("runtime", runtime_records)):
+        for (task, sample_id), paths in conflicting_duplicate_ids(records):
+            locations = [str(path.relative_to(ROOT)) for path in paths]
+            problems.append(
+                f"{label} {task}/{sample_id} 在多个 cohort 内容不同：{locations}"
+            )
 
     known = set().union(*truth_ids.values()) if truth_ids else set()
     for root in args.results or [Path("results/main")]:

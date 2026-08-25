@@ -34,6 +34,11 @@ USAGE = {
     "pilot_15": ("EXCLUDE", "构建期试点样本，可能被用于调参，不进主结果"),
     "hard_pilot_40_v3": ("REDUNDANT", "完全包含于 hard_100_v1"),
     "hard_pilot_60_v2": ("REDUNDANT", "完全包含于 hard_100_v1"),
+    "human_v1": (
+        "PENDING",
+        "18 份人类来源母本派生的 54 条配对样本；数据审计通过，尚未跑模型，样本级化学/EHS 复核待完成",
+    ),
+    "provisional_h6": ("EXCLUDE", "人类样本构建管线的早期试跑，不进结果"),
 }
 
 

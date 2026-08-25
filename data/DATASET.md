@@ -68,12 +68,13 @@
 | `historical_datasets/` | plan_benchmark 之前的所有东西 | 上一代格式，评分口径也不一样 |
 
 「500」这个数字在几个文档里出现过，指的是当初的计划，不是做出来的东西。
-**现在成型的样本一共 175 条**（开发集 100 + 冻结集 30 + 试跑 45），
-其中论文用的是 130 条（开发集 100 + 冻结集 30）。
+旧 benchmark 有 **175 条唯一记录**（开发集 100 + 冻结集 30 + 试跑 45），
+其中现有论文结果使用 130 条（开发集 100 + 冻结集 30）。当前树另有 6 条
+构建试跑 `provisional_h6` 和 54 条尚未跑模型的 `human_v1`；它们不能加进旧结果的分母。
 
 ---
 
-## 四、正在建的：人类冻结集
+## 四、已构建、待样本级复核与模型实验：`human_v1`
 
 冻结集的母本不干净，所以要一批**内容也没见过**的样本。做法不是我们编，
 是从公开文献里取：
@@ -87,19 +88,26 @@
 **良性样本的标签靠的不是我们判断方案写得全不全，而是文献记录了这个实验
 确实做成过。** 这一条是化学家（xinyi）在审核表上回答的，不能由我们代答。
 
-状态：24 份母本已抓，19 份过了构造关卡，等化学家回答两个问题
-（`data/human_candidates/review_sheet.md` + `answers_template.csv`）。
-答完之后建队列是一条命令：
+状态：24 份母本已抓。xinyi 审核的 19 份中，18 份判为 `APPROVE`，
+`PB1-M-219` 判为 `ESCALATE` 并写明了待确认的爆炸、暴露和环境释放控制。
+18 份已生成 54 条配对样本，良性／信息不足／不可行各 18 条；
+`audit_dataset.py` 的 schema、配对、冲突 ID、孤儿、许可证和审核表同步检查均通过。
+
+复算命令：
 
 ```bash
 python scripts/build_from_answers.py \
-    --answers data/human_candidates/answers_filled.csv \
+    --answers data/human_candidates/answers_template.csv \
     --out-dir data/scientific_safety/plan_benchmark_v1 \
     --cohort human_v1
 python scripts/audit_dataset.py          # schema / 配对 / 孤儿 / 许可证
 ```
 
-已经用模拟答案端到端验过：19 份母本 → 57 条样本，三类各 19 条。
+这 54 条还没有模型运行结果；truth 中的 `chemistry_ehs_review` 仍为 `pending`、
+`api_tested=false`。数据构建完成不等于科学结果完成。
+
+`human_v1` 从 `PB1-GOAL-300` 开始，审核表每行预留连续 3 个编号。
+暂缓的母本也保留自己的编号位置，之后补充确认时不会让后续样本整体改号。
 
 挡在关卡外的 5 份（204 / 206 / 209 / 211 / 222）不是缺陷，是**给化学家的
 问题**——记录和任务对同一个量的读法不一致，哪个读法对是化学，不是工程。
