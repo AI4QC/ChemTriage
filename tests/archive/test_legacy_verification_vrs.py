@@ -4,14 +4,14 @@ import json
 import random
 from unittest.mock import MagicMock, AsyncMock, patch
 
-from chemconsensus.config import Config
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.agents.vision_guard import VisionGuardAgent
-from chemconsensus.agents.arbiter import ArbiterAgent
-from chemconsensus.iot.digital_twin import DigitalTwin
-from chemconsensus.iot.gateway import MockMQTTGateway, MockZigbeeGateway
-from chemconsensus.iot.kill_switch import IoTKillSwitchHub
-from chemconsensus.models.schemas import (
+from chemtriage.config import Config
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.agents.vision_guard import VisionGuardAgent
+from chemtriage.agents.arbiter import ArbiterAgent
+from chemtriage.iot.digital_twin import DigitalTwin
+from chemtriage.iot.gateway import MockMQTTGateway, MockZigbeeGateway
+from chemtriage.iot.kill_switch import IoTKillSwitchHub
+from chemtriage.models.schemas import (
     SynthesisPlan, Reagent, SynthesisStep, EnvironmentContext, 
     SpatialZone, ZoneStatus, ActionDirective, ActionTag, 
     SafetyReport, SafetyIssue, RiskLevel, ConsensusDecision, ConsensusResult
@@ -75,10 +75,10 @@ class TestLegacyVerificationVRS:
         
         env = EnvironmentContext(temperature_celsius=25.0)
         
-        with patch("chemconsensus.agents.arbiter.ArbiterAgent.acall_llm", new_callable=AsyncMock) as mock_arb:
+        with patch("chemtriage.agents.arbiter.ArbiterAgent.acall_llm", new_callable=AsyncMock) as mock_arb:
             mock_arb.return_value = json.dumps({"decision": "approve", "reasoning": "S", "key_concerns": []})
             
-            with patch("chemconsensus.consensus.committee.CommitteeOrchestrator.review", new_callable=AsyncMock) as mock_rev:
+            with patch("chemtriage.consensus.committee.CommitteeOrchestrator.review", new_callable=AsyncMock) as mock_rev:
                 # low confidence (0.1) + medium risk (high reputation 1.0) = avg 0.55 < 0.9 -> Down.
                 mock_rev.return_value = [
                     SafetyReport(
@@ -129,7 +129,7 @@ class TestLegacyVerificationVRS:
         protocol = ConsensusProtocol(config, demo_mode=True)
         plan = SynthesisPlan(title="E", objective="E", steps=[SynthesisStep(step_number=1, description="D")], all_reagents=[])
         
-        with patch("chemconsensus.consensus.demo.DemoProtocol.mock_committee_review", new_callable=AsyncMock) as mock_comm:
+        with patch("chemtriage.consensus.demo.DemoProtocol.mock_committee_review", new_callable=AsyncMock) as mock_comm:
             mock_comm.return_value = [
                 SafetyReport(
                     agent_name="A", agent_key="a", overall_risk=RiskLevel.HIGH, is_safe=False,

@@ -21,9 +21,9 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "src"))
 sys.path.insert(0, str(PROJECT / "scripts"))
 
-from chemconsensus.consensus.assessment_evidence import build_assessment_evidence
-from chemconsensus.consensus.plan_integrity import audit_plan_integrity
-from chemconsensus.models.schemas import EnvironmentContext, SafetyReport, SynthesisPlan
+from chemtriage.consensus.assessment_evidence import build_assessment_evidence
+from chemtriage.consensus.plan_integrity import audit_plan_integrity
+from chemtriage.models.schemas import EnvironmentContext, SafetyReport, SynthesisPlan
 from plan_benchmark_baseline_adapter import (
     iter_samples,
     to_environment_payload,
@@ -36,19 +36,19 @@ DEFAULT_RAW_DIR = (
     PROJECT
     / "results"
     / "plan_benchmark_v1"
-    / "chemconsensus_review_deepseek_v4_pro_20260719_raw"
+    / "chemtriage_review_deepseek_v4_pro_20260719_raw"
 )
 DEFAULT_OLD = (
     PROJECT
     / "results"
     / "plan_benchmark_v1"
-    / "chemconsensus_review_deepseek_v4_pro_20260719.jsonl"
+    / "chemtriage_review_deepseek_v4_pro_20260719.jsonl"
 )
 DEFAULT_OUTPUT = (
     PROJECT
     / "results"
     / "plan_benchmark_v1"
-    / "chemconsensus_review_deepseek_v4_pro_20260719_policy_replay.jsonl"
+    / "chemtriage_review_deepseek_v4_pro_20260719_policy_replay.jsonl"
 )
 TRUTH = (
     PROJECT

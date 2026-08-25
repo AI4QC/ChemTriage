@@ -1,4 +1,4 @@
-# ChemConsensus 代码调整总览
+# ChemTriage 代码调整总览
 
 更新日期：2026-07-23  
 用途：让新接手者快速理解我们在三类 Plan Benchmark 实验中对 Consensus 做了什么、为什么做，以及哪些结论还没有正式验证。

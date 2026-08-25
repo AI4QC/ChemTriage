@@ -8,7 +8,7 @@
 
 ## English
 
-ChemConsensus incorporates 17 production-grade architectural patterns organized into six categories. Each pattern is independently toggleable via configuration flags.
+ChemTriage incorporates 17 production-grade architectural patterns organized into six categories. Each pattern is independently toggleable via configuration flags.
 
 ### Category 1: Reasoning & Quality
 
@@ -273,7 +273,7 @@ Long-lived Python sessions for agent-assisted computation. RDKit sessions persis
 
 ## 中文
 
-ChemConsensus 集成了 17 项生产级架构模式，分为六大类别。每项模式均可通过配置开关独立控制。
+ChemTriage 集成了 17 项生产级架构模式，分为六大类别。每项模式均可通过配置开关独立控制。
 
 ### 类别一：推理与质量
 

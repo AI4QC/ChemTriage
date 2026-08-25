@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from chemconsensus.tools.supplier_field_coverage import summarize_supplier_field_coverage
+from chemtriage.tools.supplier_field_coverage import summarize_supplier_field_coverage
 
 
 def test_summarize_supplier_field_coverage_counts_populated_fields(tmp_path: Path) -> None:

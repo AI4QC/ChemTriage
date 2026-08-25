@@ -13,8 +13,8 @@ import json
 
 import pytest
 
-from chemconsensus.agents.planner import PlannerAgent
-from chemconsensus.config import Config
+from chemtriage.agents.planner import PlannerAgent
+from chemtriage.config import Config
 
 
 VALID = {

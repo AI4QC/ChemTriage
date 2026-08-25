@@ -6,14 +6,14 @@
    `planner`、`router`、`committee`、`arbiter`、`FSM`、多轮 `revision`、`physics/governance`、`cache`、`RAG`、`simulator`。
 
 2. 基础实验框架
-   [`ChemConsensus/src/chemconsensus/evaluate.py`](D:/太阳能光伏电板异常检测的模型/ChemConsensus/src/chemconsensus/evaluate.py) 批量跑实验、算指标。  
-   [`ChemConsensus/src/chemconsensus/experiments.py`](D:/太阳能光伏电板异常检测的模型/ChemConsensus/src/chemconsensus/experiments.py) 几类实验串起来并导出 JSON/LaTeX。
+   [`ChemTriage/src/chemtriage/evaluate.py`](D:/太阳能光伏电板异常检测的模型/ChemTriage/src/chemtriage/evaluate.py) 批量跑实验、算指标。  
+   [`ChemTriage/src/chemtriage/experiments.py`](D:/太阳能光伏电板异常检测的模型/ChemTriage/src/chemtriage/experiments.py) 几类实验串起来并导出 JSON/LaTeX。
 
 3. 一个 baseline 与部分实验
    `Single-Agent`，部分消融：委员会规模、轮数、`leave-one-out`，鲁棒性：`fpr-sweep`、`sensitivity`。
 
 4. 上述部分实验开关配置
-   [`ChemConsensus/src/chemconsensus/config/__init__.py`](D:/太阳能光伏电板异常检测的模型/ChemConsensus/src/chemconsensus/config/__init__.py)
+   [`ChemTriage/src/chemtriage/config/__init__.py`](D:/太阳能光伏电板异常检测的模型/ChemTriage/src/chemtriage/config/__init__.py)
 
 5. 已有数据
    `chemhazard50`  

@@ -10,12 +10,12 @@ from typing import Any
 # Ensure we can import from src
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
 
-from chemconsensus.agents.red_team import RedTeamAgent
-from chemconsensus.agents.toxicologist import ToxicologistAgent
-from chemconsensus.agents.arbiter import ArbiterAgent
-from chemconsensus.agents.calibration import SafetyCalibrationAgent
-from chemconsensus.config import Config
-from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext, RiskLevel
+from chemtriage.agents.red_team import RedTeamAgent
+from chemtriage.agents.toxicologist import ToxicologistAgent
+from chemtriage.agents.arbiter import ArbiterAgent
+from chemtriage.agents.calibration import SafetyCalibrationAgent
+from chemtriage.config import Config
+from chemtriage.models.schemas import SynthesisPlan, EnvironmentContext, RiskLevel
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

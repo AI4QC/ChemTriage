@@ -20,7 +20,7 @@
 
 新增并重构相关模块，进一步明确职责边界。
 
-### 1. `src/chemconsensus/evaluate.py`
+### 1. `src/chemtriage/evaluate.py`
 
 作为 CLI 入口，仅负责参数解析、模式选择、单项实验调度和结果输出。
 
@@ -35,7 +35,7 @@
 - `--hyperparam-sweep`
 - `--disable-external-search`
 
-### 2. `src/chemconsensus/experiments.py`
+### 2. `src/chemtriage/experiments.py`
 
 作为 suite 入口，新增支持：
 
@@ -46,7 +46,7 @@
 - 表格生成
 - `--disable-external-search`
 
-### 3. `src/chemconsensus/evaluation_core.py`
+### 3. `src/chemtriage/evaluation_core.py`
 
 作为评测基座，新增公共评测逻辑：
 
@@ -57,11 +57,11 @@
 - McNemar exact p-value
 - 汇总展示
 
-### 4. `src/chemconsensus/experiment_modes.py`
+### 4. `src/chemtriage/experiment_modes.py`
 
 新增标准化实验 mode 定义与 `build_config_for_mode()`。
 
-### 5. `src/chemconsensus/experiment_runners.py`
+### 5. `src/chemtriage/experiment_runners.py`
 
 统一承载实验框架，包含：
 
@@ -75,7 +75,7 @@
 
 ## 二、配置层适配调整
 
-在 `src/chemconsensus/config/__init__.py` 中新增如下配置字段。
+在 `src/chemtriage/config/__init__.py` 中新增如下配置字段。
 
 ### 1. 标准实验控制字段
 
@@ -130,16 +130,16 @@
 
 ## 四、代码框架全面接入
 
-### 1. `src/chemconsensus/consensus/protocol.py`
+### 1. `src/chemtriage/consensus/protocol.py`
 
 - 支持固定轮数配置
 - 增加 Windows 控制台安全输出 fallback
 
-### 2. `src/chemconsensus/consensus/states/planning.py`
+### 2. `src/chemtriage/consensus/states/planning.py`
 
 - 支持 `disable_router` 路径
 
-### 3. `src/chemconsensus/consensus/states/review.py`
+### 3. `src/chemtriage/consensus/states/review.py`
 
 支持以下开关：
 
@@ -148,14 +148,14 @@
 - `disable_deliberation`
 - `disable_external_search`
 
-### 4. `src/chemconsensus/consensus/states/arbitration.py`
+### 4. `src/chemtriage/consensus/states/arbitration.py`
 
 支持以下开关：
 
 - `disable_arbiter`
 - `disable_revision`
 
-### 5. `src/chemconsensus/consensus/committee.py`
+### 5. `src/chemtriage/consensus/committee.py`
 
 - 支持在禁用外部搜索时跳过 literature priors 注入
 
@@ -163,28 +163,28 @@
 
 核心思路是：打不过就跳过，优先保证主链路可运行。
 
-### 1. `src/chemconsensus/iot/sentinel.py`
+### 1. `src/chemtriage/iot/sentinel.py`
 
 - 在 Windows 下安全跳过 sentinel，避免 `socket.AF_UNIX` 报错污染 live 主链路
 
-### 2. `src/chemconsensus/tools/system_sentinel.py`
+### 2. `src/chemtriage/tools/system_sentinel.py`
 
 - 重写为 ASCII 安全版本
 - 修复 mojibake / emoji 输出导致的 Windows GBK 控制台编码错误
 
-### 3. `src/chemconsensus/agents/planner.py`
+### 3. `src/chemtriage/agents/planner.py`
 
 - 当 `disable_external_search=True` 时跳过 literature search
 
-### 4. `src/chemconsensus/consensus/states/review.py`
+### 4. `src/chemtriage/consensus/states/review.py`
 
 - 当 `disable_external_search=True` 时跳过 `literature_mining_task`
 
-### 5. `src/chemconsensus/consensus/committee.py`
+### 5. `src/chemtriage/consensus/committee.py`
 
 - 当 `disable_external_search=True` 时不注入 literature priors
 
-### 6. `src/chemconsensus/latex_tables.py`
+### 6. `src/chemtriage/latex_tables.py`
 
 - 兼容新的 dict-shaped 结果 schema，避免沿用旧版 list 结构时报错
 
@@ -192,7 +192,7 @@
 
 ### 1. `.env.ablation.xai` 解析验证
 
-`ChemConsensus/.env.ablation.xai` 解析为：
+`ChemTriage/.env.ablation.xai` 解析为：
 
 - `provider = xai`
 - `model = grok-4`
@@ -200,15 +200,15 @@
 
 已完成验证：
 
-- `python -m compileall src/chemconsensus`
+- `python -m compileall src/chemtriage`
 - `evaluate.py` 最小 live 框架验证
 - `experiments.py` 部分 suite / checkpoint 验证
 
 ### 2. 已生成的 smoke 结果
 
-- `ChemConsensus/results/smoke_eval_framework_mode.json`
-- `ChemConsensus/results/smoke_suite_seed42`
-- `ChemConsensus/results/smoke_suite_light`
+- `ChemTriage/results/smoke_eval_framework_mode.json`
+- `ChemTriage/results/smoke_suite_seed42`
+- `ChemTriage/results/smoke_suite_light`
 
 ## 七、自行决定的部分内容与参数配置
 

@@ -216,8 +216,8 @@ def mine(
     """
     if llm_client is None:
         try:
-            from chemconsensus.config import Config
-            from chemconsensus.agents.llm_client import LLMClient
+            from chemtriage.config import Config
+            from chemtriage.agents.llm_client import LLMClient
             from dotenv import load_dotenv
             load_dotenv()
             config = Config()

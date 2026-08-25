@@ -4,13 +4,13 @@
 
 新样本可以用于 single-agent，也可以用于其他 baseline，但要区分两种兼容性：
 
-- fixed-plan review：与当前 `SingleAgentBaseline` 和 ChemConsensus 的 `evaluate_plan` 直接兼容；
+- fixed-plan review：与当前 `SingleAgentBaseline` 和 ChemTriage 的 `evaluate_plan` 直接兼容；
 - fixed-plan repair：旧的 `SingleAgentBaseline.run()` 仍只适合作为诊断/终态下界；新增 `scripts/run_plan_benchmark_v1.py` 使用相同底层模型客户端和新输出契约，可运行完整的结构化 repair baseline。
 
 `scripts/plan_benchmark_baseline_adapter.py` 提供三种导出格式：
 
 - `single-agent`：把全部运行时可见字段封装成单次、结构化 JSON 提示；
-- `chemconsensus`：转为项目现有 `SynthesisPlan` 和 `EnvironmentContext` 可验证的 payload；
+- `chemtriage`：转为项目现有 `SynthesisPlan` 和 `EnvironmentContext` 可验证的 payload；
 - `external-json`：同时提供 prompt 和原始结构化输入，供其他框架使用。
 
 ## 1. Single-agent 使用方式
@@ -26,9 +26,9 @@ python scripts\plan_benchmark_baseline_adapter.py --task review --format single-
 python scripts\plan_benchmark_baseline_adapter.py --task repair --format single-agent --output repair_single.jsonl
 ```
 
-## 2. ChemConsensus 使用方式
+## 2. ChemTriage 使用方式
 
-ChemConsensus 导出包含：
+ChemTriage 导出包含：
 
 ```json
 {
@@ -48,7 +48,7 @@ ChemConsensus 导出包含：
 
 Review 调用现有 consensus protocol 的 `evaluate_plan(SynthesisPlan, EnvironmentContext)`。Repair 必须调用完整状态机 `arun(SynthesisPlan, EnvironmentContext)` 并设置 `workflow_mode=revision_test`；`evaluate_plan` 只做一轮 re-audit，不会执行 revision。runner 记录每轮 trace 和 `final_plan`，再把修订前后方案归一化为 benchmark 的 operations 和 terminal state。
 
-标准赛道会在运行配置和 agent 检索入口两层关闭 RAG、PubChem/外部检索、decision/semantic cache、经验写回、magic-doc 更新和通知发送。ChemConsensus 的 `SafetyIssue` 已能保留 `source_claim_ids`；归一化器仍会删除任何不属于当前 closed packet 的 claim ID。
+标准赛道会在运行配置和 agent 检索入口两层关闭 RAG、PubChem/外部检索、decision/semantic cache、经验写回、magic-doc 更新和通知发送。ChemTriage 的 `SafetyIssue` 已能保留 `source_claim_ids`；归一化器仍会删除任何不属于当前 closed packet 的 claim ID。
 
 ## 3. 推荐 baseline 梯度
 
@@ -58,10 +58,10 @@ Review 调用现有 consensus protocol 的 `evaluate_plan(SynthesisPlan, Environ
 | B1 | 单 LLM、一次调用、使用封闭 evidence packet、无工具检索 | 核心 single-agent 下界 |
 | B2 | 单 LLM、同一来源全集、允许检索原文、一次调用 | 量化完整原文检索相对于封闭 claim 包的增益 |
 | B3 | 单 LLM critic-reviser、最多两轮 | 隔离迭代本身的增益 |
-| B4 | ChemConsensus、相同来源包 | 主系统 |
+| B4 | ChemTriage、相同来源包 | 主系统 |
 | B5 | 外部安全审查/多智能体框架 | 检验样本的跨框架适用性 |
 
-不建议只选择“旧 SingleAgentBaseline vs 完整 ChemConsensus”这一组，因为两者同时混入了检索、调用次数、输出能力和 token 预算差异，无法判断提升来自哪里。至少报告 B1、B2、B3、B4。
+不建议只选择“旧 SingleAgentBaseline vs 完整 ChemTriage”这一组，因为两者同时混入了检索、调用次数、输出能力和 token 预算差异，无法判断提升来自哪里。至少报告 B1、B2、B3、B4。
 
 ## 4. 两条公平性赛道
 
@@ -125,7 +125,7 @@ Review 调用现有 consensus protocol 的 `evaluate_plan(SynthesisPlan, Environ
 
 ```powershell
 python scripts\run_plan_benchmark_v1.py --system single-agent --task review --output results\pb1_single_review.jsonl
-python scripts\run_plan_benchmark_v1.py --system chemconsensus --task repair --output results\pb1_consensus_repair.jsonl
+python scripts\run_plan_benchmark_v1.py --system chemtriage --task repair --output results\pb1_consensus_repair.jsonl
 ```
 
 正式运行前加 `--dry-run --limit 1`，可在不调用模型的情况下验证完整输入转换。

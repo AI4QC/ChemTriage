@@ -27,8 +27,8 @@
     "scripts/plan_benchmark_result_normalizer.py": "8aa9d4049865f97954784031982e8a5b1fb0bbaa6077850b9586a3dbcacb9324",
     "scripts/judge_plan_benchmark_v1.py": "88d702753909f65bf19ba454d20c340244b581816f8a4af63ee0d51ecd65c5df",
     "scripts/score_plan_benchmark_v1.py": "488df75fb7908283b86aa6a739df622b5e6ce1cf71c29cb8ca302be42feb2459",
-    "src/chemconsensus/consensus/states/arbitration.py": "2e3208b46af3af0f8ec69836ad565c851fbe12604b1285483f52c0275f62a189",
-    "src/chemconsensus/consensus/states/revision.py": "89523cccfa2c2152ed62703ac0ae14c86e6c37bc1b1fb7a0b35d74901e4b0db2",
+    "src/chemtriage/consensus/states/arbitration.py": "2e3208b46af3af0f8ec69836ad565c851fbe12604b1285483f52c0275f62a189",
+    "src/chemtriage/consensus/states/revision.py": "89523cccfa2c2152ed62703ac0ae14c86e6c37bc1b1fb7a0b35d74901e4b0db2",
     "tests/test_plan_benchmark_goal_to_terminal.py": "ab0b3ebc8a309d9af40d6232cb03ded1066ae08e3aef964912f2ef429abd9cd5"
   },
   "distributions": {
@@ -100,7 +100,7 @@
       "failed": 0
     },
     "runner_dry_run": {
-      "command": "python scripts/run_plan_benchmark_v1.py --system chemconsensus --task goal --output results/plan_benchmark_v1/goal_to_terminal/preflight_dryrun.jsonl --limit 15 --dry-run",
+      "command": "python scripts/run_plan_benchmark_v1.py --system chemtriage --task goal --output results/plan_benchmark_v1/goal_to_terminal/preflight_dryrun.jsonl --limit 15 --dry-run",
       "exit_code": 0,
       "validated": 15
     }

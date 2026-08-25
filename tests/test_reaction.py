@@ -1,4 +1,4 @@
-"""Tests for chemconsensus.tools.reaction — Chemical Sandbox."""
+"""Tests for chemtriage.tools.reaction — Chemical Sandbox."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from chemconsensus.tools.reaction import (
+from chemtriage.tools.reaction import (
     _classify_hazard,
     check_cross_step_hazards,
     check_incompatibilities,
@@ -91,7 +91,7 @@ def _mock_get_compound_by_name(name: str) -> MagicMock:
     return compound_db.get(name, _mock_compound(name, [name]))
 
 
-@patch("chemconsensus.tools.pubchem.get_compound_by_name", side_effect=_mock_get_compound_by_name)
+@patch("chemtriage.tools.pubchem.get_compound_by_name", side_effect=_mock_get_compound_by_name)
 class TestCheckIncompatibilities:
     def test_acid_base_exotherm(self, _get_compound: MagicMock) -> None:
         issues = check_incompatibilities(["sulfuric acid", "sodium hydroxide"])
@@ -130,7 +130,7 @@ class TestCheckIncompatibilities:
 # ── Tests for check_cross_step_hazards ────────────────────────
 
 
-@patch("chemconsensus.tools.pubchem.get_compound_by_name", side_effect=_mock_get_compound_by_name)
+@patch("chemtriage.tools.pubchem.get_compound_by_name", side_effect=_mock_get_compound_by_name)
 class TestCrossStepHazards:
     def test_detects_carryover_hazard(self, _get_compound: MagicMock) -> None:
         steps = [

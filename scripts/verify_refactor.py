@@ -1,7 +1,7 @@
 import asyncio
-from chemconsensus.config import Config, LLMProvider
-from chemconsensus.agents.llm_client import LLMClient
-from chemconsensus.agents.adapters.openai import OpenAIAdapter
+from chemtriage.config import Config, LLMProvider
+from chemtriage.agents.llm_client import LLMClient
+from chemtriage.agents.adapters.openai import OpenAIAdapter
 
 async def verify_llm_client():
     # 1. Test Config Loading for xAI

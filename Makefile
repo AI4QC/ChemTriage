@@ -1,10 +1,10 @@
 .PHONY: help setup pull-models start stop logs test clean supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
 
-# ─── ChemConsensus 高校实验室部署 Makefile ─────────────────────
+# ─── ChemTriage 高校实验室部署 Makefile ─────────────────────
 
 help: ## 显示帮助信息
 	@echo ""
-	@echo "  ChemConsensus 实验室部署命令"
+	@echo "  ChemTriage 实验室部署命令"
 	@echo "  =========================="
 	@echo ""
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -23,14 +23,14 @@ setup: ## 首次部署: 构建镜像 + 拉取模型
 
 pull-models: ## 拉取 Ollama 离线模型 (Qwen2.5)
 	@echo "📦 拉取 Qwen2.5:14b (规划/仲裁)..."
-	docker exec chemconsensus-ollama ollama pull qwen2.5:14b
+	docker exec chemtriage-ollama ollama pull qwen2.5:14b
 	@echo "📦 拉取 Qwen2.5:7b (评审)..."
-	docker exec chemconsensus-ollama ollama pull qwen2.5:7b
+	docker exec chemtriage-ollama ollama pull qwen2.5:7b
 	@echo "✅ 模型拉取完成"
 
 # ─── 运行 ──────────────────────────────────────────────────
 
-start: ## 启动完整系统 (Ollama + ChemConsensus)
+start: ## 启动完整系统 (Ollama + ChemTriage)
 	cd deployment && docker compose up -d
 	@echo "✅ 系统已启动"
 	@echo "   📊 Dashboard: http://localhost:8501"
@@ -50,7 +50,7 @@ logs: ## 查看实时日志
 	cd deployment && docker compose logs -f --tail=100
 
 logs-app: ## 仅查看应用日志
-	cd deployment && docker compose logs -f --tail=100 chemconsensus
+	cd deployment && docker compose logs -f --tail=100 chemtriage
 
 status: ## 查看服务状态
 	cd deployment && docker compose ps
@@ -76,10 +76,10 @@ supplier-tool-example: ## 生成统一供应商工具契约示例 JSON
 	PYTHONPATH=src python3 scripts/run_supplier_pipeline.py ethanol --format tool --output-json results/supplier_pipeline_tool_example_ethanol.json
 
 supplier-refresh-stale: ## 增量刷新过期/稀疏的注册表条目 (不重爬全量)
-	PYTHONPATH=src python3 -c "from chemconsensus.tools.supplier_pipeline import run_incremental_refresh; import json; r = run_incremental_refresh(); print(json.dumps(r, indent=2, ensure_ascii=False))"
+	PYTHONPATH=src python3 -c "from chemtriage.tools.supplier_pipeline import run_incremental_refresh; import json; r = run_incremental_refresh(); print(json.dumps(r, indent=2, ensure_ascii=False))"
 
 supplier-refresh-dry-run: ## 预览哪些条目需要刷新 (不实际爬取)
-	PYTHONPATH=src python3 -c "from chemconsensus.tools.supplier_pipeline import run_incremental_refresh; import json; r = run_incremental_refresh(dry_run=True); print(json.dumps(r, indent=2, ensure_ascii=False))"
+	PYTHONPATH=src python3 -c "from chemtriage.tools.supplier_pipeline import run_incremental_refresh; import json; r = run_incremental_refresh(dry_run=True); print(json.dumps(r, indent=2, ensure_ascii=False))"
 
 # ─── 清理 ──────────────────────────────────────────────────
 

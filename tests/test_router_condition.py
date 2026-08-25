@@ -29,7 +29,7 @@ def test_the_router_names_conditions_that_actually_exist() -> None:
     assert router.system == "router"
     for stage in router.router_stages:
         assert stage in PROFILES, stage
-    assert PROFILES[router.router_stages[-1]].system == "chemconsensus"
+    assert PROFILES[router.router_stages[-1]].system == "chemtriage"
     assert all(PROFILES[s].system == "single-agent"
                for s in router.router_stages[:-1])
 

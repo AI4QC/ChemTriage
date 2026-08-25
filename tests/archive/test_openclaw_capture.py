@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-from chemconsensus.tools.openclaw_capture import OpenClawSupplierCapture, validate_capture_records
+from chemtriage.tools.openclaw_capture import OpenClawSupplierCapture, validate_capture_records
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,7 +119,7 @@ def test_process_openclaw_capture_script_writes_and_ingests(tmp_path: Path) -> N
             str(error_report),
             "--ingest",
         ],
-    ), patch("chemconsensus.tools.rag.add_document", return_value=1) as add_document:
+    ), patch("chemtriage.tools.rag.add_document", return_value=1) as add_document:
         try:
             runpy.run_path(
                 str(ROOT / "scripts" / "process_openclaw_capture.py"),
@@ -167,7 +167,7 @@ def test_process_openclaw_capture_script_skips_ingest_for_blocked_rows(tmp_path:
             str(output_dir),
             "--ingest",
         ],
-    ), patch("chemconsensus.tools.rag.add_document", return_value=1) as add_document:
+    ), patch("chemtriage.tools.rag.add_document", return_value=1) as add_document:
         try:
             runpy.run_path(
                 str(ROOT / "scripts" / "process_openclaw_capture.py"),

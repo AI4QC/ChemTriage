@@ -2,10 +2,10 @@ import asyncio
 
 import pytest
 from unittest.mock import AsyncMock, patch, MagicMock
-from chemconsensus.consensus.engine import PlanningState, ReviewState, ArbitrationState, RevisionState, EscalationState, ConsensusState
-from chemconsensus.consensus.protocol import StateContext, ConsensusProtocol
-from chemconsensus.config import Config
-from chemconsensus.models.schemas import (
+from chemtriage.consensus.engine import PlanningState, ReviewState, ArbitrationState, RevisionState, EscalationState, ConsensusState
+from chemtriage.consensus.protocol import StateContext, ConsensusProtocol
+from chemtriage.config import Config
+from chemtriage.models.schemas import (
     ConsensusDecision,
     ConsensusResult,
     RiskLevel,
@@ -35,8 +35,8 @@ def state_context():
     return ctx
 
 @pytest.mark.asyncio
-@patch("chemconsensus.tools.linter.SanityLinter")
-@patch("chemconsensus.tools.semantic_cache.cache_instance")
+@patch("chemtriage.tools.linter.SanityLinter")
+@patch("chemtriage.tools.semantic_cache.cache_instance")
 async def test_planning_state_happy_path(mock_cache, mock_linter_class, mock_protocol, state_context):
     state = PlanningState()
     
@@ -52,8 +52,8 @@ async def test_planning_state_happy_path(mock_cache, mock_linter_class, mock_pro
     assert state_context.plan is not None
 
 @pytest.mark.asyncio
-@patch("chemconsensus.tools.linter.SanityLinter")
-@patch("chemconsensus.tools.semantic_cache.cache_instance")
+@patch("chemtriage.tools.linter.SanityLinter")
+@patch("chemtriage.tools.semantic_cache.cache_instance")
 async def test_planning_state_linter_failure(mock_cache, mock_linter_class, mock_protocol, state_context):
     state = PlanningState()
     
@@ -82,7 +82,7 @@ async def test_review_state_happy_path(mock_protocol, state_context):
     assert state_context.combined_report is not None
 
 def test_plan_hash_accepts_non_string_model_dump_json():
-    from chemconsensus.consensus.states.arbitration import _plan_hash
+    from chemtriage.consensus.states.arbitration import _plan_hash
 
     plan = MagicMock()
     plan.model_dump_json.return_value = MagicMock(name="non_string_payload")
@@ -173,7 +173,7 @@ async def test_arbitration_approve(mock_protocol, state_context):
     mock_protocol._check_hard_constraints.return_value = None
     
     # We can patch MockLLM to avoid dealing with real mock logic
-    with patch("chemconsensus.mock.MockLLM") as mock_llm:
+    with patch("chemtriage.mock.MockLLM") as mock_llm:
         mock_llm.generate_arbiter_decision.return_value = "{}"
         mock_protocol.arbiter.parse_json_response.return_value = {
             "decision": "approve",
@@ -195,10 +195,10 @@ async def test_arbitration_approve(mock_protocol, state_context):
 
 
 def test_repair_approval_cannot_carry_executable_typed_operations():
-    from chemconsensus.consensus.states.arbitration import (
+    from chemtriage.consensus.states.arbitration import (
         _repair_approval_contradicts_directives,
     )
-    from chemconsensus.models.schemas import RevisionDirective
+    from chemtriage.models.schemas import RevisionDirective
 
     directives = RevisionDirective(
         is_feasible=True,
@@ -396,7 +396,7 @@ async def test_arbitration_invalid_string_decision_defaults_to_escalate(mock_pro
 
     mock_protocol._check_hard_constraints.return_value = None
 
-    with patch("chemconsensus.mock.MockLLM") as mock_llm:
+    with patch("chemtriage.mock.MockLLM") as mock_llm:
         mock_llm.generate_arbiter_decision.return_value = "{}"
         mock_protocol.arbiter.parse_json_response.return_value = {
             "decision": "maybe_approve",  # Invalid enum value
@@ -423,7 +423,7 @@ async def test_arbitration_none_decision_defaults_to_escalate(mock_protocol, sta
 
     mock_protocol._check_hard_constraints.return_value = None
 
-    with patch("chemconsensus.mock.MockLLM") as mock_llm:
+    with patch("chemtriage.mock.MockLLM") as mock_llm:
         mock_llm.generate_arbiter_decision.return_value = "{}"
         mock_protocol.arbiter.parse_json_response.return_value = {
             "decision": None,  # None — not string, not ConsensusDecision
@@ -448,7 +448,7 @@ def test_decision_engine_handles_none_agent_name():
     Pydantic SafetyReport enforces agent_name as str, but external or mocked
     sub-reports (e.g. from plugins) could bypass validation.
     """
-    from chemconsensus.consensus.decision import DecisionEngine
+    from chemtriage.consensus.decision import DecisionEngine
 
     engine = DecisionEngine(physics_config={})
 
@@ -482,7 +482,7 @@ def test_decision_engine_handles_none_agent_name():
 @pytest.mark.asyncio
 async def test_round_exhaustion_populates_disagreement_points(mock_protocol, state_context):
     """Round exhaustion should extract disagreement points from actual reports."""
-    from chemconsensus.models.schemas import SafetyIssue
+    from chemtriage.models.schemas import SafetyIssue
 
     state = RevisionState()
     mock_protocol.config.max_consensus_rounds = 1

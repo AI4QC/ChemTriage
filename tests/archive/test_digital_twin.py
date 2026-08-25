@@ -1,10 +1,10 @@
 import pytest
 import asyncio
-from chemconsensus.iot.digital_twin import DigitalTwin, LabState
-from chemconsensus.consensus.orchestrator import IoTOrchestrator
-from chemconsensus.config import Config
-from chemconsensus.models.schemas import EnvironmentContext
-from chemconsensus.models.schemas import SynthesisPlan, Reagent
+from chemtriage.iot.digital_twin import DigitalTwin, LabState
+from chemtriage.consensus.orchestrator import IoTOrchestrator
+from chemtriage.config import Config
+from chemtriage.models.schemas import EnvironmentContext
+from chemtriage.models.schemas import SynthesisPlan, Reagent
 
 @pytest.mark.asyncio
 async def test_digital_twin_reset():

@@ -6,8 +6,8 @@ import json
 import pytest
 from pathlib import Path
 
-from chemconsensus.config import Config
-from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan, SynthesisStep, Reagent
+from chemtriage.config import Config
+from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan, SynthesisStep, Reagent
 
 # demo assets live at repo root; resolve relative to this test file
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -45,7 +45,7 @@ async def test_video_vision():
     
     config = Config()
     
-    from chemconsensus.agents.vision_guard import VisionGuardAgent
+    from chemtriage.agents.vision_guard import VisionGuardAgent
     agent = VisionGuardAgent(config)
     
     env = EnvironmentContext(vision_video_frames_b64=video_sequence)

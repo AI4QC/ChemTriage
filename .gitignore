@@ -214,14 +214,14 @@ __marimo__/
 # macOS
 .DS_Store
 
-# ChemConsensus Audit Reports
+# ChemTriage Audit Reports
 audit_report_*.json
 
-# ChemConsensus Runtime Data
+# ChemTriage Runtime Data
 # These files are generated at runtime and must not pollute git history.
-.chemconsensus_cache.json
-.chemconsensus_costs.json
-# Regenerable retrieval artifacts — rebuilt at runtime (see src/chemconsensus/tools/rag.py), never commit
+.chemtriage_cache.json
+.chemtriage_costs.json
+# Regenerable retrieval artifacts — rebuilt at runtime (see src/chemtriage/tools/rag.py), never commit
 **/chroma_db/
 **/*.pkl
 **/*.sqlite3
@@ -245,7 +245,7 @@ memory/
 .codegraph/
 # ChromaDB database (regenerable via ingest_safety_docs.py)
 data/db/
-.chemconsensus/sandboxes
+.chemtriage/sandboxes
 
 # Claude Code
 .claude/

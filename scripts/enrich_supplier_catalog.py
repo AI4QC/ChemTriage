@@ -14,10 +14,10 @@ import json
 import os
 from pathlib import Path
 
-from chemconsensus.tools.catalog_target_policy import resolve_catalog_target_policy
-from chemconsensus.tools.record_importer import slugify_record_name
-from chemconsensus.tools import supplier_pipeline
-from chemconsensus.tools.supplier_adapters import (
+from chemtriage.tools.catalog_target_policy import resolve_catalog_target_policy
+from chemtriage.tools.record_importer import slugify_record_name
+from chemtriage.tools import supplier_pipeline
+from chemtriage.tools.supplier_adapters import (
     generate_supplier_name_variants,
     get_supplier_canonical_name,
     refresh_supplier_candidate_from_existing_record,
@@ -94,7 +94,7 @@ _AUTO_LOW_YIELD_TOKENS = {
     "trimethylsilyl",
     "triflic",
 }
-_AUTO_BATCH_HISTORY_ENV = "CHEMCONSENSUS_SUPPLIER_AUTO_BATCH_HISTORY"
+_AUTO_BATCH_HISTORY_ENV = "CHEMTRIAGE_SUPPLIER_AUTO_BATCH_HISTORY"
 _REFERENCE_SUPPLIER_WEIGHTS: dict[str, dict[str, int]] = {
     "acros-organics": {
         "fisher-scientific": 3,
@@ -643,7 +643,7 @@ def main(argv: list[str] | None = None) -> int:
     _update_auto_batch_history(history_path, supplier=args.supplier, report=report)
 
     if args.ingest and written_paths:
-        from chemconsensus.tools.rag import add_document
+        from chemtriage.tools.rag import add_document
 
         for path in written_paths:
             add_document(str(path), category="supplier_sds")

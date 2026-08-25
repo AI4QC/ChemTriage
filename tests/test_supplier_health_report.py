@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from chemconsensus.tools.supplier_health_report import (
+from chemtriage.tools.supplier_health_report import (
     build_supplier_health_report,
     render_supplier_health_report_markdown,
     summarize_supplier_health_report,
@@ -130,19 +130,19 @@ def test_render_supplier_health_report_markdown_includes_sections() -> None:
 
 def test_summarize_supplier_health_report_handles_missing_live_smoke_baseline(monkeypatch, tmp_path: Path) -> None:
     monkeypatch.setattr(
-        "chemconsensus.tools.supplier_health_report.summarize_supplier_target_coverage",
+        "chemtriage.tools.supplier_health_report.summarize_supplier_target_coverage",
         lambda _path: {"total_targets": 2, "resolved_targets": 1, "rates": {"resolved": 0.5}, "blocked_target_details": []},
     )
     monkeypatch.setattr(
-        "chemconsensus.tools.supplier_health_report.summarize_supplier_name_hint_coverage",
+        "chemtriage.tools.supplier_health_report.summarize_supplier_name_hint_coverage",
         lambda _path: {"total_records": 4, "ready_records": 3, "missing_details": []},
     )
     monkeypatch.setattr(
-        "chemconsensus.tools.supplier_health_report.summarize_supplier_reproducibility",
+        "chemtriage.tools.supplier_health_report.summarize_supplier_reproducibility",
         lambda _path: {"suppliers": {}},
     )
     monkeypatch.setattr(
-        "chemconsensus.tools.supplier_health_report.run_live_smoke_cases",
+        "chemtriage.tools.supplier_health_report.run_live_smoke_cases",
         lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("run_live_smoke_cases should not be called")),
     )
 

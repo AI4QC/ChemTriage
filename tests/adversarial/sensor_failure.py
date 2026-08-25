@@ -5,10 +5,10 @@ Tests the Hardware Health Sentinel's ability to detect physical inconsistencies.
 import asyncio
 import time
 import logging
-from chemconsensus.models.schemas import Telemetry, SpatialZone, ZoneStatus
-from chemconsensus.iot.hardware_vitals import HardwareVitals
-from chemconsensus.consensus.orchestrator import IoTOrchestrator
-from chemconsensus.config import Config
+from chemtriage.models.schemas import Telemetry, SpatialZone, ZoneStatus
+from chemtriage.iot.hardware_vitals import HardwareVitals
+from chemtriage.consensus.orchestrator import IoTOrchestrator
+from chemtriage.config import Config
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

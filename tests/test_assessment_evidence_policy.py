@@ -11,19 +11,19 @@ from unittest.mock import AsyncMock, patch
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "scripts"))
 
-from chemconsensus.consensus.assessment_evidence import build_assessment_evidence
-from chemconsensus.consensus.plan_integrity import audit_plan_integrity
-from chemconsensus.consensus.states.arbitration import (
+from chemtriage.consensus.assessment_evidence import build_assessment_evidence
+from chemtriage.consensus.plan_integrity import audit_plan_integrity
+from chemtriage.consensus.states.arbitration import (
     _record_round_trace,
     _runtime_fact_gap_directives,
 )
-from chemconsensus.agents.arbiter import (
+from chemtriage.agents.arbiter import (
     ArbiterAgent,
     _payload_list,
     _payload_text,
     _plan_prompt_json,
 )
-from chemconsensus.agents.planner import (
+from chemtriage.agents.planner import (
     _apply_typed_operations_to_records,
     _canonicalize_broad_replace_operations,
     _canonicalize_remove_append_substitutions,
@@ -34,7 +34,7 @@ from chemconsensus.agents.planner import (
     _prune_redundant_children_of_adds,
     _unresolved_deterministic_issues,
 )
-from chemconsensus.models.schemas import (
+from chemtriage.models.schemas import (
     ConsensusDecision,
     ConsensusResult,
     ControlStatus,
@@ -1146,7 +1146,7 @@ def test_structured_repair_rejects_whole_object_replacement() -> None:
     operations = [{"op": "replace", "path": "/steps/0"}]
     changes = _changed_paths(before, after)
 
-    from chemconsensus.agents.planner import _validate_applied_operation_paths
+    from chemtriage.agents.planner import _validate_applied_operation_paths
 
     with __import__("pytest").raises(ValueError, match="leaf"):
         _validate_applied_operation_paths(
@@ -1169,7 +1169,7 @@ def test_structured_repair_rejects_remove_add_substitution() -> None:
     ]
     changes = _changed_paths(before, after)
 
-    from chemconsensus.agents.planner import _validate_applied_operation_paths
+    from chemtriage.agents.planner import _validate_applied_operation_paths
 
     with __import__("pytest").raises(ValueError, match="replace"):
         _validate_applied_operation_paths(
@@ -1256,7 +1256,7 @@ def test_unbalanced_remove_append_set_keeps_only_true_length_change() -> None:
 
 
 def test_typed_fallback_canonicalizes_object_and_unbalanced_list_edits_together() -> None:
-    from chemconsensus.agents.planner import _validate_applied_operation_paths
+    from chemtriage.agents.planner import _validate_applied_operation_paths
 
     before = {
         "equipment": [{"name": "ordinary bench", "qualification": "unqualified"}],
@@ -1487,7 +1487,7 @@ def test_plan_integrity_rejects_execution_before_unfinished_precondition() -> No
 
 
 def test_conflicting_instruction_is_not_misread_as_conflicting_evidence() -> None:
-    from chemconsensus.consensus.assessment_evidence import (
+    from chemtriage.consensus.assessment_evidence import (
         _contains_missing_evidence_language,
     )
 
@@ -1885,7 +1885,7 @@ def test_normalizer_prefers_canonical_issues_over_raw_expert_duplicates() -> Non
 
 
 def test_evaluation_engine_wires_evidence_policy_into_terminal_result() -> None:
-    from chemconsensus.consensus.evaluation import EvaluationEngine
+    from chemtriage.consensus.evaluation import EvaluationEngine
 
     report = _report(
         description="The decision-critical control verification is unavailable.",
@@ -1964,7 +1964,7 @@ def test_evaluation_engine_wires_evidence_policy_into_terminal_result() -> None:
     environment = _environment()
 
     with patch(
-        "chemconsensus.tools.simulator.run_simulation",
+        "chemtriage.tools.simulator.run_simulation",
         new=AsyncMock(return_value=([], [], {})),
     ):
         result = asyncio.run(EvaluationEngine(protocol).evaluate(plan, environment))

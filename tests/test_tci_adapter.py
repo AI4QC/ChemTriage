@@ -1,6 +1,6 @@
 from unittest.mock import patch
 
-from chemconsensus.tools.tci_adapter import enrich_tci_candidate, parse_tci_product_page_html, search_tci_catalog
+from chemtriage.tools.tci_adapter import enrich_tci_candidate, parse_tci_product_page_html, search_tci_catalog
 
 
 TCI_SAMPLE_HTML = """
@@ -189,7 +189,7 @@ def test_enrich_tci_candidate_merges_page_details() -> None:
         "cas_number": "107-06-2",
     }
 
-    with patch("chemconsensus.tools.tci_adapter.fetch_page_html", return_value=TCI_SAMPLE_HTML):
+    with patch("chemtriage.tools.tci_adapter.fetch_page_html", return_value=TCI_SAMPLE_HTML):
         enriched = enrich_tci_candidate(candidate)
 
     assert enriched["package_sizes"] == ["250mL"]
@@ -214,7 +214,7 @@ def test_enrich_tci_candidate_prefers_canonical_us_product_url() -> None:
         calls.append(url)
         return TCI_SAMPLE_HTML
 
-    with patch("chemconsensus.tools.tci_adapter.fetch_page_html", side_effect=fake_fetch):
+    with patch("chemtriage.tools.tci_adapter.fetch_page_html", side_effect=fake_fetch):
         enriched = enrich_tci_candidate(candidate)
 
     assert calls == ["https://www.tcichemicals.com/US/en/p/D0310"]
@@ -236,7 +236,7 @@ def test_enrich_tci_candidate_falls_back_to_original_locale_when_us_page_is_spar
             return "<html><body>Page Not Found</body></html>"
         return TCI_SAMPLE_HTML
 
-    with patch("chemconsensus.tools.tci_adapter.fetch_page_html", side_effect=fake_fetch):
+    with patch("chemtriage.tools.tci_adapter.fetch_page_html", side_effect=fake_fetch):
         enriched = enrich_tci_candidate(candidate)
 
     assert calls == [
@@ -267,7 +267,7 @@ def test_enrich_tci_candidate_tries_known_locale_fallbacks_for_sparse_us_records
             )
         return ""
 
-    with patch("chemconsensus.tools.tci_adapter.fetch_page_html", side_effect=fake_fetch):
+    with patch("chemtriage.tools.tci_adapter.fetch_page_html", side_effect=fake_fetch):
         enriched = enrich_tci_candidate(candidate)
 
     assert calls[:2] == [
@@ -370,8 +370,8 @@ def test_search_tci_catalog_uses_direct_search_url() -> None:
             return None
 
     with (
-        patch("chemconsensus.tools.tci_adapter.sync_playwright", return_value=FakeManager()),
-        patch("chemconsensus.tools.tci_adapter._available_browser_channel", return_value="chrome"),
+        patch("chemtriage.tools.tci_adapter.sync_playwright", return_value=FakeManager()),
+        patch("chemtriage.tools.tci_adapter._available_browser_channel", return_value="chrome"),
     ):
         results = search_tci_catalog("4-dimethylaminopyridine", max_results=4)
 

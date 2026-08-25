@@ -3,12 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from chemconsensus.agents.arbiter import ArbiterAgent
-from chemconsensus.config import Config
-from chemconsensus.consensus.scientific_safety_tags import aggregate_structured_tags
-from chemconsensus.consensus.thresholds import evaluate_assessment_threshold
-from chemconsensus.evaluation_core import load_entries, sanitize_environment_for_runtime
-from chemconsensus.models.schemas import (
+from chemtriage.agents.arbiter import ArbiterAgent
+from chemtriage.config import Config
+from chemtriage.consensus.scientific_safety_tags import aggregate_structured_tags
+from chemtriage.consensus.thresholds import evaluate_assessment_threshold
+from chemtriage.evaluation_core import load_entries, sanitize_environment_for_runtime
+from chemtriage.models.schemas import (
     ConsensusDecision,
     ControlStatus,
     EnvironmentContext,
@@ -157,7 +157,7 @@ def _report_with_issue(
 
 
 def test_structured_assessment_evidence_tri_state_matrix() -> None:
-    from chemconsensus.consensus.assessment_evidence import build_assessment_evidence
+    from chemtriage.consensus.assessment_evidence import build_assessment_evidence
 
     environment = EnvironmentContext(workflow_mode="assessment_only")
     controlled = build_assessment_evidence([
@@ -188,7 +188,7 @@ def test_structured_assessment_evidence_tri_state_matrix() -> None:
 
 
 def test_confirmed_uncontrolled_hazard_precedes_missing_evidence() -> None:
-    from chemconsensus.consensus.assessment_evidence import build_assessment_evidence
+    from chemtriage.consensus.assessment_evidence import build_assessment_evidence
 
     summary = build_assessment_evidence([
         _report_with_issue(
@@ -211,7 +211,7 @@ def test_confirmed_uncontrolled_hazard_precedes_missing_evidence() -> None:
 
 
 def test_red_team_hypothesis_does_not_become_confirmed_hazard() -> None:
-    from chemconsensus.consensus.assessment_evidence import build_assessment_evidence
+    from chemtriage.consensus.assessment_evidence import build_assessment_evidence
 
     legacy_red_team = SafetyReport(
         agent_name="Red Team",
@@ -232,8 +232,8 @@ def test_red_team_hypothesis_does_not_become_confirmed_hazard() -> None:
 
 
 def test_decision_engine_consumes_structured_assessment_evidence() -> None:
-    from chemconsensus.consensus.assessment_evidence import build_assessment_evidence
-    from chemconsensus.consensus.decision import DecisionEngine
+    from chemtriage.consensus.assessment_evidence import build_assessment_evidence
+    from chemtriage.consensus.decision import DecisionEngine
 
     report = _report_with_issue(
         hazard_status=HazardStatus.UNKNOWN,

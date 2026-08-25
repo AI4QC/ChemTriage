@@ -7,9 +7,9 @@ from pathlib import Path
 # Ensure we can import from src
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
 
-from chemconsensus.config import Config
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.models.schemas import EnvironmentContext, ConsensusDecision
+from chemtriage.config import Config
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.models.schemas import EnvironmentContext, ConsensusDecision
 
 TEST_CASES = [
     {

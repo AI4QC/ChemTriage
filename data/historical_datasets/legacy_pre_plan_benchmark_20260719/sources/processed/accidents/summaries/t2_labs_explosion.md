@@ -14,7 +14,7 @@ A runaway exothermic reaction occurred during the synthesis of MMT. High pressur
 2. **Lack of Redundancy**: There was no backup cooling system or automatic feed-throttle to manage the temperature spike.
 3. **Inadequate Relief System**: The rupture disk and relief valves were undersized for the rapid pressure rise of a runaway reaction.
 
-## Key Lessons for ChemConsensus
+## Key Lessons for ChemTriage
 
 - **Feed Modulation**: If temperature rises above a critical threshold (e.g., 150°C for this process), the reagent addition MUST be throttled or stopped immediately.
 - **Redundant Monitoring**: Always verify cooling effectiveness by comparing expected theorectical cooling with actual temperature drop.

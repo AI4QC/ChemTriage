@@ -5,8 +5,8 @@ from unittest import mock
 
 import pytest
 
-from chemconsensus.skills.loader import load_crawler_plugins
-from chemconsensus.tools.supplier_adapters import get_supplier_adapter, get_supplier_canonical_name
+from chemtriage.skills.loader import load_crawler_plugins
+from chemtriage.tools.supplier_adapters import get_supplier_adapter, get_supplier_canonical_name
 
 
 @pytest.fixture
@@ -23,7 +23,7 @@ def mock_plugins_dir(monkeypatch):
             plugins_crawlers_dir = str(plugins_dir)
             
         # Patch Config inside loader to return our MockConfig instance
-        monkeypatch.setattr("chemconsensus.skills.loader.Config", MockConfig)
+        monkeypatch.setattr("chemtriage.skills.loader.Config", MockConfig)
         
         # Write a mock markdown skill
         mock_file = plugins_dir / "mock_test_supplier.md"
@@ -69,7 +69,7 @@ def test_dynamic_loader_registers_valid_plugin(mock_plugins_dir):
     assert getattr(adapter, "_model_override", "") == "my-custom-model"
 
 
-@mock.patch("chemconsensus.skills.loader.llm_parse_supplier_html")
+@mock.patch("chemtriage.skills.loader.llm_parse_supplier_html")
 def test_dynamic_adapter_parse_html(mock_parse, mock_plugins_dir):
     """Test that the generated Dynamic Adapter constructs the merged prompt correctly."""
     mock_parse.return_value = {"product_title": "Mock Title"}

@@ -9,8 +9,8 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from chemconsensus.models.mixins import ReasoningMixin
-from chemconsensus.models.schemas import (
+from chemtriage.models.mixins import ReasoningMixin
+from chemtriage.models.schemas import (
     ActiveAgents,
     RevisionDirective,
     SafetyIssue,

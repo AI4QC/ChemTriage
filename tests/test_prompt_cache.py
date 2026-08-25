@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import pytest
 
-from chemconsensus.agents.prompt_cache import (
+from chemtriage.agents.prompt_cache import (
     DYNAMIC_BOUNDARY,
     PromptCacheManager,
 )
-from chemconsensus.config import Config, LLMProvider
+from chemtriage.config import Config, LLMProvider
 
 
 @pytest.fixture

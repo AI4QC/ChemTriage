@@ -13,8 +13,8 @@ from pathlib import Path
 import re
 from typing import Any
 
-from chemconsensus.tools.record_importer import slugify_record_name
-from chemconsensus.tools.sigma_enrichment import _parse_sigma_product_page_html
+from chemtriage.tools.record_importer import slugify_record_name
+from chemtriage.tools.sigma_enrichment import _parse_sigma_product_page_html
 
 
 SAFE_AUTOFIX_FIELDS = {"grade", "purity", "storage_temp", "physical_form", "synonyms"}

@@ -1,4 +1,4 @@
-# ChemConsensus 高校实验室部署手册
+# ChemTriage 高校实验室部署手册
 
 ## 系统要求
 
@@ -29,15 +29,15 @@ brew install --cask docker
 ### 2. 首次部署
 
 ```bash
-git clone <repo-url> ChemConsensus
-cd ChemConsensus
+git clone <repo-url> ChemTriage
+cd ChemTriage
 make setup    # 构建镜像 + 拉取 Ollama 模型 (~10GB)
 ```
 
 ### 3. 启动系统
 
 ```bash
-make start    # 启动 Ollama + ChemConsensus
+make start    # 启动 Ollama + ChemTriage
 ```
 
 访问 `http://localhost:8501` 打开 Dashboard。
@@ -62,10 +62,10 @@ make restart  # 重启
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-### 2. 安装 ChemConsensus
+### 2. 安装 ChemTriage
 
 ```bash
-cd ChemConsensus
+cd ChemTriage
 
 # 实验室部署 (核心 + LLM 客户端)
 uv pip install ".[lab]"
@@ -117,17 +117,17 @@ uv run python scripts/ingest_safety_docs.py --pdf IKA_manual.pdf --category inst
 ollama serve &
 
 # 启动 Dashboard
-streamlit run src/chemconsensus/gui/app.py
+streamlit run src/chemtriage/gui/app.py
 
 # 或使用 CLI
-chemconsensus --instruction "合成阿司匹林的方案"
+chemtriage --instruction "合成阿司匹林的方案"
 ```
 
 ---
 
 ## 离线模式说明
 
-ChemConsensus 的核心物理仿真层（反应匹配、化学计量、热力学计算）**完全离线运行**，不依赖任何外部 API。
+ChemTriage 的核心物理仿真层（反应匹配、化学计量、热力学计算）**完全离线运行**，不依赖任何外部 API。
 
 LLM 辅助功能（方案规划、安全评审、仲裁决策）支持两种模式：
 
@@ -152,5 +152,5 @@ LLM 辅助功能（方案规划、安全评审、仲裁决策）支持两种模�
 | Ollama 无法启动 | 检查端口 11434 是否被占用 |
 | 模型推理超慢 | 确认 GPU 驱动已安装，或使用更小模型 (`qwen2.5:7b`) |
 | RDKit 安装失败 | 使用 `conda install -c conda-forge rdkit` |
-| Dashboard 空白 | 检查 `streamlit` 是否安装：`pip install chemconsensus[ui]` |
+| Dashboard 空白 | 检查 `streamlit` 是否安装：`pip install chemtriage[ui]` |
 | 测试失败 | 运行 `make test-golden` 确认核心物理层正常 |

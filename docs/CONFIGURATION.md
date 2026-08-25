@@ -55,7 +55,7 @@ Each agent role can have its own model and temperature override:
 | -------------------- | ---- | ------- | ----------- |
 | `MAX_BUDGET_USD` | float | `0.5` | Per-session budget ceiling (USD). Exceeding triggers escalation. |
 | `COST_TRACKING_ENABLED` | bool | `true` | Enable per-agent LLM cost tracking |
-| `COST_TRACKING_FILE` | str | `.chemconsensus_costs.json` | Cost tracking persistence file |
+| `COST_TRACKING_FILE` | str | `.chemtriage_costs.json` | Cost tracking persistence file |
 
 ### Physics & Simulation
 

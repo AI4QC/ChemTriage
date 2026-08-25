@@ -1,18 +1,18 @@
 import pytest
 from unittest.mock import AsyncMock, patch, MagicMock
 
-from chemconsensus.agents.base import BaseAgent
-from chemconsensus.agents.registry import AgentRegistry
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.agents.router import RouterAgent
-from chemconsensus.models.schemas import (
+from chemtriage.agents.base import BaseAgent
+from chemtriage.agents.registry import AgentRegistry
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.agents.router import RouterAgent
+from chemtriage.models.schemas import (
     SynthesisPlan,
     SafetyReport,
     RiskLevel,
     EnvironmentContext,
     Reagent,
 )
-from chemconsensus.config import Config, LLMProvider
+from chemtriage.config import Config, LLMProvider
 
 
 class SpaceRadiationSpecialistAgent(BaseAgent):
@@ -74,10 +74,10 @@ async def test_hot_swap_plugin_activation():
     mock_cal = MagicMock()
     mock_cal.arun = AsyncMock(return_value={"dynamic_sif": 0.8})  # High SIF
 
-    with patch("chemconsensus.tools.system_sentinel.SystemSentinel"), patch(
-        "chemconsensus.consensus.protocol.ArbiterAgent"
-    ), patch("chemconsensus.consensus.protocol.PlannerAgent"), patch(
-        "chemconsensus.consensus.protocol.SafetyCalibrationAgent",
+    with patch("chemtriage.tools.system_sentinel.SystemSentinel"), patch(
+        "chemtriage.consensus.protocol.ArbiterAgent"
+    ), patch("chemtriage.consensus.protocol.PlannerAgent"), patch(
+        "chemtriage.consensus.protocol.SafetyCalibrationAgent",
         return_value=mock_cal,
     ):
         protocol = ConsensusProtocol(config)
@@ -99,7 +99,7 @@ async def test_hot_swap_plugin_activation():
 
         # We also need to ensure we don't hit Tier 1 via the slm check
         with patch(
-            "chemconsensus.models.local_specialists.LocalSpecialists.is_tier_1_compatible",
+            "chemtriage.models.local_specialists.LocalSpecialists.is_tier_1_compatible",
             return_value=False,
         ):
             active_agents = await router.arun(plan)

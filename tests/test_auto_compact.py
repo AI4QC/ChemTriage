@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from chemconsensus.consensus.auto_compact import (
+from chemtriage.consensus.auto_compact import (
     AlertLevel,
     CompactLayer,
     CompactionResult,
@@ -21,7 +21,7 @@ from chemconsensus.consensus.auto_compact import (
     history_snip,
     micro_compact,
 )
-from chemconsensus.models.schemas import (
+from chemtriage.models.schemas import (
     RiskLevel,
     SafetyIssue,
     SafetyReport,
@@ -532,7 +532,7 @@ class TestRunPipeline:
 
         mock_summary = '{"round_summary":"Safe","critical_issues":[],"medium_issues":[],"key_recommendations":[],"token_note":"ok"}'
 
-        with patch("chemconsensus.consensus.auto_compact.LLMClient") as MockClient:
+        with patch("chemtriage.consensus.auto_compact.LLMClient") as MockClient:
             instance = MockClient.return_value
             instance.acall = AsyncMock(return_value=mock_summary)
 
@@ -548,7 +548,7 @@ class TestRunPipeline:
 
         ctx = _make_snip_resistant_ctx(n_reports=3, text_size=1000)
 
-        with patch("chemconsensus.consensus.auto_compact.LLMClient") as MockClient:
+        with patch("chemtriage.consensus.auto_compact.LLMClient") as MockClient:
             instance = MockClient.return_value
             instance.acall = AsyncMock(side_effect=Exception("API down"))
 
@@ -567,7 +567,7 @@ class TestRunPipeline:
         )
         compactor = ContextCompactor(cfg)
 
-        with patch("chemconsensus.consensus.auto_compact.LLMClient") as MockClient:
+        with patch("chemtriage.consensus.auto_compact.LLMClient") as MockClient:
             instance = MockClient.return_value
             instance.acall = AsyncMock(side_effect=Exception("fail"))
 

@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import MagicMock
-from chemconsensus.models.schemas import SynthesisPlan, SynthesisStep
-from chemconsensus.tools.linter import SanityLinter, RDKIT_AVAILABLE
+from chemtriage.models.schemas import SynthesisPlan, SynthesisStep
+from chemtriage.tools.linter import SanityLinter, RDKIT_AVAILABLE
 
 @pytest.fixture
 def linter():

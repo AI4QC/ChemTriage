@@ -98,7 +98,7 @@ echo "preflight passed"
 # --- the matrix -------------------------------------------------------------
 run_one() {
   cond="$1"; rep="$2"
-  sysflag=chemconsensus
+  sysflag=chemtriage
   case "$cond" in S-*) sysflag=single-agent;; esac
   d="$OUT/$cond/r$rep"; mkdir -p "$d"
   $PY scripts/run_plan_benchmark_v1.py \

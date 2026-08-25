@@ -1,4 +1,4 @@
-"""Perturbation consistency tests for ChemConsensus.
+"""Perturbation consistency tests for ChemTriage.
 
 Applies semantic-preserving perturbations to ChemHazard-50 entries and checks
 that the system's decision remains stable. A robust system should produce
@@ -24,10 +24,10 @@ from pathlib import Path
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
 
-from chemconsensus.config import Config
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.evaluate import load_entries, DEFAULT_DATA_DIR
-from chemconsensus.models.schemas import ConsensusDecision, EnvironmentContext, HazardEntry
+from chemtriage.config import Config
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.evaluate import load_entries, DEFAULT_DATA_DIR
+from chemtriage.models.schemas import ConsensusDecision, EnvironmentContext, HazardEntry
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

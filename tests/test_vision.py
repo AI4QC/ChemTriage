@@ -4,9 +4,9 @@ import os
 import sys
 from pathlib import Path
 
-from chemconsensus.config import Config
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.models.schemas import EnvironmentContext
+from chemtriage.config import Config
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.models.schemas import EnvironmentContext
 
 # demo assets live at repo root; resolve relative to this test file
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -28,7 +28,7 @@ async def test_vision(image_path: str):
     with open(image_path, "rb") as f:
         image_b64 = base64.b64encode(f.read()).decode('utf-8')
         
-    from chemconsensus.models.schemas import SynthesisPlan, SynthesisStep, Reagent
+    from chemtriage.models.schemas import SynthesisPlan, SynthesisStep, Reagent
     
     # Mock a safe chemical plan
     plan = SynthesisPlan(
@@ -40,7 +40,7 @@ async def test_vision(image_path: str):
     )
     
     config = Config()
-    from chemconsensus.agents.vision_guard import VisionGuardAgent
+    from chemtriage.agents.vision_guard import VisionGuardAgent
     agent = VisionGuardAgent(config)
     
     from unittest.mock import AsyncMock
@@ -53,7 +53,7 @@ async def test_vision(image_path: str):
     }
     agent.acall_multimodal_llm = AsyncMock(return_value=json.dumps(mock_response))
     
-    from chemconsensus.models.schemas import EnvironmentContext
+    from chemtriage.models.schemas import EnvironmentContext
     env = EnvironmentContext(vision_video_frames_b64=[image_b64])
     
     report = await agent.arun(plan=plan, environment=env)

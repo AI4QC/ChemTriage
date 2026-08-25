@@ -6,7 +6,7 @@ import time
 
 import pytest
 
-from chemconsensus.consensus.process_governor import AutoBackgrounder, StallDetector
+from chemtriage.consensus.process_governor import AutoBackgrounder, StallDetector
 
 
 class TestStallDetector:

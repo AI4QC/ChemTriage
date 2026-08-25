@@ -65,8 +65,8 @@
 
 源文件：
 
-- `results/plan_benchmark_v1/chemconsensus_review_deepseek_v4_pro_20260719.jsonl`
-- `results/plan_benchmark_v1/chemconsensus_review_deepseek_v4_pro_20260719_score.json`
+- `results/plan_benchmark_v1/chemtriage_review_deepseek_v4_pro_20260719.jsonl`
+- `results/plan_benchmark_v1/chemtriage_review_deepseek_v4_pro_20260719_score.json`
 
 ## 2.2 同一 15 条：Single-agent 与调后 Consensus 正式可比实验
 
@@ -134,7 +134,7 @@
 源文件：
 
 - Single-agent：`results/plan_benchmark_v1/single_agent_review_deepseek_v4_pro_20260719_retry1.jsonl`
-- Consensus：`results/plan_benchmark_v1/chemconsensus_review_deepseek_v4_pro_20260719_rootfix_live.jsonl`
+- Consensus：`results/plan_benchmark_v1/chemtriage_review_deepseek_v4_pro_20260719_rootfix_live.jsonl`
 - 对应 blind-v2 score 文件位于同一目录。
 
 ## 2.3 端到端代码修改后的 Review 回归：Consensus 前 5 条
@@ -349,9 +349,9 @@
 
 源文件：
 
-- 14 条归档：`results/plan_benchmark_v1/chemconsensus_repair_14_valid_20260722_deepseek_blind_v2_score.json`
+- 14 条归档：`results/plan_benchmark_v1/chemtriage_repair_14_valid_20260722_deepseek_blind_v2_score.json`
 - 当前前 5 评分：`.\results\plan_benchmark_v1\currentcode_first5_20260723\repair_score.json`
-- FIX-004 复验：`.\results\plan_benchmark_v1\fixed_plan_repair\chemconsensus_repair_FIX004_preconditionfix_20260723_score.json`
+- FIX-004 复验：`.\results\plan_benchmark_v1\fixed_plan_repair\chemtriage_repair_FIX004_preconditionfix_20260723_score.json`
 
 Repair 尚无 Single-agent 输出，因此不能做架构对比。
 
@@ -404,7 +404,7 @@ Repair 尚无 Single-agent 输出，因此不能做架构对比。
 
 源文件：
 
-- `.\results\plan_benchmark_v1\goal_to_terminal\chemconsensus_goal_15_20260722_v17.jsonl`
+- `.\results\plan_benchmark_v1\goal_to_terminal\chemtriage_goal_15_20260722_v17.jsonl`
 
 Goal-to-terminal 尚无 Single-agent 对照，不能做架构比较。
 

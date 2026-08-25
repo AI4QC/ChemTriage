@@ -5,7 +5,7 @@ Date: 2026-07-29
 Approved by user: yes
 Deletion root:
 
-`C:\Users\lenovo\Documents\Codex\2026-07-17\d-chemconsensus-chemconsensus-20260418-chemist-guide-2\work\r`
+`C:\Users\lenovo\Documents\Codex\2026-07-17\d-chemtriage-chemtriage-20260418-chemist-guide-2\work\r`
 
 The following 36 cohort-specific files were resolved under the deletion root and hashed before deletion. The D-drive raw source archive, source-verification evidence, design documents, and unrelated project files are outside this deletion set.
 

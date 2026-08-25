@@ -2,8 +2,8 @@
 
 import pytest
 from unittest.mock import patch, MagicMock
-from chemconsensus.tools.linter import SanityLinter, RDKIT_AVAILABLE
-from chemconsensus.models.schemas import SynthesisPlan, SynthesisStep, Reagent
+from chemtriage.tools.linter import SanityLinter, RDKIT_AVAILABLE
+from chemtriage.models.schemas import SynthesisPlan, SynthesisStep, Reagent
 
 
 def _make_plan(reaction_smiles: str) -> SynthesisPlan:
@@ -122,7 +122,7 @@ class TestLinterPassthrough:
         linter = SanityLinter()
         plan = _make_plan("C>>CC")  # would fail if RDKit checked it
 
-        with patch("chemconsensus.tools.linter.RDKIT_AVAILABLE", False):
+        with patch("chemtriage.tools.linter.RDKIT_AVAILABLE", False):
             is_valid, reason, flags = linter.validate_plan(plan)
         assert is_valid
         assert reason is None

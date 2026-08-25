@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ai4qc.org/schemas/chemconsensus/hard-pilot-v2-authoring.schema.json",
-  "title": "ChemConsensus Hard Pilot 60 v2 authoring records",
+  "$id": "https://ai4qc.org/schemas/chemtriage/hard-pilot-v2-authoring.schema.json",
+  "title": "ChemTriage Hard Pilot 60 v2 authoring records",
   "description": "Strict clean-room authoring schema. Rich author-only fields are projected into the existing Runtime/Truth 1.0.0 and 1.1.0 schemas.",
   "oneOf": [
     {

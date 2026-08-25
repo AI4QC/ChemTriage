@@ -10,8 +10,8 @@ from hypothesis import given, settings, assume
 from hypothesis import strategies as st
 import pytest
 
-from chemconsensus.consensus.decision import DecisionEngine
-from chemconsensus.models.schemas import (
+from chemtriage.consensus.decision import DecisionEngine
+from chemtriage.models.schemas import (
     ConsensusDecision,
     PhysicsConfidence,
     RiskLevel,

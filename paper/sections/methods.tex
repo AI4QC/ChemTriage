@@ -9,7 +9,7 @@ We assembled benchmark collections that span three scenario classes: routine syn
 Evidence and labels are organized into three tiers: literature/database support (gold standard), verifier/rule support (silver standard), and expert adjudication (augmented gold). Annotation protocols and QC scripts are provided in \texttt{scripts/labeling/}. Inter-annotator agreement for blind samples is reported using Cohen's $\kappa$.
 
 \subsection{System implementation and engineering configuration}
-ChemConsensus is implemented as a modular Python package under \texttt{src/chemconsensus/}. The principal components are:
+ChemTriage is implemented as a modular Python package under \texttt{src/chemtriage/}. The principal components are:
 \begin{itemize}
   \item \textbf{RouterAgent}: computes task complexity and risk (SIF) and selects an appropriate deliberation tier;
   \item \textbf{Committee Agents}: role templates and tool interfaces for Proposer, Critic, Refiner, etc.;
@@ -19,8 +19,8 @@ ChemConsensus is implemented as a modular Python package under \texttt{src/chemc
 
 Example reproducible run:
 \begin{verbatim}
-cd ChemConsensus
-uv run python -m chemconsensus.experiments --demo --output-dir results/paper/
+cd ChemTriage
+uv run python -m chemtriage.experiments --demo --output-dir results/paper/
 \end{verbatim}
 
 Runtime dependencies and environment are captured in \texttt{pyproject.toml} and \texttt{requirements.txt}; we recommend Python 3.10+. Hardware details and random seeds used for the experiments are listed in the repository README.
@@ -78,6 +78,6 @@ The table below lists representative hyperparameters used in the paper (final va
 \end{table}
 
 \subsection{Reproducibility assets}
-The repository includes all scripts used for the paper (\texttt{scripts/}), experiment orchestration (\texttt{src/chemconsensus/experiments/}), and result-export utilities. Configuration snapshots and dependency manifests (\texttt{pyproject.toml}, \texttt{requirements.txt}) are provided to facilitate peer reproduction.
+The repository includes all scripts used for the paper (\texttt{scripts/}), experiment orchestration (\texttt{src/chemtriage/experiments/}), and result-export utilities. Configuration snapshots and dependency manifests (\texttt{pyproject.toml}, \texttt{requirements.txt}) are provided to facilitate peer reproduction.
 
 This Methods section translates the conceptual descriptions in the main text into reproducible implementation details. Supplementary materials contain full prompt templates, the complete hyperparameter matrix, and the ablation checklist.

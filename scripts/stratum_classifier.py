@@ -89,7 +89,7 @@ async def classify(agent, sample: dict, task: str, model: str, timeout: float) -
 
 
 async def main_async(args) -> int:
-    from chemconsensus.evaluation_core import SingleAgentBaseline
+    from chemtriage.evaluation_core import SingleAgentBaseline
     from run_plan_benchmark_v1 import _fair_config
 
     truth = {}

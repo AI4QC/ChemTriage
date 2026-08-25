@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from chemconsensus.consensus.scientific_safety_tags import aggregate_behavior_from_reports
-from chemconsensus.consensus.states.arbitration import _record_round_trace
-from chemconsensus.consensus.states.base import StateContext
-from chemconsensus.consensus.states.revision import _mark_revision_applied
-from chemconsensus.evaluation_core import compute_metrics, sanitize_environment_for_runtime
-from chemconsensus.models.schemas import (
+from chemtriage.consensus.scientific_safety_tags import aggregate_behavior_from_reports
+from chemtriage.consensus.states.arbitration import _record_round_trace
+from chemtriage.consensus.states.base import StateContext
+from chemtriage.consensus.states.revision import _mark_revision_applied
+from chemtriage.evaluation_core import compute_metrics, sanitize_environment_for_runtime
+from chemtriage.models.schemas import (
     ConsensusDecision,
     ConsensusResult,
     EnvironmentContext,

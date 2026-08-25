@@ -3,7 +3,7 @@ supplier: aladdin
 domains:
   - aladdin-e.com
   - aladdin-e.cn
-# Optional: Set this to force a specific model, otherwise ignores and uses the global ChemConsensus SLM setting.
+# Optional: Set this to force a specific model, otherwise ignores and uses the global ChemTriage SLM setting.
 # model: qwen3-0.6b
 ---
 # Instructions for parsing Aladdin Product Pages

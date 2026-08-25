@@ -2,11 +2,11 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from chemconsensus.consensus.builder import (
+from chemtriage.consensus.builder import (
     build_consensus_result,
     normalize_behavior_for_decision,
 )
-from chemconsensus.models.schemas import (
+from chemtriage.models.schemas import (
     ActionDirective,
     ActionTag,
     ConsensusDecision,

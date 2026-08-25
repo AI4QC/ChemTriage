@@ -18,7 +18,7 @@
 # relays as `unknown provider for model openai/gpt-5.6-sol`; every sample failed
 # in three seconds and the batch spent $2.95 to fill eleven gaps out of 257.
 set -uo pipefail
-cd "$HOME/ChemConsensus"
+cd "$HOME/ChemTriage"
 
 LOGIN=172.16.108.7
 BRANCH="${BRANCH:-claude/full-matrix-runner}"
@@ -109,14 +109,14 @@ echo "=== 3/4 take the veto fix ==="
 # github.com and dies. The login node has one, and the checkout is shared, so
 # fetch over there and check out locally.
 ssh -p 9933 -o BatchMode=yes "$LOGIN" \
-  "cd ~/ChemConsensus && git fetch --quiet origin $BRANCH" || { echo "fetch failed"; exit 1; }
+  "cd ~/ChemTriage && git fetch --quiet origin $BRANCH" || { echo "fetch failed"; exit 1; }
 git rev-parse --verify --quiet FETCH_HEAD >/dev/null || { echo "no FETCH_HEAD"; exit 1; }
 git checkout --quiet --force FETCH_HEAD || { echo "checkout failed"; exit 1; }
 NEW=$(git rev-parse --short HEAD)
 echo "now at $NEW"
 .venv/bin/python - <<'PYEOF' || exit 1
 import types
-from chemconsensus.consensus.workflow_mode import REVISION_TEST, plan_is_task_input
+from chemtriage.consensus.workflow_mode import REVISION_TEST, plan_is_task_input
 env = types.SimpleNamespace(workflow_mode=REVISION_TEST, internal_routing_tags=[],
                             additional_constraints=[])
 assert plan_is_task_input(env) is True, "the veto exemption did not come through"

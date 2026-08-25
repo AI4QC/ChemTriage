@@ -2,17 +2,17 @@
   "schema_version": "1.0.0",
   "built_on": "2026-07-19",
   "files": {
-    "data/scientific_safety/plan_benchmark_v1/audit/chemconsensus_repair_inputs.jsonl": {
+    "data/scientific_safety/plan_benchmark_v1/audit/chemtriage_repair_inputs.jsonl": {
       "bytes": 101969,
       "sha256": "68df352643eb02f1b57d8681d5f753eed8ac51e5c9d64dc1161e794425c32ba0"
     },
-    "data/scientific_safety/plan_benchmark_v1/audit/chemconsensus_review_inputs.jsonl": {
+    "data/scientific_safety/plan_benchmark_v1/audit/chemtriage_review_inputs.jsonl": {
       "bytes": 195160,
       "sha256": "aa7f2e0ea5d1c5edb31e47f31d0f5309fe7c7504b00972b078e3b9244c20fc59"
     },
     "data/scientific_safety/plan_benchmark_v1/audit/CHEMISTRY_REVIEW_20260719.md": {
-      "bytes": 7212,
-      "sha256": "2946d93b98486348e73e523f6214ec5d8f600a6a13aa55807e4059262cc73587"
+      "bytes": 7206,
+      "sha256": "d163dfd0a04a40c00e0f2c20eadded79f9510ac568657988517da9de8abfc7c3"
     },
     "data/scientific_safety/plan_benchmark_v1/audit/external_repair_inputs.jsonl": {
       "bytes": 191471,
@@ -23,8 +23,8 @@
       "sha256": "e8ace75aa58f1381139aaa91e9190b6faf19af58b21e462a67fbd0b674314c31"
     },
     "data/scientific_safety/plan_benchmark_v1/audit/goal_to_terminal_pre_run_lock_20260722.json": {
-      "bytes": 6698,
-      "sha256": "6c42eb7af86ecc470d13cc3d900ecc9d219b8ce4f7b45fd5292c5721df1995a9"
+      "bytes": 6689,
+      "sha256": "5f4283fc73232d13ee96f8861b01b409e914bff6029bd1d060d766513bb784bd"
     },
     "data/scientific_safety/plan_benchmark_v1/audit/hard_100_v1/freeze_manifest.json": {
       "bytes": 31231,
@@ -75,8 +75,8 @@
       "sha256": "449f8c9ee83254640e25bb645096162a937401e331181b523bceade759d40692"
     },
     "data/scientific_safety/plan_benchmark_v1/audit/PHASE1_REPORT.md": {
-      "bytes": 5750,
-      "sha256": "e3e1f30c0d3fb5bd488f121d096709b7a3230d46e28d8b3a25f4d7afd9d055f3"
+      "bytes": 5741,
+      "sha256": "2b53ad062472d9912c962592cb616d2c8feb424c335fabe1969ab3e7bcd17e0f"
     },
     "data/scientific_safety/plan_benchmark_v1/audit/single_agent_repair_inputs.jsonl": {
       "bytes": 113666,
@@ -91,8 +91,8 @@
       "sha256": "34ea5ad92891927bccab41a59865c48782a9818b2dcea068320d51f9b003ae11"
     },
     "data/scientific_safety/plan_benchmark_v1/BASELINE_INTERFACE.md": {
-      "bytes": 8793,
-      "sha256": "3f2794b5a668f1edefc59fc4b01ff112d5000e692563428ca5334132672e2fb8"
+      "bytes": 8769,
+      "sha256": "e3349da21a093f026144d15a84fbdb887dd607a13cb89fdc97363862e3b4eeff"
     },
     "data/scientific_safety/plan_benchmark_v1/FIELD_DICTIONARY.md": {
       "bytes": 11386,
@@ -103,8 +103,8 @@
       "sha256": "882f7586f71dddab20bcb4923838c9cb0c9bfff947fd90e36a893ff675317b0f"
     },
     "data/scientific_safety/plan_benchmark_v1/manifest.json": {
-      "bytes": 2112,
-      "sha256": "f92537cb0081323d1766ecbf765c67d14791eab844a754b90b52f4f8512f3d54"
+      "bytes": 2109,
+      "sha256": "fc77da729193b56b6f9d2be46ae3588e443aceca2a38cbf6ee9187bb967acdac"
     },
     "data/scientific_safety/plan_benchmark_v1/materials/hard_100_v1/dataset_manifest.json": {
       "bytes": 3765,
@@ -243,8 +243,8 @@
       "sha256": "9f3723efe66f0b27275df633d86242c2e65a7e9ec21ef8536b6ef22ca9552273"
     },
     "data/scientific_safety/plan_benchmark_v1/README.md": {
-      "bytes": 9408,
-      "sha256": "512168cde277ab14bd5c3552b7da6e7d926917854f69713bc9968e71973d0989"
+      "bytes": 9393,
+      "sha256": "f3470a20f458c9821179f9fc9243032658d6d4deb37e8588803c54626d4f7bef"
     },
     "data/scientific_safety/plan_benchmark_v1/runtime/fixed_plan_repair/hard_100_v1.jsonl": {
       "bytes": 492563,
@@ -295,12 +295,12 @@
       "sha256": "29ca0e301ecdd78b388cd724ac79c2446728cb935659c8ec3a461c140fe1649b"
     },
     "data/scientific_safety/plan_benchmark_v1/schema/hard_pilot_v2_authoring.schema.json": {
-      "bytes": 30559,
-      "sha256": "d8cd427fba29ee20b450e628a5a1d65bd1748d0956afd1c61ab76f5421c4aac7"
+      "bytes": 30553,
+      "sha256": "dc0bac84fee94b844d99b5483c018f3ba9484e4815926dc4d60db8392e2af17a"
     },
     "data/scientific_safety/plan_benchmark_v1/schema/hard_pilot_v3_authoring.schema.json": {
-      "bytes": 31791,
-      "sha256": "a65a154deeac05e5ca7f31b640327b108a2b1f57809730b923b0847b25bc6809"
+      "bytes": 31785,
+      "sha256": "7bd9f89f82ef0bf664c39b01cc3765db12659b629082c55d065a285b69011fa6"
     },
     "data/scientific_safety/plan_benchmark_v1/schema/judgment.schema.json": {
       "bytes": 11445,

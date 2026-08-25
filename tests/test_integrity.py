@@ -3,7 +3,7 @@ import os
 import hmac
 import hashlib
 from pathlib import Path
-from chemconsensus.config.integrity import calculate_hmac, verify_config_integrity
+from chemtriage.config.integrity import calculate_hmac, verify_config_integrity
 
 def test_hmac_calculation(tmp_path):
     test_file = tmp_path / "config.yaml"
@@ -20,7 +20,7 @@ def test_verify_integrity_success(tmp_path, monkeypatch):
     test_file.write_text("test content")
     
     key = "secret_key"
-    monkeypatch.setenv("CHEMCONSENSUS_GOV_SECRET", key)
+    monkeypatch.setenv("CHEMTRIAGE_GOV_SECRET", key)
     
     h = hmac.new(key.encode(), "test content".encode(), hashlib.sha256)
     sig = h.hexdigest()
@@ -32,7 +32,7 @@ def test_verify_integrity_failure(tmp_path, monkeypatch):
     test_file.write_text("test content")
     
     key = "secret_key"
-    monkeypatch.setenv("CHEMCONSENSUS_GOV_SECRET", key)
+    monkeypatch.setenv("CHEMTRIAGE_GOV_SECRET", key)
     
     assert verify_config_integrity(test_file, "wrong_sig") is False
 
@@ -40,7 +40,7 @@ def test_verify_integrity_no_key(tmp_path, monkeypatch):
     test_file = tmp_path / "config.yaml"
     test_file.write_text("test content")
     
-    monkeypatch.delenv("CHEMCONSENSUS_GOV_SECRET", raising=False)
+    monkeypatch.delenv("CHEMTRIAGE_GOV_SECRET", raising=False)
     
     # Implementation Fails Closed: returns False if no secret is found
     assert verify_config_integrity(test_file, "any_sig") is False
@@ -77,7 +77,7 @@ def test_large_file_chunked_read(tmp_path):
 
 def test_generate_signature_file(tmp_path):
     """generate_signature_file should create .sig file with correct HMAC."""
-    from chemconsensus.config.integrity import generate_signature_file
+    from chemtriage.config.integrity import generate_signature_file
 
     config_file = tmp_path / "governance.yaml"
     config_file.write_text("secure content")
@@ -91,7 +91,7 @@ def test_generate_signature_file(tmp_path):
 
 def test_generate_signature_custom_output(tmp_path):
     """generate_signature_file with explicit output_path should write there."""
-    from chemconsensus.config.integrity import generate_signature_file
+    from chemtriage.config.integrity import generate_signature_file
 
     config_file = tmp_path / "config.yaml"
     config_file.write_text("content")
@@ -108,7 +108,7 @@ def test_explicit_secret_overrides_env(tmp_path, monkeypatch):
     test_file = tmp_path / "config.yaml"
     test_file.write_text("data")
 
-    monkeypatch.setenv("CHEMCONSENSUS_GOV_SECRET", "env_secret")
+    monkeypatch.setenv("CHEMTRIAGE_GOV_SECRET", "env_secret")
 
     sig_with_explicit = calculate_hmac(test_file, "explicit_secret")
     assert verify_config_integrity(test_file, sig_with_explicit, secret="explicit_secret") is True

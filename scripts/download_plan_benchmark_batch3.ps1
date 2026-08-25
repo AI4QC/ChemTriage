@@ -37,7 +37,7 @@ foreach ($source in $sources) {
         error = $null
     }
     try {
-        Invoke-WebRequest -Uri $source.url -OutFile $target -MaximumRedirection 10 -Headers @{ "User-Agent" = "ChemConsensus-PlanBenchmark/1.0 (+research dataset construction)" }
+        Invoke-WebRequest -Uri $source.url -OutFile $target -MaximumRedirection 10 -Headers @{ "User-Agent" = "ChemTriage-PlanBenchmark/1.0 (+research dataset construction)" }
         $bytes = [System.IO.File]::ReadAllBytes($target)
         if ($bytes.Length -lt 200) {
             throw "downloaded payload is unexpectedly small"

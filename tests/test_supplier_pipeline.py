@@ -4,7 +4,7 @@ import runpy
 import sys
 from unittest.mock import patch
 
-from chemconsensus.tools.supplier_pipeline import (
+from chemtriage.tools.supplier_pipeline import (
     annotate_supplier_record_with_pipeline_metadata,
     build_supplier_tool_contract,
     classify_supplier_pipeline_result,
@@ -121,10 +121,10 @@ def test_run_supplier_pipeline_persists_snapshot_and_scores(tmp_path: Path) -> N
     }
 
     with (
-        patch("chemconsensus.tools.supplier_pipeline.discover_supplier_candidate", return_value=candidate),
-        patch("chemconsensus.tools.supplier_pipeline._fetch_raw_supplier_html", return_value="<html>Acetone</html>"),
-        patch("chemconsensus.tools.supplier_pipeline._parse_raw_supplier_html", return_value=parsed),
-        patch("chemconsensus.tools.supplier_pipeline.build_search_supplier_record", return_value=normalized),
+        patch("chemtriage.tools.supplier_pipeline.discover_supplier_candidate", return_value=candidate),
+        patch("chemtriage.tools.supplier_pipeline._fetch_raw_supplier_html", return_value="<html>Acetone</html>"),
+        patch("chemtriage.tools.supplier_pipeline._parse_raw_supplier_html", return_value=parsed),
+        patch("chemtriage.tools.supplier_pipeline.build_search_supplier_record", return_value=normalized),
     ):
         result = run_supplier_pipeline(
             "tci",
@@ -209,10 +209,10 @@ def test_run_supplier_pipeline_reuses_registry_and_snapshot(tmp_path: Path) -> N
     }
 
     with (
-        patch("chemconsensus.tools.supplier_pipeline.discover_supplier_candidate") as mocked_discover,
-        patch("chemconsensus.tools.supplier_pipeline._fetch_raw_supplier_html") as mocked_fetch,
-        patch("chemconsensus.tools.supplier_pipeline._parse_raw_supplier_html", return_value=parsed),
-        patch("chemconsensus.tools.supplier_pipeline.build_search_supplier_record", return_value=normalized),
+        patch("chemtriage.tools.supplier_pipeline.discover_supplier_candidate") as mocked_discover,
+        patch("chemtriage.tools.supplier_pipeline._fetch_raw_supplier_html") as mocked_fetch,
+        patch("chemtriage.tools.supplier_pipeline._parse_raw_supplier_html", return_value=parsed),
+        patch("chemtriage.tools.supplier_pipeline.build_search_supplier_record", return_value=normalized),
     ):
         result = run_supplier_pipeline(
             "tci",
@@ -268,7 +268,7 @@ def test_run_supplier_pipeline_rejects_invalid_registry_candidate_and_falls_back
         encoding="utf-8",
     )
 
-    with patch("chemconsensus.tools.supplier_pipeline.discover_supplier_candidate", return_value=None) as mocked_discover:
+    with patch("chemtriage.tools.supplier_pipeline.discover_supplier_candidate", return_value=None) as mocked_discover:
         result = run_supplier_pipeline(
             "sigma",
             "diazomethane",
@@ -295,7 +295,7 @@ def test_run_supplier_pipeline_persists_discover_miss_in_registry(tmp_path: Path
     )
     registry_path = tmp_path / "supplier_url_registry.json"
 
-    with patch("chemconsensus.tools.supplier_pipeline.discover_supplier_candidate", return_value=None):
+    with patch("chemtriage.tools.supplier_pipeline.discover_supplier_candidate", return_value=None):
         result = run_supplier_pipeline(
             "sigma",
             "mystery reagent",
@@ -341,7 +341,7 @@ def test_run_supplier_pipeline_reuses_recent_registry_miss_without_discovery(tmp
         encoding="utf-8",
     )
 
-    with patch("chemconsensus.tools.supplier_pipeline.discover_supplier_candidate") as mocked_discover:
+    with patch("chemtriage.tools.supplier_pipeline.discover_supplier_candidate") as mocked_discover:
         result = run_supplier_pipeline(
             "sigma",
             "mystery reagent",
@@ -393,9 +393,9 @@ def test_run_supplier_pipeline_seed_candidate_overrides_recent_registry_miss(tmp
     }
 
     with (
-        patch("chemconsensus.tools.supplier_pipeline._fetch_raw_supplier_html", return_value="<html>ok</html>"),
+        patch("chemtriage.tools.supplier_pipeline._fetch_raw_supplier_html", return_value="<html>ok</html>"),
         patch(
-            "chemconsensus.tools.supplier_pipeline._parse_raw_supplier_html",
+            "chemtriage.tools.supplier_pipeline._parse_raw_supplier_html",
             return_value={
                 "product_title": "HBTU",
                 "product_url": "https://www.tcichemicals.com/US/en/p/B1657",
@@ -447,9 +447,9 @@ def test_run_supplier_pipeline_uses_seed_snapshot_before_live_fetch(tmp_path: Pa
     }
 
     with (
-        patch("chemconsensus.tools.supplier_pipeline._fetch_raw_supplier_html") as mocked_fetch,
+        patch("chemtriage.tools.supplier_pipeline._fetch_raw_supplier_html") as mocked_fetch,
         patch(
-            "chemconsensus.tools.supplier_pipeline._parse_raw_supplier_html",
+            "chemtriage.tools.supplier_pipeline._parse_raw_supplier_html",
             return_value={
                 "product_title": "HBTU",
                 "product_url": "https://www.tcichemicals.com/US/en/p/B1657",
@@ -523,9 +523,9 @@ def test_run_supplier_pipeline_prefers_seed_snapshot_over_registry_miss_entry(tm
     }
 
     with (
-        patch("chemconsensus.tools.supplier_pipeline._fetch_raw_supplier_html") as mocked_fetch,
+        patch("chemtriage.tools.supplier_pipeline._fetch_raw_supplier_html") as mocked_fetch,
         patch(
-            "chemconsensus.tools.supplier_pipeline._parse_raw_supplier_html",
+            "chemtriage.tools.supplier_pipeline._parse_raw_supplier_html",
             return_value={
                 "product_title": "HBTU",
                 "product_url": "https://www.tcichemicals.com/US/en/p/B1657",
@@ -559,7 +559,7 @@ def test_run_supplier_pipeline_short_circuits_non_catalog_target_policy(tmp_path
         encoding="utf-8",
     )
 
-    with patch("chemconsensus.tools.supplier_pipeline.discover_supplier_candidate") as mocked_discover:
+    with patch("chemtriage.tools.supplier_pipeline.discover_supplier_candidate") as mocked_discover:
         result = run_supplier_pipeline(
             "sigma",
             "diazomethane",
@@ -583,7 +583,7 @@ def test_run_supplier_pipeline_short_circuits_overbroad_target_policy(tmp_path: 
         encoding="utf-8",
     )
 
-    with patch("chemconsensus.tools.supplier_pipeline.discover_supplier_candidate") as mocked_discover:
+    with patch("chemtriage.tools.supplier_pipeline.discover_supplier_candidate") as mocked_discover:
         result = run_supplier_pipeline(
             "sigma",
             "potassium trifluoroborate",
@@ -601,7 +601,7 @@ def test_run_supplier_pipeline_short_circuits_overbroad_target_policy(tmp_path: 
 
 def test_run_multi_supplier_pipeline_runs_all_suppliers() -> None:
     with patch(
-        "chemconsensus.tools.supplier_pipeline.run_supplier_pipeline",
+        "chemtriage.tools.supplier_pipeline.run_supplier_pipeline",
         side_effect=[
             {"supplier": "sigma-aldrich", "pipeline_status": "discover_miss"},
             {"supplier": "tci", "pipeline_status": "parsed_partial"},
@@ -765,7 +765,7 @@ def test_run_supplier_pipeline_script_prints_tool_contract(capsys) -> None:
             "--format",
             "tool",
         ],
-    ), patch("chemconsensus.tools.supplier_pipeline.run_multi_supplier_pipeline", return_value=fake_results):
+    ), patch("chemtriage.tools.supplier_pipeline.run_multi_supplier_pipeline", return_value=fake_results):
         runpy.run_path(str(ROOT / "scripts" / "run_supplier_pipeline.py"), run_name="__main__")
 
     payload = json.loads(capsys.readouterr().out)
@@ -796,7 +796,7 @@ def test_run_supplier_pipeline_script_strict_exit_uses_suggested_exit_code() -> 
             "tool",
             "--strict-exit",
         ],
-    ), patch("chemconsensus.tools.supplier_pipeline.run_multi_supplier_pipeline", return_value=fake_results):
+    ), patch("chemtriage.tools.supplier_pipeline.run_multi_supplier_pipeline", return_value=fake_results):
         try:
             runpy.run_path(str(ROOT / "scripts" / "run_supplier_pipeline.py"), run_name="__main__")
         except SystemExit as exc:
@@ -843,10 +843,10 @@ def test_run_supplier_pipeline_uses_seed_candidate_without_discovery(tmp_path: P
     }
 
     with (
-        patch("chemconsensus.tools.supplier_pipeline.discover_supplier_candidate") as mocked_discover,
-        patch("chemconsensus.tools.supplier_pipeline._fetch_raw_supplier_html", return_value="<html>Acetone</html>"),
-        patch("chemconsensus.tools.supplier_pipeline._parse_raw_supplier_html", return_value=parsed),
-        patch("chemconsensus.tools.supplier_pipeline.build_search_supplier_record", return_value=normalized),
+        patch("chemtriage.tools.supplier_pipeline.discover_supplier_candidate") as mocked_discover,
+        patch("chemtriage.tools.supplier_pipeline._fetch_raw_supplier_html", return_value="<html>Acetone</html>"),
+        patch("chemtriage.tools.supplier_pipeline._parse_raw_supplier_html", return_value=parsed),
+        patch("chemtriage.tools.supplier_pipeline.build_search_supplier_record", return_value=normalized),
     ):
         result = run_supplier_pipeline(
             "tci",
@@ -990,7 +990,7 @@ def test_backfill_supplier_pipeline_metadata_script_updates_record_in_place(tmp_
             "--output-dir",
             str(output_dir),
         ],
-    ), patch("chemconsensus.tools.supplier_pipeline.run_supplier_pipeline", return_value=pipeline_result):
+    ), patch("chemtriage.tools.supplier_pipeline.run_supplier_pipeline", return_value=pipeline_result):
         try:
             runpy.run_path(
                 str(ROOT / "scripts" / "backfill_supplier_pipeline_metadata.py"),

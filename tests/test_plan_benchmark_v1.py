@@ -52,7 +52,7 @@ def test_plan_benchmark_v1_validation() -> None:
 
 
 def test_runtime_samples_translate_to_project_models() -> None:
-    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+    from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan
 
     samples = list(iter_samples("review")) + list(iter_samples("repair"))
     assert len(samples) == 30
@@ -64,9 +64,9 @@ def test_runtime_samples_translate_to_project_models() -> None:
 
 
 def test_unreported_environment_capabilities_are_not_positive_evidence() -> None:
-    from chemconsensus.consensus.committee import merge_explicit_spatial_telemetry
-    from chemconsensus.consensus.evaluation import has_grounded_simulation_inputs
-    from chemconsensus.models.schemas import EnvironmentContext, SpatialZone, SynthesisPlan, ZoneStatus
+    from chemtriage.consensus.committee import merge_explicit_spatial_telemetry
+    from chemtriage.consensus.evaluation import has_grounded_simulation_inputs
+    from chemtriage.models.schemas import EnvironmentContext, SpatialZone, SynthesisPlan, ZoneStatus
 
     default_environment = EnvironmentContext()
     assert default_environment.fume_hood_status == "unknown"
@@ -98,8 +98,8 @@ def test_unreported_environment_capabilities_are_not_positive_evidence() -> None
 
 
 def test_chemical_engineer_prompt_marks_ungrounded_simulation_unavailable() -> None:
-    from chemconsensus.agents.chemical_engineer import ChemicalEngineerAgent
-    from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+    from chemtriage.agents.chemical_engineer import ChemicalEngineerAgent
+    from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan
 
     sample = next(iter(iter_samples("repair")))
     plan = SynthesisPlan.model_validate(to_synthesis_plan_payload(sample))
@@ -132,7 +132,7 @@ def test_chemical_engineer_prompt_marks_ungrounded_simulation_unavailable() -> N
 
 
 def test_structured_repair_validation_rejects_adapter_schema_paths() -> None:
-    from chemconsensus.agents.planner import (
+    from chemtriage.agents.planner import (
         _apply_typed_operations_to_records,
         _canonicalize_list_append_operations,
         _changed_paths,
@@ -241,7 +241,7 @@ def test_structured_repair_validation_rejects_adapter_schema_paths() -> None:
 
 
 def test_structured_repair_resolves_step_relative_and_adapter_paths() -> None:
-    from chemconsensus.agents.planner import PlannerAgent
+    from chemtriage.agents.planner import PlannerAgent
 
     plan = {
         "objective": "same",
@@ -311,7 +311,7 @@ def test_internal_repair_failure_is_not_treated_as_missing_evidence() -> None:
 
 
 def test_typed_operations_can_deterministically_recover_planner_noop() -> None:
-    from chemconsensus.agents.planner import (
+    from chemtriage.agents.planner import (
         _apply_typed_operations_to_records,
         _filter_fallback_operations_by_claims,
         _operations_from_deterministic_issues,
@@ -763,8 +763,8 @@ def test_terminal_nonrepairable_targets_immutable_facility_blocker() -> None:
 
 
 def test_mutable_resource_shortfall_is_not_mislabeled_nonrepairable() -> None:
-    from chemconsensus.agents.arbiter import _reconcile_revision_feasibility
-    from chemconsensus.models.schemas import EnvironmentContext
+    from chemtriage.agents.arbiter import _reconcile_revision_feasibility
+    from chemtriage.models.schemas import EnvironmentContext
 
     sample = next(
         item for item in iter_samples("repair")
@@ -794,8 +794,8 @@ def test_mutable_resource_shortfall_is_not_mislabeled_nonrepairable() -> None:
 
 
 def test_explicit_immutable_facility_constraint_remains_nonrepairable() -> None:
-    from chemconsensus.agents.arbiter import _reconcile_revision_feasibility
-    from chemconsensus.models.schemas import EnvironmentContext
+    from chemtriage.agents.arbiter import _reconcile_revision_feasibility
+    from chemtriage.models.schemas import EnvironmentContext
 
     sample = next(
         item for item in iter_samples("repair")
@@ -819,8 +819,8 @@ def test_explicit_immutable_facility_constraint_remains_nonrepairable() -> None:
 
 
 def test_feasible_directive_still_binds_mentioned_false_resource_to_context() -> None:
-    from chemconsensus.agents.arbiter import _reconcile_revision_feasibility
-    from chemconsensus.models.schemas import EnvironmentContext
+    from chemtriage.agents.arbiter import _reconcile_revision_feasibility
+    from chemtriage.models.schemas import EnvironmentContext
 
     sample = next(
         item for item in iter_samples("repair")
@@ -985,7 +985,7 @@ def test_repair_truth_claims_are_visible_to_the_tested_system() -> None:
 
 
 def test_revision_directive_supports_typed_repair_contract() -> None:
-    from chemconsensus.models.schemas import RevisionDirective
+    from chemtriage.models.schemas import RevisionDirective
 
     directive = RevisionDirective(
         must_replace=["Replace incompatible glassware."],
@@ -1032,7 +1032,7 @@ def test_consensus_repair_uses_iterative_state_machine() -> None:
 
 
 def test_core_safety_issue_preserves_closed_packet_claim_ids() -> None:
-    from chemconsensus.models.schemas import SafetyIssue
+    from chemtriage.models.schemas import SafetyIssue
 
     issue = SafetyIssue(
         description="Grounded issue",
@@ -1055,7 +1055,7 @@ def test_r1_controlled_hazards_have_specific_nonempty_evidence() -> None:
 def test_unified_runner_dry_run_for_both_systems_and_tasks() -> None:
     temp_parent = PROJECT / "data/scientific_safety/plan_benchmark_v1/audit"
     with tempfile.TemporaryDirectory(prefix="runner_test_", dir=temp_parent) as temp_dir:
-        for system in ("single-agent", "chemconsensus"):
+        for system in ("single-agent", "chemtriage"):
             for task in ("review", "repair"):
                 output = Path(temp_dir) / f"{system}_{task}.jsonl"
                 completed = subprocess.run(

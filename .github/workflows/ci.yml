@@ -37,7 +37,7 @@ jobs:
       QT_QPA_PLATFORM: offscreen
       RDKIT_QUIET: 1
       MPLBACKEND: Agg
-      CHEMCONSENSUS_DISABLE_CELERY: "1"
+      CHEMTRIAGE_DISABLE_CELERY: "1"
 
     steps:
       - uses: actions/checkout@v4
@@ -82,7 +82,7 @@ jobs:
       - name: Run tests
         run: |
           pytest tests/ -v --tb=short --strict-markers \
-            --cov=chemconsensus --cov-report=term-missing \
+            --cov=chemtriage --cov-report=term-missing \
             --cov-report=html:htmlcov --cov-report=xml:coverage.xml
 
       - name: Upload coverage report
@@ -96,7 +96,7 @@ jobs:
 
       - name: Run demo evaluation
         run: |
-          python -m chemconsensus.evaluate --demo --data-dir data/historical_datasets/legacy_chemhazard50 --output-json /tmp/demo_eval.json
+          python -m chemtriage.evaluate --demo --data-dir data/historical_datasets/legacy_chemhazard50 --output-json /tmp/demo_eval.json
 
       - name: Verify demo results
         run: |

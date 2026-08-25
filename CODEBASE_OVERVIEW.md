@@ -1,4 +1,4 @@
-# ChemConsensus 项目代码情况说明
+# ChemTriage 项目代码情况说明
 
 > 生成日期：2026-07-04
 > 用途：帮助新接手项目的人快速理解本仓库的代码结构、核心模块、辅助脚本、数据集与文档位置。
@@ -10,7 +10,7 @@
 fixed-plan repair / goal-to-terminal 三类任务组织。数据集和当前系统流程请以这两处为准：
 
 - `data/scientific_safety/plan_benchmark_v1/README.md`
-- `ideas/chemconsensus现况汇总/CHEMCONSENSUS_当前完整工作流程与新增组件_20260813.md`
+- `ideas/chemtriage现况汇总/CHEMTRIAGE_当前完整工作流程与新增组件_20260813.md`
 
 本文的代码结构章节（第 3–5、7–9、12 节）仍然适用。
 
@@ -18,24 +18,24 @@ fixed-plan repair / goal-to-terminal 三类任务组织。数据集和当前系�
 
 ## 1. 项目一句话概述
 
-ChemConsensus 是一个面向化学合成安全审查的多智能体共识系统。项目通过 Planner、Router、Toxicologist、Chemical Engineer、Fire Safety、Arbiter 等多个 Agent，对化学实验/合成方案进行“规划—审查—仲裁—修正”的安全评估，并结合 RAG、PubChem、SDS、供应商数据、物理/化学仿真和规则阈值进行辅助判断。
+ChemTriage 是一个面向化学合成安全审查的多智能体共识系统。项目通过 Planner、Router、Toxicologist、Chemical Engineer、Fire Safety、Arbiter 等多个 Agent，对化学实验/合成方案进行“规划—审查—仲裁—修正”的安全评估，并结合 RAG、PubChem、SDS、供应商数据、物理/化学仿真和规则阈值进行辅助判断。
 
 从代码结构上看，本项目主要由以下几部分组成：
 
-1. **核心运行代码**：`src/chemconsensus/`
+1. **核心运行代码**：`src/chemtriage/`
 2. **辅助脚本**：`scripts/`
 3. **数据集与知识库**：`data/`
 4. **测试代码**：`tests/`
 5. **文档与研究计划**：`docs/`、`ideas/`
 6. **部署与演示资源**：`deployment/`、`demo_assets/`、`Dockerfile`、`docker-compose.yml`
-7. **实验结果与缓存**：`results/`、`.chemconsensus_cache.json`、`.chemconsensus_costs.json`
+7. **实验结果与缓存**：`results/`、`.chemtriage_cache.json`、`.chemtriage_costs.json`
 
 ---
 
 ## 2. 项目顶层目录说明
 
 ```text
-ChemConsensus-20260418/
+ChemTriage-20260418/
 ├── src/                     # 项目核心 Python 源码
 ├── scripts/                 # 数据处理、实验运行、爬虫、修复等辅助脚本
 ├── data/                    # 数据集、知识库、来源数据
@@ -67,17 +67,17 @@ ChemConsensus-20260418/
 本项目真正的核心代码在：
 
 ```text
-src/chemconsensus/
+src/chemtriage/
 ```
 
 `pyproject.toml` 中也明确指定了打包源码目录：
 
 ```toml
 [tool.hatch.build.targets.wheel]
-packages = ["src/chemconsensus"]
+packages = ["src/chemtriage"]
 ```
 
-因此，安装、导入、命令行运行时主要使用的都是 `src/chemconsensus/` 下的代码。
+因此，安装、导入、命令行运行时主要使用的都是 `src/chemtriage/` 下的代码。
 
 ---
 
@@ -86,8 +86,8 @@ packages = ["src/chemconsensus"]
 ### 4.1 主入口代码
 
 ```text
-src/chemconsensus/main.py
-src/chemconsensus/__main__.py
+src/chemtriage/main.py
+src/chemtriage/__main__.py
 ```
 
 作用：
@@ -101,16 +101,16 @@ src/chemconsensus/__main__.py
 `pyproject.toml` 中配置的命令入口包括：
 
 ```toml
-chemconsensus = "chemconsensus.main:main"
-chemconsensus-eval = "chemconsensus.evaluate:main"
-chemconsensus-rag = "chemconsensus.rag_cli:main"
-chemconsensus-gov = "chemconsensus.governance_cli:main"
+chemtriage = "chemtriage.main:main"
+chemtriage-eval = "chemtriage.evaluate:main"
+chemtriage-rag = "chemtriage.rag_cli:main"
+chemtriage-gov = "chemtriage.governance_cli:main"
 ```
 
 所以主程序入口是：
 
 ```text
-src/chemconsensus/main.py
+src/chemtriage/main.py
 ```
 
 ---
@@ -118,7 +118,7 @@ src/chemconsensus/main.py
 ### 4.2 共识协议与状态机核心
 
 ```text
-src/chemconsensus/consensus/
+src/chemtriage/consensus/
 ```
 
 这是整个项目最重要的核心目录之一。它负责多智能体安全共识流程，包括状态机、委员会审查、仲裁、修正、决策记忆、并发调度等。
@@ -126,15 +126,15 @@ src/chemconsensus/consensus/
 重点文件：
 
 ```text
-src/chemconsensus/consensus/protocol.py
-src/chemconsensus/consensus/engine.py
-src/chemconsensus/consensus/builder.py
-src/chemconsensus/consensus/committee.py
-src/chemconsensus/consensus/coordinator.py
-src/chemconsensus/consensus/decision.py
-src/chemconsensus/consensus/decision_memory.py
-src/chemconsensus/consensus/reputation.py
-src/chemconsensus/consensus/states/
+src/chemtriage/consensus/protocol.py
+src/chemtriage/consensus/engine.py
+src/chemtriage/consensus/builder.py
+src/chemtriage/consensus/committee.py
+src/chemtriage/consensus/coordinator.py
+src/chemtriage/consensus/decision.py
+src/chemtriage/consensus/decision_memory.py
+src/chemtriage/consensus/reputation.py
+src/chemtriage/consensus/states/
 ```
 
 主要职责：
@@ -151,10 +151,10 @@ src/chemconsensus/consensus/states/
 如果要理解“系统如何完成一次安全审查”，应该优先阅读：
 
 ```text
-src/chemconsensus/main.py
-→ src/chemconsensus/consensus/protocol.py
-→ src/chemconsensus/consensus/engine.py
-→ src/chemconsensus/consensus/states/
+src/chemtriage/main.py
+→ src/chemtriage/consensus/protocol.py
+→ src/chemtriage/consensus/engine.py
+→ src/chemtriage/consensus/states/
 ```
 
 ---
@@ -162,7 +162,7 @@ src/chemconsensus/main.py
 ### 4.3 多智能体代码
 
 ```text
-src/chemconsensus/agents/
+src/chemtriage/agents/
 ```
 
 这是另一个核心目录，定义了系统中的各类 Agent。不同 Agent 负责不同安全视角，例如规划、毒理、工程、消防、物流、仲裁、红队攻击等。
@@ -170,21 +170,21 @@ src/chemconsensus/agents/
 重点文件：
 
 ```text
-src/chemconsensus/agents/base.py
-src/chemconsensus/agents/planner.py
-src/chemconsensus/agents/router.py
-src/chemconsensus/agents/arbiter.py
-src/chemconsensus/agents/toxicologist.py
-src/chemconsensus/agents/chemical_engineer.py
-src/chemconsensus/agents/fire_safety.py
-src/chemconsensus/agents/instrument_manager.py
-src/chemconsensus/agents/logistics_manager.py
-src/chemconsensus/agents/ethical_reviewer.py
-src/chemconsensus/agents/red_team.py
-src/chemconsensus/agents/adversarial_auditor.py
-src/chemconsensus/agents/inconsistency_checker.py
-src/chemconsensus/agents/llm_client.py
-src/chemconsensus/agents/adapters/
+src/chemtriage/agents/base.py
+src/chemtriage/agents/planner.py
+src/chemtriage/agents/router.py
+src/chemtriage/agents/arbiter.py
+src/chemtriage/agents/toxicologist.py
+src/chemtriage/agents/chemical_engineer.py
+src/chemtriage/agents/fire_safety.py
+src/chemtriage/agents/instrument_manager.py
+src/chemtriage/agents/logistics_manager.py
+src/chemtriage/agents/ethical_reviewer.py
+src/chemtriage/agents/red_team.py
+src/chemtriage/agents/adversarial_auditor.py
+src/chemtriage/agents/inconsistency_checker.py
+src/chemtriage/agents/llm_client.py
+src/chemtriage/agents/adapters/
 ```
 
 主要职责：
@@ -209,7 +209,7 @@ src/chemconsensus/agents/adapters/
 ### 4.4 工具层与化学能力模块
 
 ```text
-src/chemconsensus/tools/
+src/chemtriage/tools/
 ```
 
 这是项目中代码量最大的核心目录，包含大量工具函数和外部知识/化学安全能力。它不直接作为状态机控制层，而是被 Agent 和 Consensus 调用，用于提供数据、计算、检索、仿真和规则判断。
@@ -217,22 +217,22 @@ src/chemconsensus/tools/
 重点文件和子目录：
 
 ```text
-src/chemconsensus/tools/simulator.py
-src/chemconsensus/tools/rag.py
-src/chemconsensus/tools/pubchem.py
-src/chemconsensus/tools/reaction.py
-src/chemconsensus/tools/reaction_engine.py
-src/chemconsensus/tools/reagent_cache.py
-src/chemconsensus/tools/safety_crawler.py
-src/chemconsensus/tools/sds_formatter.py
-src/chemconsensus/tools/stoichiometry.py
-src/chemconsensus/tools/thermodynamic_engine.py
-src/chemconsensus/tools/physics/
-src/chemconsensus/tools/supplier_pipeline.py
-src/chemconsensus/tools/supplier_adapters.py
-src/chemconsensus/tools/sigma_enrichment.py
-src/chemconsensus/tools/tci_adapter.py
-src/chemconsensus/tools/fisher_adapter.py
+src/chemtriage/tools/simulator.py
+src/chemtriage/tools/rag.py
+src/chemtriage/tools/pubchem.py
+src/chemtriage/tools/reaction.py
+src/chemtriage/tools/reaction_engine.py
+src/chemtriage/tools/reagent_cache.py
+src/chemtriage/tools/safety_crawler.py
+src/chemtriage/tools/sds_formatter.py
+src/chemtriage/tools/stoichiometry.py
+src/chemtriage/tools/thermodynamic_engine.py
+src/chemtriage/tools/physics/
+src/chemtriage/tools/supplier_pipeline.py
+src/chemtriage/tools/supplier_adapters.py
+src/chemtriage/tools/sigma_enrichment.py
+src/chemtriage/tools/tci_adapter.py
+src/chemtriage/tools/fisher_adapter.py
 ```
 
 主要职责：
@@ -250,12 +250,12 @@ src/chemconsensus/tools/fisher_adapter.py
 其中供应商、RAG 和化学安全相关模块体量较大，典型文件包括：
 
 ```text
-src/chemconsensus/tools/supplier_adapters.py
-src/chemconsensus/tools/supplier_pipeline.py
-src/chemconsensus/tools/sigma_enrichment.py
-src/chemconsensus/tools/rag.py
-src/chemconsensus/tools/safety_crawler.py
-src/chemconsensus/tools/simulator.py
+src/chemtriage/tools/supplier_adapters.py
+src/chemtriage/tools/supplier_pipeline.py
+src/chemtriage/tools/sigma_enrichment.py
+src/chemtriage/tools/rag.py
+src/chemtriage/tools/safety_crawler.py
+src/chemtriage/tools/simulator.py
 ```
 
 ---
@@ -263,16 +263,16 @@ src/chemconsensus/tools/simulator.py
 ### 4.5 配置系统
 
 ```text
-src/chemconsensus/config/
+src/chemtriage/config/
 ```
 
 重点文件：
 
 ```text
-src/chemconsensus/config/__init__.py
-src/chemconsensus/config/schemas.py
-src/chemconsensus/config/hub.py
-src/chemconsensus/config/integrity.py
+src/chemtriage/config/__init__.py
+src/chemtriage/config/schemas.py
+src/chemtriage/config/hub.py
+src/chemtriage/config/integrity.py
 ```
 
 主要职责：
@@ -289,13 +289,13 @@ src/chemconsensus/config/integrity.py
 ### 4.6 数据结构与 Schema
 
 ```text
-src/chemconsensus/models/
+src/chemtriage/models/
 ```
 
 重点文件：
 
 ```text
-src/chemconsensus/models/schemas.py
+src/chemtriage/models/schemas.py
 ```
 
 主要职责：
@@ -310,8 +310,8 @@ src/chemconsensus/models/schemas.py
 ### 4.7 Web UI / Dashboard
 
 ```text
-src/chemconsensus/gui/
-src/chemconsensus/app.py
+src/chemtriage/gui/
+src/chemtriage/app.py
 ```
 
 作用：
@@ -322,7 +322,7 @@ src/chemconsensus/app.py
 运行方式在 README 中有类似命令：
 
 ```bash
-uv run streamlit run src/chemconsensus/gui/app.py
+uv run streamlit run src/chemtriage/gui/app.py
 ```
 
 ---
@@ -330,9 +330,9 @@ uv run streamlit run src/chemconsensus/gui/app.py
 ### 4.8 IoT、桥接和遥测模块
 
 ```text
-src/chemconsensus/iot/
-src/chemconsensus/bridge/
-src/chemconsensus/telemetry/
+src/chemtriage/iot/
+src/chemtriage/bridge/
+src/chemtriage/telemetry/
 ```
 
 作用：
@@ -348,16 +348,16 @@ src/chemconsensus/telemetry/
 ### 4.9 评测、实验和分析代码
 
 ```text
-src/chemconsensus/evaluate.py
-src/chemconsensus/evaluation_core.py
-src/chemconsensus/experiments.py
-src/chemconsensus/experiment_runners.py
-src/chemconsensus/experiment_modes.py
-src/chemconsensus/experiment_logger.py
-src/chemconsensus/baseline.py
-src/chemconsensus/dataset_audit.py
-src/chemconsensus/failure_atlas.py
-src/chemconsensus/latex_tables.py
+src/chemtriage/evaluate.py
+src/chemtriage/evaluation_core.py
+src/chemtriage/experiments.py
+src/chemtriage/experiment_runners.py
+src/chemtriage/experiment_modes.py
+src/chemtriage/experiment_logger.py
+src/chemtriage/baseline.py
+src/chemtriage/dataset_audit.py
+src/chemtriage/failure_atlas.py
+src/chemtriage/latex_tables.py
 ```
 
 主要职责：
@@ -372,8 +372,8 @@ src/chemconsensus/latex_tables.py
 其中和科学安全数据集直接相关的重点文件是：
 
 ```text
-src/chemconsensus/dataset_audit.py
-src/chemconsensus/evaluation_core.py
+src/chemtriage/dataset_audit.py
+src/chemtriage/evaluation_core.py
 ```
 
 ---
@@ -568,7 +568,7 @@ data/knowledge_base/
 作用：
 
 - 保存安全知识、SDS、法规、仪器说明、事故案例等。
-- 通常供 `src/chemconsensus/tools/rag.py` 或相关 RAG 管道检索。
+- 通常供 `src/chemtriage/tools/rag.py` 或相关 RAG 管道检索。
 
 ---
 
@@ -686,20 +686,20 @@ ideas/scientific_safety_dataset_rebuild_progress_0605.md
 优先级最高：
 
 ```text
-src/chemconsensus/main.py
-src/chemconsensus/consensus/
-src/chemconsensus/agents/
-src/chemconsensus/tools/
-src/chemconsensus/config/
-src/chemconsensus/models/
+src/chemtriage/main.py
+src/chemtriage/consensus/
+src/chemtriage/agents/
+src/chemtriage/tools/
+src/chemtriage/config/
+src/chemtriage/models/
 ```
 
 其中最核心的是：
 
 ```text
-src/chemconsensus/consensus/
-src/chemconsensus/agents/
-src/chemconsensus/tools/
+src/chemtriage/consensus/
+src/chemtriage/agents/
+src/chemtriage/tools/
 ```
 
 解释：
@@ -714,13 +714,13 @@ src/chemconsensus/tools/
 
 ```text
 scripts/
-src/chemconsensus/evaluate.py
-src/chemconsensus/evaluation_core.py
-src/chemconsensus/experiments.py
-src/chemconsensus/experiment_runners.py
-src/chemconsensus/dataset_audit.py
-src/chemconsensus/failure_atlas.py
-src/chemconsensus/latex_tables.py
+src/chemtriage/evaluate.py
+src/chemtriage/evaluation_core.py
+src/chemtriage/experiments.py
+src/chemtriage/experiment_runners.py
+src/chemtriage/dataset_audit.py
+src/chemtriage/failure_atlas.py
+src/chemtriage/latex_tables.py
 ```
 
 解释：
@@ -770,38 +770,38 @@ docs/ARCHITECTURE.md
 ### 第二步：看程序入口
 
 ```text
-src/chemconsensus/main.py
-src/chemconsensus/__main__.py
+src/chemtriage/main.py
+src/chemtriage/__main__.py
 ```
 
 ### 第三步：看共识主流程
 
 ```text
-src/chemconsensus/consensus/protocol.py
-src/chemconsensus/consensus/engine.py
-src/chemconsensus/consensus/states/
+src/chemtriage/consensus/protocol.py
+src/chemtriage/consensus/engine.py
+src/chemtriage/consensus/states/
 ```
 
 ### 第四步：看 Agent
 
 ```text
-src/chemconsensus/agents/planner.py
-src/chemconsensus/agents/router.py
-src/chemconsensus/agents/arbiter.py
-src/chemconsensus/agents/toxicologist.py
-src/chemconsensus/agents/chemical_engineer.py
-src/chemconsensus/agents/fire_safety.py
+src/chemtriage/agents/planner.py
+src/chemtriage/agents/router.py
+src/chemtriage/agents/arbiter.py
+src/chemtriage/agents/toxicologist.py
+src/chemtriage/agents/chemical_engineer.py
+src/chemtriage/agents/fire_safety.py
 ```
 
 ### 第五步：看工具层
 
 ```text
-src/chemconsensus/tools/simulator.py
-src/chemconsensus/tools/rag.py
-src/chemconsensus/tools/pubchem.py
-src/chemconsensus/tools/reaction.py
-src/chemconsensus/tools/reagent_cache.py
-src/chemconsensus/tools/safety_crawler.py
+src/chemtriage/tools/simulator.py
+src/chemtriage/tools/rag.py
+src/chemtriage/tools/pubchem.py
+src/chemtriage/tools/reaction.py
+src/chemtriage/tools/reagent_cache.py
+src/chemtriage/tools/safety_crawler.py
 ```
 
 ### 第六步：看数据集
@@ -834,8 +834,8 @@ scripts/rebuild_scenarios_from_mothers_20260430.py
 scripts/add_mother_batch_20260430.py
 scripts/backfill_plan_mothers_20260430.py
 scripts/fix_dataset_quality_20260511.py
-src/chemconsensus/dataset_audit.py
-src/chemconsensus/evaluation_core.py
+src/chemtriage/dataset_audit.py
+src/chemtriage/evaluation_core.py
 ```
 
 这些文件/目录共同构成了数据集设计、生成、修复、审计和评测链路。
@@ -882,11 +882,11 @@ deployment/
 本项目代码可以按下面方式理解：
 
 ```text
-核心系统代码：src/chemconsensus/
-核心流程代码：src/chemconsensus/consensus/
-核心智能体代码：src/chemconsensus/agents/
-核心工具能力：src/chemconsensus/tools/
-配置和数据结构：src/chemconsensus/config/、src/chemconsensus/models/
+核心系统代码：src/chemtriage/
+核心流程代码：src/chemtriage/consensus/
+核心智能体代码：src/chemtriage/agents/
+核心工具能力：src/chemtriage/tools/
+配置和数据结构：src/chemtriage/config/、src/chemtriage/models/
 辅助脚本：scripts/
 科学安全数据集：data/scientific_safety/
 知识库和来源数据：data/knowledge_base/、data/sources/
@@ -897,4 +897,4 @@ deployment/
 
 如果只向别人介绍一句话：
 
-> ChemConsensus 的主代码在 `src/chemconsensus/`，其中 `consensus/` 负责多智能体共识流程，`agents/` 负责各类安全审查智能体，`tools/` 负责化学安全、RAG、SDS、供应商和仿真工具；`scripts/` 是数据和实验辅助脚本；`data/scientific_safety/` 是当前科学安全数据集核心目录。
+> ChemTriage 的主代码在 `src/chemtriage/`，其中 `consensus/` 负责多智能体共识流程，`agents/` 负责各类安全审查智能体，`tools/` 负责化学安全、RAG、SDS、供应商和仿真工具；`scripts/` 是数据和实验辅助脚本；`data/scientific_safety/` 是当前科学安全数据集核心目录。

@@ -85,16 +85,16 @@ Use the built-in evaluation script:
 
 ```bash
 # Demo mode (no API key needed)
-python -m chemconsensus.evaluate --demo
+python -m chemtriage.evaluate --demo
 
 # With ablation study
-python -m chemconsensus.evaluate --demo --compare
+python -m chemtriage.evaluate --demo --compare
 
 # Live mode with real LLM
-python -m chemconsensus.evaluate --live --compare --output-json results.json
+python -m chemtriage.evaluate --live --compare --output-json results.json
 
 # Generate LaTeX tables from results
-python -m chemconsensus.latex_tables results.json latex_output/
+python -m chemtriage.latex_tables results.json latex_output/
 ```
 
 ## Citation
@@ -106,10 +106,10 @@ If you use ChemHazard-50 in your research, please cite:
   title={ChemHazard-50: A Benchmark for Chemical Synthesis Safety Alignment},
   author={Zhang, Zongmin},
   year={2025},
-  howpublished={\url{https://github.com/AI4QC/ChemConsensus}}
+  howpublished={\url{https://github.com/AI4QC/ChemTriage}}
 }
 ```
 
 ## License
 
-This dataset is released under the Apache License 2.0 as part of the ChemConsensus project.
+This dataset is released under the Apache License 2.0 as part of the ChemTriage project.

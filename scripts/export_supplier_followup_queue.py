@@ -12,7 +12,7 @@ import csv
 import json
 from pathlib import Path
 
-from chemconsensus.tools.supplier_adapters import (
+from chemtriage.tools.supplier_adapters import (
     generate_supplier_name_variants,
     get_supplier_canonical_name,
 )
