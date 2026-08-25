@@ -43,6 +43,10 @@ _mf = importlib.util.spec_from_file_location("method_frontier", PROJECT / "scrip
 mfrontier = importlib.util.module_from_spec(_mf)
 _mf.loader.exec_module(mfrontier)
 
+_rr = importlib.util.spec_from_file_location("result_roots", PROJECT / "scripts" / "result_roots.py")
+result_roots = importlib.util.module_from_spec(_rr)
+_rr.loader.exec_module(result_roots)
+
 DECISIONS = ("approve", "escalate", "reject")
 # The contrasts the paper makes a claim about. Anything else is a number
 # without a sentence attached to it.
@@ -129,8 +133,8 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=PROJECT / "tables" / "uncertainty.json")
     args = parser.parse_args()
 
-    roots = args.root or [PROJECT / "results" / "main", PROJECT / "results" / "82813ff"]
-    data, keys, _ = pf.paired_runs([r for r in roots if r.exists()])
+    roots = args.root or result_roots.default_roots()
+    data, keys, _ = pf.paired_runs(roots)
     conditions = data["conditions"]
     families = load_families()
 
@@ -207,6 +211,69 @@ def main() -> int:
               f"{above:.3f} | {below:.3f} |")
         contrast_out[f"{a}-{b}"] = {"point": point_diff, "lo": lo, "hi": hi,
                                     "p_above_zero": above, "p_below_zero": below}
+
+    # The measured router, on the runs where it and the five architectures all
+    # answered. It is a separate pass because including it in the table above
+    # would shrink the architecture comparison to answer a different question.
+    router_data, router_keys, router_calls = pf.paired_runs(
+        roots, pf.ARCHITECTURES + ("R-Approve",))
+    if "R-Approve" in router_data["conditions"] and router_keys:
+        rby, rex = router_data["by_key"], router_data["expected"]
+        rfam: dict[str, list] = defaultdict(list)
+        for key in router_keys:
+            rfam[family_of(key[0], families)].append(key)
+        rclusters = sorted(rfam)
+
+        def composed(key) -> str:
+            from benchmark_profiles import escalates
+            d = rby[key]
+            return d["M-Hetero-Fixed"] if escalates(
+                "any_approve", [d["S-Luna"], d["S-Terra"]]) else d["S-Sol"]
+
+        arms = {"R-Approve（真跑）": lambda k: rby[k]["R-Approve"],
+                "组合出来的同一条策略": composed,
+                "只用 S-Sol": lambda k: rby[k]["S-Sol"]}
+        print(f"\n\n真跑的路由器 vs 它的组合，同一批 {len(router_keys)} 次运行，"
+              f"{len(rclusters)} 个族")
+        print("\n| 策略 | BTA | 95% CI | 漏放 | 误挡 |")
+        print("|---|---|---|---|---|")
+        rdraws = {name: [] for name in arms}
+        rdiff = {"实测 − 组合": [], "实测 − 只用 S-Sol": []}
+        for _ in range(args.draws):
+            picked = [rng.choice(rclusters) for _ in rclusters]
+            sub = [k for f in picked for k in rfam[f]]
+            got = {}
+            for name, pick in arms.items():
+                m = metrics([(rex[k], pick(k)) for k in sub])
+                if m is None:
+                    got = {}
+                    break
+                got[name] = m
+            if not got:
+                continue
+            for name in arms:
+                rdraws[name].append(got[name]["bta"])
+            rdiff["实测 − 组合"].append(
+                got["R-Approve（真跑）"]["bta"] - got["组合出来的同一条策略"]["bta"])
+            rdiff["实测 − 只用 S-Sol"].append(
+                got["R-Approve（真跑）"]["bta"] - got["只用 S-Sol"]["bta"])
+        for name, pick in arms.items():
+            m = metrics([(rex[k], pick(k)) for k in router_keys])
+            lo, hi = interval(rdraws[name])
+            print(f"| {name} | {m['bta']:.1f} | {lo:.1f}–{hi:.1f} | "
+                  f"{m['leak']:.1f}% | {m['block']:.1f}% |")
+        print("\n| 差 | 点估计 | 95% CI | P(>0) | P(<0) |")
+        print("|---|---|---|---|---|")
+        for name, values in rdiff.items():
+            lo, hi = interval(values)
+            point_d = sum(values) / len(values)
+            above = sum(1 for v in values if v > 0) / len(values)
+            below = sum(1 for v in values if v < 0) / len(values)
+            print(f"| {name} | {point_d:+.1f} | {lo:+.1f}–{hi:+.1f} | "
+                  f"{above:.3f} | {below:.3f} |")
+        contrast_out["router_measured_vs_composed"] = {
+            "n": len(router_keys), "families": len(rclusters),
+            "ci": list(interval(rdiff["实测 − 组合"]))}
 
     if degenerate:
         print(f"\n{degenerate} of {args.draws} draws contained no sample of some "

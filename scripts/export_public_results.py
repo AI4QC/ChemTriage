@@ -25,9 +25,12 @@ import argparse
 import csv
 import glob
 import json
+import sys
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from result_roots import default_roots  # noqa: E402
 ROOT = PROJECT / "data" / "scientific_safety" / "plan_benchmark_v1"
 TASK_DIRS = {"goal": "goal_to_terminal", "review": "fixed_plan_review",
              "repair": "fixed_plan_repair"}
@@ -72,7 +75,7 @@ def main() -> int:
     parser.add_argument("--root", type=Path, action="append", default=[])
     parser.add_argument("--out", type=Path, default=PROJECT / "results_public")
     args = parser.parse_args()
-    roots = args.root or [PROJECT / "results" / "main", PROJECT / "results" / "82813ff"]
+    roots = args.root or default_roots()
 
     truth, families = load_truth(), load_families()
     rows = []

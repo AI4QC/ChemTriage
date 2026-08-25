@@ -44,11 +44,15 @@ error rates, and on cost by one call to the cheapest model we tested. The reason
 generalises beyond this system: disagreement between weak reviewers selects
 samples that are hard for everyone, not samples the expensive reviewer is better
 at. The trigger that worked selects on the action that carries the cost when it
-is wrong. We also note that our best routing point is composed from measured
-runs of its component arms rather than executed as a system; the one router we
-did execute performed worse than its composition suggested, so we treat composed
-routing numbers as an optimistic bound and are running the frontier policy
-end-to-end.
+is wrong. We then ran the frontier policy end to end, and it too came in below its
+composition, by 3.7 points of class-balanced accuracy. Two routers, two
+shortfalls in the same direction: composing a policy from arms measured
+separately assumes those arms behave the same way inside it, and on this
+evidence they do not. We therefore report composed routing numbers as an
+optimistic bound and would recommend that a routing claim be executed before it
+is believed. What the measured router does deliver is narrower and cleaner than
+its composition promised: it eliminated unsafe release, at six times the calls
+of the single reviewer it replaces and with no advantage in over-refusal.
 
 Three boundaries limit what these numbers support.
 
