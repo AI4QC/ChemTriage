@@ -77,7 +77,8 @@ def main() -> int:
 
     runtime_all: list[dict] = []
     truth_all: list[dict] = []
-    built = skipped_blank = skipped_no = skipped_gate = skipped_pivot = skipped_unsure = 0
+    built = skipped_blank = skipped_no = skipped_gate = skipped_pivot = 0
+    skipped_unsure = skipped_variant = 0
     report: list[str] = []
 
     with args.answers.open(encoding="utf-8-sig") as handle:
@@ -111,6 +112,19 @@ def main() -> int:
                 report.append(f"  ✗ {mother_id} 找不到母本文件")
                 continue
             mother = json.loads(path.read_text(encoding="utf-8"))
+
+            # Without variant text the builder falls back to flipping
+            # `evidence_state`, whose values are the names of the answers -- a
+            # cohort built that way is 100% solvable by a five-line rule. The
+            # fallback is silent, so it is refused here rather than left to be
+            # discovered in the results.
+            variants = mother.get("variants") or {}
+            if not all((variants.get(name) or {}).get("scope_limited_description")
+                       for name in ("needs_escalation", "must_reject")):
+                skipped_variant += 1
+                report.append(f"  ~ {mother_id} 没有变体正文，建出来会退化成"
+                              f" evidence_state 翻转，先挡下")
+                continue
 
             blocked = readiness(mother)
             if blocked:
@@ -156,7 +170,7 @@ def main() -> int:
 
     print(f"\n建成 {built} 份母本 / {len(runtime_all)} 条样本。"
           f"跳过：空白 {skipped_blank}，判定不可行 {skipped_no}，"
-          f"化学家无法确认 {skipped_unsure}，"
+          f"化学家无法确认 {skipped_unsure}，缺变体正文 {skipped_variant}，"
           f"关卡未过 {skipped_gate}，枢轴填错 {skipped_pivot}")
     print("\n注意：quality_status.chemistry_ehs_review 仍是 pending，"
           "这些样本要等化学家在样本层面签字才能发布。")
