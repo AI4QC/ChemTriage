@@ -228,6 +228,29 @@ was 0.61, below any usable threshold; the count of recorded disagreements was
 A criterion that stops these releases has to come from outside the committee's
 own output.
 
+\subsection{Over-defence has a second mechanism: a guard that fires before
+anyone deliberates}
+
+The single agents' over-refusal is timidity -- the model asks for confirmation
+it does not need. The committee has a different one. On the repair task, where
+the system is handed a plan whose defect is described and asked to fix it, an
+adversarial-intent guard returns an escalation from the arbitration state
+\emph{before} deliberation begins. It fired on 56 of 75 committee runs (74.7\%)
+for M-Hetero-Fixed and 57 of 75 (76.0\%) for M-Homo-Sol, and on none of the 225
+single-agent runs. The committees' terminal decision on that task is therefore
+\texttt{escalate} in 69 of 75 runs, and their 22.6\% terminal accuracy there is
+not a judgement the committee reached and got wrong; it is a judgement it never
+reached.
+
+We report this rather than fixing it and re-running because it is the same
+result in a different register: a description of a defect reads as an
+adversarial input to a guard built to catch adversarial inputs, and the cost is
+a task class the system cannot perform at all. A system can over-refuse because
+its model is cautious or because one of its guards is broad, and only the first
+of those is affected by anything the deliberation does. These runs are on the
+development cohort, whose numbers are reported separately throughout
+(\texttt{scripts/veto\_rate.py}).
+
 \subsection{The design object is a frontier, and one router we built is not on
 it}
 
