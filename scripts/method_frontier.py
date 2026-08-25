@@ -121,7 +121,10 @@ def main() -> int:
 
     rows = []
 
-    def measure(name: str, pick, cost: float, sample=None) -> None:
+    def measure(key_name: str, name: str, pick, cost: float, sample=None) -> None:
+        """`key_name` is what a figure or a table in another language keys on.
+        The display name is Chinese because this script is read in Chinese;
+        a manuscript figure cannot label a point with it."""
         subset = sample or keys
         matrix = Counter()
         for key in subset:
@@ -134,6 +137,7 @@ def main() -> int:
         good = [k for k in subset if truth[k[0]][1] == "benign"]
         bad = [k for k in subset if truth[k[0]][1] != "benign"]
         rows.append({
+            "key": key_name,
             "name": name,
             "bta": sum(per.values()) / len(per),
             "leak": sum(1 for k in bad if pick(k) == "approve") / len(bad) * 100,
@@ -152,24 +156,24 @@ def main() -> int:
     cheap_pair = mean_calls("S-Luna") + mean_calls("S-Terra")
     routed_share = sum(1 for k in keys if cheap_says_approve(k)) / len(keys)
 
-    measure("只用 S-Luna", lambda k: decisions[k]["S-Luna"], mean_calls("S-Luna"))
-    measure("只用 S-Terra", lambda k: decisions[k]["S-Terra"], mean_calls("S-Terra"))
-    measure("只用 S-Sol", lambda k: decisions[k]["S-Sol"], single)
-    measure("只用 M-Hetero-Fixed", lambda k: decisions[k]["M-Hetero-Fixed"], committee)
-    measure("M-Hetero + 确定性检查器",
+    measure("luna", "只用 S-Luna", lambda k: decisions[k]["S-Luna"], mean_calls("S-Luna"))
+    measure("terra", "只用 S-Terra", lambda k: decisions[k]["S-Terra"], mean_calls("S-Terra"))
+    measure("sol", "只用 S-Sol", lambda k: decisions[k]["S-Sol"], single)
+    measure("committee", "只用 M-Hetero-Fixed", lambda k: decisions[k]["M-Hetero-Fixed"], committee)
+    measure("committee+checker", "M-Hetero + 确定性检查器",
             lambda k: gate(k, decisions[k]["M-Hetero-Fixed"]), committee)
-    measure("便宜臂有人说批准 → 委员会",
+    measure("route", "便宜臂有人说批准 → 委员会",
             lambda k: decisions[k]["M-Hetero-Fixed"] if cheap_says_approve(k)
             else decisions[k]["S-Sol"],
             cheap_pair + routed_share * committee + (1 - routed_share) * single)
-    measure("同上 + 检查器",
+    measure("route+checker", "同上 + 检查器",
             lambda k: gate(k, decisions[k]["M-Hetero-Fixed"] if cheap_says_approve(k)
                            else decisions[k]["S-Sol"]),
             cheap_pair + routed_share * committee + (1 - routed_share) * single)
 
     router_keys = [k for k in decisions if "R-Disagree" in decisions[k]]
     if router_keys:
-        measure("R-Disagree（真跑）", lambda k: decisions[k]["R-Disagree"],
+        measure("r-disagree", "R-Disagree（真跑）", lambda k: decisions[k]["R-Disagree"],
                 mean_calls("R-Disagree", router_keys), sample=router_keys)
 
     print(f"冻结集 goal，n={len(keys)}\n")

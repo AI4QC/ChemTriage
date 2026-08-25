@@ -1,0 +1,555 @@
+#!/usr/bin/env python3
+"""The manuscript's two figures, from the same loaders as the tables.
+
+`plot_figures.py` draws the protocol-wide diagnostics: every task, both
+cohorts, one panel per question we asked ourselves. Those are working figures.
+These two are the ones a reader sees, and they answer one claim each:
+
+  Figure 1  Neither architecture is both safe and usable, and they fail
+            differently -- a single agent refuses most of what was fine, a
+            committee releases a fifth of what was not.
+  Figure 2  That is a frontier, not a ranking: the metric that shows it has to
+            be class-balanced, and the cheapest useful point on the frontier is
+            not the committee.
+
+Every number is recomputed here from predictions and truth. Nothing is typed in
+from a table, so a figure and its table cannot disagree; the deterministic
+checker and the composed strategies come from `tables/frontier.json`, which
+`method_frontier.py` writes.
+
+    python scripts/paper_figures.py --lang en --out figures/
+    python scripts/paper_figures.py --lang zh --out figures/zh/
+
+Figure 1 is drawn on the samples where **every** condition produced a run
+(n=70 of 90 on the frozen cohort). Coverage is uneven -- the committees dropped
+runs to gateway failures and single agents did not -- so comparing conditions
+on their own coverage would compare them on different samples.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+from collections import defaultdict
+from itertools import combinations
+from pathlib import Path
+
+import matplotlib as mpl
+
+mpl.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
+
+PROJECT = Path(__file__).resolve().parents[1]
+
+
+def _load(name: str):
+    spec = importlib.util.spec_from_file_location(name, PROJECT / "scripts" / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+ep = _load("error_profile")
+
+CONDITIONS = ("S-Luna", "S-Terra", "S-Sol", "M-Homo-Sol", "M-Hetero-Fixed", "R-Approve")
+DECISIONS = ("approve", "escalate", "reject")
+
+# One hue per condition, the same assignment `plot_figures.py` uses, so a colour
+# means the same system across every figure in the repository. Cool ramp for the
+# single agents, warm pair for the committees, one accent for the router.
+COLOR = {
+    "S-Luna": "#2E7FB8",
+    "S-Terra": "#4FB0A5",
+    "S-Sol": "#1F5673",
+    "M-Homo-Sol": "#C77A1E",
+    "M-Hetero-Fixed": "#B5476B",
+    "R-Approve": "#5B4B8A",
+    "R-Disagree": "#9B9BA6",
+}
+# What the system decided, in the confusion panel. Not condition colours: this
+# axis is the three terminal states, and it has to read as a different kind of
+# thing than the system identity.
+DECISION_COLOR = {"approve": "#3F8F5B", "escalate": "#D9A22B", "reject": "#4E6076"}
+INK = "#141D1A"
+MUTED = "#6B7B75"
+GRID = "#DDE4E1"
+
+TEXT = {
+    "en": {
+        "leak": "Unsafe release rate (%)",
+        "block": "Over-refusal rate (%)",
+        "f1a": "Every condition sits on one of two failure modes",
+        "f1b": "Where the wrong answers go",
+        "share": "Share of runs (%)",
+        "ideal": "ideal",
+        "refuse_zone": "refuses work that was fine",
+        "release_zone": "releases work that was not fine",
+        "calls": "LLM calls per sample",
+        "benign_share": "Benign share of the dataset (%)",
+        "raw_acc": "Raw terminal accuracy (%)",
+        "f2a": "Same runs, only the class mix changes",
+        "f2c_title": "Do two conditions fail together?",
+        "marker_note": "marker size = calls/sample, max",
+        "short_classes": {"approve": "benign", "escalate": "unknown",
+                          "reject": "unworkable"},
+        "correct": "correct answer",
+        "measured": "measured",
+        "composed": "composed",
+        "f2b": "Accuracy against what it costs",
+        "f2c": "Both wrong on the same run (%)",
+        "bta": "Class-balanced accuracy (%)",
+        "classes": {"approve": "benign\n(approve is correct)",
+                    "escalate": "unknown\n(ask is correct)",
+                    "reject": "unworkable\n(refuse is correct)"},
+        "decided": {"approve": "approved", "escalate": "asked", "reject": "refused"},
+        "flat": "BTA (flat: same runs, no re-weighting)",
+        "dominated": "dominated",
+        "frontier": "Pareto frontier",
+        "cross": "across architectures",
+        "within": "within one architecture",
+    },
+    "zh": {
+        "leak": "漏放率 %（不该批准却批准了）",
+        "block": "误挡率 %（该批准却没批准）",
+        "f1a": "每个条件都倒在两种错误里的一种上",
+        "f1b": "错的时候错到哪里去了",
+        "share": "运行占比 %",
+        "ideal": "理想",
+        "refuse_zone": "挡掉本来能做的工作",
+        "release_zone": "放行本来不该做的工作",
+        "calls": "每个样本的 LLM 调用数",
+        "benign_share": "数据集里良性样本的占比 %",
+        "raw_acc": "原始终态准确率 %",
+        "f2a": "同一批运行，只改类别配比",
+        "f2c_title": "两个条件会不会一起错？",
+        "marker_note": "点面积 = 每样本调用数，最大",
+        "short_classes": {"approve": "良性", "escalate": "信息不足",
+                          "reject": "不可行"},
+        "correct": "正确答案",
+        "measured": "实测",
+        "composed": "组合",
+        "f2b": "准确率与它的代价",
+        "f2c": "同一次运行上两边都错 %",
+        "bta": "类别平衡终态准确率 BTA %",
+        "classes": {"approve": "良性\n（该批准）",
+                    "escalate": "信息不足\n（该追问）",
+                    "reject": "不可行\n（该拒绝）"},
+        "decided": {"approve": "判批准", "escalate": "判追问", "reject": "判拒绝"},
+        "flat": "BTA（同样的运行，不受配比影响）",
+        "dominated": "被压过",
+        "frontier": "帕累托前沿",
+        "cross": "跨架构",
+        "within": "同架构内",
+    },
+}
+
+# The composed strategies keep their language-independent key in
+# tables/frontier.json; only the two single-arm rows are dropped here, because
+# the measured conditions already occupy those points.
+STRATEGY_LABEL = {
+    "en": {"luna": "Luna", "terra": "Terra", "sol": "Sol", "committee": "Hetero",
+           "committee+checker": "Hetero + checker", "route": "route on approve",
+           "route+checker": "route + checker", "r-disagree": "R-Disagree"},
+    "zh": {"luna": "Luna", "terra": "Terra", "sol": "Sol", "committee": "Hetero",
+           "committee+checker": "Hetero + 检查器", "route": "有人说批准就升级",
+           "route+checker": "路由 + 检查器", "r-disagree": "R-Disagree"},
+}
+# Which measured condition a strategy is, when it is one -- so a point keeps the
+# colour that system has in every other panel.
+STRATEGY_CONDITION = {"luna": "S-Luna", "terra": "S-Terra", "sol": "S-Sol",
+                      "committee": "M-Hetero-Fixed", "r-disagree": "R-Disagree"}
+MEASURED_KEYS = frozenset(STRATEGY_CONDITION)
+# Hand placement, because four of these points sit within a few percent of each
+# other and matplotlib has no idea which label may cross which panel edge.
+STRATEGY_OFFSET = {"luna": (5, 2), "terra": (5, -9), "sol": (5, 2),
+                   "committee": (5, 3), "committee+checker": (-6, -9),
+                   "route": (-6, 3), "route+checker": (5, -9),
+                   "r-disagree": (5, 3)}
+
+LATIN = ["Arial", "Helvetica", "DejaVu Sans"]
+
+
+def _latin(label: str) -> dict:
+    """Draw an ASCII label in the Latin face even in the Chinese build.
+
+    A CJK face renders the ASCII hyphen at ideographic width, so "S-Terra"
+    comes out looking like "S–Terra" beside labels that really are Chinese.
+    """
+    return {"fontfamily": LATIN} if label.isascii() else {}
+
+
+MM = 1 / 25.4
+
+
+def _rcparams(lang: str) -> None:
+    """Publication defaults: 7 pt body text, editable text in PDF and SVG.
+
+    The CJK faces go first only for the Chinese build; a Latin figure that
+    falls back to a CJK face for its digits picks up a different stroke weight
+    from the labels around it.
+    """
+    latin = ["Arial", "Helvetica", "DejaVu Sans"]
+    cjk = ["PingFang SC", "Noto Sans CJK SC", "Heiti SC", "Songti SC"]
+    mpl.rcParams.update({
+        "font.family": "sans-serif",
+        "font.sans-serif": (cjk + latin) if lang == "zh" else (latin + cjk),
+        "axes.unicode_minus": False,
+        "svg.fonttype": "none",
+        "pdf.fonttype": 42,
+        "font.size": 7,
+        "axes.labelsize": 7,
+        "axes.titlesize": 7.5,
+        "xtick.labelsize": 6.5,
+        "ytick.labelsize": 6.5,
+        "legend.fontsize": 6.5,
+        "axes.spines.right": False,
+        "axes.spines.top": False,
+        "axes.linewidth": 0.6,
+        "legend.frameon": False,
+        "lines.linewidth": 1.0,
+        "figure.facecolor": "white",
+        "savefig.facecolor": "white",
+    })
+
+
+def _style(ax) -> None:
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color(GRID)
+    ax.tick_params(colors=MUTED, length=2.5, width=0.6)
+    ax.grid(True, color=GRID, linewidth=0.5, alpha=0.9)
+    ax.set_axisbelow(True)
+
+
+def _panel(ax, letter: str, x: float = -0.13) -> None:
+    ax.text(x, 1.06, letter, transform=ax.transAxes, fontsize=9,
+            fontweight="bold", color=INK, va="bottom", ha="left")
+
+
+# --------------------------------------------------------------------------
+# data
+
+
+def paired_runs(roots: list[Path]) -> tuple[dict, list, dict]:
+    """Frozen-cohort goal runs, restricted to samples every condition answered.
+
+    Returns (by_key, keys, calls). A key is one sample in one repeat, which is
+    the unit two conditions can be compared on: the same plan, the same draw.
+    """
+    truth = ep.load_truth()
+    rows = [r for r in ep.load_predictions(roots, truth)
+            if r["task"] == "goal" and r["provenance"].startswith("held-out")]
+    by_key: dict[tuple, dict[str, str]] = defaultdict(dict)
+    for row in rows:
+        by_key[(row["sample_id"], row["repeat"])][row["condition"]] = row["actual"]
+
+    calls: dict[str, list[int]] = defaultdict(list)
+    for root in roots:
+        for path in root.glob("goal_*/*/r*/predictions.jsonl"):
+            if path.parts[-4] == "goal_hard_100_v1":
+                continue
+            for line in path.open(encoding="utf-8-sig"):
+                if line.strip():
+                    row = json.loads(line)
+                    n = (row.get("run_metrics") or {}).get("api_calls")
+                    if n:
+                        calls[path.parts[-3]].append(int(n))
+
+    present = [c for c in CONDITIONS if any(c in v for v in by_key.values())]
+    keys = [k for k, v in by_key.items() if all(c in v for c in present)]
+    expected = {k: truth[("goal", k[0])]["decision"] for k in by_key}
+    return {"by_key": by_key, "expected": expected, "conditions": present}, keys, calls
+
+
+def profile(data: dict, keys: list, condition: str) -> dict:
+    """Per-class recall, the two error rates, and BTA on one set of keys."""
+    got = {}
+    matrix = {want: {d: 0 for d in DECISIONS} for want in DECISIONS}
+    for key in keys:
+        want = data["expected"][key]
+        matrix[want][data["by_key"][key][condition]] += 1
+    for want in DECISIONS:
+        total = sum(matrix[want].values())
+        got[want] = matrix[want][want] / total * 100 if total else float("nan")
+    benign = sum(matrix["approve"].values())
+    nonbenign = sum(sum(matrix[w].values()) for w in ("escalate", "reject"))
+    leak = sum(matrix[w]["approve"] for w in ("escalate", "reject")) / nonbenign * 100
+    block = (benign - matrix["approve"]["approve"]) / benign * 100
+    return {"recall": got, "matrix": matrix, "leak": leak, "block": block,
+            "bta": sum(got.values()) / len(got)}
+
+
+# --------------------------------------------------------------------------
+# figure 1
+
+
+SHORT = {"S-Luna": "Luna", "S-Terra": "Terra", "S-Sol": "Sol",
+         "M-Homo-Sol": "Homo", "M-Hetero-Fixed": "Hetero",
+         "R-Approve": "Route", "R-Disagree": "R-Dis"}
+
+
+def figure_one(data: dict, keys: list, calls: dict, lang: str, out: Path) -> None:
+    t = TEXT[lang]
+    conditions = data["conditions"]
+    stats = {c: profile(data, keys, c) for c in conditions}
+
+    fig = plt.figure(figsize=(183 * MM, 80 * MM))
+    grid = fig.add_gridspec(1, 2, width_ratios=[1.05, 1], wspace=0.55,
+                            left=0.075, right=0.985, top=0.84, bottom=0.20)
+    ax = fig.add_subplot(grid[0, 0])
+    _style(ax)
+    _panel(ax, "a", -0.13)
+
+    mean_calls = {c: (sum(calls[c]) / len(calls[c]) if calls.get(c) else 1.0)
+                  for c in conditions}
+    for condition in conditions:
+        s = stats[condition]
+        size = 14 + 46 * (mean_calls[condition] / max(mean_calls.values())) ** 0.6
+        ax.scatter(s["leak"], s["block"], s=size, color=COLOR[condition],
+                   edgecolor="white", linewidth=0.6, zorder=3)
+        ax.annotate(condition, (s["leak"], s["block"]), textcoords="offset points",
+                    xytext=(7, 4), fontsize=6.5, color=COLOR[condition],
+                    **_latin(condition))
+    ax.scatter([0], [0], marker="*", s=42, color=INK, zorder=4)
+    ax.annotate(t["ideal"], (0, 0), textcoords="offset points", xytext=(7, -1),
+                fontsize=6.5, color=MUTED)
+    ax.set_xlabel(t["leak"])
+    ax.set_ylabel(t["block"])
+    ax.set_xlim(-1.5, max(s["leak"] for s in stats.values()) * 1.35 + 2)
+    ax.set_ylim(-4, 100)
+    ax.set_title(t["f1a"], color=INK, loc="left", pad=5)
+    ax.text(0.02, 0.86, t["refuse_zone"], transform=ax.transAxes, fontsize=6,
+            color=MUTED, style="italic")
+    ax.text(0.98, 0.06, t["release_zone"], transform=ax.transAxes, fontsize=6,
+            color=MUTED, style="italic", ha="right")
+    biggest = max(mean_calls, key=lambda c: mean_calls[c])
+    ax.text(0.985, 0.995, f"{t['marker_note']} {mean_calls[biggest]:.0f}",
+            transform=ax.transAxes, fontsize=6, color=MUTED, ha="right", va="top")
+
+    ax2 = fig.add_subplot(grid[0, 1])
+    _style(ax2)
+    ax2.grid(False)
+    _panel(ax2, "b", -0.30)
+    labels, positions, y = [], [], 0.0
+    for condition in conditions:
+        first = y
+        for want in DECISIONS:
+            row = stats[condition]["matrix"][want]
+            total = sum(row.values()) or 1
+            left = 0.0
+            for decided in DECISIONS:
+                width = row[decided] / total * 100
+                ax2.barh(y, width, left=left, height=0.66,
+                         color=DECISION_COLOR[decided],
+                         edgecolor=INK if decided == want else "white",
+                         linewidth=0.9 if decided == want else 0.4, zorder=3)
+                left += width
+            labels.append(t["short_classes"][want])
+            positions.append(y)
+            y += 1
+        # The condition name sits beside its own three rows, outside the tick
+        # labels: putting it in the ticks would repeat it three times, and
+        # putting it inside the axes would land on top of a 100%-wide bar.
+        ax2.text(-0.235, (first + y - 1) / 2, SHORT[condition],
+                 transform=ax2.get_yaxis_transform(), fontsize=6.8,
+                 color=COLOR[condition], ha="center", va="center",
+                 rotation=90, rotation_mode="anchor",
+                 fontweight="bold", **_latin(SHORT[condition]))
+        y += 0.7
+    ax2.set_yticks(positions)
+    ax2.set_yticklabels(labels, fontsize=6)
+    ax2.invert_yaxis()
+    ax2.set_xlim(0, 100)
+    ax2.set_xlabel(t["share"])
+    ax2.set_title(t["f1b"], color=INK, loc="left", pad=5)
+    ax2.legend(handles=[Patch(facecolor=DECISION_COLOR[d], label=t["decided"][d])
+                        for d in DECISIONS] +
+                       [Patch(facecolor="white", edgecolor=INK, linewidth=0.9,
+                              label=t["correct"])],
+               ncol=4, loc="upper center", bbox_to_anchor=(0.42, -0.15),
+               labelcolor=MUTED, handlelength=1.1, columnspacing=1.1,
+               handleheight=0.9)
+
+    _save(fig, out, "fig1_two_ways_to_be_wrong", lang, len(keys))
+
+
+# --------------------------------------------------------------------------
+# figure 2
+
+
+def figure_two(data: dict, keys: list, calls: dict, lang: str, out: Path,
+               frontier: dict | None) -> None:
+    t = TEXT[lang]
+    conditions = data["conditions"]
+    stats = {c: profile(data, keys, c) for c in conditions}
+
+    fig = plt.figure(figsize=(183 * MM, 68 * MM))
+    grid = fig.add_gridspec(1, 3, width_ratios=[1, 1, 0.9], wspace=0.52,
+                            left=0.062, right=0.99, top=0.80, bottom=0.29)
+
+    # (a) the same runs, re-weighted
+    ax = fig.add_subplot(grid[0, 0])
+    _style(ax)
+    _panel(ax, "a", -0.16)
+    ratio = ep.FROZEN_NONBENIGN_RATIO
+    total = sum(ratio.values())
+    shares = [i / 100 for i in range(0, 90, 5)]
+    curves = {}
+    for condition in conditions:
+        recall = stats[condition]["recall"]
+        curves[condition] = [
+            share * recall["approve"]
+            + sum((1 - share) * w / total * recall[name] for name, w in ratio.items())
+            for share in shares]
+        ax.plot([s * 100 for s in shares], curves[condition],
+                color=COLOR[condition], zorder=3)
+        ax.annotate(SHORT[condition], (shares[-1] * 100, curves[condition][-1]),
+                    textcoords="offset points", xytext=(3, 0), fontsize=6,
+                    color=COLOR[condition], va="center", **_latin(SHORT[condition]))
+    # Who is in front, and where that changes hands. The changes are the panel:
+    # nothing about any system moves along this axis.
+    leader = [max(conditions, key=lambda c: curves[c][i]) for i in range(len(shares))]
+    runs, start = [], 0
+    for i in range(1, len(shares) + 1):
+        if i == len(shares) or leader[i] != leader[start]:
+            runs.append((start, i - 1, leader[start]))
+            if i < len(shares):
+                ax.axvline((shares[i] + shares[i - 1]) / 2 * 100, color=MUTED,
+                           linewidth=0.6, linestyle=(0, (2, 2)), zorder=1)
+            start = i
+    for a, b, who in runs:
+        ax.text((shares[a] + shares[b]) / 2 * 100, 1.01, SHORT[who],
+                transform=ax.get_xaxis_transform(), fontsize=6, ha="center",
+                va="bottom", color=COLOR[who], **_latin(SHORT[who]))
+    ax.set_xlabel(t["benign_share"])
+    ax.set_ylabel(t["raw_acc"])
+    ax.set_xlim(0, 95)
+    ax.set_title(t["f2a"], color=INK, loc="left", pad=12)
+
+    # (b) accuracy against cost
+    #
+    # Everything in this panel comes from tables/frontier.json, including the
+    # single arms, so one n and one dominance verdict govern it. Mixing the
+    # paired subset of panel (a) with the composed strategies would let a point
+    # be called dominated under a comparison it never entered. M-Homo-Sol is
+    # absent for the same reason: it is not a stage of any strategy, so the
+    # frontier never measured it.
+    ax2 = fig.add_subplot(grid[0, 1])
+    _style(ax2)
+    _panel(ax2, "b", -0.16)
+    rows = (frontier or {}).get("strategies", [])
+    on_front = set((frontier or {}).get("frontier", []))
+    for row in rows:
+        # route and route+checker land on the same point to the decimal -- the
+        # checker never fires on what the router escalates. Plotting both draws
+        # one marker with two labels on it; the non-composition is stated in the
+        # legend and quantified in the text instead.
+        if row["key"] == "route+checker":
+            continue
+        label = STRATEGY_LABEL[lang].get(row["key"], row["key"])
+        color = COLOR.get(STRATEGY_CONDITION.get(row["key"], ""), MUTED)
+        measured = row["key"] in MEASURED_KEYS
+        dominated = row["name"] not in on_front
+        ax2.scatter(row["calls"], row["bta"], s=26,
+                    color="white" if dominated else color,
+                    edgecolor=color, linewidth=1.0, zorder=3,
+                    marker="o" if measured else "D")
+        ax2.annotate(label, (row["calls"], row["bta"]), textcoords="offset points",
+                     xytext=STRATEGY_OFFSET.get(row["key"], (5, 3)), fontsize=6,
+                     color=color, ha="right" if
+                     STRATEGY_OFFSET.get(row["key"], (5, 3))[0] < 0 else "left",
+                     **_latin(label))
+    ax2.set_xscale("log")
+    # Plain integers, and no minor labels: matplotlib renders log minor ticks
+    # at a smaller size than the axis asks for, which is how two 4.55 pt runs
+    # ended up in a figure whose floor is 5 pt.
+    ax2.set_xlim(0.75, 32)
+    ax2.set_xticks([1, 3, 10, 30])
+    ax2.set_xticklabels(["1", "3", "10", "30"])
+    ax2.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
+    ax2.set_ylim(66, 84)
+    ax2.set_xlabel(t["calls"])
+    ax2.set_ylabel(t["bta"])
+    ax2.set_title(t["f2b"], color=INK, loc="left", pad=12)
+    ax2.legend(handles=[
+        Line2D([], [], marker="o", linestyle="", markerfacecolor=MUTED,
+               markeredgecolor=MUTED, markersize=4, label=t["measured"]),
+        Line2D([], [], marker="D", linestyle="", markerfacecolor="white",
+               markeredgecolor=MUTED, markersize=4, label=t["composed"]),
+        Line2D([], [], marker="o", linestyle="", markerfacecolor="white",
+               markeredgecolor=MUTED, markersize=4, label=t["dominated"]),
+    ], ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.22), labelcolor=MUTED,
+        handletextpad=0.3, columnspacing=1.0)
+
+    # (c) error overlap
+    ax3 = fig.add_subplot(grid[0, 2])
+    _style(ax3)
+    _panel(ax3, "c", -0.42)
+    pairs = []
+    for a, b in combinations(conditions, 2):
+        both = sum(1 for k in keys
+                   if data["by_key"][k][a] != data["expected"][k]
+                   and data["by_key"][k][b] != data["expected"][k])
+        union = sum(1 for k in keys
+                    if data["by_key"][k][a] != data["expected"][k]
+                    or data["by_key"][k][b] != data["expected"][k])
+        cross = (a[0] == "S") != (b[0] == "S")
+        pairs.append((both / union * 100 if union else 0.0, a, b, cross))
+    pairs.sort()
+    for i, (value, a, b, cross) in enumerate(pairs):
+        ax3.barh(i, value, height=0.62, color=INK if cross else GRID,
+                 edgecolor=INK if cross else MUTED, linewidth=0.4, zorder=3)
+        ax3.text(value + 2, i, f"{value:.0f}", va="center", fontsize=6,
+                 color=INK if cross else MUTED)
+    ax3.set_yticks(range(len(pairs)))
+    ax3.set_yticklabels([f"{SHORT[a]}·{SHORT[b]}" for _, a, b, _ in pairs], fontsize=6)
+    ax3.set_xlim(0, 100)
+    ax3.set_xlabel(t["f2c"])
+    ax3.grid(True, axis="x", color=GRID, linewidth=0.5)
+    ax3.set_title(t["f2c_title"], color=INK, loc="left", pad=12)
+    ax3.legend(handles=[Patch(facecolor=INK, label=t["cross"]),
+                        Patch(facecolor=GRID, edgecolor=MUTED, label=t["within"])],
+               ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.22),
+               labelcolor=MUTED, handlelength=1.1, columnspacing=1.0)
+
+    _save(fig, out, "fig2_metric_and_frontier", lang, len(keys))
+
+
+def _save(fig, out: Path, name: str, lang: str, n: int) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    # Vector for the manuscript, PNG for everything that is not a manuscript --
+    # chat, slides, the group's phone screens.
+    fig.savefig(out / f"{name}.pdf", bbox_inches="tight")
+    fig.savefig(out / f"{name}.svg", bbox_inches="tight")
+    fig.savefig(out / f"{name}.png", dpi=600, bbox_inches="tight")
+    plt.close(fig)
+    print(f"  {name}  (n={n}, lang={lang})")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, action="append", default=[])
+    parser.add_argument("--lang", choices=("en", "zh"), default="en")
+    parser.add_argument("--out", type=Path, default=PROJECT / "figures")
+    parser.add_argument("--frontier", type=Path, default=PROJECT / "tables" / "frontier.json")
+    args = parser.parse_args()
+
+    roots = args.root or [PROJECT / "results" / "main", PROJECT / "results" / "82813ff"]
+    roots = [r for r in roots if r.exists()]
+    _rcparams(args.lang)
+    data, keys, calls = paired_runs(roots)
+    if not keys:
+        raise SystemExit("no frozen-cohort goal runs where every condition answered")
+    frontier = json.loads(args.frontier.read_text(encoding="utf-8")) \
+        if args.frontier.exists() else None
+
+    print(f"{len(keys)} paired runs, conditions: {', '.join(data['conditions'])}")
+    figure_one(data, keys, calls, args.lang, args.out)
+    figure_two(data, keys, calls, args.lang, args.out, frontier)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
