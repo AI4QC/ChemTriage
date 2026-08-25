@@ -148,6 +148,13 @@ def looks_like_secret_literal(value: str) -> bool:
     return entropy(value) >= 3.5
 
 
+def uses_env_assignment_syntax(path: Path) -> bool:
+    """Whether NAME=value on this path represents an environment assignment."""
+    return bool(TRACKED_ENV_RE.search(path.as_posix())) or path.suffix.lower() in {
+        ".bash", ".sh", ".zsh",
+    }
+
+
 def redact(value: str) -> str:
     value = value.strip()
     if len(value) <= 12:
@@ -162,7 +169,7 @@ def redact_line(line: str, secret: str) -> str:
 def scan_line(path: Path, line_no: int, line: str) -> list[Finding]:
     findings: list[Finding] = []
 
-    env_match = ENV_SECRET_RE.search(line)
+    env_match = ENV_SECRET_RE.search(line) if uses_env_assignment_syntax(path) else None
     if env_match:
         value = env_match.group(2).strip().strip("\"'")
         if looks_like_secret_literal(value):
