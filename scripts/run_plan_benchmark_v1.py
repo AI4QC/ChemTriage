@@ -1148,13 +1148,24 @@ async def execute(args: argparse.Namespace) -> int:
             "re-run them with --resume-existing to fill the gaps"
         )
     print(f"spend_usd={spend_usd:.4f}")
+    # `failures` counts attempts that raised, and a transient blip that
+    # succeeded on the retry increments it too. Exiting on it reported failure
+    # for cells that had produced all 48 samples cleanly: every cell of the
+    # human_v1 matrix printed `failures=1` next to `written=48`, which made the
+    # batch log useless for telling a healthy cell from a broken one. What
+    # matters downstream is whether a selected sample ended up with no result.
+    missing = sorted({s["sample_id"] for s in samples}
+                     - {record.get("sample_id") for record in written})
+    if missing:
+        print(f"no_result={','.join(missing)}")
     print(
-        f"completed={len(predictions)} written={len(written)} failures={failures} system={args.system} "
+        f"completed={len(predictions)} written={len(written)} attempts_raised={failures} "
+        f"no_result={len(missing)} system={args.system} "
         f"task={args.task} output={args.output} raw_dir={raw_dir}"
     )
     if spend_halt and not fatal_error:
         return 3
-    return 2 if fatal_error else (1 if failures else 0)
+    return 2 if fatal_error else (1 if missing else 0)
 
 
 def parse_args() -> argparse.Namespace:
