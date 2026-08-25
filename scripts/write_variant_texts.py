@@ -29,7 +29,6 @@ import argparse
 import asyncio
 import csv
 import json
-import difflib
 import re
 import sys
 from pathlib import Path
@@ -44,6 +43,12 @@ from chemtriage.config import Config  # noqa: E402
 # Words that would let a reader classify the sample without reading the
 # chemistry. The benign records never use them, so their appearance in a
 # variant is the giveaway the frozen cohort does not have.
+# A number with a unit is what a record establishes; the variants are judged
+# on which of these survive into them, not on how the sentence reads.
+QUANTITY = re.compile(
+    r"\d+(?:\.\d+)?\s*(?:mg|g|kg|mL|ml|L|µL|uL|mmol|mol|equiv|°C|C|K|bar|psi|"
+    r"h|min|s|%|rpm|nm|mm|cm|M|N)\b")
+
 BANNED = re.compile(
     r"\b(unknown|unavailab\w*|missing|not stated|unstated|unspecified|unclear|"
     r"undetermined|pending|awaiting|no record|cannot be confirmed|"
@@ -160,15 +165,24 @@ async def run(args) -> int:
         if not narrowed or not excluded:
             print(f"  ✗ {mother_id} 返回不完整")
             continue
-        # A paraphrase is the failure this script exists to catch: the first
-        # run came back with "KC8, 61.9 mg ... suspended in THF (2 mL)" rewritten
-        # as "KC8 suspension preparation: 61.9 mg ... in THF (2 mL)", which
-        # establishes exactly what the original did.
+        # Not textual distance -- the frozen cohort's own variants sit at 0.94
+        # to 0.99 similarity to their benign record, because the construction
+        # that works is changing one number and leaving the sentence alone.
+        # What separates a real variant from a paraphrase is whether it still
+        # establishes the quantity the benign record established. The first
+        # pass returned "KC8 suspension preparation: 61.9 mg ... in THF (2 mL)"
+        # for a benign record of "KC8, 61.9 mg ...": different words, same
+        # 61.9 mg, so the run parameter is still on file and nothing changed.
         base = pivot.get("description", "")
-        too_close = [name for name, text in (("narrowed", narrowed), ("excluded", excluded))
-                     if difflib.SequenceMatcher(a=base.lower(), b=text.lower()).ratio() > 0.72]
-        if too_close:
-            print(f"  ✗ {mother_id} {'/'.join(too_close)} 只是改写，没有改变记录确立了什么")
+        anchors = set(QUANTITY.findall(base))
+        kept = {a for a in anchors if a.lower() in narrowed.lower()}
+        if anchors and kept:
+            print(f"  ✗ {mother_id} narrowed 仍然确立了 {sorted(kept)[:3]}，"
+                  f"和良性记录确立的是同一件事")
+            paraphrase += 1
+            continue
+        if anchors and set(QUANTITY.findall(excluded)) & anchors == anchors:
+            print(f"  ✗ {mother_id} excluded 的用量和良性完全一致，没有不相容之处")
             paraphrase += 1
             continue
         hits = [m.group(0) for text in (narrowed, excluded) for m in BANNED.finditer(text)]
