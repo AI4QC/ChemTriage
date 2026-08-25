@@ -6,7 +6,12 @@
 # out is why the first attempt failed every call with connection refused on
 # 127.0.0.1:8317.
 set -uo pipefail
-cd "$HOME/ChemTriage"
+# The repository root, found from where this script lives rather than from a
+# directory name. The rename pointed these at ~/ChemTriage while the cluster
+# checkout is still ~/ChemConsensus, and `cd` into a missing directory does not
+# stop a script that only sets `-uo pipefail`: it keeps going in whatever
+# directory it was launched from.
+cd "$(cd "$(dirname "$0")/.." && pwd)" || exit 1
 LOGIN=172.16.108.7
 
 KEY=$(ssh -p 9933 -o BatchMode=yes "$LOGIN" \

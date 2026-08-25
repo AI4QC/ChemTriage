@@ -18,7 +18,11 @@
 # running with the account's credentials open.
 
 set -uo pipefail
-cd "${SLURM_SUBMIT_DIR:-$HOME/ChemTriage}"
+# Submitted from the repository, so SLURM_SUBMIT_DIR is the repository. The
+# fallback is the current directory rather than a hard-coded ~/ChemTriage: the
+# cluster checkout is still named ChemConsensus, and a failed `cd` here would
+# leave the job running in the wrong tree instead of stopping.
+cd "${SLURM_SUBMIT_DIR:-$PWD}" || exit 1
 
 LOGIN_HOST="${LOGIN_HOST:-172.16.108.7}"
 LOGIN_PORT="${LOGIN_PORT:-9933}"

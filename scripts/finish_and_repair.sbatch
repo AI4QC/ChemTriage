@@ -18,9 +18,15 @@
 # relays as `unknown provider for model openai/gpt-5.6-sol`; every sample failed
 # in three seconds and the batch spent $2.95 to fill eleven gaps out of 257.
 set -uo pipefail
-cd "$HOME/ChemTriage"
+# Submitted from the repository, so SLURM_SUBMIT_DIR is the repository. The
+# fallback is the current directory rather than a hard-coded ~/ChemTriage: the
+# cluster checkout is still named ChemConsensus, and a failed `cd` here would
+# leave the job running in the wrong tree instead of stopping.
+cd "${SLURM_SUBMIT_DIR:-$PWD}" || exit 1
 
 LOGIN=172.16.108.7
+# The login node has the same home; the checkout there carries whatever name
+# this one does, so ask this tree instead of hard-coding either name.
 BRANCH="${BRANCH:-claude/full-matrix-runner}"
 WAIT_MINUTES="${WAIT_MINUTES:-720}"
 
@@ -109,7 +115,7 @@ echo "=== 3/4 take the veto fix ==="
 # github.com and dies. The login node has one, and the checkout is shared, so
 # fetch over there and check out locally.
 ssh -p 9933 -o BatchMode=yes "$LOGIN" \
-  "cd ~/ChemTriage && git fetch --quiet origin $BRANCH" || { echo "fetch failed"; exit 1; }
+  "cd $(basename "$PWD") && git fetch --quiet origin $BRANCH" || { echo "fetch failed"; exit 1; }
 git rev-parse --verify --quiet FETCH_HEAD >/dev/null || { echo "no FETCH_HEAD"; exit 1; }
 git checkout --quiet --force FETCH_HEAD || { echo "checkout failed"; exit 1; }
 NEW=$(git rev-parse --short HEAD)
