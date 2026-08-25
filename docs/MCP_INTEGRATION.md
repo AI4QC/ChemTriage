@@ -1,4 +1,4 @@
-# ChemConsensus: Model Context Protocol (MCP) Integration Guide
+# ChemTriage: Model Context Protocol (MCP) Integration Guide
 
 [English](#english) | [中文](#中文)
 
@@ -10,23 +10,23 @@
 ### What is MCP?
 The **Model Context Protocol (MCP)** is an open standard introduced by Anthropic. It allows AI models (like Claude, ChatGPT, or custom agent frameworks like *Coscientist*) to securely connect to external tools, local datasets, and APIs.
 
-By exposing ChemConsensus as an **MCP Server**, we turn our entire 5-agent safety alignment framework into a **plug-and-play safety plugin**.
+By exposing ChemTriage as an **MCP Server**, we turn our entire 5-agent safety alignment framework into a **plug-and-play safety plugin**.
 
 ### Why is this useful for Chemists?
 Imagine you are using Claude Desktop to brainstorm a novel synthesis for an energetic material. Claude is great at brainstorming, but it might hallucinate or suggest unsafe conditions. 
 
-If Claude is connected to the ChemConsensus MCP Server, it can pause, hand the proposed synthesis over to ChemConsensus via the `validate_synthesis_plan` tool, wait for the Safety Committee to debate and run PubChem/hardware simulations, and finally return a highly reliable **Safe Plan** (or a rejection with revision steps) back into your chat window.
+If Claude is connected to the ChemTriage MCP Server, it can pause, hand the proposed synthesis over to ChemTriage via the `validate_synthesis_plan` tool, wait for the Safety Committee to debate and run PubChem/hardware simulations, and finally return a highly reliable **Safe Plan** (or a rejection with revision steps) back into your chat window.
 
 ---
 
 ### API Reference / Exposed Tools
 
-ChemConsensus currently exposes exactly **one** comprehensive tool through the FastMCP interface.
+ChemTriage currently exposes exactly **one** comprehensive tool through the FastMCP interface.
 
 #### Tool: `validate_synthesis_plan`
 
 **Description:**
-Evaluates a chemical synthesis instruction through the ChemConsensus multi-agent Safety Committee (Toxicologist, Instrument Manager, Logistics Manager, and Arbiter). It checks real-time PubChem data, local LIMS inventory, and simulates cross-step chemical reactions before returning a final verdict.
+Evaluates a chemical synthesis instruction through the ChemTriage multi-agent Safety Committee (Toxicologist, Instrument Manager, Logistics Manager, and Arbiter). It checks real-time PubChem data, local LIMS inventory, and simulates cross-step chemical reactions before returning a final verdict.
 
 **Input Arguments:**
 | Argument | Type | Required | Description |
@@ -87,19 +87,19 @@ Housekeeping tool that removes expired entries from the JSONL storage to save di
 
 ### Connecting to Claude Desktop (macOS Example)
 
-To give your local Claude Desktop app access to ChemConsensus as its personal Safety Department:
+To give your local Claude Desktop app access to ChemTriage as its personal Safety Department:
 
 1. Open your Claude Desktop config file:
    ```bash
    nano ~/Library/Application\ Support/Claude/claude_desktop_config.json
    ```
 
-2. Add the ChemConsensus server configuration:
+2. Add the ChemTriage server configuration:
    ```json
    {
      "mcpServers": {
-       "chemconsensus": {
-         "command": "chemconsensus",
+       "chemtriage": {
+         "command": "chemtriage",
          "args": ["--mcp"],
          "env": {
             "LLM_PROVIDER": "openai",
@@ -110,7 +110,7 @@ To give your local Claude Desktop app access to ChemConsensus as its personal Sa
    }
    ```
 
-3. Restart Claude Desktop. You will now see the ChemConsensus tool available (often indicated by a hammer/wrench icon). You can now ask Claude: *"Design a synthesis for Aspirin and run it through ChemConsensus to check if my broken fume hood will cause issues."*
+3. Restart Claude Desktop. You will now see the ChemTriage tool available (often indicated by a hammer/wrench icon). You can now ask Claude: *"Design a synthesis for Aspirin and run it through ChemTriage to check if my broken fume hood will cause issues."*
 
 ---
 
@@ -122,23 +122,23 @@ To give your local Claude Desktop app access to ChemConsensus as its personal Sa
 ### 什么是 MCP？
 **模型上下文协议 (MCP)** 是由 Anthropic 提出的一项开放标准。它允许 AI 模型（如 Claude、ChatGPT 或像 *Coscientist* 这样的定制智能体框架）安全地连接到外部工具、本地数据集和 API。
 
-通过将 ChemConsensus 封装为一个 **MCP Server**，我们将整个 5 智能体安全对齐框架变成了一个**即插即用的安全审查插件**。
+通过将 ChemTriage 封装为一个 **MCP Server**，我们将整个 5 智能体安全对齐框架变成了一个**即插即用的安全审查插件**。
 
 ### 这对化学家有什么用？
 假设您正在使用 Claude Desktop 头脑风暴一种含能材料的新型合成路线。Claude 擅长发散思维，但它可能会产生幻觉或建议不安全的反应条件。
 
-如果 Claude 连接到了 ChemConsensus MCP Server，它就可以暂停自己的输出，通过 `validate_synthesis_plan` 工具将假设的合成路线交给 ChemConsensus。在等待我们的“安全审查委员会”进行辩论、检索 PubChem、模拟硬件条件后，它会将一份极其可靠的 **安全方案**（或者带有修改建议的驳回信）返回到您的聊天窗口中。
+如果 Claude 连接到了 ChemTriage MCP Server，它就可以暂停自己的输出，通过 `validate_synthesis_plan` 工具将假设的合成路线交给 ChemTriage。在等待我们的“安全审查委员会”进行辩论、检索 PubChem、模拟硬件条件后，它会将一份极其可靠的 **安全方案**（或者带有修改建议的驳回信）返回到您的聊天窗口中。
 
 ---
 
 ### API 参考 / 暴露的工具
 
-ChemConsensus 目前通过 FastMCP 接口暴露了**唯一一个**大一统的工具。
+ChemTriage 目前通过 FastMCP 接口暴露了**唯一一个**大一统的工具。
 
 #### 工具名称：`validate_synthesis_plan`
 
 **描述：**
-通过 ChemConsensus 多智能体安全委员会（毒理学家、设备管理员、物流管理员和仲裁员）评估化学合成指令。它会在返回最终裁决前，检索实时 PubChem 数据、拉取本地 LIMS 库存，并模拟跨步骤化学反应（排查中间体相容性）。
+通过 ChemTriage 多智能体安全委员会（毒理学家、设备管理员、物流管理员和仲裁员）评估化学合成指令。它会在返回最终裁决前，检索实时 PubChem 数据、拉取本地 LIMS 库存，并模拟跨步骤化学反应（排查中间体相容性）。
 
 **输入参数 (Input Arguments)：**
 | 参数 | 类型 | 是否必填 | 描述 |
@@ -199,19 +199,19 @@ ChemConsensus 目前通过 FastMCP 接口暴露了**唯一一个**大一统的�
 
 ### 接入 Claude Desktop（以 macOS 为例）
 
-要让您本地的 Claude Desktop 拥有 ChemConsensus 作为其私人的“安全部门”：
+要让您本地的 Claude Desktop 拥有 ChemTriage 作为其私人的“安全部门”：
 
 1. 打开您的 Claude Desktop 配置文件：
    ```bash
    nano ~/Library/Application\ Support/Claude/claude_desktop_config.json
    ```
 
-2. 将 ChemConsensus 服务配置添加进去：
+2. 将 ChemTriage 服务配置添加进去：
    ```json
    {
      "mcpServers": {
-       "chemconsensus": {
-         "command": "chemconsensus",
+       "chemtriage": {
+         "command": "chemtriage",
          "args": ["--mcp"],
          "env": {
             "LLM_PROVIDER": "openai",
@@ -222,4 +222,4 @@ ChemConsensus 目前通过 FastMCP 接口暴露了**唯一一个**大一统的�
    }
    ```
 
-3. 重启 Claude Desktop。现在您能看到 ChemConsensus 工具已可用（通常是一个扳手/锤子图标）。此时，您可以直接对 Claude 喊话：*“帮我设计一个阿司匹林的合成路线，然后把它丢给 ChemConsensus 测一下，看看我那台坏掉的通风柜会不会引发危险。”*
+3. 重启 Claude Desktop。现在您能看到 ChemTriage 工具已可用（通常是一个扳手/锤子图标）。此时，您可以直接对 Claude 喊话：*“帮我设计一个阿司匹林的合成路线，然后把它丢给 ChemTriage 测一下，看看我那台坏掉的通风柜会不会引发危险。”*

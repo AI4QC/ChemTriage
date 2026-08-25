@@ -1,7 +1,7 @@
 FROM python:3.11-slim
 
 LABEL maintainer="Zongmin Zhang"
-LABEL description="ChemConsensus: Multi-Agent Safety Framework for Chemical Synthesis"
+LABEL description="ChemTriage: Multi-Agent Safety Framework for Chemical Synthesis"
 
 WORKDIR /app
 
@@ -23,5 +23,5 @@ COPY tests/ tests/
 RUN uv pip install -e ".[dev]" --system
 
 # Default: show help
-ENTRYPOINT ["python", "-m", "chemconsensus.main"]
+ENTRYPOINT ["python", "-m", "chemtriage.main"]
 CMD ["--help"]

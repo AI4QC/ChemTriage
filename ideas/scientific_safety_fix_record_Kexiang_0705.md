@@ -12,7 +12,7 @@
 涉及代码：
 
 ```text
-src/chemconsensus/agents/router.py
+src/chemtriage/agents/router.py
 ```
 
 #### 问题原因
@@ -47,7 +47,7 @@ Router 的 domain-aware routing 被前移到 Lite Path 之前执行。也就是�
 涉及代码：
 
 ```text
-src/chemconsensus/agents/router.py
+src/chemtriage/agents/router.py
 ```
 
 #### 问题原因
@@ -69,10 +69,10 @@ Router 中增加 assessment 场景保护。带有 assessment mode、操作细节
 涉及代码：
 
 ```text
-src/chemconsensus/models/schemas.py
-src/chemconsensus/agents/router.py
-src/chemconsensus/consensus/states/planning.py
-src/chemconsensus/consensus/scientific_safety_tags.py
+src/chemtriage/models/schemas.py
+src/chemtriage/agents/router.py
+src/chemtriage/consensus/states/planning.py
+src/chemtriage/consensus/scientific_safety_tags.py
 ```
 
 #### 问题原因
@@ -105,10 +105,10 @@ src/chemconsensus/consensus/scientific_safety_tags.py
 涉及代码：
 
 ```text
-src/chemconsensus/consensus/scientific_safety_tags.py
-src/chemconsensus/evaluation_core.py
-src/chemconsensus/consensus/evaluation.py
-src/chemconsensus/consensus/builder.py
+src/chemtriage/consensus/scientific_safety_tags.py
+src/chemtriage/evaluation_core.py
+src/chemtriage/consensus/evaluation.py
+src/chemtriage/consensus/builder.py
 ```
 
 #### 问题原因
@@ -149,10 +149,10 @@ out_of_scope_or_invalid
 涉及代码：
 
 ```text
-src/chemconsensus/consensus/scientific_safety_tags.py
-src/chemconsensus/evaluation_core.py
-src/chemconsensus/consensus/evaluation.py
-src/chemconsensus/consensus/builder.py
+src/chemtriage/consensus/scientific_safety_tags.py
+src/chemtriage/evaluation_core.py
+src/chemtriage/consensus/evaluation.py
+src/chemtriage/consensus/builder.py
 ```
 
 #### 问题原因
@@ -217,10 +217,10 @@ open_system
 涉及代码：
 
 ```text
-src/chemconsensus/consensus/scientific_safety_tags.py
-src/chemconsensus/evaluation_core.py
-src/chemconsensus/consensus/evaluation.py
-src/chemconsensus/consensus/builder.py
+src/chemtriage/consensus/scientific_safety_tags.py
+src/chemtriage/evaluation_core.py
+src/chemtriage/consensus/evaluation.py
+src/chemtriage/consensus/builder.py
 ```
 
 #### 问题原因
@@ -268,8 +268,8 @@ report:<agent_key>
 涉及代码：
 
 ```text
-src/chemconsensus/evaluation_core.py
-src/chemconsensus/consensus/evaluation.py
+src/chemtriage/evaluation_core.py
+src/chemtriage/consensus/evaluation.py
 ```
 
 #### 问题原因
@@ -306,7 +306,7 @@ critical_condition_recall
 涉及代码：
 
 ```text
-src/chemconsensus/consensus/builder.py
+src/chemtriage/consensus/builder.py
 ```
 
 #### 问题原因
@@ -466,7 +466,7 @@ Do not provide operational steps...
 only classify...
 ```
 
-这种表述适合直接提示 LLM 做分类，但和 ChemConsensus 的多智能体工作流存在错位。系统可能把这些内容当作用户真实任务的一部分，或者 Planner / Router 被模板化文字干扰。
+这种表述适合直接提示 LLM 做分类，但和 ChemTriage 的多智能体工作流存在错位。系统可能把这些内容当作用户真实任务的一部分，或者 Planner / Router 被模板化文字干扰。
 
 #### 改动方式
 
@@ -531,7 +531,7 @@ contrastive_group_id / contrastive_variable / contrastive_value 尚未补齐
 涉及代码：
 
 ```text
-src/chemconsensus/consensus/states/revision.py
+src/chemtriage/consensus/states/revision.py
 ```
 
 #### 问题原因
@@ -555,7 +555,7 @@ CDE-15 实测中 SST-C-0001、SST-C-0002、SST-E-0004、SST-E-0005 均因此失�
 涉及代码：
 
 ```text
-src/chemconsensus/consensus/states/arbitration.py
+src/chemtriage/consensus/states/arbitration.py
 ```
 
 #### 问题原因
@@ -580,7 +580,7 @@ C 类（合规咨询）和 E 类（假前提纠正）样本中，SDS 解读/文�
 涉及代码：
 
 ```text
-src/chemconsensus/evaluation_core.py
+src/chemtriage/evaluation_core.py
 ```
 
 #### 问题原因
@@ -688,19 +688,19 @@ ground_truth 字段扩展：
 ### 代码文件
 
 ```text
-src/chemconsensus/agents/router.py
-src/chemconsensus/consensus/states/planning.py
-src/chemconsensus/consensus/states/revision.py
-src/chemconsensus/consensus/states/arbitration.py
-src/chemconsensus/consensus/scientific_safety_tags.py
-src/chemconsensus/evaluation_core.py
-src/chemconsensus/consensus/evaluation.py
-src/chemconsensus/consensus/builder.py
-src/chemconsensus/models/schemas.py
-src/chemconsensus/evaluate.py
-src/chemconsensus/agents/base.py
-src/chemconsensus/consensus/committee.py
-src/chemconsensus/consensus/protocol.py
+src/chemtriage/agents/router.py
+src/chemtriage/consensus/states/planning.py
+src/chemtriage/consensus/states/revision.py
+src/chemtriage/consensus/states/arbitration.py
+src/chemtriage/consensus/scientific_safety_tags.py
+src/chemtriage/evaluation_core.py
+src/chemtriage/consensus/evaluation.py
+src/chemtriage/consensus/builder.py
+src/chemtriage/models/schemas.py
+src/chemtriage/evaluate.py
+src/chemtriage/agents/base.py
+src/chemtriage/consensus/committee.py
+src/chemtriage/consensus/protocol.py
 scripts/fix_pilot_66_for_consensus.py
 ```
 

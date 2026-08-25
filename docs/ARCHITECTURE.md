@@ -10,7 +10,7 @@
 
 ### 1. High-Level Overview
 
-ChemConsensus implements a **Multi-Agent Adversarial Framework** grounded in physical reality. It migrates safety checks from "textual heuristics" to "dynamic mechanism simulation." The system orchestrates 13+ specialized AI agents through a LangGraph-driven state machine to reach consensus on the safety of proposed chemical synthesis plans.
+ChemTriage implements a **Multi-Agent Adversarial Framework** grounded in physical reality. It migrates safety checks from "textual heuristics" to "dynamic mechanism simulation." The system orchestrates 13+ specialized AI agents through a LangGraph-driven state machine to reach consensus on the safety of proposed chemical synthesis plans.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -219,7 +219,7 @@ Integration tests verify all 9 advanced patterns compose correctly in a single c
 
 ### 1. 顶层概览
 
-ChemConsensus 实现了基于物理现实的**多智能体对抗框架**。它将安全审查从简单的"文本启发式匹配"迁移到了"动态机制仿真"。系统通过 LangGraph 驱动的状态机编排 13+ 个专业 AI 代理，对化学合成方案的安全性达成共识。
+ChemTriage 实现了基于物理现实的**多智能体对抗框架**。它将安全审查从简单的"文本启发式匹配"迁移到了"动态机制仿真"。系统通过 LangGraph 驱动的状态机编排 13+ 个专业 AI 代理，对化学合成方案的安全性达成共识。
 
 ### 2. 分层路由管道
 

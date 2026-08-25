@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts.enrich_supplier_catalog import _build_token_yield_priors, _score_auto_batch_path
-from chemconsensus.tools.supplier_adapters import (
+from chemtriage.tools.supplier_adapters import (
     build_search_supplier_record,
     discover_supplier_candidate,
     get_supplier_adapter,
@@ -28,12 +28,12 @@ def test_tci_adapter_discovers_product_result() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.browser_fetch_available", return_value=False),
-        patch("chemconsensus.tools.supplier_adapters.search_tci_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_web", return_value=results),
-        patch("chemconsensus.tools.supplier_adapters.enrich_tci_candidate", side_effect=lambda candidate: candidate),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.browser_fetch_available", return_value=False),
+        patch("chemtriage.tools.supplier_adapters.search_tci_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_web", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.enrich_tci_candidate", side_effect=lambda candidate: candidate),
     ):
         candidate = discover_supplier_candidate("tci", "acetone", fallback)
 
@@ -58,13 +58,13 @@ def test_tci_adapter_extracts_purity_from_search_snippet() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.browser_fetch_available", return_value=False),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_tci_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_web", return_value=results),
-        patch("chemconsensus.tools.supplier_adapters.enrich_tci_candidate", side_effect=lambda candidate: candidate),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.browser_fetch_available", return_value=False),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_tci_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_web", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.enrich_tci_candidate", side_effect=lambda candidate: candidate),
     ):
         candidate = discover_supplier_candidate("tci", "1,2-dichloroethane", fallback)
 
@@ -89,12 +89,12 @@ def test_tci_adapter_tries_multiple_search_backends() -> None:
         return []
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.browser_fetch_available", return_value=False),
-        patch("chemconsensus.tools.supplier_adapters.search_tci_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_web", side_effect=fake_search),
-        patch("chemconsensus.tools.supplier_adapters.enrich_tci_candidate", side_effect=lambda candidate: candidate),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.browser_fetch_available", return_value=False),
+        patch("chemtriage.tools.supplier_adapters.search_tci_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_web", side_effect=fake_search),
+        patch("chemtriage.tools.supplier_adapters.enrich_tci_candidate", side_effect=lambda candidate: candidate),
     ):
         candidate = discover_supplier_candidate("tci", "acetone", fallback)
 
@@ -114,12 +114,12 @@ def test_tci_adapter_uses_fisher_partner_search_fallback() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.search_web", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=fisher_results),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.search_web", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=fisher_results),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["25 g"], "physical_form": "Powder"},
         ),
     ):
@@ -142,13 +142,13 @@ def test_tci_adapter_uses_browser_site_search_before_web_search() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_tci_catalog", return_value=browser_results),
-        patch("chemconsensus.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_tci_catalog", return_value=browser_results),
+        patch("chemtriage.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_tci_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_tci_candidate",
             side_effect=lambda candidate: {
                 **candidate,
                 "product_title": "4-Dimethylaminopyridine",
@@ -186,13 +186,13 @@ def test_tci_adapter_uses_fallback_synonym_variant_for_browser_search() -> None:
         return []
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_tci_catalog", side_effect=fake_search_tci_catalog),
-        patch("chemconsensus.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_tci_catalog", side_effect=fake_search_tci_catalog),
+        patch("chemtriage.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_tci_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_tci_candidate",
             side_effect=lambda candidate: {
                 **candidate,
                 "product_title": "Ethyl alcohol",
@@ -212,12 +212,12 @@ def test_tci_adapter_skips_slow_web_fallbacks_when_browser_fetch_is_available() 
     fallback = {"name": "ethanol", "cas_number": "64-17-5"}
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.browser_fetch_available", return_value=True),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_tci_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.browser_fetch_available", return_value=True),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_tci_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
     ):
         candidate = discover_supplier_candidate("tci", "ethanol", fallback)
 
@@ -228,7 +228,7 @@ def test_sigma_adapter_rejects_nonreagent_generator_title() -> None:
     fallback = {"name": "diazomethane", "cas_number": "334-88-3"}
 
     with patch(
-        "chemconsensus.tools.supplier_adapters.discover_sigma_candidate",
+        "chemtriage.tools.supplier_adapters.discover_sigma_candidate",
         return_value={
             "supplier": "sigma-aldrich",
             "product_url": "https://www.sigmaaldrich.com/US/en/product/aldrich/z411736",
@@ -253,8 +253,8 @@ def test_fisher_adapter_rejects_nonreagent_generator_title() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=fisher_results),
-        patch("chemconsensus.tools.supplier_adapters.enrich_fisher_candidate", side_effect=lambda candidate: candidate),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=fisher_results),
+        patch("chemtriage.tools.supplier_adapters.enrich_fisher_candidate", side_effect=lambda candidate: candidate),
     ):
         candidate = discover_supplier_candidate("fisher", "diazomethane", fallback)
 
@@ -265,7 +265,7 @@ def test_sigma_adapter_rejects_specific_variant_when_query_is_generic_parent() -
     fallback = {"name": "potassium trifluoroborate", "cas_number": None}
 
     with patch(
-        "chemconsensus.tools.supplier_adapters.discover_sigma_candidate",
+        "chemtriage.tools.supplier_adapters.discover_sigma_candidate",
         return_value={
             "supplier": "sigma-aldrich",
             "product_url": "https://www.sigmaaldrich.com/KR/en/product/aldrich/718947",
@@ -291,13 +291,13 @@ def test_tci_adapter_prefers_fisher_partner_search_before_web_search() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=fisher_results),
-        patch("chemconsensus.tools.supplier_adapters.search_tci_catalog", side_effect=AssertionError("should not call tci browser search")),
-        patch("chemconsensus.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=fisher_results),
+        patch("chemtriage.tools.supplier_adapters.search_tci_catalog", side_effect=AssertionError("should not call tci browser search")),
+        patch("chemtriage.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["25 g"], "physical_form": "Powder"},
         ),
     ):
@@ -318,12 +318,12 @@ def test_tci_adapter_rejects_fisher_partner_false_positive_with_cas_mismatch() -
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.browser_fetch_available", return_value=False),
-        patch("chemconsensus.tools.supplier_adapters.search_tci_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_web", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=fisher_results),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.browser_fetch_available", return_value=False),
+        patch("chemtriage.tools.supplier_adapters.search_tci_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_web", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=fisher_results),
     ):
         candidate = discover_supplier_candidate("tci", "ethanol", fallback)
 
@@ -341,11 +341,11 @@ def test_tci_adapter_rejects_fisher_partner_structural_variant_without_safe_desc
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.search_tci_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_web", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=fisher_results),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.search_tci_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_web", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=fisher_results),
     ):
         candidate = discover_supplier_candidate("tci", "1,2-dichloroethane", fallback)
 
@@ -363,11 +363,11 @@ def test_fisher_adapter_discovers_product_result() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["4 L"], "flash_point_c": 4.0},
         ),
     ):
@@ -390,10 +390,10 @@ def test_fisher_adapter_requires_page_level_details() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
-        patch("chemconsensus.tools.supplier_adapters.enrich_fisher_candidate", side_effect=lambda candidate: candidate),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.enrich_fisher_candidate", side_effect=lambda candidate: candidate),
     ):
         candidate = discover_supplier_candidate("fisher", "acetone", fallback)
 
@@ -411,10 +411,10 @@ def test_fisher_adapter_uses_direct_site_search_before_web_search() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
-        patch("chemconsensus.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["1 L"], "flash_point_c": -20.0},
         ),
     ):
@@ -428,8 +428,8 @@ def test_fisher_adapter_skips_web_fallback_when_site_search_misses() -> None:
     fallback = {"name": "acetaldehyde", "cas_number": "75-07-0"}
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
     ):
         candidate = discover_supplier_candidate("fisher", "acetaldehyde", fallback)
 
@@ -451,10 +451,10 @@ def test_fisher_adapter_uses_common_aliases() -> None:
         ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", side_effect=fake_fisher_search),
-        patch("chemconsensus.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", side_effect=fake_fisher_search),
+        patch("chemtriage.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["4 L"], "boiling_point_c": 40.0},
         ),
     ):
@@ -476,9 +476,9 @@ def test_fisher_adapter_accepts_generic_thermo_scientific_result() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["100 mL"], "boiling_point_c": 181.0},
         ),
     ):
@@ -499,9 +499,9 @@ def test_fisher_adapter_accepts_metals_basis_descriptor_variant() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {
                 **candidate,
                 "package_sizes": ["50 g"],
@@ -531,9 +531,9 @@ def test_fisher_adapter_uses_m_cpba_alias() -> None:
         ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", side_effect=fake_fisher_search),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", side_effect=fake_fisher_search),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["25 g"], "flash_point_c": 50.0},
         ),
     ):
@@ -559,9 +559,9 @@ def test_fisher_adapter_uses_diisopropylethylamine_alias() -> None:
         ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", side_effect=fake_fisher_search),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", side_effect=fake_fisher_search),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["500 mL"], "boiling_point_c": 127.0},
         ),
     ):
@@ -587,9 +587,9 @@ def test_fisher_adapter_uses_phosphorus_pentachloride_alias_for_scoring() -> Non
         ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", side_effect=fake_fisher_search),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", side_effect=fake_fisher_search),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["25 g"], "flash_point_c": 70.0},
         ),
     ):
@@ -611,9 +611,9 @@ def test_fisher_adapter_accepts_valence_variant_title() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["50 mg"], "boiling_point_c": 100.0},
         ),
     ):
@@ -634,9 +634,9 @@ def test_fisher_adapter_accepts_dimer_descriptor_variant() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["10 mg"], "physical_form": "Powder"},
         ),
     ):
@@ -657,10 +657,10 @@ def test_fisher_adapter_rejects_tci_hosted_result() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
-        patch("chemconsensus.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_web", side_effect=AssertionError("should not call web search")),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["25 g"], "flash_point_c": 20.0},
         ),
     ):
@@ -680,9 +680,9 @@ def test_fisher_adapter_rejects_enriched_cas_mismatch_false_positive() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {
                 **candidate,
                 "cas_number": "1125-88-8",
@@ -707,9 +707,9 @@ def test_fisher_adapter_rejects_false_positive_without_fallback_cas() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {
                 **candidate,
                 "cas_number": "1125-88-8",
@@ -734,9 +734,9 @@ def test_fisher_adapter_rejects_elemental_metal_false_positive() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {
                 **candidate,
                 "cas_number": "497-19-8",
@@ -761,9 +761,9 @@ def test_fisher_adapter_rejects_mercury_i_for_generic_mercury_chloride() -> None
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {
                 **candidate,
                 "product_title": "Mercury(I) chloride, ACS reagent",
@@ -789,9 +789,9 @@ def test_fisher_adapter_allows_hydrate_cas_variant_with_review() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {
                 **candidate,
                 "cas_number": "10025-77-1",
@@ -818,9 +818,9 @@ def test_acros_adapter_discovers_acroseal_result() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["100 mL"], "flash_point_c": 20.0},
         ),
     ):
@@ -842,12 +842,12 @@ def test_acros_adapter_rejects_alfa_style_code() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
-        patch("chemconsensus.tools.supplier_adapters.search_web", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_web", return_value=[]),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["25 g"], "flash_point_c": 100.0},
         ),
     ):
@@ -867,12 +867,12 @@ def test_alfa_adapter_discovers_thermo_scientific_aa_code_result() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
-        patch("chemconsensus.tools.supplier_adapters.search_web", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_web", return_value=[]),
         patch(
-            "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+            "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
             side_effect=lambda candidate: {**candidate, "package_sizes": ["25 g"], "flash_point_c": 100.0},
         ),
     ):
@@ -894,9 +894,9 @@ def test_alfa_adapter_rejects_suffix_match_false_positive() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
-        patch("chemconsensus.tools.supplier_adapters.search_web", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.enrich_fisher_candidate", side_effect=lambda candidate: candidate),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_web", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.enrich_fisher_candidate", side_effect=lambda candidate: candidate),
     ):
         candidate = discover_supplier_candidate("alfa", "benzene", fallback)
 
@@ -914,9 +914,9 @@ def test_alfa_adapter_rejects_acros_style_code() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
-        patch("chemconsensus.tools.supplier_adapters.search_web", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.enrich_fisher_candidate", side_effect=lambda candidate: candidate),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_web", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.enrich_fisher_candidate", side_effect=lambda candidate: candidate),
     ):
         candidate = discover_supplier_candidate("alfa", "barium chloride", fallback)
 
@@ -934,10 +934,10 @@ def test_fisher_adapter_rejects_browse_pages_without_product_code() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=results),
-        patch("chemconsensus.tools.supplier_adapters.search_web", return_value=results),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.search_web", return_value=results),
     ):
         candidate = discover_supplier_candidate("fisher", "ethanol", fallback)
 
@@ -955,11 +955,11 @@ def test_tci_adapter_rejects_wrong_suffix_match_when_cas_disagrees() -> None:
     ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.search_tci_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_web", return_value=results),
-        patch("chemconsensus.tools.supplier_adapters.enrich_tci_candidate", side_effect=lambda candidate: candidate),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.search_tci_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_web", return_value=results),
+        patch("chemtriage.tools.supplier_adapters.enrich_tci_candidate", side_effect=lambda candidate: candidate),
     ):
         candidate = discover_supplier_candidate("tci", "ethanol", fallback)
 
@@ -981,12 +981,12 @@ def test_tci_adapter_uses_common_aliases() -> None:
         ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.browser_fetch_available", return_value=False),
-        patch("chemconsensus.tools.supplier_adapters.search_tci_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_web", side_effect=fake_search),
-        patch("chemconsensus.tools.supplier_adapters.enrich_tci_candidate", side_effect=lambda candidate: candidate),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.browser_fetch_available", return_value=False),
+        patch("chemtriage.tools.supplier_adapters.search_tci_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_web", side_effect=fake_search),
+        patch("chemtriage.tools.supplier_adapters.enrich_tci_candidate", side_effect=lambda candidate: candidate),
     ):
         candidate = discover_supplier_candidate("tci", "1-hydroxybenzotriazole", fallback)
 
@@ -1010,13 +1010,13 @@ def test_tci_adapter_uses_dmap_alias() -> None:
         ]
 
     with (
-        patch("chemconsensus.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
-        patch("chemconsensus.tools.supplier_adapters._persist_cache"),
-        patch("chemconsensus.tools.supplier_adapters.browser_fetch_available", return_value=False),
-        patch("chemconsensus.tools.supplier_adapters.search_fisher_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_tci_catalog", return_value=[]),
-        patch("chemconsensus.tools.supplier_adapters.search_web", side_effect=fake_search),
-        patch("chemconsensus.tools.supplier_adapters.enrich_tci_candidate", side_effect=lambda candidate: candidate),
+        patch("chemtriage.tools.supplier_adapters._SEARCH_CACHE_DATA", {}),
+        patch("chemtriage.tools.supplier_adapters._persist_cache"),
+        patch("chemtriage.tools.supplier_adapters.browser_fetch_available", return_value=False),
+        patch("chemtriage.tools.supplier_adapters.search_fisher_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_tci_catalog", return_value=[]),
+        patch("chemtriage.tools.supplier_adapters.search_web", side_effect=fake_search),
+        patch("chemtriage.tools.supplier_adapters.enrich_tci_candidate", side_effect=lambda candidate: candidate),
     ):
         candidate = discover_supplier_candidate("tci", "dmap", fallback)
 
@@ -1154,7 +1154,7 @@ def test_refresh_supplier_candidate_from_existing_record_uses_existing_product_u
     }
 
     with patch(
-        "chemconsensus.tools.supplier_adapters.enrich_fisher_candidate",
+        "chemtriage.tools.supplier_adapters.enrich_fisher_candidate",
         side_effect=lambda candidate: {
             **candidate,
             "storage_temp": "Ambient temperatures",
@@ -1566,7 +1566,7 @@ def test_build_search_supplier_record_boosts_fisher_page_extraction_confidence()
 
 
 def test_apply_supplier_quality_review_clears_stale_review_flag_for_page_extraction() -> None:
-    from chemconsensus.tools.supplier_adapters import apply_supplier_quality_review
+    from chemtriage.tools.supplier_adapters import apply_supplier_quality_review
 
     revised = apply_supplier_quality_review(
         {
@@ -1744,7 +1744,7 @@ def test_build_search_supplier_record_uses_peer_density_when_fallback_missing() 
         "search_variant": "ethanol",
     }
 
-    with patch("chemconsensus.tools.supplier_adapters._collect_reference_densities", return_value=[0.789]):
+    with patch("chemtriage.tools.supplier_adapters._collect_reference_densities", return_value=[0.789]):
         merged = build_search_supplier_record(fallback, candidate)
 
     assert merged["density_g_ml"] == 0.789
@@ -1858,7 +1858,7 @@ def test_enrich_supplier_catalog_script_writes_records(tmp_path: Path) -> None:
                 str(output_dir),
             ],
         ),
-        patch("chemconsensus.tools.supplier_pipeline.run_supplier_pipeline", return_value=pipeline_result),
+        patch("chemtriage.tools.supplier_pipeline.run_supplier_pipeline", return_value=pipeline_result),
     ):
         try:
             runpy.run_path(
@@ -1917,7 +1917,7 @@ def test_enrich_supplier_catalog_script_honors_names_file_order(tmp_path: Path) 
             "--names-file",
             str(names_file),
         ],
-    ), patch("chemconsensus.tools.supplier_pipeline.run_supplier_pipeline", side_effect=fake_pipeline):
+    ), patch("chemtriage.tools.supplier_pipeline.run_supplier_pipeline", side_effect=fake_pipeline):
         try:
             runpy.run_path(
                 str(ROOT / "scripts" / "enrich_supplier_catalog.py"),
@@ -1953,7 +1953,7 @@ def test_backfill_pubchem_name_hints_script_updates_missing_fields(tmp_path: Pat
             "--report",
             str(report_path),
         ],
-    ), patch("chemconsensus.tools.pubchem.get_compound_by_name", return_value=_Compound()):
+    ), patch("chemtriage.tools.pubchem.get_compound_by_name", return_value=_Compound()):
         try:
             runpy.run_path(
                 str(ROOT / "scripts" / "backfill_pubchem_name_hints.py"),
@@ -2001,7 +2001,7 @@ def test_backfill_pubchem_name_hints_script_derives_name_hints_from_existing_rec
             "--report",
             str(report_path),
         ],
-    ), patch("chemconsensus.tools.pubchem.get_compound_by_name") as mocked_lookup:
+    ), patch("chemtriage.tools.pubchem.get_compound_by_name") as mocked_lookup:
         try:
             runpy.run_path(
                 str(ROOT / "scripts" / "backfill_pubchem_name_hints.py"),
@@ -2041,7 +2041,7 @@ def test_backfill_pubchem_name_hints_script_marks_canonical_only_records(tmp_pat
             "--output-dir",
             str(input_dir),
         ],
-    ), patch("chemconsensus.tools.pubchem.get_compound_by_name", return_value=_Compound()):
+    ), patch("chemtriage.tools.pubchem.get_compound_by_name", return_value=_Compound()):
         try:
             runpy.run_path(
                 str(ROOT / "scripts" / "backfill_pubchem_name_hints.py"),
@@ -2098,7 +2098,7 @@ def test_enrich_supplier_catalog_script_auto_batch_prioritizes_high_value_missin
             "--auto-batch",
             "1",
         ],
-    ), patch("chemconsensus.tools.supplier_pipeline.run_supplier_pipeline", side_effect=fake_pipeline):
+    ), patch("chemtriage.tools.supplier_pipeline.run_supplier_pipeline", side_effect=fake_pipeline):
         try:
             runpy.run_path(
                 str(ROOT / "scripts" / "enrich_supplier_catalog.py"),
@@ -2154,7 +2154,7 @@ def test_enrich_supplier_catalog_script_auto_batch_skips_aliases_already_covered
             "--auto-batch",
             "1",
         ],
-    ), patch("chemconsensus.tools.supplier_pipeline.run_supplier_pipeline", side_effect=fake_pipeline):
+    ), patch("chemtriage.tools.supplier_pipeline.run_supplier_pipeline", side_effect=fake_pipeline):
         try:
             runpy.run_path(
                 str(ROOT / "scripts" / "enrich_supplier_catalog.py"),
@@ -2263,7 +2263,7 @@ def test_enrich_supplier_catalog_script_auto_batch_penalizes_repeated_misses(tmp
             "--history-file",
             str(history_file),
         ],
-    ), patch("chemconsensus.tools.supplier_pipeline.run_supplier_pipeline", side_effect=fake_pipeline):
+    ), patch("chemtriage.tools.supplier_pipeline.run_supplier_pipeline", side_effect=fake_pipeline):
         try:
             runpy.run_path(
                 str(ROOT / "scripts" / "enrich_supplier_catalog.py"),
@@ -2302,7 +2302,7 @@ def test_enrich_supplier_catalog_script_updates_auto_batch_history(tmp_path: Pat
             str(history_file),
         ],
     ), patch(
-        "chemconsensus.tools.supplier_pipeline.run_supplier_pipeline",
+        "chemtriage.tools.supplier_pipeline.run_supplier_pipeline",
         return_value={"pipeline_status": "discover_miss"},
     ):
         try:
@@ -2361,7 +2361,7 @@ def test_enrich_supplier_catalog_script_respects_min_completeness(tmp_path: Path
                 "partial",
             ],
         ),
-        patch("chemconsensus.tools.supplier_pipeline.run_supplier_pipeline", return_value=pipeline_result),
+        patch("chemtriage.tools.supplier_pipeline.run_supplier_pipeline", return_value=pipeline_result),
     ):
         try:
             runpy.run_path(
@@ -2409,7 +2409,7 @@ def test_enrich_supplier_catalog_script_reports_blocked_target_policy(tmp_path: 
                 str(report_file),
             ],
         ),
-        patch("chemconsensus.tools.supplier_pipeline.run_supplier_pipeline", return_value=pipeline_result),
+        patch("chemtriage.tools.supplier_pipeline.run_supplier_pipeline", return_value=pipeline_result),
     ):
         try:
             runpy.run_path(
@@ -2479,7 +2479,7 @@ def test_enrich_supplier_catalog_auto_batch_skips_target_policy_blocked_records(
                 str(report_file),
             ],
         ),
-        patch("chemconsensus.tools.supplier_pipeline.run_supplier_pipeline", return_value=pipeline_result) as mocked_pipeline,
+        patch("chemtriage.tools.supplier_pipeline.run_supplier_pipeline", return_value=pipeline_result) as mocked_pipeline,
     ):
         try:
             runpy.run_path(
@@ -2536,7 +2536,7 @@ def test_legacy_scrape_tci_alfa_script_uses_unified_adapters(tmp_path: Path) -> 
             "--rate-limit",
             "0",
         ],
-    ), patch("chemconsensus.tools.supplier_adapters.discover_supplier_candidate", return_value=candidate):
+    ), patch("chemtriage.tools.supplier_adapters.discover_supplier_candidate", return_value=candidate):
         try:
             runpy.run_path(
                 str(ROOT / "scripts" / "scrape_tci_alfa.py"),

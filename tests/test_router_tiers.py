@@ -1,11 +1,11 @@
 import pytest
 from unittest.mock import MagicMock, AsyncMock
-from chemconsensus.agents.router import RouterAgent
-from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext
+from chemtriage.agents.router import RouterAgent
+from chemtriage.models.schemas import SynthesisPlan, EnvironmentContext
 
 @pytest.fixture
 def mock_config():
-    from chemconsensus.config import Config, LLMProvider
+    from chemtriage.config import Config, LLMProvider
     config = Config()
     config.api_key = "test_key"
     config.provider = LLMProvider.OPENAI
@@ -41,7 +41,7 @@ async def test_router_fast_path_trigger(mock_router):
     
     active_agents = await router.arun(plan, EnvironmentContext())
     
-    from chemconsensus.agents.router_heuristics import HazardHeuristic
+    from chemtriage.agents.router_heuristics import HazardHeuristic
     print(f"DEBUG: SIF={HazardHeuristic.calculate_sif(plan, router.physics_config)}")
     print(f"DEBUG: active_agents={active_agents}")
     

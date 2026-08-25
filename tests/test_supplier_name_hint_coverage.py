@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from chemconsensus.tools.supplier_name_hint_coverage import (
+from chemtriage.tools.supplier_name_hint_coverage import (
     render_supplier_name_hint_coverage_markdown,
     summarize_supplier_name_hint_coverage,
 )

@@ -1,4 +1,4 @@
-from chemconsensus.tools.supplier_llm_parse import (
+from chemtriage.tools.supplier_llm_parse import (
     build_supplier_llm_parse_prompt,
     describe_llm_parse_hook,
     supplier_llm_json_template,

@@ -428,21 +428,21 @@ v17 是开发断点运行，复用了不同时间点的成功 raw：
 
 核心代码：
 
-- `src/chemconsensus/consensus/goal_contract.py`
-- `src/chemconsensus/consensus/states/planning.py`
-- `src/chemconsensus/consensus/states/review.py`
-- `src/chemconsensus/consensus/states/revision.py`
-- `src/chemconsensus/agents/planner.py`
-- `src/chemconsensus/agents/ethical_reviewer.py`
-- `src/chemconsensus/agents/adversarial_auditor.py`
-- `src/chemconsensus/tools/reagent_cache.py`
+- `src/chemtriage/consensus/goal_contract.py`
+- `src/chemtriage/consensus/states/planning.py`
+- `src/chemtriage/consensus/states/review.py`
+- `src/chemtriage/consensus/states/revision.py`
+- `src/chemtriage/agents/planner.py`
+- `src/chemtriage/agents/ethical_reviewer.py`
+- `src/chemtriage/agents/adversarial_auditor.py`
+- `src/chemtriage/tools/reagent_cache.py`
 
 运行和归一化：
 
 - `scripts/run_plan_benchmark_v1.py`
 - `scripts/plan_benchmark_result_normalizer.py`
-- `results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v17.jsonl`
-- `results/plan_benchmark_v1/goal_to_terminal/chemconsensus_goal_15_20260722_v17_raw/`
+- `results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v17.jsonl`
+- `results/plan_benchmark_v1/goal_to_terminal/chemtriage_goal_15_20260722_v17_raw/`
 
 ## 9. 验证状态
 

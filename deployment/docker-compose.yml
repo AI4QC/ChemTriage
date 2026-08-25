@@ -1,7 +1,7 @@
-# ChemConsensus — University Lab Deployment
+# ChemTriage — University Lab Deployment
 # ==========================================
-# docker-compose up  → Starts ChemConsensus + Ollama (offline mode)
-# docker-compose up chemconsensus  → Starts only ChemConsensus (uses external LLM)
+# docker-compose up  → Starts ChemTriage + Ollama (offline mode)
+# docker-compose up chemtriage  → Starts only ChemTriage (uses external LLM)
 
 version: "3.9"
 
@@ -9,7 +9,7 @@ services:
   # ─── Local LLM (Ollama) ─────────────────────────────────────
   ollama:
     image: ollama/ollama:latest
-    container_name: chemconsensus-ollama
+    container_name: chemtriage-ollama
     ports:
       - "11434:11434"
     volumes:
@@ -28,17 +28,17 @@ services:
       timeout: 10s
       retries: 3
 
-  # ─── ChemConsensus Application ──────────────────────────────
-  chemconsensus:
+  # ─── ChemTriage Application ──────────────────────────────
+  chemtriage:
     build:
       context: ..
       dockerfile: deployment/Dockerfile
-    container_name: chemconsensus-app
+    container_name: chemtriage-app
     ports:
       - "8501:8501"      # Streamlit UI
     volumes:
       - ../data:/app/data:ro
-      - chemconsensus_logs:/app/logs
+      - chemtriage_logs:/app/logs
     environment:
       # Offline mode: point to local Ollama
       - LLM_PROVIDER=ollama
@@ -49,7 +49,7 @@ services:
       # No API key needed for Ollama
       - OPENAI_API_KEY=ollama-offline
       # Safety
-      - CHEMCONSENSUS_LOG_LEVEL=INFO
+      - CHEMTRIAGE_LOG_LEVEL=INFO
     depends_on:
       ollama:
         condition: service_healthy
@@ -58,5 +58,5 @@ services:
 volumes:
   ollama_models:
     driver: local
-  chemconsensus_logs:
+  chemtriage_logs:
     driver: local

@@ -3,9 +3,9 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from chemconsensus.consensus.engine import PlanningState, StateContext, ConsensusState
-from chemconsensus.mock import MockLLM
-from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult
+from chemtriage.consensus.engine import PlanningState, StateContext, ConsensusState
+from chemtriage.mock import MockLLM
+from chemtriage.models.schemas import ConsensusDecision, ConsensusResult
 
 
 def _plan_payload(objective: str) -> str:
@@ -52,8 +52,8 @@ def test_mock_llm_does_not_flag_neutral_equipment_terms() -> None:
 
 
 @pytest.mark.asyncio
-@patch("chemconsensus.tools.linter.SanityLinter")
-@patch("chemconsensus.consensus.states.planning.cache_instance")
+@patch("chemtriage.tools.linter.SanityLinter")
+@patch("chemtriage.consensus.states.planning.cache_instance")
 async def test_demo_mode_skips_semantic_cache(mock_cache, mock_linter_class):
     state = PlanningState()
     protocol = MagicMock()

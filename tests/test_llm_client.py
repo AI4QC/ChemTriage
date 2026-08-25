@@ -2,8 +2,8 @@
 
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
-from chemconsensus.agents.llm_client import LLMClient, LLMClientError
-from chemconsensus.config import LLMProvider
+from chemtriage.agents.llm_client import LLMClient, LLMClientError
+from chemtriage.config import LLMProvider
 
 
 def _make_config(**overrides):

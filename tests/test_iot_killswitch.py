@@ -1,12 +1,12 @@
 import pytest
 from unittest.mock import MagicMock, patch
 
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.config import Config
-from chemconsensus.models.schemas import ConsensusDecision
-from chemconsensus.iot.gateway import MockMQTTGateway
-from chemconsensus.iot.notifier import WeChatNotifier
-from chemconsensus.tools.linter import RDKIT_AVAILABLE
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.config import Config
+from chemtriage.models.schemas import ConsensusDecision
+from chemtriage.iot.gateway import MockMQTTGateway
+from chemtriage.iot.notifier import WeChatNotifier
+from chemtriage.tools.linter import RDKIT_AVAILABLE
 
 
 @pytest.mark.skipif(not RDKIT_AVAILABLE, reason="RDKit not installed")
@@ -19,7 +19,7 @@ async def test_iot_killswitch_on_critical_veto():
     mock_notifier = MagicMock(spec=WeChatNotifier)
     
     # Initialize protocol with mock IoT components in demo mode
-    from chemconsensus.config import LLMProvider
+    from chemtriage.config import LLMProvider
     config = Config(api_key="test-key")
     
     protocol = ConsensusProtocol(
@@ -54,7 +54,7 @@ async def test_iot_killswitch_skipped_on_approve():
     mock_gateway = MagicMock(spec=MockMQTTGateway)
     mock_notifier = MagicMock(spec=WeChatNotifier)
     
-    from chemconsensus.config import LLMProvider
+    from chemtriage.config import LLMProvider
     config = Config(api_key="test-key")
     protocol = ConsensusProtocol(
         config=config,

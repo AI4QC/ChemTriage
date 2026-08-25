@@ -9,7 +9,7 @@
 
 ### Overview
 
-ChemConsensus safety policies are **human-readable and human-editable**. Safety thresholds are defined in external configuration files, not hard-coded in software.
+ChemTriage safety policies are **human-readable and human-editable**. Safety thresholds are defined in external configuration files, not hard-coded in software.
 
 ### Configuration Files
 
@@ -73,7 +73,7 @@ All safety decisions are logged with:
 
 ### Advanced Safety Patterns
 
-ChemConsensus enforces safety through multiple architectural layers beyond governance.yaml:
+ChemTriage enforces safety through multiple architectural layers beyond governance.yaml:
 
 | Layer | Mechanism | Purpose |
 | ----- | --------- | ------- |
@@ -123,7 +123,7 @@ This section (formerly the standalone "Governance Explainer") is written for **L
 
 ### 概述
 
-ChemConsensus 的安全策略是**人类可读、可编辑的**。安全阈值定义在外部配置文件中，而非硬编码在软件中。
+ChemTriage 的安全策略是**人类可读、可编辑的**。安全阈值定义在外部配置文件中，而非硬编码在软件中。
 
 ### 配置文件
 
@@ -186,7 +186,7 @@ safety_skepticism_level: 0.3
 
 ### 高级安全模式
 
-ChemConsensus 通过 governance.yaml 之外的多个架构层强制执行安全：
+ChemTriage 通过 governance.yaml 之外的多个架构层强制执行安全：
 
 | 层 | 机制 | 目的 |
 | -- | ---- | ---- |

@@ -12,7 +12,7 @@ import csv
 import json
 from pathlib import Path
 
-from chemconsensus.tools.sigma_enrichment import _generate_name_variants
+from chemtriage.tools.sigma_enrichment import _generate_name_variants
 
 
 def _default_base_dir() -> Path:

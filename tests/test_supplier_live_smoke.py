@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-from chemconsensus.tools.supplier_live_smoke import (
+from chemtriage.tools.supplier_live_smoke import (
     evaluate_live_smoke_case,
     load_existing_seed_candidate,
     run_live_smoke_cases,
@@ -134,7 +134,7 @@ def test_load_existing_seed_candidate_refreshes_existing_supplier_record(tmp_pat
     )
 
     with patch(
-        "chemconsensus.tools.supplier_live_smoke.refresh_supplier_candidate_from_existing_record",
+        "chemtriage.tools.supplier_live_smoke.refresh_supplier_candidate_from_existing_record",
         return_value={"supplier": "tci", "product_url": "https://www.tcichemicals.com/US/en/p/B1657", "product_title": "HBTU"},
     ) as mocked_refresh:
         seed = load_existing_seed_candidate("tci", "hbtu", data_root=tmp_path)
@@ -155,10 +155,10 @@ def test_run_live_smoke_cases_uses_existing_seed_candidate(tmp_path: Path) -> No
     )
 
     with patch(
-        "chemconsensus.tools.supplier_live_smoke.refresh_supplier_candidate_from_existing_record",
+        "chemtriage.tools.supplier_live_smoke.refresh_supplier_candidate_from_existing_record",
         return_value={"supplier": "tci", "product_url": "https://www.tcichemicals.com/US/en/p/B1657", "product_title": "HBTU"},
     ), patch(
-        "chemconsensus.tools.supplier_live_smoke.run_supplier_pipeline",
+        "chemtriage.tools.supplier_live_smoke.run_supplier_pipeline",
         return_value={
             "pipeline_status": "parsed_complete",
             "normalized_record": {

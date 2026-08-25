@@ -7,11 +7,11 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from chemconsensus.agents.base import BaseAgent
-from chemconsensus.config import Config
-from chemconsensus.consensus.committee import CommitteeOrchestrator
-from chemconsensus.models.schemas import ActiveAgents, EnvironmentContext, Reagent, SynthesisPlan
-from chemconsensus.tools.simulator import ChemicalSimulator
+from chemtriage.agents.base import BaseAgent
+from chemtriage.config import Config
+from chemtriage.consensus.committee import CommitteeOrchestrator
+from chemtriage.models.schemas import ActiveAgents, EnvironmentContext, Reagent, SynthesisPlan
+from chemtriage.tools.simulator import ChemicalSimulator
 
 
 class DummyAgent(BaseAgent):

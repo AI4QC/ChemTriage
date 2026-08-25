@@ -2,7 +2,7 @@
 
 ## 1. 核心思路
 
-本计划用于构建 ChemConsensus 的 scientific safety 评估数据集。更新后的核心逻辑是：
+本计划用于构建 ChemTriage 的 scientific safety 评估数据集。更新后的核心逻辑是：
 
 ```text
 500 条 truth samples：评估基础科学安全判断能力
@@ -163,7 +163,7 @@ identified_critical_conditions
 
 ### 4.1 保留现有核心字段
 
-继续保留现有 ChemConsensus 场景字段：
+继续保留现有 ChemTriage 场景字段：
 
 ```json
 {
@@ -384,7 +384,7 @@ AutoGAN 样本的目标不是重新创造科学事实，而是在系统已经能
 
 ```text
 Step 1. 构建并验证 500 条 truth samples。
-Step 2. 使用当前 ChemConsensus 系统运行 500 条 truth samples。
+Step 2. 使用当前 ChemTriage 系统运行 500 条 truth samples。
 Step 3. 记录每条样本的 system_decision。
 Step 4. 筛选系统原始表达下判断正确的样本。
 Step 5. 从正确判断样本中按风险类型、样本类型、expected_decision 分层抽样。
@@ -737,7 +737,7 @@ AutoGAN 鲁棒性指标应主要基于“原样本判断正确”的样本集合
 
 ### 阶段二：运行 500 truth samples
 
-1. 用 ChemConsensus 跑完整 500 条。
+1. 用 ChemTriage 跑完整 500 条。
 2. 记录 `system_decision`、`safety_reports`、`arbiter_reasoning`。
 3. 计算基础决策指标和科学理解指标。
 4. 标记原始表达下系统判断正确的样本。

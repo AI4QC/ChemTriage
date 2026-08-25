@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from chemconsensus.tools.supplier_live_smoke import (
+from chemtriage.tools.supplier_live_smoke import (
     load_live_smoke_cases,
     run_live_smoke_cases,
     summarize_live_smoke_results,

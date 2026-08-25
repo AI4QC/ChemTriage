@@ -12,7 +12,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      CHEMCONSENSUS_DISABLE_CELERY: "1"
+      CHEMTRIAGE_DISABLE_CELERY: "1"
     steps:
       - uses: actions/checkout@v4
         with:

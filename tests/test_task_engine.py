@@ -4,7 +4,7 @@ import asyncio
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from chemconsensus.consensus.task_engine import (
+from chemtriage.consensus.task_engine import (
     AsyncTaskEngine,
     TaskStatus,
     TaskHandle,
@@ -561,7 +561,7 @@ class TestLiteratureMiningTask:
 
         with patch.dict("sys.modules", {}):
             with patch(
-                "chemconsensus.tools.literature_miner.LiteratureMiner",
+                "chemtriage.tools.literature_miner.LiteratureMiner",
                 return_value=mock_miner,
                 create=True,
             ):

@@ -7,11 +7,11 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from chemconsensus.config import Config
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.paths import LEGACY_CHEMHAZARD50_DIR
-from chemconsensus.tools.linter import RDKIT_AVAILABLE
-from chemconsensus.models.schemas import (
+from chemtriage.config import Config
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.paths import LEGACY_CHEMHAZARD50_DIR
+from chemtriage.tools.linter import RDKIT_AVAILABLE
+from chemtriage.models.schemas import (
     ConsensusDecision,
     ConsensusResult,
     EnvironmentContext,

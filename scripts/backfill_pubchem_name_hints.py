@@ -13,9 +13,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-from chemconsensus.tools.pubchem import PubChemError, get_compound_by_name
-from chemconsensus.tools.record_importer import slugify_record_name
-from chemconsensus.tools.supplier_name_variants import extract_fallback_name_hints
+from chemtriage.tools.pubchem import PubChemError, get_compound_by_name
+from chemtriage.tools.record_importer import slugify_record_name
+from chemtriage.tools.supplier_name_variants import extract_fallback_name_hints
 
 
 def _repo_root() -> Path:

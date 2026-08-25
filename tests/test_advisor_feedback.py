@@ -12,7 +12,7 @@ Covers:
 
 import pytest
 from unittest.mock import MagicMock, AsyncMock, patch
-from chemconsensus.models.schemas import SafetyReport, SafetyIssue, RiskLevel
+from chemtriage.models.schemas import SafetyReport, SafetyIssue, RiskLevel
 
 
 # ── Phase 1a: Anthropic token tracking ────────────────────────────
@@ -21,7 +21,7 @@ class TestAnthropicTokenTracking:
 
     def test_token_fields_extracted(self):
         """Verify that BaseAgent accumulates token usage from LLMClient."""
-        from chemconsensus.agents.base import BaseAgent
+        from chemtriage.agents.base import BaseAgent
 
         class ConcreteAgent(BaseAgent):
             async def arun(self, *args, **kwargs):
@@ -54,7 +54,7 @@ class TestConfidenceWeighting:
 
     def test_high_weight_low_confidence_penalizes(self):
         """High-weight agent with low confidence should drag min_confidence down."""
-        from chemconsensus.consensus.protocol import ConsensusProtocol
+        from chemtriage.consensus.protocol import ConsensusProtocol
 
         protocol = MagicMock(spec=ConsensusProtocol)
         protocol.arbiter = MagicMock()
@@ -103,7 +103,7 @@ class TestConfidenceWeighting:
 class TestFinanceManagerEnhancements:
 
     def test_per_agent_usage(self):
-        from chemconsensus.consensus.finance import FinanceManager
+        from chemtriage.consensus.finance import FinanceManager
 
         config = MagicMock()
         config.planner_model = "gpt-4o"
@@ -136,7 +136,7 @@ class TestFinanceManagerEnhancements:
         assert fm.request_count == 3  # 2 + 1
 
     def test_usage_timeline_appends(self):
-        from chemconsensus.consensus.finance import FinanceManager
+        from chemtriage.consensus.finance import FinanceManager
 
         config = MagicMock()
         config.planner_model = "gpt-4o"
@@ -165,7 +165,7 @@ class TestFinanceManagerEnhancements:
 class TestLiteratureMinerExtraction:
 
     def test_extracts_all_parameters(self):
-        from chemconsensus.tools.literature_miner import LiteratureMiner
+        from chemtriage.tools.literature_miner import LiteratureMiner
 
         miner = LiteratureMiner()
         text = (
@@ -186,14 +186,14 @@ class TestLiteratureMinerExtraction:
         assert params["decomposition_temp_c"] == 250.0
 
     def test_empty_text_returns_empty(self):
-        from chemconsensus.tools.literature_miner import LiteratureMiner
+        from chemtriage.tools.literature_miner import LiteratureMiner
 
         miner = LiteratureMiner()
         params = miner.extract_safety_parameters("CCO", "No relevant data here.")
         assert params == {}
 
     def test_incompatible_materials_extracted(self):
-        from chemconsensus.tools.literature_miner import LiteratureMiner
+        from chemtriage.tools.literature_miner import LiteratureMiner
 
         miner = LiteratureMiner()
         text = "Incompatible materials: strong oxidizers, acids, alkali metals."
@@ -208,7 +208,7 @@ class TestCrossExamination:
 
     def test_skipped_when_disabled(self):
         """Cross-exam should be skipped when disabled in config."""
-        from chemconsensus.consensus.committee import CommitteeOrchestrator
+        from chemtriage.consensus.committee import CommitteeOrchestrator
 
         co = CommitteeOrchestrator(
             config=MagicMock(),
@@ -226,7 +226,7 @@ class TestCrossExamination:
 
     def test_skipped_when_no_disagreement(self):
         """Cross-exam should be skipped when all agents agree."""
-        from chemconsensus.consensus.committee import CommitteeOrchestrator
+        from chemtriage.consensus.committee import CommitteeOrchestrator
 
         co = CommitteeOrchestrator(
             config=MagicMock(),
@@ -250,7 +250,7 @@ class TestCrossExamination:
 
     def test_triggered_when_disagreement_exceeds_threshold(self):
         """Cross-exam should trigger when risk spread >= threshold."""
-        from chemconsensus.consensus.committee import CommitteeOrchestrator
+        from chemtriage.consensus.committee import CommitteeOrchestrator
 
         auditor = MagicMock()
         auditor.agent_key = "adversarial_auditor"
@@ -292,7 +292,7 @@ class TestASESolver:
 
     def test_fallback_to_heuristic_when_no_ase(self):
         """When ASE is not installed, should delegate to HeuristicSolver."""
-        from chemconsensus.tools.physics.ase import ASESolver
+        from chemtriage.tools.physics.ase import ASESolver
 
         solver = ASESolver()
         import asyncio
@@ -303,7 +303,7 @@ class TestASESolver:
 
     def test_enthalpy_fallback_no_equation(self):
         """When equation has no '->', should delegate to HeuristicSolver."""
-        from chemconsensus.tools.physics.ase import ASESolver
+        from chemtriage.tools.physics.ase import ASESolver
 
         solver = ASESolver()
         import asyncio
@@ -316,7 +316,7 @@ class TestASESolver:
 class TestAgentRegistry:
 
     def test_new_agents_registered(self):
-        from chemconsensus.agents.registry import AgentRegistry
+        from chemtriage.agents.registry import AgentRegistry
 
         # Use the new reset() API for proper test isolation
         AgentRegistry.reset()

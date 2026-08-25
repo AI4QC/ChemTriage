@@ -1,5 +1,5 @@
 import pytest
-from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision
+from chemtriage.models.schemas import ConsensusResult, ConsensusDecision
 
 def test_format_markdown_approve():
     result = ConsensusResult(

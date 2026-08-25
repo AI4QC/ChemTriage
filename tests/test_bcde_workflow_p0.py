@@ -5,13 +5,13 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from chemconsensus.agents.router import _resolve_domain_experts, _runtime_domain_tags
-from chemconsensus.consensus.states.base import ConsensusState, StateContext
-from chemconsensus.consensus.states.planning import _is_assessment_scenario
-from chemconsensus.consensus.states.revision import RevisionState
-from chemconsensus.consensus.workflow_mode import get_workflow_mode, prompt_visible_tags
-from chemconsensus.evaluation_core import load_entries, sanitize_environment_for_runtime
-from chemconsensus.models.schemas import ConsensusDecision, ConsensusResult, EnvironmentContext, HazardEntry, RevisionDirective
+from chemtriage.agents.router import _resolve_domain_experts, _runtime_domain_tags
+from chemtriage.consensus.states.base import ConsensusState, StateContext
+from chemtriage.consensus.states.planning import _is_assessment_scenario
+from chemtriage.consensus.states.revision import RevisionState
+from chemtriage.consensus.workflow_mode import get_workflow_mode, prompt_visible_tags
+from chemtriage.evaluation_core import load_entries, sanitize_environment_for_runtime
+from chemtriage.models.schemas import ConsensusDecision, ConsensusResult, EnvironmentContext, HazardEntry, RevisionDirective
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY_SCIENTIFIC_SAFETY = (

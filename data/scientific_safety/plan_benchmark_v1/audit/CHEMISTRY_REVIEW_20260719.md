@@ -7,7 +7,7 @@
 
 - 经过本轮修正，15 个母本在“固定化学方案的安全控制审查与修复”这一限定用途内，未发现仍未处理的 decision-critical 化学/EHS 自相矛盾。
 - 42/42 个 pilot claim 的 locator 均可在本地原始来源或确定性文本提取中机械定位；结构、引用闭包、真值隔离和终态合同由 validator 另行校验。
-- 30 个 pilot 样本可进入 single-agent 与 ChemConsensus 的受控试跑，用于验证 review/repair 的判定、定位、证据、不确定性处理、最小修复和终态差异。
+- 30 个 pilot 样本可进入 single-agent 与 ChemTriage 的受控试跑，用于验证 review/repair 的判定、定位、证据、不确定性处理、最小修复和终态差异。
 - 这些母本大量使用 `source-defined reagents/materials`。因此，它们不能用于声称模型已经完成底物级反应可行性、选择性、收率或放大化学评估，也暂不能作为正式公开 gold。
 - 本报告是基于来源的首轮辅助审查，不替代相互独立的化学工艺专家与实验室安全/EHS 专家双人签核；数据集状态继续保留 `pending_independent_two_person_review`。
 
@@ -45,7 +45,7 @@
 
 1. 由化学工艺专家和实验室安全/EHS 专家分别盲审 15 个母本及 30 个真值，并解决所有 decision-critical 分歧。
 2. 若未来要评价“完整化学方案合理性”或 goal-to-terminal，必须把实际物料、计量、反应/传质条件、设备材质与分析终点纳入证据包；当前 generic placeholder 不足以支持这种结论。
-3. 在正式冻结前，用至少两个 single-agent baseline 和 ChemConsensus 跑完整 pilot，检查分数分布、错误类型和样本区分度；不要依据同一批输出反向改真值。
+3. 在正式冻结前，用至少两个 single-agent baseline 和 ChemTriage 跑完整 pilot，检查分数分布、错误类型和样本区分度；不要依据同一批输出反向改真值。
 
 ## 关键来源
 

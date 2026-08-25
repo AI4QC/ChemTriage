@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from chemconsensus.tools.record_importer import load_structured_records, write_normalized_records
+from chemtriage.tools.record_importer import load_structured_records, write_normalized_records
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -25,7 +25,7 @@ def main(argv: list[str] | None = None) -> int:
     written = write_normalized_records(records, kind=args.kind, output_dir=args.output_dir)
 
     if args.ingest:
-        from chemconsensus.tools.rag import add_document
+        from chemtriage.tools.rag import add_document
 
         category = "supplier_sds" if args.kind == "supplier" else "instrument"
         for path in written:

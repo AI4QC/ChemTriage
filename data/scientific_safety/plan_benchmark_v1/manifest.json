@@ -1,5 +1,5 @@
 {
-  "dataset_id": "chemconsensus_plan_benchmark_v1",
+  "dataset_id": "chemtriage_plan_benchmark_v1",
   "schema_version": "1.0.0",
   "built_on": "2026-07-19",
   "release_status": "pilot_machine_validated_assistant_chemistry_reviewed_pending_independent_two_person_review",

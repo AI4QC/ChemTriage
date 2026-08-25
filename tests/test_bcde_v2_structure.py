@@ -3,9 +3,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from chemconsensus.dataset_audit import audit_scenario_dataset
-from chemconsensus.evaluation_core import load_entries
-from chemconsensus.paths import BCDE_SCIENTIFIC_SAFETY_CATEGORY_DIRS
+from chemtriage.dataset_audit import audit_scenario_dataset
+from chemtriage.evaluation_core import load_entries
+from chemtriage.paths import BCDE_SCIENTIFIC_SAFETY_CATEGORY_DIRS
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "data" / "historical_datasets" / "legacy_pre_plan_benchmark_20260719"

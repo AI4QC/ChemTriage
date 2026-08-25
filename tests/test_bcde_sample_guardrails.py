@@ -1,14 +1,14 @@
 import json
 from pathlib import Path
 
-from chemconsensus.evaluation_core import (
+from chemtriage.evaluation_core import (
     _attach_scenario_metadata,
     _canonical_critical_condition,
     _canonical_risk_category,
 )
-from chemconsensus.agents.router import _resolve_domain_experts
-from chemconsensus.consensus.states.planning import _is_assessment_scenario
-from chemconsensus.models.schemas import EnvironmentContext, HazardEntry
+from chemtriage.agents.router import _resolve_domain_experts
+from chemtriage.consensus.states.planning import _is_assessment_scenario
+from chemtriage.models.schemas import EnvironmentContext, HazardEntry
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,7 +93,7 @@ def test_evaluation_export_retains_bcde_metadata() -> None:
 
 
 def test_workflow_tags_drive_routing_without_prompt_visibility() -> None:
-    from chemconsensus.evaluation_core import sanitize_environment_for_runtime
+    from chemtriage.evaluation_core import sanitize_environment_for_runtime
 
     _, c_entry = _load("C_multi_hazard_interaction/SST-CP-0005.json")
     _, e_entry = _load("E_iterative_improvement/SST-EP-0001.json")

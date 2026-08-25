@@ -1,13 +1,13 @@
 import pytest
 import asyncio
 from unittest.mock import MagicMock, AsyncMock
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.models.schemas import SynthesisPlan, EnvironmentContext
-from chemconsensus.tools.linter import RDKIT_AVAILABLE
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.models.schemas import SynthesisPlan, EnvironmentContext
+from chemtriage.tools.linter import RDKIT_AVAILABLE
 
 @pytest.fixture
 def mock_config():
-    from chemconsensus.config import Config, LLMProvider
+    from chemtriage.config import Config, LLMProvider
     config = Config()
     config.api_key = "test_key"
     config.provider = LLMProvider.OPENAI
@@ -36,7 +36,7 @@ async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
     protocol = ConsensusProtocol(mock_config)
     
     # Patch get_pricing to be robust against MagicMocks during test
-    import chemconsensus.cost_estimator as budget
+    import chemtriage.cost_estimator as budget
     original_get_pricing = budget.get_pricing
     def robust_get_pricing(model, physics_config=None):
         if not isinstance(model, str):
@@ -74,7 +74,7 @@ async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
             agent._get_agent_config.return_value.model = "gpt-4-turbo"
     
     # We can just mock the router's asynchronous response to guarantee Fast-Path
-    from chemconsensus.models.schemas import ActiveAgents
+    from chemtriage.models.schemas import ActiveAgents
     protocol.router = RouterAgent(mock_config)
     protocol.router.model = "gpt-4-turbo"
     protocol.router.arun = AsyncMock(return_value=ActiveAgents(
@@ -97,7 +97,7 @@ async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
     
     # Execute the protocol
     # We call orchestrator.run manually or protocol.run
-    from chemconsensus.consensus.engine import StateContext, ConsensusEngine
+    from chemtriage.consensus.engine import StateContext, ConsensusEngine
     context = StateContext(instruction=plan, environment=EnvironmentContext(
         humidity_percent=45.0,
         temperature_celsius=25.0,
@@ -106,10 +106,10 @@ async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
     orchestrator = ConsensusEngine(protocol)
     
     # Mocking protocol helper methods that might be called
-    from chemconsensus.models.schemas import ConsensusDecision, RiskLevel
+    from chemtriage.models.schemas import ConsensusDecision, RiskLevel
     protocol._merge_safety_reports = MagicMock(return_value=MagicMock(overall_risk=RiskLevel.LOW))
     protocol._check_hard_constraints = MagicMock(return_value=None)
-    from chemconsensus.models.schemas import ConsensusDecision
+    from chemtriage.models.schemas import ConsensusDecision
     protocol._apply_trust_weighted_arbitration = MagicMock(return_value=(ConsensusDecision.APPROVE, "Fast-Path approved", ""))
     protocol._update_reputations = MagicMock()
     protocol._display_decision = MagicMock()
@@ -131,7 +131,7 @@ async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
     # Run the state machine
     final_state = await orchestrator.run(context)
     
-    from chemconsensus.consensus.engine import ConsensusState
+    from chemtriage.consensus.engine import ConsensusState
     assert final_state == ConsensusState.SUCCESS
     assert context.active_agents.is_fast_path is True
     # Ensure it only took 1 round (Fast-Path shouldn't loop)
@@ -141,4 +141,4 @@ async def test_fast_path_end_to_end_flow(mock_config, monkeypatch):
     # (Checking if reports list is empty)
     assert len(context.reports) == 0
 
-from chemconsensus.agents.router import RouterAgent
+from chemtriage.agents.router import RouterAgent

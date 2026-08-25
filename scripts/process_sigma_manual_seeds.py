@@ -13,8 +13,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from chemconsensus.tools.record_importer import load_structured_records, normalize_supplier_record, write_normalized_records
-from chemconsensus.tools.sigma_enrichment import (
+from chemtriage.tools.record_importer import load_structured_records, normalize_supplier_record, write_normalized_records
+from chemtriage.tools.sigma_enrichment import (
     _load_fallback_supplier_index,
     merge_sigma_import_record,
     resolve_fallback_supplier_record,
@@ -51,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
     written = write_normalized_records(records_to_write, kind="supplier", output_dir=args.output_dir)
 
     if args.ingest:
-        from chemconsensus.tools.rag import add_document
+        from chemtriage.tools.rag import add_document
 
         for path, record in zip(written, records_to_write):
             if record.get("needs_review") or record.get("capture_status") not in (None, "success"):

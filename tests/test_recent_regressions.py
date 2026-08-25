@@ -2,9 +2,9 @@ import runpy
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-from chemconsensus.tools import rag
-from chemconsensus.tools.instrument_formatter import format_instrument_entry_text
-from chemconsensus.tools.sds_formatter import format_sds_entry_text
+from chemtriage.tools import rag
+from chemtriage.tools.instrument_formatter import format_instrument_entry_text
+from chemtriage.tools.sds_formatter import format_sds_entry_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -239,7 +239,7 @@ def test_rag_add_document_uses_enriched_sds_text(tmp_path) -> None:
     )
 
     collection = MagicMock()
-    with patch("chemconsensus.tools.rag._get_safety_collection", return_value=collection):
+    with patch("chemtriage.tools.rag._get_safety_collection", return_value=collection):
         added = rag.add_document(
             str(sds_path),
             source_tag="SDS-PUBCHEM",
@@ -287,7 +287,7 @@ def test_rag_add_document_supports_instrument_json(tmp_path) -> None:
     )
 
     collection = MagicMock()
-    with patch("chemconsensus.tools.rag._get_safety_collection", return_value=collection):
+    with patch("chemtriage.tools.rag._get_safety_collection", return_value=collection):
         added = rag.add_document(
             str(record_path),
             source_tag="IKA-RV10",
@@ -317,7 +317,7 @@ def test_refresh_supplier_data_scans_multiple_default_directories(tmp_path) -> N
             __import__("json").dumps({"name": reagent, "supplier": supplier})
         )
 
-    with patch.object(rag, "_DATA_DIR", tmp_path), patch("chemconsensus.tools.rag.add_document", return_value=1) as add_document:
+    with patch.object(rag, "_DATA_DIR", tmp_path), patch("chemtriage.tools.rag.add_document", return_value=1) as add_document:
         refreshed = rag.refresh_supplier_data([reagent])
 
     assert refreshed == 6

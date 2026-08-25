@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from chemconsensus.tools.supplier_pipeline import build_supplier_tool_contract, run_multi_supplier_pipeline
+from chemtriage.tools.supplier_pipeline import build_supplier_tool_contract, run_multi_supplier_pipeline
 
 
 DEFAULT_SUPPLIERS = ["sigma", "fisher", "tci", "acros", "alfa"]

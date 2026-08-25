@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=chemconsensus-matrix
+#SBATCH --job-name=chemtriage-matrix
 #SBATCH --partition=cpu
 #SBATCH --cpus-per-task=16
 #SBATCH --time=48:00:00
@@ -18,7 +18,7 @@
 # running with the account's credentials open.
 
 set -uo pipefail
-cd "${SLURM_SUBMIT_DIR:-$HOME/ChemConsensus}"
+cd "${SLURM_SUBMIT_DIR:-$HOME/ChemTriage}"
 
 LOGIN_HOST="${LOGIN_HOST:-172.16.108.7}"
 LOGIN_PORT="${LOGIN_PORT:-9933}"
@@ -112,7 +112,7 @@ for rep in $(seq 1 "$REPEATS"); do
     # it runs the cheap arms itself and only calls the committee when they
     # disagree. Without this case R-Disagree would launch as a committee and
     # the profile check in the runner would reject it.
-    sysflag=chemconsensus
+    sysflag=chemtriage
     case "$cond" in S-*) sysflag=single-agent;; R-*) sysflag=router;; esac
     d="$OUT/$cond/r$rep"; mkdir -p "$d"
     (

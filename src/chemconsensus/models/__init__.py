@@ -1,1 +1,0 @@
-"""ChemConsensus Data Model modules."""

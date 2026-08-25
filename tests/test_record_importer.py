@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-from chemconsensus.tools.record_importer import (
+from chemtriage.tools.record_importer import (
     load_structured_records,
     normalize_instrument_record,
     normalize_supplier_record,
@@ -170,7 +170,7 @@ def test_import_script_can_ingest_written_records(tmp_path: Path) -> None:
             str(output_dir),
             "--ingest",
         ],
-    ), patch("chemconsensus.tools.rag.add_document", return_value=1) as add_document:
+    ), patch("chemtriage.tools.rag.add_document", return_value=1) as add_document:
         try:
             runpy.run_path(
                 str(ROOT / "scripts" / "import_structured_records.py"),

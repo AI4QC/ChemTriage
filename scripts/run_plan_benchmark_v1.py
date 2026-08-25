@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified runner for Plan Benchmark v1 single-agent and ChemConsensus pilots.
+"""Unified runner for Plan Benchmark v1 single-agent and ChemTriage pilots.
 
 Standard-track fairness controls are applied here: the same runtime record and
 closed evidence packet are used for both systems, external search is disabled,
@@ -47,15 +47,15 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "src"))
 sys.path.insert(0, str(PROJECT / "scripts"))
 
-from chemconsensus.baseline import SingleAgentBaseline
-from chemconsensus.config import Config
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.evaluation_core import _usage_agents, _usage_delta, _usage_snapshot
+from chemtriage.baseline import SingleAgentBaseline
+from chemtriage.config import Config
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.evaluation_core import _usage_agents, _usage_delta, _usage_snapshot
 from benchmark_profiles import (
     DEFAULT_RATE_CARD, RATE_CARDS, SINGLE_AGENT_ROLE, BenchmarkProfile,
     estimate_usd, get_profile, is_priced,
 )
-from chemconsensus.models.schemas import EnvironmentContext, SynthesisPlan
+from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan
 from plan_benchmark_baseline_adapter import (
     iter_samples,
     to_environment_payload,
@@ -356,7 +356,7 @@ def _raw_record_is_reusable(
 
 def _apply_profile(config: Config, profile: BenchmarkProfile) -> None:
     """Bind a frozen condition onto the config, and refuse silent homogenisation."""
-    from chemconsensus.config import AgentConfig
+    from chemtriage.config import AgentConfig
 
     profile.validate()
     config.strict_model_binding = True
@@ -400,7 +400,7 @@ def _apply_profile(config: Config, profile: BenchmarkProfile) -> None:
 
 def _assert_no_tier_homogenisation(environment: EnvironmentContext) -> None:
     """ACADEMIC routes every agent to the lite model, erasing the profile."""
-    from chemconsensus.models.schemas import SafetyTier
+    from chemtriage.models.schemas import SafetyTier
 
     if environment.safety_tier == SafetyTier.ACADEMIC:
         raise SystemExit(
@@ -818,7 +818,7 @@ async def execute(args: argparse.Namespace) -> int:
         print(f"profile={profile.name} strict_model_binding=True")
 
     baseline = SingleAgentBaseline(config) if args.system == "single-agent" else None
-    protocol = ConsensusProtocol(config) if args.system == "chemconsensus" else None
+    protocol = ConsensusProtocol(config) if args.system == "chemtriage" else None
     router = None
     if args.system == "router":
         if profile is None:
@@ -849,7 +849,7 @@ async def execute(args: argparse.Namespace) -> int:
     if protocol is not None or router is not None:
         if protocol is not None:
             protocol.decision_memory.enabled = False
-        from chemconsensus.tools.semantic_cache import cache_instance
+        from chemtriage.tools.semantic_cache import cache_instance
 
         semantic_cache = cache_instance
         original_semantic_cache_enabled = getattr(semantic_cache, "_enabled", True)
@@ -1068,7 +1068,7 @@ async def execute(args: argparse.Namespace) -> int:
                 "model": (
                     config.planner_model
                     if baseline is not None
-                    else (profile.name if profile else "chemconsensus-configured-models")
+                    else (profile.name if profile else "chemtriage-configured-models")
                 ),
                 "condition": condition,
                 "activated_experts": raw_record.get("activated_experts", []),
@@ -1130,7 +1130,8 @@ async def execute(args: argparse.Namespace) -> int:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--system", choices=["single-agent", "chemconsensus", "router"],
+    parser.add_argument("--system",
+                        choices=["single-agent", "chemtriage", "chemconsensus", "router"],
                         required=True)
     parser.add_argument("--task", choices=["review", "repair", "goal"], required=True)
     parser.add_argument(
@@ -1191,6 +1192,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--continue-on-error", action="store_true")
     args = parser.parse_args()
+    if args.system == "chemconsensus":
+        # Deprecated project name; accepted so existing commands keep working.
+        print("warning: --system chemconsensus is deprecated, use chemtriage", file=sys.stderr)
+        args.system = "chemtriage"
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be at least 1")
     if not 0.0 <= args.temperature <= 2.0:

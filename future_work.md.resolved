@@ -1,4 +1,4 @@
-# ChemConsensus Future Work & Roadmap
+# ChemTriage Future Work & Roadmap
 
 Based on the current architecture's success and the vision of multi-modal chemical safety, the following directions are proposed for the next stages of the project.
 
@@ -11,7 +11,7 @@ Based on the current architecture's success and the vision of multi-modal chemic
 
 ## 📚 Phase 2: Knowledge & RAG Evolution
 *   **Agentic RAG Pipeline**: Transition from current fixed-length chunking to "Structure-Aware" retrieval. This ensures that tables, schematics, and multi-page safety protocols in PDF manuals are preserved as semantic units.
-*   **Hybrid Keyword-Vector Search**: Enhance the [rebuild_database](file:///Users/nagato/workspace/ChemConsensus/src/chemconsensus/tools/rag.py#147-187) tool with BM25 keyword matching to ensure exact matching for technical equipment model numbers (e.g., "Büchi R-300"), preventing common LLM embedding hallucinations during retrieval.
+*   **Hybrid Keyword-Vector Search**: Enhance the [rebuild_database](file:///Users/nagato/workspace/ChemTriage/src/chemtriage/tools/rag.py#147-187) tool with BM25 keyword matching to ensure exact matching for technical equipment model numbers (e.g., "Büchi R-300"), preventing common LLM embedding hallucinations during retrieval.
 *   **Automated Wiki Benchmarking**: Develop a recursive tool that periodically scrapes safety updates from ChemRxiv, PubChem, and OSHA to keep the local `data/manuals/` knowledge base up-to-date without human intervention.
 
 ## 🧪 Phase 3: World Models & Simulation Grounding
@@ -25,4 +25,4 @@ Based on the current architecture's success and the vision of multi-modal chemic
 
 ---
 
-**Mission Vision**: To transform ChemConsensus from a "Plan Reviewer" into a "Living Lab Guardian" that sees, hears, and simulates the laboratory world.
+**Mission Vision**: To transform ChemTriage from a "Plan Reviewer" into a "Living Lab Guardian" that sees, hears, and simulates the laboratory world.

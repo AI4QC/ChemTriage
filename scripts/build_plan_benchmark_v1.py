@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the source-grounded ChemConsensus Plan Benchmark v1 pilot.
+"""Build the source-grounded ChemTriage Plan Benchmark v1 pilot.
 
 The builder is deterministic and uses only locally acquired source manifests.
 It never reads legacy samples as truth. Selected legacy files enter only through
@@ -1886,7 +1886,7 @@ def main() -> None:
     dump_json(ROOT / "materials" / "scoring_rubric.json", rubric)
 
     manifest = {
-        "dataset_id": "chemconsensus_plan_benchmark_v1", "schema_version": "1.0.0", "built_on": "2026-07-19", "release_status": "pilot_machine_validated_assistant_chemistry_reviewed_pending_independent_two_person_review",
+        "dataset_id": "chemtriage_plan_benchmark_v1", "schema_version": "1.0.0", "built_on": "2026-07-19", "release_status": "pilot_machine_validated_assistant_chemistry_reviewed_pending_independent_two_person_review",
         "active_root": "data/scientific_safety/plan_benchmark_v1", "legacy_archive": "data/historical_datasets/legacy_pre_plan_benchmark_20260719",
         "target_allocation": {"fixed_plan_review": 250, "fixed_plan_repair": 150, "goal_to_terminal": 100},
         "target_stratum_allocation": {

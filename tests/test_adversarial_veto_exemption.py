@@ -6,7 +6,7 @@ import types
 
 import pytest
 
-from chemconsensus.consensus.workflow_mode import (
+from chemtriage.consensus.workflow_mode import (
     ASSESSMENT_ONLY,
     GOAL_TO_TERMINAL,
     REVISION_TEST,

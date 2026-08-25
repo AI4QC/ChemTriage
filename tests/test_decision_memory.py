@@ -14,15 +14,15 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from chemconsensus.consensus.decision_memory import (
+from chemtriage.consensus.decision_memory import (
     DecisionMemoryCache,
     DecisionMemory,
     _CACHEABLE_DECISIONS,
     cache_namespace_from_config,
 )
-from chemconsensus.consensus.protocol import ConsensusProtocol
-from chemconsensus.config import Config
-from chemconsensus.models.schemas import (
+from chemtriage.consensus.protocol import ConsensusProtocol
+from chemtriage.config import Config
+from chemtriage.models.schemas import (
     ConsensusDecision,
     ConsensusResult,
     EnvironmentContext,
@@ -34,7 +34,7 @@ from chemconsensus.models.schemas import (
     SynthesisPlan,
     SynthesisStep,
 )
-from chemconsensus.tools.semantic_cache import SemanticCache
+from chemtriage.tools.semantic_cache import SemanticCache
 
 
 # ======================================================================
@@ -487,9 +487,9 @@ async def test_planning_reads_semantic_cache_under_config_namespace() -> None:
     shared one entry.  ``SemanticCache.get_result`` is inert under pytest, so
     only the call site itself can be asserted here.
     """
-    from chemconsensus.consensus.states.planning import PlanningState
-    from chemconsensus.consensus.states.base import StateContext
-    from chemconsensus.models.schemas import ActiveAgents
+    from chemtriage.consensus.states.planning import PlanningState
+    from chemtriage.consensus.states.base import StateContext
+    from chemtriage.models.schemas import ActiveAgents
 
     config = Config(api_key="test-key")
     protocol = MagicMock()
@@ -509,8 +509,8 @@ async def test_planning_reads_semantic_cache_under_config_namespace() -> None:
     spy = MagicMock()
     spy.get_result.return_value = None
     with (
-        patch("chemconsensus.consensus.states.planning.cache_instance", spy),
-        patch("chemconsensus.tools.linter.SanityLinter") as linter_cls,
+        patch("chemtriage.consensus.states.planning.cache_instance", spy),
+        patch("chemtriage.tools.linter.SanityLinter") as linter_cls,
     ):
         linter_cls.return_value.validate_plan.return_value = (True, "", [])
         await PlanningState().execute(protocol, context)
@@ -524,8 +524,8 @@ async def test_planning_reads_semantic_cache_under_config_namespace() -> None:
 @pytest.mark.asyncio
 async def test_success_writes_semantic_cache_under_config_namespace() -> None:
     """SuccessState must scope its semantic-cache write to the same namespace."""
-    from chemconsensus.consensus.states.terminal import SuccessState
-    from chemconsensus.consensus.states.base import StateContext
+    from chemtriage.consensus.states.terminal import SuccessState
+    from chemtriage.consensus.states.base import StateContext
 
     config = Config(api_key="test-key")
     config.memory_extraction_enabled = False
@@ -541,9 +541,9 @@ async def test_success_writes_semantic_cache_under_config_namespace() -> None:
 
     spy = MagicMock()
     with (
-        patch("chemconsensus.consensus.states.terminal.cache_instance", spy),
+        patch("chemtriage.consensus.states.terminal.cache_instance", spy),
         patch(
-            "chemconsensus.consensus.states.terminal._run_post_consensus_background",
+            "chemtriage.consensus.states.terminal._run_post_consensus_background",
             AsyncMock(),
         ),
     ):

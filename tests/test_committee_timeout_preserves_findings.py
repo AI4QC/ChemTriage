@@ -13,7 +13,7 @@ import asyncio
 
 import pytest
 
-from chemconsensus.consensus.committee import CommitteeOrchestrator
+from chemtriage.consensus.committee import CommitteeOrchestrator
 
 
 class _Boom:
@@ -39,7 +39,7 @@ def _orchestrator(config) -> CommitteeOrchestrator:
 
 
 def test_a_fresh_orchestrator_has_not_timed_out() -> None:
-    from chemconsensus.config import Config
+    from chemtriage.config import Config
 
     assert _orchestrator(Config()).timed_out is False
 

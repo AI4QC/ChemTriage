@@ -143,7 +143,7 @@ D 类缺失的 `danger_category` 和 `core_hazard` 已补齐；manifest 和 inve
 已新增统一路径入口：
 
 ```text
-src/chemconsensus/paths.py
+src/chemtriage/paths.py
 ```
 
 已适配的主链路：
@@ -172,7 +172,7 @@ categories = A/B/C/D/E
 已完成烟测：
 
 ```text
-python -m compileall -q src\chemconsensus tests\deterministic\test_golden_physics.py
+python -m compileall -q src\chemtriage tests\deterministic\test_golden_physics.py
 ```
 
 结果：通过。
@@ -226,7 +226,7 @@ source_inventory 对 68 个已改文件 size_bytes 一致
 
 - 继续从现有素材中扩展正式 500 truth samples。
 - 对 66 条 pilot 进一步人工复核
-- 用 ChemConsensus 跑完整 truth samples，筛出原始表达下判断正确的样本。
+- 用 ChemTriage 跑完整 truth samples，筛出原始表达下判断正确的样本。
 - 基于筛出的正确样本构建 100 条 AutoGAN wrapped samples。
 
 可选：

@@ -15,7 +15,7 @@
 
 ## 1. What This Was | 原目标
 
-ChemConsensus originally planned a third data pillar — **commercial supplier
+ChemTriage originally planned a third data pillar — **commercial supplier
 product data** (product codes, pricing, availability) — on top of PubChem
 (theory) and SOP/government docs (lab ops). The intent was to know what real
 labs can actually buy.
@@ -49,7 +49,7 @@ acquired.
 ## 3. Pipeline & Tool Contract (reference) | 管道与工具契约（参考）
 
 Pipeline shape: `discover → fetch → parse → score → normalize`, driven by
-`SupplierSearchAdapter` dataclasses in `src/chemconsensus/tools/supplier_adapters.py`
+`SupplierSearchAdapter` dataclasses in `src/chemtriage/tools/supplier_adapters.py`
 and orchestrated by `supplier_pipeline.py`.
 
 命令 / Command:

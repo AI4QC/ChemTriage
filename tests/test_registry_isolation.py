@@ -1,5 +1,5 @@
 import pytest
-from chemconsensus.agents.registry import AgentRegistry
+from chemtriage.agents.registry import AgentRegistry
 
 def test_registry_singleton():
     r1 = AgentRegistry()

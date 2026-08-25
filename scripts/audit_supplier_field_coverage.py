@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from chemconsensus.tools.supplier_field_coverage import summarize_supplier_field_coverage
+from chemtriage.tools.supplier_field_coverage import summarize_supplier_field_coverage
 
 
 def _default_data_root() -> Path:

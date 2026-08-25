@@ -47,7 +47,7 @@ FULLTEXT = "https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML
 # Redistribution is the whole point of choosing this source, so the licence is
 # part of the query rather than something checked afterwards and hoped for.
 LICENSE_FILTER = 'OPEN_ACCESS:y AND LICENSE:"cc by" AND HAS_FT:y'
-UA = "ChemConsensus-benchmark/1.0 (academic; contact via repository)"
+UA = "ChemTriage-benchmark/1.0 (academic; contact via repository)"
 
 # Where a JATS chemistry paper puts the procedure.
 PROCEDURE_TITLES = ("experimental", "procedure", "general information",

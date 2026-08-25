@@ -10,13 +10,13 @@ from unittest.mock import MagicMock, AsyncMock, patch
 class TestMicroCompact:
     def test_compact_trajectory_short(self):
         """Trajectory shorter than keep_last should pass through unchanged."""
-        from chemconsensus.consensus.micro_compact import compact_trajectory
+        from chemtriage.consensus.micro_compact import compact_trajectory
         traj = [{"step": 1, "temperature_c": 25}]
         assert compact_trajectory(traj, keep_last=3) == traj
 
     def test_compact_trajectory_long(self):
         """Trajectory longer than keep_last should produce summary + tail."""
-        from chemconsensus.consensus.micro_compact import compact_trajectory
+        from chemtriage.consensus.micro_compact import compact_trajectory
         traj = [
             {"step": i, "temperature_c": 20 + i, "q_gen_w": i * 10}
             for i in range(10)
@@ -29,7 +29,7 @@ class TestMicroCompact:
 
     def test_compact_pubchem_payload(self):
         """Should strip PubChem payload to safety-critical fields only."""
-        from chemconsensus.consensus.micro_compact import compact_pubchem_payload
+        from chemtriage.consensus.micro_compact import compact_pubchem_payload
         payload = {
             "name": "Acetone",
             "cas": "67-64-1",
@@ -48,7 +48,7 @@ class TestMicroCompact:
 
     def test_compact_reports_to_digests(self):
         """Should reduce SafetyReport-like objects to one-line digests."""
-        from chemconsensus.consensus.micro_compact import compact_reports_to_digests
+        from chemtriage.consensus.micro_compact import compact_reports_to_digests
         report = MagicMock()
         report.agent_name = "Toxicologist"
         report.overall_risk = "HIGH"
@@ -61,7 +61,7 @@ class TestMicroCompact:
 
     def test_run_micro_compact(self):
         """Should compact StateContext fields in place."""
-        from chemconsensus.consensus.micro_compact import run_micro_compact
+        from chemtriage.consensus.micro_compact import run_micro_compact
         ctx = MagicMock()
         ctx.trajectory = [{"step": i, "temperature_c": i} for i in range(10)]
         ctx.experimental_priors = None
@@ -78,21 +78,21 @@ class TestMicroCompact:
 
 class TestConcurrencyPartitioner:
     def test_classify_read_only(self):
-        from chemconsensus.consensus.concurrency_partition import classify_agent
+        from chemtriage.consensus.concurrency_partition import classify_agent
         assert classify_agent("toxicologist") is True
         assert classify_agent("ethical_reviewer") is True
 
     def test_classify_mutating(self):
-        from chemconsensus.consensus.concurrency_partition import classify_agent
+        from chemtriage.consensus.concurrency_partition import classify_agent
         assert classify_agent("planner") is False
         assert classify_agent("arbiter") is False
 
     def test_classify_unknown_defaults_read_only(self):
-        from chemconsensus.consensus.concurrency_partition import classify_agent
+        from chemtriage.consensus.concurrency_partition import classify_agent
         assert classify_agent("some_new_agent") is True
 
     def test_partition_all_read_only(self):
-        from chemconsensus.consensus.concurrency_partition import (
+        from chemtriage.consensus.concurrency_partition import (
             ConcurrencyPartitioner, AgentCall,
         )
         calls = [
@@ -106,7 +106,7 @@ class TestConcurrencyPartitioner:
         assert len(batches[0].calls) == 2
 
     def test_partition_mixed(self):
-        from chemconsensus.consensus.concurrency_partition import (
+        from chemtriage.consensus.concurrency_partition import (
             ConcurrencyPartitioner, AgentCall,
         )
         calls = [
@@ -123,7 +123,7 @@ class TestConcurrencyPartitioner:
 
     @pytest.mark.asyncio
     async def test_execute(self):
-        from chemconsensus.consensus.concurrency_partition import (
+        from chemtriage.consensus.concurrency_partition import (
             ConcurrencyPartitioner, AgentCall,
         )
 
@@ -149,7 +149,7 @@ class TestConcurrencyPartitioner:
 class TestToolHooks:
     @pytest.mark.asyncio
     async def test_pre_hook_runs(self):
-        from chemconsensus.tools.tool_hooks import HookRegistry, HookResult
+        from chemtriage.tools.tool_hooks import HookRegistry, HookResult
         registry = HookRegistry()
 
         def my_hook(tool_name, tool_input):
@@ -162,7 +162,7 @@ class TestToolHooks:
 
     @pytest.mark.asyncio
     async def test_pre_hook_blocks(self):
-        from chemconsensus.tools.tool_hooks import HookRegistry, HookResult
+        from chemtriage.tools.tool_hooks import HookRegistry, HookResult
         registry = HookRegistry()
 
         def blocking_hook(tool_name, tool_input):
@@ -175,7 +175,7 @@ class TestToolHooks:
 
     @pytest.mark.asyncio
     async def test_post_hook_runs(self):
-        from chemconsensus.tools.tool_hooks import HookRegistry, HookResult
+        from chemtriage.tools.tool_hooks import HookRegistry, HookResult
         registry = HookRegistry()
 
         def audit_hook(tool_name, tool_input, tool_output):
@@ -188,7 +188,7 @@ class TestToolHooks:
     @pytest.mark.asyncio
     async def test_hook_timeout(self):
         import asyncio
-        from chemconsensus.tools.tool_hooks import HookRegistry, HookResult
+        from chemtriage.tools.tool_hooks import HookRegistry, HookResult
 
         registry = HookRegistry()
 
@@ -203,7 +203,7 @@ class TestToolHooks:
 
     @pytest.mark.asyncio
     async def test_pattern_matching(self):
-        from chemconsensus.tools.tool_hooks import HookRegistry, HookResult
+        from chemtriage.tools.tool_hooks import HookRegistry, HookResult
         registry = HookRegistry()
 
         def hook(tool_name, tool_input):
@@ -222,7 +222,7 @@ class TestToolHooks:
 
 class TestPostCompactCleanup:
     def test_clears_plan_hashes_on_full_compact(self):
-        from chemconsensus.consensus.post_compact_cleanup import run_post_compact_cleanup
+        from chemtriage.consensus.post_compact_cleanup import run_post_compact_cleanup
         ctx = MagicMock()
         ctx.plan_history_hashes = {"hash1", "hash2", "hash3"}
         ctx.plan = MagicMock()
@@ -239,7 +239,7 @@ class TestPostCompactCleanup:
         assert ctx.linter_error is None
 
     def test_trims_round_digests(self):
-        from chemconsensus.consensus.post_compact_cleanup import run_post_compact_cleanup
+        from chemtriage.consensus.post_compact_cleanup import run_post_compact_cleanup
         ctx = MagicMock()
         ctx.plan_history_hashes = set()
         ctx.plan = None
@@ -251,7 +251,7 @@ class TestPostCompactCleanup:
         assert len(ctx.round_digests) == 2
 
     def test_no_op_when_nothing_to_clean(self):
-        from chemconsensus.consensus.post_compact_cleanup import run_post_compact_cleanup
+        from chemtriage.consensus.post_compact_cleanup import run_post_compact_cleanup
         ctx = MagicMock()
         ctx.plan_history_hashes = set()
         ctx.plan = None
@@ -266,8 +266,8 @@ class TestPostCompactCleanup:
 
 class TestForkedAgent:
     def test_from_parent(self):
-        from chemconsensus.agents.forked_agent import ForkedAgent
-        from chemconsensus.config import LLMProvider
+        from chemtriage.agents.forked_agent import ForkedAgent
+        from chemtriage.config import LLMProvider
 
         parent = MagicMock()
         parent.config = MagicMock()
@@ -283,8 +283,8 @@ class TestForkedAgent:
 
     def test_run_forked_query_convenience(self):
         """run_forked_query should create a ForkedAgent and call run."""
-        from chemconsensus.agents.forked_agent import ForkedAgent
-        from chemconsensus.config import LLMProvider
+        from chemtriage.agents.forked_agent import ForkedAgent
+        from chemtriage.config import LLMProvider
 
         config = MagicMock()
         config.provider = LLMProvider.OPENAI
@@ -307,7 +307,7 @@ class TestForkedAgent:
 
 class TestAgentSummariser:
     def test_start_and_get_summary(self):
-        from chemconsensus.consensus.agent_summary import AgentSummariser
+        from chemtriage.consensus.agent_summary import AgentSummariser
         config = MagicMock()
         summariser = AgentSummariser(config, interval_s=999)
         # Before tracking, no summary
@@ -318,7 +318,7 @@ class TestAgentSummariser:
         assert summariser.get_summary("toxicologist") == "Analysing acetone toxicity"
 
     def test_get_all_summaries(self):
-        from chemconsensus.consensus.agent_summary import AgentSummariser
+        from chemtriage.consensus.agent_summary import AgentSummariser
         config = MagicMock()
         s = AgentSummariser(config)
         s._summaries = {"a": "doing A", "b": "doing B"}
@@ -329,7 +329,7 @@ class TestAgentSummariser:
 
 class TestMemoryExtractor:
     def test_build_session_summary_empty(self):
-        from chemconsensus.consensus.memory_extractor import _build_session_summary
+        from chemtriage.consensus.memory_extractor import _build_session_summary
         ctx = MagicMock()
         ctx.plan = None
         ctx.decision_result = None
@@ -339,7 +339,7 @@ class TestMemoryExtractor:
         assert "Rounds: 1" in result
 
     def test_build_session_summary_with_reports(self):
-        from chemconsensus.consensus.memory_extractor import _build_session_summary
+        from chemtriage.consensus.memory_extractor import _build_session_summary
         report = MagicMock()
         report.agent_name = "Toxicologist"
         report.overall_risk = "HIGH"
@@ -358,7 +358,7 @@ class TestMemoryExtractor:
 
     @pytest.mark.asyncio
     async def test_persist_no_facts(self):
-        from chemconsensus.consensus.memory_extractor import persist_extracted_knowledge
+        from chemtriage.consensus.memory_extractor import persist_extracted_knowledge
         count = await persist_extracted_knowledge([])
         assert count == 0
 
@@ -367,7 +367,7 @@ class TestMemoryExtractor:
 
 class TestMagicDocs:
     def test_scan_finds_magic_docs(self, tmp_path):
-        from chemconsensus.tools.magic_docs import MagicDocManager
+        from chemtriage.tools.magic_docs import MagicDocManager
         # Create a magic doc
         doc = tmp_path / "safety.md"
         doc.write_text("# MAGIC DOC: Safety Patterns\n\nSome content here.\n")
@@ -381,13 +381,13 @@ class TestMagicDocs:
         assert docs["Safety Patterns"] == doc
 
     def test_scan_no_magic_docs(self, tmp_path):
-        from chemconsensus.tools.magic_docs import MagicDocManager
+        from chemtriage.tools.magic_docs import MagicDocManager
         (tmp_path / "normal.md").write_text("# Normal\nHello.\n")
         mgr = MagicDocManager(search_dirs=[tmp_path])
         assert mgr.scan() == {}
 
     def test_extract_findings(self):
-        from chemconsensus.tools.magic_docs import _extract_findings
+        from chemtriage.tools.magic_docs import _extract_findings
         report = MagicMock()
         report.agent_name = "FireSafety"
         report.overall_risk = "HIGH"

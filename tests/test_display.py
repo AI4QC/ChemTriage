@@ -1,5 +1,5 @@
-from chemconsensus.consensus import display
-from chemconsensus.models.schemas import ConsensusDecision
+from chemtriage.consensus import display
+from chemtriage.models.schemas import ConsensusDecision
 
 
 def test_decision_display_survives_non_unicode_console(monkeypatch, capsys):

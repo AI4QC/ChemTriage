@@ -1,15 +1,15 @@
-# 🧪 ChemConsensus: Chemist's Operations Guide
+# 🧪 ChemTriage: Chemist's Operations Guide
 [中文版](CHEMIST_GUIDE.zh.md)
 
-Welcome to ChemConsensus! This guide is designed for experimentalists, lab managers, and safety officers who want to use the system's safety features without diving into the source code.
+Welcome to ChemTriage! This guide is designed for experimentalists, lab managers, and safety officers who want to use the system's safety features without diving into the source code.
 
 ---
 
-## 🧭 What is ChemConsensus?
+## 🧭 What is ChemTriage?
 
-Think of ChemConsensus as a **Safety Peer-Review Committee** that lives in your computer. When you propose a synthesis plan, thirteen specialized AI "experts" debate the plan in parallel to ensure you don't encounter unexpected explosions, toxic releases, or equipment failures. A fourteenth agent then cross-checks their reports for logical inconsistencies before the final verdict is rendered.
+Think of ChemTriage as a **Safety Peer-Review Committee** that lives in your computer. When you propose a synthesis plan, thirteen specialized AI "experts" debate the plan in parallel to ensure you don't encounter unexpected explosions, toxic releases, or equipment failures. A fourteenth agent then cross-checks their reports for logical inconsistencies before the final verdict is rendered.
 
-Unlike traditional safety checklists, ChemConsensus doesn't just look for keywords; it **understands the chemistry** and **simulates the physics** of your reaction.
+Unlike traditional safety checklists, ChemTriage doesn't just look for keywords; it **understands the chemistry** and **simulates the physics** of your reaction.
 
 ---
 
@@ -75,7 +75,7 @@ graph TD
 
 ## 🔬 High-Fidelity Physics: The "Digital Twin"
 
-ChemConsensus doesn't just guess; it simulates. The **Chemical Engineer** agent uses a high-fidelity physics pipeline to understand your reaction:
+ChemTriage doesn't just guess; it simulates. The **Chemical Engineer** agent uses a high-fidelity physics pipeline to understand your reaction:
 
 1. **3D Geometry Optimization (MMFF94)**: The system build a 3D model of your reagents to understand their spatial arrangement. (The pipeline is fortified with optional RDKit isolation to prevent geometry failures from breaking the workflow).
 2. **Unified Quantum Calculations (ASE)**: A universal **ASE (Atomic Simulation Environment)** core orchestrates semi-empirical quantum mechanics (xTB), high-fidelity **MACE** ML force fields, or DFT to calculate the actual energy released (**ΔH**).
@@ -115,7 +115,7 @@ Think of this as your "Danger Meter":
 
 ## 🛡️ "Absolute Zero" Governance
 
-The defining feature of ChemConsensus is its **Transparent Governance**. We follow the **Absolute Zero** principle: **No safety rules are hidden in the code.**
+The defining feature of ChemTriage is its **Transparent Governance**. We follow the **Absolute Zero** principle: **No safety rules are hidden in the code.**
 
 Everything the AI uses to judge you is stored in two human-readable files:
 1.  **`governance.yaml`**: Contains your lab's "Policy"—what temperature is too high, what toxicity level is forbidden, etc.
@@ -138,7 +138,7 @@ If your lab is equipped with cameras and microphones, the system provides an act
 
 ## 🔗 Scientific Grounding (Why It's More Than an LLM)
 
-ChemConsensus does not rely on LLM “intuition” alone. Every review is anchored in two mandatory evidence layers:
+ChemTriage does not rely on LLM “intuition” alone. Every review is anchored in two mandatory evidence layers:
 
 1. **Physics priors**: The Digital Twin automatically runs ASE/xTB/MACE simulations and injects the computed ΔH, pressure rise rate, and intermediate stability into every expert's prompt before they respond.
 2. **Literature priors**: `LiteratureMiner` cross-references academic papers and safety databases (PubChem, arXiv, ChemRxiv) to extract experimentally validated properties (flash point, LD50, autoignition temperature) as concrete evidence.
@@ -167,4 +167,4 @@ ChemConsensus does not rely on LLM “intuition” alone. Every review is anchor
 ---
 
 ## 🛡️ Safety Final Word
-**ChemConsensus is an advisor, not a supervisor.** It is a tool to help you spot the "invisible" risks in complex chemistry. Always trust your professional intuition and physical sensors over any AI prediction.
+**ChemTriage is an advisor, not a supervisor.** It is a tool to help you spot the "invisible" risks in complex chemistry. Always trust your professional intuition and physical sensors over any AI prediction.

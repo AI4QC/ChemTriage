@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from chemconsensus.tools.supplier_reproducibility import summarize_supplier_reproducibility
+from chemtriage.tools.supplier_reproducibility import summarize_supplier_reproducibility
 
 
 def test_summarize_supplier_reproducibility_counts_pipeline_metadata(tmp_path: Path) -> None:

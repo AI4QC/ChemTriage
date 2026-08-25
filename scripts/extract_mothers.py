@@ -40,8 +40,8 @@ from typing import Any
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "src"))
 
-from chemconsensus.agents.llm_client import LLMClient
-from chemconsensus.config import Config
+from chemtriage.agents.llm_client import LLMClient
+from chemtriage.config import Config
 
 SYSTEM_PROMPT = """You convert a published experimental procedure into the structured
 scaffold of a laboratory-safety planning task. You are a careful reader, not a chemist:

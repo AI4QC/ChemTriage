@@ -13,7 +13,7 @@ An exothermic runaway reaction in a 1500-gallon reactor led to a vapor cloud exp
 2. **Improper Addition Rate**: The monomer was added too quickly for the heat of polymerization to be removed.
 3. **Solvent Loss**: Excessive heat led to solvent boiling, increasing pressure until the reactor vessel ruptured.
 
-## Key Lessons for ChemConsensus
+## Key Lessons for ChemTriage
 
 - **Volume Sensitivity**: As reactor volume increases, the surface-area-to-volume ratio decreases, making heat removal more difficult.
 - **Viscosity Penalty**: During polymerization, viscosity increases, which drastically reduces the heat transfer coefficient (U-value).

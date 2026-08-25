@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from chemconsensus.tools.precision_patcher import PrecisionPatcher
+from chemtriage.tools.precision_patcher import PrecisionPatcher
 
 
 @pytest.fixture

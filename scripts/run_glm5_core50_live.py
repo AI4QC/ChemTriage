@@ -6,16 +6,16 @@ from pathlib import Path
 from datetime import datetime, timezone
 from typing import Any
 
-from chemconsensus.config import Config
-from chemconsensus.evaluation_core import load_entries
-from chemconsensus.experiment_runners import run_mode_on_entries
-from chemconsensus.experiments import (
+from chemtriage.config import Config
+from chemtriage.evaluation_core import load_entries
+from chemtriage.experiment_runners import run_mode_on_entries
+from chemtriage.experiments import (
     _collect_failure_cases,
     _commit_scoped_output_dir,
     _git_metadata,
     _summarize_failure_cases,
 )
-from chemconsensus.failure_atlas import build_failure_atlas, write_failure_atlas
+from chemtriage.failure_atlas import build_failure_atlas, write_failure_atlas
 
 DATA_DIR = Path("data/historical_datasets/legacy_500/stratified_50")
 OUT = Path("results/glm5_stratified50_core_modes_live_file")

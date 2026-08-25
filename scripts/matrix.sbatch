@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=chemconsensus-matrix
+#SBATCH --job-name=chemtriage-matrix
 #SBATCH --partition=cpu
 #SBATCH --cpus-per-task=16
 #SBATCH --time=24:00:00

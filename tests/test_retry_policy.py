@@ -7,7 +7,7 @@ import time
 
 import pytest
 
-from chemconsensus.consensus.retry_policy import (
+from chemtriage.consensus.retry_policy import (
     DiagnosticEntry,
     DiagnosticRegistry,
     RetryPolicy,

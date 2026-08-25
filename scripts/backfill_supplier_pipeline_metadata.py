@@ -6,9 +6,9 @@ import argparse
 import json
 from pathlib import Path
 
-from chemconsensus.tools.record_importer import slugify_record_name
-from chemconsensus.tools.supplier_adapters import get_supplier_canonical_name
-from chemconsensus.tools.supplier_pipeline import (
+from chemtriage.tools.record_importer import slugify_record_name
+from chemtriage.tools.supplier_adapters import get_supplier_canonical_name
+from chemtriage.tools.supplier_pipeline import (
     merge_existing_supplier_record_with_pipeline,
     run_supplier_pipeline,
 )

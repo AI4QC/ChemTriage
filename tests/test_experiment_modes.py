@@ -1,5 +1,5 @@
-from chemconsensus.config import Config
-from chemconsensus.experiment_modes import build_config_for_mode
+from chemtriage.config import Config
+from chemtriage.experiment_modes import build_config_for_mode
 
 
 def test_build_config_preserves_disable_external_search():

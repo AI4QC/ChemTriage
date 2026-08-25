@@ -2,8 +2,8 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-import chemconsensus.tools.sigma_enrichment as sigma_enrichment
-from chemconsensus.tools.sigma_enrichment import (
+import chemtriage.tools.sigma_enrichment as sigma_enrichment
+from chemtriage.tools.sigma_enrichment import (
     _load_fallback_supplier_index,
     _fetch_sigma_page_html,
     _parse_sigma_search_html,
@@ -39,8 +39,8 @@ def test_fetch_sigma_page_html_falls_back_to_browser_fetch() -> None:
             return FakeResponse()
 
     with (
-        patch("chemconsensus.tools.sigma_enrichment.httpx.Client", FakeClient),
-        patch("chemconsensus.tools.sigma_enrichment.fetch_page_html", return_value="<html>sigma</html>") as mocked_browser,
+        patch("chemtriage.tools.sigma_enrichment.httpx.Client", FakeClient),
+        patch("chemtriage.tools.sigma_enrichment.fetch_page_html", return_value="<html>sigma</html>") as mocked_browser,
     ):
         html = _fetch_sigma_page_html("https://www.sigmaaldrich.com/US/en/product/sial/123456")
 
@@ -62,7 +62,7 @@ def test_discover_sigma_candidate_prefers_exact_title_match() -> None:
             "body": "",
         },
     ]
-    with patch("chemconsensus.tools.sigma_enrichment.search_web", return_value=results):
+    with patch("chemtriage.tools.sigma_enrichment.search_web", return_value=results):
         candidate = discover_sigma_candidate("methanol", fallback)
 
     assert candidate is not None
@@ -79,7 +79,7 @@ def test_discover_sigma_candidate_accepts_sds_hits_and_derives_product_url() -> 
             "body": "Ammonium chloride 12125-02-9 Sigma - M9956",
         }
     ]
-    with patch("chemconsensus.tools.sigma_enrichment.search_web", return_value=results):
+    with patch("chemtriage.tools.sigma_enrichment.search_web", return_value=results):
         candidate = discover_sigma_candidate("ammonium chloride", fallback)
 
     assert candidate is not None
@@ -97,7 +97,7 @@ def test_discover_sigma_candidate_accepts_b2b_product_urls() -> None:
             "body": "",
         }
     ]
-    with patch("chemconsensus.tools.sigma_enrichment.search_web", return_value=results):
+    with patch("chemtriage.tools.sigma_enrichment.search_web", return_value=results):
         candidate = discover_sigma_candidate("dimethyl sulfoxide", fallback)
 
     assert candidate is not None
@@ -119,7 +119,7 @@ def test_discover_sigma_candidate_uses_alias_variants() -> None:
             ]
         return []
 
-    with patch("chemconsensus.tools.sigma_enrichment.search_web", side_effect=fake_search):
+    with patch("chemtriage.tools.sigma_enrichment.search_web", side_effect=fake_search):
         sigma_enrichment._SEARCH_CACHE_DATA = {}
         candidate = discover_sigma_candidate("isopropanol", fallback)
 
@@ -142,7 +142,7 @@ def test_discover_sigma_candidate_uses_non_site_query_fallback() -> None:
             ]
         return []
 
-    with patch("chemconsensus.tools.sigma_enrichment.search_web", side_effect=fake_search):
+    with patch("chemtriage.tools.sigma_enrichment.search_web", side_effect=fake_search):
         sigma_enrichment._SEARCH_CACHE_DATA = {}
         candidate = discover_sigma_candidate("triethylamine", fallback)
 
@@ -182,7 +182,7 @@ def test_discover_sigma_candidate_uses_direct_sigma_search_results_first() -> No
 
     with patch.object(sigma_enrichment, "_ENABLE_SIGMA_DIRECT_SEARCH", True):
         with patch.object(sigma_enrichment, "_cached_sigma_search_page_results", return_value=direct_results):
-            with patch("chemconsensus.tools.sigma_enrichment.search_web", return_value=[]):
+            with patch("chemtriage.tools.sigma_enrichment.search_web", return_value=[]):
                 sigma_enrichment._SEARCH_CACHE_DATA = {}
                 candidate = discover_sigma_candidate("triethylamine", fallback)
 
@@ -208,7 +208,7 @@ def test_discover_sigma_candidate_promotes_substance_results_to_product_candidat
         }
     ]
 
-    with patch("chemconsensus.tools.sigma_enrichment.search_web", return_value=search_results):
+    with patch("chemtriage.tools.sigma_enrichment.search_web", return_value=search_results):
         with patch.object(sigma_enrichment, "_cached_sigma_substance_page_results", return_value=substance_results):
             sigma_enrichment._SEARCH_CACHE_DATA = {}
             candidate = discover_sigma_candidate("formaldehyde", fallback)
@@ -621,7 +621,7 @@ def test_discover_sigma_candidate_enriches_from_product_page() -> None:
         }
     ]
 
-    with patch("chemconsensus.tools.sigma_enrichment.search_web", return_value=results):
+    with patch("chemtriage.tools.sigma_enrichment.search_web", return_value=results):
         with patch.object(
             sigma_enrichment,
             "_cached_sigma_product_details",
@@ -676,7 +676,7 @@ def test_discover_sigma_candidate_prefers_fallback_cas_when_result_prepends_digi
             "body": "",
         }
     ]
-    with patch("chemconsensus.tools.sigma_enrichment.search_web", return_value=results):
+    with patch("chemtriage.tools.sigma_enrichment.search_web", return_value=results):
         sigma_enrichment._SEARCH_CACHE_DATA = {}
         candidate = discover_sigma_candidate("nitric acid", fallback)
 
@@ -693,7 +693,7 @@ def test_cached_search_reuses_saved_payload(tmp_path: Path) -> None:
         return [{"title": "hit", "href": "https://www.sigmaaldrich.com/US/en/product/sial/322415", "body": query}]
 
     with patch.object(sigma_enrichment, "_SIGMA_SEARCH_CACHE", cache_path):
-        with patch("chemconsensus.tools.sigma_enrichment.search_web", side_effect=fake_search):
+        with patch("chemtriage.tools.sigma_enrichment.search_web", side_effect=fake_search):
             sigma_enrichment._SEARCH_CACHE_DATA = None
             first = _cached_search("methanol sigma aldrich", max_results=4)
             second = _cached_search("methanol sigma aldrich", max_results=4)

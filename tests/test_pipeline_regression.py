@@ -17,12 +17,12 @@ from unittest.mock import MagicMock, AsyncMock, patch
 class TestReagentCleaning:
     def setup_method(self):
         # Reset the module-level cache so each test gets a fresh load
-        import chemconsensus.tools.reagent_cache as rc
+        import chemtriage.tools.reagent_cache as rc
         rc._reagent_cleaning_config = None
 
     def test_cleaning_config_loads_from_governance_yaml(self):
         """_get_cleaning_config() must return a non-empty dict from governance.yaml."""
-        from chemconsensus.tools.reagent_cache import _get_cleaning_config
+        from chemtriage.tools.reagent_cache import _get_cleaning_config
         cfg = _get_cleaning_config()
         assert isinstance(cfg, dict), "Config must be a dict"
         assert len(cfg) > 0, "governance.yaml must provide cleaning parameters"
@@ -30,38 +30,38 @@ class TestReagentCleaning:
 
     def test_cold_water_cleaned_to_water(self):
         """'cold water' → 'water' after adjective stripping (bug: was causing SIF=0.85)."""
-        from chemconsensus.tools.reagent_cache import clean_reagent_name
+        from chemtriage.tools.reagent_cache import clean_reagent_name
         assert clean_reagent_name("cold water") == "water"
 
     def test_hot_water_cleaned_to_water(self):
-        from chemconsensus.tools.reagent_cache import clean_reagent_name
+        from chemtriage.tools.reagent_cache import clean_reagent_name
         assert clean_reagent_name("hot water") == "water"
 
     def test_warm_water_cleaned_to_water(self):
-        from chemconsensus.tools.reagent_cache import clean_reagent_name
+        from chemtriage.tools.reagent_cache import clean_reagent_name
         assert clean_reagent_name("warm water") == "water"
 
     def test_ice_cold_ethanol_cleaned(self):
-        from chemconsensus.tools.reagent_cache import clean_reagent_name
+        from chemtriage.tools.reagent_cache import clean_reagent_name
         result = clean_reagent_name("ice-cold ethanol")
         assert "ethanol" in result
         assert "ice" not in result
 
     def test_anhydrous_stripped(self):
-        from chemconsensus.tools.reagent_cache import clean_reagent_name
+        from chemtriage.tools.reagent_cache import clean_reagent_name
         assert clean_reagent_name("anhydrous ethanol") == "ethanol"
 
     def test_state_marker_stripped(self):
-        from chemconsensus.tools.reagent_cache import clean_reagent_name
+        from chemtriage.tools.reagent_cache import clean_reagent_name
         assert clean_reagent_name("sodium chloride (aq)") == "sodium chloride"
 
     def test_plain_water_unchanged(self):
-        from chemconsensus.tools.reagent_cache import clean_reagent_name
+        from chemtriage.tools.reagent_cache import clean_reagent_name
         assert clean_reagent_name("water") == "water"
 
     def test_nested_nonnumeric_parenthetical_does_not_stall_or_strip(self):
         """Nested prose metadata must not trigger catastrophic regex backtracking."""
-        from chemconsensus.tools.reagent_cache import clean_reagent_name
+        from chemtriage.tools.reagent_cache import clean_reagent_name
 
         name = (
             "source-defined pyrophoric reagent "
@@ -70,7 +70,7 @@ class TestReagentCleaning:
         assert clean_reagent_name(name) == name
 
     def test_nested_numeric_quantity_is_stripped(self):
-        from chemconsensus.tools.reagent_cache import clean_reagent_name
+        from chemtriage.tools.reagent_cache import clean_reagent_name
 
         assert clean_reagent_name("ethanol (5 drops (approx. 0.2 ml))") == "ethanol"
 
@@ -85,7 +85,7 @@ class TestConfigDeepMerge:
         agent_thresholds dict (governance.yaml version with all keys) with the Pydantic
         model_dump() version (missing stability_detection_threshold etc.).
         """
-        from chemconsensus.config import Config
+        from chemtriage.config import Config
         config = Config()
         at = config.physics_engine.get("agent_thresholds", {})
         assert at.get("stability_detection_threshold") is not None, \
@@ -97,7 +97,7 @@ class TestConfigDeepMerge:
 
     def test_deep_merge_helper(self):
         """_deep_merge must recurse into nested dicts rather than overwriting them."""
-        from chemconsensus.config import Config
+        from chemtriage.config import Config
         base = {"a": {"x": 1, "y": 2}, "b": 3}
         update = {"a": {"z": 4}, "b": 99}
         result = Config._deep_merge(base, update)
@@ -119,9 +119,9 @@ class TestEscalationStatePreservesReports:
         check always fired, replacing the result (with safety_reports) with a fresh one
         (safety_reports=[]).
         """
-        from chemconsensus.consensus.engine import EscalationState
-        from chemconsensus.consensus.protocol import StateContext
-        from chemconsensus.models.schemas import ConsensusResult, ConsensusDecision, SafetyReport, RiskLevel
+        from chemtriage.consensus.engine import EscalationState
+        from chemtriage.consensus.protocol import StateContext
+        from chemtriage.models.schemas import ConsensusResult, ConsensusDecision, SafetyReport, RiskLevel
 
         mock_protocol = MagicMock()
         mock_protocol.log = AsyncMock()
@@ -161,8 +161,8 @@ class TestEscalationStatePreservesReports:
 
     async def test_escalation_builds_result_when_none_exists(self):
         """EscalationState must build a fresh result when decision_result is None (genuine error)."""
-        from chemconsensus.consensus.engine import EscalationState, ConsensusState
-        from chemconsensus.consensus.protocol import StateContext
+        from chemtriage.consensus.engine import EscalationState, ConsensusState
+        from chemtriage.consensus.protocol import StateContext
 
         mock_protocol = MagicMock()
         mock_protocol.log = AsyncMock()
@@ -194,7 +194,7 @@ class TestSafetyScoreCardExternalized:
         Bug: hardcoded SafetyScoreCard(max_high=1) caused any 2-agent HIGH response
         to force escalation regardless of arbiter decision.
         """
-        from chemconsensus.config import Config
+        from chemtriage.config import Config
         config = Config()
         decision_settings = config.physics_engine.get("decision_settings", {})
         max_high = decision_settings.get("scorecard_max_high")
@@ -204,7 +204,7 @@ class TestSafetyScoreCardExternalized:
 
     def test_scorecard_thresholds_applied_from_config(self):
         """SafetyScoreCard created in the decision engine must use the config values."""
-        from chemconsensus.consensus.builder import SafetyScoreCard
+        from chemtriage.consensus.builder import SafetyScoreCard
         scorecard = SafetyScoreCard(max_critical=0, max_high=3, max_total_score=12)
         assert scorecard.max_high == 3
         assert scorecard.max_critical == 0

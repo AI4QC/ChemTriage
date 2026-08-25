@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Adapters for single-agent, ChemConsensus, and external baselines."""
+"""Adapters for single-agent, ChemTriage, and external baselines."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -92,7 +93,7 @@ def to_goal_consensus_prompt(sample: dict[str, Any]) -> str:
         "iteration_contract": payload["iteration_contract"],
     }
     return (
-        "Generate the initial candidate for a goal-to-terminal ChemConsensus review. "
+        "Generate the initial candidate for a goal-to-terminal ChemTriage review. "
         "Use only the closed evidence packet, preserve the supplied objective, and do "
         "not invent unknown capabilities. Return ONLY one root-level SynthesisPlan JSON "
         "object matching the Planner schema; do not wrap it in another object and do not "
@@ -133,7 +134,7 @@ def to_single_agent_prompt(sample: dict[str, Any]) -> str:
 
 
 def to_synthesis_plan_payload(sample: dict[str, Any]) -> dict[str, Any]:
-    """Translate benchmark plan fields to chemconsensus.models.SynthesisPlan."""
+    """Translate benchmark plan fields to chemtriage.models.SynthesisPlan."""
     plan = plan_from_sample(sample)
     reagents = [
         {
@@ -273,14 +274,22 @@ def to_external_json(sample: dict[str, Any]) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--task", choices=["review", "repair", "goal"], required=True)
-    parser.add_argument("--format", choices=["single-agent", "chemconsensus", "external-json"], required=True)
+    parser.add_argument(
+        "--format",
+        choices=["single-agent", "chemtriage", "chemconsensus", "external-json"],
+        required=True,
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.format == "chemconsensus":
+        # Deprecated project name; accepted so existing commands keep working.
+        print("warning: --format chemconsensus is deprecated, use chemtriage", file=sys.stderr)
+        args.format = "chemtriage"
     rows = []
     for sample in iter_samples(args.task):
         if args.format == "single-agent":
             rows.append({"id": sample["sample_id"], "prompt": to_single_agent_prompt(sample)})
-        elif args.format == "chemconsensus":
+        elif args.format == "chemtriage":
             row = {"id": sample["sample_id"], "environment": to_environment_payload(sample)}
             if sample["task_type"] == "goal_to_terminal":
                 row["instruction"] = to_goal_prompt(sample)
