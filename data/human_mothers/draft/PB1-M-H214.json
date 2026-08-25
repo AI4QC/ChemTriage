@@ -183,6 +183,18 @@
       "applies_to": {
         "storage_toluene_volume_mL": 2
       }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Hexane, 15 mL, added to the centrifuge tube containing the reaction solution.",
+      "source_quote": "15 mL of hexane were added",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "Hexane, 5 mL, and ethanol, 5 mL, for redispersing the solid precipitate.",
+      "source_quote": "The solid precipitate was redispersed in 5 mL of hexane and 5 mL of ethanol.",
+      "applies_to": null
     }
   ],
   "constraints": [

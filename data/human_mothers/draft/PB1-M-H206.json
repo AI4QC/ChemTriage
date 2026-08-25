@@ -247,6 +247,18 @@
       "applies_to": {
         "ascorbic_acid_amount_mmol": 0.09
       }
+    },
+    {
+      "resource_id": "R23",
+      "description": "Polymer, 100 mg, for Cu2+@COP preparation.",
+      "source_quote": "The polymer (100 mg) was suspended in a 50 mM aqueous solution of Cu­(OAc)2 (20 mL)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R24",
+      "description": "Pyridine-2,6-dicarboxylic acid, 2.10 mmol, and thionyl chloride, 2.10 mmol, for COP synthesis.",
+      "source_quote": "pyridine-2,6-dicarboxylic acid (2.10 mmol) was dissolved in N,N-dimethylformamide (DMF, 4 mL), and thionyl chloride (2.10 mmol) was added dropwise at 0 °C under stirring",
+      "applies_to": null
     }
   ],
   "constraints": [

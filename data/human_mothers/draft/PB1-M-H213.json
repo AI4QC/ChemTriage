@@ -208,6 +208,18 @@
       "description": "A Porasil standard is available for absolute-intensity calibration of SANS measurements.",
       "source_quote": "Absolute intensity was calibrated using a Porasil standard.",
       "applies_to": null
+    },
+    {
+      "resource_id": "R21",
+      "description": "0.1 M nickel(II) 2-ethyl hexanoate in cyclohexane, 20 mL, for catalyst preparation.",
+      "source_quote": "20 mL of 0.1 M nickel(II) 2-ethyl hexanoate in cyclohexane",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R22",
+      "description": "1 M triethylaluminum in hexanes, 6 mL, for catalyst preparation.",
+      "source_quote": "6 mL of 1 M triethylaluminum in hexanes",
+      "applies_to": null
     }
   ],
   "constraints": [

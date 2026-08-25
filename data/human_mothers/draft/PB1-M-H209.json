@@ -143,6 +143,36 @@
       "description": "Proper needle and syringe techniques for handling LiCH2SiMe3 solutions.",
       "source_quote": "LiCH2SiMe3 solutions are pyrophoric and corrosive and must be handled by using proper needle and syringe techniques.",
       "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "Solid TbCl3, 168.8 mg, 0.636 mmol, 1 equivalent.",
+      "source_quote": "solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R17",
+      "description": "KNHAr*, 681.5 mg, 1.272 mmol, 2 equivalents.",
+      "source_quote": "KNHAr* (681.5 mg, 1.272 mmol, 2 equiv)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R18",
+      "description": "Et2O, 15 mL, used to prepare the precooled KNHAr* suspension.",
+      "source_quote": "a stirring, precooled (−78 °C) suspension of KNHAr* (681.5 mg, 1.272 mmol, 2 equiv) in 15 mL of Et2O",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R19",
+      "description": "Crystalline solids of compound 1, 430.3 mg, 0.3622 mmol, 1 equivalent.",
+      "source_quote": "crystalline solids of 1 (430.3 mg, 0.3622 mmol, 1 equiv)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R20",
+      "description": "KC8, 97.9 mg, 0.724 mmol, 2 equivalents.",
+      "source_quote": "KC8 (97.9 mg, 0.724 mmol, 2 equiv)",
+      "applies_to": null
     }
   ],
   "constraints": [

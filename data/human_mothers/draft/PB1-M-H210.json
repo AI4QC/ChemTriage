@@ -227,6 +227,18 @@
         "temperature": "37 °C",
         "image_time": "8 h"
       }
+    },
+    {
+      "resource_id": "R18",
+      "description": "Cryoprotectant solution (LBv2 medium supplemented with 10% trehalose and 1.5% polyvinylpyrrolidone), 150 mL, used to resuspend the collected biosensors.",
+      "source_quote": "resuspended in 150 mL of cryoprotectant solution (LBv2 medium supplemented with 10% trehalose and 1.5% polyvinylpyrrolidone)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R19",
+      "description": "Five-milliliter vial used to hold each 1 mL aliquot of the biosensor suspension.",
+      "source_quote": "Each 1 mL aliquot was transferred into a 5 mL vial",
+      "applies_to": null
     }
   ],
   "constraints": [

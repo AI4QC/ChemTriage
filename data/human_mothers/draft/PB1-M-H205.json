@@ -134,6 +134,42 @@
       "description": "Benzene and a saturated solution of NaHCO3 are available for aliquot dilution and washing before GC–FID analysis.",
       "source_quote": "an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis.",
       "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "Rhodium precatalyst stock solution in anisole, 1 mL.",
+      "source_quote": "1 mL of stock solution",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "HOPiv, 169 mg, 1.65 mmol, 240 equivalents per Rh atom.",
+      "source_quote": "HOPiv (169 mg, 1.65 mmol, 240 equiv per Rh atom)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "HMB, 2.24 mg, 13.8 μmol, 2 equivalents per Rh atom.",
+      "source_quote": "HMB (2.24 mg, 13.8 μmol, 2 equiv per Rh atom)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "Cu(OPiv)2, 220 mg, 828 μmol.",
+      "source_quote": "Cu(OPiv)2 (220 mg, 828 μmol, 120 equiv per Rh atom)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "Anisole, 6.5 mL.",
+      "source_quote": "6.5 mL of anisole",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R17",
+      "description": "Ethanol, 7.5 mL.",
+      "source_quote": "7.5 mL of ethanol",
+      "applies_to": null
     }
   ],
   "constraints": [

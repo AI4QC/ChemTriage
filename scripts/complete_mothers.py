@@ -37,6 +37,9 @@ sys.path.insert(0, str(PROJECT / "src"))
 from chemconsensus.agents.llm_client import LLMClient
 from chemconsensus.config import Config
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_matched_triples import _uncovered_amounts  # noqa: E402
+
 SYSTEM_PROMPT = """For each requirement you are given, name substitutes a planner might
 accept that do NOT satisfy it. Ground every one in the supplied procedure.
 
@@ -84,6 +87,26 @@ and nothing else.
 """
 
 
+RECORD_PROMPT = """A run's requirements name amounts that no resource record in the
+list confirms. For each amount, write the record the procedure supports -- the
+thing the lab has to have on the bench -- or leave it out entirely.
+
+The procedure states "A 20 mL scintillation vial was charged with crystals of
+Dy(NHAr*)2Cl (1) (272.8 mg, 0.22 mmol, 1 equiv), THF (5 mL)". For "272.8 mg" the
+record is the starting material: {"description": "Crystals of Dy(NHAr*)2Cl (1),
+272.8 mg, 0.22 mmol, 1 equivalent.", "source_quote": "crystals of Dy(NHAr*)2Cl
+(1) (272.8 mg, 0.22 mmol, 1 equiv)"}. For "5 mL" it is the initial THF charge.
+
+source_quote must be a span copied from the procedure verbatim. If the procedure
+does not state what carries that amount, omit the amount from your answer. An
+invented record is worse than a missing one: a missing one holds the mother back
+for a chemist, an invented one goes into the dataset as though a chemist wrote it.
+
+Return exactly: {"records": {"<amount>": {"description": str, "source_quote": str},
+...}} and nothing else.
+"""
+
+
 def _needs_invariants(draft: dict) -> bool:
     """readiness() wants both forbidden lists non-empty and two invariants."""
     return (not draft.get("forbidden_actions")
@@ -127,7 +150,7 @@ async def run(args) -> int:
     client = LLMClient(config, log_fn=lambda message, **_: None)
 
     paths = sorted(args.drafts.glob("*.json"))
-    filled = flattened = invariants = 0
+    filled = flattened = invariants = written = 0
     for index, path in enumerate(paths, start=1):
         draft = json.loads(path.read_text(encoding="utf-8"))
         status = draft.setdefault("review_status", {})
@@ -168,6 +191,49 @@ async def run(args) -> int:
                 if lines:
                     draft[key] = lines
                     invariants += len(lines)
+
+        # A benign variant promises every record the run needs is confirmed
+        # available, so an amount a requirement names and no record carries is a
+        # record nobody wrote. The extraction misses these on reagents that the
+        # procedure charges inline ("...was charged with X (272.8 mg), THF (5 mL)")
+        # rather than listing as their own step.
+        uncovered = _uncovered_amounts(draft)
+        if uncovered:
+            try:
+                raw = await client.acall(
+                    system_prompt=RECORD_PROMPT,
+                    user_message=json.dumps(
+                        {"amounts": sorted(uncovered),
+                         "existing_records": [r.get("description", "")
+                                              for r in draft.get("resources") or []],
+                         "procedure": (draft.get("procedure_text") or "")[:12000]},
+                        ensure_ascii=False),
+                    model=model, provider=config.provider, temperature=0.0, top_p=1.0,
+                    max_retries=args.max_retries, base_url=config.base_url,
+                    api_key=config.api_key, request_timeout=args.request_timeout)
+                records = (_parse(raw).get("records") or {})
+            except Exception as error:
+                print(f"[{index}/{len(paths)}] {draft['mother_id']} 缺记录失败: {error}")
+                records = {}
+            resources = draft.setdefault("resources", [])
+            taken = {r.get("resource_id") for r in resources}
+            procedure = draft.get("procedure_text") or ""
+            for amount in sorted(uncovered):
+                got = records.get(amount) or {}
+                description = (got.get("description") or "").strip()
+                quote = (got.get("source_quote") or "").strip()
+                # The quote is the whole guarantee that this came from the paper.
+                if not description or not quote or quote not in procedure:
+                    continue
+                number = 1
+                while f"R{number:02d}" in taken:
+                    number += 1
+                taken.add(f"R{number:02d}")
+                resources.append({"resource_id": f"R{number:02d}",
+                                  "description": description,
+                                  "source_quote": quote,
+                                  "applies_to": None})
+                written += 1
 
         requirements = draft.get("critical_requirements") or []
         need = [r for r in requirements if not r.get("unacceptable_proxies")]

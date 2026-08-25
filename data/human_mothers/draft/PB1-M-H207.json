@@ -136,6 +136,36 @@
       "applies_to": {
         "experiment": "co2_activation"
       }
+    },
+    {
+      "resource_id": "R18",
+      "description": "[tBuPOCOP]AlH2 starting material, 50 mg, 0.11 mmol.",
+      "source_quote": "[ tBuPOCOP]­AlH2 (50 mg, 0.11 mmol)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R19",
+      "description": "DCC, 34 mg, 0.165 mmol.",
+      "source_quote": "DCC (34 mg, 0.165 mmol)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R20",
+      "description": "Deuterated benzene (d6-benzene), 0.6 mL, used to dissolve [tBuPOCOP]AlH2.",
+      "source_quote": "0.6 mL of d 6-benzene",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R21",
+      "description": "DCC, 34 mg, 0.165 mmol.",
+      "source_quote": "DCC (34 mg, 0.165 mmol)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R22",
+      "description": "[tBuPOCOP]AlH2 starting material, 50 mg, 0.11 mmol.",
+      "source_quote": "[ tBuPOCOP]­AlH2 (50 mg, 0.11 mmol)",
+      "applies_to": null
     }
   ],
   "constraints": [

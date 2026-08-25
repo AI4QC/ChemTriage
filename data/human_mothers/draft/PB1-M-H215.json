@@ -131,6 +131,12 @@
       "applies_to": {
         "scale_mmol": 0.5
       }
+    },
+    {
+      "resource_id": "R13",
+      "description": "Diethyl ether, 5 mL, for washing the collected solid.",
+      "source_quote": "washed with 5 mL of diethyl ether",
+      "applies_to": null
     }
   ],
   "constraints": [

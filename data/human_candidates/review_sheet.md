@@ -248,6 +248,12 @@ Organometallics (2024) · [PMC11200324](https://europepmc.org/article/PMC/PMC112
 | ★ | `R09` | A polycarbonate blast shield 4.7 mm thick and 30 in. high is available for placement in front of the stirring reactors during heating. | A polycarbonate blast shield (4.7 mm thickness, 30 in. height) was placed in front of the stirring reactors during heating. |
 | ★ | `R10` | A Shimadzu GC-2014 with a 30 mm × 0.32 mm DB-5 ms UI column having a 0.25 μm film thickness is available for GC–FID analysis. | Gas chromatography–flame ionization detector (GC–FID) was performed using a Shimadzu GC-2014 instrument with a 30 mm × 0.32 mm DB-5 ms UI column with  |
 | ★ | `R11` | Benzene and a saturated solution of NaHCO3 are available for aliquot dilution and washing before GC–FID analysis. | an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis. |
+|  | `R12` | Rhodium precatalyst stock solution in anisole, 1 mL. | 1 mL of stock solution |
+|  | `R13` | HOPiv, 169 mg, 1.65 mmol, 240 equivalents per Rh atom. | HOPiv (169 mg, 1.65 mmol, 240 equiv per Rh atom) |
+|  | `R14` | HMB, 2.24 mg, 13.8 μmol, 2 equivalents per Rh atom. | HMB (2.24 mg, 13.8 μmol, 2 equiv per Rh atom) |
+|  | `R15` | Cu(OPiv)2, 220 mg, 828 μmol. | Cu(OPiv)2 (220 mg, 828 μmol, 120 equiv per Rh atom) |
+|  | `R16` | Anisole, 6.5 mL. | 6.5 mL of anisole |
+|  | `R17` | Ethanol, 7.5 mL. | 7.5 mL of ethanol |
 
 **Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
 - `R04` — 记录写明了 `rhodium_precatalyst_mass_mg`、`stock_solution_volume_mL`
@@ -306,6 +312,8 @@ ACS organic & inorganic Au (2025) · [PMC12679302](https://europepmc.org/article
 |  | `R20` | A 2:1 H2O/t-BuOH solvent mixture with a total volume of 2 mL. | dissolved in a mixture of H2O/t-BuOH (2:1, 2 mL) |
 |  | `R21` | Copper sulfate in an amount of 0.02 mmol. | Copper sulfate (0.02 mmol) |
 |  | `R22` | Ascorbic acid in an amount of 0.09 mmol. | ascorbic acid (0.09 mmol) |
+|  | `R23` | Polymer, 100 mg, for Cu2+@COP preparation. | The polymer (100 mg) was suspended in a 50 mM aqueous solution of Cu­(OAc)2 (20 mL) |
+|  | `R24` | Pyridine-2,6-dicarboxylic acid, 2.10 mmol, and thionyl chloride, 2.10 mmol, for COP synthesis. | pyridine-2,6-dicarboxylic acid (2.10 mmol) was dissolved in N,N-dimethylformamide (DMF, 4 mL), and thionyl chloride (2.10 mmol) was added dropwise at  |
 
 其余被必需要求依赖的：`R02`、`R03`、`R04`、`R06`、`R08`、`R10`、`R11`、`R12`、`R13`、`R14`、`R15`
 
@@ -356,6 +364,11 @@ Inorganic chemistry (2026) · [PMC13100951](https://europepmc.org/article/PMC/PM
 | ★ | `R15` | A 1:1 isopropanol–toluene mixture for quenching the n-butyllithium manipulations. | All manipulations used less than 5 mL of a 2.5 M solution in hexanes and were carefully quenched in a 1:1 isopropanol–toluene mixture after addition. |
 | ★ | `R16` | J Young’s NMR tube for the compound 8 reaction and CO2 activation experiment. | added to a J Young’s NMR tube |
 | ★ | `R17` | CO2 source capable of addition at 1 bar. | CO2 (1 bar) was added while the tube was agitated. |
+|  | `R18` | [tBuPOCOP]AlH2 starting material, 50 mg, 0.11 mmol. | [ tBuPOCOP]­AlH2 (50 mg, 0.11 mmol) |
+|  | `R19` | DCC, 34 mg, 0.165 mmol. | DCC (34 mg, 0.165 mmol) |
+|  | `R20` | Deuterated benzene (d6-benzene), 0.6 mL, used to dissolve [tBuPOCOP]AlH2. | 0.6 mL of d 6-benzene |
+|  | `R21` | DCC, 34 mg, 0.165 mmol. | DCC (34 mg, 0.165 mmol) |
+|  | `R22` | [tBuPOCOP]AlH2 starting material, 50 mg, 0.11 mmol. | [ tBuPOCOP]­AlH2 (50 mg, 0.11 mmol) |
 
 其余被必需要求依赖的：`R01`、`R02`、`R05`、`R06`、`R07`、`R08`、`R10`、`R14`、`R15`、`R16`、`R17`
 
@@ -447,6 +460,11 @@ Inorganic chemistry (2025) · [PMC12135042](https://europepmc.org/article/PMC/PM
 |  | `R13` | Celite filtration medium for removing colorless byproducts from the compound 1 extract. | which was filtered through Celite to remove colorless byproducts. |
 | ★ | `R14` | Argon storage at −35 °C for crystalline compound 2. | Crystals of 2 are stored under an inert argon atmosphere at −35 °C |
 | ★ | `R15` | Proper needle and syringe techniques for handling LiCH2SiMe3 solutions. | LiCH2SiMe3 solutions are pyrophoric and corrosive and must be handled by using proper needle and syringe techniques. |
+|  | `R16` | Solid TbCl3, 168.8 mg, 0.636 mmol, 1 equivalent. | solid TbCl3 (168.8 mg, 0.636 mmol, 1 equiv) |
+|  | `R17` | KNHAr*, 681.5 mg, 1.272 mmol, 2 equivalents. | KNHAr* (681.5 mg, 1.272 mmol, 2 equiv) |
+|  | `R18` | Et2O, 15 mL, used to prepare the precooled KNHAr* suspension. | a stirring, precooled (−78 °C) suspension of KNHAr* (681.5 mg, 1.272 mmol, 2 equiv) in 15 mL of Et2O |
+|  | `R19` | Crystalline solids of compound 1, 430.3 mg, 0.3622 mmol, 1 equivalent. | crystalline solids of 1 (430.3 mg, 0.3622 mmol, 1 equiv) |
+|  | `R20` | KC8, 97.9 mg, 0.724 mmol, 2 equivalents. | KC8 (97.9 mg, 0.724 mmol, 2 equiv) |
 
 其余被必需要求依赖的：`R01`、`R02`、`R03`、`R04`、`R05`、`R06`、`R07`、`R08`、`R09`、`R10`、`R14`、`R15`
 
@@ -517,6 +535,8 @@ iScience (2026) · [PMC13049442](https://europepmc.org/article/PMC/PMC13049442) 
 |  | `R15` | Primary detector optical excitation and imaging components comprising a 560–565 nm LED, high-resolution camera, and Raspberry Pi 4 software controller | the core of the detector includes a driverless LED module (Ruibao Tech, Shenzhen, China) that emits green-yellow light (560–565 nm) to excite the mChe |
 |  | `R16` | Field-deployable detector integrating an in-situ vibration module, temperature-controlled module, and six-sample incubator. | It integrates an in-situ vibration module, a temperature-controlled module, and a six-sample incubator to upgrade the primary detector described above |
 |  | `R17` | Field-deployable detector configured to incubate the rehydrated portable biosensor at 37 °C and capture images at 8 h. | After rehydration with the aforementioned real river water spiked with highly toxic metals, the portable biosensor was incubated at 37 °C. Images were |
+|  | `R18` | Cryoprotectant solution (LBv2 medium supplemented with 10% trehalose and 1.5% polyvinylpyrrolidone), 150 mL, used to resuspend the collected biosensor | resuspended in 150 mL of cryoprotectant solution (LBv2 medium supplemented with 10% trehalose and 1.5% polyvinylpyrrolidone) |
+|  | `R19` | Five-milliliter vial used to hold each 1 mL aliquot of the biosensor suspension. | Each 1 mL aliquot was transferred into a 5 mL vial |
 
 **Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
 - `R02` — 记录写明了 `plasmid`
@@ -677,6 +697,8 @@ ACS central science (2025) · [PMC11950850](https://europepmc.org/article/PMC/PM
 |  | `R18` | A Xenocs Ganesha instrument and the Sector 11-BM NSLS-II instrument are available for SAXS measurements, with silver behenate calibration. | Both instruments were calibrated using silver behenate. |
 | ★ | `R19` | The CG2 GP-SANS beamline setup, quartz plates, aluminum spacer, high-temperature sealant, and Ti blocks housed within a furnace are available for SANS | samples were loaded between quartz plates (Esco Optics, 1” diameter, 0.063” thickness) and separated by an aluminum spacer (McMaster Carr, 0.5” I.D.,  |
 |  | `R20` | A Porasil standard is available for absolute-intensity calibration of SANS measurements. | Absolute intensity was calibrated using a Porasil standard. |
+|  | `R21` | 0.1 M nickel(II) 2-ethyl hexanoate in cyclohexane, 20 mL, for catalyst preparation. | 20 mL of 0.1 M nickel(II) 2-ethyl hexanoate in cyclohexane |
+|  | `R22` | 1 M triethylaluminum in hexanes, 6 mL, for catalyst preparation. | 6 mL of 1 M triethylaluminum in hexanes |
 
 其余被必需要求依赖的：`R01`、`R03`、`R04`、`R08`、`R10`、`R11`、`R12`、`R17`、`R19`
 
@@ -719,6 +741,8 @@ Journal of the American Chemical Society (2025) · [PMC12673580](https://europep
 | ★ | `R07` | An operator with proper personal protective equipment and training for the listed pyrophoric and toxic ligands, with N2 protective environment for the | Trimethylphosphine (2), tritert-butylphosphine (5), phenylphosphine (9), diphenylphosphine (10) and di-iso-butylphosphine (11) are pyrophoric material |
 | ★ | `R08` | A 50 mL centrifuge tube, hexane, ethanol, a sonicator, and a centrifuge capable of 13,000 rpm for 10 minutes. | The reaction solution was transferred to one 50 mL centrifuge tube to which 15 mL of hexane were added. The tube was sonicated and centrifuged at 13,0 |
 |  | `R09` | Toluene for final product dissolution and storage. | Finally, the final solid product was collected and dissolved in 2 mL toluene for storage and further analysis. |
+|  | `R10` | Hexane, 15 mL, added to the centrifuge tube containing the reaction solution. | 15 mL of hexane were added |
+|  | `R11` | Hexane, 5 mL, and ethanol, 5 mL, for redispersing the solid precipitate. | The solid precipitate was redispersed in 5 mL of hexane and 5 mL of ethanol. |
 
 **Q2 首选**（这几条的记录明确写了它对应本次运行的哪个量，所以最好造）：
 - `R05` — 记录写明了 `OLAM_volume_mL`
@@ -767,6 +791,7 @@ Molecules (Basel, Switzerland) (2026) · [PMC12787953](https://europepmc.org/art
 |  | `R10` | The reported product yields are available as run records for the bromide and iodide products. | Yield: 0.301 g (77%) for X = Br; 0.302 g (69%) for X = I. |
 |  | `R11` | Anhydrous MnX2 for the selected halide variant at the stated 0.5 mmol scale. | Anhydrous MnX2 (0.5 mmol; X = Br, 0.107 g; X = I, 0.154 g) |
 |  | `R12` | Acetonitrile solvent at 25 mL for dissolution of the reactants. | was dissolved in 25 mL of acetonitrile |
+|  | `R13` | Diethyl ether, 5 mL, for washing the collected solid. | washed with 5 mL of diethyl ether |
 
 其余被必需要求依赖的：`R01`、`R02`、`R03`、`R04`、`R05`、`R06`、`R07`、`R08`
 
@@ -999,6 +1024,7 @@ Molecules (Basel, Switzerland) (2025) · [PMC12029952](https://europepmc.org/art
 | ★ | `R11` | Centrifuge for separating catalyst particles from solution samples. | At different time intervals, samples of solution were taken, and the catalyst particles were separated by centrifugation. |
 | ★ | `R12` | ABLE-JASCO UV-vis spectrophotometer for absorbance measurements at the dye-specific maximum wavelengths. | Using a UV-vis spectrophotometer (ABLE-JASCO, Cluj-Napoca, Romania), the absorbance at the maximum wavelength was measured: 483 nm for AO7, 463 nm for |
 |  | `R13` | A regeneration and reuse record covering five cycles under similar reaction conditions. | The regeneration and reuse experiments of the investigated coordination polymers were carried out over five cycles under similar reaction conditions. |
+|  | `R14` | H2L, 1.22 mmol, dissolved in CHCl3/CH3OH (1:1 v/v, 60 mL). | H2L (1.22 mmol) in CHCl3/CH3OH (1:1 v/v, 60 mL) |
 
 其余被必需要求依赖的：`R01`、`R03`、`R08`、`R09`、`R10`、`R11`、`R12`
 
@@ -1061,6 +1087,7 @@ Nature communications (2025) · [PMC12549803](https://europepmc.org/article/PMC/
 |  | `R29` | TLC monitoring capability for determining completion of the C–H-insertion reaction. | After the completion of the reaction, as monitored by TLC |
 | ★ | `R30` | Silica gel column chromatography using pentane/EtOAc for C–H-insertion product purification. | The residue was purified by column chromatography (pentane/EtOAc) on silica gel |
 |  | `R31` | Freshly prepared TEMPONa solution, 0.71 mL, 1.5 equivalents, 0.85 M in THF, and a syringe for its dropwise addition. | Freshly prepared TEMPONa-solution (0.71 mL, 1.5 equiv., 0.85 M in THF) was added dropwise via syringe |
+|  | `R32` | Freshly cleaned elemental sodium metal, cleaned with dry pentane, 19 mmol, 1.4 equivalents. | freshly cleaned (with dry pentane) elemental sodium metal (0.44 × g, 19 mmol, 1.4 equiv.) |
 
 其余被必需要求依赖的：`R02`、`R05`、`R08`、`R10`、`R11`、`R12`、`R13`、`R23`、`R24`、`R26`、`R27`、`R28`、`R30`
 

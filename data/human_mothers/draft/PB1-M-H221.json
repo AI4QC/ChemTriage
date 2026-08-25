@@ -274,6 +274,12 @@
       "applies_to": {
         "azidation_TEMPONa_solution_mL": 0.71
       }
+    },
+    {
+      "resource_id": "R32",
+      "description": "Freshly cleaned elemental sodium metal, cleaned with dry pentane, 19 mmol, 1.4 equivalents.",
+      "source_quote": "freshly cleaned (with dry pentane) elemental sodium metal (0.44 × g, 19 mmol, 1.4 equiv.)",
+      "applies_to": null
     }
   ],
   "constraints": [

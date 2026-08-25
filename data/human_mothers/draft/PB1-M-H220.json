@@ -190,6 +190,12 @@
       "applies_to": {
         "cycle_count": 5
       }
+    },
+    {
+      "resource_id": "R14",
+      "description": "H2L, 1.22 mmol, dissolved in CHCl3/CH3OH (1:1 v/v, 60 mL).",
+      "source_quote": "H2L (1.22 mmol) in CHCl3/CH3OH (1:1 v/v, 60 mL)",
+      "applies_to": null
     }
   ],
   "constraints": [
