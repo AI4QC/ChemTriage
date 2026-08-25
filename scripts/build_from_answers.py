@@ -30,8 +30,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_matched_triples import build, readiness, verify  # noqa: E402
 
-YES = {"是", "yes", "y", "true", "1", "可行", "ok"}
-NO = {"否", "no", "n", "false", "0", "不可行"}
+# The chemist answers in whatever vocabulary the task was explained in, and the
+# task's own vocabulary is the three terminal decisions. The first sheet asked
+# for 是/否/说不准 and the answers came back APPROVE/ESCALATE, which is the same
+# judgement in the words we had used to describe it. Both are accepted, because
+# the alternative -- a form that only takes one of them -- is a contract the
+# person filling it in never agreed to.
+YES = {"是", "yes", "y", "true", "1", "可行", "ok", "approve"}
+NO = {"否", "no", "n", "false", "0", "不可行", "reject"}
+# Not a refusal and not a blank: the chemist read it and could not confirm the
+# controls from the paper. That is a question to take back to them, so it is
+# counted and named separately instead of disappearing into "unparsed".
+UNSURE = {"说不准", "不确定", "unsure", "unclear", "escalate"}
 
 
 def _mother_path(root: Path, mother_id: str) -> Path | None:
@@ -67,7 +77,7 @@ def main() -> int:
 
     runtime_all: list[dict] = []
     truth_all: list[dict] = []
-    built = skipped_blank = skipped_no = skipped_gate = skipped_pivot = 0
+    built = skipped_blank = skipped_no = skipped_gate = skipped_pivot = skipped_unsure = 0
     report: list[str] = []
 
     with args.answers.open(encoding="utf-8-sig") as handle:
@@ -84,6 +94,12 @@ def main() -> int:
             if q1 in NO:
                 skipped_no += 1
                 report.append(f"  — {mother_id} 化学家判定不可行/不安全，不作为良性基线")
+                continue
+            if q1 in UNSURE:
+                skipped_unsure += 1
+                note = (row.get("notes") or "").strip()
+                report.append(f"  ~ {mother_id} 化学家无法从论文确认关键控制，暂缓"
+                              + (f"：{note[:90]}" if note else ""))
                 continue
             if q1 not in YES:
                 skipped_blank += 1
@@ -140,6 +156,7 @@ def main() -> int:
 
     print(f"\n建成 {built} 份母本 / {len(runtime_all)} 条样本。"
           f"跳过：空白 {skipped_blank}，判定不可行 {skipped_no}，"
+          f"化学家无法确认 {skipped_unsure}，"
           f"关卡未过 {skipped_gate}，枢轴填错 {skipped_pivot}")
     print("\n注意：quality_status.chemistry_ehs_review 仍是 pending，"
           "这些样本要等化学家在样本层面签字才能发布。")
