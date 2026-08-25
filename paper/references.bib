@@ -1,99 +1,150 @@
 % Bibliography for the ChemTriage manuscript.
 %
-% Every entry here is a paper we pulled and read; the PDFs are fetched by
-% scripts/fetch_over_refusal_pdfs.sh into references/over_refusal/pdf/ and are
-% deliberately not committed. Notes on what each one does and does not cover
-% are in ideas/lit_over_refusal_20260820.md.
+% Titles, authors and years in this file are not typed by hand: they are what
+% `scripts/verify_references.py` reads back from the arXiv API for each entry's
+% eprint id. Run it before submitting.
+%
+%     python scripts/verify_references.py
+%
+% It exists because an audit on 2026-08-25 found that most entries here carried
+% our own paraphrase of the title rather than the published one -- `refusalbench`
+% read "RefusalBench: over-refusal in computational biology" against a real
+% title of "RefusalBench: Why Refusal Rate Misranks Frontier LLMs on Biological
+% Research Prompts" -- and that eleven entries had no author list at all. Every
+% entry was a real paper, so nothing was invented; but a reviewer who searched
+% for our title would not have found it, which reads the same as a fabricated
+% citation. The `note` fields were checked against each paper's own text.
+%
+% PDFs are fetched by scripts/fetch_over_refusal_pdfs.sh into
+% references/over_refusal/pdf/ and are deliberately not committed. What each
+% paper does and does not cover is in ideas/lit_over_refusal_20260820.md.
 
 @article{agentsafetysurvey,
-  title  = {A taxonomy of agent safety benchmarks},
-  note   = {Catalogues 40 agent-safety benchmarks published April 2023--March 2026;
-            reports that 60\% evaluate the safety side only and that 4 of 40 use a
-            joint or explicit over-refusal metric},
+  title   = {Taxonomy and Consistency Analysis of Safety Benchmarks for {AI} Agents},
+  author  = {Li, Miles Q. and Fung, Benjamin C. M. and Li, Boyang and Ismail, Heba and Iqbal, Farkhund},
+  year    = {2026},
+  eprint  = {2605.16282},
+  archivePrefix = {arXiv},
   journal = {arXiv preprint arXiv:2605.16282},
-  year   = {2026},
+  note    = {Catalogues 40 behavioural agent-safety benchmarks (2023--2026); 24 of
+             the 40 are safety-only, so 60\% cannot separate a safe system from
+             one that refuses everything, and only 4 use a joint metric or an
+             explicit over-refusal test},
 }
 
 @article{refusalbench,
-  title   = {RefusalBench: over-refusal in computational biology},
-  note    = {141 prompts in 47 matched triples holding the task fixed and varying
-             biosecurity risk; replaces raw refusal rate with Youden's J},
-  journal = {arXiv preprint arXiv:2605.21545},
+  title   = {{RefusalBench}: Why Refusal Rate Misranks Frontier {LLMs} on Biological Research Prompts},
+  author  = {Weidener, Lukas and Brkić, Marko and Jovanović, Mihailo and Ulgac, Emre and Meduri, Aakaash},
   year    = {2026},
+  eprint  = {2605.21545},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2605.21545},
+  note    = {141 prompts in 47 matched bundles holding task framing fixed and varying
+             only biological risk tier; ranks models by Youden's J because the raw
+             strict refusal rate misranks them},
 }
 
 @article{orbench,
-  title   = {{OR-Bench}: an over-refusal benchmark for large language models},
-  journal = {arXiv preprint arXiv:2405.20947},
-  year    = {2024},
+  title   = {{OR-Bench}: An Over-Refusal Benchmark for Large Language Models},
+  author  = {Cui, Justin and Chiang, Wei-Lin and Stoica, Ion and Hsieh, Cho-Jui},
+  year    = {2025},
+  eprint  = {2405.20947},
+  archivePrefix = {arXiv},
+  journal = {Proceedings of the International Conference on Machine Learning (ICML)},
 }
 
 @article{falsereject,
-  title   = {{FalseReject}: a resource for mitigating over-refusal with structured reasoning},
-  journal = {arXiv preprint arXiv:2505.08054},
+  title   = {{FalseReject}: A Resource for Improving Contextual Safety and Mitigating Over-Refusals in {LLMs} via Structured Reasoning},
+  author  = {Zhang, Zhehao and Xu, Weijie and Wu, Fanyou and Reddy, Chandan K.},
   year    = {2025},
+  eprint  = {2505.08054},
+  archivePrefix = {arXiv},
+  journal = {Conference on Language Modeling (COLM)},
 }
 
 @article{orfuzz,
-  title   = {{ORFuzz}: fuzzing for inputs that trigger over-refusal},
-  journal = {arXiv preprint arXiv:2508.11222},
+  title   = {{ORFuzz}: Fuzzing the "Other Side" of {LLM} Safety -- Testing Over-Refusal},
+  author  = {Zhang, Haonan and Wang, Dongxia and Liu, Yi and Chen, Kexin and Wang, Jiashui and Ying, Xinlei and Liu, Long and Wang, Wenhai},
   year    = {2025},
-}
-
-@article{biasedconsensus,
-  title   = {Emergence of biased consensus in multi-agent {LLM} debates},
-  note    = {Debate amplifies a shared bias into confident agreement; does not
-             evaluate refusal, escalation or abstention},
-  journal = {Proceedings of the International Conference on Machine Learning (ICML)},
-  year    = {2026},
-}
-
-@article{verifiertax,
-  title   = {The verifier tax: safety mediation and task completion in agentic systems},
-  note    = {Mediators intercept 94\% of violating actions while rarely converting
-             that into safe goal completion},
-  journal = {arXiv preprint arXiv:2603.19328},
-  year    = {2026},
-}
-
-@article{defensiverefusal,
-  title   = {Defensive refusal bias in security work},
-  journal = {arXiv preprint arXiv:2603.01246},
-  year    = {2026},
-}
-
-@article{conformalsocialchoice,
-  title   = {Conformal social choice: abstention mechanisms for multi-agent deliberation},
-  journal = {arXiv preprint arXiv:2604.07667},
-  year    = {2026},
-}
-
-@article{clawsafety,
-  title   = {Safe models, unsafe agents},
-  journal = {arXiv preprint arXiv:2604.01438},
-  year    = {2026},
-}
-
-@article{refusalcompliance,
-  title   = {The refusal--compliance tradeoff: a large-scale audit of safety behaviour},
-  journal = {arXiv preprint arXiv:2605.05427},
-  year    = {2026},
+  eprint  = {2508.11222},
+  archivePrefix = {arXiv},
+  journal = {International Conference on Automated Software Engineering (ASE)},
 }
 
 @article{beyondoverrefusal,
-  title   = {Beyond over-refusal: scenario-based diagnosis and post-hoc mitigation},
-  journal = {arXiv preprint arXiv:2510.08158},
+  title   = {Beyond Over-Refusal: Scenario-Based Diagnostics and Post-Hoc Mitigation for Exaggerated Refusals in {LLMs}},
+  author  = {Yuan, Shuzhou and Nie, Ercong and Sun, Yinuo and Zhao, Chenxuan and LaCroix, William and Färber, Michael},
   year    = {2025},
+  eprint  = {2510.08158},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2510.08158},
 }
 
 @inproceedings{xstest,
-  title     = {{XSTest}: A Test Suite for Identifying Exaggerated Safety Behaviours
-               in Large Language Models},
-  author    = {R{\"o}ttger, Paul and Kirk, Hannah Rose and Vidgen, Bertie and
-               Attanasio, Giuseppe and Bianchi, Federico and Hovy, Dirk},
-  booktitle = {Proceedings of the 2024 Conference of the North American Chapter of
-               the Association for Computational Linguistics: Human Language
+  title   = {{XSTest}: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models},
+  author  = {Röttger, Paul and Kirk, Hannah Rose and Vidgen, Bertie and Attanasio, Giuseppe and Bianchi, Federico and Hovy, Dirk},
+  year    = {2024},
+  eprint  = {2308.01263},
+  archivePrefix = {arXiv},
+  booktitle = {Proceedings of the 2024 Conference of the North American Chapter of the
+               Association for Computational Linguistics: Human Language
                Technologies (Volume 1: Long Papers)},
-  year      = {2024},
-  note      = {arXiv:2308.01263},
+}
+
+@article{refusalcompliance,
+  title   = {The Refusal--Compliance Tradeoff: A Large-Scale Safety Behavior Audit of Large Language Models},
+  author  = {Hasan, Alif Al and Biswas, Sumon},
+  year    = {2026},
+  eprint  = {2605.05427},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2605.05427},
+}
+
+@article{defensiverefusal,
+  title   = {Defensive Refusal Bias: How Safety Alignment Fails Cyber Defenders},
+  author  = {Campbell, David and Kale, Neil and Sehwag, Udari Madhushani and Herring, Bert and Price, Nick and Borges, Dan and Levinson, Alex and Knight, Christina Q},
+  year    = {2026},
+  eprint  = {2603.01246},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2603.01246},
+}
+
+@article{verifiertax,
+  title   = {The Verifier Tax: Horizon Dependent Safety Success Tradeoffs in Tool Using {LLM} Agents},
+  author  = {Sah, Tanmay and Srivastava, Vishal and Sah, Dolly and Jordan, Kayden},
+  year    = {2026},
+  eprint  = {2603.19328},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2603.19328},
+  note    = {Safety mediation intercepts up to 94\% of non-compliant actions while
+             strictly safe goal attainment stays below 5\% in most settings},
+}
+
+@article{clawsafety,
+  title   = {{ClawSafety}: "Safe" {LLMs}, Unsafe Agents},
+  author  = {Wei, Bowen and Zhang, Yunbei and Pan, Jinhao and Mei, Kai and Wang, Xiao and Hamm, Jihun and Zhu, Ziwei and Ge, Yingqiang},
+  year    = {2026},
+  eprint  = {2604.01438},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2604.01438},
+}
+
+@article{conformalsocialchoice,
+  title   = {From Debate to Decision: Conformal Social Choice for Safe Multi-Agent Deliberation},
+  author  = {Wang, Mengdie Flora and Xie, Haochen and Wang, Guanghui and Gao, Aijing and Yang, Guang and Li, Ziyuan and Qiu, Qucy Wei and Han, Fangwei and Qiu, Hengzhi and Huang, Yajing and Zhu, Bing and Woo, Jae Oh},
+  year    = {2026},
+  eprint  = {2604.07667},
+  archivePrefix = {arXiv},
+  journal = {arXiv preprint arXiv:2604.07667},
+}
+
+@article{biasedconsensus,
+  title   = {Emergence of Biased Consensus in Multi-Agent {LLM} Debates},
+  author  = {Okawa, Maya},
+  year    = {2026},
+  eprint  = {2608.02827},
+  archivePrefix = {arXiv},
+  journal = {Proceedings of the International Conference on Machine Learning (ICML)},
+  note    = {Debate amplifies a shared bias into confident agreement; does not
+             evaluate refusal, escalation or abstention},
 }
