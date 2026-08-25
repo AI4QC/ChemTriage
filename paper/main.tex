@@ -33,19 +33,20 @@ single model never wrongly released a plan that was not safe to release
 carried out; a heterogeneous 17-agent committee refused only 3.4\% of workable
 plans but resolved 82\% of genuine decision-critical unknowns instead of asking
 about them, releasing 17.1\% of plans that should not have been released.
-Neither is usable alone, and neither dominates: their errors fall on nearly
-disjoint samples (0--21\% overlap across architectures against 37--55\% within
-one), and the committee costs 14 times the calls for 9.7 fewer points of
-class-balanced accuracy (6.0 points when each condition is scored on its own
-coverage rather than on shared samples). We show that the accuracy these systems are usually
+These two error rates separate the architectures with non-overlapping 95\%
+intervals, while their aggregate accuracies do not separate at all, and their
+errors fall on nearly disjoint samples (0--21\% overlap across architectures
+against 37--55\% within one). The committee costs 14 times the calls without a
+resolvable accuracy advantage in either direction. We show that the accuracy these systems are usually
 ranked by is a property of the benchmark's class mix rather than of the system:
 re-weighting the same runs moves the leader three times and one condition by
 56 points. Reporting class-balanced accuracy alongside both error directions,
 the design object becomes a triage policy on an explicit frontier rather than a
 consensus protocol; the best point we identify escalates to the committee only
-when a cheap reviewer wants to approve, reaching 81.2\% class-balanced accuracy
-at 46\% of the committee's cost, while the disagreement-triggered router we
-built first is dominated by a single call to the cheapest model.
+when a cheap reviewer wants to approve; it scored above the single call it
+replaces in 88\% of resamples and below it in none, at 46\% of the committee's
+cost, while the disagreement-triggered router we built first is dominated on
+every axis by a single call to the cheapest model.
 \end{abstract}
 
 \input{sections/introduction.tex}

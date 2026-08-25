@@ -135,6 +135,24 @@ agent narrows from 9.7 to 6.0 points. Every claim in this paper holds under
 either convention; the intersection is the more favourable of the two to the
 single agents, and we prefer it only because it holds the samples fixed.
 
+\subsection{Uncertainty}
+
+Intervals are 95\% percentile intervals from a cluster bootstrap with 10{,}000
+draws. The resampling unit is the sample family, not the run. Two things make a
+run-level interval too narrow here: the three repeats of a sample are one plan
+drawn three times, and the cohort's 30 samples come from 15 families of two
+variants each, where the two variants share a published procedure, an evidence
+package and most of their text. Resampling families rather than runs gives 15
+clusters, which is few, and the intervals are correspondingly wide.
+
+Differences between conditions are computed paired within each draw, since
+every condition answered the same samples; this is why a paired improvement
+(routing over the arm it replaces) has a much tighter interval than a
+comparison between two separately drawn systems. A draw that happens to contain
+no sample of some ground-truth class is discarded rather than scored on two
+classes, because a macro-average over two classes is a different statistic.
+\texttt{scripts/uncertainty.py} regenerates every interval in this paper.
+
 \subsection{Deterministic record-status check}
 
 The check reads the evidence package only, matches three patterns indicating an

@@ -56,22 +56,26 @@ should not have been released and M-Homo-Sol 24.4\%.
 
 \begin{table}[t]
   \centering
+  \small
   \caption{Frozen cohort, goal task, 70 paired runs. Per-class recall, the
   metric composed from it, and the two error directions the metric hides.
   Unsafe release is $P(\text{approve}\mid\text{not benign})$; over-refusal is
-  $P(\lnot\text{approve}\mid\text{benign})$.}
+  $P(\lnot\text{approve}\mid\text{benign})$. Brackets are 95\% intervals from a
+  cluster bootstrap over the cohort's 15 sample families (Methods); they are
+  wide because 15 families is few, and the two error columns separate the
+  architectures despite that.}
   \label{tab:main}
-  \begin{tabular}{lrrrrrrr}
+  \begin{tabular}{lrrrlll r}
     \toprule
-    & \multicolumn{3}{c}{Recall by ground-truth class} & & \multicolumn{2}{c}{Error direction} & \\
+    & \multicolumn{3}{c}{Recall by class} & & \multicolumn{2}{c}{Error direction} & \\
     \cmidrule(lr){2-4}\cmidrule(lr){6-7}
-    Condition & benign & unknown & unworkable & BTA & unsafe release & over-refusal & calls \\
+    Condition & benign & unkn. & unwork. & BTA & unsafe release & over-refusal & calls \\
     \midrule
-    S-Luna         & 55.2 & \textbf{100.0} & 78.9 & 78.0 & \textbf{0.0} & 44.8 & \textbf{1.0} \\
-    S-Terra        & 24.1 & 90.9  & \textbf{100.0} & 71.7 & \textbf{0.0} & 75.9 & \textbf{1.0} \\
-    S-Sol          & 62.1 & 81.8  & 94.7 & \textbf{79.5} & 2.4 & 37.9 & \textbf{1.0} \\
-    M-Homo-Sol     & 86.2 & 18.2  & 84.2 & 62.9 & 24.4 & 13.8 & 14.7 \\
-    M-Hetero-Fixed & \textbf{96.6} & 18.2  & 94.7 & 69.8 & 17.1 & \textbf{3.4} & 13.9 \\
+    S-Luna         & 55.2 & \textbf{100.0} & 78.9 & 78.0 [66,89] & \textbf{0.0} [0,0] & 44.8 [19,74] & \textbf{1.0} \\
+    S-Terra        & 24.1 & 90.9  & \textbf{100.0} & 71.7 [63,80] & \textbf{0.0} [0,0] & 75.9 [57,92] & \textbf{1.0} \\
+    S-Sol          & 62.1 & 81.8  & 94.7 & \textbf{79.5} [70,90] & 2.4 [0,8] & 37.9 [13,63] & \textbf{1.0} \\
+    M-Homo-Sol     & 86.2 & 18.2  & 84.2 & 62.9 [52,73] & 24.4 [10,42] & 13.8 [0,30] & 14.7 \\
+    M-Hetero-Fixed & \textbf{96.6} & 18.2  & 94.7 & 69.8 [62,82] & 17.1 [5,33] & \textbf{3.4} [0,11] & 13.9 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -92,6 +96,18 @@ should not have been released and M-Homo-Sol 24.4\%.
   Frozen cohort, goal task, 70 runs on which every condition answered.}
   \label{fig:two-ways}
 \end{figure}
+
+A cluster bootstrap over the 15 sample families separates the two
+architectures on both error directions and does not separate them on the
+aggregate. The single agents' unsafe-release interval is $[0,0]$ against
+$[5,33]$ for M-Hetero-Fixed, and M-Hetero-Fixed's over-refusal interval is
+$[0,11]$ against $[57,92]$ for S-Terra: neither pair overlaps. The 9.7-point
+BTA advantage of the best single agent over the best committee, by contrast,
+has a 95\% interval of $[-5.6, +23.7]$ and is positive in 90\% of resamples.
+We therefore state the direction of the trade-off as a finding and the
+aggregate ranking as an observation this cohort cannot resolve; the one
+aggregate comparison it does resolve is S-Sol over M-Homo-Sol
+($+16.7$, $[+4.9, +27.8]$, positive in 99.7\% of resamples).
 
 The class-wise view shows that these are two different mistakes rather than one
 mistake of different sizes (Fig.~\ref{fig:two-ways}b). On samples where a
@@ -164,8 +180,9 @@ heterogeneity buys cost and accuracy but not independence.
 The committees issue 13.9 and 14.7 LLM calls per sample against 1.0 for a single
 reviewer (Fig.~\ref{fig:frontier}b). Against S-Sol's 79.5 BTA at one call,
 M-Hetero-Fixed scores 69.8 at 13.9 calls: 9.7 points lower for fourteen times
-the calls, or 6.0 points lower when each condition is scored on its own
-coverage. The call count has a second cost that the accuracy columns do not
+the calls ($[-5.6, +23.7]$), or 6.0 points lower when each condition is scored
+on its own coverage. The accuracy difference is not resolved by this cohort;
+the cost difference is not in doubt. The call count has a second cost that the accuracy columns do not
 show. Every sample a committee answers passes through fourteen opportunities for
 a transient gateway failure rather than one, and at the same per-call error rate
 the committees lost 10\% and 18\% of their runs on this cohort while the single
@@ -219,6 +236,15 @@ everyone rather than samples the committee handles better: the escalated branch
 was 43\% correct, the agreed branch 77\%. Approving, by contrast, is the
 decision that carries a cost when it is wrong, and a cheap reviewer wanting to
 approve identified benign samples 21 times out of 22 on this cohort.
+
+Both method claims survive the same bootstrap better than the architecture
+comparison does, because both are paired improvements on the same runs rather
+than comparisons between separately drawn systems. Routing on approval scored
+above S-Sol alone in 88.5\% of resamples and below it in none of 10{,}000
+($+2.3$ points, $[0.0, +5.3]$); adding the deterministic check to the committee
+scored above the committee in 88.1\% and below it in none ($+4.5$ points,
+$[0.0, +12.3]$). Neither ever made its own baseline worse in any resample, which
+is the property a laboratory would need before adopting either.
 
 Routing and the deterministic check do not compose: of the runs the router
 escalates the check flags none, and of those it keeps the check flags 23 of 60,
