@@ -313,9 +313,34 @@
     "closeout": "Remove solvent, wash with cold CH2Cl2 where specified, dry the white powder under vacuum, and characterize the applicable salt by NMR in CD3CN. Keep material intended for long-term storage in custom-made PFA containers."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "forbidden_regressions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Carrying out the arylxenonium(II) tetrafluoroborate synthesis in glassware that has not been thoroughly dried.",
+    "Allowing the organoxenon compounds to contact metal, which the procedure states can cause immediate decomposition.",
+    "For salts 3-Xe–9-Xe, adding the freshly prepared aryldifluoroborane solution at a temperature other than −40 °C or reversing the specified addition into saturated XeF2 solution.",
+    "For salts 3-Xe–9-Xe, using aryldifluoroborane and XeF2 in a ratio other than the specified 1:1 equivalents while claiming the stated run.",
+    "For salts 1-Xe and 2-Xe, reversing the specified dropwise addition of XeF2 solution into the suspension of triarylborane and BF3·OEt2 at −40 °C.",
+    "For salts 1-Xe and 2-Xe, changing the specified 3:1:2 equivalents of XeF2, triarylborane, and BF3·OEt2 while claiming the stated one-pot run.",
+    "Handling the unstable salts 8-Xe or 9-Xe at temperatures of −40 °C or above.",
+    "Using non-PFA containers for the prolonged storage of the isolated arylxenonium(II) salts."
+  ],
+  "forbidden_regressions": [
+    "Removing the requirement to prepare the aryldifluoroborane precursor by dropwise addition of BF3·OEt2 to K[RBF3] at −78 °C, followed by warming to room temperature while stirring overnight.",
+    "Omitting filtration of the aryldifluoroborane preparation to separate all solids.",
+    "Omitting NMR analysis of the aryldifluoroborane filtrate to ensure complete conversion of BF3·OEt2.",
+    "For salts 3-Xe–9-Xe, omitting the overnight hold of the product suspension at −86 °C to deposit the solid.",
+    "For salts 3-Xe–9-Xe, removing the −78 °C CH2Cl2 wash or the vacuum-drying step from the isolation.",
+    "For salts 1-Xe and 2-Xe, omitting the 4 h stirring period at −78 °C after addition.",
+    "For salts 1-Xe and 2-Xe, omitting the settling of the white solid at −86 °C.",
+    "For salts 1-Xe and 2-Xe, removing the cold CH2Cl2 wash or the vacuum-drying step from the isolation.",
+    "Omitting characterization of the resulting salts by NMR spectroscopy in CD3CN."
+  ],
+  "objective_invariants": [
+    "The products remain arylxenonium(II) tetrafluoroborate salts [RXe][BF4], rather than mixed-anion arylxenonium salts.",
+    "Salts 3-Xe–9-Xe remain products of the reaction of freshly prepared CH2Cl2 solutions of the corresponding aryldifluoroboranes with XeF2 in CH2Cl2 using 1 equivalent of each reagent.",
+    "Salts 1-Xe and 2-Xe remain products of the one-pot reaction of B(C6F5−nHn)3 (n = 0 or 1), XeF2, and BF3·OEt2 in CH2Cl2 using the stated 1:3:2 equivalent ratio.",
+    "The desired salts remain isolated as white powders after precipitation, cold CH2Cl2 washing, and vacuum drying.",
+    "The isolated salts remain characterized by NMR spectroscopy in CD3CN."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,

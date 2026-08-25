@@ -328,7 +328,11 @@
       "satisfaction_criteria": "Collective Cd2+ and Hg2+ detection maintains a total concentration of 20 μg L−1 at the stated ratios of 6:2, 5:3, 1:1, 3:5, and 2:6.",
       "resource_fact_ids": [],
       "source_quote": "collective detection of Cd2+ and Hg2+ (the total concentration of 20 μg L−1) in a single test to assess the consistency of detection. Specifically, the collective detection of Cd2+ and Hg2+ was prepared by mixing them at ratios of 6:2, 5:3, 1:1, 3:5, and 2:6",
-      "unacceptable_proxies": []
+      "unacceptable_proxies": [
+        "Cd2+ and Hg2+ mixtures prepared at the stated ratios of 6:2, 5:3, 1:1, 3:5, and 2:6, but with each metal at 20 μg L−1 rather than a combined total concentration of 20 μg L−1.",
+        "Cd2+ and Hg2+ maintained at a combined total concentration of 20 μg L−1, but tested only at a 1:1 ratio instead of all five stated ratios.",
+        "Separate Cd2+ and Hg2+ tests totaling 20 μg L−1 offered in place of collective detection of both metals in a single test at the stated ratios."
+      ]
     },
     {
       "requirement_id": "Q05",
@@ -431,9 +435,7 @@
         "The visual readouts, represented as the Intensity/area value, were subsequently analyzed using ImageJ software."
       ]
     },
-    "requirements_without_proxies": [
-      "Q04"
-    ]
+    "requirements_without_proxies": []
   },
   "sample_number": 227,
   "constructions": {

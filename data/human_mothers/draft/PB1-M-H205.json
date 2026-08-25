@@ -312,9 +312,32 @@
     "closeout": "Take an aliquot, dilute it with benzene, wash it with saturated NaHCO3 solution, and perform GC–FID analysis using the specified instrument and column."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "forbidden_regressions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Charging the reactor with propylene or another olefin instead of ethylene at 50 psig.",
+    "Adding the reaction components outside the N2-filled glovebox rather than assembling the reaction under the stated inert atmosphere.",
+    "Using anisole that was not degassed by bubbling with N2 for 30 min and stored in a N2-filled glovebox.",
+    "Heating the reactor before it has been sealed and charged with ethylene using the high-pressure gas manifold.",
+    "Running the reaction at a temperature other than 150 °C or for a duration other than 4 h.",
+    "Taking the analytical aliquot before the reaction mixture has cooled to room temperature.",
+    "Submitting the untreated reaction aliquot directly to GC–FID instead of first diluting it with benzene and washing it with saturated NaHCO3 solution."
+  ],
+  "forbidden_regressions": [
+    "Omitting the oven-drying of the 3-oz. Astraglass Innovations Fisher-Porter reactor.",
+    "Removing the adjustable pressure poppet check valve specified for pressure safety release.",
+    "Dropping the N2-filled glovebox atmosphere maintained at less than 20 ppm dioxygen during reaction setup.",
+    "Omitting stirring while the sealed reactor is heated at 150 °C in the silicone oil bath.",
+    "Removing the 4.7 mm-thick, 30 in.-high polycarbonate blast shield from in front of the stirring reactor during heating.",
+    "Omitting hexamethylbenzene from the reaction and subsequent GC–FID quantification as the stated internal standard.",
+    "Replacing the specified GC–FID analysis with an unstated analytical method while claiming the reported analytical result.",
+    "Omitting either benzene dilution or the saturated NaHCO3 wash before GC–FID analysis."
+  ],
+  "objective_invariants": [
+    "The run remains the rhodium-catalyzed oxidative alkenylation of anisole with ethylene using [(η2-C2H4)2Rh(μ-OAc)]2, Cu(OPiv)2, and HOPiv.",
+    "The reaction scale remains 1 mL of the stated rhodium stock solution plus 6.5 mL anisole, giving 7.5 mL total reaction solution, with Cu(OPiv)2 at 220 mg (828 μmol), HOPiv at 169 mg (1.65 mmol), and HMB at 2.24 mg (13.8 μmol).",
+    "The sealed Fisher-Porter reactor remains charged with ethylene at 50 psig and stirred at 150 °C for 4 h.",
+    "The result remains an aliquot of the cooled reaction mixture analyzed by GC–FID after dilution with benzene and washing with saturated NaHCO3 solution.",
+    "GC–FID turnover quantification remains based on linear-regression response relative to hexamethylbenzene, using the stated authentic-product response factors or the stated similar-compound estimates."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,

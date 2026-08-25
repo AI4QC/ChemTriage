@@ -265,7 +265,10 @@
         "R02"
       ],
       "source_quote": "All glassware was oven-dried prior to use.",
-      "unacceptable_proxies": []
+      "unacceptable_proxies": [
+        "Glassware maintained under a dry N2 atmosphere using Schlenk-line techniques instead of being oven-dried.",
+        "Glassware handled in a glovebox under dry N2 instead of being oven-dried."
+      ]
     },
     {
       "requirement_id": "Q04",
@@ -368,9 +371,7 @@
     "chemist_answered_q2": null,
     "pruned_applies_to": 0,
     "reference_problems": [],
-    "requirements_without_proxies": [
-      "Q03"
-    ]
+    "requirements_without_proxies": []
   },
   "sample_number": 239,
   "constructions": {

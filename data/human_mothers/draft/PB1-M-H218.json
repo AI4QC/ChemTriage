@@ -185,7 +185,11 @@
       "satisfaction_criteria": "The mixture is cooled and left to stand for 2 days before isolation.",
       "resource_fact_ids": [],
       "source_quote": "The mixture was cooled and left to stand for 2 days.",
-      "unacceptable_proxies": []
+      "unacceptable_proxies": [
+        "The 2 h reflux period under nitrogen in place of the 2-day standing period.",
+        "Immediate filtration of the resulting orange-brown precipitate after reflux in place of cooling and standing for 2 days.",
+        "Concentration of the filtrate to obtain a second crop in place of leaving the cooled mixture to stand for 2 days before isolation."
+      ]
     },
     {
       "requirement_id": "Q06",
@@ -273,9 +277,7 @@
         "1.402 g of H3LR·CH3CN (1.568 mmol) and 0.585 g of Co(CH3COO)2·4H2O (2.352 mmol) have been refluxed for 2 h in 75 mL of methanol with vigorous stirring under a nitrogen atmosphere."
       ]
     },
-    "requirements_without_proxies": [
-      "Q05"
-    ]
+    "requirements_without_proxies": []
   },
   "sample_number": 251,
   "constructions": {

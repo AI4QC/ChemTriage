@@ -498,9 +498,43 @@
     "closeout": "Filter and wash the azidation reaction with ethyl acetate, remove solvent under reduced pressure, treat the residue with MeCN and 6 N HCl at 60 °C for 12 h, basify with saturated aqueous Na2CO3, extract with dichloromethane, dry the combined organic phase over MgSO4, filter, remove solvent under reduced pressure, and purify on silica gel. For ring enlargement and C–H insertion, remove solvent under reduced pressure, purify by the stated silica-gel chromatography, and for ring enlargement additionally dissolve the concentrated product in dichloromethane, filter through a 0.2 μm Nylon membrane filter, and remove dichloromethane under reduced pressure."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "forbidden_regressions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Preparing TEMPONa in a Schlenk tube that has not been oven-dried.",
+    "Using sodium metal that was not freshly cleaned with dry pentane.",
+    "Adding THF, TEMPO, or naphthalene before cooling the sodium mirror to room temperature.",
+    "Adding dry THF, TEMPO, or naphthalene outside an argon atmosphere.",
+    "Using TEMPONa before the reaction mixture has been stirred at room temperature until a persistent blue-black color is observed.",
+    "Running the meta-C–H azidation without evacuating and flushing the sealed vessel with argon three times.",
+    "Adding tert-butyl methyl ether without argon protection.",
+    "Adding the TEMPONa solution all at once rather than dropwise over 30 min.",
+    "Conducting the azidation without the anti-blast shield specified for safety.",
+    "Omitting the 60 °C, 12 h treatment of the colloidal residue with MeCN and 6 N HCl.",
+    "Performing ring enlargement without diethylamine or outside the stated argon handling conditions.",
+    "Allowing the ring-enlargement or C–H-insertion photoreaction temperature to reach or exceed 30 °C.",
+    "Stopping ring-enlargement irradiation before 20 h or C–H-insertion irradiation before 48 h while claiming the stated procedure."
+  ],
+  "forbidden_regressions": [
+    "Removing the sodium-mirror preparation at 200 °C from preparation of TEMPONa.",
+    "Dropping the persistent blue-black-color endpoint from TEMPONa preparation.",
+    "Removing the three vacuum/argon-flush cycles from the meta-C–H azidation.",
+    "Removing the 40 °C water-bath control during TEMPONa addition and the subsequent 30 min stirring period.",
+    "Removing filtration and three 5 mL ethyl acetate washes from the azidation workup.",
+    "Removing basification with saturated aqueous Na2CO3, three 50 mL dichloromethane extractions, MgSO4 drying, filtration, or silica-gel column chromatography from the azidation isolation.",
+    "Removing TLC monitoring from either downstream photoreaction.",
+    "Removing the fan used to maintain the downstream photoreactions below 30 °C.",
+    "Removing silica-gel chromatography with EtOAc/MeOH from the ring-enlargement isolation.",
+    "Removing dissolution of the concentrated ring-enlargement product in dichloromethane and filtration through a 0.2 μm Nylon membrane filter.",
+    "Removing silica-gel chromatography with pentane/EtOAc from the C–H-insertion isolation."
+  ],
+  "objective_invariants": [
+    "TEMPONa remains prepared from freshly cleaned sodium metal, TEMPO, and naphthalene in dry THF under argon, with the reported 19 mmol sodium, 13.6 mmol TEMPO, 0.700 mmol naphthalene, and 16 mL THF scale.",
+    "The meta-C–H azidation remains the reaction of 0.4 mmol dearomatized pyridine with 1.0 mmol azide reagent A and 1.5 equivalents of freshly prepared 0.85 M TEMPONa solution in tert-butyl methyl ether.",
+    "The azidation product remains isolated as pure product after acidic treatment, basification, dichloromethane extraction, drying, filtration, solvent removal, and silica-gel column chromatography.",
+    "Ring enlargement remains a photoreaction of 0.15 mmol pyridinyl azide obtained through the azidation step with 0.30 mmol diethylamine in 3.0 mL dry ethyl acetate for 20 h below 30 °C.",
+    "The ring-enlargement product remains isolated as pure product after EtOAc/MeOH silica-gel chromatography, dissolution in dichloromethane, 0.2 μm Nylon membrane filtration, and removal of dichloromethane under reduced pressure.",
+    "C–H insertion remains a photoreaction of 0.15 mmol pyridinyl azide obtained through the azidation step in 3.0 mL dry ethyl acetate under argon for 48 h below 30 °C.",
+    "The C–H-insertion product remains isolated as pure product by silica-gel column chromatography using pentane/EtOAc."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,

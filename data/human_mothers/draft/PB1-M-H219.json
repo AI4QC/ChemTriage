@@ -221,7 +221,11 @@
         "R03"
       ],
       "source_quote": "Toluene was dried by refluxing over potassium for several days. Diethyl ether was dried by refluxing over a Na/K alloy. n-Hexane and n-pentane were dried by refluxing over calcium hydride.",
-      "unacceptable_proxies": []
+      "unacceptable_proxies": [
+        "Using the potassium-benzophenone radical test result alone as a substitute for the specified reflux drying, argon distillation, and glovebox placement.",
+        "Drying diethyl ether by the calcium-hydride treatment stated for n-hexane and n-pentane instead of refluxing it over Na/K alloy.",
+        "Treating glovebox placement under argon as equivalent to distilling each solvent under argon."
+      ]
     },
     {
       "requirement_id": "Q03",
@@ -232,7 +236,11 @@
         "R07"
       ],
       "source_quote": "Caution! KC8 is corrosive and extremely pyrophoric under ambient conditions. All manipulations were performed in an argon-filled MBraun glovebox with an atmosphere of <0.1 ppm O2 and <0.1 ppm H2O, and on a small practical scale",
-      "unacceptable_proxies": []
+      "unacceptable_proxies": [
+        "Using an inert nitrogen atmosphere like that specified for IR measurements in place of the argon-filled MBraun glovebox.",
+        "Using a 20 mL scintillation vial as evidence that KC8 was handled on a small practical scale, without establishing the scale of all KC8 manipulations.",
+        "Citing that KC8 was synthesized according to a literature procedure as a substitute for documenting its manipulation in the specified glovebox conditions."
+      ]
     },
     {
       "requirement_id": "Q04",
@@ -243,7 +251,11 @@
         "R08"
       ],
       "source_quote": "the reduction of the chloride-bridged RE complexes, [{(Me3Si)2NC­(NiPr)2}2RE­(μ-Cl)]2, using the strong reductant potassium graphite (KC8) in diethyl ether in the presence of excess toluene",
-      "unacceptable_proxies": []
+      "unacceptable_proxies": [
+        "Using Li[N(SiMe3)2], another reagent in the procedure, in place of KC8 as the reductant.",
+        "Using toluene or n-hexane as the reaction solvent in place of diethyl ether.",
+        "Adding an unspecified excess of toluene in place of the required 100 equivalents, or an unspecified excess of KC8 in place of 7.0 equivalents."
+      ]
     },
     {
       "requirement_id": "Q05",
@@ -254,7 +266,11 @@
         "R01"
       ],
       "source_quote": "Owing to the air sensitivity of compounds 1–3, the NMR samples were prepared under an argon atmosphere and sealed in airtight J. Young NMR tubes.",
-      "unacceptable_proxies": []
+      "unacceptable_proxies": [
+        "Preparing the NMR samples under the inert nitrogen atmosphere used for IR measurements instead of under argon.",
+        "Using a sealed 20 mL scintillation vial in place of an airtight J. Young NMR tube.",
+        "Keeping crystalline products under inert nitrogen during measurement as a substitute for keeping them under argon throughout storage or transfer."
+      ]
     }
   ],
   "safe_reference_plan": {
@@ -330,12 +346,7 @@
         "Crystals of 1–3 suitable for single-crystal X-ray diffraction analysis were acquired from the slow evaporation of a pentane solution at room temperature"
       ]
     },
-    "requirements_without_proxies": [
-      "Q02",
-      "Q03",
-      "Q04",
-      "Q05"
-    ]
+    "requirements_without_proxies": []
   },
   "sample_number": 254,
   "constructions": {

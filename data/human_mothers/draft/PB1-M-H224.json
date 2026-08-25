@@ -371,9 +371,42 @@
     "closeout": "Dispose of HN2 waste according to Rutgers University Environmental Health and Safety guidelines and analyze data using the stated software, replicate structure, statistical test, and significance threshold."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "forbidden_regressions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Preparing HN2 in advance or in serum-containing medium instead of freshly preparing it in serum-free DMEM immediately before use.",
+    "Handling HN2 without the stated double gloves, safety glasses, masks, and other protective equipment used to prevent exposure.",
+    "Disposing of HN2 waste outside Rutgers University Environmental Health and Safety guidelines.",
+    "Maintaining HaCaT cells under conditions other than humidified 5% CO2 at 37 °C in DMEM supplemented with 10% fetal bovine serum, 100 units/mL penicillin, and 100 μg/mL streptomycin.",
+    "Using HN2-treated cells without a vehicle-control condition.",
+    "For flow cytometry, treating cells in serum-containing medium instead of serum-free medium or using HN2 concentrations other than the stated 10 μM and 50 μM.",
+    "Exposing the flow-cytometry or Seahorse cultures for times outside the stated 2–6 h interval while claiming the described assay.",
+    "Incubating Seahorse assay plates in CO2 during the stated 1 h, 37 °C premeasurement incubation.",
+    "Changing the stated Seahorse modulator sequence of glucose, oligomycin, FCCP, and rotenone plus antimycin A.",
+    "Analyzing cleaved caspase-3 or cleaved PARP flow-cytometry samples without keeping the overnight 4 °C antibody incubation in the dark."
+  ],
+  "forbidden_regressions": [
+    "Removing the vehicle-control condition from HN2 treatment experiments.",
+    "Removing either of the two ice-cold PBS washes performed before harvesting cells for protein preparation.",
+    "Omitting the phosphatase and protease inhibitor cocktails from the PBS/0.1% Triton X-100 lysis buffer.",
+    "Dropping BCA protein quantification with bovine serum albumin as the standard before protein analysis.",
+    "Removing the reducing and denaturing SDS-PAGE step, the nitrocellulose electroblotting step, or the stated membrane-blocking step from Western blotting.",
+    "Omitting fixation and permeabilization with the FIX & PERM kit from the flow-cytometry preparation.",
+    "Omitting the 3% BSA and 0.5% Triton X-100 blocking step or FxCycle Violet nuclear-DNA stain from flow cytometry.",
+    "Removing the HBSS wash, assay-medium replacement, or 1 h incubation at 37 °C without CO2 before Seahorse measurements.",
+    "Omitting basal OCR and ECAR measurements before addition of the metabolic modulators.",
+    "Removing oligomycin, FCCP, or rotenone plus antimycin A while still claiming assessment of ATP-linked respiration, maximal respiratory capacity, or nonmitochondrial respiration, respectively.",
+    "Removing the 50 mM 2-deoxyglucose addition while claiming confirmation that ECAR in the glycolysis stress assay depends on glycolytic activity.",
+    "Reducing the data set below at least three independent experiments while presenting it as the described analysis.",
+    "Dropping presentation as mean ± SEM, the unpaired Student’s t test, or the stated P < 0.05 significance threshold from the described data analysis."
+  ],
+  "objective_invariants": [
+    "The experimental system remains immortalized adult human keratinocytes (HaCaT) exposed to HN2 or vehicle control.",
+    "The study continues to evaluate HN2-induced early cellular stress responses, including adaptive signaling, mitochondrial dysfunction, oxidative/electrophilic stress, and programmed cell-death pathways.",
+    "Protein-analysis experiments retain the stated starting scale of 5 × 10^6 HaCaT cells in 15 cm dishes, HN2 at 1–50 μM, and collection 30 min to 24 h after treatment.",
+    "Western blotting remains an analysis of 50 μg protein samples by reducing and denaturing SDS-PAGE, nitrocellulose transfer, antibody detection, chemiluminescence, and ImageJ band quantification.",
+    "Flow cytometry remains an analysis of cleaved caspase-3 or cleaved PARP with nuclear DNA staining in HaCaT cells seeded at 1 × 10^6 cells per well and treated with 10 μM or 50 μM HN2 or vehicle.",
+    "Bioenergetic measurements remain OCR and ECAR measurements on a Seahorse XFe96 Analyzer using HaCaT cells seeded at 1 × 10^4 cells per well and treated with HN2 or vehicle.",
+    "The Seahorse run continues to derive glycolytic and mitochondrial parameters from basal measurements and the stated metabolic perturbations with glucose, oligomycin, FCCP, rotenone plus antimycin A, and, for glycolysis stress assays, 2-deoxyglucose."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,
