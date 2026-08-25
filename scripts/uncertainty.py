@@ -128,13 +128,15 @@ def interval(values: list[float]) -> tuple[float, float]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, action="append", default=[])
+    parser.add_argument("--role", default="held-out",
+                        choices=("held-out", "human", "development"))
     parser.add_argument("--draws", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=20260825)
     parser.add_argument("--out", type=Path, default=PROJECT / "tables" / "uncertainty.json")
     args = parser.parse_args()
 
     roots = args.root or result_roots.default_roots()
-    data, keys, _ = pf.paired_runs(roots)
+    data, keys, _ = pf.paired_runs(roots, role=args.role)
     conditions = data["conditions"]
     families = load_families()
 
@@ -220,7 +222,8 @@ def main() -> int:
     # would discard 11 runs for a reason unrelated to the question -- and the
     # runs it lost were lost non-randomly.
     ROUTER_SET = ("S-Luna", "S-Terra", "S-Sol", "M-Hetero-Fixed", "R-Approve")
-    router_data, router_keys, router_calls = pf.paired_runs(roots, ROUTER_SET)
+    router_data, router_keys, router_calls = pf.paired_runs(
+        roots, ROUTER_SET, role=args.role)
     if "R-Approve" in router_data["conditions"] and router_keys:
         rby, rex = router_data["by_key"], router_data["expected"]
         rfam: dict[str, list] = defaultdict(list)

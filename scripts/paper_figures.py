@@ -250,8 +250,8 @@ def _panel(ax, letter: str, x: float = -0.13) -> None:
 # data
 
 
-def paired_runs(roots: list[Path], conditions: tuple[str, ...] = ARCHITECTURES
-                ) -> tuple[dict, list, dict]:
+def paired_runs(roots: list[Path], conditions: tuple[str, ...] = ARCHITECTURES,
+                role: str = "held-out") -> tuple[dict, list, dict]:
     """Frozen-cohort goal runs, restricted to samples every condition answered.
 
     Returns (by_key, keys, calls). A key is one sample in one repeat, which is
@@ -259,7 +259,7 @@ def paired_runs(roots: list[Path], conditions: tuple[str, ...] = ARCHITECTURES
     """
     truth = ep.load_truth()
     rows = [r for r in ep.load_predictions(roots, truth)
-            if r["task"] == "goal" and r["provenance"].startswith("held-out")]
+            if r["task"] == "goal" and r["provenance"].startswith(role)]
     by_key: dict[tuple, dict[str, str]] = defaultdict(dict)
     for row in rows:
         by_key[(row["sample_id"], row["repeat"])][row["condition"]] = row["actual"]
@@ -627,13 +627,16 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, action="append", default=[])
     parser.add_argument("--lang", choices=("en", "zh"), default="en")
+    parser.add_argument("--role", default="held-out",
+                        choices=("held-out", "human", "development"),
+                        help="哪一组 cohort。两个留出集不是同一个实验，不合并")
     parser.add_argument("--out", type=Path, default=PROJECT / "figures")
     parser.add_argument("--frontier", type=Path, default=PROJECT / "tables" / "frontier.json")
     args = parser.parse_args()
 
     roots = args.root or default_roots()
     _rcparams(args.lang)
-    data, keys, calls = paired_runs(roots)
+    data, keys, calls = paired_runs(roots, role=args.role)
     if not keys:
         raise SystemExit("no frozen-cohort goal runs where every condition answered")
     frontier = json.loads(args.frontier.read_text(encoding="utf-8")) \
