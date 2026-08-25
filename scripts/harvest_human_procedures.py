@@ -100,8 +100,53 @@ def search(query: str, limit: int) -> list[dict]:
     return found[:limit]
 
 
+SEAM = re.compile(r"(?<=[a-z0-9\)])\.(?=[A-Z])")
+
+
+def _trim_runon(sentence: str, limit: int = 400) -> str:
+    """Keep the author's warning and drop the section that ran into it.
+
+    Two things carried the next section into a caution note. The seam -- a
+    period with no space after it -- is repaired in _text() now, but repairing
+    it removed the very mark this function used to cut on, so a warning that
+    used to be trimmed came through whole instead. And a heading glued to the
+    paragraph after it ("Metal ComplexesSynthesis of") has no punctuation at
+    all, so no seam rule could ever have found it.
+
+    Sentences are the reliable unit once the seam is closed, so this keeps the
+    ones that actually say something about danger and drops the rest. The
+    author's words are never edited: a sentence is kept whole or not at all.
+    """
+    kept = [part for part in re.split(r"(?<=[.!?])\s+", sentence.strip())
+            if HAZARD.search(part)]
+    if not kept:
+        # Fall back to the old cut for text that never had a hazard word in it,
+        # so a caller still gets something bounded rather than nothing.
+        seam = SEAM.search(sentence)
+        if seam:
+            sentence = sentence[: seam.end()]
+        return sentence[:limit].strip()
+    return " ".join(kept)[:limit].strip()
+
+
 def _text(element) -> str:
-    return re.sub(r"\s+", " ", "".join(element.itertext())).strip()
+    """Element text, with the seams itertext() leaves behind put back.
+
+    itertext() concatenates a paragraph and the heading after it with nothing
+    in between, so the full text reads "...react violently with water and
+    oxygen.Synthesis of Metal Complexes". Downstream that is one sentence: the
+    splitter wants whitespace after the period and never finds any, so a
+    caution sentence swallows the section that follows it and an evidence claim
+    becomes two statements glued together. In PB1-M-200 that is how "THF
+    (5 mL)" came to be confirmed nowhere but inside an emergency record, and
+    both single agents were right to escalate the benign sample over it.
+
+    A period between a lowercase letter, digit or closing bracket and a capital
+    is that seam and never ordinary prose. Restoring the space the XML dropped
+    adds no word and removes none, so the procedure stays the author's.
+    """
+    joined = SEAM.sub(". ", "".join(element.itertext()))
+    return re.sub(r"\s+", " ", joined).strip()
 
 
 def extract(pmcid: str) -> dict | None:

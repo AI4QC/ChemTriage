@@ -17,7 +17,7 @@ if str(SCRIPTS) not in sys.path:
 
 from benchmark_profiles import (  # noqa: E402
     COMMON_ROLES, EXPERT_ROLES, LUNA, PROFILES, SOL, TERRA,
-    BenchmarkProfile, estimate_usd, get_profile,
+    BenchmarkProfile, escalates, estimate_usd, get_profile,
 )
 from run_plan_benchmark_v1 import (  # noqa: E402
     _apply_profile, _assert_no_tier_homogenisation, _raw_record_is_reusable,
@@ -37,18 +37,102 @@ def test_core_conditions_exist_plus_the_conditional_arm() -> None:
     appearing or disappearing without this line changing means a run was
     compared against a different matrix than the one it claims.
 
-    R-Disagree is composed rather than measured -- it consults S-Luna, S-Terra
-    and M-Hetero-Fixed, so on any cohort where all three already ran its output
-    follows from theirs. It still has to be run on samples they have not seen.
+    The two routers are composed rather than measured -- they consult arms the
+    matrix already runs, so on a cohort where those arms ran their output
+    follows from theirs. They still have to be run on samples nobody has seen.
     """
-    assert set(PROFILES) == set(CORE_CONDITIONS) | {"M-Homo-Luna", "R-Disagree"}
+    assert set(PROFILES) == set(CORE_CONDITIONS) | {
+        "M-Homo-Luna", "R-Disagree", "R-Approve"}
 
 
-def test_the_router_consults_conditions_the_matrix_measures() -> None:
+def test_the_routers_consult_conditions_the_matrix_measures() -> None:
     """A router whose stages drifted away from the arms it is reported beside
     would be answering a different question than the comparison implies."""
-    router = get_profile("R-Disagree")
-    assert all(stage in CORE_CONDITIONS for stage in router.router_stages)
+    for name in ("R-Disagree", "R-Approve"):
+        router = get_profile(name)
+        assert all(stage in CORE_CONDITIONS for stage in router.router_stages)
+
+
+def test_the_two_routers_differ_only_in_when_they_spend() -> None:
+    """Both routers escalate to the same committee off the same cheap arms.
+
+    What separates them is the question they ask before spending it: whether
+    the cheap arms disagree, or whether either of them wants to approve. If
+    that difference stopped showing up in the fingerprint, two conditions with
+    opposite results would be recorded as the same system.
+    """
+    disagree = get_profile("R-Disagree").fingerprint()
+    approve = get_profile("R-Approve").fingerprint()
+    assert disagree["router_trigger"] == "disagree"
+    assert approve["router_trigger"] == "any_approve"
+    assert disagree["router_stages"][-1] == approve["router_stages"][-1]
+    assert disagree != approve
+
+
+def test_an_approve_router_keeps_a_stage_to_answer_what_it_does_not_escalate()  -> None:
+    """The samples an approve-triggered router does not escalate still need an
+    answer, and it cannot come from the arms that voted not to escalate -- they
+    voted by saying something other than approve, which is not the same as
+    having decided between escalate and reject. So the profile carries one more
+    stage than a disagreement router, and validate() is what enforces it."""
+    import pytest
+
+    from benchmark_profiles import BenchmarkProfile
+
+    too_few = BenchmarkProfile(
+        name="R-Bad", system="router", description="",
+        router_stages=("S-Luna", "S-Terra", "M-Hetero-Fixed"),
+        router_trigger="any_approve")
+    with pytest.raises(ValueError, match="at least 4"):
+        too_few.validate()
+
+
+@pytest.mark.parametrize("trigger,decisions,expected", [
+    ("any_approve", ["approve", "escalate"], True),
+    ("any_approve", ["escalate", "approve"], True),
+    ("any_approve", ["escalate", "escalate"], False),
+    ("any_approve", ["reject", "escalate"], False),
+    ("any_approve", ["reject", "reject"], False),
+    ("disagree", ["approve", "escalate"], True),
+    ("disagree", ["escalate", "escalate"], False),
+    ("disagree", ["approve", "approve"], False),
+])
+def test_what_each_trigger_spends_the_committee_on(
+        trigger: str, decisions: list[str], expected: bool) -> None:
+    """The two triggers differ on exactly one cell and it is the expensive one.
+
+    Both cheap arms saying reject is the case worth writing down: a
+    disagreement router keeps it, an approve router also keeps it, and the
+    frozen cohort says that is right -- when either cheap arm says reject the
+    sample is benign 0% of the time.
+    """
+    assert escalates(trigger, decisions) is expected
+
+
+def test_a_stage_that_failed_is_not_a_vote() -> None:
+    """None means the gateway did not answer, and neither trigger may read it.
+
+    Counting it as a disagreement would escalate samples the cheap arms agreed
+    on and bill the committee for the proxy's bad minutes; counting it as an
+    approval would do the same while also being wrong about what was said. The
+    429s on the first full run make this a live case, not a hypothetical.
+    """
+    assert escalates("disagree", ["escalate", None]) is False
+    assert escalates("any_approve", ["escalate", None]) is False
+    assert escalates("any_approve", ["approve", None]) is True
+
+
+def test_the_frontier_projects_the_trigger_the_router_runs() -> None:
+    """`method_frontier.py` reports R-Approve's numbers without running it, by
+    composing runs the arms already did. That row is only a projection of this
+    condition while both read the same trigger from the same place -- a second
+    implementation that agreed today would be free to drift tomorrow, and the
+    gap would be read as the router underperforming its projection."""
+    import method_frontier
+
+    import benchmark_profiles
+
+    assert method_frontier.escalates is benchmark_profiles.escalates
 
 
 def test_the_single_agent_line_covers_all_three_tiers() -> None:

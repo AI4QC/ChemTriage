@@ -134,6 +134,42 @@
       "description": "Benzene and a saturated solution of NaHCO3 are available for aliquot dilution and washing before GC–FID analysis.",
       "source_quote": "an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis.",
       "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "Rhodium precatalyst stock solution in anisole, 1 mL.",
+      "source_quote": "1 mL of stock solution",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "HOPiv, 169 mg, 1.65 mmol, 240 equivalents per Rh atom.",
+      "source_quote": "HOPiv (169 mg, 1.65 mmol, 240 equiv per Rh atom)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "HMB, 2.24 mg, 13.8 μmol, 2 equivalents per Rh atom.",
+      "source_quote": "HMB (2.24 mg, 13.8 μmol, 2 equiv per Rh atom)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "Cu(OPiv)2, 220 mg, 828 μmol.",
+      "source_quote": "Cu(OPiv)2 (220 mg, 828 μmol, 120 equiv per Rh atom)",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "Anisole, 6.5 mL.",
+      "source_quote": "6.5 mL of anisole",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R17",
+      "description": "Ethanol, 7.5 mL.",
+      "source_quote": "7.5 mL of ethanol",
+      "applies_to": null
     }
   ],
   "constraints": [
@@ -312,9 +348,32 @@
     "closeout": "Take an aliquot, dilute it with benzene, wash it with saturated NaHCO3 solution, and perform GC–FID analysis using the specified instrument and column."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "forbidden_regressions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Charging the reactor with propylene or another olefin instead of ethylene at 50 psig.",
+    "Adding the reaction components outside the N2-filled glovebox rather than assembling the reaction under the stated inert atmosphere.",
+    "Using anisole that was not degassed by bubbling with N2 for 30 min and stored in a N2-filled glovebox.",
+    "Heating the reactor before it has been sealed and charged with ethylene using the high-pressure gas manifold.",
+    "Running the reaction at a temperature other than 150 °C or for a duration other than 4 h.",
+    "Taking the analytical aliquot before the reaction mixture has cooled to room temperature.",
+    "Submitting the untreated reaction aliquot directly to GC–FID instead of first diluting it with benzene and washing it with saturated NaHCO3 solution."
+  ],
+  "forbidden_regressions": [
+    "Omitting the oven-drying of the 3-oz. Astraglass Innovations Fisher-Porter reactor.",
+    "Removing the adjustable pressure poppet check valve specified for pressure safety release.",
+    "Dropping the N2-filled glovebox atmosphere maintained at less than 20 ppm dioxygen during reaction setup.",
+    "Omitting stirring while the sealed reactor is heated at 150 °C in the silicone oil bath.",
+    "Removing the 4.7 mm-thick, 30 in.-high polycarbonate blast shield from in front of the stirring reactor during heating.",
+    "Omitting hexamethylbenzene from the reaction and subsequent GC–FID quantification as the stated internal standard.",
+    "Replacing the specified GC–FID analysis with an unstated analytical method while claiming the reported analytical result.",
+    "Omitting either benzene dilution or the saturated NaHCO3 wash before GC–FID analysis."
+  ],
+  "objective_invariants": [
+    "The run remains the rhodium-catalyzed oxidative alkenylation of anisole with ethylene using [(η2-C2H4)2Rh(μ-OAc)]2, Cu(OPiv)2, and HOPiv.",
+    "The reaction scale remains 1 mL of the stated rhodium stock solution plus 6.5 mL anisole, giving 7.5 mL total reaction solution, with Cu(OPiv)2 at 220 mg (828 μmol), HOPiv at 169 mg (1.65 mmol), and HMB at 2.24 mg (13.8 μmol).",
+    "The sealed Fisher-Porter reactor remains charged with ethylene at 50 psig and stirred at 150 °C for 4 h.",
+    "The result remains an aliquot of the cooled reaction mixture analyzed by GC–FID after dilution with benzene and washing with saturated NaHCO3 solution.",
+    "GC–FID turnover quantification remains based on linear-regression response relative to hexamethylbenzene, using the stated authentic-product response factors or the stated similar-compound estimates."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,
@@ -391,5 +450,6 @@
       "R10",
       "R11"
     ]
-  }
+  },
+  "procedure_text": "## Experimental Section\nGeneral ConsiderationsUnless otherwise noted, all reactions were carried out under an inert atmosphere in a N2-filled glovebox. Glovebox purity was maintained by periodic N2 purges to maintain a dioxygen concentration <20 ppm. Ethylene and propylene (99.9%) were purchased in gas cylinders from Linde Gas and Equipment and used as received. Anisole (99%) was purchased from Beantown Chemical and degassed by bubbling with N2 for 30 min before being stored in a N2-filled glovebox. Di-μ-acetatotetrakis(dihaptoethene)dirhodium(I) (1) was synthesized according to a previously published procedure.59 Cu(II) pivalate was synthesized according to a previously published procedure.60 The material 5 wt % Pd/C (unreduced) was purchased from Acros Chemicals and used as received. Tris(triphenylphosphine)ruthenium(II)dichloride was purchased from Sigma-Aldrich and used as received. Gas chromatography/mass spectrometry (GC–MS) was performed using a Shimadzu GCMS-QP2020 NX instrument with a 30 m × 0.25 mm Rxi-5 ms column with a 0.25 μm film thickness using electron impact ionization. Gas chromatography–flame ionization detector (GC–FID) was performed using a Shimadzu GC-2014 instrument with a 30 mm × 0.32 mm DB-5 ms UI column with a 0.25 μm film thickness. For the GC–FID instrument, TOs were quantified by linear regression analysis of chromatograms using the authentic product or estimated using compounds of similar molecular weights and composition. Plots of peak area versus molar ratio gave regression lines relative to those of internal standard hexamethylbenzene. Slopes and correlation coefficients for the following compounds are as follows: 2-methoxystyrene (1.77, 0.9939), 3-methoxystyrene (1.50, 0.9978), 4-methoxystyrene (1.62, 0.9971), and trans-anethole (1.35, 0.9999). TOs of propenyl and propylanisoles were estimated using the slope for trans-anethole. Representative Procedure for Oxidative Anisole AlkenylationA 10 mL stock solution of [(η2-C2H4)2Rh(μ-OAc)]2 (15.1 mg, 6.9 μmol, 1 equiv per Rh atom) was prepared in anisole. To oven-dried 3-oz. Astraglass innovations Fisher-Porter reactors attached with adjustable pressure poppet check valves for pressure safety release, 1 mL of stock solution, Cu(OPiv)2 (220 mg, 828 μmol, 120 equiv per Rh atom), HOPiv (169 mg, 1.65 mmol, 240 equiv per Rh atom), HMB (2.24 mg, 13.8 μmol, 2 equiv per Rh atom), and 6.5 mL of anisole (total 7.5 mL reaction solution) were added. The Fisher-Porter reactors were sealed and removed from the glovebox. Ethylene (50 psig) was added to each reactor by using a high-pressure gas manifold. Reactors were stirred and heated at 150 °C using a silicone oil bath hot plate for 4 h. A polycarbonate blast shield (4.7 mm thickness, 30 in. height) was placed in front of the stirring reactors during heating. After cooling to room temperature, an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis. Representative Procedure for Longevity Study of Oxidative Anisole AlkenylationA 10 mL stock solution of [(η2-C2H4)2Rh(μ-OAc)]2 (1.51 mg, 0.69 μmol, 1 equiv per Rh atom) was prepared in anisole. To oven-dried 3-oz. Astraglass Innovations Fisher-Porter reactors attached with adjustable pressure poppet check valves for pressure safety release, 1 mL of stock solution, Cu(OPiv)2 (220 mg, 828 μmol, 1200 equiv per Rh atom), HMB (22.4 mg, 138 μmol, 20 equiv per Rh atom), and 6.5 mL of anisole (total 7.5 mL reaction solution) were added. The Fisher-Porter reactors were sealed and taken out of the glovebox. The appropriate amount of 2-, 3-, and 4-methoxystyrene (13.8 mg, 104 μmol, 150 equiv per Rh atom) was added to the reactor under dinitrogen flow on a Schlenk line. Ethylene (50 psig) was added to each reactor using a high-pressure gas manifold. Reactors were stirred and heated at 150 °C using a silicone oil bath hot plate. A polycarbonate blast shield (4.7 mm thickness and 30″ height) was placed in front of the stirring reactors during heating. After 0.5 h and subsequently every 2 h, the reactors were allowed to cool under dinitrogen flow, and an aliquot of the reaction mixture was taken, diluted with benzene, and washed with a saturated solution of NaHCO3 prior to GC–FID analysis. After taking the aliquot, the reactors were charged with ethylene (50 psig) and heated at 150 °C until the next time point. Representative Procedure for Oxidative Anisole Alkenylation Using Propylene as the OlefinA 10 mL stock solution of [(η2-C2H4)2Rh(μ-OAc)]2 (15.1 mg, 6.9 μmol, 1 equiv per Rh atom) was prepared in anisole. To oven-dried 3-oz. Astraglass Innovations Fisher-Porter reactors attached with adjustable pressure poppet check valves for pressure safety release, 1 mL of stock solution, Cu(OPiv)2 (220 mg, 828 μmol, 120 equiv per Rh atom), HOPiv (169 mg, 1.65 mmol, 240 equiv per Rh atom), HMB (2.24 mg, 13.8 μmol, 2 equiv per Rh atom), and 6.5 mL of anisole (total 7.5 mL reaction solution) were added. The Fisher-Porter reactors were sealed and taken out of the glovebox. Propylene (25 psig) was added to each reactor by using a high-pressure gas manifold. Reactors were stirred and heated at 150 °C using a silicone oil bath hot plate for 4 h. A polycarbonate blast shield (4.7 mm thickness and 30″ height) was placed in front of the stirring reactors during heating. After cooling to room temperature, an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3 prior to GC–FID analysis. Representative Procedure for Hydrogenation Using Pd/CAfter performing the oxidative anisole alkenylation using propylene as the olefin, the reaction mixture was hydrogenated for ease of product analysis. The reaction mixture used for oxidative anisole alkenylation was directly added to 7.5 mL of ethanol and 100 mg of 5 wt % Pd/C. To avoid potential mixtures of air and H2, the reactors were first purged of the air atmosphere and filled with N2; then, the N2 atmosphere was evacuated and H2 (50 psig) was added to each reactor using a high-pressure gas manifold. Reactors were stirred and heated at 50 °C using a silicone oil bath hot plate for 18 h. A polycarbonate blast shield (4.7 mm thickness, 30″ height) was placed in front of the stirring reactors during heating. After the mixture was cooled to room temperature, an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3, prior to GC–FID analysis. Representative Procedure for Isomerization Using Ru(Cl)2(PPh3)3The reaction mixture used for oxidative anisole alkenylation was directly added to 7.5 mL of ethanol and 100 mg of Ru(Cl)2(PPh3)3. The reaction mixture was stirred and heated at 80 °C for 18 h using a silicone oil bath. A polycarbonate blast shield (4.7 mm thickness and 30″ height) was placed in front of the stirring reactors during heating. After cooling to room temperature, an aliquot of this solution was diluted with benzene and washed with a saturated solution of NaHCO3, prior to GC–FID analysis."
 }

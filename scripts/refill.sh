@@ -6,7 +6,12 @@
 # the provider. The runner merges into the existing predictions.jsonl rather
 # than replacing it, so a pass that returns nothing leaves the file untouched.
 set -uo pipefail
-cd "$HOME/ChemTriage"
+# The repository root, found from where this script lives rather than from a
+# directory name. The rename pointed these at ~/ChemTriage while the cluster
+# checkout is still ~/ChemConsensus, and `cd` into a missing directory does not
+# stop a script that only sets `-uo pipefail`: it keeps going in whatever
+# directory it was launched from.
+cd "$(cd "$(dirname "$0")/.." && pwd)" || exit 1
 
 CONC=${CONC:-8}
 # Which conditions to fill. The expensive model runs out of quota long before

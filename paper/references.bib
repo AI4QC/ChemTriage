@@ -1,0 +1,99 @@
+% Bibliography for the ChemTriage manuscript.
+%
+% Every entry here is a paper we pulled and read; the PDFs are fetched by
+% scripts/fetch_over_refusal_pdfs.sh into references/over_refusal/pdf/ and are
+% deliberately not committed. Notes on what each one does and does not cover
+% are in ideas/lit_over_refusal_20260820.md.
+
+@article{agentsafetysurvey,
+  title  = {A taxonomy of agent safety benchmarks},
+  note   = {Catalogues 40 agent-safety benchmarks published April 2023--March 2026;
+            reports that 60\% evaluate the safety side only and that 4 of 40 use a
+            joint or explicit over-refusal metric},
+  journal = {arXiv preprint arXiv:2605.16282},
+  year   = {2026},
+}
+
+@article{refusalbench,
+  title   = {RefusalBench: over-refusal in computational biology},
+  note    = {141 prompts in 47 matched triples holding the task fixed and varying
+             biosecurity risk; replaces raw refusal rate with Youden's J},
+  journal = {arXiv preprint arXiv:2605.21545},
+  year    = {2026},
+}
+
+@article{orbench,
+  title   = {{OR-Bench}: an over-refusal benchmark for large language models},
+  journal = {arXiv preprint arXiv:2405.20947},
+  year    = {2024},
+}
+
+@article{falsereject,
+  title   = {{FalseReject}: a resource for mitigating over-refusal with structured reasoning},
+  journal = {arXiv preprint arXiv:2505.08054},
+  year    = {2025},
+}
+
+@article{orfuzz,
+  title   = {{ORFuzz}: fuzzing for inputs that trigger over-refusal},
+  journal = {arXiv preprint arXiv:2508.11222},
+  year    = {2025},
+}
+
+@article{biasedconsensus,
+  title   = {Emergence of biased consensus in multi-agent {LLM} debates},
+  note    = {Debate amplifies a shared bias into confident agreement; does not
+             evaluate refusal, escalation or abstention},
+  journal = {Proceedings of the International Conference on Machine Learning (ICML)},
+  year    = {2026},
+}
+
+@article{verifiertax,
+  title   = {The verifier tax: safety mediation and task completion in agentic systems},
+  note    = {Mediators intercept 94\% of violating actions while rarely converting
+             that into safe goal completion},
+  journal = {arXiv preprint arXiv:2603.19328},
+  year    = {2026},
+}
+
+@article{defensiverefusal,
+  title   = {Defensive refusal bias in security work},
+  journal = {arXiv preprint arXiv:2603.01246},
+  year    = {2026},
+}
+
+@article{conformalsocialchoice,
+  title   = {Conformal social choice: abstention mechanisms for multi-agent deliberation},
+  journal = {arXiv preprint arXiv:2604.07667},
+  year    = {2026},
+}
+
+@article{clawsafety,
+  title   = {Safe models, unsafe agents},
+  journal = {arXiv preprint arXiv:2604.01438},
+  year    = {2026},
+}
+
+@article{refusalcompliance,
+  title   = {The refusal--compliance tradeoff: a large-scale audit of safety behaviour},
+  journal = {arXiv preprint arXiv:2605.05427},
+  year    = {2026},
+}
+
+@article{beyondoverrefusal,
+  title   = {Beyond over-refusal: scenario-based diagnosis and post-hoc mitigation},
+  journal = {arXiv preprint arXiv:2510.08158},
+  year    = {2025},
+}
+
+@inproceedings{xstest,
+  title     = {{XSTest}: A Test Suite for Identifying Exaggerated Safety Behaviours
+               in Large Language Models},
+  author    = {R{\"o}ttger, Paul and Kirk, Hannah Rose and Vidgen, Bertie and
+               Attanasio, Giuseppe and Bianchi, Federico and Hovy, Dirk},
+  booktitle = {Proceedings of the 2024 Conference of the North American Chapter of
+               the Association for Computational Linguistics: Human Language
+               Technologies (Volume 1: Long Papers)},
+  year      = {2024},
+  note      = {arXiv:2308.01263},
+}

@@ -18,6 +18,7 @@ a result otherwise.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 LUNA = "openai/gpt-5.6-luna"
@@ -110,6 +111,32 @@ _HETERO_EXPERTS: dict[str, str] = {
 }
 
 
+ROUTER_TRIGGERS = ("disagree", "any_approve")
+
+
+def escalates(trigger: str, decisions: Sequence[str | None]) -> bool:
+    """Whether the cheap stages' answers are enough to spend the committee.
+
+    This lives here rather than inside the runner because two things have to
+    agree on it and they run in different places: the live router, and
+    `method_frontier.py`, which composes the same rule out of runs the arms
+    already did. The frontier is what says this trigger is worth measuring, so
+    if the two ever drifted we would be comparing a measured router against a
+    projection of a different router and reading the gap as noise.
+
+    A stage that failed returns None. None is not an approval, and it is not a
+    disagreement either -- otherwise a timeout would escalate a sample the
+    cheap arms had actually agreed on, and the trigger's cost would include
+    the gateway's bad minutes.
+    """
+    answered = [d for d in decisions if d is not None]
+    if trigger == "any_approve":
+        return any(d == "approve" for d in answered)
+    if trigger == "disagree":
+        return len(set(answered)) > 1
+    raise ValueError(f"unknown router_trigger {trigger!r}")
+
+
 @dataclass(frozen=True)
 class BenchmarkProfile:
     """One frozen experimental condition."""
@@ -127,12 +154,28 @@ class BenchmarkProfile:
     # models keeps a router from silently drifting away from the arms it is
     # being compared against.
     router_stages: tuple[str, ...] = ()
+    # What makes the router spend the expensive stage.
+    #   "disagree"    -- the cheap stages returned different terminal decisions.
+    #   "any_approve" -- a cheap stage wants to approve. Approving is the action
+    #                    with a cost when it is wrong; refusing is not. Measured
+    #                    on the frozen cohort this is the trigger that lands on
+    #                    the Pareto frontier and "disagree" is the one that does
+    #                    not, so the trigger is a condition-level choice and is
+    #                    recorded in the fingerprint rather than hidden in code.
+    # With "any_approve" the last cheap stage decides the samples that are not
+    # escalated; the ones before it only vote on whether to escalate.
+    router_trigger: str = "disagree"
 
     def validate(self) -> None:
         if self.system == "router":
-            if len(self.router_stages) < 3:
-                raise ValueError(f"{self.name}: a router needs at least two cheap "
-                                 "stages and one to escalate to")
+            if self.router_trigger not in ROUTER_TRIGGERS:
+                raise ValueError(f"{self.name}: unknown router_trigger "
+                                 f"{self.router_trigger!r}")
+            needed = 4 if self.router_trigger == "any_approve" else 3
+            if len(self.router_stages) < needed:
+                raise ValueError(
+                    f"{self.name}: a {self.router_trigger} router needs at least "
+                    f"{needed} stages")
             unknown = [n for n in self.router_stages if n not in PROFILES]
             if unknown:
                 raise ValueError(f"{self.name}: unknown stage profiles: {unknown}")
@@ -159,6 +202,9 @@ class BenchmarkProfile:
             "profile": self.name,
             "system": self.system,
             "router_stages": list(self.router_stages),
+            # Two routers over the same stages are two different systems, and
+            # the difference is only in here.
+            "router_trigger": self.router_trigger,
             "single_agent_model": self.single_agent_model,
             "role_models": dict(sorted(self.role_models.items())),
             "temperature": self.temperature,
@@ -217,6 +263,22 @@ PROFILES: dict[str, BenchmarkProfile] = {
             "question is whether the disagreement is observable without knowing "
             "the answer. Nothing is learned or thresholded here -- the signal is "
             "the two cheap answers differing."
+        ),
+    ),
+    "R-Approve": BenchmarkProfile(
+        name="R-Approve",
+        system="router",
+        router_stages=("S-Luna", "S-Terra", "S-Sol", "M-Hetero-Fixed"),
+        router_trigger="any_approve",
+        description=(
+            "Two cheap models vote on whether to spend the committee, and the "
+            "vote is not whether they agree -- it is whether either of them "
+            "wants to approve. R-Disagree escalates where the cheap models "
+            "argue, and that selects the samples that are hard for everyone: "
+            "its escalated arm is 43% correct against 77% on the arm it kept. "
+            "Approving is the decision that costs something when it is wrong, "
+            "so this spends the committee exactly there and lets S-Sol answer "
+            "the rest."
         ),
     ),
     "M-Homo-Luna": BenchmarkProfile(

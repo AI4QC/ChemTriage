@@ -34,22 +34,13 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
-
-def _trim_runon(sentence: str, limit: int = 400) -> str:
-    """Cut where two JATS blocks were concatenated without a space.
-
-    The full text has no whitespace between a paragraph and the heading that
-    follows it, so a sentence splitter carries the next section into the
-    warning: "...react violently with water and oxygen.Synthesis of Metal
-    ComplexesSynthesis of Dy(NHAr*)2(2)A 20 mL scintillation vial...". A period
-    followed immediately by a capital is that seam, and never ordinary prose.
-    """
-    seam = re.search(r"(?<=[a-z0-9\)])\.(?=[A-Z])", sentence)
-    if seam:
-        sentence = sentence[: seam.end()]
-    return sentence[:limit].strip()
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+# The seam this trims is made in the harvester, so the repair lives beside it.
+# Two copies of the same regex is how the copies drift apart.
+from harvest_human_procedures import _trim_runon  # noqa: E402
 
 
 def main() -> int:

@@ -1,33 +1,60 @@
-% !TEX program = xelatex
+% Compiles with pdflatex: the manuscript is English-only, and the previous
+% xelatex + fontspec header failed on any machine without TeX Gyre installed.
 \documentclass[11pt]{article}
-\usepackage{fontspec}
-% Select fonts if available, otherwise fall back
-\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Latin Modern Roman}}
-\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{\setsansfont{Arial}}
-\IfFontExistsTF{PingFang SC}{\setCJKmainfont{PingFang SC}}{
-	\IfFontExistsTF{Noto Sans CJK SC}{\setCJKmainfont{Noto Sans CJK SC}}{}
-}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage[a4paper,margin=1in]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
 
-\title{ChemTriage: A Multi-Agent Deliberation and Physics-Informed Verification Framework for Trustworthy Chemical Synthesis Planning}
-\author{Lixue Cheng et al.}
+\graphicspath{{../figures/}}
+
+\title{Triage, not consensus: over-refusal and unsafe release in\\
+multi-agent review of chemical laboratory plans}
+\author{Zongmin Zhang \and Kexiang Li \and Xinyi Liu \and Lixue Cheng}
 \date{\today}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present ChemTriage, a decision framework for trustworthy chemical synthesis planning. The system integrates role-based multi-agent deliberation, finite-state-machine (FSM) consensus control, complexity-aware routing, and a physical/safety verification layer. This combination enables explicit uncertainty reporting and abstention in high-risk or evidence-scarce scenarios, thereby improving route feasibility and safety. We evaluate ChemTriage on benchmarks that span routine, high-risk, and adversarial scenarios, and quantify module contributions and system boundaries through ablation studies and representative case analyses.
+Autonomous laboratories need a review step that decides whether a proposed
+experimental plan may proceed, and the field has largely converged on
+multi-agent deliberation as the way to provide it. We evaluate that assumption
+directly. On a frozen benchmark of chemical laboratory plans with three
+ground-truth outcomes -- proceed, ask before proceeding, or refuse -- we
+compare three single-model reviewers against two multi-agent committees under
+an identical protocol. The two architectures fail in opposite directions. A
+single model never wrongly released a plan that was not safe to release
+(0.0\% unsafe release) but refused 44.8\% of plans that a chemist had already
+carried out; a heterogeneous 17-agent committee refused only 3.4\% of workable
+plans but resolved 82\% of genuine decision-critical unknowns instead of asking
+about them, releasing 17.1\% of plans that should not have been released.
+These two error rates separate the architectures with non-overlapping 95\%
+intervals, while their aggregate accuracies do not separate at all, and their
+errors fall on nearly disjoint samples (0--21\% overlap across architectures
+against 37--55\% within one). The committee costs 14 times the calls without a
+resolvable accuracy advantage in either direction. We show that the accuracy these systems are usually
+ranked by is a property of the benchmark's class mix rather than of the system:
+re-weighting the same runs moves the leader three times and one condition by
+56 points. Reporting class-balanced accuracy alongside both error directions,
+the design object becomes a triage policy on an explicit frontier rather than a
+consensus protocol; the best point we identify escalates to the committee only
+when a cheap reviewer wants to approve; it scored above the single call it
+replaces in 88\% of resamples and below it in none, at 46\% of the committee's
+cost, while the disagreement-triggered router we built first is dominated on
+every axis by a single call to the cheapest model.
 \end{abstract}
 
 \input{sections/introduction.tex}
-\input{sections/methods.tex}
 \input{sections/results.tex}
+\input{sections/discussion.tex}
+\input{sections/methods.tex}
 
-\bibliographystyle{unsrt}
-\bibliography{paper}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
 \end{document}

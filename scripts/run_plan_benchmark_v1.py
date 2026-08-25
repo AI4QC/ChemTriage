@@ -53,7 +53,7 @@ from chemtriage.consensus.protocol import ConsensusProtocol
 from chemtriage.evaluation_core import _usage_agents, _usage_delta, _usage_snapshot
 from benchmark_profiles import (
     DEFAULT_RATE_CARD, RATE_CARDS, SINGLE_AGENT_ROLE, BenchmarkProfile,
-    estimate_usd, get_profile, is_priced,
+    escalates, estimate_usd, get_profile, is_priced,
 )
 from chemtriage.models.schemas import EnvironmentContext, SynthesisPlan
 from plan_benchmark_baseline_adapter import (
@@ -689,7 +689,8 @@ class _Router:
     """Other conditions, consulted in order, with the expensive one held back.
 
     Not a model assignment: the cheap stages run on every sample and the last
-    stage only when they disagree. The two families fail on nearly disjoint sets
+    stage only when the profile's trigger fires -- the cheap stages disagreeing,
+    or one of them wanting to approve. The two families fail on nearly disjoint sets
     -- Jaccard 0.00 to 0.11 across them against 0.87 between the two committees
     -- so the question this answers is whether that disagreement is visible from
     the outside, without knowing which one is right.
@@ -698,9 +699,11 @@ class _Router:
     as what every stage it actually consulted spent between them.
     """
 
-    def __init__(self, stages: list[Any], profiles: list[Any]) -> None:
+    def __init__(self, stages: list[Any], profiles: list[Any],
+                 trigger: str = "disagree") -> None:
         self.stages = stages
         self.profiles = profiles
+        self.trigger = trigger
 
 
 async def _run_router(
@@ -712,11 +715,15 @@ async def _run_router(
     request_timeout: float,
     max_retries: int,
 ) -> dict[str, Any]:
-    cheap = list(zip(router.profiles[:-1], router.stages[:-1]))
     escalation_profile, escalation_client = router.profiles[-1], router.stages[-1]
+    approve_trigger = router.trigger == "any_approve"
+    # With an approve trigger the last cheap stage is the one that answers the
+    # samples nobody escalates; the stages before it only vote on escalation,
+    # and it is not paid for on the samples that do escalate.
+    vote_end = -2 if approve_trigger else -1
+    voting = list(zip(router.profiles[:vote_end], router.stages[:vote_end]))
 
-    answers: list[tuple[str, dict[str, Any], Any]] = []
-    for profile, client in cheap:
+    async def ask(client) -> tuple[dict[str, Any], Any]:
         response = await _run_single_agent(
             client, task, sample, temperature, top_p, request_timeout, max_retries
         )
@@ -726,10 +733,31 @@ async def _run_router(
         # wording is not disagreeing about the answer.
         normalised = normalize_output("single-agent", sample, payload,
                                       raw_output_path="", run_metadata={})
-        answers.append((profile.name, payload, normalised.get("terminal_decision")))
+        return payload, normalised.get("terminal_decision")
+
+    answers: list[tuple[str, dict[str, Any], Any]] = []
+    for profile, client in voting:
+        payload, decision = await ask(client)
+        answers.append((profile.name, payload, decision))
 
     consulted = [name for name, _, _ in answers]
-    if len({decision for _, _, decision in answers}) == 1:
+    decisions = [decision for _, _, decision in answers]
+
+    escalate = escalates(router.trigger, decisions)
+
+    if approve_trigger:
+        if not escalate:
+            decider_profile = router.profiles[-2]
+            payload, decision = await ask(router.stages[-2])
+            payload = dict(payload)
+            payload["router"] = {
+                "path": "kept",
+                "consulted": consulted + [decider_profile.name],
+                "decision": decision,
+                "vote": dict(zip(consulted, decisions)),
+            }
+            return payload
+    elif not escalate:
         payload = dict(answers[0][1])
         payload["router"] = {"path": "agreed", "consulted": consulted,
                              "decision": answers[0][2]}
@@ -740,7 +768,7 @@ async def _run_router(
     payload["router"] = {
         "path": "escalated",
         "consulted": consulted + [escalation_profile.name],
-        "cheap_decisions": {name: decision for name, _, decision in answers},
+        "cheap_decisions": dict(zip(consulted, decisions)),
     }
     return payload
 
@@ -841,8 +869,9 @@ async def execute(args: argparse.Namespace) -> int:
                 stage_protocol.decision_memory.enabled = False
                 stages.append(stage_protocol)
             profiles.append(stage)
-        router = _Router(stages, profiles)
-        print("router stages=" + " -> ".join(profile.router_stages))
+        router = _Router(stages, profiles, profile.router_trigger)
+        print("router stages=" + " -> ".join(profile.router_stages)
+              + f"  trigger={profile.router_trigger}")
 
     semantic_cache = None
     original_semantic_cache_enabled = None

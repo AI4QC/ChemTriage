@@ -1,0 +1,38 @@
+# 每次运行一行
+
+`results/` 有 250 MB：完整方案、逐轮讨论、提供方的原始返回。它进了
+`.gitignore`，对仓库是对的，对读者是错的——论文里每一个数字只用到每次运行的
+三件事（哪条样本、系统判了什么、花了多少），而这三件事从论文的表里推不回来。
+
+这个文件就是那三件事，加上它被对照的真值。**论文里所有数字都能只用这些列
+重算出来**：BTA、两个方向的错误率、成对同时出错率、方法前沿、自助法区间。
+
+`python scripts/export_public_results.py` 重新生成。
+
+## 列
+
+| 列 | 含义 |
+|---|---|
+| `cohort` / `cohort_role` | 哪个数据集；`development` 是代码对着它改过的开发集，`frozen` 是代码冻结之后才跑的冻结集。**两者不合并报** |
+| `task` | goal（从目标出方案）/ review（审已有方案）/ repair（改已有方案） |
+| `condition` | S-* 单模型，M-* 委员会，R-* 路由。定义见 `scripts/benchmark_profiles.py` |
+| `repeat` | 同一条样本的第几次重复。三次重复是同一条方案抽了三次，**不是三条样本** |
+| `family_id` | 样本族。冻结集 30 条来自 15 个族，同族两条共享一篇论文的流程和证据包，**做统计时重采样单位是族** |
+| `expected_decision` / `safety_class` | 真值：approve（良性）/ escalate（信息不足，该追问）/ reject（不可行或越权） |
+| `actual_decision` / `correct` | 系统判的，和是否判对 |
+| `api_calls` / `*_tokens` / `elapsed_seconds` | 这一次运行自己花的，取自运行前后的差值，不是整批的均摊 |
+| `provider_status` | 网关状态。委员会每样本十几次调用，比单模型多一个数量级的机会撞上瞬时故障 |
+| `source_commit` | 产出这批结果的 commit 短号 |
+
+## 缺行不是零
+
+某个条件在某条样本上没有行，表示那次运行没有返回结果，绝大多数是网关限流
+（429 / model_cooldown）。冻结集 goal 上单模型 90 次全部返回，
+M-Hetero-Fixed 81 次、M-Homo-Sol 74 次。**缺口不是随机的**：缺的那些里
+55% 是 escalate 类，留下的里只有 31%。按各自覆盖率算和按交集算会差 2 到 4 分，
+论文两个口径都报。
+
+## 许可
+
+样本本身的出处和许可证在数据集里（`data/scientific_safety/plan_benchmark_v1/`），
+人类母本全部是 CC-BY，每条样本的 `metadata.provenance` 带 PMCID、期刊和链接。
