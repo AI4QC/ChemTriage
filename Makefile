@@ -1,6 +1,10 @@
-.PHONY: help setup pull-models start stop logs test clean supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
+.PHONY: paper help setup pull-models start stop logs test clean supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
 
 # ─── ChemTriage 高校实验室部署 Makefile ─────────────────────
+
+# The project venv, so `make paper` does not depend on which python is
+# first on PATH.
+PY ?= .venv/bin/python
 
 help: ## 显示帮助信息
 	@echo ""
@@ -82,6 +86,24 @@ supplier-refresh-dry-run: ## 预览哪些条目需要刷新 (不实际爬取)
 	PYTHONPATH=src python3 -c "from chemtriage.tools.supplier_pipeline import run_incremental_refresh; import json; r = run_incremental_refresh(dry_run=True); print(json.dumps(r, indent=2, ensure_ascii=False))"
 
 # ─── 清理 ──────────────────────────────────────────────────
+
+paper: ## 从 results/ 重算论文的每一张表、每一张图和每一个区间，然后编译
+	@echo "== 表 =="
+	$(PY) scripts/paper_tables.py
+	$(PY) scripts/results_tables.py
+	$(PY) scripts/protocol_report.py
+	$(PY) scripts/error_profile.py
+	$(PY) scripts/method_frontier.py
+	@echo "== 区间（10000 次整群自助，约一分钟）=="
+	$(PY) scripts/uncertainty.py
+	@echo "== 图 =="
+	$(PY) scripts/paper_figures.py --lang en --out figures
+	$(PY) scripts/paper_figures.py --lang zh --out figures/zh
+	@echo "== 可发布的逐运行表 =="
+	$(PY) scripts/export_public_results.py
+	@echo "== 编译 =="
+	cd paper && latexmk -pdf -interaction=nonstopmode main.tex >/dev/null
+	@echo "paper/main.pdf"
 
 clean: ## 清理 Docker 资源 (保留模型数据)
 	cd deployment && docker compose down --rmi local
