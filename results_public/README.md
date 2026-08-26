@@ -9,6 +9,10 @@
 
 `python scripts/export_public_results.py` 重新生成。
 
+当前文件有 **2,372** 行，只收录能按 `(task, cohort, sample_id)` 找到对应
+runtime/truth 的运行。早期 `provisional_h12*` 结果没有同名 truth cohort，
+因此不进入公开表；不能仅凭一个后来被复用的 `sample_id` 借用别的 cohort 真值。
+
 ## 列
 
 | 列 | 含义 |

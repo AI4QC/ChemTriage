@@ -26,8 +26,6 @@ from __future__ import annotations
 
 import argparse
 import glob
-import subprocess
-import sys
 import json
 import tempfile
 import sys
@@ -64,9 +62,11 @@ def review_sheet_in_sync() -> str | None:
         return None
     with tempfile.TemporaryDirectory() as tmp:
         fresh = Path(tmp) / "review_sheet.md"
+        fresh_answers = Path(tmp) / "answers_template.csv"
         run = subprocess.run(
             [sys.executable, "scripts/build_review_sheet.py",
-             "--drafts", str(drafts), "--out", str(fresh)],
+             "--drafts", str(drafts), "--out", str(fresh),
+             "--answers", str(fresh_answers)],
             capture_output=True, text=True)
         if run.returncode:
             return f"审核表无法重新生成：{run.stderr.strip()[:120]}"

@@ -210,7 +210,7 @@ def _rcparams(lang: str) -> None:
     from the labels around it.
     """
     latin = ["Arial", "Helvetica", "DejaVu Sans"]
-    cjk = ["PingFang SC", "Noto Sans CJK SC", "Heiti SC", "Songti SC"]
+    cjk = ["Hiragino Sans GB", "Arial Unicode MS", "Songti SC"]
     mpl.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": (cjk + latin) if lang == "zh" else (latin + cjk),

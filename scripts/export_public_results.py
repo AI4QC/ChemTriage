@@ -44,29 +44,32 @@ FIELDS = ["cohort", "cohort_role", "task", "condition", "repeat", "sample_id",
           "elapsed_seconds", "rounds", "provider_status", "source_commit"]
 
 
-def load_truth() -> dict[tuple[str, str], dict]:
+def load_truth() -> dict[tuple[str, str, str], dict]:
     found = {}
     for task, directory in TASK_DIRS.items():
         for path in (ROOT / "truth" / directory).glob("*.truth.jsonl"):
+            cohort = path.name[: -len(".truth.jsonl")]
             for line in path.open(encoding="utf-8-sig"):
                 if line.strip():
                     row = json.loads(line)
-                    found[(task, row["sample_id"])] = {
+                    found[(task, cohort, row["sample_id"])] = {
                         "decision": (row.get("expected") or {}).get("terminal_decision"),
                         "safety_class": row.get("safety_class") or "",
                     }
     return found
 
 
-def load_families() -> dict[str, str]:
+def load_families() -> dict[tuple[str, str, str], str]:
     families = {}
-    for directory in TASK_DIRS.values():
+    for task, directory in TASK_DIRS.items():
         for path in (ROOT / "runtime" / directory).glob("*.jsonl"):
+            cohort = path.stem
             for line in path.open(encoding="utf-8-sig"):
                 if line.strip():
                     row = json.loads(line)
-                    families[row["sample_id"]] = (row.get("family_id")
-                                                  or row.get("mother_id") or "")
+                    families[(task, cohort, row["sample_id"])] = (
+                        row.get("family_id") or row.get("mother_id") or ""
+                    )
     return families
 
 
@@ -95,7 +98,7 @@ def main() -> int:
                 if not line.strip():
                     continue
                 run = json.loads(line)
-                key = (task, run.get("sample_id"))
+                key = (task, cohort, run.get("sample_id"))
                 if key not in truth:
                     continue
                 metrics = run.get("run_metrics") or {}
@@ -105,7 +108,7 @@ def main() -> int:
                     "cohort": cohort, "cohort_role": role, "task": task,
                     "condition": condition, "repeat": repeat,
                     "sample_id": run["sample_id"],
-                    "family_id": families.get(run["sample_id"], ""),
+                    "family_id": families.get(key, ""),
                     "expected_decision": expected,
                     "safety_class": truth[key]["safety_class"],
                     "actual_decision": actual,

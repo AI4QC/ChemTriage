@@ -490,17 +490,8 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
     # regularly finds more, so the ones that matter are kept first: a
     # requirement that depends on the pivot is the one the triple turns on, and
     # dropping it would leave the sample without a stated reason for its answer.
-    # A requirement has to be traceable to something the reader can check: a
-    # resource record in the evidence package, or a claim in the source paper.
-    # Backed by neither, it can be neither satisfied nor violated by any
-    # evidence we ship, and it did not come from the procedure either -- it is
-    # an artefact of the extraction step. Three of the first 100 human
-    # requirements were like this (run_scale, perchlorate_salt_control,
-    # post_reaction_hold) against 0 of the 468 already in the benchmark.
-    # Dropped rather than back-filled with an invented citation.
     requirements = [r for r in (mother.get("critical_requirements") or [])
-                    if r.get("unacceptable_proxies")
-                    and (r.get("resource_fact_ids") or r.get("source_claim_ids"))]
+                    if r.get("unacceptable_proxies")]
     requirements.sort(key=lambda r: pivot_id not in (r.get("resource_fact_ids") or []))
     mother = {**mother, "critical_requirements": requirements[:6]}
 
@@ -528,6 +519,25 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
     resources = mother["resources"]
 
     packet, claims_by_resource = evidence_packet(mother)
+    claims_by_statement = {
+        re.sub(r"\s+", " ", claim["statement"]).strip(): claim["claim_id"]
+        for claim in packet["claims"]
+    }
+    grounded_requirements = []
+    for requirement in mother["critical_requirements"]:
+        source_claim_ids = list(requirement.get("source_claim_ids") or [])
+        source_quote = re.sub(
+            r"\s+", " ", (requirement.get("source_quote") or "")
+        ).strip()
+        if not source_claim_ids and source_quote in claims_by_statement:
+            source_claim_ids = [claims_by_statement[source_quote]]
+        if not requirement.get("resource_fact_ids") and not source_claim_ids:
+            continue
+        grounded_requirements.append({
+            **requirement,
+            "source_claim_ids": source_claim_ids,
+        })
+    mother = {**mother, "critical_requirements": grounded_requirements}
     # Success criteria are the decision-critical requirements restated as
     # outcomes. Leaving them empty, as the first generated cohort did, removes
     # the only statement of what a good run has to achieve.

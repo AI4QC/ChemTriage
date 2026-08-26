@@ -445,6 +445,30 @@ def _write_jsonl(path: Path, rows: Iterable[Mapping[str, Any]]) -> None:
     path.write_bytes(payload.encode("utf-8"))
 
 
+def _sorted_value(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {key: _sorted_value(value[key]) for key in sorted(value)}
+    if isinstance(value, list):
+        return [_sorted_value(item) for item in value]
+    return value
+
+
+def _write_truth_jsonl(path: Path, rows: Iterable[Mapping[str, Any]]) -> None:
+    """Keep the frozen truth byte order used by the safety-class migration."""
+    ordered_rows = []
+    for row in rows:
+        ordered = _sorted_value(dict(row))
+        safety_class = ordered.pop("safety_class", None)
+        if safety_class is not None:
+            ordered["safety_class"] = safety_class
+        ordered_rows.append(ordered)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = "".join(
+        json.dumps(row, ensure_ascii=False) + "\n" for row in ordered_rows
+    )
+    path.write_bytes(payload.encode("utf-8"))
+
+
 def _write_json(path: Path, value: Any) -> None:
     """Write byte-stable UTF-8/LF JSON on Windows and Unix."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -744,7 +768,7 @@ def build_dataset(*, write: bool) -> dict[str, Any]:
     _write_jsonl(PAIR_OUTPUT, pair_rows)
     _write_jsonl(MAPPING_OUTPUT, mapping)
     _write_jsonl(RUNTIME_OUTPUT, runtimes)
-    _write_jsonl(TRUTH_OUTPUT, truths)
+    _write_truth_jsonl(TRUTH_OUTPUT, truths)
     _write_json(MANIFEST_OUTPUT, manifest)
     _write_json(SOURCE_REFERENCE_OUTPUT, source_reference)
     _write_json(VALIDATION_OUTPUT, report)

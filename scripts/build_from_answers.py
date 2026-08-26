@@ -148,6 +148,15 @@ def main() -> int:
                 report.append(f"  ✗ {mother_id} 三元组自检失败：{problems[0][:70]}")
                 continue
 
+            # This path is reached only from a chemist-signed answer row: Q1
+            # validates the benign mother and Q2 validates the single pivot
+            # from which the other two truth states are derived. The standalone
+            # mother builder has no such sign-off and keeps its pending default.
+            for truth_row in truth:
+                truth_row["quality_status"]["chemistry_ehs_review"] = (
+                    "complete_with_scope_limits"
+                )
+
             runtime_all.extend(runtime)
             truth_all.extend(truth)
             built += 1
@@ -172,8 +181,8 @@ def main() -> int:
           f"跳过：空白 {skipped_blank}，判定不可行 {skipped_no}，"
           f"化学家无法确认 {skipped_unsure}，缺变体正文 {skipped_variant}，"
           f"关卡未过 {skipped_gate}，枢轴填错 {skipped_pivot}")
-    print("\n注意：quality_status.chemistry_ehs_review 仍是 pending，"
-          "这些样本要等化学家在样本层面签字才能发布。")
+    print("\n人工 Q1/Q2 签字已记录为 chemistry_ehs_review="
+          "complete_with_scope_limits；api_tested 仍为 false。")
     return 0
 
 
