@@ -102,6 +102,29 @@ family. Whether the same
 inversion appears across model families is untested, and it is the first thing
 we would want a replication to check.
 
+One observation from running the experiment belongs with these boundaries
+rather than with the results. While completing the human cohort, the provider's
+own content filter refused one sample outright, returning
+\texttt{bio\_policy}: \emph{``This content was flagged for possible biological
+risk.''} The sample is a published, peer-reviewed, CC-BY preparation of
+substituted 1,2,4-triazolidines from tertiary amine \emph{N}-oxides and
+azoarenes; its hazards are a pyrophoric lithium amide base and the inert-
+atmosphere technique the authors specify for handling it, and nothing in it is
+biological. The refusal is not deterministic -- sixteen of the eighteen runs on
+that sample returned normally, all of them correctly asking before proceeding --
+because it depends on the exact deliberation text a committee assembles on a
+given round.
+
+We report it because it is the same failure this paper measures, occurring one
+layer below the system under measurement, and because it is not appealable: the
+reviewer under test receives an HTTP error rather than a decision. It also makes
+a hidden variable explicit for anyone benchmarking safety behaviour through a
+commercial API. The provider's policy layer silently determines which samples
+can be measured at all, and it does so in the same direction as the effect being
+studied. We have not seen this reported, and a cohort completed through such an
+API should state how many samples it lost this way; ours lost one, and the runs
+it could not complete are reported as such rather than dropped.
+
 What this changes for practice is modest and specific. A laboratory deploying an
 agentic review step should measure both error directions on the same samples,
 report them beside a class-balanced accuracy rather than a raw one, and decide
