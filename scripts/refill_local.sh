@@ -17,6 +17,7 @@ ONLY=${ONLY:-}
 PY="${PY:-.venv/bin/python}"
 AUTH_DIR="${AUTH_DIR:-$HOME/.cli-proxy-api}"
 OUT=${OUT:-/tmp/refill_local.$$}
+CHUNK=${CHUNK:-6}
 mkdir -p "$OUT"
 
 # A stray proxy on the same auth-dir is what invalidated the credential the
@@ -75,12 +76,19 @@ case "$probe" in
 esac
 echo "proxy up on $PORT, concurrency $CONC"
 
-COHORT="$COHORT" ONLY="$ONLY" ENVF="$ENVF" $PY - <<'PYEOF' > "$OUT/cmds.sh"
+# Chunked, because the unit of parallelism used to be the (condition, repeat)
+# cell and there are only eight of those: one cell holding 35 committee samples
+# ran them one after another and set a four-hour critical path no amount of
+# CONC could shorten. Chunks of a cell write to their own predictions file and
+# are merged below -- `raw/` is one file per sample and is safe to share, a
+# single predictions.jsonl written by several processes is not.
+COHORT="$COHORT" ONLY="$ONLY" ENVF="$ENVF" CHUNK="$CHUNK" OUTDIR="$OUT" $PY - <<'PYEOF' > "$OUT/cmds.sh"
 import json, os, shlex
 gaps = json.load(open("gaps.json"))
 want_cohort = os.environ.get("COHORT") or ""
 only = [c for c in (os.environ.get("ONLY") or "").split(",") if c]
-envf = os.environ["ENVF"]
+envf, outdir = os.environ["ENVF"], os.environ["OUTDIR"]
+size = max(1, int(os.environ.get("CHUNK") or 6))
 for key, missing in gaps.items():
     task, cohort, cond, rep = key.split("|")
     if want_cohort and cohort != want_cohort:
@@ -89,13 +97,17 @@ for key, missing in gaps.items():
         continue
     d = f"results/main/{task}_{cohort}/{cond}/{rep}"
     system = "single-agent" if cond.startswith("S-") else "chemtriage"
-    ids = " ".join(f"--sample-id {shlex.quote(s)}" for s in missing)
-    print(
-        f".venv/bin/python scripts/run_plan_benchmark_v1.py --system {system} "
-        f"--task {task} --cohort {cohort} --profile {cond} --env-file {envf} "
-        f"--continue-on-error --retry-transient 2 --resume-existing {ids} "
-        f"--output {d}/predictions.jsonl --raw-dir {d}/raw > {d}/refill.log 2>&1"
-    )
+    for n, start in enumerate(range(0, len(missing), size)):
+        part = missing[start:start + size]
+        ids = " ".join(f"--sample-id {shlex.quote(s)}" for s in part)
+        tag = f"{task}_{cohort}.{cond}.{rep}.{n}"
+        print(
+            f".venv/bin/python scripts/run_plan_benchmark_v1.py --system {system} "
+            f"--task {task} --cohort {cohort} --profile {cond} --env-file {envf} "
+            f"--continue-on-error --retry-transient 2 --resume-existing {ids} "
+            f"--output {outdir}/part.{tag}.jsonl --raw-dir {d}/raw "
+            f"> {outdir}/log.{tag} 2>&1"
+        )
 PYEOF
 
 n=0
@@ -106,5 +118,44 @@ while read -r cmd; do
   n=$((n+1))
 done < "$OUT/cmds.sh"
 wait
-echo "REFILL_DONE passes=$n out=$OUT"
+echo "REFILL_RAN passes=$n out=$OUT"
+
+# Merge the chunk files back into each cell, newest record per sample winning
+# and failures never displacing a result that already succeeded.
+OUTDIR="$OUT" $PY - <<'PYEOF'
+import glob, json, os
+from collections import defaultdict
+outdir = os.environ["OUTDIR"]
+per_cell = defaultdict(list)
+for path in sorted(glob.glob(f"{outdir}/part.*.jsonl")):
+    name = os.path.basename(path)[len("part."):-len(".jsonl")]
+    cohort_dir, cond, rep, _ = name.split(".")
+    per_cell[f"results/main/{cohort_dir}/{cond}/{rep}"].append(path)
+for cell, parts in sorted(per_cell.items()):
+    target = f"{cell}/predictions.jsonl"
+    rows = {}
+    if os.path.exists(target):
+        for line in open(target, encoding="utf-8-sig"):
+            if line.strip():
+                row = json.loads(line)
+                rows[row["sample_id"]] = row
+    added = 0
+    for path in parts:
+        for line in open(path, encoding="utf-8-sig"):
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            old = rows.get(row["sample_id"])
+            # A pass that failed again must not overwrite an earlier success.
+            if old is not None and not old.get("error") and row.get("error"):
+                continue
+            rows[row["sample_id"]] = row
+            added += 1
+    with open(target, "w", encoding="utf-8", newline="\n") as handle:
+        for _, row in sorted(rows.items()):
+            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(f"  {cell}: {len(rows)} rows (+{added} from {len(parts)} chunks)")
+PYEOF
+
+echo "REFILL_DONE"
 $PY scripts/report_main_gaps.py | tail -3

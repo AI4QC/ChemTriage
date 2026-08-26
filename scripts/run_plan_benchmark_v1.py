@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import subprocess
 import sys
@@ -354,12 +355,35 @@ def _merged_with_existing(
     return list(merged.values())
 
 
+def _sample_fingerprint(sample: dict[str, Any]) -> str:
+    """A stable digest of what the model is actually shown.
+
+    `--resume-existing` matched on sample id, condition and code version, and a
+    sample id is not its content: rebuilding a variant's record text and
+    re-running would have replayed the answer produced from the old text under
+    the new label, with every existing check passing. Ids are reused across
+    rebuilds by design -- the matched triple keeps its numbering -- so the id
+    cannot carry this.
+    """
+    payload = json.dumps(sample.get("input", sample), sort_keys=True,
+                         ensure_ascii=False, default=str)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
 def _raw_record_is_reusable(
     record: Any,
     condition: dict[str, Any] | None = None,
     code_version: str | None = None,
+    fingerprint: str | None = None,
 ) -> bool:
     if not isinstance(record, dict) or record.get("execution_error"):
+        return False
+    # Records written before fingerprinting carry none. Those stay reusable --
+    # the condition and code-version checks still apply to them -- but a record
+    # that does carry one and disagrees is a different sample wearing the same
+    # id, and is never reused.
+    if (fingerprint is not None and record.get("sample_fingerprint") is not None
+            and record["sample_fingerprint"] != fingerprint):
         return False
     # A result only belongs to the run that is resuming if it was produced under
     # the same condition. Without this check, changing a role's model and
@@ -933,11 +957,13 @@ async def execute(args: argparse.Namespace) -> int:
             error = ""
             resumed = False
             raw_payload: dict[str, Any] = {}
+            fingerprint = _sample_fingerprint(sample)
             raw_record: dict[str, Any] = {"sample_id": sample_id, "raw_output": {}}
             try:
                 if args.resume_existing and raw_path.exists():
                     existing = json.loads(raw_path.read_text(encoding="utf-8"))
-                    if _raw_record_is_reusable(existing, condition, code_version):
+                    if _raw_record_is_reusable(existing, condition, code_version,
+                                               fingerprint):
                         raw_record = existing
                         raw_payload = existing["raw_output"]
                         elapsed = float(existing.get("elapsed_seconds", 0.0))
@@ -1092,6 +1118,7 @@ async def execute(args: argparse.Namespace) -> int:
                 spend_usd += float(usage_metrics.get("priced_cost_usd") or 0.0)
                 raw_record["elapsed_seconds"] = round(elapsed, 4)
                 raw_record["code_version"] = code_version
+                raw_record["sample_fingerprint"] = fingerprint
                 raw_record["run_metrics"] = usage_metrics
                 if condition is not None:
                     raw_record["condition"] = condition

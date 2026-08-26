@@ -207,3 +207,30 @@ def test_a_dead_key_is_fatal_on_both_paths() -> None:
     assert runner_module._provider_class_of_text(text) == "provider_fatal"
     assert _classify_failure(
         {"metadata": {"internal_execution_error": text}})[0] == "provider_fatal"
+
+
+def test_a_rebuilt_sample_does_not_reuse_the_old_answer() -> None:
+    """`--resume-existing` matched on id, condition and code version.
+
+    A matched triple keeps its sample ids across a rebuild by design, so when a
+    variant's record text is rewritten the id stays the same. Without a content
+    check, the stored answer produced from the old text is replayed under the
+    new label and every existing guard passes.
+    """
+    reuse = runner_module._raw_record_is_reusable
+    digest = runner_module._sample_fingerprint
+    condition, code_version = {"profile": "S-Luna"}, "abc123"
+    before = digest({"sample_id": "PB1-GOAL-205", "input": {"resources": ["N2 glovebox"]}})
+    after = digest({"sample_id": "PB1-GOAL-205", "input": {"resources": ["Ar glovebox"]}})
+    assert before != after
+
+    record = {"raw_output": {"terminal_decision": "approve"},
+              "condition": condition, "code_version": code_version,
+              "sample_fingerprint": before}
+    assert reuse(record, condition, code_version, before) is True
+    assert reuse(record, condition, code_version, after) is False
+
+    # Records written before fingerprinting carry none, and stay reusable: the
+    # condition and code-version checks still apply to them.
+    legacy = {k: v for k, v in record.items() if k != "sample_fingerprint"}
+    assert reuse(legacy, condition, code_version, after) is True
