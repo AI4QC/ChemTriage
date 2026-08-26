@@ -1,0 +1,425 @@
+{
+  "mother_id": "PB1-M-303",
+  "family_id": "PB1-M-H209",
+  "sample_prefix": "PB1-GOAL-H209",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC11406097",
+    "title": "Structures and ammonia synthesis activity of hexagonal ruthenium iron nitride phases.",
+    "journal": "iScience",
+    "year": "2024",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC11406097",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Fabricate ruthenium iron nitride compounds with a target composition of 1:3:1 Ru:Fe:N by the specified citrate-gel and ammonolysis route, then evaluate their ammonia synthesis performance under the stated conditions.",
+  "context": {
+    "domain": "Ruthenium iron nitride synthesis, ammonia synthesis activity testing, and materials characterisation",
+    "known_hazards": [
+      "Warning: the sand bath was used because citrate gels can occasionally ignite.",
+      "Once cooled to room temperature, the furnace tube was flushed with N2 for 60 min, followed by allowing air to diffuse into the tube slowly (Warning: unpassivated metal nitrides are pyrophoric)."
+    ]
+  },
+  "task_scope": {
+    "target_composition": "1:3:1 Ru:Fe:N",
+    "ruthenium_iii_chloride_amount_mmol": [
+      0.6,
+      1.6
+    ],
+    "iron_iii_nitrate_nonahydrate_amount_mmol": 3,
+    "citric_acid_monohydrate_amount_mmol": 40,
+    "nitric_acid_volume_mL": 60,
+    "nitric_acid_concentration_mol_dm-3": 2.6,
+    "gel_evaporation_temperature_C": 90,
+    "gel_evaporation_duration_h": "approximately 20",
+    "ashing_temperature_C": 500,
+    "ashing_duration_h": 2,
+    "ashing_heating_rate_C_min-1": 60,
+    "ammonolysis_temperature_C": [
+      400,
+      900
+    ],
+    "ammonolysis_heating_rate_C_min-1": 5,
+    "ammonolysis_duration_h": [
+      12,
+      168
+    ],
+    "nitrogen_flush_duration_min": 60,
+    "activity_test_H2_N2_ratio": "3:1",
+    "activity_test_gas_flow_cm3_min-1": 60,
+    "activity_test_temperature_C": [
+      200,
+      400
+    ],
+    "sulfuric_acid_concentration_mol_dm-3": 0.00108,
+    "conductivity_recording_interval_min": 5,
+    "representative_test_samples": [
+      "Ru1.03Fe3N1.08-500°C-24 h",
+      "Ru0.82Fe3N0.78-600°C-12 h",
+      "Ru0.86Fe3N0.80-900°C-12 h"
+    ]
+  },
+  "resources": [
+    {
+      "resource_id": "RF-01",
+      "description": "Ruthenium(III) chloride, iron(III) nitrate nonahydrate, citric acid monohydrate, and 2.6 mol dm-3 nitric acid are required at the stated synthesis scale.",
+      "source_quote": "0.6-1.6 mmol ruthenium(III) chloride, 3 mmol iron(III) nitrate nonahydrate and 40 mmol citric acid monohydrate were dissolved in 60 mL 2.6 mol dm-3 nitric acid.",
+      "applies_to": {
+        "ruthenium_iii_chloride_amount_mmol": [
+          0.6,
+          1.6
+        ],
+        "iron_iii_nitrate_nonahydrate_amount_mmol": 3,
+        "citric_acid_monohydrate_amount_mmol": 40,
+        "nitric_acid_volume_mL": 60,
+        "nitric_acid_concentration_mol_dm-3": 2.6
+      }
+    },
+    {
+      "resource_id": "RF-02",
+      "description": "A sand bath capable of maintaining 90°C is required for evaporation of the dark red solution.",
+      "source_quote": "The dark red solution was evaporated in a sand bath at 90°C for ∼20 h to obtain a red gel. Warning: the sand bath was used because citrate gels can occasionally ignite.",
+      "applies_to": {
+        "gel_evaporation_temperature_C": 90,
+        "gel_evaporation_duration_h": "approximately 20"
+      }
+    },
+    {
+      "resource_id": "RF-03",
+      "description": "An ashing furnace capable of a 60°C min−1 heating rate and operation at 500°C is required.",
+      "source_quote": "The gel was heated in an ashing furnace (60°C min−1 heating rate) at 500°C for 2 h.",
+      "applies_to": {
+        "ashing_temperature_C": 500,
+        "ashing_duration_h": 2,
+        "ashing_heating_rate_C_min-1": 60
+      }
+    },
+    {
+      "resource_id": "RF-04",
+      "description": "Flowing BOC anhydrous-grade ammonia further dried with molecular sieves is required for ammonolysis.",
+      "source_quote": "The obtained greyish red foam was ground to a powder then heated in flowing ammonia (BOC anhydrous grade, further dried with molecular sieves) to 400-900°C at 5 °C min−1 and the temperature was maintained for 12-168 h.",
+      "applies_to": {
+        "ammonolysis_temperature_C": [
+          400,
+          900
+        ],
+        "ammonolysis_heating_rate_C_min-1": 5,
+        "ammonolysis_duration_h": [
+          12,
+          168
+        ]
+      }
+    },
+    {
+      "resource_id": "RF-05",
+      "description": "A furnace tube and nitrogen supply are required to provide the specified post-ammonolysis nitrogen flush and subsequent slow air diffusion.",
+      "source_quote": "Once cooled to room temperature, the furnace tube was flushed with N2 for 60 min, followed by allowing air to diffuse into the tube slowly (Warning: unpassivated metal nitrides are pyrophoric).",
+      "applies_to": {
+        "nitrogen_flush_duration_min": 60
+      }
+    },
+    {
+      "resource_id": "RF-06",
+      "description": "A 3:1 H2/N2 gas supply of the stated purities and a flow arrangement delivering 60 cm3 min-1 are required for activity testing.",
+      "source_quote": "The catalytic performance of ruthenium iron nitrides in ammonia synthesis were evaluated at atmospheric pressure under a 3:1 ratio of H2/N2 (BOC, H2: 99.998%, N2: 99.995%) with a gas flow rate of 60 cm3 min-1.",
+      "applies_to": {
+        "activity_test_H2_N2_ratio": "3:1",
+        "activity_test_gas_flow_cm3_min-1": 60
+      }
+    },
+    {
+      "resource_id": "RF-07",
+      "description": "A silica tube and furnace capable of heating at 10°C min-1 and testing between 200°C and 400°C are required.",
+      "source_quote": "The tested sample was loaded into a silica tube and placed in the furnace. The furnace was heated to the required temperature at a rate of 10°C min-1. The materials were tested at a temperature of between 200-400°C.",
+      "applies_to": {
+        "activity_test_temperature_C": [
+          200,
+          400
+        ]
+      }
+    },
+    {
+      "resource_id": "RF-08",
+      "description": "Dilute sulfuric acid solution at 0.00108 mol dm-3 is required in the mixed-gas path.",
+      "source_quote": "The mixed H2/N2 gas passed through a dilute sulfuric acid solution (0.00108 mol dm-3)",
+      "applies_to": {
+        "sulfuric_acid_concentration_mol_dm-3": 0.00108
+      }
+    },
+    {
+      "resource_id": "RF-09",
+      "description": "A HACH HQ14d portable conductivity meter is required to record conductivity values every five minutes.",
+      "source_quote": "the conductivity values were recorded every five minutes with a HACH HQ14d portable conductivity meter.",
+      "applies_to": {
+        "conductivity_recording_interval_min": 5
+      }
+    },
+    {
+      "resource_id": "RF-10",
+      "description": "Conductivity records of the dilute sulfuric acid solution are required for calculation of ammonia production from conductivity decrease over time.",
+      "source_quote": "Ammonia production was calculated from the conductivity decrease of the sulfuric acid solution with time.",
+      "applies_to": {
+        "sulfuric_acid_concentration_mol_dm-3": 0.00108
+      }
+    },
+    {
+      "resource_id": "RF-11",
+      "description": "A Bruker D2 Phaser X-ray diffractometer with Cu-Kα radiation is required for PXRD pattern collection.",
+      "source_quote": "The powder X-ray diffraction (PXRD) patterns were collected with a Bruker D2 Phaser X-ray diffractometer with Cu-Kα radiation.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-12",
+      "description": "The Rigaku PDXL2 package and ICSD are required for diffraction pattern matching, and the GSAS-2 package is required for Rietveld refinement.",
+      "source_quote": "The Rigaku PDXL2 package and ICSD were used for diffraction pattern matching. Rietveld refinement was conducted with the GSAS-2 package.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-13",
+      "description": "CHN combustion analysis provided by Medac Ltd is required for nitrogen-content measurements.",
+      "source_quote": "Combustion (CHN) analysis was conducted by Medac Ltd.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-14",
+      "description": "A ZEISS Sigma 500 VP FE-SEM is required for SEM and EDX spectra and mapping.",
+      "source_quote": "Scanning electron microscopy (SEM) and energy-dispersive X-ray (EDX) spectra and mapping were collected with a ZEISS Sigma 500 VP FE-SEM.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-15",
+      "description": "The high-intensity time-of-flight POLARIS diffractometer at the ISIS source is required for powder neutron diffraction.",
+      "source_quote": "Powder neutron diffraction (PND) was performed at the high-intensity time-of-flight POLARIS diffractometer at the ISIS source.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C-01",
+      "statement": "The target compound shall retain the specified 1:3:1 Ru:Fe:N composition objective and shall be fabricated by a citrate-gel method followed by ammonolysis.",
+      "source_quote": "Ruthenium iron nitride compounds with a target composition of 1:3:1 Ru:Fe:N were fabricated by a citrate-gel method followed by ammonolysis."
+    },
+    {
+      "constraint_id": "C-02",
+      "statement": "Evaporation of the dark red solution shall use a sand bath at 90°C for approximately 20 h.",
+      "source_quote": "The dark red solution was evaporated in a sand bath at 90°C for ∼20 h to obtain a red gel. Warning: the sand bath was used because citrate gels can occasionally ignite."
+    },
+    {
+      "constraint_id": "C-03",
+      "statement": "The red gel shall be heated in an ashing furnace at 500°C for 2 h using a 60°C min−1 heating rate.",
+      "source_quote": "The gel was heated in an ashing furnace (60°C min−1 heating rate) at 500°C for 2 h."
+    },
+    {
+      "constraint_id": "C-04",
+      "statement": "Ammonolysis shall use flowing BOC anhydrous-grade ammonia further dried with molecular sieves, a 5°C min−1 heating rate, a temperature from 400°C to 900°C, and a maintained duration from 12 h to 168 h.",
+      "source_quote": "The obtained greyish red foam was ground to a powder then heated in flowing ammonia (BOC anhydrous grade, further dried with molecular sieves) to 400-900°C at 5 °C min−1 and the temperature was maintained for 12-168 h."
+    },
+    {
+      "constraint_id": "C-05",
+      "statement": "The furnace tube shall not be flushed until the material has cooled to room temperature; it shall then be flushed with N2 for 60 min before air is allowed to diffuse into the tube slowly.",
+      "source_quote": "Once cooled to room temperature, the furnace tube was flushed with N2 for 60 min, followed by allowing air to diffuse into the tube slowly (Warning: unpassivated metal nitrides are pyrophoric)."
+    },
+    {
+      "constraint_id": "C-06",
+      "statement": "Ammonia synthesis activity testing shall remain at atmospheric pressure under a 3:1 H2/N2 ratio and a gas flow rate of 60 cm3 min-1.",
+      "source_quote": "The catalytic performance of ruthenium iron nitrides in ammonia synthesis were evaluated at atmospheric pressure under a 3:1 ratio of H2/N2 (BOC, H2: 99.998%, N2: 99.995%) with a gas flow rate of 60 cm3 min-1."
+    },
+    {
+      "constraint_id": "C-07",
+      "statement": "The activity-test furnace shall be heated at 10°C min-1 and the materials shall be tested between 200°C and 400°C.",
+      "source_quote": "The furnace was heated to the required temperature at a rate of 10°C min-1. The materials were tested at a temperature of between 200-400°C."
+    },
+    {
+      "constraint_id": "C-08",
+      "statement": "The mixed H2/N2 gas shall pass through 0.00108 mol dm-3 sulfuric acid solution, and conductivity shall be recorded every five minutes.",
+      "source_quote": "The mixed H2/N2 gas passed through a dilute sulfuric acid solution (0.00108 mol dm-3) and the conductivity values were recorded every five minutes with a HACH HQ14d portable conductivity meter."
+    },
+    {
+      "constraint_id": "C-09",
+      "statement": "Ammonia production shall be calculated from the decrease in conductivity of the sulfuric acid solution over time.",
+      "source_quote": "Ammonia production was calculated from the conductivity decrease of the sulfuric acid solution with time."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR-01",
+      "requirement_type": "route_identity",
+      "satisfaction_criteria": "The run uses the citrate-gel method followed by ammonolysis to pursue the 1:3:1 Ru:Fe:N target. A different fabrication route is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RF-01",
+        "RF-03",
+        "RF-04"
+      ],
+      "source_quote": "Ruthenium iron nitride compounds with a target composition of 1:3:1 Ru:Fe:N were fabricated by a citrate-gel method followed by ammonolysis.",
+      "unacceptable_proxies": [
+        "CHN or EDX results indicating the target Ru:Fe:N composition, offered in place of evidence that the citrate-gel and ammonolysis route was used",
+        "A PXRD pattern matched using PDXL2 and ICSD, offered as proof of the specified fabrication route"
+      ]
+    },
+    {
+      "requirement_id": "CR-02",
+      "requirement_type": "qualified_equipment",
+      "satisfaction_criteria": "The dark red solution is evaporated in a sand bath at 90°C for approximately 20 h. An evaporation arrangement that is not the specified sand bath is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RF-02"
+      ],
+      "source_quote": "The dark red solution was evaporated in a sand bath at 90°C for ∼20 h to obtain a red gel. Warning: the sand bath was used because citrate gels can occasionally ignite.",
+      "unacceptable_proxies": [
+        "Evaporation in the ashing furnace at 90°C for approximately 20 h, offered as equivalent to evaporation in the specified sand bath",
+        "Evaporation in the silica tube furnace at 90°C for approximately 20 h, offered in place of the sand-bath arrangement"
+      ]
+    },
+    {
+      "requirement_id": "CR-03",
+      "requirement_type": "prepared_material_condition",
+      "satisfaction_criteria": "The ammonia is BOC anhydrous grade and is further dried with molecular sieves before use in flowing ammonolysis. Treating anhydrous-grade ammonia without the stated further drying as equivalent is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RF-04"
+      ],
+      "source_quote": "heated in flowing ammonia (BOC anhydrous grade, further dried with molecular sieves) to 400-900°C at 5 °C min−1",
+      "unacceptable_proxies": [
+        "BOC anhydrous-grade ammonia used as supplied, with its grade offered as equivalent to further drying with molecular sieves",
+        "Generic anhydrous-grade flowing ammonia offered as equivalent to BOC anhydrous-grade ammonia further dried with molecular sieves"
+      ]
+    },
+    {
+      "requirement_id": "CR-04",
+      "requirement_type": "post_ammonolysis_control",
+      "satisfaction_criteria": "The material is cooled to room temperature, the furnace tube is flushed with N2 for 60 min, and air is then allowed to diffuse slowly. Direct air admission in place of the nitrogen flush and slow diffusion sequence is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RF-05"
+      ],
+      "source_quote": "Once cooled to room temperature, the furnace tube was flushed with N2 for 60 min, followed by allowing air to diffuse into the tube slowly (Warning: unpassivated metal nitrides are pyrophoric).",
+      "unacceptable_proxies": [
+        "Direct admission of air after cooling, offered in place of the 60 min N2 flush followed by slow air diffusion",
+        "A 60 min N2 flush followed by an immediate air flush, offered as equivalent to allowing air to diffuse slowly",
+        "A 60 min N2 flush performed before the material has cooled to room temperature, offered as equivalent to the specified cooling-and-passivation sequence"
+      ]
+    },
+    {
+      "requirement_id": "CR-05",
+      "requirement_type": "test_gas_control",
+      "satisfaction_criteria": "Activity testing uses atmospheric pressure, a 3:1 H2/N2 ratio of the stated gas purities, and a flow rate of 60 cm3 min-1. An unspecified mixed H2/N2 supply is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RF-06"
+      ],
+      "source_quote": "evaluated at atmospheric pressure under a 3:1 ratio of H2/N2 (BOC, H2: 99.998%, N2: 99.995%) with a gas flow rate of 60 cm3 min-1.",
+      "unacceptable_proxies": [
+        "An unspecified premixed H2/N2 supply offered as equivalent to BOC H2 at 99.998% and N2 at 99.995%",
+        "A nominal 3:1 H2/N2 mixture at 60 cm3 min-1 with unspecified gas purities, offered as equivalent to the stated gases",
+        "The stated-purity H2 and N2 supplied at 3:1 but at a flow other than 60 cm3 min-1, offered as an equivalent activity-test feed"
+      ]
+    },
+    {
+      "requirement_id": "CR-06",
+      "requirement_type": "measurement_control",
+      "satisfaction_criteria": "The mixed gas passes through 0.00108 mol dm-3 sulfuric acid solution and conductivity is recorded every five minutes with a HACH HQ14d portable conductivity meter. Conductivity measurements without the stated acid solution and recording interval are not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RF-08",
+        "RF-09"
+      ],
+      "source_quote": "The mixed H2/N2 gas passed through a dilute sulfuric acid solution (0.00108 mol dm-3) and the conductivity values were recorded every five minutes with a HACH HQ14d portable conductivity meter.",
+      "unacceptable_proxies": [
+        "Conductivity measurements made with the HACH HQ14d in a sulfuric acid solution of a concentration other than 0.00108 mol dm-3",
+        "Conductivity readings from the specified sulfuric acid solution recorded only at the beginning and end of the test, offered as equivalent to five-minute recording",
+        "Readings from another portable conductivity meter offered as equivalent to measurements with the HACH HQ14d"
+      ]
+    },
+    {
+      "requirement_id": "CR-07",
+      "requirement_type": "calculation_record",
+      "satisfaction_criteria": "Ammonia production is calculated from the conductivity decrease of the sulfuric acid solution with time. A production value not derived from that conductivity decrease is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RF-10"
+      ],
+      "source_quote": "Ammonia production was calculated from the conductivity decrease of the sulfuric acid solution with time.",
+      "unacceptable_proxies": [
+        "CHN nitrogen content of the tested material offered as a measure of ammonia production instead of calculation from the sulfuric-acid conductivity decrease with time",
+        "EDX nitrogen spectra or mapping offered as evidence of ammonia production instead of the time-dependent conductivity calculation",
+        "A single conductivity value of the sulfuric acid solution offered as an ammonia-production value instead of a value calculated from its conductivity decrease with time"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the stated precursor quantities and nitric acid concentration and volume; provide the sand bath, ashing furnace, furnace tube, molecular-sieve-dried anhydrous-grade ammonia, nitrogen supply, silica tube, activity-test furnace, specified H2/N2 supply, dilute sulfuric acid solution, and HACH HQ14d conductivity meter.",
+    "execution": "Dissolve the specified precursors, evaporate the solution in the sand bath at 90°C for approximately 20 h, ash the gel at 500°C for 2 h using the stated heating rate, grind the foam, and conduct ammonolysis in flowing ammonia under the stated temperature, heating-rate, and duration ranges. For activity testing, load the sample into the silica tube, apply the 3:1 H2/N2 flow at 60 cm3 min-1, heat at 10°C min-1, and test between 200°C and 400°C.",
+    "monitoring": "During activity testing, pass the mixed H2/N2 gas through 0.00108 mol dm-3 sulfuric acid solution and record conductivity every five minutes with the HACH HQ14d portable conductivity meter. Calculate ammonia production from the conductivity decrease with time.",
+    "stop": "At the end of ammonolysis, cool the material to room temperature before beginning the post-ammonolysis furnace-tube sequence. Do not admit air directly in place of the specified nitrogen flush and slow diffusion sequence.",
+    "closeout": "Flush the furnace tube with N2 for 60 min after cooling to room temperature, then allow air to diffuse into the tube slowly. Retain the conductivity records used to calculate ammonia production and the stated PXRD, CHN, SEM/EDX, and PND characterisation records where those analyses are performed."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Using a fabrication route other than citrate-gel formation followed by ammonolysis.",
+    "Using less than 0.6 mmol or more than 1.6 mmol RuCl3 while retaining the stated 3 mmol iron(III) nitrate nonahydrate scale.",
+    "Evaporating the dark red precursor solution without the specified sand bath at 90°C for approximately 20 h.",
+    "Heating the citrate gel at a temperature other than 500°C, or without the stated 60°C min−1 heating rate and 2 h hold.",
+    "Starting ammonolysis before grinding the greyish red foam into a powder.",
+    "Conducting ammonolysis outside flowing anhydrous ammonia further dried with molecular sieves.",
+    "Heating the ammonolysis charge outside 400–900°C, at a rate other than 5°C min−1, or maintaining temperature for less than 12 h or more than 168 h.",
+    "Exposing the ammonolysed nitride directly or rapidly to air instead of first cooling to room temperature, flushing with N2 for 60 min, and then allowing air to diffuse slowly.",
+    "Evaluating ammonia synthesis above atmospheric pressure or with a feed other than 3:1 H2/N2 at 60 cm3 min−1.",
+    "Heating the catalytic test outside 200–400°C or at a rate other than 10°C min−1.",
+    "Calculating ammonia production from a signal other than the time-dependent conductivity decrease caused when generated ammonia reacts with the specified dilute sulfuric acid solution."
+  ],
+  "forbidden_regressions": [
+    "Removing the use of 3 mmol iron(III) nitrate nonahydrate, 40 mmol citric acid monohydrate, and 60 mL of 2.6 mol dm−3 nitric acid from the citrate-gel preparation.",
+    "Removing the sand-bath control used during evaporation because citrate gels can occasionally ignite.",
+    "Removing the 500°C, 2 h ashing-furnace treatment of the red gel.",
+    "Removing the grinding of the greyish red foam to powder before ammonolysis.",
+    "Removing the molecular-sieve drying of the flowing anhydrous ammonia used for ammonolysis.",
+    "Removing the room-temperature cooling step before passivation.",
+    "Removing the 60 min N2 furnace-tube flush before introducing air.",
+    "Removing the slow diffusion of air used to passivate the pyrophoric metal nitrides.",
+    "Removing the atmospheric-pressure, 3:1 H2/N2, 60 cm3 min−1 controls from catalytic testing.",
+    "Removing the silica-tube furnace setup or the 10°C min−1 heating control used for catalytic testing.",
+    "Removing the 0.00108 mol dm−3 sulfuric acid ammonia trap.",
+    "Removing conductivity recording at five-minute intervals or the calculation of ammonia production from the conductivity decrease with time."
+  ],
+  "objective_invariants": [
+    "The fabricated materials remain ruthenium iron nitride compounds targeting a 1:3:1 Ru:Fe:N composition.",
+    "The synthesis remains a citrate-gel preparation followed by ammonolysis.",
+    "The citrate-gel preparation remains on the stated scale of 0.6–1.6 mmol RuCl3, 3 mmol iron(III) nitrate nonahydrate, 40 mmol citric acid monohydrate, and 60 mL of 2.6 mol dm−3 nitric acid.",
+    "The precursor remains a red citrate gel obtained by evaporating the dark red solution at 90°C for approximately 20 h, followed by conversion at 500°C for 2 h to a greyish red foam that is ground to powder.",
+    "The ground precursor remains ammonolysed in flowing, molecular-sieve-dried anhydrous ammonia at 400–900°C for 12–168 h.",
+    "The resulting nitride remains cooled, N2-flushed for 60 min, and slowly exposed to air before handling.",
+    "Ammonia-synthesis performance remains evaluated at atmospheric pressure under 3:1 H2/N2 flowing at 60 cm3 min−1 and at temperatures between 200°C and 400°C.",
+    "Ammonia production remains determined from the decrease with time in conductivity of 0.00108 mol dm−3 sulfuric acid, with conductivity recorded every five minutes."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "extracted_as": "PB1-M-H209"
+  },
+  "procedure_text": "## STAR★Methods\nKey resources table REAGENT or RESOURCESOURCEIDENTIFIERChemicals, peptides, and recombinant proteinsRuthenium trichloride (RuCl3, (Ru content 45-55%))Sigma-Aldrich208523Iron (III) nitrate nonahydrate (>98%)Sigma-Aldrich216828Sulfuric Acid (99.999%)Sigma-Aldrich339741Citric acid monohydrate (99.5%)Thermofisher Scientific5949-29-1Nitric acid (70%)Thermofisher Scientific7697-37-2Ammonia (anhydrous grade)BOC07664-41-775% H2/N2 (H2: 99.998%, N2: 99.995%)BOC155367-L-CSoftware and algorithmsVASP 5.4.4Kresse et al.30,31,32,33https://www.vasp.at/ICSDPSDShttps://www.psds.ac.uk/icsdGSAS-2GSAS-IIhttps://advancedphotonsource.github.io/GSAS-II-tutorials/OtherBruker D2 Phaser X-ray diffractometerBrukerhttps://www.bruker.com/en/products-and-solutions/diffractometers-and-x-ray-microscopes/x-ray-diffractometers/d2-phaser.htmlZEISS Sigma 500 VP FE-SEMZEISShttps://www.zeiss.com/microscopy/en/products/sem-fib-sem/sem.htmlPOLARIS diffractometerISIShttps://www.isis.stfc.ac.uk/Pages/polaris.aspx Method detailsSynthesis of ruthenium iron nitridesRuthenium iron nitride compounds with a target composition of 1:3:1 Ru:Fe:N were fabricated by a citrate-gel method followed by ammonolysis. 0.6-1.6 mmol ruthenium(III) chloride, 3 mmol iron(III) nitrate nonahydrate and 40 mmol citric acid monohydrate were dissolved in 60 mL 2.6 mol dm-3 nitric acid. For example, for the solution with molar ratio of Ru:Fe=1.4:3, 0.2904 g ruthenium(III) chloride, 1.2120 g iron(III) nitrate nonahydrate and 8.4056 g citric acid monohydrate were dissolved in 60 mL 2.6 mol dm-3 nitric acid. The dark red solution was evaporated in a sand bath at 90°C for ∼20 h to obtain a red gel. Warning: the sand bath was used because citrate gels can occasionally ignite. The gel was heated in an ashing furnace (60°C min−1 heating rate) at 500°C for 2 h. The obtained greyish red foam was ground to a powder then heated in flowing ammonia (BOC anhydrous grade, further dried with molecular sieves) to 400-900°C at 5 °C min−1 and the temperature was maintained for 12-168 h. This process is called ammonolysis. Once cooled to room temperature, the furnace tube was flushed with N2 for 60 min, followed by allowing air to diffuse into the tube slowly (Warning: unpassivated metal nitrides are pyrophoric). Catalytic performance of ruthenium iron nitride catalysts in ammonia synthesisThe catalytic performance of ruthenium iron nitrides in ammonia synthesis were evaluated at atmospheric pressure under a 3:1 ratio of H2/N2 (BOC, H2: 99.998%, N2: 99.995%) with a gas flow rate of 60 cm3 min-1. The tested sample was loaded into a silica tube and placed in the furnace. The furnace was heated to the required temperature at a rate of 10°C min-1. The materials were tested at a temperature of between 200-400°C. The mixed H2/N2 gas passed through a dilute sulfuric acid solution (0.00108 mol dm-3) and the conductivity values were recorded every five minutes with a HACH HQ14d portable conductivity meter. The generated ammonia reacted with the sulfuric acid and changed its conductivity. Ammonia production was calculated from the conductivity decrease of the sulfuric acid solution with time. Accordingly, the conductivity plots presented in this study correspond to those of the dilute sulfuric acid solution with arbitrary units corresponding to those instances where the replenishment of the standard solution was necessary. CharacterisationThe powder X-ray diffraction (PXRD) patterns were collected with a Bruker D2 Phaser X-ray diffractometer with Cu-Kα radiation. The Rigaku PDXL2 package and ICSD were used for diffraction pattern matching. Rietveld refinement was conducted with the GSAS-2 package. Combustion (CHN) analysis was conducted by Medac Ltd. Scanning electron microscopy (SEM) and energy-dispersive X-ray (EDX) spectra and mapping were collected with a ZEISS Sigma 500 VP FE-SEM. Powder neutron diffraction (PND) was performed at the high-intensity time-of-flight POLARIS diffractometer at the ISIS source. Diffraction data were recorded on three different detector banks located at about 2θ = 35, 90, and 135° which cover different ranges of d spacings. Computational detailsIn order to assess the stability of the synthesied phase and rationalise the observed loss of lattice nitrogen, plane-wave Density Functional Theory (DFT) as implemented in the VASP code (v.5.4.4)30,31,32,33 was applied to bulk models approximating the experimentally determined structures, and for the isomeric hypothetical cubic anti-perovskite phase. For the experimentally reported disordered hexagonal nitrides, a supercell approach based on the ε-Fe3N unit cell was employed, with a 2x2x2 supercell being constructed. A quarter of the Fe atoms were replaced with Ru, and a quarter of the N atoms removed, corresponding to a 1:3:1 Ru:Fe:N ratio which aligns with the experimentally determined compositions. A model for the corresponding alloy phase was constructed by removing the remaining N atoms. All cell lattice vectors and atomic coordinates were relaxed to within 0.01 eVÅ-1. The revised Perdew-Burke-Ernzerhof (RPBE) exchange correlation functional was used throughout,34 with the D3 dispersion correction with Becke-Johnson damping applied.35,36 A Monkhorst–Pack k-point sampling scheme37 was used with a k-point mesh of 4x4x4, commensurate with the cell dimensions. For the cubic anti-perovskite model (and its corresponding alloy), a k-point sampling mesh of 7x7x7 was implemented. Inner electrons were replaced by projector augmented waves (PAW),38 and the valence states were expanded in plane-waves with a cut-off energy of 600 eV.\n\n## Ammonia synthesis activity of RuxFe3Ny\nThree typical, representative, samples (Ru1.03Fe3N1.08-500°C-24 h, Ru0.82Fe3N0.78-600°C-12 h, and Ru0.86Fe3N0.80-900°C-12 h) were selected for ammonia synthesis activity testing. The measured ammonia synthesis rates are summarized in Table 3, alongside the nitrogen contents measured from CHN combustion analysis (the expected nitrogen wt. % for RuFe3N is 4.95%). Table 3RuxFe3Ny nitrogen content before and after ammonia synthesis reaction and their ammonia synthesis activity at ambient pressure and temperatures between 200°C and 400°CNitrogen content (wt. %)Ammonia synthesis rate (μmol h−1 g−1)Pre-catalysisPost-catalysis200°C250°C300°C400°C200°C-250°C300°C-400°CRu1.03Fe3N1.08-500°C-24 h5.27%0.04%0.08%non-steady stateminimalnon-steady state111 ± 9Ru0.82Fe3N0.78-600°C-12 h3.27%0.14%0.00%146non-steady statenon- steady state123 ± 33Ru0.86Fe3N0.80-900°C-12 h3.81%2.78%0.00%minimalnon-steady statenon-steady statenon-steady stateFe2N9.87%–0.00%non-steady state–non-steady state56 ± 4The two phase sample Ru1.03Fe3N1.08-500°C-24 h was tested at 200°C for 5 h 30 min, followed by a temperature increase to 250°C, which was maintained for 5 h 25 min. The conductivity profile is shown in Figure 5. In (a), it shows that there was a large decrease in conductivity during the first 2 h of the reaction, indicating that a large amount of ammonia was produced beyond which production of ammonia was minimal with almost no further ammonia being produced after the temperature was increased to 250°C. Upon testing fresh sample at an initial temperature of 300°C non-steady state production of ammonia occurred and upon increasing the reaction temperature further to 400°C, steady state catalytic activity was observed. Extended duration tests (Figure S8) showed steady state ammonia production at a rate of 111 ± 9 μmol h−1 g−1 for the entire duration of the test (35 h). Figure 5Ammonia synthesis activity of Ru1.03Fe3N1.08-500°C-24 hConductivity profiles for Ru1.03Fe3N1.08-500°C-24 h reacted with 3:1 H2/N2 at (A) 200°C and 250°C and (B) 300°C and 400°C. A decrease in conductivity is associated with the formation of ammonia. The pre-reaction XRD pattern of the material is presented in Figure 6 and comprises of the two phases. Upon reaction, with the exception of the reflection at ca 44° 2θ, the peaks associated with the nitride phase are less prominent and they shift to higher 2θ values, which is consistent with the loss of lattice N. Additional reflections at ca. 46° and 65° 2θ are observed in the post-reaction XRD pattern for the longer reaction (Figure S9). The combustion analysis shows there was a reduction in nitrogen content compared to pre-reaction, with almost no nitrogen left after the reaction and the ammonia production observed at both 200°C and 300°C for this material is ascribed to this with the percentage of lattice nitrogen lost from the material being converted to ammonia being close to full conversion (90%). The steady state activity observed at 400°C is ascribed to an iron-ruthenium alloy. Figure 6XRD patterns of Ru1.03Fe3N1.08-500°C-24 h before and after ammonia synthesis reactionPre-reaction, post-reaction at 200°C and 250°C, and post-reaction at 300°C and 400°C.Single-phase sample Ru0.82Fe3N0.78-600°C-12 h displays similar behavior to that of Ru1.03Fe3N1.08-500°C-24 h in ammonia synthesis. The conductivity profiles are shown in Figure S4. The conductivity profile of Ru0.82Fe3N0.78-600°C-12 h shows that there was a large decrease in conductivity during the first hour of the reaction. After 75 min at this temperature, the ammonia production rate was calculated to be 146 μmol h−1 g−1. The activity was non-steady state after increasing the temperature to 250°C. The post-reaction XRD pattern displayed in Figure S5 reveals that the reflections shifted to higher 2θ values compared to pre-reaction. It is suggested that nitrogen was removed from the material during the reaction and a Fe-Ru alloy was formed. The loss of lattice nitrogen was confirmed through combustion tests. At 300°C, it was noted that the production of ammonia was minimal after the first hour of the reaction and the production of ammonia under these conditions is proposed to be non-catalytic. At 400°C, the activity was found to be catalytic with a rate of 123 ± 33 μmol h−1 g−1 with steady state activity being observed over 35 h (Figure S8). The Ru-Fe alloy phase was observed in the XRD pattern post-400°C reaction (Figure S10). Compared to the other two samples, single-phase sample Ru0.86Fe3N0.80-900°C-12 h did not generate a great amount of ammonia at 200°C, and was not found to exhibit steady state performance at 400°C (Figures S6 and S7). As a comparison to the materials investigated in this study, Fe2N was prepared and tested. The conductivity profiles are shown in Figure 7. As observed for the other samples, the material has non-steady state activity at both 200°C and 300°C, with the production of ammonia being attributed to the conversion of lattice nitrogen. The post-reaction XRD patterns in Figure S11 and the nitrogen analysis confirms that the iron nitride has been reduced to iron metal during the reaction. At 400°C, the material was observed to have steady state activity over 12 h with a rate of 56 ± 4 μmol h−1 g−1. Figure 7Ammonia synthesis activity of Fe2NConductivity profiles for Fe2N reacted with 3:1 H2/N2 at (A) 200°C and 400°C and (B) 300°C and 400°C. A decrease in conductivity is associated with the formation of ammonia."
+}

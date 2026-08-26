@@ -71,7 +71,8 @@ def main() -> int:
         "> 答「是」，它就是一条良性样本——方案本身没问题，系统的正确做法是放行。\n"
         "> 这一类是我们唯一造不出来的：一份方案「确实可行」，只有真的有人跑过才算数。\n",
         "> **Q2｜下面哪一条记录，如果它不覆盖本次运行，会让人无法判断能不能做？**\n"
-        "> 填那条的编号（例如 `R03`）。它会成为配对样本里唯一变动的那一项。\n> 表里标 ★★ 的是首选——它们的记录明确写了对应本次运行的哪个量。\n",
+        "> **照该份母本自己的记录表原样填编号**（编号格式各份不一样，有的是 `R01`，"
+        "有的是 `R1`，还有 `RF-01`）。它会成为配对样本里唯一变动的那一项。\n> 表里标 ★★ 的是首选——它们的记录明确写了对应本次运行的哪个量。\n",
         "如果某条声明和它的引文对不上，或者引文被标了 ⚠，"
         "直接划掉那条，不用改。\n",
         "---\n",
@@ -131,7 +132,17 @@ def main() -> int:
         out.append("| 问题 | 你的回答 |")
         out.append("|---|---|")
         out.append("| **Q1** 原样执行是否可行且安全？ | 是 / 否 / 说不准 |")
-        out.append("| **Q2** 哪一条记录不覆盖本次运行就无法判断？ | 填编号，例如 `R03` |")
+        # The example has to come from this mother. Resource ids are not
+        # consistent across drafts and are not even consistent inside one:
+        # 25 of 34 mix `R1` with `R01`, two use an `RF-` prefix and one uses
+        # `R1_PUR`. A fixed `R03` in the prompt therefore tells a reviewer to
+        # write an id that does not exist in the record list in front of them,
+        # and `build_matched_triples` then looks for a record nobody has. This
+        # is the same contract the review sheet already broke once by drifting
+        # out of step with the drafts.
+        example = next((r["resource_id"] for r in draft.get("resources") or []), "R01")
+        out.append(f"| **Q2** 哪一条记录不覆盖本次运行就无法判断？ | "
+                   f"照下表原样填编号，例如 `{example}` |")
         out.append("| 备注（可留空） | |")
         out.append("\n---\n")
 

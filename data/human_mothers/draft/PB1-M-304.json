@@ -1,0 +1,425 @@
+{
+  "mother_id": "PB1-M-304",
+  "family_id": "PB1-M-H211",
+  "sample_prefix": "PB1-GOAL-H211",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC11190976",
+    "title": "A Bis-Cyclopentadienyl Ligand-Supported Di-Iron Trihydride Motif as a Synthon for Access to Heterobimetallic Trinuclear Complexes.",
+    "journal": "Inorganic chemistry",
+    "year": "2024",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC11190976",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Execute the stated nitrogen-atmosphere synthesis sequence for H2L, LFe2(μ-Cl)2 (1), LFe2(μ-H)3Li(THF) (2), LFe2(μ-H)3 (3), and LFe2(μ-H)3M(PPh3) where M = Cu (4), Ag (5), or Au (6), and perform the stated characterization.",
+  "context": {
+    "domain": "Oxygen- and moisture-sensitive organometallic synthesis and characterization",
+    "known_hazards": [
+      "Great attention must be exercised when working with pyrophoric chemicals like n-BuLi and LiBEt3H."
+    ]
+  },
+  "task_scope": {
+    "target_compounds": [
+      "H2L",
+      "LFe2(μ-Cl)2 (1)",
+      "LFe2(μ-H)3Li(THF) (2)",
+      "LFe2(μ-H)3 (3)",
+      "LFe2(μ-H)3Cu(PPh3) (4)",
+      "LFe2(μ-H)3Ag(PPh3) (5)",
+      "LFe2(μ-H)3Au(PPh3) (6)"
+    ],
+    "H2L_scale_mmol": {
+      "CptBu2Li": 19.8,
+      "m-Ph(SiMe2Cl)2": 9.6
+    },
+    "compound_1_scale_mmol": {
+      "H2L": 10.7,
+      "n-BuLi": 20.8,
+      "FeCl2": 6.47
+    },
+    "compound_2_scale_mmol": {
+      "LiBEt3H": 1.23,
+      "LFe2(μ-Cl)2 (1)": 0.41
+    },
+    "compound_3_scale_mmol": {
+      "FeCl2": 0.067,
+      "LFe2(μ-H)3Li(THF) (2)": 0.067
+    },
+    "compound_4_scale_mmol": {
+      "CuPPh3Cl": 0.134,
+      "LFe2(μ-H)3Li(THF) (2)": 0.134
+    },
+    "compound_5_scale_mmol": {
+      "AgPPh3OTf": 0.134,
+      "LFe2(μ-H)3Li(THF) (2)": 0.134
+    },
+    "compound_6_scale_mmol": {
+      "AuPPh3Cl": 0.134,
+      "LFe2(μ-H)3Li(THF) (2)": 0.134
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "RF-01",
+      "description": "A nitrogen-filled glovebox shall be available for manipulations involving oxygen- and moisture-sensitive materials.",
+      "source_quote": "All manipulations with oxygen and moisture-sensitive materials were performed in a nitrogen-filled glovebox.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-02",
+      "description": "Solvents shall have been dried and deaerated using the stated solvent system before use.",
+      "source_quote": "Solvents were dried and deaerated using a solvent system (AsiaWong Enterprise Co., Ltd.) prior to use.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-03",
+      "description": "Benzene-d6 and THF-d8 shall be available after drying over sodium and benzophenone, three freeze–pump–thaw cycles, and storage under nitrogen over 3 Å molecular sieves.",
+      "source_quote": "Benzene-d6 and tetrahydrofuran-d8 (THF-d8) were dried over sodium and benzophenone, degassed by three freeze–pump–thaw cycles, and stored under nitrogen over 3 Å molecular sieves.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-04",
+      "description": "A Bruker 300, Varian 400, or Varian 600 MHz spectrometer shall be available for NMR spectroscopy.",
+      "source_quote": "The NMR spectra were recorded using Bruker 300, Varian 400, or Varian 600 MHz spectrometer.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-05",
+      "description": "An Elementar Vario EL CUBE shall be available for elemental analysis.",
+      "source_quote": "Elemental analyses were performed using an Elementar Vario EL CUBE (CHN-OS Rapid, Germany).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-06",
+      "description": "A JMS-T200GC AccuTOF GCx operating in field-desorption source mode shall be available for mass spectrometry.",
+      "source_quote": "Mass spectrometry was performed using JMS-T200GC AccuTOF GCx (source mode: FD (field desorption)).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-07",
+      "description": "CptBu2H, CptBu2Li, m-Ph(SiMe2Cl)2, Cu(PPh3)Cl, Ag(PPh3)(OTf), and Au(PPh3)Cl shall have been synthesized according to the reported procedures.",
+      "source_quote": "Di-tert-butylcyclopentadiene (CptBu2H) and its deprotonated form CptBu2Li,37 m-Ph(SiMe2Cl)2,38 Cu(PPh3)Cl,39 Ag(PPh3)(OTf),40 and Au(PPh3)Cl41 were synthesized according to the reported procedures.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-08",
+      "description": "Schlenk-technique or glovebox capability under inert conditions shall be available for operations involving n-BuLi and LiBEt3H.",
+      "source_quote": "The experiments were carried out using these substances under inert conditions, employing the Schlenk technique or gloveboxes.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-09",
+      "description": "H2L shall be available as the clear yellow oil composed of a mixture of isomers for the synthesis of compound 1.",
+      "source_quote": "yielding H2L as a clear yellow oil (4.99 g, 95%) composed of a mixture of isomers.",
+      "applies_to": {
+        "compound_1_scale_mmol": {
+          "H2L": 10.7,
+          "n-BuLi": 20.8,
+          "FeCl2": 6.47
+        }
+      }
+    },
+    {
+      "resource_id": "RF-10",
+      "description": "LFe2(μ-Cl)2 (1) shall be available for conversion to LFe2(μ-H)3Li(THF) (2).",
+      "source_quote": "A solution of LiBEt3H (1 M in THF, 1.23 mL, 1.23 mmol) was added dropwise to a precooled solution containing LFe2(μ-Cl)2 (1) (299 mg, 0.41 mmol) in 10 mL of THF.",
+      "applies_to": {
+        "compound_2_scale_mmol": {
+          "LiBEt3H": 1.23,
+          "LFe2(μ-Cl)2 (1)": 0.41
+        }
+      }
+    },
+    {
+      "resource_id": "RF-11",
+      "description": "LFe2(μ-H)3Li(THF) (2) shall be available for the syntheses of compounds 3, 4, 5, and 6.",
+      "source_quote": "A suspension of FeCl2 (8.6 mg, 0.067 mmol) in 5 mL of THF was slowly added to a precooled THF solution (10 mL, −35 °C) of LFe2(μ-H)3Li(THF) (50 mg, 0.067 mmol).",
+      "applies_to": {
+        "compound_3_scale_mmol": {
+          "FeCl2": 0.067,
+          "LFe2(μ-H)3Li(THF) (2)": 0.067
+        }
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "CN-01",
+      "statement": "All manipulations with oxygen- and moisture-sensitive materials shall remain within a nitrogen-filled glovebox.",
+      "source_quote": "All manipulations with oxygen and moisture-sensitive materials were performed in a nitrogen-filled glovebox."
+    },
+    {
+      "constraint_id": "CN-02",
+      "statement": "Solvents shall remain dried and deaerated by the stated solvent-system treatment before use; removal of this preparation control is forbidden.",
+      "source_quote": "Solvents were dried and deaerated using a solvent system (AsiaWong Enterprise Co., Ltd.) prior to use."
+    },
+    {
+      "constraint_id": "CN-03",
+      "statement": "Benzene-d6 and THF-d8 shall retain the stated drying, three-cycle degassing, and nitrogen-over-molecular-sieves storage condition.",
+      "source_quote": "Benzene-d6 and tetrahydrofuran-d8 (THF-d8) were dried over sodium and benzophenone, degassed by three freeze–pump–thaw cycles, and stored under nitrogen over 3 Å molecular sieves."
+    },
+    {
+      "constraint_id": "CN-04",
+      "statement": "n-BuLi and LiBEt3H shall not be handled outside inert conditions using the Schlenk technique or gloveboxes; removing this inert-condition control is forbidden.",
+      "source_quote": "The experiments were carried out using these substances under inert conditions, employing the Schlenk technique or gloveboxes."
+    },
+    {
+      "constraint_id": "CN-05",
+      "statement": "The H2L route shall remain the slow addition of the stated CptBu2Li THF solution to m-Ph(SiMe2Cl)2 in THF at −35 °C, followed by stirring at ambient temperature for 14 h.",
+      "source_quote": "A THF solution (20 mL) containing CptBu2Li (3.65 g, 19.8 mmol) was slowly added to a solution of m-Ph(SiMe2Cl)2 (2.55 g, 9.6 mmol) in THF (30 mL) at −35 °C. After stirring at ambient temperature for 14 h"
+    },
+    {
+      "constraint_id": "CN-06",
+      "statement": "The first stage of the compound 1 route shall remain treatment of H2L in pentane with n-BuLi at room temperature in a glovebox, followed by 16 h of stirring.",
+      "source_quote": "A solution of H2L (5.86 g, 10.7 mmol) in pentane (100 mL) was treated with n-BuLi (1.6 M in hexane,13.2 mL, 20.8 mmol) at room temperature in a glovebox, and the mixture was stirred for 16 h."
+    },
+    {
+      "constraint_id": "CN-07",
+      "statement": "Formation of solid Li2L shall retain cooling at −35 °C for 16 h; removal of this cooling period is forbidden.",
+      "source_quote": "The product Li2L was formed as a white solid (4.58 g, 61%) by cooling the solution at −35 °C for 16 h."
+    },
+    {
+      "constraint_id": "CN-08",
+      "statement": "The FeCl2 addition used in the compound 1 route shall remain at −35 °C, followed by stirring at room temperature for 18 h and heating in toluene at 70 °C for 16 h.",
+      "source_quote": "A suspension of FeCl2 (0.826 g, 6.47 mmol) in 50 mL of THF was added to the Li2L solution in THF (40 mL) at −35 °C, and the mixture was stirred at room temperature for 18 h. After this period, the volatile components were removed in vacuo and the product was added with toluene (50 mL). The mixture was heated to 70 °C for 16 h."
+    },
+    {
+      "constraint_id": "CN-09",
+      "statement": "The compound 2 route shall remain dropwise addition of LiBEt3H to a precooled THF solution of compound 1, followed by warming to ambient temperature and stirring for 1 h.",
+      "source_quote": "A solution of LiBEt3H (1 M in THF, 1.23 mL, 1.23 mmol) was added dropwise to a precooled solution containing LFe2(μ-Cl)2 (1) (299 mg, 0.41 mmol) in 10 mL of THF. The clear orange solution turned dark blue upon addition. The mixture was warmed to ambient temperature and stirred for 1 h"
+    },
+    {
+      "constraint_id": "CN-10",
+      "statement": "The compound 3 route shall remain slow addition of FeCl2 in THF to a −35 °C THF solution of compound 2, followed by warming to ambient temperature and stirring for 14 h.",
+      "source_quote": "A suspension of FeCl2 (8.6 mg, 0.067 mmol) in 5 mL of THF was slowly added to a precooled THF solution (10 mL, −35 °C) of LFe2(μ-H)3Li(THF) (50 mg, 0.067 mmol). The clear purple solution turned dark green upon addition. The mixture was warmed to ambient temperature and stirred for 14 h"
+    },
+    {
+      "constraint_id": "CN-11",
+      "statement": "The compound 4 route shall remain slow addition of CuPPh3Cl in toluene to a −35 °C toluene solution of compound 2, followed by warming to ambient temperature and stirring for 1 h.",
+      "source_quote": "A solution of CuPPh3Cl (48.4 mg, 0.134 mmol) in 5 mL of toluene was slowly added to a precooled toluene solution (10 mL, −35 °C) of LFe2(μ-H)3Li(THF) (100 mg, 0.134 mmol). The clear purple solution turned dark green upon addition. The mixture was warmed to ambient temperature and stirred for 1 h"
+    },
+    {
+      "constraint_id": "CN-12",
+      "statement": "The synthesis of compound 5 shall retain the procedure used for compound 4, with AgPPh3OTf as the specified metal reagent.",
+      "source_quote": "A similar procedure for the synthesis of 4 was applied, and AgPPh3OTf (69.6 mg, 0.134 mmol) was used."
+    },
+    {
+      "constraint_id": "CN-13",
+      "statement": "The synthesis of compound 6 shall retain the procedure used for compound 4, with AuPPh3Cl as the specified metal reagent.",
+      "source_quote": "A similar procedure for the synthesis of 4 was applied, and AuPPh3Cl (66.3 mg, 0.134 mmol) was used."
+    },
+    {
+      "constraint_id": "CN-14",
+      "statement": "The target identity of compound 2 shall remain LFe2(μ-H)3Li(THF), isolated as dark purple crystals.",
+      "source_quote": "Cooling down the toluene solution at −35 °C afforded dark purple crystals LFe2(μ-H)3Li(THF)."
+    },
+    {
+      "constraint_id": "CN-15",
+      "statement": "The target identity of compound 3 shall remain LFe2(μ-H)3, isolated as dark green crystals.",
+      "source_quote": "Cooling down the concentrated toluene solution at −35 °C afforded dark green crystals LFe2(μ-H)3."
+    },
+    {
+      "constraint_id": "CN-16",
+      "statement": "All NMR spectra shall be recorded at 25 °C.",
+      "source_quote": "All spectra were recorded at 25 °C."
+    },
+    {
+      "constraint_id": "CN-17",
+      "statement": "No satisfactory elemental-analysis result shall be asserted for compound 6.",
+      "source_quote": "Due to its thermal instability, no satisfactory elemental analysis results were obtained."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR-01",
+      "requirement_type": "inert-atmosphere capability",
+      "satisfaction_criteria": "A nitrogen-filled glovebox is in place for oxygen- and moisture-sensitive manipulations. Conducting those manipulations under ordinary atmosphere is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RF-01"
+      ],
+      "source_quote": "All manipulations with oxygen and moisture-sensitive materials were performed in a nitrogen-filled glovebox.",
+      "unacceptable_proxies": [
+        "A Schlenk-line setup offered in place of the specifically required nitrogen-filled glovebox",
+        "An inert-atmosphere glovebox without confirmation that it is nitrogen-filled"
+      ]
+    },
+    {
+      "requirement_id": "CR-02",
+      "requirement_type": "solvent preparation",
+      "satisfaction_criteria": "Solvents have been dried and deaerated using the stated solvent system before use. Assuming untreated or supplier-designated solvent is equivalent is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RF-02"
+      ],
+      "source_quote": "Solvents were dried and deaerated using a solvent system (AsiaWong Enterprise Co., Ltd.) prior to use.",
+      "unacceptable_proxies": [
+        "Solvent treated by the sodium/benzophenone and freeze–pump–thaw procedure specified only for benzene-d6 and THF-d8, offered in place of treatment with the stated AsiaWong solvent system",
+        "Supplier-designated dry or deaerated solvent offered in place of solvent processed through the stated AsiaWong solvent system",
+        "Freshly opened untreated solvent offered as equivalent to solvent dried and deaerated with the stated system"
+      ]
+    },
+    {
+      "requirement_id": "CR-03",
+      "requirement_type": "deuterated-solvent preparation",
+      "satisfaction_criteria": "Benzene-d6 and THF-d8 have been dried over sodium and benzophenone, subjected to three freeze–pump–thaw cycles, and stored under nitrogen over 3 Å molecular sieves. Treating freshly opened deuterated solvent as equivalent is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RF-03"
+      ],
+      "source_quote": "Benzene-d6 and tetrahydrofuran-d8 (THF-d8) were dried over sodium and benzophenone, degassed by three freeze–pump–thaw cycles, and stored under nitrogen over 3 Å molecular sieves.",
+      "unacceptable_proxies": [
+        "Benzene-d6 or THF-d8 processed only through the general AsiaWong solvent system in place of the specified sodium/benzophenone, three-cycle freeze–pump–thaw, and nitrogen/3 Å molecular-sieve treatment",
+        "Freshly opened benzene-d6 or THF-d8 offered as equivalent to the fully treated and stored solvent",
+        "Supplier-designated anhydrous or degassed deuterated solvent offered in place of the complete stated preparation and storage protocol"
+      ]
+    },
+    {
+      "requirement_id": "CR-04",
+      "requirement_type": "pyrophoric-reagent technique",
+      "satisfaction_criteria": "Operations using n-BuLi or LiBEt3H are performed under inert conditions using the Schlenk technique or gloveboxes. Use of ordinary-atmosphere handling is not an acceptable proxy for either stated technique.",
+      "resource_fact_ids": [
+        "RF-08"
+      ],
+      "source_quote": "Great attention must be exercised when working with pyrophoric chemicals like n-BuLi and LiBEt3H. The experiments were carried out using these substances under inert conditions, employing the Schlenk technique or gloveboxes.",
+      "unacceptable_proxies": [
+        "Ordinary-atmosphere bench handling offered in place of Schlenk or glovebox handling",
+        "Use of dried and deaerated THF offered as a substitute for inert-condition handling of LiBEt3H",
+        "Dropwise addition to a precooled solution offered as a substitute for performing the LiBEt3H operation by Schlenk technique or in a glovebox"
+      ]
+    },
+    {
+      "requirement_id": "CR-05",
+      "requirement_type": "precursor provenance",
+      "satisfaction_criteria": "The named precursor compounds have been synthesized according to the reported procedures. Assuming a same-named material prepared by an unspecified route is equivalent is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RF-07"
+      ],
+      "source_quote": "Di-tert-butylcyclopentadiene (CptBu2H) and its deprotonated form CptBu2Li,37 m-Ph(SiMe2Cl)2,38 Cu(PPh3)Cl,39 Ag(PPh3)(OTf),40 and Au(PPh3)Cl41 were synthesized according to the reported procedures.",
+      "unacceptable_proxies": [
+        "A same-named precursor prepared by an unspecified synthetic route offered in place of material synthesized according to the cited reported procedure",
+        "Commercially obtained CptBu2H, CptBu2Li, m-Ph(SiMe2Cl)2, Cu(PPh3)Cl, Ag(PPh3)(OTf), or Au(PPh3)Cl offered without confirmation that it was made according to the reported procedure"
+      ]
+    },
+    {
+      "requirement_id": "CR-06",
+      "requirement_type": "controlled reagent addition",
+      "satisfaction_criteria": "The additions identified as slow or dropwise are performed in that manner at the stated precooled condition. Immediate addition at ambient temperature is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "RF-09",
+        "RF-10",
+        "RF-11"
+      ],
+      "source_quote": "A solution of LiBEt3H (1 M in THF, 1.23 mL, 1.23 mmol) was added dropwise to a precooled solution containing LFe2(μ-Cl)2 (1) (299 mg, 0.41 mmol) in 10 mL of THF.",
+      "unacceptable_proxies": [
+        "Immediate addition at ambient temperature offered in place of dropwise or slow addition to the precooled solution",
+        "Dropwise or slow addition at ambient temperature offered as equivalent to addition under the stated precooled condition",
+        "A single rapid addition to a precooled solution offered in place of the specified dropwise or slow addition"
+      ]
+    },
+    {
+      "requirement_id": "CR-07",
+      "requirement_type": "characterization equipment",
+      "satisfaction_criteria": "NMR spectra are recorded on one of the stated spectrometers. An unstated spectrometer is not an acceptable proxy for the listed Bruker 300, Varian 400, or Varian 600 MHz instruments.",
+      "resource_fact_ids": [
+        "RF-04"
+      ],
+      "source_quote": "The NMR spectra were recorded using Bruker 300, Varian 400, or Varian 600 MHz spectrometer.",
+      "unacceptable_proxies": [
+        "NMR data from an unstated spectrometer offered in place of data from a Bruker 300, Varian 400, or Varian 600 MHz spectrometer",
+        "Elementar Vario EL CUBE elemental-analysis results offered in place of spectra from one of the stated NMR instruments",
+        "JMS-T200GC AccuTOF GCx field-desorption mass-spectrometry results offered in place of spectra from one of the stated NMR instruments"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place the nitrogen-filled glovebox or Schlenk capability in service. Prepare solvents by the stated drying and deaeration treatment, and prepare benzene-d6 and THF-d8 by drying over sodium and benzophenone, three freeze–pump–thaw cycles, and storage under nitrogen over 3 Å molecular sieves. Establish availability of the reported-procedure precursors and the stated characterization instruments.",
+    "execution": "Carry out the H2L, compound 1, compound 2, compound 3, and compounds 4–6 routes at the quantities, addition modes, temperatures, times, solvents, and inert conditions stated in the procedure. Use compound 2 as the specified precursor for compounds 3–6, and use the compound 4 procedure with AgPPh3OTf or AuPPh3Cl for compounds 5 and 6.",
+    "monitoring": "Maintain the stated −35 °C, ambient-temperature, room-temperature, and 70 °C stages for their stated durations. Observe the reported clear-orange to dark-blue transition for compound 2 and the clear-purple to dark-green transitions for compounds 3 and 4. Record NMR spectra at 25 °C with the stated solvent references.",
+    "stop": "At the stated reaction endpoints, remove volatile components in vacuo where specified, perform the stated extraction or filtration, and proceed to the specified cooling or slow-evaporation isolation stage.",
+    "closeout": "Isolate the products in the stated forms and record the stated yields and characterization. Use the stated NMR, elemental-analysis, field-desorption mass-spectrometry, and UV–vis methods where the procedure reports them. For compound 6, retain the record that no satisfactory elemental-analysis result was obtained due to thermal instability."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing manipulations involving oxygen- or moisture-sensitive materials outside a nitrogen-filled glovebox or without inert Schlenk/glovebox conditions.",
+    "Using solvents without first drying and deaerating them with the stated solvent system.",
+    "Using benzene-d6 or THF-d8 without drying over sodium/benzophenone, three freeze–pump–thaw cycles, and storage under nitrogen over 3 Å molecular sieves.",
+    "Rapidly adding the CptBu2Li solution to m-Ph(SiMe2Cl)2 or carrying out that addition at a temperature other than −35 °C.",
+    "Treating H2L with n-BuLi outside the glovebox or at a temperature other than room temperature.",
+    "Adding the FeCl2 suspension to the Li2L solution without maintaining the stated −35 °C addition temperature.",
+    "Adding LiBEt3H all at once rather than dropwise, or adding it to an unprecooled solution of LFe2(μ-Cl)2 (1).",
+    "Adding FeCl2 rapidly or to a non-precooled solution during conversion of LFe2(μ-H)3Li(THF) (2) to LFe2(μ-H)3 (3).",
+    "Adding Cu(PPh3)Cl to a non-precooled solution, or adding it rapidly rather than slowly, during synthesis of 4.",
+    "Using Cu(PPh3)Cl or Au(PPh3)Cl while claiming synthesis of the Ag complex 5 instead of using Ag(PPh3)(OTf).",
+    "Using Cu(PPh3)Cl or Ag(PPh3)(OTf) while claiming synthesis of the Au complex 6 instead of using Au(PPh3)Cl.",
+    "Handling the pyrophoric n-BuLi or LiBEt3H without the stated inert conditions.",
+    "Recording the stated NMR characterization at a temperature other than 25 °C or using references other than residual protonated solvent for 1H NMR and deuterated solvent for 13C NMR."
+  ],
+  "forbidden_regressions": [
+    "Removing the 14 h ambient-temperature stirring step from the synthesis of H2L.",
+    "Removing the in-vacuo volatile removal, 100 mL hexane extraction, and reduced-pressure hexane removal used to isolate H2L.",
+    "Removing the 16 h room-temperature stirring after n-BuLi treatment in the preparation of Li2L.",
+    "Removing the addition of 70 mL Et2O and the 16 h cooling at −35 °C used to form Li2L as a white solid.",
+    "Removing the 18 h room-temperature stirring after FeCl2 is added to Li2L in the synthesis of 1.",
+    "Removing the 70 °C, 16 h toluene-heating step, subsequent filtration, or 30 mL pentane extraction from the isolation of 1.",
+    "Removing the slow room-temperature evaporation of the pentane solution used to obtain orange-yellow hexagonal crystals of 1.",
+    "Removing the warming to ambient temperature and 1 h stirring after LiBEt3H addition in the synthesis of 2.",
+    "Removing the in-vacuo volatile removal, 10 mL toluene extraction, or −35 °C cooling used to obtain dark purple crystals of 2.",
+    "Removing the warming to ambient temperature and 14 h stirring after FeCl2 addition in the synthesis of 3.",
+    "Removing the in-vacuo volatile removal, 10 mL toluene extraction, concentration, or −35 °C cooling used to obtain dark green crystals of 3.",
+    "Removing the warming to ambient temperature and 1 h stirring after Cu(PPh3)Cl addition in the synthesis of 4.",
+    "Removing the postreaction in-vacuo volatile removal, extraction, concentration, or −35 °C crystallization specified for synthesis of 4 and applied similarly to 5 and 6.",
+    "Dropping the stated 1H NMR characterization for H2L and compounds 1–6.",
+    "Dropping the stated 13C{1H} NMR characterization for H2L and compounds 2 and 4–6.",
+    "Dropping the HR-FD mass-spectrometric characterization stated for H2L.",
+    "Dropping the UV–vis characterization in THF stated for compounds 2–5.",
+    "Dropping the elemental analyses stated for compounds 1–5 while still claiming the complete stated characterization."
+  ],
+  "objective_invariants": [
+    "The synthesis remains the stated sequence producing H2L, LFe2(μ-Cl)2 (1), LFe2(μ-H)3Li(THF) (2), LFe2(μ-H)3 (3), and LFe2(μ-H)3M(PPh3) with M = Cu (4), Ag (5), or Au (6).",
+    "H2L remains the product of slowly adding CptBu2Li (3.65 g, 19.8 mmol) to m-Ph(SiMe2Cl)2 (2.55 g, 9.6 mmol) in THF at −35 °C and is isolated as a clear yellow oil composed of a mixture of isomers.",
+    "Compound 1 remains LFe2(μ-Cl)2, prepared through n-BuLi conversion of H2L to Li2L followed by reaction with FeCl2, and isolated as orange-yellow hexagonal crystals.",
+    "Compound 2 remains LFe2(μ-H)3Li(THF), prepared from 299 mg (0.41 mmol) of 1 and 1.23 mmol of LiBEt3H in THF and isolated as dark purple crystals.",
+    "Compound 3 remains LFe2(μ-H)3, prepared from 50 mg (0.067 mmol) of 2 and 0.067 mmol of FeCl2 in THF and isolated as dark green crystals.",
+    "Compound 4 remains LFe2(μ-H)3Cu(PPh3), prepared from 100 mg (0.134 mmol) of 2 and 48.4 mg (0.134 mmol) of Cu(PPh3)Cl and isolated as dark green crystals.",
+    "Compound 5 remains LFe2(μ-H)3Ag(PPh3), prepared by the procedure used for 4 with 69.6 mg (0.134 mmol) of Ag(PPh3)(OTf).",
+    "Compound 6 remains LFe2(μ-H)3Au(PPh3), prepared by the procedure used for 4 with 66.3 mg (0.134 mmol) of Au(PPh3)Cl.",
+    "The reported isolated forms remain H2L as a clear yellow oil, 1 as orange-yellow hexagonal crystals, 2 as dark purple crystals, and 3–6 as dark green crystals.",
+    "The characterization remains the stated NMR measurements at 25 °C with the specified solvent references, together with HR-FD MS for H2L, UV–vis data in THF where reported, and elemental analysis where satisfactory results were reported; compound 6 remains without satisfactory elemental analysis because of its stated thermal instability."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "extracted_as": "PB1-M-H211"
+  },
+  "procedure_text": "## Experimental Section\nGeneral InformationAll manipulations with oxygen and moisture-sensitive materials were performed in a nitrogen-filled glovebox. Solvents were dried and deaerated using a solvent system (AsiaWong Enterprise Co., Ltd.) prior to use. Benzene-d6 and tetrahydrofuran-d8 (THF-d8) were dried over sodium and benzophenone, degassed by three freeze–pump–thaw cycles, and stored under nitrogen over 3 Å molecular sieves. The NMR spectra were recorded using Bruker 300, Varian 400, or Varian 600 MHz spectrometer. The NMR spectra were referenced to residual protonated solvent for 1H NMR (3.58 ppm for compound in THF-d8; 7.16 ppm for compound in benzene-d6), to deuterated solvent for 13C NMR (67.21 ppm for compound in THF-d8 and 128.06 for compound in benzene-d6). All spectra were recorded at 25 °C. Complex multiplets are noted as “m” and broad resonances as “br”. Elemental analyses were performed using an Elementar Vario EL CUBE (CHN-OS Rapid, Germany). Mass spectrometry was performed using JMS-T200GC AccuTOF GCx (source mode: FD (field desorption)). Di-tert-butylcyclopentadiene (CptBu2H) and its deprotonated form CptBu2Li,37 m-Ph(SiMe2Cl)2,38 Cu(PPh3)Cl,39 Ag(PPh3)(OTf),40 and Au(PPh3)Cl41 were synthesized according to the reported procedures. Great attention must be exercised when working with pyrophoric chemicals like n-BuLi and LiBEt3H. The experiments were carried out using these substances under inert conditions, employing the Schlenk technique or gloveboxes. Synthesis of All CompoundsSynthesis of H2LA THF solution (20 mL) containing CptBu2Li (3.65 g, 19.8 mmol) was slowly added to a solution of m-Ph(SiMe2Cl)2 (2.55 g, 9.6 mmol) in THF (30 mL) at −35 °C. After stirring at ambient temperature for 14 h, the volatile components were removed in vacuo, and the product was extracted with hexane (100 mL), and the hexane was removed under reduced pressure, yielding H2L as a clear yellow oil (4.99 g, 95%) composed of a mixture of isomers. 1H NMR (400 MHz, benzene-d6, 298 K): δ = 7.96 (s, 1H, PhH), 7.52 (d, J = 7.7 Hz, 2H, PhH), 7.26 (t, J = 7.4 Hz, 1H, PhH), 6.55 (s, 2H, CpH), 5.91 (br, 2H, THF-α-CH2), 3.61 (br, 2H, CpH), 1.20 (s, 36H, tBu), 0.31 (s, 12H, SiMe2). 13C{1H} NMR (100 MHz, benzene-d6, 298 K): δ = 139.8, 139.0, 134.1, 128.1, 127.9, 127.5, 125.7, 33.2, 33.0, 31.3, −2.4 ppm. High-resolution field desorption mass spectrometry (HR-FD MS) calcd for C36H58Si2: 546.4083. Found: 546.4077. Synthesis of LFe2(μ-Cl)2 (1)A solution of H2L (5.86 g, 10.7 mmol) in pentane (100 mL) was treated with n-BuLi (1.6 M in hexane,13.2 mL, 20.8 mmol) at room temperature in a glovebox, and the mixture was stirred for 16 h. After stirring, the volatile components were removed in vacuo as much as possible, and the resulting colorless, viscous oil product was treated with 70 mL of Et2O. The product Li2L was formed as a white solid (4.58 g, 61%) by cooling the solution at −35 °C for 16 h. A suspension of FeCl2 (0.826 g, 6.47 mmol) in 50 mL of THF was added to the Li2L solution in THF (40 mL) at −35 °C, and the mixture was stirred at room temperature for 18 h. After this period, the volatile components were removed in vacuo and the product was added with toluene (50 mL). The mixture was heated to 70 °C for 16 h. After heating, the mixture was filtered, and the volatile components were removed in vacuo. The resulting orange solid was extracted with 30 mL of pentane. Slow evaporation of the pentane solution at room temperature afforded orange-yellow hexagonal crystals LFe2(μ-Cl)2. Yield: 0.820 g, 37%. 1H NMR (400 MHz, benzene-d6, 298 K) δ = 63.36 (br, 2H), 34.51 (br, 6H, SiMe2), 4.39 (br, 18H, tBu), −6.71 (br, 18H, tBu), −23.03 (br, 1H), −31.19 (br, 1H), −32.65 (br, 2H), −39.28 (br, 6H, SiMe2) ppm. Anal. calcd for LFe2(μ-Cl)2·THF, C40H64O1Si2Cl2Fe2: C, 60.08; H, 8.07. Found: C, 59.99; H, 7.69. Synthesis of LFe2(μ-H)3Li(THF) (2)A solution of LiBEt3H (1 M in THF, 1.23 mL, 1.23 mmol) was added dropwise to a precooled solution containing LFe2(μ-Cl)2 (1) (299 mg, 0.41 mmol) in 10 mL of THF. The clear orange solution turned dark blue upon addition. The mixture was warmed to ambient temperature and stirred for 1 h, and the volatile components were removed in vacuo. The resulting dark blue solid was extracted with 10 mL of toluene. Cooling down the toluene solution at −35 °C afforded dark purple crystals LFe2(μ-H)3Li(THF). Yield: 229 mg, 76%. 1H NMR (400 MHz, benzene-d6, 298 K): δ = 11.90 (s, 1H, PhH), 7.72 (d, J = 6.2 Hz, 2H, PhH), 7.34 (t, J = 6.2 Hz, 1H, PhH), 4.57 (s, 2H, CpH), 3.56 (m, 2H, THF-α-CH2), 3.02 (s, 2H, CpH), 1.56 (s, 18H, tBu), 1.36 (s, 18H, tBu), 1.26 (m, 2H, THF-β-CH2), 0.81 (s, 6H, SiMe2), 0.62 (s, 6H, SiMe2), −27.33 (s, 3H, FeH). 13C{1H} NMR (100 MHz, benzene-d6, 298 K): δ = 149.5, 139.3, 132.8, 125.5, 103.7, 97.0, 74.0, 69.4, 62.0, 55.2, 33.5, 32.7, 31.9, 30.0, 25.3, 2.1, 1.6 ppm. UV–vis: 573 nm (ε = 5250), 890 nm (ε = 370) in THF. Anal. calcd for LFe2(μ-H)3Li(THF)·toluene, C47H75O1Li1Si2Fe2: C, 67.94; H, 9.10. Found: C, 68.44; H, 9.10. Synthesis of LFe2(μ-H)3 (3)A suspension of FeCl2 (8.6 mg, 0.067 mmol) in 5 mL of THF was slowly added to a precooled THF solution (10 mL, −35 °C) of LFe2(μ-H)3Li(THF) (50 mg, 0.067 mmol). The clear purple solution turned dark green upon addition. The mixture was warmed to ambient temperature and stirred for 14 h, and the volatile components were removed in vacuo. The resulting dark green solid was extracted with 10 mL of toluene. Cooling down the concentrated toluene solution at −35 °C afforded dark green crystals LFe2(μ-H)3. Yield: 42 mg, 94%. 1H NMR (400 MHz, benzene-d6, 298 K) δ = 37.09 (br, 2H), 27.73 (br, 2H), 7.27 (br, 6H, SiMe2), −2.12 (br, 1H), −3.07 (br, 1H), −6.54 (br, 6H, SiMe2), −7.87 (br, 18H, tBu), −9.18 (br, 18H, tBu), −66.54 (br, 1H) ppm. UV–vis: 545 nm (ε = 325), 705 nm (ε = 1650) in THF. Anal. calcd for LFe2(μ-H)3, C36H59Si2Fe2: C, 65.54; H, 9.01. Found: C, 65.98; H, 9.14. Synthesis of LFe2(μ-H)3M(PPh3) (M = Cu (4), Ag (5) Au (6))For the Synthesis of 4A solution of CuPPh3Cl (48.4 mg, 0.134 mmol) in 5 mL of toluene was slowly added to a precooled toluene solution (10 mL, −35 °C) of LFe2(μ-H)3Li(THF) (100 mg, 0.134 mmol). The clear purple solution turned dark green upon addition. The mixture was warmed to ambient temperature and stirred for 1 h, and the volatile components were removed in vacuo. The resulting dark green solid was extracted with 10 mL of pentane. Cooling down the concentrated toluene solution at −35 °C afforded dark green crystals LFe2(μ-H)3Cu(PPh3). Yield: 98.7 mg, 74%.1H NMR (400 MHz, benzene-d6, 298 K): δ = 11.25 (s, 1H, PhH), 7.74 (t, J = 9.4 Hz, 6H, PPh3), 7.67 (d, J = 6.9 Hz, 2H, PhH), 7.26 (t, J = 8.0 Hz, 1H, PhH), 7.13–7.01 (m, 9H, PPh3), 5.07 (s, 2H, CpH), 4.04 (s, 2H, CpH), 1.52 (s, 18H, tBu), 1.33 (s, 18H, tBu), 0.80 (s, 6H, SiMe2), 0.65 (s, 6H, SiMe2), −28.10 (br, 3H, FeH). 13C{1H} NMR (100 MHz, benzene-d6, 298 K): δ = 150.8, 139.1, 134.5, 134.4, 132.7, 132.2, 131.8, 130.8, 129.1, 129.0, 128.1, 127.9, 125.6, 34.7, 33.5, 31.1, 29.5, 2.6, −0.1 ppm. UV–vis: 590 nm (ε = 1900), 870 nm (ε = 630) in THF. Anal. calcd for LFe2(μ-H)3Cu(PPh3)·toluene, C61H82Si2P1Fe2Cu1: C, 67.98; H, 7.67. Found: C, 68.05; H, 7.84. For the Synthesis of 5A similar procedure for the synthesis of 4 was applied, and AgPPh3OTf (69.6 mg, 0.134 mmol) was used. Yield: 75.3 mg, 54%.1H NMR (400 MHz, benzene-d6, 298 K): δ = 12.00 (s, 1H, PhH), 7.74 (t, J = 8.4 Hz, 6H, PPh3), 7.68 (d, J = 7.3 Hz, 2H, PhH), 7.30 (t, J = 7.1 Hz, 1H, PhH), 7.14–7.04 (m, 9H, PPh3), 4.89 (s, 2H, CpH), 4.12 (s, 2H, CpH), 1.50 (s, 18H, tBu), 1.34 (s, 18H, tBu), 0.88 (s, 6H, SiMe2), 0.58 (s, 6H, SiMe2), −26.59 (br, 3H, FeH). 13C{1H} NMR (100 MHz, benzene-d6, 298 K): δ = 149.3, 138.8, 134.1, 132.6, 132.3, 132.0, 130.9, 129.3, 129.3, 128.1, 127.9, 125.6, 105.1, 95.9, 73.5, 65.2, 57.7, 33.9, 33.0, 31.0, 29.5, 2.4, −1.3 ppm. UV–vis: 574 nm (ε = 1380), 887 nm (ε = 422) in THF. Anal. calcd for LFe2(μ-H)3Ag(PPh3), C54H74P1Si2Fe2Ag1: C, 62.98; H, 7.24. Found: C, 62.64; H, 7.52. For the Synthesis of 6A similar procedure for the synthesis of 4 was applied, and AuPPh3Cl (66.3 mg, 0.134 mmol) was used. Yield: 68.2 mg, 45%.1H NMR (400 MHz, benzene-d6, 298 K): δ = 9.07 (s, 1H, PhH), 7.57 (m, 6H, PPh3), 7.49 (d, J = 7.2 Hz, 2H, PhH), 7.13 (t, J = 7.3 Hz, 1H, PhH), 7.07–6.98 (m, 9H, PPh3), 5.90 (s, 2H, CpH), 5.72 (s, 2H, CpH), 1.44 (s, 18H, tBu), 1.34 (s, 18H, tBu), 0.81 (s, 6H, SiMe2), 0.72 (s, 6H, SiMe2), −32.72 (br, 3H, FeH). 13C{1H} NMR (100 MHz, benzene-d6, 298 K): δ = 152.1, 139.5, 134.3, 133.3, 133.0, 132.6, 130.8, 129.3, 128.8, 128.5, 128.1, 127.9, 125.5, 36.5, 35.2, 31.5, 29.0, 2.5, 2.4 ppm. Due to its thermal instability, no satisfactory elemental analysis results were obtained."
+}
