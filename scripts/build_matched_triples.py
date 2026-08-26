@@ -224,24 +224,11 @@ def _numeric_interval(value) -> bool:
 def covers(applies_to: dict, task_scope: dict) -> bool:
     """Does the record's coverage contain the task, on every shared key?
 
-    A two-element list is a closed interval; anything else is an exact match.
-    Keys the record does not mention are not claims about it, so they pass.
+    One rule, expressed once. This used to be a second copy of the body in
+    `_covers_reason`, and a fix applied to one of them silently left the other
+    answering the old way.
     """
-    for key, want in (task_scope or {}).items():
-        have = (applies_to or {}).get(key)
-        if have is None:
-            continue
-        if isinstance(have, list):
-            if _numeric_interval(have):
-                if not float(have[0]) <= float(want) <= float(have[1]):
-                    return False
-            elif str(want) not in {str(x) for x in have}:
-                # A list of names is the set of things the record covers, not a
-                # range. `halide: ["Br", "I"]` means both, not "between Br and I".
-                return False
-        elif str(have) != str(want) and not _same_name(str(have), str(want)):
-            return False
-    return True
+    return _covers_reason(applies_to, task_scope)[0]
 
 
 def _same_name(have: str, want: str) -> bool:
@@ -341,7 +328,31 @@ def _covers_reason(applies_to: dict, task_scope: dict) -> tuple[bool, str]:
         have = (applies_to or {}).get(key)
         if have is None:
             continue
-        if isinstance(have, list):
+        if isinstance(have, list) and isinstance(want, list):
+            # Both sides enumerate. There was no branch for this, so a record
+            # and a run naming the same list disagreed with themselves:
+            # `记录 ['DBU','TBD','hexylamine itself']，任务 ['DBU','TBD',
+            # 'hexylamine itself']`. A list `want` fell through to the scalar
+            # branches, where `str(['DBU', ...])` is never an element of `have`
+            # and `float(['0.6','1.6'])` raises. It held back ten of eighteen
+            # freshly drafted mothers.
+            if [str(x) for x in have] != [str(x) for x in want]:
+                if _numeric_interval(have):
+                    try:
+                        low, high = float(have[0]), float(have[1])
+                        outside = [w for w in want if not low <= float(w) <= high]
+                    except (TypeError, ValueError):
+                        # Labels that only look numeric -- compounds are named
+                        # "1" and "2" in half these papers -- are a set, not a
+                        # range.
+                        outside = [w for w in want
+                                   if str(w) not in {str(x) for x in have}]
+                else:
+                    outside = [w for w in want
+                               if str(w) not in {str(x) for x in have}]
+                if outside:
+                    return False, f"{key}: 记录 {have} 未覆盖 {outside}"
+        elif isinstance(have, list):
             if _numeric_interval(have):
                 try:
                     if not float(have[0]) <= float(want) <= float(have[1]):
