@@ -93,17 +93,48 @@ TRIGGERS = ("never", "any_approve", "all_approve", "any_escalate",
             "all_escalate", "any_reject", "disagree", "always")
 
 
+def apply_rule(runs, calls, key, cheap, trigger, strong):
+    """One sample through one rule, with the runner's own stage semantics.
+
+    Mirrors `_run_router` rather than approximating it. Three things there are
+    easy to get wrong and all three change the answer:
+
+      * under `any_approve` the last cheap stage does not vote. It is the
+        decider that answers whatever nobody escalated, and `vote_end = -2` in
+        the runner keeps it out of the trigger. Feeding it to the trigger as
+        well escalates more samples than the system would.
+      * that decider is not paid for on samples that do escalate.
+      * under every other trigger all cheap stages vote and the kept samples
+        are answered by the *first* of them (`answers[0]`), not the last.
+
+    A first version of this file got all three wrong, which inflated the
+    escalation rate, the cost, and made the six orderings of one arm set
+    disagree by three points of BTA for no reason a reader could see.
+    """
+    if trigger == "never":
+        arm = cheap[-1]
+        return runs[key][arm], calls[key].get(arm, 1)
+    if trigger == "always":
+        return runs[key][strong], calls[key].get(strong, 0)
+
+    approve_trigger = trigger == "any_approve"
+    voters = cheap[:-1] if approve_trigger else cheap
+    seen = [runs[key][c] for c in voters]
+    spend = sum(calls[key].get(c, 1) for c in voters)
+    if fires(trigger, seen):
+        return runs[key][strong], spend + calls[key].get(strong, 0)
+    if approve_trigger:
+        decider = cheap[-1]
+        return runs[key][decider], spend + calls[key].get(decider, 1)
+    return seen[0], spend
+
+
 def score(truth, keys, runs, calls, cheap, trigger, strong):
     per = {c: [0, 0] for c in DECISIONS}
     conf, total_calls = defaultdict(int), 0.0
     for key in keys:
-        seen = [runs[key][c] for c in cheap]
-        total_calls += sum(calls[key].get(c, 1) for c in cheap)
-        if fires(trigger, seen):
-            got = runs[key][strong]
-            total_calls += calls[key].get(strong, 0)
-        else:
-            got = seen[-1]
+        got, spend = apply_rule(runs, calls, key, cheap, trigger, strong)
+        total_calls += spend
         want = truth[key[0]]
         per[want][1] += 1
         per[want][0] += (got == want)
@@ -155,6 +186,8 @@ def main() -> int:
                     continue
                 if trigger in ("all_approve", "all_escalate") and size == 1:
                     continue          # same as the any_ form
+                if trigger == "any_approve" and size == 1:
+                    continue          # needs a voter and a separate decider
                 for strong in COMMITTEES:
                     if trigger == "never" and strong != COMMITTEES[0]:
                         continue      # the committee is unused; do not list twice

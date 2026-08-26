@@ -43,6 +43,8 @@ def all_rules() -> list[tuple]:
                     continue
                 if trigger in ("all_approve", "all_escalate") and size == 1:
                     continue
+                if trigger == "any_approve" and size == 1:
+                    continue
                 if trigger in ("never", "always") and size > 1:
                     continue
                 for strong in rs.COMMITTEES:
@@ -53,12 +55,12 @@ def all_rules() -> list[tuple]:
 
 
 def apply_rule(runs, calls, key, rule) -> tuple[str, float]:
-    cheap, trigger, strong = rule
-    seen = [runs[key][c] for c in cheap]
-    spend = sum(calls[key].get(c, 1) for c in cheap)
-    if rs.fires(trigger, seen):
-        return runs[key][strong], spend + calls[key].get(strong, 0)
-    return seen[-1], spend
+    """Delegates, so this file cannot drift from the sweep's stage semantics.
+
+    It had its own copy, and the copy modelled the router wrongly in the same
+    three ways the sweep did.
+    """
+    return rs.apply_rule(runs, calls, key, *rule)
 
 
 def bta_of(pairs) -> dict | None:
