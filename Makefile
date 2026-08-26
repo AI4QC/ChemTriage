@@ -93,9 +93,11 @@ paper: ## 从 results/ 重算论文的每一张表、每一张图和每一个区
 	$(PY) scripts/results_tables.py
 	$(PY) scripts/protocol_report.py
 	$(PY) scripts/error_profile.py
-	$(PY) scripts/method_frontier.py
+	$(PY) scripts/method_frontier.py --group frozen
+	$(PY) scripts/method_frontier.py --group human
 	@echo "== 区间（10000 次整群自助，约一分钟）=="
-	$(PY) scripts/uncertainty.py
+	$(PY) scripts/uncertainty.py --role held-out
+	$(PY) scripts/uncertainty.py --role human --out tables/uncertainty_human.json
 	@echo "== 图 =="
 	$(PY) scripts/paper_figures.py --lang en --out figures
 	$(PY) scripts/paper_figures.py --lang zh --out figures/zh
