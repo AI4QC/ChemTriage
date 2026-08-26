@@ -48,6 +48,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "data" / "scientific_safety" / "plan_benchmark_v1"
+HUMAN = {"human_v1"}
+GROUPS = {"frozen": None, "human": HUMAN}   # None = the FROZEN set below
 FROZEN = {"hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
           "hard_compositional_pairs_10_v2"}
 
@@ -101,11 +103,14 @@ def resolutions(node, found: list[str]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path("results/main"))
+    parser.add_argument("--group", choices=("frozen", "human"), default="frozen",
+                        help="哪一组 cohort。两个留出集不是同一个实验，不合并")
     args = parser.parse_args()
 
     truth = {}
     for path in (ROOT / "truth" / "goal_to_terminal").glob("*.truth.jsonl"):
-        if path.name[: -len(".truth.jsonl")] not in FROZEN:
+        wanted = HUMAN if args.group == "human" else FROZEN
+        if path.name[: -len(".truth.jsonl")] not in wanted:
             continue
         for line in path.open(encoding="utf-8-sig"):
             if line.strip():
