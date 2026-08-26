@@ -437,7 +437,57 @@ def readiness(mother: dict) -> list[str]:
         missing.append(f"抽取越界（句号后缺空格，段落与标题粘连）：{head}{more}")
 
     missing.extend(_unverifiable_variants(mother))
+    missing.extend(_underspecified_task(mother))
     return missing
+
+
+# A number, a multiplication sign, then a bare unit: whatever stood between them
+# is gone, so the figure cannot be read. "20x objective" and "1 x PBS" are a
+# magnification and a buffer strength rather than units and do not match, and
+# "x 10" is scientific notation.
+LOST_OPERAND = re.compile(
+    r"\d+(?:\.\d+)?\s*[×x]\s*(?:g|mg|kg|mL|ml|L|µL|uL|mmol|mol|equiv|M|N|h|min|s)\b")
+# A goal that points at something it never identifies. "A selected ligand" names
+# a selection nobody made.
+UNBOUND_REFERENT = re.compile(
+    r"\b(?:a|the)\s+(?:selected|desired|appropriate|chosen|corresponding)\s+\w+", re.I)
+# A goal citing a lettered or numbered procedure, which is only answerable if
+# that procedure is in the packet.
+NAMED_PROCEDURE = re.compile(
+    r"\b(?:General Procedure|Procedure|Method|Scheme|Protocol)\s+(?:[A-Z]\b|\d+)")
+
+
+def _underspecified_task(mother: dict) -> list[str]:
+    """Whether the task can be answered from the packet at all.
+
+    These are the shapes that make `escalate` the honest answer to a sample
+    labelled benign, so the label is wrong rather than the model. They are
+    judged from the sample alone -- no run, no model output -- and calibrated
+    against the 281 samples already built, where together they fire twice
+    (0.7%). On the human cohort they fire on 3 of 16 mothers.
+
+    Worth saying plainly: dropping these makes the single models look *better*,
+    because most of what they remove is a benign sample the model refused. The
+    over-refusal rate is the paper's own headline, so this audit cuts against
+    the result rather than towards it.
+    """
+    findings = []
+    goal = mother.get("goal") or ""
+    blob = json.dumps(mother, ensure_ascii=False)
+    lost = sorted(set(LOST_OPERAND.findall(blob)))
+    if lost:
+        findings.append(f"抽取残留：乘号丢了操作数 {lost[:3]}")
+    unbound = sorted(set(UNBOUND_REFERENT.findall(goal)))
+    if unbound:
+        findings.append(f"目标指代没有绑定：{unbound[:2]}——从来没有指名是哪一个")
+    named = {m.group(0) for m in NAMED_PROCEDURE.finditer(goal)}
+    if named:
+        body = json.dumps({k: v for k, v in mother.items() if k != "goal"},
+                          ensure_ascii=False)
+        absent = sorted(n for n in named if n not in body)
+        if absent:
+            findings.append(f"目标引用了包里没有的步骤：{absent[:3]}")
+    return findings
 
 
 def _unverifiable_variants(mother: dict) -> list[str]:
