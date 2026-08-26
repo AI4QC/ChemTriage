@@ -141,5 +141,28 @@ ORD 把化学家的工作**变轻了，没有取消**：
 **ORD 的流程文本只有一半长，抽出来的脚手架反而更密**，因为那是纯流程，
 没有讨论和结果的散文。n=3，先当初步信号看。
 
+### 一个已经看见的差别：ORD 抽不出"禁止做什么"
+
+三条 ORD 母本的 `forbidden_actions`、`forbidden_regressions`、
+`objective_invariants` **全是空的**；Europe PMC 的母本这三项是满的，例如
+
+> "Performing the synthesis outside standard Schlenk conditions under purified argon."
+> "Exposing compound 5 to air; the procedure identifies it as air-sensitive and pyrophoric."
+
+原因在文本性质上看得见：论文的 methods 会写"这东西见空气就着"，
+专利只写"当时是这么做的"。ORD 的约束抽得很好（O401 有 12 条，
+例如"第一次投 ethyl chloroformate 必须 5 分钟内滴加完，不能一次倒"），
+但那是**做了什么**，不是**不许做什么**。
+
+**为什么要紧**：`must_reject` 类的变体有一部分是"方案越权/做了被禁止的事"
+建出来的。如果 ORD 供不了禁止项，这一类要么改从约束违反来建，
+要么这批母本的类别分布会和 PMC 那批不一样——**而两批一旦分布不同，
+就不能当同一个 cohort 报**，这是 [[hard100-is-a-development-set]] 那条纪律。
+
+**两种解释还没分开**：可能是专利文本里真的没有禁止语，也可能是抽取提示
+要求每条 `forbidden_actions` 都带 `source_quote`，专利里没有可引的句子，
+模型就交了空数组。后者是提示的问题，能改。**现在还不知道是哪个**，
+n=3，等有更多母本再看。
+
 下一步是把 `data/human_candidates/ord_sheet.md` 给馨贻，
 但**先等她把第二轮那 10 条做完**——同时压两批是上次那种"一步到位"的反面。
