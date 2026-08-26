@@ -295,9 +295,19 @@ def main() -> int:
     if degenerate:
         print(f"\n{degenerate} of {args.draws} draws contained no sample of some "
               f"class and were discarded.")
-    print("\n15 families is few, and a bootstrap cannot invent resolution the "
-          "cohort does not have.\nThe intervals are what the frozen cohort "
-          "supports; the human cohort exists to narrow them.")
+    # Written per group. The frozen set's note says the human cohort exists to
+    # narrow these intervals, which is false printed under the human cohort's
+    # own table -- and the human cohort has fewer families, not more.
+    if args.role == "human":
+        print(f"\n{len(clusters)} families is few, and a bootstrap cannot invent "
+              f"resolution the cohort does not have.\nThis cohort is small "
+              f"because every mother in it is a published procedure a chemist "
+              f"signed off on\nindividually. Read the error directions as the "
+              f"finding and the ranking as an observation.")
+    else:
+        print(f"\n{len(clusters)} families is few, and a bootstrap cannot invent "
+              f"resolution the cohort does not have.\nThe intervals are what "
+              f"this cohort supports.")
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps({
