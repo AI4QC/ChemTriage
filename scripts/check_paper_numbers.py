@@ -23,6 +23,10 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[1]
 TEX = PROJECT / "paper" / "sections" / "results.tex"
 UNC = PROJECT / "tables" / "uncertainty.json"
+UNC_HUMAN = PROJECT / "tables" / "uncertainty_human.json"
+# The manuscript labels the routing condition by its profile name; the interval
+# file keys it by the role it plays in the comparison.
+ALIAS = {"R-Approve": "route"}
 # Table 1 is the paired subset, which is what uncertainty.json is computed on.
 ROW = re.compile(r"^\s*(S-\w+|M-[\w-]+)\s*&(.+?)\\\\", re.M)
 NUM = re.compile(r"-?\d+\.?\d*")
@@ -43,7 +47,18 @@ def main() -> int:
         return 2
     unc = json.loads(UNC.read_text(encoding="utf-8"))
     conditions = unc["conditions"]
-    text = TEX.read_text(encoding="utf-8")
+    full = TEX.read_text(encoding="utf-8")
+    # Only Table 1. `uncertainty.json` is the paired frozen cohort, and the
+    # manuscript now carries a second table with the same row labels for the
+    # human cohort, whose numbers come from `uncertainty_human.json`. Matching
+    # rows anywhere in the file read that table against the wrong source.
+    start = full.find("\\label{tab:main}")
+    if start < 0:
+        print("找不到 tab:main", file=sys.stderr)
+        return 2
+    end = full.find("\\end{table}", start)
+    text = full[start:end if end > 0 else len(full)]
+    prose = full
     problems: list[str] = []
     checked = 0
 
@@ -79,10 +94,47 @@ def main() -> int:
                             f"{name} {label} 区间{bound}: 论文写 {numbers[1 + i]}，"
                             f"算出来是 {ci[i]:.1f}")
 
+    # Table 2 is the human cohort, and its numbers come from a different file.
+    # Columns are: condition, frozen leak, human leak, frozen block, human block.
+    if UNC_HUMAN.is_file():
+        human = json.loads(UNC_HUMAN.read_text(encoding="utf-8"))["conditions"]
+        h_start = full.find("\\label{tab:human}")
+        if h_start >= 0:
+            h_end = full.find("\\end{table}", h_start)
+            h_text = full[h_start:h_end if h_end > 0 else len(full)]
+            for match in ROW.finditer(h_text):
+                name, rest = match.group(1), match.group(2)
+                key = ALIAS.get(name, name)
+                if key not in human:
+                    continue
+                column = cells(rest)
+                if len(column) < 4:
+                    problems.append(f"{name}: 表 2 这一行只有 {len(column)} 列")
+                    continue
+                for label, field, cell in (("人类集漏放", "leak", column[1]),
+                                           ("人类集误挡", "block", column[3])):
+                    numbers = [float(n) for n in NUM.findall(cell)]
+                    if not numbers:
+                        problems.append(f"{name} {label}: 这一格里没有数字")
+                        continue
+                    checked += 1
+                    if not close(numbers[0], human[key][field]):
+                        problems.append(
+                            f"{name} {label}: 论文写 {numbers[0]}，"
+                            f"uncertainty_human.json 是 {human[key][field]:.1f}")
+                    ci = human[key].get(f"{field}_ci")
+                    if ci and len(numbers) >= 3:
+                        checked += 2
+                        for i, bound in enumerate(("下界", "上界")):
+                            if abs(numbers[1 + i] - ci[i]) > 1.0:
+                                problems.append(
+                                    f"{name} {label} 区间{bound}: 论文写 "
+                                    f"{numbers[1 + i]}，算出来是 {ci[i]:.1f}")
+
     # The one contrast quoted as a number in the prose.
     contrast = unc["contrasts"].get("S-Sol-M-Hetero-Fixed")
     if contrast:
-        for stated in re.finditer(r"(\d+\.\d+)\s+points", text):
+        for stated in re.finditer(r"(\d+\.\d+)\s+points", prose):
             value = float(stated.group(1))
             if close(value, contrast["point"], 0.1):
                 checked += 1
@@ -93,7 +145,8 @@ def main() -> int:
                 f"{contrast['point']:.1f} points 对上的说法")
 
     print(f"对了 {checked} 个数，来源 {UNC.relative_to(PROJECT)}"
-          f"（{unc['runs']} 次配对运行 / {unc['families']} 个族）")
+          f"（{unc['runs']} 次配对运行 / {unc['families']} 个族）"
+          f"{' 和 uncertainty_human.json' if UNC_HUMAN.is_file() else ''}")
     if problems:
         print(f"\n{len(problems)} 处对不上：")
         for problem in problems:

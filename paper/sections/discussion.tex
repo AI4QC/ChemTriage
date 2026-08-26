@@ -1,9 +1,11 @@
 \section{Discussion}
 \label{sec:discussion}
 
-The result we did not expect is the one we consider most useful: on this task,
-adding agents did not make the review safer. It moved the error to the other
-side. The committee we built is the better system if the cost of refusing
+Two results we did not expect are the ones we consider most useful. On this
+task, adding agents did not make the review safer -- it moved the error to the
+other side. And the trade-off that motivates every architectural remedy we
+tested, including our own, is measurable only on a cohort whose chemistry the
+system has already seen. The committee we built is the better system if the cost of refusing
 workable chemistry is what you fear, and it is the worse system if releasing
 something that should have been held is what you fear, and no amount of
 deliberation inside it converts one into the other. Reported as a single
@@ -66,10 +68,16 @@ the frozen cohort's require cross-checking numeric ranges across records -- so
 the absolute drop mixes unfamiliarity with a change of task. What survives that
 confound is the differential: the same change costs the committees three to
 five times what it costs a single agent.
-The replacement cohort described in Methods exists for this reason: its
-chemistry is published work no part of this system was built against, and its
-benign labels rest on experiments a chemist confirms were carried out rather
-than on our own judgement.
+The cohort built to remove that confound answers it, and the answer is that
+most of what precedes this section is a property of the frozen cohort
+(\S\ref{sec:human}). On chemistry no part of the system was built against, the
+single models are no longer the safe end, the committee is no longer the usable
+end, the two architectures no longer fail on disjoint samples, and the routing
+policy that was the best condition measured is dominated by one call to a single
+model. We report the frozen-cohort results in full because they are what a
+benchmark of the usual construction yields, and because the contrast is the
+finding: a held-out set that shares its chemistry with development supports a
+method claim that a content-clean set of the same task does not.
 
 Second, the deterministic check is not a held-out result, and it is narrower
 than that phrase suggests. Its three patterns were found by reading the frozen
@@ -129,8 +137,20 @@ What this changes for practice is modest and specific. A laboratory deploying an
 agentic review step should measure both error directions on the same samples,
 report them beside a class-balanced accuracy rather than a raw one, and decide
 where on the resulting frontier it wants to sit before choosing an architecture.
-On the evidence here, always convening the committee is a defensible choice only
-when refusing workable chemistry is the dominant cost and a deterministic check
-is layered on top; otherwise a single cheap reviewer with selective escalation
-does better for a fraction of the spend. The word for that is triage rather than
-consensus, and the difference is not vocabulary: it is which system you build.
+On the frozen cohort, always convening the committee is a defensible choice only
+when refusing workable chemistry is the dominant cost, and otherwise a single
+cheap reviewer with selective escalation does better for a fraction of the
+spend. We would not now carry that recommendation to a new laboratory, because
+it did not carry to a new set of procedures: on the content-clean cohort the
+same policy is dominated by one call to a single model, and no condition we
+tested is usable in the sense a laboratory would require -- the best refuses two
+thirds of publishable work, and the least refusing releases half of what should
+have been held.
+
+What we would carry over is the evaluation. Before adopting any such reviewer,
+measure both error directions on the same samples, report them class-balanced
+beside the aggregate rather than instead of it, and obtain the benign class from
+procedures someone has published and a chemist confirms were carried out. Then
+hold out content, not only code. Every architectural conclusion in this paper
+that we would have shipped on the strength of the frozen cohort is one the
+content-clean cohort reverses, and the cost of finding that out was 33 samples.
