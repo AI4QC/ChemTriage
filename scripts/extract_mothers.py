@@ -198,6 +198,16 @@ async def run(args) -> int:
             # not a draft.
             "context": {"domain": draft.get("domain") or "chemistry",
                         "known_hazards": list(candidate["hazard_sentences"])},
+            # The article's own methods text, carried through rather than
+            # summarised. Three downstream steps read it and none of them can
+            # do anything without it: `complete_mothers` asks the model for the
+            # three fields with the procedure in front of it,
+            # `write_variant_texts` draws the variant records from it, and
+            # `repair_jats_seams` repairs it. It was never written here, so a
+            # freshly extracted mother arrived with an empty one and the
+            # three-field pass answered `[]` for all eighteen -- correctly,
+            # since it had been shown nothing.
+            "procedure_text": candidate.get("procedure") or "",
             "task_scope": draft.get("task_scope") or {},
             "resources": draft.get("resources") or [],
             "constraints": draft.get("constraints") or [],
