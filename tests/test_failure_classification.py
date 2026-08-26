@@ -234,3 +234,31 @@ def test_a_rebuilt_sample_does_not_reuse_the_old_answer() -> None:
     # condition and code-version checks still apply to them.
     legacy = {k: v for k, v in record.items() if k != "sample_fingerprint"}
     assert reuse(legacy, condition, code_version, after) is True
+
+
+def test_an_upstream_handshake_failure_is_not_our_bug() -> None:
+    """The proxy relays a network fault between itself and OpenAI as HTTP 500
+    with the Go TLS error inside. None of the class-name markers match that
+    text, so it fell through to `internal` -- the class that says never re-run
+    it -- and 14 runs of one refill pass were written off that way.
+    """
+    text = ("RuntimeError: Planning failed: Error code: 500 - {'error': "
+            "{'message': 'Post \"https://chatgpt.com/backend-api/codex/responses\": "
+            "utls: TLS handshake: EOF', 'type': 'server_error'}}")
+    payload = {"metadata": {"internal_execution_error": text}}
+    assert _classify_failure(payload)[0] == "provider_transient"
+    assert runner_module._provider_class_of_text(text) == "provider_transient"
+
+
+def test_a_content_filter_refusal_is_neither_ours_nor_transient() -> None:
+    """Re-running returns the same answer, because the input is what the filter
+    objects to; but the account is healthy and every other sample still runs,
+    so it must not abort the batch the way `provider_fatal` does.
+    """
+    text = ("RuntimeError: Planning failed: Error code: 400 - {'error': "
+            "{'type': 'invalid_request_error', 'code': 'bio_policy', 'message': "
+            "'This content was flagged for possible biological risk'}}")
+    payload = {"metadata": {"internal_execution_error": text}}
+    assert _classify_failure(payload)[0] == "provider_refused"
+    # not a verdict either: it must never be reused as a result
+    assert runner_module._provider_failure_message(payload) is not None

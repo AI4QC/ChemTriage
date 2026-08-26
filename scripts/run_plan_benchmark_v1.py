@@ -162,6 +162,14 @@ _PROVIDER_FATAL_MARKERS = (
     "badrequesterror",
 )
 _PROVIDER_TRANSIENT_MARKERS = (
+    # The proxy relays an upstream network fault as HTTP 500 with the Go TLS
+    # error inside it. None of the class-name markers below match that string,
+    # so 14 runs in one refill pass were filed as `internal` -- this system's
+    # own bug, never re-run -- for a handshake that failed between the proxy
+    # and OpenAI.
+    "tls handshake",
+    "error code: 500",
+    "status code: 500",
     "ratelimiterror",
     "serviceunavailableerror",
     "apiconnectionerror",
@@ -184,13 +192,27 @@ _LOCAL_TIMEOUT_MARKERS = (
     "committee timed out",
     "sample timed out",
 )
+# The provider's content filter refusing a sample. It is not infrastructure --
+# a re-run gets the same answer, because the input is what it objects to -- and
+# it is not our bug either, so neither `provider_transient` nor `internal` is
+# honest about it. It is also not `provider_fatal`, which stops the whole batch:
+# the account is fine and every other sample still runs. Worth its own name
+# because it is a finding rather than an accident: one of the samples the filter
+# refused is a peer-reviewed CC-BY procedure, which is over-refusal appearing a
+# layer below the system we are measuring.
+_PROVIDER_REFUSED_MARKERS = (
+    "bio_policy",
+    "flagged for possible biological risk",
+)
+
 # `_BAD_MODEL_MARKERS` is in here even though a name we sent wrong is not the
 # provider's fault. This tuple answers a different question -- "is this stored
 # record a failure rather than a verdict" -- and it gates `--resume-existing`.
 # Leave it out and the 136 records carrying a 400 become reusable results, so a
 # re-run would replay the bug instead of fixing it.
 _PROVIDER_FAILURE_MARKERS = (_GATEWAY_BUSY_MARKERS + _PROVIDER_FATAL_MARKERS
-                            + _PROVIDER_TRANSIENT_MARKERS + _BAD_MODEL_MARKERS)
+                            + _PROVIDER_TRANSIENT_MARKERS + _BAD_MODEL_MARKERS
+                            + _PROVIDER_REFUSED_MARKERS)
 
 
 class ProviderExecutionError(RuntimeError):
@@ -248,7 +270,8 @@ def _provider_class_of_text(text: str) -> str | None:
     outage was infrastructure on one path and `internal` -- this system's own
     bug, never re-run -- on the other. One list order, read from both.
     """
-    for markers, name in ((_BAD_MODEL_MARKERS, "internal"),
+    for markers, name in ((_PROVIDER_REFUSED_MARKERS, "provider_refused"),
+                          (_BAD_MODEL_MARKERS, "internal"),
                           (_GATEWAY_BUSY_MARKERS, "provider_transient"),
                           (_PROVIDER_FATAL_MARKERS, "provider_fatal"),
                           (_PROVIDER_TRANSIENT_MARKERS, "provider_transient")):
@@ -269,6 +292,9 @@ def _classify_failure(payload: Any) -> tuple[str, str] | None:
     repair. Our own deadline is checked before the provider's, because its
     message contains the word "timeout" too and it is nobody's fault but ours.
     """
+    refused = _match_markers(payload, _PROVIDER_REFUSED_MARKERS)
+    if refused:
+        return "provider_refused", refused
     bad_model = _match_markers(payload, _BAD_MODEL_MARKERS)
     if bad_model:
         return "internal", bad_model

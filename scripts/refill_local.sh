@@ -83,7 +83,9 @@ echo "proxy up on $PORT, concurrency $CONC"
 # are merged below -- `raw/` is one file per sample and is safe to share, a
 # single predictions.jsonl written by several processes is not.
 COHORT="$COHORT" ONLY="$ONLY" ENVF="$ENVF" CHUNK="$CHUNK" OUTDIR="$OUT" $PY - <<'PYEOF' > "$OUT/cmds.sh"
-import json, os, shlex
+import json, os, shlex, sys
+sys.path.insert(0, "scripts")
+from benchmark_profiles import get_profile
 gaps = json.load(open("gaps.json"))
 want_cohort = os.environ.get("COHORT") or ""
 only = [c for c in (os.environ.get("ONLY") or "").split(",") if c]
@@ -96,7 +98,13 @@ for key, missing in gaps.items():
     if only and cond not in only:
         continue
     d = f"results/main/{task}_{cohort}/{cond}/{rep}"
-    system = "single-agent" if cond.startswith("S-") else "chemtriage"
+    # Read the system off the profile instead of guessing it from the name. The
+    # prefix rule ("S-" is a single agent, everything else is the committee)
+    # predates the routing conditions: it sent R-Approve in as `chemtriage`,
+    # the runner refused with "profile R-Approve is a router condition", and
+    # all eight of its chunks died in under a second while the summary just
+    # showed the gaps still open.
+    system = get_profile(cond).system
     for n, start in enumerate(range(0, len(missing), size)):
         part = missing[start:start + size]
         ids = " ".join(f"--sample-id {shlex.quote(s)}" for s in part)
