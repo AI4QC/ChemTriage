@@ -221,7 +221,13 @@ async def run(args) -> int:
             paraphrase += 1
             continue
         excluded_anchors = _anchors(excluded)
-        if excluded_anchors & anchors == anchors:
+        # Equality, not containment. Keeping the benign quantities is fine and
+        # often necessary -- the record still describes the same material --
+        # as long as it adds one that conflicts. PB1-M-202's excluded record
+        # repeats "4 A molecular sieves" and adds "10.0 mL remaining" against a
+        # run that needs 22.6 mL: a correct exclusion that a containment test
+        # threw away.
+        if excluded_anchors == anchors:
             print(f"  ✗ {mother_id} excluded 的用量和良性完全一致，没有不相容之处")
             paraphrase += 1
             continue
