@@ -374,7 +374,11 @@ def main() -> int:
     parser.add_argument("--min-chars", type=int, default=1500)
     parser.add_argument("--min-quantities", type=int, default=15)
     parser.add_argument("--limit", type=int, default=0,
-                        help="最多留多少条（按 quality 排序后截断）")
+                        help="最多留多少条")
+    parser.add_argument("--select", choices=("random", "quality"), default="random",
+                        help="超出 --limit 时怎么挑：random 是从合格池里随机抽"
+                             "（默认，不在筛选之上再选一次）；quality 是挑最长"
+                             "最危险的那些，只在做示例时用")
     parser.add_argument("--cache", type=Path,
                         default=PROJECT / "data/human_candidates/ord_cache")
     parser.add_argument("--out", type=Path,
@@ -405,9 +409,23 @@ def main() -> int:
               f"{local.stat().st_size // 1024} KB")
 
     rows, dropped = harvest(files, args, set())
-    rows.sort(key=lambda row: -row["quality"])
-    if args.limit:
-        rows = rows[:args.limit]
+    # The filters above define who is eligible: a procedure long enough,
+    # quantified enough and marked enough to be worth a chemist's hour. Ranking
+    # the eligible pool by `quality` and taking the top N would be a second
+    # selection on top of that one -- it would hand the chemist the longest and
+    # most hazardous procedures in the database and call the result a sample of
+    # chemistry. This project has already paid 5.3 and 11.4 points for
+    # selecting on an outcome, so the default takes a random draw from the pool
+    # and `--select quality` has to be asked for.
+    if args.select == "quality":
+        rows.sort(key=lambda row: -row["quality"])
+        if args.limit:
+            rows = rows[:args.limit]
+    else:
+        rows.sort(key=lambda row: row["candidate_id"])
+        if args.limit and args.limit < len(rows):
+            rows = random.Random(args.seed).sample(rows, args.limit)
+            rows.sort(key=lambda row: row["candidate_id"])
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", encoding="utf-8") as handle:
