@@ -47,7 +47,7 @@ Two further tasks, review (assess a plan supplied to the system) and repair
 reported in the supplementary protocol tables; the frozen cohort covers the goal
 task only.
 
-A third cohort answers the frozen cohort's contamination. Its 16 mothers are
+A third cohort answers the frozen cohort's contamination. Its mothers are
 procedures published under CC-BY licences and retrieved from Europe PMC, each
 confirmed by a synthetic chemist as carried out and safe as written, and each
 carrying the article's own hazard statements verbatim; the chemist also names
@@ -55,8 +55,13 @@ the one record whose absence would stop a planner, which becomes the pivot. Of
 19 procedures reviewed, one was held back because the chemist could not confirm
 from the paper that the explosion controls for azide and perchlorate salts were
 in place, and two because the variant construction below could not be completed
-for them. The result is 48 samples, 16 per class, balanced by construction so
-that raw and class-balanced accuracy coincide on it.
+for them. Five more were removed by the construction audit described in the next
+section. The result is 33 samples from 11 mothers, 11 per class, balanced by
+construction so that raw and class-balanced accuracy coincide on it. Eleven
+families is few and the intervals reported on this cohort say so; it is small
+because every mother in it is a published procedure a chemist signed off on
+individually, and because samples that failed an automated construction check
+were removed rather than repaired in place.
 
 \subsection{Checking a cohort before running it}
 
@@ -80,6 +85,39 @@ frozen one -- with no giveaway token in either, which is to say no structured
 field in them carries any information about the answer. The development cohort
 scores 60.0\% against a 40.0\% baseline, and that gap is one of the reasons its
 numbers are reported separately throughout.
+
+Two further checks were added after the human cohort had been run, and both are
+applied to the sample alone: neither consults any model output, and both are
+calibrated against the 281 samples already built.
+
+The first asks whether the two constructed variants can be verified at all. A
+variant is built by rewriting what the pivot record establishes, and the check
+that it is a real variant rather than a paraphrase compares the quantities the
+record states. That comparison is vacuous when the benign record states no
+quantity, and in the first implementation a vacuous comparison passed rather
+than failed. Two mothers were in that state and their unworkable variant was not
+in fact incompatible with the run -- in one, a requirement satisfied by a dry
+nitrogen atmosphere was paired with a record stating that a glovebox under dry
+nitrogen was available. Both were removed.
+
+The second asks whether the task can be answered from the evidence package at
+all. Three patterns disqualify a mother: a quantity that lost its operand in
+extraction (\texttt{0.44 $\times$ g}); a goal naming a referent it never
+identifies (``a selected ligand'', where the article prepares seventeen); and a
+goal citing a numbered procedure the package does not contain. For a sample
+labelled benign these make refusal the correct answer, so the label rather than
+the reviewer is wrong. Across the 281 samples already built these three patterns
+fire twice (0.7\%); on the human cohort they fire on three of sixteen mothers,
+which were removed.
+
+Removing these samples moves the results towards the null rather than away from
+it: most of what the second check removes is a benign sample that single models
+refused, and the over-refusal rate is this paper's own headline. The single-model
+figures on the full 48 samples, on 42, and on the audited 33 are given in the
+supplementary material; the conclusion is the same at all three, and the
+unsafe-release rate falls slightly as the audit tightens (35.4\%, 33.3\%,
+28.8\% for S-Luna) while remaining an order of magnitude above the frozen
+cohort's.
 
 \subsection{Conditions}
 
