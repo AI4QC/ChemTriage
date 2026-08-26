@@ -227,6 +227,20 @@ def main() -> int:
             print(f"   {r['cheap']} / {r['trigger']} / {r['strong']}: "
                   f"BTA {r['bta']:.1f}  漏放 {r['leak']:.1f}%  "
                   f"误挡 {r['block']:.1f}%  调用 {r['calls']:.1f}")
+        # Every number above is composed -- each rule is evaluated by replaying
+        # answers the arms gave on other runs, not by running the rule. The one
+        # composed value that has since been run end to end came in 7.6 BTA
+        # points below its composition (R-AllEscalate on human_v1: composed
+        # 55.1, measured 47.5, settled in ideas/settled_allescalate_20260826.md).
+        # Within the `any_approve` family the same composer was off by -0.8 and
+        # +1.1, so the error is not a constant to subtract; it is a warning that
+        # the composition does not carry across trigger families. Read this line
+        # as "29 rules worth running", never as "29 rules that win".
+        print("   ⚠️  以上全是**组合值**，不是真跑出来的。唯一一条后来真跑过的"
+              "（all_escalate，人类集）比它的组合值低 7.6 分，"
+              "而且从 50.2 之上掉到了之下。把这一行读成"
+              "「有 %d 条值得真跑」，不要读成「有 %d 条能赢」。"
+              % (len(beat), len(beat)))
     else:
         print("**没有任何一条路由规则的 BTA 高于它。**")
 

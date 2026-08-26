@@ -191,7 +191,13 @@ def main() -> int:
     # came in below its composition and so did R-Approve, by 1.6 points, which
     # makes "composed" an optimistic bound rather than an estimate.
     for name, label in (("R-Disagree", "R-Disagree（真跑）"),
-                        ("R-Approve", "R-Approve（真跑）")):
+                        ("R-Approve", "R-Approve（真跑）"),
+                        # Pre-registered before it ran, in
+                        # ideas/prereg_allescalate_20260826.md, because it is
+                        # the first trigger outside the `any_approve` family
+                        # and the composition had only ever been checked
+                        # against that family.
+                        ("R-AllEscalate", "R-AllEscalate（真跑）")):
         router_keys = [k for k in decisions if name in decisions[k]]
         if router_keys:
             measure(name.lower(), label, lambda k, n=name: decisions[k][n],
