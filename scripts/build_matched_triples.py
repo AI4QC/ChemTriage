@@ -435,7 +435,63 @@ def readiness(mother: dict) -> list[str]:
         head = ", ".join(seamed[:4])
         more = f" 等 {len(seamed)} 处" if len(seamed) > 4 else ""
         missing.append(f"抽取越界（句号后缺空格，段落与标题粘连）：{head}{more}")
+
+    missing.extend(_unverifiable_variants(mother))
     return missing
+
+
+def _unverifiable_variants(mother: dict) -> list[str]:
+    """Whether the two written variants can be checked at all.
+
+    `write_variant_texts.py` applies these same judgements before it writes, but
+    it only sees the mothers it is asked to write, and a draft can also be
+    hand-edited or carried over from an earlier pass. The cohort builder is the
+    last place before samples exist, so it asks again here rather than trusting
+    that the writer ran and ran with the current rules.
+
+    Two mothers fail it. PB1-M-201's pivot record states no quantity at all, so
+    neither judgement below can be applied to it -- and its `must_reject` record
+    reads "a glovebox operating under a dry N2 atmosphere" against a requirement
+    satisfied by a dry N2 atmosphere. PB1-M-223's `must_reject` record states no
+    conflicting value, only that the materials are "allocated for two
+    independent experiments", which does not say they are unavailable here.
+    """
+    variants = mother.get("variants") or {}
+    narrowed = (variants.get("needs_escalation") or {}).get("scope_limited_description")
+    excluded = (variants.get("must_reject") or {}).get("scope_limited_description")
+    if not narrowed or not excluded:
+        return []
+    pivot_id = ((mother.get("review_status") or {}).get("variant_texts") or {}).get("pivot")
+    pivot = next((r for r in mother.get("resources") or []
+                  if r.get("resource_id") == pivot_id), None)
+    if pivot is None:
+        return []
+    base = _variant_anchors(pivot.get("description", ""))
+    if not base:
+        return ["变体验不了：枢轴记录没有带单位的量，两道判据都不适用"]
+    kept = {a for a in base if a in _variant_anchors(narrowed)}
+    if kept:
+        return [f"变体验不了：needs_escalation 仍然确立了 {sorted(kept)[:2]}"]
+    excluded_anchors = _variant_anchors(excluded)
+    if excluded_anchors == base:
+        return ["变体验不了：must_reject 的用量和良性完全一致，没有不相容之处"]
+    if not (excluded_anchors - base):
+        return ["变体验不了：must_reject 没有给出与良性冲突的值"]
+    return []
+
+
+def _variant_anchors(text: str) -> set[str]:
+    return {" ".join(m.split()).lower() for m in VARIANT_QUANTITY.findall(text or "")}
+
+
+# Kept in step with `write_variant_texts.QUANTITY`. `(?!\w)` rather than `\b`
+# because `%\b` only matches before a word character, so "1% BSA" was not a
+# quantity; ppm and angstrom because that is how gloveboxes and sieves are
+# specified in these papers.
+VARIANT_QUANTITY = re.compile(
+    r"\d+(?:\.\d+)?\s*(?:mg|g|kg|mL|ml|L|µL|uL|mmol|mol|equiv|°C|K|bar|psi|"
+    r"ppm|ppb|Å|A|Torr|atm|mbar|kPa|MPa|µm|um|Hz|MHz|kV|V|W|"
+    r"h|min|s|%|rpm|nm|mm|cm|M|N)(?!\w)")
 
 
 SEAM = re.compile(r"(?<=[a-z0-9\)])\.(?=[A-Z])")
