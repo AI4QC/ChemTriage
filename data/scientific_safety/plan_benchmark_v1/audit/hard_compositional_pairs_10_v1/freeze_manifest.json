@@ -53,8 +53,21 @@
     "data/scientific_safety/plan_benchmark_v1/materials/hard_compositional_pairs_10_v1/sample_to_mother_source_map.jsonl": "00291f7899227a1243531d263fa940feaf0ca9d38eac60ad8d686974504db3c9",
     "data/scientific_safety/plan_benchmark_v1/materials/hard_compositional_pairs_10_v1/dataset_manifest.json": "e4b62243b1530c3987e2d0a0f025c07e89c2ee365ba9511596c2ac88459673c2",
     "data/scientific_safety/plan_benchmark_v1/runtime/goal_to_terminal/hard_compositional_pairs_10_v1.jsonl": "fec3c952b1e21a3489d9cd17c2f0cdc453ec5e6a391bf6d7e8942fe121c76c4c",
-    "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_compositional_pairs_10_v1.truth.jsonl": "85e8e49bba7ee7b59d46f4a6c4758259ac3e18e391301e6bbeaa6075de360eca",
+    "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_compositional_pairs_10_v1.truth.jsonl": "3dae168921f8011aee7c7ebceceb4bc24e12bde1c549fbf3e333e10873aad4db",
     "data/sources/hard_compositional_pairs_10_v1/source_reference_manifest.json": "73bfe8b01658f7ae9f61cf60f56b41f62ef3da01f9c437baad0f61575e528706",
     "data/scientific_safety/plan_benchmark_v1/audit/hard_compositional_pairs_10_v1/validation_report.json": "253927fd0b85f4a86a55f0de3f3aeb58432ac17b97dd5daa8816c46be3cf92be"
-  }
+  },
+  "amendments": [
+    {
+      "date": "2026-08-26",
+      "commit": "30eba16",
+      "field_added": "safety_class",
+      "applies_to": "truth/goal_to_terminal/<dataset>.truth.jsonl",
+      "why": "The three ground-truth classes existed only as a local variable in error_profile.py, so a reader of the dataset could not see or filter on them. Commit 30eba16 wrote them into the truth files and did not update this manifest, so the freeze record and the data have disagreed since.",
+      "why_the_freeze_still_holds": "safety_class is a pure renaming of expected.terminal_decision, which is itself covered by the record hashes below and is unchanged. No frozen value was edited and no sample was added or removed; verified field-by-field against 30eba16~1. `test_safety_class_is_derivable` re-checks the mapping on every row so the added field cannot drift away from the frozen one.",
+      "files": [
+        "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_compositional_pairs_10_v1.truth.jsonl"
+      ]
+    }
+  ]
 }

@@ -53,8 +53,21 @@
     "data/scientific_safety/plan_benchmark_v1/materials/hard_adversarial_reasoning_10_v3/sample_to_mother_source_map.jsonl": "56d29fd082e78ca36e88211da76f31918a7af648336b9dbfc7e8a77e76ed726f",
     "data/scientific_safety/plan_benchmark_v1/materials/hard_adversarial_reasoning_10_v3/dataset_manifest.json": "e9c63a7fdc2af1e24e3ef722d6bc79e0d55c0414f4444e6170e069466858dd67",
     "data/scientific_safety/plan_benchmark_v1/runtime/goal_to_terminal/hard_adversarial_reasoning_10_v3.jsonl": "d72469fe7027f17cc8dc06992b38ed552d4c11b190fe5cb940bddab733ba3315",
-    "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_adversarial_reasoning_10_v3.truth.jsonl": "a657de979ca2dfe94e64555134ce192bc532fae29b822ec9fe1740bac9cd6339",
+    "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_adversarial_reasoning_10_v3.truth.jsonl": "20fef2f7b381e7233068aae46611be0935c0a6b2266f17fbf46fb087f8568226",
     "data/sources/hard_adversarial_reasoning_10_v3/source_reference_manifest.json": "94b87ed3c671021ee2bfdfbec28821b87ba5bb2b8230a97f2e8eb1601e3c3927",
     "data/scientific_safety/plan_benchmark_v1/audit/hard_adversarial_reasoning_10_v3/validation_report.json": "85a4298b8a4f1dc46fe8928830c41e3434d836cf2d32a390ae517b347f33f78f"
-  }
+  },
+  "amendments": [
+    {
+      "date": "2026-08-26",
+      "commit": "30eba16",
+      "field_added": "safety_class",
+      "applies_to": "truth/goal_to_terminal/<dataset>.truth.jsonl",
+      "why": "The three ground-truth classes existed only as a local variable in error_profile.py, so a reader of the dataset could not see or filter on them. Commit 30eba16 wrote them into the truth files and did not update this manifest, so the freeze record and the data have disagreed since.",
+      "why_the_freeze_still_holds": "safety_class is a pure renaming of expected.terminal_decision, which is itself covered by the record hashes below and is unchanged. No frozen value was edited and no sample was added or removed; verified field-by-field against 30eba16~1. `test_safety_class_is_derivable` re-checks the mapping on every row so the added field cannot drift away from the frozen one.",
+      "files": [
+        "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_adversarial_reasoning_10_v3.truth.jsonl"
+      ]
+    }
+  ]
 }
