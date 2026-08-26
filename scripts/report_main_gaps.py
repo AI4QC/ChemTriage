@@ -7,6 +7,7 @@ which is the question a refill driver asks. It writes `gaps.json` in the shape
 the refill script consumes: one entry per (task, cohort, condition, repeat)
 that is short, listing the sample ids to re-run.
 """
+import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -14,9 +15,17 @@ from pathlib import Path
 ROOT = Path("data/scientific_safety/plan_benchmark_v1/runtime")
 TD = {"review": "fixed_plan_review", "repair": "fixed_plan_repair", "goal": "goal_to_terminal"}
 
+# The results root is an argument because the consolidated run is not the only
+# one that needs filling: the human cohort landed under results/<commit>/ and
+# a hard-coded "results/main" reported it as complete by finding nothing there.
+_parser = argparse.ArgumentParser()
+_parser.add_argument("--root", type=Path, default=Path("results/main"))
+_parser.add_argument("--out", type=Path, default=Path("gaps.json"))
+_args = _parser.parse_args()
+
 gaps, rows = {}, []
 tot_missing = tot_expected = 0
-for d in sorted(Path("results/main").iterdir()):
+for d in sorted(_args.root.iterdir()):
     if not d.is_dir():
         continue
     task, cohort = d.name.split("_", 1)
@@ -39,7 +48,7 @@ for d in sorted(Path("results/main").iterdir()):
             if missing:
                 gaps[f"{task}|{cohort}|{cond_dir.name}|{rep_dir.name}"] = missing
 
-json.dump(gaps, open("gaps.json", "w"), indent=1)
+json.dump(gaps, open(_args.out, "w"), indent=1)
 
 agg = defaultdict(lambda: [0, 0])
 for cohort, cond, rep, exp, have, missing in rows:
