@@ -233,12 +233,24 @@ class LLMClient:
         if not adapter:
             raise LLMClientError(f"No adapter registered for provider: {provider}")
 
-        self._log(f"Calling {model} via native {provider.value} adapter...")
-        try:
-            resp_data = await adapter.acall(
+        # The gateway route strips a `provider/` prefix before it reaches the
+        # endpoint; the adapter sends the name verbatim. So the same id that
+        # LiteLLM turns into `gpt-5.6-sol` arrives at a Codex-style proxy as
+        # `openai/gpt-5.6-sol`, which answers 400 `unknown provider for model`.
+        # The profiles name their roles `openai/gpt-5.6-*` because OpenRouter
+        # requires that form, and this file already knows the two spellings are
+        # one model (`lookup_price` indexes both). The effect was that the
+        # fallback could only ever fail on these models: any gateway blip took
+        # the sample down instead of being caught, which is what the top_p
+        # comment below the adapter call warns about for a different parameter.
+        # Names are not rewritten up front -- OpenRouter needs the prefix -- so
+        # the bare form is tried only after the endpoint says it does not know
+        # the prefixed one.
+        async def _adapter_call(name: str):
+            return await adapter.acall(
                 system_prompt=system_prompt,
                 user_message=user_message,
-                model=model,
+                model=name,
                 temperature=temperature,
                 top_p=top_p if (top_p is not None and top_p != 1.0) else None,
                 api_key=api_key,
@@ -246,6 +258,30 @@ class LLMClient:
                 max_retries=max_retries,
                 request_timeout=request_timeout,
             )
+
+        self._log(f"Calling {model} via native {provider.value} adapter...")
+        try:
+            try:
+                resp_data = await _adapter_call(model)
+            except Exception as first:
+                bare = model.rsplit("/", 1)[-1]
+                text = str(first).lower()
+                unknown_model = ("unknown provider for model" in text
+                                 or "model_not_found" in text)
+                if not (unknown_model and bare != model):
+                    raise
+                self._log(f"[AUDIT] endpoint does not know {model!r}; "
+                          f"retrying as {bare!r}.", style="yellow")
+                self._record_call(
+                    requested_model=model,
+                    actual_model=None,
+                    provider=provider,
+                    route="adapter-native",
+                    elapsed_s=time.perf_counter() - started,
+                    error=f"{type(first).__name__}: {first}",
+                )
+                resp_data = await _adapter_call(bare)
+                model = bare
         except Exception as exc:
             # The last thing that happens before a sample dies. Without a record
             # here the run shows a failure with no failing call attached to it:

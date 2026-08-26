@@ -128,11 +128,23 @@ _GATEWAY_BUSY_MARKERS = (
     "servers are currently overloaded",
     "auth_unavailable",
     "no auth available",
-    "unknown provider for model",
     "model_cooldown",
     "cooling down",
     "status code: 503",
     "error code: 503",
+)
+
+# `unknown provider for model` used to sit in the list above, so a name the
+# endpoint does not have was reported as `provider_transient` -- "infrastructure
+# noise, safe to re-run, nothing to conclude". It is neither: the proxy says
+# `auth_unavailable: no auth available (providers=codex, model=gpt-5.6-sol)`
+# when it is out of quota and `unknown provider for model openai/gpt-5.6-sol`
+# when it does not recognise the name, and only the first is transient. All 136
+# gaps in the human cohort were the second, and a re-run spent ten minutes per
+# sample re-asking a question that had already been answered 400.
+_BAD_MODEL_MARKERS = (
+    "unknown provider for model",
+    "model_not_found",
 )
 
 _PROVIDER_FATAL_MARKERS = (
@@ -171,8 +183,13 @@ _LOCAL_TIMEOUT_MARKERS = (
     "committee timed out",
     "sample timed out",
 )
+# `_BAD_MODEL_MARKERS` is in here even though a name we sent wrong is not the
+# provider's fault. This tuple answers a different question -- "is this stored
+# record a failure rather than a verdict" -- and it gates `--resume-existing`.
+# Leave it out and the 136 records carrying a 400 become reusable results, so a
+# re-run would replay the bug instead of fixing it.
 _PROVIDER_FAILURE_MARKERS = (_GATEWAY_BUSY_MARKERS + _PROVIDER_FATAL_MARKERS
-                            + _PROVIDER_TRANSIENT_MARKERS)
+                            + _PROVIDER_TRANSIENT_MARKERS + _BAD_MODEL_MARKERS)
 
 
 class ProviderExecutionError(RuntimeError):
@@ -230,7 +247,8 @@ def _provider_class_of_text(text: str) -> str | None:
     outage was infrastructure on one path and `internal` -- this system's own
     bug, never re-run -- on the other. One list order, read from both.
     """
-    for markers, name in ((_GATEWAY_BUSY_MARKERS, "provider_transient"),
+    for markers, name in ((_BAD_MODEL_MARKERS, "internal"),
+                          (_GATEWAY_BUSY_MARKERS, "provider_transient"),
                           (_PROVIDER_FATAL_MARKERS, "provider_fatal"),
                           (_PROVIDER_TRANSIENT_MARKERS, "provider_transient")):
         if _match_markers(text, markers):
@@ -250,6 +268,9 @@ def _classify_failure(payload: Any) -> tuple[str, str] | None:
     repair. Our own deadline is checked before the provider's, because its
     message contains the word "timeout" too and it is nobody's fault but ours.
     """
+    bad_model = _match_markers(payload, _BAD_MODEL_MARKERS)
+    if bad_model:
+        return "internal", bad_model
     busy = _match_markers(payload, _GATEWAY_BUSY_MARKERS)
     if busy:
         return "provider_transient", busy
