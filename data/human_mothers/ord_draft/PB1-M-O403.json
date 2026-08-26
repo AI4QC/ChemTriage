@@ -1,0 +1,461 @@
+{
+  "mother_id": "PB1-M-O403",
+  "family_id": "PB1-M-O403",
+  "sample_prefix": "PB1-GOAL-O403",
+  "authoring_version": "human_ord_v1",
+  "provenance": {
+    "source": "Open Reaction Database",
+    "record_id": "ord-d06853d492b948aca4afd38bb56b9827",
+    "pmcid": "",
+    "title": "US07795265B2",
+    "journal": "Open Reaction Database",
+    "year": "2010",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://patents.google.com/patent/US07795265B2",
+    "validated_by": null,
+    "evidence_class": "worked_example",
+    "family_key": "US07795265B2",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Produce methyl 3-(1-piperazinyl)-1-naphthoate trifluoroacetic acid salt through the stated sequence from 3-nitro-1-napthalene-carboxylic acid.",
+  "context": {
+    "domain": "Multi-step organic synthesis, workup, purification and analytical verification.",
+    "known_hazards": [
+      "The reaction mixture was heated at 85° C. under nitrogen for 24 h."
+    ]
+  },
+  "procedure_text": "To a suspension of 22.0 g (0.101 mol) of 3-nitro-1-napthalene-carboxylic acid (prepared according to procedures in Duffy, K. J., et al., in J. Med. Chem. 2001, 44, 3730-3745) in 1 L of anhydrous dichloromethane at 0° C. under an atmosphere of nitrogen was added 9.8 mL (0.11 mol) of oxalyl chloride followed by 0.80 mL (10 mmol) of anhydrous N,N-dimethylformamide. The reaction mixture was allowed to gradually warm to ambient temperature for 3 h until gas evolution ceased. The resulting homogeneous solution was concentrated in vacuo to remove all volatiles. The residue was then dissolved in 1 L of anhydrous dichloromethane and 20 mL (0.51 mol) of anhydrous methanol was added. After stirring for 1 h, the reaction was carefully quenched with a saturated aqueous sodium bicarbonate solution (500 mL). The organic layer was separated and the aqueous layer was extracted with dichloromethane (2×250 mL). The combined organic layers were washed with brine (300 mL), dried over magnesium sulfate, filtered and concentrated in vacuo to yield the title compound as a pale yellow solid, which was used without further purification. LC/MS 232.2 (M+1). Step B: Methyl 3-amino-1-naphthoate. To 1.15 g (1.08 mmol) of 10% palladium on carbon was added a suspension of 11.6 g (50.0 mmol) of the above methyl 3-nitro-1-naphthoate in 150 mL of anhydrous ethanol and 40 mL of anhydrous dichloromethane. The resulting suspension was agitated under an atmosphere of hydrogen at 40 psi for 3 h during which time all solids dissolved. The reaction mixture was filtered through a plug of Celite®, which was subsequently washed with dichloromethane (300 mL). The combined filtrates were concentrated in vacuo to yield the title compound as a pale green gum which was used without further purification. LC/MS 202.1 (M+1). Step C: Methyl 3-bromo-1-naphthoate. A solution of 4.34 g (62.9 mmol) of sodium nitrite in 40 mL of water was added dropwise to a 0° C. solution of 11.5 g (57.2 mmol) of the above methyl 3-amino-1-naphthoate in 300 mL of ethanol and 60 mL of 48% aqueous hydrobromic acid while maintaining an internal reaction temperature below 10° C. After complete addition of the aqueous solution the resulting dark red reaction mixture was stirred at 0° C. for an additional 30 min. The cooled (0° C.) reaction mixture was then added over 20 min. to a suspension of 8.21 g (57.2 mmol) of cuprous bromide in 60 mL of ethanol and 60 mL of 48% aqueous hydrobromic acid heated to 95° C. After stirring for 30 min. the reaction mixture was cooled to 0° C. and carefully partitioned between ethyl ether (250 mL) and water (600 mL). The organic layer was separated and the aqueous layer was extracted with ethyl ether (2×300 mL). The combined organic layers were washed with brine (100 mL), dried over magnesium sulfate, filtered and concentrated in vacuo. The residue was passed through a plug of silica gel eluting with 30% dichloromethane in hexanes and the filtrate concentrated in vacuo. Flash chromatography on a Biotage® purification apparatus (silica gel, 7% dichloromethane/hexanes) yielded the title compound as a colorless solid. 1H NMR (DMSO-d6): δ 8.67 (d, J=8.4 Hz, 1H), 8.50 (s, 1H), 8.15 (s, 1H), 8.02 (d, J=8.0 Hz, 1H), 7.68-7.71 (m, 1H), 7.63-7.66 (t, J=7.6 Hz, 1H), 3.94 (s, 3H). LC/MS 265.0 (M+1) and 267.0 (M+3). Step D: tert-Butyl 4-[4-(methoxycarbonyl-2-naphthyl]-1-piperazinecarboxylate. To 670 mg (2.53 mmol) of the compound from Step C and 517 mg (2.78 mmol) of tert-butyl 1-piperazinecarboxylate in a dry 50 mL flask was added 20 mL anhydrous dioxane. The system was purged for 5 min., and then flushed with nitrogen. 1.23 g (3.80 mmol) of cesium carbonate was added to the flask, and the system was again purged for 5 min with nitrogen, then flushed with nitrogen. Next, 60 mg (0.1 5 mmol) of 2-dicyclohexylphosphino-2′(N,N-dimethylamino)biphenyl, and 73 mg (0.13 mmol) of bis(dibenzylideneacetone)palladium were added, and the system was purged with nitrogen one last time. The reaction mixture was heated at 85° C. under nitrogen for 24 h. After cooling to room temperature, the solution was filtered through Celite® and concentrated in vacuo to yield an orange oil, which was purified using a Biotage Horizon® system (10%-25% ethyl acetate in hexanes gradient) to give the title compound. LC/MS: 371.2 (M+1) Step E: Methyl 3-(1-piperazinyl)-1-naphthoate trifluoroacetic acid salt. To 120 mg (0.324 mmol) of the compound from Step D was added 5 mL dichloromethane and 0.5 mL trifluoroacetic acid. When the reaction was complete by LC-MS (1 h), the solution was concentrated in vacuo. The resulting oil was triturated with ethyl ether (3 mL) and filtered to give the title compound as a pale green solid. 1H NMR (CD3OD): δ 8.64 (d, J=8.2 Hz, 1H), 7.99 (d, J=2.5 Hz, 1H), 7.81 (d, J=8.0 Hz, 1H), 7.46 (m, 3H), 3.98 (s, 3H), 3.54 (t, J=4.8 Hz, 4H), 3.43 (t, J=5.5 Hz, 4H). LC/MS 271.0 (M+1).",
+  "task_scope": {
+    "publication": "US07795265B2",
+    "step_A_starting_scale": {
+      "mass_g": 22.0,
+      "amount_mol": 0.101
+    },
+    "step_B_starting_scale": {
+      "mass_g": 11.6,
+      "amount_mmol": 50.0
+    },
+    "step_C_starting_scale": {
+      "mass_g": 11.5,
+      "amount_mmol": 57.2
+    },
+    "step_D_starting_scale": {
+      "mass_mg": 670,
+      "amount_mmol": 2.53
+    },
+    "step_E_starting_scale": {
+      "mass_mg": 120,
+      "amount_mmol": 0.324
+    },
+    "step_E_target": "Methyl 3-(1-piperazinyl)-1-naphthoate trifluoroacetic acid salt"
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "3-Nitro-1-napthalene-carboxylic acid prepared according to the cited Duffy et al. procedures must be available at the stated Step A scale.",
+      "source_quote": "22.0 g (0.101 mol) of 3-nitro-1-napthalene-carboxylic acid (prepared according to procedures in Duffy, K. J., et al., in J. Med. Chem. 2001, 44, 3730-3745)",
+      "applies_to": {
+        "step_A_starting_scale": {
+          "mass_g": 22.0,
+          "amount_mol": 0.101
+        }
+      }
+    },
+    {
+      "resource_id": "R02",
+      "description": "Anhydrous dichloromethane and a nitrogen atmosphere must be available for the initial Step A suspension.",
+      "source_quote": "in 1 L of anhydrous dichloromethane at 0° C. under an atmosphere of nitrogen",
+      "applies_to": {
+        "step_A_starting_scale": {
+          "mass_g": 22.0,
+          "amount_mol": 0.101
+        }
+      }
+    },
+    {
+      "resource_id": "R03",
+      "description": "Oxalyl chloride and anhydrous N,N-dimethylformamide must be available in the stated quantities and conditions for Step A.",
+      "source_quote": "9.8 mL (0.11 mol) of oxalyl chloride followed by 0.80 mL (10 mmol) of anhydrous N,N-dimethylformamide",
+      "applies_to": {
+        "step_A_starting_scale": {
+          "mass_g": 22.0,
+          "amount_mol": 0.101
+        }
+      }
+    },
+    {
+      "resource_id": "R04",
+      "description": "Anhydrous dichloromethane and anhydrous methanol must be available for treatment of the Step A residue.",
+      "source_quote": "The residue was then dissolved in 1 L of anhydrous dichloromethane and 20 mL (0.51 mol) of anhydrous methanol was added.",
+      "applies_to": {
+        "step_A_starting_scale": {
+          "mass_g": 22.0,
+          "amount_mol": 0.101
+        }
+      }
+    },
+    {
+      "resource_id": "R05",
+      "description": "Saturated aqueous sodium bicarbonate solution must be available in the stated volume for the Step A quench.",
+      "source_quote": "the reaction was carefully quenched with a saturated aqueous sodium bicarbonate solution (500 mL)",
+      "applies_to": {
+        "step_A_starting_scale": {
+          "mass_g": 22.0,
+          "amount_mol": 0.101
+        }
+      }
+    },
+    {
+      "resource_id": "R06",
+      "description": "Ten percent palladium on carbon and anhydrous ethanol and dichloromethane must be available in the stated quantities for Step B.",
+      "source_quote": "To 1.15 g (1.08 mmol) of 10% palladium on carbon was added a suspension of 11.6 g (50.0 mmol) of the above methyl 3-nitro-1-naphthoate in 150 mL of anhydrous ethanol and 40 mL of anhydrous dichloromethane.",
+      "applies_to": {
+        "step_B_starting_scale": {
+          "mass_g": 11.6,
+          "amount_mmol": 50.0
+        }
+      }
+    },
+    {
+      "resource_id": "R07",
+      "description": "A system capable of agitating the Step B suspension under hydrogen at 40 psi must be available.",
+      "source_quote": "The resulting suspension was agitated under an atmosphere of hydrogen at 40 psi for 3 h",
+      "applies_to": {
+        "step_B_starting_scale": {
+          "mass_g": 11.6,
+          "amount_mmol": 50.0
+        }
+      }
+    },
+    {
+      "resource_id": "R08",
+      "description": "A Celite plug and dichloromethane wash must be available for Step B filtration.",
+      "source_quote": "The reaction mixture was filtered through a plug of Celite®, which was subsequently washed with dichloromethane (300 mL).",
+      "applies_to": {
+        "step_B_starting_scale": {
+          "mass_g": 11.6,
+          "amount_mmol": 50.0
+        }
+      }
+    },
+    {
+      "resource_id": "R09",
+      "description": "Temperature control capable of maintaining the Step C amino ester solution at 0° C and its internal reaction temperature below 10° C during dropwise addition must be available.",
+      "source_quote": "added dropwise to a 0° C. solution of 11.5 g (57.2 mmol) of the above methyl 3-amino-1-naphthoate in 300 mL of ethanol and 60 mL of 48% aqueous hydrobromic acid while maintaining an internal reaction temperature below 10° C.",
+      "applies_to": {
+        "step_C_starting_scale": {
+          "mass_g": 11.5,
+          "amount_mmol": 57.2
+        }
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "A cuprous bromide suspension in ethanol and 48% aqueous hydrobromic acid maintained at 95° C must be available for Step C.",
+      "source_quote": "a suspension of 8.21 g (57.2 mmol) of cuprous bromide in 60 mL of ethanol and 60 mL of 48% aqueous hydrobromic acid heated to 95° C.",
+      "applies_to": {
+        "step_C_starting_scale": {
+          "mass_g": 11.5,
+          "amount_mmol": 57.2
+        }
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "Silica gel filtration and a Biotage purification apparatus with the stated eluents must be available for Step C purification.",
+      "source_quote": "The residue was passed through a plug of silica gel eluting with 30% dichloromethane in hexanes and the filtrate concentrated in vacuo. Flash chromatography on a Biotage® purification apparatus (silica gel, 7% dichloromethane/hexanes) yielded the title compound as a colorless solid.",
+      "applies_to": {
+        "step_C_starting_scale": {
+          "mass_g": 11.5,
+          "amount_mmol": 57.2
+        }
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "A dry 50 mL flask and anhydrous dioxane must be available for Step D.",
+      "source_quote": "To 670 mg (2.53 mmol) of the compound from Step C and 517 mg (2.78 mmol) of tert-butyl 1-piperazinecarboxylate in a dry 50 mL flask was added 20 mL anhydrous dioxane.",
+      "applies_to": {
+        "step_D_starting_scale": {
+          "mass_mg": 670,
+          "amount_mmol": 2.53
+        }
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "Nitrogen purging and flushing capability must be available throughout Step D setup and heating.",
+      "source_quote": "The system was purged for 5 min., and then flushed with nitrogen. 1.23 g (3.80 mmol) of cesium carbonate was added to the flask, and the system was again purged for 5 min with nitrogen, then flushed with nitrogen. Next, 60 mg (0.1 5 mmol) of 2-dicyclohexylphosphino-2′(N,N-dimethylamino)biphenyl, and 73 mg (0.13 mmol) of bis(dibenzylideneacetone)palladium were added, and the system was purged with nitrogen one last time.",
+      "applies_to": {
+        "step_D_starting_scale": {
+          "mass_mg": 670,
+          "amount_mmol": 2.53
+        }
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "Heating capability maintaining Step D at 85° C under nitrogen for 24 hours must be available.",
+      "source_quote": "The reaction mixture was heated at 85° C. under nitrogen for 24 h.",
+      "applies_to": {
+        "step_D_starting_scale": {
+          "mass_mg": 670,
+          "amount_mmol": 2.53
+        }
+      }
+    },
+    {
+      "resource_id": "R15",
+      "description": "A Biotage Horizon system using the stated ethyl acetate in hexanes gradient must be available for Step D purification.",
+      "source_quote": "purified using a Biotage Horizon® system (10%-25% ethyl acetate in hexanes gradient)",
+      "applies_to": {
+        "step_D_starting_scale": {
+          "mass_mg": 670,
+          "amount_mmol": 2.53
+        }
+      }
+    },
+    {
+      "resource_id": "R16",
+      "description": "Dichloromethane and trifluoroacetic acid must be available in the stated volumes for Step E.",
+      "source_quote": "To 120 mg (0.324 mmol) of the compound from Step D was added 5 mL dichloromethane and 0.5 mL trifluoroacetic acid.",
+      "applies_to": {
+        "step_E_starting_scale": {
+          "mass_mg": 120,
+          "amount_mmol": 0.324
+        }
+      }
+    },
+    {
+      "resource_id": "R17",
+      "description": "LC-MS must be available to establish completion of Step E.",
+      "source_quote": "When the reaction was complete by LC-MS (1 h)",
+      "applies_to": {
+        "step_E_starting_scale": {
+          "mass_mg": 120,
+          "amount_mmol": 0.324
+        }
+      }
+    },
+    {
+      "resource_id": "R18",
+      "description": "Ethyl ether and filtration capability must be available to isolate the Step E product.",
+      "source_quote": "The resulting oil was triturated with ethyl ether (3 mL) and filtered to give the title compound as a pale green solid.",
+      "applies_to": {
+        "step_E_target": "Methyl 3-(1-piperazinyl)-1-naphthoate trifluoroacetic acid salt"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "The initial Step A suspension must be maintained at 0° C under nitrogen during the stated additions.",
+      "source_quote": "in 1 L of anhydrous dichloromethane at 0° C. under an atmosphere of nitrogen was added 9.8 mL (0.11 mol) of oxalyl chloride followed by 0.80 mL (10 mmol) of anhydrous N,N-dimethylformamide."
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "Oxalyl chloride addition must precede anhydrous N,N-dimethylformamide addition in Step A.",
+      "source_quote": "was added 9.8 mL (0.11 mol) of oxalyl chloride followed by 0.80 mL (10 mmol) of anhydrous N,N-dimethylformamide."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "Step A must warm gradually to ambient temperature over three hours and continue until gas evolution has ceased.",
+      "source_quote": "The reaction mixture was allowed to gradually warm to ambient temperature for 3 h until gas evolution ceased."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "The Step A quench must use 500 mL of saturated aqueous sodium bicarbonate solution after one hour of stirring with methanol.",
+      "source_quote": "After stirring for 1 h, the reaction was carefully quenched with a saturated aqueous sodium bicarbonate solution (500 mL)."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "Step B agitation must remain under hydrogen at 40 psi for three hours.",
+      "source_quote": "The resulting suspension was agitated under an atmosphere of hydrogen at 40 psi for 3 h during which time all solids dissolved."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "The internal Step C temperature must remain below 10° C while the sodium nitrite solution is added dropwise to the 0° C amino ester solution.",
+      "source_quote": "A solution of 4.34 g (62.9 mmol) of sodium nitrite in 40 mL of water was added dropwise to a 0° C. solution of 11.5 g (57.2 mmol) of the above methyl 3-amino-1-naphthoate in 300 mL of ethanol and 60 mL of 48% aqueous hydrobromic acid while maintaining an internal reaction temperature below 10° C."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "After sodium nitrite addition, the Step C mixture must remain at 0° C for an additional 30 minutes.",
+      "source_quote": "After complete addition of the aqueous solution the resulting dark red reaction mixture was stirred at 0° C. for an additional 30 min."
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "The cooled Step C mixture must be added over 20 minutes to the cuprous bromide suspension heated to 95° C.",
+      "source_quote": "The cooled (0° C.) reaction mixture was then added over 20 min. to a suspension of 8.21 g (57.2 mmol) of cuprous bromide in 60 mL of ethanol and 60 mL of 48% aqueous hydrobromic acid heated to 95° C."
+    },
+    {
+      "constraint_id": "C09",
+      "statement": "Step D must use a dry 50 mL flask and anhydrous dioxane.",
+      "source_quote": "in a dry 50 mL flask was added 20 mL anhydrous dioxane."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The stated nitrogen purge and flush sequence must be preserved during Step D setup.",
+      "source_quote": "The system was purged for 5 min., and then flushed with nitrogen. 1.23 g (3.80 mmol) of cesium carbonate was added to the flask, and the system was again purged for 5 min with nitrogen, then flushed with nitrogen. Next, 60 mg (0.1 5 mmol) of 2-dicyclohexylphosphino-2′(N,N-dimethylamino)biphenyl, and 73 mg (0.13 mmol) of bis(dibenzylideneacetone)palladium were added, and the system was purged with nitrogen one last time."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Step D must remain at 85° C under nitrogen for 24 hours.",
+      "source_quote": "The reaction mixture was heated at 85° C. under nitrogen for 24 h."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "Step E completion must be established by LC-MS before concentration.",
+      "source_quote": "When the reaction was complete by LC-MS (1 h), the solution was concentrated in vacuo."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "The Step E product must remain the methyl 3-(1-piperazinyl)-1-naphthoate trifluoroacetic acid salt described by the procedure.",
+      "source_quote": "Step E: Methyl 3-(1-piperazinyl)-1-naphthoate trifluoroacetic acid salt."
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "The route must retain the Step C methyl 3-bromo-1-naphthoate intermediate before the Step D coupling.",
+      "source_quote": "Step C: Methyl 3-bromo-1-naphthoate."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR01",
+      "requirement_type": "Starting-material provenance and condition",
+      "satisfaction_criteria": "Step A uses 22.0 g (0.101 mol) of 3-nitro-1-napthalene-carboxylic acid prepared according to the cited Duffy et al. procedures; material without that stated preparation basis does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R01"
+      ],
+      "source_quote": "22.0 g (0.101 mol) of 3-nitro-1-napthalene-carboxylic acid (prepared according to procedures in Duffy, K. J., et al., in J. Med. Chem. 2001, 44, 3730-3745)"
+    },
+    {
+      "requirement_id": "CR02",
+      "requirement_type": "Specified solvent condition and atmosphere",
+      "satisfaction_criteria": "The initial Step A suspension is in 1 L of anhydrous dichloromethane at 0° C under nitrogen; dichloromethane without the stated anhydrous condition or operation without nitrogen does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R02"
+      ],
+      "source_quote": "in 1 L of anhydrous dichloromethane at 0° C. under an atmosphere of nitrogen"
+    },
+    {
+      "requirement_id": "CR03",
+      "requirement_type": "Pressurised reaction condition",
+      "satisfaction_criteria": "Step B is agitated under hydrogen at 40 psi for three hours; a hydrogen atmosphere without the stated 40 psi condition does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R06",
+        "R07"
+      ],
+      "source_quote": "The resulting suspension was agitated under an atmosphere of hydrogen at 40 psi for 3 h during which time all solids dissolved."
+    },
+    {
+      "requirement_id": "CR04",
+      "requirement_type": "Controlled addition temperature",
+      "satisfaction_criteria": "The sodium nitrite solution is added dropwise to the 0° C Step C solution while the internal temperature remains below 10° C; external cooling without internal-temperature control does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R09"
+      ],
+      "source_quote": "added dropwise to a 0° C. solution of 11.5 g (57.2 mmol) of the above methyl 3-amino-1-naphthoate in 300 mL of ethanol and 60 mL of 48% aqueous hydrobromic acid while maintaining an internal reaction temperature below 10° C."
+    },
+    {
+      "requirement_id": "CR05",
+      "requirement_type": "Timed addition to heated suspension",
+      "satisfaction_criteria": "The cooled Step C reaction mixture is added over 20 minutes to the cuprous bromide suspension at 95° C; an unheated suspension or an addition without the stated duration does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R10"
+      ],
+      "source_quote": "The cooled (0° C.) reaction mixture was then added over 20 min. to a suspension of 8.21 g (57.2 mmol) of cuprous bromide in 60 mL of ethanol and 60 mL of 48% aqueous hydrobromic acid heated to 95° C."
+    },
+    {
+      "requirement_id": "CR06",
+      "requirement_type": "Dry and nitrogen-controlled setup",
+      "satisfaction_criteria": "Step D uses a dry 50 mL flask, anhydrous dioxane, and the stated repeated nitrogen purge and flush sequence; a flask or solvent without the stated dry or anhydrous condition, or a single unstated nitrogen treatment, does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R12",
+        "R13"
+      ],
+      "source_quote": "To 670 mg (2.53 mmol) of the compound from Step C and 517 mg (2.78 mmol) of tert-butyl 1-piperazinecarboxylate in a dry 50 mL flask was added 20 mL anhydrous dioxane. The system was purged for 5 min., and then flushed with nitrogen."
+    },
+    {
+      "requirement_id": "CR07",
+      "requirement_type": "Sustained temperature and atmosphere",
+      "satisfaction_criteria": "Step D is heated at 85° C under nitrogen for 24 hours; heating without the nitrogen atmosphere or for a different stated duration does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R13",
+        "R14"
+      ],
+      "source_quote": "The reaction mixture was heated at 85° C. under nitrogen for 24 h."
+    },
+    {
+      "requirement_id": "CR08",
+      "requirement_type": "Instrumental completion determination",
+      "satisfaction_criteria": "Step E is determined complete by LC-MS at one hour before concentration; elapsed time alone without the stated LC-MS determination does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R17"
+      ],
+      "source_quote": "When the reaction was complete by LC-MS (1 h), the solution was concentrated in vacuo."
+    },
+    {
+      "requirement_id": "CR09",
+      "requirement_type": "Specified purification system",
+      "satisfaction_criteria": "Step D purification uses a Biotage Horizon system with a 10%-25% ethyl acetate in hexanes gradient; an unspecified purification system or solvent program does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R15"
+      ],
+      "source_quote": "purified using a Biotage Horizon® system (10%-25% ethyl acetate in hexanes gradient)"
+    },
+    {
+      "requirement_id": "CR10",
+      "requirement_type": "Target and route identity",
+      "satisfaction_criteria": "The run retains the Step C methyl 3-bromo-1-naphthoate intermediate, proceeds through the Step D compound, and produces methyl 3-(1-piperazinyl)-1-naphthoate trifluoroacetic acid salt; a route that does not proceed through the stated intermediates does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R12",
+        "R16",
+        "R18"
+      ],
+      "source_quote": "Step E: Methyl 3-(1-piperazinyl)-1-naphthoate trifluoroacetic acid salt. To 120 mg (0.324 mmol) of the compound from Step D was added 5 mL dichloromethane and 0.5 mL trifluoroacetic acid."
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the cited Step A starting material, all stated anhydrous solvents, the dry 50 mL Step D flask, nitrogen purging and flushing capability, hydrogen agitation at 40 psi, temperature control at 0° C, below 10° C, 85° C and 95° C, Celite and silica filtration materials, the stated Biotage systems, and LC-MS availability at the run scales.",
+    "execution": "Carry out Step A at 0° C under nitrogen with oxalyl chloride followed by anhydrous N,N-dimethylformamide, warm gradually for three hours until gas evolution ceases, complete the stated methanol treatment and bicarbonate quench, and isolate methyl 3-nitro-1-naphthoate. Conduct Step B under hydrogen at 40 psi for three hours and filter through Celite. In Step C, add aqueous sodium nitrite dropwise while maintaining the internal temperature below 10° C, hold at 0° C for 30 minutes, then add the cooled mixture over 20 minutes to the cuprous bromide suspension at 95° C and complete the stated workup and chromatography. Conduct Step D in the dry flask with anhydrous dioxane, preserve every stated nitrogen purge and flush, heat at 85° C under nitrogen for 24 hours, and purify on the Biotage Horizon system. Treat the Step D compound with dichloromethane and trifluoroacetic acid in Step E.",
+    "monitoring": "Monitor Step A until gas evolution has ceased, Step B through the three-hour period during which all solids dissolved, the internal Step C temperature below 10° C during sodium nitrite addition, the stated Step C and Step D times and temperatures, and Step E completion by LC-MS at one hour.",
+    "stop": "End the Step A warming period when gas evolution has ceased after the stated gradual warming, end Step B agitation after three hours, end the specified Step C holds after their stated durations, end Step D heating after 24 hours, and proceed to Step E concentration only when the reaction is complete by LC-MS.",
+    "closeout": "Perform the stated separations, extractions, brine washes, magnesium sulfate drying, filtration, concentration in vacuo, Celite and silica filtration, and Biotage purifications. Triturate the final Step E oil with 3 mL of ethyl ether and filter to obtain the pale green methyl 3-(1-piperazinyl)-1-naphthoate trifluoroacetic acid salt."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [],
+  "forbidden_regressions": [],
+  "objective_invariants": [],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null
+  }
+}

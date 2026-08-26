@@ -1,0 +1,508 @@
+{
+  "mother_id": "PB1-M-O402",
+  "family_id": "PB1-M-O402",
+  "sample_prefix": "PB1-GOAL-O402",
+  "authoring_version": "human_ord_v1",
+  "provenance": {
+    "source": "Open Reaction Database",
+    "record_id": "ord-6eac2dca77c84b988b893dc4399f2bbb",
+    "pmcid": "",
+    "title": "US05177251",
+    "journal": "Open Reaction Database",
+    "year": "1993",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://patents.google.com/patent/US05177251",
+    "validated_by": null,
+    "evidence_class": "worked_example",
+    "family_key": "US05177251",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Obtain the product of the stated formula by following the reaction sequence shown in Reaction Scheme VII, including the referenced Example 7 operations.",
+  "context": {
+    "domain": "Published multistep organic synthesis procedure",
+    "known_hazards": [
+      "Into a reaction flask was added 25 gm (135 mmol) of bromofluoroethylacetate, 29.2 gm (176 mmol) of triethyl phosphite and the resultant mixture heated to about 150° C. under nitrogen.",
+      "The reagents were stirred under argon."
+    ]
+  },
+  "procedure_text": "The reaction sequence shown in Reaction Scheme VII was followed to yield the above product. Into a reaction flask was added 25 gm (135 mmol) of bromofluoroethylacetate, 29.2 gm (176 mmol) of triethyl phosphite and the resultant mixture heated to about 150° C. under nitrogen. Ethyl bromide was distilled off and condensed as the reaction proceeded. After 31/2 hours the reaction was cooled and the reaction mixture distilled under high vacuum and the fraction collected boiling at 105°-110° C. There was obtained 26.78 gm of the fluoromethylphosphonate. Into a reaction vessel containing 50 ml of dry THF at -8° C. was added 2.13 gm (21 mmol) of diisopropylamine and a solution of 8 ml (20 mmol) of n-butyllithium in hexane. After 30 minutes, 5.08 gm of the above phosphonate was added dropwise with stirring and the reaction mixture was stirred at room temperature overnight. Distilled acetone (2.94 ml) was added at room temperature to the Witting salt and a rapid temperature rise (from 25°-40° C.) was observed. The mixture was cooled to 3° C. and the remaining acetone added. The reaction mixture was stirred for 2 hours, poured into a cold mixture of dilute sodium chloride and 0.5 N HCl and shaken with ether (100 ml). The organic layer was separated, washed with cold sodium bicarbonate solution, saturated sodium chloride solution and dried over magnesium sulfate. Following filtration, the excess solvent was distilled off yielding 2.02 gm of the ethyl 2-fluoro-3- methyl-but-2-en-oate. The ester (0.438 gm, 3 mmol) was dissolved in THF and cooled to -5 to -10° C. To the mixture was added lithium aluminum hydride (2.25 ml, 2.25 mmol) slowly with stirring. After the addition, the reaction was held at room temperature for about 30 minutes. The reaction mixture was poured into cold saturated ammonium chloride solution and extracted once with diethyl ether and acidified with 2N HCl. The mixture was extracted with diethyl ether and washed with saturated sodium chloride and dried over magnesium sulfate. The solvent was distilled off at atmospheric pressure yielding the 2-fluorobutenol. The butenol was reacted in the same manner as discussed in Example 7 using 4.17 ml of DMSO, 2.5 ml of oxalyl chloride, 16.7 ml of triethylamine, 300 ml of dichloromethane and 10.0 gm of 1-triphenylphosphoranylidene-2-propanone. The reaction yielded 2.73 gm of the 6-methyl-5-fluoro-hept-3,5-diene-2-one having a boiling point of 55°-56° C. The ketone was reacted through a Grignard reaction in the method described in Example 7 using 3.35 gm (23.6 mmol) of the heptadienone, 3.54 gm (29.7 mmol) of propargyl bromide, 0.77 gm (31.9 mmol) of magnesium and 50 ml of THF. The Grignard step was complete after approximately 30 minutes to yield after workup 5.28 gm of a yellow oil which was chromatographed yielding 2.66 gm of the nonyne. The nonyne was reacted in a manner similar to that of Example 7. In a flask was added 1.27 gm of 7-fluoro-4,7-dimethyl-4-hydroxy-non-5,7-diene-1 -yne (7.0 mmol) tributyltin hydride (3.06 gm, 10.5 mmol) and a trace of AIBN. The reagents were stirred under argon. After 4 hours of irradiation with a sunlamp at ambient temperature, the reaction mixture was purified by chromatography yielding 1.8 gm of the vinyl stannane product. The 1.8 gm of the 4-hydroxy-7-fluoro-4,8-dimethyl-1-trans-stannyl-1,5,7-octatriene (3.8 mmol) was protected with a trimethylsilyl group in the manner described in Example 7 using 0.60 ml (52 mg, 4.76 mmol) of trimethylchlorosilane, 0.41 gm imidazole (6 mmol) and 6 ml of DMF yielding 1.87 gm of the protected product. The trimethylsilyl vinyl stannane was reacted with n-butyllithium and pentynyl copper followed by the protected cyclopentenone to provide the protected prostaglandin product using the following quantities of reagents: 0.935 gm (1.7 mmol) of the vinylstannane; 0.68 ml (1.7 mmol) of n-butyllithium; 4 ml of THF; 0.25 gm of pentynyl copper (1.9 mmol); 0.64 gm of HMPT; 10 ml of ether; and 0.352 gm (1.0 mmol) of the triethylsilyl protected cyclopentenone. The resultant reaction workup provided 1.4 gm of a clear oil. Following chromatography, 0.31 gm of the prostaglandin product was obtained and this product was deprotected in a solution of 18 ml of acetone/water (5 to 1) containing approximately 15 mg of pyridine p-toluenesulfonate. The product of the above formula was obtained.",
+  "task_scope": {
+    "phosphonate_preparation": {
+      "bromofluoroethylacetate_g": 25,
+      "bromofluoroethylacetate_mmol": 135,
+      "triethyl_phosphite_g": 29.2,
+      "triethyl_phosphite_mmol": 176
+    },
+    "phosphonate_lithiation": {
+      "dry_THF_ml": 50,
+      "diisopropylamine_g": 2.13,
+      "diisopropylamine_mmol": 21,
+      "n_butyllithium_solution_ml": 8,
+      "n_butyllithium_mmol": 20,
+      "phosphonate_g": 5.08
+    },
+    "ester_reduction": {
+      "ester_g": 0.438,
+      "ester_mmol": 3,
+      "lithium_aluminum_hydride_ml": 2.25,
+      "lithium_aluminum_hydride_mmol": 2.25
+    },
+    "butenol_conversion": {
+      "DMSO_ml": 4.17,
+      "oxalyl_chloride_ml": 2.5,
+      "triethylamine_ml": 16.7,
+      "dichloromethane_ml": 300,
+      "triphenylphosphoranylidene_propanone_g": 10
+    },
+    "grignard_stage": {
+      "heptadienone_g": 3.35,
+      "heptadienone_mmol": 23.6,
+      "propargyl_bromide_g": 3.54,
+      "propargyl_bromide_mmol": 29.7,
+      "magnesium_g": 0.77,
+      "magnesium_mmol": 31.9,
+      "THF_ml": 50
+    },
+    "vinyl_stannane_stage": {
+      "nonyne_g": 1.27,
+      "nonyne_mmol": 7,
+      "tributyltin_hydride_g": 3.06,
+      "tributyltin_hydride_mmol": 10.5,
+      "irradiation_hours": 4
+    },
+    "trimethylsilyl_protection": {
+      "vinyl_stannane_g": 1.8,
+      "vinyl_stannane_mmol": 3.8,
+      "trimethylchlorosilane_ml": 0.6,
+      "trimethylchlorosilane_mg": 52,
+      "trimethylchlorosilane_mmol": 4.76,
+      "imidazole_g": 0.41,
+      "imidazole_mmol": 6,
+      "DMF_ml": 6
+    },
+    "prostaglandin_coupling": {
+      "vinylstannane_g": 0.935,
+      "vinylstannane_mmol": 1.7,
+      "n_butyllithium_ml": 0.68,
+      "n_butyllithium_mmol": 1.7,
+      "THF_ml": 4,
+      "pentynyl_copper_g": 0.25,
+      "pentynyl_copper_mmol": 1.9,
+      "HMPT_g": 0.64,
+      "ether_ml": 10,
+      "protected_cyclopentenone_g": 0.352,
+      "protected_cyclopentenone_mmol": 1
+    },
+    "deprotection": {
+      "acetone_water_ml": 18,
+      "acetone_water_ratio": "5 to 1",
+      "pyridine_p_toluenesulfonate_mg": "approximately 15"
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A reaction flask with nitrogen provision and heating capability to about 150° C. must be available for the initial reaction.",
+      "source_quote": "Into a reaction flask was added 25 gm (135 mmol) of bromofluoroethylacetate, 29.2 gm (176 mmol) of triethyl phosphite and the resultant mixture heated to about 150° C. under nitrogen.",
+      "applies_to": {
+        "phosphonate_preparation": {
+          "bromofluoroethylacetate_g": 25,
+          "bromofluoroethylacetate_mmol": 135,
+          "triethyl_phosphite_g": 29.2,
+          "triethyl_phosphite_mmol": 176
+        }
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "Equipment must be available to distill and condense ethyl bromide while the initial reaction proceeds.",
+      "source_quote": "Ethyl bromide was distilled off and condensed as the reaction proceeded.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "High-vacuum distillation equipment must be available to collect the fraction boiling at 105°-110° C.",
+      "source_quote": "After 31/2 hours the reaction was cooled and the reaction mixture distilled under high vacuum and the fraction collected boiling at 105°-110° C.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "A reaction vessel containing 50 ml of dry THF at -8° C. must be prepared for the phosphonate lithiation stage.",
+      "source_quote": "Into a reaction vessel containing 50 ml of dry THF at -8° C. was added 2.13 gm (21 mmol) of diisopropylamine and a solution of 8 ml (20 mmol) of n-butyllithium in hexane.",
+      "applies_to": {
+        "phosphonate_lithiation": {
+          "dry_THF_ml": 50,
+          "diisopropylamine_g": 2.13,
+          "diisopropylamine_mmol": 21,
+          "n_butyllithium_solution_ml": 8,
+          "n_butyllithium_mmol": 20,
+          "phosphonate_g": 5.08
+        }
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "The n-butyllithium must be available as an 8 ml solution in hexane containing 20 mmol.",
+      "source_quote": "a solution of 8 ml (20 mmol) of n-butyllithium in hexane",
+      "applies_to": {
+        "phosphonate_lithiation": {
+          "dry_THF_ml": 50,
+          "diisopropylamine_g": 2.13,
+          "diisopropylamine_mmol": 21,
+          "n_butyllithium_solution_ml": 8,
+          "n_butyllithium_mmol": 20,
+          "phosphonate_g": 5.08
+        }
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "Distilled acetone and cooling capability to 3° C. must be available for the Witting salt stage.",
+      "source_quote": "Distilled acetone (2.94 ml) was added at room temperature to the Witting salt and a rapid temperature rise (from 25°-40° C.) was observed. The mixture was cooled to 3° C. and the remaining acetone added.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R7",
+      "description": "A cold mixture of dilute sodium chloride and 0.5 N HCl, 100 ml of ether, cold sodium bicarbonate solution, saturated sodium chloride solution, and magnesium sulfate must be available for workup.",
+      "source_quote": "The reaction mixture was stirred for 2 hours, poured into a cold mixture of dilute sodium chloride and 0.5 N HCl and shaken with ether (100 ml). The organic layer was separated, washed with cold sodium bicarbonate solution, saturated sodium chloride solution and dried over magnesium sulfate.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "The ester must be dissolved in THF and held at -5 to -10° C. before lithium aluminum hydride addition.",
+      "source_quote": "The ester (0.438 gm, 3 mmol) was dissolved in THF and cooled to -5 to -10° C.",
+      "applies_to": {
+        "ester_reduction": {
+          "ester_g": 0.438,
+          "ester_mmol": 3,
+          "lithium_aluminum_hydride_ml": 2.25,
+          "lithium_aluminum_hydride_mmol": 2.25
+        }
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "Lithium aluminum hydride in the stated amount must be available for slow addition with stirring.",
+      "source_quote": "To the mixture was added lithium aluminum hydride (2.25 ml, 2.25 mmol) slowly with stirring.",
+      "applies_to": {
+        "ester_reduction": {
+          "ester_g": 0.438,
+          "ester_mmol": 3,
+          "lithium_aluminum_hydride_ml": 2.25,
+          "lithium_aluminum_hydride_mmol": 2.25
+        }
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Cold saturated ammonium chloride solution, diethyl ether, 2N HCl, saturated sodium chloride, and magnesium sulfate must be available for the reduction workup.",
+      "source_quote": "The reaction mixture was poured into cold saturated ammonium chloride solution and extracted once with diethyl ether and acidified with 2N HCl. The mixture was extracted with diethyl ether and washed with saturated sodium chloride and dried over magnesium sulfate.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "The Example 7 method record must be available for the butenol conversion using the stated reagent quantities.",
+      "source_quote": "The butenol was reacted in the same manner as discussed in Example 7 using 4.17 ml of DMSO, 2.5 ml of oxalyl chloride, 16.7 ml of triethylamine, 300 ml of dichloromethane and 10.0 gm of 1-triphenylphosphoranylidene-2-propanone.",
+      "applies_to": {
+        "butenol_conversion": {
+          "DMSO_ml": 4.17,
+          "oxalyl_chloride_ml": 2.5,
+          "triethylamine_ml": 16.7,
+          "dichloromethane_ml": 300,
+          "triphenylphosphoranylidene_propanone_g": 10
+        }
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "The Example 7 Grignard method record and the stated heptadienone, propargyl bromide, magnesium, and THF quantities must be available.",
+      "source_quote": "The ketone was reacted through a Grignard reaction in the method described in Example 7 using 3.35 gm (23.6 mmol) of the heptadienone, 3.54 gm (29.7 mmol) of propargyl bromide, 0.77 gm (31.9 mmol) of magnesium and 50 ml of THF.",
+      "applies_to": {
+        "grignard_stage": {
+          "heptadienone_g": 3.35,
+          "heptadienone_mmol": 23.6,
+          "propargyl_bromide_g": 3.54,
+          "propargyl_bromide_mmol": 29.7,
+          "magnesium_g": 0.77,
+          "magnesium_mmol": 31.9,
+          "THF_ml": 50
+        }
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "Chromatography capability must be available to purify the yellow oil and obtain the nonyne.",
+      "source_quote": "The Grignard step was complete after approximately 30 minutes to yield after workup 5.28 gm of a yellow oil which was chromatographed yielding 2.66 gm of the nonyne.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "An argon atmosphere and a sunlamp suitable for four hours of irradiation at ambient temperature must be available for the vinyl stannane stage.",
+      "source_quote": "The reagents were stirred under argon. After 4 hours of irradiation with a sunlamp at ambient temperature, the reaction mixture was purified by chromatography yielding 1.8 gm of the vinyl stannane product.",
+      "applies_to": {
+        "vinyl_stannane_stage": {
+          "nonyne_g": 1.27,
+          "nonyne_mmol": 7,
+          "tributyltin_hydride_g": 3.06,
+          "tributyltin_hydride_mmol": 10.5,
+          "irradiation_hours": 4
+        }
+      }
+    },
+    {
+      "resource_id": "R15",
+      "description": "The Example 7 method record must be available for trimethylsilyl protection with trimethylchlorosilane, imidazole, and DMF.",
+      "source_quote": "The 1.8 gm of the 4-hydroxy-7-fluoro-4,8-dimethyl-1-trans-stannyl-1,5,7-octatriene (3.8 mmol) was protected with a trimethylsilyl group in the manner described in Example 7 using 0.60 ml (52 mg, 4.76 mmol) of trimethylchlorosilane, 0.41 gm imidazole (6 mmol) and 6 ml of DMF yielding 1.87 gm of the protected product.",
+      "applies_to": {
+        "trimethylsilyl_protection": {
+          "vinyl_stannane_g": 1.8,
+          "vinyl_stannane_mmol": 3.8,
+          "trimethylchlorosilane_ml": 0.6,
+          "trimethylchlorosilane_mg": 52,
+          "trimethylchlorosilane_mmol": 4.76,
+          "imidazole_g": 0.41,
+          "imidazole_mmol": 6,
+          "DMF_ml": 6
+        }
+      }
+    },
+    {
+      "resource_id": "R16",
+      "description": "The stated vinylstannane, n-butyllithium, THF, pentynyl copper, HMPT, ether, and triethylsilyl protected cyclopentenone quantities must be available for the prostaglandin coupling.",
+      "source_quote": "The trimethylsilyl vinyl stannane was reacted with n-butyllithium and pentynyl copper followed by the protected cyclopentenone to provide the protected prostaglandin product using the following quantities of reagents: 0.935 gm (1.7 mmol) of the vinylstannane; 0.68 ml (1.7 mmol) of n-butyllithium; 4 ml of THF; 0.25 gm of pentynyl copper (1.9 mmol); 0.64 gm of HMPT; 10 ml of ether; and 0.352 gm (1.0 mmol) of the triethylsilyl protected cyclopentenone.",
+      "applies_to": {
+        "prostaglandin_coupling": {
+          "vinylstannane_g": 0.935,
+          "vinylstannane_mmol": 1.7,
+          "n_butyllithium_ml": 0.68,
+          "n_butyllithium_mmol": 1.7,
+          "THF_ml": 4,
+          "pentynyl_copper_g": 0.25,
+          "pentynyl_copper_mmol": 1.9,
+          "HMPT_g": 0.64,
+          "ether_ml": 10,
+          "protected_cyclopentenone_g": 0.352,
+          "protected_cyclopentenone_mmol": 1
+        }
+      }
+    },
+    {
+      "resource_id": "R17",
+      "description": "A solution of 18 ml acetone/water in a 5-to-1 ratio containing approximately 15 mg pyridine p-toluenesulfonate must be prepared for deprotection.",
+      "source_quote": "this product was deprotected in a solution of 18 ml of acetone/water (5 to 1) containing approximately 15 mg of pyridine p-toluenesulfonate.",
+      "applies_to": {
+        "deprotection": {
+          "acetone_water_ml": 18,
+          "acetone_water_ratio": "5 to 1",
+          "pyridine_p_toluenesulfonate_mg": "approximately 15"
+        }
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The initial bromofluoroethylacetate and triethyl phosphite mixture must be heated to about 150° C. under nitrogen.",
+      "source_quote": "the resultant mixture heated to about 150° C. under nitrogen."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Ethyl bromide must be distilled off and condensed as the initial reaction proceeds.",
+      "source_quote": "Ethyl bromide was distilled off and condensed as the reaction proceeded."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "After 3 1/2 hours, the initial reaction must be cooled before high-vacuum distillation, and the 105°-110° C. fraction must be collected.",
+      "source_quote": "After 31/2 hours the reaction was cooled and the reaction mixture distilled under high vacuum and the fraction collected boiling at 105°-110° C."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The phosphonate lithiation stage must begin with dry THF at -8° C.",
+      "source_quote": "Into a reaction vessel containing 50 ml of dry THF at -8° C. was added 2.13 gm (21 mmol) of diisopropylamine and a solution of 8 ml (20 mmol) of n-butyllithium in hexane."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The phosphonate must be added dropwise with stirring after 30 minutes, followed by stirring at room temperature overnight.",
+      "source_quote": "After 30 minutes, 5.08 gm of the above phosphonate was added dropwise with stirring and the reaction mixture was stirred at room temperature overnight."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Distilled acetone must first be added at room temperature, and the mixture must be cooled to 3° C. before the remaining acetone is added.",
+      "source_quote": "Distilled acetone (2.94 ml) was added at room temperature to the Witting salt and a rapid temperature rise (from 25°-40° C.) was observed. The mixture was cooled to 3° C. and the remaining acetone added."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The ester solution must remain at -5 to -10° C. for the slow, stirred addition of lithium aluminum hydride.",
+      "source_quote": "The ester (0.438 gm, 3 mmol) was dissolved in THF and cooled to -5 to -10° C. To the mixture was added lithium aluminum hydride (2.25 ml, 2.25 mmol) slowly with stirring."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "After lithium aluminum hydride addition, the reaction must be held at room temperature for about 30 minutes.",
+      "source_quote": "After the addition, the reaction was held at room temperature for about 30 minutes."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "The butenol conversion and Grignard reaction must use the methods described in Example 7.",
+      "source_quote": "The butenol was reacted in the same manner as discussed in Example 7 using 4.17 ml of DMSO, 2.5 ml of oxalyl chloride, 16.7 ml of triethylamine, 300 ml of dichloromethane and 10.0 gm of 1-triphenylphosphoranylidene-2-propanone. The reaction yielded 2.73 gm of the 6-methyl-5-fluoro-hept-3,5-diene-2-one having a boiling point of 55°-56° C. The ketone was reacted through a Grignard reaction in the method described in Example 7"
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The nonyne reaction must be stirred under argon and irradiated with a sunlamp for four hours at ambient temperature.",
+      "source_quote": "The reagents were stirred under argon. After 4 hours of irradiation with a sunlamp at ambient temperature, the reaction mixture was purified by chromatography yielding 1.8 gm of the vinyl stannane product."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "The vinyl stannane must be protected with a trimethylsilyl group in the manner described in Example 7.",
+      "source_quote": "The 1.8 gm of the 4-hydroxy-7-fluoro-4,8-dimethyl-1-trans-stannyl-1,5,7-octatriene (3.8 mmol) was protected with a trimethylsilyl group in the manner described in Example 7"
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "The trimethylsilyl vinyl stannane must be reacted with n-butyllithium and pentynyl copper before addition of the protected cyclopentenone.",
+      "source_quote": "The trimethylsilyl vinyl stannane was reacted with n-butyllithium and pentynyl copper followed by the protected cyclopentenone to provide the protected prostaglandin product"
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "The chromatographed prostaglandin product must be deprotected in the stated acetone/water and pyridine p-toluenesulfonate solution.",
+      "source_quote": "Following chromatography, 0.31 gm of the prostaglandin product was obtained and this product was deprotected in a solution of 18 ml of acetone/water (5 to 1) containing approximately 15 mg of pyridine p-toluenesulfonate."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Controlled atmosphere and temperature",
+      "satisfaction_criteria": "The initial mixture is heated to about 150° C. under nitrogen; a different atmosphere or an unstated temperature does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "the resultant mixture heated to about 150° C. under nitrogen."
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Specified distillation condition",
+      "satisfaction_criteria": "The cooled initial reaction mixture is distilled under high vacuum and the fraction boiling at 105°-110° C. is collected; atmospheric-pressure distillation does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "the reaction was cooled and the reaction mixture distilled under high vacuum and the fraction collected boiling at 105°-110° C."
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Prepared solvent condition",
+      "satisfaction_criteria": "The lithiation vessel contains 50 ml of dry THF at -8° C.; THF without the stated dry condition or at an unstated initial temperature does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "Into a reaction vessel containing 50 ml of dry THF at -8° C."
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Controlled reagent addition",
+      "satisfaction_criteria": "The 5.08 gm phosphonate is added dropwise with stirring after 30 minutes; addition without the stated dropwise mode does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R4",
+        "R5"
+      ],
+      "source_quote": "After 30 minutes, 5.08 gm of the above phosphonate was added dropwise with stirring"
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "Staged acetone addition and cooling",
+      "satisfaction_criteria": "Distilled acetone is used, the initial portion is added at room temperature, and the mixture is cooled to 3° C. before the remaining acetone is added; undistilled acetone or addition of all acetone before cooling does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "Distilled acetone (2.94 ml) was added at room temperature to the Witting salt and a rapid temperature rise (from 25°-40° C.) was observed. The mixture was cooled to 3° C. and the remaining acetone added."
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "Controlled lithium aluminum hydride addition",
+      "satisfaction_criteria": "The ester is dissolved in THF and cooled to -5 to -10° C., and 2.25 ml containing 2.25 mmol lithium aluminum hydride is added slowly with stirring; rapid addition or addition outside the stated temperature condition does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R8",
+        "R9"
+      ],
+      "source_quote": "The ester (0.438 gm, 3 mmol) was dissolved in THF and cooled to -5 to -10° C. To the mixture was added lithium aluminum hydride (2.25 ml, 2.25 mmol) slowly with stirring."
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "Referenced procedure control",
+      "satisfaction_criteria": "The butenol conversion, Grignard reaction, and trimethylsilyl protection use the corresponding Example 7 methods; an unreferenced alternative method does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R11",
+        "R12",
+        "R15"
+      ],
+      "source_quote": "The butenol was reacted in the same manner as discussed in Example 7"
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "Inert atmosphere and irradiation",
+      "satisfaction_criteria": "The nonyne-stage reagents are stirred under argon and irradiated with a sunlamp for four hours at ambient temperature; a nitrogen atmosphere, no irradiation, or a different irradiation duration does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R14"
+      ],
+      "source_quote": "The reagents were stirred under argon. After 4 hours of irradiation with a sunlamp at ambient temperature"
+    },
+    {
+      "requirement_id": "CR9",
+      "requirement_type": "Specified coupling order",
+      "satisfaction_criteria": "The trimethylsilyl vinyl stannane is reacted with n-butyllithium and pentynyl copper, followed by the protected cyclopentenone; adding the protected cyclopentenone before the stated preceding reaction does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R16"
+      ],
+      "source_quote": "The trimethylsilyl vinyl stannane was reacted with n-butyllithium and pentynyl copper followed by the protected cyclopentenone"
+    },
+    {
+      "requirement_id": "CR10",
+      "requirement_type": "Specified deprotection medium",
+      "satisfaction_criteria": "The chromatographed prostaglandin product is deprotected in 18 ml of acetone/water at a 5-to-1 ratio containing approximately 15 mg of pyridine p-toluenesulfonate; acetone/water without the stated ratio or without the stated pyridine p-toluenesulfonate does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R17"
+      ],
+      "source_quote": "this product was deprotected in a solution of 18 ml of acetone/water (5 to 1) containing approximately 15 mg of pyridine p-toluenesulfonate."
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Prepare the stated reagent quantities and the specified conditioned materials: nitrogen provision; dry THF at -8° C.; distilled acetone; the ester solution in THF at -5 to -10° C.; cold workup mixtures and solutions; argon provision; the sunlamp; chromatography capability; the Example 7 method record; and the 5-to-1 acetone/water deprotection solution containing approximately 15 mg of pyridine p-toluenesulfonate.",
+    "execution": "Follow Reaction Scheme VII in the stated order: prepare and distill the fluoromethylphosphonate; perform the phosphonate lithiation and acetone reaction; isolate the ester; reduce the ester to the butenol; apply the Example 7 butenol conversion and Grignard methods; form and chromatograph the nonyne; conduct the argon and sunlamp reaction to the vinyl stannane; apply the Example 7 trimethylsilyl protection; react the protected vinyl stannane with n-butyllithium and pentynyl copper followed by the protected cyclopentenone; chromatograph and deprotect the prostaglandin product.",
+    "monitoring": "Maintain the stated temperatures, atmospheres, times, addition modes, distillation conditions, and reagent order. Record the observed rapid temperature rise from 25° to 40° C., the approximately 30-minute Grignard completion point, the four-hour irradiation period, and the stated collected boiling fractions and product quantities.",
+    "stop": "End the initial heating after 3 1/2 hours before cooling and high-vacuum distillation; end the post-reduction room-temperature hold after about 30 minutes; treat the Grignard step as complete after approximately 30 minutes; and end sunlamp irradiation after four hours.",
+    "closeout": "Perform the stated extractions, washes, drying, filtration, solvent distillations, and chromatography operations. Deprotect the 0.31 gm chromatographed prostaglandin product in the stated acetone/water solution containing pyridine p-toluenesulfonate to obtain the product of the stated formula."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [],
+  "forbidden_regressions": [],
+  "objective_invariants": [],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null
+  }
+}

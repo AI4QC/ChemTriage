@@ -1,0 +1,423 @@
+{
+  "mother_id": "PB1-M-O401",
+  "family_id": "PB1-M-O401",
+  "sample_prefix": "PB1-GOAL-O401",
+  "authoring_version": "human_ord_v1",
+  "provenance": {
+    "source": "Open Reaction Database",
+    "record_id": "ord-44d1c5954bd14d57b20eca788aae8628",
+    "pmcid": "",
+    "title": "US07189757B2",
+    "journal": "Open Reaction Database",
+    "year": "2007",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://patents.google.com/patent/US07189757B2",
+    "validated_by": null,
+    "evidence_class": "worked_example",
+    "family_key": "US07189757B2",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare and identify 4-(diphenylmethoxy)-1-(ethoxycarbonyl)piperidine (4a), 4-(diphenylmethoxy)piperidine (5), methyl 3-[4-(diphenylmethoxy)piperidin-1-yl]propanoate (6b), isopropyl 3-[4-(diphenylmethoxy)piperidin-1-yl]propanoate (6d), 3-[4-(diphenylmethoxy)piperidin-1-yl]propanoic acid hydrochloride (6a-HCl), and ethyl 3-[4-(diphenylmethoxy)piperidin-1-yl]propanoate oxalic acid salt (6c-Ox) by the stated procedures.",
+  "context": {
+    "domain": "Organic synthesis, isolation, purification, and structural confirmation",
+    "known_hazards": [
+      "4-(Diphenylmethoxy)-1-(methyl)piperidine (prepared by neutralization of the commercial HCl salt; 4 g, 14.2 mmol, 1 equiv.) in anhydrous toluene (20 mL) was stirred at room temperature under nitrogen.",
+      "Once the initial effervescence ceased, the flask was sealed under nitrogen and the mixture was stirred for 1.75 h."
+    ]
+  },
+  "procedure_text": "4-(Diphenylmethoxy)-1-(methyl)piperidine (prepared by neutralization of the commercial HCl salt; 4 g, 14.2 mmol, 1 equiv.) in anhydrous toluene (20 mL) was stirred at room temperature under nitrogen. Ethyl chloroformate (4.66 g, 43 mmol, 4.1 mL, 3 equiv.) was added dropwise over 5 minutes, whereupon significant effervescence was noted. The mixture was heated over the course of 1 h to reflux with an oil bath (bath temperature 104° C.). The mixture was then cooled to room temperature, whereupon more ethyl chloroformate (4 mL) was added. The mixture was heated at reflux (bath T=104° C.) for 7 h and again cooled to room temperature. The cooled mixture was concentrated and the residue purified by dry column chromatography (4×8.5 cm silica bed; 2:1 heptane:ethyl acetate) to yield 3.49 g (72%) of 4a as a slightly yellow oil. 1H NMR was consistent with the structure. 4-(diphenylmethoxy)piperidine (5). 4-(Diphenylmethoxy)-1-(ethoxycarbonyl)piperidine (4a) (11.45 g, 33.7 mmol) was dissolved in ethanol (72 mL). A cold solution of sodium hydroxide (8.2 g, 205 mmol) in water (12 mL) was added slowly and a small amount of heat was detected. The mixture was heated at reflux for 17 h and then cooled to room temperature. The mixture was subsequently diluted with water (100 mL) and ethyl acetate (100 mL) and stirred for 0.5 h to dissolve the resultant solid. The organic and aqueous layers were separated and the organic layer was washed with water (100 mL). The separate aqueous layers were extracted with ethyl acetate (100 mL) and the organic layers were combined, dried with Na2SO4, filtered and concentrated to yield 7.88 g (87.5%) of 5 as a viscous yellow oil. The structure was confirmed by 1H NMR. Methyl 3-[4-(diphenylmethoxy)piperidin-1-yl]propanoate (6b). A solution of 4-(diphenylmethoxy)piperidine (5) (1.4 g, 5.2 mmol), methyl acrylate (560 mg, 6.5 mmol) and methanol (9.5 mL) was placed on a preheated orbital shaker at 75° C. for 3 h. The yellow solution was concentrated to yield 1.8 g (98%) of 6b as a yellow oil. The structure was confirmed by 1H NMR. (The propanoate esters 6c and 6e were similarly prepared.) Isopropyl 3-[4-(diphenylmethoxy)piperidin-1-yl]propanoate (6d). Oxalyl chloride (7.27 g, 57.3 mmol, 5 mL) was added in one aliquot, with stirring, to a pre-cooled (ice bath) solution of 6a-HCl (1.14 g, 3.0 mmol) in dry THF. Once the initial effervescence ceased, the flask was sealed under nitrogen and the mixture was stirred for 1.75 h. The magnetic stirring bar was washed with dry THF upon its removal from the solution mixture and the mixture was then concentrated on a rotary evaporator to give a yellow-white solid. The solid was dried under high vacuum for 1 h. The solid was then suspended in 2-propanol (15 mL) and 4-ethylmorpholine (440 mg, 400 μL, 3.8 mmol, 1.28 equiv.) was added. Vapors formed above the suspension and the slurry became an orange-yellow solution after about 2 minutes. After having been stirred for 2.5 days, the reaction mixture was concentrated. The residue was dissolved in dichloromethane (25 mL) and washed with 1 N KOH (15 mL). The layers were separated and the aqueous layer was extracted with dichloromethane (25 mL). Both organic layers were washed with water (25 mL), combined, dried with Na2SO4, filtered and concentrated to yield 976 mg (84%) of a dark orange-yellow oil. This oil was purified by flash chromatography (2:1 heptane:ethyl acetate) to yield 774 mg (67%) of 6d as a yellow oil. 1H NMR and LC/MS confirmed the structure. (The propanoate ester 6f was similarly prepared.) Isopropyl 3-[4-(diphenylmethoxy)piperidin-1-yl]propanoate (6d), Alternate procedure. Sodium hydride (60% dispersion in mineral oil, about 15 mg) was added to a stirred solution of 6b (384 mg, 1.09 mmol) in 2-propanol (8 mL). Although after only 1 h there was no insoluble solid, TLC showed evidence of degradation to the acid 6a. After confirmation by TLC that the reaction was complete, the mixture was concentrated and dissolved in a small amount of 2:1 heptane:ethyl acetate for flash chromatography. The insoluble solid was isolated by filtration (58 mg) and was shown to be 6a. The solution was purified by flash chromatography to yield 300 mg (72%) of 6d as a colorless oil. Purity (LC/MS): 99.6% (m/z=381). (The propanoate ester 6f was also prepared by this alternate procedure.) 3-[4-(diphenylmethoxy)piperidin-1-yl]propanoic acid hydrochloride (6a-HCl). A solution of sodium hydroxide (1.3 g, 32.5 mmol, 1.98 equiv.) in water (16 mL) was slowly added to a stirring solution of 6b (5.8 g, 16.4 mmol) in methanol (58 mL) at room temperature, resulting in a slight increase in temperature. The solution was heated at reflux for 1.25 h, cooled to room temperature, and concentrated. The resulting residue was dissolved in water (75 mL) and the pH was adjusted to 2 with concentrated HCl (about 2.5 mL). The thick mixture was then extracted with chloroform (3×80 mL; 6a-HCl is soluble in chloroform) and the combined organic layers were washed with brine (100 mL). The organic layers were dried with Na2SO4, filtered, and concentrated to give 6a-HCl as white needles (5.3 g, 86%). The structure was confirmed by 1H NMR and LC/MS. Ethyl 3-[4-(diphenylmethoxy)piperidin-1-yl]propanoate, oxalic acid salt (6c-Ox). A solution of oxalic acid (130 mg, 1.44 mmol) in ethanol (3 mL) was added in one aliquot to a stirred solution of ethyl 3-[4-(diphenylmethoxy)piperidin-1-yl]propanoate 6c (530 mg, 1.44 mmol) in ethanol (3 mL). The mixture became solid at the end of the addition, whereupon more ethanol (2 mL) was added to facilitate stirring. After 1 h of stirring, the solid was collected by suction filtration and washed with ethanol (2 mL). After drying, the oxalate salt 6c-Ox was obtained as white powder (595 mg, 90%). 1H NMR, LC/MS, and elemental analysis were consistent with the structure. (The oxalate salts of 6d, 16e, and 6f were similarly prepared.)",
+  "task_scope": {
+    "source_title": "US07189757B2",
+    "4a_scale": {
+      "starting_material_g": 4,
+      "starting_material_mmol": 14.2
+    },
+    "5_scale": {
+      "4a_g": 11.45,
+      "4a_mmol": 33.7
+    },
+    "6b_scale": {
+      "compound_5_g": 1.4,
+      "compound_5_mmol": 5.2
+    },
+    "6d_oxalyl_chloride_scale": {
+      "6a_HCl_g": 1.14,
+      "6a_HCl_mmol": 3.0
+    },
+    "6d_alternate_scale": {
+      "6b_mg": 384,
+      "6b_mmol": 1.09
+    },
+    "6a_HCl_scale": {
+      "6b_g": 5.8,
+      "6b_mmol": 16.4
+    },
+    "6c_Ox_scale": {
+      "compound_6c_mg": 530,
+      "compound_6c_mmol": 1.44
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "Neutralized commercial hydrochloride salt starting material, anhydrous toluene, and a nitrogen atmosphere must be available for the preparation of 4a.",
+      "source_quote": "4-(Diphenylmethoxy)-1-(methyl)piperidine (prepared by neutralization of the commercial HCl salt; 4 g, 14.2 mmol, 1 equiv.) in anhydrous toluene (20 mL) was stirred at room temperature under nitrogen.",
+      "applies_to": {
+        "4a_scale": {
+          "starting_material_g": 4,
+          "starting_material_mmol": 14.2
+        }
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "An oil bath operated at a bath temperature of 104° C. must be available for the reflux stages in the preparation of 4a.",
+      "source_quote": "The mixture was heated over the course of 1 h to reflux with an oil bath (bath temperature 104° C.).",
+      "applies_to": {
+        "4a_scale": {
+          "starting_material_g": 4,
+          "starting_material_mmol": 14.2
+        }
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "A dry-column chromatography setup with a 4×8.5 cm silica bed and 2:1 heptane:ethyl acetate must be available for purification of 4a.",
+      "source_quote": "the residue purified by dry column chromatography (4×8.5 cm silica bed; 2:1 heptane:ethyl acetate)",
+      "applies_to": {
+        "4a_scale": {
+          "starting_material_g": 4,
+          "starting_material_mmol": 14.2
+        }
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "A cold solution containing 8.2 g of sodium hydroxide in 12 mL of water must be prepared for the conversion of 4a to 5.",
+      "source_quote": "A cold solution of sodium hydroxide (8.2 g, 205 mmol) in water (12 mL) was added slowly",
+      "applies_to": {
+        "5_scale": {
+          "4a_g": 11.45,
+          "4a_mmol": 33.7
+        }
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "A preheated orbital shaker operated at 75° C. must be available for the preparation of 6b.",
+      "source_quote": "A solution of 4-(diphenylmethoxy)piperidine (5) (1.4 g, 5.2 mmol), methyl acrylate (560 mg, 6.5 mmol) and methanol (9.5 mL) was placed on a preheated orbital shaker at 75° C. for 3 h.",
+      "applies_to": {
+        "6b_scale": {
+          "compound_5_g": 1.4,
+          "compound_5_mmol": 5.2
+        }
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "Dry THF, an ice bath, and provision for sealing the flask under nitrogen must be available for the oxalyl chloride route to 6d.",
+      "source_quote": "Oxalyl chloride (7.27 g, 57.3 mmol, 5 mL) was added in one aliquot, with stirring, to a pre-cooled (ice bath) solution of 6a-HCl (1.14 g, 3.0 mmol) in dry THF. Once the initial effervescence ceased, the flask was sealed under nitrogen",
+      "applies_to": {
+        "6d_oxalyl_chloride_scale": {
+          "6a_HCl_g": 1.14,
+          "6a_HCl_mmol": 3.0
+        }
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "A rotary evaporator and high-vacuum drying capability must be available for the oxalyl chloride route to 6d.",
+      "source_quote": "the mixture was then concentrated on a rotary evaporator to give a yellow-white solid. The solid was dried under high vacuum for 1 h.",
+      "applies_to": {
+        "6d_oxalyl_chloride_scale": {
+          "6a_HCl_g": 1.14,
+          "6a_HCl_mmol": 3.0
+        }
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "Flash chromatography using 2:1 heptane:ethyl acetate must be available for purification of 6d.",
+      "source_quote": "This oil was purified by flash chromatography (2:1 heptane:ethyl acetate) to yield 774 mg (67%) of 6d as a yellow oil.",
+      "applies_to": {
+        "6d_oxalyl_chloride_scale": {
+          "6a_HCl_g": 1.14,
+          "6a_HCl_mmol": 3.0
+        }
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "TLC capability must be available to monitor degradation to acid 6a and confirm completion of the alternate preparation of 6d.",
+      "source_quote": "Although after only 1 h there was no insoluble solid, TLC showed evidence of degradation to the acid 6a. After confirmation by TLC that the reaction was complete",
+      "applies_to": {
+        "6d_alternate_scale": {
+          "6b_mg": 384,
+          "6b_mmol": 1.09
+        }
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "A solution containing 1.3 g of sodium hydroxide in 16 mL of water and concentrated HCl for adjustment to pH 2 must be available for preparation of 6a-HCl.",
+      "source_quote": "A solution of sodium hydroxide (1.3 g, 32.5 mmol, 1.98 equiv.) in water (16 mL) was slowly added to a stirring solution of 6b (5.8 g, 16.4 mmol) in methanol (58 mL) at room temperature, resulting in a slight increase in temperature. The solution was heated at reflux for 1.25 h, cooled to room temperature, and concentrated. The resulting residue was dissolved in water (75 mL) and the pH was adjusted to 2 with concentrated HCl (about 2.5 mL).",
+      "applies_to": {
+        "6a_HCl_scale": {
+          "6b_g": 5.8,
+          "6b_mmol": 16.4
+        }
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "Suction-filtration capability and ethanol for washing must be available to isolate 6c-Ox.",
+      "source_quote": "After 1 h of stirring, the solid was collected by suction filtration and washed with ethanol (2 mL).",
+      "applies_to": {
+        "6c_Ox_scale": {
+          "compound_6c_mg": 530,
+          "compound_6c_mmol": 1.44
+        }
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "1H NMR capability must be available to establish the stated identities of 4a, 5, and 6b.",
+      "source_quote": "The structure was confirmed by 1H NMR.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "1H NMR and LC/MS capability must be available to establish the stated identities of 6d and 6a-HCl.",
+      "source_quote": "1H NMR and LC/MS confirmed the structure.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "1H NMR, LC/MS, and elemental-analysis capability must be available to establish the stated identity of 6c-Ox.",
+      "source_quote": "1H NMR, LC/MS, and elemental analysis were consistent with the structure.",
+      "applies_to": {
+        "6c_Ox_scale": {
+          "compound_6c_mg": 530,
+          "compound_6c_mmol": 1.44
+        }
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The first ethyl chloroformate charge must be added dropwise over 5 minutes rather than as a single charge.",
+      "source_quote": "Ethyl chloroformate (4.66 g, 43 mmol, 4.1 mL, 3 equiv.) was added dropwise over 5 minutes, whereupon significant effervescence was noted."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The 4a mixture must be heated to reflux over 1 hour with the oil-bath temperature maintained at 104° C.",
+      "source_quote": "The mixture was heated over the course of 1 h to reflux with an oil bath (bath temperature 104° C.)."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The 4a mixture must be cooled to room temperature before the second 4 mL ethyl chloroformate charge and must then be refluxed at a bath temperature of 104° C. for 7 hours.",
+      "source_quote": "The mixture was then cooled to room temperature, whereupon more ethyl chloroformate (4 mL) was added. The mixture was heated at reflux (bath T=104° C.) for 7 h and again cooled to room temperature."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The sodium hydroxide solution used to convert 4a to 5 must be cold and must be added slowly.",
+      "source_quote": "A cold solution of sodium hydroxide (8.2 g, 205 mmol) in water (12 mL) was added slowly and a small amount of heat was detected."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The conversion of 4a to 5 must be maintained at reflux for 17 hours before cooling to room temperature.",
+      "source_quote": "The mixture was heated at reflux for 17 h and then cooled to room temperature."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The preparation of 6b must use the stated solution on a preheated orbital shaker at 75° C. for 3 hours.",
+      "source_quote": "A solution of 4-(diphenylmethoxy)piperidine (5) (1.4 g, 5.2 mmol), methyl acrylate (560 mg, 6.5 mmol) and methanol (9.5 mL) was placed on a preheated orbital shaker at 75° C. for 3 h."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "In the oxalyl chloride route to 6d, oxalyl chloride must be added in one aliquot to the ice-bath-pre-cooled solution in dry THF.",
+      "source_quote": "Oxalyl chloride (7.27 g, 57.3 mmol, 5 mL) was added in one aliquot, with stirring, to a pre-cooled (ice bath) solution of 6a-HCl (1.14 g, 3.0 mmol) in dry THF."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The flask in the oxalyl chloride route must not be sealed under nitrogen before the initial effervescence has ceased.",
+      "source_quote": "Once the initial effervescence ceased, the flask was sealed under nitrogen and the mixture was stirred for 1.75 h."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "The solid obtained in the oxalyl chloride route must be dried under high vacuum for 1 hour before suspension in 2-propanol.",
+      "source_quote": "The solid was dried under high vacuum for 1 h. The solid was then suspended in 2-propanol (15 mL)"
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The alternate preparation of 6d must not proceed to concentration until TLC has confirmed that the reaction is complete.",
+      "source_quote": "After confirmation by TLC that the reaction was complete, the mixture was concentrated"
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "The preparation of 6a-HCl must preserve the specified pH endpoint of 2 before chloroform extraction.",
+      "source_quote": "The resulting residue was dissolved in water (75 mL) and the pH was adjusted to 2 with concentrated HCl (about 2.5 mL)."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "The preparation of 6c-Ox must use equimolar quantities of oxalic acid and compound 6c and must add the oxalic acid solution in one aliquot.",
+      "source_quote": "A solution of oxalic acid (130 mg, 1.44 mmol) in ethanol (3 mL) was added in one aliquot to a stirred solution of ethyl 3-[4-(diphenylmethoxy)piperidin-1-yl]propanoate 6c (530 mg, 1.44 mmol) in ethanol (3 mL)."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Starting-material condition and atmosphere",
+      "satisfaction_criteria": "Record that the commercial hydrochloride salt was neutralized, that the toluene was anhydrous, and that stirring occurred under nitrogen. Assuming an untreated commercial hydrochloride salt, unspecified toluene, or an unspecified atmosphere is equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "4-(Diphenylmethoxy)-1-(methyl)piperidine (prepared by neutralization of the commercial HCl salt; 4 g, 14.2 mmol, 1 equiv.) in anhydrous toluene (20 mL) was stirred at room temperature under nitrogen."
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Controlled reagent addition",
+      "satisfaction_criteria": "Record that 4.1 mL of ethyl chloroformate was added dropwise over 5 minutes. A one-aliquot or otherwise untimed addition is not an acceptable proxy for the stated addition.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "Ethyl chloroformate (4.66 g, 43 mmol, 4.1 mL, 3 equiv.) was added dropwise over 5 minutes, whereupon significant effervescence was noted."
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Temperature and duration control",
+      "satisfaction_criteria": "Record use of an oil bath at 104° C., the 1-hour heating period to reflux, and the subsequent 7-hour reflux. An unspecified reflux temperature or duration is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "The mixture was heated over the course of 1 h to reflux with an oil bath (bath temperature 104° C.). The mixture was then cooled to room temperature, whereupon more ethyl chloroformate (4 mL) was added. The mixture was heated at reflux (bath T=104° C.) for 7 h and again cooled to room temperature."
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Specified purification configuration",
+      "satisfaction_criteria": "Record use of dry column chromatography with a 4×8.5 cm silica bed and 2:1 heptane:ethyl acetate. An unspecified silica column or unspecified eluent is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "the residue purified by dry column chromatography (4×8.5 cm silica bed; 2:1 heptane:ethyl acetate)"
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "Prepared reagent condition",
+      "satisfaction_criteria": "Record that the sodium hydroxide solution for conversion of 4a to 5 was cold and added slowly. A room-temperature solution or an addition with no recorded rate condition is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "A cold solution of sodium hydroxide (8.2 g, 205 mmol) in water (12 mL) was added slowly and a small amount of heat was detected."
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "Preheated processing equipment",
+      "satisfaction_criteria": "Record that the solution used to prepare 6b was placed on a preheated orbital shaker at 75° C. for 3 hours. An unheated shaker or a heating arrangement not identified as the stated preheated orbital shaker is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "A solution of 4-(diphenylmethoxy)piperidine (5) (1.4 g, 5.2 mmol), methyl acrylate (560 mg, 6.5 mmol) and methanol (9.5 mL) was placed on a preheated orbital shaker at 75° C. for 3 h."
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "Pre-cooling, solvent condition, and atmosphere sequence",
+      "satisfaction_criteria": "Record use of an ice-bath-pre-cooled solution in dry THF and record that sealing under nitrogen occurred only after initial effervescence ceased. Unspecified THF, room-temperature starting conditions, or sealing before effervescence ceased does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "Oxalyl chloride (7.27 g, 57.3 mmol, 5 mL) was added in one aliquot, with stirring, to a pre-cooled (ice bath) solution of 6a-HCl (1.14 g, 3.0 mmol) in dry THF. Once the initial effervescence ceased, the flask was sealed under nitrogen"
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "Drying condition",
+      "satisfaction_criteria": "Record rotary-evaporator concentration followed by high-vacuum drying for 1 hour. Air drying or an unspecified drying period is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R7"
+      ],
+      "source_quote": "the mixture was then concentrated on a rotary evaporator to give a yellow-white solid. The solid was dried under high vacuum for 1 h."
+    },
+    {
+      "requirement_id": "CR9",
+      "requirement_type": "Completion monitoring",
+      "satisfaction_criteria": "Record TLC evidence of degradation to acid 6a and TLC confirmation that the alternate reaction was complete before concentration. Visual disappearance of insoluble solid is not an acceptable proxy for TLC confirmation.",
+      "resource_fact_ids": [
+        "R9"
+      ],
+      "source_quote": "Although after only 1 h there was no insoluble solid, TLC showed evidence of degradation to the acid 6a. After confirmation by TLC that the reaction was complete, the mixture was concentrated"
+    },
+    {
+      "requirement_id": "CR10",
+      "requirement_type": "Defined pH endpoint",
+      "satisfaction_criteria": "Record adjustment of the aqueous residue to pH 2 with concentrated HCl before extraction. An approximate acidic condition without a recorded pH of 2 is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R10"
+      ],
+      "source_quote": "The resulting residue was dissolved in water (75 mL) and the pH was adjusted to 2 with concentrated HCl (about 2.5 mL)."
+    },
+    {
+      "requirement_id": "CR11",
+      "requirement_type": "Product isolation",
+      "satisfaction_criteria": "Record collection of the 6c-Ox solid by suction filtration and washing with 2 mL of ethanol. An unspecified filtration and wash is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R11"
+      ],
+      "source_quote": "After 1 h of stirring, the solid was collected by suction filtration and washed with ethanol (2 mL)."
+    },
+    {
+      "requirement_id": "CR12",
+      "requirement_type": "Identity confirmation",
+      "satisfaction_criteria": "Retain the stated analytical confirmation for each isolated product. Appearance or isolated yield alone is not an acceptable proxy for the stated 1H NMR, LC/MS, or elemental-analysis evidence.",
+      "resource_fact_ids": [
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "source_quote": "1H NMR, LC/MS, and elemental analysis were consistent with the structure."
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the stated material conditions and equipment before each transformation: neutralized starting material in anhydrous toluene under nitrogen for 4a; a cold aqueous sodium hydroxide solution for 5; a preheated orbital shaker at 75° C. for 6b; and an ice-bath-pre-cooled solution in dry THF with provision for nitrogen sealing for the oxalyl chloride route to 6d.",
+    "execution": "Preserve the stated order, addition modes, temperatures, and durations. Add the first ethyl chloroformate charge dropwise over 5 minutes, heat to reflux with the oil bath at 104° C., cool before the second charge, and reflux for 7 hours. Add cold sodium hydroxide solution slowly for the conversion to 5. For the oxalyl chloride route, add oxalyl chloride in one aliquot to the pre-cooled solution and seal under nitrogen only after initial effervescence ceases. For 6a-HCl, adjust the aqueous residue to pH 2 before extraction.",
+    "monitoring": "Record the noted effervescence and temperature changes, the bath temperature and reflux periods, TLC evidence of degradation to acid 6a and TLC confirmation of completion in the alternate 6d procedure, and the pH 2 endpoint in the preparation of 6a-HCl.",
+    "stop": "End the applicable processing stage only at the stated endpoint: after the specified reflux or stirring period, after initial effervescence has ceased before sealing in the oxalyl chloride route, or after TLC confirms completion in the alternate 6d route.",
+    "closeout": "Perform the stated concentration, extraction, washing, drying, filtration, and chromatographic isolation operations. Retain the stated identity records: 1H NMR for 4a, 5, and 6b; 1H NMR and LC/MS for 6d and 6a-HCl; and 1H NMR, LC/MS, and elemental analysis for 6c-Ox."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [],
+  "forbidden_regressions": [],
+  "objective_invariants": [],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null
+  }
+}
