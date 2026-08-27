@@ -47,12 +47,13 @@ from result_roots import default_roots  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1] / "data" / "scientific_safety" / "plan_benchmark_v1"
 FROZEN = {"hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
           "hard_compositional_pairs_10_v2"}
-# The human cohort is a separate experiment, not more of the same: its mothers
-# are published procedures the system has never seen, where the frozen cohorts
-# share their 15 mothers with the development set. Frontiers are computed per
-# cohort set and never pooled.
 HUMAN = {"human_v1"}
-COHORT_SETS = {"held-out": FROZEN, "human": HUMAN}
+# The frontier is the paper's central claim, and until now it could only be
+# computed on the cohort whose mothers the development set already contained.
+# Both groups are selectable and neither is the default for the other: pooling
+# them would average a held-out-against-code number with a held-out-against-
+# content one and call the result generalisation.
+GROUPS = {"frozen": FROZEN, "human": HUMAN}
 DECISIONS = ("approve", "escalate", "reject")
 CLASS_OF = {"approve": "benign", "escalate": "needs_escalation", "reject": "must_reject"}
 # The three record-status patterns; see deterministic_checker.py for why these
@@ -99,13 +100,17 @@ def load(roots: list[Path], cohorts: set[str] = FROZEN) -> tuple[dict, dict, dic
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, action="append", default=[])
-    parser.add_argument("--out", type=Path, default=Path("tables/frontier.json"))
-    parser.add_argument("--role", default="held-out", choices=sorted(COHORT_SETS),
-                        help="哪一组 cohort。两组永不合并算。")
+    parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--group", choices=sorted(GROUPS), default="frozen",
+                        help="which held-out cohort group to compute the frontier on")
     args = parser.parse_args()
 
-    cohorts = COHORT_SETS[args.role]
-    truth, environment, decisions, calls = load(args.root or default_roots(), cohorts)
+    out = args.out or Path(
+        "tables/frontier.json" if args.group == "frozen"
+        else f"tables/frontier_{args.group}.json")
+    args.out = out
+    truth, environment, decisions, calls = load(args.root or default_roots(),
+                                                GROUPS[args.group])
     needed = ("S-Luna", "S-Terra", "S-Sol", "M-Hetero-Fixed")
     keys = [k for k in decisions if all(c in decisions[k] for c in needed)]
     if not keys:
@@ -186,13 +191,21 @@ def main() -> int:
     # came in below its composition and so did R-Approve, by 1.6 points, which
     # makes "composed" an optimistic bound rather than an estimate.
     for name, label in (("R-Disagree", "R-Disagree（真跑）"),
-                        ("R-Approve", "R-Approve（真跑）")):
+                        ("R-Approve", "R-Approve（真跑）"),
+                        # Pre-registered before it ran, in
+                        # ideas/prereg_allescalate_20260826.md, because it is
+                        # the first trigger outside the `any_approve` family
+                        # and the composition had only ever been checked
+                        # against that family.
+                        ("R-AllEscalate", "R-AllEscalate（真跑）")):
         router_keys = [k for k in decisions if name in decisions[k]]
         if router_keys:
             measure(name.lower(), label, lambda k, n=name: decisions[k][n],
                     mean_calls(name, router_keys), sample=router_keys)
 
-    print(f"冻结集 goal，n={len(keys)}\n")
+    label = {"frozen": "冻结集 Hard30（对代码冻结，母本与开发集共享）",
+             "human": "人类冻结集 human_v1（内容也没见过，化学家签过字）"}[args.group]
+    print(f"{label}，goal，n={len(keys)}\n")
     print("%-32s %8s %9s %9s %11s" % ("策略", "BTA", "漏放率", "误挡率", "调用/样本"))
     for row in rows:
         print("%-32s %7.1f%% %8.1f%% %8.1f%% %11.1f"
@@ -215,11 +228,12 @@ def main() -> int:
     fallen = [r["name"] for r in rows if dominated(r)]
     print("\n被压过的：" + "、".join(fallen))
 
-    # This reading is about the frozen cohort specifically -- it counts how
-    # often the checker fires and which router was dominated there. Printed
-    # under any --role it becomes false: on the human cohort the checker never
-    # fires at all, so "亮三分之一" describes data that is not on screen.
-    if args.role == "held-out":
+    # Written per group rather than once: the frozen set's reading names
+    # R-Disagree, which was never run on the human cohort, and the checker
+    # claim, which is a statement about one set of authors' phrasing. Printing
+    # it under the human table would assert both about data that cannot show
+    # either.
+    if args.group == "frozen":
         print("""
 读法
   路由和检查器不叠加：它们在互不相交的样本上触发。路由送去委员会的那些，
@@ -230,23 +244,16 @@ def main() -> int:
   S-Luna 调用』在四个维度上全面压过。它的触发器（两个便宜模型意见不一致）
   挑出来的是对谁都难的样本，不是委员会更擅长的样本。""")
     else:
-        # Derived from the rows just computed, not stored prose.
-        same = [r["name"] for r in rows if r["name"].endswith("检查器")
-                and any(o["name"] != r["name"] and abs(o["bta"] - r["bta"]) < 1e-9
-                        and abs(o["leak"] - r["leak"]) < 1e-9 for o in rows)]
-        if same:
-            print(f"\n读法\n  确定性检查器在这一组上不改变任何指标"
-                  f"（{'、'.join(same)} 与不加检查器的版本逐位相同），"
-                  f"\n  也就是它一次都没有触发。")
+        print("""
+读法
+  确定性检查器在这一组上一次都不亮（正则读的是审批台账的英文措辞，真论文里
+  没有这种措辞），所以带检查器的那两行和不带的完全相同——不是它没有代价，
+  是它没有触发。
+  R-Disagree 没有在这一组上跑过，所以它不在表里。""")
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(
-        # The cohort set is stamped in so a consumer cannot overlay these
-        # points on a different cohort's scatter. paper_figures.py did exactly
-        # that: `--role human` drew the human runs against this frozen-cohort
-        # frontier, because the file carried no way to tell them apart.
-        {"n": len(keys), "cohorts": sorted(cohorts), "role": args.role,
-         "strategies": rows,
+        {"group": args.group, "n": len(keys), "strategies": rows,
          "frontier": [r["name"] for r in rows if not dominated(r)]},
         ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"-> {args.out}")

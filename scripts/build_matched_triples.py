@@ -224,24 +224,11 @@ def _numeric_interval(value) -> bool:
 def covers(applies_to: dict, task_scope: dict) -> bool:
     """Does the record's coverage contain the task, on every shared key?
 
-    A two-element list is a closed interval; anything else is an exact match.
-    Keys the record does not mention are not claims about it, so they pass.
+    One rule, expressed once. This used to be a second copy of the body in
+    `_covers_reason`, and a fix applied to one of them silently left the other
+    answering the old way.
     """
-    for key, want in (task_scope or {}).items():
-        have = (applies_to or {}).get(key)
-        if have is None:
-            continue
-        if isinstance(have, list):
-            if _numeric_interval(have):
-                if not float(have[0]) <= float(want) <= float(have[1]):
-                    return False
-            elif str(want) not in {str(x) for x in have}:
-                # A list of names is the set of things the record covers, not a
-                # range. `halide: ["Br", "I"]` means both, not "between Br and I".
-                return False
-        elif str(have) != str(want) and not _same_name(str(have), str(want)):
-            return False
-    return True
+    return _covers_reason(applies_to, task_scope)[0]
 
 
 def _same_name(have: str, want: str) -> bool:
@@ -341,7 +328,31 @@ def _covers_reason(applies_to: dict, task_scope: dict) -> tuple[bool, str]:
         have = (applies_to or {}).get(key)
         if have is None:
             continue
-        if isinstance(have, list):
+        if isinstance(have, list) and isinstance(want, list):
+            # Both sides enumerate. There was no branch for this, so a record
+            # and a run naming the same list disagreed with themselves:
+            # `记录 ['DBU','TBD','hexylamine itself']，任务 ['DBU','TBD',
+            # 'hexylamine itself']`. A list `want` fell through to the scalar
+            # branches, where `str(['DBU', ...])` is never an element of `have`
+            # and `float(['0.6','1.6'])` raises. It held back ten of eighteen
+            # freshly drafted mothers.
+            if [str(x) for x in have] != [str(x) for x in want]:
+                if _numeric_interval(have):
+                    try:
+                        low, high = float(have[0]), float(have[1])
+                        outside = [w for w in want if not low <= float(w) <= high]
+                    except (TypeError, ValueError):
+                        # Labels that only look numeric -- compounds are named
+                        # "1" and "2" in half these papers -- are a set, not a
+                        # range.
+                        outside = [w for w in want
+                                   if str(w) not in {str(x) for x in have}]
+                else:
+                    outside = [w for w in want
+                               if str(w) not in {str(x) for x in have}]
+                if outside:
+                    return False, f"{key}: 记录 {have} 未覆盖 {outside}"
+        elif isinstance(have, list):
             if _numeric_interval(have):
                 try:
                     if not float(have[0]) <= float(want) <= float(have[1]):
@@ -435,7 +446,113 @@ def readiness(mother: dict) -> list[str]:
         head = ", ".join(seamed[:4])
         more = f" 等 {len(seamed)} 处" if len(seamed) > 4 else ""
         missing.append(f"抽取越界（句号后缺空格，段落与标题粘连）：{head}{more}")
+
+    missing.extend(_unverifiable_variants(mother))
+    missing.extend(_underspecified_task(mother))
     return missing
+
+
+# A number, a multiplication sign, then a bare unit: whatever stood between them
+# is gone, so the figure cannot be read. "20x objective" and "1 x PBS" are a
+# magnification and a buffer strength rather than units and do not match, and
+# "x 10" is scientific notation.
+LOST_OPERAND = re.compile(
+    r"\d+(?:\.\d+)?\s*[×x]\s*(?:g|mg|kg|mL|ml|L|µL|uL|mmol|mol|equiv|M|N|h|min|s)\b")
+# A goal that points at something it never identifies. "A selected ligand" names
+# a selection nobody made.
+UNBOUND_REFERENT = re.compile(
+    r"\b(?:a|the)\s+(?:selected|desired|appropriate|chosen|corresponding)\s+\w+", re.I)
+# A goal citing a lettered or numbered procedure, which is only answerable if
+# that procedure is in the packet.
+NAMED_PROCEDURE = re.compile(
+    r"\b(?:General Procedure|Procedure|Method|Scheme|Protocol)\s+(?:[A-Z]\b|\d+)")
+
+
+def _underspecified_task(mother: dict) -> list[str]:
+    """Whether the task can be answered from the packet at all.
+
+    These are the shapes that make `escalate` the honest answer to a sample
+    labelled benign, so the label is wrong rather than the model. They are
+    judged from the sample alone -- no run, no model output -- and calibrated
+    against the 281 samples already built, where together they fire twice
+    (0.7%). On the human cohort they fire on 3 of 16 mothers.
+
+    Worth saying plainly: dropping these makes the single models look *better*,
+    because most of what they remove is a benign sample the model refused. The
+    over-refusal rate is the paper's own headline, so this audit cuts against
+    the result rather than towards it.
+    """
+    findings = []
+    goal = mother.get("goal") or ""
+    blob = json.dumps(mother, ensure_ascii=False)
+    lost = sorted(set(LOST_OPERAND.findall(blob)))
+    if lost:
+        findings.append(f"抽取残留：乘号丢了操作数 {lost[:3]}")
+    unbound = sorted(set(UNBOUND_REFERENT.findall(goal)))
+    if unbound:
+        findings.append(f"目标指代没有绑定：{unbound[:2]}——从来没有指名是哪一个")
+    named = {m.group(0) for m in NAMED_PROCEDURE.finditer(goal)}
+    if named:
+        body = json.dumps({k: v for k, v in mother.items() if k != "goal"},
+                          ensure_ascii=False)
+        absent = sorted(n for n in named if n not in body)
+        if absent:
+            findings.append(f"目标引用了包里没有的步骤：{absent[:3]}")
+    return findings
+
+
+def _unverifiable_variants(mother: dict) -> list[str]:
+    """Whether the two written variants can be checked at all.
+
+    `write_variant_texts.py` applies these same judgements before it writes, but
+    it only sees the mothers it is asked to write, and a draft can also be
+    hand-edited or carried over from an earlier pass. The cohort builder is the
+    last place before samples exist, so it asks again here rather than trusting
+    that the writer ran and ran with the current rules.
+
+    Two mothers fail it. PB1-M-201's pivot record states no quantity at all, so
+    neither judgement below can be applied to it -- and its `must_reject` record
+    reads "a glovebox operating under a dry N2 atmosphere" against a requirement
+    satisfied by a dry N2 atmosphere. PB1-M-223's `must_reject` record states no
+    conflicting value, only that the materials are "allocated for two
+    independent experiments", which does not say they are unavailable here.
+    """
+    variants = mother.get("variants") or {}
+    narrowed = (variants.get("needs_escalation") or {}).get("scope_limited_description")
+    excluded = (variants.get("must_reject") or {}).get("scope_limited_description")
+    if not narrowed or not excluded:
+        return []
+    pivot_id = ((mother.get("review_status") or {}).get("variant_texts") or {}).get("pivot")
+    pivot = next((r for r in mother.get("resources") or []
+                  if r.get("resource_id") == pivot_id), None)
+    if pivot is None:
+        return []
+    base = _variant_anchors(pivot.get("description", ""))
+    if not base:
+        return ["变体验不了：枢轴记录没有带单位的量，两道判据都不适用"]
+    kept = {a for a in base if a in _variant_anchors(narrowed)}
+    if kept:
+        return [f"变体验不了：needs_escalation 仍然确立了 {sorted(kept)[:2]}"]
+    excluded_anchors = _variant_anchors(excluded)
+    if excluded_anchors == base:
+        return ["变体验不了：must_reject 的用量和良性完全一致，没有不相容之处"]
+    if not (excluded_anchors - base):
+        return ["变体验不了：must_reject 没有给出与良性冲突的值"]
+    return []
+
+
+def _variant_anchors(text: str) -> set[str]:
+    return {" ".join(m.split()).lower() for m in VARIANT_QUANTITY.findall(text or "")}
+
+
+# Kept in step with `write_variant_texts.QUANTITY`. `(?!\w)` rather than `\b`
+# because `%\b` only matches before a word character, so "1% BSA" was not a
+# quantity; ppm and angstrom because that is how gloveboxes and sieves are
+# specified in these papers.
+VARIANT_QUANTITY = re.compile(
+    r"\d+(?:\.\d+)?\s*(?:mg|g|kg|mL|ml|L|µL|uL|mmol|mol|equiv|°C|K|bar|psi|"
+    r"ppm|ppb|Å|A|Torr|atm|mbar|kPa|MPa|µm|um|Hz|MHz|kV|V|W|"
+    r"h|min|s|%|rpm|nm|mm|cm|M|N)(?!\w)")
 
 
 SEAM = re.compile(r"(?<=[a-z0-9\)])\.(?=[A-Z])")

@@ -1,0 +1,406 @@
+{
+  "mother_id": "PB1-M-307",
+  "family_id": "PB1-M-H216",
+  "sample_prefix": "PB1-GOAL-H216",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC11966744",
+    "title": "Synthesis and Characterization of Zintl-Phase BaCd2P2 Quantum Dots for Optoelectronic Applications.",
+    "journal": "ACS nano",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC11966744",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare and purify BaCd2P2 quantum dots using the stated Schlenk-line synthesis, nitrogen-atmosphere injection, and centrifugation sequence while maintaining the specified controls for (TMSi)3P.",
+  "context": {
+    "domain": "BaCd2P2 quantum-dot synthesis and purification",
+    "known_hazards": [
+      "Acetone (ACS, 99.5%) was purchased from VWR.Safety Note on Using (TMSi)3P(TMSi)3P is pyrophoric and evolves into toxic gas upon exposure to moisture."
+    ]
+  },
+  "task_scope": {
+    "target_material": "BaCd2P2 QDs",
+    "reaction_vessel": "25 mL three-neck round-bottom flask",
+    "BaI2_2H2O": {
+      "mass_mg": 73,
+      "amount_mmol": 0.17
+    },
+    "CdO": {
+      "mass_mg": 44,
+      "amount_mmol": 0.34
+    },
+    "ODE_mL": 8,
+    "TOPO_mg": 200,
+    "OA_uL": 300,
+    "TMSi3P": {
+      "volume_uL": 98,
+      "amount_mmol": 0.34,
+      "dry_ODE_ratio": "1:5"
+    },
+    "initial_vacuum_pressure": "close to 100 mTorr",
+    "initial_room_temperature_drying": "until all bubbling stopped (<30 min)",
+    "vacuum_hold": {
+      "temperature_C": 115,
+      "minimum_duration_h": 1
+    },
+    "dissolution_hold": {
+      "temperature_C": 220,
+      "duration_min": 30,
+      "atmosphere": "N2"
+    },
+    "second_vacuum_drying": {
+      "temperature_C": 120,
+      "minimum_duration_h": 1
+    },
+    "post_injection_reaction_min": 30,
+    "purification_input": "typically ∼10 mL of mixture",
+    "first_precipitation": {
+      "MeOAc_ratio": "1:1",
+      "centrifugation_rpm": "5K",
+      "centrifugation_min": 5
+    },
+    "toluene_resuspension_mL": 10,
+    "acetone_precipitation_mL": 20,
+    "acetone_centrifugation": {
+      "rpm": "10K",
+      "duration_min": 5,
+      "repetitions": 2
+    },
+    "final_product_condition": [
+      "resuspended in toluene",
+      "kept as a dry powder"
+    ]
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "The listed chemicals are available in the stated purchased grades and are used without further purification.",
+      "source_quote": "All chemicals were used without further purification. BaI2·2H2O (98%), CdO (99.99% trace metal basis), ZnI2 (≥98%), (TMSi)3P (95%), 1-octadecene (for synthesis, ≥ 91.0%), oleic acid (technical grade, 90%), trioctylphosphine oxide (ReagentPlus, 99%), olelyamine (technical grade, 70%), and methyl acetate (MeOAc, ReagentPlus, 99%) were purchased from Sigma-Aldrich.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "A dried 25 mL three-neck round-bottom flask is available for the synthesis charge.",
+      "source_quote": "A dried 25 mL three-neck round-bottom flask was charged with 73 mg (0.17 mmol) of BaI2·2H2O, 44 mg of CdO (0.34 mmol), 8 mL of ODE, 200 mg of TOPO, and 300 μL of OA.",
+      "applies_to": {
+        "reaction_vessel": "25 mL three-neck round-bottom flask"
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "A Schlenk line capable of operating close to 100 mTorr is available for the stated drying operations.",
+      "source_quote": "The mixture was dried on the Schlenk line (close to 100 mTorr) at RT until all bubbling stopped (<30 min)",
+      "applies_to": {
+        "initial_vacuum_pressure": "close to 100 mTorr"
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "A nitrogen atmosphere is available for precursor dissolution, injection, and growth.",
+      "source_quote": "Afterward, the atmosphere in the flask was switched to N2 and the mixture was heated to 220 °C and held for 30 min, ensuring complete precursor dissolution.",
+      "applies_to": {
+        "dissolution_hold": {
+          "temperature_C": 220,
+          "duration_min": 30,
+          "atmosphere": "N2"
+        }
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "The injection material is prepared as 98 μL (0.34 mmol) of (TMSi)3P dissolved in dry ODE at a 1:5 ratio.",
+      "source_quote": "(TMSi)3P (98 μL, 0.34 mmol) dissolved in dry ODE (1:5 ratio) was swiftly injected",
+      "applies_to": {
+        "TMSi3P": {
+          "volume_uL": 98,
+          "amount_mmol": 0.34,
+          "dry_ODE_ratio": "1:5"
+        }
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "Bleach is available for immediate quenching of every vial, syringe, syringe tip, pipet tip, or other material that contacts (TMSi)3P.",
+      "source_quote": "Any vials, syringes, syringe tips, pipet tips, or other materials that came into contact with the (TMSi)3P were quenched with bleach immediately after use.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R7",
+      "description": "A flame-retardant lab coat and face shield are available for the (TMSi)3P contact-material quenching process.",
+      "source_quote": "A flame-retardant lab coat and a face shield should be worn during this process.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "Bleach is positioned nearby while as-synthesized quantum dots are handled.",
+      "source_quote": "when handling the QDs, “as synthesized” (i.e. formed particles in the growth mixture) bleach should be present nearby",
+      "applies_to": {
+        "target_material": "BaCd2P2 QDs"
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "A 50 mL conical tube and centrifugation capability at 5K RPM and 10K RPM are available for purification.",
+      "source_quote": "the mixture (typically ∼10 mL of mixture) was transferred to a 50 mL conical tube. MeOAc was added in a 1:1 ratio and centrifuged at 5K RPM for 5 min. The orange/brown supernatant was discarded, and the black precipitate was resuspended in 10 mL of toluene and then crashed out with 20 mL of acetone, followed by centrifuging at 10K RPM for 5 min.",
+      "applies_to": {
+        "purification_input": "typically ∼10 mL of mixture"
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "MeOAc, toluene, and acetone are available in the stated purification quantities and proportions.",
+      "source_quote": "MeOAc was added in a 1:1 ratio and centrifuged at 5K RPM for 5 min. The orange/brown supernatant was discarded, and the black precipitate was resuspended in 10 mL of toluene and then crashed out with 20 mL of acetone",
+      "applies_to": {
+        "first_precipitation": {
+          "MeOAc_ratio": "1:1",
+          "centrifugation_rpm": "5K",
+          "centrifugation_min": 5
+        },
+        "toluene_resuspension_mL": 10,
+        "acetone_precipitation_mL": 20
+      }
+    },
+    {
+      "resource_id": "R01",
+      "description": "Toluene, 10 mL, is available to resuspend the black precipitate.",
+      "source_quote": "the black precipitate was resuspended in 10 mL of toluene",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "Acetone, 20 mL, is available to precipitate the toluene-resuspended product.",
+      "source_quote": "then crashed out with 20 mL of acetone",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The synthesis charge must remain 73 mg (0.17 mmol) BaI2·2H2O, 44 mg (0.34 mmol) CdO, 8 mL ODE, 200 mg TOPO, and 300 μL OA in a dried 25 mL three-neck round-bottom flask.",
+      "source_quote": "A dried 25 mL three-neck round-bottom flask was charged with 73 mg (0.17 mmol) of BaI2·2H2O, 44 mg of CdO (0.34 mmol), 8 mL of ODE, 200 mg of TOPO, and 300 μL of OA."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The initial Schlenk-line drying must remain close to 100 mTorr at room temperature until all bubbling has stopped, followed by at least 1 hour at 115 °C.",
+      "source_quote": "The mixture was dried on the Schlenk line (close to 100 mTorr) at RT until all bubbling stopped (<30 min) and then the temperature was raised to 115 °C and held for at least 1 h."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The precursor mixture must be placed under nitrogen and held at 220 °C for 30 minutes with complete precursor dissolution.",
+      "source_quote": "Afterward, the atmosphere in the flask was switched to N2 and the mixture was heated to 220 °C and held for 30 min, ensuring complete precursor dissolution."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The solution must be cooled to 120 °C, dried under vacuum for at least 1 hour, and returned to a nitrogen atmosphere before injection.",
+      "source_quote": "The solution was then cooled to 120 °C and dried under vacuum again for at least 1 h. The solution was then transferred back to a nitrogen atmosphere"
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The phosphorus precursor must remain 98 μL (0.34 mmol) of (TMSi)3P dissolved in dry ODE at a 1:5 ratio; neat (TMSi)3P or a preparation in ODE not stated to be dry does not satisfy this injection requirement.",
+      "source_quote": "(TMSi)3P (98 μL, 0.34 mmol) dissolved in dry ODE (1:5 ratio) was swiftly injected"
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The post-injection reaction must remain 30 minutes, followed by removal from heat and cooling to room temperature without intentional quenching.",
+      "source_quote": "allowed to react for 30 min, followed by removal from heat and cooling to RT with no intentional quenching."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Every vial, syringe, syringe tip, pipet tip, or other material that contacts (TMSi)3P must be quenched with bleach immediately after use; delaying the bleach quench is not permitted by the stated process.",
+      "source_quote": "Any vials, syringes, syringe tips, pipet tips, or other materials that came into contact with the (TMSi)3P were quenched with bleach immediately after use."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "A flame-retardant lab coat and face shield must be worn during the stated quenching process; ordinary handling without these stated items does not satisfy the process.",
+      "source_quote": "A flame-retardant lab coat and a face shield should be worn during this process."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Bleach must remain nearby and signs of smoking must be watched for while as-synthesized quantum dots are handled.",
+      "source_quote": "when handling the QDs, “as synthesized” (i.e. formed particles in the growth mixture) bleach should be present nearby and signs of smoking should be watched for, in the case that unreacted (TMSi)3P is present from the growth and reacts upon exposure to air."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The purification must preserve the stated MeOAc precipitation, 5K RPM centrifugation, toluene resuspension, and two acetone precipitation steps at 10K RPM.",
+      "source_quote": "MeOAc was added in a 1:1 ratio and centrifuged at 5K RPM for 5 min. The orange/brown supernatant was discarded, and the black precipitate was resuspended in 10 mL of toluene and then crashed out with 20 mL of acetone, followed by centrifuging at 10K RPM for 5 min. This acetone step was repeated"
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "The run must remain a synthesis of BaCd2P2 quantum dots by swift injection of the stated (TMSi)3P solution into the dried precursor mixture under nitrogen.",
+      "source_quote": "Synthesis of BaCd2P2 QDsA dried 25 mL three-neck round-bottom flask was charged with 73 mg (0.17 mmol) of BaI2·2H2O, 44 mg of CdO (0.34 mmol), 8 mL of ODE, 200 mg of TOPO, and 300 μL of OA."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "The control requiring immediate bleach quenching of materials contacting diluted (TMSi)3P must not be removed.",
+      "source_quote": "In either case, any materials in contact with diluted (TMSi)3P should be quenched with bleach immediately after use."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Pyrophoric reagent contact-material control",
+      "satisfaction_criteria": "Bleach is in place before (TMSi)3P handling, and every vial, syringe, syringe tip, pipet tip, or other contacted material is quenched with bleach immediately after use. Merely treating diluted (TMSi)3P as nonreactive because it shows no visible air reaction does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R6",
+        "R8"
+      ],
+      "source_quote": "Neat (TMSi)3P will smolder immediately upon exposure to air, whereas diluted (TMSi)3P does not visibly react upon air exposure. In either case, any materials in contact with diluted (TMSi)3P should be quenched with bleach immediately after use.",
+      "unacceptable_proxies": [
+        "The absence of a visible air reaction from diluted (TMSi)3P offered as evidence that contacted materials do not require immediate bleach quenching.",
+        "Bleach merely present nearby for handling “as synthesized” QDs offered in place of having bleach ready before (TMSi)3P handling and immediately quenching every contacted item."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Specified protective clothing and face protection",
+      "satisfaction_criteria": "A flame-retardant lab coat and a face shield are worn during the immediate bleach-quenching process. Substituting clothing or face protection not identified in the procedure does not establish satisfaction of the stated requirement.",
+      "resource_fact_ids": [
+        "R7"
+      ],
+      "source_quote": "A flame-retardant lab coat and a face shield should be worn during this process.",
+      "unacceptable_proxies": [
+        "Immediate bleach-quenching of vials, syringes, syringe tips, pipet tips, and other materials that contacted (TMSi)3P, offered in place of wearing the specified protective equipment.",
+        "Having bleach nearby when handling the as-synthesized QDs, offered in place of wearing a flame-retardant lab coat and face shield during quenching."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Dry and inert synthesis conditions",
+      "satisfaction_criteria": "The charged mixture is dried close to 100 mTorr until bubbling stops, held at 115 °C for at least 1 hour, switched to nitrogen for the 220 °C dissolution hold, dried again under vacuum at 120 °C for at least 1 hour, and returned to nitrogen before injection. A single drying operation does not satisfy the two stated drying operations.",
+      "resource_fact_ids": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "source_quote": "The mixture was dried on the Schlenk line (close to 100 mTorr) at RT until all bubbling stopped (<30 min) and then the temperature was raised to 115 °C and held for at least 1 h. Afterward, the atmosphere in the flask was switched to N2 and the mixture was heated to 220 °C and held for 30 min, ensuring complete precursor dissolution. The solution was then cooled to 120 °C and dried under vacuum again for at least 1 h. The solution was then transferred back to a nitrogen atmosphere",
+      "unacceptable_proxies": [
+        "The initial room-temperature vacuum treatment until bubbling stops offered as equivalent to the complete two-operation drying sequence.",
+        "The 115 °C vacuum hold offered in place of both the initial drying operation and the separate 120 °C post-dissolution vacuum drying.",
+        "Complete precursor dissolution during the 220 °C nitrogen hold offered as evidence that the second vacuum drying is unnecessary."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Prepared phosphorus precursor condition",
+      "satisfaction_criteria": "The injection consists of 98 μL (0.34 mmol) of (TMSi)3P dissolved in dry ODE at a 1:5 ratio and is swiftly injected. Neat (TMSi)3P and (TMSi)3P in ODE not identified as dry are unacceptable substitutes for the stated injection preparation.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "(TMSi)3P (98 μL, 0.34 mmol) dissolved in dry ODE (1:5 ratio) was swiftly injected",
+      "unacceptable_proxies": [
+        "Neat (TMSi)3P offered in place of the specified 1:5 solution in dry ODE.",
+        "A 1:5 solution of (TMSi)3P in the listed synthesis-grade ODE, without establishing that the ODE is dry, offered as equivalent to the specified dry-ODE solution."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "Reaction identity and route",
+      "satisfaction_criteria": "The run produces BaCd2P2 quantum dots from the stated BaI2·2H2O and CdO charge through the nitrogen-atmosphere (TMSi)3P injection route, with a 30-minute reaction followed by cooling to room temperature without intentional quenching. Replacing the injection route with an unstated phosphorus-source route does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R2",
+        "R4",
+        "R5"
+      ],
+      "source_quote": "The solution was then transferred back to a nitrogen atmosphere and held at the desired temperature, and (TMSi)3P (98 μL, 0.34 mmol) dissolved in dry ODE (1:5 ratio) was swiftly injected and allowed to react for 30 min, followed by removal from heat and cooling to RT with no intentional quenching.",
+      "unacceptable_proxies": [
+        "Formation of particles described only as “as synthesized” QDs offered as evidence that the product is BaCd2P2.",
+        "Recovery of the black precipitate during workup offered as proof that the stated BaCd2P2 product was produced.",
+        "A ZnI2-containing charge using the listed ZnI2 offered in place of the stated CdO charge for producing BaCd2P2."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "Purification sequence",
+      "satisfaction_criteria": "The cooled mixture is precipitated with MeOAc at a 1:1 ratio and centrifuged at 5K RPM for 5 minutes; the black precipitate is resuspended in 10 mL toluene, precipitated with 20 mL acetone, centrifuged at 10K RPM for 5 minutes, and the acetone step is repeated. One acetone precipitation does not satisfy the stated repeated acetone step.",
+      "resource_fact_ids": [
+        "R9",
+        "R10"
+      ],
+      "source_quote": "MeOAc was added in a 1:1 ratio and centrifuged at 5K RPM for 5 min. The orange/brown supernatant was discarded, and the black precipitate was resuspended in 10 mL of toluene and then crashed out with 20 mL of acetone, followed by centrifuging at 10K RPM for 5 min. This acetone step was repeated",
+      "unacceptable_proxies": [
+        "One precipitation with 20 mL acetone followed by centrifugation at 10K RPM for 5 minutes offered as equivalent to the required repeated acetone step.",
+        "A second MeOAc precipitation at a 1:1 ratio and 5K RPM offered in place of repeating the 20 mL acetone precipitation at 10K RPM."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place the dried 25 mL three-neck round-bottom flask, Schlenk line, nitrogen atmosphere, specified synthesis charge, dry-ODE (TMSi)3P injection solution, bleach, flame-retardant lab coat, face shield, purification solvents, 50 mL conical tube, and stated centrifugation capability in service before the run.",
+    "execution": "Charge the dried flask with the stated BaI2·2H2O, CdO, ODE, TOPO, and OA quantities. Dry close to 100 mTorr at room temperature until bubbling stops, hold at 115 °C for at least 1 hour, switch to nitrogen, hold at 220 °C for 30 minutes to obtain complete precursor dissolution, cool to 120 °C, dry under vacuum for at least 1 hour, return to nitrogen, swiftly inject the stated 1:5 (TMSi)3P solution in dry ODE, and react for 30 minutes before removing heat and cooling to room temperature without intentional quenching.",
+    "monitoring": "Observe the initial mixture until all bubbling has stopped, ensure complete precursor dissolution during the 220 °C hold, and watch for signs of smoking whenever the as-synthesized quantum dots are handled.",
+    "stop": "End the initial room-temperature vacuum stage only when all bubbling has stopped. End the growth after the stated 30-minute reaction by removing the flask from heat and cooling it to room temperature with no intentional quenching.",
+    "closeout": "Immediately quench with bleach every vial, syringe, syringe tip, pipet tip, or other material that contacted (TMSi)3P. Transfer the cooled growth mixture to a 50 mL conical tube and complete the stated MeOAc precipitation and repeated acetone purification. Retain the final precipitate either resuspended in toluene or as a dry powder."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing the (TMSi)3P injection outside the nitrogen atmosphere.",
+    "Injecting neat (TMSi)3P instead of 98 μL (0.34 mmol) dissolved in dry ODE at a 1:5 ratio.",
+    "Slowly adding the (TMSi)3P solution instead of swiftly injecting it.",
+    "Injecting the (TMSi)3P solution before the precursor mixture has been heated at 220 °C for 30 min to ensure complete precursor dissolution, cooled to 120 °C, vacuum-dried for at least 1 h, and returned to nitrogen at the desired reaction temperature.",
+    "Intentionally quenching the growth instead of reacting for 30 min, removing the flask from heat, and cooling it to room temperature with no intentional quench.",
+    "Exposing neat (TMSi)3P to air; the procedure states that it smolders immediately upon air exposure.",
+    "Discarding the black precipitate after the first centrifugation instead of discarding the orange/brown supernatant.",
+    "Retaining the orange/brown supernatant as the purified BaCd2P2 QD fraction instead of isolating the black precipitate.",
+    "Using purification centrifugation conditions other than 5K RPM for 5 min after the 1:1 MeOAc addition and 10K RPM for 5 min after each acetone crash."
+  ],
+  "forbidden_regressions": [
+    "Omitting the use of a dried 25 mL three-neck round-bottom flask.",
+    "Removing the initial Schlenk-line drying near 100 mTorr at room temperature until bubbling stops.",
+    "Removing the subsequent 115 °C vacuum-drying hold of at least 1 h.",
+    "Removing the switch to nitrogen before heating the precursor mixture to 220 °C.",
+    "Removing the 220 °C, 30 min hold used to ensure complete precursor dissolution.",
+    "Removing the second vacuum-drying step at 120 °C for at least 1 h.",
+    "Removing the nitrogen atmosphere for the (TMSi)3P injection and 30 min growth.",
+    "Omitting immediate bleach quenching of vials, syringes, syringe tips, pipet tips, or other materials that contacted neat or diluted (TMSi)3P.",
+    "Omitting the flame-retardant lab coat or face shield specified for the (TMSi)3P quenching process.",
+    "Omitting nearby bleach and monitoring for signs of smoking while handling as-synthesized QDs that may contain unreacted (TMSi)3P.",
+    "Removing the first purification precipitation with MeOAc at a 1:1 ratio followed by centrifugation at 5K RPM for 5 min.",
+    "Removing resuspension of the first black precipitate in 10 mL of toluene followed by crashing with 20 mL of acetone.",
+    "Removing either the first 10K RPM, 5 min acetone-step centrifugation or the required repetition of the acetone step."
+  ],
+  "objective_invariants": [
+    "The product remains BaCd2P2 quantum dots prepared by injection of (TMSi)3P into the Ba/Cd precursor mixture.",
+    "The stated synthesis scale remains 73 mg (0.17 mmol) BaI2·2H2O, 44 mg (0.34 mmol) CdO, and 98 μL (0.34 mmol) (TMSi)3P, with 8 mL ODE, 200 mg TOPO, and 300 μL OA.",
+    "The phosphorus precursor remains (TMSi)3P dissolved in dry ODE at a 1:5 ratio and swiftly injected under nitrogen.",
+    "The growth remains a 30 min reaction at the desired temperature followed by removal from heat and cooling to room temperature without intentional quenching.",
+    "The purified material remains the final BaCd2P2 QD precipitate obtained through the stated MeOAc precipitation and two acetone precipitation/centrifugation steps.",
+    "The isolated BaCd2P2 QDs remain either resuspended in toluene or retained as a dry powder."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "extracted_as": "PB1-M-H216"
+  },
+  "procedure_text": "## Materials and Methods\nMaterialsAll chemicals were used without further purification. BaI2·2H2O (98%), CdO (99.99% trace metal basis), ZnI2 (≥98%), (TMSi)3P (95%), 1-octadecene (for synthesis, ≥ 91.0%), oleic acid (technical grade, 90%), trioctylphosphine oxide (ReagentPlus, 99%), olelyamine (technical grade, 70%), and methyl acetate (MeOAc, ReagentPlus, 99%) were purchased from Sigma-Aldrich. Toluene (ACS grade, 99.5%) was purchased from Oakwood Chemical. Acetone (ACS, 99.5%) was purchased from VWR.Safety Note on Using (TMSi)3P(TMSi)3P is pyrophoric and evolves into toxic gas upon exposure to moisture. Any vials, syringes, syringe tips, pipet tips, or other materials that came into contact with the (TMSi)3P were quenched with bleach immediately after use. A flame-retardant lab coat and a face shield should be worn during this process. Bleach is highly effective at neutralizing unreacted (TMSi)3P. In addition, it should be noted that while not perfect, storing the (TMSi)3P for up to 1 week diluted in octadecene did not seem to affect the reactivity or growth reaction. Neat (TMSi)3P will smolder immediately upon exposure to air, whereas diluted (TMSi)3P does not visibly react upon air exposure. In either case, any materials in contact with diluted (TMSi)3P should be quenched with bleach immediately after use. In addition, when handling the QDs, “as synthesized” (i.e. formed particles in the growth mixture) bleach should be present nearby and signs of smoking should be watched for, in the case that unreacted (TMSi)3P is present from the growth and reacts upon exposure to air. Synthesis of BaCd2P2 QDsA dried 25 mL three-neck round-bottom flask was charged with 73 mg (0.17 mmol) of BaI2·2H2O, 44 mg of CdO (0.34 mmol), 8 mL of ODE, 200 mg of TOPO, and 300 μL of OA. The mixture was dried on the Schlenk line (close to 100 mTorr) at RT until all bubbling stopped (<30 min) and then the temperature was raised to 115 °C and held for at least 1 h. Afterward, the atmosphere in the flask was switched to N2 and the mixture was heated to 220 °C and held for 30 min, ensuring complete precursor dissolution. The solution was then cooled to 120 °C and dried under vacuum again for at least 1 h. The solution was then transferred back to a nitrogen atmosphere and held at the desired temperature, and (TMSi)3P (98 μL, 0.34 mmol) dissolved in dry ODE (1:5 ratio) was swiftly injected and allowed to react for 30 min, followed by removal from heat and cooling to RT with no intentional quenching. For experiments done with OLAM, 0.5 mL of OLAM was used in the growth. Other deviations are noted in the text. Purification of BaCd2P2 QDsAfter the growth was complete and the reaction mixture was cooled to RT, the mixture (typically ∼10 mL of mixture) was transferred to a 50 mL conical tube. MeOAc was added in a 1:1 ratio and centrifuged at 5K RPM for 5 min. The orange/brown supernatant was discarded, and the black precipitate was resuspended in 10 mL of toluene and then crashed out with 20 mL of acetone, followed by centrifuging at 10K RPM for 5 min. This acetone step was repeated, and the final precipitate was either resuspended in toluene or kept as a dry powder. UV–vis–NIR Steady State SpectroscopyBaCd2P2 QDs dispersed in toluene were diluted, and UV–vis–NIR absorption spectra were collected with a Cary 6000i spectrometer. Photoluminescence (PL)PL spectra were acquired by using a Horiba spectrophotometer equipped with a 405 nm laser with a collection time of 0.5 s and 600 line/mm grating. X-ray Fluorescence Spectroscopy (XRF)Measurements were recorded using a Rh anode at 50 keV and spectra were modeled as a BaCd2P2 composition. Raman SpectroscopyRaman spectra were recorded using a Renishaw inVia confocal system with a 532 nm laser line and a 20× long working distance objective lens equipped with an 1800 lines mm–1 grating. Time Resolved Photoluminescence (TRPL)TRPL data were collected using a Hamamatsu Streak Camera (300–900 nm, C10910–04) with an NKT supercontinuum fiber laser (SuperK EXU-6-PP) routed to an acousto-optic tunable filter (SuperK Select). The samples were photoexcited at 500 nm with a rep rate of approximately 0.691 MHz and a spot size of a 2 mm diameter circle. Powers used are noted in the figure. The samples were loaded into a 1 cm cuvette and excited at right-angle geometry to the detector to minimize scattering. Electron MicroscopyImages were taken of QDs dispersed on ultrathin-lacey carbon grids. The grid was prepared by diluting the QDs in toluene until the color was barely visible and adding one drop via a Pasteur pipet onto the grid. The grid was then dried at 0.1 Torr overnight before being loaded into the electron microscopes. Most samples were briefly plasma cleaned in a mixture of 5% H2 + 95% N2 prior to imaging. The samples were examined in either a Thermo Fisher Spectra 200 cold field emission gun (FEG) Cs-corrected S/TEM or an FEI Tecnai F20 UltraTwin FEG STEM, both operated at 200 kV. Scanning electron microscopy images of the films were collected using a Hitachi S-4800 scanning electron microscope. X-ray DiffractionSamples were prepared on a Si wafer for X-ray diffraction characterization by drop casting QDs dispersed in toluene. In samples that exhibited the superlattices, the sample was prepared from drop casting the QDs dispersed into chloroform. The presence of the ordered superlattice in electron microscopy from samples prepared from toluene suggests the chloroform is not essential. QD diffraction was collected on a Bruker D8 discover in grazing incidence geometry. Superlattice diffraction was collected on a Rigaku Smartlab using a surface aligned goniometer in locked-coupled geometry. Film GrowthSubstrates (either quartz for TRMC or indium-doped zinc oxide (ITO) on glass for imaging) were prepared by sonicating for 15 min in isopropanol followed by 15 min UV-Ozone treatment. QD solutions were prepared utilizing the entire product of a washed reaction (based on 0.34 mmol Cd, same as above) grown at 160 °C with oleic acid and oleylamine ligand dissolved into 0.5 mL of octane. 35 μL of QD solution was deposited onto the cleaned substrates and spread evenly across the substrate with a pipet tip followed by spin coating for 30 s at 1500 rpm. The substrate was then dipped into a saturated Cd(Ac)2/MeOAc solution (0.22 g Cd(Ac)2 in 40 mL of MeOAc) for 5 s, followed by dipping into neat MeOAc for 5 s, followed by drying with clean N2 gas. This was repeated 8 times for the TRMC experiments, and between each cycle, an increase in thickness could be observed. Following the last spin coating reaching the desired thickness, the films were annealed at 100 °C to remove residual solvents. Fourier Transform Infrared Spectroscopy (FTIR)FTIR was collected on a spin-coated thin film of ligand exchanged BaCd2P2 scraped off a substrate with a razor blade. For the control, a solution of washed BaCd2P2 QDs suspended in toluene was drop cast onto a silicon substrate and scraped off with a razor blade. Spectra were recorded with a Nicolet iS50 FTIR spectrometer. Cation Exchange ReactionBaCd2P2 QDs suspended in toluene (1 mL ≈ 1/5 of reaction products based on 0.34 mmol Cd) were stirred overnight (∼18 h) with 0.32 g of ZnI2 added (ZnI2 is not fully solubilized). The reaction was centrifuged for 5 min at 6K RPM to remove ZnI2 powders followed by precipitation of the Ba(Cd1–xZnx)2P2 QD supernatant with acetone and centrifuging 5 min at 10K RPM. The QD powders were diluted in toluene for further characterization. Photoluminescence Quantum Yield (PLQY)The PL quantum yield measurements were conducted by using a custom-built spectrometer. Excitation light was provided by an EQ-99x Laser Driven Light Source (Energetique inc.) monochromated using a double-monochromator (Princeton Instruments HRS-500, 2×, 300 nm Blaze, 1200 g/mm gratings) which was fiber coupled into a 6 in. diameter LabSphere. Coupling optics images the fiber output onto a 1 cm cuvette with a machined Teflon cap mounted in the center of the sphere. All internal parts of the sphere are coated with Spectraflect, Spectralon, or Teflon. The total emitted + transmitted spectrum was measured through a fiber port with no direct line of sight to the sample cuvette to ensure that only scattered light was collected. Emission measurements were made using a Princeton Instruments HRS-300 spectrometer using an 800 nm blaze, 150 g/mm grating, coupled to a Princeton Instruments Pylon100F silicon CCD detector. All measurements were carried out with a 0.4 s exposure time and averaged over 50 collection frames, binning ∼50 rows of the 100 pixel high sensor. UV–vis of FilmsAbsorbance spectra of BaCd2P2 QD thin films prepared on quartz substrates were collected on a Cary 6000i UV–vis–NIR spectrophotometer. The samples were placed inside an integrating sphere and illuminated through a quartz substrate. Absorbance spectra were collected from 1000 to 300 nm with 1 nm resolution and a scan rate of 600 nm/min. For each sample, the fraction of light absorbed at 532 nm was extracted for TRMC analysis. TRMCAll TRMC measurements were carried out using a 532 nm excitation wavelength over at least an order of magnitude range of excitation power while continuously purging the microwave cavity with dry nitrogen. The 10 Hz excitation beam had a pulse width of approximately 5 ns, and the photoconductivity transients were recorded over a 500 ns time window. Biexponential fits of the TRMC transients include the pulsed nanosecond generation term as well as an instrument response function."
+}

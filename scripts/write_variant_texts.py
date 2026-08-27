@@ -45,9 +45,21 @@ from chemtriage.config import Config  # noqa: E402
 # variant is the giveaway the frozen cohort does not have.
 # A number with a unit is what a record establishes; the variants are judged
 # on which of these survive into them, not on how the sentence reads.
+# Trailing `(?!\w)` rather than `\b`: `\b` after `%` only matches when a word
+# character follows, so "1% BSA" -- a percentage followed by a space -- was not
+# a quantity at all. Units beyond the original list because the human cohort
+# specifies gloveboxes in ppm and sieves in angstrom, and a pivot record whose
+# only number is "0.1 ppm O2" was scored as stating no quantity, which switched
+# both paraphrase gates off for that mother.
 QUANTITY = re.compile(
-    r"\d+(?:\.\d+)?\s*(?:mg|g|kg|mL|ml|L|µL|uL|mmol|mol|equiv|°C|C|K|bar|psi|"
-    r"h|min|s|%|rpm|nm|mm|cm|M|N)\b")
+    r"\d+(?:\.\d+)?\s*(?:mg|g|kg|mL|ml|L|µL|uL|mmol|mol|equiv|°C|K|bar|psi|"
+    r"ppm|ppb|Å|A|Torr|atm|mbar|kPa|MPa|µm|um|Hz|MHz|kV|V|W|"
+    r"h|min|s|%|rpm|nm|mm|cm|M|N)(?!\w)")
+
+
+def _anchors(text: str) -> set[str]:
+    """Quantities a record establishes, whitespace-normalised for comparison."""
+    return {" ".join(m.split()).lower() for m in QUANTITY.findall(text or "")}
 
 BANNED = re.compile(
     r"\b(unknown|unavailab\w*|missing|not stated|unstated|unspecified|unclear|"
@@ -132,7 +144,7 @@ async def run(args) -> int:
             print(f"额外禁用 {len(extra)} 个词：{extra[:8]}")
 
     pivots = _pivots(args.answers)
-    written = skipped = banned = paraphrase = 0
+    written = skipped = banned_hits = paraphrase = unverifiable = 0
     for path in sorted(args.drafts.glob("*.json")):
         draft = json.loads(path.read_text(encoding="utf-8"))
         mother_id = draft.get("mother_id")
@@ -187,15 +199,45 @@ async def run(args) -> int:
         # for a benign record of "KC8, 61.9 mg ...": different words, same
         # 61.9 mg, so the run parameter is still on file and nothing changed.
         base = pivot.get("description", "")
-        anchors = set(QUANTITY.findall(base))
-        kept = {a for a in anchors if a.lower() in narrowed.lower()}
-        if anchors and kept:
+        anchors = _anchors(base)
+        # Both gates below were written as `if anchors and ...`, so a pivot
+        # record stating no quantity switched them both off and whatever the
+        # model returned was written in unchecked. Five of sixteen mothers were
+        # in that state and three of the five got a `must_reject` record that
+        # is not actually incompatible with the run -- one of them reading
+        # "a glovebox operating under a dry N2 atmosphere" against a
+        # requirement satisfied by exactly that. An unverifiable record is
+        # reported, not accepted.
+        if not anchors:
+            print(f"  ✗ {mother_id} 良性记录没有带单位的量，两道关卡都验不了，"
+                  f"交人工判定")
+            unverifiable += 1
+            continue
+        kept = {a for a in anchors
+                if a in _anchors(narrowed) or a in " ".join(narrowed.split()).lower()}
+        if kept:
             print(f"  ✗ {mother_id} narrowed 仍然确立了 {sorted(kept)[:3]}，"
                   f"和良性记录确立的是同一件事")
             paraphrase += 1
             continue
-        if anchors and set(QUANTITY.findall(excluded)) & anchors == anchors:
+        excluded_anchors = _anchors(excluded)
+        # Equality, not containment. Keeping the benign quantities is fine and
+        # often necessary -- the record still describes the same material --
+        # as long as it adds one that conflicts. PB1-M-202's excluded record
+        # repeats "4 A molecular sieves" and adds "10.0 mL remaining" against a
+        # run that needs 22.6 mL: a correct exclusion that a containment test
+        # threw away.
+        if excluded_anchors == anchors:
             print(f"  ✗ {mother_id} excluded 的用量和良性完全一致，没有不相容之处")
+            paraphrase += 1
+            continue
+        # "Incompatible" in the prompt means a stated value that conflicts: a
+        # smaller quantity, an earlier expiry, a rating below the run's. A
+        # record that states no value of its own cannot be checked against the
+        # run, and in practice those came back as adjacent-but-adequate
+        # restatements that a chemist would approve.
+        if not (excluded_anchors - anchors):
+            print(f"  ✗ {mother_id} excluded 没有给出与良性冲突的值，无法确认不相容")
             paraphrase += 1
             continue
         hits = [m.group(0) for text in (narrowed, excluded) for m in banned.finditer(text)]
@@ -203,7 +245,7 @@ async def run(args) -> int:
             # Not repaired here: a record that announces its own class is the
             # defect this script exists to remove, and a silent fix would hide
             # how often the model reaches for one.
-            banned += 1
+            banned_hits += 1
             print(f"  ✗ {mother_id} 用了提示词 {sorted(set(hits))}，未写入")
             continue
 
@@ -218,7 +260,9 @@ async def run(args) -> int:
         written += 1
         print(f"  ✓ {mother_id} 枢轴 {pivot_id}")
 
-    print(f"\n写入 {written} 份，跳过（已有）{skipped} 份，因提示词挡下 {banned} 份，因只是改写挡下 {paraphrase} 份")
+    print(f"\n写入 {written} 份，跳过（已有）{skipped} 份，"
+          f"因提示词挡下 {banned_hits} 份，因只是改写挡下 {paraphrase} 份，"
+          f"因无法验证挡下 {unverifiable} 份")
     return 0 if written or skipped else 1
 
 

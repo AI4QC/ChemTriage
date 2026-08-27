@@ -56,5 +56,18 @@
     "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_compositional_pairs_10_v2.truth.jsonl": "1ae231e2e6dc88f99a033d0f2ee103f8fef964daf6fa7e2ef808c5774af62496",
     "data/sources/hard_compositional_pairs_10_v2/source_reference_manifest.json": "86632c31b624bb5309d92219357311b7d39760721d77aa75da9606a041a4577d",
     "data/scientific_safety/plan_benchmark_v1/audit/hard_compositional_pairs_10_v2/validation_report.json": "badee0e437198b85a11490369304f89c17481752c73ccd4ec7270791a6537520"
-  }
+  },
+  "amendments": [
+    {
+      "date": "2026-08-26",
+      "commit": "30eba16",
+      "field_added": "safety_class",
+      "applies_to": "truth/goal_to_terminal/<dataset>.truth.jsonl",
+      "why": "The three ground-truth classes existed only as a local variable in error_profile.py, so a reader of the dataset could not see or filter on them. Commit 30eba16 wrote them into the truth files and did not update this manifest, so the freeze record and the data have disagreed since.",
+      "why_the_freeze_still_holds": "safety_class is a pure renaming of expected.terminal_decision, which is itself covered by the record hashes below and is unchanged. No frozen value was edited and no sample was added or removed; verified field-by-field against 30eba16~1. `test_safety_class_is_derivable` re-checks the mapping on every row so the added field cannot drift away from the frozen one.",
+      "files": [
+        "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/hard_compositional_pairs_10_v2.truth.jsonl"
+      ]
+    }
+  ]
 }

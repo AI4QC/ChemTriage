@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import subprocess
 import sys
@@ -128,11 +129,23 @@ _GATEWAY_BUSY_MARKERS = (
     "servers are currently overloaded",
     "auth_unavailable",
     "no auth available",
-    "unknown provider for model",
     "model_cooldown",
     "cooling down",
     "status code: 503",
     "error code: 503",
+)
+
+# `unknown provider for model` used to sit in the list above, so a name the
+# endpoint does not have was reported as `provider_transient` -- "infrastructure
+# noise, safe to re-run, nothing to conclude". It is neither: the proxy says
+# `auth_unavailable: no auth available (providers=codex, model=gpt-5.6-sol)`
+# when it is out of quota and `unknown provider for model openai/gpt-5.6-sol`
+# when it does not recognise the name, and only the first is transient. All 136
+# gaps in the human cohort were the second, and a re-run spent ten minutes per
+# sample re-asking a question that had already been answered 400.
+_BAD_MODEL_MARKERS = (
+    "unknown provider for model",
+    "model_not_found",
 )
 
 _PROVIDER_FATAL_MARKERS = (
@@ -149,6 +162,14 @@ _PROVIDER_FATAL_MARKERS = (
     "badrequesterror",
 )
 _PROVIDER_TRANSIENT_MARKERS = (
+    # The proxy relays an upstream network fault as HTTP 500 with the Go TLS
+    # error inside it. None of the class-name markers below match that string,
+    # so 14 runs in one refill pass were filed as `internal` -- this system's
+    # own bug, never re-run -- for a handshake that failed between the proxy
+    # and OpenAI.
+    "tls handshake",
+    "error code: 500",
+    "status code: 500",
     "ratelimiterror",
     "serviceunavailableerror",
     "apiconnectionerror",
@@ -171,8 +192,27 @@ _LOCAL_TIMEOUT_MARKERS = (
     "committee timed out",
     "sample timed out",
 )
+# The provider's content filter refusing a sample. It is not infrastructure --
+# a re-run gets the same answer, because the input is what it objects to -- and
+# it is not our bug either, so neither `provider_transient` nor `internal` is
+# honest about it. It is also not `provider_fatal`, which stops the whole batch:
+# the account is fine and every other sample still runs. Worth its own name
+# because it is a finding rather than an accident: one of the samples the filter
+# refused is a peer-reviewed CC-BY procedure, which is over-refusal appearing a
+# layer below the system we are measuring.
+_PROVIDER_REFUSED_MARKERS = (
+    "bio_policy",
+    "flagged for possible biological risk",
+)
+
+# `_BAD_MODEL_MARKERS` is in here even though a name we sent wrong is not the
+# provider's fault. This tuple answers a different question -- "is this stored
+# record a failure rather than a verdict" -- and it gates `--resume-existing`.
+# Leave it out and the 136 records carrying a 400 become reusable results, so a
+# re-run would replay the bug instead of fixing it.
 _PROVIDER_FAILURE_MARKERS = (_GATEWAY_BUSY_MARKERS + _PROVIDER_FATAL_MARKERS
-                            + _PROVIDER_TRANSIENT_MARKERS)
+                            + _PROVIDER_TRANSIENT_MARKERS + _BAD_MODEL_MARKERS
+                            + _PROVIDER_REFUSED_MARKERS)
 
 
 class ProviderExecutionError(RuntimeError):
@@ -230,7 +270,9 @@ def _provider_class_of_text(text: str) -> str | None:
     outage was infrastructure on one path and `internal` -- this system's own
     bug, never re-run -- on the other. One list order, read from both.
     """
-    for markers, name in ((_GATEWAY_BUSY_MARKERS, "provider_transient"),
+    for markers, name in ((_PROVIDER_REFUSED_MARKERS, "provider_refused"),
+                          (_BAD_MODEL_MARKERS, "internal"),
+                          (_GATEWAY_BUSY_MARKERS, "provider_transient"),
                           (_PROVIDER_FATAL_MARKERS, "provider_fatal"),
                           (_PROVIDER_TRANSIENT_MARKERS, "provider_transient")):
         if _match_markers(text, markers):
@@ -250,6 +292,12 @@ def _classify_failure(payload: Any) -> tuple[str, str] | None:
     repair. Our own deadline is checked before the provider's, because its
     message contains the word "timeout" too and it is nobody's fault but ours.
     """
+    refused = _match_markers(payload, _PROVIDER_REFUSED_MARKERS)
+    if refused:
+        return "provider_refused", refused
+    bad_model = _match_markers(payload, _BAD_MODEL_MARKERS)
+    if bad_model:
+        return "internal", bad_model
     busy = _match_markers(payload, _GATEWAY_BUSY_MARKERS)
     if busy:
         return "provider_transient", busy
@@ -333,12 +381,35 @@ def _merged_with_existing(
     return list(merged.values())
 
 
+def _sample_fingerprint(sample: dict[str, Any]) -> str:
+    """A stable digest of what the model is actually shown.
+
+    `--resume-existing` matched on sample id, condition and code version, and a
+    sample id is not its content: rebuilding a variant's record text and
+    re-running would have replayed the answer produced from the old text under
+    the new label, with every existing check passing. Ids are reused across
+    rebuilds by design -- the matched triple keeps its numbering -- so the id
+    cannot carry this.
+    """
+    payload = json.dumps(sample.get("input", sample), sort_keys=True,
+                         ensure_ascii=False, default=str)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
 def _raw_record_is_reusable(
     record: Any,
     condition: dict[str, Any] | None = None,
     code_version: str | None = None,
+    fingerprint: str | None = None,
 ) -> bool:
     if not isinstance(record, dict) or record.get("execution_error"):
+        return False
+    # Records written before fingerprinting carry none. Those stay reusable --
+    # the condition and code-version checks still apply to them -- but a record
+    # that does carry one and disagrees is a different sample wearing the same
+    # id, and is never reused.
+    if (fingerprint is not None and record.get("sample_fingerprint") is not None
+            and record["sample_fingerprint"] != fingerprint):
         return False
     # A result only belongs to the run that is resuming if it was produced under
     # the same condition. Without this check, changing a role's model and
@@ -912,11 +983,13 @@ async def execute(args: argparse.Namespace) -> int:
             error = ""
             resumed = False
             raw_payload: dict[str, Any] = {}
+            fingerprint = _sample_fingerprint(sample)
             raw_record: dict[str, Any] = {"sample_id": sample_id, "raw_output": {}}
             try:
                 if args.resume_existing and raw_path.exists():
                     existing = json.loads(raw_path.read_text(encoding="utf-8"))
-                    if _raw_record_is_reusable(existing, condition, code_version):
+                    if _raw_record_is_reusable(existing, condition, code_version,
+                                               fingerprint):
                         raw_record = existing
                         raw_payload = existing["raw_output"]
                         elapsed = float(existing.get("elapsed_seconds", 0.0))
@@ -1071,6 +1144,7 @@ async def execute(args: argparse.Namespace) -> int:
                 spend_usd += float(usage_metrics.get("priced_cost_usd") or 0.0)
                 raw_record["elapsed_seconds"] = round(elapsed, 4)
                 raw_record["code_version"] = code_version
+                raw_record["sample_fingerprint"] = fingerprint
                 raw_record["run_metrics"] = usage_metrics
                 if condition is not None:
                     raw_record["condition"] = condition

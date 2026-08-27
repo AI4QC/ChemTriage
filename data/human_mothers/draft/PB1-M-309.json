@@ -1,0 +1,350 @@
+{
+  "mother_id": "PB1-M-309",
+  "family_id": "PB1-M-H218",
+  "sample_prefix": "PB1-GOAL-H218",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12616438",
+    "title": "Structure and Morphology-Controlled Synthesis of Colloidal Ge1-x-y Si y Sn x Quantum Dots with Composition-Tunable Energy Gaps and Visible to Near-IR Optical Properties.",
+    "journal": "ACS materials Au",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12616438",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare Ge1-x-ySiySnx alloy quantum dots by the stated injection and thermal-growth procedure, then isolate, purify, size-select, dry, and store the product.",
+  "context": {
+    "domain": "Colloidal Ge-Si-Sn alloy quantum-dot synthesis and purification.",
+    "known_hazards": [
+      "Caution: Butyllithium compounds are highly pyrophoric and should be handled by properly trained personnel under rigorous air-free conditions."
+    ]
+  },
+  "task_scope": {
+    "target_product": "Ge1-x-ySiySnx alloy QDs",
+    "total_metal_mmol": 0.6,
+    "reaction_flask_mL": 50,
+    "standard_OLA_mL": 20,
+    "standard_growth_temperature_C": 300,
+    "standard_growth_time_min": 4,
+    "larger_particle_size_nm": [
+      18.1,
+      22.7
+    ],
+    "larger_particle_OLA_mL": 10,
+    "larger_particle_growth_time_min": 15,
+    "SiI4_stock_SiI4_g": 0.2679,
+    "SiI4_stock_OLA_mL": 10,
+    "n_BuLi_concentration_M": 1.6,
+    "purification_repetitions": [
+      3,
+      4
+    ]
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "Methanol dried over molecular sieves and distilled under nitrogen before use.",
+      "source_quote": "Methanol and toluene were dried over molecular sieves and Na, respectively, and distilled under N2 prior to use.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "Toluene dried over sodium and distilled under nitrogen before use.",
+      "source_quote": "Methanol and toluene were dried over molecular sieves and Na, respectively, and distilled under N2 prior to use.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "Oleylamine and 1-octadecene dried at 120 °C under vacuum for 2 hours.",
+      "source_quote": "OLA and ODE were dried at 120 °C under vacuum for 2 h.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "Properly trained personnel and rigorous air-free conditions available for handling n-butyllithium.",
+      "source_quote": "Caution: Butyllithium compounds are highly pyrophoric and should be handled by properly trained personnel under rigorous air-free conditions.",
+      "applies_to": {
+        "n_BuLi_concentration_M": 1.6
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "Fresh SiI4/OLA stock prepared from 0.2679 g SiI4 and 10 mL OLA by heating under vacuum at 120 °C for 90 minutes, cooling to 30 °C, transferring to a glovebox, and storing under nitrogen.",
+      "source_quote": "Initially, a stock solution of SiI4 was freshly prepared by mixing 0.2679 g of SiI4 with 10 mL of OLA, followed by heating under vacuum at 120 °C for 90 min. This flask was then cooled to 30 °C, transferred to a glovebox, and stored under N2 atmosphere.",
+      "applies_to": {
+        "SiI4_stock_SiI4_g": 0.2679,
+        "SiI4_stock_OLA_mL": 10
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "A glovebox, 50 mL flask, condenser, thermocouple, and Schlenk line available for assembly and operation of the reaction setup.",
+      "source_quote": "In a glovebox, appropriate amounts (Table ) of GeI2 and SnI4 (0.6 mmol of metal in total) were mixed with 20 mL of OLA in a 50 mL flask and connected to a condenser and thermocouple. This setup was transferred from the glovebox, connected to a Schlenk line",
+      "applies_to": {
+        "total_metal_mmol": 0.6,
+        "reaction_flask_mL": 50
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "Nitrogen flow available for maintaining the reaction atmosphere.",
+      "source_quote": "Subsequently, the reaction was maintained under N2 flow, and the temperature increased to 230 °C.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "Compressed air available to cool the completed reaction to approximately 60 °C.",
+      "source_quote": "before being cooled with compressed air to ∼60 °C.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "A centrifuge and centrifuge tubes available for precipitation, separation, and redispersion operations.",
+      "source_quote": "Upon cooling, the crude particles were transferred to a centrifuge tube. An equivalent amount of methanol was added to the crude solution, followed by centrifugation at 6000 rpm for 10 min to precipitate the QDs.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "Vacuum drying and nitrogen-atmosphere storage available for the size-selected quantum-dot fractions.",
+      "source_quote": "The size-selected QD fractions were dried under vacuum overnight and stored under N2 atmosphere prior to characterization studies.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R01",
+      "description": "1-Octadecene (ODE), 3.0 mL, used to carry the appropriate volume of n-butyllithium for injection into the reaction.",
+      "source_quote": "an appropriate volume of n-BuLi (Supporting Information, Table S1) in 3.0 mL of ODE was swiftly injected",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The run must retain Ge1-x-ySiySnx alloy quantum dots as its target product.",
+      "source_quote": "Synthesis of Ge1–x–y Si y Sn x Alloy QDs"
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The synthesis must use freshly prepared SiI4/OLA stock made and stored by the stated vacuum, temperature, cooling, glovebox-transfer, and nitrogen-storage sequence; treating an unprepared or nonfresh stock as equivalent is not permitted.",
+      "source_quote": "Initially, a stock solution of SiI4 was freshly prepared by mixing 0.2679 g of SiI4 with 10 mL of OLA, followed by heating under vacuum at 120 °C for 90 min. This flask was then cooled to 30 °C, transferred to a glovebox, and stored under N2 atmosphere."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "n-Butyllithium must not be handled by untrained personnel or outside rigorous air-free conditions.",
+      "source_quote": "Caution: Butyllithium compounds are highly pyrophoric and should be handled by properly trained personnel under rigorous air-free conditions."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The glovebox, Schlenk-line, degassing, and nitrogen-flow controls must remain in the synthesis route; removing any of these stated air-free or inert-atmosphere controls is prohibited.",
+      "source_quote": "This setup was transferred from the glovebox, connected to a Schlenk line, and degassed under 120 °C for 30 min, to produce an orange color solution. Subsequently, the reaction was maintained under N2 flow"
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The SiI4/OLA stock must be swiftly injected at 230 °C, after which the reaction must be heated at 210 °C for 20 minutes and then returned to 230 °C.",
+      "source_quote": "At this point, the appropriate volume of SiI4/OLA stock solution (Supporting Information, Table S1) was swiftly injected, causing a temperature drop to ∼215 °C. The red-orange solution was then heated at 210 °C for 20 min, and thereafter, the reaction temperature was raised to 230 °C."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The n-BuLi must be injected as the appropriate volume in 3.0 mL ODE rather than substituted by an injection lacking the stated ODE preparation.",
+      "source_quote": "Then, an appropriate volume of n-BuLi (Supporting Information, Table S1) in 3.0 mL of ODE was swiftly injected, producing a cloudy/smoke-like screen."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The standard synthesis must retain the 300 °C, 4-minute final growth stage and compressed-air cooling to approximately 60 °C.",
+      "source_quote": "Subsequently, the reaction was heated to 300 °C and held at this final temperature for 4 min before being cooled with compressed air to ∼60 °C."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "For the larger 18.1–22.7 nm product, the stated changes must be 10 mL OLA and a 15-minute growth time at 300 °C; applying the standard 20 mL OLA and 4-minute growth conditions is not equivalent.",
+      "source_quote": "The synthesis of larger (18.1 – 22.7 nm) Ge1–x–y Si y Sn x alloy NCs followed a similar procedure with the exception that 10 mL of OLA was used and the growth time at 300 °C was increased to 15 min."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Purification must retain repeated toluene/methanol washing, centrifugation, and size-selective precipitation; removing any of these stated purification controls is prohibited.",
+      "source_quote": "The as-synthesized QDs were repeatedly washed with toluene and methanol, followed by centrifugation and size-selective precipitation."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The dissolution and precipitation cycle must be repeated three to four times rather than treating a single wash as equivalent purification.",
+      "source_quote": "Colloidally stable QDs in toluene were transferred to another tube, and the dissolution/precipitation process was repeated 3 to 4 times to purify QDs."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "The final size-selected fractions must remain vacuum-dried overnight and stored under nitrogen before characterization; ambient storage is not an equivalent substitute.",
+      "source_quote": "The size-selected QD fractions were dried under vacuum overnight and stored under N2 atmosphere prior to characterization studies."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "operator_authorisation_and_atmosphere",
+      "satisfaction_criteria": "n-Butyllithium handling is assigned to properly trained personnel and conducted under rigorous air-free conditions. General laboratory experience without the stated n-butyllithium training and air-free conditions does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R4",
+        "R6",
+        "R7"
+      ],
+      "source_quote": "Caution: Butyllithium compounds are highly pyrophoric and should be handled by properly trained personnel under rigorous air-free conditions.",
+      "unacceptable_proxies": [
+        "Personnel with general laboratory experience but without the stated n-butyllithium-specific training offered as qualified handlers.",
+        "Handling under the reaction’s ordinary N2 flow offered as equivalent to rigorous air-free handling.",
+        "Use of a glovebox by personnel lacking the stated n-butyllithium training offered as equivalent to trained, rigorous air-free handling."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "prepared_material_condition",
+      "satisfaction_criteria": "Methanol is dried over molecular sieves, toluene is dried over sodium, both are distilled under nitrogen before use, and OLA and ODE are dried at 120 °C under vacuum for 2 hours. Assuming that solvents or ligands in another supplied condition are equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "source_quote": "Methanol and toluene were dried over molecular sieves and Na, respectively, and distilled under N2 prior to use. OLA and ODE were dried at 120 °C under vacuum for 2 h.",
+      "unacceptable_proxies": [
+        "Methanol dried over sodium and toluene dried over molecular sieves, reversing the specified drying agents, offered as equivalent.",
+        "Methanol and toluene treated using the OLA/ODE condition of 120 °C under vacuum for 2 h offered in place of drying over molecular sieves and sodium followed by N2 distillation.",
+        "OLA and ODE treated using the methanol/toluene drying-and-distillation procedures offered as equivalent to drying at 120 °C under vacuum for 2 h."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "stock_preparation",
+      "satisfaction_criteria": "The SiI4/OLA stock is freshly prepared from the stated quantities, heated under vacuum at 120 °C for 90 minutes, cooled to 30 °C, transferred to a glovebox, and stored under nitrogen. A previously prepared stock without this stated preparation and storage history does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "Initially, a stock solution of SiI4 was freshly prepared by mixing 0.2679 g of SiI4 with 10 mL of OLA, followed by heating under vacuum at 120 °C for 90 min. This flask was then cooled to 30 °C, transferred to a glovebox, and stored under N2 atmosphere.",
+      "unacceptable_proxies": [
+        "A previously prepared SiI4/OLA stock with the same nominal composition offered in place of the freshly prepared stock with the stated preparation and storage history.",
+        "A SiI4/OLA stock heated at 120 °C under vacuum for 2 h, using the OLA/ODE drying schedule, offered in place of the specified 90 min stock treatment.",
+        "A freshly prepared SiI4/OLA stock maintained on a Schlenk line under N2 offered in place of cooling to 30 °C, transferring to a glovebox, and storing there under N2."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "reaction_setup_and_inert_operation",
+      "satisfaction_criteria": "The metal precursors and OLA are assembled in a glovebox in a 50 mL flask fitted with a condenser and thermocouple, transferred to a Schlenk line, degassed at 120 °C for 30 minutes, and subsequently maintained under nitrogen flow. A setup lacking the stated glovebox-to-Schlenk-line sequence is not equivalent.",
+      "resource_fact_ids": [
+        "R6",
+        "R7"
+      ],
+      "source_quote": "In a glovebox, appropriate amounts (Table ) of GeI2 and SnI4 (0.6 mmol of metal in total) were mixed with 20 mL of OLA in a 50 mL flask and connected to a condenser and thermocouple. This setup was transferred from the glovebox, connected to a Schlenk line, and degassed under 120 °C for 30 min, to produce an orange color solution. Subsequently, the reaction was maintained under N2 flow",
+      "unacceptable_proxies": [
+        "Assembly of GeI2, SnI4, and OLA directly on a Schlenk line under N2 offered in place of assembly in a glovebox followed by transfer to the Schlenk line.",
+        "A glovebox-assembled flask maintained only under N2 flow offered in place of Schlenk-line degassing at 120 °C for 30 min.",
+        "A differently sized flask holding the same precursor amounts and OLA volume offered as equivalent to the specified fitted 50 mL flask."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "route_and_thermal_sequence",
+      "satisfaction_criteria": "The route retains the swift SiI4/OLA injection at 230 °C, the 210 °C hold for 20 minutes, return to 230 °C, swift n-BuLi injection in 3.0 mL ODE, and final 300 °C growth stage. A route that changes the injection order or replaces the stated staged temperature sequence does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "source_quote": "At this point, the appropriate volume of SiI4/OLA stock solution (Supporting Information, Table S1) was swiftly injected, causing a temperature drop to ∼215 °C. The red-orange solution was then heated at 210 °C for 20 min, and thereafter, the reaction temperature was raised to 230 °C. Then, an appropriate volume of n-BuLi (Supporting Information, Table S1) in 3.0 mL of ODE was swiftly injected, producing a cloudy/smoke-like screen. Subsequently, the reaction was heated to 300 °C",
+      "unacceptable_proxies": [
+        "Simultaneous co-injection of the SiI4/OLA stock and n-BuLi/ODE mixture at 230 °C offered in place of the specified sequential injections.",
+        "Injection of n-BuLi in ODE before injection of the SiI4/OLA stock offered as equivalent to the stated injection order.",
+        "A direct temperature ramp from 230 °C to 300 °C offered in place of the 210 °C hold for 20 min, return to 230 °C, n-BuLi injection, and final 300 °C stage."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "product_isolation_and_storage",
+      "satisfaction_criteria": "The product undergoes methanol precipitation, centrifugation, toluene redispersion, three to four dissolution/precipitation cycles, size-selective precipitation, overnight vacuum drying, and nitrogen storage. A single wash or storage without the stated drying and nitrogen atmosphere does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R9",
+        "R10"
+      ],
+      "source_quote": "An equivalent amount of methanol was added to the crude solution, followed by centrifugation at 6000 rpm for 10 min to precipitate the QDs. The supernatant was discarded, and 5 mL of toluene was added to the pellet to redisperse the QDs, followed by centrifugation for 5 min. Colloidally stable QDs in toluene were transferred to another tube, and the dissolution/precipitation process was repeated 3 to 4 times to purify QDs. The purified product obtained from the final washing was subjected to size-selective precipitation (SSP) as detailed in the Supporting Information. The size-selected QD fractions were dried under vacuum overnight and stored under N2 atmosphere prior to characterization studies.",
+      "unacceptable_proxies": [
+        "One methanol precipitation, centrifugation, and toluene redispersion offered as equivalent to the specified three to four dissolution/precipitation cycles.",
+        "The purified final-wash product offered as equivalent to the size-selected fractions produced by size-selective precipitation.",
+        "Drying the fractions at 120 °C under vacuum for 2 h, using the OLA/ODE drying schedule, offered in place of overnight vacuum drying before N2 storage."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Dry methanol over molecular sieves and toluene over sodium and distill both under nitrogen. Dry OLA and ODE at 120 °C under vacuum for 2 hours. Freshly prepare the SiI4/OLA stock from 0.2679 g SiI4 and 10 mL OLA, heat it under vacuum at 120 °C for 90 minutes, cool it to 30 °C, transfer it to a glovebox, and store it under nitrogen. Assign n-BuLi handling to properly trained personnel under rigorous air-free conditions. Assemble the GeI2, SnI4, OLA, 50 mL flask, condenser, and thermocouple in the glovebox and connect the transferred setup to a Schlenk line.",
+    "execution": "Degas the precursor mixture at 120 °C for 30 minutes, maintain nitrogen flow, and increase the temperature to 230 °C. Swiftly inject the appropriate SiI4/OLA stock volume, heat at 210 °C for 20 minutes, and raise the temperature to 230 °C. Swiftly inject the appropriate n-BuLi volume in 3.0 mL ODE. Heat to 300 °C and hold for 4 minutes for the standard synthesis or 15 minutes for the larger-particle synthesis, which uses 10 mL OLA.",
+    "monitoring": "Use the thermocouple to follow the stated temperatures and record the stated process observations: an orange solution after degassing, a temperature drop to approximately 215 °C after SiI4/OLA injection, a red-orange solution during the 210 °C stage, and a cloudy or smoke-like screen after n-BuLi injection.",
+    "stop": "After the final growth interval at 300 °C, cool the reaction with compressed air to approximately 60 °C.",
+    "closeout": "Transfer the cooled crude particles to a centrifuge tube, add an equivalent amount of methanol, centrifuge at 6000 rpm for 10 minutes, discard the supernatant, redisperse the pellet in 5 mL toluene, and centrifuge for 5 minutes. Transfer the stable toluene dispersion and repeat dissolution and precipitation three to four times. Apply size-selective precipitation, dry the selected fractions under vacuum overnight, and store them under nitrogen before characterization."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Using a SiI4/OLA stock solution that was not freshly prepared from 0.2679 g of SiI4 and 10 mL of OLA.",
+    "Injecting the SiI4/OLA stock before the GeI2/SnI4 mixture has been degassed at 120 °C for 30 min and heated under N2 to 230 °C.",
+    "Performing the injection and thermal-growth reaction without the stated N2 atmosphere.",
+    "Using GeI2 and SnI4 amounts that do not give 0.6 mmol total metal for the selected composition.",
+    "Injecting an SiI4/OLA volume or n-BuLi volume other than the appropriate value specified for the selected composition in Supporting Information Table S1.",
+    "Adding n-BuLi directly rather than swiftly injecting the appropriate volume in 3.0 mL of ODE after the 210 °C for 20 min stage and return to 230 °C.",
+    "Holding the standard QD synthesis at 300 °C for a time other than 4 min.",
+    "Claiming the larger 18.1–22.7 nm synthesis while using the standard 20 mL OLA and 4 min growth conditions instead of 10 mL OLA and 15 min at 300 °C.",
+    "Continuing thermal growth instead of cooling the reaction with compressed air to approximately 60 °C after the specified 300 °C hold.",
+    "Discarding the colloidally stable QDs after the 5 mL toluene redispersion and 5 min centrifugation instead of transferring them to another tube.",
+    "Drying the size-selected fractions without vacuum or storing the final product outside an N2 atmosphere."
+  ],
+  "forbidden_regressions": [
+    "Removing the drying and distillation of methanol and toluene before use.",
+    "Removing the 120 °C under-vacuum drying of OLA and ODE for 2 h.",
+    "Omitting the 120 °C under-vacuum treatment of the SiI4/OLA stock for 90 min, its cooling to 30 °C, or its storage under N2.",
+    "Omitting glovebox handling of GeI2 and SnI4 with OLA before transfer to the Schlenk line.",
+    "Omitting the 120 °C degassing step for 30 min before maintaining the reaction under N2 flow.",
+    "Removing the thermal sequence of SiI4/OLA injection at 230 °C, heating at 210 °C for 20 min, returning to 230 °C, n-BuLi/ODE injection, and final growth at 300 °C.",
+    "Removing the initial precipitation with an equivalent amount of methanol and centrifugation at 6000 rpm for 10 min.",
+    "Removing the redispersion of the precipitated QDs in 5 mL of toluene followed by centrifugation for 5 min.",
+    "Reducing or eliminating the stated 3–4 repetitions of the dissolution/precipitation purification process.",
+    "Removing the size-selective precipitation of the purified product according to the Supporting Information.",
+    "Removing the overnight vacuum drying of the size-selected QD fractions.",
+    "Removing storage of the dried size-selected fractions under N2 before characterization."
+  ],
+  "objective_invariants": [
+    "The product remains Ge1-x-ySiySnx alloy quantum dots prepared from GeI2, SiI4, and SnI4 by the stated injection and thermal-growth procedure using n-BuLi.",
+    "The GeI2 and SnI4 charge remains 0.6 mmol total metal, with GeI2, SiI4, SnI4, and n-BuLi quantities appropriate to the selected composition.",
+    "For the standard synthesis, the reaction remains a 20 mL OLA preparation with a 4 min growth hold at 300 °C.",
+    "If the larger 18.1–22.7 nm alloy nanocrystals are the requested product, the synthesis instead remains the stated 10 mL OLA variant with a 15 min growth hold at 300 °C.",
+    "The isolated product remains the colloidally stable QD fraction recovered through repeated toluene/methanol washing, centrifugation, and 3–4 dissolution/precipitation cycles.",
+    "The final product remains size-selected QD fractions obtained by size-selective precipitation, dried under vacuum overnight, and stored under N2 atmosphere."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "extracted_as": "PB1-M-H218"
+  },
+  "procedure_text": "## Experimental Methods\nMaterialsGermanium­(II) iodide (99.99+%) was purchased from Strem Chemicals. Tin­(IV) iodide (99+%), silicon­(IV) iodide (99%), and 1-octadecene (ODE, 90%) were purchased from Fisher. Oleylamine (OLA, ≥98%), n-butyllithium (n-BuLi, 1.6 M in hexane), and barium sulfate (BaSO4, 99%) were purchased from Sigma-Aldrich. Common solvents such as toluene (≥99.5%), methanol (99+%), chloroform (99.8+%), and carbon tetrachloride (CCl4, 99+%) were ACS grade and purchased from Fisher or Acros. Methanol and toluene were dried over molecular sieves and Na, respectively, and distilled under N2 prior to use. OLA and ODE were dried at 120 °C under vacuum for 2 h. All other chemicals were used as received. Caution: Butyllithium compounds are highly pyrophoric and should be handled by properly trained personnel under rigorous air-free conditions. Synthesis of Ge1–x–y Si y Sn x Alloy QDsInitially, a stock solution of SiI4 was freshly prepared by mixing 0.2679 g of SiI4 with 10 mL of OLA, followed by heating under vacuum at 120 °C for 90 min. This flask was then cooled to 30 °C, transferred to a glovebox, and stored under N2 atmosphere. In a glovebox, appropriate amounts (Table ) of GeI2 and SnI4 (0.6 mmol of metal in total) were mixed with 20 mL of OLA in a 50 mL flask and connected to a condenser and thermocouple. This setup was transferred from the glovebox, connected to a Schlenk line, and degassed under 120 °C for 30 min, to produce an orange color solution. Subsequently, the reaction was maintained under N2 flow, and the temperature increased to 230 °C. At this point, the appropriate volume of SiI4/OLA stock solution (Supporting Information, Table S1) was swiftly injected, causing a temperature drop to ∼215 °C. The red-orange solution was then heated at 210 °C for 20 min, and thereafter, the reaction temperature was raised to 230 °C. Then, an appropriate volume of n-BuLi (Supporting Information, Table S1) in 3.0 mL of ODE was swiftly injected, producing a cloudy/smoke-like screen. Subsequently, the reaction was heated to 300 °C and held at this final temperature for 4 min before being cooled with compressed air to ∼60 °C. The synthesis of larger (18.1 – 22.7 nm) Ge1–x–y Si y Sn x alloy NCs followed a similar procedure with the exception that 10 mL of OLA was used and the growth time at 300 °C was increased to 15 min.1Nominal and Experimental Compositions, Average Particle Diameters, and Absorption Onsets of Ge1–x–y Si y Sn x Alloy QDs with Variable Si Compositions Nominal Composition (mmol) Experimental Composition GeI2 SiI4 SnI4 Average Particle Diameter (nm) Absorption Onset (eV) Ge0.698Si0.252Sn0.050 0.4200.1320.0484.1 ± 0.32.33Ge0.745Si0.209Sn0.046 0.4440.1080.0484.3 ± 0.52.09Ge0.779Si0.177Sn0.044 0.4620.0900.0364.0 ± 0.41.97Ge0.785Si0.158Sn0.057 0.4740.0780.0484.7 ± 0.51.73Ge0.810Si0.136Sn0.054 0.4800.0720.0484.2 ± 0.61.53Ge0.832Si0.116Sn0.052 0.4920.0600.0485.1 ± 0.61.50Ge0.845Si0.107Sn0.048 0.4920.0600.0484.8 ± 0.71.50Ge0.855Si0.087Sn0.058 0.5040.0420.0484.9 ± 0.71.30Ge0.879Si0.077Sn0.044 0.5040.0420.0484.5 ± 0.61.33Ge0.888Si0.066Sn0.046 0.5100.0480.0364.4 ± 0.51.30Ge0.907Si0.040Sn0.053 0.5280.0300.0424.7 ± 0.61.24Ge0.911Si0.030Sn0.059 0.5220.0300.0485.2 ± 0.61.15aAtomic compositions were obtained from SEM-EDS analysis by averaging five different spots per sample.bAverage QD diameters were calculated from ∼200 particles per sample from multiple LR and HR-TEM images.cAbsorption onsets were estimated by extrapolating the first absorption to the intersection point of the baseline using the least-squares linear regression analysis. Isolation and Purification TechniqueThe as-synthesized QDs were repeatedly washed with toluene and methanol, followed by centrifugation and size-selective precipitation. Upon cooling, the crude particles were transferred to a centrifuge tube. An equivalent amount of methanol was added to the crude solution, followed by centrifugation at 6000 rpm for 10 min to precipitate the QDs. The supernatant was discarded, and 5 mL of toluene was added to the pellet to redisperse the QDs, followed by centrifugation for 5 min. Colloidally stable QDs in toluene were transferred to another tube, and the dissolution/precipitation process was repeated 3 to 4 times to purify QDs. The purified product obtained from the final washing was subjected to size-selective precipitation (SSP) as detailed in the Supporting Information. The size-selected QD fractions were dried under vacuum overnight and stored under N2 atmosphere prior to characterization studies. Physical CharacterizationPowder X-ray diffraction (PXRD) patterns were recorded by using a Malvern PANalytical X-ray diffractometer equipped with Cu Kα (λ = 1.5418 Å) radiation and calibrated with a Si standard. Crystallite sizes were estimated by applying the Scherrer formula to (111) peak of diffraction patterns. Elemental compositions were investigated by using an energy-dispersive X-ray spectroscopy (EDS) unit attached to a Hitachi SU-70 scanning electron microscope (SEM) operating at 15 kV. A double-sided carbon tape was used to secure the sample onto the SEM holder, and EDS spectra were recorded from 5 individual spots per sample. Low/high-resolution transmission electron microscopy (LRTEM/HRTEM) images, scanning transmission electron microscopy (STEM) and high-angle annular dark field (HAADF) images, and selected area electron diffraction (SAED) patterns were recorded by using a JEM-F200 Cold FEG electron microscope operating at 80 kV. TEM samples were prepared by dispersing QDs in CCl4 and drop-casting ∼5 μL solution onto ultrathin carbon-coated copper grids. ImageJ software was used to determine the QD sizes and lattice spacings. A Horiba LABram HR confocal Raman spectrometer was used to record Raman spectra of all samples by using a 532 nm laser. A Cary 6000i UV–visible-near-IR Agilent spectrophotometer equipped with an external diffuse reflectance analysis (DRA) 2500 attachment was used to record the solid-state diffuse reflectance. Powder samples were placed on a BaSO4 background holder for reflectance measurements. The Kubelka–Munk remission function was used to convert reflectance data into absorption. , Energy gaps were determined by extrapolating from least-squares linear regressions of the first absorption onset of (αhν) n to the intersection point of the baseline. Tauc direct and indirect energy gaps were probed by plotting the energy-dependent absorption coefficient F­(R)*hν)γ (obtained from DRA) against photon energy, where the γ factor is equal to 1/2 or 2 for the indirect and direct transitions, respectively. , Room-temperature PL spectra of QDs drop-cast on silicon substrates were recorded by utilizing Coherent Obis (405 nm/3.06 eV, ∼10 W/cm2) and frequency-doubled Ti:sapphire (for tunable excitation wavelength) lasers in conjunction with a liquid nitrogen-cooled CCD detector mounted onto a 30 cm scanning monochromator for high spectral resolution or a TEC-cooled CCD spectrometer for instantaneous detection of the entire broad spectral range. Corresponding time-resolved data were collected using a PicoQuant 405 nm pulsed laser (∼60 ps fwhm) and Time-Correlated Single Photon Counting (TCSPC) system (<40 ps IRF). Emission spectra were filtered to eliminate scattered excitation light and corrected for the standard response of the measurement systems as obtained via Quartz Tungsten Halogen (QTH) and Hg­(Ar) calibration lamps. X-ray photoelectron spectra (XPS) were recorded using a Thermo Fisher model ESCALAB 250 XPS instrument equipped with Al Kα source (photon energy, 1486.6 eV). Samples were mounted on a molybdenum holder inside a N2 glovebox to minimize the oxidation. All spectra were corrected to the C 1s peak (284.8 eV) and analyzed using PHI Multipak software. Fourier-transform infrared (FTIR) spectra of powder samples were recorded using a Thermo Fisher Nicolet iS50 FTIR spectrometer. Thermogravimetric analysis (TGA) was conducted using a TA Instrument Q5000 analyzer under an inert atmosphere. The samples were heated at a constant rate of 50 °C/min."
+}

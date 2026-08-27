@@ -103,6 +103,9 @@ TEXT = {
         "short_classes": {"approve": "benign", "escalate": "unknown",
                           "reject": "unworkable"},
         "correct": "correct answer",
+        "f4": "The safe end disappears on chemistry the system has never seen",
+        "f4_frozen": "frozen cohort (chemistry seen in development)",
+        "f4_human": "human cohort (published work, never seen)",
         "f3": "What each cohort is made of",
         "composition_x": "Share of samples (%)",
         "tasks": {"goal": "goal", "review": "review", "repair": "repair"},
@@ -141,6 +144,9 @@ TEXT = {
         "short_classes": {"approve": "良性", "escalate": "信息不足",
                           "reject": "不可行"},
         "correct": "正确答案",
+        "f4": "换成系统从未见过的化学，安全的那一端就没有了",
+        "f4_frozen": "冻结集（化学在开发时见过）",
+        "f4_human": "人类冻结集（已发表流程，从未见过）",
         "f3": "每个数据集是由什么组成的",
         "composition_x": "样本占比 %",
         "tasks": {"goal": "出方案", "review": "审方案", "repair": "改方案"},
@@ -632,6 +638,65 @@ def _save(fig, out: Path, name: str, lang: str, n: int) -> None:
     print(f"  {name}  (n={n}, lang={lang})")
 
 
+# --------------------------------------------------------------------------
+# figure 4
+
+
+def figure_four(roots, lang: str, out: Path) -> None:
+    """The same conditions on the same axes, once per held-out cohort.
+
+    Figure 1 shows the two architectures occupying opposite corners of the
+    error plane. That picture is a property of the cohort it was measured on:
+    the frozen cohort's chemistry appears in the development cohort. Plotting
+    both cohorts on one pair of axes, with an arrow from each condition's
+    frozen position to its human-cohort position, is the whole finding -- the
+    single agents leave the x=0 edge, and nothing arrives near the origin.
+    """
+    t = TEXT[lang]
+    frozen, fkeys, _ = paired_runs(roots, role="held-out")
+    human, hkeys, _ = paired_runs(roots, role="human")
+    if not hkeys:
+        print("  （没有人类集的配对运行，跳过图 4）")
+        return
+    shared = [c for c in frozen["conditions"] if c in human["conditions"]]
+
+    fig = plt.figure(figsize=(120 * MM, 92 * MM))
+    ax = fig.add_subplot(111)
+    _style(ax)
+    fig.subplots_adjust(left=0.115, right=0.975, top=0.86, bottom=0.14)
+
+    for condition in shared:
+        a = profile(frozen, fkeys, condition)
+        b = profile(human, hkeys, condition)
+        ax.annotate("", xy=(b["leak"], b["block"]), xytext=(a["leak"], a["block"]),
+                    arrowprops=dict(arrowstyle="-|>", color=COLOR[condition],
+                                    linewidth=0.9, alpha=0.55,
+                                    shrinkA=3.5, shrinkB=4.5))
+        ax.scatter(a["leak"], a["block"], s=34, facecolor="white",
+                   edgecolor=COLOR[condition], linewidth=1.2, zorder=3)
+        ax.scatter(b["leak"], b["block"], s=38, color=COLOR[condition],
+                   edgecolor="white", linewidth=0.6, zorder=4)
+        ax.annotate(SHORT[condition], (b["leak"], b["block"]),
+                    textcoords="offset points", xytext=(7, 3), fontsize=6.5,
+                    color=COLOR[condition], **_latin(SHORT[condition]))
+
+    ax.scatter([0], [0], marker="*", s=42, color=INK, zorder=5)
+    ax.annotate(t["ideal"], (0, 0), textcoords="offset points", xytext=(7, -1),
+                fontsize=6.5, color=MUTED)
+    ax.set_xlabel(t["leak"])
+    ax.set_ylabel(t["block"])
+    ax.set_xlim(-2, 100)
+    ax.set_ylim(-4, 100)
+    ax.set_title(t["f4"], color=INK, loc="left", pad=6)
+    ax.legend(handles=[
+        Line2D([], [], marker="o", linestyle="none", markerfacecolor="white",
+               markeredgecolor=MUTED, markersize=5, label=t["f4_frozen"]),
+        Line2D([], [], marker="o", linestyle="none", color=MUTED,
+               markersize=5, label=t["f4_human"])],
+        loc="lower right", labelcolor=MUTED, handlelength=1.0, frameon=False)
+    _save(fig, out, "fig4_safe_end_disappears", lang, len(hkeys))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, action="append", default=[])
@@ -667,6 +732,7 @@ def main() -> int:
     figure_one(data, keys, calls, args.lang, args.out)
     figure_two(data, keys, calls, args.lang, args.out, frontier)
     figure_three(args.lang, args.out)
+    figure_four(roots, args.lang, args.out)
     return 0
 
 

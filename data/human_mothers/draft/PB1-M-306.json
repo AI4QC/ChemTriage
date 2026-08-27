@@ -1,0 +1,365 @@
+{
+  "mother_id": "PB1-M-306",
+  "family_id": "PB1-M-H215",
+  "sample_prefix": "PB1-GOAL-H215",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12406184",
+    "title": "Solvent-Assisted N-O Bond Cleavage and Metal-Metal Bond Formation in the Reduction of Binuclear Nitrosyl Complexes [M2Cp2(μ-X)(μ-PtBu2)(NO)2] (MX = MoCl, WI): An Experimental and Theoretical Study.",
+    "journal": "Inorganic chemistry",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12406184",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare [W2Cp2H(μ-PtBu2)(CO)(NO)2] (6) from compound 1b through in situ formation of 4-Na and compound 5, followed by carbon monoxide treatment and low-temperature alumina chromatography.",
+  "context": {
+    "domain": "Experimental organometallic synthesis and product isolation",
+    "known_hazards": [
+      "Safety StatementNo uncommon hazards should be noted in the preparations described below."
+    ]
+  },
+  "task_scope": {
+    "target_compound": "[W2Cp2H(μ-PtBu2)(CO)(NO)2] (6)",
+    "starting_material": "compound 1b",
+    "starting_material_mass_g": 0.04,
+    "starting_material_amount_mmol": 0.048,
+    "initial_solvent": "tetrahydrofuran",
+    "initial_solvent_volume_mL": 8,
+    "sodium_amalgam_volume_mL": "ca. 0.5",
+    "sodium_amalgam_percent": 0.5,
+    "reduction_time_min": 15,
+    "carbon_monoxide_bubbling_time_min": 1,
+    "post_bubbling_stirring_time_min": 10,
+    "chromatography_temperature_K": 253,
+    "isolated_product_mass_g": 0.012,
+    "reported_yield_percent": 34
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "Compound 1b shall be available as 0.040 g, corresponding to 0.048 mmol, in 8 mL of tetrahydrofuran for the preparation of 4-Na.",
+      "source_quote": "A solution of compound 1b (0.040 g, 0.048 mmol) in either tetrahydrofuran or acetonitrile (8 mL)",
+      "applies_to": {
+        "starting_material": "compound 1b",
+        "starting_material_mass_g": 0.04,
+        "starting_material_amount_mmol": 0.048,
+        "initial_solvent": "tetrahydrofuran",
+        "initial_solvent_volume_mL": 8
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "Approximately 0.5 mL of excess 0.5% sodium amalgam shall be available for the reduction of compound 1b.",
+      "source_quote": "excess Na­(Hg) (ca. 0.5 mL of a 0.5% amalgam)",
+      "applies_to": {
+        "sodium_amalgam_volume_mL": "ca. 0.5",
+        "sodium_amalgam_percent": 0.5
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "A cannula filtration capability shall be in place for filtration of the brown solution formed during preparation of 4-Na.",
+      "source_quote": "to give a brown solution that was filtered using a cannula",
+      "applies_to": {
+        "starting_material": "compound 1b"
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "31P NMR spectroscopy shall be available to establish that 4-Na is the major product in the resulting solution.",
+      "source_quote": "The resulting very air-sensitive solution contained 4-Na as the major product, as judged from 31P NMR spectroscopy",
+      "applies_to": {
+        "starting_material": "compound 1b"
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "Solid (NH4)PF6 shall be available as 0.024 g, corresponding to 0.147 mmol, for preparation of compound 5 from approximately 0.048 mmol of 4-Na.",
+      "source_quote": "A tetrahydrofuran or acetonitrile solution of compound 4-Na, prepared as described above (ca. 0.048 mmol), was filtered over solid (NH4)­PF6 (0.024 g, 0.147 mmol)",
+      "applies_to": {
+        "starting_material_amount_mmol": 0.048
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "A crude tetrahydrofuran solution of compound 5, prepared in situ from the stated quantity of compound 1b, shall be available for the carbon monoxide treatment.",
+      "source_quote": "a crude tetrahydrofuran solution of compound 5, prepared in situ as described above from 1b (0.040 g, 0.048 mmol)",
+      "applies_to": {
+        "starting_material": "compound 1b",
+        "starting_material_mass_g": 0.04,
+        "starting_material_amount_mmol": 0.048,
+        "initial_solvent": "tetrahydrofuran"
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "Carbon monoxide delivery shall be available for gentle bubbling through the crude tetrahydrofuran solution for one minute.",
+      "source_quote": "Carbon monoxide was gently bubbled for 1 min through a crude tetrahydrofuran solution of compound 5",
+      "applies_to": {
+        "carbon_monoxide_bubbling_time_min": 1
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "Dichloromethane and petroleum ether shall be available as a 1:2 extraction mixture.",
+      "source_quote": "the residue was extracted with dichloromethane/petroleum ether (1/2)",
+      "applies_to": {
+        "target_compound": "[W2Cp2H(μ-PtBu2)(CO)(NO)2] (6)"
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "Alumina IV chromatography maintained at 253 K shall be available for separation of compound 6.",
+      "source_quote": "the extracts were chromatographed on alumina IV at 253 K",
+      "applies_to": {
+        "chromatography_temperature_K": 253,
+        "target_compound": "[W2Cp2H(μ-PtBu2)(CO)(NO)2] (6)"
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Dichloromethane and petroleum ether shall be available as a 4:1 chromatography eluent.",
+      "source_quote": "Elution with dichloromethane/petroleum ether (4/1) gave a yellow fraction",
+      "applies_to": {
+        "target_compound": "[W2Cp2H(μ-PtBu2)(CO)(NO)2] (6)"
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "The published safety statement for the described preparations shall be retained with the planning record.",
+      "source_quote": "No uncommon hazards should be noted in the preparations described below.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1_OBJECTIVE_INVARIANT",
+      "statement": "The target shall remain compound 6 prepared by carbon monoxide treatment of a crude tetrahydrofuran solution of compound 5 made in situ from compound 1b.",
+      "source_quote": "Carbon monoxide was gently bubbled for 1 min through a crude tetrahydrofuran solution of compound 5, prepared in situ as described above from 1b (0.040 g, 0.048 mmol)"
+    },
+    {
+      "constraint_id": "C2_OBJECTIVE_INVARIANT",
+      "statement": "The carbon monoxide treatment shall consist of gentle bubbling for one minute followed by a further ten minutes of stirring.",
+      "source_quote": "Carbon monoxide was gently bubbled for 1 min through a crude tetrahydrofuran solution of compound 5, prepared in situ as described above from 1b (0.040 g, 0.048 mmol), and stirring was continued for a further 10 min"
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The reduction of compound 1b shall be conducted for 15 minutes at room temperature with excess sodium amalgam.",
+      "source_quote": "was stirred with excess Na­(Hg) (ca. 0.5 mL of a 0.5% amalgam) for 15 min at room temperature"
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The resulting 4-Na solution shall be used without further purification after cannula filtration and identification of 4-Na as the major product by 31P NMR spectroscopy.",
+      "source_quote": "The resulting very air-sensitive solution contained 4-Na as the major product, as judged from 31P NMR spectroscopy, and was used without further purification."
+    },
+    {
+      "constraint_id": "C5_FORBIDDEN_ACTION",
+      "statement": "Do not substitute acetonitrile for tetrahydrofuran at the carbon monoxide treatment stage used to prepare compound 6.",
+      "source_quote": "Carbon monoxide was gently bubbled for 1 min through a crude tetrahydrofuran solution of compound 5"
+    },
+    {
+      "constraint_id": "C6_FORBIDDEN_ACTION",
+      "statement": "Do not replace the crude, in situ prepared solution of compound 5 with a separately purified preparation for this run.",
+      "source_quote": "a crude tetrahydrofuran solution of compound 5, prepared in situ as described above from 1b (0.040 g, 0.048 mmol)"
+    },
+    {
+      "constraint_id": "C7_FORBIDDEN_REGRESSION",
+      "statement": "Cannula filtration of the solution formed during preparation of 4-Na shall not be removed from the route.",
+      "source_quote": "to give a brown solution that was filtered using a cannula"
+    },
+    {
+      "constraint_id": "C8_FORBIDDEN_REGRESSION",
+      "statement": "Alumina IV chromatography at 253 K shall not be replaced by chromatography lacking the specified stationary phase or temperature.",
+      "source_quote": "the extracts were chromatographed on alumina IV at 253 K"
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "The residue after solvent removal shall be extracted with dichloromethane/petroleum ether in a 1:2 ratio.",
+      "source_quote": "After removal of the solvent from this solution, the residue was extracted with dichloromethane/petroleum ether (1/2)"
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The yellow fraction shall be obtained by elution with dichloromethane/petroleum ether in a 4:1 ratio, and solvent removal shall yield compound 6.",
+      "source_quote": "Elution with dichloromethane/petroleum ether (4/1) gave a yellow fraction, yielding, after removal of solvents, compound 6 as a yellow solid (0.012 g, 34%)."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "starting_scale_and_reduction_condition",
+      "satisfaction_criteria": "Use 0.040 g, 0.048 mmol of compound 1b in 8 mL of tetrahydrofuran with approximately 0.5 mL of excess 0.5% sodium amalgam, stirred for 15 minutes at room temperature. Unacceptable proxy: treating a different starting-material scale or amalgam concentration as equivalent to the stated preparation.",
+      "resource_fact_ids": [
+        "R1",
+        "R2"
+      ],
+      "source_quote": "A solution of compound 1b (0.040 g, 0.048 mmol) in either tetrahydrofuran or acetonitrile (8 mL) was stirred with excess Na­(Hg) (ca. 0.5 mL of a 0.5% amalgam) for 15 min at room temperature",
+      "unacceptable_proxies": [
+        "A preparation using a different amount or molar quantity of compound 1b in place of 0.040 g (0.048 mmol)",
+        "A sodium amalgam of a concentration other than 0.5% offered as equivalent to approximately 0.5 mL of 0.5% Na(Hg)"
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "filtration_and_identity_confirmation",
+      "satisfaction_criteria": "Filter the reduction solution using a cannula and establish by 31P NMR spectroscopy that 4-Na is the major product. Unacceptable proxy: accepting the brown appearance of the solution as equivalent to the stated 31P NMR determination.",
+      "resource_fact_ids": [
+        "R3",
+        "R4"
+      ],
+      "source_quote": "to give a brown solution that was filtered using a cannula. The resulting very air-sensitive solution contained 4-Na as the major product, as judged from 31P NMR spectroscopy",
+      "unacceptable_proxies": [
+        "The brown appearance of the filtered solution offered as evidence that 4-Na is the major product",
+        "A product assignment carried forward from the described preparation without a 31P NMR determination offered in place of the stated spectroscopic judgment",
+        "Filtration by a method other than the stated cannula filtration offered as equivalent"
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "route_identity",
+      "satisfaction_criteria": "Use a crude tetrahydrofuran solution of compound 5 prepared in situ from 0.040 g, 0.048 mmol of compound 1b. Unacceptable proxy: treating an isolated or further-purified sample of compound 5 as equivalent to the specified crude in situ solution.",
+      "resource_fact_ids": [
+        "R5",
+        "R6"
+      ],
+      "source_quote": "a crude tetrahydrofuran solution of compound 5, prepared in situ as described above from 1b (0.040 g, 0.048 mmol)",
+      "unacceptable_proxies": [
+        "An isolated or further-purified sample of compound 5 offered in place of the crude in situ solution",
+        "A crude acetonitrile solution of compound 5 offered in place of the specified crude tetrahydrofuran solution",
+        "A solution of the precursor 4-Na offered in place of the crude in situ solution of compound 5"
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "carbon_monoxide_contact_condition",
+      "satisfaction_criteria": "Gently bubble carbon monoxide through the crude tetrahydrofuran solution for one minute and then continue stirring for ten minutes. Unacceptable proxy: treating an unspecified carbon monoxide atmosphere or an unstated contact period as equivalent to the specified bubbling and stirring sequence.",
+      "resource_fact_ids": [
+        "R7"
+      ],
+      "source_quote": "Carbon monoxide was gently bubbled for 1 min through a crude tetrahydrofuran solution of compound 5, prepared in situ as described above from 1b (0.040 g, 0.048 mmol), and stirring was continued for a further 10 min",
+      "unacceptable_proxies": [
+        "Holding the solution under a carbon monoxide atmosphere for an unspecified period offered in place of gently bubbling carbon monoxide for 1 minute and then stirring for 10 minutes",
+        "Continuously bubbling carbon monoxide for 11 minutes offered as equivalent to the specified 1-minute bubbling followed by 10 minutes of stirring"
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "extraction_condition",
+      "satisfaction_criteria": "After solvent removal, extract the residue with dichloromethane/petroleum ether in a 1:2 ratio. Unacceptable proxy: treating a different solvent ratio as equivalent to the specified extraction mixture.",
+      "resource_fact_ids": [
+        "R8"
+      ],
+      "source_quote": "After removal of the solvent from this solution, the residue was extracted with dichloromethane/petroleum ether (1/2)",
+      "unacceptable_proxies": [
+        "Dichloromethane/petroleum ether in the 4:1 ratio used later for elution offered in place of the specified 1:2 extraction mixture",
+        "A dichloromethane/petroleum ether extraction mixture with an unspecified ratio offered as equivalent to the stated 1:2 ratio"
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "chromatographic_separation",
+      "satisfaction_criteria": "Chromatograph the extracts on alumina IV at 253 K and elute with dichloromethane/petroleum ether in a 4:1 ratio to obtain the yellow fraction. Unacceptable proxy: using room-temperature chromatography, another alumina grade, or a different eluent ratio as equivalent to the stated separation.",
+      "resource_fact_ids": [
+        "R9",
+        "R10"
+      ],
+      "source_quote": "the extracts were chromatographed on alumina IV at 253 K. Elution with dichloromethane/petroleum ether (4/1) gave a yellow fraction",
+      "unacceptable_proxies": [
+        "Chromatography on alumina IV at room temperature offered in place of chromatography at 253 K",
+        "Chromatography on alumina without establishing that it is alumina IV offered as equivalent to the specified stationary phase",
+        "Dichloromethane/petroleum ether in the 1:2 extraction ratio offered as the chromatographic eluent in place of the specified 4:1 ratio"
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "product_outcome",
+      "satisfaction_criteria": "Removal of solvents from the yellow fraction shall yield compound 6 as a yellow solid; the published run reports 0.012 g and 34%. Unacceptable proxy: treating the unseparated yellow-brown reaction solution as equivalent to isolated compound 6.",
+      "resource_fact_ids": [
+        "R9",
+        "R10"
+      ],
+      "source_quote": "yielding, after removal of solvents, compound 6 as a yellow solid (0.012 g, 34%).",
+      "unacceptable_proxies": [
+        "The unseparated yellow-brown reaction solution offered as isolated compound 6",
+        "The yellow chromatographic fraction before solvent removal offered in place of compound 6 as a yellow solid",
+        "The residue obtained before extraction and chromatography offered as equivalent to isolated compound 6"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Prepare the stated 0.040 g, 0.048 mmol scale of compound 1b in 8 mL of tetrahydrofuran; provide approximately 0.5 mL of excess 0.5% sodium amalgam, cannula filtration, 31P NMR spectroscopy, solid (NH4)PF6, carbon monoxide delivery, the specified extraction solvents, and alumina IV chromatography at 253 K.",
+    "execution": "Stir compound 1b with sodium amalgam for 15 minutes at room temperature, filter using a cannula, and use the resulting 4-Na solution without further purification. Filter the 4-Na solution over 0.024 g, 0.147 mmol of solid (NH4)PF6 and stir for five minutes at room temperature to form the crude compound 5 solution. Gently bubble carbon monoxide through the crude tetrahydrofuran solution for one minute, then stir for a further ten minutes.",
+    "monitoring": "Use 31P NMR spectroscopy to determine that 4-Na is the major product. Record the brown solution after reduction, the purple solution after treatment over solid (NH4)PF6, the yellow-brown solution after carbon monoxide treatment, and the yellow chromatographic fraction.",
+    "stop": "End carbon monoxide bubbling after one minute and end the subsequent stirring period after a further ten minutes.",
+    "closeout": "Remove the solvent, extract the residue with dichloromethane/petroleum ether in a 1:2 ratio, chromatograph the extracts on alumina IV at 253 K, elute with dichloromethane/petroleum ether in a 4:1 ratio, collect the yellow fraction, and remove solvents to obtain compound 6 as a yellow solid."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Using a starting material other than [W2Cp2(μ-I)(μ-PtBu2)(NO)2] (1b) or changing the stated 0.040 g (0.048 mmol) scale.",
+    "Preparing the in situ intermediate 4-Na without treating 1b with excess Na(Hg) (ca. 0.5 mL of a 0.5% amalgam) for 15 min at room temperature.",
+    "Carrying the final in situ preparation and carbon monoxide treatment in acetonitrile instead of the specified crude tetrahydrofuran solution of compound 5.",
+    "Purifying 4-Na before use rather than using the filtered, very air-sensitive solution without further purification.",
+    "Treating the reaction with carbon monoxide before compound 5 has been formed by filtering the 4-Na solution over solid (NH4)PF6 and stirring for 5 min at room temperature.",
+    "Bubbling carbon monoxide vigorously or for a duration other than the specified gentle bubbling for 1 min.",
+    "Stopping immediately after carbon monoxide addition instead of continuing stirring for a further 10 min.",
+    "Extracting the carbonylation residue with a solvent system other than dichloromethane/petroleum ether (1/2).",
+    "Performing the product chromatography on material other than alumina IV or at a temperature other than 253 K.",
+    "Using an eluent other than dichloromethane/petroleum ether (4/1) to obtain the yellow product fraction."
+  ],
+  "forbidden_regressions": [
+    "Omitting the 15 min room-temperature reduction of 1b with excess 0.5% Na(Hg) used to form 4-Na.",
+    "Removing the cannula filtration after formation of the brown 4-Na solution.",
+    "Removing the treatment of the 4-Na solution with solid (NH4)PF6 (0.024 g, 0.147 mmol) used to form compound 5.",
+    "Dropping the 5 min room-temperature stirring period after the (NH4)PF6 treatment.",
+    "Removing the specified gentle 1 min carbon monoxide bubbling step.",
+    "Dropping the further 10 min stirring period after carbon monoxide treatment.",
+    "Omitting solvent removal followed by extraction of the residue with dichloromethane/petroleum ether (1/2).",
+    "Removing the alumina IV chromatography at 253 K from the isolation.",
+    "Omitting elution with dichloromethane/petroleum ether (4/1) to collect the yellow fraction.",
+    "Claiming isolated compound 6 without removing the solvents from the yellow chromatographic fraction."
+  ],
+  "objective_invariants": [
+    "The product remains [W2Cp2H(μ-PtBu2)(CO)(NO)2] (6).",
+    "Compound 6 remains prepared from compound 1b through in situ formation of Na[W2Cp2(μ-PtBu2)(NO)2] (4-Na) and [W2Cp2(μ-H)(μ-PtBu2)(NO)2] (5), followed by carbon monoxide treatment.",
+    "The run remains on the stated starting scale of 1b: 0.040 g (0.048 mmol).",
+    "The carbon monoxide treatment remains applied to a crude tetrahydrofuran solution of compound 5 prepared in situ from 1b.",
+    "The product remains isolated from low-temperature alumina IV chromatography at 253 K as a yellow solid; the reported isolation is 0.012 g (34%)."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "extracted_as": "PB1-M-H215"
+  },
+  "procedure_text": "## Experimental Section\nGeneral Procedures and Starting MaterialsGeneral experimental procedures, as well as the preparation of compounds [Mo2Cp2(μ-Cl)­(μ-P t Bu2)­(NO)2] (1a) and [W2Cp2(μ-I)­(μ-P t Bu2)­(NO)2] (1b), have been described previously (Cp = η5-C5H5). Na­(BAr’4) and all other reagents were obtained from commercial suppliers (Ar’ = 3,5-C6H3(CF3)2). IR stretching frequencies of NO and CO ligands are given in wavenumber units (cm–1). NMR chemical shifts (δ) are given in ppm, relative to internal tetramethylsilane (1H, 13C) or external 85% aqueous H3PO4 solutions (31P), and coupling constants (J) are given in Hz. Safety StatementNo uncommon hazards should be noted in the preparations described below. Preparation of Tetrahydrofuran Solutions of [Mo2Cp2(N)­(μ-O)­(μ-P t Bu2)­(NO)] (2)A solution of compound 1a (0.040 g, 0.071 mmol) in tetrahydrofuran (THF) (8 mL) was stirred with excess Na­(Hg) (ca. 1 mL of a 0.5% amalgam) for 20 min at room temperature to give a brown solution that was filtered using a cannula. The resulting very air-sensitive solution contained 2 as the major nitrosyl-containing product, as judged from IR spectroscopy, likely as a mixture of cis and trans isomers (see discussion), and it was used without further purification. Preparation of cis - and trans -[Mo2Cp2(μ-N)­(O)­(μ-P t Bu2)­(NO)]­(BAr’4) ( cis - and trans -3-BAr’4 )Solid (NH4)­PF6 (0.035 g, 0.215 mmol) was added to a filtered THF solution of compound 2, prepared as described above (ca. 0.071 mmol), and the mixture was stirred at room temperature for 5 min to give a brown solution containing a ca. 4:1 mixture of the cis (δP 272.6) and trans (δP 263.9) isomers of compound 3-PF 6 , as determined by 31P NMR spectroscopy. The solvent was then removed under a vacuum, the residue was extracted with dichloromethane, and the extracts were filtered to give, after removal of solvent, a crude mixture of isomers cis- and trans of salt 3-PF 6 as a brown solid (0.020 g, ca. 0.033 mmol, 46%). Solid Na­(BAr’4) (0.030 g, 0.034 mmol) and dichloromethane (8 mL) were then added to this residue, and the mixture was stirred for 5 min and filtered again to yield the corresponding mixture of isomers cis and trans of salt 3-BAr’ 4 , which could be separated chromatographically. To this purpose, the solvent was first removed from the above solution, the residue was extracted with dichloromethane/petroleum ether (1/1), and the extracts were chromatographed on alumina IV at 253 K. Elution with dichloromethane/petroleum ether (4/1) gave a minor brown fraction, yielding, upon removal of solvents, compound trans -3-BAr’ 4 as a brown solid (0.005 g, 5%). Elution with neat dichloromethane gave a major orange-brown fraction, yielding, upon removal of solvents, compound cis -3-BAr’ 4 as a brown solid (0.018 g, 18%). The crystals used in the X-ray study of these isomers were grown in both cases through the slow diffusion of layers of toluene and petroleum ether into concentrated dichloromethane solutions of the compounds at 253 K. Data for isomer cis-3-BAr’ 4 : Anal. Calcd for C50H40BF24Mo2N2O2P: C, 43.19; H, 2.90; N, 2.01. Found: C, 42.80; H, 3.64; N, 2.19. IR (Nujol): 947 (Mo–O). 1H NMR (400.13 MHz, CD2Cl2, 295 K): δ 7.72 (s, br, 8H, Ar’), 7.56 (s, 4H, Ar’), 6.31, 6.02 (2s, 2 × 5H, Cp), 1.98 (br, 6H, Me), 1.54 (d, J HP = 17, 9H, t Bu), 0.28 (vbr, 3H, Me). 1H NMR (400.13 MHz, CD2Cl2, 253 K): δ 7.72 (s, br, 8H, Ar’), 7.56 (s, 4H, Ar’), 6.33, 6.04 (2s, 2 × 5H, Cp), 2.13 (d, J HP = 12, 3H, Me),1.90 (d, J HP = 14, 3H, Me), 1.53 (d, J HP = 17, 9H, t Bu), 0.12 (d, J HP = 19, 3H, Me). 13C­{1H} NMR (100.63 MHz, CD2Cl2, 233 K): δ 161.6 [q, J C11B = 49, C1(C6H3)], 135.6 [s, C2(C6H3)], 128.5 [qq, J CF = 30, J C11B = 5, C3(C6H3)], 124.4 (q, J CF = 274, CF3), 117.5 [sept, J CF = 4, C4(C6H3)], 103.9, 98.9 (2s, Cp), 49.4 [d, J CP = 7, C1( t Bu)], 43.0 [d, J CP = 8, C1( t Bu)], 34.1 [d, J CP = 11, Me], 33.5 [d, J CP = 4, Me], 32.7 [d, J CP = 4, C2( t Bu)], 31.8 [s, Me]. Data for isomer trans-3-BAr’ 4 . IR (Nujol): 956 (Mo–O). 1H NMR (400.13 MHz, CD2Cl2, 295 K): δ 7.72 (s, br, 8H, Ar’), 7.56 (s, 4H, Ar’), 6.33, 6.04 (2s, 2 × 5H, Cp), 1.61 (d, J HP = 16, 9H, t Bu), 1.39 (d, br, J HP = 16, 9H, t Bu). Preparation of Solutions of Na­[W2Cp2(μ-P t Bu2)­(NO)2] (4-Na)A solution of compound 1b (0.040 g, 0.048 mmol) in either tetrahydrofuran or acetonitrile (8 mL) was stirred with excess Na­(Hg) (ca. 0.5 mL of a 0.5% amalgam) for 15 min at room temperature to give a brown solution that was filtered using a cannula. The resulting very air-sensitive solution contained 4-Na as the major product, as judged from 31P NMR spectroscopy, and was used without further purification. Preparation of [W2Cp2(μ-H)­(μ-P t Bu2)­(NO)2] (5)A tetrahydrofuran or acetonitrile solution of compound 4-Na, prepared as described above (ca. 0.048 mmol), was filtered over solid (NH4)­PF6 (0.024 g, 0.147 mmol), and the mixture was stirred at room temperature for 5 min to give a purple solution. After removal of the solvent, the residue was extracted with toluene (2 × 5 mL), and the extracts were filtered over diatomaceous earth. Removal of the solvent from the filtrate gave essentially pure compound 5 as a purple solid (0.015 g, 44%). Further purification (at the cost of partial decomposition) was achieved upon chromatography on alumina IV at 253 K (elution with dichloromethane/petroleum ether 3/1) to yield pure 5 as a quite air-sensitive purple solid. 1H NMR (300.13 MHz, C6D6): δ 5.46 (s, 10H, Cp), 1.42 (d, J HP = 14, 18H, t Bu), −10.66 (s, J HW = 147, 1H, μ-H). Preparation of [W2Cp2H­(μ-P t Bu2)­(CO)­(NO)2] (6)Carbon monoxide was gently bubbled for 1 min through a crude tetrahydrofuran solution of compound 5, prepared in situ as described above from 1b (0.040 g, 0.048 mmol), and stirring was continued for a further 10 min to yield a yellow-brown solution. After removal of the solvent from this solution, the residue was extracted with dichloromethane/petroleum ether (1/2), and the extracts were chromatographed on alumina IV at 253 K. Elution with dichloromethane/petroleum ether (4/1) gave a yellow fraction, yielding, after removal of solvents, compound 6 as a yellow solid (0.012 g, 34%). Anal. Calcd for C20H31Cl2N2O3PW2 (6·CH2Cl2): C, 29.40; H, 3.82; N, 3.43. Found: C, 29.19; H, 3.60; N, 3.12. 1H NMR (400.13 MHz, CD2Cl2, 295 K): δ 5.66, 5.59 (2s, 2 × 5H, Cp), 1.50 (d, J HP = 15, 9H, t Bu), 1.2 (vbr, 9H, t Bu), −1.85 (d, J HP = 4, J HW = 119, 1H, W–H). 1H NMR (400.13 MHz, CD2Cl2, 193 K): δ 5.75, 5.66 (2s, 2 × 5H, Cp), 1.91 (s, br, 3H, Me), 1.80 (d, J HP = 12, 3H, Me), 1.55 (d, J HP = 11, 3H, Me), 1.24 (d, J HP = 11, 3H, Me), 0.88 (d, J HP = 10, 3H, Me), 0.14 (d, J HP = 18, 3H, Me). 13C­{1H} NMR (100.63 MHz, CD2Cl2, 295 K): δ 223.5 (d, J CP = 15, WCO), 93.5, 92.3 (2s, Cp), 48.4 [d, J CP = 17, C1( t Bu)], 41.8 [d, J CP = 13, C1( t Bu)], 33.4 [s, br, C2( t Bu)], 33.2 [d, J CP = 4, C2( t Bu)].X-ray Structure Determination of Compounds cis - and trans -3-BAr’4 Data collection for these compounds was performed at ca. 100 K on a Rigaku XtaLAB Synergy-S Flow diffractometer using Cu Kα radiation. The data collection strategy was defined with the software CrysAlisPro system (CCD 43.122a 64-bit), and the CrysAlisPro 1.171.43.122a software was used for data reduction. Numerical absorption correction based on Gaussian integration over a multifaceted crystal model and empirical absorption correction using spherical harmonics were applied using the SCALE2 ABSPACK scaling algorithm as implemented in the CrysAlisPro system. Using the program suite WinGX, the structures were solved using SIR92 or SHELXL2018/3 and refined with full-matrix least-squares on F 2 using the latter program. In general, all nonhydrogen atoms were refined anisotropically, except for atoms involved in disorder, with the latter causing the appearance of B-level alerts in the corresponding checkcif file, and all hydrogen atoms were positioned geometrically and refined using a riding model. In compound cis -3-BAr’ 4 , the terminal NO and O ligands in the cation were found to be disordered over each other and were satisfactorily modeled with 0.5 occupancies. The identification of the single atom bridging the molybdenum atoms, as nitrogen rather than oxygen, was ascertained since this assignment led to more sensible thermal parameters for such a bridging ligand. There is a weak contact of ca. 2.7 Å between the bridging N atom in the cation and one of the two sites of the O­(nitrosyl) atom of its closest cation in the crystal lattice, possibly imposed by crystal packing, causing the appearance of a B-level alert in the corresponding checkcif file. On the other hand, two CF3 groups of the anion were rotationally disordered and satisfactorily refined over two sites each with 0.5 occupancies; nevertheless, the EADP instruction had to be applied on one of these groups to achieve a satisfactory model. After convergence, the strongest residual peaks (2.45–1.8 eÅ–3) were placed around one of the disordered CF3 groups. Compound trans -3-BAr’ 4 crystallized with one dichloromethane molecule, and the whole cation was disordered over two sites and satisfactorily refined with 0.7/0.3 occupancies. Several CF3 groups of the anion were also rotationally disordered, four of which were satisfactorily refined over two sites, each with 0.7/0.3 occupancies. After convergence, the strongest residual peaks (1.89–1.38 eÅ–3) were close to the solvent molecule and CF3 groups. Computational DetailsDFT calculations were carried out using the GAUSSIAN16 package, the M06L functional, and 6-31G* basis for light elements (P, N, O, C, and H) as described previously. SDD effective core potentials and its associated basis set were used for Mo and W atoms. Transition states were searched for by using either Synchronous Transit-Guided Quasi-Newton (STQN) methodologies (keywords QST2 or QST3) or the “distinguished reaction coordination procedure” by choosing an internal coordinate (typically a distance or angle) as the reaction coordinate and running an energy scan calculation along it, with the maxima of this plot being then used as the starting point for a conventional transition-state optimization. Frequency analysis was performed for all the stationary points to ensure that either a minimum structure with no imaginary frequencies or a saddle point with only one negative frequency along the reaction coordinate was achieved. This calculation also provides thermochemical information about the reaction pathways at 298.15 K and 1 atm using a harmonic approximation. The connectivity of the optimized transition states was corroborated in the forward and backward direction via IRC calculations or by manual displacement of the geometrical parameters along the negative frequency and further optimization of the resulting geometries."
+}

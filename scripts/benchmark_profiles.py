@@ -111,7 +111,7 @@ _HETERO_EXPERTS: dict[str, str] = {
 }
 
 
-ROUTER_TRIGGERS = ("disagree", "any_approve")
+ROUTER_TRIGGERS = ("disagree", "any_approve", "all_escalate")
 
 
 def escalates(trigger: str, decisions: Sequence[str | None]) -> bool:
@@ -134,6 +134,12 @@ def escalates(trigger: str, decisions: Sequence[str | None]) -> bool:
         return any(d == "approve" for d in answered)
     if trigger == "disagree":
         return len(set(answered)) > 1
+    if trigger == "all_escalate":
+        # Spend the committee only where every cheap reviewer has already said
+        # it cannot decide. `all()` is True on an empty list, so a sample where
+        # every stage failed would escalate as though the arms had agreed --
+        # the same class of mistake the None filter above exists to prevent.
+        return bool(answered) and all(d == "escalate" for d in answered)
     raise ValueError(f"unknown router_trigger {trigger!r}")
 
 
@@ -279,6 +285,22 @@ PROFILES: dict[str, BenchmarkProfile] = {
             "Approving is the decision that costs something when it is wrong, "
             "so this spends the committee exactly there and lets S-Sol answer "
             "the rest."
+        ),
+    ),
+    "R-AllEscalate": BenchmarkProfile(
+        name="R-AllEscalate",
+        system="router",
+        router_stages=("S-Terra", "S-Luna", "S-Sol", "M-Homo-Sol"),
+        router_trigger="all_escalate",
+        description=(
+            "The opposite trigger to R-Approve: spend the committee only where "
+            "every cheap reviewer has already said it cannot decide. It exists "
+            "because the trigger that wins is a property of the cohort. On the "
+            "frozen cohort this rule is last of eight; on the human cohort a "
+            "leave-one-family-out search picks it in 11 folds out of 11. Both "
+            "previous live routers used the approve family, so this is also the "
+            "first test of whether composing from measured arms extrapolates to "
+            "a trigger the composition was never checked against."
         ),
     ),
     "M-Homo-Luna": BenchmarkProfile(

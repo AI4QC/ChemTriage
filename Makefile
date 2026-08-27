@@ -1,4 +1,4 @@
-.PHONY: paper check-refs help setup pull-models start stop logs test clean supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
+.PHONY: paper check-refs check-numbers help setup pull-models start stop logs test clean supplier-health supplier-name-hints supplier-tool-example supplier-refresh-stale supplier-refresh-dry-run
 
 # ─── ChemTriage 高校实验室部署 Makefile ─────────────────────
 
@@ -93,17 +93,24 @@ paper: ## 从 results/ 重算论文的每一张表、每一张图和每一个区
 	$(PY) scripts/results_tables.py
 	$(PY) scripts/protocol_report.py
 	$(PY) scripts/error_profile.py
-	$(PY) scripts/method_frontier.py
+	$(PY) scripts/method_frontier.py --group frozen
+	$(PY) scripts/method_frontier.py --group human
 	@echo "== 区间（10000 次整群自助，约一分钟）=="
-	$(PY) scripts/uncertainty.py
+	$(PY) scripts/uncertainty.py --role held-out
+	$(PY) scripts/uncertainty.py --role human --out tables/uncertainty_human.json
 	@echo "== 图 =="
 	$(PY) scripts/paper_figures.py --lang en --out figures
 	$(PY) scripts/paper_figures.py --lang zh --out figures/zh
 	@echo "== 可发布的逐运行表 =="
 	$(PY) scripts/export_public_results.py
+	@echo "== 核对论文里的数和重算出来的一致 =="
+	$(PY) scripts/check_paper_numbers.py
 	@echo "== 编译 =="
 	cd paper && latexmk -pdf -interaction=nonstopmode main.tex >/dev/null
 	@echo "paper/main.pdf"
+
+check-numbers: ## 核对论文里写的数和 tables/ 里重算出来的一致
+	$(PY) scripts/check_paper_numbers.py
 
 check-refs: ## 核对每条引用在 arXiv 上确实存在，且题目和作者没写错
 	$(PY) scripts/verify_references.py

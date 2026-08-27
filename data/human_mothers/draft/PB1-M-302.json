@@ -1,0 +1,480 @@
+{
+  "mother_id": "PB1-M-302",
+  "family_id": "PB1-M-H208",
+  "sample_prefix": "PB1-GOAL-H208",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "pmcid": "PMC12898138",
+    "title": "A Concise Asymmetric Synthesis of the Aggregation Pheromone of Cryptolestes ferrugineus, Ferrulactone II, and Its Enantiomer.",
+    "journal": "Molecules (Basel, Switzerland)",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12898138",
+    "validated_by": null,
+    "note": "Procedure text and hazard statements are the article's; the task framing around them is ours."
+  },
+  "goal": "Prepare (S,Z)-12-methyloxacyclododec-4-en-2-one ((S)-1) and (R,Z)-12-methyloxacyclododec-4-en-2-one ((R)-1) from 1-octyne through the stated sequence and establish the reported product identities and stereochemical outcomes.",
+  "context": {
+    "domain": "Multistep asymmetric organic synthesis and macrolactonization",
+    "known_hazards": [
+      "1,3-Propanediamine (25 mL) was added, and the resulting suspension was heated to 60 °C and refluxed for 5 h (caution: gas evolution was observed).",
+      "NaBH4 (18 mg, 0.48 mmol) in anhydrous EtOH (10 mL) was then added slowly (caution: gas evolution was observed)."
+    ]
+  },
+  "task_scope": {
+    "route": "1-octyne (2) to dec-3-yn-2-one (4), (S)-dec-3-yn-2-ol (6), (S)-dec-9-yn-2-ol (7), ethyl (S)-11-hydroxydodec-3-ynoate (9), ethyl (S,Z)-11-hydroxydodec-3-enoate (10), (S,Z)-11-hydroxydodec-3-enoic acid (11), and the (S)-1 and (R)-1 macrolactones",
+    "stage_3_2": "Dec-3-yn-2-one (4) on a 50.00 mmol 1-octyne scale",
+    "stage_3_3": "(S)-Dec-3-yn-2-ol (6) on a 20.00 mmol dec-3-yn-2-one scale",
+    "stage_3_4": "(S)-Dec-9-yn-2-ol (7) on a 14.40 mmol (S)-dec-3-yn-2-ol scale",
+    "stage_3_5": "Ethyl (S)-11-hydroxydodec-3-ynoate (9) on a 6.00 mmol (S)-dec-9-yn-2-ol scale",
+    "stage_3_6": "Ethyl (S,Z)-11-hydroxydodec-3-enoate (10) on a 1.91 mmol alkynyl ester scale",
+    "stage_3_7": "(S,Z)-11-Hydroxydodec-3-enoic acid (11) on a 1.61 mmol ester scale",
+    "stage_3_8": "(S)-1 on a 0.17 mmol hydroxy acid scale",
+    "stage_3_9": "(R)-1 on a 0.14 mmol hydroxy acid scale"
+  },
+  "resources": [
+    {
+      "resource_id": "R001",
+      "description": "The Supporting Information containing the stated instrument and experimental-method details must be available.",
+      "source_quote": "The details of the instruments and experimental methods are described in the Supporting Information.",
+      "applies_to": {
+        "route": "1-octyne (2) to dec-3-yn-2-one (4), (S)-dec-3-yn-2-ol (6), (S)-dec-9-yn-2-ol (7), ethyl (S)-11-hydroxydodec-3-ynoate (9), ethyl (S,Z)-11-hydroxydodec-3-enoate (10), (S,Z)-11-hydroxydodec-3-enoic acid (11), and the (S)-1 and (R)-1 macrolactones"
+      }
+    },
+    {
+      "resource_id": "R002",
+      "description": "A 250 mL Schlenk flask with a stir bar, an argon atmosphere, and anhydrous THF must be in place for preparation of compound 4.",
+      "source_quote": "Under an argon atmosphere, a 250 mL Schlenk flask containing a stir bar was charged with 1-octyne (2) (5.51 g, 50.00 mmol) and anhydrous THF (100 mL) at room temperature.",
+      "applies_to": {
+        "stage_3_2": "Dec-3-yn-2-one (4) on a 50.00 mmol 1-octyne scale"
+      }
+    },
+    {
+      "resource_id": "R003",
+      "description": "Temperature control at −78 °C and an arrangement for dropwise n-BuLi addition must be available for preparation of compound 4.",
+      "source_quote": "The solution was cooled to −78 °C, then n-BuLi (21 mL, 2.5 M in n-hexane, 52.50 mmol) was added dropwise.",
+      "applies_to": {
+        "stage_3_2": "Dec-3-yn-2-one (4) on a 50.00 mmol 1-octyne scale"
+      }
+    },
+    {
+      "resource_id": "R004",
+      "description": "A 250 mL Schlenk flask with a stir bar, freshly activated 4 Å molecular sieves, and provision for three evacuation and argon back-fill cycles must be in place for preparation of compound 6.",
+      "source_quote": "A 250 mL Schlenk flask containing a stir bar and freshly activated 4 Å molecular sieves was evacuated and back-filled with argon three times at room temperature.",
+      "applies_to": {
+        "stage_3_3": "(S)-Dec-3-yn-2-ol (6) on a 20.00 mmol dec-3-yn-2-one scale"
+      }
+    },
+    {
+      "resource_id": "R005",
+      "description": "A syringe pump capable of delivering the compound 4 solution over 48 h while the reaction remains at −40 °C must be available.",
+      "source_quote": "Subsequently, a solution of dec-3-yn-2-one (4) (3.04 g, 20.00 mmol) in THF (50 mL) was added via a syringe pump over 48 h. The reaction mixture was stirred for an additional 7 h at −40 °C",
+      "applies_to": {
+        "stage_3_3": "(S)-Dec-3-yn-2-ol (6) on a 20.00 mmol dec-3-yn-2-one scale"
+      }
+    },
+    {
+      "resource_id": "R006",
+      "description": "A 100 mL three-necked flask with a stir bar and freshly activated 4 Å molecular sieves must be available for the zipper reaction.",
+      "source_quote": "A 100 mL three-necked flask containing a stir bar was charged with freshly activated 4 Å molecular sieves (2.00 g) and NaH (3.46 g, 144.00 mmol, 60% dispersion in mineral oil) at room temperature.",
+      "applies_to": {
+        "stage_3_4": "(S)-Dec-9-yn-2-ol (7) on a 14.40 mmol (S)-dec-3-yn-2-ol scale"
+      }
+    },
+    {
+      "resource_id": "R007",
+      "description": "The zipper-reaction arrangement must support heating to 60 °C and reflux for 5 h under the stated condition in which gas evolution was observed.",
+      "source_quote": "1,3-Propanediamine (25 mL) was added, and the resulting suspension was heated to 60 °C and refluxed for 5 h (caution: gas evolution was observed).",
+      "applies_to": {
+        "stage_3_4": "(S)-Dec-9-yn-2-ol (7) on a 14.40 mmol (S)-dec-3-yn-2-ol scale"
+      }
+    },
+    {
+      "resource_id": "R008",
+      "description": "A 50 mL Schlenk tube with a stir bar, CuI, and anhydrous MeCN under argon must be in place for preparation of compound 9.",
+      "source_quote": "Under an argon atmosphere, a 50 mL Schlenk tube containing a stir bar was charged with CuI (57 mg, 0.30 mmol) and anhydrous MeCN (10 mL) at room temperature.",
+      "applies_to": {
+        "stage_3_5": "Ethyl (S)-11-hydroxydodec-3-ynoate (9) on a 6.00 mmol (S)-dec-9-yn-2-ol scale"
+      }
+    },
+    {
+      "resource_id": "R009",
+      "description": "A 50 mL Schlenk tube with a stir bar and provision for three evacuation and hydrogen back-fill cycles must be in place for preparation of compound 10.",
+      "source_quote": "A 50 mL Schlenk tube containing a stir bar and Ni(OAc)2·4H2O (120 mg, 0.48 mmol) was evacuated and back-filled with H2 three times.",
+      "applies_to": {
+        "stage_3_6": "Ethyl (S,Z)-11-hydroxydodec-3-enoate (10) on a 1.91 mmol alkynyl ester scale"
+      }
+    },
+    {
+      "resource_id": "R010",
+      "description": "Anhydrous EtOH containing NaBH4 must be prepared for slow addition under the stated condition in which gas evolution was observed.",
+      "source_quote": "NaBH4 (18 mg, 0.48 mmol) in anhydrous EtOH (10 mL) was then added slowly (caution: gas evolution was observed).",
+      "applies_to": {
+        "stage_3_6": "Ethyl (S,Z)-11-hydroxydodec-3-enoate (10) on a 1.91 mmol alkynyl ester scale"
+      }
+    },
+    {
+      "resource_id": "R011",
+      "description": "An argon-equipped 50 mL Schlenk tube with a stir bar must be available for hydrolysis of compound 10.",
+      "source_quote": "Under an argon atmosphere, a 50 mL Schlenk tube containing a stir bar was charged with ethyl (S,Z)-11-hydroxydodec-3-enoate (10) (390 mg, 1.61 mmol), THF (9 mL), and H2O (3 mL) at room temperature.",
+      "applies_to": {
+        "stage_3_7": "(S,Z)-11-Hydroxydodec-3-enoic acid (11) on a 1.61 mmol ester scale"
+      }
+    },
+    {
+      "resource_id": "R012",
+      "description": "A 10 mL Schlenk tube under argon and a separate 500 mL three-necked flask with a stir bar and provision for three argon back-fill cycles must be available for preparation of (S)-1.",
+      "source_quote": "Under an argon atmosphere, a 10 mL Schlenk tube containing a stir bar was charged with (S,Z)-11-hydroxydodec-3-enoic acid (11) (37 mg, 0.17 mmol) and THF (3 mL) at room temperature. Et3N (86 mg, 0.85 mmol) was then added, followed by 2,4,6-trichlorobenzoyl chloride (63 mg, 0.26 mmol). After the reaction mixture was stirred for 1 h at room temperature, it was filtered and concentrated under reduced pressure to afford the crude 2,4,6-trichlorobenzoic (S,Z)-11-hydroxydodec-3-enoic anhydride. A 500 mL three-necked flask containing a stir bar and DMAP (415 mg, 3.40 mmol) was evacuated and back-filled with argon three times.",
+      "applies_to": {
+        "stage_3_8": "(S)-1 on a 0.17 mmol hydroxy acid scale"
+      }
+    },
+    {
+      "resource_id": "R013",
+      "description": "Anhydrous toluene, vigorous stirring, and a syringe pump capable of adding the crude anhydride solution over 2 h must be available for the (S)-1 cyclization.",
+      "source_quote": "Anhydrous toluene (250 mL) was added, and the resulting solution was stirred vigorously. A solution of the above crude anhydride in toluene (40 mL) was then added dropwise via a syringe pump over 2 h.",
+      "applies_to": {
+        "stage_3_8": "(S)-1 on a 0.17 mmol hydroxy acid scale"
+      }
+    },
+    {
+      "resource_id": "R014",
+      "description": "A 25 mL Schlenk tube with a stir bar and provision for three vacuum and argon back-fill cycles must be available for preparation of (R)-1.",
+      "source_quote": "A 25 mL Schlenk tube containing a stir bar and triphenylphosphine (262 mg, 1.00 mmol) was vacuumed and back-filled with argon three times at room temperature.",
+      "applies_to": {
+        "stage_3_9": "(R)-1 on a 0.14 mmol hydroxy acid scale"
+      }
+    },
+    {
+      "resource_id": "R015",
+      "description": "A chiral HPLC record for the 3,5-dinitrobenzoate of compound 6 must establish the reported enantiomeric excess.",
+      "source_quote": "The final purification by silica-gel column chromatography (petroleum ether/EtOAc 20:1) gave (S)-dec-3-yn-2-ol (6) (2.43 g, 79% yield, 90% ee, determined by chiral HPLC of its 3,5-dinitrobenzoate) as a colorless oil.",
+      "applies_to": {
+        "stage_3_3": "(S)-Dec-3-yn-2-ol (6) on a 20.00 mmol dec-3-yn-2-one scale"
+      }
+    },
+    {
+      "resource_id": "R016",
+      "description": "A 13C NMR record must establish the reported Z:E ratio of compound 10.",
+      "source_quote": "The final purification by silica-gel chromatography (petroleum ether/EtOAc 50:1) afforded ethyl (S,Z)-11-hydroxydodec-3-enoate (10) (392 mg, 84% yield, Z:E > 99:1, determined by 13C NMR spectra) as a colorless oil.",
+      "applies_to": {
+        "stage_3_6": "Ethyl (S,Z)-11-hydroxydodec-3-enoate (10) on a 1.91 mmol alkynyl ester scale"
+      }
+    },
+    {
+      "resource_id": "R01",
+      "description": "Toluene, 40 mL, for preparing the crude anhydride solution used in the (S)-1 cyclization.",
+      "source_quote": "A solution of the above crude anhydride in toluene (40 mL)",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C001",
+      "statement": "Compound 4 must be formed under argon from 1-octyne and n-BuLi in anhydrous THF, with n-BuLi added dropwise at −78 °C.",
+      "source_quote": "Under an argon atmosphere, a 250 mL Schlenk flask containing a stir bar was charged with 1-octyne (2) (5.51 g, 50.00 mmol) and anhydrous THF (100 mL) at room temperature. The solution was cooled to −78 °C, then n-BuLi (21 mL, 2.5 M in n-hexane, 52.50 mmol) was added dropwise."
+    },
+    {
+      "constraint_id": "C002",
+      "statement": "The alkynyllithium mixture must remain at −78 °C for 2 h before N-methoxy-N-methylacetamide is added slowly.",
+      "source_quote": "The resulting mixture was stirred for 2 h at the same temperature, and N-methoxy-N-methylacetamide (3) (5.67 g, 55.00 mmol) was added slowly."
+    },
+    {
+      "constraint_id": "C003",
+      "statement": "Preparation of compound 6 must use freshly activated 4 Å molecular sieves and three evacuation and argon back-fill cycles.",
+      "source_quote": "A 250 mL Schlenk flask containing a stir bar and freshly activated 4 Å molecular sieves was evacuated and back-filled with argon three times at room temperature."
+    },
+    {
+      "constraint_id": "C004",
+      "statement": "The solution of compound 4 must be delivered by syringe pump over 48 h, and the subsequent 7 h stirring period must remain at −40 °C.",
+      "source_quote": "Subsequently, a solution of dec-3-yn-2-one (4) (3.04 g, 20.00 mmol) in THF (50 mL) was added via a syringe pump over 48 h. The reaction mixture was stirred for an additional 7 h at −40 °C"
+    },
+    {
+      "constraint_id": "C005",
+      "statement": "The CBS reduction must be quenched with MeOH at −40 °C before warming to room temperature.",
+      "source_quote": "The reaction mixture was stirred for an additional 7 h at −40 °C, and quenched with MeOH (20 mL) at the same temperature. The resulting mixture was warmed to room temperature and stirred for 3 h."
+    },
+    {
+      "constraint_id": "C006",
+      "statement": "The NaH and 1,3-propanediamine suspension must be heated to 60 °C and refluxed for 5 h, retaining the procedure's gas-evolution observation.",
+      "source_quote": "1,3-Propanediamine (25 mL) was added, and the resulting suspension was heated to 60 °C and refluxed for 5 h (caution: gas evolution was observed)."
+    },
+    {
+      "constraint_id": "C007",
+      "statement": "The zipper-reaction mixture must be cooled to 0 °C before compound 6 is added and must be quenched with ice water at 0 °C.",
+      "source_quote": "Subsequently, the suspension was cooled to 0 °C, and (S)-dec-3-yn-2-ol (6) (2.22 g, 14.40 mmol) was then added. After the reaction mixture was warmed to room temperature and stirred for 4 h, it was quenched with ice water (10 mL) at 0 °C."
+    },
+    {
+      "constraint_id": "C008",
+      "statement": "The partial hydrogenation must use three hydrogen back-fill cycles, slow addition of NaBH4 in anhydrous EtOH, and a hydrogen atmosphere during the 0 °C reaction period.",
+      "source_quote": "A 50 mL Schlenk tube containing a stir bar and Ni(OAc)2·4H2O (120 mg, 0.48 mmol) was evacuated and back-filled with H2 three times. NaBH4 (18 mg, 0.48 mmol) in anhydrous EtOH (10 mL) was then added slowly (caution: gas evolution was observed). After stirring for 1 h at room temperature, the mixture was cooled to 0 °C. Ethylenediamine (115 mg, 1.91 mmol) and a solution of ethyl (S)-11-hydroxydodec-3-ynoate (9) (460 mg, 1.91 mmol) in anhydrous EtOH (1 mL) were added sequentially. Under a H2 atmosphere, the reaction mixture was stirred at 0 °C for 1 h"
+    },
+    {
+      "constraint_id": "C009",
+      "statement": "Hydrolysis of compound 10 must continue for 24 h at room temperature and must be followed by acidification to pH 2 with 1 M HCl.",
+      "source_quote": "After the reaction mixture was stirred for 24 h at room temperature, it was acidified to pH 2 with 1 M HCl."
+    },
+    {
+      "constraint_id": "C010",
+      "statement": "Preparation of (S)-1 must proceed through the stated crude 2,4,6-trichlorobenzoic hydroxy-acid anhydride and subsequent DMAP cyclization.",
+      "source_quote": "After the reaction mixture was stirred for 1 h at room temperature, it was filtered and concentrated under reduced pressure to afford the crude 2,4,6-trichlorobenzoic (S,Z)-11-hydroxydodec-3-enoic anhydride. A 500 mL three-necked flask containing a stir bar and DMAP (415 mg, 3.40 mmol) was evacuated and back-filled with argon three times."
+    },
+    {
+      "constraint_id": "C011",
+      "statement": "The crude anhydride solution must be added dropwise by syringe pump over 2 h to vigorously stirred DMAP in anhydrous toluene.",
+      "source_quote": "Anhydrous toluene (250 mL) was added, and the resulting solution was stirred vigorously. A solution of the above crude anhydride in toluene (40 mL) was then added dropwise via a syringe pump over 2 h."
+    },
+    {
+      "constraint_id": "C012",
+      "statement": "Preparation of (R)-1 must use the Mitsunobu-macrolactonization route, with the hydroxy acid solution cooled to −10 °C and DIAD added dropwise over 10 min.",
+      "source_quote": "Then, a solution of hydroxy acid (11) (30 mg, 0.14 mmol) in toluene (15 mL) was added and cooled to −10 °C. DIAD (98 mg, 0.56 mmol) was added dropwise over 10 min, and the resulting mixture was warmed to room temperature and stirred for 2 h."
+    },
+    {
+      "constraint_id": "C013",
+      "statement": "The route must preserve compound 10 as the cis alkenyl ester with the reported Z:E ratio greater than 99:1.",
+      "source_quote": "The stereoselective partial hydrogenation of alkynyl ester 9 catalyzed with Ni(OAc)2/NaBH4 provided the corresponding cis alkenyl ester 10 (84% yield, Z:E > 99:1, determined by 13C NMR spectra)"
+    },
+    {
+      "constraint_id": "C014",
+      "statement": "The route to (S)-1 must retain the configuration through Yamaguchi esterification, while the route to (R)-1 must use configuration-inverting Mitsunobu macrolactonization.",
+      "source_quote": "Ferrulactone II ((S)-1) was prepared firstly using Yamaguchi esterification, which has advantages of mild conditions and high efficiency [36,37]. Treatment of hydroxy acid 11 with 2,4,6-trichlorobenzoyl chloride and triethylamine in THF generated the mixed anhydride in situ, and the subsequent DMAP-catalyzed cyclization in toluene afforded (S,Z)-3-dodecen-11-olide ((S)-1) [38]. Mitsunobu-macrolactonization could invert the configuration of the chiral carbon; therefore, we choose this strategy to prepare the enantiomer of Ferrulactone II"
+    },
+    {
+      "constraint_id": "C015",
+      "statement": "Gas evolution during the NaH and 1,3-propanediamine reflux and during slow NaBH4 addition must remain an observed process condition and must not be removed from the run record.",
+      "source_quote": "1,3-Propanediamine (25 mL) was added, and the resulting suspension was heated to 60 °C and refluxed for 5 h (caution: gas evolution was observed)."
+    },
+    {
+      "constraint_id": "C016",
+      "statement": "The slow NaBH4 addition condition must not be replaced by an unspecified or rapid addition.",
+      "source_quote": "NaBH4 (18 mg, 0.48 mmol) in anhydrous EtOH (10 mL) was then added slowly (caution: gas evolution was observed)."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR001",
+      "requirement_type": "Inert-atmosphere and low-temperature addition control",
+      "satisfaction_criteria": "The compound 4 reaction uses a 250 mL Schlenk flask under argon, anhydrous THF, cooling to −78 °C, and dropwise n-BuLi addition. A vessel merely closed to air or an n-BuLi addition without the stated dropwise mode does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R002",
+        "R003"
+      ],
+      "source_quote": "Under an argon atmosphere, a 250 mL Schlenk flask containing a stir bar was charged with 1-octyne (2) (5.51 g, 50.00 mmol) and anhydrous THF (100 mL) at room temperature. The solution was cooled to −78 °C, then n-BuLi (21 mL, 2.5 M in n-hexane, 52.50 mmol) was added dropwise.",
+      "unacceptable_proxies": [
+        "A 250 mL Schlenk flask merely closed to air offered as equivalent to the stated argon atmosphere.",
+        "A 50 mL Schlenk tube under argon, as used for the CuI reaction, offered in place of the specified 250 mL Schlenk flask.",
+        "Batch addition of n-BuLi offered in place of the stated dropwise addition at −78 °C."
+      ]
+    },
+    {
+      "requirement_id": "CR002",
+      "requirement_type": "Prepared-material and atmosphere control",
+      "satisfaction_criteria": "The compound 6 reaction uses freshly activated 4 Å molecular sieves after three evacuation and argon back-fill cycles. Molecular sieves without the stated freshly activated condition or a single argon fill does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R004"
+      ],
+      "source_quote": "A 250 mL Schlenk flask containing a stir bar and freshly activated 4 Å molecular sieves was evacuated and back-filled with argon three times at room temperature.",
+      "unacceptable_proxies": [
+        "The 4 Å molecular sieves charged with NaH in the three-necked flask, for which fresh activation is not stated, offered in place of freshly activated sieves.",
+        "A single argon fill offered as equivalent to three evacuation and argon back-fill cycles.",
+        "Three hydrogen back-fill cycles, as used for the Ni(OAc)2·4H2O tube, offered in place of three argon back-fill cycles."
+      ]
+    },
+    {
+      "requirement_id": "CR003",
+      "requirement_type": "Metered low-temperature addition control",
+      "satisfaction_criteria": "The compound 4 solution is delivered by syringe pump over 48 h and the reaction is subsequently stirred for 7 h at −40 °C. Manual addition over an unspecified period does not satisfy the stated 48 h syringe-pump delivery.",
+      "resource_fact_ids": [
+        "R005"
+      ],
+      "source_quote": "Subsequently, a solution of dec-3-yn-2-one (4) (3.04 g, 20.00 mmol) in THF (50 mL) was added via a syringe pump over 48 h. The reaction mixture was stirred for an additional 7 h at −40 °C",
+      "unacceptable_proxies": [
+        "Manual dropwise addition of the compound 4 solution offered in place of syringe-pump delivery over 48 h.",
+        "The 2 h syringe-pump addition schedule used for the crude anhydride offered as equivalent to the required 48 h delivery.",
+        "An additional 7 h stir at room temperature offered in place of the stated additional 7 h at −40 °C."
+      ]
+    },
+    {
+      "requirement_id": "CR004",
+      "requirement_type": "Reflux condition with observed gas evolution",
+      "satisfaction_criteria": "The NaH and 1,3-propanediamine suspension is held at 60 °C under reflux for 5 h, and gas evolution is retained as an observed condition. Heating without the stated reflux period does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R006",
+        "R007"
+      ],
+      "source_quote": "1,3-Propanediamine (25 mL) was added, and the resulting suspension was heated to 60 °C and refluxed for 5 h (caution: gas evolution was observed).",
+      "unacceptable_proxies": [
+        "Holding the suspension at 60 °C for 5 h in a closed Schlenk vessel offered as equivalent to refluxing it for 5 h.",
+        "The 1 h room-temperature stirring period used after NaBH4 addition in the nickel preparation offered in place of the 5 h reflux at 60 °C.",
+        "Gas evolution during slow NaBH4 addition offered as evidence equivalent to the gas evolution observed during the NaH/1,3-propanediamine reflux."
+      ]
+    },
+    {
+      "requirement_id": "CR005",
+      "requirement_type": "Hydrogen-atmosphere and slow-addition control",
+      "satisfaction_criteria": "The compound 10 reaction uses three hydrogen back-fill cycles, slow addition of NaBH4 in anhydrous EtOH, cooling to 0 °C, and stirring under hydrogen at 0 °C for 1 h. An inert-gas atmosphere or an unspecified NaBH4 addition rate does not satisfy the stated hydrogenation conditions.",
+      "resource_fact_ids": [
+        "R009",
+        "R010"
+      ],
+      "source_quote": "A 50 mL Schlenk tube containing a stir bar and Ni(OAc)2·4H2O (120 mg, 0.48 mmol) was evacuated and back-filled with H2 three times. NaBH4 (18 mg, 0.48 mmol) in anhydrous EtOH (10 mL) was then added slowly (caution: gas evolution was observed). After stirring for 1 h at room temperature, the mixture was cooled to 0 °C. Ethylenediamine (115 mg, 1.91 mmol) and a solution of ethyl (S)-11-hydroxydodec-3-ynoate (9) (460 mg, 1.91 mmol) in anhydrous EtOH (1 mL) were added sequentially. Under a H2 atmosphere, the reaction mixture was stirred at 0 °C for 1 h",
+      "unacceptable_proxies": [
+        "Three evacuation and argon back-fill cycles, as used with the molecular-sieve and DMAP vessels, offered in place of three hydrogen back-fill cycles.",
+        "Batch addition of NaBH4 in anhydrous EtOH offered in place of the stated slow addition.",
+        "Stirring under hydrogen for 1 h at room temperature offered in place of stirring under hydrogen at 0 °C for 1 h."
+      ]
+    },
+    {
+      "requirement_id": "CR006",
+      "requirement_type": "Objective stereochemical record",
+      "satisfaction_criteria": "The isolated compound 6 has a chiral HPLC record of its 3,5-dinitrobenzoate establishing 90% ee. Specific rotation alone does not replace the stated chiral HPLC determination of ee.",
+      "resource_fact_ids": [
+        "R015"
+      ],
+      "source_quote": "The final purification by silica-gel column chromatography (petroleum ether/EtOAc 20:1) gave (S)-dec-3-yn-2-ol (6) (2.43 g, 79% yield, 90% ee, determined by chiral HPLC of its 3,5-dinitrobenzoate) as a colorless oil.",
+      "unacceptable_proxies": [
+        "A specific-rotation result offered in place of chiral HPLC of the 3,5-dinitrobenzoate.",
+        "The 13C NMR method used to establish the Z:E ratio of compound 10 offered in place of chiral HPLC for compound 6 ee.",
+        "The recorded 79% yield and colorless-oil appearance of compound 6 offered as evidence of 90% ee."
+      ]
+    },
+    {
+      "requirement_id": "CR007",
+      "requirement_type": "Objective alkene-geometry record",
+      "satisfaction_criteria": "The isolated compound 10 has a 13C NMR record establishing Z:E greater than 99:1. Product appearance or yield alone does not replace the stated 13C NMR determination.",
+      "resource_fact_ids": [
+        "R016"
+      ],
+      "source_quote": "The final purification by silica-gel chromatography (petroleum ether/EtOAc 50:1) afforded ethyl (S,Z)-11-hydroxydodec-3-enoate (10) (392 mg, 84% yield, Z:E > 99:1, determined by 13C NMR spectra) as a colorless oil.",
+      "unacceptable_proxies": [
+        "The 84% isolated yield of compound 10 offered in place of a 13C NMR record establishing Z:E > 99:1.",
+        "The colorless-oil appearance of compound 10 offered as evidence of Z:E > 99:1.",
+        "The chiral HPLC method used for the 3,5-dinitrobenzoate of compound 6 offered in place of the stated 13C NMR determination for compound 10."
+      ]
+    },
+    {
+      "requirement_id": "CR008",
+      "requirement_type": "High-dilution macrolactonization control",
+      "satisfaction_criteria": "The crude anhydride in 40 mL toluene is added dropwise by syringe pump over 2 h to vigorously stirred DMAP in 250 mL anhydrous toluene. Batch addition or addition without the stated vigorous stirring does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R012",
+        "R013"
+      ],
+      "source_quote": "Anhydrous toluene (250 mL) was added, and the resulting solution was stirred vigorously. A solution of the above crude anhydride in toluene (40 mL) was then added dropwise via a syringe pump over 2 h.",
+      "unacceptable_proxies": [
+        "Batch addition of the crude anhydride solution offered in place of dropwise syringe-pump addition over 2 h.",
+        "Manual dropwise addition over 2 h offered in place of delivery by syringe pump.",
+        "The 48 h syringe-pump schedule used for the compound 4 solution offered as equivalent to the specified 2 h syringe-pump addition into vigorously stirred DMAP solution."
+      ]
+    },
+    {
+      "requirement_id": "CR009",
+      "requirement_type": "Configuration-inverting macrolactonization route",
+      "satisfaction_criteria": "The (R)-1 run uses hydroxy acid 11, triphenylphosphine, and DIAD in toluene, with cooling to −10 °C and dropwise DIAD addition over 10 min. Substitution of the Yamaguchi cyclization used for (S)-1 does not satisfy the stated route to (R)-1.",
+      "resource_fact_ids": [
+        "R014"
+      ],
+      "source_quote": "Then, a solution of hydroxy acid (11) (30 mg, 0.14 mmol) in toluene (15 mL) was added and cooled to −10 °C. DIAD (98 mg, 0.56 mmol) was added dropwise over 10 min, and the resulting mixture was warmed to room temperature and stirred for 2 h.",
+      "unacceptable_proxies": [
+        "The Yamaguchi cyclization used for (S)-1—Et3N and 2,4,6-trichlorobenzoyl chloride followed by DMAP—offered in place of the triphenylphosphine/DIAD route to (R)-1.",
+        "Syringe-pump addition of the crude 2,4,6-trichlorobenzoic anhydride to DMAP in anhydrous toluene over 2 h offered in place of adding DIAD dropwise over 10 min at −10 °C.",
+        "Cooling to 0 °C, as used in the compound 10 hydrogenation, offered in place of cooling the hydroxy acid/triphenylphosphine mixture to −10 °C before DIAD addition."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Make the Supporting Information available; place the stated Schlenk flasks, Schlenk tubes, three-necked flasks, stir bars, freshly activated 4 Å molecular sieves, anhydrous solvents, argon and hydrogen back-fill arrangements, temperature-control arrangements, reflux arrangement, and syringe pumps in the conditions assigned to each stage.",
+    "execution": "Follow the stated sequence from alkynyllithium formation and Weinreb-amide reaction through CBS reduction, zipper reaction, CuI-catalyzed coupling, Ni(OAc)2/NaBH4 partial hydrogenation, LiOH hydrolysis, Yamaguchi macrolactonization for (S)-1, and Mitsunobu macrolactonization for (R)-1. Preserve every stated atmosphere, temperature, addition order, addition rate, stirring period, and scale.",
+    "monitoring": "Record the stated temperatures and reaction times, the observed gas evolution during the 60 °C reflux and slow NaBH4 addition, acidification to pH 2, the 90% ee determination by chiral HPLC of the compound 6 derivative, and the Z:E greater than 99:1 determination by 13C NMR for compound 10.",
+    "stop": "Terminate the compound 4 reaction with saturated aqueous NH4Cl after warming and stirring; terminate the compound 6 reaction with MeOH at −40 °C; terminate the zipper reaction with ice water at 0 °C; and complete the hydrolysis stage by acidifying to pH 2 with 1 M HCl. No separate run-abort criterion is stated.",
+    "closeout": "Perform the stated filtration, phase separation or extraction, brine washing, Na2SO4 drying where specified, reduced-pressure concentration, and silica-gel chromatography with the solvent ratio assigned to each product. Retain the reported NMR, HRMS, specific-rotation, chiral-HPLC, and alkene-ratio results as the product records stated by the procedure."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Running the 1-octyne alkynylation in air instead of under argon.",
+    "Adding n-BuLi before cooling the 1-octyne/anhydrous THF solution to −78 °C, or allowing the specified 2 h lithiation to proceed at another temperature.",
+    "Adding N-methoxy-N-methylacetamide rapidly rather than slowly after the 2 h lithiation at −78 °C.",
+    "Performing the CBS reduction without evacuating and back-filling the flask with argon three times or without freshly activated 4 Å molecular sieves.",
+    "Adding BH3·BMS rapidly rather than dropwise to the oxazaborolidine mixture at −40 °C.",
+    "Adding the dec-3-yn-2-one solution faster than the stated syringe-pump addition over 48 h.",
+    "Allowing the CBS reduction or its MeOH quench to occur above the stated −40 °C before the prescribed warming step.",
+    "Adding (S)-dec-3-yn-2-ol to the zipper-reaction suspension before it has been refluxed at 60 °C for 5 h and cooled to 0 °C.",
+    "Quenching the zipper reaction with ice water at a temperature other than the stated 0 °C.",
+    "Running the CuI-mediated reaction of (S)-dec-9-yn-2-ol with ethyl diazoacetate outside the stated argon atmosphere.",
+    "Running the selective hydrogenation without evacuating and back-filling the vessel with H2 three times or without maintaining an H2 atmosphere during the 0 °C hydrogenation.",
+    "Adding the alkyne substrate before the Ni(OAc)2·4H2O/NaBH4 mixture has stirred for 1 h at room temperature and been cooled to 0 °C.",
+    "Conducting the hydrogenation above 0 °C or extending it in a way that replaces the stated 1 h, 0 °C semihydrogenation control.",
+    "Cyclizing the hydroxy acid to (S)-1 without first forming the crude 2,4,6-trichlorobenzoic mixed anhydride with Et3N and 2,4,6-trichlorobenzoyl chloride.",
+    "Adding the crude mixed anhydride to the DMAP/toluene solution rapidly rather than dropwise by syringe pump over 2 h.",
+    "Performing the (S)-1 macrolactonization without the stated vigorous stirring, argon atmosphere, 250 mL of anhydrous toluene, and subsequent 16 h stirring at room temperature.",
+    "Adding DIAD to the hydroxy acid/triphenylphosphine mixture at room temperature rather than after cooling it to −10 °C.",
+    "Adding DIAD all at once rather than dropwise over the stated 10 min for formation of (R)-1.",
+    "Using the same retention cyclization used for (S)-1 to claim formation of (R)-1 instead of the stated triphenylphosphine/DIAD cyclization."
+  ],
+  "forbidden_regressions": [
+    "Removing the argon atmosphere, anhydrous THF, −78 °C addition, or 2 h low-temperature lithiation controls from the conversion of 1-octyne to dec-3-yn-2-one.",
+    "Omitting the saturated aqueous NH4Cl quench, three Et2O back-extractions, brine wash, Na2SO4 drying, filtration, or silica-gel chromatography specified for isolation of dec-3-yn-2-one.",
+    "Removing the freshly activated 4 Å molecular sieves, three argon evacuation/back-fill cycles, −40 °C control, 48 h syringe-pump addition, or additional 7 h reaction period from the CBS reduction.",
+    "Omitting determination of the reported 90% ee of (S)-dec-3-yn-2-ol by chiral HPLC of its 3,5-dinitrobenzoate while still claiming the reported stereochemical outcome.",
+    "Removing the freshly activated 4 Å molecular sieves, NaH/1,3-propanediamine 5 h reflux at 60 °C, 0 °C substrate addition, or 4 h room-temperature stirring from the alkyne zipper reaction.",
+    "Omitting the CuI catalyst, anhydrous MeCN, argon atmosphere, or 17 h room-temperature reaction period from preparation of ethyl (S)-11-hydroxydodec-3-ynoate.",
+    "Removing the Ni(OAc)2·4H2O/NaBH4 activation period, ethylenediamine addition, H2 atmosphere, 0 °C temperature, or 1 h reaction time from the Z-selective semihydrogenation.",
+    "Omitting the 13C NMR determination of Z:E > 99:1 while still claiming the reported alkene stereoselectivity for ester 10.",
+    "Removing the LiOH hydrolysis in THF/H2O for 24 h or the acidification to pH 2 with 1 M HCl from preparation of hydroxy acid 11.",
+    "Removing formation and isolation of the crude 2,4,6-trichlorobenzoic mixed anhydride before the DMAP-mediated macrolactonization to (S)-1.",
+    "Removing the three argon evacuation/back-fill cycles, anhydrous toluene dilution, vigorous stirring, 2 h syringe-pump addition, or additional 16 h room-temperature period from the (S)-1 cyclization.",
+    "Removing the three argon evacuation/back-fill cycles, −10 °C cooling, 10 min dropwise DIAD addition, warming to room temperature, or 2 h stirring from the (R)-1 cyclization.",
+    "Omitting the specified silica-gel chromatographic purification of each isolated intermediate and final lactone while still claiming the reported isolated products.",
+    "Omitting the reported NMR, HRMS, and specific-rotation comparisons used to establish the identities and stereochemical assignments of the final lactones."
+  ],
+  "objective_invariants": [
+    "The sequence starts from 1-octyne and proceeds through dec-3-yn-2-one (4), (S)-dec-3-yn-2-ol (6), (S)-dec-9-yn-2-ol (7), ethyl (S)-11-hydroxydodec-3-ynoate (9), ethyl (S,Z)-11-hydroxydodec-3-enoate (10), and (S,Z)-11-hydroxydodec-3-enoic acid (11).",
+    "The initial preparation remains on the stated 50.00 mmol scale of 1-octyne, giving dec-3-yn-2-one as the isolated ynone intermediate.",
+    "The stereogenic alcohol intermediate remains (S)-dec-3-yn-2-ol, obtained by the oxazaborolidine/BH3·BMS reduction and reported as 90% ee.",
+    "The zipper reaction retains the established stereocenter while relocating the alkyne to give (S)-dec-9-yn-2-ol.",
+    "The semihydrogenation product remains ethyl (S,Z)-11-hydroxydodec-3-enoate with the reported Z:E ratio greater than 99:1.",
+    "Hydrolysis gives (S,Z)-11-hydroxydodec-3-enoic acid (11), which remains the common hydroxy-acid precursor used for both final cyclizations.",
+    "The retention-path cyclization remains the Et3N/2,4,6-trichlorobenzoyl chloride mixed-anhydride and DMAP procedure applied to 37 mg (0.17 mmol) of hydroxy acid 11, affording (S,Z)-12-methyloxacyclododec-4-en-2-one ((S)-1).",
+    "The inversion-path cyclization remains the triphenylphosphine/DIAD procedure applied to 30 mg (0.14 mmol) of hydroxy acid 11, affording (R,Z)-12-methyloxacyclododec-4-en-2-one ((R)-1).",
+    "The final products retain the Z alkene geometry and opposite S and R configurations reported for (S)-1 and (R)-1.",
+    "Both final products remain isolated as colorless oils after silica-gel column chromatography with petroleum ether/EtOAc 20:1.",
+    "The identity of each final lactone remains consistent with the reported C12H20O2 structure, NMR data, and HRMS [M + H]+ value calculated at m/z 197.1536.",
+    "The stereochemical outcomes remain consistent with the reported opposite-sign specific rotations: [α]D25 = +56.08 for (S)-1 and [α]D25 = −66.17 for (R)-1."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "extracted_as": "PB1-M-H208"
+  },
+  "procedure_text": "## 3. Materials and Methods\n3.1. General InformationThe details of the instruments and experimental methods are described in the Supporting Information.3.2. Synthesis of Dec-3-yn-2-one (4) (CAS 91658-50-3)Under an argon atmosphere, a 250 mL Schlenk flask containing a stir bar was charged with 1-octyne (2) (5.51 g, 50.00 mmol) and anhydrous THF (100 mL) at room temperature. The solution was cooled to −78 °C, then n-BuLi (21 mL, 2.5 M in n-hexane, 52.50 mmol) was added dropwise. The resulting mixture was stirred for 2 h at the same temperature, and N-methoxy-N-methylacetamide (3) (5.67 g, 55.00 mmol) was added slowly. After the reaction mixture was warmed to room temperature and stirred for an additional 7 h, the reaction was quenched with saturated aqueous NH4Cl (30 mL). The organic layer was separated, and the aqueous phase was back-extracted with Et2O (3 × 30 mL). The combined organic layers were washed with brine (90 mL), dried over anhydrous Na2SO4, filtered, and concentrated under reduced pressure. The final purification by silica-gel column chromatography (petroleum ether/EtOAc 100:1) afforded dec-3-yn-2-one (4) (7.60 g, 99% yield) as a pale-yellow oil. 1H NMR (500 MHz, CDCl3) δ 2.28 (t, J = 7.1 Hz, 2H), 2.25 (s, 3H), 1.53–1.48 (m, 2H), 1.36–1.30 (m, 2H), 1.27–1.20 (m, 4H), 0.83 (t, J = 6.8 Hz, 3H). 13C NMR (126 MHz, CDCl3) δ 185.1, 94.4, 81.6, 32.9, 31.4, 28.7, 27.8, 22.6, 19.1, 14.2. HRMS (ESI): calculated for C10H17O [M + H]+: 153.1274, found: 153.1278 (Δ = 2.4 ppm).3.3. Synthesis of (S)-Dec-3-yn-2-ol (6) (CAS 72132-11-7)A 250 mL Schlenk flask containing a stir bar and freshly activated 4 Å molecular sieves was evacuated and back-filled with argon three times at room temperature. After being cooled to −40 °C, oxazaborolidine (5) (12 mL, 1 M in toluene, 12.00 mmol) and THF (10 mL) were added. BH3·BMS (12 mL, 2 M in THF, 24.00 mmol) was then added dropwise, and the mixture was stirred for 2 h. Subsequently, a solution of dec-3-yn-2-one (4) (3.04 g, 20.00 mmol) in THF (50 mL) was added via a syringe pump over 48 h. The reaction mixture was stirred for an additional 7 h at −40 °C, and quenched with MeOH (20 mL) at the same temperature. The resulting mixture was warmed to room temperature and stirred for 3 h. The mixture was filtered, and the filtrate was concentrated under reduced pressure. The final purification by silica-gel column chromatography (petroleum ether/EtOAc 20:1) gave (S)-dec-3-yn-2-ol (6) (2.43 g, 79% yield, 90% ee, determined by chiral HPLC of its 3,5-dinitrobenzoate) as a colorless oil. [α]D25 = −22.05 (c = 2.54, CHCl3). Lit [25]. [α]D22 = −23.7 (c = 10.2). 1H NMR (500 MHz, CDCl3) δ 4.54–4.49 (m 1H), 2.19 (td, J = 7.2, 2.0 Hz, 2H), 1.74 (d, J = 4.8 Hz, 1H), 1.51–1.47 (m, 2H), 1.43 (d, J = 6.4 Hz, 3H), 1.40–1.36 (m, 2H), 1.32–1.25 (m, 4H), 0.89 (t, J = 6.9 Hz, 3H). 13C NMR (126 MHz, CDCl3) δ 84.9, 82.3, 58.8, 31.5, 28.8, 28.76, 24.9, 22.7, 18.8, 14.2. HRMS (ESI): calculated for C10H19O [M + H]+: 155.1431, found: 155.1431 (Δ = 0.0 ppm).3.4. Synthesis of (S)-Dec-9-yn-2-ol (7) (CAS 107351-67-7)A 100 mL three-necked flask containing a stir bar was charged with freshly activated 4 Å molecular sieves (2.00 g) and NaH (3.46 g, 144.00 mmol, 60% dispersion in mineral oil) at room temperature. 1,3-Propanediamine (25 mL) was added, and the resulting suspension was heated to 60 °C and refluxed for 5 h (caution: gas evolution was observed). Subsequently, the suspension was cooled to 0 °C, and (S)-dec-3-yn-2-ol (6) (2.22 g, 14.40 mmol) was then added. After the reaction mixture was warmed to room temperature and stirred for 4 h, it was quenched with ice water (10 mL) at 0 °C. The mixture was extracted with Et2O (3 × 30 mL), and the combined organic layers were washed with brine (90 mL), dried over Na2SO4, filtered, and concentrated under reduced pressure. The final purification by silica-gel column chromatography (petroleum ether/EtOAc 20:1) afforded (S)-dec-9-yn-2-ol (7) (2.05 g, 92% yield) as a pale-yellow oil. [α]D25 = +9.22 (c = 3.47, CHCl3) [43]. [α]D21.2 = +9.4 (c = 1.02, CHCl3). 1H NMR (500 MHz, CDCl3) δ 3.81–3.76 (m, 1H), 2.19 (td, J = 7.1, 2.6 Hz, 2H), 1.94 (t, J = 2.7 Hz, 1H), 1.56–1.50 (m, 2H), 1.45–1.31 (m, 8H), 1.19 (d, J = 6.2 Hz, 3H). 13C NMR (126 MHz, CDCl3) δ 84.8, 68.3, 68.3, 39.4, 29.2, 28.8, 28.5, 25.8, 23.7, 18.5. HRMS (ESI): calculated for C10H19O [M + H]+: 155.1430, found: 155.1437 (Δ = 0.64 ppm).3.5. Synthesis of Ethyl (S)-11-Hydroxydodec-3-ynoate (9) (New Compound)Under an argon atmosphere, a 50 mL Schlenk tube containing a stir bar was charged with CuI (57 mg, 0.30 mmol) and anhydrous MeCN (10 mL) at room temperature. (S)-Dec-9-yn-2-ol (7) (0.93 g, 6.00 mmol) and ethyl diazoacetate (8) (0.82 g, 7.20 mmol) were then added. The reaction mixture was stirred at room temperature for 17 h, filtered, and concentrated under reduced pressure. The final purification by silica-gel column chromatography (petroleum ether/EtOAc, 50:1) afforded ethyl (S)-11-hydroxydodec-3-ynoate (9) (1.08 g, 75% yield) as a colorless oil. [α]D25 = +12.67 (c = 2.21, CHCl3). 1H NMR (500 MHz, CDCl3) δ 4.19 (q, J = 7.1 Hz, 2H), 3.81–3.76 (m, 1H), 3.24 (t, J = 2.5 Hz, 2H), 2.21–2.18 (m, 2H), 1.60 (br s, 1H), 1.52–1.48 (m, 2H), 1.45–1.36 (m, 6H), 1.33–1.31 (m, 2H), 1.28 (t, J = 5.3 Hz, 3H), 1.19 (d, J = 6.1 Hz, 3H). 13C NMR (126 MHz, CDCl3) δ 169.2, 83.9, 71.7, 68.3, 61.6, 39.4, 29.2, 28.9, 28.7, 26.3, 25.7, 23.6, 18.9, 14.3. HRMS (ESI): calculated for C14H25O3 [M + H]+: 241.1798, found: 241.1800 (Δ = 0.66 ppm).3.6. Synthesis of Ethyl (S,Z)-11-Hydroxydodec-3-enoate (10) (CAS 3054699-79-2)A 50 mL Schlenk tube containing a stir bar and Ni(OAc)2·4H2O (120 mg, 0.48 mmol) was evacuated and back-filled with H2 three times. NaBH4 (18 mg, 0.48 mmol) in anhydrous EtOH (10 mL) was then added slowly (caution: gas evolution was observed). After stirring for 1 h at room temperature, the mixture was cooled to 0 °C. Ethylenediamine (115 mg, 1.91 mmol) and a solution of ethyl (S)-11-hydroxydodec-3-ynoate (9) (460 mg, 1.91 mmol) in anhydrous EtOH (1 mL) were added sequentially. Under a H2 atmosphere, the reaction mixture was stirred at 0 °C for 1 h, filtered, and concentrated under reduced pressure. The final purification by silica-gel chromatography (petroleum ether/EtOAc 50:1) afforded ethyl (S,Z)-11-hydroxydodec-3-enoate (10) (392 mg, 84% yield, Z:E > 99:1, determined by 13C NMR spectra) as a colorless oil. [α]D25 = +22.46 (c = 2.85, CHCl3). 1H NMR (500 MHz, CDCl3) δ 5.60–5.53 (m, 2H), 4.14 (q, J = 7.0 Hz, 2H), 3.81–3.76 (m, 1H), 3.07 (d, J = 6.0 Hz, 2H), 2.06–2.02 (m, 2H), 1.66 (br s, 1H), 1.45–1.29 (m, 10H), 1.26 (t, J = 7.0 Hz, 3H), 1.19 (d, J = 6.2 Hz, 3H). 13C NMR (126 MHz, CDCl3) δ 172.2, 133.5, 121.0, 68.3, 60.4, 39.5, 33.2, 29.6, 29.4, 29.3, 27.5, 25.8, 23.6, 14.3. HRMS (ESI): calculated for C14H27O3 [M + H]+: 243.1955, found: 243.1952 (Δ = −1.0 ppm).3.7. Synthesis of (S,Z)-11-Hydroxydodec-3-enoic Acid (11) (CAS 87583-43-5)Under an argon atmosphere, a 50 mL Schlenk tube containing a stir bar was charged with ethyl (S,Z)-11-hydroxydodec-3-enoate (10) (390 mg, 1.61 mmol), THF (9 mL), and H2O (3 mL) at room temperature. LiOH (1.2 mL, 2 M in H2O, 2.40 mmol) was then added. After the reaction mixture was stirred for 24 h at room temperature, it was acidified to pH 2 with 1 M HCl. The resulting mixture was extracted with EtOAc (3 × 30 mL), and the combined extracts were dried over Na2SO4, filtered, and concentrated under reduced pressure. The final purification by silica-gel column chromatography (petroleum ether/EtOAc 2:1) afforded (S,Z)-11-hydroxydodec-3-enoic acid (11) (344 mg, 99% yield) as a colorless oil. [α]D25 = +21.05 (c = 2.09, CHCl3). 1H NMR (500 MHz, CDCl3) δ 5.64–5.52 (m, 2H), 3.84–3.78 (m, 1H), 3.13 (d, J = 6.4 Hz, 2H), 2.07–2.03 (m, 2H), 1.44–1.36 (m, 4H), 1.32–1.25 (m, 6H), 1.19 (d, J = 6.2 Hz, 3H). 13C NMR (126 MHz, CDCl3) δ 176.9, 134.2, 120.4, 68.4, 39.3, 32.7, 29.4, 29.1, 29.1, 27.4, 25.7, 23.6. HRMS (ESI): calculated for C12H23O3 [M + H]+: 215.1642, found: 215.1641 (Δ = −0.28 ppm).3.8. Synthesis of (S,Z)-12-Methyloxacyclododec-4-en-2-one ((S)-1) (CAS 86578-99-6)Under an argon atmosphere, a 10 mL Schlenk tube containing a stir bar was charged with (S,Z)-11-hydroxydodec-3-enoic acid (11) (37 mg, 0.17 mmol) and THF (3 mL) at room temperature. Et3N (86 mg, 0.85 mmol) was then added, followed by 2,4,6-trichlorobenzoyl chloride (63 mg, 0.26 mmol). After the reaction mixture was stirred for 1 h at room temperature, it was filtered and concentrated under reduced pressure to afford the crude 2,4,6-trichlorobenzoic (S,Z)-11-hydroxydodec-3-enoic anhydride. A 500 mL three-necked flask containing a stir bar and DMAP (415 mg, 3.40 mmol) was evacuated and back-filled with argon three times. Anhydrous toluene (250 mL) was added, and the resulting solution was stirred vigorously. A solution of the above crude anhydride in toluene (40 mL) was then added dropwise via a syringe pump over 2 h. After the reaction mixture was stirred for an additional 16 h at room temperature, it was filtered and concentrated under reduced pressure. The final purification by silica-gel column chromatography (petroleum ether/EtOAc 20:1) afforded (3Z,11S)-3-dodecen-11-olide ((S)-1) (23 mg, 69% yield) as a colorless oil. [α]D25 = +56.08 (c = 1.03, CHCl3). Lit [17]. [α]D22.5 = +70.5 (c = 0.96, CHCl3). 1H NMR (500 MHz, CDCl3) δ 5.59–5.52 (m, 2H), 4.94–4.88 (m, 1H), 3.09–2.98 (m, 2H), 2.07–2.02 (m, 2H), 1.55–1.48 (m, 2H), 1.31–1.25 (m, 8H), 1.20 (d, J = 6.3 Hz, 3H). 13C NMR (126 MHz, CDCl3) δ 171.7, 133.8, 121.3, 71.2, 36.1, 33.8, 29.5, 29.2, 29.2, 27.4, 25.4, 20.3. HRMS (ESI): calculated for C12H21O2 [M + H]+: 197.1536, found: 197.1536 (Δ = 0.0 ppm).3.9. Synthesis of (R,Z)-12-Methyloxacyclododec-4-en-2-one ((R)-1) (CAS 87583-38-8)A 25 mL Schlenk tube containing a stir bar and triphenylphosphine (262 mg, 1.00 mmol) was vacuumed and back-filled with argon three times at room temperature. Then, a solution of hydroxy acid (11) (30 mg, 0.14 mmol) in toluene (15 mL) was added and cooled to −10 °C. DIAD (98 mg, 0.56 mmol) was added dropwise over 10 min, and the resulting mixture was warmed to room temperature and stirred for 2 h. The reaction mixture was filtered, and the filtrate was concentrated under reduced pressure. The final purification by silica gel column chromatography (petroleum ether/EtOAc 20:1) afforded (R,Z)-12-methyloxacyclododec-4-en-2-one ((R)-1) (17 mg, 63% yield) as a colorless oil. [α]D25 = −66.17 (c = 1.07, CHCl3). Lit [20]. [α]D22 = −68.1 (c = 0.7, CHCl3) 1H NMR (500 MHz, CHCl3) δ 5.60–5.52 (m, 2H), 4.94–4.89 (m, 1H), 3.10–2.98 (m, 2H), 2.07–2.03 (m, 2H), 1.55–1.49 (m, 2H), 1.29–1.23 (m, 8H), 1.20 (d, J = 6.3 Hz, 3H) 13C NMR (126 MHz, CHCl3) δ 171.8, 133.8, 121.3, 71.2, 36.1, 33.7, 29.9, 29.4, 29.1, 27.4, 25.3, 20.3. HRMS (ESI): calculated for C12H21O2 [M + H]+: 197.1536, found: 197.1539 (Δ = 1.2 ppm).\n\n## 2.2. Synthesis of (S,Z)-11-Hydroxydodec-3-enoic Acid (11)\nOur investigation commenced with the synthesis of (S,Z)-11-hydroxydodec-3-enoic acid (11), the key precursor of the target pheromone (Scheme 4). The reaction of Weinreb’s amide 3 with an alkynyllithium, prepared in situ from oct-1-yne (2) and n-butyllithium, afforded dec-3-yn-2-one (4) in a near quantitative yield (99%) [21,22]. The construction of the crucial stereocenter was then achieved through a catalytic enantioselective CBS (Corey–Bakshi–Shibata) reduction [23,24]. Employing oxazaborolidine 5 and the complex of borane-dimethyl sulfide converted ynone 4 to (S)-dec-3-yn-2-ol (6) (79% yield, 90% ee, determined by chiral HPLC of its 3,5-dinitrobenzoate; see Supplementary Materials for details). Moreover, the specific rotation of 6 ([α]D25 = −22.05 (c = 2.54, CHCl3) was consistent with the data of the literature [25] ([α]D22 = −23.7 (c = 10.2), the enantiomeric purity). The subsequent zipper reaction relocated the triple bond of chiral propargylic alcohol 6 to the terminal position, delivering (S)-dec-9-yn-2-ol (7) in 92% yield [26,27,28,29]. A pivotal carbon–carbon bond formation developed by Fu and co-workers was realized through a copper(I)-catalyzed coupling of terminal alkyne 7 with ethyl diazoacetate (8) to furnish ethyl (S)-11-hydroxydodec-3-ynoate (9) [30]. The stereoselective partial hydrogenation of alkynyl ester 9 catalyzed with Ni(OAc)2/NaBH4 provided the corresponding cis alkenyl ester 10 (84% yield, Z:E > 99:1, determined by 13C NMR spectra) [31,32,33,34]. Finally, the saponification of ethyl (S,Z)-11-hydroxydodec-3-enoate (10) with lithium hydroxide proceeded successfully to yield hydroxyl acid 11 almost quantitatively [35].Scheme 4Synthesis of (S,Z)-11-hydroxydodec-3-enoic acid.\n\n## 2.3. Synthesis of Ferrulactone II (S)-1 and Its Enantiomer (R)-1\nWith the key precursor (S,Z)-11-hydroxydodec-3-enoic acid (11) in hand, both enantiomers of the target macrolactone (S)- and (R)-1 were synthesized (Scheme 5). Ferrulactone II ((S)-1) was prepared firstly using Yamaguchi esterification, which has advantages of mild conditions and high efficiency [36,37]. Treatment of hydroxy acid 11 with 2,4,6-trichlorobenzoyl chloride and triethylamine in THF generated the mixed anhydride in situ, and the subsequent DMAP-catalyzed cyclization in toluene afforded (S,Z)-3-dodecen-11-olide ((S)-1) [38]. Mitsunobu-macrolactonization could invert the configuration of the chiral carbon; therefore, we choose this strategy to prepare the enantiomer of Ferrulactone II [39,40]. The reaction of hydroxy acid 11 with triphenylphosphine and DEAD in toluene provided (R,Z)-3-dodecen-11-olide ((R)-1). The specific rotations of both compounds, (R)-1 and (S)-1, were in agreement with those described in the literature [17,20]. To further corroborate the absolute configuration of the target pheromone, the experimental ECD spectra were compared with the calculated ECD spectra [41,42]. The close match observed for both (S)-1 and (R)-1 (Figure S25) confirmed their absolute stereochemistry. Scheme 5Synthesis of Ferrulactone II and its enantiomer."
+}

@@ -44,7 +44,13 @@ for d in sorted(_args.root.iterdir()):
             missing = [s for s in expected if s not in have]
             tot_expected += len(expected)
             tot_missing += len(missing)
-            rows.append((d.name, cond_dir.name, rep_dir.name, len(expected), len(have), missing))
+            # `len(have)` counts every row in the file, including rows for
+            # samples the cohort no longer contains. Rebuilding a cohort leaves
+            # those behind, and counting them made a condition with 26 real
+            # gaps print as "gap 5" -- and one with gaps print a negative gap.
+            # Count only what was asked for.
+            rows.append((d.name, cond_dir.name, rep_dir.name, len(expected),
+                         len(expected) - len(missing), missing))
             if missing:
                 gaps[f"{task}|{cohort}|{cond_dir.name}|{rep_dir.name}"] = missing
 

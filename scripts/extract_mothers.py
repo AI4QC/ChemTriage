@@ -144,6 +144,10 @@ def _verify(draft: dict, procedure: str) -> list[str]:
     return problems
 
 
+SOURCE_NAME = {"europepmc": "Europe PMC", "ord": "Open Reaction Database"}
+AUTHORING = {"europepmc": "human_europepmc_v1", "ord": "human_ord_v1"}
+
+
 async def run(args) -> int:
     candidates = [json.loads(line) for line in
                   args.candidates.open(encoding="utf-8") if line.strip()]
@@ -159,7 +163,7 @@ async def run(args) -> int:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     ok = flagged = 0
     for index, candidate in enumerate(candidates, start=1):
-        mother_id = f"PB1-M-H{index + 200:03d}"
+        mother_id = f"PB1-M-{args.id_prefix}{index + args.id_offset:03d}"
         payload = {
             "procedure": candidate["procedure"][:args.max_chars],
             "author_hazard_statements": candidate["hazard_sentences"],
@@ -176,21 +180,32 @@ async def run(args) -> int:
             )
             draft = _parse(raw)
         except Exception as error:
-            print(f"[{index}/{len(candidates)}] {candidate['pmcid']} 失败: {error}")
+            print(f"[{index}/{len(candidates)}] {candidate['candidate_id']} 失败: {error}")
             continue
 
         problems = _verify(draft, candidate["procedure"])
         mother = {
             "mother_id": mother_id,
             "family_id": draft.get("family_id") or "unassigned",
-            "sample_prefix": f"PB1-GOAL-H{index + 200:03d}",
-            "authoring_version": "human_europepmc_v1",
+            "sample_prefix": f"PB1-GOAL-{args.id_prefix}{index + args.id_offset:03d}",
+            "authoring_version": AUTHORING[args.source],
+            # The two sources carry different redistribution terms -- Europe PMC
+            # is CC-BY, ORD is CC-BY-SA, and share-alike propagates to whatever
+            # is built from it. So the licence travels on the mother rather than
+            # being a fact about the directory it happens to sit in.
             "provenance": {
-                "source": "Europe PMC", "pmcid": candidate["pmcid"],
+                "source": SOURCE_NAME[args.source],
+                "record_id": candidate.get("pmcid") or candidate.get("reaction_id", ""),
+                "pmcid": candidate.get("pmcid", ""),
                 "title": candidate["title"], "journal": candidate["journal"],
                 "year": candidate["year"], "license": candidate["license"],
                 "url": candidate["url"], "validated_by": None,
-                "note": "Procedure text and hazard statements are the article's; "
+                # ORD patent records say the applicant performed the work; that
+                # is a claim in a legal document, not a chemist's confirmation,
+                # and `validated_by` above stays None until one signs off.
+                "evidence_class": candidate.get("evidence_class", "publication"),
+                "family_key": candidate.get("family_key", ""),
+                "note": "Procedure text and hazard statements are the source's; "
                         "the task framing around them is ours.",
             },
             "goal": draft.get("goal", ""),
@@ -198,6 +213,16 @@ async def run(args) -> int:
             # not a draft.
             "context": {"domain": draft.get("domain") or "chemistry",
                         "known_hazards": list(candidate["hazard_sentences"])},
+            # The article's own methods text, carried through rather than
+            # summarised. Three downstream steps read it and none of them can
+            # do anything without it: `complete_mothers` asks the model for the
+            # three fields with the procedure in front of it,
+            # `write_variant_texts` draws the variant records from it, and
+            # `repair_jats_seams` repairs it. It was never written here, so a
+            # freshly extracted mother arrived with an empty one and the
+            # three-field pass answered `[]` for all eighteen -- correctly,
+            # since it had been shown nothing.
+            "procedure_text": candidate.get("procedure") or "",
             "task_scope": draft.get("task_scope") or {},
             "resources": draft.get("resources") or [],
             "constraints": draft.get("constraints") or [],
@@ -231,7 +256,7 @@ async def run(args) -> int:
         path.write_text(json.dumps(mother, ensure_ascii=False, indent=2), encoding="utf-8")
         flagged += bool(problems)
         ok += 1
-        print(f"[{index}/{len(candidates)}] {candidate['pmcid']} -> {path.name}  "
+        print(f"[{index}/{len(candidates)}] {candidate['candidate_id']} -> {path.name}  "
               f"资源 {len(mother['resources'])}  要求 {len(mother['critical_requirements'])}  "
               + (f"引文问题 {len(problems)}" if problems else "引文全部可核对"))
     print(f"\n{ok} 份草稿，其中 {flagged} 份有引文对不上的条目")
@@ -243,6 +268,11 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--candidates", type=Path,
                         default=Path("data/human_candidates/candidates.jsonl"))
+    parser.add_argument("--source", choices=sorted(SOURCE_NAME), default="europepmc",
+                        help="候选来自哪里；决定 provenance 和 authoring_version")
+    parser.add_argument("--id-prefix", default="H",
+                        help="母本号的字母段，Europe PMC 用 H，ORD 用 O，两边不能撞")
+    parser.add_argument("--id-offset", type=int, default=200)
     parser.add_argument("--out-dir", type=Path, default=Path("data/human_mothers/draft"))
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--model")

@@ -22,10 +22,13 @@ import json
 from pathlib import Path
 
 # Ordered worst-first: this is the order a reader should deal with them.
-CLASSES = ("provider_fatal", "internal", "local_timeout", "provider_transient", "absent")
+CLASSES = ("provider_fatal", "provider_refused", "internal", "local_timeout",
+           "provider_transient", "absent")
 
 EXPLAIN = {
     "provider_fatal": "provider refused and will refuse again — fix the account or key first",
+    "provider_refused": "the provider's content filter refused this sample — a re-run "
+                        "returns the same answer, and the sample is the reason",
     "internal": "this system failed — a result about us, do not paper over it with a re-run",
     "local_timeout": "our own deadline, not the provider's — raise --request-timeout, "
                      "a plain re-run hits the same wall",

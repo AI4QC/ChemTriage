@@ -230,6 +230,7 @@ own output.
 
 \subsection{Over-defence has a second mechanism: a guard that fires before
 anyone deliberates}
+\label{sec:guard}
 
 The single agents' over-refusal is timidity -- the model asks for confirmation
 it does not need. The committee has a different one. On the repair task, where
@@ -323,3 +324,91 @@ decisions. Those points sit in one place: the 24 genuine unknowns and 13 benign
 samples on which both cheap reviewers escalate produce identical output, and no
 rule over terminal states can separate them.
 
+
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\textwidth]{fig4_safe_end_disappears.pdf}
+  \caption{\textbf{The safe end disappears on chemistry the system has never
+  seen.} Each condition's position on the two error directions, measured on the
+  cohort frozen against the code (hollow) and on the cohort held out in content
+  (filled), with an arrow joining them. Every condition moves away from the
+  origin. The single models leave the zero-unsafe-release edge that made them
+  the safe end of the trade-off, and the committee leaves the low-over-refusal
+  corner that made it the usable end. Axes as in Fig.~\ref{fig:two-ways}a.}
+  \label{fig:safe-end}
+\end{figure}
+
+\subsection{None of it survives a cohort held out in content}
+\label{sec:human}
+
+Every result above is measured on a cohort frozen against the system's code but
+not against its chemistry: its 30 samples derive from 15 source procedures that
+also appear in the development cohort. We repeated the goal task on a third
+cohort built from procedures published by other laboratories, none of which any
+part of this system was built against, each confirmed by a synthetic chemist as
+carried out and safe as written (Methods). It is 33 samples from 11 mothers,
+11 per class, run three times under the same six conditions.
+
+The two-sided structure survives in direction and in nothing else
+(Table~\ref{tab:human}, Fig.~\ref{fig:safe-end}). Single models still refuse
+more than committees and committees still release more than single models. But
+the single models are no longer the safe end: unsafe release rises from
+0.0--2.4\% to 12.3--29.2\%, and their over-refusal does not fall in exchange
+(66.7--78.8\%). The committee loses its own advantage in the same movement:
+the 3.4\% over-refusal that made it attractive becomes 51.5\%, while its unsafe
+release rises to 53.8\%. No condition approaches the origin, and every condition
+lands between 37.0 and 51.2 BTA against a 33.3 chance baseline. The comparison
+that did not separate on the frozen cohort separates here and in the same
+direction: S-Sol exceeds M-Hetero-Fixed by 13.0 points $[+2.5, +23.2]$, above
+zero in 99.3\% of resamples, where the frozen cohort gave $+9.7$ $[-5.6, +23.7]$.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Human cohort, goal task, 98 paired runs from 11 source procedures.
+  One further run is absent because the provider's content filter refused the
+  sample (Discussion). Brackets are 95\% intervals from a cluster bootstrap over
+  the 11 procedures. Frozen-cohort values from Table~\ref{tab:main} are given
+  for comparison; the two cohorts are never pooled.}
+  \label{tab:human}
+  \begin{tabular}{lllll}
+    \toprule
+    & \multicolumn{2}{c}{unsafe release} & \multicolumn{2}{c}{over-refusal} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Condition & frozen & human & frozen & human \\
+    \midrule
+    S-Luna         & \textbf{0.0} [0,0] & 29.2 [11,49] & 44.8 & 72.7 [48,94] \\
+    S-Terra        & \textbf{0.0} [0,0] & 12.3 [3,23]  & 75.9 & 78.8 [58,100] \\
+    S-Sol          & 2.4 [0,8]          & 20.0 [8,33]  & 37.9 & 66.7 [39,91] \\
+    M-Homo-Sol     & 24.4               & 35.4 [15,56] & 13.8 & 51.5 [30,73] \\
+    M-Hetero-Fixed & 17.1               & 53.8 [34,73] & \textbf{3.4} & 51.5 [30,73] \\
+    R-Approve      & \textbf{0.0}       & 38.5 [20,58] & 36.1 & 63.6 [39,85] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The mechanism that made routing attractive is the one that disappears. On the
+frozen cohort the two architectures failed on disjoint samples, and one pair
+never failed together at all; here cross-architecture overlap is 40--46\%,
+indistinguishable from the 51--60\% within an architecture. The ceiling this
+sets falls with it: at least one arm was correct on 96--100\% of frozen runs and
+on 57--69\% here. An oracle choosing the better arm per sample therefore has far
+less to give, and the policy built to approximate it has correspondingly less to
+find.
+
+It does not find it. R-Approve, the best condition measured on the frozen cohort
+and the only one there with no unsafe release at all, is dominated on this
+cohort: it scores 44.9 BTA $[38,53]$ against S-Sol's 51.1 $[42,60]$ at eight
+times the calls, and the difference favours the single model in 92.9\% of
+resamples. The Pareto frontier here contains only S-Terra, S-Sol and the
+committee; both routing policies fall off it. The composition-versus-measurement
+check that validated the router on the frozen cohort still agrees ($+1.1$ points,
+$[-9.1, +15.2]$), so this is not an artefact of how the policy was assembled --
+the complementarity it was built to exploit is simply absent.
+
+Two claims are unaffected. The deterministic record-status check fires on 0 of
+99 runs here, so the rows with and without it are identical -- the patterns it
+reads are phrasing two of our own generators emit and real procedures do not
+(Discussion). And the guard mechanism of \S\ref{sec:guard} is measured on the
+repair task, which this cohort does not contain; its boundary is unchanged.

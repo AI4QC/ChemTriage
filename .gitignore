@@ -307,3 +307,6 @@ paper/main.pdf
 # Cost ledger and gap reports are per-run local state, not results.
 .chemconsensus_costs.json
 gaps.json
+
+# ORD 原始分片：1 GB 的 protobuf，脚本能按需重下，不进库
+data/human_candidates/ord_cache/

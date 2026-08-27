@@ -61,7 +61,10 @@ def test_answer_driven_build_records_chemist_signoff(
 
     truth_path = tmp_path / "truth/goal_to_terminal/human_v1.truth.jsonl"
     rows = [json.loads(line) for line in truth_path.read_text().splitlines() if line.strip()]
-    assert len(rows) == 48
+    # main 的关卡收紧后（84b2d9c：11 份母本 / 33 条样本，三类各 11 条），
+    # 五份母本被挡下：枢轴量没有单位、目标指代没绑定、缺变体正文。
+    # 分支写这个测试时关卡还没收紧，48 是收紧前的数。
+    assert len(rows) == 33
     assert {
         row["quality_status"]["chemistry_ehs_review"] for row in rows
     } == {"complete_with_scope_limits"}
