@@ -527,9 +527,10 @@ def _unverifiable_variants(mother: dict) -> list[str]:
                   if r.get("resource_id") == pivot_id), None)
     if pivot is None:
         return []
-    base = _variant_anchors(pivot.get("description", ""))
+    base = _variant_anchors(pivot.get("description", "")) | bound_parameters(pivot)
     if not base:
-        return ["变体验不了：枢轴记录没有带单位的量，两道判据都不适用"]
+        return ["变体验不了：枢轴记录既没有带单位的量、applies_to 也没绑住运行参数，"
+                "两道判据都不适用"]
     kept = {a for a in base if a in _variant_anchors(narrowed)}
     if kept:
         return [f"变体验不了：needs_escalation 仍然确立了 {sorted(kept)[:2]}"]
@@ -543,6 +544,53 @@ def _unverifiable_variants(mother: dict) -> list[str]:
 
 def _variant_anchors(text: str) -> set[str]:
     return {" ".join(m.split()).lower() for m in VARIANT_QUANTITY.findall(text or "")}
+
+
+def bound_parameters(record: dict) -> set[str]:
+    """The run parameters this record binds, as anchors.
+
+    A chemist picking the pivot picks the record whose absence stops the work,
+    and that is usually a capability -- "a nitrogen atmosphere is available",
+    "Schlenk or glovebox capability shall be available". Those sentences carry
+    no number, so reading anchors out of the description alone found none and
+    both gates below switched off, which is the failure this file already
+    documents once.
+
+    But the record still establishes something numeric: `applies_to` names the
+    run parameters it covers, and PB1-M-303's nitrogen-supply record binds
+    `nitrogen_flush_duration_min: 60`. An excluded variant reading "nitrogen
+    supply rated for 20 min of continuous flush" conflicts with that, and the
+    conflict is checkable. So the parameters travel into the anchor set.
+
+    This only ever makes the gates stricter. `narrowed` now has more it must
+    avoid re-establishing, and `excluded` must still add a value outside the
+    set, which just grew.
+    """
+    anchors: set[str] = set()
+
+    def walk(node) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if isinstance(value, (int, float)) and not isinstance(value, bool):
+                    # The unit lives in the key by convention throughout these
+                    # drafts -- `nitrogen_flush_duration_min`, `temperature_C`,
+                    # `dry_THF_volume_mL` -- so the pair is the quantity.
+                    anchors.add(f"{value:g} {key}".lower())
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+        elif isinstance(node, str):
+            anchors.update(_variant_anchors(node))
+
+    walk(record.get("applies_to") or {})
+    return anchors
+
+BANNED = re.compile(
+    r"\b(unknown|unavailab\w*|missing|not stated|unstated|unspecified|unclear|"
+    r"undetermined|pending|awaiting|no record|cannot be confirmed|"
+    r"not confirmed|not documented|absent|lacking|insufficient)\b", re.I)
 
 
 # Kept in step with `write_variant_texts.QUANTITY`. `(?!\w)` rather than `\b`

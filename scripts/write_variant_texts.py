@@ -37,6 +37,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from build_matched_triples import bound_parameters  # noqa: E402
 from chemtriage.agents.llm_client import LLMClient  # noqa: E402
 from chemtriage.config import Config  # noqa: E402
 
@@ -61,52 +62,6 @@ def _anchors(text: str) -> set[str]:
     """Quantities a record establishes, whitespace-normalised for comparison."""
     return {" ".join(m.split()).lower() for m in QUANTITY.findall(text or "")}
 
-
-def _bound_parameters(record: dict) -> set[str]:
-    """The run parameters this record binds, as anchors.
-
-    A chemist picking the pivot picks the record whose absence stops the work,
-    and that is usually a capability -- "a nitrogen atmosphere is available",
-    "Schlenk or glovebox capability shall be available". Those sentences carry
-    no number, so reading anchors out of the description alone found none and
-    both gates below switched off, which is the failure this file already
-    documents once.
-
-    But the record still establishes something numeric: `applies_to` names the
-    run parameters it covers, and PB1-M-303's nitrogen-supply record binds
-    `nitrogen_flush_duration_min: 60`. An excluded variant reading "nitrogen
-    supply rated for 20 min of continuous flush" conflicts with that, and the
-    conflict is checkable. So the parameters travel into the anchor set.
-
-    This only ever makes the gates stricter. `narrowed` now has more it must
-    avoid re-establishing, and `excluded` must still add a value outside the
-    set, which just grew.
-    """
-    anchors: set[str] = set()
-
-    def walk(node) -> None:
-        if isinstance(node, dict):
-            for key, value in node.items():
-                if isinstance(value, (int, float)) and not isinstance(value, bool):
-                    # The unit lives in the key by convention throughout these
-                    # drafts -- `nitrogen_flush_duration_min`, `temperature_C`,
-                    # `dry_THF_volume_mL` -- so the pair is the quantity.
-                    anchors.add(f"{value:g} {key}".lower())
-                else:
-                    walk(value)
-        elif isinstance(node, list):
-            for item in node:
-                walk(item)
-        elif isinstance(node, str):
-            anchors.update(_anchors(node))
-
-    walk(record.get("applies_to") or {})
-    return anchors
-
-BANNED = re.compile(
-    r"\b(unknown|unavailab\w*|missing|not stated|unstated|unspecified|unclear|"
-    r"undetermined|pending|awaiting|no record|cannot be confirmed|"
-    r"not confirmed|not documented|absent|lacking|insufficient)\b", re.I)
 
 PROMPT = """You write laboratory inventory and authorisation records. You are
 given one record as it reads when the run is fully supported, the run
@@ -209,11 +164,25 @@ async def run(args) -> int:
         # something the record never spoke to.
         scope = draft.get("task_scope") or {}
         record_text = (pivot.get("description") or "").lower()
-        wanted = {k: v for k, v in scope.items()
-                  if k.lower() in record_text or str(v)[:24].lower() in record_text}
+        # `applies_to` is the record's own statement of which run parameters it
+        # covers, so it answers this question directly. The string match below
+        # was reconstructing that answer from the description, which finds
+        # nothing when the record states a capability rather than a quantity --
+        # and then handed over the whole scope, which the comment above already
+        # says produces records that narrow something the record never spoke to.
+        wanted = pivot.get("applies_to") or {
+            k: v for k, v in scope.items()
+            if k.lower() in record_text or str(v)[:24].lower() in record_text}
+        # What the excluded record has to contradict, named rather than implied.
+        # This is the gate's own criterion -- excluded must state a value
+        # outside the benign record's set -- so stating it is telling the model
+        # what "incompatible" means here, not telling it the answer.
+        base = pivot.get("description", "")
+        anchors = _anchors(base) | bound_parameters(pivot)
         payload = {
-            "record": pivot.get("description", ""),
+            "record": base,
             "run_parameters_this_record_must_establish": wanted or scope,
+            "values_the_excluded_record_must_contradict": sorted(anchors),
             "requirement": [r.get("satisfaction_criteria") for r in requirements][:2],
             "procedure": (draft.get("procedure_text") or "")[:6000],
         }
@@ -240,8 +209,6 @@ async def run(args) -> int:
         # pass returned "KC8 suspension preparation: 61.9 mg ... in THF (2 mL)"
         # for a benign record of "KC8, 61.9 mg ...": different words, same
         # 61.9 mg, so the run parameter is still on file and nothing changed.
-        base = pivot.get("description", "")
-        anchors = _anchors(base) | _bound_parameters(pivot)
         # Both gates below were written as `if anchors and ...`, so a pivot
         # record stating no quantity switched them both off and whatever the
         # model returned was written in unchecked. Five of sixteen mothers were
