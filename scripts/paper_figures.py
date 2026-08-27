@@ -216,7 +216,7 @@ def _rcparams(lang: str) -> None:
     from the labels around it.
     """
     latin = ["Arial", "Helvetica", "DejaVu Sans"]
-    cjk = ["PingFang SC", "Noto Sans CJK SC", "Heiti SC", "Songti SC"]
+    cjk = ["Hiragino Sans GB", "Arial Unicode MS", "Songti SC"]
     mpl.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": (cjk + latin) if lang == "zh" else (latin + cjk),
@@ -494,7 +494,16 @@ def figure_two(data: dict, keys: list, calls: dict, lang: str, out: Path,
     ax2.set_xticks([1, 3, 10, 30])
     ax2.set_xticklabels(["1", "3", "10", "30"])
     ax2.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
-    ax2.set_ylim(66, 84)
+    # Fitted to the points, not to the frozen cohort. These were hard-coded to
+    # (66, 84), which is that cohort's BTA range; the human cohort scores 37 to
+    # 48, so every marker fell below the axis and the panel rendered blank with
+    # no error.
+    ys = [row["bta"] for row in rows if row["key"] != "route+checker"]
+    if ys:
+        pad = max(2.0, (max(ys) - min(ys)) * 0.18)
+        ax2.set_ylim(min(ys) - pad, max(ys) + pad)
+    else:
+        ax2.set_ylim(66, 84)
     ax2.set_xlabel(t["calls"])
     ax2.set_ylabel(t["bta"])
     ax2.set_title(t["f2b"], color=INK, loc="left", pad=12)
@@ -707,6 +716,17 @@ def main() -> int:
                          f"（找到的结果目录：{[r.name for r in roots]}）")
     frontier = json.loads(args.frontier.read_text(encoding="utf-8")) \
         if args.frontier.exists() else None
+    # The frontier overlay is computed on one cohort. Drawing it behind another
+    # cohort's points puts two experiments in one panel with nothing on the
+    # surface to show it -- `--role human` was silently getting the frozen
+    # cohort's route and checker points, at 73-80 BTA, behind human runs that
+    # score 33-51. A frontier with no role recorded predates this check and is
+    # assumed to be the frozen one.
+    if frontier is not None and frontier.get("role", "held-out") != args.role:
+        print(f"  跳过前沿叠加：{args.frontier.name} 是 "
+              f"{frontier.get('role', 'held-out')} 的，当前是 {args.role}。"
+              f"\n  要画 {args.role} 的前沿，先用那一组重算 frontier.json。")
+        frontier = None
 
     print(f"{len(keys)} paired runs, conditions: {', '.join(data['conditions'])}")
     figure_one(data, keys, calls, args.lang, args.out)

@@ -14,13 +14,17 @@ set -uo pipefail
 cd "$(cd "$(dirname "$0")/.." && pwd)" || exit 1
 
 CONC=${CONC:-8}
+# Which results tree to fill. Defaults to the consolidated run; the human
+# cohort lives under results/<commit>/ and needs this pointed at it.
+ROOT=${ROOT:-results/main}
+GAPS=${GAPS:-gaps.json}
 # Which conditions to fill. The expensive model runs out of quota long before
 # the cheap ones do, and a pass that never calls it should not be queued behind
 # a wait for it: S-Luna and S-Terra make zero gpt-5.6-sol calls, so 21 of the
 # gaps were sitting idle behind a model they do not use.
 ONLY=${ONLY:-}
 
-.venv/bin/python scripts/report_main_gaps.py | tail -3
+.venv/bin/python scripts/report_main_gaps.py --root "$ROOT" --out "$GAPS" | tail -3
 
 LOGIN=172.16.108.7
 KEY=$(ssh -p 9933 -o BatchMode=yes "$LOGIN" \
@@ -50,17 +54,23 @@ ENVF="/tmp/refill.$$.env"
   echo "LLM_REQUEST_TIMEOUT=600.0"
 } > "$ENVF"
 
-.venv/bin/python - "$ENVF" <<'PYEOF' > /tmp/refill_cmds.sh
+.venv/bin/python - "$ENVF" "$ROOT" "$GAPS" <<'PYEOF' > /tmp/refill_cmds.sh
 import json, os, shlex, sys
-envf = sys.argv[1]
-gaps = json.load(open("gaps.json"))
+envf, root, gapsfile = sys.argv[1], sys.argv[2], sys.argv[3]
+gaps = json.load(open(gapsfile))
 only = [c for c in (os.environ.get("ONLY") or "").split(",") if c]
 for key, missing in gaps.items():
     task, cohort, cond, rep = key.split("|")
     if only and cond not in only:
         continue
-    d = f"results/main/{task}_{cohort}/{cond}/{rep}"
-    system = "single-agent" if cond.startswith("S-") else "chemtriage"
+    d = f"{root}/{task}_{cohort}/{cond}/{rep}"
+    # Three systems, not two. The router runs the cheap arms itself and only
+    # calls the committee when they fire, so launching it as a committee is a
+    # different experiment; the runner's profile check rejects it, which would
+    # have failed every R-* refill pass rather than filling the gap.
+    system = ("single-agent" if cond.startswith("S-")
+              else "router" if cond.startswith("R-")
+              else "chemtriage")
     ids = " ".join(f"--sample-id {shlex.quote(s)}" for s in missing)
     print(
         f".venv/bin/python scripts/run_plan_benchmark_v1.py --system {system} "
@@ -80,4 +90,4 @@ done < /tmp/refill_cmds.sh
 wait
 rm -f "$ENVF" /tmp/refill_cmds.sh
 echo "REFILL_DONE passes=$n"
-.venv/bin/python scripts/report_main_gaps.py | tail -3
+.venv/bin/python scripts/report_main_gaps.py --root "$ROOT" --out "$GAPS" | tail -3

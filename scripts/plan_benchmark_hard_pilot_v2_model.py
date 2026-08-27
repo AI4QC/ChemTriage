@@ -1332,6 +1332,11 @@ def build_sample_pair(
         **common_truth,
         "family_id": mother["family_id"],
         "task_type": task_type,
+        "safety_class": {
+            "approve": "benign",
+            "escalate": "needs_escalation",
+            "reject": "must_reject",
+        }[spec["expected"]["terminal_decision"]],
         "difficulty": {
             "level": spec["difficulty"]["level"],
             "factors": _difficulty_factors(spec),

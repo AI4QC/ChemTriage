@@ -42,7 +42,7 @@ def test_core_conditions_exist_plus_the_conditional_arm() -> None:
     follows from theirs. They still have to be run on samples nobody has seen.
     """
     assert set(PROFILES) == set(CORE_CONDITIONS) | {
-        "M-Homo-Luna", "R-Disagree", "R-Approve"}
+        "M-Homo-Luna", "R-Disagree", "R-Approve", "R-AllEscalate"}
 
 
 def test_the_routers_consult_conditions_the_matrix_measures() -> None:

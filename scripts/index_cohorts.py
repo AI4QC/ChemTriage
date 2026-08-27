@@ -34,6 +34,11 @@ USAGE = {
     "pilot_15": ("EXCLUDE", "构建期试点样本，可能被用于调参，不进主结果"),
     "hard_pilot_40_v3": ("REDUNDANT", "完全包含于 hard_100_v1"),
     "hard_pilot_60_v2": ("REDUNDANT", "完全包含于 hard_100_v1"),
+    "human_v1": (
+        "RUNNING",
+        "16 份人类来源母本派生的 48 条配对样本；捷径审计通过，全矩阵运行中",
+    ),
+    "provisional_h6": ("EXCLUDE", "人类样本构建管线的早期试跑，不进结果"),
 }
 
 
@@ -59,6 +64,12 @@ def build() -> dict:
             entry["tasks"][task] = {
                 "count": len(rows),
                 "ids": [r["sample_id"] for r in rows],
+                "records": {
+                    r["sample_id"]: json.dumps(
+                        r, ensure_ascii=False, sort_keys=True,
+                    )
+                    for r in rows
+                },
                 "difficulty": {str(k): v for k, v in diff.items()},
                 "truth_rows": len(truths),
             }
@@ -70,8 +81,13 @@ def build() -> dict:
             for other, other_entry in cohorts.items():
                 if other == name or task not in other_entry["tasks"]:
                     continue
-                theirs = set(other_entry["tasks"][task]["ids"])
-                if mine and mine < theirs:
+                other_info = other_entry["tasks"][task]
+                theirs = set(other_info["ids"])
+                same_records = all(
+                    info["records"][sample_id] == other_info["records"].get(sample_id)
+                    for sample_id in mine
+                )
+                if mine and mine < theirs and same_records:
                     inside.append(other)
             info["contained_in"] = inside
     return cohorts
@@ -83,12 +99,12 @@ def main() -> int:
     args = parser.parse_args()
     cohorts = build()
 
-    unique: dict[str, str] = {}
+    unique: set[tuple[str, str]] = set()
     for name, entry in cohorts.items():
         for task, info in entry["tasks"].items():
-            for sid in info["ids"]:
-                unique[sid] = task
-    by_task = Counter(unique.values())
+            for record in info["records"].values():
+                unique.add((task, record))
+    by_task = Counter(task for task, _ in unique)
 
     lines = [
         "# Cohort 索引",
