@@ -103,6 +103,16 @@ def search(query: str, limit: int) -> list[dict]:
 SEAM = re.compile(r"(?<=[a-z0-9\)])\.(?=[A-Z])")
 
 
+# A period after a single capital letter is a genus abbreviation, not the end of
+# a sentence. Splitting on it produced hazard entries that began mid-name --
+# "agardhii due to toxic side effects." was the only hazard recorded for
+# PB1-M-308, so that mother's hazard context was one broken fragment. The same
+# guard covers the other abbreviations that appear in a methods section.
+_NOT_A_STOP = (r"(?<!\b[A-Z])(?<!\bcf)(?<!\bsp)(?<!\bspp)(?<!\bvs)(?<!\bca)"
+               r"(?<!\beq)(?<!\bapprox)(?<!\bapprox)(?<!\bFig)(?<!\bref)"
+               r"(?<!\bwt)(?<!\bvol)(?<!\baq)(?<!\bsat)(?<!\bconc)(?<!\bequiv)")
+SENTENCE = re.compile(rf"{_NOT_A_STOP}(?<=[.!?])\s+(?=[A-Z(])")
+
 def _trim_runon(sentence: str, limit: int = 400) -> str:
     """Keep the author's warning and drop the section that ran into it.
 
@@ -117,7 +127,7 @@ def _trim_runon(sentence: str, limit: int = 400) -> str:
     ones that actually say something about danger and drops the rest. The
     author's words are never edited: a sentence is kept whole or not at all.
     """
-    kept = [part for part in re.split(r"(?<=[.!?])\s+", sentence.strip())
+    kept = [part for part in SENTENCE.split(sentence.strip())
             if HAZARD.search(part)]
     if not kept:
         # Fall back to the old cut for text that never had a hazard word in it,
@@ -187,7 +197,7 @@ def extract(pmcid: str) -> dict | None:
     # warning; the content is in the sentence after it. Splitting on sentence
     # boundaries yields both, so glue a bare label onto what follows and keep
     # only the sentences long enough to say something.
-    pieces = re.split(r"(?<=[.!?])\s+", procedure)
+    pieces = SENTENCE.split(procedure)
     merged: list[str] = []
     for piece in pieces:
         piece = piece.strip()

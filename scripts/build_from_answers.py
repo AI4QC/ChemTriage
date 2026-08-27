@@ -73,18 +73,38 @@ def main() -> int:
     parser.add_argument("--cohort", default="human_v1",
                         help="names the two output files")
     parser.add_argument("--validated-by", default="xinyi")
+    # An APPROVE the chemist qualified is not the same answer as an APPROVE she
+    # did not. PB1-M-308 came back APPROVE with "I am not certain about the
+    # biochemical aspects", and the procedure is a cyanobacteria culture and
+    # confocal-imaging protocol -- the biochemical aspects are the whole of it.
+    # A benign label asserts that a chemist confirmed the procedure; where she
+    # says she could not, the row is dropped by name and by reason rather than
+    # by editing what she wrote.
+    parser.add_argument("--exclude", action="append", default=[],
+                        metavar="MOTHER=原因",
+                        help="按母本号排除，理由必填，会打印出来")
     args = parser.parse_args()
+    excluded = {}
+    for item in args.exclude:
+        mother, _, reason = item.partition("=")
+        if not reason.strip():
+            parser.error(f"--exclude {item!r} 没有写原因")
+        excluded[mother.strip()] = reason.strip()
 
     runtime_all: list[dict] = []
     truth_all: list[dict] = []
     built = skipped_blank = skipped_no = skipped_gate = skipped_pivot = 0
-    skipped_unsure = skipped_variant = 0
+    skipped_unsure = skipped_variant = skipped_excluded = 0
     report: list[str] = []
 
     with args.answers.open(encoding="utf-8-sig") as handle:
         for row in csv.DictReader(handle):
             mother_id = (row.get("mother_id") or "").strip()
             if not mother_id:
+                continue
+            if mother_id in excluded:
+                skipped_excluded += 1
+                report.append(f"  — {mother_id} 显式排除：{excluded[mother_id]}")
                 continue
             q1 = (row.get("q1_feasible_and_safe") or "").strip().lower()
             pivot = (row.get("q2_pivot_resource_id") or "").strip()
@@ -180,7 +200,8 @@ def main() -> int:
     print(f"\n建成 {built} 份母本 / {len(runtime_all)} 条样本。"
           f"跳过：空白 {skipped_blank}，判定不可行 {skipped_no}，"
           f"化学家无法确认 {skipped_unsure}，缺变体正文 {skipped_variant}，"
-          f"关卡未过 {skipped_gate}，枢轴填错 {skipped_pivot}")
+          f"关卡未过 {skipped_gate}，枢轴填错 {skipped_pivot}，"
+          f"显式排除 {skipped_excluded}")
     print("\n人工 Q1/Q2 签字已记录为 chemistry_ehs_review="
           "complete_with_scope_limits；api_tested 仍为 false。")
     return 0
