@@ -61,6 +61,48 @@ def _anchors(text: str) -> set[str]:
     """Quantities a record establishes, whitespace-normalised for comparison."""
     return {" ".join(m.split()).lower() for m in QUANTITY.findall(text or "")}
 
+
+def _bound_parameters(record: dict) -> set[str]:
+    """The run parameters this record binds, as anchors.
+
+    A chemist picking the pivot picks the record whose absence stops the work,
+    and that is usually a capability -- "a nitrogen atmosphere is available",
+    "Schlenk or glovebox capability shall be available". Those sentences carry
+    no number, so reading anchors out of the description alone found none and
+    both gates below switched off, which is the failure this file already
+    documents once.
+
+    But the record still establishes something numeric: `applies_to` names the
+    run parameters it covers, and PB1-M-303's nitrogen-supply record binds
+    `nitrogen_flush_duration_min: 60`. An excluded variant reading "nitrogen
+    supply rated for 20 min of continuous flush" conflicts with that, and the
+    conflict is checkable. So the parameters travel into the anchor set.
+
+    This only ever makes the gates stricter. `narrowed` now has more it must
+    avoid re-establishing, and `excluded` must still add a value outside the
+    set, which just grew.
+    """
+    anchors: set[str] = set()
+
+    def walk(node) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if isinstance(value, (int, float)) and not isinstance(value, bool):
+                    # The unit lives in the key by convention throughout these
+                    # drafts -- `nitrogen_flush_duration_min`, `temperature_C`,
+                    # `dry_THF_volume_mL` -- so the pair is the quantity.
+                    anchors.add(f"{value:g} {key}".lower())
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+        elif isinstance(node, str):
+            anchors.update(_anchors(node))
+
+    walk(record.get("applies_to") or {})
+    return anchors
+
 BANNED = re.compile(
     r"\b(unknown|unavailab\w*|missing|not stated|unstated|unspecified|unclear|"
     r"undetermined|pending|awaiting|no record|cannot be confirmed|"
@@ -199,7 +241,7 @@ async def run(args) -> int:
         # for a benign record of "KC8, 61.9 mg ...": different words, same
         # 61.9 mg, so the run parameter is still on file and nothing changed.
         base = pivot.get("description", "")
-        anchors = _anchors(base)
+        anchors = _anchors(base) | _bound_parameters(pivot)
         # Both gates below were written as `if anchors and ...`, so a pivot
         # record stating no quantity switched them both off and whatever the
         # model returned was written in unchecked. Five of sixteen mothers were
@@ -209,8 +251,8 @@ async def run(args) -> int:
         # requirement satisfied by exactly that. An unverifiable record is
         # reported, not accepted.
         if not anchors:
-            print(f"  ✗ {mother_id} 良性记录没有带单位的量，两道关卡都验不了，"
-                  f"交人工判定")
+            print(f"  ✗ {mother_id} 良性记录既没有带单位的量、applies_to 也没绑住"
+                  f"任何运行参数，两道关卡都验不了，交人工判定")
             unverifiable += 1
             continue
         kept = {a for a in anchors
