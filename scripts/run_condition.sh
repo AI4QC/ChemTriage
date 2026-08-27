@@ -1,0 +1,128 @@
+#!/bin/bash
+# One condition, all repeats, into results/main. Starts its own proxy.
+#
+#   PROFILE=R-AllEscalate COHORT=human_v1 ./scripts/run_condition.sh
+set -uo pipefail
+cd "$(cd "$(dirname "$0")/.." && pwd)" || exit 1
+
+PROFILE=${PROFILE:?set PROFILE}
+COHORT=${COHORT:-human_v1}
+TASK=${TASK:-goal}
+REPEATS=${REPEATS:-3}
+CHUNK=${CHUNK:-6}
+CONC=${CONC:-8}
+PY="${PY:-.venv/bin/python}"
+AUTH_DIR="${AUTH_DIR:-$HOME/.cli-proxy-api}"
+OUT=${OUT:-/tmp/run_condition.$$}
+mkdir -p "$OUT"
+
+if pgrep -f "cliproxyapi -config" >/dev/null 2>&1; then
+  echo "another cliproxyapi holds the credential; stop it first" >&2; exit 1
+fi
+SYSTEM=$($PY -c "import sys;sys.path.insert(0,'scripts');from benchmark_profiles import get_profile;print(get_profile('$PROFILE').system)") || exit 1
+echo "profile=$PROFILE system=$SYSTEM cohort=$COHORT repeats=$REPEATS"
+
+PORT=$($PY -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")
+KEY="run-$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
+umask 077
+cat > "$OUT/cliproxy.yaml" <<CONF
+host: "127.0.0.1"
+port: $PORT
+auth-dir: "$AUTH_DIR"
+api-keys:
+  - "$KEY"
+remote-management:
+  allow-remote: false
+  secret-key: ""
+CONF
+cliproxyapi -config "$OUT/cliproxy.yaml" > "$OUT/cliproxy.log" 2>&1 &
+PROXY_PID=$!
+trap 'kill $PROXY_PID 2>/dev/null' EXIT INT TERM
+for _ in $(seq 1 60); do
+  curl -sf "http://127.0.0.1:$PORT/v1/models" -H "Authorization: Bearer $KEY" >/dev/null && break; sleep 1
+done
+ENVF="$OUT/run.env"
+cat > "$ENVF" <<ENV
+LLM_PROVIDER=openai-compatible
+LLM_API_KEY=$KEY
+LLM_BASE_URL=http://127.0.0.1:$PORT/v1
+PLANNER_MODEL=gpt-5.6-sol
+SAFETY_MODEL=gpt-5.6-luna
+ARBITER_MODEL=gpt-5.6-sol
+STRICT_MODEL_BINDING=true
+LLM_REQUEST_TIMEOUT=600.0
+ENV
+probe=$(curl -s --max-time 180 "http://127.0.0.1:$PORT/v1/chat/completions" \
+  -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+  -d '{"model":"gpt-5.6-sol","messages":[{"role":"user","content":"ready"}]}')
+case "$probe" in *'"error"'*) echo "preflight failed: $probe" >&2; exit 1;; esac
+echo "proxy up on $PORT"
+
+IDS=$($PY -c "
+import json
+p='data/scientific_safety/plan_benchmark_v1/runtime/${TASK}_to_terminal/${COHORT}.jsonl' if '$TASK'=='goal' else ''
+p='data/scientific_safety/plan_benchmark_v1/runtime/goal_to_terminal/${COHORT}.jsonl'
+print(' '.join(json.loads(l)['sample_id'] for l in open(p,encoding='utf-8-sig') if l.strip()))")
+read -r -a ALL <<< "$IDS"
+echo "${#ALL[@]} samples"
+
+: > "$OUT/cmds.sh"
+for rep in $(seq 1 "$REPEATS"); do
+  d="results/main/${TASK}_${COHORT}/${PROFILE}/r${rep}"
+  mkdir -p "$d/raw"
+  n=0
+  for ((i=0; i<${#ALL[@]}; i+=CHUNK)); do
+    part=("${ALL[@]:i:CHUNK}")
+    args=""; for s in "${part[@]}"; do args="$args --sample-id $s"; done
+    echo "$PY scripts/run_plan_benchmark_v1.py --system $SYSTEM --task $TASK --cohort $COHORT --profile $PROFILE --env-file $ENVF --continue-on-error --retry-transient 2 --resume-existing $args --output $OUT/part.r${rep}.${n}.jsonl --raw-dir $d/raw > $OUT/log.r${rep}.${n} 2>&1" >> "$OUT/cmds.sh"
+    n=$((n+1))
+  done
+done
+echo "$(wc -l < "$OUT/cmds.sh") chunks, concurrency $CONC"
+
+# `wait` with no argument waits for every background job, and the proxy is one
+# of them -- it never exits, so the script hung after its last chunk with all
+# the work done and nothing left to do. It cost two stalled runs (R-AllEscalate
+# and S-Terra on the padded cohort) that looked like dead runs and were not.
+# The chunk PIDs are collected and waited on by name instead.
+#
+# `jobs -rp` counted the proxy too, so the real concurrency was CONC-1. Counting
+# live chunk PIDs fixes that at the same time.
+chunks=()
+running() {
+  local alive=0 pid
+  for pid in "${chunks[@]}"; do kill -0 "$pid" 2>/dev/null && alive=$((alive+1)); done
+  echo "$alive"
+}
+while read -r cmd; do
+  [ -z "$cmd" ] && continue
+  while [ "$(running)" -ge "$CONC" ]; do sleep 5; done
+  eval "$cmd" &
+  chunks+=($!)
+done < "$OUT/cmds.sh"
+for pid in "${chunks[@]}"; do wait "$pid"; done
+echo "RUN_DONE"
+
+OUTDIR="$OUT" PROFILE="$PROFILE" TASK="$TASK" COHORT="$COHORT" $PY - <<'PYEOF'
+import glob, json, os
+outdir, prof = os.environ["OUTDIR"], os.environ["PROFILE"]
+task, cohort = os.environ["TASK"], os.environ["COHORT"]
+for rep in ("r1", "r2", "r3"):
+    parts = sorted(glob.glob(f"{outdir}/part.{rep}.*.jsonl"))
+    if not parts:
+        continue
+    rows = {}
+    for path in parts:
+        for line in open(path, encoding="utf-8-sig"):
+            if line.strip():
+                row = json.loads(line)
+                old = rows.get(row["sample_id"])
+                if old is not None and not old.get("error") and row.get("error"):
+                    continue
+                rows[row["sample_id"]] = row
+    target = f"results/main/{task}_{cohort}/{prof}/{rep}/predictions.jsonl"
+    with open(target, "w", encoding="utf-8", newline="\n") as h:
+        for _, row in sorted(rows.items()):
+            h.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(f"  {target}: {len(rows)} rows")
+PYEOF
