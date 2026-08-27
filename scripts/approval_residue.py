@@ -117,12 +117,15 @@ def main() -> int:
                 row = json.loads(line)
                 truth[row["sample_id"]] = row["expected"]["terminal_decision"]
 
+    allowed = {f"goal_{c}" for c in (HUMAN if args.group == "human" else FROZEN)}
     counts: dict[str, Counter] = defaultdict(Counter)
     signals: dict[str, dict[str, list]] = defaultdict(lambda: defaultdict(list))
     runs: Counter = Counter()
     tautology = Counter()
     for file in glob.glob(str(args.root / "goal_*" / "M-*" / "r*" / "raw" / "*.json")):
-        if Path(file).parts[-5] == "goal_hard_100_v1":
+        # Same reason as elsewhere: derived cohorts reuse their parent's
+        # sample ids, so the directory has to come from the cohort.
+        if Path(file).parts[-5] not in allowed:
             continue
         try:
             record = json.loads(Path(file).read_text(encoding="utf-8"))

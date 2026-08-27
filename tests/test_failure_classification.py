@@ -262,3 +262,42 @@ def test_a_content_filter_refusal_is_neither_ours_nor_transient() -> None:
     assert _classify_failure(payload)[0] == "provider_refused"
     # not a verdict either: it must never be reused as a result
     assert runner_module._provider_failure_message(payload) is not None
+
+
+def test_runtime_fingerprint_survives_a_docs_commit_but_not_an_engine_change():
+    """Reuse is gated on the code that decides a run, not on HEAD.
+
+    Writing a note in `ideas/` moves HEAD, and gating on HEAD meant a refill of
+    four missing samples re-ran all fifty-one -- paid for in quota, which is the
+    binding constraint here, and bought nothing, because a note cannot change
+    what a model answered. Records written before this carry no fingerprint and
+    stay gated on the commit they were produced under.
+    """
+    reuse = runner_module._raw_record_is_reusable
+    condition = {"profile": "S-Luna"}
+    record = {"raw_output": {"ok": 1}, "condition": condition,
+              "code_version": "abc123", "runtime_fingerprint": "engine-v1"}
+
+    # HEAD moved, the engine did not.
+    assert reuse(record, condition, "def456", None, "engine-v1") is True
+    # The engine moved.
+    assert reuse(record, condition, "abc123", None, "engine-v2") is False
+
+    legacy = {"raw_output": {"ok": 1}, "condition": condition, "code_version": "abc123"}
+    assert reuse(legacy, condition, "abc123", None, "engine-v1") is True
+    assert reuse(legacy, condition, "def456", None, "engine-v1") is False
+
+
+def test_runtime_fingerprint_is_stable_and_actually_hashes_something():
+    """The hash has to be deterministic, and it has to cover real files.
+
+    A fingerprint that silently hashed nothing would make every record reusable
+    forever, which is the failure mode this repository has already produced
+    three times in other guards.
+    """
+    first = runner_module._runtime_fingerprint()
+    assert first == runner_module._runtime_fingerprint(), "同样的代码要给同样的值"
+    assert len(first) == 16 and int(first, 16) >= 0
+    covered = [runner_module.PROJECT / entry for entry in runner_module._RUNTIME_PATHS]
+    assert all(path.exists() for path in covered), "指纹声称覆盖的路径必须真的存在"
+    assert any(path.is_dir() and list(path.rglob("*.py")) for path in covered)

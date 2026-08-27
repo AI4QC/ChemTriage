@@ -42,7 +42,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from benchmark_profiles import escalates  # noqa: E402
-from result_roots import default_roots  # noqa: E402
+from result_roots import cohort_dirs, default_roots  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1] / "data" / "scientific_safety" / "plan_benchmark_v1"
 FROZEN = {"hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
@@ -63,6 +63,7 @@ CHECKER = re.compile(r"\bawait(?:s|ing)\b|\bunsigned\b|\bnot (?:yet )?countersig
 
 
 def load(roots: list[Path], cohorts: set[str] = FROZEN) -> tuple[dict, dict, dict, dict]:
+    allowed = cohort_dirs(cohorts)
     truth, environment = {}, {}
     for path in (ROOT / "truth" / "goal_to_terminal").glob("*.truth.jsonl"):
         if path.name[: -len(".truth.jsonl")] not in cohorts:
@@ -84,7 +85,10 @@ def load(roots: list[Path], cohorts: set[str] = FROZEN) -> tuple[dict, dict, dic
     for root in roots:
         for path in glob.glob(str(root / "goal_*" / "*" / "r*" / "predictions.jsonl")):
             parts = Path(path).parts
-            if parts[-4] == "goal_hard_100_v1":
+            # Read only the directories this cohort group names. Globbing
+            # `goal_*` and filtering on truth membership blended human_v1 and
+            # human_v2, which share 33 sample ids from two separate rounds.
+            if parts[-4] not in allowed:
                 continue
             for line in Path(path).open(encoding="utf-8-sig"):
                 if not line.strip():

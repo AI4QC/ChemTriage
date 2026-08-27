@@ -39,7 +39,7 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "scripts"))
 
-from result_roots import default_roots  # noqa: E402
+from result_roots import cohort_dirs, default_roots  # noqa: E402
 from uncertainty import load_families  # noqa: E402
 
 ROOT = PROJECT / "data/scientific_safety/plan_benchmark_v1"
@@ -60,6 +60,10 @@ def load(cohorts: tuple[str, ...], roots: list[Path]) -> list[tuple[str, str, st
                 row = json.loads(line)
                 truth[row["sample_id"]] = row["expected"]["terminal_decision"]
     families = load_families()
+    # Only this group's own directories. `human_v1` and `human_v2` share 33
+    # sample ids from two independent rounds, and filtering on truth
+    # membership alone blends them without changing the count.
+    allowed = cohort_dirs(cohorts)
     # Results are archived one directory per commit, so the same run can appear
     # under several roots. Appending them would count one arm's answer on one
     # sample two or three times and shrink the interval for free. Keyed on
@@ -72,7 +76,7 @@ def load(cohorts: tuple[str, ...], roots: list[Path]) -> list[tuple[str, str, st
             # The development cohort is excluded everywhere else and is
             # excluded here: the code was changed against its failures, so an
             # arm's verdict on it is not an arm's verdict on unseen work.
-            if parts[-4] == "goal_hard_100_v1" or parts[-3] not in ARMS:
+            if parts[-4] not in allowed or parts[-3] not in ARMS:
                 continue
             for line in Path(path).open(encoding="utf-8-sig"):
                 if not line.strip():

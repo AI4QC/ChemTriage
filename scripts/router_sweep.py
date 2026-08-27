@@ -30,7 +30,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from result_roots import default_roots  # noqa: E402
+from result_roots import cohort_dirs, default_roots  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1] / "data" / "scientific_safety" / "plan_benchmark_v1"
 FROZEN = {"hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
@@ -53,10 +53,17 @@ def load(roots, cohorts):
                 truth[row["sample_id"]] = row["expected"]["terminal_decision"]
                 family[row["sample_id"]] = (row.get("family_id")
                                             or row.get("mother_id") or row["sample_id"])
+    allowed = cohort_dirs(cohorts)
     runs, calls = defaultdict(dict), defaultdict(dict)
     for root in roots:
         for path in glob.glob(str(root / "goal_*" / "*" / "r*" / "predictions.jsonl")):
             parts = Path(path).parts
+            # Only this group's own directories. Sample ids are shared between
+            # a cohort and anything derived from it -- `frozen_padded_v1` keeps
+            # the frozen ids, `human_v2` keeps the human_v1 ids -- so filtering
+            # on truth membership alone silently blends separate runs.
+            if parts[-4] not in allowed:
+                continue
             for line in Path(path).open(encoding="utf-8-sig"):
                 if not line.strip():
                     continue
