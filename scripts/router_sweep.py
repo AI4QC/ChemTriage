@@ -237,10 +237,11 @@ def main() -> int:
         # the composition does not carry across trigger families. Read this line
         # as "29 rules worth running", never as "29 rules that win".
         print("   ⚠️  以上全是**组合值**，不是真跑出来的。唯一一条后来真跑过的"
-              "（all_escalate，人类集）比它的组合值低 7.6 分，"
-              "而且从 50.2 之上掉到了之下。把这一行读成"
-              "「有 %d 条值得真跑」，不要读成「有 %d 条能赢」。"
-              % (len(beat), len(beat)))
+              "（all_escalate，人类集）实测低于它的组合值，而且从最好单臂"
+              "之上掉到了之下。那次的差是 7.6 分，但重跑噪声底本身就有"
+              "6–12 分（ideas/rerun_stability_20260828.md），所以幅度只是"
+              "一次观测，方向才是结论。把这一行读成「有 %d 条值得真跑」，"
+              "不要读成「有 %d 条能赢」。" % (len(beat), len(beat)))
     else:
         print("**没有任何一条路由规则的 BTA 高于它。**")
 
