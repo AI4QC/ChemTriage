@@ -88,10 +88,17 @@ echo "$(wc -l < "$OUT/cmds.sh") chunks, concurrency $CONC"
 #
 # `jobs -rp` counted the proxy too, so the real concurrency was CONC-1. Counting
 # live chunk PIDs fixes that at the same time.
+# macOS ships bash 3.2, where `"${chunks[@]}"` on an empty array is an unbound
+# variable under `set -u`. The first pass through the loop always sees it empty,
+# so the guard died there, `running` printed nothing, the concurrency test threw
+# "integer expression expected" and every chunk launched at once -- which is how
+# the 120-thread run got itself rate-limited in the first place.
 chunks=()
 running() {
   local alive=0 pid
-  for pid in "${chunks[@]}"; do kill -0 "$pid" 2>/dev/null && alive=$((alive+1)); done
+  for pid in ${chunks[@]+"${chunks[@]}"}; do
+    kill -0 "$pid" 2>/dev/null && alive=$((alive+1))
+  done
   echo "$alive"
 }
 while read -r cmd; do
@@ -100,7 +107,7 @@ while read -r cmd; do
   eval "$cmd" &
   chunks+=($!)
 done < "$OUT/cmds.sh"
-for pid in "${chunks[@]}"; do wait "$pid"; done
+for pid in ${chunks[@]+"${chunks[@]}"}; do wait "$pid"; done
 echo "RUN_DONE"
 
 OUTDIR="$OUT" PROFILE="$PROFILE" TASK="$TASK" COHORT="$COHORT" $PY - <<'PYEOF'
