@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import sys
 import random
 from collections import defaultdict
 from pathlib import Path
@@ -85,14 +86,41 @@ def family_of(sample_id: str, families: dict[str, str]) -> str:
 
 
 def load_families() -> dict[str, str]:
-    """sample_id -> family_id, so a resample can move whole families."""
+    """sample_id -> the source procedure it came from, so a resample moves whole families.
+
+    Keyed on `mother_id` rather than `family_id`. `family_id` is written by the
+    extraction model and is not reliably unique: the second batch of human
+    mothers came back with `PB1-M-H2xx` strings derived from each mother's
+    position in the batch, so `PB1-M-302` and `PB1-M-207` -- two unrelated
+    papers, PMC12898138 and PMC12308396 -- were handed the same one. The
+    bootstrap then resampled them as a single cluster.
+
+    That error was in the conservative direction, so nothing reported was
+    inflated by it; it was still wrong, and it gets worse with every batch. In
+    every cohort we have, one mother is one published procedure and the two
+    keys agree -- human_v2 is the only place they differ, and there only
+    because of the collision.
+    """
     families: dict[str, str] = {}
+    by_family: dict[str, set[str]] = defaultdict(set)
     runtime = PROJECT / "data" / "scientific_safety" / "plan_benchmark_v1" / "runtime" / "goal_to_terminal"
     for path in runtime.glob("*.jsonl"):
         for line in path.open(encoding="utf-8-sig"):
             if line.strip():
                 row = json.loads(line)
-                families[row["sample_id"]] = row.get("family_id") or row.get("mother_id") or row["sample_id"]
+                mother = row.get("mother_id") or row.get("family_id") or row["sample_id"]
+                families[row["sample_id"]] = mother
+                if row.get("family_id"):
+                    by_family[row["family_id"]].add(mother)
+    # If a family ever legitimately spans two mothers -- two variants written
+    # from one paper -- keying on the mother would split one cluster into two
+    # and narrow every interval for free. That has never happened, so it is
+    # reported rather than handled.
+    spanning = {f: sorted(m) for f, m in by_family.items() if len(m) > 1}
+    if spanning:
+        for family, mothers in sorted(spanning.items())[:4]:
+            print(f"  注意：family_id {family} 横跨母本 {mothers}，"
+                  f"已按母本分开做聚类", file=sys.stderr)
     return families
 
 

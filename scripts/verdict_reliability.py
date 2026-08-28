@@ -45,7 +45,8 @@ from uncertainty import load_families  # noqa: E402
 ROOT = PROJECT / "data/scientific_safety/plan_benchmark_v1"
 FROZEN = ("hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
           "hard_compositional_pairs_10_v2")
-GROUPS = {"frozen": FROZEN, "human": ("human_v1",)}
+GROUPS = {"frozen": FROZEN, "human": ("human_v1",), "human_v2": ("human_v2",),
+          "thin": ("human_v2_thin",)}
 ARMS = ("S-Luna", "S-Terra", "S-Sol")
 VERDICTS = ("approve", "escalate", "reject")
 
@@ -136,7 +137,7 @@ def report(group: str, rows: list, draws: int, seed: int) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--group", choices=("frozen", "human", "both"), default="both")
+    parser.add_argument("--group", choices=sorted(GROUPS) + ["both"], default="both")
     parser.add_argument("--root", type=Path, action="append", default=[])
     parser.add_argument("--draws", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=7)

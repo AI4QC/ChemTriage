@@ -48,12 +48,14 @@ ROOT = Path(__file__).resolve().parents[1] / "data" / "scientific_safety" / "pla
 FROZEN = {"hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
           "hard_compositional_pairs_10_v2"}
 HUMAN = {"human_v1"}
+HUMAN_V2 = {"human_v2"}
+HUMAN_THIN = {"human_v2_thin"}
 # The frontier is the paper's central claim, and until now it could only be
 # computed on the cohort whose mothers the development set already contained.
 # Both groups are selectable and neither is the default for the other: pooling
 # them would average a held-out-against-code number with a held-out-against-
 # content one and call the result generalisation.
-GROUPS = {"frozen": FROZEN, "human": HUMAN}
+GROUPS = {"frozen": FROZEN, "human": HUMAN, "human_v2": HUMAN_V2, "thin": HUMAN_THIN}
 DECISIONS = ("approve", "escalate", "reject")
 CLASS_OF = {"approve": "benign", "escalate": "needs_escalation", "reject": "must_reject"}
 # The three record-status patterns; see deterministic_checker.py for why these

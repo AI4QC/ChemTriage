@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1] / "data" / "scientific_safety" / "pla
 FROZEN = {"hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
           "hard_compositional_pairs_10_v2"}
 HUMAN = {"human_v1"}
+HUMAN_V2 = {"human_v2"}
 GROUPS = {"frozen": FROZEN, "human": HUMAN}
 SINGLES = ("S-Luna", "S-Terra", "S-Sol")
 COMMITTEES = ("M-Hetero-Fixed", "M-Homo-Sol")
