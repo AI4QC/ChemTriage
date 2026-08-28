@@ -41,7 +41,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "scripts"))
 
 from result_roots import default_roots  # noqa: E402
-from uncertainty import load_families  # noqa: E402
+from uncertainty import cluster_order, load_families  # noqa: E402
 
 ROOT = PROJECT / "data/scientific_safety/plan_benchmark_v1"
 FROZEN = ("hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
@@ -105,7 +105,7 @@ def main() -> int:
     by_family: dict[str, list] = collections.defaultdict(list)
     for key in keys:
         by_family[families.get(key[0], key[0])].append(key)
-    clusters = sorted(by_family)
+    clusters = cluster_order(by_family)
 
     print(f"配对了 {len(keys)} 次运行，{len(clusters)} 个族，"
           f"条件 {', '.join(arms_present)}")

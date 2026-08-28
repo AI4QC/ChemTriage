@@ -85,6 +85,23 @@ def family_of(sample_id: str, families: dict[str, str]) -> str:
     return families.get(sample_id, sample_id)
 
 
+def cluster_order(by_family: dict) -> list:
+    """Clusters in an order that depends on their contents, not their names.
+
+    The bootstrap draws `rng.choices(clusters, ...)` from a seeded generator,
+    so the sequence it produces depends on the order the clusters are listed
+    in. Listing them by name made the intervals depend on what the clusters
+    happen to be called: renaming the key from `family_id` to `mother_id` --
+    the same partition, eleven clusters either way, every sample in the same
+    group -- moved three of the paper's interval bounds by one to four points.
+
+    Ordering by the sorted member list instead makes the draw reproducible
+    from the partition alone, which is the thing the interval is supposed to
+    be a property of.
+    """
+    return sorted(by_family, key=lambda f: sorted(map(str, by_family[f])))
+
+
 def load_families() -> dict[str, str]:
     """sample_id -> the source procedure it came from, so a resample moves whole families.
 
@@ -181,7 +198,7 @@ def main() -> int:
     by_family: dict[str, list] = defaultdict(list)
     for key in keys:
         by_family[family_of(key[0], families)].append(key)
-    clusters = sorted(by_family)
+    clusters = cluster_order(by_family)
     print(f"{len(keys)} paired runs in {len(clusters)} families, "
           f"{args.draws} draws\n")
 
@@ -267,7 +284,7 @@ def main() -> int:
         rfam: dict[str, list] = defaultdict(list)
         for key in router_keys:
             rfam[family_of(key[0], families)].append(key)
-        rclusters = sorted(rfam)
+        rclusters = cluster_order(rfam)
 
         def composed(key) -> str:
             from benchmark_profiles import escalates
