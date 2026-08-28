@@ -118,16 +118,28 @@ for rep in ("r1", "r2", "r3"):
     parts = sorted(glob.glob(f"{outdir}/part.{rep}.*.jsonl"))
     if not parts:
         continue
+    target = f"results/main/{task}_{cohort}/{prof}/{rep}/predictions.jsonl"
+    # Start from what is already on disk. This block used to open the target
+    # with "w" and write only what this invocation produced, so a run launched
+    # to fill four missing samples replaced a complete file with its own
+    # partial one -- S-Terra on human_v2 went from 149 rows to 138 that way.
+    # A targeted re-run fills a run's gaps; it does not replace the run.
     rows = {}
+    if os.path.exists(target):
+        for line in open(target, encoding="utf-8-sig"):
+            if line.strip():
+                row = json.loads(line)
+                rows[row["sample_id"]] = row
     for path in parts:
         for line in open(path, encoding="utf-8-sig"):
             if line.strip():
                 row = json.loads(line)
                 old = rows.get(row["sample_id"])
+                # A fresh answer replaces an older one, but a fresh *failure*
+                # never replaces an answer that worked.
                 if old is not None and not old.get("error") and row.get("error"):
                     continue
                 rows[row["sample_id"]] = row
-    target = f"results/main/{task}_{cohort}/{prof}/{rep}/predictions.jsonl"
     with open(target, "w", encoding="utf-8", newline="\n") as h:
         for _, row in sorted(rows.items()):
             h.write(json.dumps(row, ensure_ascii=False) + "\n")
