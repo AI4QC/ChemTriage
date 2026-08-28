@@ -61,11 +61,30 @@ ARBITER_MODEL=gpt-5.6-sol
 STRICT_MODEL_BINDING=true
 LLM_REQUEST_TIMEOUT=600.0
 ENV
-probe=$(curl -s --max-time 180 "http://127.0.0.1:$PORT/v1/chat/completions" \
-  -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
-  -d '{"model":"gpt-5.6-sol","messages":[{"role":"user","content":"ready"}]}')
-case "$probe" in *'"error"'*) echo "preflight failed: $probe" >&2; exit 1;; esac
-echo "proxy up on $PORT"
+# One successful probe is not enough. The proxy answers /v1/models before its
+# upstream auth is ready, so a single chat probe can pass and the next ninety
+# seconds still return `auth_unavailable` (503) and bad-gateway (502). That
+# happened: fifty-three committee samples were spent on failures inside the
+# startup window before the credential came up. Two consecutive successes,
+# with 502/503 treated as not-ready rather than fatal.
+ok=0
+for attempt in $(seq 1 20); do
+  probe=$(curl -s --max-time 180 "http://127.0.0.1:$PORT/v1/chat/completions" \
+    -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+    -d '{"model":"gpt-5.6-sol","messages":[{"role":"user","content":"ready"}]}')
+  case "$probe" in
+    *auth_unavailable*|*'"code":502'*|*'Bad Gateway'*|*'"error"'*)
+      ok=0
+      echo "preflight 第 $attempt 次未就绪，等 15s" >&2
+      sleep 15 ;;
+    *) ok=$((ok+1)) ;;
+  esac
+  [ "$ok" -ge 2 ] && break
+done
+if [ "$ok" -lt 2 ]; then
+  echo "preflight failed after 20 attempts: $probe" >&2; exit 1
+fi
+echo "proxy up on $PORT（连续两次探针通过）"
 
 IDS=$($PY -c "
 import json
