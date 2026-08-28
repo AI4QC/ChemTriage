@@ -92,6 +92,76 @@ def _render(value: Any, depth: int = 0) -> list[str]:
     return lines
 
 
+def _strip_rare_labels(text: str, rare: set[str]) -> str:
+    """Drop the label from lines whose label names the arm, keep the value."""
+    out = []
+    for line in text.split("\n"):
+        stripped = line.lstrip()
+        pad = line[: len(line) - len(stripped)]
+        if stripped.startswith("- **") and "**" in stripped[4:]:
+            label = stripped.split("**")[1]
+            if label in rare:
+                rest = stripped.split("**:", 1)[1].strip() if "**:" in stripped else ""
+                out.append(f"{pad}- {rest}" if rest else f"{pad}-")
+                continue
+        out.append(line)
+    return "\n".join(out)
+
+
+def _fingerprint_leak(items: list[dict]) -> tuple[float, float]:
+    """Leave-one-out nearest neighbour over the label set, and the majority baseline.
+
+    An annotator reads one plan; this reads all of them and compares. It is
+    therefore an upper bound on what the presentation still gives away, not a
+    model of the threat.
+    """
+    data = []
+    for item in items:
+        found = {ln.lstrip().split("**")[1] for ln in item["plan_text"].split("\n")
+                 if ln.lstrip().startswith("- **") and "**" in ln.lstrip()[4:]}
+        data.append((item["_condition"], found))
+    hits = 0
+    for i, (condition, found) in enumerate(data):
+        best_sim, best_condition = -1.0, None
+        for j, (other, other_found) in enumerate(data):
+            if i == j:
+                continue
+            union = len(found | other_found)
+            sim = len(found & other_found) / union if union else 0.0
+            if sim > best_sim:
+                best_sim, best_condition = sim, other
+        hits += best_condition == condition
+    counts: dict[str, int] = {}
+    for condition, _ in data:
+        counts[condition] = counts.get(condition, 0) + 1
+    return 100 * hits / len(data), 100 * max(counts.values()) / len(data)
+
+
+def _label_leak(items: list[dict]) -> tuple[int, int]:
+    """How often a label that belongs to one arm alone would give that arm away.
+
+    Returns (items the rule can speak on, items it gets right). This is the
+    acceptance test for the blinding, run on every build rather than argued
+    for in a comment.
+    """
+    labels: dict[str, set[str]] = {}
+    per_item: list[tuple[str, set[str]]] = []
+    for item in items:
+        found = {ln.split("**")[1] for ln in item["plan_text"].split("\n")
+                 if ln.lstrip().startswith("- **") and "**" in ln.lstrip()[4:]}
+        per_item.append((item["_condition"], found))
+        for label in found:
+            labels.setdefault(label, set()).add(item["_condition"])
+    unique = {lab: next(iter(who)) for lab, who in labels.items() if len(who) == 1}
+    spoke = right = 0
+    for condition, found in per_item:
+        votes = [unique[lab] for lab in found if lab in unique]
+        if votes:
+            spoke += 1
+            right += max(set(votes), key=votes.count) == condition
+    return spoke, right
+
+
 def _plan_text(prediction: dict[str, Any]) -> str:
     plan = prediction.get("final_plan") or prediction.get("initial_plan") or {}
     lines = _render(plan)
@@ -116,6 +186,9 @@ def main() -> int:
                              "One sheet per cohort means the first third of the "
                              "combined file is all one cohort, and that ordering "
                              "leaks where an item came from just as a label would.")
+    parser.add_argument("--label-floor", type=int, default=3,
+                        help="一个字段名至少要被这么多个条件用过才保留，"
+                             "否则只留值不留名——它会指认条件")
     parser.add_argument("--limit", type=int,
                         help="cap the sheet after shuffling. Three people are doing "
                              "this by hand between other projects, so a round nobody "
@@ -219,17 +292,49 @@ def main() -> int:
         print(f"skipped {len(skipped)} item(s) with no plan to judge: {skipped[:5]}")
     # Presentation blinds too: if one arm renders a field the other never has,
     # the layout names the arm. Reported rather than silently accepted.
+    # Every depth, not just the top level. The first version counted only
+    # lines starting at column zero, so nested labels were never considered
+    # rare and never anonymised -- the leak self-test caught that: 13 of 60
+    # items were still identified at 100%.
     shapes: dict[str, set[str]] = {}
     for item in items:
-        top = {ln.split("**")[1] for ln in item["plan_text"].split("\n")
-               if ln.startswith("- **") and "**" in ln[4:]}
-        shapes.setdefault(item["_condition"], set()).update(top)
+        found = {ln.lstrip().split("**")[1] for ln in item["plan_text"].split("\n")
+                 if ln.lstrip().startswith("- **") and "**" in ln.lstrip()[4:]}
+        shapes.setdefault(item["_condition"], set()).update(found)
     if len(shapes) > 1:
-        common = set.intersection(*shapes.values())
+        # Reporting the leak is not the same as closing it. A naive rule --
+        # "any label that only ever appears under one condition names that
+        # condition" -- recovered the arm on 32 of 60 items at 100% accuracy
+        # against a 14% baseline. A sheet that leaks the arm on half its items
+        # does not measure a human's judgement of the plan; it measures their
+        # judgement of the plan plus whatever they infer from the layout.
+        #
+        # So a label survives only if at least `--label-floor` different
+        # conditions use it. Everything else keeps its value and loses its
+        # name, which costs the reader a word and costs the leak its channel.
+        counts: dict[str, set[str]] = {}
         for name, keys in shapes.items():
-            only = keys - common
-            if only:
-                print(f"  ! fields only ever seen under {name}: {sorted(only)[:6]}")
+            for label in keys:
+                counts.setdefault(label, set()).add(name)
+        rare = {lab for lab, who in counts.items() if len(who) < args.label_floor}
+        if rare:
+            for item in items:
+                item["plan_text"] = _strip_rare_labels(item["plan_text"], rare)
+            print(f"  匿名化了 {len(rare)} 个只在少数条件下出现的字段名"
+                  f"（少于 {args.label_floor} 个条件用过）")
+        spoke, right = _label_leak(items)
+        print(f"  字段名泄露自检（单标签规则，最接近人能做的）："
+              f"能开口 {spoke}/{len(items)} 条，猜对 {right} 条 = "
+              f"{100 * right / max(spoke, 1):.0f}%（随机基线 {100 / len(shapes):.0f}%）")
+        if spoke and right / spoke > 0.5 and spoke > len(items) * 0.2:
+            print("  ⚠️  仍然泄露得厉害。把 --label-floor 调高，或者先别发出去。")
+        # A stronger adversary than any annotator: nearest neighbour over the
+        # whole label set, with all the other items in hand. Reported because
+        # it is the honest upper bound on what the layout still carries, not
+        # gated on, because a person judging one plan at a time cannot do it.
+        strong, majority = _fingerprint_leak(items)
+        print(f"  同一测试的更强版本（整套字段当指纹、留一法最近邻）："
+              f"{strong:.0f}%，多数类基线 {majority:.0f}%")
 
     by_condition: dict[str, int] = {}
     for item in items:
