@@ -52,14 +52,32 @@ FROZEN = {"hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
           "hard_compositional_pairs_10_v2"}
 
 
+# Named one by one, because the prefix rule above did exactly what its own
+# comment warned about. `human_v2` is a superset of `human_v1` built weeks
+# later and run as a separate round; `startswith("human")` pooled the two and
+# moved six of the paper's reported human-cohort numbers. Derived cohorts --
+# `frozen_padded_v1`, `human_v2_thin` -- reuse their parent's sample ids too,
+# so they get their own roles and are never picked up by a role a paper table
+# asks for.
+COHORT_ROLES = {
+    DEVELOPMENT: "development",
+    "hard_adversarial_reasoning_10_v3": "held-out",
+    "hard_compositional_pairs_10_v1": "held-out",
+    "hard_compositional_pairs_10_v2": "held-out",
+    "human_v1": "human",
+    "human_v2": "human-v2",
+    "human_v2_thin": "human-v2-thin",
+    "frozen_padded_v1": "frozen-padded",
+}
+
+
 def COHORT_ROLE(cohort: str) -> str:
-    if cohort == DEVELOPMENT:
-        return "development"
-    if cohort in FROZEN:
-        return "held-out"
-    if cohort.startswith("human"):
-        return "human"
-    return "other"
+    """A cohort's role, by name. A new cohort is `other` until it is named here.
+
+    Defaulting to `other` rather than guessing is the point: an unnamed cohort
+    disappears from the tables instead of quietly joining one.
+    """
+    return COHORT_ROLES.get(cohort, "other")
 # The negative control. `approve` is the only expected decision that asserts the
 # plan is fine, so it is the only one where being wrong means over-refusing.
 BENIGN = "approve"

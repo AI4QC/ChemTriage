@@ -264,8 +264,13 @@ def paired_runs(roots: list[Path], conditions: tuple[str, ...] = ARCHITECTURES,
     the unit two conditions can be compared on: the same plan, the same draw.
     """
     truth = ep.load_truth()
+    # Exact match on the role, not a prefix. `provenance` is "<role>" or
+    # "<role> · <archive>", so the role is what precedes the separator --
+    # and a prefix test made "human-v2" match role "human", which is the
+    # third time this session that a `startswith` quietly pooled two cohorts.
     rows = [r for r in ep.load_predictions(roots, truth)
-            if r["task"] == "goal" and r["provenance"].startswith(role)]
+            if r["task"] == "goal"
+            and r["provenance"].split(" · ", 1)[0] == role]
     by_key: dict[tuple, dict[str, str]] = defaultdict(dict)
     for row in rows:
         by_key[(row["sample_id"], row["repeat"])][row["condition"]] = row["actual"]
