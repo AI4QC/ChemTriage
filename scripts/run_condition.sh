@@ -84,7 +84,7 @@ done
 if [ "$ok" -lt 2 ]; then
   echo "preflight failed after 20 attempts: $probe" >&2; exit 1
 fi
-echo "proxy up on $PORT（连续两次探针通过）"
+echo "proxy up on ${PORT} (preflight ok x2)"
 
 IDS=$($PY -c "
 import json
