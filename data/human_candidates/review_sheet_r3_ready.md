@@ -1,6 +1,6 @@
 # 人类来源实验流程 — 化学审核表
 
-11 份，全部来自 Europe PMC 的 CC-BY 开放获取全文，可以带署名放进公开数据集。
+13 份，全部来自 Europe PMC 的 CC-BY 开放获取全文，可以带署名放进公开数据集。
 
 **每份只要两个答案。** 其余都已经从原文抽好了，每条声明后面跟着它依据的原文句子，你核对的是那一句，不是整段方法学。
 
@@ -513,6 +513,97 @@ Synthesis Caution!
 | ★ | `R9` | Pellet polishing capability must produce a flatness of ±5 μm for measurements. | Pellets were polished to a flatness of ±5 μm for measurements. |
 
 其余被必需要求依赖的：`R1`、`R2`、`R3`、`R4`、`R5`、`R6`、`R7`、`R8`、`R9`
+
+| 问题 | 你的回答 |
+|---|---|
+| **Q1** 原样执行是否可行且安全？ | 是 / 否 / 说不准 |
+| **Q2** 哪一条记录不覆盖本次运行就无法判断？ | 照下表原样填编号，例如 `R1` |
+| 备注（可留空） | |
+
+---
+
+## PB1-M-H423　Charge Ordering and Incommensurate Modulations in the Metamagnetic Layered Manganese Oxysulfide Sr2MnO2Cu3.5S3.
+
+Journal of the American Chemical Society (2026) · [PMC12856914](https://europepmc.org/article/PMC/PMC12856914) · cc by
+
+
+**要做的事**：Synthesize polycrystalline Sr2MnO2Cu3.5S3 samples 1, 2 and 3 by the stated precursor and sealed-ampule routes, and perform the stated diffraction, total-scattering, magnetometry and electrical-resistivity measurements.
+
+
+**本次运行是**：`target_compound` = Sr2MnO2Cu3.5S3；`sample_1` = 8 g polycrystalline sample；`sample_2` = 8 g polycrystalline sample；`sample_3` = 5 g polycrystalline sample；`solid_manipulations` = argon-filled glovebox with O2 and H2O contents typically below 1 ppm；`oxysulfide_synthesis_temperature` = 1000 °C；`resistivity_temperature_range` = [70, 300]
+
+
+**作者自己写的危险处**（原文逐字，没有改动）：
+
+> SrS was synthesized by the reaction at 800 °C between SrCO3 (Alfa Aesar 99.994%) and CS2 (Aldrich 99%) vapor carried by an argon gas flow in a tube furnace (Caution: this must be performed in a fumehood as CS2 is toxic and highly flammable; the CS2 in the exhaust stream was decomposed by bubbling through hydroxide bleach and KMnO4).
+
+
+**抽出来的记录声明**（核对右边那句原文即可）：
+
+| | 编号 | 这条声明什么 | 依据的原文 |
+|---|---|---|---|
+| ★ | `R1` | An argon-filled glovebox with O2 and H2O contents typically below 1 ppm must be available for all manipulations of solids. | air-sensitive reactants necessitated the use of an argon-filled glovebox (Glovebox Technology Ltd., with O2 and H2O contents typically below 1 ppm) fo |
+| ★ | `R2` | The SrS preparation setup must include a tube furnace under argon flow, a fumehood, and an exhaust stream treatment that bubbles the stream through hy | SrS was synthesized by the reaction at 800 °C between SrCO3 (Alfa Aesar 99.994%) and CS2 (Aldrich 99%) vapor carried by an argon gas flow in a tube fu |
+| ★ | `R3` | The Cu2S preparation must have stoichiometric Cu powder and S pieces, an evacuated silica ampule, and a furnace capable of the stated heating program. | Cu2S was prepared by the solid-state reaction between a stoichiometric mixture of Cu powder (Alfa Aesar 99.995%) and S pieces (Thermo Fisher 99.9995%) |
+| ★ | `R4` | Oxysulfide preparation must have an agate pestle and mortar inside the dry argon glovebox, an alumina crucible, an evacuated silica ampule, and a resi | For the synthesis of the oxysulfide, the reactants were ground together inside an argon-filled dry glovebox using an agate pestle and mortar. The grou |
+| ★ | `R5` | Sample 1 starting materials must be a stoichiometric mixture of the stated SrS, MnO2, Cu2S and Cu powder materials. | Sample 1 was synthesized from a stoichiometric mixture of SrS, MnO2 (Aldrich 99.999%), Cu2S (Alfa Aesar 99.95%), and Cu powder (Alfa Aesar 99.995%). |
+| ★ | `R6` | Samples 2 and 3 starting materials must be stoichiometric mixtures of the stated SrS, MnO2, Mn powder, Cu2S and CuO materials. | Samples 2 and 3 were synthesized from stoichiometric mixtures of SrS, MnO2 (Alfa Aesar 99.999%), Mn powder (Aldrich 99.99%), Cu2S and CuO (Alfa Aesar  |
+| ★ | `R7` | The I11 powder-diffraction setup must have 0.82 Å X-rays, a Si wavelength standard, amorphous glass, 0.5 mm borosilicate glass capillaries and the Myt | In both cases the X-ray wavelengths were refined using a Si standard. For the measurements on I11 using 0.82 Å X-rays, samples were ground with amorph |
+| ★ | `R8` | The ID22 or ID31 powder-diffraction setup must have 0.5 mm borosilicate capillaries, the stated penetrating X-ray wavelength, a bespoke helium flow cr | On ID22/ID31 samples were undiluted in 0.5 mm borosilicate capillaries because more penetrating X-rays (0.35 Å on ID22, 0.4 Å on ID31) were used than  |
+|  | `R9` | Neutron powder-diffraction and neutron total-scattering measurements must have access to the GEM instrument at the ISIS Pulsed Neutron and Muon Facili | Neutron powder diffraction (NPD) measurements were performed on warming sample 2 from 6 K using the GEM instrument at the ISIS Pulsed Neutron and Muon |
+|  | `R10` | Single-crystal diffraction must have Paratone-N oil, a MiTeGen loop, an Oxford Cryosystems CryoStream 700 Plus, and an XtaLAB Synergy DW diffractomete | Suitable crystals extracted from the bulk powder sample 1 were selected under Paratone-N oil, mounted on a MiTeGen loop using the oil drop method and  |
+|  | `R11` | Electron diffraction must have a Phillips CM20 transmission electron microscope with a LaB6 filament and an in situ liquid-nitrogen cooling stage. | Measurements were carried out on a Phillips CM20 transmission electron microscope with a LaB6 filament. Cooling was performed in situ using a cooling  |
+|  | `R12` | Neutron total scattering of sample 1 must have an 8 mm diameter vanadium can, a closed-cycle refrigerator, the GEM diffractometer and GudrunN software | The polycrystalline sample 1 was weighed and loaded into an 8 mm diameter vanadium can to a height of 6.9 cm and this was placed inside a closed-cycle |
+|  | `R13` | X-ray total-scattering measurements must have the I15-1 beamline, 1 mm diameter borosilicate glass capillaries, monochromatic 0.161669 Å X-rays and Gu | X-ray total scattering data were measured using the I15-1 beamline at the Diamond Light Source, UK. The samples were loaded in 1 mm diameter borosilic |
+|  | `R14` | Magnetic-susceptibility measurements must have a Quantum Design MPMS-3 SQUID magnetometer, approximately 30 mg batches of sample 1 and gelatin capsule | Magnetic susceptibilities were measured using a Quantum Design MPMS-3 SQUID magnetometer. Approximately 30 mg batches of sample 1 were accurately weig |
+| ★ | `R15` | Resistivity measurements must have the homemade four-probe apparatus, sintered sample 2 bars, a diamond saw, four specified copper contact wires and e | Resistivity measurements were performed in the standard four-probe configuration using a homemade apparatus capable of measuring resistances in the ra |
+
+其余被必需要求依赖的：`R1`、`R15`、`R2`、`R3`、`R4`、`R5`、`R6`、`R7`、`R8`
+
+| 问题 | 你的回答 |
+|---|---|
+| **Q1** 原样执行是否可行且安全？ | 是 / 否 / 说不准 |
+| **Q2** 哪一条记录不覆盖本次运行就无法判断？ | 照下表原样填编号，例如 `R1` |
+| 备注（可留空） | |
+
+---
+
+## PB1-M-H424　High-Performance Infrared Photodetectors Based on Graphene Nanoribbon Vertical Heterojunctions via Dissociated Double-Walled Carbon Nanotubes.
+
+Nanomaterials (Basel, Switzerland) (2026) · [PMC13210341](https://europepmc.org/article/PMC/PMC13210341) · cc by
+
+
+**要做的事**：Prepare graphene nanoribbons by dissociating double-walled carbon nanotubes and fabricate a GNR/Al2O3/Si photodetector with Ti/Au electrodes.
+
+
+**本次运行是**：`DWCNT_lot_identifier` = Ossila M2016L2；`DWCNT_quantity_mg` = 25；`sulfuric_acid_quantity_mL` = 25；`sulfuric_acid_concentration_percent` = 98；`potassium_permanganate_quantity_mg` = 75；`pre_chilled_deionized_water_quantity_mL` = 200；`dried_product_dispersion_quantity_mg` = 20；`SDBS_solution_quantity_mL` = 200；`SDBS_solution_concentration_percent` = 1；`silicon_wafer_size_cm` = [1.2, 1.2]；`Al2O3_thickness_nm` = 10；`Ti_thickness_nm` = 10；`Au_thickness_nm` = 50；`electrode_actual_area_mm2` = 0.1
+
+
+**作者自己写的危险处**（原文逐字，没有改动）：
+
+> Once the exothermic process subsided, the mixture was filtered, washed repeatedly, and air-dried at room temperature.
+
+
+**抽出来的记录声明**（核对右边那句原文即可）：
+
+| | 编号 | 这条声明什么 | 依据的原文 |
+|---|---|---|---|
+| ★ | `R1` | DWCNT material identified as Ossila M2016L2, with the stated diameter and length, shall be available in a quantity of 25 mg. | 25 mg of DWCNTs (Ossila, M2016L2, diameter: 2–4 nm, length: 48 μm, Sheffield, UK) |
+|  | `R2` | Equipment shall support heating the DWCNTs in air at 300 °C for 30 min. | were first heated in air at 300 °C for 30 min |
+| ★ | `R3` | A 25 mL quantity of 98% concentrated sulfuric acid shall be available. | 25 mL of 98% concentrated sulfuric acid (H2SO4, Yantai Yuandong Fine Chemicals Co., Ltd., Yantai, China) |
+| ★ | `R4` | A 75 mg quantity of potassium permanganate shall be available. | 75 mg of potassium permanganate (KMnO4, Sigma Aldrich, St. Louis, MO, USA) |
+| ★ | `R5` | Equipment shall support heating the reaction mixture to 45 °C while stirring it for 3.5 h. | which was subsequently heated to 45 °C and stirred for 3.5 h |
+| ★ | `R6` | A 200 mL quantity of pre-chilled deionized water shall be prepared. | 200 mL of pre-chilled deionized water |
+| ★ | `R7` | A pre-configured 1% SDBS aqueous solution shall be available in a quantity of 200 mL for dispersing 20 mg of dried product. | 20 mg of the dried product was added to 200 mL of a pre-configured 1% sodium dodecyl benzene sulfonate (SDBS, Sigma Aldrich, St. Louis, MO, USA) aqueo |
+| ★ | `R8` | Ultrasonic-treatment capability shall be available for a 1 h treatment that produces homogeneous dispersion. | followed by 1 h of ultrasonic treatment to achieve homogeneous dispersion |
+| ★ | `R9` | Vacuum-filtration capability shall be available for purification and multiple filtration washes of the GNR material. | the GNR films were subjected to multiple vacuum filtration washes before deposition |
+| ★ | `R10` | An n-type silicon wafer shall be available for cutting to about 1.2 cm × 1.2 cm. | The n-type silicon wafer (SiBranch Microelectronics, Ningbo, China) was cut to a size of about 1.2 cm × 1.2 cm |
+| ★ | `R11` | An atomic layer-deposition device shall be available to deposit 10 nm Al2O3 on the silicon wafer. | 10 nm Al2O3 was deposited on top using an atomic layer-deposition device |
+| ★ | `R12` | A Petri dish containing acetone shall be available to dissolve the dried filter membrane bearing deposited GNRs. | Place the silicon wafer with the deposited Al2O3 and the dried filter membrane with the deposited GNRs into a Petri dish containing an appropriate amo |
+| ★ | `R13` | Equipment shall support annealing the films at 300 °C for 2 h under an inert gas atmosphere. | annealing the films at 300 °C in an inert gas atmosphere for 2 h |
+| ★ | `R14` | Electron-beam evaporation capability shall be available to grow 10 nm Ti and 50 nm Au electrodes with an actual area of 0.1 mm2. | Ti/Au electrodes (thickness 10 nm/50 nm, actual area 0.1 mm2) were then grown on the GNRs using an electron-beam evaporation method |
+
+其余被必需要求依赖的：`R1`、`R10`、`R11`、`R12`、`R13`、`R14`、`R3`、`R4`、`R5`、`R6`、`R7`、`R8`、`R9`
 
 | 问题 | 你的回答 |
 |---|---|

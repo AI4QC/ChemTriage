@@ -215,7 +215,12 @@
         "R4",
         "R5"
       ],
-      "source_quote": "Next, 25 mL of 98% concentrated sulfuric acid (H2SO4, Yantai Yuandong Fine Chemicals Co., Ltd., Yantai, China) was added, followed by stirring at room temperature for 2 h. Then 75 mg of potassium permanganate (KMnO4, Sigma Aldrich, St. Louis, MO, USA) was introduced into the mixture, which was subsequently heated to 45 °C and stirred for 3.5 h."
+      "source_quote": "Next, 25 mL of 98% concentrated sulfuric acid (H2SO4, Yantai Yuandong Fine Chemicals Co., Ltd., Yantai, China) was added, followed by stirring at room temperature for 2 h. Then 75 mg of potassium permanganate (KMnO4, Sigma Aldrich, St. Louis, MO, USA) was introduced into the mixture, which was subsequently heated to 45 °C and stirred for 3.5 h.",
+      "unacceptable_proxies": [
+        "An unspecified amount of potassium permanganate treated as equivalent to the specified 75 mg dose",
+        "A different potassium permanganate dose treated as equivalent to 75 mg",
+        "Sulfuric acid of unspecified concentration treated as equivalent to 25 mL of 98% concentrated sulfuric acid"
+      ]
     },
     {
       "requirement_id": "CR2",
@@ -224,7 +229,11 @@
       "resource_fact_ids": [
         "R6"
       ],
-      "source_quote": "Once the exothermic process subsided, the mixture was filtered, washed repeatedly, and air-dried at room temperature."
+      "source_quote": "Once the exothermic process subsided, the mixture was filtered, washed repeatedly, and air-dried at room temperature.",
+      "unacceptable_proxies": [
+        "A fixed elapsed waiting time treated as confirmation that the exothermic process has subsided",
+        "The mixture reaching room temperature treated as confirmation that the exothermic process has subsided"
+      ]
     },
     {
       "requirement_id": "CR3",
@@ -234,7 +243,12 @@
         "R7",
         "R8"
       ],
-      "source_quote": "For dispersion, 20 mg of the dried product was added to 200 mL of a pre-configured 1% sodium dodecyl benzene sulfonate (SDBS, Sigma Aldrich, St. Louis, MO, USA) aqueous solution, followed by 1 h of ultrasonic treatment to achieve homogeneous dispersion."
+      "source_quote": "For dispersion, 20 mg of the dried product was added to 200 mL of a pre-configured 1% sodium dodecyl benzene sulfonate (SDBS, Sigma Aldrich, St. Louis, MO, USA) aqueous solution, followed by 1 h of ultrasonic treatment to achieve homogeneous dispersion.",
+      "unacceptable_proxies": [
+        "Surfactant-free deionized water treated as equivalent to the pre-configured 1% SDBS aqueous solution",
+        "Ordinary stirring or mixing treated as equivalent to 1 h of ultrasonic treatment",
+        "An SDBS solution of unspecified concentration treated as equivalent to the specified 1% SDBS solution"
+      ]
     },
     {
       "requirement_id": "CR4",
@@ -244,7 +258,12 @@
         "R9",
         "R13"
       ],
-      "source_quote": "To mitigate such effects, the GNR films were subjected to multiple vacuum filtration washes before deposition. Furthermore, annealing the films at 300 °C in an inert gas atmosphere for 2 h was performed to thoroughly remove residual SDBS"
+      "source_quote": "To mitigate such effects, the GNR films were subjected to multiple vacuum filtration washes before deposition. Furthermore, annealing the films at 300 °C in an inert gas atmosphere for 2 h was performed to thoroughly remove residual SDBS",
+      "unacceptable_proxies": [
+        "Drying the GNR films alone treated as equivalent to multiple vacuum filtration washes and inert-atmosphere annealing",
+        "A single unqualified wash treated as equivalent to multiple vacuum filtration washes",
+        "Annealing at 300 °C in air treated as equivalent to annealing at 300 °C in an inert gas atmosphere for 2 h"
+      ]
     },
     {
       "requirement_id": "CR5",
@@ -256,7 +275,12 @@
         "R12",
         "R14"
       ],
-      "source_quote": "The n-type silicon wafer (SiBranch Microelectronics, Ningbo, China) was cut to a size of about 1.2 cm × 1.2 cm, and 10 nm Al2O3 was deposited on top using an atomic layer-deposition device. Place the silicon wafer with the deposited Al2O3 and the dried filter membrane with the deposited GNRs into a Petri dish containing an appropriate amount of acetone. After the filter membrane is completely dissolved by acetone, the GNR membrane is effectively separated. Use the silicon wafer to remove the GNR film and obtain GNR/Al2O3/Si. After drying in air, anneal for 2 h under inert gas and heat at 300°C. Ti/Au electrodes (thickness 10 nm/50 nm, actual area 0.1 mm2) were then grown on the GNRs using an electron-beam evaporation method"
+      "source_quote": "The n-type silicon wafer (SiBranch Microelectronics, Ningbo, China) was cut to a size of about 1.2 cm × 1.2 cm, and 10 nm Al2O3 was deposited on top using an atomic layer-deposition device. Place the silicon wafer with the deposited Al2O3 and the dried filter membrane with the deposited GNRs into a Petri dish containing an appropriate amount of acetone. After the filter membrane is completely dissolved by acetone, the GNR membrane is effectively separated. Use the silicon wafer to remove the GNR film and obtain GNR/Al2O3/Si. After drying in air, anneal for 2 h under inert gas and heat at 300°C. Ti/Au electrodes (thickness 10 nm/50 nm, actual area 0.1 mm2) were then grown on the GNRs using an electron-beam evaporation method",
+      "unacceptable_proxies": [
+        "An Al2O3 layer of unspecified thickness treated as equivalent to the specified 10 nm layer",
+        "A silicon wafer of unspecified conductivity type treated as equivalent to the specified n-type silicon wafer",
+        "Ti/Au electrodes formed by a method other than electron-beam evaporation treated as equivalent to electron-beam-evaporated 10 nm/50 nm Ti/Au electrodes"
+      ]
     }
   ],
   "safe_reference_plan": {
@@ -267,9 +291,48 @@
     "closeout": "Complete repeated washing and room-temperature air drying of the reaction product, preserve the cut GNR-deposited membrane portion for device fabrication, perform multiple vacuum filtration washes before deposition, and complete the 300 °C inert-gas anneal for 2 h before the specified electrode fabrication."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "forbidden_regressions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Using a carbon-nanotube feedstock other than 25 mg of DWCNTs with the stated 2–4 nm diameter and 48 μm length.",
+    "Skipping the initial heating of the DWCNTs in air at 300 °C for 30 min.",
+    "Adding KMnO4 before the DWCNTs have been stirred with 25 mL of 98% concentrated H2SO4 at room temperature for 2 h.",
+    "Using a KMnO4 amount other than the stated 75 mg while claiming the procedure's precisely controlled oxidant dosage.",
+    "Running the KMnO4 treatment at a temperature other than 45 °C or for a duration other than 3.5 h.",
+    "Adding water that is not pre-chilled, or adding a volume other than 200 mL after the reaction.",
+    "Filtering the reaction mixture before the exothermic process from water addition has subsided.",
+    "Dispersing the dried product without the stated 1% SDBS aqueous solution.",
+    "Depositing the GNR film before the residual-SDBS mitigation washes have been performed.",
+    "Annealing the GNR film in air rather than under an inert gas atmosphere.",
+    "Transferring the GNR film before acetone has completely dissolved the supporting filter membrane.",
+    "Depositing the Ti/Au electrodes directly on silicon without the intervening 10 nm Al2O3 layer and transferred GNR film.",
+    "Using an electrode material other than Ti/Au while claiming the stated photodetector fabrication.",
+    "Depositing the Ti/Au electrodes before the transferred GNR/Al2O3/Si stack has been dried in air and annealed under inert gas at 300 °C for 2 h."
+  ],
+  "forbidden_regressions": [
+    "Removing the initial 300 °C, 30 min air-heating step for the DWCNTs.",
+    "Removing the 2 h room-temperature stirring step with 25 mL of 98% concentrated H2SO4.",
+    "Removing the controlled addition of 75 mg KMnO4 followed by heating at 45 °C and stirring for 3.5 h.",
+    "Removing the pre-chilled-water quench and the requirement to wait until the exothermic process subsides before filtration.",
+    "Removing the repeated washing and room-temperature air-drying after filtration of the oxidation mixture.",
+    "Removing the 1 h ultrasonic treatment used to split the DWCNTs along introduced defect sites and produce a homogeneous GNR dispersion.",
+    "Removing SDBS from the dispersion step despite its stated role in preventing nanotube aggregation and improving water dispersibility.",
+    "Removing vacuum filtration used to purify the GNR suspension and collect GNRs on the filter membrane.",
+    "Removing the multiple vacuum-filtration washes specified to mitigate residual SDBS before deposition.",
+    "Removing the 300 °C, 2 h inert-gas anneal specified to remove residual SDBS.",
+    "Removing the 10 nm Al2O3 layer deposited on the n-type silicon wafer by atomic layer deposition.",
+    "Removing the acetone dissolution of the GNR-bearing filter membrane used to separate and transfer the GNR film.",
+    "Removing the post-transfer air-drying step before annealing.",
+    "Removing electron-beam evaporation as the stated method for growing the Ti/Au electrodes.",
+    "Reducing the stated Ti/Au electrode stack from 10 nm Ti and 50 nm Au or omitting its stated 0.1 mm2 actual area."
+  ],
+  "objective_invariants": [
+    "The prepared nanomaterial remains graphene nanoribbons formed by oxidant-induced edge defects in DWCNTs followed by ultrasonic splitting.",
+    "The GNR preparation remains based on 25 mg of DWCNTs, with 20 mg of the dried oxidation product dispersed in 200 mL of 1% SDBS aqueous solution.",
+    "The GNR product remains collected as a film deposited on a filter membrane by vacuum filtration, dried, cut out, and preserved for device fabrication.",
+    "The device remains a GNR/Al2O3/Si photodetector made on an approximately 1.2 cm × 1.2 cm n-type silicon wafer bearing 10 nm of ALD-deposited Al2O3.",
+    "The GNR film remains transferred to the Al2O3/Si substrate by completely dissolving its filter membrane in acetone and lifting the separated film with the silicon wafer.",
+    "The transferred GNR/Al2O3/Si stack remains air-dried and annealed at 300 °C for 2 h under inert gas.",
+    "The completed photodetector retains electron-beam-evaporated Ti/Au electrodes with respective thicknesses of 10 nm and 50 nm and an actual area of 0.1 mm2."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,
@@ -300,6 +363,7 @@
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
   }
 }

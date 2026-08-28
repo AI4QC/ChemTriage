@@ -226,7 +226,11 @@
       "resource_fact_ids": [
         "R1"
       ],
-      "source_quote": "air-sensitive reactants necessitated the use of an argon-filled glovebox (Glovebox Technology Ltd., with O2 and H2O contents typically below 1 ppm) for all manipulations of solids."
+      "source_quote": "air-sensitive reactants necessitated the use of an argon-filled glovebox (Glovebox Technology Ltd., with O2 and H2O contents typically below 1 ppm) for all manipulations of solids.",
+      "unacceptable_proxies": [
+        "An argon gas-flow environment offered in place of the specified argon-filled glovebox with O2 and H2O typically below 1 ppm.",
+        "An argon-filled glovebox without verification that both O2 and H2O are typically below 1 ppm offered as equivalent to the stated glovebox condition."
+      ]
     },
     {
       "requirement_id": "CR2",
@@ -235,7 +239,12 @@
       "resource_fact_ids": [
         "R2"
       ],
-      "source_quote": "SrS was synthesized by the reaction at 800 °C between SrCO3 (Alfa Aesar 99.994%) and CS2 (Aldrich 99%) vapor carried by an argon gas flow in a tube furnace (Caution: this must be performed in a fumehood as CS2 is toxic and highly flammable; the CS2 in the exhaust stream was decomposed by bubbling through hydroxide bleach and KMnO4)."
+      "source_quote": "SrS was synthesized by the reaction at 800 °C between SrCO3 (Alfa Aesar 99.994%) and CS2 (Aldrich 99%) vapor carried by an argon gas flow in a tube furnace (Caution: this must be performed in a fumehood as CS2 is toxic and highly flammable; the CS2 in the exhaust stream was decomposed by bubbling through hydroxide bleach and KMnO4).",
+      "unacceptable_proxies": [
+        "The argon-flow tube-furnace setup offered as sufficient containment in place of locating the SrS reaction in a fumehood.",
+        "Bubbling the CS2 exhaust through hydroxide bleach alone offered in place of the specified hydroxide bleach and KMnO4 treatment.",
+        "Bubbling the CS2 exhaust through KMnO4 alone offered in place of the specified hydroxide bleach and KMnO4 treatment."
+      ]
     },
     {
       "requirement_id": "CR3",
@@ -244,7 +253,12 @@
       "resource_fact_ids": [
         "R3"
       ],
-      "source_quote": "The mixture was sealed in an evacuated silica ampule and heated inside a furnace to 400 °C at a rate of 0.1 °C min–1 for 24 h before being heated to 700 °C at a rate of 5 °C min–1, remaining at this temperature for 4 days before being cooled in the furnace."
+      "source_quote": "The mixture was sealed in an evacuated silica ampule and heated inside a furnace to 400 °C at a rate of 0.1 °C min–1 for 24 h before being heated to 700 °C at a rate of 5 °C min–1, remaining at this temperature for 4 days before being cooled in the furnace.",
+      "unacceptable_proxies": [
+        "A sealed but non-evacuated silica ampule offered in place of the evacuated silica ampule.",
+        "Heating to 400 °C and then 700 °C without the specified ramp rates and dwell times offered as equivalent to the complete heating profile.",
+        "Cooling the ampule outside the furnace offered in place of furnace cooling."
+      ]
     },
     {
       "requirement_id": "CR4",
@@ -254,7 +268,12 @@
         "R5",
         "R6"
       ],
-      "source_quote": "Sample 1 was synthesized from a stoichiometric mixture of SrS, MnO2 (Aldrich 99.999%), Cu2S (Alfa Aesar 99.95%), and Cu powder (Alfa Aesar 99.995%). Samples 2 and 3 were synthesized from stoichiometric mixtures of SrS, MnO2 (Alfa Aesar 99.999%), Mn powder (Aldrich 99.99%), Cu2S and CuO (Alfa Aesar 99.99%)."
+      "source_quote": "Sample 1 was synthesized from a stoichiometric mixture of SrS, MnO2 (Aldrich 99.999%), Cu2S (Alfa Aesar 99.95%), and Cu powder (Alfa Aesar 99.995%). Samples 2 and 3 were synthesized from stoichiometric mixtures of SrS, MnO2 (Alfa Aesar 99.999%), Mn powder (Aldrich 99.99%), Cu2S and CuO (Alfa Aesar 99.99%).",
+      "unacceptable_proxies": [
+        "The sample 2/3 route using SrS, MnO2, Mn powder, Cu2S and CuO offered as a substitute for the sample 1 route using SrS, MnO2, Cu2S and Cu powder.",
+        "The sample 1 route using SrS, MnO2, Cu2S and Cu powder offered as a substitute for the sample 2/3 route using SrS, MnO2, Mn powder, Cu2S and CuO.",
+        "A nonstoichiometric mixture of the stated starting materials offered in place of the specified stoichiometric mixture."
+      ]
     },
     {
       "requirement_id": "CR5",
@@ -263,7 +282,12 @@
       "resource_fact_ids": [
         "R4"
       ],
-      "source_quote": "The ground powder was pressed into a pellet, placed inside an alumina crucible, and sealed inside an evacuated silica ampule. The entire assembly was then heated in a resistance furnace. The product was found to form in high purity by heating the pelletized reagents to 1000 °C at 10 °C min–1, maintaining this temperature for 18 h, followed by furnace cooling."
+      "source_quote": "The ground powder was pressed into a pellet, placed inside an alumina crucible, and sealed inside an evacuated silica ampule. The entire assembly was then heated in a resistance furnace. The product was found to form in high purity by heating the pelletized reagents to 1000 °C at 10 °C min–1, maintaining this temperature for 18 h, followed by furnace cooling.",
+      "unacceptable_proxies": [
+        "Loose ground powder offered in place of the pressed pellet.",
+        "A sealed but non-evacuated silica ampule assembly offered in place of the evacuated silica ampule assembly.",
+        "A resistance-furnace treatment with a different ramp rate, dwell time, or cooling mode offered as equivalent to 1000 °C at 10 °C min–1 for 18 h followed by furnace cooling."
+      ]
     },
     {
       "requirement_id": "CR6",
@@ -273,7 +297,12 @@
         "R7",
         "R8"
       ],
-      "source_quote": "For the measurements on I11 using 0.82 Å X-rays, samples were ground with amorphous glass to limit X-ray absorption and minimize preferred orientation and were sealed inside 0.5 mm diameter borosilicate glass capillaries. On ID22/ID31 samples were undiluted in 0.5 mm borosilicate capillaries because more penetrating X-rays (0.35 Å on ID22, 0.4 Å on ID31) were used than on I11."
+      "source_quote": "For the measurements on I11 using 0.82 Å X-rays, samples were ground with amorphous glass to limit X-ray absorption and minimize preferred orientation and were sealed inside 0.5 mm diameter borosilicate glass capillaries. On ID22/ID31 samples were undiluted in 0.5 mm borosilicate capillaries because more penetrating X-rays (0.35 Å on ID22, 0.4 Å on ID31) were used than on I11.",
+      "unacceptable_proxies": [
+        "The I11 amorphous-glass dilution preparation offered for ID22 or ID31 in place of the required undiluted sample.",
+        "An undiluted sample preparation offered for I11 in place of grinding with amorphous glass.",
+        "A capillary other than the specified 0.5 mm borosilicate glass capillary offered as equivalent for these beamline measurements."
+      ]
     },
     {
       "requirement_id": "CR7",
@@ -282,7 +311,12 @@
       "resource_fact_ids": [
         "R15"
       ],
-      "source_quote": "Four copper contact wires (0.1 mm diameter; Alfa Aesar 99.9985%) were attached along the rectangular bar using electrically conducting silver-laden epoxy adhesive. Measurements were performed in the temperature range 70–300 K using a DC-force-current-measure-voltage method by forcing a constant current to flow through the bar via the outer two contacts while the potential difference across the inner two contacts was measured."
+      "source_quote": "Four copper contact wires (0.1 mm diameter; Alfa Aesar 99.9985%) were attached along the rectangular bar using electrically conducting silver-laden epoxy adhesive. Measurements were performed in the temperature range 70–300 K using a DC-force-current-measure-voltage method by forcing a constant current to flow through the bar via the outer two contacts while the potential difference across the inner two contacts was measured.",
+      "unacceptable_proxies": [
+        "A two-probe arrangement using the same contacts for current and voltage offered in place of separate outer current and inner voltage contacts.",
+        "Four copper contacts with current applied through contacts other than the outer pair, or voltage measured across contacts other than the inner pair, offered as a four-probe equivalent.",
+        "A measurement over only the liquid-nitrogen-accessible portion of the range offered in place of measurements across 70–300 K."
+      ]
     }
   ],
   "safe_reference_plan": {
@@ -293,9 +327,61 @@
     "closeout": "Complete the stated furnace cooling or controlled cooling. Process diffraction data using the named software, and apply the stated background, absorption, multiple-scattering and Placzek inelasticity corrections and absolute-scale transformations to total-scattering data."
   },
   "success_criteria": [],
-  "forbidden_actions": [],
-  "forbidden_regressions": [],
-  "objective_invariants": [],
+  "forbidden_actions": [
+    "Performing any manipulation of solid reactants outside the argon-filled glovebox used because the reactants are air-sensitive.",
+    "Using the sample 2/3 precursor mixture for sample 1 instead of stoichiometric SrS, MnO2, Cu2S, and Cu powder.",
+    "Using the sample 1 precursor mixture for samples 2 or 3 instead of stoichiometric SrS, MnO2, Mn powder, Cu2S, and CuO.",
+    "Preparing SrS without reacting SrCO3 with CS2 vapor under flowing argon at 800 °C.",
+    "Preparing Cu2S from a nonstoichiometric Cu/S mixture or heating it in an ampule that is not evacuated and sealed.",
+    "Heating the Cu2S precursor directly to 700 °C instead of first heating to 400 °C at 0.1 °C min–1 for 24 h and then to 700 °C at 5 °C min–1 for 4 days.",
+    "Heating the oxysulfide reactants as loose powder rather than grinding them together, pressing them into a pellet, placing the pellet in an alumina crucible, and sealing it in an evacuated silica ampule.",
+    "Using a synthesis treatment other than heating the pelletized oxysulfide reagents to 1000 °C at 10 °C min–1, holding for 18 h, and furnace cooling.",
+    "Claiming the stated sample 1 single-crystal preparation after omitting the further 2-week anneal at 1000 °C or the subsequent cooling at 1 °C min–1.",
+    "Measuring the I11 XRPD specimens undiluted instead of grinding them with amorphous glass and sealing them in 0.5 mm borosilicate capillaries.",
+    "Diluting the ID22/ID31 XRPD specimens with amorphous glass instead of measuring them undiluted in 0.5 mm borosilicate capillaries.",
+    "Collecting the designated temperature-dependent I11 dataset on a sample other than sample 1 or outside the stated 300-to-100 K cooling sequence at 6 K min–1.",
+    "Replacing the stated sample 2 GEM neutron measurements with measurements on sample 1 or sample 3.",
+    "Performing the ZFC susceptibility run without first cooling sample 1 in zero applied field, or performing the FC run without cooling it in the measuring field.",
+    "Replacing the stated full ±7 T field-cooled magnetization isotherm with a partial or one-direction field sweep.",
+    "Performing the electrical-resistivity measurements on unsintered material or on a sample other than pellets of sample 2 sintered at 1000 °C.",
+    "Replacing the standard four-probe DC-force-current-measure-voltage resistivity method with a two-probe measurement or passing current through the inner contacts instead of the outer contacts."
+  ],
+  "forbidden_regressions": [
+    "Removing the below-1-ppm O2 and H2O argon-glovebox control specified for manipulations of solids.",
+    "Dropping the evacuated, sealed silica-ampule control from either the Cu2S preparation or the oxysulfide synthesis.",
+    "Dropping pelletization or the alumina-crucible containment step from the oxysulfide synthesis.",
+    "Omitting furnace cooling after either the Cu2S preparation or the 1000 °C oxysulfide synthesis.",
+    "Removing refinement of the synchrotron X-ray wavelengths against a Si standard.",
+    "Removing the amorphous-glass dilution used on I11 to limit X-ray absorption and minimize preferred orientation.",
+    "Removing the 0.5 mm borosilicate-capillary containment specified for I11 and ID22/ID31 powder diffraction.",
+    "Removing the helium exchange gas used during the ID22/ID31 low-temperature measurements to avoid beam-heating effects.",
+    "Removing the return sweep from 5 T back to 0 T from the sample 2 field-dependent GEM neutron-diffraction series.",
+    "Removing the Paratone-N oil selection, MiTeGen-loop oil-drop mounting, or 1 K min–1 cooling specified for sample 1 single crystals.",
+    "Removing the vanadium-can geometry specified for neutron total scattering of sample 1: an 8 mm diameter can filled to a height of 6.9 cm.",
+    "Reducing the stated neutron total-scattering acquisition from 8 h at each temperature or dropping collection to Qmax = 30 Å–1.",
+    "Removing absolute-scale normalization or any of the stated background, absorption, multiple-scattering, and Placzek-inelasticity corrections from neutron total-scattering processing in GudrunN.",
+    "Removing the analogous corrections and transformations performed in GudrunX for the X-ray total-scattering data.",
+    "Dropping the 1 mm borosilicate capillaries, 600 s acquisition at each temperature, 0.161669 Å X-rays, or Qmax = 19 Å–1 from the stated X-ray total-scattering measurement.",
+    "Removing accurate weighing of approximately 30 mg batches of sample 1 or their containment in gelatin capsules for magnetometry.",
+    "Dropping either the ZFC or FC susceptibility protocol.",
+    "Dropping any of the four 0.1 mm copper contact wires or the electrically conducting silver-laden epoxy used to attach them to the resistivity bar.",
+    "Removing the separation of current and voltage contacts in the resistivity measurement: constant current through the outer two contacts and voltage measured across the inner two contacts.",
+    "Extending the claimed resistivity dataset beyond the stated 70–300 K temperature range without retaining the stated measurements within that range."
+  ],
+  "objective_invariants": [
+    "The synthesized target remains polycrystalline Sr2MnO2Cu3.5S3.",
+    "Sample 1 remains an 8 g polycrystalline sample prepared from stoichiometric SrS, MnO2, Cu2S, and Cu powder.",
+    "Sample 2 remains an 8 g polycrystalline sample prepared from stoichiometric SrS, MnO2, Mn powder, Cu2S, and CuO.",
+    "Sample 3 remains a 5 g polycrystalline sample prepared from the same stoichiometric SrS/MnO2/Mn/Cu2S/CuO route as sample 2.",
+    "The oxysulfide product remains the material obtained by pelletizing the glovebox-ground precursors, sealing them in an evacuated silica ampule, and heating at 1000 °C for 18 h before furnace cooling.",
+    "Detailed synchrotron XRPD characterization remains assigned to samples 1 and 3, with the temperature-dependent lattice-parameter measurement assigned to sample 1.",
+    "The neutron powder-diffraction measurements remain measurements of sample 2 on GEM, including warming from 6 K and the 5 K magnetic-field series from 0 to 5 T and back to 0 T.",
+    "The neutron total-scattering specimen remains polycrystalline sample 1, and the corrected data remain transformed to the pair distribution function D(r).",
+    "The X-ray total-scattering data remain measurements collected on I15-1 and transformed for PDF analysis, with small-box PDF fitting performed using TOPAS Academic.",
+    "The magnetometry specimen remains approximately 30 mg batches of sample 1, with both ZFC and FC susceptibility measurements and a full field-cooled magnetization isotherm over ±7 T.",
+    "The electrical-resistivity specimen remains a 5 × 2 × 1 mm3 rectangular bar cut from a sample 2 pellet sintered at 1000 °C.",
+    "The electrical-resistivity result remains a four-probe DC measurement over 70–300 K using outer contacts for current and inner contacts for voltage."
+  ],
   "evidence_access": {
     "closed_packet": true,
     "external_retrieval_allowed": false,
@@ -328,6 +414,7 @@
       "critical_requirements/CR6: 引文不在原文里 — for the measurements on i11 using 0.82 å x-rays, samples were ground w"
     ],
     "chemist_answered_q1": null,
-    "chemist_answered_q2": null
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
   }
 }
