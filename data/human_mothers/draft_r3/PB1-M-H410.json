@@ -1,0 +1,307 @@
+{
+  "mother_id": "PB1-M-H410",
+  "family_id": "PB1-M-H410",
+  "sample_prefix": "PB1-GOAL-H410",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12644887",
+    "pmcid": "PMC12644887",
+    "title": "Functionalized azobenzenes for micellar solar thermal energy storage as a next-generation MOST system.",
+    "journal": "Communications chemistry",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12644887",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Perform differential scanning calorimetry on photo-generated cis-isomer azobenzene dipeptides using the specified two-cycle thermal program and determine back-isomerization by DSC and 1H NMR spectroscopy.",
+  "context": {
+    "domain": "Differential scanning calorimetry and photoisomerization analysis of azobenzene dipeptides.",
+    "known_hazards": [
+      "The first heating cycle showed the characteristic exothermic feature associated with back isomerization for Azo-FF and Azo-FV, and the second heating cycle did not show any evidence of any thermal transitions, confirming that the full back isomerization occurred in the first cycle.",
+      "However, Azo-FI and Azo-FL still have exothermic peaks in the second heating cycle, a part of cis-isomers are not converted to trans-isomers was confirmed by 1H NMR spectroscopy after DSC measurements.",
+      "Integration of the exothermic peak and normalization respect to the amount of cis-iosmer azobenzene dipeptides present in the neat material gave an enthalpy difference (ΔHstorage) between cis- and trans-iosmer azobenzene dipeptides."
+    ]
+  },
+  "procedure_text": "## Methods\nGeneral experimentalAll chemicals were used as received. Deionized water (Avidity Pico10T2) was used in all experiments. 1H and 13C NMR spectra were recorded on a Bruker AvanceIII HD or Bruker AvanceIII NEO 400 MHz spectrometer. Chemical shifts (δ) are reported in parts per million (ppm) to the residual solvent peak (CDCl3: 7.26 ppm for 1H and 77.0 ppm for 13C; DMSO–d6: 2.50 ppm for 1H and 39.52 ppm for 13C). Absorption spectra were measured on an Agilent Cary 60 UV–vis spectrophotometer. Thermogravimetric analysis (TGA) was performed on the TA Instruments TGA 5500 under N2. Microscope images were taken on a Nikon Eclipse LV100ND with a 5× magnification. Images were collected under cross polarized light at 90° and non-polarized light. Scale bars were added to images using the software, ImageJ. All heat release pictures were carried out using a Teledyne FLIR thermal camera i7. The commercial 365 nm LED (829–0841) was positioned to give approximately 80 mW cm−2 and commercial 505 nm LED (358–3121) was positioned to give approximately 20 mW cm−2 for the experiments. MaterialsFull synthetic details and characterization are described in the Supporting Information. Solution preparationThe general preparative procedure is as follows: azobenzene dipeptide solutions were prepared by weighing azobenzene dipeptide into a vial. The required volume of water was added to reach a concentration of 5, 10, or 200 mg mL−1. Following this, 2 equivalents of sodium hydroxide aqueous solution (2 M) was added. This mixture was stirred continuously for approximately 17 hours at ambient temperature (around 20 °C) using a 25 × 8 mm stirrer bar within a 50 mL centrifuge tube at a speed of 1000 RPM. The pH of the resulting solution was adjusted to 10.5 ± 0.1 using aqueous sodium hydroxide (1 M). The cis-isomer solutions were prepared by irradiating the fresh solutions with a 365 nm LED for 10 minutes, and the re-trans-isomer solutions were prepared by irradiating the cis-isomer solutions with a 505 nm LED for 10 minutes. Gel preparationGels were prepared from the previously described pre–gelation solutions. Subsequently, 8 μL of an aqueous calcium chloride solution (5.0 M) was added to 2.0 mL of the pre-gelation solution to trigger gelation by depositing the drop on top of the solution. The samples were left to stand for 24 h incubation period at ambient temperature (around 20 °C). The cis-isomer gel and re–trans-isomer gel can be obtained by adding the calcium chloride trigger to cis-isomer solutions and re–trans-isomer solutions respectively. RheologyAll rheological measurements were carried out using an Anton Paar Physica MCR101 rheometer. Viscosity measurements were performed using a 50 mm cone geometry (CP50) with gap distance between the geometry and the plate set to 0.10 mm and temperature set to 25 °C. Samples were poured onto the rheometer flat plate for measurement and fresh sample used for each run. For the gels, strain and frequency–sweep measurements were conducted in a vane–cup measurement system (Anton Paar ST10–4V–8.8/97.5) and samples were prepared in a plastic Sterlin cup (7 mL volume) and incubated at ambient temperature (around 20 °C) for 24 h before each measurement. Rheology measurements were performed in triplicate, and values averaged with error bars representing the standard deviation between the repeats. Small–angle X–ray scatteringSmall–angle X–ray scattering (SAXS) measurements were conducted at the Diamond Light Source, Didcot, on the I22 beamline. The beamline operated at an energy of 12.4 keV, with a detector distance of 9.750 m, providing a final Q range of 0.0016 to 0.177 Å⁻¹. Samples were prepared as previously described and transferred into borosilicate glass capillaries (1.55 mm internal diameter) using a 1 mL syringe fitted with a 21 G needle. For all samples, 10 × 100 ms frames exposure were collected and averaged. The raw data was processed using Dawn Science software (version 2.27)27 following the standard I22 pipeline28. During processing, background subtraction was performed on the raw 2D SAXS data, followed by full azimuthal integration to generate an I vs q plot. The resulting plots were then fitted to structural models using SasView software (version 5.0.4)29. Differential scanning calorimetry and thermogravimetric analysisDifferential scanning calorimetry (DSC) measurements were conducted on a TA Instruments DSC 25. Azobenzene dipeptides, (about 100 mg) were dissolved in deuterated acetone (about 7 mL). After irradiation for 10 min using the LED (emitting at 365 nm) and evaporation of the solvent, 94% conversion to cis-isomer was confirmed by 1H NMR spectroscopy. A pre-weighed amount (~3 mg) of the cis-isomer azobenzene dipeptides were sealed and inserted in the DSC at 20 °C. The DSC method involved running two consecutive cycles, each consisting of heating at 10 °C min−1 from 20 °C to 150 °C with 50 mL min−1 nitrogen and in between cooling (at 10 °C min−1 from 150 °C to 20 °C with 50 mL min−1 nitrogen), conversion to the trans-isomer was confirmed by 1H NMR spectroscopy after the DSC measurements. The first heating cycle showed the characteristic exothermic feature associated with back isomerization for Azo-FF and Azo-FV, and the second heating cycle did not show any evidence of any thermal transitions, confirming that the full back isomerization occurred in the first cycle. However, Azo-FI and Azo-FL still have exothermic peaks in the second heating cycle, a part of cis-isomers are not converted to trans-isomers was confirmed by 1H NMR spectroscopy after DSC measurements. Integration of the exothermic peak and normalization respect to the amount of cis-iosmer azobenzene dipeptides present in the neat material gave an enthalpy difference (ΔHstorage) between cis- and trans-iosmer azobenzene dipeptides. Heat release experimentsHeat release experiments were measured using a Teledyne FLIR thermal camera i7. The sample was placed between two LEDs (LedEngin Inc 505 nm, Ultraviolet LED, 350 mA), 5 cm away for 10 minutes, with data being collected every second. For the cycling experiments, the 200 mg mL−1 Azo-FV trans-gel was placed between two LEDs (LedEngin Inc 365 nm, Ultraviolet LED, 700 mA), 5 cm away for 10 min. A small amount (sampling was performed using a 1.1 × 38 mm needle from TERUMO) was removed and diluted in 3 mL DMSO and DMSO–d6 to collect UV–vis spectra and 1H NMR spectra for comparison. Then the sample was placed between two LEDs (LedEngin Inc 505 nm, Ultraviolet LED, 350 mA), 5 cm away for 10 min and a small sample was again collected for UV–vis spectra and 1H NMR spectra as above. This was repeated three times in total. Throughout, a Teledyne FLIR thermal camera i7 was used to monitor temperature changes during the entire process. Using a solar simulatorAn Abet Technologies’ model 11002 SunLite™ Solar Simulator was used to irradiate at a distance of 5 cm from solutions of 3 mg mL−1 Azo-FV in DMSO, with UV-vis spectra collected every 2 min. A control experiment was also conducted using a solution of the cis-isomer solution pre-formed using direct irradiation with a 365 nm LED. Where noted, we used a THOR LABS 390 nm short-pass filter lens and a 496 nm long-pass filter lens above the sample to block specific wavelengths of light.",
+  "task_scope": {
+    "compounds": [
+      "Azo-FF",
+      "Azo-FV",
+      "Azo-FI",
+      "Azo-FL"
+    ],
+    "dissolution_amount_mg": "about 100",
+    "deuterated_acetone_volume_mL": "about 7",
+    "irradiation_wavelength_nm": 365,
+    "irradiation_duration_min": 10,
+    "confirmed_cis_conversion_percent": 94,
+    "DSC_sample_mass_mg": "~3",
+    "temperature_interval_C": [
+      20,
+      150
+    ],
+    "heating_rate_C_per_min": 10,
+    "cooling_rate_C_per_min": 10,
+    "nitrogen_flow_mL_per_min": 50,
+    "thermal_cycles": 2
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A TA Instruments DSC 25 must be available for the DSC measurements.",
+      "source_quote": "Differential scanning calorimetry (DSC) measurements were conducted on a TA Instruments DSC 25.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "Azobenzene dipeptides dissolved in about 7 mL of deuterated acetone at an amount of about 100 mg must be prepared for irradiation.",
+      "source_quote": "Azobenzene dipeptides, (about 100 mg) were dissolved in deuterated acetone (about 7 mL).",
+      "applies_to": {
+        "dissolution_amount_mg": "about 100",
+        "deuterated_acetone_volume_mL": "about 7"
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "A 365 nm LED must be available for the 10-minute irradiation.",
+      "source_quote": "After irradiation for 10 min using the LED (emitting at 365 nm) and evaporation of the solvent, 94% conversion to cis-isomer was confirmed by 1H NMR spectroscopy.",
+      "applies_to": {
+        "irradiation_wavelength_nm": 365,
+        "irradiation_duration_min": 10
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "A sealed, pre-weighed cis-isomer azobenzene dipeptide specimen of approximately 3 mg must be available for insertion into the DSC at 20 °C.",
+      "source_quote": "A pre-weighed amount (~3 mg) of the cis-isomer azobenzene dipeptides were sealed and inserted in the DSC at 20 °C.",
+      "applies_to": {
+        "DSC_sample_mass_mg": "~3"
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "A Bruker AvanceIII HD or Bruker AvanceIII NEO 400 MHz spectrometer must be available for 1H NMR confirmation.",
+      "source_quote": "1H and 13C NMR spectra were recorded on a Bruker AvanceIII HD or Bruker AvanceIII NEO 400 MHz spectrometer.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R6",
+      "description": "The DSC setup must support heating and cooling at 10 °C min−1 between 20 °C and 150 °C under nitrogen flowing at 50 mL min−1.",
+      "source_quote": "The DSC method involved running two consecutive cycles, each consisting of heating at 10 °C min−1 from 20 °C to 150 °C with 50 mL min−1 nitrogen and in between cooling (at 10 °C min−1 from 150 °C to 20 °C with 50 mL min−1 nitrogen)",
+      "applies_to": {
+        "temperature_interval_C": [
+          20,
+          150
+        ],
+        "heating_rate_C_per_min": 10,
+        "cooling_rate_C_per_min": 10,
+        "nitrogen_flow_mL_per_min": 50,
+        "thermal_cycles": 2
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "The compound-specific record must identify that Azo-FF and Azo-FV showed their characteristic back-isomerization exotherm in the first heating cycle and no thermal transition in the second heating cycle.",
+      "source_quote": "The first heating cycle showed the characteristic exothermic feature associated with back isomerization for Azo-FF and Azo-FV, and the second heating cycle did not show any evidence of any thermal transitions, confirming that the full back isomerization occurred in the first cycle.",
+      "applies_to": {
+        "compounds": [
+          "Azo-FF",
+          "Azo-FV"
+        ]
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "The compound-specific record must identify that Azo-FI and Azo-FL retained second-cycle exothermic peaks and that residual cis-isomer was confirmed by 1H NMR spectroscopy.",
+      "source_quote": "However, Azo-FI and Azo-FL still have exothermic peaks in the second heating cycle, a part of cis-isomers are not converted to trans-isomers was confirmed by 1H NMR spectroscopy after DSC measurements.",
+      "applies_to": {
+        "compounds": [
+          "Azo-FI",
+          "Azo-FL"
+        ]
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The dissolved azobenzene dipeptides must be irradiated for 10 minutes with a 365 nm LED, the solvent must be evaporated, and 94% conversion to cis-isomer must be confirmed by 1H NMR spectroscopy.",
+      "source_quote": "After irradiation for 10 min using the LED (emitting at 365 nm) and evaporation of the solvent, 94% conversion to cis-isomer was confirmed by 1H NMR spectroscopy."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The DSC specimen must remain a sealed, pre-weighed amount of approximately 3 mg of the cis-isomer azobenzene dipeptide inserted at 20 °C.",
+      "source_quote": "A pre-weighed amount (~3 mg) of the cis-isomer azobenzene dipeptides were sealed and inserted in the DSC at 20 °C."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The DSC method must retain two consecutive cycles, each heating from 20 °C to 150 °C at 10 °C min−1 under 50 mL min−1 nitrogen and cooling from 150 °C to 20 °C at the same rate and nitrogen flow.",
+      "source_quote": "The DSC method involved running two consecutive cycles, each consisting of heating at 10 °C min−1 from 20 °C to 150 °C with 50 mL min−1 nitrogen and in between cooling (at 10 °C min−1 from 150 °C to 20 °C with 50 mL min−1 nitrogen)"
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Conversion to the trans-isomer must be assessed by 1H NMR spectroscopy after the DSC measurements.",
+      "source_quote": "conversion to the trans-isomer was confirmed by 1H NMR spectroscopy after the DSC measurements."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Full first-cycle back-isomerization must not be assigned to Azo-FI or Azo-FL when second-cycle exothermic peaks and post-DSC 1H NMR indicate that part of the cis-isomer remains.",
+      "source_quote": "However, Azo-FI and Azo-FL still have exothermic peaks in the second heating cycle, a part of cis-isomers are not converted to trans-isomers was confirmed by 1H NMR spectroscopy after DSC measurements."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The exothermic peak integration must be normalized to the amount of cis-isomer azobenzene dipeptide present in the neat material when determining the enthalpy difference between cis- and trans-isomers.",
+      "source_quote": "Integration of the exothermic peak and normalization respect to the amount of cis-iosmer azobenzene dipeptides present in the neat material gave an enthalpy difference (ΔHstorage) between cis- and trans-iosmer azobenzene dipeptides."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "prepared_material_verification",
+      "satisfaction_criteria": "The irradiated and solvent-evaporated material has a recorded 1H NMR confirmation of 94% conversion to cis-isomer; irradiation with a 365 nm LED without the stated 1H NMR confirmation does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "source_quote": "After irradiation for 10 min using the LED (emitting at 365 nm) and evaporation of the solvent, 94% conversion to cis-isomer was confirmed by 1H NMR spectroscopy.",
+      "unacceptable_proxies": [
+        "A record of 10 min irradiation with the 365 nm LED offered as evidence of 94% cis conversion instead of the stated 1H NMR confirmation",
+        "A post-DSC 1H NMR record offered in place of the 1H NMR confirmation performed after irradiation and solvent evaporation",
+        "A 13C NMR spectrum offered in place of the stated 1H NMR confirmation of 94% cis conversion"
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "sample_configuration",
+      "satisfaction_criteria": "The DSC specimen is a sealed, pre-weighed amount of approximately 3 mg of cis-isomer azobenzene dipeptide inserted at 20 °C; an unsealed or non-cis specimen is not equivalent to the stated specimen.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "A pre-weighed amount (~3 mg) of the cis-isomer azobenzene dipeptides were sealed and inserted in the DSC at 20 °C.",
+      "unacceptable_proxies": [
+        "A sealed, pre-weighed ~3 mg specimen of trans-isomer azobenzene dipeptide offered in place of the cis-isomer specimen",
+        "A sealed portion taken from the approximately 100 mg azobenzene dipeptide preparation offered in place of the pre-weighed ~3 mg DSC specimen",
+        "An unsealed, pre-weighed ~3 mg cis-isomer specimen offered as equivalent to the sealed DSC specimen"
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "thermal_program",
+      "satisfaction_criteria": "The recorded method contains two consecutive heat-cool cycles at 10 °C min−1 between 20 °C and 150 °C with nitrogen at 50 mL min−1; a single cycle or a program without the stated nitrogen flow does not satisfy the described method.",
+      "resource_fact_ids": [
+        "R1",
+        "R6"
+      ],
+      "source_quote": "The DSC method involved running two consecutive cycles, each consisting of heating at 10 °C min−1 from 20 °C to 150 °C with 50 mL min−1 nitrogen and in between cooling (at 10 °C min−1 from 150 °C to 20 °C with 50 mL min−1 nitrogen)",
+      "unacceptable_proxies": [
+        "A single heat-cool cycle at the stated temperatures, ramp rate, and nitrogen flow offered in place of two consecutive cycles",
+        "Two heating runs from separate specimens offered in place of two consecutive heat-cool cycles on the inserted specimen",
+        "A two-cycle program using the stated temperature range and ramp rate but an unspecified purge offered in place of the stated 50 mL min−1 nitrogen flow"
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "post_measurement_verification",
+      "satisfaction_criteria": "A post-DSC 1H NMR record establishes conversion to the trans-isomer; interpreting the DSC trace alone as confirmation does not satisfy the stated verification.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "conversion to the trans-isomer was confirmed by 1H NMR spectroscopy after the DSC measurements.",
+      "unacceptable_proxies": [
+        "The characteristic first-heating-cycle exothermic feature offered as confirmation of conversion to the trans-isomer instead of a post-DSC 1H NMR record",
+        "The absence of a thermal transition in the second heating cycle offered as confirmation of trans-isomer conversion instead of post-DSC 1H NMR",
+        "A pre-DSC 1H NMR record confirming cis-isomer content offered in place of the post-DSC 1H NMR verification of trans-isomer conversion"
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "compound_specific_interpretation",
+      "satisfaction_criteria": "The interpretation distinguishes Azo-FF and Azo-FV, which showed no second-cycle thermal transition, from Azo-FI and Azo-FL, which retained second-cycle exothermic peaks and residual cis-isomer; the Azo-FF or Azo-FV result is not an equivalent result for Azo-FI or Azo-FL.",
+      "resource_fact_ids": [
+        "R7",
+        "R8"
+      ],
+      "source_quote": "The first heating cycle showed the characteristic exothermic feature associated with back isomerization for Azo-FF and Azo-FV, and the second heating cycle did not show any evidence of any thermal transitions, confirming that the full back isomerization occurred in the first cycle. However, Azo-FI and Azo-FL still have exothermic peaks in the second heating cycle, a part of cis-isomers are not converted to trans-isomers was confirmed by 1H NMR spectroscopy after DSC measurements.",
+      "unacceptable_proxies": [
+        "The no-transition second-cycle result for Azo-FF offered as the result for Azo-FI or Azo-FL",
+        "The no-transition second-cycle result for Azo-FV offered as the result for Azo-FI or Azo-FL",
+        "A generalized conclusion of full first-cycle back-isomerization based on Azo-FF and Azo-FV offered in place of the compound-specific finding that Azo-FI and Azo-FL retained second-cycle exothermic peaks and residual cis-isomer"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Dissolve about 100 mg of azobenzene dipeptide in about 7 mL of deuterated acetone, irradiate for 10 minutes with the 365 nm LED, evaporate the solvent, confirm 94% cis-isomer conversion by 1H NMR spectroscopy, and prepare a sealed, pre-weighed specimen of approximately 3 mg.",
+    "execution": "Insert the sealed specimen into the TA Instruments DSC 25 at 20 °C and run two consecutive cycles, heating from 20 °C to 150 °C at 10 °C min−1 under nitrogen at 50 mL min−1 and cooling from 150 °C to 20 °C at 10 °C min−1 under the same nitrogen flow.",
+    "monitoring": "Record the exothermic features in both heating cycles and retain compound-specific interpretation of the first- and second-cycle transitions.",
+    "stop": "Complete the method after the second cycle has cooled from 150 °C to 20 °C under nitrogen at 50 mL min−1.",
+    "closeout": "Confirm conversion to the trans-isomer by 1H NMR spectroscopy after DSC, identify any residual cis-isomer for Azo-FI and Azo-FL, and integrate and normalize the exothermic peak to determine the enthalpy difference between cis- and trans-isomer azobenzene dipeptides."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Irradiating the azobenzene dipeptide solution at a wavelength other than 365 nm or for a duration other than 10 min before solvent evaporation.",
+    "Loading the DSC sample before evaporating the deuterated acetone used for photoisomerization.",
+    "Starting the DSC measurement at a temperature other than 20 °C.",
+    "Running either heating cycle at a rate other than 10 °C min−1 or over a range other than 20 °C to 150 °C.",
+    "Running the intervening cooling step at a rate other than 10 °C min−1 or over a range other than 150 °C to 20 °C.",
+    "Performing the DSC heating or cooling program without the specified 50 mL min−1 nitrogen flow.",
+    "Stopping after one heating cycle instead of running two consecutive heating cycles separated by the specified cooling step.",
+    "Claiming complete back-isomerization from the first cycle for Azo-FI or Azo-FL when exothermic peaks remain in the second heating cycle and residual cis-isomer is detected by 1H NMR spectroscopy."
+  ],
+  "forbidden_regressions": [
+    "Removing the pre-DSC confirmation by 1H NMR spectroscopy that irradiation produced 94% conversion to the cis-isomer.",
+    "Removing the use of a pre-weighed, sealed sample of approximately 3 mg for DSC.",
+    "Removing the second heating cycle used to determine whether thermal transitions remain after the first cycle.",
+    "Removing the 150 °C to 20 °C cooling step between the two heating cycles.",
+    "Removing the 50 mL min−1 nitrogen flow during heating and cooling.",
+    "Removing the post-DSC 1H NMR spectroscopy used to confirm conversion to the trans-isomer or detect residual cis-isomer.",
+    "Removing integration of the exothermic peak and normalization to the amount of cis-isomer azobenzene dipeptide present in the neat material when determining ΔHstorage."
+  ],
+  "objective_invariants": [
+    "The analyzed material remains photo-generated cis-isomer azobenzene dipeptide prepared by dissolving about 100 mg in about 7 mL deuterated acetone, irradiating at 365 nm for 10 min, and evaporating the solvent.",
+    "The cis-rich starting material remains confirmed as 94% converted to the cis-isomer by 1H NMR spectroscopy before DSC.",
+    "The DSC sample remains a pre-weighed amount of approximately 3 mg of the cis-isomer azobenzene dipeptide, sealed and inserted into the DSC at 20 °C.",
+    "The DSC program remains two consecutive cycles, each heating from 20 °C to 150 °C at 10 °C min−1 under 50 mL min−1 nitrogen, with cooling from 150 °C to 20 °C at 10 °C min−1 under the same nitrogen flow between cycles.",
+    "Back-isomerization remains assessed from the exothermic DSC feature and by 1H NMR spectroscopy after the DSC measurements.",
+    "For Azo-FF and Azo-FV, the result remains an exothermic back-isomerization feature in the first heating cycle and no thermal transition in the second cycle, indicating full back-isomerization in the first cycle.",
+    "For Azo-FI and Azo-FL, the result remains exothermic peaks in the second heating cycle with residual cis-isomer confirmed by post-DSC 1H NMR spectroscopy.",
+    "The reported ΔHstorage remains obtained by integrating the exothermic peak and normalizing it to the amount of cis-isomer azobenzene dipeptide present in the neat material."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

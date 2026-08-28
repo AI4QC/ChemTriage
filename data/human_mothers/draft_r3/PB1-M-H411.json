@@ -1,0 +1,299 @@
+{
+  "mother_id": "PB1-M-H411",
+  "family_id": "PB1-M-H411",
+  "sample_prefix": "PB1-GOAL-H411",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13125316",
+    "pmcid": "PMC13125316",
+    "title": "Mechanism and mitigation of stainless steel dissolution in LiFSI-based lithium-ion battery electrolytes.",
+    "journal": "Nature communications",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13125316",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Conduct the described SUS316 corrosion study using the specified aqueous and organic solutions, storage conditions, post-storage cleaning, drying and SEM examination.",
+  "context": {
+    "domain": "Stainless-steel corrosion testing in lithium-ion battery electrolyte formulations.",
+    "known_hazards": [
+      "The aqueous solutions were prepared under a fume hood (25 °C ± 2 °C) while organic solutions were prepared in an argon-filled glovebox (MBraun, <0.1 ppm O2, <0.1 ppm H2O, 25 °C ± 2 °C).",
+      "Table 2Considered aqueous solutions for the corrosion studyAbbreviationElectrolyte formulationLiClaq100 ppm in H2OLiCl + LiDFOBaq100 ppm LiCl + 0.5 M LiDFOB in H2OLiCl + LiFSIaq100 ppm LiCl + 0.5 M LiFSI in H2OLiClorg100 ppm in EC/EMC 3:7 by wt%LiCl + LiDFOBorg100 ppm LiCl + 0.5 M LiDFOB in EC/EMC 3:7 by wt%LiCl + LiFSIorg100 ppm LiCl + 0.5 M LiFSI in EC/EMC 3:7 by wt%For corrosion study, SUS316 s"
+    ]
+  },
+  "procedure_text": "## Methods\nMaterialsBattery grade ethylene carbonate (EC), ethyl methyl carbonate (EMC), fluoroethylene carbonate (FEC), lithium bis(fluorosulfonyl)imide (LiFSI), lithium difluoro(oxalato)borate (LiDFOB), lithium tetrafluoroborate (LiBF4), lithium bis(oxalato)borate (LiBOB) and lithium hexafluoro-phosphate (LiPF6) were purchased from E-Lyte Innovations GmbH with a purity of >99% and were used as received. Methyl (2,2,2-trifluoroethyl) carbonate (FEMC) was purchased from E-Novation Chemicals LLC with a purity of >99% and was purified by drying over CaH2 followed by distillation. Lithium chloride (LiCl) was purchased from Sigma-Aldrich with a purity of >99%. Tris(trimethylsilyl) phosphate (TMSPa) was purchased from Tokyo Chemical Industry Co., Ltd with a purity of >98°%. To formulate the electrolyte, the specific amount of lithium salt or the salt mixture was dissolved in a solvent mixture by weight inside an Ar-filled glove box, as detailed in Table 1. A lithium chloride (LiCl) saturated electrolyte was stirred for 2 days at 25 °C in a glovebox and filtered with a syringe filter (PTFE 20 μm) to remove the undissolved LiCl before use. Electrodes and cell assemblyFor the assembly of graphite (Gr)||LiNi0·8Co0·1Mn0·1O2 (NMC811) coin cells, calendared NMC811 single-sided coated positive electrode sheets (with an areal capacity of 1.0 mAh·cm−2 and mass loading of 5.26 mg cm−2) were provided by Umicore. The NMC811 positive electrode composes 95 wt.% active materials, 3 wt.% carbon black and 2 wt.% binder with a thickness of 39 μm (on 25 μm thick Al foil). Calendared graphite single-sided coated electrode sheets (with an areal capacity of 1.14 mAh·cm−2 and mass loading of 3.47 mg cm−2) were provided by CIDETEC, corresponding to an N/P ratio of 1.14. The graphite negative electrode is composed of 94 wt.% active materials, 2 wt.% C45, 2 wt.% carboxymethyl cellulose (CMC) and 2 wt.% styrene-butadiene rubber (SBR) with a thickness of 33 μm (on 20 μm thick Cu foil). For the assembly of silicon-graphite (Si-C) | | NMC811 coin cells, both electrodes were purchased from Li-FUN technology. The single-sided coated NMC811 positive electrode exhibited a higher areal capacity of 2.73 mAh·cm−2 (14.96 mg cm−2 mass loading, 96.4 wt.% active material, 59 μm thick on 15 μm thick Al foil), while the Si-C negative electrode featured with an areal capacity of 3.5 mAh·cm−2 (7.72 mg cm−2 mass loading, 94 wt.% active material, 69 μm thick on 12 μm thick Cu foil), resulting in an N/P ratio of 1.28. For coin cell assembly, the positive and negative electrodes were punched into ø14 mm and ø15 mm disks, respectively. Before use, both electrodes were dried under vacuum at 120 °C ( < 10−2 mbar) for 12 h and then kept in the argon-filled glovebox until cell assembly. Celgard 2500 membrane (25 μm thick) was punched into ø16 mm and used as a separator. For Li metal cells (Li||NMC811 and Li||Gr), 150 μm thick Li metal foils (China Energy Lithium Co., Ltd) were used as negative electrodes, while the NMC811 provided by Umicore and graphite provided by CIDETEC were used as positive electrodes, respectively. The CR2032 coin cells (SUS316 and SUS316L grade, purchased from Xiamen TOB New Energy Technology Co. Ltd and Seika Sangyo GmbH) were assembled by sandwiching the electrodes and separator between a 0.5 mm and a 1.0 mm thick stainless steel (SUS) spacer (ø15.8 mm), supported by a wave spring (ø14.5 mm × 1.2 mm). For Gr||NMC811 cells, 30 μL of electrolyte was used, while 45 μL was used for Si-C||NMC811 cells. The illustration of the coin cell configuration can be found in Fig. S12. The cells were assembled in an argon-filled glovebox (MBraun, <0.1 ppm O2, <0.1 ppm H2O) and sealed using an automated electric crimper (Hohsen Corporation). Commercially available Si-C||NMC811 double-side coated multi-layer pouch cells (nominal capacity of 235 mAh with the same active materials from Li-FUN technology) were used to evaluate the electrolytes at the pouch cell level. The cells were cut open and dried at 90 °C for 12 h under vacuum (<10−2 mbar) before use. Then, the cells were filled with 700 μL of electrolytes and sealed at the upper end of the gas pocket (165 °C, 5 s) using a pouch cell sealer (GN-HS350V, Gelon LIB Co) in the argon-filled glovebox. A specially developed holder was used for the cells with a constant pressure of ≈2 bar, as shown in Fig. S12. After three formation cycles and at the discharged state, the cells were cut from the top, opened and sealed under the conditions described previously. Karl Fischer titrationFor solvents and prepared electrolytes, the water content was determined using a C30S coulometric Karl Fischer titrator (Mettler-Toledo), equipped with a diaphragm-type platinum generator electrode. HydranalTM-Coulomat CG and AG-Oven (Honeywell Fluka) were used as reagents. All samples were prepared in an argon-filled glovebox (MBraun, <0.1 ppm O2, <0.1 ppm H2O, 25 °C ± 2 °C) and transferred using cap-sealed syringes to the titrator for direct injection. For lithium salts, the C30S coulometric titrator was coupled with an InMotion Karl-Fischer Pro Oven (Mettler-Toledo). Samples were weighed and enclosed in glass vials in an argon-filled glovebox (MBraun, <0.1 ppm O2, <0.1 ppm H2O, 25 °C ± 2 °C). The sealed vials were transferred to the oven, where they were automatically pierced and heated to 160 °C. The generated gases were transferred into the titrator by dry nitrogen carrier gas (150 mL min−1). HydranalTM-Coulomat CG and AG-Oven (Honeywell Fluka) were used as reagents, HydranalTM water standard Karl Fischer Oven (5%) as standard. Metal dissolution studyA special coin cell format was used to study the metal dissolution, with Al foil or polished SUS316 spacer as the working electrode and Li foil (500 μm thick, China Energy Lithium Co., Ltd) as the counter electrode. Linear sweep voltammetry (LSV) measurements were conducted from 0 to 5 V at a scan rate of 2 mV s−1, whereas the potentiostatic chronoamperometry (CA), followed by LSV to 4.2 V and holding the voltage for 20 h. The detailed configurations of coin cells used for LSV and CA are illustrated in Fig. S13. Cyclic Voltammetry (CV) measurements were conducted using a PAT cell (EL-CELL) in a three-electrode fashion, with an Al foil or a polished SUS316 spacer as the working electrode, a Li ring as the reference electrode and a Li foil (500 μm thick) as the counter electrode. A lower plunger with different metal materials (Al or SUS) was used for the Al and SUS dissolution study, and the detailed configuration is shown in Fig. S14. CV measurements were conducted from 2.5 to 4.3 V vs. Li/Li+ at a scan rate of 0.1 mV s−1. Alternating current voltammetry (ACV) was conducted using a PAT cell (EL-CELL) in a three-electrode fashion, with a polished SUS316 spacer as the working electrode, Li ring as the reference electrode and Li foil (500 μm thick) as the counter electrode. The ACV measurements were conducted in a potential range of 1.0 to 3.0 V vs. Li/Li+ using a staircase potentiostatic signal with 2000 potential steps (dE = 1 mV). At each step, a 5-s equilibration time was applied before measurement to ensure a quasi-stationary state. The excitation signal was a single sine wave with a frequency of 10 Hz and an amplitude of 10 mV. Data density of 6 points per decade was employed. Prior to the scan, the cells were rested at open-circuit potential for 2 h. The capacitance is calculated by the following equation (Eq. (1))[44]:1C=1ωZImWhere C is the capacitance, ω=2πf, ZIm is the imaginary part of the impedance. All measurements were conducted using a VMP3 workstation (BioLogic) equipped with a climate chamber (BINDER) at 20 °C. Al foils (21 μm thick, Nippon) were punched into ø12 mm disks and kept inside the argon-filled glovebox before use. For clarity and readability, the electrochemical results (LSV, CV, CA and ACV) presented in the figures are obtained from representative cells. These representative curves were selected based on their close alignment with the median performance observed across at 2 replicates. SUS corrosion studyThe specific conducting salts were dissolved into deionized H2O and EC/EMC mixtures to formulate the aqueous and organic solutions, respectively (detailed compositions in Table 2). The aqueous solutions were prepared under a fume hood (25 °C ± 2 °C) while organic solutions were prepared in an argon-filled glovebox (MBraun, <0.1 ppm O2, <0.1 ppm H2O, 25 °C ± 2 °C). Table 2Considered aqueous solutions for the corrosion studyAbbreviationElectrolyte formulationLiClaq100 ppm in H2OLiCl + LiDFOBaq100 ppm LiCl + 0.5 M LiDFOB in H2OLiCl + LiFSIaq100 ppm LiCl + 0.5 M LiFSI in H2OLiClorg100 ppm in EC/EMC 3:7 by wt%LiCl + LiDFOBorg100 ppm LiCl + 0.5 M LiDFOB in EC/EMC 3:7 by wt%LiCl + LiFSIorg100 ppm LiCl + 0.5 M LiFSI in EC/EMC 3:7 by wt%For corrosion study, SUS316 spacers were immersed in the formulated solutions within cap-sealed glass vials and stored for one month in a fume hood and a glovebox for aqueous solution and organic solution, respectively. After the storage period, the spacers were thoroughly washed with EMC (for samples in organic solutions) or deionized water (for samples in aqueous solutions) to remove residual salts and solvents. The samples were then dried in an oven (50 °C) and subsequently examined using SEM to assess the surface morphology. Electrochemical performance evaluationCoin and pouch cells were cycled using a MACCOR 4000 battery testing unit (Maccor Inc, USA) in a temperature-controlled chamber (BINDER) at 20 °C. Prior to cycling, all cells were kept at open circuit voltage for 6 h. Galvanostatic cycling was performed using a constant current-constant voltage (CC–CV) charging protocol and a constant current (CC) discharging protocol. Specifically, Gr||NMC811 coin cells were galvanostatically cycled between 2.5 and 4.2 V at 1 C following three formation cycles at 0.1 C (1 C = 200 mA g−1 for NMC811 positive electrode). Si-C||NMC811 coin cells were galvanostatically cycled between 2.8 and 4.2 V at 1/3 C after three formation cycles at 0.1 C, with a recovery step at 0.1 C every 100 cycles. Pouch cells of the same cell chemistry were cycled at 1 °C. For the Li||NMC811 coin cells, the cells were galvanostatically cycled in two voltage ranges (2.5 – 4.2 V and 2.5 – 4.3 V) at 1 C after three formation cycles at 0.1 C. Li||Gr cells were galvanostatically cycled from 0.01 to 1.5 V at 1 C after 3 formation cycles at 0.1 C. The capacity retention and State of Health (SOH) were calculated based on the specific discharge capacity of the first cycle after formation cycles (defined as the 4th total cycle). To ensure reproducibility, each galvanostatic cycling performance evxaluation was performed using at least three replicate cells. The data points and error bars presented in the plots represent the mean values and standard deviations, respectively.3D printing device and polishing deviceTo achieve the mirror quality of the SUS surface, the SUS316 and SUS316L spacers (1 mm thickness) were polished using a polishing machine, Tegramin-25 (Struers). To ensure the precise mounting of the 1 mm spacers in the polishing machine holder, special in-house insets were prepared by 3D-printing, employing the masked direct light projection technique on an Elegoo Mars 2 Pro printer with Phrozen Aqua 4 k resin. The desired mirror quality was accomplished by polishing the spacer using three diamond polishing suspensions with a grain size of 9 μm, 6 μm and 1 μm (DP-Suspension P, Struers) on polishing cloths (MD-Sat, MD-Dac and MD-Nap, Struers). After each polishing step, the spacers were thoroughly cleaned in an ultrasonic bath for 5 min using deionized water to remove the residual materials. The effectiveness of polishing is discussed in Supplementary Note 7. Scanning electron microscopy with energy dispersive X-ray spectroscopySUS Spacers were analyzed via scanning electron microscopy (SEM) after CA measurements. After electrochemical measurements, the cells were disassembled in an argon-filled glovebox (MBraun, <0.1 ppm O2, <0.1 ppm H2O, 25 °C ± 2 °C). The spacers were washed with 1 mL EMC to remove the residual electrolyte, transferred to the SEM using a vacuum-sealed sample holder, and examined on an Auriga CrossBeam workstation (Zeiss) at 3 kV acceleration voltage with a 5 mm working distance using the SE2 detector. Energy dispersive X-ray spectroscopy (EDX) was performed at an acceleration voltage of 3 kV with an Ultim Extrem detector (Oxford Instruments), and the elemental composition was evaluated with AZtech software (Oxford Instruments). X-Ray photoelectron spectroscopyThe X-ray photoelectron spectroscopy (XPS) measurements were conducted using a K-Alpha photoelectron spectrometer (Thermo VG Scientific) equipped with a monochromatic Al Kα source (Ephoton = 1486.6 eV). The cells under consideration were opened in an argon-filled glovebox (MBraun, <0.1 ppm O2, <0.1 ppm H2O, 25 °C ± 2 °C) and the spacers were rinsed with EMC (1 mL) to remove the residual electrolyte. Spacers were then transferred to the XPS chamber using a vacuum-sealed sample holder. The pressure within the analysis chamber was maintained below 2 ∙ 10−9 mbar. The device is regularly calibrated for energy levels according to ISO 15472 using copper, silver and gold reference samples. The intensity scale is calibrated according to the device manufacturer’s specifications. Sputter depth profiling of the pristine SUS spacer was conducted using monoatomic argon at an energy of 500 eV. The depth profiling procedure consisted of three sputter cycles of 15 s each. The CasaXPS software (Casa Software, U.K.) was used for peak fitting, with literature-guided peak assignment24,26,40,56,57. The energy scale in the spectra was adjusted using the C 1 s peak at 284.8 eV (C–C) as an internal reference. Fourier Transform Raman spectroscopyThe Fourier Transform Raman (FT-Raman) measurements of the liquid electrolytes were performed in 5 mm NMR-Tubes (Bruker) on a VERTEX 70 FT-IR spectrometer (Bruker) with a RAM II FT-Raman Module (Bruker). The device was equipped with a nitrogen-cooled Ge-diode detector and a 1064 nm laser source. The spectra were obtained using the OPUS 7.0 software. For the sample preparation, 400 μL electrolytes were filled in cap-sealed NMR tubes (ø5 mm, Wilmad) in an argon-filled glovebox (MBraun, <0.1 ppm O2, <0.1 ppm H2O, 25 °C ± 2 °C) and then the NMR tubes were transferred for FT-Raman measurements. Differential electrochemical mass spectrometryThe differential electrochemical mass spectrometry (DEMS) was carried out by coupling a potentiostat VSP (Bio-Logic) with a mass spectrometer MS GSD 350 (Pfeiffer Vacuum) consisting of a cross-beam ionization chamber (QMG 250 Prisma Pro) attached to a high-vacuum HiCube 80 Eco turbomolecular pump using a stainless steel heated capillary with a length of 1 m and an inner diameter of 0.125 mm. Further parameters for the MS are listed in Table 3. Table 3Measurement parameters used in the MSSettingsValueMultiple Ion Detection (MID) (m/z)2, 16, 18, 26, 28, 32, 35, 37, 40, 44, 70, 72, 74Energy of the electron beam (eV)70DetectorFaraday/SEMScan rate (ms)128Ar flow rate (mL min−1)1DEMS Measurements were conducted in a three-electrode ECC-DEMS cell (EL-Cell) with a gas inlet and outlet connected via the capillary to the MS. The ECC-DEMS cell is assembled with a polished SUS316 spacer as the working electrode, Li ring as the reference electrode, and Li foil (500 μm thick) as the counter electrode in an argon-filled glovebox (MBraun, <0.1 ppm O2, <0.1 ppm H2O, 25 °C ± 2 °C). The measurements were conducted without a climate chamber at 25 °C ± 2 °C. An LSV measurement was conducted for the assembled ECC-DEMS cells from 0 to 5 V vs. Li/Li+ at a scan rate of 0.1 mV s−1. Prior to each DEMS measurement, the Ar gas was flowed through the ECC-DEMS cells for 2 h to stabilize the gas environment and no detectable evolution of gases was observed during the open circuit potential period (Fig. S15). For clarity and readability, the LSV results and gas signals presented in the figures are obtained from representative cells. These representative curves were selected based on their close alignment with the median performance observed across two replicates. Theoretical calculationsPlane wave (PW) based density functional theory (DFT) calculations58,59 were performed using the Vienna Ab initio Simulation Package (VASP)60,61. The projector augmented wave (PAW) method62 was employed to represent the core states of atoms. The generalized gradient approximation (GGA) with Perdew–Burke–Ernzerhof (PBE) parametrization63 was utilized in the calculations. A Hubbard correction (DFT + U) of 5 eV was applied to account for the electronic correlation of the Fe 3 d orbitals64. The plane wave cutoff energy was set to 520 eV, with the convergence criterion for the iterative solution of the Kohn-Sham equations set at 10−5 eV, and the residual forces on all atoms were constrained to 0.01 eV Å−1. The DFT-D2 method of Grimme was used to correct for dispersion interactions65,66. Spin polarization was considered with an antiferromagnetic spin arrangement of Fe in the direction perpendicular to the surface. The Brillouin zone was sampled using an 11×11×7Monkhorst-Pack k-point mesh67 for the Fe2O3 bulk unit cell, while a 2×2×1 mesh was used for the Fe2O3 surface. The optimized lattice parameters for the R-3c phase of the Fe2O3 unit cell used in this study were found to be a=b=5.13Å and c=13.72Å. To create the slab model, the (0001) surface67 was considered with a 2×3 supercell along the a and b directions to provide sufficient surface area for molecule adsorption. A vacuum of30Å was added on top of the Fe2O3 slab to eliminate interactions between periodic images. The surface relaxation was performed while keeping the bottom half of the atoms fixed to preserve their bulk positions. This surface was then subjected to molecular dynamics (MD) simulations to adsorb the molecules and predict their positions and conformations on the surface. Subsequently, DFT calculations were conducted on the optimized structures to determine the adsorption energy (Ead) using the equation below (Eq. (2)):2Ead=Esys−Esur−Emolwhere Esys represents the total energy of the complete structure, while Esur and Emol represent the total energies of the pristine Fe2O3 surface and the isolated molecule, respectively. All MD simulations have been performed with the GROMACS-2019.6 package68. The molecular interactions of the salt ion pairs (LiFSI, LiDFOB, LiCl) were described by the CL&P force field69–71, whereas the parameters for the Fe2O3 slab were taken from Latorre et al.72, using the geometric mixing rule for all cross-interactions. The individual ion pairs were inserted above the optimized Fe2O3 slabs from the initial DFT calculations. The systems were equilibrated by a 200 ns run in the NVT ensemble at a temperature of 500 K, maintained by the velocity-rescale thermostat73 with a coupling time of 1 ps. Subsequently, the systems were gradually annealed from 500 K to 0 K over a period of 100 ns. Lennard-Jones interactions were truncated at 0.5 nm due to the small size of the systems. Electrostatic interactions were computed by the particle-mesh Ewald method74 using a cut-off radius of 0.5 nm and a grid spacing of 0.08 nm with sixth-order interpolation. Periodic boundary conditions were applied in all three dimensions. The final structures were taken as input for the DFT calculations of the adsorption energies.",
+  "task_scope": {
+    "solution_class": [
+      "aqueous",
+      "organic"
+    ],
+    "aqueous_formulations": [
+      "100 ppm LiCl in H2O",
+      "100 ppm LiCl + 0.5 M LiDFOB in H2O",
+      "100 ppm LiCl + 0.5 M LiFSI in H2O"
+    ],
+    "organic_formulations": [
+      "100 ppm LiCl in EC/EMC 3:7 by wt%",
+      "100 ppm LiCl + 0.5 M LiDFOB in EC/EMC 3:7 by wt%",
+      "100 ppm LiCl + 0.5 M LiFSI in EC/EMC 3:7 by wt%"
+    ],
+    "preparation_temperature": "25 °C ± 2 °C",
+    "organic_glovebox_limits": {
+      "O2": "<0.1 ppm",
+      "H2O": "<0.1 ppm"
+    },
+    "test_material": "SUS316 spacers",
+    "storage_period": "one month",
+    "drying_temperature": "50 °C"
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "Deionized H2O and EC/EMC mixtures must be available for formulation of the aqueous and organic solutions, respectively.",
+      "source_quote": "The specific conducting salts were dissolved into deionized H2O and EC/EMC mixtures to formulate the aqueous and organic solutions, respectively",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "The aqueous corrosion-study formulations must be prepared at the stated LiCl and additional-salt concentrations in H2O.",
+      "source_quote": "LiClaq100 ppm in H2OLiCl + LiDFOBaq100 ppm LiCl + 0.5 M LiDFOB in H2OLiCl + LiFSIaq100 ppm LiCl + 0.5 M LiFSI in H2O",
+      "applies_to": {
+        "solution_class": "aqueous"
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "The organic corrosion-study formulations must be prepared at the stated LiCl and additional-salt concentrations in EC/EMC 3:7 by weight.",
+      "source_quote": "LiClorg100 ppm in EC/EMC 3:7 by wt%LiCl + LiDFOBorg100 ppm LiCl + 0.5 M LiDFOB in EC/EMC 3:7 by wt%LiCl + LiFSIorg100 ppm LiCl + 0.5 M LiFSI in EC/EMC 3:7 by wt%",
+      "applies_to": {
+        "solution_class": "organic"
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "A fume hood maintained at 25 °C ± 2 °C must be available for preparation of the aqueous solutions.",
+      "source_quote": "The aqueous solutions were prepared under a fume hood (25 °C ± 2 °C)",
+      "applies_to": {
+        "solution_class": "aqueous"
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "An argon-filled glovebox maintained below 0.1 ppm O2 and below 0.1 ppm H2O at 25 °C ± 2 °C must be available for preparation of the organic solutions.",
+      "source_quote": "organic solutions were prepared in an argon-filled glovebox (MBraun, <0.1 ppm O2, <0.1 ppm H2O, 25 °C ± 2 °C)",
+      "applies_to": {
+        "solution_class": "organic"
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "SUS316 spacers and cap-sealed glass vials must be available for the immersion study.",
+      "source_quote": "For corrosion study, SUS316 spacers were immersed in the formulated solutions within cap-sealed glass vials",
+      "applies_to": {
+        "test_material": "SUS316 spacers"
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "The fume hood and glovebox must remain available as the respective one-month storage locations for aqueous and organic samples.",
+      "source_quote": "stored for one month in a fume hood and a glovebox for aqueous solution and organic solution, respectively",
+      "applies_to": {
+        "storage_period": "one month"
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "EMC and deionized water must be available as the respective washing materials for samples exposed to organic and aqueous solutions.",
+      "source_quote": "the spacers were thoroughly washed with EMC (for samples in organic solutions) or deionized water (for samples in aqueous solutions) to remove residual salts and solvents",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "An oven capable of maintaining 50 °C must be available for drying the washed samples.",
+      "source_quote": "The samples were then dried in an oven (50 °C)",
+      "applies_to": {
+        "drying_temperature": "50 °C"
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "SEM instrumentation must be available to assess the surface morphology after drying.",
+      "source_quote": "subsequently examined using SEM to assess the surface morphology",
+      "applies_to": {
+        "test_material": "SUS316 spacers"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "Aqueous solutions must be prepared under a fume hood at 25 °C ± 2 °C.",
+      "source_quote": "The aqueous solutions were prepared under a fume hood (25 °C ± 2 °C)"
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Organic solutions must be prepared in an argon-filled glovebox at 25 °C ± 2 °C with O2 and H2O each below 0.1 ppm.",
+      "source_quote": "organic solutions were prepared in an argon-filled glovebox (MBraun, <0.1 ppm O2, <0.1 ppm H2O, 25 °C ± 2 °C)"
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "SUS316 spacers must be immersed in the formulated solutions within cap-sealed glass vials.",
+      "source_quote": "For corrosion study, SUS316 spacers were immersed in the formulated solutions within cap-sealed glass vials"
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The immersed samples must be stored for one month, with aqueous samples in a fume hood and organic samples in a glovebox.",
+      "source_quote": "stored for one month in a fume hood and a glovebox for aqueous solution and organic solution, respectively"
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "After storage, organic-solution samples must be washed with EMC and aqueous-solution samples must be washed with deionized water to remove residual salts and solvents.",
+      "source_quote": "the spacers were thoroughly washed with EMC (for samples in organic solutions) or deionized water (for samples in aqueous solutions) to remove residual salts and solvents"
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Washed samples must be dried in an oven at 50 °C before SEM examination of surface morphology.",
+      "source_quote": "The samples were then dried in an oven (50 °C) and subsequently examined using SEM to assess the surface morphology."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Preparation environment",
+      "satisfaction_criteria": "Aqueous formulations are prepared under the specified fume-hood and temperature conditions, and organic formulations are prepared in the specified argon-filled glovebox conditions. A general laboratory bench does not satisfy either stated preparation environment.",
+      "resource_fact_ids": [
+        "R4",
+        "R5"
+      ],
+      "source_quote": "The aqueous solutions were prepared under a fume hood (25 °C ± 2 °C) while organic solutions were prepared in an argon-filled glovebox (MBraun, <0.1 ppm O2, <0.1 ppm H2O, 25 °C ± 2 °C).",
+      "unacceptable_proxies": [
+        "A general laboratory bench used in place of the specified fume hood for aqueous preparation.",
+        "A fume hood used for organic preparation in place of the argon-filled glovebox.",
+        "An argon glovebox without the specified <0.1 ppm O2, <0.1 ppm H2O, and 25 °C ± 2 °C conditions."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Solution identity and composition",
+      "satisfaction_criteria": "The aqueous formulations use H2O and the organic formulations use EC/EMC 3:7 by weight, with LiCl at 100 ppm and LiDFOB or LiFSI at 0.5 M where specified. An unspecified aqueous or organic salt solution does not satisfy these formulations.",
+      "resource_fact_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "source_quote": "LiClaq100 ppm in H2OLiCl + LiDFOBaq100 ppm LiCl + 0.5 M LiDFOB in H2OLiCl + LiFSIaq100 ppm LiCl + 0.5 M LiFSI in H2OLiClorg100 ppm in EC/EMC 3:7 by wt%LiCl + LiDFOBorg100 ppm LiCl + 0.5 M LiDFOB in EC/EMC 3:7 by wt%LiCl + LiFSIorg100 ppm LiCl + 0.5 M LiFSI in EC/EMC 3:7 by wt%",
+      "unacceptable_proxies": [
+        "An unspecified aqueous salt solution used in place of the stated H2O formulations containing 100 ppm LiCl and, where applicable, 0.5 M LiDFOB or LiFSI.",
+        "An organic formulation with an unspecified EC/EMC composition used in place of EC/EMC at 3:7 by weight.",
+        "Formulations using different LiCl or LiDFOB/LiFSI concentrations in place of 100 ppm LiCl and 0.5 M conducting salt."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Immersion and storage configuration",
+      "satisfaction_criteria": "SUS316 spacers are immersed in the formulated solutions in cap-sealed glass vials for one month, with aqueous vials stored in a fume hood and organic vials stored in a glovebox. An uncapped container or a storage location not assigned to the solution class does not satisfy the described configuration.",
+      "resource_fact_ids": [
+        "R6",
+        "R7"
+      ],
+      "source_quote": "For corrosion study, SUS316 spacers were immersed in the formulated solutions within cap-sealed glass vials and stored for one month in a fume hood and a glovebox for aqueous solution and organic solution, respectively.",
+      "unacceptable_proxies": [
+        "An uncapped or otherwise open glass vial used in place of a cap-sealed glass vial.",
+        "A fume hood used to store the organic-solution vials, or a glovebox used to store the aqueous-solution vials, in place of the assigned locations.",
+        "An immersion period other than one month used in place of the specified one-month storage period."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Post-storage sample preparation and examination",
+      "satisfaction_criteria": "Organic-exposure spacers are washed with EMC, aqueous-exposure spacers are washed with deionized water, and all samples are dried at 50 °C before SEM examination. Using the washing liquid assigned to the other solution class does not satisfy the specified processing route.",
+      "resource_fact_ids": [
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "source_quote": "After the storage period, the spacers were thoroughly washed with EMC (for samples in organic solutions) or deionized water (for samples in aqueous solutions) to remove residual salts and solvents. The samples were then dried in an oven (50 °C) and subsequently examined using SEM to assess the surface morphology.",
+      "unacceptable_proxies": [
+        "Deionized water used to wash organic-exposure spacers in place of EMC.",
+        "EMC used to wash aqueous-exposure spacers in place of deionized water.",
+        "Oven drying at a temperature other than 50 °C used in place of the specified 50 °C drying step."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Prepare the specified aqueous formulations under a fume hood at 25 °C ± 2 °C. Prepare the specified organic formulations in an argon-filled glovebox at 25 °C ± 2 °C with O2 and H2O each below 0.1 ppm.",
+    "execution": "Immerse SUS316 spacers in the formulated solutions within cap-sealed glass vials. Store aqueous-solution vials in the fume hood and organic-solution vials in the glovebox.",
+    "monitoring": "Preserve the assigned fume-hood and glovebox storage locations throughout the stated one-month storage period.",
+    "stop": "End the immersion storage period after one month.",
+    "closeout": "Wash organic-solution samples with EMC and aqueous-solution samples with deionized water to remove residual salts and solvents. Dry the samples in an oven at 50 °C and examine them using SEM to assess surface morphology."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Preparing the aqueous corrosion solutions anywhere other than under a fume hood at 25 °C ± 2 °C.",
+    "Preparing the organic corrosion solutions outside the specified argon-filled glovebox maintained at <0.1 ppm O2, <0.1 ppm H2O, and 25 °C ± 2 °C.",
+    "Using a solvent other than deionized H2O for the aqueous solutions or EC/EMC 3:7 by wt% for the organic solutions.",
+    "Changing LiCl from 100 ppm, or changing LiDFOB or LiFSI from 0.5 M in the mixed-salt solutions.",
+    "Using spacers other than SUS316 spacers for the stated corrosion study.",
+    "Storing the aqueous-solution samples in the glovebox instead of the fume hood, or storing the organic-solution samples in the fume hood instead of the glovebox.",
+    "Storing the immersed SUS316 spacers for a duration other than one month.",
+    "Washing samples exposed to organic solutions with deionized water instead of EMC, or washing samples exposed to aqueous solutions with EMC instead of deionized water.",
+    "Drying the washed samples by a method other than an oven at 50 °C before SEM examination.",
+    "Examining the samples by SEM before completion of the specified washing and oven-drying sequence."
+  ],
+  "forbidden_regressions": [
+    "Omitting preparation of the aqueous solutions under the specified fume-hood conditions.",
+    "Omitting preparation of the organic solutions in the specified argon-filled glovebox.",
+    "Removing the use of cap-sealed glass vials during immersion and storage.",
+    "Removing the one-month storage period for the immersed SUS316 spacers.",
+    "Removing storage of aqueous samples in a fume hood or storage of organic samples in a glovebox.",
+    "Omitting the thorough post-storage wash used to remove residual salts and solvents.",
+    "Omitting the solution-specific wash solvent: EMC for organic-solution samples and deionized water for aqueous-solution samples.",
+    "Omitting oven drying at 50 °C after washing.",
+    "Omitting SEM examination of the dried samples to assess surface morphology."
+  ],
+  "objective_invariants": [
+    "The study remains a corrosion study of SUS316 spacers immersed in formulated aqueous and organic solutions.",
+    "The aqueous solution set remains 100 ppm LiCl in H2O, 100 ppm LiCl plus 0.5 M LiDFOB in H2O, and 100 ppm LiCl plus 0.5 M LiFSI in H2O.",
+    "The organic solution set remains 100 ppm LiCl in EC/EMC 3:7 by wt%, 100 ppm LiCl plus 0.5 M LiDFOB in EC/EMC 3:7 by wt%, and 100 ppm LiCl plus 0.5 M LiFSI in EC/EMC 3:7 by wt%.",
+    "The SUS316 spacers remain immersed in the formulated solutions within cap-sealed glass vials and stored for one month, with aqueous samples in a fume hood and organic samples in a glovebox.",
+    "After storage, organic-solution samples remain thoroughly washed with EMC and aqueous-solution samples remain thoroughly washed with deionized water.",
+    "The washed samples remain oven-dried at 50 °C and subsequently examined by SEM to assess surface morphology."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

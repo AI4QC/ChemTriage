@@ -1,0 +1,624 @@
+{
+  "mother_id": "PB1-M-H403",
+  "family_id": "PB1-M-H403",
+  "sample_prefix": "PB1-GOAL-H403",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13255094",
+    "pmcid": "PMC13255094",
+    "title": "Elemental Stability in Mixed Noble and Non-Noble Metal High Entropy Alloy Nanoparticle Electrocatalysts.",
+    "journal": "Chemistry of materials : a publication of the American Chemical Society",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13255094",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Reproduce the stated synthesis, carbon deposition, annealing, characterization, and online ICP–MS stability-measurement workflow for PtNi, PtCo, PtPd, and PdCuPtNiCo nanoparticles.",
+  "context": {
+    "domain": "Nanoparticle synthesis, characterization, and electrochemical stability measurement.",
+    "known_hazards": [
+      "The chemicals used in this work present a range of health, safety, and environmental hazards typical of transition-metal salts, organic ligands, and volatile solvents.",
+      "Many of the metal precursors, particularly nickel and cobalt compounds such as nickel­(II) acetylacetonate, nickel­(II) acetate, cobalt­(II) chloride hexahydrate, and cobalt­(II) acetate, are classified as carcinogenic and strong skin or respiratory sensitizers, posing risks upon inhalation, ingestion, or skin contact.",
+      "Organic reagents such as oleylamine are corrosive and can cause severe skin and eye damage, whereas trioctylphosphine is flammable, air-sensitive, and toxic.",
+      "Solvents, including hexane, acetone, ethanol, and toluene, are highly flammable and may cause central nervous system depression, with hexane and toluene additionally being associated with neurotoxicity upon prolonged exposure.",
+      "Thus, appropriate personal protective attire should be worn, and nanoparticle syntheses should be conducted in a fume hood."
+    ]
+  },
+  "procedure_text": "## Experimental Section\nMaterialsPalladium­(II) bromide (PdBr2), platinum­(II) bromide (PtBr2), copper­(II) acetate (Cu­(ac)2), nickel­(II) acetylacetonate (Ni­(acac)2), cobalt­(II) chloride hexahydrate (CoCl2·6H2O), platinum­(II) acetylacetonate (Pt­(acac)2), palladium­(II) acetylacetonate (Pd­(acac)2), cobalt­(II) acetate tetrahydrate (Co­(ac)2·4H2O), nickel­(II) acetate tetrahydrate (Ni­(ac)2 4H2O), palladium­(II) acetate (Pd­(ac)2), oleylamine (OAm 70% O7805), oleic acid (90%, OA), trioctylphosphine (97%, TOP), 1,2-dodecanediol (90%, DDD), and 1-octadecene (90%, ODE) were purchased from Sigma-Aldrich. Hexane, ethanol, acetone, and toluene were of analytical grade. All chemicals were used without further purification. All syntheses were carried out using a vacuum/dry argon (Ar) Schlenk line. All glassware was washed with aqua regia and then distilled water several times. The chemicals used in this work present a range of health, safety, and environmental hazards typical of transition-metal salts, organic ligands, and volatile solvents. Many of the metal precursors, particularly nickel and cobalt compounds such as nickel­(II) acetylacetonate, nickel­(II) acetate, cobalt­(II) chloride hexahydrate, and cobalt­(II) acetate, are classified as carcinogenic and strong skin or respiratory sensitizers, posing risks upon inhalation, ingestion, or skin contact. Organic reagents such as oleylamine are corrosive and can cause severe skin and eye damage, whereas trioctylphosphine is flammable, air-sensitive, and toxic. Solvents, including hexane, acetone, ethanol, and toluene, are highly flammable and may cause central nervous system depression, with hexane and toluene additionally being associated with neurotoxicity upon prolonged exposure. Thus, appropriate personal protective attire should be worn, and nanoparticle syntheses should be conducted in a fume hood. Synthesis of PtNi NPsBimetallic NPs were prepared by slow injection of precursor solution into a heated solvent. Specifically, Ni and Pt precursor solutions were prepared by dissolving 12.93 mg and 20.73 mg of the respective salts (Ni­(ac)2·4H2O for Ni and Pt­(acac)2 for Pt) in 5 mL of OAm (70%) each. The solutions in the scintillating vials were stirred for 1 h at 100 °C on a heat plate until the salts were completely dissolved in OAm. Subsequently, 1 mL of each precursor solution was combined in a septum-capped vial and stirred for 30 min under a vacuum. Meanwhile, in a 50 mL three-neck round-bottom flask (RBF) equipped with a reflux condenser, thermocouple adapter, rubber septum, and magnetic stir bar (octagon), 10 mL of ODE and 6 mL of OAm were mixed. The flask was evacuated, heated to 120 °C, and maintained for 30 min before undergoing Ar purging. Under an Ar atmosphere, the flask was then heated to 275 °C. The precursor solution mixture of 2 mL (1 mL of Pt and 1 mL of Ni) was injected slowly at 0.4 mL min–1 using a syringe pump into the solvent flask at the reaction temperature. After addition, the reaction proceeded for 5 min. Upon completion of the reaction time, the flask was allowed to cool. The product was isolated by washing the particles three times with a 1:4 ratio of toluene and acetone, followed by centrifugation at 11,404g. The final product was suspended in toluene. Synthesis of PtCo NPsPtCo NPs were synthesized similarly to the previously mentioned PtNi NPs. Here, the Co precursor solution was prepared by dissolving 12.37 mg of CoCl2·6H2O in 5 mL of OAm. After the addition of the Pt and Co precursor solution to the heated solvent, the reaction proceeded for 15 min, and the product was washed in a similar way. Synthesis of PtPd NPsPtPd NPs were synthesized using a method similar to that for PtNi and PtCo NPs. Here, the Pd precursor solution was made using 16 mg of Pd­(acac)2 in 5 mL of OAm, and the reaction proceeded for 10 min. The product was washed and stored in a similar fashion. Deposition of NPs on Ketjen CarbonThe alloy NPs were deposited on carbon support (Ketjen EC-600JD) by considering a mass ratio of 1:10. The NPs were measured using a weighing balance after drying the solvent. After weighing, the dried NPs were redispersed in hexane. Meanwhile, the required amount of carbon was added to a 10 mL scintillating vial and sonicated with 5 mL acetone and 2.5 mL hexane. The NP solution was then added dropwise to the carbon slurry, stirring at 800–1000 rpm with a stir bar. The addition rate 10 μL per 5 s and a syringe pump was used to add the NPs solution to the carbon slurry. Once the NPs were added, the solution was sonicated for 1 h and then left to stir overnight at 800–1000 rpm. Synthesis of PdCuPtNiCo NPsHEA PdCuPtNiCo NPs were prepared by a three-step process: NP seed synthesis, core–shell NP synthesis, and thermal annealing. , First, PdCu NPs were synthesized using a previous method for use as seeds. To a 100 mL RBF, 36 mg of Cu­(ac)2, 54 mg of PdBr2, 18 mL of OAm, and 40 μL of OA were added, and this mixture was heated under vacuum to 110 °C with a heating mantle and held for 10 min with stirring. Then, 60 μL of TOP was added, and the solution was heated to 235 °C under Ar and held at this temperature for 30 min. Then, the solution was cooled to 70–80 °C, and 40 mL of hexane was added. Then, the total solution was separated into two centrifuge tubes and centrifuged at 2050g for 10 min to remove any large particles. The rest of the particles (contained in the collected supernatant) were precipitated by adding a mixture of 3:1 acetone/ethanol, followed by collection by centrifugation at 11,404g for 10 min. The obtained particles were centrifuged again at 11,404g for 10 min with a mixture of ethanol and hexane (5:1 vol). After removal of the supernatant, the particles were finally resuspended in 3 mL of hexane and 16 mL of a solution of acetone/methanol 2:1 for storage. To synthesize core–shell PdCu@PtNiCo NPs, bimetallic PdCu cores (0.02 mmol–0.06 mmol) were added to a 100 mL three-neck RBF containing 4 mL of OAm (70%), 5 mL ODE, PtBr2, Ni­(acac)2, and Co­(ac)2·4H2O. The concentrations of the metal precursors were calculated by considering a molar ratio of 1:1 of [seed/core] to [metal precursors]. 1,2-Dodecanediol was added with a 20:1 DDD: [seed/core] at the same time. This reaction solution was first stirred at room temperature for 10 min and then heated to 110 °C under a vacuum and held at that temperature for 30 min. Then, the temperature was increased to 235 °C under an Ar blanket and was allowed to incubate for 30 min. The solution was allowed to cool down to 70–80 °C and centrifuged at 2050g for 10 min to remove any large particles. The rest of the particles (contained in the collected supernatant) were precipitated by adding a mixture of 3:1 acetone/ethanol, followed by collection by centrifugation at 11,404g. After the removal of the supernatant, the particles were finally resuspended in hexane for further use. In the third step of annealing, first, the core–shell NPs were dispersed on a carbon support (Ketjen) (1:10 NP: carbon mass ratio) with 5 mL acetone and 2.5 mL hexane. The solvents were then evaporated with N2 flow, and the resulting solids were dissolved in 1–2 mL of acetone by sonication and transferred onto a quartz crucible. The crucible was centered in a fused silica tube and heated in a tube furnace. The fused silica tube was purged with an H2/N2 (4 v./v.%) mixture for 30 min, and then the samples were heated to 600 °C for 10 h at a ramp rate of 35 °C min–1. Finally, the carbon-supported HEA NPs were stored in a dry glass vial. CharacterizationTransmission electron microscopy (TEM) images of NPs were obtained on a JEOL 1400Plus operating at 120 keV, and images were collected with a CMOS camera (Oneview camera, Gatan). Scanning TEM energy dispersive X-ray spectroscopy (STEM-EDS) images were collected with JEOL JEM 3200FS microscope operating at 300 keV using a 4 k × 4 k GatanUltraScan 4000 CCD camera. The JEOL JEM 3200FS was interfaced with an Oxford Silicon Drift Detector for EDS. All samples for TEM and STEM imaging were prepared by drop casting ∼10 μL of solution onto carbon-coated Cu or Au grids (Formvar/Carbon 200 mesh Ted Pella). The grids were selected to ensure that the grid metal, and the metallic constituent of the analyzed NPs do not match. The atomic percentages were determined by scanning electron microscopy (SEM-EDS) over a sample area of at least 10 μm2 (a large number of NPs) with the Zeiss Auriga 60 FIB-SEM equipped with the X-Max 50 mm2 silicon drift detector and the AZtec software package (Oxford Instrument). The X-ray powder diffraction (XRD) patterns were collected on a PANalytical Empyrean instrument (operated at 40 kV and 45 mA) with Cu Kα radiation with a wavelength of 1.5418 Å and an X’Celerator linear strip detector. Samples for XRD were prepared by drop-casting NPs solutions onto single-crystalline Si substrates and allowing them to dry before analysis. X-ray photoelectron spectroscopy (XPS) measurements were collected using a PHI 5000 Versa Probe II equipped with a focused monochromatic Al Kα X-ray source. A beam size of about 100 μm and an X-ray power of 50 W at 15 keV under ultrahigh vacuum conditions were used for all experiments. Binding energies were calibrated by assigning the C 1s peak to 284.8 eV.The sizes of the NPs were measured using ImageJ or FIJI. More than 100 NPs were measured per sample to calculate the standard deviations of size. Stability Measurements (Online ICP–MS)The suspensions of the synthesized NPs were prepared with ultrapure water (Milli-Q IQ 7000 Merck) and 2-propanol (Emsure, Merck, ≥99.8% purity) in a ratio of 7:1. Nafion (Sigma-Aldrich, 5 wt %) was added to the suspension as a binder in the amounts for the total Nafion content to be 20% of the ink. The suspension was sonicated with the sonication horn (Branson SFX 150) for around 20 min with intervals (4 s pulse, 2 s pause) and 40% intensity until the ink was homogeneous. To prevent the heating of the ink mixture, the vial was kept in an ice bath during sonication. After sonication, the pH of the suspension was adjusted to ∼10 with 1 M KOH before drop-casting 0.25 μL of the suspension on a freshly polished glassy carbon (GC) plate (5 × 5 cm2, Sigradur G, HTW), serving as a working electrode. The loading of the catalysts was aimed to be 20–25 μg cm–2 in total. Considering the loading of the metal NPs on the carbon black, the total loading of the metals was 2–2.5 μg cm–2. The quality and the area of the drop-casted spots were examined with the use of a laser microscope (Keyence VK-X250). The working electrode was placed on a translational stage (Physik Instrumente M-403), allowing it to move along the electrode and quickly screen multiple samples. All electrochemical measurements were performed using a Gamry Reference 600 potentiostat. All instruments (gas control box, mass flow controllers, peristaltic pump, and translational stage) were controlled by homemade LabView software. The stability of the drop-casted samples was examined using a scanning flow cell (SFC) combined with inductively coupled plasma mass spectrometry (ICP–MS). A GC rod and an Ag/AgCl electrode (Metrohm) were used as counter and reference electrodes (CE and RE), respectively. Note that all potentials are reported on the reversible hydrogen electrode (RHE) scale. Freshly prepared 0.05 M H2SO4 (96% Suprapur, Merck) or 0.1 M KOH (Suprapur, Merck), saturated with Ar, was used as an electrolyte and pumped through the setup with a flow rate of 3.5 ± 0.2 μL s–1. The electrolyte flow rate was controlled by the peristaltic pump of the ICP–MS (Elemental Scientific M2) and calibrated daily. The ICP–MS (PerkinElmer NexION 350× ICP–MS) instrument was calibrated daily with known amounts of analyzed metals (Co, Ni, Cu, Pt, and Pd) and internal standards (187Re and 74Ge). Both electrochemical and ICP–MS results were normalized by the geometric surface area of the drop-casted catalyst spots. Electrochemical protocols A and B were performed in this study to assess the stability of the catalysts: Protocol A included the following steps: (i) initial contact at 0.05 V RHE and hold for 5 min, (ii) a series of CVs from 0.05 V RHE to 0.6, 0.9, 1.2, 1,5, and 1.8 V RHE at the scanning rate of 10 mV s–1, and finally (iii) holding at 0.05 V RHE for 3 min; Protocol B was based on the potentiostatic holds starting with (i) holding at 0.05 V RHE for 5 min, followed by (ii) holding at 1.2 V RHE for 5 min, and (iii) holding at 0.05 V RHE for 5 min. Note that no additional steps other than those described in the synthesis sections were undertaken to remove residual capping ligands; however, the initial contact holds are anticipated to remove any remaining capping ligands.",
+  "task_scope": {
+    "publication": {
+      "value": "Elemental Stability in Mixed Noble and Non-Noble Metal High Entropy Alloy Nanoparticle Electrocatalysts.",
+      "source_quote": "Elemental Stability in Mixed Noble and Non-Noble Metal High Entropy Alloy Nanoparticle Electrocatalysts."
+    },
+    "synthesis_targets": {
+      "value": [
+        "PtNi NPs",
+        "PtCo NPs",
+        "PtPd NPs",
+        "PdCuPtNiCo NPs"
+      ],
+      "source_quote": "Synthesis of PtNi NPsBimetallic NPs were prepared by slow injection of precursor solution into a heated solvent."
+    },
+    "PdCu_core_amount_mmol": {
+      "value": [
+        0.02,
+        0.06
+      ],
+      "source_quote": "bimetallic PdCu cores (0.02 mmol–0.06 mmol) were added"
+    },
+    "NP_to_carbon_mass_ratio": {
+      "value": "1:10",
+      "source_quote": "The alloy NPs were deposited on carbon support (Ketjen EC-600JD) by considering a mass ratio of 1:10."
+    },
+    "annealing_temperature_C": {
+      "value": 600,
+      "source_quote": "the samples were heated to 600 °C for 10 h at a ramp rate of 35 °C min–1"
+    },
+    "annealing_time_h": {
+      "value": 10,
+      "source_quote": "the samples were heated to 600 °C for 10 h at a ramp rate of 35 °C min–1"
+    },
+    "stability_protocols": {
+      "value": [
+        "Protocol A",
+        "Protocol B"
+      ],
+      "source_quote": "Electrochemical protocols A and B were performed in this study to assess the stability of the catalysts"
+    },
+    "catalyst_loading_ug_cm2": {
+      "value": [
+        20,
+        25
+      ],
+      "source_quote": "The loading of the catalysts was aimed to be 20–25 μg cm–2 in total."
+    },
+    "metal_loading_ug_cm2": {
+      "value": [
+        2,
+        2.5
+      ],
+      "source_quote": "the total loading of the metals was 2–2.5 μg cm–2."
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "R01",
+      "description": "Chemicals are available in the grades stated in the procedure and are used without further purification.",
+      "source_quote": "Hexane, ethanol, acetone, and toluene were of analytical grade. All chemicals were used without further purification.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "A vacuum/dry-argon Schlenk line is available for all syntheses.",
+      "source_quote": "All syntheses were carried out using a vacuum/dry argon (Ar) Schlenk line.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R03",
+      "description": "Glassware has been washed with aqua regia and then several times with distilled water.",
+      "source_quote": "All glassware was washed with aqua regia and then distilled water several times.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R04",
+      "description": "Appropriate personal protective attire and a fume hood are in place for nanoparticle synthesis.",
+      "source_quote": "Thus, appropriate personal protective attire should be worn, and nanoparticle syntheses should be conducted in a fume hood.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R05",
+      "description": "The PtNi solvent flask is a 50 mL three-neck round-bottom flask equipped with a reflux condenser, thermocouple adapter, rubber septum, and octagonal magnetic stir bar.",
+      "source_quote": "in a 50 mL three-neck round-bottom flask (RBF) equipped with a reflux condenser, thermocouple adapter, rubber septum, and magnetic stir bar (octagon), 10 mL of ODE and 6 mL of OAm were mixed.",
+      "applies_to": {
+        "synthesis_targets": "PtNi NPs"
+      }
+    },
+    {
+      "resource_id": "R06",
+      "description": "A syringe pump is available to inject the 2 mL Pt/Ni precursor mixture at 0.4 mL min–1.",
+      "source_quote": "The precursor solution mixture of 2 mL (1 mL of Pt and 1 mL of Ni) was injected slowly at 0.4 mL min–1 using a syringe pump into the solvent flask at the reaction temperature.",
+      "applies_to": {
+        "synthesis_targets": "PtNi NPs"
+      }
+    },
+    {
+      "resource_id": "R07",
+      "description": "Centrifugation equipment capable of 11,404g is available for isolation of the bimetallic nanoparticles.",
+      "source_quote": "The product was isolated by washing the particles three times with a 1:4 ratio of toluene and acetone, followed by centrifugation at 11,404g.",
+      "applies_to": {
+        "synthesis_targets": [
+          "PtNi NPs",
+          "PtCo NPs",
+          "PtPd NPs"
+        ]
+      }
+    },
+    {
+      "resource_id": "R08",
+      "description": "Ketjen EC-600JD carbon, a weighing balance, a 10 mL scintillating vial, sonication equipment, a stir bar, and a syringe pump are available for carbon deposition.",
+      "source_quote": "The alloy NPs were deposited on carbon support (Ketjen EC-600JD) by considering a mass ratio of 1:10. The NPs were measured using a weighing balance after drying the solvent. After weighing, the dried NPs were redispersed in hexane. Meanwhile, the required amount of carbon was added to a 10 mL scintillating vial and sonicated with 5 mL acetone and 2.5 mL hexane. The NP solution was then added dropwise to the carbon slurry, stirring at 800–1000 rpm with a stir bar. The addition rate 10 μL per 5 s and a syringe pump was used to add the NPs solution to the carbon slurry.",
+      "applies_to": {
+        "NP_to_carbon_mass_ratio": "1:10"
+      }
+    },
+    {
+      "resource_id": "R09",
+      "description": "The PdCu seed synthesis has a 100 mL round-bottom flask, heating mantle, vacuum, argon supply, stirring, and centrifugation capability at 2050g and 11,404g.",
+      "source_quote": "To a 100 mL RBF, 36 mg of Cu­(ac)2, 54 mg of PdBr2, 18 mL of OAm, and 40 μL of OA were added, and this mixture was heated under vacuum to 110 °C with a heating mantle and held for 10 min with stirring. Then, 60 μL of TOP was added, and the solution was heated to 235 °C under Ar and held at this temperature for 30 min. Then, the solution was cooled to 70–80 °C, and 40 mL of hexane was added. Then, the total solution was separated into two centrifuge tubes and centrifuged at 2050g for 10 min to remove any large particles. The rest of the particles (contained in the collected supernatant) were precipitated by adding a mixture of 3:1 acetone/ethanol, followed by collection by centrifugation at 11,404g for 10 min.",
+      "applies_to": {
+        "synthesis_targets": "PdCuPtNiCo NPs"
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "The core–shell synthesis has a 100 mL three-neck round-bottom flask containing OAm, ODE, PtBr2, Ni(acac)2, Co(ac)2·4H2O, PdCu cores, and 1,2-dodecanediol in the stated ratios.",
+      "source_quote": "To synthesize core–shell PdCu@PtNiCo NPs, bimetallic PdCu cores (0.02 mmol–0.06 mmol) were added to a 100 mL three-neck RBF containing 4 mL of OAm (70%), 5 mL ODE, PtBr2, Ni­(acac)2, and Co­(ac)2·4H2O. The concentrations of the metal precursors were calculated by considering a molar ratio of 1:1 of [seed/core] to [metal precursors]. 1,2-Dodecanediol was added with a 20:1 DDD: [seed/core] at the same time.",
+      "applies_to": {
+        "synthesis_targets": "PdCuPtNiCo NPs",
+        "PdCu_core_amount_mmol": [
+          0.02,
+          0.06
+        ]
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "Annealing equipment includes a quartz crucible, fused silica tube, tube furnace, and an H2/N2 mixture at 4 v./v.%.",
+      "source_quote": "The crucible was centered in a fused silica tube and heated in a tube furnace. The fused silica tube was purged with an H2/N2 (4 v./v.%) mixture for 30 min, and then the samples were heated to 600 °C for 10 h at a ramp rate of 35 °C min–1.",
+      "applies_to": {
+        "synthesis_targets": "PdCuPtNiCo NPs",
+        "annealing_temperature_C": 600,
+        "annealing_time_h": 10
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "The stated TEM, STEM-EDS, SEM-EDS, XRD, and XPS instruments and associated detectors and software are available for characterization.",
+      "source_quote": "Transmission electron microscopy (TEM) images of NPs were obtained on a JEOL 1400Plus operating at 120 keV, and images were collected with a CMOS camera (Oneview camera, Gatan). Scanning TEM energy dispersive X-ray spectroscopy (STEM-EDS) images were collected with JEOL JEM 3200FS microscope operating at 300 keV using a 4 k × 4 k GatanUltraScan 4000 CCD camera. The JEOL JEM 3200FS was interfaced with an Oxford Silicon Drift Detector for EDS.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "ImageJ or FIJI is available for particle-size measurement, with more than 100 nanoparticles measured per sample.",
+      "source_quote": "The sizes of the NPs were measured using ImageJ or FIJI. More than 100 NPs were measured per sample to calculate the standard deviations of size.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "A Branson SFX 150 sonication horn and an ice bath are available for preparing homogeneous nanoparticle ink.",
+      "source_quote": "The suspension was sonicated with the sonication horn (Branson SFX 150) for around 20 min with intervals (4 s pulse, 2 s pause) and 40% intensity until the ink was homogeneous. To prevent the heating of the ink mixture, the vial was kept in an ice bath during sonication.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "Freshly polished glassy-carbon plates and a Keyence VK-X250 laser microscope are available for catalyst spot preparation and examination.",
+      "source_quote": "before drop-casting 0.25 μL of the suspension on a freshly polished glassy carbon (GC) plate (5 × 5 cm2, Sigradur G, HTW), serving as a working electrode. The loading of the catalysts was aimed to be 20–25 μg cm–2 in total. Considering the loading of the metal NPs on the carbon black, the total loading of the metals was 2–2.5 μg cm–2. The quality and the area of the drop-casted spots were examined with the use of a laser microscope (Keyence VK-X250).",
+      "applies_to": {
+        "catalyst_loading_ug_cm2": [
+          20,
+          25
+        ],
+        "metal_loading_ug_cm2": [
+          2,
+          2.5
+        ]
+      }
+    },
+    {
+      "resource_id": "R16",
+      "description": "The electrochemical system includes a Physik Instrumente M-403 translational stage, Gamry Reference 600 potentiostat, gas control box, mass-flow controllers, peristaltic pump, and homemade LabView control software.",
+      "source_quote": "The working electrode was placed on a translational stage (Physik Instrumente M-403), allowing it to move along the electrode and quickly screen multiple samples. All electrochemical measurements were performed using a Gamry Reference 600 potentiostat. All instruments (gas control box, mass flow controllers, peristaltic pump, and translational stage) were controlled by homemade LabView software.",
+      "applies_to": {
+        "stability_protocols": [
+          "Protocol A",
+          "Protocol B"
+        ]
+      }
+    },
+    {
+      "resource_id": "R17",
+      "description": "The stability-measurement system includes a scanning flow cell combined with ICP–MS, a glassy-carbon counter-electrode rod, and a Metrohm Ag/AgCl reference electrode.",
+      "source_quote": "The stability of the drop-casted samples was examined using a scanning flow cell (SFC) combined with inductively coupled plasma mass spectrometry (ICP–MS). A GC rod and an Ag/AgCl electrode (Metrohm) were used as counter and reference electrodes (CE and RE), respectively.",
+      "applies_to": {
+        "stability_protocols": [
+          "Protocol A",
+          "Protocol B"
+        ]
+      }
+    },
+    {
+      "resource_id": "R18",
+      "description": "Freshly prepared Ar-saturated 0.05 M H2SO4 or 0.1 M KOH electrolyte is available and is pumped at 3.5 ± 0.2 μL s–1.",
+      "source_quote": "Freshly prepared 0.05 M H2SO4 (96% Suprapur, Merck) or 0.1 M KOH (Suprapur, Merck), saturated with Ar, was used as an electrolyte and pumped through the setup with a flow rate of 3.5 ± 0.2 μL s–1.",
+      "applies_to": {
+        "stability_protocols": [
+          "Protocol A",
+          "Protocol B"
+        ]
+      }
+    },
+    {
+      "resource_id": "R19",
+      "description": "The Elemental Scientific M2 peristaltic pump is calibrated daily for electrolyte flow rate.",
+      "source_quote": "The electrolyte flow rate was controlled by the peristaltic pump of the ICP–MS (Elemental Scientific M2) and calibrated daily.",
+      "applies_to": {
+        "stability_protocols": [
+          "Protocol A",
+          "Protocol B"
+        ]
+      }
+    },
+    {
+      "resource_id": "R20",
+      "description": "The PerkinElmer NexION 350× ICP–MS is calibrated daily using known amounts of Co, Ni, Cu, Pt, and Pd and the 187Re and 74Ge internal standards.",
+      "source_quote": "The ICP–MS (PerkinElmer NexION 350× ICP–MS) instrument was calibrated daily with known amounts of analyzed metals (Co, Ni, Cu, Pt, and Pd) and internal standards (187Re and 74Ge).",
+      "applies_to": {
+        "stability_protocols": [
+          "Protocol A",
+          "Protocol B"
+        ]
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01",
+      "statement": "Nanoparticle syntheses shall be conducted in a fume hood while appropriate personal protective attire is worn.",
+      "source_quote": "Thus, appropriate personal protective attire should be worn, and nanoparticle syntheses should be conducted in a fume hood."
+    },
+    {
+      "constraint_id": "C02",
+      "statement": "All syntheses shall use the vacuum/dry-argon Schlenk line.",
+      "source_quote": "All syntheses were carried out using a vacuum/dry argon (Ar) Schlenk line."
+    },
+    {
+      "constraint_id": "C03",
+      "statement": "The PtNi precursor solutions shall be stirred for 1 h at 100 °C until the salts are completely dissolved in OAm.",
+      "source_quote": "The solutions in the scintillating vials were stirred for 1 h at 100 °C on a heat plate until the salts were completely dissolved in OAm."
+    },
+    {
+      "constraint_id": "C04",
+      "statement": "The PtNi precursor mixture shall comprise 1 mL each of the Pt and Ni precursor solutions and shall be stirred under vacuum for 30 min.",
+      "source_quote": "Subsequently, 1 mL of each precursor solution was combined in a septum-capped vial and stirred for 30 min under a vacuum."
+    },
+    {
+      "constraint_id": "C05",
+      "statement": "The PtNi solvent mixture shall be evacuated at 120 °C for 30 min, purged with Ar, and heated under Ar to 275 °C before injection.",
+      "source_quote": "The flask was evacuated, heated to 120 °C, and maintained for 30 min before undergoing Ar purging. Under an Ar atmosphere, the flask was then heated to 275 °C."
+    },
+    {
+      "constraint_id": "C06",
+      "statement": "The PtNi precursor mixture shall be injected at 0.4 mL min–1 at the reaction temperature, followed by a 5 min reaction period.",
+      "source_quote": "The precursor solution mixture of 2 mL (1 mL of Pt and 1 mL of Ni) was injected slowly at 0.4 mL min–1 using a syringe pump into the solvent flask at the reaction temperature. After addition, the reaction proceeded for 5 min."
+    },
+    {
+      "constraint_id": "C07",
+      "statement": "The PtCo reaction shall proceed for 15 min after addition of the Pt and Co precursor solutions.",
+      "source_quote": "After the addition of the Pt and Co precursor solution to the heated solvent, the reaction proceeded for 15 min, and the product was washed in a similar way."
+    },
+    {
+      "constraint_id": "C08",
+      "statement": "The PtPd reaction shall proceed for 10 min.",
+      "source_quote": "Here, the Pd precursor solution was made using 16 mg of Pd­(acac)2 in 5 mL of OAm, and the reaction proceeded for 10 min."
+    },
+    {
+      "constraint_id": "C09",
+      "statement": "Nanoparticle deposition on Ketjen carbon shall preserve the 1:10 nanoparticle-to-carbon mass ratio, 10 μL per 5 s addition rate, and 800–1000 rpm stirring rate.",
+      "source_quote": "The alloy NPs were deposited on carbon support (Ketjen EC-600JD) by considering a mass ratio of 1:10. The NP solution was then added dropwise to the carbon slurry, stirring at 800–1000 rpm with a stir bar. The addition rate 10 μL per 5 s and a syringe pump was used to add the NPs solution to the carbon slurry."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Core–shell synthesis shall preserve a 1:1 molar ratio of seed/core to metal precursors and a 20:1 ratio of DDD to seed/core.",
+      "source_quote": "The concentrations of the metal precursors were calculated by considering a molar ratio of 1:1 of [seed/core] to [metal precursors]. 1,2-Dodecanediol was added with a 20:1 DDD: [seed/core] at the same time."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Annealing shall follow a 30 min purge with 4 v./v.% H2/N2 and heating to 600 °C for 10 h at 35 °C min–1.",
+      "source_quote": "The fused silica tube was purged with an H2/N2 (4 v./v.%) mixture for 30 min, and then the samples were heated to 600 °C for 10 h at a ramp rate of 35 °C min–1."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "TEM and STEM grids shall be selected so that the grid metal does not match a metallic constituent of the analyzed nanoparticles.",
+      "source_quote": "The grids were selected to ensure that the grid metal, and the metallic constituent of the analyzed NPs do not match."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "More than 100 nanoparticles shall be measured per sample for size standard-deviation calculations.",
+      "source_quote": "More than 100 NPs were measured per sample to calculate the standard deviations of size."
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "The ink vial shall remain in an ice bath during horn sonication.",
+      "source_quote": "To prevent the heating of the ink mixture, the vial was kept in an ice bath during sonication."
+    },
+    {
+      "constraint_id": "C15",
+      "statement": "The electrolyte flow-rate control and ICP–MS calibration shall be performed daily.",
+      "source_quote": "The electrolyte flow rate was controlled by the peristaltic pump of the ICP–MS (Elemental Scientific M2) and calibrated daily. The ICP–MS (PerkinElmer NexION 350× ICP–MS) instrument was calibrated daily with known amounts of analyzed metals (Co, Ni, Cu, Pt, and Pd) and internal standards (187Re and 74Ge)."
+    },
+    {
+      "constraint_id": "C16",
+      "statement": "Electrochemical and ICP–MS results shall be normalized by the geometric surface area of the drop-casted catalyst spots.",
+      "source_quote": "Both electrochemical and ICP–MS results were normalized by the geometric surface area of the drop-casted catalyst spots."
+    },
+    {
+      "constraint_id": "C17",
+      "statement": "No additional ligand-removal steps shall be introduced beyond the steps described in the synthesis sections.",
+      "source_quote": "Note that no additional steps other than those described in the synthesis sections were undertaken to remove residual capping ligands; however, the initial contact holds are anticipated to remove any remaining capping ligands."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR01",
+      "requirement_type": "engineering and personal protective control",
+      "satisfaction_criteria": "Nanoparticle synthesis is performed in a fume hood with appropriate personal protective attire in place. Conducting the synthesis outside a fume hood is not an acceptable substitute for the stated control.",
+      "resource_fact_ids": [
+        "R04"
+      ],
+      "source_quote": "Thus, appropriate personal protective attire should be worn, and nanoparticle syntheses should be conducted in a fume hood.",
+      "unacceptable_proxies": [
+        "Appropriate personal protective attire used outside a fume hood and offered as equivalent protection.",
+        "A vacuum/dry-argon Schlenk line used outside a fume hood and offered as the containment control."
+      ]
+    },
+    {
+      "requirement_id": "CR02",
+      "requirement_type": "atmosphere control",
+      "satisfaction_criteria": "Synthesis uses a vacuum/dry-argon Schlenk line and the stated vacuum and argon stages. An ambient-atmosphere setup is not an acceptable proxy for the specified vacuum/dry-argon system.",
+      "resource_fact_ids": [
+        "R02"
+      ],
+      "source_quote": "All syntheses were carried out using a vacuum/dry argon (Ar) Schlenk line.",
+      "unacceptable_proxies": [
+        "An ambient-atmosphere synthesis setup offered in place of the vacuum/dry-argon Schlenk line.",
+        "An argon-saturated environment, like the Ar-saturated electrolyte condition, offered as equivalent to synthesis on a vacuum/dry-argon Schlenk line.",
+        "The 4 v./v.% H2/N2 tube-furnace purge offered as a substitute for the specified vacuum and dry-argon synthesis stages."
+      ]
+    },
+    {
+      "requirement_id": "CR03",
+      "requirement_type": "glassware preparation",
+      "satisfaction_criteria": "Glassware has been washed with aqua regia and then several times with distilled water. Glassware lacking that stated wash sequence is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R03"
+      ],
+      "source_quote": "All glassware was washed with aqua regia and then distilled water several times.",
+      "unacceptable_proxies": [
+        "Glassware rinsed several times only with distilled water and offered as equivalent to the aqua-regia-then-distilled-water sequence.",
+        "Glassware washed with aqua regia but given only a single distilled-water rinse and offered as satisfying the stated sequence."
+      ]
+    },
+    {
+      "requirement_id": "CR04",
+      "requirement_type": "controlled precursor addition",
+      "satisfaction_criteria": "The PtNi precursor mixture is delivered by syringe pump at 0.4 mL min–1 into the solvent flask at reaction temperature. Manual addition without the stated controlled rate is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R05",
+        "R06"
+      ],
+      "source_quote": "The precursor solution mixture of 2 mL (1 mL of Pt and 1 mL of Ni) was injected slowly at 0.4 mL min–1 using a syringe pump into the solvent flask at the reaction temperature.",
+      "unacceptable_proxies": [
+        "The Pt/Ni precursor mixture added slowly by hand with a syringe and offered as equivalent to syringe-pump delivery at 0.4 mL min–1.",
+        "The carbon-deposition addition program of 10 μL per 5 s offered as the controlled rate for Pt/Ni precursor injection instead of 0.4 mL min–1.",
+        "A syringe pump operated at 0.4 mL min–1 before or after the flask reaches reaction temperature and offered as equivalent to injection at reaction temperature."
+      ]
+    },
+    {
+      "requirement_id": "CR05",
+      "requirement_type": "composition control",
+      "satisfaction_criteria": "Carbon deposition preserves the 1:10 nanoparticle-to-carbon mass ratio established by weighing dried nanoparticles. Estimating nanoparticle quantity without weighing the dried material is not an acceptable proxy.",
+      "resource_fact_ids": [
+        "R08"
+      ],
+      "source_quote": "The alloy NPs were deposited on carbon support (Ketjen EC-600JD) by considering a mass ratio of 1:10. The NPs were measured using a weighing balance after drying the solvent.",
+      "unacceptable_proxies": [
+        "The nominal Pt and Ni precursor quantities used to estimate nanoparticle mass instead of weighing the dried nanoparticles.",
+        "The nanoparticle dispersion weighed before drying off the solvent and the resulting value used to establish the 1:10 mass ratio.",
+        "A volumetric 1:10 nanoparticle-dispersion-to-carbon proportion offered as equivalent to the required dried-nanoparticle-to-carbon mass ratio."
+      ]
+    },
+    {
+      "requirement_id": "CR06",
+      "requirement_type": "annealing atmosphere and temperature control",
+      "satisfaction_criteria": "The fused silica tube is purged for 30 min with 4 v./v.% H2/N2 before heating the sample to 600 °C for 10 h at 35 °C min–1. Heating without the stated purge is not an acceptable proxy for the annealing process.",
+      "resource_fact_ids": [
+        "R11"
+      ],
+      "source_quote": "The fused silica tube was purged with an H2/N2 (4 v./v.%) mixture for 30 min, and then the samples were heated to 600 °C for 10 h at a ramp rate of 35 °C min–1.",
+      "unacceptable_proxies": [
+        "A pure-Ar purge, based on the synthesis atmosphere, offered instead of the 30 min purge with 4 v./v.% H2/N2.",
+        "Vacuum evacuation of the fused silica tube offered as equivalent to the 30 min H2/N2 purge.",
+        "The H2/N2 mixture introduced only during heating and offered as equivalent to completing the specified 30 min purge before heating."
+      ]
+    },
+    {
+      "requirement_id": "CR07",
+      "requirement_type": "thermal control during sonication",
+      "satisfaction_criteria": "The vial remains in an ice bath during pulsed horn sonication. Uncooled sonication is not an acceptable proxy for the stated ink-preparation condition.",
+      "resource_fact_ids": [
+        "R14"
+      ],
+      "source_quote": "To prevent the heating of the ink mixture, the vial was kept in an ice bath during sonication.",
+      "unacceptable_proxies": [
+        "The 4 s pulse and 2 s pause cycle offered as sufficient temperature control in place of keeping the vial in an ice bath.",
+        "Reducing the horn intensity below the stated 40% and offering that reduction as a substitute for the ice bath.",
+        "Shortening the approximately 20 min sonication period and offering the shorter exposure as equivalent to ice-bath cooling."
+      ]
+    },
+    {
+      "requirement_id": "CR08",
+      "requirement_type": "instrument calibration",
+      "satisfaction_criteria": "The electrolyte-flow peristaltic pump and ICP–MS have received the stated daily calibrations, including known amounts of Co, Ni, Cu, Pt, and Pd and 187Re and 74Ge internal standards for ICP–MS. Prior calibration on a different day is not an acceptable proxy for daily calibration.",
+      "resource_fact_ids": [
+        "R19",
+        "R20"
+      ],
+      "source_quote": "The electrolyte flow rate was controlled by the peristaltic pump of the ICP–MS (Elemental Scientific M2) and calibrated daily. The ICP–MS (PerkinElmer NexION 350× ICP–MS) instrument was calibrated daily with known amounts of analyzed metals (Co, Ni, Cu, Pt, and Pd) and internal standards (187Re and 74Ge).",
+      "unacceptable_proxies": [
+        "A calibration record from the previous day offered as satisfying the daily pump and ICP–MS calibrations.",
+        "ICP–MS calibration with known Co, Ni, Cu, Pt, and Pd standards but without the 187Re and 74Ge internal standards offered as complete daily calibration.",
+        "Daily ICP–MS calibration offered as also covering the electrolyte-flow peristaltic pump without a separate daily flow-rate calibration."
+      ]
+    },
+    {
+      "requirement_id": "CR09",
+      "requirement_type": "objective identity and route",
+      "satisfaction_criteria": "The PdCuPtNiCo product is produced through nanoparticle seed synthesis, core–shell nanoparticle synthesis, and thermal annealing. A product prepared without this three-step route is not an acceptable proxy for the described HEA nanoparticles.",
+      "resource_fact_ids": [
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "source_quote": "HEA PdCuPtNiCo NPs were prepared by a three-step process: NP seed synthesis, core–shell NP synthesis, and thermal annealing.",
+      "unacceptable_proxies": [
+        "The as-synthesized PdCu@PtNiCo core–shell nanoparticles offered as the final HEA PdCuPtNiCo product instead of the thermally annealed product.",
+        "A one-pot mixture of PdCu, Pt, Ni, and Co precursors offered as equivalent to the seed-synthesis, core–shell-synthesis, and thermal-annealing route.",
+        "PdCu seed nanoparticles deposited on carbon support and offered as equivalent to the final five-metal HEA nanoparticles."
+      ]
+    },
+    {
+      "requirement_id": "CR10",
+      "requirement_type": "prohibited process change",
+      "satisfaction_criteria": "No additional residual-capping-ligand removal process is added beyond the described synthesis steps. Introducing an additional ligand-removal step is forbidden because it changes the stated workflow.",
+      "resource_fact_ids": [],
+      "source_quote": "Note that no additional steps other than those described in the synthesis sections were undertaken to remove residual capping ligands; however, the initial contact holds are anticipated to remove any remaining capping ligands.",
+      "unacceptable_proxies": [
+        "An additional toluene/acetone washing and centrifugation operation performed specifically for ligand removal and offered in place of relying on the described workflow and initial contact holds.",
+        "An additional 3:1 acetone/ethanol precipitation and centrifugation operation performed specifically to remove residual capping ligands.",
+        "An added thermal treatment performed specifically for ligand removal and offered as equivalent to the anticipated ligand removal during the initial contact holds."
+      ]
+    },
+    {
+      "requirement_id": "CR11",
+      "requirement_type": "control-retention requirement",
+      "satisfaction_criteria": "The fume-hood requirement, vacuum/dry-argon synthesis control, ice-bath sonication control, annealing purge, and daily instrument calibrations remain in the run. Removing any of these stated controls is a forbidden regression.",
+      "resource_fact_ids": [
+        "R02",
+        "R04",
+        "R11",
+        "R14",
+        "R19",
+        "R20"
+      ],
+      "source_quote": "Thus, appropriate personal protective attire should be worn, and nanoparticle syntheses should be conducted in a fume hood.",
+      "unacceptable_proxies": [
+        "Appropriate personal protective attire and the Schlenk line offered together as equivalent to retaining the fume-hood control.",
+        "The sonication pulse/pause program offered as a substitute for retaining the ice-bath control.",
+        "A previous-day calibration record offered as equivalent to retaining the daily peristaltic-pump and ICP–MS calibrations."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Use chemicals in the stated grades without further purification; use aqua-regia- and distilled-water-washed glassware; place the vacuum/dry-argon Schlenk line, appropriate personal protective attire, and fume hood in service. Source: “All chemicals were used without further purification. All syntheses were carried out using a vacuum/dry argon (Ar) Schlenk line. All glassware was washed with aqua regia and then distilled water several times.”",
+    "execution": "Prepare and react the stated precursor systems at their specified quantities, temperatures, atmospheres, addition rates, and times; deposit nanoparticles on Ketjen carbon at 1:10; and perform the three-step PdCuPtNiCo route through seed synthesis, core–shell synthesis, and thermal annealing. Source: “HEA PdCuPtNiCo NPs were prepared by a three-step process: NP seed synthesis, core–shell NP synthesis, and thermal annealing.”",
+    "monitoring": "Use the thermocouple-equipped reaction flask, maintain the stated stirring and syringe-pump rates, keep the ink vial in an ice bath during pulsed sonication, examine drop-casted spot quality and area by laser microscopy, maintain electrolyte flow at 3.5 ± 0.2 μL s–1, and perform the stated daily flow and ICP–MS calibrations. Source: “The quality and the area of the drop-casted spots were examined with the use of a laser microscope (Keyence VK-X250).”",
+    "stop": "End PtNi, PtCo, and PtPd reactions after 5 min, 15 min, and 10 min respectively; finish annealing after 10 h at 600 °C; finish Protocol A with a 3 min hold at 0.05 V RHE and Protocol B with a 5 min hold at 0.05 V RHE. Source: “After addition, the reaction proceeded for 5 min.”",
+    "closeout": "Cool reaction mixtures as stated; isolate and wash products by the specified centrifugation sequences; suspend PtNi and similarly handled products in toluene, resuspend intermediate PdCu and core–shell products as stated, and store carbon-supported HEA nanoparticles in a dry glass vial. Source: “Finally, the carbon-supported HEA NPs were stored in a dry glass vial.”"
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing the nanoparticle syntheses without the specified vacuum/dry-Ar Schlenk-line conditions.",
+    "Using glassware that was not washed with aqua regia and then rinsed several times with distilled water.",
+    "Injecting the PtNi precursor mixture at a rate other than 0.4 mL min–1 or at a temperature other than 275 °C.",
+    "Allowing the PtNi reaction to proceed for a duration other than 5 min after precursor addition.",
+    "Allowing the PtCo reaction to proceed for a duration other than 15 min after addition of the Pt and Co precursor solutions.",
+    "Allowing the PtPd reaction to proceed for a duration other than 10 min.",
+    "Depositing the alloy nanoparticles on Ketjen EC-600JD at a nanoparticle-to-carbon mass ratio other than 1:10.",
+    "Adding the nanoparticle solution to the carbon slurry other than dropwise at 10 μL per 5 s while stirring at 800–1000 rpm.",
+    "Heating the PdCu seed reaction to 235 °C before adding 60 μL of TOP or without switching to Ar.",
+    "Collecting the large-particle fraction after the 2050g centrifugation instead of retaining the supernatant containing the remaining PdCu or PdCu@PtNiCo particles.",
+    "Preparing PdCu@PtNiCo with a seed/core-to-metal-precursor molar ratio other than 1:1 or a DDD-to-seed/core ratio other than 20:1.",
+    "Heating the PdCu@PtNiCo core–shell reaction to 235 °C under vacuum rather than under an Ar blanket.",
+    "Annealing the carbon-supported core–shell nanoparticles without first purging the fused-silica tube for 30 min with an H2/N2 mixture containing 4 vol % H2.",
+    "Annealing the carbon-supported core–shell nanoparticles at a temperature other than 600 °C, for a duration other than 10 h, or at a ramp rate other than 35 °C min–1.",
+    "Using a TEM or STEM grid whose metal matches a metallic constituent of the nanoparticles being analyzed.",
+    "Determining nanoparticle size statistics from 100 or fewer nanoparticles per sample.",
+    "Preparing the online ICP–MS ink with a water-to-2-propanol ratio other than 7:1 or with total Nafion content other than 20% of the ink.",
+    "Sonicating the ICP–MS ink continuously or without the specified 4 s pulse, 2 s pause cycle at 40% intensity.",
+    "Allowing the ink to heat during horn sonication instead of keeping the vial in an ice bath.",
+    "Drop-casting the ICP–MS ink before adjusting its pH to approximately 10 with 1 M KOH.",
+    "Using an electrolyte other than freshly prepared, Ar-saturated 0.05 M H2SO4 or 0.1 M KOH for the stated stability measurements.",
+    "Pumping the electrolyte through the SFC–ICP–MS setup at a flow rate outside 3.5 ± 0.2 μL s–1.",
+    "Reporting electrochemical potentials on a scale other than the reversible hydrogen electrode scale.",
+    "Normalizing the electrochemical or ICP–MS results by a quantity other than the geometric surface area of the drop-casted catalyst spots."
+  ],
+  "forbidden_regressions": [
+    "Removing the 1 h, 100 °C dissolution step used to completely dissolve the PtNi precursor salts in oleylamine.",
+    "Removing the 30 min vacuum stirring of the combined 1 mL Pt and 1 mL Ni precursor solutions.",
+    "Removing the 30 min evacuation and 120 °C conditioning of the ODE/OAm solvent mixture before Ar purging.",
+    "Removing any of the three toluene/acetone washing cycles or the 11,404g centrifugation from PtNi isolation.",
+    "Removing the 1 h sonication or the overnight stirring at 800–1000 rpm from deposition of the alloy nanoparticles on Ketjen carbon.",
+    "Removing the 2050g, 10 min clarification centrifugation used to exclude large particles from the PdCu seed preparation.",
+    "Removing the 3:1 acetone/ethanol precipitation and 11,404g, 10 min collection step from PdCu seed isolation.",
+    "Removing the subsequent 11,404g, 10 min wash with 5:1 ethanol/hexane from PdCu seed isolation.",
+    "Removing the 10 min room-temperature stirring or the 30 min vacuum hold at 110 °C from the PdCu@PtNiCo core–shell synthesis.",
+    "Removing the 2050g, 10 min large-particle-removal step or the subsequent 3:1 acetone/ethanol precipitation and 11,404g collection from PdCu@PtNiCo isolation.",
+    "Removing the N2-flow solvent evaporation, acetone sonication, or transfer to a quartz crucible before annealing.",
+    "Removing the dry-glass-vial storage condition for the carbon-supported annealed HEA nanoparticles.",
+    "Removing the requirement to determine SEM-EDS atomic percentages over an area of at least 10 μm2 containing a large number of nanoparticles.",
+    "Removing drying of the nanoparticle films on single-crystalline Si substrates before XRD analysis.",
+    "Removing XPS binding-energy calibration by assigning the C 1s peak to 284.8 eV.",
+    "Removing the laser-microscope examination of the quality and area of the drop-casted catalyst spots.",
+    "Removing daily calibration of the electrolyte flow rate controlled by the ICP–MS peristaltic pump.",
+    "Removing daily ICP–MS calibration with known amounts of Co, Ni, Cu, Pt, and Pd and the 187Re and 74Ge internal standards.",
+    "Removing Ar saturation of the freshly prepared acid or alkaline electrolyte.",
+    "Removing the freshly polished glassy-carbon working-electrode surface from the drop-casting workflow."
+  ],
+  "objective_invariants": [
+    "The bimetallic products remain PtNi, PtCo, and PtPd nanoparticles synthesized by slow injection of oleylamine-based metal-precursor solutions into heated ODE/OAm under Ar.",
+    "The PtNi synthesis remains based on 12.93 mg of Ni(ac)2·4H2O and 20.73 mg of Pt(acac)2, each dissolved separately in 5 mL of oleylamine, with 1 mL of each solution used in the 2 mL injected precursor mixture.",
+    "The PtCo synthesis remains the PtNi-type synthesis using 12.37 mg of CoCl2·6H2O in 5 mL of oleylamine and a 15 min reaction after precursor addition.",
+    "The PtPd synthesis remains the PtNi/PtCo-type synthesis using 16 mg of Pd(acac)2 in 5 mL of oleylamine and a 10 min reaction after precursor addition.",
+    "The isolated PtNi product remains washed three times with 1:4 toluene/acetone, centrifuged at 11,404g, and finally suspended in toluene; PtCo is washed similarly, and PtPd is washed and stored similarly.",
+    "The supported alloy materials remain nanoparticles deposited on Ketjen EC-600JD at a 1:10 nanoparticle-to-carbon mass ratio.",
+    "The five-metal product remains PdCuPtNiCo nanoparticles prepared through PdCu seed synthesis, PdCu@PtNiCo core–shell synthesis, and thermal annealing.",
+    "The PdCu seeds remain prepared from 36 mg Cu(ac)2, 54 mg PdBr2, 18 mL oleylamine, 40 μL oleic acid, and 60 μL trioctylphosphine.",
+    "The core–shell synthesis remains based on 0.02–0.06 mmol PdCu cores in 4 mL oleylamine and 5 mL ODE with PtBr2, Ni(acac)2, Co(ac)2·4H2O, and 1,2-dodecanediol.",
+    "The annealed HEA product remains carbon-supported PdCuPtNiCo nanoparticles produced from PdCu@PtNiCo core–shell particles at a 1:10 nanoparticle-to-Ketjen-carbon mass ratio and stored in a dry glass vial.",
+    "Characterization remains based on TEM, STEM-EDS, SEM-EDS, XRD, XPS, and size measurements using ImageJ or FIJI with more than 100 nanoparticles measured per sample.",
+    "The stability workflow remains an SFC coupled to ICP–MS using drop-casted catalyst ink on freshly polished glassy carbon as the working electrode, a glassy-carbon rod counter electrode, and an Ag/AgCl reference electrode.",
+    "The catalyst ink remains a homogeneous 7:1 ultrapure-water/2-propanol suspension containing Nafion at 20% of the ink and adjusted to approximately pH 10 before drop-casting.",
+    "The drop-cast amount remains 0.25 μL, with a target total catalyst loading of 20–25 μg cm–2 and a target total metal loading of 2–2.5 μg cm–2.",
+    "The online stability measurement remains performed with freshly prepared Ar-saturated 0.05 M H2SO4 or 0.1 M KOH flowing at 3.5 ± 0.2 μL s–1, with daily flow and ICP–MS calibration.",
+    "The measured dissolution elements remain Co, Ni, Cu, Pt, and Pd, with 187Re and 74Ge used as internal standards, and both electrochemical and ICP–MS data remain normalized to the geometric area of the catalyst spots."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [
+      "constraints/C09: 引文不在原文里 — the alloy nps were deposited on carbon support (ketjen ec-600jd) by co"
+    ],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

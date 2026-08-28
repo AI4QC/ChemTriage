@@ -1,0 +1,350 @@
+{
+  "mother_id": "PB1-M-H415",
+  "family_id": "PB1-M-H415",
+  "sample_prefix": "PB1-GOAL-H415",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12257874",
+    "pmcid": "PMC12257874",
+    "title": "Self-Assembled Silicon@Silica Metasurfaces with High-Quality Resonances in the Infrared.",
+    "journal": "Small science",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12257874",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Produce Si@SiO2 core–shell particles by the stated supercritical synthesis route, using cyclohexasilane and bis(N,N′–diisopropylbutyl)dichlorosilane in n-hexane.",
+  "context": {
+    "domain": "Supercritical synthesis of silicon–silica core–shell particles under controlled inert-atmosphere, temperature, and pressure conditions.",
+    "known_hazards": [
+      "The synthesis protocol was modified from our previous publication.[ 15 ] The reactor was loaded in a N2 filled glovebox ([O2] <0.1 ppm) with n‐hexane (5.6 mL), cyclohexasilane (5.5 μL, 30 μmol), and bis(N,N′–diisopropylbutyl)dichlorosilane (28 μL, 10 μmol), (Caution!",
+      "Cyclohexasilane is pyrophoric and must be handled with extreme care under inert atmosphere)."
+    ]
+  },
+  "procedure_text": "## Experimental Section\n4. Experimental Section4.1.4.1.1. Materials N,N′–diisopropylcarbodiimide (99%), Si tetrachloride (99%), n‐butyl‐lithium (2.5 m in hexane), n‐hexane (anhydrous 95%), chloroform, ethanol, butanol, Pluronic F–127, and isopropyl alcohol were purchased from Sigma‐Aldrich and used without further purification. Toluene and THF were dried using an Innovative Technology solvents purification system, then oxygen was removed by three freeze‐pump‐thaw cycles. The purified solvents were stored over 3 Å molecular sieves in an Ar‐filled glovebox. Cyclohexasilane was obtained from North Dakota State University, and stored in a glovebox (O2 level < 0.1 ppm).[ 23 ] Synthesis of Bis(N,N′–Diisopropylbutyl)DichlorosilaneThe synthesis of bis(N,N′–diisopropylbutyl)dichlorosilane, [(iPr–N)2C(C4H9)]2SiCl2 was carried out under an inert atmosphere, using Schlenk techniques to protect reactants and products from moisture and oxygen, according to previously published protocols.[ 24 ] Butyl‐lithium (13 mL, 0.032 mol) was added to an N,N′‐diisopropylcarbodiimide solution (5 mL, 0.032 mol) in THF (80 mL) at −30 °C under magnetic agitation. This reaction yields lithium (N,N′–diisopropylbutylamidinate), [( i PrN)2C(CH3)]Li·THF. The reaction was stirred overnight at room temperature to ensure a complete reaction. Then, SiCl4 (1.86 mL, 0.016 mol) was added at −78 °C. The solution was stirred at room temperature for 18 h. The solvent was evaporated and substituted with toluene (60 mL). The solution was filtered, and bis(N,N′–diisopropylbutyl)dichlorosilane was crystallized from the filtrate by slow evaporation of the toluene, and then was stored at −15 °C, under an argon atmosphere, to avoid premature degradation, as it is extremely sensitive to moisture and thermally labile. 1H NMR (400 MHz, C6D6, 25 °C): Δ 0.77 (t, 6H n‐Bu, 3JH‐H 7.44 Hz, CH3), δ 1.1 (d, 6H i‐Pr, 3JH–H 6.52 Hz, CH3), δ 1.13 (m, 4H n‐Bu, 3JH–H 6.8 Hz, MeCH2), δ 1.39 (d, 6H, 3JH–H 6.68 Hz, CH3), δ 1.38 (m, 4H, n‐Bu, MeCH2CH2), δ 1.60 (d, 6H, 3JH–H 7.00 Hz, CH3), δ 1.63 (d, 6H i‐Pr, 3JH–H 6.88 Hz, CH3), δ 2.01 (m, 4H n‐Bu, CH2CN2), δ 3.50 (sept., 2H i‐Pr, 3JH–H 6.76 Hz, Me2CH), δ 4.18 (sept., 2H i‐Pr, 3JH–H 8.92 Hz, Me2CH). Supercritical Synthesis of the Si@SiO 2 Core‐Shell Particles The supercritical synthesis was carried out in a 10 mL titanium (alloy grade 2) batch reactor, purchased from high‐pressure equipment (HiP, part number 210617). This reactor can withstand pressures and temperatures up to 345 bar (5000 psi) and 600 °C. The synthesis protocol was modified from our previous publication.[ 15 ] The reactor was loaded in a N2 filled glovebox ([O2] <0.1 ppm) with n‐hexane (5.6 mL), cyclohexasilane (5.5 μL, 30 μmol), and bis(N,N′–diisopropylbutyl)dichlorosilane (28 μL, 10 μmol), (Caution! Cyclohexasilane is pyrophoric and must be handled with extreme care under inert atmosphere). The reactor was sealed tightly inside the glovebox, before being removed. The reactor was placed in a ceramic heating block that was preheated to 490 °C, using a dummy reactor. Supercritical synthesis was carried out at 460 °C and 300 bar, for 10 min. The reactor was then removed from the heating block and placed in an ice bath to quench the reaction. Once the reactor cooled to room temperature, it was opened and the products were collected under air. The resulting product was centrifuged at 8771 × g for 5 min, to precipitate the particles and discard the solvent. This cycle was repeated two more times, using chloroform to wash the products. The supercritical reaction yields about 6–9 mg of dry particles, which corresponds to a mass yield of about 20%.Self‐Assembly of Si@SiO 2 Core–Shell Particles into a Monolayer A monolayer of the core–shell particles was prepared at an air–water interface before being deposited onto a quartz substrate by modifying a previously published protocol.[ 25 ] The particles were mixed (1:1) with a 1 g L−1 Pluronic F‐127 solution, before washing by centrifugation and resuspension in a 2:1 ethanol:butanol mixture at a particle concentration of 2 % v/v. The particle suspension was introduced to a reservoir of water using a syringe pump. The solution was delivered to the surface of the water via a needle attached to a hydrophilic glass slide submerged slightly below the water surface at a slightly obtuse angle. The high miscibility of ethanol in water leads to this component immediately mixing with the aqueous phase, whilst the butanol–particle mixture becomes trapped at the surface and distributes over the water surface in a thin layer. A hydrophobic nitrile rubber O‐ring (of 4 cm diameter) suspended on the liquid surface was used to confine the forming particle film above a submerged quartz substrate. The addition of the particle suspension was stopped upon reaching a predetermined volume, equivalent to the number of particles needed to form a hexagonally close‐packed monolayer within the O‐ring. The water was then slowly removed by a peristaltic pump and the particle film was lowered onto the substrate before being allowed to dry. The films were plasma‐cleaned with a Harrick plasma cleaner (Model PDC 002 HPCE) until any remaining solvent residues were no longer visible under optical microscopy. Nuclear Magnetic Resonance (NMR) SpectroscopyProton nuclear magnetic resonance spectra (1H NMR) of the Si bisamidinate were acquired using a Bruker Advance III‐HD 400 MHz SB spectrometer (Wissembourg, France) equipped with a 5 mm broadband SmartProbe at 25 °C in C6D6. 1H NMR spectra were acquired at 400.13 MHz using a single pulse sequence (π/2 pulse width of 10 μs, recycling delay of 2 s, acquisition time of 1.6 s, spectral window of 25 ppm, and 24 scans). Fourier‐Transform Infrared (FTIR) SpectroscopyFTIR spectra of the particles were collected using a Bruker Vertex 70 FTIR Spectrometer. A colloidal solution of particles in chloroform was drop‐cast onto a double‐polished Si wafer support. The sample was then placed in the optical path of the beam. During the measurement, a stream of nitrogen was flushed through the measurement chamber to evacuate CO2 and water vapor. The infrared spectra have been normalized with respect to the Si‐H x stretching mode (≈2100 cm−1). Scanning Transmission Electron Microscopy and Energy Dispersive X‐Ray Spectroscopy (STEM‐EDX)STEM‐EDX observations were performed using a Thermofisher Talos F200S G2 FEG TEM equipped with a field emission gun operated at 200 kV, and a Gatan OneView camera (16 MP). The different TEM modes used are: Brightfield and high resolution up to 650 000 × magnification to image the morphology and dimensions of the particles. Their chemical composition was analyzed using energy‐dispersive X‐ray spectroscopy (EDS) in HAADF‐STEM. For the HAADF imaging, the annular detector was set to collect the electrons scattered at angles between 29–177 mrad (camera length, CL = 260 mm). For STEM/X‐EDS mode, the operational parameters are a condenser aperture, C2, of 50 μm (converge angle of 7.5 mrad), a current ≈200 nA to optimize the spatial resolution and X‐ray photon rate (around 1000 s−1). The TEM pictures were processed using DigitalMicrograph software (Gatan). STEM pictures and X‐EDS spectra and maps were processed using Velox software (Thermofisher). The TEM/STEM images and the spectra/elemental maps have been converted into TIF format after their post‐processing in the software used. Raman SpectroscopyRaman spectra were collected with an Xplora spectrometer by Horiba, equipped with a confocal microscope. An Olympus LM Plan FLN 100× objective lens with 0.80 numerical aperture and 3.4 mm working distance was employed to focus the laser beam on the sample and collect the scattered light. The spectra were captured using a 785 nm excitation wavelength, and a 25% neutral density filter. Final spectra were averaged from 15 spectra acquired using an acquisition time of 15 s. A 600 mm−1 diffraction grating was used to separate the scattered light into its components that were collected onto a Syncerity TE‐cooled FI‐UV‐VIS detector. Each spectrum was normalized by dividing by the area under each curve. Three measurements in three different zones were collected for each sample, to assess the reproducibility of the measurement and the uniformity of the sample. Scanning Electron Microscopy (SEM)SEM images were obtained using a Hitachi SU‐70. Samples were sputter coated with a thin gold layer (less than 10 nm) before image acquisition. Images were acquired with a 15 kV acceleration voltage. The quantification of the particle diameters from SEM images was performed using the software ImageJ. Analysis of the films was performed by first segmenting the images using ImageJ, then extracting the XY coordinates of the particles using ImageJ's “Analyze Particles” function. The extracted particle coordinates were then analyzed using a custom Python script. Voronoi and Delaunay analysis were performed using the SciPy.spatial module. Ultraviolet/Visible/Near Infrared (UV‐Vis‐NIR) Extinction SpectroscopyReflectance and transmittance spectra were recorded using a Shimadzu UV‐3600 UV‐vis‐NIR spectrometer equipped with an integrating sphere attachment (ISR‐3100). Polarization‐Resolved Static Light Scattering (SLS)SLS was carried out using a custom‐built set‐up. The experimental geometry is shown in Figure S4, Supporting Information. We use the scattering matrix formalism,[ 18 ] which links the scattered field E s at a distance r of a scatterer to the incident field E i (Equation (1)).(1)(Es,∥Es,⊥)=eikr−ikr(S2(θ)00S1(θ))(EicosφEisinφ)where k is the wavevector. The plane defined by the directions of the incident and scattered beams represents the scattering plane. The subscripts ∥ and ⊥ stand for the field components with polarization parallel (axial) and perpendicular (transverse) to the scattering plane, respectively. For isotropic scatterers, such as spheres, the off‐diagonal elements of the scattering matrix are zero. Theta (θ) is the scattering angle and phi (φ) is the angle between the scattering plane and the direction of the polarization of incident light. At θ = 90°, the odd and even scattering modes separate: the S 1,⊥ component cumulates the scattering contribution of the electric dipole, magnetic quadrupole, electric octupole, etc. while the S 2,∥ component contains the contribution of the magnetic dipole, electric quadrupole, magnetic octupole, …etc.[ 18 , 19 , 20 , 26 ] We measured the intensities, I∥∼(λ,θ) and I⊥∼(λ,θ) (see Equation (3) and (4)) and extract the ratio(2)I⊥∼(λ,θ)I∥∼(λ,θ)=σ⊥(λ,θ)σ∥(λ,θ)where σ⊥(λ,θ)=|S1(λ,θ)|2k2 and σ∥(λ,θ)=|S2(λ,θ)|2k2 are the particle differential scattering cross‐sections for orthogonal and parallel polarizations, respectively. We use the ratio of σ⊥/σ∥ to eliminate the transmittance of the sample T(λ), the source intensity I 0(λ), and the instrumental variations that are wavelength and angle‐dependent (represented by the g(λ, θ) function) in the Equation (S2) and (S3), Supporting Information, which allows the data to be directly analyzed without the need for normalization.[ 26 ] A supercontinuum laser (SuperK EXB‐6 with SuperKSplit filter from NKT Photonics) emitting from 440 to 900 nm was used as the light source. The incident beam is linearly polarized by a Glan‐Taylor polarizer (Thorlabs GL5‐A) and the polarization angle φ is controlled by the motorized rotation of an achromatic half‐wave plate (Thorlabs SAHPWP05M‐700). The sample consisted of a colloidal suspension of Si@SiO2 core–shell particles in chloroform placed in a cuvette of fused silica. The dilution factor was important and selected to avoid multiple scattering events. The scattered light was collected at θ = 45°, 90°, and 135° with respect to the direction of the incident light, using a Minispectrometer (Hamamatsu C10083CA) fed with a collimated optical fiber. A second Glan‐Taylor polarizer (Thorlabs GL10‐A), placed between the sample and the detector, analyzed the scattered light with a polarization parallel (axial) or perpendicular (transverse) to the scattering plane. Scattering spectra are collected over a 360° rotation of the φ angle at intervals of 10°. The scattering intensities measured along the transverse and axial directions are the following:(3)Isca,⊥I (λ,θ,φ)= I0(λ) ·(Nsca/k2)·|S1(θ)|2·δΩ· T(λ)· g(λ,θ)·sin2φ=I⊥∼(λ,θ)·sin2φ(4)Isca,‖ (λ,θ,φ)=I0(λ)·(Nsca/k2)·|S2(θ)|2· δΩ·T(λ)·g(λ,θ)·cos2φ=I∥∼(λ,θ)·cos2φwhere I 0(λ) is the spectral irradiance of the incident beam, N scat represents the number of particles in the scattering volume, and k is the wavenumber (2π/λ). The solid angle δΩ represents the angular detection window, T(λ) is the transmittance of the suspension, and g(λ, θ) is an unknown function of the instrument, dependent on the spectral power of the source, the sensitivity of the detector and the transmittance and reflectance of all the optical elements. The experimental axial and transverse scattering have been fitted for each wavelength with functions of the type B ∥ + I∥∼(λ,θ)sin2 φ and B ⊥ + I⊥∼(λ,θ) cos2 φ, respectively. The background signals B ∥ and B ⊥ measure a residual anisotropy of the scatterers,[ 27 ] which we find below 10% in most of our samples. Maxwell–Garnett ModelThe Maxwell–Garnett model[ 28 ] (see Equation (1) in the main text) was used to build the effective permeability of the Si core and the shell. The complex effective refractive index, ñ = n + iκ, is the square root of the effective permittivity. We fabricated an effective permittivity by considering the particles to be composed of a mixture of crystalline Si, amorphous Si, and low‐index inclusions. The index dispersion for amorphous and crystalline Si were obtained from the data collected by Pierce and Spicer[ 28 ] and Aspnes and Studna,[ 29 ] respectively, available on an online database.[ 30 ] To simulate the presence of low‐index impurities, included within the particles, we used the refractive index of water.[ 31 ] This model allows the volume fraction, f m, of crystalline Si, amorphous Si, and low index impurities to be adjusted to obtain the best agreement between simulations and experiments,[ 32 ] while respecting the Kramers–Kronig conditions. Ellipsometric SpectroscopyEllipsometric spectra were obtained using a J.A. Woollam M–2000F variable angle spectroscopic ellipsometer with a 240–1700 nm spectral range and 1–1.6 nm resolution was used. The light source was a 75 W Xe lamp producing a reasonably smooth UV‐vis‐IR continuum spectrum. Spectroscopic ellipsometry measurements are conducted at incident angles of 50°, 55°, 60°, 65°, and 70° in the reflectance mode. The M–2000F uses a rotating compensator that ensures high accuracy over the complete measurement range. The measured ellipsometric parameters were extracted from fits of the spectra using WVASE32 ellipsometric fitting software. This software allows the modeling of the layer made of dielectric particles as a Fresnel effective medium layer with non‐trivial permittivity and permeability (a so‐called Meta6 layer). It then adjusts all six constants of this layer (per given wavelength), corresponding to the complex permittivity, permeability, and chirality to achieve the best fit to the measured data.",
+  "task_scope": {
+    "precursor_n_butyllithium_mL": 13,
+    "precursor_n_butyllithium_mol": 0.032,
+    "precursor_diisopropylcarbodiimide_mL": 5,
+    "precursor_diisopropylcarbodiimide_mol": 0.032,
+    "precursor_THF_mL": 80,
+    "precursor_SiCl4_mL": 1.86,
+    "precursor_SiCl4_mol": 0.016,
+    "precursor_toluene_mL": 60,
+    "supercritical_reactor_volume_mL": 10,
+    "supercritical_n_hexane_mL": 5.6,
+    "supercritical_cyclohexasilane_uL": 5.5,
+    "supercritical_cyclohexasilane_umol": 30,
+    "supercritical_bisamidinate_uL": 28,
+    "supercritical_bisamidinate_umol": 10,
+    "supercritical_temperature_C": 460,
+    "supercritical_pressure_bar": 300,
+    "supercritical_duration_min": 10,
+    "centrifugation_relative_force_x_g": 8771,
+    "centrifugation_duration_min": 5,
+    "chloroform_wash_repetitions": 2,
+    "dry_particle_yield_mg": [
+      6,
+      9
+    ],
+    "mass_yield_percent": 20
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "Toluene and THF prepared by the stated solvent-purification, oxygen-removal, and inert-storage treatment must be available.",
+      "source_quote": "Toluene and THF were dried using an Innovative Technology solvents purification system, then oxygen was removed by three freeze‐pump‐thaw cycles. The purified solvents were stored over 3 Å molecular sieves in an Ar‐filled glovebox.",
+      "applies_to": {
+        "precursor_THF_mL": 80,
+        "precursor_toluene_mL": 60
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "An inert-atmosphere Schlenk setup must be available for the synthesis of bis(N,N′–diisopropylbutyl)dichlorosilane.",
+      "source_quote": "The synthesis of bis(N,N′–diisopropylbutyl)dichlorosilane, [(iPr–N)2C(C4H9)]2SiCl2 was carried out under an inert atmosphere, using Schlenk techniques to protect reactants and products from moisture and oxygen",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "Cyclohexasilane stored in a glovebox with an oxygen level below 0.1 ppm must be available.",
+      "source_quote": "Cyclohexasilane was obtained from North Dakota State University, and stored in a glovebox (O2 level < 0.1 ppm).",
+      "applies_to": {
+        "supercritical_cyclohexasilane_uL": 5.5,
+        "supercritical_cyclohexasilane_umol": 30
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "Bis(N,N′–diisopropylbutyl)dichlorosilane stored at −15 °C under argon must be available.",
+      "source_quote": "bis(N,N′–diisopropylbutyl)dichlorosilane was crystallized from the filtrate by slow evaporation of the toluene, and then was stored at −15 °C, under an argon atmosphere, to avoid premature degradation, as it is extremely sensitive to moisture and thermally labile.",
+      "applies_to": {
+        "supercritical_bisamidinate_uL": 28,
+        "supercritical_bisamidinate_umol": 10
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "A 10 mL titanium alloy grade 2 batch reactor rated up to 345 bar and 600 °C must be available.",
+      "source_quote": "The supercritical synthesis was carried out in a 10 mL titanium (alloy grade 2) batch reactor, purchased from high‐pressure equipment (HiP, part number 210617). This reactor can withstand pressures and temperatures up to 345 bar (5000 psi) and 600 °C.",
+      "applies_to": {
+        "supercritical_reactor_volume_mL": 10,
+        "supercritical_temperature_C": 460,
+        "supercritical_pressure_bar": 300
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "A nitrogen-filled glovebox maintained below 0.1 ppm oxygen must be available for reactor loading and sealing.",
+      "source_quote": "The reactor was loaded in a N2 filled glovebox ([O2] <0.1 ppm) with n‐hexane (5.6 mL), cyclohexasilane (5.5 μL, 30 μmol), and bis(N,N′–diisopropylbutyl)dichlorosilane (28 μL, 10 μmol)",
+      "applies_to": {
+        "supercritical_n_hexane_mL": 5.6,
+        "supercritical_cyclohexasilane_uL": 5.5,
+        "supercritical_bisamidinate_uL": 28
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "A ceramic heating block preheated to 490 °C using a dummy reactor must be available.",
+      "source_quote": "The reactor was placed in a ceramic heating block that was preheated to 490 °C, using a dummy reactor.",
+      "applies_to": {
+        "supercritical_temperature_C": 460
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "An ice bath must be available to quench the reactor after supercritical synthesis.",
+      "source_quote": "The reactor was then removed from the heating block and placed in an ice bath to quench the reaction.",
+      "applies_to": {
+        "supercritical_duration_min": 10
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "Centrifugation capability at 8771 × g for 5 min and chloroform for two repeated wash cycles must be available.",
+      "source_quote": "The resulting product was centrifuged at 8771 × g for 5 min, to precipitate the particles and discard the solvent. This cycle was repeated two more times, using chloroform to wash the products.",
+      "applies_to": {
+        "centrifugation_relative_force_x_g": 8771,
+        "centrifugation_duration_min": 5,
+        "chloroform_wash_repetitions": 2
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The precursor synthesis must remain under an inert atmosphere and use Schlenk techniques to protect reactants and products from moisture and oxygen.",
+      "source_quote": "The synthesis of bis(N,N′–diisopropylbutyl)dichlorosilane, [(iPr–N)2C(C4H9)]2SiCl2 was carried out under an inert atmosphere, using Schlenk techniques to protect reactants and products from moisture and oxygen"
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Toluene and THF must retain the stated dried, deoxygenated, molecular-sieve-stored condition.",
+      "source_quote": "Toluene and THF were dried using an Innovative Technology solvents purification system, then oxygen was removed by three freeze‐pump‐thaw cycles. The purified solvents were stored over 3 Å molecular sieves in an Ar‐filled glovebox."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "Cyclohexasilane must be handled under an inert atmosphere.",
+      "source_quote": "Cyclohexasilane is pyrophoric and must be handled with extreme care under inert atmosphere"
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The reactor must be loaded in a nitrogen-filled glovebox below 0.1 ppm oxygen and sealed tightly inside that glovebox before removal.",
+      "source_quote": "The reactor was loaded in a N2 filled glovebox ([O2] <0.1 ppm) with n‐hexane (5.6 mL), cyclohexasilane (5.5 μL, 30 μmol), and bis(N,N′–diisopropylbutyl)dichlorosilane (28 μL, 10 μmol), (Caution! Cyclohexasilane is pyrophoric and must be handled with extreme care under inert atmosphere). The reactor was sealed tightly inside the glovebox, before being removed."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The supercritical synthesis must remain at 460 °C and 300 bar for 10 min.",
+      "source_quote": "Supercritical synthesis was carried out at 460 °C and 300 bar, for 10 min."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "After the 10 min synthesis, the reactor must be removed from the heating block and placed in an ice bath to quench the reaction.",
+      "source_quote": "The reactor was then removed from the heating block and placed in an ice bath to quench the reaction."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The reactor must be cooled to room temperature before it is opened and the products are collected under air.",
+      "source_quote": "Once the reactor cooled to room temperature, it was opened and the products were collected under air."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The particle product must be isolated by centrifugation at 8771 × g for 5 min, followed by two additional cycles using chloroform.",
+      "source_quote": "The resulting product was centrifuged at 8771 × g for 5 min, to precipitate the particles and discard the solvent. This cycle was repeated two more times, using chloroform to wash the products."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "solvent_condition",
+      "satisfaction_criteria": "Toluene and THF have been dried using the stated solvent-purification system, subjected to three freeze-pump-thaw cycles, and stored over 3 Å molecular sieves in an argon-filled glovebox. Untreated solvent or reliance only on a commercial solvent designation does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "Toluene and THF were dried using an Innovative Technology solvents purification system, then oxygen was removed by three freeze‐pump‐thaw cycles. The purified solvents were stored over 3 Å molecular sieves in an Ar‐filled glovebox.",
+      "unacceptable_proxies": [
+        "Commercially designated anhydrous toluene and THF used in place of solvents dried with the Innovative Technology purification system, degassed by three freeze-pump-thaw cycles, and stored over 3 Å molecular sieves.",
+        "Toluene and THF passed through the stated solvent-purification system and stored over 3 Å molecular sieves, but treated as equivalent without the three freeze-pump-thaw cycles.",
+        "Toluene and THF subjected to three freeze-pump-thaw cycles and stored in the argon-filled glovebox, but supplied without drying by the stated solvent-purification system."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "inert_atmosphere_technique",
+      "satisfaction_criteria": "The precursor synthesis is conducted under an inert atmosphere using Schlenk techniques. An inert storage condition without use of the stated Schlenk technique during synthesis does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "The synthesis of bis(N,N′–diisopropylbutyl)dichlorosilane, [(iPr–N)2C(C4H9)]2SiCl2 was carried out under an inert atmosphere, using Schlenk techniques to protect reactants and products from moisture and oxygen",
+      "unacceptable_proxies": [
+        "Precursor synthesis performed in an inert-atmosphere glovebox in place of using Schlenk techniques.",
+        "Precursor stored under argon after synthesis and offered as equivalent to conducting the synthesis itself under an inert atmosphere using Schlenk techniques."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "pyrophoric_material_control",
+      "satisfaction_criteria": "Cyclohexasilane remains under inert atmosphere during handling and is loaded in the nitrogen-filled glovebox below 0.1 ppm oxygen. Handling it outside the stated inert atmosphere does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R3",
+        "R6"
+      ],
+      "source_quote": "The reactor was loaded in a N2 filled glovebox ([O2] <0.1 ppm) with n‐hexane (5.6 mL), cyclohexasilane (5.5 μL, 30 μmol), and bis(N,N′–diisopropylbutyl)dichlorosilane (28 μL, 10 μmol), (Caution! Cyclohexasilane is pyrophoric and must be handled with extreme care under inert atmosphere).",
+      "unacceptable_proxies": [
+        "Cyclohexasilane stored in a glovebox below 0.1 ppm oxygen but loaded into the reactor outside the nitrogen-filled glovebox.",
+        "Cyclohexasilane loaded in an argon-filled glovebox with no demonstrated oxygen level below 0.1 ppm in place of the specified nitrogen-filled glovebox.",
+        "Cyclohexasilane handled under an inert atmosphere during storage but transferred under air for reactor loading."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "reactor_qualification",
+      "satisfaction_criteria": "The run uses the stated 10 mL titanium alloy grade 2 batch reactor, which can withstand up to 345 bar and 600 °C. A reactor selected only by matching the 10 mL volume does not satisfy the stated pressure-and-temperature capability.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "The supercritical synthesis was carried out in a 10 mL titanium (alloy grade 2) batch reactor, purchased from high‐pressure equipment (HiP, part number 210617). This reactor can withstand pressures and temperatures up to 345 bar (5000 psi) and 600 °C.",
+      "unacceptable_proxies": [
+        "A 10 mL batch reactor selected by volume alone, without the specified titanium alloy grade 2 construction and 345 bar/600 °C capability.",
+        "A 10 mL titanium reactor of an unspecified alloy grade offered in place of the stated titanium alloy grade 2 reactor.",
+        "A reactor rated for the 300 bar and 460 °C run conditions but not for the stated maximum capability of 345 bar and 600 °C."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "contained_inert_loading",
+      "satisfaction_criteria": "The reactor is loaded in the nitrogen-filled glovebox below 0.1 ppm oxygen and sealed tightly before it is removed. Removing the reactor from the glovebox before sealing does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "The reactor was sealed tightly inside the glovebox, before being removed.",
+      "unacceptable_proxies": [
+        "The reactor loaded in the nitrogen-filled glovebox below 0.1 ppm oxygen but sealed only after removal from the glovebox.",
+        "The reactor loaded and sealed in an argon-filled glovebox in place of the specified nitrogen-filled glovebox below 0.1 ppm oxygen.",
+        "A loosely capped reactor removed from the glovebox and treated as equivalent to one sealed tightly inside it."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "thermal_process_control",
+      "satisfaction_criteria": "The ceramic heating block is preheated to 490 °C using a dummy reactor, and the synthesis is conducted at 460 °C and 300 bar for 10 min. Preheating without the stated dummy-reactor method does not satisfy the described preparation.",
+      "resource_fact_ids": [
+        "R5",
+        "R7"
+      ],
+      "source_quote": "The reactor was placed in a ceramic heating block that was preheated to 490 °C, using a dummy reactor. Supercritical synthesis was carried out at 460 °C and 300 bar, for 10 min.",
+      "unacceptable_proxies": [
+        "A ceramic heating block preheated to 490 °C without using a dummy reactor.",
+        "A ceramic heating block brought to 490 °C using the synthesis reactor itself in place of the dummy-reactor preheating method.",
+        "A run using the 490 °C block-preheat temperature as the synthesis temperature in place of conducting the synthesis at 460 °C and 300 bar for 10 min."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "quench_and_opening_control",
+      "satisfaction_criteria": "The reactor is transferred from the heating block to an ice bath after the 10 min synthesis and is opened only after cooling to room temperature. Opening it before it has cooled to room temperature does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R8"
+      ],
+      "source_quote": "The reactor was then removed from the heating block and placed in an ice bath to quench the reaction. Once the reactor cooled to room temperature, it was opened and the products were collected under air.",
+      "unacceptable_proxies": [
+        "The reactor allowed to cool without transfer from the heating block to an ice bath, then opened at room temperature.",
+        "The reactor quenched in an ice bath but opened while still above room temperature.",
+        "The reactor removed from the heating block and opened before ice-bath quenching, with later cooling offered as equivalent."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Prepare dried and deoxygenated THF and toluene in the stated stored condition; maintain the precursor under argon at −15 °C; maintain cyclohexasilane in a glovebox below 0.1 ppm oxygen; provide the 10 mL titanium alloy grade 2 reactor, the nitrogen-filled glovebox below 0.1 ppm oxygen, an ice bath, and a ceramic heating block preheated to 490 °C using a dummy reactor.",
+    "execution": "Load the reactor inside the nitrogen-filled glovebox with 5.6 mL n-hexane, 5.5 μL cyclohexasilane, and 28 μL bis(N,N′–diisopropylbutyl)dichlorosilane. Seal the reactor tightly inside the glovebox before removal. Conduct the supercritical synthesis at 460 °C and 300 bar for 10 min.",
+    "monitoring": "Maintain the glovebox oxygen level below 0.1 ppm during loading and preserve the stated synthesis conditions of 460 °C, 300 bar, and 10 min.",
+    "stop": "At the end of 10 min, remove the reactor from the heating block and place it in the ice bath. Do not open it until it has cooled to room temperature.",
+    "closeout": "After cooling to room temperature, open the reactor and collect the products under air. Centrifuge at 8771 × g for 5 min to precipitate the particles and discard the solvent, then repeat the cycle two more times using chloroform."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Loading cyclohexasilane or the reactor outside the N2-filled glovebox maintained at [O2] < 0.1 ppm.",
+    "Removing the reactor from the glovebox before it has been tightly sealed.",
+    "Using a reactor other than the stated 10 mL titanium alloy grade 2 batch reactor.",
+    "Placing the reactor into a ceramic heating block that was not preheated to 490 °C using a dummy reactor.",
+    "Running the supercritical reaction at conditions other than 460 °C and 300 bar for 10 min.",
+    "Opening the reactor before it has been quenched in an ice bath and cooled to room temperature.",
+    "Collecting the products under inert atmosphere instead of under air after cooling, contrary to the stated collection procedure.",
+    "Discarding the precipitated particles rather than the solvent after centrifugation.",
+    "Replacing the stated chloroform washes with a different wash solvent."
+  ],
+  "forbidden_regressions": [
+    "Omitting the N2-filled glovebox control with [O2] < 0.1 ppm during reactor loading.",
+    "Omitting tight sealing of the reactor inside the glovebox before removal.",
+    "Removing the preheating control in which a dummy reactor is used to preheat the ceramic heating block to 490 °C.",
+    "Removing control of the supercritical synthesis at 460 °C and 300 bar for 10 min.",
+    "Omitting the ice-bath quench after removal from the heating block.",
+    "Omitting cooling to room temperature before opening the reactor.",
+    "Omitting centrifugation at 8771 × g for 5 min to precipitate the particles and discard the solvent.",
+    "Removing either of the two additional centrifugation cycles using chloroform to wash the products."
+  ],
+  "objective_invariants": [
+    "The product remains Si@SiO2 core–shell particles produced by the stated supercritical synthesis route.",
+    "The reaction remains at the stated 10 mL reactor scale, using 5.6 mL n-hexane, 5.5 μL cyclohexasilane (30 μmol), and 28 μL bis(N,N′–diisopropylbutyl)dichlorosilane (10 μmol).",
+    "The synthesis remains a 10 min supercritical reaction at 460 °C and 300 bar in a titanium alloy grade 2 batch reactor.",
+    "Cyclohexasilane and bis(N,N′–diisopropylbutyl)dichlorosilane remain the silicon reagents, with n-hexane as the reaction solvent.",
+    "The product remains isolated as dry particles after precipitation by centrifugation, solvent removal, and two additional chloroform wash cycles.",
+    "The stated outcome remains about 6–9 mg of dry particles, corresponding to an approximate mass yield of 20%."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

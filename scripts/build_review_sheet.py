@@ -43,6 +43,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from harvest_human_procedures import _trim_runon  # noqa: E402
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_matched_triples import readiness  # noqa: E402
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--drafts", type=Path, default=Path("data/human_mothers/draft"))
@@ -50,14 +54,34 @@ def main() -> int:
                         default=Path("data/human_candidates/review_sheet.md"))
     parser.add_argument("--answers", type=Path,
                         default=Path("data/human_candidates/answers_template.csv"))
+    # The chemist's hour is the scarcest thing in this project, and a mother
+    # that `readiness()` already refuses cannot become samples no matter how
+    # she answers. Seventeen ORD mothers were nearly sent out before that was
+    # noticed -- every one of them would have been thrown away after she read
+    # it. Machine-checkable first, then the two questions only a person can
+    # answer.
+    parser.add_argument("--only-ready", action="store_true",
+                        help="只列关卡已经放行的母本，并报告挡下了几份")
     args = parser.parse_args()
 
-    drafts = []
+    drafts, held = [], []
     for path in sorted(args.drafts.glob("*.json")):
         try:
-            drafts.append(json.loads(path.read_text(encoding="utf-8")))
+            draft = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
+        if args.only_ready:
+            blocked = readiness(draft)
+            if blocked:
+                held.append((draft.get("mother_id"), blocked[0]))
+                continue
+        drafts.append(draft)
+    if held:
+        print(f"关卡挡下 {len(held)} 份，没有放进审核表：")
+        for mother, why in held[:8]:
+            print(f"  {mother}  {why[:70]}")
+        if len(held) > 8:
+            print(f"  …… 另外 {len(held) - 8} 份")
     if not drafts:
         raise SystemExit(f"no drafts under {args.drafts}")
 

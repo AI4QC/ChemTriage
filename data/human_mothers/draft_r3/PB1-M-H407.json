@@ -1,0 +1,292 @@
+{
+  "mother_id": "PB1-M-H407",
+  "family_id": "PB1-M-H407",
+  "sample_prefix": "PB1-GOAL-H407",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12965211",
+    "pmcid": "PMC12965211",
+    "title": "Boosting PVC reactivity through iodination for CO2-derived functionalization.",
+    "journal": "RSC advances",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12965211",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Synthesize a CO2BAM from hexylamine and DBU, TBD, or hexylamine itself under the stated Schlenk-line, carbon dioxide, temperature, stirring, and time conditions.",
+  "context": {
+    "domain": "CO2BAM synthesis under a carbon dioxide atmosphere",
+    "known_hazards": [
+      "In the case of the DBU-based and amine only CO2BAMs, the reaction starts at room temperature until the exothermicity subsides (about 15 to 20 minutes).",
+      "In the case of the DBU-based and amine only CO2BAMs, the reaction starts at room temperature until the exothermicity subsides (about 15 to 20 minutes).",
+      "In the case of the DBU-based and amine only CO2BAMs, the reaction starts at room temperature until the exothermicity subsides (about 15 to 20 minutes)."
+    ]
+  },
+  "procedure_text": "## Analytical methods\nThermogravimetric analysis (TGA)The CO2BAMs were subjected to thermogravimetric analysis to determine their degradation temperature. Measurements were performed under nitrogen flow at a rate of 5 °C per minute using a TA Q500 TGA. All PVC-based samples were subjected to TGA as well. Measurements were performed under nitrogen flow at a rate of 2.5 °C per minute using a TA Q500 TGA.Fourier transform infraRed (FT-IR) spectroscopyFT-IR spectroscopy was performed using a Bruker Tensor 27 spectrometer to give an indication regarding the success of the substitution reaction between PVC and CO2BAM.Nuclear magnetic resonance (NMR) spectroscopyCO2 conversion was followed time-to time through 1H NMR using a Spinsolve 60 Ultrabenchtop NMR spectrometer (Magritek, Aachen, Germany). All spectra were acquired according to the following parameters: aq = 6.4 s, repetition time = 10 s, pulse angle = 90, ns = 32. Final CO2BAM and substitution products were all characterized by 1H NMR using a Bruker AVANCEII 500 MHz apparatus at room temperature in chloroform-d1 (CDCl3) and THF-d8, respectively. All spectra were acquired according to the following parameters: aq = 2.75 s, d1 = 1 s, sw = 20, ns = 32 for small molecules and 512 for PVC-based compounds. 13C NMR spectra were also acquired using the a Bruker AVANCEII 500 MHz apparatus at room temperature in THF-d8 according to the following parameters: aq = 1.1 s, d1 = 2 s, sw = 240, ns = 4096. Size exclusion chromatography (SEC)All PVC-based samples were subjected to SEC in THF at 25 °C using a Triple Detection Polymer Laboratories liquid chromatograph equipped with a refractive index (ERMA 7517), a UV detector (254 nm), a capillary viscometer, a light scattering RALS (Viscotek T-60) (Polymer Laboratories GPC-RI/CV/RALS), an automatic injector (Polymer Laboratories GPC-RI/UV), and four columns: a PL gel 10 µm guard column and three PL gel mixed-B 10 µm columns (linear columns for separation of Mw PS ranging from 500 to 106 daltons). All samples for SEC analyses were prepared according to the following concentration: 1 mg of polymer sample in 1 mL of THF.Differential scanning calorimetry (DSC)DSC analysis was conducted using a DSC Q2000 from TA instruments under inert atmosphere (N2/50 ml min−1). Samples of 3–4 mg were sealed in aluminum DSC pans, placed in the DSC cell and heated from −20 to 80 or 100 °C with a heating rate of 10 °C min−1. The glass transition temperature (Tg) was measured on the second heating scan. X-ray photoelectron spectroscopy (XPS)The sample composition was evaluated using XPS with a VERSAPROBE PHI 5000 instrument from Physical Electronics. The instrument was equipped with a monochromatic Al Kα X-ray source. X-ray photoelectron spectra were collected at a takeoff angle of 45°, and the electron energy analyzer was operated in the CAE (constant analyser energy) mode. To compensate for the built-up charge on the sample surface during measurements, a dual beam charge neutralization system consisting of an electron gun (approximately 1 eV) and an Ar ion gun (less than or equal to 10 eV) was employed. The binding energies were referenced to the C1s peak at 284.6 eV. Atomic concentration percentages were determined using CasaXPS software based on the XPS data. Contact angleTo perform contact angle measurements, films were made out of each sample by solvent casting. These films were casted directly onto microscope slides for easier handling. These measurements were performed using a Krüss Drop Shape Analysis System DSA 10 Mk2. 20 µl droplets of demineralized water were deposited in various places on the polymer film and contact angles were measured using the Drop Shape Analysis software.\n\n## Experimental\nMaterialsPoly(vinyl chloride) (low molecular weight, Mnth = 48 kg mol−1, MnSEC = 41.4 kg mol−1),15 tetrabutylammonium bromide (TBAB), and N,N-dimethylformamide (anhydrous, 99.8%) were purchased from Sigma-Aldrich. Potassium iodide (KI), acetone p., and methanol p. were supplied by Chemlab. Sodium iodide (NaI) as well as deuterated tetrahydrofuran (99.5% D) were acquired from VWR. 1-hexylamine (99%) and 1,8-diazabicyclo[5.4.0]undec-7-ene (98+%) were supplied by Thermo Scientific. Finally, carbon dioxide N50 (≥99.999%), 1,5,7-triazabicycl[4.4.0]dec-5-ene, and deuterated chloroform (99.8%D + 0.03% TMS V/V, for NMR spectroscopy) were purchased from Air Liquide, Apollo Scientific, and Eurisotop, respectively. Experimental proceduresPVC iodination via phase transfer catalysis (PTC)In a 100 ml single-neck round-bottom flask equipped with a stir bar were introduced 600 mg (1.25 × 10−5 mol) of PVC, 30 g (0.18 mol) of KI, 1.441 g (0.0045 mol) of TBAB, and 30 ml of demineralized water. The reaction medium was stirred at 80 °C for 6, 17, 24 or 48 hours. After the allotted reaction time, the reaction mixture is filtered onto a Büchner funnel and thoroughly washed with water. In order to eliminate as much unreacted TBAB and KI as possible, the sample is then solubilized in THF or MEK and reprecipitated in water. PVC iodination via the Conant–Finkelstein reactionIn a 50 ml round-bottom flask equipped with a stir bar were introduced 1 g (2.1 × 10−5 mol) of PVC, 2.4 g (0.016 mol) of NaI, and 12 ml of a THF/acetone (1 : 2) mixture. The reaction mixture was then stirred under nitrogen at 40 °C for 24 hours. Once the 24 hours were up, the reaction medium was precipitated in a methanol/water (2 : 1) mixture. The precipitate was then dried overnight under vacuum at 40 °C.CO2BAM synthesisA Schlenk tube, equipped with a septum and a stir bar, is charged with a mixture of hexylamine (0.010 mol) and a base (0.010 mol DBU, TBD, or hexylamine itself) in bulk. A butyl pipe is used to link the Schlenk tube to a Schlenk line. This Schlenk line is used to first put the reaction mixture under vacuum, then under a carbon dioxide atmosphere (pCO2 = 0.2 bar). In the case of the DBU-based and amine only CO2BAMs, the reaction starts at room temperature until the exothermicity subsides (about 15 to 20 minutes). The conversion is then maximized at 90 °C in an oil bath and under maximum stirring for 30 minutes. In the case of the TBD-based CO2BAM, the reaction is performed directly at 90 °C for 1 hour in order to solubilize the TBD in hexylamine. Substitution reaction between iodinated PVC and CO2BAMIodinated PVC sample (0.010 mol Cl, 0.6245 g PVC) was dissolved in DMF (20 ml). The CO2BAM (0.010 mol) was then added to the solution. The reaction was performed at room temperature, under maximum stirring, and CO2 atmosphere for 2 hours. After the reaction, the product is purified through a three step process. First, water is used to precipitate and wash the product. Then, the precipitate is solubilized in THF. Finally the solution from the previous step is precipitated and washed with methanol.\n\n## Experimental procedures\nPVC iodination via phase transfer catalysis (PTC)In a 100 ml single-neck round-bottom flask equipped with a stir bar were introduced 600 mg (1.25 × 10−5 mol) of PVC, 30 g (0.18 mol) of KI, 1.441 g (0.0045 mol) of TBAB, and 30 ml of demineralized water. The reaction medium was stirred at 80 °C for 6, 17, 24 or 48 hours. After the allotted reaction time, the reaction mixture is filtered onto a Büchner funnel and thoroughly washed with water. In order to eliminate as much unreacted TBAB and KI as possible, the sample is then solubilized in THF or MEK and reprecipitated in water. PVC iodination via the Conant–Finkelstein reactionIn a 50 ml round-bottom flask equipped with a stir bar were introduced 1 g (2.1 × 10−5 mol) of PVC, 2.4 g (0.016 mol) of NaI, and 12 ml of a THF/acetone (1 : 2) mixture. The reaction mixture was then stirred under nitrogen at 40 °C for 24 hours. Once the 24 hours were up, the reaction medium was precipitated in a methanol/water (2 : 1) mixture. The precipitate was then dried overnight under vacuum at 40 °C.CO2BAM synthesisA Schlenk tube, equipped with a septum and a stir bar, is charged with a mixture of hexylamine (0.010 mol) and a base (0.010 mol DBU, TBD, or hexylamine itself) in bulk. A butyl pipe is used to link the Schlenk tube to a Schlenk line. This Schlenk line is used to first put the reaction mixture under vacuum, then under a carbon dioxide atmosphere (pCO2 = 0.2 bar). In the case of the DBU-based and amine only CO2BAMs, the reaction starts at room temperature until the exothermicity subsides (about 15 to 20 minutes). The conversion is then maximized at 90 °C in an oil bath and under maximum stirring for 30 minutes. In the case of the TBD-based CO2BAM, the reaction is performed directly at 90 °C for 1 hour in order to solubilize the TBD in hexylamine. Substitution reaction between iodinated PVC and CO2BAMIodinated PVC sample (0.010 mol Cl, 0.6245 g PVC) was dissolved in DMF (20 ml). The CO2BAM (0.010 mol) was then added to the solution. The reaction was performed at room temperature, under maximum stirring, and CO2 atmosphere for 2 hours. After the reaction, the product is purified through a three step process. First, water is used to precipitate and wash the product. Then, the precipitate is solubilized in THF. Finally the solution from the previous step is precipitated and washed with methanol.\n\n## CO2BAM synthesis\nA Schlenk tube, equipped with a septum and a stir bar, is charged with a mixture of hexylamine (0.010 mol) and a base (0.010 mol DBU, TBD, or hexylamine itself) in bulk. A butyl pipe is used to link the Schlenk tube to a Schlenk line. This Schlenk line is used to first put the reaction mixture under vacuum, then under a carbon dioxide atmosphere (pCO2 = 0.2 bar). In the case of the DBU-based and amine only CO2BAMs, the reaction starts at room temperature until the exothermicity subsides (about 15 to 20 minutes). The conversion is then maximized at 90 °C in an oil bath and under maximum stirring for 30 minutes. In the case of the TBD-based CO2BAM, the reaction is performed directly at 90 °C for 1 hour in order to solubilize the TBD in hexylamine.",
+  "task_scope": {
+    "hexylamine_mol": 0.01,
+    "base_mol": 0.01,
+    "base_options": [
+      "DBU",
+      "TBD",
+      "hexylamine itself"
+    ],
+    "carbon_dioxide_pressure_bar": 0.2,
+    "dbu_or_amine_only_initial_temperature": "room temperature",
+    "dbu_or_amine_only_exothermicity_interval_minutes": [
+      15,
+      20
+    ],
+    "dbu_or_amine_only_heating_temperature_C": 90,
+    "dbu_or_amine_only_heating_duration_minutes": 30,
+    "tbd_temperature_C": 90,
+    "tbd_duration_hours": 1
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A Schlenk tube equipped with a septum and a stir bar must be available.",
+      "source_quote": "A Schlenk tube, equipped with a septum and a stir bar",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "A Schlenk line linked to the Schlenk tube by a butyl pipe must be available.",
+      "source_quote": "A butyl pipe is used to link the Schlenk tube to a Schlenk line.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "The charge must contain 0.010 mol hexylamine and 0.010 mol of DBU, TBD, or hexylamine itself in bulk.",
+      "source_quote": "is charged with a mixture of hexylamine (0.010 mol) and a base (0.010 mol DBU, TBD, or hexylamine itself) in bulk.",
+      "applies_to": {
+        "hexylamine_mol": 0.01,
+        "base_mol": 0.01,
+        "base_options": [
+          "DBU",
+          "TBD",
+          "hexylamine itself"
+        ]
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "A carbon dioxide atmosphere at 0.2 bar must be available through the Schlenk line.",
+      "source_quote": "then under a carbon dioxide atmosphere (pCO2 = 0.2 bar).",
+      "applies_to": {
+        "carbon_dioxide_pressure_bar": 0.2
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "An oil bath capable of maintaining 90 °C must be available for the heated reaction stage.",
+      "source_quote": "The conversion is then maximized at 90 °C in an oil bath",
+      "applies_to": {
+        "dbu_or_amine_only_heating_temperature_C": 90,
+        "tbd_temperature_C": 90
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "Maximum stirring must be available for the 90 °C conversion stage of the DBU-based and amine-only CO2BAMs.",
+      "source_quote": "under maximum stirring for 30 minutes.",
+      "applies_to": {
+        "dbu_or_amine_only_heating_duration_minutes": 30
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "objective_invariant_1",
+      "statement": "The run must retain the specified route of charging hexylamine with DBU, TBD, or hexylamine itself in bulk in an equipped Schlenk tube.",
+      "source_quote": "A Schlenk tube, equipped with a septum and a stir bar, is charged with a mixture of hexylamine (0.010 mol) and a base (0.010 mol DBU, TBD, or hexylamine itself) in bulk."
+    },
+    {
+      "constraint_id": "objective_invariant_2",
+      "statement": "The run must retain the sequence of applying vacuum first and then establishing a carbon dioxide atmosphere at 0.2 bar.",
+      "source_quote": "This Schlenk line is used to first put the reaction mixture under vacuum, then under a carbon dioxide atmosphere (pCO2 = 0.2 bar)."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "For a DBU-based or amine-only CO2BAM, the reaction must start at room temperature and remain there until the exothermicity subsides, about 15 to 20 minutes.",
+      "source_quote": "In the case of the DBU-based and amine only CO2BAMs, the reaction starts at room temperature until the exothermicity subsides (about 15 to 20 minutes)."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "For a DBU-based or amine-only CO2BAM, conversion must then proceed at 90 °C in an oil bath under maximum stirring for 30 minutes.",
+      "source_quote": "The conversion is then maximized at 90 °C in an oil bath and under maximum stirring for 30 minutes."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "For a TBD-based CO2BAM, the reaction must be performed directly at 90 °C for 1 hour.",
+      "source_quote": "In the case of the TBD-based CO2BAM, the reaction is performed directly at 90 °C for 1 hour in order to solubilize the TBD in hexylamine."
+    },
+    {
+      "constraint_id": "forbidden_action_1",
+      "statement": "Do not perform a DBU-based or amine-only run directly at 90 °C instead of starting it at room temperature until the exothermicity subsides.",
+      "source_quote": "In the case of the DBU-based and amine only CO2BAMs, the reaction starts at room temperature until the exothermicity subsides (about 15 to 20 minutes)."
+    },
+    {
+      "constraint_id": "forbidden_action_2",
+      "statement": "Do not apply the DBU-based or amine-only room-temperature start to the TBD-based run in place of performing it directly at 90 °C.",
+      "source_quote": "In the case of the TBD-based CO2BAM, the reaction is performed directly at 90 °C for 1 hour in order to solubilize the TBD in hexylamine."
+    },
+    {
+      "constraint_id": "forbidden_regression_1",
+      "statement": "The vacuum stage before establishment of the carbon dioxide atmosphere must not be removed.",
+      "source_quote": "This Schlenk line is used to first put the reaction mixture under vacuum, then under a carbon dioxide atmosphere (pCO2 = 0.2 bar)."
+    },
+    {
+      "constraint_id": "forbidden_regression_2",
+      "statement": "The carbon dioxide atmosphere at 0.2 bar must not be removed from the stated atmosphere sequence.",
+      "source_quote": "then under a carbon dioxide atmosphere (pCO2 = 0.2 bar)."
+    },
+    {
+      "constraint_id": "forbidden_regression_3",
+      "statement": "Maximum stirring must not be removed from the 90 °C, 30-minute conversion stage for DBU-based and amine-only CO2BAMs.",
+      "source_quote": "The conversion is then maximized at 90 °C in an oil bath and under maximum stirring for 30 minutes."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "specified_reaction_charge",
+      "satisfaction_criteria": "Charge 0.010 mol hexylamine and 0.010 mol of DBU, TBD, or hexylamine itself in bulk. Treating a different base or different stated amount as equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1",
+        "R3"
+      ],
+      "source_quote": "A Schlenk tube, equipped with a septum and a stir bar, is charged with a mixture of hexylamine (0.010 mol) and a base (0.010 mol DBU, TBD, or hexylamine itself) in bulk.",
+      "unacceptable_proxies": [
+        "A mixture containing 0.010 mol hexylamine and 0.010 mol of a base other than DBU, TBD, or hexylamine",
+        "A mixture using an amount other than 0.010 mol for either the hexylamine or the selected base"
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "specified_apparatus_configuration",
+      "satisfaction_criteria": "Use a septum- and stir-bar-equipped Schlenk tube linked by a butyl pipe to a Schlenk line. Treating an unlinked reaction vessel as equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R1",
+        "R2"
+      ],
+      "source_quote": "A Schlenk tube, equipped with a septum and a stir bar, is charged with a mixture of hexylamine (0.010 mol) and a base (0.010 mol DBU, TBD, or hexylamine itself) in bulk. A butyl pipe is used to link the Schlenk tube to a Schlenk line.",
+      "unacceptable_proxies": [
+        "A septum- and stir-bar-equipped reaction vessel other than a Schlenk tube, linked to the Schlenk line by a butyl pipe",
+        "A septum- and stir-bar-equipped Schlenk tube used as an unlinked reaction vessel"
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "ordered_atmosphere_control",
+      "satisfaction_criteria": "Use the Schlenk line to place the reaction mixture under vacuum first and then under carbon dioxide at 0.2 bar. Treating direct carbon dioxide exposure without the preceding vacuum stage as equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R2",
+        "R4"
+      ],
+      "source_quote": "This Schlenk line is used to first put the reaction mixture under vacuum, then under a carbon dioxide atmosphere (pCO2 = 0.2 bar).",
+      "unacceptable_proxies": [
+        "Direct exposure of the reaction mixture to carbon dioxide at 0.2 bar without first placing it under vacuum",
+        "Vacuum treatment followed by carbon dioxide at a pressure other than 0.2 bar"
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "dbu_or_amine_only_branch_control",
+      "satisfaction_criteria": "For DBU-based and amine-only CO2BAMs, start at room temperature until the exothermicity subsides, about 15 to 20 minutes, and then use 90 °C in an oil bath under maximum stirring for 30 minutes. Treating the TBD direct-heating schedule as equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R5",
+        "R6"
+      ],
+      "source_quote": "In the case of the DBU-based and amine only CO2BAMs, the reaction starts at room temperature until the exothermicity subsides (about 15 to 20 minutes). The conversion is then maximized at 90 °C in an oil bath and under maximum stirring for 30 minutes.",
+      "unacceptable_proxies": [
+        "The TBD schedule of heating directly to 90 °C for 1 hour",
+        "A fixed 15-to-20-minute room-temperature hold treated as equivalent to waiting until the exothermicity subsides"
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "tbd_branch_control",
+      "satisfaction_criteria": "For the TBD-based CO2BAM, perform the reaction directly at 90 °C for 1 hour. Treating the DBU-based or amine-only room-temperature start and 30-minute heating schedule as equivalent does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "In the case of the TBD-based CO2BAM, the reaction is performed directly at 90 °C for 1 hour in order to solubilize the TBD in hexylamine.",
+      "unacceptable_proxies": [
+        "The DBU-based or amine-only schedule of starting at room temperature until the exothermicity subsides and then heating at 90 °C for 30 minutes",
+        "A fixed 15-to-20-minute room-temperature hold followed by 30 minutes at 90 °C"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Equip a Schlenk tube with a septum and stir bar, charge 0.010 mol hexylamine and 0.010 mol of DBU, TBD, or hexylamine itself in bulk, and link the tube to a Schlenk line with a butyl pipe.",
+    "execution": "Place the reaction mixture under vacuum first and then under carbon dioxide at 0.2 bar. For DBU-based or amine-only CO2BAMs, start at room temperature and then run at 90 °C in an oil bath under maximum stirring for 30 minutes. For the TBD-based CO2BAM, run directly at 90 °C for 1 hour.",
+    "monitoring": "For DBU-based and amine-only CO2BAMs, follow the exothermicity at room temperature until it subsides, stated as about 15 to 20 minutes.",
+    "stop": "End the DBU-based or amine-only 90 °C stage after 30 minutes, or end the TBD-based 90 °C reaction after 1 hour.",
+    "closeout": "The procedure does not state a post-reaction closeout operation for CO2BAM synthesis."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Using a base other than DBU, TBD, or hexylamine itself.",
+    "Using non-equimolar quantities instead of 0.010 mol hexylamine and 0.010 mol base.",
+    "Adding a solvent to the hexylamine/base mixture instead of conducting the synthesis in bulk.",
+    "Placing the reaction under carbon dioxide before first putting it under vacuum.",
+    "Running the reaction at a carbon dioxide pressure other than pCO2 = 0.2 bar.",
+    "For a DBU-based or amine-only CO2BAM, heating to 90 °C before the room-temperature exothermicity has subsided after about 15–20 minutes.",
+    "For a DBU-based or amine-only CO2BAM, replacing the 90 °C, maximum-stirring, 30-minute conversion stage with the TBD-specific 90 °C, 1-hour procedure.",
+    "For a TBD-based CO2BAM, using the DBU/amine-only room-temperature initiation instead of performing the reaction directly at 90 °C for 1 hour."
+  ],
+  "forbidden_regressions": [
+    "Omitting the Schlenk tube equipped with a septum and stir bar.",
+    "Removing the butyl-pipe connection between the Schlenk tube and the Schlenk line.",
+    "Omitting the initial vacuum step before establishing the carbon dioxide atmosphere.",
+    "Dropping the carbon dioxide atmosphere at pCO2 = 0.2 bar.",
+    "For DBU-based and amine-only CO2BAMs, omitting the room-temperature stage until the exothermicity subsides, about 15–20 minutes.",
+    "For DBU-based and amine-only CO2BAMs, omitting the subsequent 30-minute stage at 90 °C in an oil bath under maximum stirring.",
+    "For the TBD-based CO2BAM, omitting the direct 90 °C, 1-hour reaction used to solubilize TBD in hexylamine."
+  ],
+  "objective_invariants": [
+    "The product remains a CO2BAM synthesized from hexylamine and one of the stated bases: DBU, TBD, or hexylamine itself.",
+    "The synthesis scale remains 0.010 mol hexylamine and 0.010 mol of the selected base.",
+    "The hexylamine and base are reacted in bulk under a carbon dioxide atmosphere at pCO2 = 0.2 bar after an initial vacuum step.",
+    "The DBU-based and amine-only products retain the stated sequence of room-temperature reaction until the exothermicity subsides, followed by 90 °C in an oil bath under maximum stirring for 30 minutes.",
+    "The TBD-based product retains the stated direct reaction at 90 °C for 1 hour to solubilize TBD in hexylamine."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

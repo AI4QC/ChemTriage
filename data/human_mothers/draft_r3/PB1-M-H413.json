@@ -1,0 +1,440 @@
+{
+  "mother_id": "PB1-M-H413",
+  "family_id": "PB1-M-H413",
+  "sample_prefix": "PB1-GOAL-H413",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12430263",
+    "pmcid": "PMC12430263",
+    "title": "Research on Alkali-Activated, Spinelized Kaolin Cementitious Composite Materials.",
+    "journal": "Materials (Basel, Switzerland)",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12430263",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare alkali-activated cementitious composite materials from kaolin calcined at 1100 °C using a sodium hydroxide and sodium water glass activator, and perform the stated characterization and performance tests.",
+  "context": {
+    "domain": "Alkali-activated spinelized kaolin cementitious composite materials",
+    "known_hazards": [
+      "The peaks near 53.2 °C and 509.7 °C are endothermic peaks, and the peaks near 1000.8 °C and 1217.9 °C are exothermic peaks.",
+      "There are also two weak peaks, an exothermic peak near 275.2 °C and an endothermic peak at 803.3 °C.",
+      "The exothermic peak near 275.2 °C is caused by the combustion of a small amount of organic matter in the kaolin [26,27].",
+      "The intense and sharp exothermic peak near 1000.8 °C is formed by the heat release during the transformation of amorphous metakaolin into silicon–aluminum spinel and mullite-like phases.",
+      "This is a rapid and intense exothermic effect, which is a characteristic of the differential thermal curve of well-crystallized kaolinite [26].",
+      "The broad and gentle exothermic peak near 1217.9 °C is due to the continuous formation of mullite [28]."
+    ]
+  },
+  "procedure_text": "## 2. Experimental Content\n2.1. Experimental Raw MaterialsThis experiment used high-whiteness kaolin as the aluminosilicate raw material, and its chemical composition is shown in Table 1. Sodium water glass produced by Shandong Yousuo Chemical Technology Co., Ltd. (Linyi, China) was used as the activator. It had a Baumé degree of 40′Be, a modulus of 3.3, and a solid-phase content of 34%. Flake-shaped NaOH produced by Tianjin Hengxing Chemical Reagent Manufacturing Co., Ltd. (Tianjin, China) was used to adjust the modulus and pH of the water glass. It was of analytical grade, containing more than 94% sodium hydroxide.2.2. Testing MethodsThe microstructure of the samples was tested using an SU-8010 field emission scanning electron microscope produced by HITACHI, Hitachi, Japan. The measurement voltage was 20 KV, and the spot diameter was 5.0. The TG-DSC of kaolin was tested using an STA449C comprehensive thermal analyzer produced by Netzsch, Selb, Germany. The sample was tested from room temperature to 1300 °C at a heating rate of 15 °C/min. The powder samples were weighed at 10–15 mg each time, and the test atmosphere was argon. The infrared absorption spectrum data of the samples were tested using a Nicolet 5700 Fourier-transform infrared spectrometer produced by Thermo Fisher Scientific, Waltham, MA, USA. The resolution was 1 cm−1, and the wavenumber range was 400–4000 cm−1. The phase composition of the prepared samples was analyzed using the D8-Advance X-ray diffractometer from Bruker, Berlin, Germany. The CuKα radiation parameters were set at 100 mA tube current and 40 kV tube voltage, with a scanning angle range of 5 ≤ 2θ ≤ 70. The whiteness and transmittance of the prepared samples were measured using a fluorescence whiteness meter and a photoelectric haze meter. The flexural strength was tested using a microcomputer-controlled universal testing machine (Jinan Yongke Experimental Instrument Co., Ltd., located in Jinan, China), with a constant loading speed of 0.5 mm/min on average. The test samples measured 50 mm × 20 mm × 13 mm. Dimensions varied slightly between samples due to the shrinkage rate. Seven samples were tested, with the average value calculated. The test method for the hydrolysis resistance of the samples was as follows: The experimental samples were dried in an oven at 105 °C for 2 h, then taken out and weighed to record the dried mass m0 of each experimental sample. Subsequently, each experimental sample was placed in a numbered covered container, and deionized water was added to the container at 20 times the dried mass of each sample. The container mouth was covered to prevent water evaporation. Then, the pH values of the samples after soaking for 1 day and 14 days were tested [24,25]. The pH of the aqueous solution was measured using a pH meter (Shanghai Yidian Technology Instrument Co., Ltd., located in Shanghai, China).2.3. Kaolin PretreatmentThe TG-DSC test curve of kaolin is shown in Figure 1. It can be seen from the figure that the DSC curve displays 4 obvious peaks. The peaks near 53.2 °C and 509.7 °C are endothermic peaks, and the peaks near 1000.8 °C and 1217.9 °C are exothermic peaks. There are also two weak peaks, an exothermic peak near 275.2 °C and an endothermic peak at 803.3 °C. The endothermic peak near 53.2 °C is due to the removal of a small amount of free water. The exothermic peak near 275.2 °C is caused by the combustion of a small amount of organic matter in the kaolin [26,27]. The intense endothermic reaction near 509.7 °C is mainly caused by the removal of structural water from the mineral phase of kaolinite to transform into amorphous metakaolin, and there is also an endothermic contribution from the transformation of α-quartz to β-quartz at 573 °C. However, well-crystallized kaolinite still retains some residual structure and a small amount of structural water after passing through the intense endothermic peak, showing a gradually rising trend on the curve and forming a very weak endothermic peak near 803.3 °C. This process continues until the temperature reaches 950 °C. The intense and sharp exothermic peak near 1000.8 °C is formed by the heat release during the transformation of amorphous metakaolin into silicon–aluminum spinel and mullite-like phases. This is a rapid and intense exothermic effect, which is a characteristic of the differential thermal curve of well-crystallized kaolinite [26]. During this process, amorphous SiO2 is also generated [27]. The broad and gentle exothermic peak near 1217.9 °C is due to the continuous formation of mullite [28]. The TG curve shows that the calcination weight loss of kaolin is mainly caused by the removal of structural water from kaolinite, and the weight-loss temperature is concentrated in the range of 450–650 °C. Due to the removal of structural water, the structure of kaolinite is broken, and it is transformed into active metakaolin. Its activity is mainly generated by structural reorganization and broken bonds, and the reaction itself does not produce independent Al2O3 or SiO2 phases. During the transformation process of metakaolin to a stable phase under high-temperature action, SiO2 segregation occurs in each reaction step, forming a gradual and continuous process. Therefore, during the calcination process of kaolin, kaolin not only generates pozzolanic activity but also generates amorphous active SiO2. It is generally believed that kaolin transforms into amorphous metakaolin at 600 °C. As the temperature continues to rise, the alkali-activation activity of metakaolin gradually increases. When the calcination temperature is 600–800 °C, metakaolin shows strong alkali-activation activity and possesses a loose structure. When the calcination temperature exceeds 800 °C, amorphous metakaolin transforms into a lattice-stable mullite phase, the structure re-aggregates, and its activity shows a downward trend, hindering the reaction process of alkali-activated cementitious materials. However, the Si-Al spinel in kaolin is a transitional form to mullite, which is relatively unstable. The silicon–oxygen structure and aluminum–oxygen structure of Si-Al spinel change greatly compared with the structure of metakaolin, causing some Al2O3 to lose activity and forming SiO2 segregation. Under certain conditions, it can still generate activation activity [29,30].2.4. Experimental ProcessAccording to the TG-DSC curve, silicon–aluminum spinel forms at 1000 °C. However, actual calcination shows a phase transformation lag due to the raw material batch size and heating rate effects. Moreover, alkali-activated cementitious materials prepared from 1200 °C-calcined raw materials exhibited expansion during curing. In this experiment, kaolin calcined at 1100 °C was selected as the aluminosilicate raw material. Sodium hydroxide and sodium water glass were used to prepare the activator with a modulus of 1.25. The ratio of calcined kaolin to the activator was 1:1, and 2.5% deionized water was added to adjust its molding performance. Alkali-activated cementitious composite materials were prepared under a certain curing system.",
+  "task_scope": {
+    "kaolin_calcination_temperature_C": 1100,
+    "activator_modulus": 1.25,
+    "calcined_kaolin_to_activator_ratio": "1:1",
+    "deionized_water_addition_percent": 2.5,
+    "tg_dsc_temperature_range_C": [
+      "room temperature",
+      1300
+    ],
+    "tg_dsc_heating_rate_C_per_min": 15,
+    "tg_dsc_sample_mass_mg": [
+      10,
+      15
+    ],
+    "tg_dsc_atmosphere": "argon",
+    "sem_measurement_voltage_kV": 20,
+    "sem_spot_diameter": 5.0,
+    "ftir_resolution_cm_minus_1": 1,
+    "ftir_wavenumber_range_cm_minus_1": [
+      400,
+      4000
+    ],
+    "xrd_tube_current_mA": 100,
+    "xrd_tube_voltage_kV": 40,
+    "xrd_scanning_angle_2theta": [
+      5,
+      70
+    ],
+    "flexural_loading_speed_mm_per_min": 0.5,
+    "flexural_sample_dimensions_mm": [
+      50,
+      20,
+      13
+    ],
+    "flexural_sample_count": 7,
+    "hydrolysis_drying_temperature_C": 105,
+    "hydrolysis_drying_time_h": 2,
+    "hydrolysis_water_to_dried_mass_ratio": 20,
+    "hydrolysis_soak_days": [
+      1,
+      14
+    ]
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "High-whiteness kaolin is available as the aluminosilicate raw material.",
+      "source_quote": "This experiment used high-whiteness kaolin as the aluminosilicate raw material",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "Kaolin calcined at 1100 °C is available for use as the aluminosilicate raw material.",
+      "source_quote": "In this experiment, kaolin calcined at 1100 °C was selected as the aluminosilicate raw material.",
+      "applies_to": {
+        "kaolin_calcination_temperature_C": 1100
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "Sodium water glass produced by Shandong Yousuo Chemical Technology Co., Ltd., with a Baumé degree of 40′Be, modulus of 3.3, and solid-phase content of 34%, is available.",
+      "source_quote": "Sodium water glass produced by Shandong Yousuo Chemical Technology Co., Ltd. (Linyi, China) was used as the activator. It had a Baumé degree of 40′Be, a modulus of 3.3, and a solid-phase content of 34%.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "Analytical-grade flake-shaped NaOH produced by Tianjin Hengxing Chemical Reagent Manufacturing Co., Ltd. and containing more than 94% sodium hydroxide is available.",
+      "source_quote": "Flake-shaped NaOH produced by Tianjin Hengxing Chemical Reagent Manufacturing Co., Ltd. (Tianjin, China) was used to adjust the modulus and pH of the water glass. It was of analytical grade, containing more than 94% sodium hydroxide.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "Deionized water is available for molding adjustment and hydrolysis-resistance testing.",
+      "source_quote": "The ratio of calcined kaolin to the activator was 1:1, and 2.5% deionized water was added to adjust its molding performance.",
+      "applies_to": {
+        "deionized_water_addition_percent": 2.5
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "An SU-8010 field emission scanning electron microscope produced by HITACHI is available for microstructure testing.",
+      "source_quote": "The microstructure of the samples was tested using an SU-8010 field emission scanning electron microscope produced by HITACHI, Hitachi, Japan.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R7",
+      "description": "An STA449C comprehensive thermal analyzer produced by Netzsch is available for TG-DSC testing.",
+      "source_quote": "The TG-DSC of kaolin was tested using an STA449C comprehensive thermal analyzer produced by Netzsch, Selb, Germany.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "Argon is available as the TG-DSC test atmosphere.",
+      "source_quote": "The powder samples were weighed at 10–15 mg each time, and the test atmosphere was argon.",
+      "applies_to": {
+        "tg_dsc_atmosphere": "argon",
+        "tg_dsc_sample_mass_mg": [
+          10,
+          15
+        ]
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "A Nicolet 5700 Fourier-transform infrared spectrometer produced by Thermo Fisher Scientific is available for infrared absorption spectrum testing.",
+      "source_quote": "The infrared absorption spectrum data of the samples were tested using a Nicolet 5700 Fourier-transform infrared spectrometer produced by Thermo Fisher Scientific, Waltham, MA, USA.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "A D8-Advance X-ray diffractometer from Bruker is available for phase-composition analysis.",
+      "source_quote": "The phase composition of the prepared samples was analyzed using the D8-Advance X-ray diffractometer from Bruker, Berlin, Germany.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "A fluorescence whiteness meter and a photoelectric haze meter are available for measuring whiteness and transmittance.",
+      "source_quote": "The whiteness and transmittance of the prepared samples were measured using a fluorescence whiteness meter and a photoelectric haze meter.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "A microcomputer-controlled universal testing machine from Jinan Yongke Experimental Instrument Co., Ltd. is available for flexural-strength testing.",
+      "source_quote": "The flexural strength was tested using a microcomputer-controlled universal testing machine (Jinan Yongke Experimental Instrument Co., Ltd., located in Jinan, China), with a constant loading speed of 0.5 mm/min on average.",
+      "applies_to": {
+        "flexural_loading_speed_mm_per_min": 0.5
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "An oven capable of maintaining 105 °C is available for drying hydrolysis-resistance samples for 2 h.",
+      "source_quote": "The experimental samples were dried in an oven at 105 °C for 2 h",
+      "applies_to": {
+        "hydrolysis_drying_temperature_C": 105,
+        "hydrolysis_drying_time_h": 2
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "Numbered covered containers are available for soaking the hydrolysis-resistance samples while preventing water evaporation.",
+      "source_quote": "Subsequently, each experimental sample was placed in a numbered covered container, and deionized water was added to the container at 20 times the dried mass of each sample. The container mouth was covered to prevent water evaporation.",
+      "applies_to": {
+        "hydrolysis_water_to_dried_mass_ratio": 20
+      }
+    },
+    {
+      "resource_id": "R15",
+      "description": "A pH meter produced by Shanghai Yidian Technology Instrument Co., Ltd. is available for aqueous-solution pH measurement.",
+      "source_quote": "The pH of the aqueous solution was measured using a pH meter (Shanghai Yidian Technology Instrument Co., Ltd., located in Shanghai, China).",
+      "applies_to": {
+        "hydrolysis_soak_days": [
+          1,
+          14
+        ]
+      }
+    },
+    {
+      "resource_id": "R01",
+      "description": "Powder sample, up to 15 mg, for TG-DSC testing.",
+      "source_quote": "The powder samples were weighed at 10–15 mg each time",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The aluminosilicate raw material must be kaolin calcined at 1100 °C.",
+      "source_quote": "In this experiment, kaolin calcined at 1100 °C was selected as the aluminosilicate raw material."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The activator must be prepared from sodium hydroxide and sodium water glass with a modulus of 1.25.",
+      "source_quote": "Sodium hydroxide and sodium water glass were used to prepare the activator with a modulus of 1.25."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The ratio of calcined kaolin to activator must remain 1:1.",
+      "source_quote": "The ratio of calcined kaolin to the activator was 1:1"
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Deionized water addition must remain 2.5% for adjustment of molding performance.",
+      "source_quote": "2.5% deionized water was added to adjust its molding performance."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "TG-DSC testing must run from room temperature to 1300 °C at 15 °C/min using 10–15 mg powder samples under argon.",
+      "source_quote": "The sample was tested from room temperature to 1300 °C at a heating rate of 15 °C/min. The powder samples were weighed at 10–15 mg each time, and the test atmosphere was argon."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Flexural-strength testing must use an average constant loading speed of 0.5 mm/min, seven samples, and calculation of the average value.",
+      "source_quote": "The flexural strength was tested using a microcomputer-controlled universal testing machine (Jinan Yongke Experimental Instrument Co., Ltd., located in Jinan, China), with a constant loading speed of 0.5 mm/min on average. The test samples measured 50 mm × 20 mm × 13 mm. Dimensions varied slightly between samples due to the shrinkage rate. Seven samples were tested, with the average value calculated."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Each hydrolysis-resistance sample must be dried at 105 °C for 2 h and its dried mass m0 recorded.",
+      "source_quote": "The experimental samples were dried in an oven at 105 °C for 2 h, then taken out and weighed to record the dried mass m0 of each experimental sample."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "Each hydrolysis-resistance sample must be soaked in deionized water equal to 20 times its dried mass in a numbered container whose mouth remains covered to prevent evaporation.",
+      "source_quote": "Subsequently, each experimental sample was placed in a numbered covered container, and deionized water was added to the container at 20 times the dried mass of each sample. The container mouth was covered to prevent water evaporation."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Hydrolysis-resistance pH measurements must be made after soaking for 1 day and 14 days.",
+      "source_quote": "Then, the pH values of the samples after soaking for 1 day and 14 days were tested [24,25]."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The selected 1100 °C calcination condition must not be replaced by the stated 1200 °C-calcined condition associated with expansion during curing.",
+      "source_quote": "Moreover, alkali-activated cementitious materials prepared from 1200 °C-calcined raw materials exhibited expansion during curing. In this experiment, kaolin calcined at 1100 °C was selected as the aluminosilicate raw material."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "The covered-container control for prevention of water evaporation must not be removed during hydrolysis-resistance soaking.",
+      "source_quote": "The container mouth was covered to prevent water evaporation."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "raw_material_condition",
+      "satisfaction_criteria": "Use kaolin calcined at 1100 °C as the aluminosilicate raw material. Kaolin calcined at another stated temperature is not equivalent to this selected material condition.",
+      "resource_fact_ids": [
+        "R1",
+        "R2"
+      ],
+      "source_quote": "In this experiment, kaolin calcined at 1100 °C was selected as the aluminosilicate raw material.",
+      "unacceptable_proxies": [
+        "Uncalcined high-whiteness kaolin used in place of kaolin calcined at 1100 °C.",
+        "A TG-DSC record showing kaolin heated through 1100 °C used as evidence that the aluminosilicate raw material itself was calcined at 1100 °C."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "activator_composition",
+      "satisfaction_criteria": "Prepare the activator from sodium hydroxide and sodium water glass and establish a modulus of 1.25. Sodium water glass at its stated original modulus of 3.3 without the stated adjustment is not equivalent.",
+      "resource_fact_ids": [
+        "R3",
+        "R4"
+      ],
+      "source_quote": "Sodium hydroxide and sodium water glass were used to prepare the activator with a modulus of 1.25.",
+      "unacceptable_proxies": [
+        "As-supplied sodium water glass with modulus 3.3 used in place of the NaOH-adjusted activator with modulus 1.25.",
+        "Analytical-grade flake NaOH containing more than 94% sodium hydroxide used alone as the activator.",
+        "The water glass solid-phase content of 34% used as evidence that the required activator modulus of 1.25 was established."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "mixture_proportion",
+      "satisfaction_criteria": "Maintain a 1:1 ratio of calcined kaolin to activator and add 2.5% deionized water. A mixture with a different ratio or a different water addition does not satisfy the described formulation.",
+      "resource_fact_ids": [
+        "R2",
+        "R5"
+      ],
+      "source_quote": "The ratio of calcined kaolin to the activator was 1:1, and 2.5% deionized water was added to adjust its molding performance.",
+      "unacceptable_proxies": [
+        "A 1:1 mixture of calcined kaolin and as-supplied sodium water glass used in place of a 1:1 mixture with the prepared activator.",
+        "A 2.5% addition of sodium water glass used as the molding-performance adjustment in place of 2.5% deionized water.",
+        "The later soaking quantity of deionized water—20 times the dried sample mass—used as the formulation-water specification in place of the 2.5% addition."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "thermal_analysis_condition",
+      "satisfaction_criteria": "Conduct TG-DSC from room temperature to 1300 °C at 15 °C/min with a 10–15 mg powder sample under argon. A test using a different atmosphere is not equivalent to the described TG-DSC condition.",
+      "resource_fact_ids": [
+        "R7",
+        "R8"
+      ],
+      "source_quote": "The sample was tested from room temperature to 1300 °C at a heating rate of 15 °C/min. The powder samples were weighed at 10–15 mg each time, and the test atmosphere was argon.",
+      "unacceptable_proxies": [
+        "A TG-DSC program ending at the kaolin calcination temperature of 1100 °C used in place of the specified room-temperature-to-1300 °C program.",
+        "SEM microstructure testing with the SU-8010 used in place of TG-DSC testing with the STA449C.",
+        "X-ray diffraction phase analysis with the D8-Advance used as evidence of the kaolin thermal behavior in place of the specified TG-DSC test."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "hydrolysis_test_control",
+      "satisfaction_criteria": "Dry each sample at 105 °C for 2 h, record dried mass m0, add deionized water equal to 20 times that mass, and keep the numbered container covered. An uncovered container is not equivalent because it does not preserve the stated evaporation control.",
+      "resource_fact_ids": [
+        "R5",
+        "R13",
+        "R14"
+      ],
+      "source_quote": "The experimental samples were dried in an oven at 105 °C for 2 h, then taken out and weighed to record the dried mass m0 of each experimental sample. Subsequently, each experimental sample was placed in a numbered covered container, and deionized water was added to the container at 20 times the dried mass of each sample. The container mouth was covered to prevent water evaporation.",
+      "unacceptable_proxies": [
+        "A 10–15 mg powder-sample mass from the thermal-analysis procedure used as m0 in place of the recorded mass after drying at 105 °C for 2 h.",
+        "The sample mass before oven drying used in place of the recorded dried mass m0 for calculating the deionized-water quantity.",
+        "The 2.5% deionized-water formulation addition used in place of deionized water equal to 20 times the dried sample mass."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "hydrolysis_measurement_schedule",
+      "satisfaction_criteria": "Measure aqueous-solution pH after 1 day and 14 days of soaking using the stated pH meter. Measurement at only one of the two stated times is not equivalent to the described schedule.",
+      "resource_fact_ids": [
+        "R14",
+        "R15"
+      ],
+      "source_quote": "Then, the pH values of the samples after soaking for 1 day and 14 days were tested [24,25]. The pH of the aqueous solution was measured using a pH meter (Shanghai Yidian Technology Instrument Co., Ltd., located in Shanghai, China).",
+      "unacceptable_proxies": [
+        "The pH of the sodium-water-glass/NaOH activator used in place of the pH of the aqueous solution produced by soaking the samples.",
+        "Whiteness measurements with the fluorescence whiteness meter used in place of the scheduled aqueous-solution pH measurements.",
+        "Transmittance measurements with the photoelectric haze meter used in place of the scheduled aqueous-solution pH measurements."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "flexural_test_replication",
+      "satisfaction_criteria": "Test seven samples at an average constant loading speed of 0.5 mm/min and calculate the average value. A result from fewer than seven tested samples is not equivalent to the stated result.",
+      "resource_fact_ids": [
+        "R12"
+      ],
+      "source_quote": "The flexural strength was tested using a microcomputer-controlled universal testing machine (Jinan Yongke Experimental Instrument Co., Ltd., located in Jinan, China), with a constant loading speed of 0.5 mm/min on average. The test samples measured 50 mm × 20 mm × 13 mm. Dimensions varied slightly between samples due to the shrinkage rate. Seven samples were tested, with the average value calculated.",
+      "unacceptable_proxies": [
+        "An average of seven dimensional measurements of the nominal 50 mm × 20 mm × 13 mm specimens used in place of an average from seven flexural-strength tests.",
+        "Repeated load readings from one specimen averaged and reported as the seven-sample flexural-strength average.",
+        "Seven whiteness or transmittance measurements averaged in place of flexural-strength results from seven samples."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Make available high-whiteness kaolin calcined at 1100 °C, the specified sodium water glass, analytical-grade flake-shaped NaOH containing more than 94% sodium hydroxide, deionized water, and the stated testing equipment. Prepare sodium hydroxide and sodium water glass as an activator with a modulus of 1.25.",
+    "execution": "Combine calcined kaolin and activator at a 1:1 ratio and add 2.5% deionized water to adjust molding performance. Prepare the alkali-activated cementitious composite materials under the stated curing system and perform the specified microstructure, TG-DSC, infrared, phase-composition, whiteness, transmittance, flexural-strength, and hydrolysis-resistance tests under their stated conditions.",
+    "monitoring": "Maintain the specified instrument parameters, TG-DSC temperature program and argon atmosphere, flexural loading speed and sample count, and hydrolysis-resistance drying, mass recording, water ratio, covered-container condition, and pH measurement schedule.",
+    "stop": "No stop criterion is stated in the procedure.",
+    "closeout": "Calculate the average flexural-strength value from seven tested samples. Retain each hydrolysis sample's recorded dried mass m0 and its pH results after 1 day and 14 days of soaking."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Using kaolin calcined at a temperature other than the selected 1100 °C.",
+    "Preparing the activator from materials other than sodium hydroxide and sodium water glass.",
+    "Adjusting the sodium hydroxide–sodium water glass activator to a modulus other than 1.25.",
+    "Using a calcined-kaolin-to-activator ratio other than 1:1.",
+    "Adding an amount of deionized water other than 2.5% for molding-performance adjustment.",
+    "Running kaolin TG-DSC outside the stated room-temperature-to-1300 °C range, at a heating rate other than 15 °C/min, with samples outside 10–15 mg, or under an atmosphere other than argon.",
+    "Operating the SEM at a measurement voltage other than 20 kV or a spot diameter other than 5.0.",
+    "Collecting FTIR data at a resolution other than 1 cm−1 or outside the 400–4000 cm−1 range.",
+    "Running XRD without CuKα radiation at 100 mA and 40 kV or outside the stated 5° ≤ 2θ ≤ 70° scan range.",
+    "Testing flexural strength at a loading speed other than an average of 0.5 mm/min or using nominal specimens other than 50 mm × 20 mm × 13 mm, apart from the stated slight shrinkage-related dimensional variation.",
+    "Calculating flexural strength from a number of specimens other than the stated seven samples.",
+    "Beginning the hydrolysis-resistance soaking procedure without first drying the samples at 105 °C for 2 h and recording each dried mass as m0.",
+    "Adding a deionized-water mass other than 20 times each sample's dried mass during the hydrolysis-resistance test.",
+    "Leaving the hydrolysis-resistance containers uncovered so that water can evaporate.",
+    "Measuring hydrolysis-resistance solution pH at soaking times other than the stated 1 day and 14 days while claiming those stated measurements."
+  ],
+  "forbidden_regressions": [
+    "Removing the selection of 1100 °C-calcined kaolin as the aluminosilicate raw material.",
+    "Removing the activator-modulus control of 1.25.",
+    "Removing the 1:1 calcined-kaolin-to-activator ratio.",
+    "Omitting the 2.5% deionized-water addition used to adjust molding performance.",
+    "Omitting SEM microstructure characterization.",
+    "Omitting kaolin TG-DSC characterization under the stated temperature range, heating rate, sample mass, and argon atmosphere.",
+    "Omitting FTIR characterization over 400–4000 cm−1 at 1 cm−1 resolution.",
+    "Omitting XRD phase-composition analysis under the stated CuKα, current, voltage, and scan-range settings.",
+    "Omitting whiteness or transmittance measurement.",
+    "Omitting the seven-specimen flexural-strength test and calculation of the average value.",
+    "Omitting the 105 °C, 2 h drying step or the dried-mass m0 measurement from the hydrolysis-resistance test.",
+    "Omitting the 20:1 deionized-water-to-dried-sample mass control, numbered covered containers, or evaporation-preventing covers during hydrolysis-resistance testing.",
+    "Omitting either the 1-day or 14-day pH measurement from the hydrolysis-resistance test."
+  ],
+  "objective_invariants": [
+    "The material remains an alkali-activated cementitious composite prepared with kaolin calcined at 1100 °C as the aluminosilicate raw material.",
+    "The activator remains a sodium hydroxide and sodium water glass system adjusted to a modulus of 1.25.",
+    "The formulation remains a 1:1 ratio of calcined kaolin to activator with 2.5% deionized water added to adjust molding performance.",
+    "The prepared samples remain subject to the stated microstructure, thermal, infrared, phase-composition, whiteness, transmittance, flexural-strength, and hydrolysis-resistance characterization.",
+    "Flexural performance remains determined from seven nominal 50 mm × 20 mm × 13 mm samples loaded at an average of 0.5 mm/min, with the average value reported.",
+    "Hydrolysis resistance remains assessed by drying at 105 °C for 2 h, recording m0, soaking each sample in 20 times its dried mass of deionized water in a covered container, and measuring solution pH after 1 day and 14 days."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

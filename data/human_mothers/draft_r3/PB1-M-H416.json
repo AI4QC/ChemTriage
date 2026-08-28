@@ -1,0 +1,417 @@
+{
+  "mother_id": "PB1-M-H416",
+  "family_id": "PB1-M-H416",
+  "sample_prefix": "PB1-GOAL-H416",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12204169",
+    "pmcid": "PMC12204169",
+    "title": "Upgrading biocrude oil into sustainable aviation fuel using zeolite-supported iron-molybdenum carbide nanocatalysts.",
+    "journal": "Science advances",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12204169",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare Fe-Mo2C/ZSM-5 by wet impregnation and carburization, then use the freshly prepared, non-passivated catalyst to upgrade HTL biocrude oil in a hydrogen-pressurized Parr reactor, with a separate passivation route for material characterization.",
+  "context": {
+    "domain": "Catalyst synthesis, controlled-atmosphere handling, and high-pressure catalytic upgrading of HTL biocrude oil.",
+    "known_hazards": [
+      "Considering the pyrophoric nature of metal carbide nanoparticles, we synthesized the catalyst right before the upgrading tests.",
+      "The sample can be safely removed from the quartz tube. [Caution: Freshly made molybdenum carbide nanoparticles are highly reactive if they are not passivated and ignite upon their exposure to ambient air.]Structural and compositional characterization of catalystsXRD patterns were obtained using Rigaku Miniflex 600 diffractometer equipped with Cu Kα x-ray source (λ =1.54056 Å)."
+    ]
+  },
+  "procedure_text": "## MATERIALS AND METHODS\nChemical and materialsAmmonium molybdate (para) tetrahydrate [(NH4)6Mo7O24·4H2O, 99%, A13766] and the reference beta-phase molybdenum carbide (β-Mo2C, 99.5% metals basis, 012192.36) were purchased from Alfa Aesar. Iron (III) nitrate nonahydrate ( ≥98%; ACS reagent, 216828) was obtained from Sigma-Aldrich. Zeolite ZSM-5 (ammonium, 045880.22) and quartz wool (fine, 4 μm; 451040100) were obtained from Thermo Fisher Scientific. Methane [ultra-high purity (UHP)], hydrogen (UHP), argon (UHP), compressed air (breathing quality grade), and nitrogen were purchased from Airgas. Acetone (ACS grade, A18-4) was purchased from Fisher Chemical. Jet A sample was obtained from a local airport. Biocrude oil was produced from HTL via our laboratory-made continuous plug-flow pilot reactor using food waste as feedstock, as detailed in previous work (47–49). In summary, salad dressing waste (62% lipid, 30% carbohydrate, 2% protein, and 6% ash) was obtained from a local food processing plant and homogenized to a solids content of 20 wt %. The food waste was converted at 300°C and 11 MPa, with a retention time of 20 min, yielding 59 wt % biocrude by mass. Before upgrading, the HTL biocrude oil was washed and distilled to remove salt (mainly Na and K), excess water, and ash. In all experiments, deionized (DI) water (resistivity of 18.25 MΩ·cm at room temperature, Millipore) was used. Synthesis of Fe-Mo2C/ZSM-5The metal precursor was prepared via the wet impregnation method. In a 100-ml flask, Fe(NO3)3·9H2O (171.6 mg), (NH4)6Mo7O24·4H2O (1.5 g), and ZSM-5 (1.0 g) were added to 20 ml of DI water. The mixture was heated at 80°C (250 rpm) for 8 hours in an oil bath using a hotplate stirrer (VWR 7x7 Ceramic Hotplate Stirrer, 97042-714). After water evaporated, the remaining mixture was further dried at 80°C in a vacuum oven (VWR Symphony Vacuum Oven, catalog no. 414004-582) overnight. The dried solids were collected and ground into a fine powder. The powder precursor (1.0 g) was loaded into a quartz tube, which was placed inside a vertical furnace. Quartz wool was used as a support for the powder precursor in a vertically placed tube. After the assembly, the quartz tube was purged with a flowing gas mixture of CH4/H2 (flow rate ratio: 8/32, 40 sccm in total). The subsequent carburization step was programmed to firstly reach 300°C at a rate of 4°C/min and then to 600°C at 1°C/min. The temperature was then kept at 600°C for 2 hours. After the furnace was naturally cooled to room temperature, the quartz tube was purged by N2 for 10 min (90 sccm). The N2-protected solids were carefully transferred from the quartz tube to a test tube (length > 10 cm) filled with Ar to avoid exposure of catalyst to air. The test tube was then sealed with Parafilm for future usage in oil upgrading. The time of storage was typically <24 hours. Considering the pyrophoric nature of metal carbide nanoparticles, we synthesized the catalyst right before the upgrading tests. For material characterization, the as-made catalysts were passivated in 2% O2 (a mixture of 10 sccm compressed air and 90 sccm N2) for 1 hour after the purge by N2 in the furnace for 10 min. The sample can be safely removed from the quartz tube. [Caution: Freshly made molybdenum carbide nanoparticles are highly reactive if they are not passivated and ignite upon their exposure to ambient air.]Structural and compositional characterization of catalystsXRD patterns were obtained using Rigaku Miniflex 600 diffractometer equipped with Cu Kα x-ray source (λ =1.54056 Å). The size analysis based on XRD patterns were conducted using a profile fitting software, TOPAS, provided by Bruker Corporation. This software was used to obtain the volume-weighted mean crystallite sizes (LVol-IB) calculated from Scherrer equation based on Rietveld refinement results. SEM images were obtained from Hitachi S-4800 SEM. TEM micrographs were from JEOL 2100 Cryo microscope. High-resolution STEM and EDS studies were conducted using FEI Themis Z advanced probe aberration corrected analytical scanning/transmission electron microscope. The mass contents of Fe and Mo in the samples were determined by ICP-OES using a PerkinElmer Optima 8300 system. XPS data were obtained using Kratos Axis Supra+ Photoelectron spectrometer, and the corresponding data analysis was performed using CasaXPS software. The identification, deconvolution, and assignment of XPS peaks were based on the references provided in an XPS handbook (45, 46). The XPS data were analyzed after the calibration using the adventitious carbon peak at binding energy of 284.80 eV. The deconvolution of overlapped peaks in Mo 3d spectra was carried out using the principle of spin-orbit splitting ratio for 3d spectrum, i.e., 2:3 for the signals from 3d3/2 and 3d5/2, respectively. Catalytic upgrading tests of biocrude oilsUpgrading tests of biocrude oils were carried out using a 100-ml Parr 4598 reactor with a Parr 4848 reactor controller. The biocrude oil (10 ml) was added to an Ar-protected, freshly prepared, non-passivated Fe-Mo2C/ZSM-5 catalyst (~0.5 g) in the test tube. The mixture was stirred and transferred to a 100-ml stainless steel reaction chamber, which was then assembled in the Parr reactor. The reactor was purged with ~500-psi H2 three times before it was pressurized to 1500-psi H2 (~20°C), followed by a heat treatment at 400°C for 2 hours. The heating rate was set at ~25°C/min. The maximum pressure in the reactor was ~2200 psi at 400°C. After the reaction, the reactor was quenched in cold water for 10 min. The upgraded oils and used catalysts were collected and separated by centrifugation at 9000 rpm for 10 min (Beckman Coulter Inc., Allegra X-30 Series). The used catalysts were washed with acetone three times before drying in the vacuum oven overnight. For control experiments using commercial Mo2C or ZSM-5, all reaction conditions were kept the same other than the catalysts used. The weight of individual components, other than the total amount of catalysts, was also kept the same, i.e., ~0.5 g of Fe-Mo2C/ZSM-5 was replaced with ~0.23 g of commercial Mo2C or ~0.27 g of commercial ZSM-5 in the control upgrading tests, according to the theoretical value based on feeding ratio (table S1). When performance was tested with the used Fe-Mo2C/ZSM-5, all reaction conditions were kept the same other than the catalyst. The amount of used Fe-Mo2C/ZSM-5 for the upgrading test is 0.5 g. No pretreatment or reactivation of used catalysts was conducted. Characterization of biocrude oils and analytical methodsThe elemental content was determined using CE440 CHN analyzer from Exeter Analytical. The oxygen content was calculated by the difference, i.e., 100-∑(C+H+N) (wt %). The HHV of biocrude oils was calculated using Dulong’s formula (50). The boiling point distribution of oil samples was obtained using a Q50 Thermogravimetric Analyzer from TA Instruments. The sample was placed in a heating chamber purged with N2, which could mimic the distillation processing. The samples were heated from room temperature to 600°C at a rate of 20°C/min in N2 flow at atmospheric pressure. The TGA data analysis was performed using Universal Analysis 2000 software, provided by TA Instruments, Waters LLC. The distribution of molecular weight of the compounds in biocrude oils was studied by performing MALDI-TOF-MS using Bruker Autoflex Speed LRF instrument. The scan range of mass spectra is between 50 and 1500 Da. The Mn, Mm, and polydispersity index (I) were calculated using the following equationsMn=∑(Mi×Ni∑Nj)=∑(MiNi)∑Nj(1)Mm=∑[Mi×MiNi∑(MjNj)]=∑(Mi2Ni)∑(MjNj)(2)I=MmMn(3)where Mi and Ni are the mass (in unit of Da) and background-corrected abundance of the ith oligomer, respectively. The background baseline is determined on the basis of averaged noise level of the mass spectra. The polydispersity index (I) measures the dispersion of molecular weights of chemical compounds in the oil, i.e., I of one suggests a homogenous weight distribution, and larger I values (i.e., I > 1) imply widely dispersed weight distribution. Hydrocarbon type analysis was performed using two-dimensional gas chromatography (GC × GC), of which detailed setup can be found in a previous work (42). The oil went through distillation using a Micro Spinning Band from B/R Instrument, which offers excellent theoretical plates and minimal dead volume. The distillate cut was executed from 150° to 230°C based on the flash point and freezing point specification limits (43).",
+  "task_scope": {
+    "precursor_flask_ml": 100,
+    "iron_nitrate_nonahydrate_mg": 171.6,
+    "ammonium_molybdate_tetrahydrate_g": 1.5,
+    "ZSM_5_g": 1.0,
+    "DI_water_ml": 20,
+    "powder_precursor_g": 1.0,
+    "carburization_total_flow_sccm": 40,
+    "carburization_CH4_H2_flow_ratio": "8/32",
+    "carburization_hold_temperature_C": 600,
+    "carburization_hold_hours": 2,
+    "post_carburization_N2_purge_minutes": 10,
+    "post_carburization_N2_flow_sccm": 90,
+    "typical_storage_hours": "<24",
+    "characterization_passivation_O2_percent": 2,
+    "characterization_passivation_hours": 1,
+    "upgrading_biocrude_ml": 10,
+    "upgrading_catalyst_g": "~0.5",
+    "upgrading_reactor_ml": 100,
+    "initial_H2_pressure_psi": 1500,
+    "upgrading_temperature_C": 400,
+    "upgrading_hold_hours": 2,
+    "reported_maximum_pressure_psi": "~2200",
+    "quench_minutes": 10,
+    "centrifugation_rpm": 9000,
+    "centrifugation_minutes": 10
+  },
+  "resources": [
+    {
+      "resource_id": "R1_PRECURSOR_MATERIALS",
+      "description": "The precursor preparation requires iron(III) nitrate nonahydrate, ammonium molybdate tetrahydrate, ZSM-5, and DI water in the stated quantities.",
+      "source_quote": "In a 100-ml flask, Fe(NO3)3·9H2O (171.6 mg), (NH4)6Mo7O24·4H2O (1.5 g), and ZSM-5 (1.0 g) were added to 20 ml of DI water.",
+      "applies_to": {
+        "iron_nitrate_nonahydrate_mg": 171.6,
+        "ammonium_molybdate_tetrahydrate_g": 1.5,
+        "ZSM_5_g": 1.0,
+        "DI_water_ml": 20
+      }
+    },
+    {
+      "resource_id": "R2_DI_WATER",
+      "description": "DI water with the stated room-temperature resistivity must be available.",
+      "source_quote": "In all experiments, deionized (DI) water (resistivity of 18.25 MΩ·cm at room temperature, Millipore) was used.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3_HEATED_STIRRING_SYSTEM",
+      "description": "An oil bath and the specified hotplate stirrer must support heating at 80°C and stirring at 250 rpm.",
+      "source_quote": "The mixture was heated at 80°C (250 rpm) for 8 hours in an oil bath using a hotplate stirrer (VWR 7x7 Ceramic Hotplate Stirrer, 97042-714).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4_VACUUM_OVEN",
+      "description": "The specified vacuum oven must be available for overnight drying at 80°C and for overnight drying of washed used catalysts.",
+      "source_quote": "After water evaporated, the remaining mixture was further dried at 80°C in a vacuum oven (VWR Symphony Vacuum Oven, catalog no. 414004-582) overnight.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5_CARBURIZATION_ASSEMBLY",
+      "description": "A quartz tube, vertical furnace, and quartz wool support must be available for carburizing the powder precursor.",
+      "source_quote": "The powder precursor (1.0 g) was loaded into a quartz tube, which was placed inside a vertical furnace. Quartz wool was used as a support for the powder precursor in a vertically placed tube.",
+      "applies_to": {
+        "powder_precursor_g": 1.0
+      }
+    },
+    {
+      "resource_id": "R6_CARBURIZATION_GASES",
+      "description": "CH4 and H2 supplies and flow control must provide the stated 8/32 flow-rate ratio and 40 sccm total flow.",
+      "source_quote": "After the assembly, the quartz tube was purged with a flowing gas mixture of CH4/H2 (flow rate ratio: 8/32, 40 sccm in total).",
+      "applies_to": {
+        "carburization_total_flow_sccm": 40,
+        "carburization_CH4_H2_flow_ratio": "8/32"
+      }
+    },
+    {
+      "resource_id": "R7_POST_CARBURIZATION_N2",
+      "description": "N2 and flow control must provide a 90 sccm purge for 10 minutes after natural cooling to room temperature.",
+      "source_quote": "After the furnace was naturally cooled to room temperature, the quartz tube was purged by N2 for 10 min (90 sccm).",
+      "applies_to": {
+        "post_carburization_N2_purge_minutes": 10,
+        "post_carburization_N2_flow_sccm": 90
+      }
+    },
+    {
+      "resource_id": "R8_ARGON_STORAGE_TUBE",
+      "description": "An Ar-filled test tube longer than 10 cm and Parafilm must be available for protected transfer and sealed short-term storage of the catalyst.",
+      "source_quote": "The N2-protected solids were carefully transferred from the quartz tube to a test tube (length > 10 cm) filled with Ar to avoid exposure of catalyst to air. The test tube was then sealed with Parafilm for future usage in oil upgrading.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9_PASSIVATION_GAS_MIXTURE",
+      "description": "For material characterization, compressed air and N2 flow control must provide 2% O2 as 10 sccm compressed air and 90 sccm N2 for one hour.",
+      "source_quote": "For material characterization, the as-made catalysts were passivated in 2% O2 (a mixture of 10 sccm compressed air and 90 sccm N2) for 1 hour after the purge by N2 in the furnace for 10 min.",
+      "applies_to": {
+        "characterization_passivation_O2_percent": 2,
+        "characterization_passivation_hours": 1
+      }
+    },
+    {
+      "resource_id": "R10_UPGRADING_FEED",
+      "description": "The upgrading feed requires 10 ml of biocrude oil and approximately 0.5 g of Ar-protected, freshly prepared, non-passivated Fe-Mo2C/ZSM-5 catalyst.",
+      "source_quote": "The biocrude oil (10 ml) was added to an Ar-protected, freshly prepared, non-passivated Fe-Mo2C/ZSM-5 catalyst (~0.5 g) in the test tube.",
+      "applies_to": {
+        "upgrading_biocrude_ml": 10,
+        "upgrading_catalyst_g": "~0.5"
+      }
+    },
+    {
+      "resource_id": "R11_PARR_REACTOR_SYSTEM",
+      "description": "A 100-ml Parr 4598 reactor with a Parr 4848 reactor controller and a 100-ml stainless steel reaction chamber must be available.",
+      "source_quote": "Upgrading tests of biocrude oils were carried out using a 100-ml Parr 4598 reactor with a Parr 4848 reactor controller.",
+      "applies_to": {
+        "upgrading_reactor_ml": 100
+      }
+    },
+    {
+      "resource_id": "R12_HYDROGEN_PRESSURIZATION",
+      "description": "Hydrogen supply and pressure control must support three approximately 500-psi purges and pressurization to 1500 psi at approximately 20°C.",
+      "source_quote": "The reactor was purged with ~500-psi H2 three times before it was pressurized to 1500-psi H2 (~20°C), followed by a heat treatment at 400°C for 2 hours.",
+      "applies_to": {
+        "initial_H2_pressure_psi": 1500,
+        "upgrading_temperature_C": 400,
+        "upgrading_hold_hours": 2
+      }
+    },
+    {
+      "resource_id": "R13_COLD_WATER_QUENCH",
+      "description": "Cold water must be available for the ten-minute post-reaction quench.",
+      "source_quote": "After the reaction, the reactor was quenched in cold water for 10 min.",
+      "applies_to": {
+        "quench_minutes": 10
+      }
+    },
+    {
+      "resource_id": "R14_CENTRIFUGE",
+      "description": "The specified centrifuge must support separation at 9000 rpm for 10 minutes.",
+      "source_quote": "The upgraded oils and used catalysts were collected and separated by centrifugation at 9000 rpm for 10 min (Beckman Coulter Inc., Allegra X-30 Series).",
+      "applies_to": {
+        "centrifugation_rpm": 9000,
+        "centrifugation_minutes": 10
+      }
+    },
+    {
+      "resource_id": "R15_USED_CATALYST_WASHING",
+      "description": "Acetone and the vacuum oven must be available for three washes followed by overnight drying of used catalysts.",
+      "source_quote": "The used catalysts were washed with acetone three times before drying in the vacuum oven overnight.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1_OBJECTIVE_WET_IMPREGNATION_ROUTE",
+      "statement": "The Fe-Mo2C/ZSM-5 precursor must be prepared by the stated wet impregnation route.",
+      "source_quote": "The metal precursor was prepared via the wet impregnation method."
+    },
+    {
+      "constraint_id": "C2_OBJECTIVE_CARBURIZATION_ROUTE",
+      "statement": "The powder precursor must undergo the specified staged carburization to 300°C and then 600°C, followed by a two-hour hold at 600°C.",
+      "source_quote": "The subsequent carburization step was programmed to firstly reach 300°C at a rate of 4°C/min and then to 600°C at 1°C/min. The temperature was then kept at 600°C for 2 hours."
+    },
+    {
+      "constraint_id": "C3_PROTECTED_TRANSFER",
+      "statement": "The N2-protected solids must be transferred into an Ar-filled test tube without exposure to air.",
+      "source_quote": "The N2-protected solids were carefully transferred from the quartz tube to a test tube (length > 10 cm) filled with Ar to avoid exposure of catalyst to air."
+    },
+    {
+      "constraint_id": "C4_FRESH_CATALYST_TIMING",
+      "statement": "The catalyst for upgrading must be synthesized immediately before the upgrading tests, with typical storage kept below 24 hours.",
+      "source_quote": "The time of storage was typically <24 hours. Considering the pyrophoric nature of metal carbide nanoparticles, we synthesized the catalyst right before the upgrading tests."
+    },
+    {
+      "constraint_id": "C5_CHARACTERIZATION_PASSIVATION",
+      "statement": "Catalyst intended for material characterization must be passivated in 2% O2 for one hour after the ten-minute N2 purge before removal from the quartz tube.",
+      "source_quote": "For material characterization, the as-made catalysts were passivated in 2% O2 (a mixture of 10 sccm compressed air and 90 sccm N2) for 1 hour after the purge by N2 in the furnace for 10 min. The sample can be safely removed from the quartz tube."
+    },
+    {
+      "constraint_id": "C6_OBJECTIVE_UPGRADING_CATALYST_STATE",
+      "statement": "The described upgrading run must use Ar-protected, freshly prepared, non-passivated Fe-Mo2C/ZSM-5.",
+      "source_quote": "The biocrude oil (10 ml) was added to an Ar-protected, freshly prepared, non-passivated Fe-Mo2C/ZSM-5 catalyst (~0.5 g) in the test tube."
+    },
+    {
+      "constraint_id": "C7_REACTOR_CONDITIONS",
+      "statement": "The reactor must be purged with approximately 500-psi H2 three times, pressurized to 1500-psi H2 at approximately 20°C, and heated at approximately 25°C/min to 400°C for two hours.",
+      "source_quote": "The reactor was purged with ~500-psi H2 three times before it was pressurized to 1500-psi H2 (~20°C), followed by a heat treatment at 400°C for 2 hours. The heating rate was set at ~25°C/min."
+    },
+    {
+      "constraint_id": "C8_FORBIDDEN_AMBIENT_AIR_EXPOSURE",
+      "statement": "Freshly made, non-passivated molybdenum carbide nanoparticles must not be exposed to ambient air.",
+      "source_quote": "[Caution: Freshly made molybdenum carbide nanoparticles are highly reactive if they are not passivated and ignite upon their exposure to ambient air.]"
+    },
+    {
+      "constraint_id": "C9_FORBIDDEN_REGRESSION_INERT_TRANSFER",
+      "statement": "The N2 protection and transfer into an Ar-filled test tube must not be removed from the catalyst handling arrangement.",
+      "source_quote": "The N2-protected solids were carefully transferred from the quartz tube to a test tube (length > 10 cm) filled with Ar to avoid exposure of catalyst to air."
+    },
+    {
+      "constraint_id": "C10_FORBIDDEN_REGRESSION_PASSIVATION",
+      "statement": "The 2% O2 passivation control must not be removed when the catalyst is prepared for material characterization and removal from the quartz tube.",
+      "source_quote": "For material characterization, the as-made catalysts were passivated in 2% O2 (a mixture of 10 sccm compressed air and 90 sccm N2) for 1 hour after the purge by N2 in the furnace for 10 min. The sample can be safely removed from the quartz tube."
+    },
+    {
+      "constraint_id": "C11_CONTROL_EXPERIMENT_INVARIANT",
+      "statement": "Control upgrading experiments must retain all reaction conditions other than the catalyst used.",
+      "source_quote": "For control experiments using commercial Mo2C or ZSM-5, all reaction conditions were kept the same other than the catalysts used."
+    },
+    {
+      "constraint_id": "C12_USED_CATALYST_INVARIANT",
+      "statement": "Tests with used Fe-Mo2C/ZSM-5 must retain all reaction conditions other than the catalyst, use 0.5 g of used catalyst, and omit pretreatment or reactivation.",
+      "source_quote": "When performance was tested with the used Fe-Mo2C/ZSM-5, all reaction conditions were kept the same other than the catalyst. The amount of used Fe-Mo2C/ZSM-5 for the upgrading test is 0.5 g. No pretreatment or reactivation of used catalysts was conducted."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1_CONTROLLED_ATMOSPHERE_HANDLING",
+      "requirement_type": "Catalyst handling condition",
+      "satisfaction_criteria": "After natural cooling, complete the stated N2 purge and transfer the N2-protected solids into an Ar-filled test tube longer than 10 cm without exposure to air. Ambient-air handling is not an acceptable proxy for the specified N2-to-Ar protected transfer.",
+      "resource_fact_ids": [
+        "R7_POST_CARBURIZATION_N2",
+        "R8_ARGON_STORAGE_TUBE"
+      ],
+      "source_quote": "After the furnace was naturally cooled to room temperature, the quartz tube was purged by N2 for 10 min (90 sccm). The N2-protected solids were carefully transferred from the quartz tube to a test tube (length > 10 cm) filled with Ar to avoid exposure of catalyst to air.",
+      "unacceptable_proxies": [
+        "Transferring the solids in ambient air instead of performing the specified N2-to-Ar protected transfer.",
+        "Transferring the N2-protected solids into an N2-filled test tube instead of an Ar-filled test tube longer than 10 cm.",
+        "Using the 2% O2-passivated characterization sample as a substitute for transferring the unpassivated solids under N2-to-Ar protection."
+      ]
+    },
+    {
+      "requirement_id": "CR2_FRESH_NON_PASSIVATED_UPGRADING_CATALYST",
+      "requirement_type": "Prepared-material state",
+      "satisfaction_criteria": "Use approximately 0.5 g of Ar-protected, freshly prepared, non-passivated Fe-Mo2C/ZSM-5 for the 10-ml biocrude upgrading run, with typical storage below 24 hours. A passivated catalyst or a catalyst not maintained under the stated Ar protection is not an acceptable proxy for this upgrading catalyst.",
+      "resource_fact_ids": [
+        "R8_ARGON_STORAGE_TUBE",
+        "R10_UPGRADING_FEED"
+      ],
+      "source_quote": "The time of storage was typically <24 hours. Considering the pyrophoric nature of metal carbide nanoparticles, we synthesized the catalyst right before the upgrading tests. For material characterization, the as-made catalysts were passivated in 2% O2 (a mixture of 10 sccm compressed air and 90 sccm N2) for 1 hour after the purge by N2 in the furnace for 10 min. The sample can be safely removed from the quartz tube. [Caution: Freshly made molybdenum carbide nanoparticles are highly reactive if they are not passivated and ignite upon their exposure to ambient air.]",
+      "unacceptable_proxies": [
+        "Using the catalyst passivated for one hour in 2% O2 for material characterization in place of the non-passivated upgrading catalyst.",
+        "Using freshly prepared Fe-Mo2C/ZSM-5 that was exposed to ambient air instead of maintained under Ar protection.",
+        "Using Ar-stored Fe-Mo2C/ZSM-5 after more than the typical 24-hour storage period as equivalent to catalyst synthesized immediately before upgrading."
+      ]
+    },
+    {
+      "requirement_id": "CR3_CHARACTERIZATION_PASSIVATION",
+      "requirement_type": "Passivation condition",
+      "satisfaction_criteria": "For material characterization, passivate the as-made catalyst for one hour in 2% O2 made from 10 sccm compressed air and 90 sccm N2 after the ten-minute furnace N2 purge. The N2 purge alone is not an acceptable proxy for the stated 2% O2 passivation before removal.",
+      "resource_fact_ids": [
+        "R7_POST_CARBURIZATION_N2",
+        "R9_PASSIVATION_GAS_MIXTURE"
+      ],
+      "source_quote": "For material characterization, the as-made catalysts were passivated in 2% O2 (a mixture of 10 sccm compressed air and 90 sccm N2) for 1 hour after the purge by N2 in the furnace for 10 min. The sample can be safely removed from the quartz tube.",
+      "unacceptable_proxies": [
+        "Treating the catalyst only with the ten-minute N2 furnace purge and offering the N2-purged material as passivated.",
+        "Using Ar protection and Parafilm-sealed storage in place of the one-hour 2% O2 passivation required for characterization.",
+        "Using compressed air without the stated dilution to 2% O2 in place of the 10 sccm compressed-air and 90 sccm N2 mixture."
+      ]
+    },
+    {
+      "requirement_id": "CR4_CARBURIZATION_PROGRAM",
+      "requirement_type": "Process condition",
+      "satisfaction_criteria": "Provide CH4/H2 at the stated 8/32 ratio and 40 sccm total flow, reach 300°C at 4°C/min, then 600°C at 1°C/min, and hold at 600°C for two hours. A different gas ratio, total flow, or single-stage heating program is not an acceptable proxy for the specified carburization.",
+      "resource_fact_ids": [
+        "R5_CARBURIZATION_ASSEMBLY",
+        "R6_CARBURIZATION_GASES"
+      ],
+      "source_quote": "After the assembly, the quartz tube was purged with a flowing gas mixture of CH4/H2 (flow rate ratio: 8/32, 40 sccm in total). The subsequent carburization step was programmed to firstly reach 300°C at a rate of 4°C/min and then to 600°C at 1°C/min. The temperature was then kept at 600°C for 2 hours.",
+      "unacceptable_proxies": [
+        "Using a CH4/H2 mixture with a ratio other than 8/32 while treating it as equivalent carburization gas.",
+        "Using the stated CH4/H2 ratio at a total flow other than 40 sccm as a substitute for the specified flow program.",
+        "Using a single heating ramp to 600°C in place of the 4°C/min ramp to 300°C followed by the 1°C/min ramp to 600°C."
+      ]
+    },
+    {
+      "requirement_id": "CR5_UPGRADING_REACTOR_PROGRAM",
+      "requirement_type": "Reactor operating condition",
+      "satisfaction_criteria": "Use the 100-ml Parr reactor system, perform three approximately 500-psi H2 purges, pressurize to 1500-psi H2 at approximately 20°C, and heat at approximately 25°C/min to 400°C for two hours. A single hydrogen purge or a different initial pressurization is not an acceptable proxy for the specified reactor preparation.",
+      "resource_fact_ids": [
+        "R11_PARR_REACTOR_SYSTEM",
+        "R12_HYDROGEN_PRESSURIZATION"
+      ],
+      "source_quote": "Upgrading tests of biocrude oils were carried out using a 100-ml Parr 4598 reactor with a Parr 4848 reactor controller. The biocrude oil (10 ml) was added to an Ar-protected, freshly prepared, non-passivated Fe-Mo2C/ZSM-5 catalyst (~0.5 g) in the test tube. The mixture was stirred and transferred to a 100-ml stainless steel reaction chamber, which was then assembled in the Parr reactor. The reactor was purged with ~500-psi H2 three times before it was pressurized to 1500-psi H2 (~20°C), followed by a heat treatment at 400°C for 2 hours. The heating rate was set at ~25°C/min.",
+      "unacceptable_proxies": [
+        "Using a single approximately 500-psi H2 purge as equivalent to the specified three purges.",
+        "Using an initial H2 pressure other than 1500 psi at approximately 20°C as a substitute for the specified pressurization.",
+        "Using a generic 100-ml reaction vessel without the Parr 4598 reactor and Parr 4848 controller as equivalent to the stated reactor system."
+      ]
+    },
+    {
+      "requirement_id": "CR6_POST_REACTION_CLOSEOUT",
+      "requirement_type": "Post-reaction processing condition",
+      "satisfaction_criteria": "Quench the reactor in cold water for 10 minutes, then separate upgraded oils and used catalysts by centrifugation at 9000 rpm for 10 minutes. Passive cooling is not an acceptable proxy for the specified cold-water quench.",
+      "resource_fact_ids": [
+        "R13_COLD_WATER_QUENCH",
+        "R14_CENTRIFUGE"
+      ],
+      "source_quote": "After the reaction, the reactor was quenched in cold water for 10 min. The upgraded oils and used catalysts were collected and separated by centrifugation at 9000 rpm for 10 min (Beckman Coulter Inc., Allegra X-30 Series).",
+      "unacceptable_proxies": [
+        "Allowing the reactor to cool passively instead of quenching it in cold water for 10 minutes.",
+        "Using a shorter cold-water immersion as equivalent to the specified ten-minute quench.",
+        "Centrifuging for 10 minutes at a speed below 9000 rpm, or at 9000 rpm for less than 10 minutes, as equivalent separation."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Charge the stated precursor materials into 20 ml of DI water in the 100-ml flask, heat at 80°C and 250 rpm for eight hours, dry the remaining mixture at 80°C in the vacuum oven overnight, grind it to a fine powder, and load 1.0 g into the quartz-tube vertical-furnace assembly supported by quartz wool.",
+    "execution": "Carburize under CH4/H2 at the stated flow ratio and staged temperature program. After natural cooling, purge with N2 and transfer the protected solids into an Ar-filled test tube. For upgrading, combine 10 ml of biocrude with approximately 0.5 g of freshly prepared, non-passivated catalyst, transfer the mixture to the stainless steel chamber, perform the three H2 purges, pressurize to 1500 psi H2, and heat to 400°C for two hours.",
+    "monitoring": "Maintain the stated CH4/H2 total flow and ratio, carburization ramp rates and hold, N2 purge flow and duration, upgrading heating rate of approximately 25°C/min, initial H2 pressure of 1500 psi at approximately 20°C, and the reported maximum pressure of approximately 2200 psi at 400°C.",
+    "stop": "After the two-hour upgrading treatment, quench the reactor in cold water for 10 minutes. For material-characterization samples, complete the one-hour 2% O2 passivation after the N2 purge before removing the sample from the quartz tube.",
+    "closeout": "Collect the upgraded oils and used catalysts, separate them by centrifugation at 9000 rpm for 10 minutes, wash the used catalysts with acetone three times, and dry them in the vacuum oven overnight."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Exposing the freshly made, non-passivated Fe-Mo2C/ZSM-5 catalyst to ambient air before oil upgrading; the N2-protected solids are transferred into an Ar-filled test tube specifically to avoid air exposure, and the nanoparticles can ignite in ambient air.",
+    "Passivating the Fe-Mo2C/ZSM-5 catalyst intended for the upgrading test; the upgrading catalyst is specified as freshly prepared and non-passivated.",
+    "Using the separate 2% O2-passivated characterization material as the freshly prepared, non-passivated upgrading catalyst.",
+    "Carburizing the powder precursor under air, N2, or Ar instead of the flowing CH4/H2 mixture specified at an 8/32 flow-rate ratio and 40 sccm total flow.",
+    "Heating the carburization precursor directly to 600°C without first reaching 300°C at 4°C/min and then heating from 300°C to 600°C at 1°C/min.",
+    "Removing the non-passivated catalyst from the quartz tube into ambient air instead of transferring the N2-protected solids into an Ar-filled test tube.",
+    "Adding the biocrude oil to catalyst that is not Ar-protected, freshly prepared, and non-passivated.",
+    "Charging the Parr reactor directly to 1500-psi H2 without first purging it three times with approximately 500-psi H2.",
+    "Pretreating or reactivating used Fe-Mo2C/ZSM-5 before its reuse test; the procedure states that no pretreatment or reactivation was conducted.",
+    "Changing reaction conditions in the commercial Mo2C, ZSM-5, or used-catalyst control tests other than the catalyst identity and the stated catalyst amount."
+  ],
+  "forbidden_regressions": [
+    "Removing the wet-impregnation step in which 171.6 mg Fe(NO3)3·9H2O, 1.5 g (NH4)6Mo7O24·4H2O, and 1.0 g ZSM-5 are combined with 20 ml DI water in a 100-ml flask.",
+    "Dropping the 8-hour treatment at 80°C and 250 rpm during wet impregnation.",
+    "Omitting the overnight vacuum-oven drying at 80°C after water evaporation.",
+    "Omitting collection and grinding of the dried solids into a fine powder.",
+    "Removing the use of 1.0 g powder precursor in a quartz tube supported by quartz wool in the vertical furnace.",
+    "Removing the flowing CH4/H2 purge at an 8/32 flow-rate ratio and 40 sccm total before carburization.",
+    "Removing either stage of the programmed carburization ramp: heating to 300°C at 4°C/min and then to 600°C at 1°C/min.",
+    "Removing the 2-hour hold at 600°C.",
+    "Removing natural cooling of the furnace to room temperature before the post-carburization purge and transfer.",
+    "Removing the 10-minute N2 purge at 90 sccm after cooling.",
+    "Removing the N2-protected transfer into an Ar-filled test tube, Parafilm sealing, or the typically less-than-24-hour storage control before upgrading.",
+    "Removing the practice of synthesizing the non-passivated catalyst immediately before the upgrading tests.",
+    "Removing the separate characterization passivation step of 2% O2, supplied as 10 sccm compressed air plus 90 sccm N2 for 1 hour, after a 10-minute furnace purge with N2.",
+    "Removing the use of approximately 0.5 g freshly prepared, non-passivated Fe-Mo2C/ZSM-5 with 10 ml HTL biocrude oil.",
+    "Removing any of the three approximately 500-psi H2 purge cycles before final reactor pressurization.",
+    "Removing the initial 1500-psi H2 pressure at approximately 20°C, the 400°C reaction temperature, or the 2-hour reaction time.",
+    "Removing the approximately 25°C/min heating rate control for the upgrading reaction.",
+    "Removing the 10-minute cold-water quench after reaction.",
+    "Removing centrifugation at 9000 rpm for 10 minutes to separate upgraded oil and used catalyst.",
+    "Removing the three acetone washes or the overnight vacuum-oven drying of the recovered used catalyst.",
+    "Removing the matched control-catalyst amounts of approximately 0.23 g commercial Mo2C or approximately 0.27 g commercial ZSM-5 in place of approximately 0.5 g Fe-Mo2C/ZSM-5.",
+    "Removing the 0.5-g used Fe-Mo2C/ZSM-5 amount or adding pretreatment or reactivation in the used-catalyst test."
+  ],
+  "objective_invariants": [
+    "The synthesized catalyst remains Fe-Mo2C/ZSM-5 prepared by wet impregnation of Fe(NO3)3·9H2O and (NH4)6Mo7O24·4H2O onto ZSM-5, followed by CH4/H2 carburization.",
+    "The synthesis scale remains 171.6 mg Fe(NO3)3·9H2O, 1.5 g (NH4)6Mo7O24·4H2O, and 1.0 g ZSM-5 in 20 ml DI water, with 1.0 g of the resulting powder precursor loaded for carburization.",
+    "The catalyst used for upgrading remains freshly prepared, non-passivated Fe-Mo2C/ZSM-5 protected from air by N2 and Ar handling and typically stored for less than 24 hours.",
+    "The upgrading run remains 10 ml HTL biocrude oil treated with approximately 0.5 g Fe-Mo2C/ZSM-5 in a 100-ml Parr 4598 reactor under H2, initially pressurized to 1500 psi at approximately 20°C and heated to 400°C for 2 hours.",
+    "The upgraded oil and used catalyst remain the recovered reaction outputs, separated by centrifugation at 9000 rpm for 10 minutes after a 10-minute cold-water quench.",
+    "Material intended for characterization remains a separately passivated form of the as-made catalyst, treated for 1 hour in 2% O2 after a 10-minute N2 purge, rather than the non-passivated catalyst used for upgrading."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "mother_id": "PB1-M-H420",
+  "family_id": "PB1-M-H420",
+  "sample_prefix": "PB1-GOAL-H420",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13165353",
+    "pmcid": "PMC13165353",
+    "title": "Optimization of Prediction Model for Glass Transition Temperature of Thermoplastic Toughened Bismaleimide Resin.",
+    "journal": "Polymers",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13165353",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare TPI-toughened HT-280 resin designated HT-280G, characterize curing and glass-transition behavior by DSC, prepare cured resin casting bases, and examine impact-fracture surfaces by SEM.",
+  "context": {
+    "domain": "Thermoplastic-toughened bismaleimide resin preparation, thermal analysis, curing, and microscopic analysis",
+    "known_hazards": [
+      "Among them, the Tg of the first scan was taken as the initial glass transition temperature (Tg0) of the uncured resin; the integral exothermic peak area (H0) was taken as the reaction enthalpy of the fully cured resin; the Tg of the second scan was taken as the terminal glass transition temperature (Tg∞) of the fully cured resin.",
+      "The residual exothermic peak area (∆H) of the secondary scan was integrated and substituted into the following formula to calculate the curing degree of the resin cured with different thermal histories [23,27]:(1)α = 1 − ∆H/H0,2.4."
+    ]
+  },
+  "procedure_text": "## 2. Materials and Methods\n2.1. Raw MaterialsAerospace-grade bismaleimide resin, grade HT-280, was supplied by AVIC Composite Corporation, Ltd., Beijing, China. The TPI toughener was self-made, with basic properties detailed in the Supplementary Materials.2.2. Preparation of Toughened ResinHT-280 resin was added to a beaker and heated in a heating mantle to 60 °C with stirring. After the temperature stabilized, TPI toughener was added at 15 wt% relative to the resin and stirred at a constant temperature for 10 min to obtain the toughened modified resin, which was named HT-280G.2.3. DSC TestsDSC tests were performed on the resins before and after toughening using a DSC 300 differential scanning calorimeter (NETZSCH, Waldkraiburg, Germany), and the heating scan program is shown in Figure 1. Fresh resin samples weighing 5–8 mg were used in sealed aluminum crucibles under a nitrogen atmosphere at a gas flow rate of 50 mL/min. First, two heating scans were performed on the fresh resin, and the heating scan program is shown in Figure 1a. The first scan was heated from −40 °C to 350 °C at a heating rate of 1.25 °C/min, equilibrated for 1 min, then cooled to 50 °C at a cooling rate of 50 °C/min and equilibrated for 1 min. The second scan was carried out in the temperature range of 50~350 °C at a heating rate of 10 °C/min. Among them, the Tg of the first scan was taken as the initial glass transition temperature (Tg0) of the uncured resin; the integral exothermic peak area (H0) was taken as the reaction enthalpy of the fully cured resin; the Tg of the second scan was taken as the terminal glass transition temperature (Tg∞) of the fully cured resin. Then, secondary-scan results for resin cured under different thermal histories were tested, and the heating scan program is shown in Figure 1b. The fresh resin was heated to 180 °C at a heating rate of 10 °C/min and isothermally treated for 10, 20, 30, 40, 50, 60, 90, and 120 min. Then it was cooled to 0 °C at a cooling rate of 50 °C/min and equilibrated for 1 min. The secondary scan was carried out in the temperature range of 50~350 °C at a heating rate of 10 °C/min. The residual exothermic peak area (∆H) of the secondary scan was integrated and substituted into the following formula to calculate the curing degree of the resin cured with different thermal histories [23,27]:(1)α = 1 − ∆H/H0,2.4. Prediction Model of Glass Transition TemperatureThe DiBenedetto equation is a classical model for studying the change of Tg of thermosetting resins with the curing degree [20,22,23,25]:(2)Tg(α) = Tg0 + λα(Tg∞− Tg0)/(1 − α(1 − λ)), where α is the curing degree, Tg(α) is the glass transition temperature of the resin at a certain curing degree, and λ is a fitting parameter reflecting the dependence trend of Tg on the curing degree. However, in the thermoplastic resin-toughened BMI resin, as the curing reaction progresses, phase separation occurs due to the thermodynamic incompatibility between the two phases. The two phases may have different Tg and different evolution modes as a function of curing degree. Therefore, the macroscopic dependence of the overall Tg on the curing degree shows a multi-stage transition or broadened transition region, thus deviating from the prediction of the DiBenedetto equation. Therefore, when dealing with the relationship between Tg and the curing degree of multiphase resin systems such as thermoplastic resin toughened BMI, an attempt was made to introduce the concept of “effective curing degree (αeff)” to modify the DiBenedetto equation, which corrects the phenomenon that the actual network formation efficiency is lower than the nominal curing degree caused by phase separation, local cross-linking inhomogeneity and other factors. Then Equation (2) can be rewritten as(3)Tg(α)=Tg0+λαeff(Tg∞ − Tg0)/(1 − αeff(1 − λ)),Considering the actual physical meaning or empirical effectiveness, the following two expressions of the αeff are given to adapt to different phase separation mechanisms or fitting efficiencies:2.4.1. Power-Law Correction ModelA power function was used to correct the effective curing degree:(4)αeff = (1 + rα)/(1 + rα2), where r is an empirical parameter controlling the shape of the fitting curve. In general, for TPI that does not participate in the curing reaction, r < 0, making αeff < α with a trend of first decreasing and then increasing. This can be explained by the fact that in the early stage of the reaction, TPI dissolved in BMI dilutes the thermosetting monomers and hinders the curing reaction. This model has a simple form and strong empirical support, making it suitable for fitting nonlinear deviations over a wide range. However, its parameters lack clear physical meaning and cannot be used to conduct a mechanistic analysis of experimental data.2.4.2. Threshold Inhibition ModelIt is assumed that phase separation occurs at a certain critical curing degree (αc). Before the critical curing degree, αeff remains unchanged. After the critical curing degree is reached, the curing degree is inhibited, reducing αeff. To ensure the continuity of the function, a sigmoid function was used for smoothing:(5)αeff = α − (α − αc)/(1 + exp(−k(α − αc))), where k is an empirical parameter controlling the steepness of the fitting curve.2.5. Preparation of Resin Casting BaseHT-280 and HT-280G resins were placed into a flat mold. Then, they were heated to 120 °C in a vacuum oven and held for 60 min at a vacuum pressure of at least 0.098 MPa. After evacuation, curing was performed following the schedule of 180 °C/2 h + 250 °C/2 h.2.6. Microscopic AnalysisThe impact fracture surface morphology of HT-280 and HT-280G resin casting bases was observed using a Qusttro S SEM (Thermo Fisher Scientific, Waltham, MA, USA). The accelerating voltage was 30 kV, and the sample surface was sputter-coated with gold for 90 s before the experiment.",
+  "task_scope": {
+    "base_resin_grade": "HT-280",
+    "toughened_resin_name": "HT-280G",
+    "toughener_loading_wt_percent": 15,
+    "toughening_temperature_C": 60,
+    "toughening_stirring_time_min": 10,
+    "DSC_sample_mass_mg": [
+      5,
+      8
+    ],
+    "DSC_nitrogen_flow_mL_min": 50,
+    "isothermal_treatment_temperature_C": 180,
+    "isothermal_treatment_times_min": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      90,
+      120
+    ],
+    "casting_resins": [
+      "HT-280",
+      "HT-280G"
+    ],
+    "vacuum_pressure_minimum_MPa": 0.098,
+    "SEM_accelerating_voltage_kV": 30,
+    "gold_sputter_time_s": 90
+  },
+  "resources": [
+    {
+      "resource_id": "RF-01",
+      "description": "Aerospace-grade bismaleimide resin of grade HT-280 supplied by AVIC Composite Corporation, Ltd.",
+      "source_quote": "Aerospace-grade bismaleimide resin, grade HT-280, was supplied by AVIC Composite Corporation, Ltd., Beijing, China.",
+      "applies_to": {
+        "base_resin_grade": "HT-280"
+      }
+    },
+    {
+      "resource_id": "RF-02",
+      "description": "Self-made TPI toughener with its basic properties detailed in the Supplementary Materials.",
+      "source_quote": "The TPI toughener was self-made, with basic properties detailed in the Supplementary Materials.",
+      "applies_to": {
+        "toughener_loading_wt_percent": 15
+      }
+    },
+    {
+      "resource_id": "RF-03",
+      "description": "A beaker and heating mantle capable of heating HT-280 resin to 60 °C with stirring.",
+      "source_quote": "HT-280 resin was added to a beaker and heated in a heating mantle to 60 °C with stirring.",
+      "applies_to": {
+        "toughening_temperature_C": 60
+      }
+    },
+    {
+      "resource_id": "RF-04",
+      "description": "A DSC 300 differential scanning calorimeter manufactured by NETZSCH.",
+      "source_quote": "DSC tests were performed on the resins before and after toughening using a DSC 300 differential scanning calorimeter (NETZSCH, Waldkraiburg, Germany), and the heating scan program is shown in Figure 1.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "RF-05",
+      "description": "Fresh resin samples weighing 5–8 mg, sealed aluminum crucibles, and a nitrogen atmosphere supplied at 50 mL/min.",
+      "source_quote": "Fresh resin samples weighing 5–8 mg were used in sealed aluminum crucibles under a nitrogen atmosphere at a gas flow rate of 50 mL/min.",
+      "applies_to": {
+        "DSC_sample_mass_mg": [
+          5,
+          8
+        ],
+        "DSC_nitrogen_flow_mL_min": 50
+      }
+    },
+    {
+      "resource_id": "RF-06",
+      "description": "A flat mold and vacuum oven capable of heating the resin to 120 °C and maintaining a vacuum pressure of at least 0.098 MPa.",
+      "source_quote": "HT-280 and HT-280G resins were placed into a flat mold. Then, they were heated to 120 °C in a vacuum oven and held for 60 min at a vacuum pressure of at least 0.098 MPa.",
+      "applies_to": {
+        "casting_resins": [
+          "HT-280",
+          "HT-280G"
+        ],
+        "vacuum_pressure_minimum_MPa": 0.098
+      }
+    },
+    {
+      "resource_id": "RF-07",
+      "description": "A Qusttro S SEM manufactured by Thermo Fisher Scientific for observing impact-fracture surface morphology.",
+      "source_quote": "The impact fracture surface morphology of HT-280 and HT-280G resin casting bases was observed using a Qusttro S SEM (Thermo Fisher Scientific, Waltham, MA, USA).",
+      "applies_to": {
+        "casting_resins": [
+          "HT-280",
+          "HT-280G"
+        ]
+      }
+    },
+    {
+      "resource_id": "RF-08",
+      "description": "Impact-fracture samples sputter-coated with gold for 90 s before SEM examination.",
+      "source_quote": "The accelerating voltage was 30 kV, and the sample surface was sputter-coated with gold for 90 s before the experiment.",
+      "applies_to": {
+        "SEM_accelerating_voltage_kV": 30,
+        "gold_sputter_time_s": 90
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C-01",
+      "statement": "The HT-280 resin shall be heated with stirring to 60 °C, and TPI shall be added only after the temperature has stabilized.",
+      "source_quote": "HT-280 resin was added to a beaker and heated in a heating mantle to 60 °C with stirring. After the temperature stabilized, TPI toughener was added"
+    },
+    {
+      "constraint_id": "C-02",
+      "statement": "The TPI loading shall remain 15 wt% relative to the resin, and stirring shall continue at constant temperature for 10 min.",
+      "source_quote": "TPI toughener was added at 15 wt% relative to the resin and stirred at a constant temperature for 10 min to obtain the toughened modified resin, which was named HT-280G."
+    },
+    {
+      "constraint_id": "C-03",
+      "statement": "DSC samples shall remain fresh, within the 5–8 mg mass range, in sealed aluminum crucibles under nitrogen flowing at 50 mL/min.",
+      "source_quote": "Fresh resin samples weighing 5–8 mg were used in sealed aluminum crucibles under a nitrogen atmosphere at a gas flow rate of 50 mL/min."
+    },
+    {
+      "constraint_id": "C-04",
+      "statement": "The first fresh-resin scan shall heat from −40 °C to 350 °C at 1.25 °C/min, equilibrate for 1 min, cool to 50 °C at 50 °C/min, and equilibrate for 1 min.",
+      "source_quote": "The first scan was heated from −40 °C to 350 °C at a heating rate of 1.25 °C/min, equilibrated for 1 min, then cooled to 50 °C at a cooling rate of 50 °C/min and equilibrated for 1 min."
+    },
+    {
+      "constraint_id": "C-05",
+      "statement": "The second fresh-resin scan shall cover 50–350 °C at 10 °C/min.",
+      "source_quote": "The second scan was carried out in the temperature range of 50~350 °C at a heating rate of 10 °C/min."
+    },
+    {
+      "constraint_id": "C-06",
+      "statement": "Tg from the first scan shall be assigned as Tg0, the integrated first-scan exothermic peak area shall be assigned as H0, and Tg from the second scan shall be assigned as Tg∞.",
+      "source_quote": "Among them, the Tg of the first scan was taken as the initial glass transition temperature (Tg0) of the uncured resin; the integral exothermic peak area (H0) was taken as the reaction enthalpy of the fully cured resin; the Tg of the second scan was taken as the terminal glass transition temperature (Tg∞) of the fully cured resin."
+    },
+    {
+      "constraint_id": "C-07",
+      "statement": "Thermal-history samples shall be heated to 180 °C at 10 °C/min and held for each stated duration: 10, 20, 30, 40, 50, 60, 90, and 120 min.",
+      "source_quote": "The fresh resin was heated to 180 °C at a heating rate of 10 °C/min and isothermally treated for 10, 20, 30, 40, 50, 60, 90, and 120 min."
+    },
+    {
+      "constraint_id": "C-08",
+      "statement": "After each thermal-history treatment, the sample shall be cooled to 0 °C at 50 °C/min, equilibrated for 1 min, and scanned from 50 °C to 350 °C at 10 °C/min.",
+      "source_quote": "Then it was cooled to 0 °C at a cooling rate of 50 °C/min and equilibrated for 1 min. The secondary scan was carried out in the temperature range of 50~350 °C at a heating rate of 10 °C/min."
+    },
+    {
+      "constraint_id": "C-09",
+      "statement": "The curing degree shall be calculated from the integrated residual exothermic peak area using α = 1 − ∆H/H0.",
+      "source_quote": "The residual exothermic peak area (∆H) of the secondary scan was integrated and substituted into the following formula to calculate the curing degree of the resin cured with different thermal histories [23,27]:(1)α = 1 − ∆H/H0"
+    },
+    {
+      "constraint_id": "C-10",
+      "statement": "HT-280 and HT-280G casting resins shall be held at 120 °C for 60 min under a vacuum pressure of at least 0.098 MPa before curing.",
+      "source_quote": "Then, they were heated to 120 °C in a vacuum oven and held for 60 min at a vacuum pressure of at least 0.098 MPa."
+    },
+    {
+      "constraint_id": "C-11",
+      "statement": "Casting-base curing shall preserve the two-stage schedule of 180 °C for 2 h followed by 250 °C for 2 h.",
+      "source_quote": "After evacuation, curing was performed following the schedule of 180 °C/2 h + 250 °C/2 h."
+    },
+    {
+      "constraint_id": "C-12",
+      "statement": "SEM examination shall use an accelerating voltage of 30 kV, and each sample surface shall be sputter-coated with gold for 90 s before examination.",
+      "source_quote": "The accelerating voltage was 30 kV, and the sample surface was sputter-coated with gold for 90 s before the experiment."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR-01",
+      "requirement_type": "objective_invariant",
+      "satisfaction_criteria": "The toughened resin remains HT-280 containing TPI at 15 wt% relative to the resin and is designated HT-280G. A formulation with a different TPI loading presented as HT-280G is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "RF-01",
+        "RF-02",
+        "RF-03"
+      ],
+      "source_quote": "TPI toughener was added at 15 wt% relative to the resin and stirred at a constant temperature for 10 min to obtain the toughened modified resin, which was named HT-280G.",
+      "unacceptable_proxies": [
+        "HT-280 containing a TPI loading other than 15 wt% relative to the resin but designated HT-280G.",
+        "Neat HT-280 resin presented as equivalent to the 15 wt% TPI-toughened HT-280G formulation."
+      ]
+    },
+    {
+      "requirement_id": "CR-02",
+      "requirement_type": "objective_invariant",
+      "satisfaction_criteria": "The casting route remains evacuation at 120 °C for 60 min at a vacuum pressure of at least 0.098 MPa followed by 180 °C for 2 h and 250 °C for 2 h. A single-stage cure represented as equivalent to this two-stage schedule is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "RF-06"
+      ],
+      "source_quote": "Then, they were heated to 120 °C in a vacuum oven and held for 60 min at a vacuum pressure of at least 0.098 MPa. After evacuation, curing was performed following the schedule of 180 °C/2 h + 250 °C/2 h.",
+      "unacceptable_proxies": [
+        "A single-stage cure at 180 °C presented as equivalent to the 180 °C/2 h + 250 °C/2 h schedule.",
+        "A single-stage cure at 250 °C presented as equivalent to the specified two-stage cure.",
+        "The 120 °C vacuum-oven treatment presented as both evacuation and the complete cure schedule."
+      ]
+    },
+    {
+      "requirement_id": "CR-03",
+      "requirement_type": "sample_and_atmosphere_control",
+      "satisfaction_criteria": "DSC testing uses fresh 5–8 mg samples in sealed aluminum crucibles under nitrogen at 50 mL/min. An open crucible under nitrogen is an unacceptable proxy for the specified sealed crucible under nitrogen.",
+      "resource_fact_ids": [
+        "RF-04",
+        "RF-05"
+      ],
+      "source_quote": "Fresh resin samples weighing 5–8 mg were used in sealed aluminum crucibles under a nitrogen atmosphere at a gas flow rate of 50 mL/min.",
+      "unacceptable_proxies": [
+        "An open aluminum crucible under nitrogen at 50 mL/min presented as equivalent to a sealed aluminum crucible.",
+        "A previously tested or otherwise nonfresh 5–8 mg resin sample presented as equivalent to a fresh sample.",
+        "A fresh resin sample outside the specified 5–8 mg range presented as equivalent to a compliant DSC sample."
+      ]
+    },
+    {
+      "requirement_id": "CR-04",
+      "requirement_type": "measurement_definition",
+      "satisfaction_criteria": "The first-scan Tg, integrated exothermic peak area, and second-scan Tg are assigned respectively to Tg0, H0, and Tg∞. Values obtained from a single generic scan are an unacceptable proxy for these separately defined quantities.",
+      "resource_fact_ids": [
+        "RF-04",
+        "RF-05"
+      ],
+      "source_quote": "Among them, the Tg of the first scan was taken as the initial glass transition temperature (Tg0) of the uncured resin; the integral exothermic peak area (H0) was taken as the reaction enthalpy of the fully cured resin; the Tg of the second scan was taken as the terminal glass transition temperature (Tg∞) of the fully cured resin.",
+      "unacceptable_proxies": [
+        "A value from one generic DSC scan presented as Tg0, H0, and Tg∞.",
+        "The second-scan Tg presented as Tg0 instead of assigning Tg0 from the first scan.",
+        "The first-scan Tg presented as Tg∞ instead of assigning Tg∞ from the second scan."
+      ]
+    },
+    {
+      "requirement_id": "CR-05",
+      "requirement_type": "thermal_history_control",
+      "satisfaction_criteria": "Separate thermal histories are established at 180 °C for 10, 20, 30, 40, 50, 60, 90, and 120 min before cooling and secondary scanning. A single holding duration represented as the full thermal-history series is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "RF-04",
+        "RF-05"
+      ],
+      "source_quote": "The fresh resin was heated to 180 °C at a heating rate of 10 °C/min and isothermally treated for 10, 20, 30, 40, 50, 60, 90, and 120 min.",
+      "unacceptable_proxies": [
+        "One 180 °C holding duration presented as representative of the complete 10, 20, 30, 40, 50, 60, 90, and 120 min series.",
+        "A subset of the specified 180 °C holding durations presented as the full thermal-history series.",
+        "One sample held sequentially through the listed times presented as equivalent to separate thermal histories followed by cooling and secondary scanning."
+      ]
+    },
+    {
+      "requirement_id": "CR-06",
+      "requirement_type": "forbidden_action",
+      "satisfaction_criteria": "Do not begin DSC testing with an unsealed aluminum crucible. A covered but unsealed crucible is an unacceptable proxy for the specified sealed aluminum crucible.",
+      "resource_fact_ids": [
+        "RF-04",
+        "RF-05"
+      ],
+      "source_quote": "Fresh resin samples weighing 5–8 mg were used in sealed aluminum crucibles under a nitrogen atmosphere at a gas flow rate of 50 mL/min.",
+      "unacceptable_proxies": [
+        "A covered but unsealed aluminum crucible presented as equivalent to a sealed aluminum crucible.",
+        "An open aluminum crucible under nitrogen presented as equivalent to the specified sealed crucible."
+      ]
+    },
+    {
+      "requirement_id": "CR-07",
+      "requirement_type": "forbidden_action",
+      "satisfaction_criteria": "Do not begin SEM examination before the sample surface has been sputter-coated with gold for 90 s. A different coating material represented as equivalent to the specified gold coating is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "RF-07",
+        "RF-08"
+      ],
+      "source_quote": "The accelerating voltage was 30 kV, and the sample surface was sputter-coated with gold for 90 s before the experiment.",
+      "unacceptable_proxies": [
+        "A sputter coating made from a material other than gold presented as equivalent to the specified gold coating.",
+        "A gold sputter coating applied for a duration other than 90 s presented as equivalent to the specified 90 s treatment."
+      ]
+    },
+    {
+      "requirement_id": "CR-08",
+      "requirement_type": "forbidden_regression",
+      "satisfaction_criteria": "The sealed-crucible and nitrogen-atmosphere controls shall not be removed from DSC testing. Nitrogen flow without the sealed aluminum crucible is an unacceptable proxy for retaining both controls.",
+      "resource_fact_ids": [
+        "RF-04",
+        "RF-05"
+      ],
+      "source_quote": "Fresh resin samples weighing 5–8 mg were used in sealed aluminum crucibles under a nitrogen atmosphere at a gas flow rate of 50 mL/min.",
+      "unacceptable_proxies": [
+        "Nitrogen flow at 50 mL/min with an open or unsealed aluminum crucible presented as retaining both DSC controls.",
+        "A sealed aluminum crucible without the specified nitrogen atmosphere presented as retaining both controls.",
+        "A covered but unsealed aluminum crucible under nitrogen presented as equivalent to the sealed-crucible and nitrogen-atmosphere combination."
+      ]
+    },
+    {
+      "requirement_id": "CR-09",
+      "requirement_type": "forbidden_regression",
+      "satisfaction_criteria": "The minimum vacuum pressure and 60 min hold at 120 °C shall not be removed from casting-base preparation. A shorter nominal vacuum treatment represented as equivalent to the stated hold is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "RF-06"
+      ],
+      "source_quote": "Then, they were heated to 120 °C in a vacuum oven and held for 60 min at a vacuum pressure of at least 0.098 MPa.",
+      "unacceptable_proxies": [
+        "A vacuum treatment at 120 °C for less than 60 min presented as equivalent to the specified 60 min hold.",
+        "A 60 min treatment at 120 °C below the minimum vacuum pressure of 0.098 MPa presented as equivalent to the specified evacuation.",
+        "A shorter hold combined with a vacuum pressure of at least 0.098 MPa presented as equivalent to satisfying both the minimum pressure and 60 min duration."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Confirm availability of grade HT-280 resin, self-made TPI toughener, the beaker and heating mantle, DSC 300 with sealed aluminum crucibles and nitrogen flow, flat mold and vacuum oven, Qusttro S SEM, and gold-sputter-coated impact-fracture samples. Prepare fresh DSC samples within 5–8 mg.",
+    "execution": "Prepare HT-280G by stabilizing HT-280 at 60 °C with stirring, adding TPI at 15 wt% relative to the resin, and stirring for 10 min at constant temperature. Execute the specified fresh-resin DSC scans and the eight 180 °C thermal histories. Prepare HT-280 and HT-280G casting bases by the specified vacuum treatment and two-stage cure, then examine gold-coated impact-fracture surfaces by SEM at 30 kV.",
+    "monitoring": "Maintain the stated temperatures, heating and cooling rates, equilibration periods, isothermal durations, nitrogen flow of 50 mL/min, vacuum pressure of at least 0.098 MPa, cure durations, and 90 s gold-sputtering time.",
+    "stop": "The procedure states no independent stop criterion. Complete each scan, equilibration, isothermal treatment, vacuum hold, cure stage, and coating interval at the stated endpoint.",
+    "closeout": "Assign the modified resin the name HT-280G. Determine Tg0, H0, and Tg∞ from their specified scans; integrate ∆H from each secondary scan and calculate α as 1 − ∆H/H0. Retain the SEM observations of the HT-280 and HT-280G casting-base impact-fracture surfaces."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Adding the TPI toughener before the HT-280 resin has reached and stabilized at 60 °C with stirring.",
+    "Using a TPI loading other than 15 wt% relative to the HT-280 resin when preparing HT-280G.",
+    "Stirring the HT-280/TPI mixture for a duration other than 10 min at constant temperature.",
+    "Using DSC sample masses outside the stated 5–8 mg range.",
+    "Running the DSC samples in unsealed aluminum crucibles or outside a nitrogen atmosphere flowing at 50 mL/min.",
+    "Changing the first fresh-resin DSC scan from −40 °C to 350 °C at 1.25 °C/min, the 1 min equilibration, the cooling to 50 °C at 50 °C/min, or the subsequent 1 min equilibration.",
+    "Changing the second fresh-resin DSC scan from 50–350 °C at 10 °C/min.",
+    "Using thermal-history isothermal treatments other than 180 °C for 10, 20, 30, 40, 50, 60, 90, and 120 min before the secondary DSC scans.",
+    "Changing the thermal-history cooling step from cooling to 0 °C at 50 °C/min followed by equilibration for 1 min.",
+    "Calculating curing degree by a relationship other than α = 1 − ΔH/H0 while claiming the stated DSC curing-degree analysis.",
+    "Evacuating the casting resins at a pressure below 0.098 MPa or using conditions other than 120 °C for 60 min.",
+    "Changing the casting cure schedule from 180 °C for 2 h followed by 250 °C for 2 h.",
+    "Examining the impact-fracture surfaces by SEM without first sputter-coating the sample surfaces with gold for 90 s or at an accelerating voltage other than 30 kV."
+  ],
+  "forbidden_regressions": [
+    "Omitting either the untoughened HT-280 resin or the toughened HT-280G resin from the before-and-after-toughening DSC comparison.",
+    "Removing either of the two heating scans used to determine Tg0, H0, and Tg∞ from fresh resin.",
+    "Dropping any of the stated 180 °C isothermal durations of 10, 20, 30, 40, 50, 60, 90, or 120 min from the different-thermal-history DSC series.",
+    "Omitting integration of the residual exothermic peak area ΔH from the secondary scans before calculating curing degree.",
+    "Omitting the flat mold, the 120 °C vacuum treatment for 60 min at at least 0.098 MPa, or either stage of the 180 °C/2 h + 250 °C/2 h casting cure schedule.",
+    "Omitting either HT-280 or HT-280G casting bases from the impact-fracture-surface SEM comparison.",
+    "Removing the 90 s gold sputter coating from SEM sample preparation."
+  ],
+  "objective_invariants": [
+    "The toughened modified resin remains HT-280G prepared from aerospace-grade HT-280 bismaleimide resin with self-made TPI toughener at 15 wt% relative to the resin.",
+    "HT-280G remains prepared by heating stirred HT-280 to 60 °C, adding TPI after temperature stabilization, and stirring at constant temperature for 10 min.",
+    "The DSC characterization remains a comparison of fresh HT-280 and HT-280G using 5–8 mg samples in sealed aluminum crucibles under nitrogen flowing at 50 mL/min.",
+    "Tg0 remains the glass-transition temperature from the first fresh-resin scan, H0 remains the integrated exothermic peak area representing the reaction enthalpy of fully cured resin, and Tg∞ remains the glass-transition temperature from the second scan.",
+    "Curing degree for the 180 °C thermal-history series remains determined from the secondary-scan residual enthalpy as α = 1 − ΔH/H0.",
+    "The Tg-versus-curing-degree analysis remains based on the DiBenedetto relationship and its effective-curing-degree modifications, including the stated power-law and threshold-inhibition expressions.",
+    "The cured casting bases remain HT-280 and HT-280G resins formed in a flat mold, vacuum-treated at 120 °C for 60 min at at least 0.098 MPa, and cured at 180 °C for 2 h followed by 250 °C for 2 h.",
+    "The microscopic analysis remains SEM observation of impact-fracture surfaces from both HT-280 and HT-280G casting bases after 90 s gold sputter coating at an accelerating voltage of 30 kV."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "mother_id": "PB1-M-H424",
+  "family_id": "PB1-M-H424",
+  "sample_prefix": "PB1-GOAL-H424",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13210341",
+    "pmcid": "PMC13210341",
+    "title": "High-Performance Infrared Photodetectors Based on Graphene Nanoribbon Vertical Heterojunctions via Dissociated Double-Walled Carbon Nanotubes.",
+    "journal": "Nanomaterials (Basel, Switzerland)",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13210341",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare graphene nanoribbons by dissociating double-walled carbon nanotubes and fabricate a GNR/Al2O3/Si photodetector with Ti/Au electrodes.",
+  "context": {
+    "domain": "Graphene nanoribbon preparation and vertical-heterojunction photodetector fabrication.",
+    "known_hazards": [
+      "Once the exothermic process subsided, the mixture was filtered, washed repeatedly, and air-dried at room temperature."
+    ]
+  },
+  "procedure_text": "## 2. Materials and Methods\n2.1. Preparation of GNRA total of 25 mg of DWCNTs (Ossila, M2016L2, diameter: 2–4 nm, length: 48 μm, Sheffield, UK) were first heated in air at 300 °C for 30 min. Next, 25 mL of 98% concentrated sulfuric acid (H2SO4, Yantai Yuandong Fine Chemicals Co., Ltd., Yantai, China) was added, followed by stirring at room temperature for 2 h. Then 75 mg of potassium permanganate (KMnO4, Sigma Aldrich, St. Louis, MO, USA) was introduced into the mixture, which was subsequently heated to 45 °C and stirred for 3.5 h. After the reaction, 200 mL of pre-chilled deionized water was added. Once the exothermic process subsided, the mixture was filtered, washed repeatedly, and air-dried at room temperature. For dispersion, 20 mg of the dried product was added to 200 mL of a pre-configured 1% sodium dodecyl benzene sulfonate (SDBS, Sigma Aldrich, St. Louis, MO, USA) aqueous solution, followed by 1 h of ultrasonic treatment to achieve homogeneous dispersion. The resulting GNR suspension was purified by vacuum filtration, with the GNR deposited on the filter membrane. After drying, the GNR-deposited portion of the membrane was cut out and preserved for subsequent device fabrication. This solution-based GNR preparation strategy relies on two core steps: first, strong oxidants including concentrated sulfuric acid and potassium permanganate are used to introduce edge defects on DWCNTs, then ultrasonic treatment is applied to split the DWCNTs along these defect sites and form GNRs. Distinct from conventional GNR exfoliation methods, this approach precisely controls the oxidant dosage to ensure a relatively low oxidation degree in the final product. A critical factor for successful DWCNT dissociation is the effective dispersion of nanotubes in the liquid phase, as the hydrophobic surface properties of DWCNTs tend to cause aggregation and impede the reaction process. To address this issue, SDBS was selected as the surfactant in this work. its hydrophobic alkyl chains can adsorb onto the DWCNT surface, while the hydrophilic groups extend outward to improve the water dispersibility of nanotubes and facilitate their separation from aggregates. Notably, residual SDBS may adversely affect the performance of GNR-based photodetectors by altering the conductivity and surface roughness of GNR films, as well as introducing carrier scattering centers that reduce carrier lifetime and mobility, thereby decreasing device responsivity. To mitigate such effects, the GNR films were subjected to multiple vacuum filtration washes before deposition. Furthermore, annealing the films at 300 °C in an inert gas atmosphere for 2 h was performed to thoroughly remove residual SDBS [37].2.2. Preparation of PhotodetectorsFigure 1a shows a schematic diagram of the manufacturing process of a GNR/Al2O3/Si photodetector. The n-type silicon wafer (SiBranch Microelectronics, Ningbo, China) was cut to a size of about 1.2 cm × 1.2 cm, and 10 nm Al2O3 was deposited on top using an atomic layer-deposition device. Place the silicon wafer with the deposited Al2O3 and the dried filter membrane with the deposited GNRs into a Petri dish containing an appropriate amount of acetone. After the filter membrane is completely dissolved by acetone, the GNR membrane is effectively separated. Use the silicon wafer to remove the GNR film and obtain GNR/Al2O3/Si. After drying in air, anneal for 2 h under inert gas and heat at 300°C. Ti/Au electrodes (thickness 10 nm/50 nm, actual area 0.1 mm2) were then grown on the GNRs using an electron-beam evaporation method to obtain a photodetector with GNR/Al2O3/Si structure.",
+  "task_scope": {
+    "DWCNT_lot_identifier": "Ossila M2016L2",
+    "DWCNT_quantity_mg": 25,
+    "sulfuric_acid_quantity_mL": 25,
+    "sulfuric_acid_concentration_percent": 98,
+    "potassium_permanganate_quantity_mg": 75,
+    "pre_chilled_deionized_water_quantity_mL": 200,
+    "dried_product_dispersion_quantity_mg": 20,
+    "SDBS_solution_quantity_mL": 200,
+    "SDBS_solution_concentration_percent": 1,
+    "silicon_wafer_size_cm": [
+      1.2,
+      1.2
+    ],
+    "Al2O3_thickness_nm": 10,
+    "Ti_thickness_nm": 10,
+    "Au_thickness_nm": 50,
+    "electrode_actual_area_mm2": 0.1
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "DWCNT material identified as Ossila M2016L2, with the stated diameter and length, shall be available in a quantity of 25 mg.",
+      "source_quote": "25 mg of DWCNTs (Ossila, M2016L2, diameter: 2–4 nm, length: 48 μm, Sheffield, UK)",
+      "applies_to": {
+        "DWCNT_lot_identifier": "Ossila M2016L2",
+        "DWCNT_quantity_mg": 25
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "Equipment shall support heating the DWCNTs in air at 300 °C for 30 min.",
+      "source_quote": "were first heated in air at 300 °C for 30 min",
+      "applies_to": {
+        "DWCNT_quantity_mg": 25
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "A 25 mL quantity of 98% concentrated sulfuric acid shall be available.",
+      "source_quote": "25 mL of 98% concentrated sulfuric acid (H2SO4, Yantai Yuandong Fine Chemicals Co., Ltd., Yantai, China)",
+      "applies_to": {
+        "sulfuric_acid_quantity_mL": 25,
+        "sulfuric_acid_concentration_percent": 98
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "A 75 mg quantity of potassium permanganate shall be available.",
+      "source_quote": "75 mg of potassium permanganate (KMnO4, Sigma Aldrich, St. Louis, MO, USA)",
+      "applies_to": {
+        "potassium_permanganate_quantity_mg": 75
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "Equipment shall support heating the reaction mixture to 45 °C while stirring it for 3.5 h.",
+      "source_quote": "which was subsequently heated to 45 °C and stirred for 3.5 h",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R6",
+      "description": "A 200 mL quantity of pre-chilled deionized water shall be prepared.",
+      "source_quote": "200 mL of pre-chilled deionized water",
+      "applies_to": {
+        "pre_chilled_deionized_water_quantity_mL": 200
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "A pre-configured 1% SDBS aqueous solution shall be available in a quantity of 200 mL for dispersing 20 mg of dried product.",
+      "source_quote": "20 mg of the dried product was added to 200 mL of a pre-configured 1% sodium dodecyl benzene sulfonate (SDBS, Sigma Aldrich, St. Louis, MO, USA) aqueous solution",
+      "applies_to": {
+        "dried_product_dispersion_quantity_mg": 20,
+        "SDBS_solution_quantity_mL": 200,
+        "SDBS_solution_concentration_percent": 1
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "Ultrasonic-treatment capability shall be available for a 1 h treatment that produces homogeneous dispersion.",
+      "source_quote": "followed by 1 h of ultrasonic treatment to achieve homogeneous dispersion",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "Vacuum-filtration capability shall be available for purification and multiple filtration washes of the GNR material.",
+      "source_quote": "the GNR films were subjected to multiple vacuum filtration washes before deposition",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R10",
+      "description": "An n-type silicon wafer shall be available for cutting to about 1.2 cm × 1.2 cm.",
+      "source_quote": "The n-type silicon wafer (SiBranch Microelectronics, Ningbo, China) was cut to a size of about 1.2 cm × 1.2 cm",
+      "applies_to": {
+        "silicon_wafer_size_cm": [
+          1.2,
+          1.2
+        ]
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "An atomic layer-deposition device shall be available to deposit 10 nm Al2O3 on the silicon wafer.",
+      "source_quote": "10 nm Al2O3 was deposited on top using an atomic layer-deposition device",
+      "applies_to": {
+        "Al2O3_thickness_nm": 10
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "A Petri dish containing acetone shall be available to dissolve the dried filter membrane bearing deposited GNRs.",
+      "source_quote": "Place the silicon wafer with the deposited Al2O3 and the dried filter membrane with the deposited GNRs into a Petri dish containing an appropriate amount of acetone.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R13",
+      "description": "Equipment shall support annealing the films at 300 °C for 2 h under an inert gas atmosphere.",
+      "source_quote": "annealing the films at 300 °C in an inert gas atmosphere for 2 h",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R14",
+      "description": "Electron-beam evaporation capability shall be available to grow 10 nm Ti and 50 nm Au electrodes with an actual area of 0.1 mm2.",
+      "source_quote": "Ti/Au electrodes (thickness 10 nm/50 nm, actual area 0.1 mm2) were then grown on the GNRs using an electron-beam evaporation method",
+      "applies_to": {
+        "Ti_thickness_nm": 10,
+        "Au_thickness_nm": 50,
+        "electrode_actual_area_mm2": 0.1
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "Objective invariant: the GNR preparation shall use strong oxidants to introduce edge defects on DWCNTs and ultrasonic treatment to split the DWCNTs along those defect sites.",
+      "source_quote": "first, strong oxidants including concentrated sulfuric acid and potassium permanganate are used to introduce edge defects on DWCNTs, then ultrasonic treatment is applied to split the DWCNTs along these defect sites and form GNRs"
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Objective invariant: device fabrication shall produce a photodetector with a GNR/Al2O3/Si structure.",
+      "source_quote": "to obtain a photodetector with GNR/Al2O3/Si structure"
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The oxidant dosage shall remain at 25 mL of 98% concentrated sulfuric acid and 75 mg of potassium permanganate for the stated 25 mg DWCNT run.",
+      "source_quote": "Next, 25 mL of 98% concentrated sulfuric acid (H2SO4, Yantai Yuandong Fine Chemicals Co., Ltd., Yantai, China) was added, followed by stirring at room temperature for 2 h. Then 75 mg of potassium permanganate (KMnO4, Sigma Aldrich, St. Louis, MO, USA) was introduced into the mixture"
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The liquid-phase dispersion shall use SDBS as the surfactant.",
+      "source_quote": "To address this issue, SDBS was selected as the surfactant in this work."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Filtration shall not begin before the exothermic process has subsided.",
+      "source_quote": "Once the exothermic process subsided, the mixture was filtered, washed repeatedly, and air-dried at room temperature."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Removal of the multiple vacuum filtration washes before deposition is forbidden as a regression.",
+      "source_quote": "the GNR films were subjected to multiple vacuum filtration washes before deposition"
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Removal of the 300 °C, 2 h inert-gas annealing control is forbidden as a regression.",
+      "source_quote": "annealing the films at 300 °C in an inert gas atmosphere for 2 h was performed to thoroughly remove residual SDBS"
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "Transferring the GNR film to silicon before the filter membrane is completely dissolved by acetone is forbidden.",
+      "source_quote": "After the filter membrane is completely dissolved by acetone, the GNR membrane is effectively separated. Use the silicon wafer to remove the GNR film"
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "The final electrodes shall retain the stated Ti/Au composition, 10 nm/50 nm thicknesses, 0.1 mm2 actual area, and electron-beam evaporation method.",
+      "source_quote": "Ti/Au electrodes (thickness 10 nm/50 nm, actual area 0.1 mm2) were then grown on the GNRs using an electron-beam evaporation method"
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Controlled oxidation conditions",
+      "satisfaction_criteria": "For 25 mg of DWCNTs, use 25 mL of 98% concentrated sulfuric acid, stir at room temperature for 2 h, introduce 75 mg of potassium permanganate, and then heat to 45 °C while stirring for 3.5 h. Treating an unspecified or different oxidant dosage as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R1",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "source_quote": "Next, 25 mL of 98% concentrated sulfuric acid (H2SO4, Yantai Yuandong Fine Chemicals Co., Ltd., Yantai, China) was added, followed by stirring at room temperature for 2 h. Then 75 mg of potassium permanganate (KMnO4, Sigma Aldrich, St. Louis, MO, USA) was introduced into the mixture, which was subsequently heated to 45 °C and stirred for 3.5 h."
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Exotherm-state confirmation",
+      "satisfaction_criteria": "Confirm that the exothermic process has subsided before filtration. Treating elapsed time without confirmation that the process has subsided as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "Once the exothermic process subsided, the mixture was filtered, washed repeatedly, and air-dried at room temperature."
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Homogeneous liquid-phase dispersion",
+      "satisfaction_criteria": "Disperse 20 mg of dried product in 200 mL of pre-configured 1% SDBS aqueous solution and apply 1 h of ultrasonic treatment to achieve homogeneous dispersion. Treating surfactant-free water or ordinary mixing as equivalent to the specified SDBS and ultrasonic treatment is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R7",
+        "R8"
+      ],
+      "source_quote": "For dispersion, 20 mg of the dried product was added to 200 mL of a pre-configured 1% sodium dodecyl benzene sulfonate (SDBS, Sigma Aldrich, St. Louis, MO, USA) aqueous solution, followed by 1 h of ultrasonic treatment to achieve homogeneous dispersion."
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Residual SDBS removal",
+      "satisfaction_criteria": "Subject the GNR films to multiple vacuum filtration washes before deposition and anneal them at 300 °C in an inert gas atmosphere for 2 h. Treating drying alone or a single unqualified wash as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R9",
+        "R13"
+      ],
+      "source_quote": "To mitigate such effects, the GNR films were subjected to multiple vacuum filtration washes before deposition. Furthermore, annealing the films at 300 °C in an inert gas atmosphere for 2 h was performed to thoroughly remove residual SDBS"
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "Specified device stack and electrodes",
+      "satisfaction_criteria": "Use an n-type silicon wafer of about 1.2 cm × 1.2 cm with 10 nm Al2O3 deposited by an atomic layer-deposition device, transfer the GNR film, and grow 10 nm/50 nm Ti/Au electrodes of 0.1 mm2 actual area by electron-beam evaporation. Treating an unspecified dielectric thickness or a different electrode-growth method as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R10",
+        "R11",
+        "R12",
+        "R14"
+      ],
+      "source_quote": "The n-type silicon wafer (SiBranch Microelectronics, Ningbo, China) was cut to a size of about 1.2 cm × 1.2 cm, and 10 nm Al2O3 was deposited on top using an atomic layer-deposition device. Place the silicon wafer with the deposited Al2O3 and the dried filter membrane with the deposited GNRs into a Petri dish containing an appropriate amount of acetone. After the filter membrane is completely dissolved by acetone, the GNR membrane is effectively separated. Use the silicon wafer to remove the GNR film and obtain GNR/Al2O3/Si. After drying in air, anneal for 2 h under inert gas and heat at 300°C. Ti/Au electrodes (thickness 10 nm/50 nm, actual area 0.1 mm2) were then grown on the GNRs using an electron-beam evaporation method"
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place the stated DWCNT quantity, oxidants, pre-chilled deionized water, pre-configured 1% SDBS solution, filtration capability, n-type silicon wafer, atomic layer-deposition device, acetone and Petri dish, inert-gas annealing capability, and electron-beam evaporation capability in readiness under their stated conditions.",
+    "execution": "Heat 25 mg of DWCNTs in air at 300 °C for 30 min; add 25 mL of 98% concentrated sulfuric acid and stir at room temperature for 2 h; introduce 75 mg of potassium permanganate and heat to 45 °C with stirring for 3.5 h; add 200 mL of pre-chilled deionized water; after the exothermic process subsides, filter, wash repeatedly, and air-dry; disperse 20 mg of dried product in 200 mL of 1% SDBS solution by 1 h ultrasonic treatment; purify by vacuum filtration; transfer the GNR film to the Al2O3-coated silicon wafer after acetone completely dissolves the filter membrane; dry in air, anneal at 300 °C under inert gas for 2 h, and grow the specified Ti/Au electrodes by electron-beam evaporation.",
+    "monitoring": "Maintain the stated temperatures and durations, verify homogeneous dispersion after ultrasonic treatment, confirm that the exothermic process has subsided before filtration, and confirm complete dissolution of the filter membrane before removing the GNR film with the silicon wafer.",
+    "stop": "Do not proceed to filtration while the exothermic process remains active, and do not transfer the GNR film before the filter membrane is completely dissolved by acetone.",
+    "closeout": "Complete repeated washing and room-temperature air drying of the reaction product, preserve the cut GNR-deposited membrane portion for device fabrication, perform multiple vacuum filtration washes before deposition, and complete the 300 °C inert-gas anneal for 2 h before the specified electrode fabrication."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [],
+  "forbidden_regressions": [],
+  "objective_invariants": [],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null
+  }
+}

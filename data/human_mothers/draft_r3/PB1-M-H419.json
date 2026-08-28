@@ -1,0 +1,520 @@
+{
+  "mother_id": "PB1-M-H419",
+  "family_id": "PB1-M-H419",
+  "sample_prefix": "PB1-GOAL-H419",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12608812",
+    "pmcid": "PMC12608812",
+    "title": "Sustainable Plastics: Effect of Bio-Based Plasticizer on Crystallization Kinetics of PLA.",
+    "journal": "Polymers",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12608812",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare neat PLA and PLA films plasticized with TB or USOP at the stated compositions, then characterize their thermal behavior, crystallization kinetics, crystalline structure, and spherulitic morphology by DSC, X-ray diffraction, and polarized optical microscopy.",
+  "context": {
+    "domain": "PLA film preparation and thermal, X-ray diffraction, and polarized optical microscopy characterization",
+    "known_hazards": [
+      "Subsequently, the sample was rapidly cooled to a desired isothermal crystallization temperature, Tc, at a rate of 80 °C/min, and held at that temperature until 20% of the exothermic crystallization peak was reached.",
+      "Crystallization was assumed to be complete when the exothermic trace converged to a horizontal baseline.2.3.2."
+    ]
+  },
+  "procedure_text": "## 2. Materials and Methods\n2.1. MaterialsPoly (lactic acid) (PLA) was provided by NatureWorks LLC, Plymouth, MN, USA (INGEO 3D700). Glyceryl tributyrate, commonly referred to as tributyrin (TB), was purchased from Fluka and utilized as the standard plasticizer for PLA. A biobased plasticizer, synthesized in a prior study [22] and denoted as USOP, was derived from sunflower oil used in potato frying, supplied by a local branch of Pepsico, Buenos Aires, Argentina.2.2. Film PreparationBefore processing, the PLA pellets were subjected to vacuum drying for 24 h at 50 °C in a Cole Parmer oven (Cole Parmer, Vernon Hills, IL, USA). Blends were prepared in a Haake mixer, operating at 190 °C with a screw rotation speed of 50 rpm for 3 min. PLA pellets were fed into the mixer until melted, and then the plasticizer (TB or USOP) was added. The weight ratios of PLA to plasticizer used were 95/5, 90/10, and 85/15, and the resulting films were named based on their weight composition as PLA/%TB/USOP. Additionally, neat PLA without plasticizer was processed to serve as a reference material. Films of each blend were fabricated using a hydraulic press heated to 190 °C. The samples were placed between the two press plates and held at atmospheric pressure for 1 min until melted, followed by applying a pressure of 50 MPa for 3 min.2.3. Methods2.3.1. Differential Scanning Calorimetry (DSC)Thermal analysis and crystallization kinetics were conducted using a Perkin-Elmer Pyris 1 DSC (Norwalk, CT, USA). Samples weighing 5–8 mg were used, which were hermetically sealed in aluminium pans. All tests were performed in triplicate under an inert nitrogen atmosphere (20 mL/min). The glass transition, cold crystallization and melting temperatures, were determined by heating the samples from room temperature to 200 °C, at a rate of 10 °C/min. The degree of crystallinity (Xc) was calculated using Equation (1), using the data of the first DSC scan.(1)χc,i=ΔHm,i−ΔHc,i ΔH0m,i·ϕi·100%In Equation (1), the i subscript indicates the polymer in the blend, φ is the mass fraction of the polymer in the formulation, ΔHm is the melting enthalpy, ΔHc is the enthalpy of crystallization and ΔHm0 is the melting enthalpy of 100% crystalline PLA (93 J/g) [20].Additionally, to determine the thermodynamic melting temperature of PLA and PLA plasticized films, the following protocol was employed: heat the sample from room temperature to 195 °C at a rate of 30 °C/min and hold for 1 min. Subsequently, the sample was rapidly cooled to a desired isothermal crystallization temperature, Tc, at a rate of 80 °C/min, and held at that temperature until 20% of the exothermic crystallization peak was reached. Then, the melting temperature of the sample crystallized under these conditions was determined by conducting a new scan from room temperature to 195 °C, at a rate of 10 °C/min. Isothermal crystallization experiments were performed by heating the sample from room temperature to 195 °C, at a rate of 30 °C/min and maintaining the final temperature for 1 min. Then, the sample was quenched to the desired isothermal crystallization temperature, TC, at a cooling rate of 80 °C/min. Crystallization was assumed to be complete when the exothermic trace converged to a horizontal baseline.2.3.2. X-Ray DiffractionX-ray diffraction tests were performed on samples of PLA, PLA/TB and PLA/USOP to study the crystalline structure of the materials. To achieve a higher resolution diffractogram, the samples were previously heated at 110 °C in an oven under a nitrogen atmosphere for 2 h to ensure the complete crystallization of PLA (annealed). The diffractograms were obtained using an X’Pert pro-diffractometer (Eindhoven, The Netherlands) operating at 40 kV and 40 mA with CuKa radiation (λ = 0.154 nm) at a scanning speed of 1.5°/min.2.3.3. Polarized Optical MicroscopyThe spherulitic morphology of PLA and PLA plasticized films was examined using polarized optical microscopy (POM) with a Leica DMLB microscope (Wetzlar, Germany) equipped with crossed polarizers. Thin samples, sandwiched between two glass cover slips, were placed inside a Linkam shearing device (Surrey, UK), and the temperature was gradually increased at a rate of 20 °C/min up to 200 °C. After maintaining this temperature for 2 min to ensure complete melting, the samples were cooled at 50 °C/min to the desired crystallization temperature, TC [22]. The morphological features were recorded using a Leica DC 100 video camera (Wetzlar, Germany).",
+  "task_scope": {
+    "pla_grade": "NatureWorks INGEO 3D700",
+    "plasticizer_options": [
+      "TB",
+      "USOP"
+    ],
+    "pla_to_plasticizer_weight_ratios": [
+      "95/5",
+      "90/10",
+      "85/15"
+    ],
+    "reference_material": "Neat PLA without plasticizer",
+    "dsc_sample_mass_mg": [
+      5,
+      8
+    ],
+    "dsc_replicates": 3,
+    "xrd_sample_types": [
+      "PLA",
+      "PLA/TB",
+      "PLA/USOP"
+    ],
+    "pom_sample_types": [
+      "PLA",
+      "PLA plasticized films"
+    ]
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "NatureWorks INGEO 3D700 PLA pellets must be available.",
+      "source_quote": "Poly (lactic acid) (PLA) was provided by NatureWorks LLC, Plymouth, MN, USA (INGEO 3D700).",
+      "applies_to": {
+        "pla_grade": "NatureWorks INGEO 3D700"
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "Fluka glyceryl tributyrate, referred to as TB, must be available as a PLA plasticizer.",
+      "source_quote": "Glyceryl tributyrate, commonly referred to as tributyrin (TB), was purchased from Fluka and utilized as the standard plasticizer for PLA.",
+      "applies_to": {
+        "plasticizer_options": [
+          "TB"
+        ]
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "USOP derived from sunflower oil used in potato frying must be available as the biobased plasticizer.",
+      "source_quote": "A biobased plasticizer, synthesized in a prior study [22] and denoted as USOP, was derived from sunflower oil used in potato frying, supplied by a local branch of Pepsico, Buenos Aires, Argentina.",
+      "applies_to": {
+        "plasticizer_options": [
+          "USOP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "A Cole Parmer vacuum oven operated at 50 °C must be available for drying PLA pellets for 24 h.",
+      "source_quote": "Before processing, the PLA pellets were subjected to vacuum drying for 24 h at 50 °C in a Cole Parmer oven (Cole Parmer, Vernon Hills, IL, USA).",
+      "applies_to": {
+        "pla_grade": "NatureWorks INGEO 3D700"
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "A Haake mixer capable of operation at 190 °C and 50 rpm must be available for three-minute blend preparation.",
+      "source_quote": "Blends were prepared in a Haake mixer, operating at 190 °C with a screw rotation speed of 50 rpm for 3 min.",
+      "applies_to": {
+        "pla_to_plasticizer_weight_ratios": [
+          "95/5",
+          "90/10",
+          "85/15"
+        ]
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "A hydraulic press heated to 190 °C and capable of applying 50 MPa must be available for film fabrication.",
+      "source_quote": "Films of each blend were fabricated using a hydraulic press heated to 190 °C. The samples were placed between the two press plates and held at atmospheric pressure for 1 min until melted, followed by applying a pressure of 50 MPa for 3 min.",
+      "applies_to": {
+        "pla_to_plasticizer_weight_ratios": [
+          "95/5",
+          "90/10",
+          "85/15"
+        ]
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "A Perkin-Elmer Pyris 1 DSC must be available for thermal analysis and crystallization kinetics.",
+      "source_quote": "Thermal analysis and crystallization kinetics were conducted using a Perkin-Elmer Pyris 1 DSC (Norwalk, CT, USA).",
+      "applies_to": {
+        "dsc_sample_mass_mg": [
+          5,
+          8
+        ]
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "DSC samples weighing 5–8 mg must be hermetically sealed in aluminium pans.",
+      "source_quote": "Samples weighing 5–8 mg were used, which were hermetically sealed in aluminium pans.",
+      "applies_to": {
+        "dsc_sample_mass_mg": [
+          5,
+          8
+        ]
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "An inert nitrogen atmosphere supplied at 20 mL/min must be available for DSC testing.",
+      "source_quote": "All tests were performed in triplicate under an inert nitrogen atmosphere (20 mL/min).",
+      "applies_to": {
+        "dsc_replicates": 3
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "The crystallinity calculation must use 93 J/g as the melting enthalpy of 100% crystalline PLA and the first DSC scan data.",
+      "source_quote": "The degree of crystallinity (Xc) was calculated using Equation (1), using the data of the first DSC scan.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "An oven with a nitrogen atmosphere and a temperature setting of 110 °C must be available for two-hour XRD sample annealing.",
+      "source_quote": "To achieve a higher resolution diffractogram, the samples were previously heated at 110 °C in an oven under a nitrogen atmosphere for 2 h to ensure the complete crystallization of PLA (annealed).",
+      "applies_to": {
+        "xrd_sample_types": [
+          "PLA",
+          "PLA/TB",
+          "PLA/USOP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "An X’Pert pro-diffractometer configured for 40 kV, 40 mA, CuKa radiation with wavelength 0.154 nm, and a scanning speed of 1.5°/min must be available.",
+      "source_quote": "The diffractograms were obtained using an X’Pert pro-diffractometer (Eindhoven, The Netherlands) operating at 40 kV and 40 mA with CuKa radiation (λ = 0.154 nm) at a scanning speed of 1.5°/min.",
+      "applies_to": {
+        "xrd_sample_types": [
+          "PLA",
+          "PLA/TB",
+          "PLA/USOP"
+        ]
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "A Leica DMLB microscope equipped with crossed polarizers must be available for polarized optical microscopy.",
+      "source_quote": "The spherulitic morphology of PLA and PLA plasticized films was examined using polarized optical microscopy (POM) with a Leica DMLB microscope (Wetzlar, Germany) equipped with crossed polarizers.",
+      "applies_to": {
+        "pom_sample_types": [
+          "PLA",
+          "PLA plasticized films"
+        ]
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "Thin samples sandwiched between two glass cover slips and a Linkam shearing device must be available for POM thermal treatment.",
+      "source_quote": "Thin samples, sandwiched between two glass cover slips, were placed inside a Linkam shearing device (Surrey, UK), and the temperature was gradually increased at a rate of 20 °C/min up to 200 °C.",
+      "applies_to": {
+        "pom_sample_types": [
+          "PLA",
+          "PLA plasticized films"
+        ]
+      }
+    },
+    {
+      "resource_id": "R15",
+      "description": "A Leica DC 100 video camera must be available to record morphological features.",
+      "source_quote": "The morphological features were recorded using a Leica DC 100 video camera (Wetzlar, Germany).",
+      "applies_to": {
+        "pom_sample_types": [
+          "PLA",
+          "PLA plasticized films"
+        ]
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "PLA pellets must remain subject to vacuum drying for 24 h at 50 °C before processing.",
+      "source_quote": "Before processing, the PLA pellets were subjected to vacuum drying for 24 h at 50 °C in a Cole Parmer oven (Cole Parmer, Vernon Hills, IL, USA)."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "Blend preparation must preserve mixer operation at 190 °C, 50 rpm, and 3 min.",
+      "source_quote": "Blends were prepared in a Haake mixer, operating at 190 °C with a screw rotation speed of 50 rpm for 3 min."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "PLA must be melted in the mixer before TB or USOP is added.",
+      "source_quote": "PLA pellets were fed into the mixer until melted, and then the plasticizer (TB or USOP) was added."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Plasticized formulations must preserve PLA-to-plasticizer weight ratios of 95/5, 90/10, or 85/15, and neat PLA must be processed as the reference.",
+      "source_quote": "The weight ratios of PLA to plasticizer used were 95/5, 90/10, and 85/15, and the resulting films were named based on their weight composition as PLA/%TB/USOP. Additionally, neat PLA without plasticizer was processed to serve as a reference material."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Pressing must preserve heating at 190 °C, one minute at atmospheric pressure until melting, and three minutes at 50 MPa.",
+      "source_quote": "The samples were placed between the two press plates and held at atmospheric pressure for 1 min until melted, followed by applying a pressure of 50 MPa for 3 min."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "DSC testing must use 5–8 mg samples hermetically sealed in aluminium pans and must be performed in triplicate under nitrogen at 20 mL/min.",
+      "source_quote": "Samples weighing 5–8 mg were used, which were hermetically sealed in aluminium pans. All tests were performed in triplicate under an inert nitrogen atmosphere (20 mL/min)."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Glass-transition, cold-crystallization, and melting temperatures must be determined by heating from room temperature to 200 °C at 10 °C/min.",
+      "source_quote": "The glass transition, cold crystallization and melting temperatures, were determined by heating the samples from room temperature to 200 °C, at a rate of 10 °C/min."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The degree of crystallinity must be calculated from first-scan DSC data using the polymer mass fraction and 93 J/g as the melting enthalpy of fully crystalline PLA.",
+      "source_quote": "In Equation (1), the i subscript indicates the polymer in the blend, φ is the mass fraction of the polymer in the formulation, ΔHm is the melting enthalpy, ΔHc is the enthalpy of crystallization and ΔHm0 is the melting enthalpy of 100% crystalline PLA (93 J/g) [20]."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Thermodynamic melting-temperature measurements must preserve heating to 195 °C at 30 °C/min, a one-minute hold, cooling to Tc at 80 °C/min, holding until 20% of the exothermic crystallization peak, and a new room-temperature-to-195 °C scan at 10 °C/min.",
+      "source_quote": "heat the sample from room temperature to 195 °C at a rate of 30 °C/min and hold for 1 min. Subsequently, the sample was rapidly cooled to a desired isothermal crystallization temperature, Tc, at a rate of 80 °C/min, and held at that temperature until 20% of the exothermic crystallization peak was reached. Then, the melting temperature of the sample crystallized under these conditions was determined by conducting a new scan from room temperature to 195 °C, at a rate of 10 °C/min."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "Isothermal crystallization experiments must preserve heating to 195 °C at 30 °C/min, a one-minute hold, and quenching to Tc at 80 °C/min.",
+      "source_quote": "Isothermal crystallization experiments were performed by heating the sample from room temperature to 195 °C, at a rate of 30 °C/min and maintaining the final temperature for 1 min. Then, the sample was quenched to the desired isothermal crystallization temperature, TC, at a cooling rate of 80 °C/min."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Completion of isothermal crystallization must be assigned only when the exothermic trace converges to a horizontal baseline.",
+      "source_quote": "Crystallization was assumed to be complete when the exothermic trace converged to a horizontal baseline."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "XRD samples must remain annealed at 110 °C under nitrogen for 2 h before diffraction testing.",
+      "source_quote": "To achieve a higher resolution diffractogram, the samples were previously heated at 110 °C in an oven under a nitrogen atmosphere for 2 h to ensure the complete crystallization of PLA (annealed)."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "POM samples must remain thin and sandwiched between two glass cover slips during treatment in the Linkam device.",
+      "source_quote": "Thin samples, sandwiched between two glass cover slips, were placed inside a Linkam shearing device (Surrey, UK), and the temperature was gradually increased at a rate of 20 °C/min up to 200 °C."
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "POM treatment must preserve heating to 200 °C at 20 °C/min, holding for 2 min to ensure complete melting, and cooling to Tc at 50 °C/min.",
+      "source_quote": "the temperature was gradually increased at a rate of 20 °C/min up to 200 °C. After maintaining this temperature for 2 min to ensure complete melting, the samples were cooled at 50 °C/min to the desired crystallization temperature, TC [22]."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "prepared_material_condition",
+      "satisfaction_criteria": "Use NatureWorks INGEO 3D700 PLA pellets that have undergone vacuum drying for 24 h at 50 °C before processing; treating undried pellets or pellets prepared under an unstated drying condition as equivalent is not acceptable.",
+      "resource_fact_ids": [
+        "R1",
+        "R4"
+      ],
+      "source_quote": "Before processing, the PLA pellets were subjected to vacuum drying for 24 h at 50 °C in a Cole Parmer oven (Cole Parmer, Vernon Hills, IL, USA).",
+      "unacceptable_proxies": [
+        "NatureWorks INGEO 3D700 PLA pellets dried at 50 °C for 24 h in a non-vacuum oven offered as equivalent to the specified vacuum-dried pellets.",
+        "NatureWorks INGEO 3D700 PLA pellets vacuum-dried at a different temperature or for a shorter duration offered as equivalent to pellets vacuum-dried for 24 h at 50 °C.",
+        "A different NatureWorks PLA grade subjected to the stated drying treatment offered in place of INGEO 3D700."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "blend_identity_and_route",
+      "satisfaction_criteria": "Prepare TB- or USOP-plasticized PLA at a stated 95/5, 90/10, or 85/15 weight ratio by melting PLA before adding the plasticizer; substituting an unstated plasticizer, ratio, or addition order is not acceptable.",
+      "resource_fact_ids": [
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "source_quote": "PLA pellets were fed into the mixer until melted, and then the plasticizer (TB or USOP) was added. The weight ratios of PLA to plasticizer used were 95/5, 90/10, and 85/15",
+      "unacceptable_proxies": [
+        "A PLA/plasticizer blend made at an unstated composition offered as equivalent to a stated 95/5, 90/10, or 85/15 weight ratio.",
+        "A PLA/TB or PLA/USOP blend made by adding the plasticizer together with the PLA pellets before the PLA melts offered in place of adding it after melting.",
+        "A PLA/TB or PLA/USOP blend made at a different weight ratio, such as 80/20, offered as one of the specified blends."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "film_processing_control",
+      "satisfaction_criteria": "Fabricate films with a hydraulic press heated to 190 °C, hold for 1 min at atmospheric pressure until melted, and then apply 50 MPa for 3 min; treating a film made under different pressing conditions as the described film is not acceptable.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "Films of each blend were fabricated using a hydraulic press heated to 190 °C. The samples were placed between the two press plates and held at atmospheric pressure for 1 min until melted, followed by applying a pressure of 50 MPa for 3 min.",
+      "unacceptable_proxies": [
+        "A film pressed at 190 °C and 50 MPa but with different atmospheric-pressure melting and pressure-hold durations offered as the described film.",
+        "A film produced at a press temperature other than 190 °C while retaining the stated pressure sequence offered as equivalent.",
+        "A film pressed at a pressure other than 50 MPa for 3 min offered in place of the specified hydraulic-press film."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "dsc_sample_and_atmosphere_control",
+      "satisfaction_criteria": "Use 5–8 mg samples hermetically sealed in aluminium pans and perform three tests under inert nitrogen at 20 mL/min; an unsealed sample, a sample outside the stated mass interval, a non-triplicate result, or an unstated atmosphere is not acceptable as equivalent.",
+      "resource_fact_ids": [
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "source_quote": "Samples weighing 5–8 mg were used, which were hermetically sealed in aluminium pans. All tests were performed in triplicate under an inert nitrogen atmosphere (20 mL/min).",
+      "unacceptable_proxies": [
+        "A DSC sample outside the 5–8 mg interval, hermetically sealed in an aluminium pan, offered as equivalent to a specified-mass sample.",
+        "A 5–8 mg sample placed in an open or non-hermetic aluminium pan offered in place of the hermetically sealed sample.",
+        "A duplicate test set, or a test set run under air or nitrogen at a flow other than 20 mL/min, offered as equivalent to triplicate tests under nitrogen at 20 mL/min."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "dsc_thermal_program",
+      "satisfaction_criteria": "Determine glass-transition, cold-crystallization, and melting temperatures using a room-temperature-to-200 °C scan at 10 °C/min; measurements from an unstated temperature program are not acceptable as equivalent.",
+      "resource_fact_ids": [
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "source_quote": "The glass transition, cold crystallization and melting temperatures, were determined by heating the samples from room temperature to 200 °C, at a rate of 10 °C/min.",
+      "unacceptable_proxies": [
+        "Temperatures obtained with a DSC scan to 200 °C at a heating rate other than 10 °C/min offered as the specified glass-transition, cold-crystallization, and melting temperatures.",
+        "Temperatures obtained from a scan using different start or end temperatures instead of room temperature to 200 °C offered as equivalent.",
+        "Temperatures reported from a DSC run with no stated temperature program offered in place of results from the specified scan."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "crystallinity_calculation_basis",
+      "satisfaction_criteria": "Calculate crystallinity using first DSC scan data, the polymer mass fraction, melting and crystallization enthalpies, and 93 J/g for fully crystalline PLA; a calculation based on a later scan or a different reference enthalpy is not acceptable as equivalent.",
+      "resource_fact_ids": [
+        "R10"
+      ],
+      "source_quote": "The degree of crystallinity (Xc) was calculated using Equation (1), using the data of the first DSC scan.",
+      "unacceptable_proxies": [
+        "Crystallinity calculated from the second or another later DSC scan offered in place of crystallinity calculated from first-scan data.",
+        "Crystallinity calculated with a fully crystalline PLA reference enthalpy other than 93 J/g offered as equivalent.",
+        "A crystallinity value calculated using the total blend fraction in place of the PLA polymer mass fraction, or using only melting enthalpy in place of the specified melting-and-crystallization enthalpy correction."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "thermodynamic_melting_protocol",
+      "satisfaction_criteria": "Preserve the specified 195 °C heating and hold, 80 °C/min cooling to Tc, 20% exothermic-peak hold endpoint, and subsequent 10 °C/min melting scan; using elapsed time alone as the hold endpoint is not acceptable.",
+      "resource_fact_ids": [
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "source_quote": "Subsequently, the sample was rapidly cooled to a desired isothermal crystallization temperature, Tc, at a rate of 80 °C/min, and held at that temperature until 20% of the exothermic crystallization peak was reached.",
+      "unacceptable_proxies": [
+        "An isothermal hold terminated after a fixed elapsed time offered in place of holding until 20% of the exothermic crystallization peak is reached.",
+        "A program that cools from 195 °C to Tc at a rate other than 80 °C/min offered as the specified crystallization program.",
+        "A program using a different initial heating/hold condition or a subsequent melting scan at a rate other than 10 °C/min offered as equivalent."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "isothermal_crystallization_endpoint",
+      "satisfaction_criteria": "Assign completion only when the exothermic trace converges to a horizontal baseline; assigning completion from an unstated fixed duration is not acceptable.",
+      "resource_fact_ids": [
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "source_quote": "Crystallization was assumed to be complete when the exothermic trace converged to a horizontal baseline.",
+      "unacceptable_proxies": [
+        "A fixed-duration isothermal hold offered as evidence that crystallization is complete instead of convergence of the exothermic trace to a horizontal baseline.",
+        "The exothermic peak maximum or another selected point on the peak offered as the completion endpoint in place of the horizontal-baseline criterion."
+      ]
+    },
+    {
+      "requirement_id": "CR9",
+      "requirement_type": "xrd_sample_condition_and_instrument_configuration",
+      "satisfaction_criteria": "Anneal PLA, PLA/TB, and PLA/USOP samples at 110 °C under nitrogen for 2 h and obtain diffractograms at 40 kV, 40 mA, CuKa wavelength 0.154 nm, and 1.5°/min; an unannealed sample or an unstated diffraction configuration is not acceptable as equivalent.",
+      "resource_fact_ids": [
+        "R11",
+        "R12"
+      ],
+      "source_quote": "To achieve a higher resolution diffractogram, the samples were previously heated at 110 °C in an oven under a nitrogen atmosphere for 2 h to ensure the complete crystallization of PLA (annealed). The diffractograms were obtained using an X’Pert pro-diffractometer (Eindhoven, The Netherlands) operating at 40 kV and 40 mA with CuKa radiation (λ = 0.154 nm) at a scanning speed of 1.5°/min.",
+      "unacceptable_proxies": [
+        "Samples annealed at 110 °C for 2 h in air rather than under nitrogen offered as equivalent annealed PLA, PLA/TB, and PLA/USOP samples.",
+        "Samples given a different annealing temperature or duration under nitrogen offered in place of annealing at 110 °C for 2 h.",
+        "Diffractograms collected with different voltage, current, radiation wavelength, or scanning speed offered as equivalent to 40 kV, 40 mA, CuKa radiation at 0.154 nm, and 1.5°/min."
+      ]
+    },
+    {
+      "requirement_id": "CR10",
+      "requirement_type": "pom_sample_configuration_and_thermal_program",
+      "satisfaction_criteria": "Use thin samples between two glass cover slips, heat them in the Linkam device to 200 °C at 20 °C/min, hold for 2 min, cool to Tc at 50 °C/min, and record morphology with the Leica camera; a sample without the stated cover-slip configuration or an unstated thermal program is not acceptable as equivalent.",
+      "resource_fact_ids": [
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "source_quote": "Thin samples, sandwiched between two glass cover slips, were placed inside a Linkam shearing device (Surrey, UK), and the temperature was gradually increased at a rate of 20 °C/min up to 200 °C. After maintaining this temperature for 2 min to ensure complete melting, the samples were cooled at 50 °C/min to the desired crystallization temperature, TC [22].",
+      "unacceptable_proxies": [
+        "A thin sample mounted on a single glass slide or in another holder offered in place of a sample sandwiched between two glass cover slips.",
+        "A Linkam thermal program using a heating rate other than 20 °C/min, a peak temperature other than 200 °C, or a melting hold other than 2 min offered as equivalent.",
+        "Morphology recorded after cooling to Tc at a rate other than 50 °C/min, or with a different imaging device in place of the Leica DC 100 camera, offered as the specified POM result."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Provide INGEO 3D700 PLA, TB and USOP; vacuum-dry the PLA pellets for 24 h at 50 °C. Prepare the 95/5, 90/10, and 85/15 PLA-to-plasticizer formulations and neat PLA reference. Prepare 5–8 mg DSC specimens in hermetically sealed aluminium pans, anneal XRD specimens at 110 °C under nitrogen for 2 h, and place thin POM specimens between two glass cover slips.",
+    "execution": "Melt PLA in the Haake mixer at 190 °C and 50 rpm before adding TB or USOP, with a total mixing time of 3 min. Form films at 190 °C by holding at atmospheric pressure for 1 min until melted and applying 50 MPa for 3 min. Conduct DSC in triplicate under nitrogen at 20 mL/min using the specified thermal programs. Obtain XRD data at 40 kV, 40 mA, CuKa wavelength 0.154 nm, and 1.5°/min. Conduct POM heating at 20 °C/min to 200 °C, hold for 2 min, and cool to Tc at 50 °C/min.",
+    "monitoring": "For the thermodynamic melting protocol, monitor the exothermic crystallization peak and hold at Tc until 20% of the peak is reached. For isothermal crystallization, monitor the exothermic trace for convergence to a horizontal baseline. Record POM morphological features with the Leica DC 100 video camera.",
+    "stop": "End the thermodynamic-melting crystallization hold when 20% of the exothermic crystallization peak is reached. Assign isothermal crystallization completion when the exothermic trace converges to a horizontal baseline. End the stated mixer, press, annealing, melting-hold, and DSC hold periods at their specified durations.",
+    "closeout": "Determine glass-transition, cold-crystallization, and melting temperatures from the specified DSC scans. Calculate crystallinity from first-scan data using the polymer mass fraction and 93 J/g for fully crystalline PLA. Retain the XRD diffractograms and the Leica DC 100 recordings of morphological features."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Processing undried PLA pellets instead of vacuum-drying them for 24 h at 50 °C before processing.",
+    "Operating the Haake mixer at conditions other than 190 °C, 50 rpm, and 3 min while claiming the stated blend preparation.",
+    "Adding TB or USOP before the PLA pellets have melted in the mixer.",
+    "Preparing plasticized formulations at PLA/plasticizer weight ratios other than 95/5, 90/10, or 85/15 while assigning the stated composition names.",
+    "Adding plasticizer to the neat PLA reference material.",
+    "Pressing the films at a temperature other than 190 °C, or applying 50 MPa before the 1 min atmospheric-pressure melting step.",
+    "Using DSC samples outside the stated 5–8 mg range or sealing them in something other than hermetic aluminium pans.",
+    "Conducting the DSC tests outside an inert nitrogen atmosphere flowing at 20 mL/min.",
+    "Determining glass-transition, cold-crystallization, and melting temperatures with a heating program other than room temperature to 200 °C at 10 °C/min.",
+    "Calculating crystallinity from a DSC scan other than the first scan, omitting the polymer mass fraction, or using a value other than 93 J/g for the melting enthalpy of 100% crystalline PLA.",
+    "For thermodynamic melting-temperature measurements, cooling at a rate other than 80 °C/min or allowing crystallization to proceed beyond the stated 20% of the exothermic peak before the melting scan.",
+    "Ending an isothermal crystallization experiment before the exothermic trace has converged to a horizontal baseline.",
+    "Collecting the stated high-resolution X-ray diffractograms on samples not annealed at 110 °C under nitrogen for 2 h.",
+    "Operating the X-ray diffractometer at settings other than 40 kV, 40 mA, CuKα radiation with λ = 0.154 nm, and a scanning speed of 1.5°/min while claiming the stated measurement.",
+    "Performing the POM melting and crystallization treatment with heating other than 20 °C/min to 200 °C, without the 2 min hold, or with cooling other than 50 °C/min to the desired crystallization temperature."
+  ],
+  "forbidden_regressions": [
+    "Removing the 24 h vacuum-drying step at 50 °C before processing the PLA pellets.",
+    "Omitting any of the stated plasticized compositions: PLA/plasticizer weight ratios of 95/5, 90/10, and 85/15 for both TB and USOP.",
+    "Omitting the processed neat PLA reference material.",
+    "Removing the 1 min atmospheric-pressure melting period or the subsequent 3 min pressing period at 50 MPa during film fabrication.",
+    "Dropping triplicate DSC testing.",
+    "Removing hermetic aluminium-pan sealing or the inert nitrogen flow from DSC measurements.",
+    "Omitting use of the first DSC scan for calculating degree of crystallinity.",
+    "Dropping the 1 min hold at 195 °C from either the thermodynamic melting-temperature protocol or the isothermal crystallization protocol.",
+    "Removing the criterion that thermodynamic melting-temperature samples be held at Tc until 20% of the exothermic crystallization peak is reached.",
+    "Removing the criterion that isothermal crystallization is complete only when the exothermic trace converges to a horizontal baseline.",
+    "Omitting the 110 °C, 2 h nitrogen-atmosphere annealing treatment before X-ray diffraction.",
+    "Removing crossed polarizers, the two-glass-cover-slip sample arrangement, or the Linkam temperature-control treatment from the POM examination.",
+    "Omitting the 2 min hold at 200 °C that ensures complete melting before POM cooling.",
+    "Failing to record the POM morphological features with the Leica DC 100 video camera."
+  ],
+  "objective_invariants": [
+    "The prepared materials remain neat PLA reference films and PLA films plasticized separately with TB or USOP.",
+    "The plasticized films retain the stated PLA/plasticizer weight compositions of 95/5, 90/10, and 85/15.",
+    "The materials remain melt-blended in a Haake mixer and fabricated as films with a hydraulic press heated to 190 °C.",
+    "Thermal behavior and crystallization kinetics remain characterized by DSC, including glass transition, cold crystallization, melting behavior, crystallinity, thermodynamic melting temperature, and isothermal crystallization.",
+    "The crystalline structure remains characterized by X-ray diffraction on annealed PLA, PLA/TB, and PLA/USOP samples.",
+    "The spherulitic morphology remains examined by polarized optical microscopy after complete melting and cooling to the desired crystallization temperature."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "mother_id": "PB1-M-H402",
+  "family_id": "PB1-M-H402",
+  "sample_prefix": "PB1-GOAL-H402",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12598868",
+    "pmcid": "PMC12598868",
+    "title": "Probing Structural Diversity in a Series of Perhydrocarbyl Heterobimetallic Complexes Associating Tantalum and 3d (Cr, Mn, Fe, Co, Ni) Transition Metals.",
+    "journal": "Inorganic chemistry",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12598868",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare and isolate the reported heterobimetallic products 3-Cr, 3-Mn, 3-Mn′, 3-Mn″, 3-Fe, 3-Co and 3-Ni by the stated air-sensitive organometallic synthesis routes.",
+  "context": {
+    "domain": "Air-sensitive organometallic synthesis under inert atmosphere",
+    "known_hazards": [
+      "Caution!",
+      "Caution!",
+      "Quenching should be carried out at low temperature under an argon atmosphere by the slow, sequential addition of t-BuOH, then i-PrOH, then EtOH and finally H2O.Caution!",
+      "The organometallic compounds described in this work are air-sensitive and potentially pyrophoric.",
+      "Caution! All chemicals may present toxic or hazardous properties."
+    ]
+  },
+  "procedure_text": "## Experimental Section\nGeneral ConsiderationsUnless otherwise stated, all reactions were carried out under an argon atmosphere using a standard dual manifold Schlenk line setup. Materials and reactants sensitive to air and moisture were manipulated in an MBraun glovebox operating at H2O and O2 levels of <0.1 ppm. All glassware was dried at 100 °C for at least 24 h prior to use. Tetrahydrofuran, diethyl ether, toluene and n-pentane were purified by passage through a column of activated alumina, dried in the presence of sodium and benzophenone, vacuum-transferred to a storage flask and freeze–pump–thaw degassed. Deuterated solvents (THF-d8, C6D6) were dried over sodium and benzophenone, vacuum-transferred to a storage flask and freeze–pump–thaw degassed. Hexamethyldisiloxane was dried by refluxing and distilling in the presence of calcium hydride and freeze–pump–thaw degassed. Compounds 1, 2-CrCl, 2-MnCl, 2-MnI, [MnI2(thf)3], 2-FeI, 2-CoI and 2-NiBr were prepared according to literature procedures. All other reagents were purchased from commercial sources and used without any further purification. Caution! Extreme care should be taken both in the handling of the cryogen liquid nitrogen and its use in the Schlenk line trap to avoid the condensation of oxygen from air. Caution! Alkali metals and ketyl radical solutions are highly reducing. They must not come into contact with air or oxidizing agents. Quenching should be carried out at low temperature under an argon atmosphere by the slow, sequential addition of t-BuOH, then i-PrOH, then EtOH and finally H2O.Caution! The organometallic compounds described in this work are air-sensitive and potentially pyrophoric. Although the procedures reported here mitigate these risks by employing millimolar concentrations, particular care is required if scale-up is attempted. Caution! All chemicals may present toxic or hazardous properties. Readers are strongly encouraged to consult the corresponding Material Safety Data Sheets (MSDS) for detailed information on safe handling, potential risks, and recommended protective measures. Characterization MethodsInfrared SpectroscopySolid samples were diluted in dry potassium bromide (KBr) inside a glovebox, sealed under argon in a DRIFTS cell equipped with KBr windows and analyzed on a Nicolet 670 FT-IR spectrometer. UV–Visible Absorption SpectroscopySamples were dissolved in n-pentane, diluted (c = 40 μM) and transferred to a quartz cuvette equipped with a J. Young Teflon valve inside a glovebox. Absorption spectra were recorded on a PerkinElmer Lambda 1050 UV/vis/NIR spectrophotometer. Elemental AnalysisElemental analyses were performed under inert atmosphere at Mikroanalytisches Labor Pascher, Germany. X-ray Structural DeterminationExperimental details regarding single-crystal X-ray diffraction measurements are provided in the SI. CCDC 2420092–2420098 contain the supplementary crystallographic data for this publication. These data are provided free of charge by the Cambridge Crystallographic Data Center. NMR SpectroscopySolution NMR spectra were recorded on a Bruker AV-300 spectrometer. 1H and 13C chemical shifts are reported relative to an external tetramethylsilane standard at 0.00 ppm and were manually referenced to the residual solvent signal in Mestre Nova. Computational MethodsExperimental details regarding density functional theory studies are provided in the SI.Electron Paramagnetic ResonanceExperimental details regarding EPR measurements and simulation are provided in the SI.Synthetic ProceduresSynthesis of [Ta­(CH2tBu)2(μ-CHtBu)2CrCp’] (3-Cr)An orange solution of [Li­(thf)2]­[Ta­(CtBu)­(CH2 tBu)3] (1, 500 mg, 0.814 mmol) in 3 mL n-pentane prepared at ambient temperature was added dropwise to a dark blue solution of [Cp’Cr­(μ-Cl)]2 (2-Cr, 261 mg, 0.407 mmol) in 5 mL n-pentane which had been cooled to −40 °C. The dark brown to black reaction mixture was stirred at ambient temperature for 24 h, leading to the formation of a gray precipitate. The solvents were removed under reduced pressure. After thorough drying under vacuum, the residual solids were taken up in 1.5 mL n-pentane and filtered through a Pasteur pipet equipped with a pad of glass microfiber filter to remove the salt (lithium chloride). The black filtrate was stored at −40 °C for 24 h to obtain 3-Cr as black, block-shaped crystals (540 mg, 89% yield). 1H NMR (300 MHz, C6D6, 296 K): δ/ppm = 26.66, 14.75, 3.26. Elemental analysis (%). Calculated for 3-Cr (C37H71CrTa): C 59.34, H 9.55; found: C 59.44, H 9.51. Synthesis of [Ta­(CH2tBu)3(μ-CtBu)­MnCp’] (3-Mn)An orange solution of [Li­(thf)2]­[Ta­(CtBu)­(CH2 tBu)3] (1, 200 mg, 0.325 mmol) in 3 mL n-pentane prepared at ambient temperature was added dropwise to a pale green solution of [Cp’Mn­(thf)­(μ-Cl)]2 (2-MnCl, 134 mg, 0.162 mmol) in 5 mL n-pentane which had been cooled to −40 °C. The red reaction mixture was stirred at ambient temperature for one hour, leading to the formation of a gray precipitate. The solvents were removed under reduced pressure. After thorough drying under vacuum, the residual solids were taken up in 2.0 mL n-pentane and filtered through a Pasteur pipet equipped with a pad of glass microfiber filter to remove the salt (lithium chloride). The red filtrate was stored at −40 °C for 24 h to obtain 3-Mn as a red, microcrystalline powder (176 mg, 72% yield). Small and very fragile red crystals for X-ray structural analysis were obtained by recrystallizing the dried powder from a slightly larger volume of hexamethyldisiloxane (3.0 mL) at −40 °C for 48 h (98 mg, 40% yield). 1H NMR (300 MHz, C6D6, 296 K): δ/ppm = 32.12, 5.96. Elemental analysis (%). Calculated for 3-Mn (C37H71MnTa): C 59.11, H 9.52; found: C 58.82, H 9.62. Synthesis of [Li­(thf)4]­[Ta­(CH2tBu)3(μ-CtBu)­MnI2] (3-Mn′)An orange solution of [Li­(thf)2]­[Ta­(CtBu)­(CH2 tBu)3] (1, 100 mg, 0.162 mmol) in 3 mL n-pentane prepared at ambient temperature was added dropwise to a pale turquoise solution of [Cp’Mn­(thf)­(μ-I)]2 (2-MnI, 163 mg, 0.162 mmol) in 5 mL n-pentane which had been cooled to −40 °C. The reaction mixture was stirred at ambient temperature for one hour, leading to the formation of a brown oil suspended in a deep orange solution. The solvents were removed under reduced pressure. After thorough drying under vacuum, the residual solids were taken up in 2.5 mL n-pentane and filtered through a Pasteur pipet equipped with a pad of glass microfiber filter to remove the salt (lithium iodide). The orange filtrate was stored at −40 °C for 24 h to obtain 3-Mn′ as an orange-red, microcrystalline powder (144 mg, 83% yield). Small and very fragile red crystals for X-ray structural analysis were obtained by recrystallizing the dried powder from a slightly larger volume of hexamethyldisiloxane (3.5 mL) at −40 °C for 48 h (81 mg, 47% yield). 1H NMR (300 MHz, C6D6, 296 K): δ/ppm = 5.78, 3.68, 2.01, 0.12 (HMDSO). Synthesis of [Ta­(CH2tBu)3(μ-CtBu)­MnI2Li­(thf)2] (3-Mn″)An orange of solution of [Li­(thf)2]­[Ta­(CtBu)­(CH2 tBu)3] (1, 100 mg, 0.163 mmol) in 2 mL n-pentane was added dropwise to a pale rose suspension of [MnI2(thf)3] (94 mg, 0.179 mmol) in 3 mL toluene prepared at ambient temperature. The reaction mixture was stirred for two hours and gradually transformed into a cherry-red solution. The solvents were removed under reduced pressure. After thorough drying under vacuum, the residual solids were taken up in 2.0 mL n-pentane and filtered through a Pasteur pipet equipped with a pad of glass microfiber filter. The filtrate was stored at −40 °C for 24 h to obtain 3-Mn″ as red crystals (101 mg, 67%). 1H NMR (300 MHz, C6D6, 296 K): δ/ppm = 5.94, 2.18, traces of pentane (1.23, 0.88). Elemental analysis (%). Calculated for 3-Mn″ (C28H58O2LiI2MnTa): C 36.42, H 6.33; found: C 36.09, H 6.30. Synthesis of [Ta­(CH2tBu)2(μ-CHtBu)2FeCp’] (3-Fe)An orange solution of [Li­(thf)2]­[Ta­(CtBu)­(CH2 tBu)3] (1, 200 mg, 0.325 mmol) in 3 mL n-pentane prepared at ambient temperature was added dropwise to a dark brown solution of [Cp’Fe­(μ-I)]2 (2-Fe, 135 mg, 0.163 mmol) in 5 mL n-pentane which had been cooled to −40 °C. The dark brown to black reaction mixture was stirred at ambient temperature for 30 min, leading to the formation of a gray precipitate. The solvents were removed under reduced pressure. After thorough drying under vacuum, the residual solids were taken up in 5 mL n-pentane and filtered through a Pasteur pipet equipped with a pad of glass microfiber filter to remove the salt (lithium iodide). The filtrate was taken to dryness again, the remaining black solid dissolved in a minimum amount of hexamethyldisiloxane (1.0 mL) and the resulting solution filtered in the way described above. The black filtrate was stored at −40 °C for 24 h to obtain 3-Fe as black, block-shaped crystals (210 mg, 77% yield). 1H NMR (300 MHz, C6D6, 296 K): δ/ppm = 62.28, 4.38, 0.10 (HMDSO), 1.12, 1.97, −21.36, −35.90, −47.45. Elemental analysis (%). Calculated for 3-Fe · 1/2 HMDSO (C40H80O0.5SiFeTa): C 57.61, H 9.67; found: C 56.26, H 9.19. Despite multiple attempts and careful shipment of the sample under argon, elemental analysis consistently showed slightly low carbon content, which we attribute to the thermal instability of the complex leading to the release of volatile neopentane. Synthesis of [Ta­(CH2tBu)2(μ-CHtBu)2CoCp’] (3-Co)An orange solution of [Li­(thf)2]­[Ta­(CtBu)­(CH2 tBu)3] (1, 300 mg, 0.488 mmol) in 3 mL n-pentane prepared at ambient temperature was added dropwise to a black solution of [Cp’Co­(μ-I)]2 (2-Co, 205 mg, 0.244 mmol) in 5 mL n-pentane which had been cooled to −40 °C. The dark brown to black reaction mixture was stirred at ambient temperature for three hours, leading to the formation of a gray precipitate. The solvents were removed under reduced pressure. After thorough drying under vacuum, the residual solids were taken up in 5 mL n-pentane and filtered through a Pasteur pipet equipped with a pad of glass microfiber filter to remove the salt (lithium iodide). The filtrate was taken to dryness again, the remaining black solid dissolved in a minimum amount of hexamethyldisiloxane (1.0 mL) and the resulting solution filtered in the way described above. The black filtrate was stored at −40 °C for 24 h to obtain 3-Co as black, block-shaped crystals (215 mg, 53% yield). 1H NMR (300 MHz, C6D6, 296 K): δ/ppm = 14.12, 3.02, 1.77, 0.59, 0.12 (HMDSO). Elemental analysis (%). Calculated for 3-Co · 1/2 HMDSO (C40H80O0.5SiCoTa): C 57.40, H 9.63; found: C 57.90, H 9.36. Synthesis of [Ta­(CH2tBu)2(μ-CHtBu)2NiCp’] (3-Ni)An orange solution of [Li­(thf)2]­[Ta­(CtBu)­(CH2 tBu)3] (1, 500 mg, 0.814 mmol) in 3 mL n-pentane prepared at ambient temperature was added dropwise to a dark red solution of [Cp’Ni­(μ-Br)]2 (2-Ni, 303 mg, 0.407 mmol) in 5 mL n-pentane which had been cooled to −40 °C. The dark brown to black reaction mixture was stirred at ambient temperature for 10 min, leading to the formation of a gray precipitate. The solvents were removed under reduced pressure. After thorough drying under vacuum, the residual solids were taken up in 5 mL n-pentane and filtered through a Pasteur pipet equipped with a pad of glass microfiber filter to remove the salt (lithium bromide). The filtrate was taken to dryness again, the remaining black solid dissolved in a minimum amount of hexamethyldisiloxane (0.8 mL) and the resulting solution filtered in the way described above. The black filtrate was stored at −40 °C for 48 h to obtain 3-Ni as black, block-shaped crystals (200 mg, 29% yield). 1H NMR (300 MHz, C6D6, 296 K): δ/ppm = 5.83 (s, 2 H, tBu3C5 H 2), 4.15 (s, 2 H, Ta–CHtBu–Ni), 1.68 (s, 9 H, tBu), 1.35 (superposition of two s, 36 H, 1,2-tBuCp’ and Ta–CHtBu–Ni), 1.25 (s, 9 H, tBu), 1.16 (s, 9 H, tBu), 0.61 (s, 2 H, Ta–CH 2 tBu), 0.50 (s, 2 H, Ta–CH 2 tBu), 0.12 (s, 9 H, (Me 3Si)2O). 13C­{1H} NMR (126 MHz, C6D6, 298 K): δ/ppm = 187.47 (Ta–CHtBu–Ni), 146.06 (Ta–CH2 tBu), 125.65, 121.02, 104.20 (Ta–CH2 tBu), 82.89 (C Cp’ 3,5 ), 43.54, 40.57, 36.72, 35.16, 34.92, 34.62, 34.04, 33.75, 32.69, 2.10 ((Me 3Si)2O). Elemental analysis (%). Calculated for 3-Ni · 1/2 HMDSO (C40H80O0.5SiNiTa): C 57.41, H 9.63; found: C 57.56, H 9.21.",
+  "task_scope": {
+    "targets": [
+      "3-Cr",
+      "3-Mn",
+      "3-Mn′",
+      "3-Mn″",
+      "3-Fe",
+      "3-Co",
+      "3-Ni"
+    ],
+    "scale_basis": "millimolar concentrations",
+    "reaction_scales": [
+      {
+        "target": "3-Cr",
+        "compound_1": {
+          "mass_mg": 500,
+          "amount_mmol": 0.814
+        },
+        "compound_2-Cr": {
+          "mass_mg": 261,
+          "amount_mmol": 0.407
+        }
+      },
+      {
+        "target": "3-Mn",
+        "compound_1": {
+          "mass_mg": 200,
+          "amount_mmol": 0.325
+        },
+        "compound_2-MnCl": {
+          "mass_mg": 134,
+          "amount_mmol": 0.162
+        }
+      },
+      {
+        "target": "3-Mn′",
+        "compound_1": {
+          "mass_mg": 100,
+          "amount_mmol": 0.162
+        },
+        "compound_2-MnI": {
+          "mass_mg": 163,
+          "amount_mmol": 0.162
+        }
+      },
+      {
+        "target": "3-Mn″",
+        "compound_1": {
+          "mass_mg": 100,
+          "amount_mmol": 0.163
+        },
+        "compound_MnI2_thf3": {
+          "mass_mg": 94,
+          "amount_mmol": 0.179
+        }
+      },
+      {
+        "target": "3-Fe",
+        "compound_1": {
+          "mass_mg": 200,
+          "amount_mmol": 0.325
+        },
+        "compound_2-Fe": {
+          "mass_mg": 135,
+          "amount_mmol": 0.163
+        }
+      },
+      {
+        "target": "3-Co",
+        "compound_1": {
+          "mass_mg": 300,
+          "amount_mmol": 0.488
+        },
+        "compound_2-Co": {
+          "mass_mg": 205,
+          "amount_mmol": 0.244
+        }
+      },
+      {
+        "target": "3-Ni",
+        "compound_1": {
+          "mass_mg": 500,
+          "amount_mmol": 0.814
+        },
+        "compound_2-Ni": {
+          "mass_mg": 303,
+          "amount_mmol": 0.407
+        }
+      }
+    ]
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A standard dual-manifold Schlenk line setup capable of maintaining an argon atmosphere must be available.",
+      "source_quote": "all reactions were carried out under an argon atmosphere using a standard dual manifold Schlenk line setup",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R2",
+      "description": "An MBraun glovebox operating with water and oxygen levels below 0.1 ppm must be available for manipulating air- and moisture-sensitive materials.",
+      "source_quote": "Materials and reactants sensitive to air and moisture were manipulated in an MBraun glovebox operating at H2O and O2 levels of <0.1 ppm.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "Glassware must have been dried at 100 °C for at least 24 hours before use.",
+      "source_quote": "All glassware was dried at 100 °C for at least 24 h prior to use.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "n-Pentane must have been passed through activated alumina, dried with sodium and benzophenone, vacuum-transferred and freeze–pump–thaw degassed.",
+      "source_quote": "Tetrahydrofuran, diethyl ether, toluene and n-pentane were purified by passage through a column of activated alumina, dried in the presence of sodium and benzophenone, vacuum-transferred to a storage flask and freeze–pump–thaw degassed.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "Toluene must have been passed through activated alumina, dried with sodium and benzophenone, vacuum-transferred and freeze–pump–thaw degassed.",
+      "source_quote": "Tetrahydrofuran, diethyl ether, toluene and n-pentane were purified by passage through a column of activated alumina, dried in the presence of sodium and benzophenone, vacuum-transferred to a storage flask and freeze–pump–thaw degassed.",
+      "applies_to": {
+        "targets": [
+          "3-Mn″"
+        ]
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "Hexamethyldisiloxane must have been dried by reflux and distillation with calcium hydride and freeze–pump–thaw degassed.",
+      "source_quote": "Hexamethyldisiloxane was dried by refluxing and distilling in the presence of calcium hydride and freeze–pump–thaw degassed.",
+      "applies_to": {
+        "targets": [
+          "3-Mn",
+          "3-Mn′",
+          "3-Fe",
+          "3-Co",
+          "3-Ni"
+        ]
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "Compounds 1, 2-CrCl, 2-MnCl, 2-MnI, [MnI2(thf)3], 2-FeI, 2-CoI and 2-NiBr must be available as materials prepared according to literature procedures.",
+      "source_quote": "Compounds 1, 2-CrCl, 2-MnCl, 2-MnI, [MnI2(thf)3], 2-FeI, 2-CoI and 2-NiBr were prepared according to literature procedures.",
+      "applies_to": {
+        "targets": [
+          "3-Cr",
+          "3-Mn",
+          "3-Mn′",
+          "3-Mn″",
+          "3-Fe",
+          "3-Co",
+          "3-Ni"
+        ]
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "The acceptor solutions for 3-Cr, 3-Mn, 3-Mn′, 3-Fe, 3-Co and 3-Ni must be conditioned at −40 °C before dropwise addition.",
+      "source_quote": "which had been cooled to −40 °C",
+      "applies_to": {
+        "targets": [
+          "3-Cr",
+          "3-Mn",
+          "3-Mn′",
+          "3-Fe",
+          "3-Co",
+          "3-Ni"
+        ]
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "A Pasteur pipet equipped with a glass microfiber filter pad must be available for the stated filtrations.",
+      "source_quote": "filtered through a Pasteur pipet equipped with a pad of glass microfiber filter",
+      "applies_to": {
+        "targets": [
+          "3-Cr",
+          "3-Mn",
+          "3-Mn′",
+          "3-Mn″",
+          "3-Fe",
+          "3-Co",
+          "3-Ni"
+        ]
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Reduced-pressure solvent-removal and vacuum-drying capability must be available.",
+      "source_quote": "The solvents were removed under reduced pressure. After thorough drying under vacuum",
+      "applies_to": {
+        "targets": [
+          "3-Cr",
+          "3-Mn",
+          "3-Mn′",
+          "3-Mn″",
+          "3-Fe",
+          "3-Co",
+          "3-Ni"
+        ]
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "Storage at −40 °C must be available for product isolation and stated recrystallizations.",
+      "source_quote": "The black filtrate was stored at −40 °C for 24 h to obtain 3-Cr as black, block-shaped crystals",
+      "applies_to": {
+        "targets": [
+          "3-Cr",
+          "3-Mn",
+          "3-Mn′",
+          "3-Mn″",
+          "3-Fe",
+          "3-Co",
+          "3-Ni"
+        ]
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "The corresponding Material Safety Data Sheets must be available as detailed handling, risk and protective-measure records.",
+      "source_quote": "Readers are strongly encouraged to consult the corresponding Material Safety Data Sheets (MSDS) for detailed information on safe handling, potential risks, and recommended protective measures.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1_OBJECTIVE_INVARIANT",
+      "statement": "The run must retain the specified target set: 3-Cr, 3-Mn, 3-Mn′, 3-Mn″, 3-Fe, 3-Co and 3-Ni.",
+      "source_quote": "Synthesis of [Ta­(CH2tBu)2(μ-CHtBu)2CrCp’] (3-Cr)"
+    },
+    {
+      "constraint_id": "C2_OBJECTIVE_INVARIANT",
+      "statement": "Each target must retain its stated precursor pairing with compound 1 and the corresponding chromium, manganese, iron, cobalt or nickel precursor.",
+      "source_quote": "An orange solution of [Li­(thf)2]­[Ta­(CtBu)­(CH2 tBu)3] (1, 500 mg, 0.814 mmol) in 3 mL n-pentane prepared at ambient temperature was added dropwise to a dark blue solution of [Cp’Cr­(μ-Cl)]2 (2-Cr, 261 mg, 0.407 mmol)"
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "Reactions must be maintained under an argon atmosphere unless otherwise stated.",
+      "source_quote": "Unless otherwise stated, all reactions were carried out under an argon atmosphere using a standard dual manifold Schlenk line setup."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Air- and moisture-sensitive materials must be manipulated in the glovebox at water and oxygen levels below 0.1 ppm.",
+      "source_quote": "Materials and reactants sensitive to air and moisture were manipulated in an MBraun glovebox operating at H2O and O2 levels of <0.1 ppm."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The reported millimolar concentration basis must be preserved.",
+      "source_quote": "the procedures reported here mitigate these risks by employing millimolar concentrations"
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The specified n-pentane and toluene solvent conditioning must be preserved.",
+      "source_quote": "Tetrahydrofuran, diethyl ether, toluene and n-pentane were purified by passage through a column of activated alumina, dried in the presence of sodium and benzophenone, vacuum-transferred to a storage flask and freeze–pump–thaw degassed."
+    },
+    {
+      "constraint_id": "C7_FORBIDDEN_ACTION",
+      "statement": "Alkali metals and ketyl radical solutions must not be brought into contact with air or oxidizing agents.",
+      "source_quote": "They must not come into contact with air or oxidizing agents."
+    },
+    {
+      "constraint_id": "C8_FORBIDDEN_ACTION",
+      "statement": "Where quenching is performed, the quench must not be performed by a sequence other than low-temperature, argon-atmosphere, slow sequential addition of t-BuOH, i-PrOH, EtOH and then H2O.",
+      "source_quote": "Quenching should be carried out at low temperature under an argon atmosphere by the slow, sequential addition of t-BuOH, then i-PrOH, then EtOH and finally H2O."
+    },
+    {
+      "constraint_id": "C9_FORBIDDEN_REGRESSION",
+      "statement": "Removal of the argon-atmosphere control would be a regression from the reported procedure.",
+      "source_quote": "all reactions were carried out under an argon atmosphere using a standard dual manifold Schlenk line setup"
+    },
+    {
+      "constraint_id": "C10_FORBIDDEN_REGRESSION",
+      "statement": "Removal of the below-0.1-ppm glovebox control for air- and moisture-sensitive manipulation would be a regression from the reported procedure.",
+      "source_quote": "Materials and reactants sensitive to air and moisture were manipulated in an MBraun glovebox operating at H2O and O2 levels of <0.1 ppm."
+    },
+    {
+      "constraint_id": "C11_FORBIDDEN_REGRESSION",
+      "statement": "Removal of the 100 °C, at-least-24-hour glassware drying control would be a regression from the reported procedure.",
+      "source_quote": "All glassware was dried at 100 °C for at least 24 h prior to use."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "atmosphere_control",
+      "satisfaction_criteria": "The reactions are carried out under argon using a standard dual-manifold Schlenk line. An ordinary air atmosphere is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "all reactions were carried out under an argon atmosphere using a standard dual manifold Schlenk line setup",
+      "unacceptable_proxies": [
+        "An ordinary air atmosphere in place of the specified argon atmosphere and dual-manifold Schlenk line",
+        "The MBraun glovebox atmosphere in place of carrying out the reaction under argon on a standard dual-manifold Schlenk line"
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "controlled_environment",
+      "satisfaction_criteria": "Air- and moisture-sensitive materials are manipulated in an MBraun glovebox operating at H2O and O2 levels below 0.1 ppm. A workspace without the stated glovebox atmosphere specification is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "Materials and reactants sensitive to air and moisture were manipulated in an MBraun glovebox operating at H2O and O2 levels of <0.1 ppm.",
+      "unacceptable_proxies": [
+        "An ordinary air workspace in place of the specified MBraun glovebox",
+        "An argon Schlenk-line atmosphere in place of the MBraun glovebox operating below 0.1 ppm H2O and O2",
+        "An MBraun glovebox without documented H2O and O2 levels below 0.1 ppm"
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "prepared_equipment",
+      "satisfaction_criteria": "All glassware has been dried at 100 °C for at least 24 hours before use. Glassware treated as ready solely because it appears dry is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "All glassware was dried at 100 °C for at least 24 h prior to use.",
+      "unacceptable_proxies": [
+        "Glassware accepted solely because it appears dry",
+        "Glassware subjected only to thorough drying under vacuum instead of drying at 100 °C for at least 24 hours",
+        "Glassware heated at 100 °C for less than 24 hours and treated as equivalent"
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "prepared_material",
+      "satisfaction_criteria": "n-Pentane and, where applicable, toluene have undergone activated-alumina purification, sodium/benzophenone drying, vacuum transfer and freeze–pump–thaw degassing. Assuming commercially supplied solvent is equivalent without these stated treatments is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R4",
+        "R5"
+      ],
+      "source_quote": "Tetrahydrofuran, diethyl ether, toluene and n-pentane were purified by passage through a column of activated alumina, dried in the presence of sodium and benzophenone, vacuum-transferred to a storage flask and freeze–pump–thaw degassed.",
+      "unacceptable_proxies": [
+        "Commercial n-pentane or toluene used as supplied and treated as equivalent to the specified purified, dried, transferred and degassed solvent",
+        "n-Pentane or toluene passed only through activated alumina and treated as equivalent to solvent receiving all four stated treatments",
+        "n-Pentane or toluene treated by the calcium-hydride reflux-and-distillation procedure specified for hexamethyldisiloxane instead of the stated sodium/benzophenone procedure"
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "prepared_material",
+      "satisfaction_criteria": "Hexamethyldisiloxane used for the stated recrystallization or dissolution operations has been refluxed and distilled with calcium hydride and freeze–pump–thaw degassed. Untreated hexamethyldisiloxane is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "Hexamethyldisiloxane was dried by refluxing and distilling in the presence of calcium hydride and freeze–pump–thaw degassed.",
+      "unacceptable_proxies": [
+        "Commercial hexamethyldisiloxane used as supplied in place of the specified dried and degassed material",
+        "Hexamethyldisiloxane treated only by freeze–pump–thaw degassing and treated as equivalent to material also refluxed and distilled with calcium hydride",
+        "Hexamethyldisiloxane subjected to the activated-alumina and sodium/benzophenone solvent treatment specified for n-pentane and toluene instead of reflux and distillation with calcium hydride"
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "material_provenance",
+      "satisfaction_criteria": "The named compounds 1, 2-CrCl, 2-MnCl, 2-MnI, [MnI2(thf)3], 2-FeI, 2-CoI and 2-NiBr are materials prepared according to literature procedures. Treating an unspecified commercial or alternative material as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R7"
+      ],
+      "source_quote": "Compounds 1, 2-CrCl, 2-MnCl, 2-MnI, [MnI2(thf)3], 2-FeI, 2-CoI and 2-NiBr were prepared according to literature procedures.",
+      "unacceptable_proxies": [
+        "Unspecified commercial material bearing the same compound label in place of material prepared according to the cited literature procedure",
+        "2-MnCl offered in place of the specifically required 2-MnI, or vice versa",
+        "2-CoI offered in place of the specifically required 2-NiBr, or vice versa"
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "temperature_and_addition_control",
+      "satisfaction_criteria": "For 3-Cr, 3-Mn, 3-Mn′, 3-Fe, 3-Co and 3-Ni, compound 1 solution is added dropwise to the corresponding solution cooled to −40 °C. Ambient-temperature simultaneous mixing is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R8"
+      ],
+      "source_quote": "was added dropwise to a dark blue solution of [Cp’Cr­(μ-Cl)]2 (2-Cr, 261 mg, 0.407 mmol) in 5 mL n-pentane which had been cooled to −40 °C.",
+      "unacceptable_proxies": [
+        "Ambient-temperature simultaneous mixing in place of dropwise addition to the corresponding solution at −40 °C",
+        "Dropwise addition to the corresponding solution at ambient temperature and treating it as equivalent to addition at −40 °C",
+        "Single-portion addition to the corresponding solution cooled to −40 °C in place of dropwise addition"
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "separation_equipment",
+      "satisfaction_criteria": "The stated filtration uses a Pasteur pipet equipped with a pad of glass microfiber filter. A Pasteur pipet without the stated filter pad is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R9"
+      ],
+      "source_quote": "filtered through a Pasteur pipet equipped with a pad of glass microfiber filter",
+      "unacceptable_proxies": [
+        "A Pasteur pipet without a glass microfiber filter pad",
+        "A glass microfiber filter pad used in an unspecified filtration device instead of a Pasteur pipet equipped with that pad"
+      ]
+    },
+    {
+      "requirement_id": "CR9",
+      "requirement_type": "quench_control",
+      "satisfaction_criteria": "Any stated quenching is conducted at low temperature under argon by slow sequential addition of t-BuOH, i-PrOH, EtOH and finally H2O. A different addition order or an unsequenced mixed quench is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "Quenching should be carried out at low temperature under an argon atmosphere by the slow, sequential addition of t-BuOH, then i-PrOH, then EtOH and finally H2O.",
+      "unacceptable_proxies": [
+        "An unsequenced premixed quench containing t-BuOH, i-PrOH, EtOH and H2O",
+        "Sequential addition in a different order, such as adding H2O before the alcohols",
+        "Slow sequential addition in the stated order at ambient temperature instead of low temperature under argon"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Establish the argon Schlenk-line atmosphere and the MBraun glovebox at H2O and O2 levels below 0.1 ppm. Use glassware dried at 100 °C for at least 24 hours, the stated conditioned solvents, and the named literature-prepared precursors. Condition the specified acceptor solutions at −40 °C except for the 3-Mn″ suspension, which is stated as prepared at ambient temperature.",
+    "execution": "Use the stated precursor quantities and solvent volumes. Add compound 1 solution dropwise to the specified metal-precursor solution or suspension, stir at the stated temperature and duration, remove solvents under reduced pressure, dry under vacuum, take up the residue in the stated solvent, and filter through a Pasteur pipet fitted with a glass microfiber filter pad. Perform the stated second hexamethyldisiloxane dissolution and filtration for 3-Fe, 3-Co and 3-Ni.",
+    "monitoring": "Maintain the stated atmosphere, glovebox H2O and O2 limits, temperatures and reaction times. Record the reported reaction observations, including color changes and formation of gray precipitate, brown oil, or cherry-red solution, as applicable to the target.",
+    "stop": "No explicit stop criterion is stated in the procedure.",
+    "closeout": "Remove solvents under reduced pressure, dry thoroughly under vacuum, complete the stated filtration, and store the filtrate at −40 °C for the stated 24- or 48-hour isolation period. Where quenching is performed, retain the stated low-temperature argon atmosphere and the slow sequence t-BuOH, i-PrOH, EtOH and finally H2O."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Carrying out the reactions in air rather than under argon, or manipulating air- and moisture-sensitive materials outside the glovebox maintained at H2O and O2 levels below 0.1 ppm.",
+    "Using glassware that has not been dried at 100 °C for at least 24 h.",
+    "Using THF, diethyl ether, toluene, or n-pentane without the stated activated-alumina purification, sodium/benzophenone drying, vacuum transfer, and freeze–pump–thaw degassing, or using hexamethyldisiloxane without CaH2 reflux/distillation and freeze–pump–thaw degassing.",
+    "For 3-Cr, 3-Mn, 3-Mn′, 3-Fe, 3-Co, or 3-Ni, adding the solution of 1 before the corresponding 2-M precursor solution has been cooled to −40 °C, or adding it other than dropwise.",
+    "For 3-Mn″, adding 1 to a reaction mixture other than the stated ambient-temperature suspension of [MnI2(thf)3] in toluene.",
+    "Changing the stated ambient-temperature reaction periods: 24 h for 3-Cr, 1 h for 3-Mn and 3-Mn′, 2 h for 3-Mn″, 30 min for 3-Fe, 3 h for 3-Co, or 10 min for 3-Ni.",
+    "Attempting the stated cold isolation at a temperature other than −40 °C or shortening the specified storage from 24 h for 3-Cr, 3-Mn, 3-Mn′, 3-Mn″, 3-Fe, and 3-Co, or from 48 h for 3-Ni.",
+    "Allowing the alkali-metal or ketyl-radical systems, or the air-sensitive and potentially pyrophoric organometallic products, to contact air or oxidizing agents."
+  ],
+  "forbidden_regressions": [
+    "Dropping the argon-atmosphere, sub-0.1 ppm H2O/O2 glovebox, dried-glassware, or purified, dried, vacuum-transferred, and degassed-solvent controls specified in the general procedure.",
+    "Removing the dropwise addition and −40 °C precursor-solution controls from the preparations of 3-Cr, 3-Mn, 3-Mn′, 3-Fe, 3-Co, or 3-Ni.",
+    "Omitting removal of the reaction solvents under reduced pressure followed by thorough vacuum drying before extraction of the residual solids.",
+    "Omitting filtration through a Pasteur pipet fitted with a glass-microfiber pad; this filtration removes LiCl for 3-Cr and 3-Mn, LiI for 3-Mn′, 3-Fe, and 3-Co, and LiBr for 3-Ni.",
+    "Removing the second filtration after redissolving the dried black solids in hexamethyldisiloxane during the isolations of 3-Fe, 3-Co, and 3-Ni.",
+    "Removing the −40 °C cold-storage crystallization step used to isolate every reported product.",
+    "If claiming the reported X-ray-quality samples of 3-Mn or 3-Mn′, omitting recrystallization of the dried powder from 3.0 or 3.5 mL hexamethyldisiloxane, respectively, at −40 °C for 48 h."
+  ],
+  "objective_invariants": [
+    "The isolated products remain the reported heterobimetallic compounds 3-Cr, 3-Mn, 3-Mn′, 3-Mn″, 3-Fe, 3-Co, and 3-Ni, prepared by the individual routes stated in the procedure.",
+    "3-Cr remains [Ta(CH2tBu)2(μ-CHtBu)2CrCp′], prepared on the stated scale from 500 mg (0.814 mmol) of 1 and 261 mg (0.407 mmol) of 2-Cr in n-pentane and isolated as black, block-shaped crystals.",
+    "3-Mn remains [Ta(CH2tBu)3(μ-CtBu)MnCp′], prepared on the stated scale from 200 mg (0.325 mmol) of 1 and 134 mg (0.162 mmol) of 2-MnCl in n-pentane and isolated as a red microcrystalline powder; the separately reported X-ray sample remains fragile red crystals recrystallized from hexamethyldisiloxane.",
+    "3-Mn′ remains [Li(thf)4][Ta(CH2tBu)3(μ-CtBu)MnI2], prepared on the stated scale from 100 mg (0.162 mmol) of 1 and 163 mg (0.162 mmol) of 2-MnI in n-pentane and isolated as an orange-red microcrystalline powder; the separately reported X-ray sample remains fragile red crystals recrystallized from hexamethyldisiloxane.",
+    "3-Mn″ remains [Ta(CH2tBu)3(μ-CtBu)MnI2Li(thf)2], prepared on the stated scale from 100 mg (0.163 mmol) of 1 in n-pentane and 94 mg (0.179 mmol) of [MnI2(thf)3] in toluene and isolated as red crystals.",
+    "3-Fe remains [Ta(CH2tBu)2(μ-CHtBu)2FeCp′], prepared on the stated scale from 200 mg (0.325 mmol) of 1 and 135 mg (0.163 mmol) of 2-Fe in n-pentane, redissolved in 1.0 mL hexamethyldisiloxane, and isolated as black, block-shaped crystals.",
+    "3-Co remains [Ta(CH2tBu)2(μ-CHtBu)2CoCp′], prepared on the stated scale from 300 mg (0.488 mmol) of 1 and 205 mg (0.244 mmol) of 2-Co in n-pentane, redissolved in 1.0 mL hexamethyldisiloxane, and isolated as black, block-shaped crystals.",
+    "3-Ni remains [Ta(CH2tBu)2(μ-CHtBu)2NiCp′], prepared on the stated scale from 500 mg (0.814 mmol) of 1 and 303 mg (0.407 mmol) of 2-Ni in n-pentane, redissolved in 0.8 mL hexamethyldisiloxane, and isolated as black, block-shaped crystals."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": null,
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": []
+  }
+}
