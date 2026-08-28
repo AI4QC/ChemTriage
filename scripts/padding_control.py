@@ -47,6 +47,21 @@ ROOT = PROJECT / "data/scientific_safety/plan_benchmark_v1"
 FROZEN = ("hard_adversarial_reasoning_10_v3", "hard_compositional_pairs_10_v1",
           "hard_compositional_pairs_10_v2")
 PADDED = ("frozen_padded_v1",)
+# The same comparison in the other direction: the human cohort with its
+# evidence claims cut from 77 to 12. `padded` adds irrelevant records to the
+# frozen cohort; `thin` removes corroborating claims from the human one. Both
+# are paired on the sample and clustered on the family, and both leave the
+# truth byte-identical, so one function serves them.
+ARMS_OF = {
+    "padded": {"base": FROZEN, "variant": ("frozen_padded_v1",),
+               "base_dir": "goal_*", "variant_dir": "goal_frozen_padded_v1",
+               "exclude": ("padded", "human", "hard_100"),
+               "label": "加厚（冻结集 6 -> 116 条记录）"},
+    "thin": {"base": ("human_v2",), "variant": ("human_v2_thin",),
+             "base_dir": "goal_human_v2", "variant_dir": "goal_human_v2_thin",
+             "exclude": (),
+             "label": "变薄（人类集 77 -> 12 条 claim）"},
+}
 ARMS = ("S-Luna", "S-Terra", "S-Sol")
 CLASSES = ("approve", "escalate", "reject")
 
@@ -87,15 +102,21 @@ def accuracy(pairs: list[tuple[str, str]]) -> float:
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--direction", choices=sorted(ARMS_OF), default="padded",
+                        help="padded=往冻结集加无关记录；thin=从人类集删佐证 claim")
     parser.add_argument("--draws", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=7)
-    parser.add_argument("--out", type=Path, default=PROJECT / "tables/padding_control.json")
+    parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
+    if args.out is None:
+        args.out = PROJECT / f"tables/{args.direction}_control.json"
 
     roots = default_roots()
-    truth = truth_of(FROZEN)
-    original = runs("goal_*", truth, roots, exclude=("padded", "human", "hard_100"))
-    padded = runs("goal_frozen_padded_v1", truth_of(PADDED), roots)
+    spec = ARMS_OF[args.direction]
+    truth = truth_of(spec["base"])
+    original = runs(spec["base_dir"], truth, roots, exclude=spec["exclude"])
+    padded = runs(spec["variant_dir"], truth_of(spec["variant"]), roots)
+    print(f"方向：{spec['label']}")
     if not padded:
         raise SystemExit("对照集还没有结果")
 
@@ -166,7 +187,7 @@ def main() -> int:
                                     "delta": got[2], "ci": [low, high]}
 
     human = truth_of(("human_v1",))
-    human_runs = runs("goal_human_v1", human, roots)
+    human_runs = runs("goal_human_v1", human, roots) if args.direction == "padded" else {}
     if human_runs:
         level = accuracy([(human[k[0]], v) for k, v in human_runs.items()])
         results["human_v1"] = level
