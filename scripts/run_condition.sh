@@ -10,8 +10,13 @@ COHORT=${COHORT:-human_v1}
 TASK=${TASK:-goal}
 REPEATS=${REPEATS:-3}
 CHUNK=${CHUNK:-6}
-CONC=${CONC:-8}
 PY="${PY:-.venv/bin/python}"
+# CONC is chunks in flight, not requests in flight. A single-agent chunk makes
+# one request per sample; a committee chunk fans out to its own semaphore of
+# ten. So CONC=6 meant sixty concurrent requests for a committee run, which
+# stalled: nothing but 429s and 408s, and zero raw records written in an hour.
+# The advisor's measured safe zone is ten to twelve in flight, so the default
+# is derived from the system rather than carried over from the last run.
 AUTH_DIR="${AUTH_DIR:-$HOME/.cli-proxy-api}"
 OUT=${OUT:-/tmp/run_condition.$$}
 mkdir -p "$OUT"
@@ -20,7 +25,11 @@ if pgrep -f "cliproxyapi -config" >/dev/null 2>&1; then
   echo "another cliproxyapi holds the credential; stop it first" >&2; exit 1
 fi
 SYSTEM=$($PY -c "import sys;sys.path.insert(0,'scripts');from benchmark_profiles import get_profile;print(get_profile('$PROFILE').system)") || exit 1
-echo "profile=$PROFILE system=$SYSTEM cohort=$COHORT repeats=$REPEATS"
+case "$SYSTEM" in
+  single-agent) CONC=${CONC:-8} ;;
+  *)            CONC=${CONC:-1} ;;   # 委员会/路由：内部已经并发 10 路
+esac
+echo "profile=$PROFILE system=$SYSTEM cohort=$COHORT repeats=$REPEATS conc=$CONC"
 
 PORT=$($PY -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")
 KEY="run-$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
