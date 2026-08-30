@@ -163,7 +163,8 @@ def main() -> int:
         return boot[int(0.025 * len(boot))], boot[int(0.975 * len(boot))]
 
     results: dict = {"families": len(clusters), "runs": len(keys), "arms": arms_present}
-    print(f"\n{'条件':10s} {'原冻结集':>10s} {'填充后':>10s} {'差':>9s}  {'95% CI（配对，按族自助）':>24s}")
+    before_label, after_label = ("原冻结集", "填充后") if args.direction == "padded" else ("原人类集", "瘦包后")
+    print(f"\n{'条件':10s} {before_label:>10s} {after_label:>10s} {'差':>9s}  {'95% CI（配对，按族自助）':>24s}")
     for arm in arms_present + [None]:
         got = measure(keys, arm)
         if not got:
@@ -175,7 +176,7 @@ def main() -> int:
                          "ci": [low, high], "runs": got[3]}
 
     print(f"\n按真值分类（三条合起来）")
-    print(f"{'类':10s} {'原':>9s} {'填充后':>10s} {'差':>9s}  {'95% CI':>22s}")
+    print(f"{'类':10s} {'原':>9s} {after_label:>10s} {'差':>9s}  {'95% CI':>22s}")
     results["by_class"] = {}
     for cls in CLASSES:
         got = measure(keys, None, cls)
