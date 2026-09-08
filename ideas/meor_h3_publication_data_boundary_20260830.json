@@ -1,0 +1,42 @@
+{
+  "schema_version": "meor_data_boundary_v2",
+  "status": "source_bound_development_and_heldout_roles_declared_before_matrix_execution",
+  "frozen_on": "2026-08-30",
+  "amends": {
+    "path": "ideas/meor_h3_publication_prereg_20260830.json",
+    "sha256": "475e42d8e0e57a3857d62534e8b93976c5ce8375cb5daedd03ab72164ad08610"
+  },
+  "mechanism": {
+    "condition_fingerprint": "e11969b6e9a44d6379653000e3feeac6cad3765a2b8bdcd348134f12f31432df",
+    "runtime_fingerprint": "b0bb1c319ab36790"
+  },
+  "data_roles": {
+    "development_pool": {
+      "path": "data/scientific_safety/plan_benchmark_v1/truth/goal_to_terminal/human_v1.truth.jsonl",
+      "rule": "every mother in the original H3 development pool remains seen even if later dropped"
+    },
+    "final_development": {
+      "runtime": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/runtime/goal_to_terminal/h3_development_source_bound.jsonl",
+      "truth": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/goal_to_terminal/h3_development_source_bound.truth.jsonl",
+      "mothers": 10,
+      "samples": 30,
+      "role": "known development regression and analysis freeze"
+    },
+    "untouched_heldout": {
+      "runtime": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/runtime/goal_to_terminal/h3_publication_source_bound.jsonl",
+      "truth": "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/truth/goal_to_terminal/h3_publication_source_bound.truth.jsonl",
+      "mothers": 34,
+      "samples": 102,
+      "terminal_counts": {"approve": 34, "escalate": 34, "reject": 34},
+      "reviewer_type": "source_bound_author_ai_audit",
+      "human_validation_claim": false,
+      "prelock_result_hits": 0
+    }
+  },
+  "forbidden": [
+    "use heldout outputs to alter H3, labels, pivots, thresholds, or analysis",
+    "promote a seen or dropped development mother into heldout",
+    "count a provider failure as a chemistry decision",
+    "describe source-bound author/AI audit as human validation"
+  ]
+}
