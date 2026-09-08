@@ -1,0 +1,17 @@
+{
+  "filepath": "paper/jcim_v1/references.bib",
+  "total_entries": 20,
+  "valid_entries": 20,
+  "errors": [],
+  "warnings": [],
+  "duplicates": [],
+  "venue_standard_checked": null,
+  "min_count_checked": null,
+  "manuscript_results": {
+    "checked": false,
+    "manuscript_filepath": null,
+    "cited_keys": [],
+    "missing_keys": [],
+    "unused_keys": []
+  }
+}
