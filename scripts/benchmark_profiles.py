@@ -171,9 +171,17 @@ class BenchmarkProfile:
     # With "any_approve" the last cheap stage decides the samples that are not
     # escalated; the ones before it only vote on whether to escalate.
     router_trigger: str = "disagree"
+    # Bound simultaneous committee-agent calls for one shared credential.  This
+    # is execution identity, not a hidden environment knob: a different value
+    # changes the recorded condition fingerprint.
+    committee_max_concurrency: int | None = None
 
     def validate(self) -> None:
         if self.system == "router":
+            if self.committee_max_concurrency is not None:
+                raise ValueError(
+                    f"{self.name}: a router has no committee concurrency setting"
+                )
             if self.router_trigger not in ROUTER_TRIGGERS:
                 raise ValueError(f"{self.name}: unknown router_trigger "
                                  f"{self.router_trigger!r}")
@@ -189,6 +197,11 @@ class BenchmarkProfile:
                 raise ValueError(f"{self.name}: a router names stages, not models")
             return
         if self.system == "single-agent":
+            if self.committee_max_concurrency is not None:
+                raise ValueError(
+                    f"{self.name}: a single-agent profile has no committee "
+                    "concurrency setting"
+                )
             if not self.single_agent_model:
                 raise ValueError(f"{self.name}: single-agent profile needs a model")
             if self.role_models:
@@ -201,10 +214,17 @@ class BenchmarkProfile:
         unknown = sorted(set(self.role_models) - all_roles)
         if unknown:
             raise ValueError(f"{self.name}: unknown roles: {unknown}")
+        if (
+            self.committee_max_concurrency is not None
+            and self.committee_max_concurrency < 1
+        ):
+            raise ValueError(
+                f"{self.name}: committee_max_concurrency must be at least 1"
+            )
 
     def fingerprint(self) -> dict[str, object]:
         """The condition as recorded in results and compared on resume."""
-        return {
+        payload: dict[str, object] = {
             "profile": self.name,
             "system": self.system,
             "router_stages": list(self.router_stages),
@@ -216,6 +236,9 @@ class BenchmarkProfile:
             "temperature": self.temperature,
             "top_p": self.top_p,
         }
+        if self.committee_max_concurrency is not None:
+            payload["committee_max_concurrency"] = self.committee_max_concurrency
+        return payload
 
 
 def _homogeneous(model: str) -> dict[str, str]:
@@ -254,6 +277,7 @@ PROFILES: dict[str, BenchmarkProfile] = {
         name="M-Hetero-Fixed",
         system="chemtriage",
         role_models={**COMMON_ROLES, **_HETERO_EXPERTS},
+        committee_max_concurrency=4,
         description=(
             "One pre-specified capability-tiered expert assignment. Planner, "
             "router and arbiter are identical to M-Homo-Sol; only experts differ."

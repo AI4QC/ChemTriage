@@ -81,6 +81,11 @@ class ConcurrencyPartitioner:
     Any mutating call creates a serial barrier (batch of 1).
     """
 
+    def __init__(self, max_concurrent: int | None = None) -> None:
+        if max_concurrent is not None and max_concurrent < 1:
+            raise ValueError("max_concurrent must be at least 1")
+        self.max_concurrent = max_concurrent
+
     def partition(self, calls: list[AgentCall]) -> list[ExecutionBatch]:
         """Partition calls into execution batches."""
         if not calls:
@@ -119,10 +124,20 @@ class ConcurrencyPartitioner:
 
     async def _run_parallel(self, batch: ExecutionBatch) -> None:
         """Run all calls in a batch concurrently."""
+        semaphore = (
+            asyncio.Semaphore(self.max_concurrent)
+            if self.max_concurrent is not None
+            else None
+        )
+
         async def _run_one(call: AgentCall) -> None:
             start = time.monotonic()
             try:
-                call.result = await call.coro_factory()
+                if semaphore is None:
+                    call.result = await call.coro_factory()
+                else:
+                    async with semaphore:
+                        call.result = await call.coro_factory()
             except Exception as exc:
                 call.error = exc
                 logger.warning("Agent %s failed: %s", call.agent_key, exc)

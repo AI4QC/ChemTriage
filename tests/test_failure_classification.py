@@ -142,6 +142,19 @@ def test_a_proxy_with_no_credential_left_is_not_our_bug() -> None:
         assert classified[0] == "provider_transient", (message, classified[0])
 
 
+def test_auth_unavailable_stops_before_it_cascades_down_the_batch() -> None:
+    payload = {
+        "metadata": {
+            "internal_execution_error": (
+                "Error code: 503 - auth_unavailable: no auth available "
+                "(providers=codex, model=gpt-5.6-sol)"
+            )
+        }
+    }
+
+    assert runner_module._provider_cooldown_message(payload)
+
+
 def test_a_model_name_the_endpoint_does_not_have_is_our_bug() -> None:
     """`unknown provider for model` was in the transient list, on the reading
     that it is what the proxy says while its one credential cools down. It is
