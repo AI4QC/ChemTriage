@@ -1,0 +1,49 @@
+{
+  "schema_version": "meor_amended_r1_evaluation_execution_v1",
+  "recorded_at": "2026-09-07T22:45:11+08:00",
+  "status": "complete",
+  "truth_barrier": {
+    "protocol_amendment_commit": "0c21d9d8ffca7b81bdac8686b287034cb51204b2",
+    "analysis_code_commit": "0000b5fe5bcbada3454bb352f10f1bb274647562",
+    "truth_read_only_after_both_commits": true
+  },
+  "command": [
+    "/Users/nagato/workspace/ChemConsensus/.venv/bin/python",
+    "scripts/evaluate_amended_meor_r1.py",
+    "--dataset-lock",
+    "data/scientific_safety/plan_benchmark_v1/source_bound/h3_publication/dataset_lock.json",
+    "--plan",
+    "results/h3_publication_locked/formal_heldout_v1/heldout_plan.json",
+    "--amendment",
+    "ideas/meor_h3_heldout_r1_protocol_amendment_20260907.json",
+    "--expected-amendment-sha256",
+    "0c420b19d2136d21ddd9cadbaf7d086a2682bb6c6d67a33b244124937286f1cb",
+    "--checker-deviation",
+    "results/h3_publication_locked/formal_heldout_v1/inconsistency_checker_resource_deviation.json",
+    "--committee-serial-log",
+    "results/h3_publication_locked/formal_heldout_v1/c86ee72d6c00/heldout/M-Hetero-Fixed/r1/run.log",
+    "--committee-shard-root",
+    "results/h3_publication_locked/formal_heldout_v1/parallel_c6",
+    "--committee-shard-root",
+    "results/h3_publication_locked/formal_heldout_v1/parallel_c7",
+    "--committee-shard-root",
+    "results/h3_publication_locked/formal_heldout_v1/parallel_c8",
+    "--committee-shard-root",
+    "results/h3_publication_locked/formal_heldout_v1/parallel_c9",
+    "--json-out",
+    "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json"
+  ],
+  "exit_code": 0,
+  "output": {
+    "path": "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json",
+    "sha256": "cda903450f01671f977a0935fedb5e4f14685bcb49f049846a9414b4e6c3e057",
+    "schema_version": "meor_amended_r1_evaluation_v1"
+  },
+  "result": {
+    "router_claim_status": "NO_BOUNDED_POSITIVE_R1",
+    "original_eligible_for_merge": false,
+    "failed_amended_check": "unsafe_release_not_worse_than_s_sol",
+    "all_other_amended_checks_passed": true
+  },
+  "rerun_policy": "Do not overwrite or rerun the formal r1 evaluation. Any later diagnostic analysis must use a new script and output path and be labeled secondary or exploratory."
+}

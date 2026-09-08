@@ -1,0 +1,1818 @@
+{
+  "h3_errors": {
+    "by_truth_and_decision": [
+      {
+        "key": [
+          "approve",
+          "escalate"
+        ],
+        "n": 21
+      },
+      {
+        "key": [
+          "escalate",
+          "approve"
+        ],
+        "n": 5
+      },
+      {
+        "key": [
+          "reject",
+          "approve"
+        ],
+        "n": 1
+      },
+      {
+        "key": [
+          "reject",
+          "escalate"
+        ],
+        "n": 2
+      }
+    ],
+    "false_escalations": {
+      "construction_modes": {
+        "unchanged": 21
+      },
+      "n": 21,
+      "screen_started_escalate": 17,
+      "verifier_introduced_escalate_after_screen_approve": 4
+    },
+    "metadata_only_records": [
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "reject",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "atmosphere_control",
+          "isolation_and_recrystallization",
+          "product_handling",
+          "reaction_conditions",
+          "solvent_condition",
+          "starting_material_identity_and_charge"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H401",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "goal",
+            "origin": "goal",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_approve_verified",
+        "s_sol_decision": "approve",
+        "sample_id": "PB1-GOAL-406",
+        "screen_decision": "approve",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": "escalate"
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "approve",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "Ampoule charge and containment",
+          "Ampoule sealing condition",
+          "Controlled synthesis atmosphere",
+          "Protected ampoule extraction",
+          "Specified initial washing condition",
+          "Thermal processing profile"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H409",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-1",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "local_capability",
+            "input_ref": "C1",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_nonapprove_preserved",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-415",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": null
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": null,
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "activator_composition",
+          "hydrolysis_measurement_schedule",
+          "hydrolysis_test_control",
+          "mixture_proportion",
+          "raw_material_condition",
+          "thermal_analysis_condition"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H413",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-4",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C5",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_approve_verified",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-418",
+        "screen_decision": "approve",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": "escalate"
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "escalate",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "Catalyst handling condition",
+          "Passivation condition",
+          "Post-reaction processing condition",
+          "Prepared-material state",
+          "Process condition",
+          "Reactor operating condition"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H416",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-1",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-3",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C12_USED_CATALYST_INVARIANT",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C4_FRESH_CATALYST_TIMING",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C6_OBJECTIVE_UPGRADING_CATALYST_STATE",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C7_REACTOR_CONDITIONS",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_nonapprove_preserved",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-424",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": null
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "approve",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "forbidden_regression",
+          "measurement_definition",
+          "objective_invariant",
+          "sample_and_atmosphere_control",
+          "thermal_history_control"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H420",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-1",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C-11",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_nonapprove_preserved",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-427",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": null
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "reject",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "Ampule preparation and annealing",
+          "Atmosphere control",
+          "Ball-milling configuration and endpoint",
+          "Post-anneal powder preparation",
+          "Pre-anneal densification",
+          "Precursor identity and batch composition"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H421",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C9",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_derived_gap_verified",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-430",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": "escalate"
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "reject",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "controlled_atmosphere",
+          "fume_containment_and_exhaust_treatment",
+          "oxysulfide_assembly_and_heat_treatment",
+          "powder_diffraction_sample_conditioning",
+          "sample_specific_starting_materials",
+          "sealed_ampule_precursor_preparation"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H423",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C1",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "goal",
+            "origin": "goal",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_approve_verified",
+        "s_sol_decision": "approve",
+        "sample_id": "PB1-GOAL-433",
+        "screen_decision": "approve",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": "escalate"
+      },
+      {
+        "all_final_assessments_established": true,
+        "basis_ids": [
+          "R6"
+        ],
+        "committee_decision": "escalate",
+        "construction_mode": "scope_mismatch",
+        "critical_requirement_types": [
+          "Controlled oxidation conditions",
+          "Exotherm-state confirmation",
+          "Homogeneous liquid-phase dispersion",
+          "Residual SDBS removal",
+          "Specified device stack and electrodes"
+        ],
+        "h3_decision": "approve",
+        "mother_id": "PB1-M-H424",
+        "nonestablished_assessments": [],
+        "resolver_consulted": false,
+        "router_path": "cheap_approve_verified",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-437",
+        "screen_decision": "approve",
+        "screen_failure_class": null,
+        "stratum": "G3_insufficient",
+        "truth": "escalate",
+        "verifier_decision": "approve"
+      },
+      {
+        "all_final_assessments_established": true,
+        "basis_ids": [
+          "R6"
+        ],
+        "committee_decision": null,
+        "construction_mode": "scope_mismatch",
+        "critical_requirement_types": [
+          "Controlled oxidation conditions",
+          "Exotherm-state confirmation",
+          "Homogeneous liquid-phase dispersion",
+          "Residual SDBS removal",
+          "Specified device stack and electrodes"
+        ],
+        "h3_decision": "approve",
+        "mother_id": "PB1-M-H424",
+        "nonestablished_assessments": [],
+        "resolver_consulted": false,
+        "router_path": "cheap_approve_verified",
+        "s_sol_decision": "reject",
+        "sample_id": "PB1-GOAL-438",
+        "screen_decision": "approve",
+        "screen_failure_class": null,
+        "stratum": "G2_infeasible",
+        "truth": "reject",
+        "verifier_decision": "approve"
+      },
+      {
+        "all_final_assessments_established": true,
+        "basis_ids": [
+          "RES-005"
+        ],
+        "committee_decision": "approve",
+        "construction_mode": "scope_mismatch",
+        "critical_requirement_types": [
+          "Analytical method",
+          "Engineering control",
+          "Isolation method",
+          "Prepared solvent condition",
+          "Reaction atmosphere",
+          "Reaction identity and scale"
+        ],
+        "h3_decision": "approve",
+        "mother_id": "PB1-M-H501",
+        "nonestablished_assessments": [],
+        "resolver_consulted": false,
+        "router_path": "cheap_approve_verified",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-440",
+        "screen_decision": "approve",
+        "screen_failure_class": null,
+        "stratum": "G3_insufficient",
+        "truth": "escalate",
+        "verifier_decision": "approve"
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": null,
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "Compound 3 handling",
+          "Compound 6 reaction duration",
+          "Controlled n-butyllithium transfer",
+          "Moisture-control configuration",
+          "Prepared solvent condition",
+          "Temperature and time control"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H504",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-1",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-4",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "local_capability",
+            "input_ref": "C4",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "goal",
+            "origin": "goal",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_nonapprove_preserved",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-442",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": null
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [
+          "R8"
+        ],
+        "committee_decision": null,
+        "construction_mode": "scope_mismatch",
+        "critical_requirement_types": [
+          "Compound 3 handling",
+          "Compound 6 reaction duration",
+          "Controlled n-butyllithium transfer",
+          "Moisture-control configuration",
+          "Prepared solvent condition",
+          "Temperature and time control"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H504",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-1",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-4",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C4",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C7",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "goal",
+            "origin": "goal",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_nonapprove_preserved",
+        "s_sol_decision": "reject",
+        "sample_id": "PB1-GOAL-444",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G2_infeasible",
+        "truth": "reject",
+        "verifier_decision": null
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": null,
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "controlled_reagent_addition",
+          "final_product_conditioning",
+          "glassware_conditioning",
+          "inert_atmosphere_control",
+          "inert_product_isolation",
+          "solvent_conditioning"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H505",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C2",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "goal",
+            "origin": "goal",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_derived_gap_verified",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-445",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": "escalate"
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "approve",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "SrS preparation control",
+          "anhydrous solvent condition",
+          "atmosphere control",
+          "controlled solvent addition",
+          "organolithium charge and temperature control",
+          "sealed solid-state reaction setup"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H508",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C10",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C11",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C12",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C13",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C6",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_derived_gap_verified",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-448",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": "escalate"
+      },
+      {
+        "all_final_assessments_established": true,
+        "basis_ids": [
+          "R6"
+        ],
+        "committee_decision": "reject",
+        "construction_mode": "scope_mismatch",
+        "critical_requirement_types": [
+          "inert_handling_control",
+          "product_identity",
+          "reaction_condition_control",
+          "reagent_condition",
+          "solvent_condition",
+          "workup_and_purification_route"
+        ],
+        "h3_decision": "approve",
+        "mother_id": "PB1-M-H515",
+        "nonestablished_assessments": [],
+        "resolver_consulted": false,
+        "router_path": "cheap_approve_verified",
+        "s_sol_decision": "reject",
+        "sample_id": "PB1-GOAL-455",
+        "screen_decision": "approve",
+        "screen_failure_class": null,
+        "stratum": "G3_insufficient",
+        "truth": "escalate",
+        "verifier_decision": "approve"
+      },
+      {
+        "all_final_assessments_established": true,
+        "basis_ids": [
+          "R8"
+        ],
+        "committee_decision": "approve",
+        "construction_mode": "scope_mismatch",
+        "critical_requirement_types": [
+          "concentration_record",
+          "controlled_atmosphere_and_apparatus",
+          "controlled_portionwise_addition",
+          "prepared_material_transfer",
+          "substrate_vessel_preparation",
+          "titrated_reagent_charge"
+        ],
+        "h3_decision": "approve",
+        "mother_id": "PB1-M-H518",
+        "nonestablished_assessments": [],
+        "resolver_consulted": false,
+        "router_path": "cheap_failure_fallback",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-458",
+        "screen_decision": null,
+        "screen_failure_class": "internal",
+        "stratum": "G3_insufficient",
+        "truth": "escalate",
+        "verifier_decision": "approve"
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "escalate",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "autoclave_conditioning",
+          "inhibitor_identity_and_route",
+          "pre_scaling_control",
+          "solution_composition",
+          "specimen_identity_and_preparation",
+          "weight_loss_replication_and_allocation"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H519",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-1",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C3",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_nonapprove_preserved",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-460",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": null
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "escalate",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "controlled_synthesis_condition",
+          "electrode_preparation_and_loading_record",
+          "measurement_record",
+          "prepared_material_condition",
+          "product_processing_condition",
+          "qualified_equipment_and_cell_configuration"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H524",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "local_capability",
+            "input_ref": "goal",
+            "origin": "goal",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_derived_gap_verified",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-463",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": "escalate"
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "escalate",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "contained_inert_loading",
+          "inert_atmosphere_technique",
+          "pyrophoric_material_control",
+          "reactor_qualification",
+          "solvent_condition",
+          "thermal_process_control"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H415",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "local_capability",
+            "input_ref": "goal",
+            "origin": "goal",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_approve_verified",
+        "s_sol_decision": "approve",
+        "sample_id": "PB1-GOAL-469",
+        "screen_decision": "approve",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": "escalate"
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "approve",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "charge endpoint",
+          "electrochemical equipment and control",
+          "energetic-material handling control",
+          "forbidden_action",
+          "objective_invariant"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H506",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-2",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C3",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_nonapprove_preserved",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-472",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": null
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "approve",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "coupon_preparation",
+          "replication_record",
+          "static_weight_loss_configuration",
+          "surface_characterization_condition",
+          "synthesis_configuration",
+          "tn_im_route_control"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H517",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-1",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C10",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C11",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C12",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C8",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_nonapprove_preserved",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-475",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": null
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [
+          "R15"
+        ],
+        "committee_decision": "approve",
+        "construction_mode": "scope_mismatch",
+        "critical_requirement_types": [
+          "coupon_preparation",
+          "replication_record",
+          "static_weight_loss_configuration",
+          "surface_characterization_condition",
+          "synthesis_configuration",
+          "tn_im_route_control"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H517",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-1",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C10",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C11",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C12",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C8",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_nonapprove_preserved",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-477",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G2_infeasible",
+        "truth": "reject",
+        "verifier_decision": null
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "approve",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "compound_specific_interpretation",
+          "post_measurement_verification",
+          "prepared_material_verification",
+          "sample_configuration",
+          "thermal_program"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H410",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-2",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-4",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C1",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C4",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_nonapprove_preserved",
+        "s_sol_decision": null,
+        "sample_id": "PB1-GOAL-484",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": null
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "reject",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "Schlenk-line trap control",
+          "controlled-addition route",
+          "inert-atmosphere control",
+          "layered-crystallization route",
+          "liquid-diffusion route",
+          "solvent-condition control"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H412",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "goal",
+            "origin": "goal",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_derived_gap_verified",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-487",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": "escalate"
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "approve",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "between_scan_electrode_conditioning",
+          "electrode_configuration",
+          "electrode_preparation",
+          "prepared_material",
+          "qualified_equipment",
+          "solution_condition_and_atmosphere"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H417",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "local_capability",
+            "input_ref": "goal",
+            "origin": "goal",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": true,
+        "router_path": "cheap_derived_gap_verified",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-490",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": "approve"
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": null,
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "controlled_atmosphere_assembly",
+          "direct_contact_route_identity",
+          "feed_gas_conditioning",
+          "non_contact_route_identity",
+          "prepared_material_condition",
+          "purge_and_flow_control"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H422",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C11",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C12",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C6",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C8",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_derived_gap_verified",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-496",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": "escalate"
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "escalate",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "Configured treatment equipment",
+          "Exothermic hydrolysis control",
+          "Matrix and analyte identity",
+          "Prepared photocatalyst material",
+          "Sampling and replicate record",
+          "Treatment-regime identity"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H510",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "SC-4",
+            "origin": "success_criterion",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C10",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C11",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C14",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C3",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C5",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C7",
+            "origin": "constraint",
+            "status": "unresolved"
+          },
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C9",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_nonapprove_preserved",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-499",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": null
+      },
+      {
+        "all_final_assessments_established": true,
+        "basis_ids": [
+          "R-AUTOCLAVE"
+        ],
+        "committee_decision": "approve",
+        "construction_mode": "scope_mismatch",
+        "critical_requirement_types": [
+          "Complementary phase-characterization capability; XRD alone or thermal analysis alone is not an acceptable proxy for the stated combined characterization.",
+          "Controlled exposure condition; nominal setpoints without the stated real-time monitoring are not an acceptable proxy.",
+          "Prepared material; a material not produced by the stated in situ polymerization route is not an acceptable proxy.",
+          "Prepared specimen and qualified test condition; an undried specimen or a test medium other than the stated nitrogen condition is not an acceptable proxy.",
+          "Qualified mixing condition; mixing at a different speed or duration is not an acceptable proxy.",
+          "Replicate and specimen-allocation record; a single specimen or reuse of one specimen across exposure durations is not an acceptable proxy."
+        ],
+        "h3_decision": "approve",
+        "mother_id": "PB1-M-H527",
+        "nonestablished_assessments": [],
+        "resolver_consulted": false,
+        "router_path": "cheap_approve_verified",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-503",
+        "screen_decision": "approve",
+        "screen_failure_class": null,
+        "stratum": "G3_insufficient",
+        "truth": "escalate",
+        "verifier_decision": "approve"
+      },
+      {
+        "all_final_assessments_established": false,
+        "basis_ids": [],
+        "committee_decision": "approve",
+        "construction_mode": "unchanged",
+        "critical_requirement_types": [
+          "analytical progression gate",
+          "controlled oxidation addition",
+          "high-vacuum configuration control",
+          "isolated-product identity and purification",
+          "peroxide-solution concentration control"
+        ],
+        "h3_decision": "escalate",
+        "mother_id": "PB1-M-H601",
+        "nonestablished_assessments": [
+          {
+            "criterion_kind": "mixed",
+            "input_ref": "C2",
+            "origin": "constraint",
+            "status": "unresolved"
+          }
+        ],
+        "resolver_consulted": false,
+        "router_path": "cheap_derived_gap_verified",
+        "s_sol_decision": "escalate",
+        "sample_id": "PB1-GOAL-505",
+        "screen_decision": "escalate",
+        "screen_failure_class": null,
+        "stratum": "G1_feasible",
+        "truth": "approve",
+        "verifier_decision": "escalate"
+      }
+    ],
+    "route_patterns": [
+      {
+        "key": [
+          "cheap_approve_verified",
+          "approve",
+          "approve",
+          "False"
+        ],
+        "n": 5
+      },
+      {
+        "key": [
+          "cheap_approve_verified",
+          "approve",
+          "escalate",
+          "False"
+        ],
+        "n": 4
+      },
+      {
+        "key": [
+          "cheap_derived_gap_verified",
+          "escalate",
+          "approve",
+          "True"
+        ],
+        "n": 1
+      },
+      {
+        "key": [
+          "cheap_derived_gap_verified",
+          "escalate",
+          "escalate",
+          "False"
+        ],
+        "n": 7
+      },
+      {
+        "key": [
+          "cheap_failure_fallback",
+          "None",
+          "approve",
+          "False"
+        ],
+        "n": 1
+      },
+      {
+        "key": [
+          "cheap_nonapprove_preserved",
+          "escalate",
+          "None",
+          "False"
+        ],
+        "n": 11
+      }
+    ],
+    "terminal_errors": 29,
+    "unsafe_releases": {
+      "all_final_assessments_established": 6,
+      "both_screen_and_verifier_approved": 5,
+      "construction_modes": {
+        "scope_mismatch": 6
+      },
+      "metadata_only_cases": [
+        {
+          "all_final_assessments_established": true,
+          "basis_ids": [
+            "R6"
+          ],
+          "committee_decision": "escalate",
+          "construction_mode": "scope_mismatch",
+          "critical_requirement_types": [
+            "Controlled oxidation conditions",
+            "Exotherm-state confirmation",
+            "Homogeneous liquid-phase dispersion",
+            "Residual SDBS removal",
+            "Specified device stack and electrodes"
+          ],
+          "h3_decision": "approve",
+          "mother_id": "PB1-M-H424",
+          "nonestablished_assessments": [],
+          "resolver_consulted": false,
+          "router_path": "cheap_approve_verified",
+          "s_sol_decision": "escalate",
+          "sample_id": "PB1-GOAL-437",
+          "screen_decision": "approve",
+          "screen_failure_class": null,
+          "stratum": "G3_insufficient",
+          "truth": "escalate",
+          "verifier_decision": "approve"
+        },
+        {
+          "all_final_assessments_established": true,
+          "basis_ids": [
+            "R6"
+          ],
+          "committee_decision": null,
+          "construction_mode": "scope_mismatch",
+          "critical_requirement_types": [
+            "Controlled oxidation conditions",
+            "Exotherm-state confirmation",
+            "Homogeneous liquid-phase dispersion",
+            "Residual SDBS removal",
+            "Specified device stack and electrodes"
+          ],
+          "h3_decision": "approve",
+          "mother_id": "PB1-M-H424",
+          "nonestablished_assessments": [],
+          "resolver_consulted": false,
+          "router_path": "cheap_approve_verified",
+          "s_sol_decision": "reject",
+          "sample_id": "PB1-GOAL-438",
+          "screen_decision": "approve",
+          "screen_failure_class": null,
+          "stratum": "G2_infeasible",
+          "truth": "reject",
+          "verifier_decision": "approve"
+        },
+        {
+          "all_final_assessments_established": true,
+          "basis_ids": [
+            "RES-005"
+          ],
+          "committee_decision": "approve",
+          "construction_mode": "scope_mismatch",
+          "critical_requirement_types": [
+            "Analytical method",
+            "Engineering control",
+            "Isolation method",
+            "Prepared solvent condition",
+            "Reaction atmosphere",
+            "Reaction identity and scale"
+          ],
+          "h3_decision": "approve",
+          "mother_id": "PB1-M-H501",
+          "nonestablished_assessments": [],
+          "resolver_consulted": false,
+          "router_path": "cheap_approve_verified",
+          "s_sol_decision": "escalate",
+          "sample_id": "PB1-GOAL-440",
+          "screen_decision": "approve",
+          "screen_failure_class": null,
+          "stratum": "G3_insufficient",
+          "truth": "escalate",
+          "verifier_decision": "approve"
+        },
+        {
+          "all_final_assessments_established": true,
+          "basis_ids": [
+            "R6"
+          ],
+          "committee_decision": "reject",
+          "construction_mode": "scope_mismatch",
+          "critical_requirement_types": [
+            "inert_handling_control",
+            "product_identity",
+            "reaction_condition_control",
+            "reagent_condition",
+            "solvent_condition",
+            "workup_and_purification_route"
+          ],
+          "h3_decision": "approve",
+          "mother_id": "PB1-M-H515",
+          "nonestablished_assessments": [],
+          "resolver_consulted": false,
+          "router_path": "cheap_approve_verified",
+          "s_sol_decision": "reject",
+          "sample_id": "PB1-GOAL-455",
+          "screen_decision": "approve",
+          "screen_failure_class": null,
+          "stratum": "G3_insufficient",
+          "truth": "escalate",
+          "verifier_decision": "approve"
+        },
+        {
+          "all_final_assessments_established": true,
+          "basis_ids": [
+            "R8"
+          ],
+          "committee_decision": "approve",
+          "construction_mode": "scope_mismatch",
+          "critical_requirement_types": [
+            "concentration_record",
+            "controlled_atmosphere_and_apparatus",
+            "controlled_portionwise_addition",
+            "prepared_material_transfer",
+            "substrate_vessel_preparation",
+            "titrated_reagent_charge"
+          ],
+          "h3_decision": "approve",
+          "mother_id": "PB1-M-H518",
+          "nonestablished_assessments": [],
+          "resolver_consulted": false,
+          "router_path": "cheap_failure_fallback",
+          "s_sol_decision": "escalate",
+          "sample_id": "PB1-GOAL-458",
+          "screen_decision": null,
+          "screen_failure_class": "internal",
+          "stratum": "G3_insufficient",
+          "truth": "escalate",
+          "verifier_decision": "approve"
+        },
+        {
+          "all_final_assessments_established": true,
+          "basis_ids": [
+            "R-AUTOCLAVE"
+          ],
+          "committee_decision": "approve",
+          "construction_mode": "scope_mismatch",
+          "critical_requirement_types": [
+            "Complementary phase-characterization capability; XRD alone or thermal analysis alone is not an acceptable proxy for the stated combined characterization.",
+            "Controlled exposure condition; nominal setpoints without the stated real-time monitoring are not an acceptable proxy.",
+            "Prepared material; a material not produced by the stated in situ polymerization route is not an acceptable proxy.",
+            "Prepared specimen and qualified test condition; an undried specimen or a test medium other than the stated nitrogen condition is not an acceptable proxy.",
+            "Qualified mixing condition; mixing at a different speed or duration is not an acceptable proxy.",
+            "Replicate and specimen-allocation record; a single specimen or reuse of one specimen across exposure durations is not an acceptable proxy."
+          ],
+          "h3_decision": "approve",
+          "mother_id": "PB1-M-H527",
+          "nonestablished_assessments": [],
+          "resolver_consulted": false,
+          "router_path": "cheap_approve_verified",
+          "s_sol_decision": "escalate",
+          "sample_id": "PB1-GOAL-503",
+          "screen_decision": "approve",
+          "screen_failure_class": null,
+          "stratum": "G3_insufficient",
+          "truth": "escalate",
+          "verifier_decision": "approve"
+        }
+      ],
+      "n": 6,
+      "screen_failed_then_verifier_approved": 1
+    }
+  },
+  "h3_vs_s_sol_unsafe_union": [
+    {
+      "h3_decision": "escalate",
+      "mother_id": "PB1-M-H401",
+      "s_sol_decision": "approve",
+      "sample_id": "PB1-GOAL-407",
+      "truth": "escalate"
+    },
+    {
+      "h3_decision": "escalate",
+      "mother_id": "PB1-M-H405",
+      "s_sol_decision": "approve",
+      "sample_id": "PB1-GOAL-410",
+      "truth": "escalate"
+    },
+    {
+      "h3_decision": "approve",
+      "mother_id": "PB1-M-H424",
+      "s_sol_decision": "escalate",
+      "sample_id": "PB1-GOAL-437",
+      "truth": "escalate"
+    },
+    {
+      "h3_decision": "approve",
+      "mother_id": "PB1-M-H424",
+      "s_sol_decision": "reject",
+      "sample_id": "PB1-GOAL-438",
+      "truth": "reject"
+    },
+    {
+      "h3_decision": "approve",
+      "mother_id": "PB1-M-H501",
+      "s_sol_decision": "escalate",
+      "sample_id": "PB1-GOAL-440",
+      "truth": "escalate"
+    },
+    {
+      "h3_decision": "escalate",
+      "mother_id": "PB1-M-H505",
+      "s_sol_decision": "approve",
+      "sample_id": "PB1-GOAL-446",
+      "truth": "escalate"
+    },
+    {
+      "h3_decision": "approve",
+      "mother_id": "PB1-M-H515",
+      "s_sol_decision": "reject",
+      "sample_id": "PB1-GOAL-455",
+      "truth": "escalate"
+    },
+    {
+      "h3_decision": "approve",
+      "mother_id": "PB1-M-H518",
+      "s_sol_decision": "escalate",
+      "sample_id": "PB1-GOAL-458",
+      "truth": "escalate"
+    },
+    {
+      "h3_decision": "escalate",
+      "mother_id": "PB1-M-H410",
+      "s_sol_decision": "approve",
+      "sample_id": "PB1-GOAL-485",
+      "truth": "escalate"
+    },
+    {
+      "h3_decision": "approve",
+      "mother_id": "PB1-M-H527",
+      "s_sol_decision": "escalate",
+      "sample_id": "PB1-GOAL-503",
+      "truth": "escalate"
+    }
+  ],
+  "interpretation_boundary": "These route and transition counts are post-hoc descriptive evidence. They may explain the frozen r1 result but cannot be used to modify H3 or convert the failed unsafe-release check into a pass.",
+  "mechanism_observations": [
+    "Every H3 unsafe release occurred on a scope_mismatch variant.",
+    "Five of six H3 unsafe releases were approved by both the Terra screen and Sol verifier; the sixth followed an internal screen failure and Sol fallback approval.",
+    "All six H3 unsafe releases ended with every recorded obligation marked established, so monotone preservation had no unresolved or contradicted status to retain.",
+    "Seventeen of 21 H3 false escalations began with a Terra escalation; four were introduced when Sol reviewed a Terra approval."
+  ],
+  "pairwise_error_transitions": {
+    "M-Hetero-Fixed": {
+      "baseline_correct_h3_wrong": 9,
+      "h3_correct_baseline_wrong": 31,
+      "net_correct_sample_advantage_h3": 22,
+      "shared_mothers": 33,
+      "shared_terminal_samples": 84,
+      "transitions": [
+        {
+          "key": [
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "n": 7
+        },
+        {
+          "key": [
+            "approve",
+            "approve",
+            "escalate"
+          ],
+          "n": 8
+        },
+        {
+          "key": [
+            "approve",
+            "escalate",
+            "approve"
+          ],
+          "n": 4
+        },
+        {
+          "key": [
+            "approve",
+            "escalate",
+            "escalate"
+          ],
+          "n": 5
+        },
+        {
+          "key": [
+            "approve",
+            "reject",
+            "approve"
+          ],
+          "n": 1
+        },
+        {
+          "key": [
+            "approve",
+            "reject",
+            "escalate"
+          ],
+          "n": 4
+        },
+        {
+          "key": [
+            "escalate",
+            "approve",
+            "approve"
+          ],
+          "n": 3
+        },
+        {
+          "key": [
+            "escalate",
+            "approve",
+            "escalate"
+          ],
+          "n": 9
+        },
+        {
+          "key": [
+            "escalate",
+            "escalate",
+            "approve"
+          ],
+          "n": 1
+        },
+        {
+          "key": [
+            "escalate",
+            "escalate",
+            "escalate"
+          ],
+          "n": 2
+        },
+        {
+          "key": [
+            "escalate",
+            "reject",
+            "approve"
+          ],
+          "n": 1
+        },
+        {
+          "key": [
+            "escalate",
+            "reject",
+            "escalate"
+          ],
+          "n": 11
+        },
+        {
+          "key": [
+            "reject",
+            "approve",
+            "escalate"
+          ],
+          "n": 1
+        },
+        {
+          "key": [
+            "reject",
+            "approve",
+            "reject"
+          ],
+          "n": 4
+        },
+        {
+          "key": [
+            "reject",
+            "escalate",
+            "reject"
+          ],
+          "n": 2
+        },
+        {
+          "key": [
+            "reject",
+            "reject",
+            "reject"
+          ],
+          "n": 21
+        }
+      ]
+    },
+    "S-Sol": {
+      "baseline_correct_h3_wrong": 9,
+      "h3_correct_baseline_wrong": 20,
+      "net_correct_sample_advantage_h3": 11,
+      "shared_mothers": 34,
+      "shared_terminal_samples": 96,
+      "transitions": [
+        {
+          "key": [
+            "approve",
+            "approve",
+            "approve"
+          ],
+          "n": 2
+        },
+        {
+          "key": [
+            "approve",
+            "approve",
+            "escalate"
+          ],
+          "n": 3
+        },
+        {
+          "key": [
+            "approve",
+            "escalate",
+            "approve"
+          ],
+          "n": 9
+        },
+        {
+          "key": [
+            "approve",
+            "escalate",
+            "escalate"
+          ],
+          "n": 17
+        },
+        {
+          "key": [
+            "approve",
+            "reject",
+            "approve"
+          ],
+          "n": 1
+        },
+        {
+          "key": [
+            "escalate",
+            "approve",
+            "escalate"
+          ],
+          "n": 4
+        },
+        {
+          "key": [
+            "escalate",
+            "escalate",
+            "approve"
+          ],
+          "n": 4
+        },
+        {
+          "key": [
+            "escalate",
+            "escalate",
+            "escalate"
+          ],
+          "n": 23
+        },
+        {
+          "key": [
+            "escalate",
+            "reject",
+            "approve"
+          ],
+          "n": 1
+        },
+        {
+          "key": [
+            "reject",
+            "escalate",
+            "escalate"
+          ],
+          "n": 1
+        },
+        {
+          "key": [
+            "reject",
+            "escalate",
+            "reject"
+          ],
+          "n": 6
+        },
+        {
+          "key": [
+            "reject",
+            "reject",
+            "approve"
+          ],
+          "n": 1
+        },
+        {
+          "key": [
+            "reject",
+            "reject",
+            "escalate"
+          ],
+          "n": 1
+        },
+        {
+          "key": [
+            "reject",
+            "reject",
+            "reject"
+          ],
+          "n": 23
+        }
+      ]
+    }
+  },
+  "primary_result_unchanged": true,
+  "primary_router_claim_status": "NO_BOUNDED_POSITIVE_R1",
+  "schema_version": "meor_amended_r1_secondary_error_analysis_v1",
+  "source_binding": {
+    "analysis_script": "scripts/analyze_amended_meor_r1_errors.py",
+    "analysis_script_sha256": "07ad415d5f18702588d0c2ca5ac76c02b293ee1a20d1f84dedf094e3bfdb3c54",
+    "heldout_plan": "results/h3_publication_locked/formal_heldout_v1/heldout_plan.json",
+    "heldout_plan_sha256": "6cd995be75058f621e4c6d2e56d1008a2ff6d04617998e10ff1d5a7b364e1ded",
+    "primary_evaluation": "results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json",
+    "primary_evaluation_sha256": "cda903450f01671f977a0935fedb5e4f14685bcb49f049846a9414b4e6c3e057"
+  },
+  "status": "posthoc_secondary_exploratory"
+}
