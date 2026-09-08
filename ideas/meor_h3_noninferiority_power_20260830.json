@@ -1,0 +1,427 @@
+{
+  "assumptions": {
+    "interpretation": "Sensitivity analysis, not a forecast: discordance and within-mother correlation are varied because no independent held-out estimate exists before the confirmatory run.",
+    "true_bta_difference_pp": 0.0
+  },
+  "design": {
+    "classes_per_mother": 3,
+    "independent_unit": "mother_id",
+    "planned_gate": "lower one-sided 95% mother-bootstrap bound for BTA(H3)-BTA(S-Sol) greater than -margin",
+    "technical_decisions_per_mother": 9,
+    "technical_repeats_per_class": 3
+  },
+  "scenarios": [
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.1,
+      "estimator_sd_pp": 2.5251697302352865,
+      "gate_pass_probability": 0.642,
+      "monte_carlo_ci95": [
+        0.620735385829118,
+        0.6627201727430061
+      ],
+      "mothers": 17,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.0
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.1,
+      "estimator_sd_pp": 3.304645606547541,
+      "gate_pass_probability": 0.545,
+      "monte_carlo_ci95": [
+        0.5231103560332848,
+        0.5667171097114025
+      ],
+      "mothers": 17,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.25
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.1,
+      "estimator_sd_pp": 4.74864364547379,
+      "gate_pass_probability": 0.5045,
+      "monte_carlo_ci95": [
+        0.4826002089845764,
+        0.5263825375898921
+      ],
+      "mothers": 17,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.5
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.2,
+      "estimator_sd_pp": 3.549798836232685,
+      "gate_pass_probability": 0.425,
+      "monte_carlo_ci95": [
+        0.4034989384767725,
+        0.44678861861541536
+      ],
+      "mothers": 17,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.0
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.2,
+      "estimator_sd_pp": 4.82846505673107,
+      "gate_pass_probability": 0.3595,
+      "monte_carlo_ci95": [
+        0.33875764900668404,
+        0.380781041279348
+      ],
+      "mothers": 17,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.25
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.2,
+      "estimator_sd_pp": 6.642862053858219,
+      "gate_pass_probability": 0.285,
+      "monte_carlo_ci95": [
+        0.26564309361769695,
+        0.30518123671324165
+      ],
+      "mothers": 17,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.5
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.3,
+      "estimator_sd_pp": 4.415214380689195,
+      "gate_pass_probability": 0.3375,
+      "monte_carlo_ci95": [
+        0.31710555883466457,
+        0.3585174815317426
+      ],
+      "mothers": 17,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.0
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.3,
+      "estimator_sd_pp": 6.206305967593377,
+      "gate_pass_probability": 0.252,
+      "monte_carlo_ci95": [
+        0.23346012399824045,
+        0.27149073145326097
+      ],
+      "mothers": 17,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.25
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.3,
+      "estimator_sd_pp": 8.523691595459976,
+      "gate_pass_probability": 0.2015,
+      "monte_carlo_ci95": [
+        0.18450021393705596,
+        0.21964426328985204
+      ],
+      "mothers": 17,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.5
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.1,
+      "estimator_sd_pp": 1.8533840546032962,
+      "gate_pass_probability": 0.866,
+      "monte_carlo_ci95": [
+        0.8503667120111433,
+        0.8802300093789794
+      ],
+      "mothers": 34,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.0
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.1,
+      "estimator_sd_pp": 2.302663214065729,
+      "gate_pass_probability": 0.7145,
+      "monte_carlo_ci95": [
+        0.6943093321283185,
+        0.733868254588024
+      ],
+      "mothers": 34,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.25
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.1,
+      "estimator_sd_pp": 3.2469116252476153,
+      "gate_pass_probability": 0.5575,
+      "monte_carlo_ci95": [
+        0.5356426841503589,
+        0.579136855412297
+      ],
+      "mothers": 34,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.5
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.2,
+      "estimator_sd_pp": 2.498637056465189,
+      "gate_pass_probability": 0.625,
+      "monte_carlo_ci95": [
+        0.6035621290799567,
+        0.64595860909973
+      ],
+      "mothers": 34,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.0
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.2,
+      "estimator_sd_pp": 3.4982201606310066,
+      "gate_pass_probability": 0.4585,
+      "monte_carlo_ci95": [
+        0.4367629006371017,
+        0.48039621428724216
+      ],
+      "mothers": 34,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.25
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.2,
+      "estimator_sd_pp": 4.730477107337583,
+      "gate_pass_probability": 0.3405,
+      "monte_carlo_ci95": [
+        0.32005522319497326,
+        0.3615563148877464
+      ],
+      "mothers": 34,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.5
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.3,
+      "estimator_sd_pp": 3.0546434652479544,
+      "gate_pass_probability": 0.497,
+      "monte_carlo_ci95": [
+        0.4751140951980067,
+        0.5188974070856807
+      ],
+      "mothers": 34,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.0
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.3,
+      "estimator_sd_pp": 4.453021172561186,
+      "gate_pass_probability": 0.348,
+      "monte_carlo_ci95": [
+        0.32743341264733095,
+        0.36914936972616985
+      ],
+      "mothers": 34,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.25
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.3,
+      "estimator_sd_pp": 5.856958660149034,
+      "gate_pass_probability": 0.2435,
+      "monte_carlo_ci95": [
+        0.22519340468518292,
+        0.2627900405700998
+      ],
+      "mothers": 34,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.5
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.1,
+      "estimator_sd_pp": 1.4500103339935364,
+      "gate_pass_probability": 0.965,
+      "monte_carlo_ci95": [
+        0.9560127151847282,
+        0.9722044308437063
+      ],
+      "mothers": 50,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.0
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.1,
+      "estimator_sd_pp": 1.9279434226514958,
+      "gate_pass_probability": 0.816,
+      "monte_carlo_ci95": [
+        0.7984177551006988,
+        0.8323706710175491
+      ],
+      "mothers": 50,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.25
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.1,
+      "estimator_sd_pp": 2.653880540581638,
+      "gate_pass_probability": 0.6295,
+      "monte_carlo_ci95": [
+        0.6081052511789583,
+        0.6503982335751971
+      ],
+      "mothers": 50,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.5
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.2,
+      "estimator_sd_pp": 2.0328225219937877,
+      "gate_pass_probability": 0.786,
+      "monte_carlo_ci95": [
+        0.7674863236486246,
+        0.8034171253064987
+      ],
+      "mothers": 50,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.0
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.2,
+      "estimator_sd_pp": 2.842230755709069,
+      "gate_pass_probability": 0.574,
+      "monte_carlo_ci95": [
+        0.5522067137423882,
+        0.5955095632599864
+      ],
+      "mothers": 50,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.25
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.2,
+      "estimator_sd_pp": 4.003797652512621,
+      "gate_pass_probability": 0.377,
+      "monte_carlo_ci95": [
+        0.3560151839089553,
+        0.3984564097222328
+      ],
+      "mothers": 50,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.5
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.3,
+      "estimator_sd_pp": 2.475830900344635,
+      "gate_pass_probability": 0.6215,
+      "monte_carlo_ci95": [
+        0.600029938142906,
+        0.6425042193677497
+      ],
+      "mothers": 50,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.0
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.3,
+      "estimator_sd_pp": 3.6103522742239735,
+      "gate_pass_probability": 0.411,
+      "monte_carlo_ci95": [
+        0.38962749767927923,
+        0.43271373673678365
+      ],
+      "mothers": 50,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.25
+    },
+    {
+      "bootstrap_draws_per_simulation": 1000,
+      "discordance": 0.3,
+      "estimator_sd_pp": 4.785289289396343,
+      "gate_pass_probability": 0.2895,
+      "monte_carlo_ci95": [
+        0.2700420224153538,
+        0.30976505449005354
+      ],
+      "mothers": 50,
+      "noninferiority_margin_pp": 5.0,
+      "simulations": 2000,
+      "true_bta_difference_pp": 0.0,
+      "within_mother_rho": 0.5
+    }
+  ],
+  "schema_version": "meor_noninferiority_power_sensitivity_v1",
+  "simulation": {
+    "bootstrap_draws_per_simulation": 1000,
+    "noninferiority_margin_pp": 5.0,
+    "seed": 20260830,
+    "simulations_per_scenario": 2000
+  }
+}
