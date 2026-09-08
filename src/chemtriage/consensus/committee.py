@@ -254,7 +254,11 @@ class CommitteeOrchestrator:
                     )
                     for label, agent in agents
                 ]
-                partitioner = ConcurrencyPartitioner()
+                partitioner = ConcurrencyPartitioner(
+                    max_concurrent=getattr(
+                        self.config, "committee_max_concurrency", None
+                    )
+                )
                 batches = partitioner.partition(agent_calls)
                 reports: list[SafetyReport] = []
                 emergency_triggered = False

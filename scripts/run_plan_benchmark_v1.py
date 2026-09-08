@@ -298,7 +298,9 @@ def _provider_class_of_text(text: str) -> str | None:
 
 def _provider_cooldown_message(payload: Any) -> str | None:
     """Return a shared provider-capacity state that should stop this batch."""
-    return _match_markers(payload, _PROVIDER_COOLDOWN_MARKERS)
+    return _match_markers(
+        payload, _PROVIDER_COOLDOWN_MARKERS + _GATEWAY_BUSY_MARKERS
+    )
 
 
 def _classify_failure(payload: Any) -> tuple[str, str] | None:
@@ -524,6 +526,8 @@ def _apply_profile(config: Config, profile: BenchmarkProfile) -> None:
     config.arbiter_temperature = profile.temperature
     config.safety_temperature = profile.temperature
     config.default_top_p = profile.top_p
+    if profile.committee_max_concurrency is not None:
+        config.committee_max_concurrency = profile.committee_max_concurrency
     for role, model in profile.role_models.items():
         config.agent_overrides[role] = AgentConfig(
             model=model, temperature=profile.temperature, top_p=profile.top_p,
@@ -683,8 +687,16 @@ def _select_samples(
     sample_ids: list[str],
     limit: int | None,
     cohort: str = "pilot_15",
+    runtime_jsonl: Path | None = None,
 ) -> list[dict[str, Any]]:
-    rows = list(iter_samples(task, cohort=cohort))
+    if runtime_jsonl is None:
+        rows = list(iter_samples(task, cohort=cohort))
+    else:
+        rows = [
+            json.loads(line)
+            for line in runtime_jsonl.read_text(encoding="utf-8-sig").splitlines()
+            if line.strip()
+        ]
     if sample_ids:
         requested = set(sample_ids)
         known = {row["sample_id"] for row in rows}
@@ -941,7 +953,13 @@ async def _run_consensus(
 
 
 async def execute(args: argparse.Namespace) -> int:
-    samples = _select_samples(args.task, args.sample_id, args.limit, cohort=args.cohort)
+    samples = _select_samples(
+        args.task,
+        args.sample_id,
+        args.limit,
+        cohort=args.cohort,
+        runtime_jsonl=args.runtime_jsonl,
+    )
     if args.dry_run:
         dump_jsonl(args.output, [_dry_run_record(args.system, args.task, sample) for sample in samples])
         print(f"dry_run_validated={len(samples)} system={args.system} task={args.task} output={args.output}")
@@ -1334,6 +1352,11 @@ def parse_args() -> argparse.Namespace:
         "--cohort",
         default="pilot_15",
         help="runtime JSONL stem to load for the selected task (default: pilot_15)",
+    )
+    parser.add_argument(
+        "--runtime-jsonl",
+        type=Path,
+        help="explicit quarantined runtime file; does not register a cohort",
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--raw-dir", type=Path)

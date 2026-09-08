@@ -1,0 +1,34 @@
+{
+  "schema_version": "meor_analysis_accounting_amendment_v1",
+  "recorded_on": "2026-08-31",
+  "scope": "pre-analysis-lock provider failure accounting only",
+  "frozen_policy_already_in_force": "Provider failures are reported separately and excluded from chemistry metrics; a provider refusal is never converted to approve, escalate, or reject.",
+  "observed_bug": [
+    "evaluate_locked_meor_matrix.py recognized provider_transient and provider_fatal but omitted provider_refused",
+    "H3 raw files retain the correct provider_refused class in their failed verifier stage even when the top-level failure_class field is absent",
+    "export_locked_meor_public.py still read only the top-level failure_class, so the same nested refusal would be correct in the evaluator but mislabeled as missing_prediction in the public CSV",
+    "The analysis lock required the analysis checkout HEAD to equal the development execution HEAD, which made a committed pre-lock accounting correction impossible to freeze reproducibly"
+  ],
+  "correction": [
+    "Add provider_refused to the evaluator's provider failure set",
+    "When a raw record has no prediction and no top-level failure class, read verifier, resolver, then screen failure_class in execution order",
+    "Make the public exporter reuse the evaluator's single failure-class function",
+    "Keep development_code_head bound to the raw model execution, record analysis_code_head separately, and require a clean committed analysis worktree for locked evaluation and analysis freeze",
+    "For the precommitted continuation analysis plan, verify the original plan hash and allow only M-Hetero-Fixed/r3 run_dir, predictions, and raw_dir to point at the single predeclared continuation5 directory"
+  ],
+  "unchanged": [
+    "H3 runtime code, prompts, routing, and terminal semantics",
+    "all predictions and raw experiment artifacts",
+    "runtime and truth records",
+    "mother membership and labels",
+    "metrics, bootstrap design, margins, gates, and frozen OpenAI rate card"
+  ],
+  "verification": {
+    "evaluator_tests": "8 passed",
+    "accounting_analysis_lock_runner_bootstrap_price_and_continuation_plan_tests": "35 passed",
+    "real_precommitted_continuation_plan": "PASS",
+    "h3_condition_fingerprint": "e11969b6e9a44d6379653000e3feeac6cad3765a2b8bdcd348134f12f31432df",
+    "h3_runtime_fingerprint": "5bf94f43f3d7ae80"
+  },
+  "heldout_exposure": false
+}

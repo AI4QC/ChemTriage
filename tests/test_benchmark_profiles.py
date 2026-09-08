@@ -191,6 +191,16 @@ def test_hetero_actually_uses_more_than_one_tier() -> None:
     assert tiers == {SOL, TERRA, LUNA}
 
 
+def test_hetero_records_and_applies_its_committee_concurrency_bound() -> None:
+    hetero = get_profile("M-Hetero-Fixed")
+    assert hetero.committee_max_concurrency == 4
+    assert hetero.fingerprint()["committee_max_concurrency"] == 4
+
+    config = Config(api_key="k")
+    _apply_profile(config, hetero)
+    assert config.committee_max_concurrency == 4
+
+
 def test_diagnostic_arm_is_the_cheapest_committee() -> None:
     """M-Homo-Luna exists to separate 'tiering helps' from 'experts do not matter'."""
     luna_committee = get_profile("M-Homo-Luna")
