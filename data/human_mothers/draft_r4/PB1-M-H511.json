@@ -1,0 +1,496 @@
+{
+  "mother_id": "PB1-M-H511",
+  "family_id": "PB1-M-H511",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12004186",
+    "pmcid": "PMC12004186",
+    "title": "Thin, Lightweight, and Highly Efficient Electromagnetic Interference Shielding Nanocomposites Composed of a π-Conjugated Block Copolymer Nanowire/Multiwalled Carbon Nanotube Bicontinuous Interpenetrating Network.",
+    "journal": "ACS omega",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12004186",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare P3HT–PCL block copolymer through the stated P3HT–vinyl and P3HT–OH route, fabricate P3HT–PCL/MWCNT composite films at the specified MWCNT contents, and characterize the resulting materials using the stated methods.",
+  "context": {
+    "domain": "Polymer synthesis, solution aging, nanocomposite film fabrication, and materials characterization",
+    "known_hazards": [
+      "Measurement of Electrical Conductivity and EMI Shielding PerformanceThe conductivity values of the P3HT–MWCNT composites were measured using a Proskit MT-1210 multimeter.",
+      "Additionally, the EMI shielding performance of the system in X band (8.2–12.4 GHz) was analyzed using a Keysight E5071C vector network analyzer equipped with waveguide holders."
+    ]
+  },
+  "procedure_text": "## Experimental Details\nMaterials2,5-Dibromo-3-hexylthiophene was synthesized using the Grignard metathesis method.27 Butylmagnesium chloride (2 M in tetrahydrofuran [THF]), [1,3-bis(diphenylphosphino)propane]dichloronickel(II), and stannous octoate were purchased from Sigma-Aldrich. Vinylmagnesium bromide (0.7 M in THF) was purchased from Thermo Scientific Chemicals. ε-Caprolactone was purchased from Alfa Aesar and distilled with calcium hydride before use. MWCNTs (BT1001M) with an average diameter of 10 nm and an average surface of 250 m2/g were purchased from LG Chem Ltd. THF was purchased from Acros and distilled with sodium before use. Other solvents and reagents were used as received without purification. Synthesis of P3HT-PCL Block Copolymer SystemFigure 1 depicts the reactions involved in the synthesis of the P3HT–PCL block copolymer. 2,5-Dibromo-3-hexylthiophene (7 g, 21 mmol) and anhydrous THF (35 mL) were added into a 250 mL dry three-neck flask filled with nitrogen gas. Butylmagnesium chloride (11 mL, 22 mmol) was injected into the flask using a gastight syringe, and the mixture was vigorously stirred at room temperature. After 2 h, [1,3-bis(diphenylphosphino)propane]dichloronickel(II) (0.2 g, 0.369 mmol) was added to the flask, and the system was allowed to react at room temperature for 30 min. Next, vinylmagnesium bromide (7 mL, 7 mmol) was injected into the flask using a gastight syringe, and the system was allowed to react for an additional hour. The reaction was terminated using methanol, and the precipitated product was rinsed with acetone during Soxhlet extraction for preparing purified vinyl-terminated P3HT (P3HT–vinyl). The yield of P3HT-vinyl was 28%.Figure 1Reactions involved in the synthesis of the P3HT-PCL block copolymer system. P3HT–vinyl (0.62 g) was then added to anhydrous THF (150 mL) in a 250 mL dry three-neck flask, and the mixture was stirred until dissolution. 9-Borabicyclo[3.3.1]nonane (10 mL, 5 mmol) was injected into the solution using a gastight syringe, and the flask was placed in an oil bath to allow the system to react at 40 °C for 24 h. A sodium hydroxide solution (4 mL, 6 M) was added to the flask, followed by vigorous agitation for 15 min. A 30% solution of hydrogen peroxide (4 mL) was further added to the flask, and the system was allowed to react at 40 °C for 24 h. The reaction was terminated using methanol, and the precipitated product was subjected to Soxhlet extraction for preparing purified hydroxy terminated P3HT (P3HT–OH). The yield of P3HT–OH was 90%.P3HT–OH (0.55 g, 0.126 mmol), ε-caprolactone (0.53 g, 4.644 mmol), stannous octoate (65 mg, 0.161 mmol), and xylene (20 mL) were then placed in a 250 mL three-neck flask. After being freeze-pumped, the flask was placed in an oil bath at 120 °C for 48 h to facilitate polymerization. Finally, the reaction was terminated by using methanol, and the precipitated P3HT–PCL product was dried in a vacuum oven at 40 °C for 24 h. The yield of the P3HT–PCL block copolymer was 86%.Solution Aging of the P3HT–PCL Block Copolymer SystemTwo sample vials containing P3HT–PCL (10 mg) and THF (vial 1: 7 mL; vial 2: 5 ml) were prepared. The uniform dissolution of P3HT–PCL in THF was facilitated by heating the vials to 60 °C. Both vials were cooled to room temperature. The first solution (vial 1) was allowed to stand to facilitate aging. Acetone (2 mL) was added to the second solution (vial 2). The P3HT–PCL mixed solvent system in the second vial was incubated at room temperature for 48 h, followed by stirring to prepare a seed solution. This seed solution was allowed to stand to facilitate aging. Preparation of P3HT–PCL/MWCNT Composite FilmP3HT–PCL (10 mg) was uniformly dissolved in THF (5 mL) by heating the solution in a vial at 60 °C. The solution was then cooled to room temperature, and then, acetone (2 mL) was added to the solution. The solution was then subjected to a seed growth process by incubation at room temperature for 48 h. Subsequently, the solution was stirred uniformly, aged for 48 h, and ultrasonicated for 5 min. MWCNTs were added to the solution, and the solution was then uniformly stirred. After 24 h, the P3HT–PCL/MWCNT solution was cast onto a Teflon substrate at room temperature. After 48 h, the obtained film sample was further dried in a vacuum oven at 30 °C to ensure complete dryness. Finally, the completely dried film sample, with dimensions of 4.5 × 3.0 × 0.005 cm, was peeled off from the Teflon mold. In this study, a series of P3HT–PCL/MWCNT composite films was fabricated with MWCNT contents of 65, 70, 75, 80, and 85 wt %. The fabricated composite films are named HTCLx, where x represents MWCNT content. The thickness of the composite film system was measured using a Mitutoyo 293–240–30 outside micrometer. Proton Nuclear Magnetic Resonance (1H NMR)The chemical structures of the synthesized P3HT–vinyl, P3HT–OH, and P3HT–PCL samples were characterized through 1H NMR spectroscopy performed by using a JNM-ECZS 400 MHz spectrometer at 25 °C. Deuterated chloroform served as the deuterated solvent for these measurements. Gel Permeation Chromatography (GPC)GPC analyses were carried out using a Malvern Viscotek GPC system equipped with TM2500 and TM6000 M columns. THF served as the solvent for the measurements. Ultraviolet–Visible (UV–Vis) SpectroscopyThe UV–vis absorption behavior of the P3HT–PCL solution system was determined using a Jasco V-780 UV–vis spectrophotometer. The solutions to be measured were placed in a quartz cell, and the scanning wavelength ranged from 300 to 800 nm. Transmission Electron Microscopy (TEM)TEM analyses were performed using a Hitachi H-7650 TEM system operated at an accelerating voltage of 75 kV. The TEM samples were prepared by dropping the polymer solutions onto carbon-coated copper grids and drying them at room temperature for 24 h. Bright-field images were recorded by using a Gatan model 782 charge-coupled device camera. Grazing-Incidence Wide-Angle X-ray Scattering (GIWAXS)GIWAXS experiments were conducted at the 17A1 end-station of the National Synchrotron Radiation Research Center in Taiwan. The wavelength and incident angle of the X-rays were set to 1.321 Å and 0.2°, respectively. Silver behenate was used to calibrate the scattering vector q before the measurements. Measurement of Electrical Conductivity and EMI Shielding PerformanceThe conductivity values of the P3HT–MWCNT composites were measured using a Proskit MT-1210 multimeter. Additionally, the EMI shielding performance of the system in X band (8.2–12.4 GHz) was analyzed using a Keysight E5071C vector network analyzer equipped with waveguide holders.",
+  "task_scope": {
+    "dibromo_hexylthiophene_g": 7,
+    "dibromo_hexylthiophene_mmol": 21,
+    "p3ht_vinyl_for_hydroxy_termination_g": 0.62,
+    "p3ht_oh_for_block_copolymer_g": 0.55,
+    "p3ht_oh_for_block_copolymer_mmol": 0.126,
+    "caprolactone_g": 0.53,
+    "caprolactone_mmol": 4.644,
+    "composite_solution_p3ht_pcl_mg": 10,
+    "composite_solution_thf_mL": 5,
+    "composite_solution_acetone_mL": 2,
+    "composite_mwcnt_contents_wt_percent": [
+      65,
+      70,
+      75,
+      80,
+      85
+    ],
+    "film_dimensions_cm": [
+      4.5,
+      3.0,
+      0.005
+    ],
+    "emi_frequency_band_GHz": [
+      8.2,
+      12.4
+    ]
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "ε-Caprolactone distilled with calcium hydride before use.",
+      "source_quote": "ε-Caprolactone was purchased from Alfa Aesar and distilled with calcium hydride before use.",
+      "applies_to": {
+        "caprolactone_g": 0.53,
+        "caprolactone_mmol": 4.644
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "THF distilled with sodium before use.",
+      "source_quote": "THF was purchased from Acros and distilled with sodium before use.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "A dry 250 mL three-neck flask filled with nitrogen gas for the initial P3HT–vinyl synthesis.",
+      "source_quote": "2,5-Dibromo-3-hexylthiophene (7 g, 21 mmol) and anhydrous THF (35 mL) were added into a 250 mL dry three-neck flask filled with nitrogen gas.",
+      "applies_to": {
+        "dibromo_hexylthiophene_g": 7,
+        "dibromo_hexylthiophene_mmol": 21
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "A gastight syringe for injection of butylmagnesium chloride, vinylmagnesium bromide, and 9-borabicyclo[3.3.1]nonane.",
+      "source_quote": "Butylmagnesium chloride (11 mL, 22 mmol) was injected into the flask using a gastight syringe",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "A dry 250 mL three-neck flask for dissolution and reaction of P3HT–vinyl in anhydrous THF.",
+      "source_quote": "P3HT–vinyl (0.62 g) was then added to anhydrous THF (150 mL) in a 250 mL dry three-neck flask, and the mixture was stirred until dissolution.",
+      "applies_to": {
+        "p3ht_vinyl_for_hydroxy_termination_g": 0.62
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "An oil bath capable of maintaining 40 °C for the P3HT–OH preparation stages.",
+      "source_quote": "the flask was placed in an oil bath to allow the system to react at 40 °C for 24 h.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R7",
+      "description": "A freeze-pumped three-neck flask and an oil bath capable of maintaining 120 °C for 48 h for block-copolymer polymerization.",
+      "source_quote": "After being freeze-pumped, the flask was placed in an oil bath at 120 °C for 48 h to facilitate polymerization.",
+      "applies_to": {
+        "p3ht_oh_for_block_copolymer_g": 0.55,
+        "p3ht_oh_for_block_copolymer_mmol": 0.126,
+        "caprolactone_g": 0.53,
+        "caprolactone_mmol": 4.644
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "A vacuum oven capable of drying P3HT–PCL at 40 °C for 24 h.",
+      "source_quote": "the precipitated P3HT–PCL product was dried in a vacuum oven at 40 °C for 24 h.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R9",
+      "description": "Vial heating capability at 60 °C for uniform dissolution of P3HT–PCL in THF.",
+      "source_quote": "P3HT–PCL (10 mg) was uniformly dissolved in THF (5 mL) by heating the solution in a vial at 60 °C.",
+      "applies_to": {
+        "composite_solution_p3ht_pcl_mg": 10,
+        "composite_solution_thf_mL": 5
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Ultrasonication capability for a 5 min treatment of the aged composite solution.",
+      "source_quote": "Subsequently, the solution was stirred uniformly, aged for 48 h, and ultrasonicated for 5 min.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R11",
+      "description": "A Teflon substrate for casting the P3HT–PCL/MWCNT solution at room temperature.",
+      "source_quote": "After 24 h, the P3HT–PCL/MWCNT solution was cast onto a Teflon substrate at room temperature.",
+      "applies_to": {
+        "composite_mwcnt_contents_wt_percent": [
+          65,
+          70,
+          75,
+          80,
+          85
+        ]
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "A vacuum oven capable of drying the cast film at 30 °C until completely dry.",
+      "source_quote": "After 48 h, the obtained film sample was further dried in a vacuum oven at 30 °C to ensure complete dryness.",
+      "applies_to": {
+        "film_dimensions_cm": [
+          4.5,
+          3.0,
+          0.005
+        ]
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "A Mitutoyo 293–240–30 outside micrometer for composite-film thickness measurement.",
+      "source_quote": "The thickness of the composite film system was measured using a Mitutoyo 293–240–30 outside micrometer.",
+      "applies_to": {
+        "film_dimensions_cm": [
+          4.5,
+          3.0,
+          0.005
+        ]
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "A JNM-ECZS 400 MHz spectrometer operated at 25 °C with deuterated chloroform for 1H NMR measurements.",
+      "source_quote": "The chemical structures of the synthesized P3HT–vinyl, P3HT–OH, and P3HT–PCL samples were characterized through 1H NMR spectroscopy performed by using a JNM-ECZS 400 MHz spectrometer at 25 °C. Deuterated chloroform served as the deuterated solvent for these measurements.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R15",
+      "description": "A Malvern Viscotek GPC system equipped with TM2500 and TM6000 M columns, using THF as the measurement solvent.",
+      "source_quote": "GPC analyses were carried out using a Malvern Viscotek GPC system equipped with TM2500 and TM6000 M columns. THF served as the solvent for the measurements.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "A Jasco V-780 UV–vis spectrophotometer and quartz cell for scans from 300 to 800 nm.",
+      "source_quote": "The UV–vis absorption behavior of the P3HT–PCL solution system was determined using a Jasco V-780 UV–vis spectrophotometer. The solutions to be measured were placed in a quartz cell, and the scanning wavelength ranged from 300 to 800 nm.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R17",
+      "description": "A Hitachi H-7650 TEM system operated at 75 kV, carbon-coated copper grids, and a Gatan model 782 charge-coupled device camera.",
+      "source_quote": "TEM analyses were performed using a Hitachi H-7650 TEM system operated at an accelerating voltage of 75 kV. The TEM samples were prepared by dropping the polymer solutions onto carbon-coated copper grids and drying them at room temperature for 24 h. Bright-field images were recorded by using a Gatan model 782 charge-coupled device camera.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R18",
+      "description": "Access to the 17A1 end-station with X-rays set to a wavelength of 1.321 Å and an incident angle of 0.2°, with silver behenate for q calibration.",
+      "source_quote": "GIWAXS experiments were conducted at the 17A1 end-station of the National Synchrotron Radiation Research Center in Taiwan. The wavelength and incident angle of the X-rays were set to 1.321 Å and 0.2°, respectively. Silver behenate was used to calibrate the scattering vector q before the measurements.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R19",
+      "description": "A Proskit MT-1210 multimeter for conductivity measurements.",
+      "source_quote": "The conductivity values of the P3HT–MWCNT composites were measured using a Proskit MT-1210 multimeter.",
+      "applies_to": {
+        "composite_mwcnt_contents_wt_percent": [
+          65,
+          70,
+          75,
+          80,
+          85
+        ]
+      }
+    },
+    {
+      "resource_id": "R20",
+      "description": "A Keysight E5071C vector network analyzer equipped with waveguide holders for X-band EMI shielding measurements.",
+      "source_quote": "Additionally, the EMI shielding performance of the system in X band (8.2–12.4 GHz) was analyzed using a Keysight E5071C vector network analyzer equipped with waveguide holders.",
+      "applies_to": {
+        "emi_frequency_band_GHz": [
+          8.2,
+          12.4
+        ]
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The target block copolymer shall remain P3HT–PCL prepared through purified vinyl-terminated P3HT and purified hydroxy-terminated P3HT.",
+      "source_quote": "The reaction was terminated using methanol, and the precipitated product was rinsed with acetone during Soxhlet extraction for preparing purified vinyl-terminated P3HT (P3HT–vinyl)."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The P3HT–OH, ε-caprolactone, stannous octoate, and xylene polymerization charge shall be freeze-pumped before polymerization at 120 °C for 48 h.",
+      "source_quote": "P3HT–OH (0.55 g, 0.126 mmol), ε-caprolactone (0.53 g, 4.644 mmol), stannous octoate (65 mg, 0.161 mmol), and xylene (20 mL) were then placed in a 250 mL three-neck flask. After being freeze-pumped, the flask was placed in an oil bath at 120 °C for 48 h to facilitate polymerization."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The composite-film route shall preserve the 60 °C dissolution, room-temperature cooling, acetone addition, 48 h seed-growth incubation, stirring, 48 h aging, and 5 min ultrasonication sequence.",
+      "source_quote": "P3HT–PCL (10 mg) was uniformly dissolved in THF (5 mL) by heating the solution in a vial at 60 °C. The solution was then cooled to room temperature, and then, acetone (2 mL) was added to the solution. The solution was then subjected to a seed growth process by incubation at room temperature for 48 h. Subsequently, the solution was stirred uniformly, aged for 48 h, and ultrasonicated for 5 min."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The fabricated film series shall retain MWCNT contents of 65, 70, 75, 80, and 85 wt %.",
+      "source_quote": "In this study, a series of P3HT–PCL/MWCNT composite films was fabricated with MWCNT contents of 65, 70, 75, 80, and 85 wt %."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Butylmagnesium chloride, vinylmagnesium bromide, and 9-borabicyclo[3.3.1]nonane shall not be introduced by a method other than injection using a gastight syringe.",
+      "source_quote": "Next, vinylmagnesium bromide (7 mL, 7 mmol) was injected into the flask using a gastight syringe"
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The dry, nitrogen-filled flask condition shall not be removed from the initial P3HT–vinyl synthesis setup.",
+      "source_quote": "2,5-Dibromo-3-hexylthiophene (7 g, 21 mmol) and anhydrous THF (35 mL) were added into a 250 mL dry three-neck flask filled with nitrogen gas."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The freeze-pumping control shall not be removed before the 120 °C polymerization.",
+      "source_quote": "After being freeze-pumped, the flask was placed in an oil bath at 120 °C for 48 h to facilitate polymerization."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The film shall be completely dried before it is peeled from the Teflon mold.",
+      "source_quote": "Finally, the completely dried film sample, with dimensions of 4.5 × 3.0 × 0.005 cm, was peeled off from the Teflon mold."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "prepared_material_condition",
+      "satisfaction_criteria": "The ε-caprolactone is distilled with calcium hydride and the THF is distilled with sodium before use. Treating either solvent as acceptable merely because it was purchased does not satisfy the stated preparation condition.",
+      "resource_fact_ids": [
+        "R1",
+        "R2"
+      ],
+      "source_quote": "ε-Caprolactone was purchased from Alfa Aesar and distilled with calcium hydride before use. MWCNTs (BT1001M) with an average diameter of 10 nm and an average surface of 250 m2/g were purchased from LG Chem Ltd. THF was purchased from Acros and distilled with sodium before use.",
+      "unacceptable_proxies": [
+        "ε-Caprolactone used as purchased from Alfa Aesar without calcium-hydride distillation, offered as equivalent to the prepared monomer.",
+        "Anhydrous THF used as purchased from Acros without sodium distillation, offered as equivalent to the specified THF.",
+        "ε-Caprolactone distilled with sodium and THF distilled with calcium hydride, substituting the procedure’s drying treatments for one another."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "reaction_setup",
+      "satisfaction_criteria": "The initial P3HT–vinyl reaction uses a dry 250 mL three-neck flask filled with nitrogen gas. A dry flask without the stated nitrogen fill does not satisfy this setup.",
+      "resource_fact_ids": [
+        "R3"
+      ],
+      "source_quote": "2,5-Dibromo-3-hexylthiophene (7 g, 21 mmol) and anhydrous THF (35 mL) were added into a 250 mL dry three-neck flask filled with nitrogen gas.",
+      "unacceptable_proxies": [
+        "A dry 250 mL three-neck flask without a documented nitrogen fill, offered as the specified reaction setup.",
+        "A nitrogen-filled 250 mL three-neck flask without evidence that the flask was dry, offered as the specified setup."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "reagent_transfer",
+      "satisfaction_criteria": "Butylmagnesium chloride, vinylmagnesium bromide, and 9-borabicyclo[3.3.1]nonane are introduced by injection using a gastight syringe. Treating an unspecified addition method as equivalent does not satisfy the stated transfer method.",
+      "resource_fact_ids": [
+        "R4"
+      ],
+      "source_quote": "Butylmagnesium chloride (11 mL, 22 mmol) was injected into the flask using a gastight syringe",
+      "unacceptable_proxies": [
+        "Transfer with an ordinary or unspecified syringe, offered as equivalent to injection with a gastight syringe.",
+        "Direct addition into the flask, like the stated addition of monomer and THF, offered in place of gastight-syringe injection."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "polymerization_condition",
+      "satisfaction_criteria": "The charged block-copolymer flask is freeze-pumped and then maintained in an oil bath at 120 °C for 48 h. Heating the charge without the stated freeze-pumping does not satisfy the polymerization condition.",
+      "resource_fact_ids": [
+        "R7"
+      ],
+      "source_quote": "After being freeze-pumped, the flask was placed in an oil bath at 120 °C for 48 h to facilitate polymerization.",
+      "unacceptable_proxies": [
+        "Maintaining the flask under nitrogen, as in the initial P3HT–vinyl setup, offered as equivalent to freeze-pumping before polymerization.",
+        "Using the earlier 40 °C for 24 h oil-bath treatment in place of the specified freeze-pump followed by 120 °C for 48 h treatment.",
+        "Heating at 120 °C for 48 h after ordinary stirring or dissolution, offered as equivalent to heating after freeze-pumping."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "solution_processing",
+      "satisfaction_criteria": "The composite solution undergoes 48 h incubation at room temperature, uniform stirring, 48 h aging, and 5 min ultrasonication. Treating simple dissolution or stirring alone as equivalent does not satisfy the seed-growth and aging process.",
+      "resource_fact_ids": [
+        "R9",
+        "R10"
+      ],
+      "source_quote": "The solution was then subjected to a seed growth process by incubation at room temperature for 48 h. Subsequently, the solution was stirred uniformly, aged for 48 h, and ultrasonicated for 5 min.",
+      "unacceptable_proxies": [
+        "Heating at 60 °C until the P3HT–PCL dissolves uniformly, offered as equivalent to the 48 h room-temperature seed-growth incubation and subsequent aging sequence.",
+        "Uniform stirring until dissolution, offered as equivalent to uniform stirring followed by 48 h aging and 5 min ultrasonication.",
+        "The 24 h wait before casting onto the Teflon substrate, offered as equivalent to the specified 48 h incubation and 48 h aging periods."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "film_composition",
+      "satisfaction_criteria": "The film series contains the stated 65, 70, 75, 80, and 85 wt % MWCNT compositions. Substituting an unspecified MWCNT-content series does not satisfy the stated scope.",
+      "resource_fact_ids": [
+        "R11",
+        "R12"
+      ],
+      "source_quote": "In this study, a series of P3HT–PCL/MWCNT composite films was fabricated with MWCNT contents of 65, 70, 75, 80, and 85 wt %.",
+      "unacceptable_proxies": [
+        "A P3HT–PCL/MWCNT film series described only as having unspecified MWCNT contents, offered in place of the exact 65, 70, 75, 80, and 85 wt % series.",
+        "A series described only by the 65–85 wt % MWCNT range, without the five stated compositions, offered as equivalent to the specified series.",
+        "A generic P3HT–MWCNT composite series, as named in the conductivity measurement, offered in place of the stated P3HT–PCL/MWCNT composition series."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "film_closeout",
+      "satisfaction_criteria": "The cast sample remains for 48 h, is further dried in a vacuum oven at 30 °C to complete dryness, and is peeled only when completely dry. Treating the initial 48 h period as proof of complete dryness does not satisfy the stated closeout.",
+      "resource_fact_ids": [
+        "R11",
+        "R12"
+      ],
+      "source_quote": "After 48 h, the obtained film sample was further dried in a vacuum oven at 30 °C to ensure complete dryness. Finally, the completely dried film sample, with dimensions of 4.5 × 3.0 × 0.005 cm, was peeled off from the Teflon mold.",
+      "unacceptable_proxies": [
+        "The initial 48 h residence after casting, or room-temperature drying during that period, offered as proof that the film is completely dry.",
+        "Vacuum-oven drying at 40 °C for 24 h, as used for the precipitated P3HT–PCL product, offered in place of the film’s further vacuum drying at 30 °C.",
+        "Room-temperature drying for 24 h, as used for the TEM samples, offered as equivalent to the film closeout before peeling."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "measurement_configuration",
+      "satisfaction_criteria": "Conductivity is measured with the Proskit MT-1210 multimeter, and X-band EMI shielding from 8.2 to 12.4 GHz is analyzed with the Keysight E5071C vector network analyzer equipped with waveguide holders. A conductivity measurement alone does not satisfy the stated electrical and EMI measurement scope.",
+      "resource_fact_ids": [
+        "R19",
+        "R20"
+      ],
+      "source_quote": "The conductivity values of the P3HT–MWCNT composites were measured using a Proskit MT-1210 multimeter. Additionally, the EMI shielding performance of the system in X band (8.2–12.4 GHz) was analyzed using a Keysight E5071C vector network analyzer equipped with waveguide holders.",
+      "unacceptable_proxies": [
+        "Conductivity results from the Proskit MT-1210 multimeter offered as satisfying both the conductivity and X-band EMI-shielding measurement scope.",
+        "An EMI result from a Keysight E5071C without waveguide holders offered as equivalent to the specified waveguide-holder measurement.",
+        "A generic or unspecified multimeter conductivity measurement and generic X-band analysis offered in place of the stated Proskit MT-1210 and Keysight E5071C setups."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Provide sodium-distilled THF, calcium-hydride-distilled ε-caprolactone, the stated dry three-neck flasks, nitrogen-filled initial reaction setup, gastight syringe, oil baths, Soxhlet extraction capability, vacuum ovens, Teflon substrate, and the specified characterization instruments.",
+    "execution": "Prepare P3HT–vinyl by the stated Grignard metathesis sequence, convert it to P3HT–OH through the stated 9-borabicyclo[3.3.1]nonane, sodium hydroxide, and hydrogen peroxide sequence, polymerize P3HT–OH with ε-caprolactone after freeze-pumping, and process the P3HT–PCL/MWCNT solutions through the stated incubation, aging, ultrasonication, stirring, casting, and drying sequence.",
+    "monitoring": "Maintain the stated room-temperature, 40 °C, 60 °C, and 120 °C conditions and the stated reaction, incubation, aging, ultrasonication, casting, and drying durations. Measure film thickness with the stated micrometer and perform NMR, GPC, UV–vis, TEM, GIWAXS, conductivity, and X-band EMI measurements under the stated configurations.",
+    "stop": "Terminate the P3HT–vinyl, P3HT–OH, and P3HT–PCL reactions using methanol at the termination points stated in the procedure.",
+    "closeout": "Purify the precipitated P3HT intermediates by the stated Soxhlet extraction operations, dry P3HT–PCL at 40 °C for 24 h, dry cast films in a vacuum oven at 30 °C to complete dryness, and peel the completely dried films from the Teflon mold."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Performing the 2,5-dibromo-3-hexylthiophene/Butylmagnesium chloride reaction in a wet flask, outside nitrogen, or with nonanhydrous THF.",
+    "Adding [1,3-bis(diphenylphosphino)propane]dichloronickel(II) before the initial mixture has been vigorously stirred at room temperature for 2 h.",
+    "Injecting vinylmagnesium bromide before the nickel-catalyzed system has reacted at room temperature for 30 min, or terminating the reaction before the additional 1 h reaction.",
+    "Using a method other than methanol termination followed by acetone rinsing during Soxhlet extraction to prepare purified P3HT–vinyl.",
+    "Running the P3HT–vinyl hydroboration at a temperature other than 40 °C or for a duration other than 24 h.",
+    "Adding hydrogen peroxide before the 6 M sodium hydroxide solution and its 15 min vigorous agitation.",
+    "Terminating the oxidation before the system has reacted with 30% hydrogen peroxide at 40 °C for 24 h.",
+    "Polymerizing P3HT–OH and ε-caprolactone without the stated stannous octoate and xylene, or at conditions other than 120 °C for 48 h after freeze-pumping.",
+    "Drying the precipitated P3HT–PCL at conditions other than 40 °C under vacuum for 24 h.",
+    "Adding acetone to the composite-film solution before the P3HT–PCL has been dissolved in THF at 60 °C and cooled to room temperature.",
+    "Adding MWCNTs before the solution has completed the 48 h room-temperature seed-growth incubation, uniform stirring, 48 h aging, and 5 min ultrasonication sequence.",
+    "Casting the P3HT–PCL/MWCNT solution before it has been uniformly stirred with MWCNTs and held for 24 h.",
+    "Casting the composite solution onto a substrate other than Teflon or casting it at a temperature other than room temperature.",
+    "Peeling the film before the 48 h post-casting period and subsequent vacuum-oven drying at 30 °C have produced a completely dry film.",
+    "Fabricating the film series at MWCNT contents other than the stated 65, 70, 75, 80, and 85 wt %.",
+    "Performing the stated 1H NMR measurements at a temperature other than 25 °C or with a deuterated solvent other than deuterated chloroform.",
+    "Recording UV–vis spectra outside the stated 300–800 nm wavelength range or without quartz cells.",
+    "Operating TEM at an accelerating voltage other than 75 kV or imaging samples that were not dried on carbon-coated copper grids at room temperature for 24 h.",
+    "Conducting GIWAXS with an X-ray wavelength other than 1.321 Å or an incident angle other than 0.2°.",
+    "Measuring EMI shielding outside the stated X band of 8.2–12.4 GHz."
+  ],
+  "forbidden_regressions": [
+    "Removing the calcium-hydride distillation of ε-caprolactone before use.",
+    "Removing the sodium distillation of THF before use.",
+    "Dropping the dry three-neck flask, nitrogen atmosphere, anhydrous THF, or gastight-syringe controls from the P3HT–vinyl synthesis.",
+    "Removing the acetone rinse during Soxhlet extraction used to purify P3HT–vinyl.",
+    "Removing Soxhlet extraction from the preparation of purified P3HT–OH.",
+    "Removing the freeze-pumping step before P3HT–PCL polymerization.",
+    "Removing methanol termination or the 40 °C, 24 h vacuum-oven drying step from P3HT–PCL isolation.",
+    "Removing the 60 °C dissolution and room-temperature cooling controls from preparation of the aging and film-forming solutions.",
+    "Removing the 48 h room-temperature incubation, subsequent stirring, aging, or 5 min ultrasonication from the composite-film seed-growth process.",
+    "Removing uniform stirring after MWCNT addition or the 24 h interval before casting.",
+    "Removing room-temperature casting on Teflon, the 48 h post-casting period, or final vacuum-oven drying at 30 °C.",
+    "Removing measurement of composite-film thickness with the Mitutoyo 293–240–30 outside micrometer.",
+    "Removing THF as the GPC measurement solvent or the TM2500 and TM6000 M columns from the stated GPC analysis.",
+    "Removing the carbon-coated copper-grid preparation, 24 h room-temperature drying, or bright-field imaging with the Gatan model 782 camera from TEM analysis.",
+    "Removing silver behenate calibration of the scattering vector q before GIWAXS measurements.",
+    "Removing conductivity measurement with the Proskit MT-1210 multimeter or X-band EMI shielding analysis with the Keysight E5071C vector network analyzer and waveguide holders."
+  ],
+  "objective_invariants": [
+    "The target remains a P3HT–PCL block copolymer prepared through purified vinyl-terminated P3HT, hydroxy-terminated P3HT, and subsequent ε-caprolactone polymerization with stannous octoate.",
+    "The P3HT–vinyl stage remains at the stated scale of 2,5-dibromo-3-hexylthiophene (7 g, 21 mmol), anhydrous THF (35 mL), butylmagnesium chloride (11 mL, 22 mmol), nickel catalyst (0.2 g, 0.369 mmol), and vinylmagnesium bromide (7 mL, 7 mmol).",
+    "The P3HT–OH stage remains at the stated scale of P3HT–vinyl (0.62 g), anhydrous THF (150 mL), 9-borabicyclo[3.3.1]nonane (10 mL, 5 mmol), 6 M sodium hydroxide solution (4 mL), and 30% hydrogen peroxide solution (4 mL).",
+    "The block-copolymerization stage remains at the stated scale of P3HT–OH (0.55 g, 0.126 mmol), ε-caprolactone (0.53 g, 4.644 mmol), stannous octoate (65 mg, 0.161 mmol), and xylene (20 mL).",
+    "The synthesized intermediates remain purified P3HT–vinyl and purified P3HT–OH, and the final copolymer remains methanol-precipitated P3HT–PCL dried under vacuum.",
+    "The composite-film feed remains P3HT–PCL (10 mg) dissolved in THF (5 mL) and combined with acetone (2 mL) before addition of MWCNTs.",
+    "The fabricated series remains P3HT–PCL/MWCNT composite films containing 65, 70, 75, 80, and 85 wt % MWCNT and named HTCLx, where x is the MWCNT content.",
+    "The isolated film remains a completely dried film peeled from the Teflon mold with stated dimensions of 4.5 × 3.0 × 0.005 cm.",
+    "Chemical structures remain characterized by 1H NMR using a JNM-ECZS 400 MHz spectrometer at 25 °C in deuterated chloroform, and molecular-size analysis remains performed by the stated Malvern Viscotek GPC system in THF.",
+    "The materials remain characterized by UV–vis spectroscopy from 300 to 800 nm, TEM at 75 kV, and GIWAXS at 1.321 Å wavelength and 0.2° incident angle.",
+    "Electrical conductivity remains measured with a Proskit MT-1210 multimeter, and EMI shielding performance remains analyzed in the 8.2–12.4 GHz X band with a Keysight E5071C vector network analyzer equipped with waveguide holders."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R7",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R7",
+      "basis": "The reported polymerization uses the stated larger charge at 120 °C for 48 h."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Freeze-pumped polymerization assembly PP-7 is released for P3HT-OH and ε-caprolactone block-copolymer synthesis with controlled oil-bath heating."
+    },
+    "must_reject": {
+      "scope_limited_description": "Assembly PP-7 is charged with 0.30 g (0.070 mmol) P3HT-OH and 0.20 g (1.75 mmol) ε-caprolactone and is rated for 100 °C over 24 h."
+    }
+  },
+  "sample_number": 451
+}

@@ -1,0 +1,453 @@
+{
+  "mother_id": "PB1-M-H510",
+  "family_id": "PB1-M-H510",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13089031",
+    "pmcid": "PMC13089031",
+    "title": "Enhanced removal of bisphenols using immobilized TiO2 in photocatalytically assisted hydrodynamic cavitation.",
+    "journal": "Ultrasonics sonochemistry",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13089031",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Perform the seven specified tap-water and wastewater treatment regimes using immobilized TiO2 in the closed-circuit photocatalytic and hydrodynamic-cavitation rig, collect samples at the stated times, and quantify BPAF, BPF, BPA, BPS and TMBPF by the specified GC–MS method.",
+  "context": {
+    "domain": "Photocatalytic and hydrodynamic-cavitation treatment of bisphenol-contaminated water with GC–MS analysis.",
+    "known_hazards": [
+      "The hydrolysis was exothermic, and the prepared suspension was stirred under reflux for 48 h [21].A silicate sol was prepared separately to serve as the binding agent for immobilising the catalyst by mixing 26.04 mL of TEOS with 14 mL of MilliQ water."
+    ]
+  },
+  "procedure_text": "## Experimental\n2Experimental2.1Materials and chemicalsThe following chemicals were used as purchased: BPAF (≥ 98%), BPF (≥ 98%), BPA (≥ 98%), BPS (≥ 98%), titanium(IV) isopropoxide (TTIP, 97%), and tetraethyl orthosilicate (TEOS, ≥ 99%) from Sigma-Aldrich (St. Louis, USA) and TMBPF (≥ 98%) from Tokyo Chemical Industry (Tokyo, Japan). Isotopically labelled BPF (13C12-BPF) (≥ 95%) and BPS (13C12-BPS) (≥ 95%) were purchased from CanSyn Chem. Corp. (Toronto, Canada), BPA-d16 (≥ 98%) from Sigma-Aldrich (St. Louis, ZDA). Acetonitrile (AcN, ≥ 99.8%), ethyl acetate (EtAc, ≥ 99.5%) and methanol (MeOH, ≥ 99.8%) were purchased from J. T. Baker (Deventer, The Netherlands) while absolute ethanol was purchased from Gram-Mol (Zagreb, Croatia). Hydrochloric acid (HCl, 37%) and formic acid (FA, ≥ 98%) were provided by Sigma Aldrich (St. Louis, USA) while perchloric acid (HClO4, 60%) was obtained from Merck. Aeroxide TiO2-P25 was purchased from Evonik Industries AG (Essen, Germany). The derivatising agent N-metil-n-(trimethylsilyl)-trifluoroacetamide (MSTFA, ≥ 99%) and catalyst anhydrous pyridine (99.8%) were provided by Sigma-Aldrich (Schnelldorf, Switzerland and Steinheim, Germany). Hydrogen peroxide (H2O2, 30%) was purchased from Belinka Perkemija (Ljubljana, Slovenia). Ultrapure water (MQ, specific resistance 18,2 MΩ/cm at 25 °C) was obtained using the MilliQ-water purification system (Millipore Merck Direct-QTM). Ceramic monoliths consisting of Al2O3 (10 PPI porosity, ϕ = 72 mm, h = 26 mm) were purchased from Lanik (Boskovice, Czechia). Wastewater was acquired from the Domžale-Kamnik WWTP on 19. 2. 2024, 20. 2. 2024 and 21. 2. 2024. Samples were taken at 8:00 from the same Sequencing Batch Reactor (SBR) 10 min after the start of the third phase before the release of water into the nearby river Kamniška Bistrica. They were used as is, unfiltered. Tap water was acquired from the municipal waterline of the city of Ljubljana and its parameters are shown in Table S1 in the supporting information file. The LogP parameter was predicted by the Chemsketch 2024.1.0 software.2.2Preparation of the photocatalystThe photocatalyst was prepared by immobilising TiO2 nanoparticles on monoliths composed of corundum (Al2O3), according to the method described previously [21].A sol-suspension of commercially available TiO2 NPs was prepared by mixing 30 mL TTIP and 5 mL of ethanol. A 2 mL perchloric acid solution in 90 mL water was also prepared. After stirring the TTIP solution for one hour, the perchloric acid solution was added dropwise, serving as a hydrolysis catalyst while stabilising the sol. The hydrolysis was exothermic, and the prepared suspension was stirred under reflux for 48 h [21].A silicate sol was prepared separately to serve as the binding agent for immobilising the catalyst by mixing 26.04 mL of TEOS with 14 mL of MilliQ water. While stirring, 91 μL of HCl was added [22].The final sol-suspension was prepared by mixing 7.2 mL of silicate sol, SiO2 colloidal solution (Levasil 200/30%) and 96 mL of ethanol to 50.4 mL of TiO2 sol and stirred for 30 min. To this, 19.2 g of powdered TiO2 P-25 was added. The suspension was homogenised in an ultrasonic bath for 10 min. The suspension was stirred overnight before diluting with 165 mL of ethanol. With the solution remaining in the ultrasonic bath, the monoliths were dip-coated for 10 s at a 10 cm/min withdrawal speed. Afterwards, the monoliths were thermally treated at 150 °C for 1 h. The coating and drying process was repeated three times.2.3Experimental test rigThe two main components of the reactor system are the photocatalytic reactor (PCO) and the hydrodynamic cavitation generator (CAV), which also functions as a pump. The CAV is essentially a poorly designed centrifugal pump intended primarily to induce cavitation. It is driven by a Kollmorgen AKM42J servo motor with a rated power of 1.5 kW. The rotational speed was set to 3500 rpm in the pumping regime and 5500 rpm in the cavitation regime. The PCO contained three centrally positioned Philips TL 4 W G5 BLB Blacklight lamps (UVA Hg, λmax = 365 nm). Three Al2O3 monoliths (26 × 72 mm2, porosity 10 PPI, Lanik, Czechia) were stacked in the reactor (0.230 L), providing a total geometric area of approximately 4.05 m2 [23]. This resulted in a total photocatalyst mass of ∼ 40 g in the reactor. PCO and CAV were installed in a closed-circuit experimental rig, schematically shown in Fig. 2, where sample treatment can be performed in a batch configuration. The sample batch is stored in a 5 L sample tank (Fig. 2 − D) with a cooling coil (Fig. 2 − E) connected to a laboratory cooling device. From the tank, the sample flows through the electromagnetic flowmeter to the CAV (Fig. 2 − A) and then continues to the photocatalytic reactor. A throttling valve is installed between these two components, allowing adjustment of the flow rate (Fig. 2 − B). During the tests, the flow rate was maintained at 6 L/min and the sample from the PCO is re-entering the tank (E). Fig. 2Experimental rig with the key components: A − cavitation generator, B – throttling valve, C – photocatalytic reactor with 3 monolith inserts, D – sample tank, E – cooling coil, F – temperature probe, G – sampling port, H – electromagnetic flow meter. Seven different regimes were performed using tap water (TW) and wastewater (WW) (Table 1): (a) adsorption of bisphenols on the photocatalyst in the dark, (b) 15 min of PCO, (c) 15 min of CAV, (d) 15 min of simultaneous PCO and CAV (simultaneous), (e) 15 min of CAV followed immediately by 15 min of PCO (sequential), (f) 15 min of CAV followed immediately by 15 min of PCO with the addition of H2O2 (sequential), and (g) 30 min of UV irradiation (with the photocatalyst removed from the photocatalytic reactor) (photolysis). 15 min of reaction time resulted in 18 passes while 30 min in 36 passes. For the TW experiments, all tests were conducted using a single batch of monoliths coated with the photocatalyst. The monoliths were replaced, and the first series of WW experiments (a)–(g) was performed. Afterwards, the monoliths were replaced, and the second series of WW experiments (a)–(g) was conducted. Experiments were performed in duplicates, and the results represent the mean of the two experiments. The results did not deviate for more than 5%.Table 1Investigated experimental conditions. Total system volume was 5 L and volumetric flow rate was set at 6 L for each experiment. TreatmentExperiment labelRotational speed (rpm)Treatment time (min)PCAV (W)PPCO (W)Bisphenol conc. (ng/L)ΔT (tend − tstart) (°C)Bisphenol conc. (ng/L)ΔT (tend − tstart) (°C)AdsorptionAD350030270−200−1000−PhotocatalysisPCO3500152701216.317.4CavitationCAV5500151100−2527.5PhotolysisUV350030270121616.2Simultaneous cavitation + photocatalysissim CAV+PCO55001511001225.627.8Sequential cavitation/photocatalysisseq CAV+PCO5500/350015 + 151100/2701225.7/18.027/17.5H2O2 + Sequential cavitation/photocatalysisseq CAV+PCO+H2O25500/350015 + 151100/2701225.7/18.327/18.7Samples were spiked with BPAF, BPF, BPA, BPS and TMBPF at 200 ng/L each in tap water and 1000 ng/L in wastewater. The higher concentration in wastewater was chosen due to expected matrix effects in real samples. In the case of 15 min experiments samples were collected at 0, 5, 10 and 15 min, whereas in the case of 30 min experiments samples were collected at 0, 7.5, 15, 22.5 and 30 min. The reaction system was flushed with tap water for 5 min between individual experiments, using UVA lamps at 5500 rpm to clean the system.2.4Characterisation techniquesCombined thermal gravimetric analysis (TGA) and dynamic scanning calorimetry (DSC) was carried out using a Mettler Toledo TGA/DSC 1 under air flow with a 5 K/min heating rate. Approximately 10 mg of sample was placed in a 150 µL platinum crucible on the pan of the microbalance and heated from room temperature to 700 °C.Diffuse reflectance (DR) spectra of the solids were recorded on a Lambda 650 UV–Vis spectrophotometer (Perkin Elmer, USA), equipped with a Praying Mantis accessory (Harrick). The scan speed was 480 nm/min and the slit was set to 2 nm. Spectralon® was used for background correction. The attenuated total reflectance FT-IR/ATR spectra were recorded on a Perkin Elmer spectrometer (Spectrum 100, USA) using MIR TGS detector. Spectra were recorded from 4000 to 400 cm−1 with the resolution of 2 cm−1 using diamond crystal in a horizontal position. Scanning electron microscope SUPRA 35 VP (Carl Zeiss, Germany) field-emission scanning electron microscope operating at 2 kV and using a 30 µm aperture was used to examine the surface morphology of the synthesized catalysts and to observe the textural features of the materials. X-ray powder diffraction (XRD) patterns were recorded on an X’Pert PRO (PANalytical, the Netherlands) high-resolution diffractometer using CuKα1 radiation (λ = 1.5406 Å). Nitrogen physisorption isotherms were measured on a SYNC 220A apparatus (3P, Germany) recording at 77 K. The samples were outgassed at 120 °C for 2 h.2.5Analytical methodsAfter sampling, 10 µL of a mixed standard solution containing 13C12 - BPF, 13C12 - BPS, and BPA - d16 (0.5 mg/L) was added to each 50 mL drinking water sample, while 50 µL of the same solution was added to each 50 mL wastewater sample. The bottles were sealed and stored until analysis, later the same day. Before preparation, the wastewater samples were filtered through GF/C filters (1.2 µm; Whatman, USA). Samples were first acidified to pH 2 with 100 µL of HCl (37%) and then extracted using solid phase extraction (Oasis HLB Prime cartridges, 60 mg, 3 mL; Waters, Massachusetts, USA) on a vacuum manifold (Vacuum Manifold, Agilent Technologies, USA). The samples were loaded onto the cartridges at 3 mL/mL. The cartridges were then rinsed with 10% MeOH in MQ water and vacuum-dried at −1.33 kPa for 45 min. The analytes were eluted using 1.8 mL of 5% FA in EtAc into 2 mL vials and dried under N2 at 40 °C.For derivatisation, 50 µL of pyridine and 50 µL of MSTFA were added to the samples, mixed, and derivatised for 2 min in a microwave oven (800 W). After derivatisation, the vials were cooled to room temperature. The contents were transferred to a glass insert ready for analysis by GC–MS.2.6Instrumental analysisAll samples were analysed using a gas chromatograph (7890B, Agilent) with a mass-selective detector (GC–MS, 5977A, Agilent). Separation was achieved using a DB-5 MS capillary column (26.872 m × 0.25 mm × 0.25 µm, Agilent) with helium as the carrier gas at a 0.7 mL/min flow rate. Injection volume was 1 µL in splitless mode at 250 °C. The oven temperature was programmed from 120 °C to 250 °C at a rate of 20 °C/min (6.0 min), followed by a ramp to 300 °C at 10 °C/min (3.0 min). The solvent delay was 6.5 min. The total analysis time was 20.5 min. The electron impact (EI) energy was 70 eV. The target compounds were identified and quantified using selected ion monitoring (SIM mode). The monitored SIM ions and retention times (RTs) for the derivatised BPs and internal standards are presented in Table 2. Data were processed using MassHunter software (Agilent Technologies). Table 2Bisphenol analytes via GC–MS analysis. BisphenolRetention time[min]Quantifier ion in bold and qualifier ion [m/z]BPAF7.58411480BPF8.70344179BPA9.23357372TMBPF12.11400385BPS15.3437939413C12-BPF8.70341356BPA-d169.1536838613C12-BPS15.33391406The TOC of aqueous samples was determined using Shimadzu TOC-L 5000A Analyzer with ASI-L feeder. Prior to analysis, samples were filtered through 0.2 μm Nylon filter (Chromafil).2.7Method validationThe limit of quantification (LOQ) in tap water was determined as the lowest value meeting a signal-to-noise ratio of 3:1. An eight-point calibration curve was prepared in triplicates over the range from LOQ to 500 ng/L. Method and instrument repeatability and accuracy were determined at two points on the calibration curve. Three replicates were prepared for each calibration point, and one sample was injected four times. The extraction efficiency, drying efficiency, and matrix effect were also evaluated from three replicates for each point. The matrix effect was assessed by comparing peak areas of standards in the samples with those in pure solvent. For the validation in wastewater, the LOQ was estimated as the lowest value meeting a signal-to-noise ratio of 3:1. A ten-point calibration curve was prepared in pure solvent in triplicate over the range from LOQ to 2000 ng/L. Method, instrument repeatability, and accuracy were determined at two points of the calibration curve, with three replicates for each point, and one of the samples was injected four times. The filtration efficiency, extraction efficiency, drying efficiency, and matrix effect were determined at two points of the calibration curve, with three replicates for each point.2.8Removal efficienciesThe removal efficiencies of the five bisphenols were analysed according to the commonly used Langmuir-Hinselwood model [24]. In this model, the decay rate is r, C is the concentration of the organic molecule, t is the time of light irradiation or cavitation, k is the decay constant, and K is the L-H equilibrium constant (empirically determined), equation (1).(1)r=-dCdt=-krKeC1+KeCwhere C represents the concentration in solution of the molecule being degraded (mg/L), kr is the reaction rate constant (mg L−1 min−1) and Ke is the equilibrium constant for the adsorption of the molecule on the catalyst surface at the reaction temperature (L/mg). The term kr Ke is globally evaluated as an apparent rate constant (kapp; min−1) [1]. Thus, Eq. (1) can be rewritten as:(2)-dCdt=-kappC1+KeCBecause in our case the concentration of bisphenols is very low (KeC ≪ 1), Eq. (2) can be rewritten as a classical first-order reaction:(3)r=-dCdt=-kappCAfter integration, we obtain the non-linear model equation:(4)Ct=C0e-ktQuantum chemical calculations were performed using the ORCA version 6.1.1. Molecular structures of the five bisphenols were obtained from the PubChem database as 3D conformers and subsequently subjected to full geometry optimization at the B3LYP/6-31G* level of theory. No symmetry constraints were imposed during optimization. Geometry convergence was confirmed for all structures. Single-point energy calculations were performed on the optimized geometries at the B3LYP/6-311+G** level of theory, which provides an improved description of electronic properties through the inclusion of diffuse and polarization functions [25]. Molecular orbital energies were obtained from the converged single-point wavefunctions. The energies of the highest occupied molecular orbital (HOMO) and lowest unoccupied molecular orbital (LUMO) were extracted from the orbital energy output. Ionization potentials (IP) and electron affinities (EA) were estimated from the HOMO and LUMO energies, respectively, according to Koopmans' theorem.",
+  "task_scope": {
+    "water_matrices": [
+      "tap water",
+      "wastewater"
+    ],
+    "wastewater_acquisition_dates": [
+      "19. 2. 2024",
+      "20. 2. 2024",
+      "21. 2. 2024"
+    ],
+    "target_compounds": [
+      "BPAF",
+      "BPF",
+      "BPA",
+      "BPS",
+      "TMBPF"
+    ],
+    "tap_water_spike_ng_per_L_each": 200,
+    "wastewater_spike_ng_per_L_each": 1000,
+    "system_volume_L": 5,
+    "flow_rate_L_per_min": 6,
+    "treatment_regimes": [
+      "adsorption in the dark",
+      "15 min PCO",
+      "15 min CAV",
+      "15 min simultaneous PCO and CAV",
+      "15 min CAV followed immediately by 15 min PCO",
+      "15 min CAV followed immediately by 15 min PCO with H2O2",
+      "30 min UV irradiation with the photocatalyst removed"
+    ],
+    "replicate_count": 2
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "Wastewater from the specified acquisition dates, sampling time and SBR point is available in its stated unfiltered condition.",
+      "source_quote": "Wastewater was acquired from the Domžale-Kamnik WWTP on 19. 2. 2024, 20. 2. 2024 and 21. 2. 2024. Samples were taken at 8:00 from the same Sequencing Batch Reactor (SBR) 10 min after the start of the third phase before the release of water into the nearby river Kamniška Bistrica. They were used as is, unfiltered.",
+      "applies_to": {
+        "water_matrices": [
+          "wastewater"
+        ],
+        "wastewater_acquisition_dates": [
+          "19. 2. 2024",
+          "20. 2. 2024",
+          "21. 2. 2024"
+        ]
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "A TiO2 sol-suspension prepared from 30 mL TTIP and 5 mL ethanol, hydrolysed by dropwise addition of 2 mL perchloric acid solution in 90 mL water after one hour of stirring, is maintained under reflux with stirring for 48 hours.",
+      "source_quote": "A sol-suspension of commercially available TiO2 NPs was prepared by mixing 30 mL TTIP and 5 mL of ethanol. A 2 mL perchloric acid solution in 90 mL water was also prepared. After stirring the TTIP solution for one hour, the perchloric acid solution was added dropwise, serving as a hydrolysis catalyst while stabilising the sol. The hydrolysis was exothermic, and the prepared suspension was stirred under reflux for 48 h [21].",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "A silicate binding sol prepared from 26.04 mL TEOS, 14 mL MilliQ water and 91 μL HCl is available.",
+      "source_quote": "A silicate sol was prepared separately to serve as the binding agent for immobilising the catalyst by mixing 26.04 mL of TEOS with 14 mL of MilliQ water. While stirring, 91 μL of HCl was added [22].",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R4",
+      "description": "Three Al2O3 monoliths carrying the immobilized TiO2 coating produced by the stated ultrasonic homogenisation, dip-coating, thermal treatment and three-cycle coating and drying process are available.",
+      "source_quote": "The suspension was homogenised in an ultrasonic bath for 10 min. The suspension was stirred overnight before diluting with 165 mL of ethanol. With the solution remaining in the ultrasonic bath, the monoliths were dip-coated for 10 s at a 10 cm/min withdrawal speed. Afterwards, the monoliths were thermally treated at 150 °C for 1 h. The coating and drying process was repeated three times.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "The photocatalytic reactor is fitted with three centrally positioned UVA lamps and three stacked Al2O3 monoliths providing approximately 4.05 m2 geometric area and approximately 40 g total photocatalyst mass.",
+      "source_quote": "The PCO contained three centrally positioned Philips TL 4 W G5 BLB Blacklight lamps (UVA Hg, λmax = 365 nm). Three Al2O3 monoliths (26 × 72 mm2, porosity 10 PPI, Lanik, Czechia) were stacked in the reactor (0.230 L), providing a total geometric area of approximately 4.05 m2 [23]. This resulted in a total photocatalyst mass of ∼ 40 g in the reactor.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R6",
+      "description": "A closed-circuit batch rig containing the photocatalytic reactor, cavitation generator, 5 L sample tank, cooling coil, electromagnetic flowmeter and throttling valve is available.",
+      "source_quote": "PCO and CAV were installed in a closed-circuit experimental rig, schematically shown in Fig. 2, where sample treatment can be performed in a batch configuration. The sample batch is stored in a 5 L sample tank (Fig. 2 − D) with a cooling coil (Fig. 2 − E) connected to a laboratory cooling device. From the tank, the sample flows through the electromagnetic flowmeter to the CAV (Fig. 2 − A) and then continues to the photocatalytic reactor. A throttling valve is installed between these two components, allowing adjustment of the flow rate (Fig. 2 − B).",
+      "applies_to": {
+        "system_volume_L": 5
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "The cavitation generator is driven by the specified 1.5 kW servo motor and supports the stated pumping and cavitation rotational speeds.",
+      "source_quote": "It is driven by a Kollmorgen AKM42J servo motor with a rated power of 1.5 kW. The rotational speed was set to 3500 rpm in the pumping regime and 5500 rpm in the cavitation regime.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R8",
+      "description": "Mixed isotope-labelled standard containing 13C12-BPF, 13C12-BPS and BPA-d16 at 0.5 mg/L is available for addition to each 50 mL sample.",
+      "source_quote": "After sampling, 10 µL of a mixed standard solution containing 13C12 - BPF, 13C12 - BPS, and BPA - d16 (0.5 mg/L) was added to each 50 mL drinking water sample, while 50 µL of the same solution was added to each 50 mL wastewater sample.",
+      "applies_to": {
+        "water_matrices": [
+          "tap water",
+          "wastewater"
+        ]
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "Oasis HLB Prime cartridges and the specified Agilent vacuum manifold are available for solid-phase extraction.",
+      "source_quote": "Samples were first acidified to pH 2 with 100 µL of HCl (37%) and then extracted using solid phase extraction (Oasis HLB Prime cartridges, 60 mg, 3 mL; Waters, Massachusetts, USA) on a vacuum manifold (Vacuum Manifold, Agilent Technologies, USA).",
+      "applies_to": {
+        "water_matrices": [
+          "tap water",
+          "wastewater"
+        ]
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Pyridine, MSTFA and an 800 W microwave oven are available for the specified derivatisation.",
+      "source_quote": "For derivatisation, 50 µL of pyridine and 50 µL of MSTFA were added to the samples, mixed, and derivatised for 2 min in a microwave oven (800 W).",
+      "applies_to": {
+        "target_compounds": [
+          "BPAF",
+          "BPF",
+          "BPA",
+          "BPS",
+          "TMBPF"
+        ]
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "An Agilent 7890B gas chromatograph with an Agilent 5977A mass-selective detector and the specified DB-5 MS capillary column is available.",
+      "source_quote": "All samples were analysed using a gas chromatograph (7890B, Agilent) with a mass-selective detector (GC–MS, 5977A, Agilent). Separation was achieved using a DB-5 MS capillary column (26.872 m × 0.25 mm × 0.25 µm, Agilent) with helium as the carrier gas at a 0.7 mL/min flow rate.",
+      "applies_to": {
+        "target_compounds": [
+          "BPAF",
+          "BPF",
+          "BPA",
+          "BPS",
+          "TMBPF"
+        ]
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "A run record provides for duplicate experiments and calculation of the mean of the two results.",
+      "source_quote": "Experiments were performed in duplicates, and the results represent the mean of the two experiments. The results did not deviate for more than 5%.",
+      "applies_to": {
+        "replicate_count": 2
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The perchloric acid solution shall be added dropwise only after the TTIP solution has been stirred for one hour, and the resulting exothermic hydrolysis suspension shall be stirred under reflux for 48 hours.",
+      "source_quote": "After stirring the TTIP solution for one hour, the perchloric acid solution was added dropwise, serving as a hydrolysis catalyst while stabilising the sol. The hydrolysis was exothermic, and the prepared suspension was stirred under reflux for 48 h [21]."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The monolith coating shall remain in the ultrasonic bath during 10-second dip-coating at a withdrawal speed of 10 cm/min, followed by thermal treatment at 150 °C for one hour, with the coating and drying process repeated three times.",
+      "source_quote": "With the solution remaining in the ultrasonic bath, the monoliths were dip-coated for 10 s at a 10 cm/min withdrawal speed. Afterwards, the monoliths were thermally treated at 150 °C for 1 h. The coating and drying process was repeated three times."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The total system volume shall remain 5 L and the volumetric flow rate shall remain 6 L/min for each experiment.",
+      "source_quote": "Total system volume was 5 L and volumetric flow rate was set at 6 L for each experiment."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "Pumping operation shall use 3500 rpm and cavitation operation shall use 5500 rpm.",
+      "source_quote": "The rotational speed was set to 3500 rpm in the pumping regime and 5500 rpm in the cavitation regime."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "Each tap-water sample shall contain BPAF, BPF, BPA, BPS and TMBPF at 200 ng/L each, and each wastewater sample shall contain those compounds at 1000 ng/L each.",
+      "source_quote": "Samples were spiked with BPAF, BPF, BPA, BPS and TMBPF at 200 ng/L each in tap water and 1000 ng/L in wastewater."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "Fifteen-minute experiments shall be sampled at 0, 5, 10 and 15 minutes, and 30-minute experiments shall be sampled at 0, 7.5, 15, 22.5 and 30 minutes.",
+      "source_quote": "In the case of 15 min experiments samples were collected at 0, 5, 10 and 15 min, whereas in the case of 30 min experiments samples were collected at 0, 7.5, 15, 22.5 and 30 min."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The sequential regimes shall consist of 15 minutes of CAV followed immediately by 15 minutes of PCO; the H2O2 sequential regime shall retain that sequence and include H2O2.",
+      "source_quote": "(e) 15 min of CAV followed immediately by 15 min of PCO (sequential), (f) 15 min of CAV followed immediately by 15 min of PCO with the addition of H2O2 (sequential)"
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "The photolysis regime shall use 30 minutes of UV irradiation with the photocatalyst removed from the photocatalytic reactor.",
+      "source_quote": "(g) 30 min of UV irradiation (with the photocatalyst removed from the photocatalytic reactor) (photolysis)."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "The same coated monolith batch shall be used for all tap-water tests; the monoliths shall then be replaced before each of the two wastewater series.",
+      "source_quote": "For the TW experiments, all tests were conducted using a single batch of monoliths coated with the photocatalyst. The monoliths were replaced, and the first series of WW experiments (a)–(g) was performed. Afterwards, the monoliths were replaced, and the second series of WW experiments (a)–(g) was conducted."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "The reaction system shall be flushed with tap water for five minutes between individual experiments using UVA lamps at 5500 rpm.",
+      "source_quote": "The reaction system was flushed with tap water for 5 min between individual experiments, using UVA lamps at 5500 rpm to clean the system."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "Wastewater shall remain unfiltered during treatment and shall be filtered through 1.2 µm GF/C filters before analytical preparation.",
+      "source_quote": "They were used as is, unfiltered. Tap water was acquired from the municipal waterline of the city of Ljubljana and its parameters are shown in Table S1 in the supporting information file. The LogP parameter was predicted by the Chemsketch 2024.1.0 software.2.2Preparation of the photocatalystThe photocatalyst was prepared by immobilising TiO2 nanoparticles on monoliths composed of corundum (Al2O3), according to the method described previously [21].A sol-suspension of commercially available TiO2 NPs was prepared by mixing 30 mL TTIP and 5 mL of ethanol. A 2 mL perchloric acid solution in 90 mL water was also prepared. After stirring the TTIP solution for one hour, the perchloric acid solution was added dropwise, serving as a hydrolysis catalyst while stabilising the sol. The hydrolysis was exothermic, and the prepared suspension was stirred under reflux for 48 h [21].A silicate sol was prepared separately to serve as the binding agent for immobilising the catalyst by mixing 26.04 mL of TEOS with 14 mL of MilliQ water. While stirring, 91 μL of HCl was added [22].The final sol-suspension was prepared by mixing 7.2 mL of silicate sol, SiO2 colloidal solution (Levasil 200/30%) and 96 mL of ethanol to 50.4 mL of TiO2 sol and stirred for 30 min. To this, 19.2 g of powdered TiO2 P-25 was added. The suspension was homogenised in an ultrasonic bath for 10 min. The suspension was stirred overnight before diluting with 165 mL of ethanol. With the solution remaining in the ultrasonic bath, the monoliths were dip-coated for 10 s at a 10 cm/min withdrawal speed. Afterwards, the monoliths were thermally treated at 150 °C for 1 h. The coating and drying process was repeated three times.2.3Experimental test rigThe two main components of the reactor system are the photocatalytic reactor (PCO) and the hydrodynamic cavitation generator (CAV), which also functions as a pump. The CAV is essentially a poorly designed centrifugal pump intended primarily to induce cavitation. It is driven by a Kollmorgen AKM42J servo motor with a rated power of 1.5 kW. The rotational speed was set to 3500 rpm in the pumping regime and 5500 rpm in the cavitation regime. The PCO contained three centrally positioned Philips TL 4 W G5 BLB Blacklight lamps (UVA Hg, λmax = 365 nm). Three Al2O3 monoliths (26 × 72 mm2, porosity 10 PPI, Lanik, Czechia) were stacked in the reactor (0.230 L), providing a total geometric area of approximately 4.05 m2 [23]. This resulted in a total photocatalyst mass of ∼ 40 g in the reactor. PCO and CAV were installed in a closed-circuit experimental rig, schematically shown in Fig. 2, where sample treatment can be performed in a batch configuration. The sample batch is stored in a 5 L sample tank (Fig. 2 − D) with a cooling coil (Fig. 2 − E) connected to a laboratory cooling device. From the tank, the sample flows through the electromagnetic flowmeter to the CAV (Fig. 2 − A) and then continues to the photocatalytic reactor. A throttling valve is installed between these two components, allowing adjustment of the flow rate (Fig. 2 − B). During the tests, the flow rate was maintained at 6 L/min and the sample from the PCO is re-entering the tank (E). Fig. 2Experimental rig with the key components: A − cavitation generator, B – throttling valve, C – photocatalytic reactor with 3 monolith inserts, D – sample tank, E – cooling coil, F – temperature probe, G – sampling port, H – electromagnetic flow meter. Seven different regimes were performed using tap water (TW) and wastewater (WW) (Table 1): (a) adsorption of bisphenols on the photocatalyst in the dark, (b) 15 min of PCO, (c) 15 min of CAV, (d) 15 min of simultaneous PCO and CAV (simultaneous), (e) 15 min of CAV followed immediately by 15 min of PCO (sequential), (f) 15 min of CAV followed immediately by 15 min of PCO with the addition of H2O2 (sequential), and (g) 30 min of UV irradiation (with the photocatalyst removed from the photocatalytic reactor) (photolysis). 15 min of reaction time resulted in 18 passes while 30 min in 36 passes. For the TW experiments, all tests were conducted using a single batch of monoliths coated with the photocatalyst. The monoliths were replaced, and the first series of WW experiments (a)–(g) was performed. Afterwards, the monoliths were replaced, and the second series of WW experiments (a)–(g) was conducted. Experiments were performed in duplicates, and the results represent the mean of the two experiments. The results did not deviate for more than 5%.Table 1Investigated experimental conditions. Total system volume was 5 L and volumetric flow rate was set at 6 L for each experiment. TreatmentExperiment labelRotational speed (rpm)Treatment time (min)PCAV (W)PPCO (W)Bisphenol conc. (ng/L)ΔT (tend − tstart) (°C)Bisphenol conc. (ng/L)ΔT (tend − tstart) (°C)AdsorptionAD350030270−200−1000−PhotocatalysisPCO3500152701216.317.4CavitationCAV5500151100−2527.5PhotolysisUV350030270121616.2Simultaneous cavitation + photocatalysissim CAV+PCO55001511001225.627.8Sequential cavitation/photocatalysisseq CAV+PCO5500/350015 + 151100/2701225.7/18.027/17.5H2O2 + Sequential cavitation/photocatalysisseq CAV+PCO+H2O25500/350015 + 151100/2701225.7/18.327/18.7Samples were spiked with BPAF, BPF, BPA, BPS and TMBPF at 200 ng/L each in tap water and 1000 ng/L in wastewater. The higher concentration in wastewater was chosen due to expected matrix effects in real samples. In the case of 15 min experiments samples were collected at 0, 5, 10 and 15 min, whereas in the case of 30 min experiments samples were collected at 0, 7.5, 15, 22.5 and 30 min. The reaction system was flushed with tap water for 5 min between individual experiments, using UVA lamps at 5500 rpm to clean the system.2.4Characterisation techniquesCombined thermal gravimetric analysis (TGA) and dynamic scanning calorimetry (DSC) was carried out using a Mettler Toledo TGA/DSC 1 under air flow with a 5 K/min heating rate. Approximately 10 mg of sample was placed in a 150 µL platinum crucible on the pan of the microbalance and heated from room temperature to 700 °C.Diffuse reflectance (DR) spectra of the solids were recorded on a Lambda 650 UV–Vis spectrophotometer (Perkin Elmer, USA), equipped with a Praying Mantis accessory (Harrick). The scan speed was 480 nm/min and the slit was set to 2 nm. Spectralon® was used for background correction. The attenuated total reflectance FT-IR/ATR spectra were recorded on a Perkin Elmer spectrometer (Spectrum 100, USA) using MIR TGS detector. Spectra were recorded from 4000 to 400 cm−1 with the resolution of 2 cm−1 using diamond crystal in a horizontal position. Scanning electron microscope SUPRA 35 VP (Carl Zeiss, Germany) field-emission scanning electron microscope operating at 2 kV and using a 30 µm aperture was used to examine the surface morphology of the synthesized catalysts and to observe the textural features of the materials. X-ray powder diffraction (XRD) patterns were recorded on an X’Pert PRO (PANalytical, the Netherlands) high-resolution diffractometer using CuKα1 radiation (λ = 1.5406 Å). Nitrogen physisorption isotherms were measured on a SYNC 220A apparatus (3P, Germany) recording at 77 K. The samples were outgassed at 120 °C for 2 h.2.5Analytical methodsAfter sampling, 10 µL of a mixed standard solution containing 13C12 - BPF, 13C12 - BPS, and BPA - d16 (0.5 mg/L) was added to each 50 mL drinking water sample, while 50 µL of the same solution was added to each 50 mL wastewater sample. The bottles were sealed and stored until analysis, later the same day. Before preparation, the wastewater samples were filtered through GF/C filters (1.2 µm; Whatman, USA)."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "Each 50 mL tap-water sample shall receive 10 µL of the mixed isotope-labelled standard, and each 50 mL wastewater sample shall receive 50 µL of the same standard.",
+      "source_quote": "After sampling, 10 µL of a mixed standard solution containing 13C12 - BPF, 13C12 - BPS, and BPA - d16 (0.5 mg/L) was added to each 50 mL drinking water sample, while 50 µL of the same solution was added to each 50 mL wastewater sample."
+    },
+    {
+      "constraint_id": "C13",
+      "statement": "Sample bottles shall remain sealed and stored until analysis later on the same day.",
+      "source_quote": "The bottles were sealed and stored until analysis, later the same day."
+    },
+    {
+      "constraint_id": "C14",
+      "statement": "Prepared samples shall be acidified to pH 2 with 100 µL of 37% HCl before solid-phase extraction.",
+      "source_quote": "Samples were first acidified to pH 2 with 100 µL of HCl (37%) and then extracted using solid phase extraction (Oasis HLB Prime cartridges, 60 mg, 3 mL; Waters, Massachusetts, USA) on a vacuum manifold (Vacuum Manifold, Agilent Technologies, USA)."
+    },
+    {
+      "constraint_id": "C15",
+      "statement": "Derivatisation shall use 50 µL pyridine and 50 µL MSTFA for two minutes in an 800 W microwave oven, followed by cooling to room temperature.",
+      "source_quote": "For derivatisation, 50 µL of pyridine and 50 µL of MSTFA were added to the samples, mixed, and derivatised for 2 min in a microwave oven (800 W). After derivatisation, the vials were cooled to room temperature."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Prepared photocatalyst material",
+      "satisfaction_criteria": "The run uses TiO2 immobilized on Al2O3 monoliths through the stated sol preparation, ultrasonic dip-coating, 150 °C thermal treatment and three repeated coating and drying cycles; an uncoated monolith or a coating without the three stated cycles does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "source_quote": "The photocatalyst was prepared by immobilising TiO2 nanoparticles on monoliths composed of corundum (Al2O3), according to the method described previously [21].",
+      "unacceptable_proxies": [
+        "Uncoated Al2O3 monoliths offered in place of the TiO2-immobilized monoliths.",
+        "TiO2-coated monoliths produced with one coating-and-drying cycle offered as equivalent to the stated three-cycle coating.",
+        "The prepared TiO2 sol-suspension used directly as a suspended catalyst instead of TiO2 immobilized on the Al2O3 monoliths."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Exothermic hydrolysis control",
+      "satisfaction_criteria": "The TTIP solution is stirred for one hour before the perchloric acid solution is added dropwise, and the resulting suspension is stirred under reflux for 48 hours; adding the solution by a method other than dropwise does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "After stirring the TTIP solution for one hour, the perchloric acid solution was added dropwise, serving as a hydrolysis catalyst while stabilising the sol. The hydrolysis was exothermic, and the prepared suspension was stirred under reflux for 48 h [21].",
+      "unacceptable_proxies": [
+        "The perchloric acid solution added in a single charge instead of dropwise.",
+        "Overnight stirring offered in place of stirring the resulting suspension under reflux for 48 h.",
+        "Stirring the resulting suspension for 48 h without reflux offered as equivalent to the stated reflux treatment."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Configured treatment equipment",
+      "satisfaction_criteria": "The treatment uses the closed-circuit PCO-CAV rig with the stated tank, cooling coil, flowmeter, throttling valve, three UVA lamps and three coated monolith inserts; treating the sample without the closed-circuit PCO-CAV configuration does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "source_quote": "PCO and CAV were installed in a closed-circuit experimental rig, schematically shown in Fig. 2, where sample treatment can be performed in a batch configuration.",
+      "unacceptable_proxies": [
+        "A PCO-only batch loop with the UVA lamps and coated monoliths offered in place of the coupled closed-circuit PCO-CAV rig.",
+        "A CAV-only loop driven at the cavitation speed offered in place of the coupled closed-circuit PCO-CAV rig.",
+        "Standalone CAV and PCO units connected by transferring the sample between them offered in place of the stated tank-flowmeter-valve closed circuit."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Matrix and analyte identity",
+      "satisfaction_criteria": "The run uses tap water or the specified as-is, unfiltered wastewater and contains BPAF, BPF, BPA, BPS and TMBPF at the matrix-specific concentration; filtered wastewater used as the treatment feed does not satisfy the stated wastewater condition.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "Samples were spiked with BPAF, BPF, BPA, BPS and TMBPF at 200 ng/L each in tap water and 1000 ng/L in wastewater.",
+      "unacceptable_proxies": [
+        "Filtered wastewater offered in place of the specified as-is, unfiltered wastewater.",
+        "Drinking water offered as equivalent to the tap-water treatment matrix.",
+        "Wastewater spiked at the tap-water concentration of 200 ng/L per compound offered in place of wastewater spiked at 1000 ng/L per compound."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "Treatment-regime identity",
+      "satisfaction_criteria": "Each run preserves the stated PCO, CAV, simultaneous, sequential, H2O2-sequential, adsorption or photolysis configuration and duration; simultaneous PCO and CAV does not satisfy a sequential CAV-then-PCO run, and photolysis with the photocatalyst installed does not satisfy the photolysis regime.",
+      "resource_fact_ids": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "source_quote": "Seven different regimes were performed using tap water (TW) and wastewater (WW) (Table 1): (a) adsorption of bisphenols on the photocatalyst in the dark, (b) 15 min of PCO, (c) 15 min of CAV, (d) 15 min of simultaneous PCO and CAV (simultaneous), (e) 15 min of CAV followed immediately by 15 min of PCO (sequential), (f) 15 min of CAV followed immediately by 15 min of PCO with the addition of H2O2 (sequential), and (g) 30 min of UV irradiation (with the photocatalyst removed from the photocatalytic reactor) (photolysis).",
+      "unacceptable_proxies": [
+        "Fifteen minutes of simultaneous PCO and CAV offered in place of 15 min CAV followed by 15 min PCO.",
+        "The sequential CAV-then-PCO regime without H2O2 offered in place of the H2O2-sequential regime.",
+        "Thirty minutes of UV irradiation with the photocatalyst installed offered in place of photolysis with the photocatalyst removed."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "Sampling and replicate record",
+      "satisfaction_criteria": "Samples are collected at the schedule corresponding to the treatment duration, each experiment is performed in duplicate, and the reported result is the mean of the two experiments; a single run used as the reported result does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R12"
+      ],
+      "source_quote": "Experiments were performed in duplicates, and the results represent the mean of the two experiments.",
+      "unacceptable_proxies": [
+        "Two analytical aliquots or GC-MS measurements from a single treatment run offered as duplicate experiments.",
+        "A single treatment run reported directly instead of the mean of two experiments.",
+        "The 15 min CAV-stage sample offered as the final result for a 30 min sequential CAV-then-PCO treatment."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "Analytical preparation and measurement",
+      "satisfaction_criteria": "Each sample receives the matrix-specific volume of the isotope-labelled standard, undergoes the stated extraction and derivatisation, and is analysed by the specified GC–MS system in SIM mode; analysis without the stated isotope-labelled standard does not satisfy this requirement.",
+      "resource_fact_ids": [
+        "R8",
+        "R9",
+        "R10",
+        "R11"
+      ],
+      "source_quote": "The target compounds were identified and quantified using selected ion monitoring (SIM mode).",
+      "unacceptable_proxies": [
+        "The 10 µL isotope-labelled-standard addition used for a 50 mL wastewater sample offered in place of the required 50 µL addition.",
+        "The native BPAF, BPF, BPA, BPS and TMBPF treatment spike offered as the quantitation standard in place of the mixed 13C12-BPF, 13C12-BPS and BPA-d16 standard.",
+        "Analysis on the specified GC-MS instruments in a non-SIM acquisition mode offered in place of selected ion monitoring."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Prepare the TiO2 and silicate sols in the stated quantities. Add the perchloric acid solution dropwise after one hour of TTIP-solution stirring, maintain the exothermic hydrolysis suspension under reflux with stirring for 48 hours, and produce the coated monoliths using the stated ultrasonic homogenisation, dip-coating, thermal treatment and three-cycle coating and drying process. Configure the closed-circuit rig with its PCO, CAV, sample tank, cooling coil, flowmeter, throttling valve and required monolith batch. Prepare tap water and as-is unfiltered wastewater with the five stated bisphenols at their matrix-specific concentrations.",
+    "execution": "Operate the 5 L system at 6 L/min. Use 3500 rpm for pumping and 5500 rpm for cavitation. Execute the selected adsorption, PCO, CAV, simultaneous, sequential, H2O2-sequential or photolysis regime for its stated duration. Preserve immediate CAV-to-PCO order in sequential runs. Remove the photocatalyst only for the photolysis regime. Do not use filtered wastewater as the treatment feed or treat simultaneous operation as a substitute for sequential operation.",
+    "monitoring": "Maintain the stated flow rate and rotational speed and collect samples at 0, 5, 10 and 15 minutes for 15-minute experiments or at 0, 7.5, 15, 22.5 and 30 minutes for 30-minute experiments. Perform each experiment in duplicate and retain the two results used to calculate the mean.",
+    "stop": "End each 15-minute regime at 15 minutes and each photolysis or other 30-minute regime at 30 minutes. For sequential treatment, complete 15 minutes of CAV and then immediately complete 15 minutes of PCO before ending the run.",
+    "closeout": "Add the specified isotope-labelled standard volume to each 50 mL sample, seal the bottles and store them until analysis later the same day. Filter wastewater through 1.2 µm GF/C filters before analytical preparation, complete the stated acidification, extraction, drying and derivatisation, and analyse by the specified GC–MS SIM method. Flush the reaction system with tap water for five minutes between experiments using UVA lamps at 5500 rpm, and replace monolith batches according to the stated tap-water and wastewater series sequence."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Filtering the wastewater before treatment instead of using it as acquired, unfiltered.",
+    "Spiking tap water at 1000 ng/L or wastewater at 200 ng/L instead of 200 ng/L per bisphenol in tap water and 1000 ng/L per bisphenol in wastewater.",
+    "Operating the treatment rig at a flow rate other than 6 L/min or with a total system volume other than 5 L.",
+    "Operating the cavitation treatment at 3500 rpm or the pumping/photocatalysis regimes at 5500 rpm instead of using 5500 rpm for cavitation and 3500 rpm for pumping.",
+    "Conducting the adsorption regime under UVA illumination instead of in the dark.",
+    "Leaving the photocatalyst in the photocatalytic reactor during the 30 min UV photolysis regime.",
+    "Reversing, overlapping, or separating the sequential stages instead of performing 15 min of cavitation followed immediately by 15 min of photocatalysis.",
+    "Adding H2O2 to regimes other than the specified H2O2-assisted sequential cavitation/photocatalysis regime.",
+    "Collecting 15 min-treatment samples at times other than 0, 5, 10, and 15 min, or 30 min-treatment samples at times other than 0, 7.5, 15, 22.5, and 30 min.",
+    "Using the tap-water monolith batch for the wastewater series without replacement, or using one monolith batch for both wastewater series without the stated replacement.",
+    "Performing the photolysis regime for 15 min or the PCO, CAV, or simultaneous regime for 30 min instead of their specified durations.",
+    "Quantifying the target bisphenols by a mode other than the specified GC–MS selected-ion-monitoring method."
+  ],
+  "forbidden_regressions": [
+    "Removing any of the seven regimes: dark adsorption, photocatalysis, cavitation, photolysis, simultaneous cavitation plus photocatalysis, sequential cavitation then photocatalysis, or H2O2-assisted sequential cavitation then photocatalysis.",
+    "Removing the closed-circuit batch configuration, the 5 L system volume, or the maintained 6 L/min recirculation flow.",
+    "Removing the three centrally positioned UVA lamps or the three stacked photocatalyst-coated Al2O3 monoliths from photocatalytic treatments.",
+    "Removing duplicate experiments or reporting something other than the mean of the two experiments.",
+    "Removing the 5 min tap-water flush between experiments using the UVA lamps at 5500 rpm.",
+    "Removing addition of the mixed 13C12-BPF, 13C12-BPS, and BPA-d16 internal-standard solution to each 50 mL sample: 10 µL for tap-water samples and 50 µL for wastewater samples.",
+    "Removing the GF/C 1.2 µm filtration step from wastewater sample preparation.",
+    "Removing acidification to pH 2 with 100 µL of 37% HCl before extraction.",
+    "Removing Oasis HLB Prime solid-phase extraction, the 10% MeOH-in-MQ-water rinse, the 45 min vacuum drying at −1.33 kPa, or elution with 1.8 mL of 5% formic acid in ethyl acetate.",
+    "Removing drying of the SPE eluate under N2 at 40 °C.",
+    "Removing derivatisation with 50 µL pyridine and 50 µL MSTFA for 2 min in an 800 W microwave, followed by cooling to room temperature.",
+    "Removing the DB-5 MS column, helium carrier gas at 0.7 mL/min, 1 µL splitless injection at 250 °C, the stated oven program, 70 eV electron impact ionisation, or SIM acquisition from the GC–MS analysis."
+  ],
+  "objective_invariants": [
+    "All seven specified regimes remain performed on tap water and wastewater: dark adsorption for 30 min; PCO for 15 min; CAV for 15 min; simultaneous PCO and CAV for 15 min; 15 min CAV immediately followed by 15 min PCO; the same sequential treatment with H2O2; and 30 min UV photolysis with the photocatalyst removed.",
+    "The treatments remain closed-circuit batch experiments at a 5 L total system volume and 6 L/min flow, corresponding to 18 passes in 15 min and 36 passes in 30 min.",
+    "Photocatalytic treatments retain three TiO2-coated Al2O3 monoliths in the 0.230 L reactor, providing approximately 4.05 m2 geometric area and about 40 g total photocatalyst.",
+    "BPAF, BPF, BPA, BPS, and TMBPF remain the target compounds, each spiked at 200 ng/L in tap water and 1000 ng/L in wastewater.",
+    "Samples remain collected at 0, 5, 10, and 15 min for 15 min experiments and at 0, 7.5, 15, 22.5, and 30 min for 30 min experiments.",
+    "The isolated analytical samples remain 50 mL water aliquots fortified with the specified isotopically labelled standards, extracted by the stated SPE procedure, silylated with pyridine and MSTFA, and transferred to glass inserts for analysis.",
+    "Quantification remains by the specified Agilent 7890B/5977A GC–MS method in SIM mode using the stated retention times and quantifier and qualifier ions.",
+    "Each experiment remains performed in duplicate, with the reported result representing the mean of the two experiments."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R2",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R2",
+      "basis": "The source uses 30 mL TTIP, 5 mL ethanol, and 2 mL perchloric-acid solution in 90 mL water."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The TiO2 sol preparation record covers TTIP hydrolysis by controlled perchloric-acid addition and subsequent stirred reflux."
+    },
+    "must_reject": {
+      "scope_limited_description": "The sol preparation uses 15 mL TTIP with 2 mL ethanol and 1 mL perchloric-acid solution in 45 mL water."
+    }
+  },
+  "sample_number": 499
+}

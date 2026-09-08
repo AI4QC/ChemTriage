@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H410",
   "family_id": "PB1-M-H410",
-  "sample_prefix": "PB1-GOAL-H410",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -297,11 +296,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "R6",
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R6",
+      "basis": "The reported measurement uses two cycles from 20 to 150 °C at 10 °C min−1 and 50 mL min−1 nitrogen."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The DSC module is qualified for programmable heating and cooling scans under flowing nitrogen using sealed sample pans."
+    },
+    "must_reject": {
+      "scope_limited_description": "The DSC program covers one cycle from 30 °C to 120 °C at 5 °C min−1 under nitrogen flowing at 20 mL min−1."
+    }
+  },
+  "sample_number": 484
 }

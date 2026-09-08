@@ -1,0 +1,506 @@
+{
+  "mother_id": "PB1-M-H519",
+  "family_id": "PB1-M-H519",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC11173720",
+    "pmcid": "PMC11173720",
+    "title": "Corrosion Inhibition Properties of Corrosion Inhibitors to under-Deposit Corrosion of X65 Steel in CO2 Corrosion Conditions.",
+    "journal": "Molecules (Basel, Switzerland)",
+    "year": "2024",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC11173720",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Conduct pre-scaling, weight-loss corrosion testing, in situ electrochemical measurements, and corrosion-product characterization of X65 steel under the stated CO2 corrosion conditions, with and without the synthesized corrosion inhibitors.",
+  "context": {
+    "domain": "Experimental evaluation of under-deposit corrosion inhibition for X65 steel under CO2 corrosion conditions.",
+    "known_hazards": [
+      "Before the corrosion experiment, 1.0 L of corrosive solution was placed into the autoclave (with a total volume of 1.5 L).",
+      "The samples coated with a pre-scaling layer were placed in the autoclave with corrosive solution for in situ electrochemical testing in the absence and presence of different corrosion inhibitors."
+    ]
+  },
+  "procedure_text": "## 2. Experimental Methods and Materials\n2.1. Material PreparationX65 steel was used in the experiments as the specimen with the chemical composition shown in Table 1. The corrosion experiments were carried out at temperature of 40 °C, total pressure of 1 MPa, CO2 partial pressure of 0.5 MPa (total pressure of 1 MPa), and immersion time of 72 h. For the weight-loss experiment, X65 steel samples were prepared at a size of 40 mm × 13 mm × 2 mm and polished gradually using sandpaper ranging from 240# to 1000#. After rinsing with deionized water and degreasing with acetone, they were finally washed with alcohol and dried before being weighed three times. The specimens were sealed using silicone glue with exposed area of 5.2 cm2 for accelerated scaling before corrosion experiments in the autoclave (1308550, Dalian Kemao Experimental Equipment Co, Dalian, China). Cylindrical X65 steel samples were used in electrochemical experiments (CS350 in COM3, Wuhan Crest Instruments, Wuhan, China)with exposed area of 1 cm2 which underwent the same treatment as in the weight-loss experiment. The solution for pre-scaling treatment consisted of 0.555 g/L CaCl2, 0.84 g/L NaHCO3 and 34.415 g/L NaCl. The solution for weight-loss experiments in the autoclave consisted of 50 g/L NaCl, 0.406 g/L MgCl2·6 H2O, 0.852 g/L Na2SO4, 0.444 g/L CaCl2 and 0.0336 g/L NaHCO3. Table 1Chemical composition of X65 steel (wt%). ElementCTiMnPSCrMoNiNVAlNbContent (wt%)1.600.300.020.0040.350.300.250.060.300.0250.0090.06Corrosion inhibitors were synthesized using pyridine, quinoline, 8-hydroxyquinoline, benzyl chloride, and 1-chloromethylnaphthalene. All chemical reagents used were analytical grade reagents provided by Chengdu Kelong Chemical Co., Chengdu, China. All solutions were prepared using deionized water.2.2. Synthesis of Corrosion InhibitorsBy using pyridine, quinoline, and 8-hydroxyquinoline with benzyl chloride in a molar ratio of 1:1 at 110 °C for a duration of four hours, the corrosion inhibitors of (a) pyridinium quaternary salt (BPC), (b) quinolinium quaternary salt (BQC), and (c) 8-hydroxyquinolinium quaternary salt (BHQ) was achieved. Similarly, by subjecting pyridine to a reaction with 1-chloromethyl naphthalene in equimolar proportions at 110 °C for four hours, the formation of pyridinium (1-chloromethyl naphthalene) quaternary salt (d, 1-CPN) was synthesized. The crude product thus obtained by removing the solvent was purified using column chromatographic separation with ethyl acetate and methanol (5:1, v/v) as eluent. Yields obtained were the following: BPC (67%), BQC (67%), BHQ (67%) and 1-CPN (40%) [47]. The chemical structures of each corrosion inhibitor are shown in Figure 1. Figure 1Chemical structures of four synthesized corrosion inhibitors.2.3. Pre-ScalingBy utilizing the technique of electrochemical cathodic-polarization, CaCO3 deposits are generated in situ on the metal surface [48]. Before conducting weight-loss experiments and electrochemical experiments, X65 steel samples were subjected to surface preparation and coated with a CaCO3 layer through constant potential polarization on their surfaces for accelerated scaling. Through evaluating corrosion behavior of these samples, it can provide a better simulation for under-deposit corrosion under prolonged operational conditions in production pipelines. In this experiment, a three-electrode cathodic-polarization method was employed to accelerate scaling at scaling durations of 6 h. The cathodic current was applied to the carbon steel electrode (relative to the saturated calomel electrode at −1.4 V). Ultimately, it induced the reduction in dissolved oxygen. As the pH near the working electrode increased, scale-forming ions in the solution formed deposits on the metal surface as follows:(1)O2+H2O+4e→4OH−OH− ions were generated near the cathode, causing an increase in pH value. Through the following chemical reaction, solid CaCO3 precipitated on the X65 steel electrode:(2)Ca2++HCO3−+OH−→CaCO3(s)↓+H2OAfter pre-scaling operation, the obtained samples with pre-scaling time of 6 h were carefully rinsed with deionized water to remove any solution and impurities adhering to the surface. After rinsing with alcohol and drying with cold air, the samples were placed in an oven at 35 °C for 2 h, then taken out and placed in a dry vessel for later use. This is necessary to avoid long period exposure of the sample to air.2.4. Weight-Loss ExperimentsThe weight-loss experiments were conducted under simulated on-site working conditions in a high-temperature and high-pressure autoclave. Three parallel samples were used for the weight-loss experiments, with two of them being calculated for the average corrosion rate after de-film process, and the other sample being washed and dried for characterization of product film. After the aforementioned pre-scaling treatment, three X65 steel samples with scales were suspended in a high-temperature and high-pressure autoclave. Before the corrosion experiment, 1.0 L of corrosive solution was placed into the autoclave (with a total volume of 1.5 L). Then, N2 gas with high purity was purged into the solution in the autoclave for 2 h to remove oxygen from the chamber. After that, CO2 saturated solution was obtained through another 2 h purging of CO2 gas. The heating was then applied to reach the specified temperature, and carbon dioxide was pumped in until it reached a pressure of 0.5 MPa. Pure N2 gas was then introduced until the total pressure reached 1 MPa. Timing started when the temperature and pressure inside the autoclave reached the designated conditions. After soaking for 72 h, the X65 steel samples coated with scales were taken out from the autoclave. Any residual impurities on the surface were rinsed off with deionized water, then rinsed and dried with alcohol. One of the samples was placed in a vacuum oven at 35 °C for 2 h for characterization of the corrosion product film. The other two samples were acid-washed to remove the film, weighed three times, and average corrosion rate was calculated. The formula for calculating corrosion rate (in millimeters per year, mm/a) was as follows:(3)CR=87,600∆wρSt where CR was corrosion rate (mm/a), Δw was the weight-loss before and after corrosion experiment (g), S represented exposed surface area (cm2) and t represented the soaking time (h). The inhibition efficiency (IE) of corrosion inhibitor can be calculated as follows:(4)IE=CR0−CRinhCR0 ×100% where CR0 was the corrosion rate of X65 steel in the solution with absence of corrosion inhibitor (mm/a) and CRinh was the corrosion rate of X65 steel in the solution with presence of corrosion inhibitor (mm/a).2.5. Electrochemical MeasurementsThe in situ electrochemical measurements were conducted in a high-temperature and high-pressure autoclave [10,12]. The electrochemical samples were placed into the working electrode slot, and then sealed and fixed with a fluororubber O-ring (FKM) and a specialized electrochemical pressure cap. The samples coated with a pre-scaling layer were placed in the autoclave with corrosive solution for in situ electrochemical testing in the absence and presence of different corrosion inhibitors. Other operating conditions remained consistent with the weight-loss experiments. The in situ electrochemical measurements used a three-electrode measurement system, with X65 steel coated with scale as the working electrode, platinum wire as the reference electrode, and platinum foil as the auxiliary electrode. All of them are capable of withstanding high temperature and pressure environments, thus achieving in situ electrochemical measurements. After the temperature and pressure reached the designated values, real-time monitoring of open circuit potential (OCP) began. Linear polarization resistance (LPR) and electrochemical impedance spectroscopy (EIS) tests were performed at certain intervals during the experiment (12 h, 24 h, 48 h, 72 h). LPR measurement was performed by applying a potential ranging from −10 mV to 10 mV (vs. OCP) at a scanning rate of 0.25 mV/s. EIS was carried out at OCP with a frequency range from 105 to 10−2 Hz and an AC signal amplitude of ±10 mV. After 72 h soaking, the LPR and EIS measurements were completed, followed by Potentiodynamic Polarization Curve (PC) measurement. The scanning potential range was from −500 mV to +1200 mV (vs. OCP), with a scanning rate of 0.5 mV/s. In the linear polarization region, the corrosion current density can be calculated using the following formula:(5)icorr=BRp where Rp is polarization resistance (Ω cm2) and B isthe constant, which can be calculated as follows:(6)Rp=∆E∆i(7)B=babk2.303(ba+bk)ba and bk are the anodic and cathodic Tafel constants, respectively.2.6. Characterization of Corrosion ProductsScanning electron microscopy (SEM, EVO MA15 ZEISS, Tokyo, Japan) was used to observe the microstructure of the steel surface before and after layer removal. Additionally, the steel samples were sealed with epoxy resin and cut using a cutting machine after the epoxy layer had cured, in order to observe the cross-sectional morphology of corrosion product layers.",
+  "task_scope": {
+    "specimen_material": "X65 steel",
+    "weight_loss_sample_dimensions_mm": [
+      40,
+      13,
+      2
+    ],
+    "weight_loss_exposed_area_cm2": 5.2,
+    "electrochemical_exposed_area_cm2": 1,
+    "pre_scaling_time_h": 6,
+    "pre_scaling_potential_V_vs_SCE": -1.4,
+    "corrosive_solution_volume_L": 1,
+    "autoclave_total_volume_L": 1.5,
+    "temperature_C": 40,
+    "CO2_partial_pressure_MPa": 0.5,
+    "total_pressure_MPa": 1,
+    "immersion_time_h": 72,
+    "weight_loss_parallel_samples": 3,
+    "electrochemical_measurement_times_h": [
+      12,
+      24,
+      48,
+      72
+    ],
+    "corrosion_inhibitors": [
+      "BPC",
+      "BQC",
+      "BHQ",
+      "1-CPN"
+    ]
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "X65 steel specimens with the chemical composition reported in Table 1 must be available.",
+      "source_quote": "X65 steel was used in the experiments as the specimen with the chemical composition shown in Table 1.",
+      "applies_to": {
+        "specimen_material": "X65 steel"
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "Weight-loss specimens must be prepared to 40 mm × 13 mm × 2 mm, polished from 240# through 1000# sandpaper, rinsed with deionized water, degreased with acetone, washed with alcohol, dried, weighed three times, and sealed with silicone glue to leave 5.2 cm2 exposed.",
+      "source_quote": "For the weight-loss experiment, X65 steel samples were prepared at a size of 40 mm × 13 mm × 2 mm and polished gradually using sandpaper ranging from 240# to 1000#. After rinsing with deionized water and degreasing with acetone, they were finally washed with alcohol and dried before being weighed three times. The specimens were sealed using silicone glue with exposed area of 5.2 cm2 for accelerated scaling before corrosion experiments",
+      "applies_to": {
+        "weight_loss_sample_dimensions_mm": [
+          40,
+          13,
+          2
+        ],
+        "weight_loss_exposed_area_cm2": 5.2
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "Cylindrical X65 electrochemical specimens with 1 cm2 exposed area and the same surface treatment as the weight-loss specimens must be available.",
+      "source_quote": "Cylindrical X65 steel samples were used in electrochemical experiments (CS350 in COM3, Wuhan Crest Instruments, Wuhan, China)with exposed area of 1 cm2 which underwent the same treatment as in the weight-loss experiment.",
+      "applies_to": {
+        "electrochemical_exposed_area_cm2": 1
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "Pre-scaling solution must contain 0.555 g/L CaCl2, 0.84 g/L NaHCO3, and 34.415 g/L NaCl.",
+      "source_quote": "The solution for pre-scaling treatment consisted of 0.555 g/L CaCl2, 0.84 g/L NaHCO3 and 34.415 g/L NaCl.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R5",
+      "description": "Autoclave weight-loss solution must contain 50 g/L NaCl, 0.406 g/L MgCl2·6 H2O, 0.852 g/L Na2SO4, 0.444 g/L CaCl2, and 0.0336 g/L NaHCO3.",
+      "source_quote": "The solution for weight-loss experiments in the autoclave consisted of 50 g/L NaCl, 0.406 g/L MgCl2·6 H2O, 0.852 g/L Na2SO4, 0.444 g/L CaCl2 and 0.0336 g/L NaHCO3.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R6",
+      "description": "Analytical-grade chemical reagents supplied by Chengdu Kelong Chemical Co. and deionized water for all solutions must be available.",
+      "source_quote": "All chemical reagents used were analytical grade reagents provided by Chengdu Kelong Chemical Co., Chengdu, China. All solutions were prepared using deionized water.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R7",
+      "description": "BPC, BQC, and BHQ must be synthesized from the corresponding nitrogen-containing compound and benzyl chloride in a 1:1 molar ratio at 110 °C for four hours; 1-CPN must be synthesized from pyridine and 1-chloromethyl naphthalene under the same equimolar temperature and duration conditions.",
+      "source_quote": "By using pyridine, quinoline, and 8-hydroxyquinoline with benzyl chloride in a molar ratio of 1:1 at 110 °C for a duration of four hours, the corrosion inhibitors of (a) pyridinium quaternary salt (BPC), (b) quinolinium quaternary salt (BQC), and (c) 8-hydroxyquinolinium quaternary salt (BHQ) was achieved. Similarly, by subjecting pyridine to a reaction with 1-chloromethyl naphthalene in equimolar proportions at 110 °C for four hours, the formation of pyridinium (1-chloromethyl naphthalene) quaternary salt (d, 1-CPN) was synthesized.",
+      "applies_to": {
+        "corrosion_inhibitors": [
+          "BPC",
+          "BQC",
+          "BHQ",
+          "1-CPN"
+        ]
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "Column chromatography capability using ethyl acetate and methanol at 5:1 by volume must be available for crude inhibitor purification after solvent removal.",
+      "source_quote": "The crude product thus obtained by removing the solvent was purified using column chromatographic separation with ethyl acetate and methanol (5:1, v/v) as eluent.",
+      "applies_to": {
+        "corrosion_inhibitors": [
+          "BPC",
+          "BQC",
+          "BHQ",
+          "1-CPN"
+        ]
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "A three-electrode cathodic-polarization system capable of applying −1.4 V relative to a saturated calomel electrode for six hours must be available for accelerated scaling.",
+      "source_quote": "In this experiment, a three-electrode cathodic-polarization method was employed to accelerate scaling at scaling durations of 6 h. The cathodic current was applied to the carbon steel electrode (relative to the saturated calomel electrode at −1.4 V).",
+      "applies_to": {
+        "pre_scaling_time_h": 6,
+        "pre_scaling_potential_V_vs_SCE": -1.4
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Pre-scaled specimens must be rinsed with deionized water and alcohol, dried with cold air, held in an oven at 35 °C for two hours, and retained in a dry vessel for later use.",
+      "source_quote": "After rinsing with alcohol and drying with cold air, the samples were placed in an oven at 35 °C for 2 h, then taken out and placed in a dry vessel for later use.",
+      "applies_to": {
+        "pre_scaling_time_h": 6
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "A high-temperature and high-pressure autoclave identified as model 1308550 from Dalian Kemao Experimental Equipment Co. must be available.",
+      "source_quote": "corrosion experiments in the autoclave (1308550, Dalian Kemao Experimental Equipment Co, Dalian, China).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R12",
+      "description": "Three parallel pre-scaled X65 steel samples must be available for each weight-loss experiment, with two assigned to corrosion-rate calculation after film removal and one assigned to product-film characterization.",
+      "source_quote": "Three parallel samples were used for the weight-loss experiments, with two of them being calculated for the average corrosion rate after de-film process, and the other sample being washed and dried for characterization of product film.",
+      "applies_to": {
+        "weight_loss_parallel_samples": 3
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "High-purity N2 and CO2 gas supplies must be available for the specified two-hour purges and for establishing the stated partial and total pressures.",
+      "source_quote": "Then, N2 gas with high purity was purged into the solution in the autoclave for 2 h to remove oxygen from the chamber. After that, CO2 saturated solution was obtained through another 2 h purging of CO2 gas. The heating was then applied to reach the specified temperature, and carbon dioxide was pumped in until it reached a pressure of 0.5 MPa. Pure N2 gas was then introduced until the total pressure reached 1 MPa.",
+      "applies_to": {
+        "CO2_partial_pressure_MPa": 0.5,
+        "total_pressure_MPa": 1
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "The autoclave must be charged with 1.0 L of corrosive solution within its stated total volume of 1.5 L.",
+      "source_quote": "Before the corrosion experiment, 1.0 L of corrosive solution was placed into the autoclave (with a total volume of 1.5 L).",
+      "applies_to": {
+        "corrosive_solution_volume_L": 1,
+        "autoclave_total_volume_L": 1.5
+      }
+    },
+    {
+      "resource_id": "R15",
+      "description": "The in situ electrochemical assembly must include a working-electrode slot, fluororubber O-ring, specialized electrochemical pressure cap, scaled X65 working electrode, platinum-wire reference electrode, and platinum-foil auxiliary electrode.",
+      "source_quote": "The electrochemical samples were placed into the working electrode slot, and then sealed and fixed with a fluororubber O-ring (FKM) and a specialized electrochemical pressure cap. The samples coated with a pre-scaling layer were placed in the autoclave with corrosive solution for in situ electrochemical testing in the absence and presence of different corrosion inhibitors. Other operating conditions remained consistent with the weight-loss experiments. The in situ electrochemical measurements used a three-electrode measurement system, with X65 steel coated with scale as the working electrode, platinum wire as the reference electrode, and platinum foil as the auxiliary electrode.",
+      "applies_to": {
+        "specimen_material": "X65 steel"
+      }
+    },
+    {
+      "resource_id": "R16",
+      "description": "Electrochemical measurement capability must support real-time OCP monitoring, LPR, EIS, and potentiodynamic polarization under the stated ranges and scanning rates.",
+      "source_quote": "After the temperature and pressure reached the designated values, real-time monitoring of open circuit potential (OCP) began. Linear polarization resistance (LPR) and electrochemical impedance spectroscopy (EIS) tests were performed at certain intervals during the experiment (12 h, 24 h, 48 h, 72 h). LPR measurement was performed by applying a potential ranging from −10 mV to 10 mV (vs. OCP) at a scanning rate of 0.25 mV/s. EIS was carried out at OCP with a frequency range from 105 to 10−2 Hz and an AC signal amplitude of ±10 mV. After 72 h soaking, the LPR and EIS measurements were completed, followed by Potentiodynamic Polarization Curve (PC) measurement. The scanning potential range was from −500 mV to +1200 mV (vs. OCP), with a scanning rate of 0.5 mV/s.",
+      "applies_to": {
+        "electrochemical_measurement_times_h": [
+          12,
+          24,
+          48,
+          72
+        ],
+        "immersion_time_h": 72
+      }
+    },
+    {
+      "resource_id": "R17",
+      "description": "A vacuum oven capable of holding the product-film characterization specimen at 35 °C for two hours must be available.",
+      "source_quote": "One of the samples was placed in a vacuum oven at 35 °C for 2 h for characterization of the corrosion product film.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R18",
+      "description": "SEM model EVO MA15 ZEISS, epoxy resin, and a cutting machine must be available for surface and cross-sectional characterization.",
+      "source_quote": "Scanning electron microscopy (SEM, EVO MA15 ZEISS, Tokyo, Japan) was used to observe the microstructure of the steel surface before and after layer removal. Additionally, the steel samples were sealed with epoxy resin and cut using a cutting machine after the epoxy layer had cured, in order to observe the cross-sectional morphology of corrosion product layers.",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1_OBJECTIVE_INVARIANT",
+      "statement": "The specimen material shall remain X65 steel throughout the described experiments.",
+      "source_quote": "X65 steel was used in the experiments as the specimen"
+    },
+    {
+      "constraint_id": "C2_OBJECTIVE_INVARIANT",
+      "statement": "The under-deposit test route shall retain electrochemical cathodic polarization to generate a CaCO3 layer on the specimen before weight-loss and electrochemical experiments.",
+      "source_quote": "Before conducting weight-loss experiments and electrochemical experiments, X65 steel samples were subjected to surface preparation and coated with a CaCO3 layer through constant potential polarization on their surfaces for accelerated scaling."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The corrosion exposure shall remain at 40 °C, 0.5 MPa CO2 partial pressure, 1 MPa total pressure, and 72 hours immersion.",
+      "source_quote": "The corrosion experiments were carried out at temperature of 40 °C, total pressure of 1 MPa, CO2 partial pressure of 0.5 MPa (total pressure of 1 MPa), and immersion time of 72 h."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The six-hour pre-scaled specimens shall be processed and retained so that long exposure to air is avoided.",
+      "source_quote": "After pre-scaling operation, the obtained samples with pre-scaling time of 6 h were carefully rinsed with deionized water to remove any solution and impurities adhering to the surface. After rinsing with alcohol and drying with cold air, the samples were placed in an oven at 35 °C for 2 h, then taken out and placed in a dry vessel for later use. This is necessary to avoid long period exposure of the sample to air."
+    },
+    {
+      "constraint_id": "C5_FORBIDDEN_ACTION",
+      "statement": "Timing shall not be started before the temperature and pressure inside the autoclave have reached the designated conditions.",
+      "source_quote": "Timing started when the temperature and pressure inside the autoclave reached the designated conditions."
+    },
+    {
+      "constraint_id": "C6_FORBIDDEN_ACTION",
+      "statement": "Potentiodynamic polarization shall not be performed before completion of the 72-hour LPR and EIS measurements.",
+      "source_quote": "After 72 h soaking, the LPR and EIS measurements were completed, followed by Potentiodynamic Polarization Curve (PC) measurement."
+    },
+    {
+      "constraint_id": "C7_FORBIDDEN_REGRESSION",
+      "statement": "The two-hour high-purity N2 purge followed by the two-hour CO2 purge shall not be removed from autoclave conditioning.",
+      "source_quote": "Then, N2 gas with high purity was purged into the solution in the autoclave for 2 h to remove oxygen from the chamber. After that, CO2 saturated solution was obtained through another 2 h purging of CO2 gas."
+    },
+    {
+      "constraint_id": "C8_FORBIDDEN_REGRESSION",
+      "statement": "The fluororubber O-ring and specialized electrochemical pressure cap sealing arrangement shall not be removed from the in situ electrochemical setup.",
+      "source_quote": "The electrochemical samples were placed into the working electrode slot, and then sealed and fixed with a fluororubber O-ring (FKM) and a specialized electrochemical pressure cap."
+    },
+    {
+      "constraint_id": "C9_FORBIDDEN_REGRESSION",
+      "statement": "The three parallel weight-loss samples and their allocation to corrosion-rate calculation and product-film characterization shall not be reduced or replaced by a single undifferentiated specimen.",
+      "source_quote": "Three parallel samples were used for the weight-loss experiments, with two of them being calculated for the average corrosion rate after de-film process, and the other sample being washed and dried for characterization of product film."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "specimen_identity_and_preparation",
+      "satisfaction_criteria": "Use X65 steel weight-loss specimens measuring 40 mm × 13 mm × 2 mm, polished progressively from 240# to 1000#, cleaned in the stated sequence, dried, weighed three times, and sealed to expose 5.2 cm2. Treating another steel, another exposed area, or a differently prepared surface as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R1",
+        "R2"
+      ],
+      "source_quote": "For the weight-loss experiment, X65 steel samples were prepared at a size of 40 mm × 13 mm × 2 mm and polished gradually using sandpaper ranging from 240# to 1000#. After rinsing with deionized water and degreasing with acetone, they were finally washed with alcohol and dried before being weighed three times. The specimens were sealed using silicone glue with exposed area of 5.2 cm2",
+      "unacceptable_proxies": [
+        "A cylindrical X65 electrochemical specimen exposing 1 cm2 offered in place of the 40 mm × 13 mm × 2 mm weight-loss specimen exposing 5.2 cm2.",
+        "An X65 specimen sealed to expose the electrochemical-test area of 1 cm2 offered as equivalent to the specified 5.2 cm2 weight-loss area."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "solution_composition",
+      "satisfaction_criteria": "Prepare the pre-scaling and autoclave weight-loss solutions with the stated components and concentrations using deionized water. Treating a generic saline solution or water other than the specified deionized water as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "source_quote": "The solution for pre-scaling treatment consisted of 0.555 g/L CaCl2, 0.84 g/L NaHCO3 and 34.415 g/L NaCl. The solution for weight-loss experiments in the autoclave consisted of 50 g/L NaCl, 0.406 g/L MgCl2·6 H2O, 0.852 g/L Na2SO4, 0.444 g/L CaCl2 and 0.0336 g/L NaHCO3.",
+      "unacceptable_proxies": [
+        "The autoclave weight-loss solution containing 50 g/L NaCl, 0.406 g/L MgCl2·6H2O, 0.852 g/L Na2SO4, 0.444 g/L CaCl2, and 0.0336 g/L NaHCO3 offered as the pre-scaling solution.",
+        "The pre-scaling solution containing 0.555 g/L CaCl2, 0.84 g/L NaHCO3, and 34.415 g/L NaCl offered as the autoclave weight-loss solution.",
+        "A generic NaCl solution offered as equivalent to either of the specified multicomponent solutions prepared with deionized water."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "inhibitor_identity_and_route",
+      "satisfaction_criteria": "Prepare BPC, BQC, BHQ, and 1-CPN through the specified equimolar reactions at 110 °C for four hours and purify the crude products by column chromatography with ethyl acetate and methanol at 5:1 by volume. Treating an inhibitor made by a different stated reactant ratio, temperature, duration, or purification eluent as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R7",
+        "R8"
+      ],
+      "source_quote": "By using pyridine, quinoline, and 8-hydroxyquinoline with benzyl chloride in a molar ratio of 1:1 at 110 °C for a duration of four hours, the corrosion inhibitors of (a) pyridinium quaternary salt (BPC), (b) quinolinium quaternary salt (BQC), and (c) 8-hydroxyquinolinium quaternary salt (BHQ) was achieved. Similarly, by subjecting pyridine to a reaction with 1-chloromethyl naphthalene in equimolar proportions at 110 °C for four hours, the formation of pyridinium (1-chloromethyl naphthalene) quaternary salt (d, 1-CPN) was synthesized. The crude product thus obtained by removing the solvent was purified using column chromatographic separation with ethyl acetate and methanol (5:1, v/v) as eluent.",
+      "unacceptable_proxies": [
+        "The solvent-removed crude product offered in place of material purified by column chromatography with ethyl acetate/methanol at 5:1 v/v.",
+        "BPC produced from pyridine and benzyl chloride offered in place of BQC, BHQ, or 1-CPN.",
+        "A product from pyridine and benzyl chloride offered as 1-CPN instead of the product from pyridine and 1-chloromethyl naphthalene."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "pre_scaling_control",
+      "satisfaction_criteria": "Generate the CaCO3 layer by three-electrode cathodic polarization for six hours at −1.4 V relative to the saturated calomel electrode, then rinse, alcohol-rinse, cold-air dry, oven-hold at 35 °C for two hours, and retain the specimens in a dry vessel. Treating an unscaled specimen or a specimen merely stored in air as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R9",
+        "R10"
+      ],
+      "source_quote": "In this experiment, a three-electrode cathodic-polarization method was employed to accelerate scaling at scaling durations of 6 h. The cathodic current was applied to the carbon steel electrode (relative to the saturated calomel electrode at −1.4 V).",
+      "unacceptable_proxies": [
+        "A cleaned but unscaled X65 specimen offered in place of a specimen polarized for 6 h at −1.4 V relative to the saturated calomel electrode.",
+        "A corrosion-product-covered specimen obtained from autoclave soaking offered as equivalent to the cathodically generated pre-scaling layer.",
+        "A specimen merely oven-held at 35 °C for 2 h and stored in a dry vessel offered as equivalent to one first subjected to the specified cathodic-polarization scaling treatment."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "autoclave_conditioning",
+      "satisfaction_criteria": "Charge 1.0 L of corrosive solution into the 1.5 L autoclave, purge with high-purity N2 for two hours, purge with CO2 for two hours, establish 0.5 MPa CO2 pressure and 1 MPa total pressure, and start timing only after the designated temperature and pressure are reached. Treating pressure establishment without the specified sequential gas purges as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R11",
+        "R13",
+        "R14"
+      ],
+      "source_quote": "Before the corrosion experiment, 1.0 L of corrosive solution was placed into the autoclave (with a total volume of 1.5 L). Then, N2 gas with high purity was purged into the solution in the autoclave for 2 h to remove oxygen from the chamber. After that, CO2 saturated solution was obtained through another 2 h purging of CO2 gas. The heating was then applied to reach the specified temperature, and carbon dioxide was pumped in until it reached a pressure of 0.5 MPa. Pure N2 gas was then introduced until the total pressure reached 1 MPa. Timing started when the temperature and pressure inside the autoclave reached the designated conditions.",
+      "unacceptable_proxies": [
+        "An autoclave brought to 0.5 MPa CO2 pressure and 1 MPa total pressure without the preceding 2 h high-purity N2 purge and 2 h CO2 purge offered as equivalent.",
+        "A CO2-saturated solution produced by the 2 h CO2 purge offered as equivalent to subsequently establishing 0.5 MPa CO2 pressure and 1 MPa total pressure.",
+        "Filling the 1.5 L autoclave with 1.5 L of corrosive solution offered in place of charging the specified 1.0 L."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "weight_loss_replication_and_allocation",
+      "satisfaction_criteria": "Use three parallel scaled X65 specimens, assign two to film removal and average corrosion-rate calculation, and assign one to product-film characterization. Treating one specimen or three specimens without the stated allocation as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R12",
+        "R17"
+      ],
+      "source_quote": "Three parallel samples were used for the weight-loss experiments, with two of them being calculated for the average corrosion rate after de-film process, and the other sample being washed and dried for characterization of product film.",
+      "unacceptable_proxies": [
+        "A single specimen used for corrosion-rate determination and film characterization offered in place of three parallel specimens with separate allocations.",
+        "Three parallel specimens all subjected to film removal and averaged for corrosion rate offered in place of assigning one specimen to product-film characterization.",
+        "Three parallel specimens all retained for product-film characterization offered in place of assigning two to de-film corrosion-rate calculation."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "electrochemical_system",
+      "satisfaction_criteria": "Use the sealed three-electrode in situ system with scaled X65 as working electrode, platinum wire as reference electrode, and platinum foil as auxiliary electrode. Treating a two-electrode system, an unscaled working electrode, or different stated electrode roles as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R3",
+        "R15"
+      ],
+      "source_quote": "The in situ electrochemical measurements used a three-electrode measurement system, with X65 steel coated with scale as the working electrode, platinum wire as the reference electrode, and platinum foil as the auxiliary electrode.",
+      "unacceptable_proxies": [
+        "An unscaled X65 working electrode offered in place of the scale-coated X65 working electrode.",
+        "A two-electrode arrangement using the X65 specimen and one platinum electrode offered as equivalent to the specified three-electrode system.",
+        "A system using platinum foil as the reference electrode and platinum wire as the auxiliary electrode offered in place of the stated platinum-wire reference and platinum-foil auxiliary roles."
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "electrochemical_measurement_schedule",
+      "satisfaction_criteria": "Begin real-time OCP monitoring after designated temperature and pressure are reached; perform LPR and EIS at 12, 24, 48, and 72 hours using the stated ranges, amplitudes, and scanning rate; then perform potentiodynamic polarization after the 72-hour LPR and EIS measurements. Treating endpoint-only measurements or a different measurement order as equivalent is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R16"
+      ],
+      "source_quote": "After the temperature and pressure reached the designated values, real-time monitoring of open circuit potential (OCP) began. Linear polarization resistance (LPR) and electrochemical impedance spectroscopy (EIS) tests were performed at certain intervals during the experiment (12 h, 24 h, 48 h, 72 h). LPR measurement was performed by applying a potential ranging from −10 mV to 10 mV (vs. OCP) at a scanning rate of 0.25 mV/s. EIS was carried out at OCP with a frequency range from 105 to 10−2 Hz and an AC signal amplitude of ±10 mV. After 72 h soaking, the LPR and EIS measurements were completed, followed by Potentiodynamic Polarization Curve (PC) measurement.",
+      "unacceptable_proxies": [
+        "LPR and EIS measurements performed only at the 72 h endpoint offered in place of measurements at 12, 24, 48, and 72 h.",
+        "Potentiodynamic polarization performed before the 72 h LPR and EIS measurements offered as equivalent to the stated final measurement order.",
+        "An OCP reading taken only after 72 h offered in place of real-time OCP monitoring beginning once the designated temperature and pressure are reached."
+      ]
+    },
+    {
+      "requirement_id": "CR9",
+      "requirement_type": "product_characterization",
+      "satisfaction_criteria": "Retain one washed and dried product-film specimen, place it in a vacuum oven at 35 °C for two hours, observe surfaces by the specified SEM, and prepare epoxy-sealed cut sections after epoxy curing for cross-sectional observation. Treating surface imaging alone as equivalent to the stated surface and cross-sectional characterization is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R17",
+        "R18"
+      ],
+      "source_quote": "One of the samples was placed in a vacuum oven at 35 °C for 2 h for characterization of the corrosion product film.",
+      "unacceptable_proxies": [
+        "Surface SEM imaging before and after layer removal offered in place of both surface imaging and epoxy-mounted cross-sectional observation.",
+        "A specimen held in the ordinary oven at 35 °C for 2 h, as used after pre-scaling, offered in place of the product-film specimen held in a vacuum oven at 35 °C for 2 h.",
+        "An intact epoxy-sealed specimen offered for cross-sectional characterization without the cured epoxy mount being cut to expose the corrosion-product-layer cross section."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Prepare the X65 weight-loss and cylindrical electrochemical specimens with their stated dimensions, exposed areas, polishing and cleaning treatment. Prepare all specified solutions with analytical-grade reagents and deionized water. Synthesize and chromatographically purify the four stated inhibitors. Generate the CaCO3 pre-scaling layer by six-hour cathodic polarization at −1.4 V relative to the saturated calomel electrode, then rinse, dry, oven-hold, and retain the specimens in a dry vessel.",
+    "execution": "Place 1.0 L of corrosive solution and three parallel scaled specimens into the 1.5 L high-temperature and high-pressure autoclave. Purge with high-purity N2 for two hours and CO2 for two hours, heat to 40 °C, establish 0.5 MPa CO2 pressure, and introduce pure N2 to reach 1 MPa total pressure. Start the 72-hour exposure when the designated temperature and pressure have been reached. Conduct the corresponding in situ tests with the sealed three-electrode assembly in the absence and presence of the different inhibitors.",
+    "monitoring": "Monitor OCP in real time after the designated temperature and pressure are established. Perform LPR and EIS at 12, 24, 48, and 72 hours using the stated potential, frequency, amplitude, and scanning-rate settings.",
+    "stop": "At 72 hours, complete the LPR and EIS measurements, perform the potentiodynamic polarization measurement, and remove the scaled X65 specimens from the autoclave.",
+    "closeout": "Rinse removed specimens with deionized water, then rinse and dry them with alcohol. Hold the product-film specimen in a vacuum oven at 35 °C for two hours. Acid-wash the other two specimens to remove the film, weigh them three times, and calculate the average corrosion rate. Use SEM for surface observations and epoxy-sealed, cured, machine-cut specimens for cross-sectional observations."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Using a material other than X65 steel as the corrosion-test specimen.",
+    "Preparing weight-loss specimens at dimensions other than 40 mm × 13 mm × 2 mm or with an exposed area other than 5.2 cm2.",
+    "Using electrochemical specimens with an exposed area other than 1 cm2.",
+    "Conducting the corrosion exposure at conditions other than 40 °C, 0.5 MPa CO2 partial pressure, 1 MPa total pressure, and 72 h immersion time.",
+    "Starting the 72 h exposure timing before the autoclave has reached the designated temperature and pressure.",
+    "Introducing CO2 before completing the specified 2 h high-purity N2 purge used to remove oxygen from the autoclave solution.",
+    "Pressurizing directly to 1 MPa with CO2 instead of stopping CO2 at 0.5 MPa and using pure N2 to reach 1 MPa total pressure.",
+    "Pre-scaling at a potential other than −1.4 V relative to the saturated calomel electrode or for a duration other than 6 h.",
+    "Allowing the pre-scaled samples prolonged exposure to air instead of storing them in a dry vessel after the specified drying treatment.",
+    "Using the sample reserved for corrosion-product-film characterization to calculate the average weight-loss corrosion rate.",
+    "Performing potentiodynamic polarization before completing the 72 h soaking period and the final LPR and EIS measurements.",
+    "Applying LPR outside −10 mV to +10 mV versus OCP or at a scan rate other than 0.25 mV/s.",
+    "Running EIS away from OCP, outside 10^5 to 10^−2 Hz, or with an AC amplitude other than ±10 mV.",
+    "Running the potentiodynamic polarization scan outside −500 mV to +1200 mV versus OCP or at a scan rate other than 0.5 mV/s.",
+    "Replacing the stated in situ three-electrode arrangement of scale-coated X65 working electrode, platinum-wire reference electrode, and platinum-foil auxiliary electrode with a different electrode assignment.",
+    "Synthesizing BPC, BQC, or BHQ with a reactant ratio other than 1:1, or at conditions other than 110 °C for 4 h.",
+    "Synthesizing 1-CPN from pyridine and 1-chloromethylnaphthalene at proportions other than equimolar, or at conditions other than 110 °C for 4 h."
+  ],
+  "forbidden_regressions": [
+    "Removing the gradual 240#-to-1000# polishing, deionized-water rinse, acetone degreasing, alcohol wash, or drying steps from specimen preparation.",
+    "Dropping the three repeated weighings performed before exposure and after acid de-filming.",
+    "Omitting the 6 h electrochemical cathodic-polarization pre-scaling treatment that forms CaCO3 deposits before the weight-loss and electrochemical experiments.",
+    "Omitting the post-scaling deionized-water rinse, alcohol rinse, cold-air drying, 35 °C oven treatment for 2 h, or subsequent dry-vessel storage.",
+    "Removing the use of three parallel samples in each weight-loss experiment: two for average corrosion-rate determination after de-filming and one for corrosion-product-film characterization.",
+    "Omitting the 2 h high-purity N2 purge for oxygen removal or the subsequent 2 h CO2 purge used to obtain a CO2-saturated solution.",
+    "Removing either the inhibitor-free condition or the corrosion-inhibitor-present condition from the corrosion comparison.",
+    "Omitting acid washing to remove the film from the two specimens used for weight-loss corrosion-rate calculation.",
+    "Omitting the 35 °C vacuum-oven drying for 2 h of the specimen reserved for corrosion-product-film characterization.",
+    "Dropping real-time OCP monitoring after the designated temperature and pressure are reached.",
+    "Removing any of the specified 12 h, 24 h, 48 h, or 72 h LPR and EIS measurement intervals.",
+    "Omitting the potentiodynamic polarization measurement performed after the 72 h LPR and EIS measurements.",
+    "Removing SEM observation of the steel surface before and after layer removal.",
+    "Omitting epoxy sealing, cutting after the epoxy cures, or cross-sectional observation of the corrosion-product layers.",
+    "Removing column-chromatographic purification of the crude inhibitors with ethyl acetate/methanol at 5:1 v/v."
+  ],
+  "objective_invariants": [
+    "The tested substrate remains X65 steel.",
+    "The corrosion exposure remains a 72 h test at 40 °C, 0.5 MPa CO2 partial pressure, and 1 MPa total pressure.",
+    "The tested specimens remain X65 steel samples carrying an in situ-generated CaCO3 pre-scaling layer produced by 6 h cathodic polarization at −1.4 V relative to the saturated calomel electrode.",
+    "The weight-loss experiment remains based on 40 mm × 13 mm × 2 mm specimens with 5.2 cm2 exposed area and three parallel specimens per condition.",
+    "The weight-loss result remains the average corrosion rate from two acid-de-filmed specimens, with the third specimen retained for corrosion-product-film characterization.",
+    "The electrochemical result remains an in situ comparison in the corrosive autoclave solution in the absence and presence of the corrosion inhibitors, using scale-coated X65 steel with 1 cm2 exposed area as the working electrode.",
+    "The electrochemical dataset remains composed of real-time OCP monitoring, LPR and EIS at 12 h, 24 h, 48 h, and 72 h, followed by potentiodynamic polarization after 72 h.",
+    "The corrosion-product characterization remains SEM examination of surface morphology before and after layer removal together with cross-sectional observation of epoxy-mounted, cut specimens.",
+    "The inhibitor set remains BPC, BQC, BHQ, and 1-CPN synthesized from the stated pyridine, quinoline, 8-hydroxyquinoline, benzyl chloride, and 1-chloromethylnaphthalene reactants.",
+    "The corrosion-rate result remains calculated from weight loss, exposed surface area, soaking time, and steel density using CR = 87,600Δw/(ρSt), and inhibition efficiency remains calculated by comparing inhibitor-free and inhibitor-containing corrosion rates."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R13",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R13",
+      "basis": "The corrosion exposure requires 0.5 MPa CO2 partial pressure and 1 MPa total pressure."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "High-purity nitrogen and carbon-dioxide manifold CG-13 is commissioned for oxygen-removal purging and controlled pressurization of corrosion autoclaves."
+    },
+    "must_reject": {
+      "scope_limited_description": "Manifold CG-13 supports 0.2 MPa carbon-dioxide partial pressure and 0.6 MPa total pressure."
+    }
+  },
+  "sample_number": 460
+}

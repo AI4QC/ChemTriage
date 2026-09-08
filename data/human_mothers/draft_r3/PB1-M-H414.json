@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H414",
   "family_id": "PB1-M-H414",
-  "sample_prefix": "PB1-GOAL-H414",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -28,7 +27,7 @@
   "task_scope": {
     "compound_1": "(Cp*2Y)2(μ-tan), 1",
     "compound_1_scale": {
-      "tan_mg": 11.0,
+      "tan_mg": 11,
       "tan_mmol": 0.0833,
       "KC8_mg": 22.5,
       "KC8_mmol": 0.1665,
@@ -41,7 +40,7 @@
     "compound_2_scale": {
       "compound_1_mg": 22.2,
       "compound_1_mmol": 0.0261,
-      "(Thian•)[BArF20]_mg": 28.0,
+      "(Thian•)[BArF20]_mg": 28,
       "(Thian•)[BArF20]_mmol": 0.0313,
       "crude_product_mg": 32.7,
       "crude_yield_percent": 82,
@@ -235,7 +234,7 @@
       "resource_fact_ids": [
         "R1"
       ],
-      "source_quote": "House nitrogen was purified using an MBraun HP-500-MO-OX gas purifier. All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O",
+      "source_quote": "All manipulations were performed in an argon-filled MBRAUN glovebox with an atmosphere of <0.1 ppm of O2 and <0.1 ppm of H2O",
       "unacceptable_proxies": [
         "House nitrogen purified using the MBraun HP-500-MO-OX gas purifier offered in place of the specified argon atmosphere.",
         "An argon-filled glovebox record without measurements establishing <0.1 ppm O2 and <0.1 ppm H2O."
@@ -413,13 +412,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "R1",
   "review_status": {
-    "quote_problems": [
-      "critical_requirements/CR1: 引文不在原文里 — house nitrogen was purified using an mbraun hp-500-mo-ox gas purifier."
-    ],
+    "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R1",
+      "basis": "The source specifies less than 0.1 ppm O2 and H2O for all manipulations."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The MBRAUN argon glovebox qualification covers air- and moisture-sensitive rare-earth synthesis with continuous oxygen and moisture monitoring."
+    },
+    "must_reject": {
+      "scope_limited_description": "The MBRAUN glovebox qualification permits oxygen and water levels up to 2 ppm during synthesis service."
+    }
+  },
+  "sample_number": 421
 }

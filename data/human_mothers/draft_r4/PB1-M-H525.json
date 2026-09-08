@@ -1,0 +1,526 @@
+{
+  "mother_id": "PB1-M-H525",
+  "family_id": "PB1-M-H525",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC12030753",
+    "pmcid": "PMC12030753",
+    "title": "Thermal Insulation Foam of Polystyrene/Expanded Graphite Composite with Reduced Radiation and Conduction.",
+    "journal": "Polymers",
+    "year": "2025",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC12030753",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Prepare surface-modified expanded graphite, compound polystyrene/expanded-graphite composites, foam neat polystyrene and composite specimens with a physical co-blowing agent, and characterize their thermal conductivity, microstructure, density, expanded-graphite dispersion, and infrared properties.",
+  "context": {
+    "domain": "Polystyrene/expanded-graphite composite preparation, physical foaming, and materials characterization.",
+    "known_hazards": [
+      "The surface-modified EG was placed in Petri dishes and then dried under ambient conditions for 2 days (in a fume hood)."
+    ]
+  },
+  "procedure_text": "## 2. Materials and Methods\n2.1. MaterialsPolystyrene (PS Styrolution® GPPS 3100—BASF, 1.04 g·cm−3 density), with a melt flow index (MFI) of 10 g/10 min (@ 200 °C) and a thermal conductivity of 180 mW·m−1·K−1, was received from the supplier. Grade H-5 expanded graphite (EG) with an average platelet diameter of 5 μm was supplied by XG-Science, East Lansing, MI, USA. N-methyl pyrrolidone (NMP) (>99.8%) C5H9NO was supplied by Sigma Aldrich, Darmstadt, Germany. A commercial solvent Chromasolv Plus® was supplied from Honeywell, Michigan, USA. The polyol (diols) Acclaim 8200 (Mw~8000 g·mol−1, based on polypropylene oxide) was purchased from Covestro, Leverkusen, Germany. Trans-1-Chloro-3,3,3-trifluoropropene (Solstice® 1233zd(E), denoted as S-propene gas), with a boiling point of 19 °C, a liquid density of 1.27 g·cm−3, and a vapor thermal conductivity of 10.2 mW·m−1·K−1 at 20 °C, was supplied from Honeywell, NC, USA. Carbon dioxide with a purity of 99.8% was purchased from Linde Gas Canada, ON, Canada.2.2. Preparation of PS/EG CompositesEG treatment: 4.0 g of EG was added to 200 mL of ethanol and magnetically stirred. The 2.0 g polyol (Acclaim® 8200 diols), used as a surface treatment agent, was added into the black suspension of EG/ethanol; this was followed by an ultra-sonication process for 5 h at 40 °C. The surface-modified EG was placed in Petri dishes and then dried under ambient conditions for 2 days (in a fume hood). Before compounding, the surface-modified EG was placed in a vacuum oven for 3 days to remove the solvent residue. PS/EG composites: Various EG contents composites were then prepared, containing 0.1 to 2.0 wt% of modified EG, by compounding the modified EG with neat PS using a DSM twin-screw compounder (Xplore MC15 15 mL) at 200 °C and 100 rpm for 5 min.2.3. Foaming ProcessThe neat PS and PS/EG composite rod samples, 5 mm in diameter and 30 mm in length, were placed into a high-pressure autoclave for saturation with the physical co-blowing agent CO2–pentane or CO2–S-propene. A volume of 30 mL of liquid pentane (boiling point of 36.1 °C) or liquid S-propene (boiling point of 19 °C) was poured into the autoclave (163.0 mL chamber volume). CO2 was then pumped into the chamber until a pressure of 5.9–13.8 MPa was achieved, and the samples were soaked for 4 days at 70 °C. Foaming was induced by a rapid depressurization. Then, the foamed samples were quickly placed into 100 °C boiling water for 2.5 min for further expansion.2.4. Thermal Conductivity MeasurementA transient plane source (TPS) Hot Disk Thermal Constants Analyser (Therm Test Inc., TPS 2500, Hanwell, NB, Canada) was used to measure the total thermal conductivity (λtotal) of the solid bulk samples as well as foam samples. Hot Disk Thermal Analysis software version 7.3 records temperature increases in the surrounding sample and then determines the radiative thermal conductivity. In this study, the sample used for thermal conductivity measurement was about 15 mm in diameter. The measurement was performed three times for each sample at different positions, and the experimental deviation was less than 5% [37,38].2.5. Scanning Electron Microscopy CharacterizationScanning Electron Microscopy (SEM) was used to observe the microstructure of the foam composites and the neat foams. The samples were fractured in liquid nitrogen and then coated with gold for 180 s before SEM (JEOL JSM-606, JEOL Inc., Tokyo, Japan) observations. Image-J processing software version 1.50 was used to calculate the cell density (Nf). The samples’ bulk densities before and after foaming were measured using the water displacement method based on ASTM D792–00 [39]. The cell density was then calculated by the following equation [40]:(1)Nf=ρsρfnA1.5 where n is the number of cells in the total area, A. The ρf and ρs are the densities of the foam and the unfoamed bulk, respectively.2.6. Transmission Electron Microscopy CharacterizationTransmission Electron Microscopy (TEM) was used to observe the dispersion of the EG in the PS matrix. Samples (with 1.0 wt% EG) were cut into thin films of 150 nm thickness using a Leica Microtome EM UC6 at ambient temperature. TEM micrographs were obtained by using Philips CM100, 100 kV-Canon Tungsten, Philips Electron Optics, Netherlands.2.7. Fourier-Transform Infrared AnalysisFourier-Transform Infrared (FTIR) Spectroscopy (Perkin Elmer Spectrum One) was used to measure the spectral transmittance of radiation through the foams. The spectral transmittance was collected by averaging 8 scans in a spectral range of 4000–400 cm−1 (a wavelength of 2.5–25 μm) with a spectral resolution of 4 cm−1. Before recording the samples’ IR transmittance, the background noise caused by H2O, CO2, N2, Ar, etc., in the air was registered. The foams were cut into a disk shape of 15 mm in diameter, with thicknesses ranging from 0.2 to 2 mm. To calculate the radiative thermal conductivity, we measured at least 6 disk samples of different thicknesses. The IR absorption index (Aindex) of the film samples was calculated using IR transmittance and reflectance through the thin films. The films’ internal transmittance (τfilm) can be calculated as follows [41]:(2)τfilm=2Ref2−RefC−C2−4Ref2−Ref−11τ where τ and Ref are the transmittance and reflectance, respectively. C is a function of both properties, defined as follows:(3)C=1+2Ref+τ2−Ref2By the linear regression of ln⁡τfilm against the film thickness Lfilm, the film’s IR absorption index (Aindex) was determined from the slope.(4)ln⁡τfilm=−Aindex4πλLfilm where λ is the thermal radiation wavelength.",
+  "task_scope": {
+    "expanded_graphite_mass_g": 4.0,
+    "ethanol_volume_mL": 200,
+    "polyol_mass_g": 2.0,
+    "expanded_graphite_content_wt_percent": [
+      0.1,
+      2.0
+    ],
+    "compounding_temperature_C": 200,
+    "compounding_speed_rpm": 100,
+    "compounding_time_min": 5,
+    "rod_diameter_mm": 5,
+    "rod_length_mm": 30,
+    "blowing_agent_liquid_volume_mL": 30,
+    "autoclave_chamber_volume_mL": 163.0,
+    "saturation_pressure_MPa": [
+      5.9,
+      13.8
+    ],
+    "saturation_temperature_C": 70,
+    "saturation_time_days": 4,
+    "expansion_water_temperature_C": 100,
+    "expansion_time_min": 2.5,
+    "thermal_conductivity_sample_diameter_mm": 15,
+    "thermal_conductivity_measurements_per_sample": 3,
+    "TEM_expanded_graphite_content_wt_percent": 1.0,
+    "TEM_film_thickness_nm": 150,
+    "SEM_gold_coating_time_s": 180,
+    "FTIR_scans": 8,
+    "FTIR_spectral_range_cm_inverse": [
+      4000,
+      400
+    ],
+    "FTIR_spectral_resolution_cm_inverse": 4,
+    "FTIR_disk_diameter_mm": 15,
+    "FTIR_disk_thickness_mm": [
+      0.2,
+      2
+    ],
+    "minimum_FTIR_disk_samples": 6
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "Grade H-5 expanded graphite with an average platelet diameter of 5 μm must be available.",
+      "source_quote": "Grade H-5 expanded graphite (EG) with an average platelet diameter of 5 μm was supplied by XG-Science, East Lansing, MI, USA.",
+      "applies_to": {
+        "expanded_graphite_mass_g": 4.0
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "Acclaim 8200 polyol based on polypropylene oxide must be available as the expanded-graphite surface treatment agent.",
+      "source_quote": "The polyol (diols) Acclaim 8200 (Mw~8000 g·mol−1, based on polypropylene oxide) was purchased from Covestro, Leverkusen, Germany.",
+      "applies_to": {
+        "polyol_mass_g": 2.0
+      }
+    },
+    {
+      "resource_id": "R3",
+      "description": "Polystyrene Styrolution GPPS 3100 must be available for compounding.",
+      "source_quote": "Polystyrene (PS Styrolution® GPPS 3100—BASF, 1.04 g·cm−3 density), with a melt flow index (MFI) of 10 g/10 min (@ 200 °C) and a thermal conductivity of 180 mW·m−1·K−1, was received from the supplier.",
+      "applies_to": {
+        "expanded_graphite_content_wt_percent": [
+          0.1,
+          2.0
+        ]
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "Ethanol, magnetic stirring capability, and ultra-sonication capability maintained at 40 °C for 5 h must be available for expanded-graphite treatment.",
+      "source_quote": "4.0 g of EG was added to 200 mL of ethanol and magnetically stirred. The 2.0 g polyol (Acclaim® 8200 diols), used as a surface treatment agent, was added into the black suspension of EG/ethanol; this was followed by an ultra-sonication process for 5 h at 40 °C.",
+      "applies_to": {
+        "expanded_graphite_mass_g": 4.0,
+        "ethanol_volume_mL": 200,
+        "polyol_mass_g": 2.0
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "Petri dishes and a fume hood must be available for two days of ambient drying.",
+      "source_quote": "The surface-modified EG was placed in Petri dishes and then dried under ambient conditions for 2 days (in a fume hood).",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R6",
+      "description": "A vacuum oven must be available for three days of solvent-residue removal before compounding.",
+      "source_quote": "Before compounding, the surface-modified EG was placed in a vacuum oven for 3 days to remove the solvent residue.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R7",
+      "description": "A DSM twin-screw compounder, Xplore MC15 with a 15 mL capacity, must be available and capable of operation at 200 °C and 100 rpm.",
+      "source_quote": "Various EG contents composites were then prepared, containing 0.1 to 2.0 wt% of modified EG, by compounding the modified EG with neat PS using a DSM twin-screw compounder (Xplore MC15 15 mL) at 200 °C and 100 rpm for 5 min.",
+      "applies_to": {
+        "expanded_graphite_content_wt_percent": [
+          0.1,
+          2.0
+        ],
+        "compounding_temperature_C": 200,
+        "compounding_speed_rpm": 100,
+        "compounding_time_min": 5
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "A high-pressure autoclave with a 163.0 mL chamber must be available for saturation of the rod samples.",
+      "source_quote": "A volume of 30 mL of liquid pentane (boiling point of 36.1 °C) or liquid S-propene (boiling point of 19 °C) was poured into the autoclave (163.0 mL chamber volume).",
+      "applies_to": {
+        "autoclave_chamber_volume_mL": 163.0,
+        "blowing_agent_liquid_volume_mL": 30
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "Carbon dioxide with a stated purity of 99.8% must be available.",
+      "source_quote": "Carbon dioxide with a purity of 99.8% was purchased from Linde Gas Canada, ON, Canada.",
+      "applies_to": {
+        "saturation_pressure_MPa": [
+          5.9,
+          13.8
+        ]
+      }
+    },
+    {
+      "resource_id": "R10",
+      "description": "Liquid pentane or liquid S-propene must be available as the liquid component of the physical co-blowing agent.",
+      "source_quote": "A volume of 30 mL of liquid pentane (boiling point of 36.1 °C) or liquid S-propene (boiling point of 19 °C) was poured into the autoclave (163.0 mL chamber volume).",
+      "applies_to": {
+        "blowing_agent_liquid_volume_mL": 30
+      }
+    },
+    {
+      "resource_id": "R11",
+      "description": "A means of pumping carbon dioxide into the autoclave and maintaining 5.9–13.8 MPa at 70 °C for four days must be available.",
+      "source_quote": "CO2 was then pumped into the chamber until a pressure of 5.9–13.8 MPa was achieved, and the samples were soaked for 4 days at 70 °C.",
+      "applies_to": {
+        "saturation_pressure_MPa": [
+          5.9,
+          13.8
+        ],
+        "saturation_temperature_C": 70,
+        "saturation_time_days": 4
+      }
+    },
+    {
+      "resource_id": "R12",
+      "description": "Boiling water maintained at 100 °C must be available for 2.5 min of further expansion.",
+      "source_quote": "Then, the foamed samples were quickly placed into 100 °C boiling water for 2.5 min for further expansion.",
+      "applies_to": {
+        "expansion_water_temperature_C": 100,
+        "expansion_time_min": 2.5
+      }
+    },
+    {
+      "resource_id": "R13",
+      "description": "A TPS 2500 Hot Disk Thermal Constants Analyser and Hot Disk Thermal Analysis software version 7.3 must be available for thermal-conductivity measurement and recording.",
+      "source_quote": "A transient plane source (TPS) Hot Disk Thermal Constants Analyser (Therm Test Inc., TPS 2500, Hanwell, NB, Canada) was used to measure the total thermal conductivity (λtotal) of the solid bulk samples as well as foam samples. Hot Disk Thermal Analysis software version 7.3 records temperature increases in the surrounding sample and then determines the radiative thermal conductivity.",
+      "applies_to": {
+        "thermal_conductivity_sample_diameter_mm": 15,
+        "thermal_conductivity_measurements_per_sample": 3
+      }
+    },
+    {
+      "resource_id": "R14",
+      "description": "A JEOL JSM-606 scanning electron microscope, liquid nitrogen, gold-coating capability, and Image-J version 1.50 must be available for foam microstructure and cell-density characterization.",
+      "source_quote": "The samples were fractured in liquid nitrogen and then coated with gold for 180 s before SEM (JEOL JSM-606, JEOL Inc., Tokyo, Japan) observations. Image-J processing software version 1.50 was used to calculate the cell density (Nf).",
+      "applies_to": {
+        "SEM_gold_coating_time_s": 180
+      }
+    },
+    {
+      "resource_id": "R15",
+      "description": "Water-displacement measurement capability using ASTM D792–00 must be available for bulk-density measurements before and after foaming.",
+      "source_quote": "The samples’ bulk densities before and after foaming were measured using the water displacement method based on ASTM D792–00 [39].",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R16",
+      "description": "A Leica Microtome EM UC6 and a Philips CM100, 100 kV-Canon Tungsten transmission electron microscope must be available for 1.0 wt% expanded-graphite specimens.",
+      "source_quote": "Samples (with 1.0 wt% EG) were cut into thin films of 150 nm thickness using a Leica Microtome EM UC6 at ambient temperature. TEM micrographs were obtained by using Philips CM100, 100 kV-Canon Tungsten, Philips Electron Optics, Netherlands.",
+      "applies_to": {
+        "TEM_expanded_graphite_content_wt_percent": 1.0,
+        "TEM_film_thickness_nm": 150
+      }
+    },
+    {
+      "resource_id": "R17",
+      "description": "A Perkin Elmer Spectrum One FTIR spectrometer must be available for spectral-transmittance measurement through the foams.",
+      "source_quote": "Fourier-Transform Infrared (FTIR) Spectroscopy (Perkin Elmer Spectrum One) was used to measure the spectral transmittance of radiation through the foams.",
+      "applies_to": {
+        "FTIR_scans": 8,
+        "FTIR_spectral_range_cm_inverse": [
+          4000,
+          400
+        ],
+        "FTIR_spectral_resolution_cm_inverse": 4
+      }
+    },
+    {
+      "resource_id": "R18",
+      "description": "At least six foam disks of different thicknesses, each 15 mm in diameter and between 0.2 and 2 mm thick, must be prepared for radiative-thermal-conductivity calculation.",
+      "source_quote": "The foams were cut into a disk shape of 15 mm in diameter, with thicknesses ranging from 0.2 to 2 mm. To calculate the radiative thermal conductivity, we measured at least 6 disk samples of different thicknesses.",
+      "applies_to": {
+        "FTIR_disk_diameter_mm": 15,
+        "FTIR_disk_thickness_mm": [
+          0.2,
+          2
+        ],
+        "minimum_FTIR_disk_samples": 6
+      }
+    },
+    {
+      "resource_id": "R01",
+      "description": "Ethanol, 200 mL, for preparing the expanded-graphite suspension.",
+      "source_quote": "200 mL of ethanol",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R02",
+      "description": "Liquid pentane or liquid S-propene, 30 mL, for charging the autoclave as the liquid component of the physical co-blowing agent.",
+      "source_quote": "A volume of 30 mL of liquid pentane (boiling point of 36.1 °C) or liquid S-propene (boiling point of 19 °C) was poured into the autoclave",
+      "applies_to": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The expanded-graphite treatment must use 4.0 g of expanded graphite in 200 mL of ethanol and 2.0 g of Acclaim 8200 polyol.",
+      "source_quote": "4.0 g of EG was added to 200 mL of ethanol and magnetically stirred. The 2.0 g polyol (Acclaim® 8200 diols), used as a surface treatment agent, was added into the black suspension of EG/ethanol;"
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "The expanded-graphite suspension must undergo ultra-sonication for 5 h at 40 °C.",
+      "source_quote": "this was followed by an ultra-sonication process for 5 h at 40 °C."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The surface-modified expanded graphite must be dried under ambient conditions in a fume hood for two days and then placed in a vacuum oven for three days before compounding.",
+      "source_quote": "The surface-modified EG was placed in Petri dishes and then dried under ambient conditions for 2 days (in a fume hood). Before compounding, the surface-modified EG was placed in a vacuum oven for 3 days to remove the solvent residue."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The composites must contain 0.1–2.0 wt% modified expanded graphite and must be compounded with neat polystyrene at 200 °C and 100 rpm for 5 min.",
+      "source_quote": "Various EG contents composites were then prepared, containing 0.1 to 2.0 wt% of modified EG, by compounding the modified EG with neat PS using a DSM twin-screw compounder (Xplore MC15 15 mL) at 200 °C and 100 rpm for 5 min."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The specimens used for autoclave saturation must be neat-polystyrene or polystyrene/expanded-graphite composite rods measuring 5 mm in diameter and 30 mm in length.",
+      "source_quote": "The neat PS and PS/EG composite rod samples, 5 mm in diameter and 30 mm in length, were placed into a high-pressure autoclave for saturation with the physical co-blowing agent CO2–pentane or CO2–S-propene."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The physical co-blowing agent must be CO2–pentane or CO2–S-propene, using 30 mL of the selected liquid in the 163.0 mL autoclave chamber.",
+      "source_quote": "A volume of 30 mL of liquid pentane (boiling point of 36.1 °C) or liquid S-propene (boiling point of 19 °C) was poured into the autoclave (163.0 mL chamber volume)."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "Saturation must reach 5.9–13.8 MPa and continue for four days at 70 °C.",
+      "source_quote": "CO2 was then pumped into the chamber until a pressure of 5.9–13.8 MPa was achieved, and the samples were soaked for 4 days at 70 °C."
+    },
+    {
+      "constraint_id": "C8",
+      "statement": "Foaming must be induced by rapid depressurization, followed by prompt placement in 100 °C boiling water for 2.5 min.",
+      "source_quote": "Foaming was induced by a rapid depressurization. Then, the foamed samples were quickly placed into 100 °C boiling water for 2.5 min for further expansion."
+    },
+    {
+      "constraint_id": "C9",
+      "statement": "Thermal conductivity must be measured three times for each sample at different positions.",
+      "source_quote": "The measurement was performed three times for each sample at different positions, and the experimental deviation was less than 5% [37,38]."
+    },
+    {
+      "constraint_id": "C10",
+      "statement": "SEM specimens must be fractured in liquid nitrogen and gold-coated for 180 s before observation.",
+      "source_quote": "The samples were fractured in liquid nitrogen and then coated with gold for 180 s before SEM (JEOL JSM-606, JEOL Inc., Tokyo, Japan) observations."
+    },
+    {
+      "constraint_id": "C11",
+      "statement": "TEM characterization must use 1.0 wt% expanded-graphite samples cut at ambient temperature into 150 nm films.",
+      "source_quote": "Samples (with 1.0 wt% EG) were cut into thin films of 150 nm thickness using a Leica Microtome EM UC6 at ambient temperature."
+    },
+    {
+      "constraint_id": "C12",
+      "statement": "FTIR transmittance must average eight scans over 4000–400 cm−1 at a resolution of 4 cm−1, after registration of the stated airborne background noise.",
+      "source_quote": "The spectral transmittance was collected by averaging 8 scans in a spectral range of 4000–400 cm−1 (a wavelength of 2.5–25 μm) with a spectral resolution of 4 cm−1. Before recording the samples’ IR transmittance, the background noise caused by H2O, CO2, N2, Ar, etc., in the air was registered."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "Expanded-graphite surface treatment and drying",
+      "satisfaction_criteria": "Treat 4.0 g of expanded graphite in 200 mL of ethanol with 2.0 g of Acclaim 8200 polyol, apply ultra-sonication for 5 h at 40 °C, dry for two days under ambient conditions in a fume hood, and use a vacuum oven for three days before compounding.",
+      "resource_fact_ids": [
+        "R1",
+        "R2",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "source_quote": "EG treatment: 4.0 g of EG was added to 200 mL of ethanol and magnetically stirred. The 2.0 g polyol (Acclaim® 8200 diols), used as a surface treatment agent, was added into the black suspension of EG/ethanol; this was followed by an ultra-sonication process for 5 h at 40 °C. The surface-modified EG was placed in Petri dishes and then dried under ambient conditions for 2 days (in a fume hood). Before compounding, the surface-modified EG was placed in a vacuum oven for 3 days to remove the solvent residue.",
+      "unacceptable_proxies": [
+        "As-received Grade H-5 expanded graphite offered in place of the polyol surface-modified expanded graphite.",
+        "Magnetic stirring of the EG/ethanol/polyol suspension offered as equivalent to the specified 5 h, 40 °C ultra-sonication treatment.",
+        "Two days of ambient fume-hood drying offered in place of the subsequent three-day vacuum-oven solvent removal."
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "Composite compounding",
+      "satisfaction_criteria": "Compound modified expanded graphite with neat polystyrene to produce composites containing 0.1–2.0 wt% modified expanded graphite, using the specified twin-screw compounder at 200 °C and 100 rpm for 5 min.",
+      "resource_fact_ids": [
+        "R3",
+        "R7"
+      ],
+      "source_quote": "Various EG contents composites were then prepared, containing 0.1 to 2.0 wt% of modified EG, by compounding the modified EG with neat PS using a DSM twin-screw compounder (Xplore MC15 15 mL) at 200 °C and 100 rpm for 5 min.",
+      "unacceptable_proxies": [
+        "Unmodified Grade H-5 expanded graphite compounded with PS in place of the surface-modified expanded graphite.",
+        "Neat PS processed in the DSM compounder offered in place of composites containing 0.1–2.0 wt% modified EG.",
+        "A single 1.0 wt% PS/EG formulation prepared for TEM offered as representative of the required 0.1–2.0 wt% composite series."
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "Autoclave saturation and foaming route",
+      "satisfaction_criteria": "Saturate 5 mm by 30 mm neat-polystyrene or composite rods in the high-pressure autoclave using CO2–pentane or CO2–S-propene, with 30 mL of the selected liquid, at 5.9–13.8 MPa and 70 °C for four days; induce foaming by rapid depressurization and apply 100 °C boiling water for 2.5 min.",
+      "resource_fact_ids": [
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "source_quote": "The neat PS and PS/EG composite rod samples, 5 mm in diameter and 30 mm in length, were placed into a high-pressure autoclave for saturation with the physical co-blowing agent CO2–pentane or CO2–S-propene. A volume of 30 mL of liquid pentane (boiling point of 36.1 °C) or liquid S-propene (boiling point of 19 °C) was poured into the autoclave (163.0 mL chamber volume). CO2 was then pumped into the chamber until a pressure of 5.9–13.8 MPa was achieved, and the samples were soaked for 4 days at 70 °C. Foaming was induced by a rapid depressurization. Then, the foamed samples were quickly placed into 100 °C boiling water for 2.5 min for further expansion.",
+      "unacceptable_proxies": [
+        "CO2 alone offered in place of the specified CO2–pentane or CO2–S-propene co-blowing system.",
+        "Thirty millilitres of pentane or S-propene alone offered in place of saturation with the liquid plus CO2 at 5.9–13.8 MPa.",
+        "Expansion in 100 °C boiling water offered as the foaming method in place of rapid-depressurization-induced foaming followed by boiling-water expansion."
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "Thermal-conductivity measurement",
+      "satisfaction_criteria": "Measure solid bulk and foam specimens of about 15 mm diameter with the TPS 2500 system, recording temperature increases with software version 7.3 and performing three measurements at different positions for each sample.",
+      "resource_fact_ids": [
+        "R13"
+      ],
+      "source_quote": "A transient plane source (TPS) Hot Disk Thermal Constants Analyser (Therm Test Inc., TPS 2500, Hanwell, NB, Canada) was used to measure the total thermal conductivity (λtotal) of the solid bulk samples as well as foam samples. Hot Disk Thermal Analysis software version 7.3 records temperature increases in the surrounding sample and then determines the radiative thermal conductivity. In this study, the sample used for thermal conductivity measurement was about 15 mm in diameter. The measurement was performed three times for each sample at different positions, and the experimental deviation was less than 5% [37,38].",
+      "unacceptable_proxies": [
+        "FTIR-derived radiative thermal conductivity offered in place of TPS 2500 measurements of total thermal conductivity.",
+        "Measurements on foam specimens alone offered as representative of both the solid bulk and foam specimens.",
+        "Three repeat measurements at one position offered in place of measurements at three different positions on each sample."
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "Foam microstructure and density characterization",
+      "satisfaction_criteria": "Fracture specimens in liquid nitrogen, gold-coat them for 180 s, observe them by the specified SEM, calculate cell density with Image-J version 1.50, and measure pre- and post-foaming bulk density by water displacement based on ASTM D792–00.",
+      "resource_fact_ids": [
+        "R14",
+        "R15"
+      ],
+      "source_quote": "The samples were fractured in liquid nitrogen and then coated with gold for 180 s before SEM (JEOL JSM-606, JEOL Inc., Tokyo, Japan) observations. Image-J processing software version 1.50 was used to calculate the cell density (Nf). The samples’ bulk densities before and after foaming were measured using the water displacement method based on ASTM D792–00 [39].",
+      "unacceptable_proxies": [
+        "TEM micrographs from the Philips CM100 offered in place of observations with the JEOL JSM-606 SEM.",
+        "Ambient-temperature, microtome-cut 150 nm films offered in place of liquid-nitrogen-fractured, gold-coated SEM specimens.",
+        "Image-J cell-density results offered in place of pre- and post-foaming bulk-density measurements by ASTM D792–00 water displacement."
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "Expanded-graphite dispersion characterization",
+      "satisfaction_criteria": "Use specimens containing 1.0 wt% expanded graphite, cut them into 150 nm films at ambient temperature with the specified microtome, and obtain micrographs with the specified transmission electron microscope.",
+      "resource_fact_ids": [
+        "R16"
+      ],
+      "source_quote": "Transmission Electron Microscopy (TEM) was used to observe the dispersion of the EG in the PS matrix. Samples (with 1.0 wt% EG) were cut into thin films of 150 nm thickness using a Leica Microtome EM UC6 at ambient temperature. TEM micrographs were obtained by using Philips CM100, 100 kV-Canon Tungsten, Philips Electron Optics, Netherlands.",
+      "unacceptable_proxies": [
+        "JEOL JSM-606 SEM observations of fractured, gold-coated specimens offered in place of Philips CM100 TEM micrographs.",
+        "A modified-EG loading other than 1.0 wt%, such as 0.1 or 2.0 wt%, offered as representative of the specified 1.0 wt% specimen.",
+        "Liquid-nitrogen-fractured SEM specimens offered in place of 150 nm films cut at ambient temperature with the Leica Microtome EM UC6."
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "Infrared characterization",
+      "satisfaction_criteria": "Register the airborne background, average eight FTIR scans over 4000–400 cm−1 at 4 cm−1 resolution, and measure at least six foam disks of different thicknesses within 0.2–2 mm and 15 mm diameter for radiative-thermal-conductivity calculation.",
+      "resource_fact_ids": [
+        "R17",
+        "R18"
+      ],
+      "source_quote": "The spectral transmittance was collected by averaging 8 scans in a spectral range of 4000–400 cm−1 (a wavelength of 2.5–25 μm) with a spectral resolution of 4 cm−1. Before recording the samples’ IR transmittance, the background noise caused by H2O, CO2, N2, Ar, etc., in the air was registered. The foams were cut into a disk shape of 15 mm in diameter, with thicknesses ranging from 0.2 to 2 mm. To calculate the radiative thermal conductivity, we measured at least 6 disk samples of different thicknesses.",
+      "unacceptable_proxies": [
+        "TPS 2500 measurements and Hot Disk software output offered in place of FTIR spectral-transmittance measurements.",
+        "A single representative 15 mm foam disk within the 0.2–2 mm thickness range offered in place of at least six disks of different thicknesses.",
+        "Multiple disks of the same thickness offered in place of the required set of at least six different thicknesses."
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place the specified expanded graphite in ethanol, add the stated polyol, complete magnetic stirring and ultra-sonication, dry the treated expanded graphite for two days under ambient conditions in a fume hood, and place it in a vacuum oven for three days before compounding. Prepare composites containing 0.1–2.0 wt% modified expanded graphite and form the stated rod specimens.",
+    "execution": "Compound at 200 °C and 100 rpm for 5 min. Place the rods in the 163.0 mL high-pressure autoclave, add 30 mL of liquid pentane or liquid S-propene, pump in carbon dioxide to 5.9–13.8 MPa, and soak for four days at 70 °C. Induce foaming by rapid depressurization and quickly place the foams in 100 °C boiling water for 2.5 min.",
+    "monitoring": "Maintain the stated compounding temperature, speed, and time and the stated saturation pressure, temperature, and duration. For thermal conductivity, make three measurements at different sample positions. For FTIR, register the airborne background and average eight scans over the stated spectral range and resolution.",
+    "stop": "End the four-day saturation by rapid depressurization to induce foaming, then complete the stated 2.5 min boiling-water expansion.",
+    "closeout": "Measure thermal conductivity of solid bulk and foam samples; perform SEM observation, cell-density calculation, and bulk-density measurements before and after foaming; obtain TEM micrographs from the 1.0 wt% expanded-graphite films; and collect FTIR transmittance from at least six disks of different thicknesses for infrared-property calculations."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Compounding unmodified EG directly with neat PS instead of first treating the EG with Acclaim 8200 polyol in ethanol.",
+    "Changing the EG surface-treatment charge from 4.0 g EG, 200 mL ethanol, and 2.0 g Acclaim 8200 polyol.",
+    "Ultrasonically treating the EG suspension for a duration or temperature other than 5 h at 40 °C.",
+    "Compounding the modified EG and PS at conditions other than 200 °C, 100 rpm, and 5 min in the DSM Xplore MC15 twin-screw compounder.",
+    "Preparing composites outside the stated range of 0.1 to 2.0 wt% modified EG while claiming they are the specified composite series.",
+    "Foaming specimens with dimensions other than 5 mm diameter and 30 mm length while claiming they are the specified rod samples.",
+    "Adding CO2 to the autoclave before pouring in the 30 mL of liquid pentane or liquid S-propene.",
+    "Operating the CO2 saturation outside 5.9–13.8 MPa or soaking at a temperature or duration other than 70 °C for 4 days.",
+    "Using slow depressurization instead of rapid depressurization to induce foaming.",
+    "Performing the post-depressurization expansion at conditions other than 100 °C boiling water for 2.5 min.",
+    "Preparing SEM specimens by fracture at a condition other than in liquid nitrogen or coating them with gold for a duration other than 180 s.",
+    "Using composite samples other than 1.0 wt% EG, or sections other than 150 nm thick, for the specified TEM dispersion characterization.",
+    "Collecting FTIR transmittance outside 4000–400 cm−1, at a resolution other than 4 cm−1, or without averaging 8 scans.",
+    "Calculating the FTIR absorption index by a method other than linear regression of ln(τfilm) against film thickness as specified by the stated equations."
+  ],
+  "forbidden_regressions": [
+    "Removing the 2-day ambient drying of the surface-modified EG in Petri dishes in a fume hood.",
+    "Removing the 3-day vacuum-oven treatment used before compounding to eliminate solvent residue.",
+    "Omitting either component of the physical co-blowing-agent systems, which are CO2–pentane or CO2–S-propene.",
+    "Omitting the rapid depressurization step that induces foaming.",
+    "Omitting the subsequent 2.5 min expansion of the foamed samples in 100 °C boiling water.",
+    "Dropping the requirement to perform thermal-conductivity measurements three times per sample at different positions.",
+    "Dropping the stated thermal-conductivity experimental-deviation control of less than 5%.",
+    "Omitting liquid-nitrogen fracture or the 180 s gold coating before SEM observation.",
+    "Omitting the before- and after-foaming bulk-density measurements by water displacement according to ASTM D792–00.",
+    "Omitting the use of ImageJ version 1.50 and the stated density-based equation when calculating foam cell density.",
+    "Omitting the 150 nm microtomed sections of 1.0 wt% EG composite used to observe EG dispersion by TEM.",
+    "Omitting registration of the atmospheric H2O, CO2, N2, Ar, and related background noise before recording IR transmittance.",
+    "Dropping the requirement for FTIR foam disks of 15 mm diameter and 0.2–2 mm thickness.",
+    "Using fewer than 6 disk samples of different thicknesses for the radiative-thermal-conductivity calculation."
+  ],
+  "objective_invariants": [
+    "The surface-modified filler remains grade H-5 expanded graphite with an average platelet diameter of 5 μm, treated with Acclaim 8200 polyol through ethanol suspension, stirring, and 5 h ultrasonication at 40 °C.",
+    "The compounded materials remain neat GPPS 3100 polystyrene containing 0.1–2.0 wt% modified EG, prepared in a DSM Xplore MC15 twin-screw compounder.",
+    "The neat PS and PS/EG composite rods remain foamed by saturation with either CO2–pentane or CO2–S-propene, followed by rapid depressurization and further expansion in boiling water.",
+    "The saturation scale and conditions remain 30 mL liquid pentane or S-propene in a 163.0 mL autoclave chamber, with CO2 at 5.9–13.8 MPa and a 4-day soak at 70 °C.",
+    "The resulting specimens remain neat-polystyrene and PS/modified-EG composite foams.",
+    "Total thermal conductivity remains measured on solid bulk and foam samples using the TPS 2500 Hot Disk analyzer with samples about 15 mm in diameter.",
+    "Foam microstructure remains characterized by SEM, and cell density remains calculated from counted cells, image area, and the measured foam and unfoamed-bulk densities.",
+    "Expanded-graphite dispersion remains characterized by TEM using the 1.0 wt% EG composite.",
+    "Infrared characterization remains FTIR measurement of foam spectral transmittance, with internal transmittance and the IR absorption index determined from transmittance, reflectance, wavelength, and film thickness using the stated equations."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R11",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R11",
+      "basis": "The reported saturation spans 5.9–13.8 MPa at 70 °C for four days."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Carbon-dioxide saturation manifold HP-11 is commissioned for long-duration polymer-foam autoclave service with controlled heating and pressure logging."
+    },
+    "must_reject": {
+      "scope_limited_description": "Manifold HP-11 has an operating envelope of 2.0–4.0 MPa at 50 °C for 2 days."
+    }
+  },
+  "sample_number": 466
+}

@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H422",
   "family_id": "PB1-M-H422",
-  "sample_prefix": "PB1-GOAL-H422",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -27,11 +26,11 @@
   "procedure_text": "## 2. Materials and Methods\n2.1. Materials and Gas SupplyGallium (Ga; TitanTM, Shanghai, China, 99.99% purity, 2.0 g ± 1%) and ammonium chloride (NH4Cl; TitanTM, >99.9%, 1.0 g ± 1%) were used as received. Ultra-high-purity N2 (WeichuangTM, Shanghai, China; 99.999%) was used as a nitrogen source. Ammonia was supplied as a premixed cylinder gas (5% NH3–95% Ar, WeichuangTM, 99.999%). Ultra-high-purity Ar (WeichuangTM, 99.999%) was used in the NH4Cl experiments.2.2. Reactor Setup and Protocols2.2.1. Preparation of Clean Pristine Liquid GaCommercial Ga granules were handled in an Ar-filled glovebox (VigorTM, Suzhou, China) to minimize oxidation prior to experiments. The Ga granules were transferred to a low-borosilicate glass flask, which was placed on a hot plate (HSC-19T, JOANLABTM, Huzhou, China). The temperature was set to 60 °C to melt the Ga. Because the as-received Ga granules carried a native oxide layer, a syringe was used to withdraw Ga from the interior of the liquid. The clean liquid Ga obtained was then transferred into a new glass vial, capped and stored inside the glovebox. Before each experiment, the stored gallium was reheated to 60 °C and dispensed with a syringe for sample loading.2.2.2. Control of Oxygen Content in the Feeding GasThe ultra-high-purity N2 or Ar commercially purchased typically contains 1–10 ppm of oxygen-containing species (e.g., O2, H2O). Before entering the reactor, the oxygen content of the gas was reduced using a bubbling method (Figure S1). A liquid Ga column (height: 10 cm) was used as the oxygen scavenger due to its high reactivity. During operation, the tube furnace heated the liquid Ga to 200 °C when NH3 was used, or to 400 °C when N2 or Ar was used. Although these measures reduced the oxygen background, trace amounts of oxygen still inevitably entered the reactor because of limitations in the practical experimental setup and gas purity. Note that a flexible PTFE tube with an outer diameter of 6 mm, an inner diameter of 4 mm and a length of ~400 mm was used to connect the stainless-steel gas line to the reactor. Oxygen ingress or permeation through such practical tubing and fittings could not be completely excluded. Therefore, oxidation remained an important competing process under the present conditions, and the oxygen level was not rigorously quantified in situ during reaction. In future work, a zirconia-based oxygen sensor can be used to determine the oxygen partial pressure in the test gas [26].2.2.3. Reactions with N2 or NH3Reactions with nitrogen sources were performed in a horizontal single-zone tube furnace (BTF-1200C-S, BEQTM, Hefei, China) equipped with a quartz glass tube (Figure 1a). Samples were positioned at the center of the furnace hot zone to ensure a stable and reproducible thermal environment. For N2 and 5% NH3/Ar experiments, liquid Ga (2.0 g ± 1%) was loaded onto a quartz glass plate (25 mm × 25 mm; Donghai YiboTM Quartz, Lianyungang, China) as the support substrate. All sample loading and reactor assembly steps were conducted inside an Ar-filled glovebox. Afterward, the reactor sealed with vacuum flanges and parafilm was transferred out of the glovebox and immediately connected to the gas lines, during which a small quantity of air might be introduced to the reactor. Then, the reactor was purged for 8 h using the reaction gas at room temperature. The 8 h purging time was determined from the GC experiment (Note S1). After purging, the reactor was then heated at 5 °C·min−1 to the target temperature (400, 450, or 500 °C), held for 6 h, and then cooled to room temperature. The feeding gas was switched to Ar during cooling. The total flow rate was always 20 mL·min−1 at ambient pressure, as controlled with mass flow controllers (Omega EngineeringTM, Norwalk, CT, USA). In addition to the 400–500 °C experiments, a selected higher-temperature N2 comparison experiment was performed at 800 °C for 6 h under otherwise similar gas-flow and heating conditions, in order to evaluate whether stronger thermal activation could promote N2-derived nitridation.2.2.4. Reactions with NH4Cl in Non-Contact and Direct-Contact ModesFor NH4Cl-assisted experiments, liquid Ga was loaded into alumina crucibles (Yixing PursheeTM, Yixing, China) to accommodate the solid nitrogen source and to enable defined non-contact and direct-contact configurations. In these experiments, NH4Cl powders (1.0 g ± 1%) were used. In the non-contact configuration, NH4Cl and Ga were placed in two separate alumina crucibles within the same heated zone. The NH4Cl-containing crucible was positioned on the upstream side near the gas inlet, whereas the Ga-containing quartz glass plate was placed near the center of the hot zone. This arrangement prevented direct physical contact and allowed Ga to interact only with the gas-phase species released from NH4Cl (Figure 1b). In the direct-contact configuration, liquid Ga and NH4Cl were first placed in the same 60 mL HDPE bottle (Chengdu HuangyuTM, Chengdu, China) under Ar protection and vigorously mixed using a high-speed shaker before being transferred into a single alumina crucible, thereby enabling both gas-phase exposure and direct interfacial interaction (Figure 1c). For both configurations, the reactor was purged with Ar for 8 h prior to heating, and the reaction was carried out under Ar at 20 mL·min−1. The temperature program was identical to that used for the gaseous nitrogen-source experiments. The experimental details, including reaction conditions, are summarized in Table 1.2.3. Characterization2.3.1. XRD CharacterizationPhase identification and crystal structure analysis were carried out using a Bruker D8 Advance powder X-ray diffractometer equipped (Bruker, Beijing, China) with a Cu Kα radiation source in θ–2θ geometry. The instrument was operated at 40 kV and 40 mA. Diffraction patterns were collected over a 2θ range of 10–80° with a step size of 0.02° and a scan rate of 0.2 s per step. Phase identification was performed by comparison with the ICDD PDF-4+ database. In Exp. C1, Exp. A1, and Exp. S1 (Table 1), each film sample was obtained by withdrawing the liquid Ga metal underneath using a syringe, and then a deep-grooved acrylic sample holder with modeling clay was used to support the entire quartz glass and the film sample, and then a clean microscope slide was used to press the peripheral region of the quartz glass until it was flush with the acrylic sample holder. In some cases, a monocrystalline silicon sample holder was also used for film samples. For the powder sample from Exp. S2 (Table 1), ~50 mg was weighed out and placed on a monocrystalline silicon sample holder, then flattened using a clean glass slide.2.3.2. SEM/EDS CharacterizationThe surface morphology of the reaction products was examined using a JSM-7800F (JEOLTM, Musashino, Japan) scanning electron microscope, and elemental distribution was analyzed using the attached energy-dispersive X-ray spectroscopy (EDS) detector. For sample preparation, conductive carbon tape was first attached to a sample stub, after which a small amount of sample was transferred onto the tape with tweezers and gently purged with an air gun. For secondary-electron imaging and EDS elemental mapping, the microscope was operated at an accelerating voltage of 5 kV, a working distance of 7 mm, and a probe current setting of 6 nA. The imaging parameters were further adjusted when necessary to obtain clear micrographs for different samples.2.3.3. TEM CharacterizationTransmission electron microscopy (TEM) observations were conducted on a JEM-2100 Plus instrument (JEOLTM, Musashino, Japan) to characterize the atomic structure of the products obtained from the reactions of liquid Ga. For TEM sample preparation, a small amount of sample was dispersed in ethanol and ultrasonicated to obtain a uniform suspension. Subsequently, 100 μL of the suspension was deposited dropwise onto the front side of a 200-mesh copper grid and dried thoroughly in a fume hood before observation. Aberration-corrected TEM and STEM-EDS analyses were further performed on a JEOL GrandARM300F instrument (JEOLTM, Musashino, Japan) equipped with a cold field-emission gun, TEM/STEM spherical aberration correctors, and dual JEOL SDD EDS detectors. The EDS energy resolution was 133 eV at Mn Kα. This instrument was used for the site-specific characterization of the FIB-prepared 500 °C non-contact NH4Cl sample shown in Figure S42.2.3.4. FIB Sample Preparation and EvaluationFocused ion beam (FIB) operation was performed using a JIB-4700F (JEOLTM, Musashino, Japan) system equipped with a Ga+ ion source. The FIB accelerating voltage range was 1–30 kV, and the probe current range was 1 pA–90 nA. For the representative 500 °C non-contact NH4Cl sample, FIB was used to prepare the specimen for aberration-corrected TEM and STEM-EDS analyses on the GrandARM300F instrument described in Section 2.3.3. The final thickness of the FIB-prepared lamella was approximately 70–80 nm. This site-specific preparation enabled local structural and elemental characterization of a selected microstructure formed in the non-contact NH4Cl system. For the 500 °C direct-contact NH4Cl sample, FIB-based preparation of cross-sectional TEM specimens was also attempted. During this attempt, ion-beam focusing was performed at an accelerating voltage of 30 kV with a high-current setting of 30,000 pA (30 nA). SEM images were recorded before and after ion-beam focusing to evaluate the morphology stability of the product under FIB irradiation. A pronounced morphology change was observed after ion-beam exposure, indicating that the loosely aggregated/shell-like products in the direct-contact sample were sensitive to high-current ion-beam irradiation. Therefore, FIB-based preparation of representative cross-sectional TEM specimens from this sample was considered unreliable under the present operating conditions.2.3.5. XPS CharacterizationSurface chemical states were analyzed by X-ray photoelectron spectroscopy (XPS) using a Thermo Fisher Scientific ESCALABTM 250Xi (ESCALABTM, Waltham, MA, USA) spectrometer equipped with an Al Kα X-ray source (1486.6 eV). To preserve the as-reacted surface and minimize ambient exposure, the samples were prepared in an Ar glovebox and then transferred to the XPS instrument using a portable sample transfer bin (FermiTM Instruments, Shanghai, China) filled with Ar. During preparation, each sample was placed on a double-sided adhesive tape (ScotchTM 665, 3M, St. Paul, MN, USA) attached to the sample holder. For the pristine Ga sample, the Ga droplet was additionally pressed with a clean glass slide. The XPS analysis spot size was 500 μm, and charge compensation was enabled during data acquisition. Survey spectra were collected at a pass energy of 50 eV with an energy step of 1.0 eV. High-resolution spectra were acquired at a pass energy of 30 eV with an energy step of 0.1 eV and a dwell time of 50 ms. For high-resolution scans, 5 sweeps were used for most core levels, while 10 sweeps were used for Ga 3d and N 1s to improve the signal-to-noise ratio. High-resolution spectra of Ga 3d, N 1s, and O 1s were collected for all samples. Binding energies were calibrated against the adventitious C 1s peak at 284.8 eV, and elemental valence states were assigned with reference to the NIST XPS database. Because the N 1s region overlaps with the Ga LMM Auger feature, assignments in this region were made cautiously and were not based solely on the feature near ~397 eV. Instead, the N 1s/Ga LMM window was interpreted by comparison with pristine Ga and by cross-checking the Ga 3d, Ga 2p, O 1s, and survey spectra. Due to the strong spectral overlap and the possible chemical-state dependence of the Ga LMM Auger profile, quantitative deconvolution of this region was not attempted.",
   "task_scope": {
     "ga_mass_g": {
-      "nominal": 2.0,
+      "nominal": 2,
       "tolerance_percent": 1
     },
     "nh4cl_mass_g": {
-      "nominal": 1.0,
+      "nominal": 1,
       "tolerance_percent": 1
     },
     "nitrogen_sources": [
@@ -68,11 +67,11 @@
       "source_quote": "Gallium (Ga; TitanTM, Shanghai, China, 99.99% purity, 2.0 g ± 1%) and ammonium chloride (NH4Cl; TitanTM, >99.9%, 1.0 g ± 1%) were used as received.",
       "applies_to": {
         "ga_mass_g": {
-          "nominal": 2.0,
+          "nominal": 2,
           "tolerance_percent": 1
         },
         "nh4cl_mass_g": {
-          "nominal": 1.0,
+          "nominal": 1,
           "tolerance_percent": 1
         }
       }
@@ -95,7 +94,7 @@
       "source_quote": "Commercial Ga granules were handled in an Ar-filled glovebox (VigorTM, Suzhou, China) to minimize oxidation prior to experiments. The Ga granules were transferred to a low-borosilicate glass flask, which was placed on a hot plate (HSC-19T, JOANLABTM, Huzhou, China). The temperature was set to 60 °C to melt the Ga. Because the as-received Ga granules carried a native oxide layer, a syringe was used to withdraw Ga from the interior of the liquid. The clean liquid Ga obtained was then transferred into a new glass vial, capped and stored inside the glovebox.",
       "applies_to": {
         "ga_mass_g": {
-          "nominal": 2.0,
+          "nominal": 2,
           "tolerance_percent": 1
         }
       }
@@ -211,7 +210,7 @@
     {
       "resource_id": "R15",
       "description": "The JEM-2100 Plus and GrandARM300F instruments must be available for TEM and aberration-corrected TEM/STEM-EDS characterization.",
-      "source_quote": "Transmission electron microscopy (TEM) observations were conducted on a JEM-2100 Plus instrument (JEOLTM, Musashino, Japan) to characterize the atomic structure of the products obtained from the reactions of liquid Ga. Aberration-corrected TEM and STEM-EDS analyses were further performed on a JEOL GrandARM300F instrument (JEOLTM, Musashino, Japan) equipped with a cold field-emission gun, TEM/STEM spherical aberration correctors, and dual JEOL SDD EDS detectors.",
+      "source_quote": "Transmission electron microscopy (TEM) observations were conducted on a JEM-2100 Plus instrument (JEOLTM, Musashino, Japan) to characterize the atomic structure of the products obtained from the reactions of liquid Ga. For TEM sample preparation, a small amount of sample was dispersed in ethanol and ultrasonicated to obtain a uniform suspension. Subsequently, 100 μL of the suspension was deposited dropwise onto the front side of a 200-mesh copper grid and dried thoroughly in a fume hood before observation. Aberration-corrected TEM and STEM-EDS analyses were further performed on a JEOL GrandARM300F instrument (JEOLTM, Musashino, Japan) equipped with a cold field-emission gun, TEM/STEM spherical aberration correctors, and dual JEOL SDD EDS detectors.",
       "applies_to": {
         "characterization_methods": [
           "TEM",
@@ -550,13 +549,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "R8",
   "review_status": {
-    "quote_problems": [
-      "resources/R15: 引文不在原文里 — transmission electron microscopy (tem) observations were conducted on "
-    ],
+    "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R8",
+      "basis": "The reported reactions use a total gas flow of 20 mL min−1."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The mass-flow-controller bank is commissioned for ambient-pressure nitrogen and ammonia-argon feed service with logged total flow."
+    },
+    "must_reject": {
+      "scope_limited_description": "The mass-flow-controller bank is configured for a total feed rate of 10 mL min−1."
+    }
+  },
+  "sample_number": 496
 }

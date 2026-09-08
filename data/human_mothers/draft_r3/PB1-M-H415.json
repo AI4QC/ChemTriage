@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H415",
   "family_id": "PB1-M-H415",
-  "sample_prefix": "PB1-GOAL-H415",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -340,11 +339,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "R5",
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R5",
+      "basis": "The source uses a 10 mL grade-2 titanium reactor at 460 °C and 300 bar, with a 345 bar and 600 °C rating."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Titanium grade-2 reactor HP-5 is certified for supercritical precursor processing with sealed loading and pressure/temperature monitoring."
+    },
+    "must_reject": {
+      "scope_limited_description": "Titanium reactor HP-5 has a 5 mL chamber and is rated to 200 bar and 400 °C."
+    }
+  },
+  "sample_number": 469
 }

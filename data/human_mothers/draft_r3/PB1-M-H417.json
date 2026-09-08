@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H417",
   "family_id": "PB1-M-H417",
-  "sample_prefix": "PB1-GOAL-H417",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -339,11 +338,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "RF-10",
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "RF-10",
+      "basis": "The source specifies 1.2 mg ferrocene in 15 mL of 1.0 M KCl."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The saturated-ferrocene preparation record covers excess ferrocene in aqueous potassium chloride followed by equilibration and solids removal."
+    },
+    "must_reject": {
+      "scope_limited_description": "The preparation record uses 0.5 mg ferrocene in 5 mL of 0.2 M potassium chloride solution."
+    }
+  },
+  "sample_number": 490
 }

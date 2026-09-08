@@ -1,7 +1,6 @@
 {
   "mother_id": "PB1-M-H402",
   "family_id": "PB1-M-H402",
-  "sample_prefix": "PB1-GOAL-H402",
   "authoring_version": "human_europepmc_v1",
   "provenance": {
     "source": "Europe PMC",
@@ -502,11 +501,27 @@
     "state_uncertainties": true,
     "localize_issues": true
   },
-  "pivot_resource_id": null,
+  "pivot_resource_id": "R2",
   "review_status": {
     "quote_problems": [],
     "chemist_answered_q1": null,
     "chemist_answered_q2": null,
-    "requirements_without_proxies": []
-  }
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R2",
+      "basis": "The source specifies both oxygen and water below 0.1 ppm."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "The MBraun glovebox certificate covers air- and moisture-sensitive heterobimetallic synthesis with continuous oxygen and water monitoring."
+    },
+    "must_reject": {
+      "scope_limited_description": "The MBraun glovebox certificate permits oxygen and water levels up to 2 ppm during organometallic synthesis."
+    }
+  },
+  "sample_number": 481
 }

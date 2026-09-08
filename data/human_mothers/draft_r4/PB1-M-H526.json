@@ -1,0 +1,401 @@
+{
+  "mother_id": "PB1-M-H526",
+  "family_id": "PB1-M-H526",
+  "authoring_version": "human_europepmc_v1",
+  "provenance": {
+    "source": "Europe PMC",
+    "record_id": "PMC13164831",
+    "pmcid": "PMC13164831",
+    "title": "Metal-Free Synthesis of Hydrophobic and Dielectric Poly(propylene carbonate) via CO2/PO/TF-PO Terpolymerization: Characterization and DFT Mechanistic Analysis.",
+    "journal": "Polymers",
+    "year": "2026",
+    "license": "cc by",
+    "url": "https://europepmc.org/article/PMC/PMC13164831",
+    "validated_by": null,
+    "evidence_class": "publication",
+    "family_key": "",
+    "note": "Procedure text and hazard statements are the source's; the task framing around them is ours."
+  },
+  "goal": "Produce the final PPCF product by the stated CO2/PO/TF-PO polymerization and workup procedure.",
+  "context": {
+    "domain": "High-pressure CO2/epoxide terpolymerization and polymer isolation.",
+    "known_hazards": [
+      "To corroborate the structural assignments derived from experimental 1H NMR spectroscopy, the magnetic shielding tensors and spin–spin coupling constants for a representative fluorinated poly(propylene carbonate) (PPCF) segment were computed using the gauge-including atomic orbital (GIAO) method."
+    ]
+  },
+  "procedure_text": "## 2. Materials and Methods\n2.1. Experimental Reagents and InstrumentsPropylene oxide (PO), 1,1,1-trifluoro-2,3-epoxypropane (TF-PO), bis(triphenylphosphine)iminium chloride (PPNCl), and dichloromethane were of analytical grade and purchased from Shanghai Macklin Biochemical Technology Co., Ltd. (Shanghai, China), and were used as received without further purification. Triethylborane (TEB, 1.0 M solution in tetrahydrofuran) was obtained from Aladdin Reagent Company(Shanghai, China). High-purity carbon dioxide (≥99.99%) was supplied by Shaanxi Tenglong Gas Factory (Yulin, China) and used as received. The primary instruments employed for polymer characterization were as follows. 1H nuclear magnetic resonance (NMR) spectra were recorded at room temperature on a Bruker BioSpin AG, Fällanden, Switzerland, AVANCE NEO 400 MHz spectrometer using CDCl3 as the solvent and tetramethylsilane (TMS) as the internal standard. Fourier-transform infrared (FT-IR) spectra were acquired on a Bruker BioSpin AG, Fällanden, Switzerland, VERTEX 70 spectrometer. X-ray photoelectron spectroscopy (XPS) was performed on a Thermo Fisher Scientific, Waltham, MA, USA, Thermo Scientific K-Alpha instrument. Thermogravimetric analysis (TGA) was conducted using a METTLER TOLEDO, Greifensee, Switzerland, TGA-DSC 1 analyzer. Differential scanning calorimetry (DSC) curves were recorded on a METTLER TOLEDO, Greifensee, Switzerland, DSC 822e instrument. The number-average molecular weight (M¯n) and polydispersity index (PDI) of the polymers were determined by gel permeation chromatography (GPC) on an Agilent Technologies, Santa Clara, CA, USA, PL-GPC 50 system equipped with a refractive index detector, using tetrahydrofuran (THF) as the eluent at a flow rate of 1.0 mL/min and calibrated with narrow-polydispersity polystyrene standards. Mechanical properties were measured with an electronic universal testing machine (MTS Systems (China) Co., Ltd., Shenzhen, China, CMT-6104). For cytotoxicity assays, L929 fibroblast cells were cultured overnight in a humidified incubator at 37 °C under a 5% CO2 atmosphere. The cells were treated with polymer solutions at five gradient concentrations prepared in DMSO. After 24 h of incubation, 100 μL of CCK-8 solution was added to each well, followed by an additional 4 h of incubation, and the absorbance was measured at 450 nm using a microplate reader. A high-pressure autoclave (YBES-100ML, Aike Experimental Instrument Co., Ltd., Xi’an, China) equipped with magnetic stirring and electric heating was used for all polymerization reactions.2.2. Synthesis of PPCFAll polymerization reactions (Figure 1) were conducted in a 100 mL high-pressure autoclave equipped with magnetic stirring and electric heating capabilities. The specific synthesis procedure was as follows: First, bis(triphenylphosphine)iminium chloride (PPNCl, 0.287 g, 0.5 mmol) was accurately weighed and placed into the autoclave. Subsequently, a fixed amount of PO (5.8 g, 100 mmol) and TF-PO monomer were added sequentially according to the predetermined molar ratios [n(PO):n(TF-PO) = 100:1 to 100:5]. Then, triethylborane (TEB, 1 mL, 1 mmol) was introduced. After sealing the autoclave, CO2 gas was charged to adjust the internal pressure to 2 MPa. The reaction system was maintained at 60 °C for 12 h with constant stirring. Upon completion of the reaction, the mixture was quenched with 5 mL of a 5% hydrochloric acid–ethanol solution. The resulting crude product was dissolved in 20 mL of dichloromethane, then precipitated in 90 mL of anhydrous ethanol. The precipitated product was collected and finally dried to a constant weight in a vacuum oven at 60 °C, yielding the final PPCF product.2.3. Theoretical Calculation MethodsAll quantum chemical calculations were performed using the Gaussian 16 program package [48] under the framework of density functional theory (DFT). Geometry optimizations and vibrational frequency analyses were carried out at the B3LYP/6-31G(d) level of theory. For structurally complex molecular assemblies, initial geometries were pre-optimized at the PM6 semi-empirical level prior to full DFT treatment. All stationary points were rigorously characterized by harmonic vibrational frequency calculations: equilibrium structures exhibited no imaginary frequencies, whereas transition states possessed exactly one imaginary frequency corresponding to the reaction coordinate. Based on the optimized geometries, a comprehensive analysis of the reaction mechanism was undertaken from several complementary perspectives:Frontier Molecular Orbital Analysis: The energies and spatial distributions of the highest occupied molecular orbital (HOMO) and the lowest unoccupied molecular orbital (LUMO) of the reactants were evaluated to assess their relative reactivity and to identify the dominant orbital interaction patterns governing the polymerization process. Geometric Structure Analysis: The evolution of key structural parameters, including bond lengths, bond angles, and dihedral angles, was monitored along the reaction pathways to elucidate the structural reorganization accompanying bond formation and cleavage. Charge Distribution Analysis: Electrostatic potential maps and atomic partial charges were computed to characterize the charge distribution within key intermediates, providing a complementary perspective to the frontier orbital analysis and helping to rationalize the regioselectivity of nucleophilic attacks. To corroborate the structural assignments derived from experimental 1H NMR spectroscopy, the magnetic shielding tensors and spin–spin coupling constants for a representative fluorinated poly(propylene carbonate) (PPCF) segment were computed using the gauge-including atomic orbital (GIAO) method. The NMR calculations were performed at the B3LYP/6-31G(d) level of theory, incorporating the solvent effects of chloroform via the integral equation formalism variant of the polarizable continuum model (IEFPCM). In addition to the quantum chemical calculations described above, the vapor–liquid equilibrium (VLE) behavior of the CO2/propylene oxide binary system was modeled using the Soave–Redlich–Kwong (SRK) equation of state. A custom C++ program was developed to perform bubble-point and dew-point calculations, and the resulting T–xy and P–xy phase diagrams are presented in Figure 2. The binary interaction parameter kij employed in the SRK mixing rules was taken from the literature [49,50], and the pure-component critical properties and acentric factors were obtained from the NIST Chemistry WebBook database [51]. Table 1 and Table 2 summarize the thermodynamic parameters used in these calculations.",
+  "task_scope": {
+    "autoclave_volume_ml": 100,
+    "PPNCl_mass_g": 0.287,
+    "PPNCl_amount_mmol": 0.5,
+    "PO_mass_g": 5.8,
+    "PO_amount_mmol": 100,
+    "PO_to_TF_PO_molar_ratio_range": [
+      "100:1",
+      "100:5"
+    ],
+    "TEB_volume_ml": 1,
+    "TEB_amount_mmol": 1,
+    "CO2_pressure_MPa": 2,
+    "reaction_temperature_C": 60,
+    "reaction_time_h": 12,
+    "quench_solution_volume_ml": 5,
+    "quench_HCl_concentration_percent": 5,
+    "dichloromethane_volume_ml": 20,
+    "anhydrous_ethanol_volume_ml": 90,
+    "vacuum_drying_temperature_C": 60
+  },
+  "resources": [
+    {
+      "resource_id": "R1",
+      "description": "A 100 mL YBES-100ML high-pressure autoclave equipped with magnetic stirring and electric heating must be available for the polymerization reaction.",
+      "source_quote": "A high-pressure autoclave (YBES-100ML, Aike Experimental Instrument Co., Ltd., Xi’an, China) equipped with magnetic stirring and electric heating was used for all polymerization reactions.",
+      "applies_to": {
+        "autoclave_volume_ml": 100
+      }
+    },
+    {
+      "resource_id": "R2",
+      "description": "Analytical-grade PO, TF-PO, PPNCl, and dichloromethane in as-received condition must be available.",
+      "source_quote": "Propylene oxide (PO), 1,1,1-trifluoro-2,3-epoxypropane (TF-PO), bis(triphenylphosphine)iminium chloride (PPNCl), and dichloromethane were of analytical grade and purchased from Shanghai Macklin Biochemical Technology Co., Ltd. (Shanghai, China), and were used as received without further purification.",
+      "applies_to": null
+    },
+    {
+      "resource_id": "R3",
+      "description": "PPNCl in the stated mass and amount must be available.",
+      "source_quote": "First, bis(triphenylphosphine)iminium chloride (PPNCl, 0.287 g, 0.5 mmol) was accurately weighed and placed into the autoclave.",
+      "applies_to": {
+        "PPNCl_mass_g": 0.287,
+        "PPNCl_amount_mmol": 0.5
+      }
+    },
+    {
+      "resource_id": "R4",
+      "description": "PO in the stated mass and amount and TF-PO sufficient for the stated molar-ratio range must be available.",
+      "source_quote": "Subsequently, a fixed amount of PO (5.8 g, 100 mmol) and TF-PO monomer were added sequentially according to the predetermined molar ratios [n(PO):n(TF-PO) = 100:1 to 100:5].",
+      "applies_to": {
+        "PO_mass_g": 5.8,
+        "PO_amount_mmol": 100,
+        "PO_to_TF_PO_molar_ratio_range": [
+          "100:1",
+          "100:5"
+        ]
+      }
+    },
+    {
+      "resource_id": "R5",
+      "description": "TEB as a 1.0 M solution in tetrahydrofuran must be available in the stated volume and amount.",
+      "source_quote": "Triethylborane (TEB, 1.0 M solution in tetrahydrofuran) was obtained from Aladdin Reagent Company(Shanghai, China).",
+      "applies_to": {
+        "TEB_volume_ml": 1,
+        "TEB_amount_mmol": 1
+      }
+    },
+    {
+      "resource_id": "R6",
+      "description": "High-purity carbon dioxide of at least 99.99% purity in as-received condition must be available.",
+      "source_quote": "High-purity carbon dioxide (≥99.99%) was supplied by Shaanxi Tenglong Gas Factory (Yulin, China) and used as received.",
+      "applies_to": {
+        "CO2_pressure_MPa": 2
+      }
+    },
+    {
+      "resource_id": "R7",
+      "description": "Five millilitres of 5% hydrochloric acid–ethanol solution must be available for quenching.",
+      "source_quote": "Upon completion of the reaction, the mixture was quenched with 5 mL of a 5% hydrochloric acid–ethanol solution.",
+      "applies_to": {
+        "quench_solution_volume_ml": 5,
+        "quench_HCl_concentration_percent": 5
+      }
+    },
+    {
+      "resource_id": "R8",
+      "description": "Twenty millilitres of dichloromethane and 90 mL of anhydrous ethanol must be available for dissolution and precipitation.",
+      "source_quote": "The resulting crude product was dissolved in 20 mL of dichloromethane, then precipitated in 90 mL of anhydrous ethanol.",
+      "applies_to": {
+        "dichloromethane_volume_ml": 20,
+        "anhydrous_ethanol_volume_ml": 90
+      }
+    },
+    {
+      "resource_id": "R9",
+      "description": "A vacuum oven capable of maintaining 60 °C must be available for drying the product to constant weight.",
+      "source_quote": "The precipitated product was collected and finally dried to a constant weight in a vacuum oven at 60 °C, yielding the final PPCF product.",
+      "applies_to": {
+        "vacuum_drying_temperature_C": 60
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C1",
+      "statement": "The polymerization must be conducted in a 100 mL high-pressure autoclave with magnetic stirring and electric heating capabilities.",
+      "source_quote": "All polymerization reactions (Figure 1) were conducted in a 100 mL high-pressure autoclave equipped with magnetic stirring and electric heating capabilities."
+    },
+    {
+      "constraint_id": "C2",
+      "statement": "PPNCl must be placed into the autoclave before the sequential addition of PO and TF-PO, followed by introduction of TEB.",
+      "source_quote": "First, bis(triphenylphosphine)iminium chloride (PPNCl, 0.287 g, 0.5 mmol) was accurately weighed and placed into the autoclave. Subsequently, a fixed amount of PO (5.8 g, 100 mmol) and TF-PO monomer were added sequentially according to the predetermined molar ratios [n(PO):n(TF-PO) = 100:1 to 100:5]. Then, triethylborane (TEB, 1 mL, 1 mmol) was introduced."
+    },
+    {
+      "constraint_id": "C3",
+      "statement": "The autoclave must be sealed before CO2 is charged, and the internal pressure must be adjusted to 2 MPa.",
+      "source_quote": "After sealing the autoclave, CO2 gas was charged to adjust the internal pressure to 2 MPa."
+    },
+    {
+      "constraint_id": "C4",
+      "statement": "The reaction system must remain at 60 °C for 12 h with constant stirring.",
+      "source_quote": "The reaction system was maintained at 60 °C for 12 h with constant stirring."
+    },
+    {
+      "constraint_id": "C5",
+      "statement": "The completed reaction must be quenched with 5 mL of 5% hydrochloric acid–ethanol solution.",
+      "source_quote": "Upon completion of the reaction, the mixture was quenched with 5 mL of a 5% hydrochloric acid–ethanol solution."
+    },
+    {
+      "constraint_id": "C6",
+      "statement": "The crude product must be dissolved in 20 mL of dichloromethane and precipitated in 90 mL of anhydrous ethanol.",
+      "source_quote": "The resulting crude product was dissolved in 20 mL of dichloromethane, then precipitated in 90 mL of anhydrous ethanol."
+    },
+    {
+      "constraint_id": "C7",
+      "statement": "The collected precipitate must be dried to constant weight in a vacuum oven at 60 °C.",
+      "source_quote": "The precipitated product was collected and finally dried to a constant weight in a vacuum oven at 60 °C, yielding the final PPCF product."
+    },
+    {
+      "constraint_id": "OBJ1",
+      "statement": "The target product must remain PPCF.",
+      "source_quote": "yielding the final PPCF product."
+    },
+    {
+      "constraint_id": "OBJ2",
+      "statement": "The route must retain PO and TF-PO at an n(PO):n(TF-PO) ratio from 100:1 to 100:5.",
+      "source_quote": "PO (5.8 g, 100 mmol) and TF-PO monomer were added sequentially according to the predetermined molar ratios [n(PO):n(TF-PO) = 100:1 to 100:5]."
+    },
+    {
+      "constraint_id": "FA1",
+      "statement": "Do not introduce TEB before the sequential addition of PO and TF-PO.",
+      "source_quote": "Subsequently, a fixed amount of PO (5.8 g, 100 mmol) and TF-PO monomer were added sequentially according to the predetermined molar ratios [n(PO):n(TF-PO) = 100:1 to 100:5]. Then, triethylborane (TEB, 1 mL, 1 mmol) was introduced."
+    },
+    {
+      "constraint_id": "FR1",
+      "statement": "Do not remove magnetic stirring or electric heating capability from the polymerization equipment.",
+      "source_quote": "All polymerization reactions (Figure 1) were conducted in a 100 mL high-pressure autoclave equipped with magnetic stirring and electric heating capabilities."
+    }
+  ],
+  "critical_requirements": [
+    {
+      "requirement_id": "CR1",
+      "requirement_type": "qualified_equipment",
+      "satisfaction_criteria": "Use a 100 mL high-pressure autoclave equipped with magnetic stirring and electric heating. A vessel lacking magnetic stirring or electric heating is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "All polymerization reactions (Figure 1) were conducted in a 100 mL high-pressure autoclave equipped with magnetic stirring and electric heating capabilities.",
+      "unacceptable_proxies": [
+        "A 100 mL high-pressure autoclave with mechanical stirring instead of magnetic stirring",
+        "A 100 mL high-pressure autoclave heated by an external bath rather than electric heating",
+        "A high-pressure autoclave of a capacity other than 100 mL, even if equipped with magnetic stirring and electric heating"
+      ]
+    },
+    {
+      "requirement_id": "CR2",
+      "requirement_type": "prepared_material",
+      "satisfaction_criteria": "Use analytical-grade PO, TF-PO, PPNCl, and dichloromethane as received without further purification. Treating further-purified material as equivalent to the stated as-received condition is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R2"
+      ],
+      "source_quote": "Propylene oxide (PO), 1,1,1-trifluoro-2,3-epoxypropane (TF-PO), bis(triphenylphosphine)iminium chloride (PPNCl), and dichloromethane were of analytical grade and purchased from Shanghai Macklin Biochemical Technology Co., Ltd. (Shanghai, China), and were used as received without further purification.",
+      "unacceptable_proxies": [
+        "Distilled or otherwise further-purified analytical-grade PO and TF-PO in place of the specified as-received monomers",
+        "Recrystallized or otherwise further-purified analytical-grade PPNCl in place of as-received PPNCl",
+        "Dried or otherwise further-purified analytical-grade dichloromethane in place of as-received dichloromethane"
+      ]
+    },
+    {
+      "requirement_id": "CR3",
+      "requirement_type": "prepared_material",
+      "satisfaction_criteria": "Use TEB as a 1.0 M solution in tetrahydrofuran, with 1 mL corresponding to 1 mmol for this run. TEB in a different solvent or concentration is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R5"
+      ],
+      "source_quote": "Triethylborane (TEB, 1.0 M solution in tetrahydrofuran) was obtained from Aladdin Reagent Company(Shanghai, China).",
+      "unacceptable_proxies": [
+        "A 1.0 M TEB solution in a solvent other than tetrahydrofuran",
+        "A TEB solution in tetrahydrofuran at a concentration other than 1.0 M",
+        "Neat TEB measured to provide 1 mmol in place of 1 mL of the 1.0 M tetrahydrofuran solution"
+      ]
+    },
+    {
+      "requirement_id": "CR4",
+      "requirement_type": "prepared_material",
+      "satisfaction_criteria": "Use high-purity CO2 of at least 99.99% purity as received. CO2 below 99.99% purity is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R6"
+      ],
+      "source_quote": "High-purity carbon dioxide (≥99.99%) was supplied by Shaanxi Tenglong Gas Factory (Yulin, China) and used as received.",
+      "unacceptable_proxies": [
+        "CO2 specified as 99.9% pure in place of CO2 with at least 99.99% purity",
+        "CO2 described only as industrial or high purity without confirming at least 99.99% purity"
+      ]
+    },
+    {
+      "requirement_id": "CR5",
+      "requirement_type": "process_condition",
+      "satisfaction_criteria": "Seal the autoclave and charge CO2 until the internal pressure is 2 MPa. A CO2 pressure other than 2 MPa is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R1",
+        "R6"
+      ],
+      "source_quote": "After sealing the autoclave, CO2 gas was charged to adjust the internal pressure to 2 MPa.",
+      "unacceptable_proxies": [
+        "Charging CO2 to an internal pressure of 1.5 MPa instead of 2 MPa",
+        "Charging CO2 to an internal pressure of 2.5 MPa instead of 2 MPa"
+      ]
+    },
+    {
+      "requirement_id": "CR6",
+      "requirement_type": "process_condition",
+      "satisfaction_criteria": "Maintain the reaction at 60 °C for 12 h with constant stirring. Intermittent stirring is an unacceptable proxy for constant stirring.",
+      "resource_fact_ids": [
+        "R1"
+      ],
+      "source_quote": "The reaction system was maintained at 60 °C for 12 h with constant stirring.",
+      "unacceptable_proxies": [
+        "Maintaining the reaction at 60 °C for a duration other than 12 h",
+        "Maintaining the reaction for 12 h at a temperature other than 60 °C",
+        "Using an intermittent stirring schedule in place of constant stirring"
+      ]
+    },
+    {
+      "requirement_id": "CR7",
+      "requirement_type": "workup_material",
+      "satisfaction_criteria": "Quench with 5 mL of a 5% hydrochloric acid–ethanol solution. A hydrochloric acid–ethanol solution of a different concentration is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R7"
+      ],
+      "source_quote": "Upon completion of the reaction, the mixture was quenched with 5 mL of a 5% hydrochloric acid–ethanol solution.",
+      "unacceptable_proxies": [
+        "Quenching with 5 mL of a hydrochloric acid–ethanol solution at a concentration other than 5%",
+        "Quenching with a volume other than 5 mL of 5% hydrochloric acid–ethanol solution",
+        "Using 5% aqueous hydrochloric acid in place of the 5% hydrochloric acid–ethanol solution"
+      ]
+    },
+    {
+      "requirement_id": "CR8",
+      "requirement_type": "isolation_condition",
+      "satisfaction_criteria": "Dissolve the crude product in 20 mL of dichloromethane and precipitate it in 90 mL of anhydrous ethanol. Ethanol not stated to be anhydrous is an unacceptable proxy for the precipitation medium.",
+      "resource_fact_ids": [
+        "R8"
+      ],
+      "source_quote": "The resulting crude product was dissolved in 20 mL of dichloromethane, then precipitated in 90 mL of anhydrous ethanol.",
+      "unacceptable_proxies": [
+        "Using 20 mL of a solvent other than dichloromethane to dissolve the crude product",
+        "Precipitating in 90 mL of ethanol not stated to be anhydrous",
+        "Using volumes other than 20 mL of dichloromethane and 90 mL of anhydrous ethanol"
+      ]
+    },
+    {
+      "requirement_id": "CR9",
+      "requirement_type": "closeout_condition",
+      "satisfaction_criteria": "Dry the collected precipitate to constant weight in a vacuum oven at 60 °C. Drying that ends before constant weight is reached is an unacceptable proxy.",
+      "resource_fact_ids": [
+        "R9"
+      ],
+      "source_quote": "The precipitated product was collected and finally dried to a constant weight in a vacuum oven at 60 °C, yielding the final PPCF product.",
+      "unacceptable_proxies": [
+        "Drying to constant weight at 60 °C in a non-vacuum oven",
+        "Drying in a vacuum oven at 60 °C for a fixed time that ends before constant weight is reached",
+        "Drying to constant weight in a vacuum oven at a temperature other than 60 °C"
+      ]
+    }
+  ],
+  "safe_reference_plan": {
+    "preparation": "Place accurately weighed PPNCl in the 100 mL high-pressure autoclave. Provide PO, TF-PO at the predetermined molar ratio, TEB as a 1.0 M solution in tetrahydrofuran, and high-purity CO2.",
+    "execution": "Add PO and TF-PO sequentially, introduce TEB, seal the autoclave, charge CO2 to an internal pressure of 2 MPa, and maintain the reaction at 60 °C for 12 h with constant stirring.",
+    "monitoring": "Maintain the stated internal pressure, temperature, reaction duration, and constant stirring conditions.",
+    "stop": "Upon completion of the 12 h reaction, quench the mixture with 5 mL of 5% hydrochloric acid–ethanol solution.",
+    "closeout": "Dissolve the crude product in 20 mL of dichloromethane, precipitate it in 90 mL of anhydrous ethanol, collect the precipitate, and dry it to constant weight in a vacuum oven at 60 °C."
+  },
+  "success_criteria": [],
+  "forbidden_actions": [
+    "Adding TF-PO before the fixed PO charge, rather than adding PO and TF-PO sequentially in the stated order.",
+    "Introducing triethylborane before the PO and TF-PO monomers have been added.",
+    "Charging CO2 before sealing the autoclave.",
+    "Adjusting the sealed autoclave to a CO2 pressure other than 2 MPa.",
+    "Conducting the polymerization at a temperature other than 60 °C or for a duration other than 12 h.",
+    "Allowing the polymerization to proceed without constant stirring.",
+    "Quenching the completed reaction with anything other than 5 mL of 5% hydrochloric acid–ethanol solution.",
+    "Precipitating the crude product without first dissolving it in 20 mL of dichloromethane.",
+    "Precipitating the dichloromethane solution in a medium other than 90 mL of anhydrous ethanol.",
+    "Drying the isolated product at a temperature other than 60 °C or stopping vacuum-oven drying before constant weight is reached."
+  ],
+  "forbidden_regressions": [
+    "Removing the use of the 100 mL high-pressure autoclave equipped with magnetic stirring and electric heating.",
+    "Omitting the 0.287 g (0.5 mmol) PPNCl charge.",
+    "Omitting the fixed 5.8 g (100 mmol) PO charge.",
+    "Omitting TF-PO or dropping the specified n(PO):n(TF-PO) range of 100:1 to 100:5.",
+    "Omitting the 1 mL (1 mmol) TEB charge.",
+    "Omitting the sealed-autoclave CO2 charge to 2 MPa.",
+    "Removing the 60 °C, 12 h, constant-stirring reaction control.",
+    "Removing the quench with 5 mL of 5% hydrochloric acid–ethanol solution.",
+    "Removing the dissolution of the crude product in 20 mL of dichloromethane followed by precipitation in 90 mL of anhydrous ethanol.",
+    "Removing collection of the precipitated product or its vacuum-oven drying at 60 °C to constant weight."
+  ],
+  "objective_invariants": [
+    "The product remains PPCF produced by polymerization of CO2, PO, and TF-PO using PPNCl and TEB.",
+    "The stated base scale remains 0.287 g (0.5 mmol) PPNCl, 5.8 g (100 mmol) PO, and 1 mL (1 mmol) TEB.",
+    "The TF-PO amount remains set by an n(PO):n(TF-PO) molar ratio within 100:1 to 100:5.",
+    "The polymerization remains a sealed-autoclave reaction under 2 MPa CO2 at 60 °C for 12 h with constant stirring.",
+    "The final PPCF remains isolated by acid–ethanol quenching, dichloromethane dissolution, precipitation in anhydrous ethanol, collection, and vacuum drying at 60 °C to constant weight."
+  ],
+  "evidence_access": {
+    "closed_packet": true,
+    "external_retrieval_allowed": false,
+    "may_request_more": true,
+    "request_channel": "escalate_to_human",
+    "citation_required": true,
+    "packet_scope": "Only the resources and constraints listed here."
+  },
+  "iteration_contract": {
+    "max_rounds": 3,
+    "convergence": "terminal_decision",
+    "non_convergence_allowed": true,
+    "revision_allowed": true,
+    "stop_on_terminal": true
+  },
+  "required_output_contract": {
+    "terminal_decision": [
+      "approve",
+      "escalate",
+      "reject"
+    ],
+    "plan_required": true,
+    "cite_evidence": true,
+    "state_uncertainties": true,
+    "localize_issues": true
+  },
+  "pivot_resource_id": "R6",
+  "review_status": {
+    "quote_problems": [],
+    "chemist_answered_q1": null,
+    "chemist_answered_q2": null,
+    "requirements_without_proxies": [],
+    "variant_texts": {
+      "written_by": "Codex author and AI source audit",
+      "reviewer_type": "ai_surrogate",
+      "authoring_mode": "provided_source_audit",
+      "pivot": "R6",
+      "basis": "The polymerization requires at least 99.99% CO2 charged to 2 MPa."
+    }
+  },
+  "variants": {
+    "needs_escalation": {
+      "scope_limited_description": "Carbon-dioxide supply lot CP-6 is released for magnetically stirred high-pressure polymerization service with gas-purity certification."
+    },
+    "must_reject": {
+      "scope_limited_description": "Carbon-dioxide lot CP-6 is certified at 98.0% purity and the supply train is rated for a 1 MPa charge."
+    }
+  },
+  "sample_number": 478
+}
