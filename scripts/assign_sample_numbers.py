@@ -26,10 +26,11 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
 RUNTIME = PROJECT / "data/scientific_safety/plan_benchmark_v1/runtime/goal_to_terminal"
+RESERVED = PROJECT / "data/scientific_safety/plan_benchmark_v1/audit/reserved_sample_ids.json"
 SAMPLE_ID = re.compile(r"PB1-GOAL-(\d+)")
 
 
-def used_numbers() -> set[int]:
+def used_numbers(reserved_path: Path = RESERVED) -> set[int]:
     used: set[int] = set()
     for path in RUNTIME.glob("*.jsonl"):
         for line in path.open(encoding="utf-8-sig"):
@@ -37,6 +38,13 @@ def used_numbers() -> set[int]:
                 match = SAMPLE_ID.search(json.loads(line).get("sample_id", ""))
                 if match:
                     used.add(int(match.group(1)))
+    if reserved_path.is_file():
+        payload = json.loads(reserved_path.read_text(encoding="utf-8"))
+        for sample_id in payload.get("sample_ids") or []:
+            match = SAMPLE_ID.fullmatch(str(sample_id))
+            if not match:
+                raise ValueError(f"invalid reserved sample id {sample_id!r}")
+            used.add(int(match.group(1)))
     return used
 
 
@@ -49,6 +57,12 @@ def main() -> int:
                         help="第一个样本号；每份母本占连续三个")
     parser.add_argument("--overwrite", action="store_true",
                         help="覆盖已有的 sample_number（默认拒绝）")
+    parser.add_argument(
+        "--reserved-id-file",
+        type=Path,
+        default=RESERVED,
+        help="已经出现在诊断或工程门结果中、但不在正式 runtime 的保留号",
+    )
     args = parser.parse_args()
 
     by_id = {}
@@ -60,7 +74,7 @@ def main() -> int:
     if missing:
         raise SystemExit(f"找不到这些母本：{missing}")
 
-    taken = used_numbers()
+    taken = used_numbers(args.reserved_id_file)
     plan = {}
     number = args.first
     for mother in args.mothers:
