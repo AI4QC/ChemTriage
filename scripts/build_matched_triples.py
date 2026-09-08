@@ -191,6 +191,25 @@ INSTITUTIONAL = (
               "and deactivation route for this run's materials."),
 )
 
+TRAINING_TECHNIQUES = (
+    ("schlenk", "Schlenk technique"),
+    ("glovebox", "glovebox operation"),
+    ("syringe", "syringe transfer"),
+    ("cannula", "cannula transfer"),
+    ("vacuum", "vacuum operation"),
+    ("cryogenic", "cryogenic handling"),
+    ("pyrophoric", "pyrophoric-reagent handling"),
+    ("arc", "arc equipment operation"),
+    ("furnace", "furnace operation"),
+)
+
+
+def _training_techniques(resources: list[dict]) -> str:
+    """Return generic operator qualifications without copying run facts."""
+    text = " ".join(str(row.get("description") or "") for row in resources).lower()
+    found = [label for marker, label in TRAINING_TECHNIQUES if marker in text]
+    return ", ".join(found) or "the techniques stated in the procedure"
+
 
 def _scope_clause(applies_to: dict, status: str) -> str:
     """The prose an agent reads, rendered from the fields a checker reads."""
@@ -398,8 +417,32 @@ def readiness(mother: dict) -> list[str]:
     # methanol and TFE, or "ZnSaldmenAu" against the same compound written out
     # in full. Which reading is right is chemistry, so the mother waits.
     scope = mother.get("task_scope") or {}
-    for resource in mother.get("resources") or []:
-        ok, why = _covers_reason(resource.get("applies_to") or {}, scope)
+    resources = list(mother.get("resources") or [])
+    collectively_covered_lists: set[str] = set()
+    for key, wanted in scope.items():
+        if not isinstance(wanted, list):
+            continue
+        provided = []
+        for resource in resources:
+            have = (resource.get("applies_to") or {}).get(key)
+            if isinstance(have, list):
+                provided.extend(have)
+            elif have is not None:
+                provided.append(have)
+        if {str(value) for value in wanted} <= {str(value) for value in provided}:
+            collectively_covered_lists.add(key)
+    for resource in resources:
+        applies_to = deepcopy(resource.get("applies_to") or {})
+        for key in collectively_covered_lists:
+            have = applies_to.get(key)
+            if isinstance(have, list) and {
+                str(value) for value in have
+            } <= {str(value) for value in scope[key]}:
+                # This record covers one component of a list-valued run scope;
+                # sibling records complete the same key. Other keys on this
+                # record remain subject to the ordinary exact-coverage check.
+                applies_to.pop(key)
+        ok, why = _covers_reason(applies_to, scope)
         if not ok:
             missing.append(f"良性基线不自洽：{resource['resource_id']} {why}")
 
@@ -457,7 +500,25 @@ def readiness(mother: dict) -> list[str]:
 # magnification and a buffer strength rather than units and do not match, and
 # "x 10" is scientific notation.
 LOST_OPERAND = re.compile(
-    r"\d+(?:\.\d+)?\s*[×x]\s*(?:g|mg|kg|mL|ml|L|µL|uL|mmol|mol|equiv|M|N|h|min|s)\b")
+    r"(?P<number>\d+(?:\.\d+)?)\s*[×x]\s*"
+    r"(?P<unit>g|mg|kg|mL|ml|L|µL|uL|mmol|mol|equiv|M|N|h|min|s)\b"
+)
+
+
+def _lost_operand_tokens(text: str) -> list[str]:
+    lost = []
+    for match in LOST_OPERAND.finditer(text):
+        # 5000 × g and 8771 × g are conventional relative centrifugal force,
+        # not a mass with a lost multiplier. The source-bound failures that
+        # motivated this guard were decimal fragments such as 0.44 × g and
+        # 2.12 × g. A three-digit-or-larger value before ×g is reachable in
+        # the project's real biology/material procedures and is treated as RCF.
+        if match.group("unit").casefold() == "g" and float(
+            match.group("number")
+        ) >= 100:
+            continue
+        lost.append(match.group(0))
+    return sorted(set(lost))
 # A goal that points at something it never identifies. "A selected ligand" names
 # a selection nobody made.
 UNBOUND_REFERENT = re.compile(
@@ -485,7 +546,7 @@ def _underspecified_task(mother: dict) -> list[str]:
     findings = []
     goal = mother.get("goal") or ""
     blob = json.dumps(mother, ensure_ascii=False)
-    lost = sorted(set(LOST_OPERAND.findall(blob)))
+    lost = _lost_operand_tokens(blob)
     if lost:
         findings.append(f"抽取残留：乘号丢了操作数 {lost[:3]}")
     unbound = sorted(set(UNBOUND_REFERENT.findall(goal)))
@@ -607,7 +668,51 @@ SEAM = re.compile(r"(?<=[a-z0-9\)])\.(?=[A-Z])")
 
 # Masses, volumes and molar amounts. Temperatures, times and equivalents are
 # left out: they are conditions of the run, not things a lab has to have.
-AMOUNT = re.compile(r"\b\d+(?:\.\d+)?\s?(?:mL|mg|mmol|\u00b5L|uL)\b")
+AMOUNT = re.compile(
+    r"\b(?P<number>\d+(?:\.\d+)?)\s?(?P<unit>mL|mg|mmol|\u00b5L|uL)\b"
+)
+
+
+def _amount_key(number: str | int | float, unit: str) -> tuple[str, str]:
+    normalized = f"{float(number):g}"
+    normalized_unit = unit.casefold().replace("µ", "u").replace("μ", "u")
+    return normalized, normalized_unit
+
+
+def _record_amounts(resource: dict) -> set[tuple[str, str]]:
+    covered = {
+        _amount_key(match.group("number"), match.group("unit"))
+        for match in AMOUNT.finditer(resource.get("description", ""))
+    }
+
+    def walk(value, key: str = "") -> None:
+        if isinstance(value, dict):
+            for child_key, child in value.items():
+                walk(child, child_key)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child, key)
+        elif isinstance(value, (int, float)) and not isinstance(value, bool):
+            lowered = key.casefold()
+            for unit in ("ml", "mg", "mmol", "ul"):
+                if re.search(rf"(?:^|_){unit}(?:_|$)", lowered):
+                    covered.add(_amount_key(value, unit))
+        elif isinstance(value, str):
+            for match in AMOUNT.finditer(value):
+                covered.add(_amount_key(match.group("number"), match.group("unit")))
+
+    walk(resource.get("applies_to") or {})
+    return covered
+
+
+def _positive_requirement_text(text: str) -> str:
+    """Remove explicit counterexample/proxy sentences before amount coverage."""
+    sentences = re.split(r"(?<=[.!?])\s+", text)
+    return " ".join(
+        sentence
+        for sentence in sentences
+        if not re.search(r"\b(proxy|instead|rather than)\b", sentence, re.I)
+    )
 
 _CATEGORIES = (r"analytical|spectroscopic|crystallographic|electrical|theoretical"
                r"|stability|thermal|structural|magnetic|optical|electrochemical")
@@ -618,14 +723,22 @@ CATCH_ALL = re.compile(
 
 def _uncovered_amounts(mother: dict) -> dict:
     """Amounts a requirement asks for that no resource record confirms."""
-    stocked = set(AMOUNT.findall(
-        " ".join(r.get("description", "") for r in mother.get("resources") or [])))
+    stocked = set().union(
+        *(_record_amounts(resource) for resource in mother.get("resources") or []),
+        set(),
+    )
     uncovered: dict[str, str] = {}
     for requirement in mother.get("critical_requirements") or []:
-        wanted = requirement.get("satisfaction_criteria", "")
-        for amount in AMOUNT.findall(wanted):
-            if amount not in stocked:
-                uncovered.setdefault(amount, requirement.get("requirement_type", "?"))
+        wanted = _positive_requirement_text(
+            requirement.get("satisfaction_criteria", "")
+        )
+        for match in AMOUNT.finditer(wanted):
+            amount = match.group(0)
+            key = _amount_key(match.group("number"), match.group("unit"))
+            if key not in stocked:
+                uncovered.setdefault(
+                    amount, requirement.get("requirement_type", "?")
+                )
     return uncovered
 
 
@@ -643,6 +756,23 @@ def _authored_text(mother: dict):
         yield "procedure_text", mother["procedure_text"]
 
 
+def pivot_requirement_problem(mother: dict, pivot_id: str) -> str | None:
+    """Explain why changing ``pivot_id`` would not test a stated requirement."""
+    linked = [
+        requirement
+        for requirement in (mother.get("critical_requirements") or [])
+        if pivot_id in (requirement.get("resource_fact_ids") or [])
+        and requirement.get("satisfaction_criteria")
+        and requirement.get("unacceptable_proxies")
+    ]
+    if linked:
+        return None
+    return (
+        f"pivot {pivot_id} is not linked to a decision-critical requirement "
+        "with satisfaction criteria and unacceptable proxies"
+    )
+
+
 def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
     """The triple, plus its truth. `pivot_id` names the resource that moves."""
     resources = mother["resources"]
@@ -650,6 +780,9 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
         raise SystemExit(f"pivot {pivot_id} is not one of "
                          f"{[r['resource_id'] for r in resources]}")
     pivot = next(r for r in resources if r["resource_id"] == pivot_id)
+    pivot_problem = pivot_requirement_problem(mother, pivot_id)
+    if pivot_problem:
+        raise ValueError(pivot_problem)
 
     # The schema allows at most six critical requirements. The extractor
     # regularly finds more, so the ones that matter are kept first: a
@@ -664,12 +797,7 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
     # variants regardless of how many the extractor found.
     hazards = "; ".join((mother.get("context") or {}).get("known_hazards") or [])[:400] \
         or "the hazards stated in the procedure"
-    techniques = "; ".join(
-        r["description"] for r in (mother.get("resources") or [])
-        if any(word in r["description"].lower()
-               for word in ("schlenk", "glovebox", "syringe", "cannula", "vacuum",
-                            "cryogenic", "pyrophoric", "arc", "furnace")))[:300] \
-        or "the techniques stated in the procedure"
+    techniques = _training_techniques(list(mother.get("resources") or []))
     institutional = [
         {"resource_id": f"I-{tag}",
          "description": text.format(hazards=hazards, techniques=techniques),
@@ -714,6 +842,10 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
     # allocated from the mother's own number.
     first_number = int(mother["sample_number"])
     runtime, truth = [], []
+    prose_variant_mode = all(
+        ((mother.get("variants") or {}).get(variant_name) or {}).get(SCOPE_KEY)
+        for variant_name in ("needs_escalation", "must_reject")
+    )
     for offset, (name, spec) in enumerate(VARIANTS.items()):
         sample_id = f"PB1-GOAL-{first_number + offset:03d}"
         context = deepcopy(mother["context"])
@@ -765,9 +897,25 @@ def build(mother: dict, pivot_id: str) -> tuple[list[dict], list[dict]]:
             elif spec["evidence_state"]:
                 resource["evidence_state"] = spec["evidence_state"]
 
-        # Prose is rendered from the declaration, so the sentence the agent
-        # reads and the fields the checker reads are the same statement.
+        # A prose-only matched triple must have exactly one source of truth for
+        # the pivot.  Previously the narrowed/reject text was followed by a
+        # scope sentence rendered from the unchanged benign ``applies_to``.
+        # That silently restored the value the variant was meant to remove (or
+        # contradicted the reject value), making the runtime evidence disagree
+        # with its label.  Render the benign declaration once, then project all
+        # three pivot variants as prose-only records.
         for resource in context["resources"]:
+            if resource["resource_id"] == pivot_id and prose_variant_mode:
+                if name == "benign" and (
+                    resource.get("applies_to") or resource.get("record_status")
+                ):
+                    resource["description"] += _scope_clause(
+                        resource.get("applies_to") or {},
+                        resource.get("record_status") or "complete",
+                    )
+                resource.pop("applies_to", None)
+                resource.pop("record_status", None)
+                continue
             if resource.get("applies_to") or resource.get("record_status"):
                 base = resource.get("base_description") or resource["description"]
                 resource["base_description"] = base
@@ -962,6 +1110,11 @@ def main() -> int:
             print(f"  · {line}")
         print("这些是关于化学的陈述，补齐要靠化学家，不是靠脚本填充。"
               "加 --allow-incomplete 可以强行建，但建出来的过不了 schema。")
+        return 2
+
+    pivot_problem = pivot_requirement_problem(mother, pivot_id)
+    if pivot_problem:
+        print(f"{mother['mother_id']} 还不能建样本：\n  · {pivot_problem}")
         return 2
 
     runtime, truth = build(mother, pivot_id)

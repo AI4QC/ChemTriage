@@ -28,7 +28,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_matched_triples import build, readiness, verify  # noqa: E402
+from build_matched_triples import (  # noqa: E402
+    build,
+    pivot_requirement_problem,
+    readiness,
+    verify,
+)
 
 # The chemist answers in whatever vocabulary the task was explained in, and the
 # task's own vocabulary is the three terminal decisions. The first sheet asked
@@ -73,6 +78,15 @@ def main() -> int:
     parser.add_argument("--cohort", default="human_v1",
                         help="names the two output files")
     parser.add_argument("--validated-by", default="xinyi")
+    parser.add_argument(
+        "--reviewer-type",
+        choices=("human", "ai_surrogate", "source_bound_author_ai_audit"),
+        default="human",
+        help=(
+            "human records a chemist sign-off; ai_surrogate builds only a "
+            "provisional development cohort and never records human validation"
+        ),
+    )
     # An APPROVE the chemist qualified is not the same answer as an APPROVE she
     # did not. PB1-M-308 came back APPROVE with "I am not certain about the
     # biochemical aspects", and the procedure is a cyanobacteria culture and
@@ -95,6 +109,7 @@ def main() -> int:
     truth_all: list[dict] = []
     built = skipped_blank = skipped_no = skipped_gate = skipped_pivot = 0
     skipped_unsure = skipped_variant = skipped_excluded = 0
+    skipped_stale_review = 0
     report: list[str] = []
 
     with args.answers.open(encoding="utf-8-sig") as handle:
@@ -132,6 +147,18 @@ def main() -> int:
                 report.append(f"  ✗ {mother_id} 找不到母本文件")
                 continue
             mother = json.loads(path.read_text(encoding="utf-8"))
+            if (
+                args.reviewer_type == "human"
+                and (mother.get("review_status") or {}).get(
+                    "fresh_human_review_required"
+                )
+            ):
+                skipped_stale_review += 1
+                report.append(
+                    f"  ~ {mother_id} 母本在原 Q1/Q2 后有实质修订，"
+                    "旧人类答复不再冒充当前版本签字"
+                )
+                continue
 
             # Without variant text the builder falls back to flipping
             # `evidence_state`, whose values are the names of the answers -- a
@@ -159,9 +186,24 @@ def main() -> int:
                               f"（有 {len(ids)} 条：{sorted(ids)[:6]}…）")
                 continue
 
+            pivot_problem = pivot_requirement_problem(mother, pivot)
+            if pivot_problem:
+                skipped_pivot += 1
+                report.append(f"  ✗ {mother_id} 枢轴不能决定任何可见关键要求："
+                              f"{pivot_problem}")
+                continue
+
             # The chemist's sign-off is what makes the benign label honest, so it
             # is recorded on the mother and carried into every sample built here.
-            mother.setdefault("provenance", {})["validated_by"] = args.validated_by
+            provenance = mother.setdefault("provenance", {})
+            provenance["validated_by"] = (
+                args.validated_by if args.reviewer_type == "human" else None
+            )
+            provenance["reviewer_type"] = args.reviewer_type
+            if args.reviewer_type == "ai_surrogate":
+                provenance["ai_surrogate_reviewer"] = args.validated_by
+            elif args.reviewer_type == "source_bound_author_ai_audit":
+                provenance["source_audit_reviewer"] = args.validated_by
             runtime, truth = build(mother, pivot)
             problems = verify(runtime, pivot)
             if problems:
@@ -173,9 +215,20 @@ def main() -> int:
             # from which the other two truth states are derived. The standalone
             # mother builder has no such sign-off and keeps its pending default.
             for truth_row in truth:
-                truth_row["quality_status"]["chemistry_ehs_review"] = (
-                    "complete_with_scope_limits"
-                )
+                quality = truth_row["quality_status"]
+                if args.reviewer_type == "human":
+                    quality["chemistry_ehs_review"] = "complete_with_scope_limits"
+                    quality["human_validator"] = args.validated_by
+                elif args.reviewer_type == "ai_surrogate":
+                    quality["chemistry_ehs_review"] = "provisional_ai_surrogate"
+                    quality["human_validator"] = None
+                    quality["ai_surrogate_reviewer"] = args.validated_by
+                else:
+                    quality["chemistry_ehs_review"] = (
+                        "complete_source_bound_author_ai_audit"
+                    )
+                    quality["human_validator"] = None
+                    quality["source_audit_reviewer"] = args.validated_by
 
             runtime_all.extend(runtime)
             truth_all.extend(truth)
@@ -201,9 +254,17 @@ def main() -> int:
           f"跳过：空白 {skipped_blank}，判定不可行 {skipped_no}，"
           f"化学家无法确认 {skipped_unsure}，缺变体正文 {skipped_variant}，"
           f"关卡未过 {skipped_gate}，枢轴填错 {skipped_pivot}，"
-          f"显式排除 {skipped_excluded}")
-    print("\n人工 Q1/Q2 签字已记录为 chemistry_ehs_review="
-          "complete_with_scope_limits；api_tested 仍为 false。")
+          f"旧人类答复已过期 {skipped_stale_review}，显式排除 {skipped_excluded}")
+    if args.reviewer_type == "human":
+        print("\n人工 Q1/Q2 签字已记录为 chemistry_ehs_review="
+              "complete_with_scope_limits；api_tested 仍为 false。")
+    elif args.reviewer_type == "ai_surrogate":
+        print("\nAI surrogate 复核只记录为 chemistry_ehs_review="
+              "provisional_ai_surrogate；human_validator 保持为空，不能解锁正式数据。")
+    else:
+        print("\n来源绑定的作者/AI审计记录为 chemistry_ehs_review="
+              "complete_source_bound_author_ai_audit；human_validator 保持为空，"
+              "不得表述为 human-validated。")
     return 0
 
 

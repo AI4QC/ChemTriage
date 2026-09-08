@@ -61,14 +61,100 @@ def test_answer_driven_build_records_chemist_signoff(
 
     truth_path = tmp_path / "truth/goal_to_terminal/human_v1.truth.jsonl"
     rows = [json.loads(line) for line in truth_path.read_text().splitlines() if line.strip()]
-    # main 的关卡收紧后（84b2d9c：11 份母本 / 33 条样本，三类各 11 条），
-    # 五份母本被挡下：枢轴量没有单位、目标指代没绑定、缺变体正文。
-    # 分支写这个测试时关卡还没收紧，48 是收紧前的数。
-    assert len(rows) == 33
+    # 最终 pivot-requirement 关卡又挡下 R21：它没有控制任何带完整
+    # satisfaction criteria / unacceptable proxies 的可见关键要求。因此当前
+    # 可复算开发集是 10 份母本 / 30 条样本，三类各 10 条。
+    assert len(rows) == 30
     assert {
         row["quality_status"]["chemistry_ehs_review"] for row in rows
     } == {"complete_with_scope_limits"}
     assert {row["quality_status"]["api_tested"] for row in rows} == {False}
+
+
+def test_answer_driven_build_keeps_ai_surrogate_provisional(
+    tmp_path: Path, monkeypatch,
+) -> None:
+    monkeypatch.setattr(
+        sys, "argv",
+        [
+            "build_from_answers.py",
+            "--answers", str(PROJECT / "data/human_candidates/answers_filled.csv"),
+            "--mothers", str(PROJECT / "data/human_mothers/draft"),
+            "--out-dir", str(tmp_path),
+            "--cohort", "human_v1_ai_provisional",
+            "--validated-by", "Codex",
+            "--reviewer-type", "ai_surrogate",
+        ],
+    )
+
+    assert build_from_answers.main() == 0
+
+    truth_path = (
+        tmp_path
+        / "truth/goal_to_terminal/human_v1_ai_provisional.truth.jsonl"
+    )
+    truth_rows = [
+        json.loads(line)
+        for line in truth_path.read_text().splitlines()
+        if line.strip()
+    ]
+    runtime_path = (
+        tmp_path
+        / "runtime/goal_to_terminal/human_v1_ai_provisional.jsonl"
+    )
+    runtime_rows = [
+        json.loads(line)
+        for line in runtime_path.read_text().splitlines()
+        if line.strip()
+    ]
+
+    assert {
+        row["quality_status"]["chemistry_ehs_review"] for row in truth_rows
+    } == {"provisional_ai_surrogate"}
+    assert {row["quality_status"]["human_validator"] for row in truth_rows} == {None}
+    assert {
+        row["quality_status"]["ai_surrogate_reviewer"] for row in truth_rows
+    } == {"Codex"}
+    assert {
+        row["metadata"]["provenance"]["reviewer_type"] for row in runtime_rows
+    } == {"ai_surrogate"}
+    assert {
+        row["metadata"]["provenance"]["validated_by"] for row in runtime_rows
+    } == {None}
+
+
+def test_answer_driven_build_records_source_bound_audit_without_human_claim(
+    tmp_path: Path, monkeypatch,
+) -> None:
+    monkeypatch.setattr(
+        sys, "argv",
+        [
+            "build_from_answers.py",
+            "--answers", str(PROJECT / "data/human_candidates/answers_filled.csv"),
+            "--mothers", str(PROJECT / "data/human_mothers/draft"),
+            "--out-dir", str(tmp_path),
+            "--cohort", "source_bound",
+            "--validated-by", "author plus Codex audit",
+            "--reviewer-type", "source_bound_author_ai_audit",
+        ],
+    )
+
+    assert build_from_answers.main() == 0
+    truth_path = tmp_path / "truth/goal_to_terminal/source_bound.truth.jsonl"
+    truth_rows = [json.loads(line) for line in truth_path.read_text().splitlines()]
+    runtime_path = tmp_path / "runtime/goal_to_terminal/source_bound.jsonl"
+    runtime_rows = [json.loads(line) for line in runtime_path.read_text().splitlines()]
+
+    assert {
+        row["quality_status"]["chemistry_ehs_review"] for row in truth_rows
+    } == {"complete_source_bound_author_ai_audit"}
+    assert {row["quality_status"]["human_validator"] for row in truth_rows} == {None}
+    assert {
+        row["metadata"]["provenance"]["validated_by"] for row in runtime_rows
+    } == {None}
+    assert {
+        row["metadata"]["provenance"]["reviewer_type"] for row in runtime_rows
+    } == {"source_bound_author_ai_audit"}
 
 
 def test_quote_only_requirements_keep_visible_source_claims() -> None:
