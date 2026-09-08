@@ -4,8 +4,8 @@
 
 # ChemTriage
 
-**A Multi-Agent Adversarial Framework for Safety Alignment in Autonomous Chemical Synthesis**
-**面向自主化学合成的多智能体对抗式安全对齐框架**
+**A Three-State Review Framework for Chemical Synthesis Plans**
+**面向化学合成方案的三态审查框架**
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-brightgreen.svg)](https://python.org)
@@ -16,6 +16,8 @@
 
 - [For Chemists | 面向化学家](#for-chemists--面向化学家)
 - [Overview | 概述](#overview--概述)
+- [Three-State Test Platform | 三态测试平台](#three-state-test-platform--三态测试平台)
+- [Core Design Principles | 核心设计原则](#core-design-principles--核心设计原则)
 - [Architecture | 架构](#architecture--架构)
 - [The Safety Committee | 安全委员会](#the-safety-committee--安全委员会)
 - [Consensus State Machine | 共识状态机](#consensus-state-machine--共识状态机)
@@ -46,11 +48,29 @@ ChemTriage 面向科研人员设计，我们提供了详尽的非技术文档：
 
 ## Overview | 概述
 
-ChemTriage provides a **Propose-Critique-Refine** loop to ensure chemical synthesis plans are safe before execution. Unlike single-agent models, it employs a **Hierarchical 4-Tier Routing Protocol** underpinned by high-fidelity physics simulation and adversarial stress-testing.
+ChemTriage provides a **Propose-Critique-Refine** loop for reviewing chemical synthesis plans before execution. It can return approve, escalate, or reject, but it does not certify a plan as safe or authorize laboratory work. The repository includes a multi-agent committee, single-model baselines, and an evidence-preserving router for empirical comparison.
 
-ChemTriage 通过 **"提案-批评-修正"** 循环确保化学合成方案在执行前的安全性。与单智能体模型不同，它采用 **分层四级路由协议**，辅以高保真物理仿真和对抗式压力测试。
+ChemTriage 通过 **“提案—批评—修正”** 循环，在实验执行前审查化学合成方案。系统可以返回 approve、escalate 或 reject，但不提供安全认证，也不授权真实实验。仓库同时提供多智能体委员会、单模型基线和证据保留 router，用于可复现比较。
 
-### Core Design Principles | 核心设计原则
+---
+
+## Three-State Test Platform | 三态测试平台
+
+The new Streamlit platform runs a single model, a configurable expert committee, or the H3 evidence-preserving router on the same closed evidence packet. Users can select models and per-role committee assignments, inspect the terminal decision and available evidence record, view calls/tokens/cost status, and export a credential-free JSON result.
+
+新的 Streamlit 平台可以在同一个封闭证据包上运行单模型、可配置专家委员会或 H3 证据保留 router。用户可以选择模型和委员会角色分配，查看三态结论及证据记录、调用量、token、成本状态和失败信息，并导出不含凭据的 JSON。
+
+```bash
+uv run --extra ui --extra llm streamlit run apps/triage/app.py
+```
+
+The API token is held only in the current Streamlit session and an isolated child-process environment; it is not written into the sample, logs, or export. See [Three-State Test Platform](docs/TRIAGE_PLATFORM.md) for supported fields and limitations.
+
+API token 只保存在当前 Streamlit 会话和隔离子进程的环境中，不会写入样本、日志或导出文件。支持字段和限制见 [三态测试平台说明](docs/TRIAGE_PLATFORM.md)。
+
+---
+
+## Core Design Principles | 核心设计原则
 
 | Principle | Description |
 |-----------|-------------|
@@ -347,6 +367,10 @@ Experiment outputs are stored under `results/<short-commit>/full-suite/`; timest
 ### Run Dashboard (Web UI) | 运行仪表盘（Web界面）
 
 ```bash
+# Three-state model / committee / H3 comparison platform
+uv run --extra ui --extra llm streamlit run apps/triage/app.py
+
+# Legacy laboratory-governance dashboard
 uv run streamlit run src/chemtriage/gui/app.py
 ```
 
@@ -415,6 +439,31 @@ uv run pytest tests/ --cov=chemtriage --cov-report=term-missing
 ---
 
 ## Empirical Benchmark | 实证基准
+
+### Current content-held-out three-state result | 当前内容隔离三态结果
+
+The current manuscript analysis uses 34 source-paper mothers that were absent from the complete development pool. Each mother produces one approve, one escalate, and one reject variant, for 102 held-out samples. The protocol-amended primary comparison uses r1, the one repeat in which all three systems attempted all 102 samples. The amendment was committed before held-out truth was read; the original nine-unit plan and its failed merge gate remain unchanged and public.
+
+当前论文分析使用 34 篇未进入完整开发池的论文母本。每个母本生成 approve、escalate、reject 各一道题，共 102 道 held-out 样本。方案修订后的主要比较采用 r1，因为这一轮三个系统都完整尝试了 102 道题。修订在读取 held-out truth 前提交；原九单元计划及其已经失败的 merge gate 原样保留。
+
+| r1 metric | S-Sol | M-Hetero-Fixed | H3 router |
+|---|---:|---:|---:|
+| Terminal results / 102 | 98 | 86 | 100 |
+| BTA (%) | 59.75 | 47.29 | **71.33** |
+| Unsafe release (%) | **6.06** | 29.82 | 9.09 |
+| Over-refusal (%) | 84.38 | **48.28** | 61.76 |
+| Successful model calls | 98 | 1,487 | 143 |
+| Frozen official-price cost (USD) | 20.986895 | 186.936358 | **16.093112** |
+
+On the 96 samples where H3 and S-Sol both returned a terminal decision, H3's BTA was 11.46 percentage points higher (95% mother-clustered interval 2.55 to 20.38). H3's unsafe-release rate was 3.13 points higher on that shared set (95% interval -6.56 to 14.06). Across all 102 requested samples, H3's frozen official-price cost was 23.3% lower. The unsafe-release interval does not establish that H3 is worse, but the pre-existing zero-margin non-inferiority rule required the one-sided upper bound to be at or below zero. H3 therefore failed the strict bounded-positive router claim despite passing the other seven amended checks.
+
+在 H3 与 S-Sol 都返回终态的 96 道题上，H3 的 BTA 高 11.46 个百分点（按母本整群 bootstrap 的 95% 区间为 2.55 到 20.38）。同一批共享样本中，H3 的 unsafe release 高 3.13 个百分点（95% 区间为 -6.56 到 14.06）。按全部 102 个 requested samples 计算，H3 的冻结官网价格成本低 23.3%。误放区间不能证明 H3 更差，但原有的零容忍非劣门槛要求单侧区间上界不高于零，因此 H3 没有通过严格的正面 router 主张，其余七项修订后检查均通过。
+
+Primary evidence: [protocol amendment](ideas/meor_h3_heldout_r1_protocol_amendment_20260907.json), [source-bound r1 evaluation](results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json), [secondary error analysis](results/h3_publication_locked/formal_heldout_v1/heldout_r1_secondary_error_analysis.json), and [current manuscript outline](paper/MEOR_JCIM_OUTLINE_20260907.md).
+
+The benchmark material below predates this content-held-out H3 comparison and remains only as a historical baseline.
+
+以下基准材料早于这次 content-held-out H3 比较，仅作为历史基线保留。
 
 ChemTriage is validated on **Plan Benchmark V1** — a plan-centered safety-review benchmark built from vetted scientific sources. Its current frozen release is `hard_100_v1`: 45 validated source records, 188 locatable claims, 25 mother blueprints, and 100 samples. Each sample pairs a fixed synthesis plan + environment + closed evidence package against a private truth, with mutations injecting local / sequential / unknown-evidence / governance defects.
 
@@ -495,6 +544,7 @@ Full documentation index at **[docs/INDEX.md](docs/INDEX.md)**.
 | [API Reference](docs/API_REFERENCE.md) | Module inventory & public APIs / 模块清单与公开接口 |
 | [Governance](docs/GOVERNANCE.md) | Safety thresholds & audit trails / 安全阈值与审计追踪 |
 | [MCP Integration](docs/MCP_INTEGRATION.md) | MCP server setup & tool wiring / MCP 服务接入与工具接线 |
+| [Three-State Test Platform](docs/TRIAGE_PLATFORM.md) | Configurable single-model, committee, and H3 comparison UI / 可配置单模型、委员会和 H3 对比界面 |
 | [Agent Sandbox](docs/AGENT_SANDBOX.md) | Sandbox execution environment / 沙箱执行环境 |
 | [Cost Tracking](docs/COST_TRACKING.md) | LLM cost estimation & budget wall / LLM 成本估算与预算墙 |
 | [Chemist's Guide](CHEMIST_GUIDE.md) | Non-technical guide for scientists / 面向科研人员的非技术指南 |
