@@ -1,7 +1,7 @@
 {
   "schema_version": "chemconsensus_jcim_v1_literature_ledger_v1",
   "last_searched_on": "2026-09-08",
-  "scope": "Three-state deferral, unsafe release and over-refusal, multi-agent debate, agent harnesses, content-held-out evaluation, and chemical laboratory planning and safety.",
+  "scope": "Three-state deferral, unsafe release and over-refusal, multi-agent debate, confidence-guided abstention, agent harnesses, content-held-out evaluation, and chemical laboratory planning and safety.",
   "search_backends": [
     "public web search",
     "Crossref DOI metadata",
@@ -19,7 +19,9 @@
     "multi-agent debate diversity confidence conformity and error propagation",
     "agent-computer interfaces and policy-following agent benchmarks",
     "content contamination and chemistry-aware held-out splits",
-    "LLMs for autonomous chemistry and scientific laboratory safety"
+    "LLMs for autonomous chemistry and scientific laboratory safety",
+    "choice-supportive confidence bias and opposing-advice weighting",
+    "internal confidence activation steering and abstention"
   ],
   "verification_policy": "A broad background claim may use an official abstract. Claims requiring details beyond an abstract must be checked against the full paper before submission. No source below is marked full-text verified unless stated.",
   "sources": [
@@ -202,6 +204,24 @@
       "locator": "Availability and pricing",
       "supports": "The July 30 rates were USD 2/12 for Terra and USD 0.20/1.20 for Luna per million input/output tokens, while Sol was unchanged at that time.",
       "use_in": ["Methods"]
+    },
+    {
+      "citation_key": "Kumaran2026biases",
+      "identifier": "10.1038/s42256-026-01217-9",
+      "official_url": "https://www.nature.com/articles/s42256-026-01217-9",
+      "verification": "publisher metadata, full article text, and Crossref metadata verified",
+      "locator": "Choice-supportive bias, opposite-advice weighting, validation across models, and Code availability",
+      "supports": "Controlled single-model experiments found increased commitment and confidence when a model saw its own earlier answer, together with stronger-than-Bayesian weighting of opposing advice.",
+      "use_in": ["Discussion"]
+    },
+    {
+      "citation_key": "Kumaran2026confidence",
+      "identifier": "10.1038/s42256-026-01293-x",
+      "official_url": "https://www.nature.com/articles/s42256-026-01293-x",
+      "verification": "publisher metadata, full article text, and Crossref metadata verified",
+      "locator": "Abstract; Results Phase 3; Methods; Data and Code availability",
+      "supports": "Pre-decision confidence predicted abstention, and activation steering of an internal confidence representation in Gemma 3 27B causally shifted abstention behavior.",
+      "use_in": ["Discussion"]
     }
   ],
   "metadata_corrections": [

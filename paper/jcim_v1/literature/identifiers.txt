@@ -16,3 +16,5 @@ https://proceedings.mlr.press/v235/du24e.html
 https://proceedings.mlr.press/v267/cui25a.html
 https://proceedings.iclr.cc/paper_files/paper/2025/hash/1b126cc38b8638e07bef37e7b2bb72bf-Abstract-Conference.html
 https://arxiv.org/abs/2406.19314
+10.1038/s42256-026-01217-9
+10.1038/s42256-026-01293-x

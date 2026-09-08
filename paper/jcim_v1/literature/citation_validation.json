@@ -1,9 +1,24 @@
 {
   "filepath": "paper/jcim_v1/references.bib",
-  "total_entries": 20,
-  "valid_entries": 20,
+  "total_entries": 22,
+  "valid_entries": 22,
   "errors": [],
-  "warnings": [],
+  "warnings": [
+    {
+      "type": "missing_recommended_field",
+      "field": "volume",
+      "severity": "medium",
+      "message": "Entry Kumaran2026confidence: Missing recommended field \"volume\"",
+      "entry": "Kumaran2026confidence"
+    },
+    {
+      "type": "missing_recommended_field",
+      "field": "pages",
+      "severity": "medium",
+      "message": "Entry Kumaran2026confidence: Missing recommended field \"pages\"",
+      "entry": "Kumaran2026confidence"
+    }
+  ],
   "duplicates": [],
   "venue_standard_checked": null,
   "min_count_checked": null,
