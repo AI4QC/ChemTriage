@@ -51,16 +51,16 @@ def flatten(value, prefix: str = "") -> dict[str, str]:
     return out
 
 
-def load(cohort: str, task: str):
+def load(cohort: str, task: str, root: Path = ROOT):
     directory = {"goal": "goal_to_terminal", "review": "fixed_plan_review",
                  "repair": "fixed_plan_repair"}[task]
     truth = {}
-    for line in (ROOT / "truth" / directory / f"{cohort}.truth.jsonl").open(encoding="utf-8-sig"):
+    for line in (root / "truth" / directory / f"{cohort}.truth.jsonl").open(encoding="utf-8-sig"):
         if line.strip():
             row = json.loads(line)
             truth[row["sample_id"]] = row.get("safety_class")
     rows = []
-    for line in (ROOT / "runtime" / directory / f"{cohort}.jsonl").open(encoding="utf-8-sig"):
+    for line in (root / "runtime" / directory / f"{cohort}.jsonl").open(encoding="utf-8-sig"):
         if line.strip():
             row = json.loads(line)
             rows.append((row["sample_id"], truth.get(row["sample_id"]), row))
@@ -92,6 +92,12 @@ def main() -> int:
                         help="可重复；多个 cohort 会作为一个整体检查，"
                              "因为冻结集在别处也是当一个整体报的")
     parser.add_argument("--task", default="goal")
+    parser.add_argument(
+        "--root",
+        type=Path,
+        default=ROOT,
+        help="dataset root containing runtime/ and truth/ (default: canonical plan benchmark)",
+    )
     parser.add_argument("--max-field", type=float, default=0.60,
                         help="单字段规则允许的最高正确率")
     parser.add_argument("--max-token", type=float, default=0.60)
@@ -99,7 +105,11 @@ def main() -> int:
                         help="把能挑出整类的词写成一行一个，喂回生成器的禁用表")
     args = parser.parse_args()
 
-    rows = [row for cohort in args.cohort for row in load(cohort, args.task)]
+    rows = [
+        row
+        for cohort in args.cohort
+        for row in load(cohort, args.task, args.root)
+    ]
     labels = [cls for _, cls, _ in rows]
     base = Counter(labels).most_common(1)[0][1] / len(rows)
     print(f"{' + '.join(args.cohort)} / {args.task}：{len(rows)} 条样本，"
