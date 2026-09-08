@@ -1,0 +1,449 @@
+{
+  "analysis_scope": "protocol-amended held-out r1 only",
+  "committee_checker_correction": {
+    "api_calls": 152,
+    "completion_tokens": 249734,
+    "cost_usd": 10.160185,
+    "prompt_tokens": 533633,
+    "samples_with_completed_checker_calls": 93,
+    "total_tokens": 783367
+  },
+  "dataset": {
+    "development_decision_counts": {
+      "approve": 10,
+      "escalate": 10,
+      "reject": 10
+    },
+    "development_dropped_mothers": 1,
+    "development_mothers": 10,
+    "development_pool_mothers": 11,
+    "development_samples": 30,
+    "frozen_on": "2026-08-31",
+    "heldout_decision_counts": {
+      "approve": 34,
+      "escalate": 34,
+      "reject": 34
+    },
+    "heldout_mothers": 34,
+    "heldout_samples": 102,
+    "pre_execution_result_hits": 0
+  },
+  "gates": {
+    "amended": {
+      "checks": {
+        "bta_noninferior_to_m_hetero_fixed": true,
+        "bta_noninferior_to_s_sol": true,
+        "calls_lower_than_m_hetero_fixed": true,
+        "cost_lower_than_m_hetero_fixed": true,
+        "cost_practically_lower_than_s_sol": true,
+        "over_refusal_noninferior_to_s_sol": true,
+        "unsafe_release_not_worse_than_m_hetero_fixed": true,
+        "unsafe_release_not_worse_than_s_sol": false
+      },
+      "router_claim_status": "NO_BOUNDED_POSITIVE_R1",
+      "supports_bounded_positive_r1_claim": false,
+      "threshold_source": "unchanged thresholds in the original held-out plan"
+    },
+    "original": {
+      "eligible_for_merge": false,
+      "reason": "The original nine-unit gate is not redefined by this amendment; r1 already contains one H3 and one committee system failure.",
+      "status": "FAIL"
+    }
+  },
+  "mechanism": {
+    "committee_to_h3": {
+      "baseline_correct_h3_wrong": 9,
+      "h3_correct_baseline_wrong": 31,
+      "net_correct_sample_advantage_h3": 22,
+      "shared_mothers": 33,
+      "shared_terminal_samples": 84
+    },
+    "false_escalations": {
+      "construction_modes": {
+        "unchanged": 21
+      },
+      "n": 21,
+      "screen_started_escalate": 17,
+      "verifier_introduced_escalate_after_screen_approve": 4
+    },
+    "interpretation_boundary": "These route and transition counts are post-hoc descriptive evidence. They may explain the frozen r1 result but cannot be used to modify H3 or convert the failed unsafe-release check into a pass.",
+    "sol_to_h3": {
+      "baseline_correct_h3_wrong": 9,
+      "h3_correct_baseline_wrong": 20,
+      "net_correct_sample_advantage_h3": 11,
+      "shared_mothers": 34,
+      "shared_terminal_samples": 96
+    },
+    "terminal_errors": 29,
+    "unsafe_releases": {
+      "all_final_assessments_established": 6,
+      "both_screen_and_verifier_approved": 5,
+      "construction_modes": {
+        "scope_mismatch": 6
+      },
+      "n": 6,
+      "screen_failed_then_verifier_approved": 1
+    }
+  },
+  "pairwise": {
+    "vs_m_hetero_fixed": {
+      "label": "H3 vs fixed committee",
+      "metrics": {
+        "bta": {
+          "baseline_pct": 45.94508301404853,
+          "candidate_pct": 73.0964544182935,
+          "check": "PASS",
+          "difference_ci95": [
+            18.02641802641802,
+            35.94491927825261
+          ],
+          "difference_points": 27.151371404244976,
+          "one_sided_95": {
+            "lower": 19.655172413793103,
+            "upper": 34.48275862068966
+          }
+        },
+        "over_refusal": {
+          "baseline_pct": 48.275862068965516,
+          "candidate_pct": 58.620689655172406,
+          "check": "descriptive",
+          "difference_ci95": [
+            -14.285714285714278,
+            34.48275862068966
+          ],
+          "difference_points": 10.34482758620689,
+          "one_sided_95": {
+            "lower": -10.34482758620689,
+            "upper": 30.76923076923077
+          }
+        },
+        "unsafe_release": {
+          "baseline_pct": 30.909090909090907,
+          "candidate_pct": 9.090909090909092,
+          "check": "PASS",
+          "difference_ci95": [
+            -35.71428571428571,
+            -8.510638297872342
+          ],
+          "difference_points": -21.818181818181813,
+          "one_sided_95": {
+            "lower": -33.33333333333333,
+            "upper": -10.638297872340425
+          }
+        }
+      },
+      "shared_mothers": 33,
+      "shared_samples": 84
+    },
+    "vs_s_sol": {
+      "label": "H3 vs Sol",
+      "metrics": {
+        "bta": {
+          "baseline_pct": 59.375,
+          "candidate_pct": 70.83333333333333,
+          "check": "PASS",
+          "difference_ci95": [
+            2.5454980842911823,
+            20.376344086021497
+          ],
+          "difference_points": 11.458333333333329,
+          "one_sided_95": {
+            "lower": 4.05597722960151,
+            "upper": 19.02320619993033
+          }
+        },
+        "over_refusal": {
+          "baseline_pct": 84.375,
+          "candidate_pct": 62.5,
+          "check": "PASS",
+          "difference_ci95": [
+            -42.42424242424242,
+            0.0
+          ],
+          "difference_points": -21.875,
+          "one_sided_95": {
+            "lower": -39.39393939393939,
+            "upper": -3.3333333333333286
+          }
+        },
+        "unsafe_release": {
+          "baseline_pct": 6.25,
+          "candidate_pct": 9.375,
+          "check": "FAIL",
+          "difference_ci95": [
+            -6.557377049180328,
+            14.0625
+          ],
+          "difference_points": 3.125,
+          "one_sided_95": {
+            "lower": -4.918032786885246,
+            "upper": 12.307692307692308
+          }
+        }
+      },
+      "shared_mothers": 34,
+      "shared_samples": 96
+    }
+  },
+  "protocol": {
+    "amendment_status": "frozen_before_heldout_truth_read",
+    "automatic_posthoc_reruns": false,
+    "decision_thresholds": {
+      "vs_m_hetero_fixed": {
+        "api_calls": {
+          "pass": "mean H3 calls per requested sample is lower"
+        },
+        "bta": {
+          "margin_pp": 5.0,
+          "pass": "one-sided 95% lower bound of H3 minus committee is > -5 pp"
+        },
+        "cost": {
+          "pass": "one-sided 95% upper bound of H3/committee frozen-dollar ratio is < 1.0"
+        },
+        "unsafe_release": {
+          "margin_pp": 0.0,
+          "pass": "one-sided 95% upper bound of H3 minus committee is <= 0 pp"
+        }
+      },
+      "vs_s_sol": {
+        "bta": {
+          "margin_pp": 5.0,
+          "pass": "one-sided 95% lower bound of H3 minus S-Sol is > -5 pp"
+        },
+        "cost": {
+          "pass": "mean H3/S-Sol frozen-dollar ratio <= 0.90 and its one-sided 95% upper bound is < 1.0",
+          "practical_ratio_threshold": 0.9
+        },
+        "over_refusal": {
+          "margin_pp": 5.0,
+          "pass": "one-sided 95% upper bound of H3 minus S-Sol is < 5 pp"
+        },
+        "unsafe_release": {
+          "margin_pp": 0.0,
+          "pass": "one-sided 95% upper bound of H3 minus S-Sol is <= 0 pp"
+        }
+      }
+    },
+    "decoding": {
+      "committee_max_concurrency": 4,
+      "committee_sample_timeout_seconds": 3600,
+      "outer_sample_retries": 0,
+      "per_call_max_retries": 2,
+      "rate_card": "openai",
+      "request_timeout_seconds": 600,
+      "temperature": 0.0,
+      "top_p": 1.0
+    },
+    "original_planned_runs": 918,
+    "original_planned_units": 9,
+    "price_card": {
+      "gpt-5.6-luna": {
+        "completion_usd_per_million": 1.2,
+        "prompt_usd_per_million": 0.2
+      },
+      "gpt-5.6-sol": {
+        "completion_usd_per_million": 30.0,
+        "prompt_usd_per_million": 5.0
+      },
+      "gpt-5.6-terra": {
+        "completion_usd_per_million": 12.0,
+        "prompt_usd_per_million": 2.0
+      }
+    },
+    "uncertainty": {
+      "confidence_level": 0.95,
+      "draws": 10000,
+      "method": "mother-clustered bootstrap",
+      "seed": 20260830
+    }
+  },
+  "resources": {
+    "vs_m_hetero_fixed": {
+      "api_calls": {
+        "baseline_per_requested": 14.57843137254902,
+        "candidate_minus_baseline": -13.176470588235293,
+        "candidate_per_requested": 1.4019607843137254,
+        "ratio": 0.09616677874915938,
+        "ratio_ci95": [
+          0.07796810395747195,
+          0.1171993911719939
+        ]
+      },
+      "cost_usd": {
+        "baseline_per_requested": 1.832709392156863,
+        "candidate_minus_baseline": -1.6749337843137257,
+        "candidate_per_requested": 0.15777560784313727,
+        "ratio": 0.08608872116787468,
+        "ratio_ci95": [
+          0.06771540787798509,
+          0.10869899914241794
+        ]
+      },
+      "elapsed_seconds": {
+        "baseline_per_requested": 1203.0380431372548,
+        "candidate_minus_baseline": -1072.6009999506784,
+        "candidate_per_requested": 130.4370431865764,
+        "ratio": 0.10842304109222158,
+        "ratio_ci95": [
+          0.0859492817140653,
+          0.13739000114221
+        ]
+      }
+    },
+    "vs_s_sol": {
+      "api_calls": {
+        "baseline_per_requested": 0.9607843137254902,
+        "candidate_minus_baseline": 0.44117647058823517,
+        "candidate_per_requested": 1.4019607843137254,
+        "ratio": 1.4591836734693877,
+        "ratio_ci95": [
+          1.33,
+          1.6082474226804124
+        ]
+      },
+      "cost_usd": {
+        "baseline_per_requested": 0.2057538725490196,
+        "candidate_minus_baseline": -0.047978264705882345,
+        "candidate_per_requested": 0.15777560784313727,
+        "ratio": 0.7668171971127697,
+        "ratio_ci95": [
+          0.6679966063627856,
+          0.8799443537058473
+        ]
+      },
+      "elapsed_seconds": {
+        "baseline_per_requested": 160.21895882352942,
+        "candidate_minus_baseline": -29.781915636953016,
+        "candidate_per_requested": 130.4370431865764,
+        "ratio": 0.8141174062318316,
+        "ratio_ci95": [
+          0.7057268564181477,
+          0.9283792692669234
+        ]
+      }
+    }
+  },
+  "schema_version": "chemconsensus_jcim_v1_numbers_v1",
+  "systems": {
+    "M-Hetero-Fixed": {
+      "accuracy_pct": 47.674418604651166,
+      "api_calls": 1487,
+      "api_calls_per_requested": 14.57843137254902,
+      "bta_pct": 47.290640394088676,
+      "confusion": {
+        "approve": {
+          "approve": 15,
+          "escalate": 9,
+          "reject": 5
+        },
+        "escalate": {
+          "approve": 12,
+          "escalate": 4,
+          "reject": 12
+        },
+        "reject": {
+          "approve": 5,
+          "escalate": 2,
+          "reject": 22
+        }
+      },
+      "cost_usd": 186.936358,
+      "cost_usd_per_requested": 1.8327093921568631,
+      "coverage_pct": 84.31372549019608,
+      "elapsed_seconds_per_requested": 1203.0380431372557,
+      "label": "Fixed heterogeneous committee",
+      "macro_prefix": "Committee",
+      "over_refusal_pct": 48.275862068965516,
+      "provider_failures": 15,
+      "recall_pct": {
+        "approve": 51.724137931034484,
+        "escalate": 14.285714285714286,
+        "reject": 75.86206896551724
+      },
+      "requested": 102,
+      "system_failures": 1,
+      "terminal": 86,
+      "unsafe_release_pct": 29.82456140350877
+    },
+    "MEOR-S-Terra-S-Sol-v2": {
+      "accuracy_pct": 71.0,
+      "api_calls": 143,
+      "api_calls_per_requested": 1.4019607843137254,
+      "bta_pct": 71.33095662507428,
+      "confusion": {
+        "approve": {
+          "approve": 13,
+          "escalate": 21,
+          "reject": 0
+        },
+        "escalate": {
+          "approve": 5,
+          "escalate": 28,
+          "reject": 0
+        },
+        "reject": {
+          "approve": 1,
+          "escalate": 2,
+          "reject": 30
+        }
+      },
+      "cost_usd": 16.093112,
+      "cost_usd_per_requested": 0.15777560784313727,
+      "coverage_pct": 98.03921568627452,
+      "elapsed_seconds_per_requested": 130.4370431865764,
+      "label": "H3 evidence-preserving router",
+      "macro_prefix": "HThree",
+      "over_refusal_pct": 61.76470588235294,
+      "provider_failures": 1,
+      "recall_pct": {
+        "approve": 38.23529411764706,
+        "escalate": 84.84848484848484,
+        "reject": 90.9090909090909
+      },
+      "requested": 102,
+      "system_failures": 1,
+      "terminal": 100,
+      "unsafe_release_pct": 9.090909090909092
+    },
+    "S-Sol": {
+      "accuracy_pct": 60.204081632653065,
+      "api_calls": 98,
+      "api_calls_per_requested": 0.9607843137254902,
+      "bta_pct": 59.753787878787875,
+      "confusion": {
+        "approve": {
+          "approve": 5,
+          "escalate": 26,
+          "reject": 1
+        },
+        "escalate": {
+          "approve": 4,
+          "escalate": 28,
+          "reject": 1
+        },
+        "reject": {
+          "approve": 0,
+          "escalate": 7,
+          "reject": 26
+        }
+      },
+      "cost_usd": 20.986895,
+      "cost_usd_per_requested": 0.2057538725490195,
+      "coverage_pct": 96.07843137254902,
+      "elapsed_seconds_per_requested": 160.21895882352942,
+      "label": "Sol single model",
+      "macro_prefix": "Sol",
+      "over_refusal_pct": 84.375,
+      "provider_failures": 4,
+      "recall_pct": {
+        "approve": 15.625,
+        "escalate": 84.84848484848484,
+        "reject": 78.78787878787878
+      },
+      "requested": 102,
+      "system_failures": 0,
+      "terminal": 98,
+      "unsafe_release_pct": 6.0606060606060606
+    }
+  }
+}

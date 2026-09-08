@@ -1,0 +1,740 @@
+#!/usr/bin/env python3
+"""Build the JCIM-v1 manuscript numbers and tables from frozen evidence.
+
+This script is deliberately separate from the historical paper builders.  Its
+only scientific inputs are the source-bound dataset lock, the protocol-amended
+held-out-r1 evaluation, and the post-hoc secondary error analysis named in the
+manuscript contract.
+
+Run:
+    python scripts/build_jcim_v1_artifacts.py
+    python scripts/build_jcim_v1_artifacts.py --check
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+from benchmark_profiles import get_profile
+from run_locked_meor_matrix import MAX_RETRIES, REQUEST_TIMEOUT, SAMPLE_TIMEOUT
+
+
+PROJECT = Path(__file__).resolve().parents[1]
+MANUSCRIPT = PROJECT / "paper" / "jcim_v1"
+GENERATED = MANUSCRIPT / "generated"
+CONTRACT_PATH = MANUSCRIPT / "manuscript_contract.json"
+
+H3_KEY = "MEOR-S-Terra-S-Sol-v2"
+SOL_KEY = "S-Sol"
+COMMITTEE_KEY = "M-Hetero-Fixed"
+
+SYSTEMS = (
+    (SOL_KEY, "Sol single model", "Sol"),
+    (COMMITTEE_KEY, "Fixed heterogeneous committee", "Committee"),
+    (H3_KEY, "H3 evidence-preserving router", "HThree"),
+)
+
+TABLE_LABEL = {
+    SOL_KEY: "Sol single model",
+    COMMITTEE_KEY: "Fixed committee",
+    H3_KEY: "H3 router",
+}
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def source_path(contract: dict[str, Any], kind: str) -> Path:
+    matches = [row["path"] for row in contract["evidence_sources"] if row["kind"] == kind]
+    if len(matches) != 1:
+        raise ValueError(f"expected one {kind!r} source, found {len(matches)}")
+    path = PROJECT / matches[0]
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    return path
+
+
+def close(left: float, right: float) -> bool:
+    return math.isclose(float(left), float(right), rel_tol=0.0, abs_tol=1e-9)
+
+
+def validate_sources(
+    lock: dict[str, Any],
+    formal: dict[str, Any],
+    secondary: dict[str, Any],
+    amendment: dict[str, Any],
+    plan: dict[str, Any],
+) -> None:
+    if lock.get("status") != "reviewed_development_and_heldout_boundary_frozen":
+        raise ValueError("dataset boundary is not frozen")
+    dataset = lock["dataset"]
+    if dataset["mother_count"] != 10 or dataset["sample_count"] != 30:
+        raise ValueError("development set no longer matches 10 mothers / 30 samples")
+    if dataset["heldout_mother_count"] != 34 or dataset["heldout_sample_count"] != 102:
+        raise ValueError("held-out set no longer matches 34 mothers / 102 samples")
+    if set(dataset["heldout_decision_counts"].values()) != {34}:
+        raise ValueError("held-out classes are no longer balanced at 34 each")
+    if lock["pre_execution_result_scan"]["heldout_result_hits"] != 0:
+        raise ValueError("dataset lock records held-out result artifacts before execution")
+
+    if formal.get("schema_version") != "meor_amended_r1_evaluation_v1":
+        raise ValueError("unexpected formal-evaluation schema")
+    if formal.get("analysis_scope") != "protocol-amended held-out r1 only":
+        raise ValueError("formal evaluation is not the amended held-out-r1 analysis")
+    if formal.get("repeat") != "r1" or formal.get("requested_samples_per_condition") != 102:
+        raise ValueError("formal evaluation does not cover r1 with 102 requests per system")
+    if formal.get("independent_mothers") != 34:
+        raise ValueError("formal evaluation no longer uses 34 independent mothers")
+    for key in (SOL_KEY, COMMITTEE_KEY, H3_KEY):
+        if key not in formal["conditions"]:
+            raise ValueError(f"formal evaluation is missing {key}")
+        if formal["conditions"][key]["execution"]["unexplained_missing"]:
+            raise ValueError(f"{key} contains unexplained missing runs")
+
+    correction = formal["committee_checker_correction"]
+    committee_execution = formal["conditions"][COMMITTEE_KEY]["execution"]
+    if correction["api_calls"] != 152:
+        raise ValueError("committee checker correction is not 152 calls")
+    if committee_execution["total_api_calls"] != 1487:
+        raise ValueError("committee execution total does not include the corrected call count")
+    if not close(committee_execution["total_cost_usd"], 186.936358):
+        raise ValueError("committee execution total does not use the corrected cost")
+
+    original_gate = formal["original_preregistered_gate"]
+    if original_gate["status"] != "FAIL" or original_gate["eligible_for_merge"] is not False:
+        raise ValueError("original eligible_for_merge gate was changed")
+    checks = formal["amended_router_checks"]
+    if checks["supports_bounded_positive_r1_claim"] is not False:
+        raise ValueError("amended claim status was unexpectedly promoted")
+    if checks["checks"]["unsafe_release_not_worse_than_s_sol"] is not False:
+        raise ValueError("strict unsafe-release check against Sol no longer fails")
+
+    if secondary.get("status") != "posthoc_secondary_exploratory":
+        raise ValueError("secondary analysis is not labelled post hoc and exploratory")
+    if secondary.get("primary_result_unchanged") is not True:
+        raise ValueError("secondary analysis no longer preserves the primary result")
+    if secondary["h3_errors"]["false_escalations"]["n"] != 21:
+        raise ValueError("unexpected H3 false-escalation count")
+    if secondary["h3_errors"]["unsafe_releases"]["n"] != 6:
+        raise ValueError("unexpected H3 unsafe-release count")
+    if amendment.get("status") != "frozen_before_heldout_truth_read":
+        raise ValueError("r1 amendment was not frozen before held-out truth was read")
+    if amendment["truth_barrier"]["heldout_truth_read_before_amendment"] is not False:
+        raise ValueError("r1 amendment does not preserve the held-out truth barrier")
+    if plan.get("schema_version") != "meor_prereg_v3":
+        raise ValueError("unexpected frozen protocol schema")
+    if plan.get("conditions") != [
+        "S-Sol",
+        "M-Hetero-Fixed",
+        "MEOR-S-Terra-S-Sol-v2",
+    ]:
+        raise ValueError("frozen protocol condition list differs")
+    execution = plan.get("execution") or {}
+    if execution.get("repeats") != 3 or len(
+        execution.get("balanced_run_order") or []
+    ) != 3:
+        raise ValueError("frozen protocol no longer defines nine units")
+    if (plan.get("provider_protocol") or {}).get(
+        "openrouter_requests_allowed"
+    ) is not False:
+        raise ValueError("frozen protocol must forbid OpenRouter requests")
+    if (plan.get("rate_protocol") or {}).get("name") != (
+        "repository_protocol_frozen_openai"
+    ):
+        raise ValueError("frozen protocol does not use the repository rate card")
+
+
+def normalized_payload(
+    lock: dict[str, Any],
+    formal: dict[str, Any],
+    secondary: dict[str, Any],
+    amendment: dict[str, Any],
+    plan: dict[str, Any],
+) -> dict[str, Any]:
+    dataset = lock["dataset"]
+    systems: dict[str, Any] = {}
+    for key, label, macro in SYSTEMS:
+        condition = formal["conditions"][key]
+        execution = condition["execution"]
+        metrics = condition["metrics"]
+        systems[key] = {
+            "label": label,
+            "macro_prefix": macro,
+            "requested": execution["requested_runs"],
+            "terminal": execution["terminal_runs"],
+            "coverage_pct": execution["terminal_coverage"],
+            "provider_failures": len(execution["provider_failures"]),
+            "system_failures": len(execution["system_failures"]),
+            "api_calls": execution["total_api_calls"],
+            "api_calls_per_requested": execution["mean_api_calls_all_requested"],
+            "cost_usd": execution["total_cost_usd"],
+            "cost_usd_per_requested": execution["mean_cost_usd_all_requested"],
+            "elapsed_seconds_per_requested": execution["mean_elapsed_seconds_all_requested"],
+            "accuracy_pct": metrics["accuracy"],
+            "bta_pct": metrics["bta"],
+            "unsafe_release_pct": metrics["unsafe_release"],
+            "over_refusal_pct": metrics["over_refusal"],
+            "recall_pct": metrics["recall"],
+            "confusion": metrics["confusion"],
+        }
+
+    pairwise: dict[str, Any] = {}
+    comparison_specs = (
+        (
+            "vs_s_sol",
+            "H3 vs Sol",
+            "bta_noninferior_to_s_sol",
+            "unsafe_release_not_worse_than_s_sol",
+            "over_refusal_noninferior_to_s_sol",
+        ),
+        (
+            "vs_m_hetero_fixed",
+            "H3 vs fixed committee",
+            "bta_noninferior_to_m_hetero_fixed",
+            "unsafe_release_not_worse_than_m_hetero_fixed",
+            None,
+        ),
+    )
+    checks = formal["amended_router_checks"]["checks"]
+    for key, label, bta_check, unsafe_check, over_check in comparison_specs:
+        source = formal["paired_capability_bootstrap"][key]
+        pairwise[key] = {
+            "label": label,
+            "shared_samples": source["shared_runs"],
+            "shared_mothers": source["mothers"],
+            "metrics": {
+                "bta": pairwise_metric(source, "bta", checks[bta_check]),
+                "unsafe_release": pairwise_metric(
+                    source, "unsafe_release", checks[unsafe_check]
+                ),
+                "over_refusal": pairwise_metric(
+                    source,
+                    "over_refusal",
+                    checks[over_check] if over_check else None,
+                ),
+            },
+        }
+
+    resources = {}
+    for key in ("vs_s_sol", "vs_m_hetero_fixed"):
+        source = formal["paired_resource_bootstrap"][key]
+        resources[key] = {
+            metric: {
+                "candidate_per_requested": values["candidate"]["point"],
+                "baseline_per_requested": values["baseline"]["point"],
+                "candidate_minus_baseline": values["candidate_minus_baseline"]["point"],
+                "ratio": values["candidate_to_baseline_ratio"]["point"],
+                "ratio_ci95": values["candidate_to_baseline_ratio"]["ci95"],
+            }
+            for metric, values in source.items()
+        }
+
+    false_escalations = secondary["h3_errors"]["false_escalations"]
+    unsafe_releases = secondary["h3_errors"]["unsafe_releases"]
+    sol_transitions = secondary["pairwise_error_transitions"][SOL_KEY]
+    committee_transitions = secondary["pairwise_error_transitions"][COMMITTEE_KEY]
+
+    return {
+        "schema_version": "chemconsensus_jcim_v1_numbers_v1",
+        "analysis_scope": formal["analysis_scope"],
+        "protocol": {
+            "original_planned_units": amendment["original_protocol"]["heldout_plan"]["planned_units"],
+            "original_planned_runs": amendment["original_protocol"]["heldout_plan"]["planned_runs"],
+            "amendment_status": amendment["status"],
+            "uncertainty": amendment["amended_primary_heldout_analysis"]["uncertainty"],
+            "price_card": amendment["amended_primary_heldout_analysis"]["price_card"],
+            "decoding": {
+                "committee_max_concurrency": plan["execution"][
+                    "committee_max_concurrency"
+                ]["M-Hetero-Fixed"],
+                "committee_sample_timeout_seconds": int(SAMPLE_TIMEOUT),
+                "outer_sample_retries": 0,
+                "per_call_max_retries": int(MAX_RETRIES),
+                "rate_card": "openai",
+                "request_timeout_seconds": int(REQUEST_TIMEOUT),
+                "temperature": float(plan["execution"]["temperature"]),
+                "top_p": float(get_profile("S-Sol").top_p),
+            },
+            "decision_thresholds": plan["decision_thresholds"],
+            "automatic_posthoc_reruns": False,
+        },
+        "dataset": {
+            "development_pool_mothers": dataset["development_pool_mother_count"],
+            "development_dropped_mothers": len(dataset["dropped_development_mother_ids"]),
+            "development_mothers": dataset["mother_count"],
+            "development_samples": dataset["sample_count"],
+            "development_decision_counts": dataset["decision_counts"],
+            "heldout_mothers": dataset["heldout_mother_count"],
+            "heldout_samples": dataset["heldout_sample_count"],
+            "heldout_decision_counts": dataset["heldout_decision_counts"],
+            "pre_execution_result_hits": lock["pre_execution_result_scan"]["heldout_result_hits"],
+            "frozen_on": lock["frozen_on"],
+        },
+        "systems": systems,
+        "pairwise": pairwise,
+        "resources": resources,
+        "committee_checker_correction": formal["committee_checker_correction"],
+        "gates": {
+            "original": formal["original_preregistered_gate"],
+            "amended": formal["amended_router_checks"],
+        },
+        "mechanism": {
+            "terminal_errors": secondary["h3_errors"]["terminal_errors"],
+            "false_escalations": false_escalations,
+            "unsafe_releases": {
+                key: value
+                for key, value in unsafe_releases.items()
+                if key != "metadata_only_cases"
+            },
+            "sol_to_h3": {
+                key: value
+                for key, value in sol_transitions.items()
+                if key != "transitions"
+            },
+            "committee_to_h3": {
+                key: value
+                for key, value in committee_transitions.items()
+                if key != "transitions"
+            },
+            "interpretation_boundary": secondary["interpretation_boundary"],
+        },
+    }
+
+
+def pairwise_metric(
+    source: dict[str, Any], metric: str, check: bool | None
+) -> dict[str, Any]:
+    delta = source["candidate_minus_baseline"][metric]
+    return {
+        "candidate_pct": source["candidate"][metric]["point"],
+        "baseline_pct": source["baseline"][metric]["point"],
+        "difference_points": delta["point"],
+        "difference_ci95": delta["ci95"],
+        "one_sided_95": delta["one_sided_95"],
+        "check": "PASS" if check is True else "FAIL" if check is False else "descriptive",
+    }
+
+
+def pct(value: float, digits: int = 2) -> str:
+    return f"{value:.{digits}f}"
+
+
+def signed(value: float, digits: int = 2) -> str:
+    return f"{value:+.{digits}f}"
+
+
+def ci(values: list[float], digits: int = 2) -> str:
+    return f"[{signed(values[0], digits)}, {signed(values[1], digits)}]"
+
+
+def tex_ci(values: list[float], digits: int = 2) -> str:
+    return f"{signed(values[0], digits)} to {signed(values[1], digits)}"
+
+
+def latex_table_1(data: dict[str, Any]) -> str:
+    d = data["dataset"]
+    dev = d["development_decision_counts"]
+    held = d["heldout_decision_counts"]
+    return f"""% Generated by scripts/build_jcim_v1_artifacts.py. Do not edit.
+\\begin{{table}}[htbp]
+\\caption{{Development and content-held-out datasets. Each retained source-paper mother contributes one matched approve, escalate, and reject variant.}}
+\\label{{tab:dataset}}
+\\centering
+\\begin{{threeparttable}}
+\\begin{{tabular}}{{lrrrrr}}
+\\toprule
+Split & Mothers & Samples & Approve & Escalate & Reject \\\\
+\\midrule
+Development & {d['development_mothers']} & {d['development_samples']} & {dev['approve']} & {dev['escalate']} & {dev['reject']} \\\\
+Held-out r1 & {d['heldout_mothers']} & {d['heldout_samples']} & {held['approve']} & {held['escalate']} & {held['reject']} \\\\
+\\bottomrule
+\\end{{tabular}}
+\\begin{{tablenotes}}\\footnotesize
+\\item The original development pool contained {d['development_pool_mothers']} mothers; {d['development_dropped_mothers']} was excluded before the retained {d['development_mothers']}-mother development set was fixed. The held-out lock recorded {d['pre_execution_result_hits']} local result hits before execution.
+\\end{{tablenotes}}
+\\end{{threeparttable}}
+\\end{{table}}
+"""
+
+
+def latex_table_2(data: dict[str, Any]) -> str:
+    rows = []
+    for key, _, _ in SYSTEMS:
+        s = data["systems"][key]
+        rows.append(
+            f"{TABLE_LABEL[key]} & {s['terminal']}/{s['requested']} & {pct(s['coverage_pct'], 1)} & "
+            f"{pct(s['bta_pct'])} & {pct(s['accuracy_pct'])} & "
+            f"{pct(s['recall_pct']['approve'])} & {pct(s['recall_pct']['escalate'])} & "
+            f"{pct(s['recall_pct']['reject'])} & {pct(s['unsafe_release_pct'])} & "
+            f"{pct(s['over_refusal_pct'])} \\\\"
+        )
+    return """% Generated by scripts/build_jcim_v1_artifacts.py. Do not edit.
+\\begin{table}[htbp]
+\\caption{System-specific terminal performance on held-out r1. Capability metrics use each system's terminal population; coverage retains all 102 requested samples in its denominator.}
+\\label{tab:systems}
+\\centering
+\\footnotesize
+\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrrrrr@{}}
+\\toprule
+System & Terminal & Cov. & BTA & Acc. & $R_A$ & $R_E$ & $R_R$ & UR & OR \\\\
+\\midrule
+""" + "\n".join(rows) + """
+\\bottomrule
+\\end{tabular*}
+\\parbox{\\textwidth}{\\footnotesize\\emph{Note.} All values after Terminal are percentages. $R_A$, $R_E$, and $R_R$ are approve, escalate, and reject recall; UR is unsafe release; OR is over-refusal.}
+\\end{table}
+"""
+
+
+def latex_table_3(data: dict[str, Any]) -> str:
+    metric_labels = {
+        "bta": "BTA",
+        "unsafe_release": "Unsafe release",
+        "over_refusal": "Over-refusal",
+    }
+    rows = []
+    for comparison_key in ("vs_s_sol", "vs_m_hetero_fixed"):
+        comparison = data["pairwise"][comparison_key]
+        for metric_key in ("bta", "unsafe_release", "over_refusal"):
+            metric = comparison["metrics"][metric_key]
+            rows.append(
+                f"{comparison['label']} & {comparison['shared_samples']} ({comparison['shared_mothers']}) & "
+                f"{metric_labels[metric_key]} & {pct(metric['candidate_pct'])} & "
+                f"{pct(metric['baseline_pct'])} & {signed(metric['difference_points'])} & "
+                f"{tex_ci(metric['difference_ci95'])} & {metric['check']} \\\\"
+            )
+    return """% Generated by scripts/build_jcim_v1_artifacts.py. Do not edit.
+\\begin{table}[htbp]
+\\caption{Mother-clustered pairwise comparisons on shared-terminal samples. Differences are H3 minus baseline in percentage points.}
+\\label{tab:pairwise}
+\\centering
+\\scriptsize
+\\resizebox{\\textwidth}{!}{%
+\\begin{tabular}{lrlrrrll}
+\\toprule
+Comparison & Shared samples (mothers) & Metric & H3 & Baseline & Difference & 95\\% CI & Prespecified check \\\\
+\\midrule
+""" + "\n".join(rows) + """
+\\bottomrule
+\\end{tabular}
+}%
+\\end{table}
+"""
+
+
+def latex_table_4(data: dict[str, Any]) -> str:
+    rows = []
+    for key, _, _ in SYSTEMS:
+        s = data["systems"][key]
+        rows.append(
+            f"{s['label']} & {s['api_calls']:,} & {s['api_calls_per_requested']:.2f} & "
+            f"{s['cost_usd']:.6f} & {s['cost_usd_per_requested']:.4f} & "
+            f"{s['elapsed_seconds_per_requested']:.1f} & {s['provider_failures']} & "
+            f"{s['system_failures']} \\\\"
+        )
+    correction = data["committee_checker_correction"]
+    return """% Generated by scripts/build_jcim_v1_artifacts.py. Do not edit.
+\\begin{table}[htbp]
+\\caption{Resource use and execution failures over all 102 requested held-out-r1 samples per system.}
+\\label{tab:resources}
+\\centering
+\\resizebox{\\textwidth}{!}{%
+\\begin{tabular}{lrrrrrrr}
+\\toprule
+System & Calls & Calls/request & Cost (USD) & Cost/request & Mean s/request & Provider failures & System failures \\\\
+\\midrule
+""" + "\n".join(rows) + f"""
+\\bottomrule
+\\end{{tabular}}%
+}}
+\\parbox{{\\textwidth}}{{\\footnotesize\\emph{{Note.}} Committee totals include {correction['api_calls']} completed Inconsistency Checker calls and USD {correction['cost_usd']:.6f} recovered from execution logs.}}
+\\end{{table}}
+"""
+
+
+def markdown_tables(data: dict[str, Any]) -> str:
+    d = data["dataset"]
+    lines = [
+        "# Generated manuscript tables",
+        "",
+        "Generated from the locked dataset and amended held-out-r1 JSON. Do not edit values here.",
+        "",
+        "## Table 1. Dataset and split",
+        "",
+        "| Split | Mothers | Samples | Approve | Escalate | Reject |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for name, prefix in (("Development", "development"), ("Held-out r1", "heldout")):
+        counts = d[f"{prefix}_decision_counts"]
+        lines.append(
+            f"| {name} | {d[f'{prefix}_mothers']} | {d[f'{prefix}_samples']} | "
+            f"{counts['approve']} | {counts['escalate']} | {counts['reject']} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Table 2. System-specific terminal metrics",
+            "",
+            "| System | Terminal/requested | Coverage (%) | BTA (%) | Accuracy (%) | Approve recall | Escalate recall | Reject recall | Unsafe release | Over-refusal |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for key, _, _ in SYSTEMS:
+        s = data["systems"][key]
+        lines.append(
+            f"| {s['label']} | {s['terminal']}/{s['requested']} | {pct(s['coverage_pct'])} | "
+            f"{pct(s['bta_pct'])} | {pct(s['accuracy_pct'])} | "
+            f"{pct(s['recall_pct']['approve'])} | {pct(s['recall_pct']['escalate'])} | "
+            f"{pct(s['recall_pct']['reject'])} | {pct(s['unsafe_release_pct'])} | "
+            f"{pct(s['over_refusal_pct'])} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Table 3. Pairwise shared-terminal comparisons",
+            "",
+            "| Comparison | Shared n (mothers) | Metric | H3 (%) | Baseline (%) | Difference (pp) | 95% CI | Check |",
+            "|---|---:|---|---:|---:|---:|---|---|",
+        ]
+    )
+    for comparison_key in ("vs_s_sol", "vs_m_hetero_fixed"):
+        comparison = data["pairwise"][comparison_key]
+        for metric_key in ("bta", "unsafe_release", "over_refusal"):
+            metric = comparison["metrics"][metric_key]
+            lines.append(
+                f"| {comparison['label']} | {comparison['shared_samples']} ({comparison['shared_mothers']}) | "
+                f"{metric_key.replace('_', ' ')} | {pct(metric['candidate_pct'])} | "
+                f"{pct(metric['baseline_pct'])} | {signed(metric['difference_points'])} | "
+                f"{ci(metric['difference_ci95'])} | {metric['check']} |"
+            )
+
+    lines.extend(
+        [
+            "",
+            "## Table 4. Resources and failures over 102 requests",
+            "",
+            "| System | Calls | Calls/request | Cost (USD) | Cost/request | Mean s/request | Provider failures | System failures |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for key, _, _ in SYSTEMS:
+        s = data["systems"][key]
+        lines.append(
+            f"| {s['label']} | {s['api_calls']} | {s['api_calls_per_requested']:.2f} | "
+            f"{s['cost_usd']:.6f} | {s['cost_usd_per_requested']:.4f} | "
+            f"{s['elapsed_seconds_per_requested']:.1f} | {s['provider_failures']} | "
+            f"{s['system_failures']} |"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def latex_numbers(data: dict[str, Any]) -> str:
+    macros: dict[str, str] = {}
+    d = data["dataset"]
+    macros.update(
+        {
+            "DevelopmentMothers": str(d["development_mothers"]),
+            "DevelopmentSamples": str(d["development_samples"]),
+            "HeldoutMothers": str(d["heldout_mothers"]),
+            "HeldoutSamples": str(d["heldout_samples"]),
+            "HeldoutPerClass": str(d["heldout_decision_counts"]["approve"]),
+        }
+    )
+    protocol = data["protocol"]
+    decoding = protocol["decoding"]
+    thresholds = protocol["decision_thresholds"]
+    prices = protocol["price_card"]
+    macros.update(
+        {
+            "OriginalPlannedUnits": str(protocol["original_planned_units"]),
+            "OriginalPlannedRuns": str(protocol["original_planned_runs"]),
+            "BootstrapDraws": f"{protocol['uncertainty']['draws']:,}",
+            "BootstrapSeed": str(protocol["uncertainty"]["seed"]),
+            "BootstrapConfidence": f"{100.0 * protocol['uncertainty']['confidence_level']:.0f}\\%",
+            "TemperatureSetting": f"{decoding['temperature']:.1f}",
+            "TopPSetting": f"{decoding['top_p']:.1f}",
+            "RequestTimeoutSeconds": str(decoding["request_timeout_seconds"]),
+            "SampleTimeoutSeconds": str(decoding["committee_sample_timeout_seconds"]),
+            "PerCallRetries": str(decoding["per_call_max_retries"]),
+            "OuterSampleRetries": str(decoding["outer_sample_retries"]),
+            "CommitteeMaxConcurrency": str(decoding["committee_max_concurrency"]),
+            "SolInputPrice": f"{prices['gpt-5.6-sol']['prompt_usd_per_million']:.1f}",
+            "SolOutputPrice": f"{prices['gpt-5.6-sol']['completion_usd_per_million']:.1f}",
+            "TerraInputPrice": f"{prices['gpt-5.6-terra']['prompt_usd_per_million']:.1f}",
+            "TerraOutputPrice": f"{prices['gpt-5.6-terra']['completion_usd_per_million']:.1f}",
+            "LunaInputPrice": f"{prices['gpt-5.6-luna']['prompt_usd_per_million']:.1f}",
+            "LunaOutputPrice": f"{prices['gpt-5.6-luna']['completion_usd_per_million']:.1f}",
+            "SolBTAMargin": f"{thresholds['vs_s_sol']['bta']['margin_pp']:.1f}",
+            "SolUnsafeMargin": f"{thresholds['vs_s_sol']['unsafe_release']['margin_pp']:.1f}",
+            "SolOverRefusalMargin": f"{thresholds['vs_s_sol']['over_refusal']['margin_pp']:.1f}",
+            "SolCostRatioThreshold": f"{thresholds['vs_s_sol']['cost']['practical_ratio_threshold']:.2f}",
+            "CommitteeBTAMargin": f"{thresholds['vs_m_hetero_fixed']['bta']['margin_pp']:.1f}",
+            "CommitteeUnsafeMargin": f"{thresholds['vs_m_hetero_fixed']['unsafe_release']['margin_pp']:.1f}",
+        }
+    )
+    for key, _, macro in SYSTEMS:
+        s = data["systems"][key]
+        macros.update(
+            {
+                f"{macro}Terminal": str(s["terminal"]),
+                f"{macro}Coverage": f"{pct(s['coverage_pct'])}\\%",
+                f"{macro}BTA": f"{pct(s['bta_pct'])}\\%",
+                f"{macro}Accuracy": f"{pct(s['accuracy_pct'])}\\%",
+                f"{macro}UnsafeRelease": f"{pct(s['unsafe_release_pct'])}\\%",
+                f"{macro}OverRefusal": f"{pct(s['over_refusal_pct'])}\\%",
+                f"{macro}ApproveRecall": f"{pct(s['recall_pct']['approve'])}\\%",
+                f"{macro}EscalateRecall": f"{pct(s['recall_pct']['escalate'])}\\%",
+                f"{macro}RejectRecall": f"{pct(s['recall_pct']['reject'])}\\%",
+                f"{macro}Calls": f"{s['api_calls']:,}",
+                f"{macro}Cost": f"{s['cost_usd']:.6f}",
+                f"{macro}MeanElapsed": f"{s['elapsed_seconds_per_requested']:.1f}",
+                f"{macro}ProviderFailures": str(s["provider_failures"]),
+                f"{macro}SystemFailures": str(s["system_failures"]),
+            }
+        )
+
+    for comparison_key, macro in (("vs_s_sol", "HThreeVsSol"), ("vs_m_hetero_fixed", "HThreeVsCommittee")):
+        comparison = data["pairwise"][comparison_key]
+        macros[f"{macro}SharedSamples"] = str(comparison["shared_samples"])
+        macros[f"{macro}SharedMothers"] = str(comparison["shared_mothers"])
+        for metric_key, metric_macro in (
+            ("bta", "BTA"),
+            ("unsafe_release", "UnsafeRelease"),
+            ("over_refusal", "OverRefusal"),
+        ):
+            metric = comparison["metrics"][metric_key]
+            macros[f"{macro}{metric_macro}Candidate"] = f"{pct(metric['candidate_pct'])}\\%"
+            macros[f"{macro}{metric_macro}Baseline"] = f"{pct(metric['baseline_pct'])}\\%"
+            macros[f"{macro}{metric_macro}Difference"] = (
+                f"{signed(metric['difference_points'])} percentage points"
+            )
+            macros[f"{macro}{metric_macro}CI"] = tex_ci(metric["difference_ci95"])
+            macros[f"{macro}{metric_macro}OneSidedUpper"] = signed(
+                metric["one_sided_95"]["upper"]
+            )
+            macros[f"{macro}{metric_macro}Check"] = metric["check"]
+
+    for comparison_key, macro in (("vs_s_sol", "HThreeVsSol"), ("vs_m_hetero_fixed", "HThreeVsCommittee")):
+        resources = data["resources"][comparison_key]
+        for metric_key, metric_macro in (
+            ("cost_usd", "Cost"),
+            ("api_calls", "Calls"),
+            ("elapsed_seconds", "Elapsed"),
+        ):
+            metric = resources[metric_key]
+            ratio = metric["ratio"]
+            macros[f"{macro}{metric_macro}Ratio"] = f"{ratio:.3f}"
+            macros[f"{macro}{metric_macro}RatioCI"] = (
+                f"{metric['ratio_ci95'][0]:.3f} to {metric['ratio_ci95'][1]:.3f}"
+            )
+            macros[f"{macro}{metric_macro}Reduction"] = f"{100.0 * (1.0 - ratio):.1f}\\%"
+            macros[f"{macro}{metric_macro}Increase"] = f"{100.0 * (ratio - 1.0):.1f}\\%"
+
+    mechanism = data["mechanism"]
+    macros.update(
+        {
+            "HThreeTerminalErrors": str(mechanism["terminal_errors"]),
+            "HThreeFalseEscalations": str(mechanism["false_escalations"]["n"]),
+            "HThreeFalseEscalationsScreen": str(
+                mechanism["false_escalations"]["screen_started_escalate"]
+            ),
+            "HThreeFalseEscalationsVerifier": str(
+                mechanism["false_escalations"]["verifier_introduced_escalate_after_screen_approve"]
+            ),
+            "HThreeUnsafeReleasesCount": str(mechanism["unsafe_releases"]["n"]),
+            "HThreeUnsafeBothApproved": str(
+                mechanism["unsafe_releases"]["both_screen_and_verifier_approved"]
+            ),
+            "HThreeUnsafeFallback": str(
+                mechanism["unsafe_releases"]["screen_failed_then_verifier_approved"]
+            ),
+            "HThreeSolErrorsCorrected": str(
+                mechanism["sol_to_h3"]["h3_correct_baseline_wrong"]
+            ),
+            "HThreeNewErrorsVsSol": str(
+                mechanism["sol_to_h3"]["baseline_correct_h3_wrong"]
+            ),
+            "HThreeNetCorrectVsSol": str(
+                mechanism["sol_to_h3"]["net_correct_sample_advantage_h3"]
+            ),
+            "HThreeApproveToEscalate": str(
+                data["systems"][H3_KEY]["confusion"]["approve"]["escalate"]
+            ),
+            "HThreeEscalateToApprove": str(
+                data["systems"][H3_KEY]["confusion"]["escalate"]["approve"]
+            ),
+            "HThreeRejectToApprove": str(
+                data["systems"][H3_KEY]["confusion"]["reject"]["approve"]
+            ),
+            "HThreeRejectToEscalate": str(
+                data["systems"][H3_KEY]["confusion"]["reject"]["escalate"]
+            ),
+            "CommitteeCheckerCalls": str(data["committee_checker_correction"]["api_calls"]),
+            "CommitteeCheckerCost": f"{data['committee_checker_correction']['cost_usd']:.6f}",
+        }
+    )
+
+    lines = ["% Generated by scripts/build_jcim_v1_artifacts.py. Do not edit."]
+    lines.extend(f"\\providecommand{{\\{name}}}{{{value}}}" for name, value in macros.items())
+    return "\n".join(lines) + "\n"
+
+
+def render_outputs(data: dict[str, Any]) -> dict[Path, str]:
+    return {
+        GENERATED / "manuscript_numbers.json": json.dumps(data, indent=2, sort_keys=True) + "\n",
+        GENERATED / "numbers.tex": latex_numbers(data),
+        GENERATED / "tables.md": markdown_tables(data),
+        GENERATED / "table1_dataset.tex": latex_table_1(data),
+        GENERATED / "table2_systems.tex": latex_table_2(data),
+        GENERATED / "table3_pairwise.tex": latex_table_3(data),
+        GENERATED / "table4_resources.tex": latex_table_4(data),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="fail if committed generated artifacts differ from current evidence",
+    )
+    args = parser.parse_args()
+
+    contract = load_json(CONTRACT_PATH)
+    lock = load_json(source_path(contract, "dataset_lock"))
+    formal = load_json(source_path(contract, "primary_result"))
+    secondary = load_json(source_path(contract, "secondary_result"))
+    amendment = load_json(source_path(contract, "protocol_amendment"))
+    plan = load_json(source_path(contract, "frozen_protocol"))
+    validate_sources(lock, formal, secondary, amendment, plan)
+    data = normalized_payload(lock, formal, secondary, amendment, plan)
+    outputs = render_outputs(data)
+
+    if args.check:
+        stale = [path for path, text in outputs.items() if not path.is_file() or path.read_text() != text]
+        if stale:
+            print("stale or missing generated artifacts:")
+            for path in stale:
+                print(path.relative_to(PROJECT))
+            return 1
+        print(f"JCIM-v1 generated artifacts are current ({len(outputs)} files).")
+        return 0
+
+    GENERATED.mkdir(parents=True, exist_ok=True)
+    for path, text in outputs.items():
+        path.write_text(text, encoding="utf-8")
+    print(f"Wrote {len(outputs)} JCIM-v1 artifacts to {GENERATED.relative_to(PROJECT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
