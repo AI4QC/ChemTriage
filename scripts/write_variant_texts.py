@@ -63,6 +63,19 @@ def _anchors(text: str) -> set[str]:
     return {" ".join(m.split()).lower() for m in QUANTITY.findall(text or "")}
 
 
+# Words that announce the variant class instead of requiring a reader to
+# compare record coverage with the task.  Commit 650a19a moved numeric
+# ``applies_to`` extraction into ``build_matched_triples.bound_parameters`` and
+# accidentally removed this independent constant while ``run()`` continued to
+# reference it, making every real invocation fail before the first mother.
+BANNED = re.compile(
+    r"\b(unknown|unavailab\w*|missing|not stated|unstated|unspecified|unclear|"
+    r"undetermined|pending|awaiting|no record|cannot be confirmed|"
+    r"not confirmed|not documented|absent|lacking|insufficient)\b",
+    re.I,
+)
+
+
 PROMPT = """You write laboratory inventory and authorisation records. You are
 given one record as it reads when the run is fully supported, the run
 parameters that record is supposed to establish, and the requirement it backs.
