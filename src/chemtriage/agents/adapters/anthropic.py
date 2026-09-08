@@ -52,7 +52,7 @@ class AnthropicAdapter(BaseLLMAdapter):
                     # observed p90 of ~4.4k: a cap that truncates a reasoning
                     # model produces a short answer, not an error, and the
                     # fragment is then scored as though it were complete.
-                    max_tokens=32000,
+                    max_tokens=int(kwargs.get("max_tokens") or 32000),
                     system=system_prompt,
                     messages=[{"role": "user", "content": user_message}],
                     temperature=temperature,

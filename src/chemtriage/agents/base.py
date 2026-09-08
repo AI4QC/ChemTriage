@@ -411,6 +411,9 @@ class BaseAgent(ABC):
             if request_timeout is not None
             else self.config.llm_request_timeout
         )
+        resolved_max_output_tokens = getattr(
+            self.config, "llm_max_output_tokens", None
+        )
 
         return await self._llm.acall(
             system_prompt=system_prompt,
@@ -423,6 +426,7 @@ class BaseAgent(ABC):
             base_url=target_url or None,
             api_key=target_key or None,
             request_timeout=resolved_timeout,
+            max_tokens=resolved_max_output_tokens,
         )
 
     async def acall_openai(self, system_prompt: str, user_message: str, **kwargs) -> str:

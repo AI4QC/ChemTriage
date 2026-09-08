@@ -53,6 +53,7 @@ class OpenAIAdapter(BaseLLMAdapter):
         **kwargs: Any,
     ) -> dict[str, Any]:
         request_timeout = float(kwargs.get("request_timeout", 60.0))
+        max_tokens = kwargs.get("max_tokens")
         client = self._get_client(api_key, base_url, request_timeout=request_timeout)
         last_error = None
         
@@ -72,8 +73,15 @@ class OpenAIAdapter(BaseLLMAdapter):
                     # gateway route had been fixed to support, so a gateway
                     # blip became a dead end instead of a second chance.
                     **({"top_p": top_p} if top_p is not None else {}),
+                    **({"max_tokens": int(max_tokens)} if max_tokens is not None else {}),
                 )
-                
+                finish_reason = str(
+                    getattr(response.choices[0], "finish_reason", "") or ""
+                ).casefold()
+                if finish_reason == "error":
+                    raise RuntimeError(
+                        "Provider returned finish_reason=error with empty content"
+                    )
                 content = response.choices[0].message.content or ""
                 usage = getattr(response, "usage", None)
                 
