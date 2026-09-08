@@ -65,7 +65,7 @@
         },
         "mother_id": {
           "type": "string",
-          "pattern": "^PB1-M-[0-9]{3}$"
+          "pattern": "^PB1-M-(?:H|O)?[0-9]{3}$"
         },
         "family_id": {
           "type": "string",
