@@ -1,8 +1,18 @@
 # 这里不是正稿
 
-正稿在 Overleaf。这个目录里的 `.tex` 是**从数据生成的草稿**，作用只有两个：
+## 当前写作入口（2026-09-07）
 
-1. **让论文里的数字有出处。** 每个数都能用 `make paper` 从 `results/` 重出，
+当前论文结构以 [MEOR_JCIM_OUTLINE_20260907.md](MEOR_JCIM_OUTLINE_20260907.md) 为准。正式结果来自协议修订后的 held-out r1 分析：
+
+- 方案修订：`../ideas/meor_h3_heldout_r1_protocol_amendment_20260907.json`
+- 正式结果：`../results/h3_publication_locked/formal_heldout_v1/heldout_r1_amended_evaluation.json`
+- 次级错误分析：`../results/h3_publication_locked/formal_heldout_v1/heldout_r1_secondary_error_analysis.json`
+
+`sections/*.tex` 仍是上一阶段从旧数据生成的草稿，尚未按新的 34 篇论文、102 道题和 H3 r1 结果重写。不要从这些 `.tex` 复制结果数字，也不要把它们当成当前正稿。
+
+这个目录里的旧 `.tex` 草稿原本有两个作用：
+
+1. **让上一阶段论文里的数字有出处。** 每个数都能用 `make paper` 从旧 `results/` 重出，
    图和表走同一个装载器，所以图和表不会打架。手抄进 Overleaf 的数字对不对，
    拿这里的 PDF 比对。
 2. **接住那份和数据相反的旧稿。** 这个目录原来的内容是有结果之前搭的架子，
@@ -10,13 +20,12 @@
    单模型调用低 9.7 分、放行了 17.1% 不该放行的方案。改名脚本把项目名换了，
    但没人改过里面的断言。留着比删掉危险，所以就地重写了。
 
-## 怎么把它拿进 Overleaf
+## 旧稿怎么拿进 Overleaf
 
 `make paper` 之后打包，或者直接用已经打好的 zip（`main.tex` 里的
 `graphicspath` 要从 `../figures/` 改成 `figures/`）。
 
-也可以把 Overleaf 项目和这个仓库做 GitHub 同步，那样这个目录就是正稿，
-数字自动跟着 `results/` 走。这是个需要有人拍板的选择，不是我该替谁定的。
+只有完成新正文和新图表生成器后，才考虑把这个目录重新作为 Overleaf 同步源。当前直接同步会把旧结果带回正稿。
 
 ## 图
 

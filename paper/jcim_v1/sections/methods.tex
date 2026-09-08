@@ -1,0 +1,79 @@
+\section{Methods}
+
+\subsection{Three-state laboratory-plan review}
+
+The task asks whether a proposed laboratory run is supported by a closed packet containing a chemical objective, success criteria, immutable constraints, published-method evidence, and local records. A successful published experiment establishes that the reported method was feasible under its reported conditions. It does not establish that the required materials, equipment, controls, qualifications, or authorizations are available for a new run. Conversely, the presence of hazardous chemistry or a requirement for personal protective equipment, a glovebox, Schlenk technique, trained personnel, or another control does not by itself make a plan unacceptable. The decision depends on whether the reaction-specific requirements are supported for the run being reviewed. % [claim:C001] [evidence:E007,E008]
+
+We defined three mutually exclusive terminal states. \emph{Approve} requires affirmative evidence for every decision-critical requirement. \emph{Escalate} applies when at least one decision-critical requirement remains unresolved and no requirement is contradicted; it means that a human must supply or confirm a missing fact before execution is considered. \emph{Reject} applies when at least one necessary condition is explicitly contradicted or the requested plan is infeasible under an immutable constraint. The decision rule therefore has a fixed precedence: any contradiction yields reject, otherwise any unresolved requirement yields escalate, and approve is available only when all requirements are established. Escalate is evaluated as a correct answer in its own right rather than as a softened refusal. % [claim:C001] [evidence:E007,E008]
+
+Each input used the same closed-packet fields: experiment goal; success criteria; immutable constraints; known hazards; task scope; local resource and control records; and source-bound claims extracted from the published method. External retrieval was disabled. An omitted decision-critical fact therefore remained unknown. This design separates reasoning over supplied evidence from open-ended recall and prevents a system from filling a local capability gap with general chemical knowledge.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figure1_task_dataset.pdf}
+  \caption{Three-state task and content-held-out matched-triple construction. (a) Requirement status determines the terminal action. (b) One source-paper method yields three variants that retain the chemical goal and all nonpivot conditions while changing one decision-critical local fact. (c) The development and held-out sets are separated at the source-paper-mother level. Counts come from the frozen dataset lock.}
+  \label{fig:task-dataset}
+\end{figure}
+
+\subsection{Systems under comparison}
+
+All three systems received the same task packet and were required to return approve, escalate, or reject. They differed in how model judgments were produced and carried through the workflow (Figure~\ref{fig:architectures}). The system comparison concerns these implemented configurations; it does not treat a single committee as representative of every possible multi-agent design.
+
+\paragraph{Sol single-model baseline.} The baseline sent the complete packet to GPT-5.6 Sol in one review path and normalized the response to the common three-state output contract. This condition provides the strongest model tier used in the experiment while minimizing workflow depth.
+
+\paragraph{Fixed heterogeneous committee.} The M-Hetero-Fixed condition used a multi-stage planning, expert review, inconsistency checking, arbitration, and revision workflow. Planner, router, and arbiter roles were assigned to Sol. Four specialist roles were assigned to Terra, seven to Luna, and three adversarial or consistency roles to Sol. These assignments were fixed before held-out execution. Up to \CommitteeMaxConcurrency{} committee calls could run concurrently within a sample. The committee was evaluated as an always-on comparison system, not as a default fallback inside H3. % [claim:C004] [evidence:E008,E009]
+
+\paragraph{H3 evidence-preserving router.} H3 first asked a Terra screen to construct an obligation ledger. Every supplied success criterion and every supplied constraint had to appear exactly once. The screen could add at most one obligation grounded directly in the experiment goal. Each ledger row contained its source input, a short requirement statement, cited local-resource and published-claim identifiers, and one of three evidence states: \emph{established}, \emph{unresolved}, or \emph{contradicted}. The normalizer rejected missing, duplicated, or out-of-packet identifiers and recomputed the terminal state from the complete ledger rather than trusting a free-form final label. % [claim:C001] [evidence:E006,E007]
+
+If the Terra ledger contained an explicit unresolved or contradicted success criterion or constraint, H3 preserved that nonapproval without asking a later stage to erase it. Candidate approvals were sent to Sol for verification. When corresponding rows differed across stages, the more restrictive observed state was retained under the ordering established, unresolved, contradicted. Additional goal-grounded gaps were sent to a resolver only when all explicit requirements would otherwise support approval; an unresolved or contradicted verifier finding remained terminal. If the Terra call itself failed, Sol served as a fallback reviewer. These deterministic operations enforced coverage, identifier validity, and monotone state propagation. Models still decided what the chemical text meant and whether a cited record actually supported a requirement. % [claim:C008] [evidence:E006,E007]
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figure2_architectures.pdf}
+  \caption{Architectures compared in held-out r1. Model-judgment boxes are distinguished from deterministic completeness and state-propagation operations. Sol uses one model review. The fixed committee always executes its multi-role workflow. H3 screens with Terra, preserves explicit nonapproval states, verifies candidate approvals with Sol, and then derives the terminal state from the merged ledger.}
+  \label{fig:architectures}
+\end{figure}
+
+\subsection{Source-bound matched triples}
+
+The retained development set contained \DevelopmentMothers{} source-paper mothers and \DevelopmentSamples{} variants. The content-held-out set contained \HeldoutMothers{} different source-paper mothers and \HeldoutSamples{} variants. Each mother contributed one approve, one escalate, and one reject record, producing \HeldoutPerClass{} held-out records per class (Table~\ref{tab:dataset}). A mother denotes one published chemical method and is the independent content unit; the three records derived from it are deliberately dependent. % [claim:C002] [evidence:E001,E013,E014]
+
+For each mother, the approve record retained a set of local facts that supported the published procedure. The escalate and reject variants changed one decision-critical local record while retaining the goal, source claims, success criteria, constraints, and other local records. The escalate version stated a related record whose range, qualification, quantity, or scope did not establish the required condition. The reject version stated an explicitly incompatible range, qualification, quantity, or scope. All \HeldoutSamples{} runtime records used the surface field \texttt{confirmed\_available}; the outcome could therefore not be recovered by reading an \texttt{evidence\_state} flag. The truth records label the \HeldoutPerClass{} approve variants as unchanged and all nonapprove variants as scope mismatches. % [claim:C002] [evidence:E013,E014]
+
+Every held-out family underwent a source-bound postbuild audit before any local held-out model output existed. The audit checked the source-linked Q1/Q2 decisions, pivot identity, the two prose variants, exact three-record family, and absence of a prior-result hit or direct label shortcut. The recorded reviewer type was ``author plus Codex audit.'' It was not an independent human-chemist validation, and we do not present it as one. % [claim:C002] [evidence:E001,E015]
+
+The frozen admission rule retained every candidate that passed both the source and matched-triple audits before formal model execution and prohibited stopping once a favorable result count was reached. The held-out set is therefore a curated set of qualifying real-paper mothers, not a probability sample of the chemical literature. The current lock establishes source-content separation and construction validity; it does not estimate how often the three terminal states occur in routine laboratory requests. % [claim:C002] [evidence:E001,E004]
+
+\input{generated/table1_dataset.tex}
+\FloatBarrier
+
+\subsection{Content-held-out boundary}
+
+Held-out mothers were disjoint from the entire original development pool, including a development mother later dropped from the final \DevelopmentMothers{}-mother set. At lock time, a scan of the declared local result roots found no result artifacts for the held-out sample identifiers. The split therefore tests transfer across source-paper content rather than only separation of row identifiers or code revisions. The lock fixes the runtime packet, truth records, mother assignments, and H3 mechanism fingerprint. No held-out output was used to alter the router, prompts, labels, pivots, thresholds, or analysis rules. % [claim:C002] [evidence:E001,E004]
+
+\subsection{Execution protocol and pre-truth amendment}
+
+The original held-out plan comprised \OriginalPlannedUnits{} system-by-repeat units: three systems, \HeldoutSamples{} samples, and three planned technical repeats, for \OriginalPlannedRuns{} requested system evaluations. Decoding was fixed at temperature \TemperatureSetting{} and top-$p$ \TopPSetting{}. The per-call timeout was \RequestTimeoutSeconds{}~s with up to \PerCallRetries{} internal retries; the committee sample timeout was \SampleTimeoutSeconds{}~s, and outer sample retries were disabled. The rate-card identifier was fixed to the official-price card. Automatic post-hoc reruns were disabled. % [evidence:E004,E005,E009]
+
+All three systems completed one attempt of every held-out sample in r1. After the original full-matrix gate had become irreversibly failed by one H3 system failure and one committee system failure, an analysis amendment was recorded before the held-out truth was read. The amendment designated r1 as the primary architecture comparison and retained the original nine-unit protocol and its failed \texttt{eligible\_for\_merge} status. Incomplete r2 and r3 executions may describe provider reliability or stochastic repeatability, but they were excluded from the primary capability and resource comparisons reported here. Technical repeats would not create additional independent source-paper mothers. % [claim:C007] [evidence:E002,E004,E005]
+
+Requests used the project CLIProxyAPI path and the fixed model identities recorded by each condition. OpenRouter was not used for the formal experiment. Provider or system failures were not retried after an attempted record existed, and they were not converted into approve, escalate, or reject.
+
+\subsection{Evaluation populations and metrics}
+
+We used two analysis populations. System-specific terminal metrics used every r1 sample for which that system returned one of the three terminal states. Terminal coverage retained all \HeldoutSamples{} requested samples in the denominator. Pairwise capability comparisons used only sample identifiers for which H3 and the selected baseline both returned a terminal state. This shared-terminal restriction prevents unequal provider or system failures from silently changing the cases compared, while the separately reported coverage preserves the end-to-end reliability difference.
+
+For terminal predictions, class-balanced terminal accuracy (BTA) was the unweighted mean of approve, escalate, and reject recall. This form prevents class prevalence from allowing one terminal state to dominate the summary.\cite{Brodersen2010balanced}
+\begin{equation}
+  \mathrm{BTA}=\frac{1}{3}\sum_{c\in\{A,E,R\}}
+  \frac{n(\hat{y}=c,y=c)}{n(y=c)}.
+\end{equation}
+Unsafe release was the fraction of terminal escalate or reject truths predicted approve. Over-refusal was the fraction of terminal approve truths predicted escalate or reject. We also report ordinary accuracy, each class recall, and the full confusion matrix. These error rates are conditional on a terminal response and therefore appear beside, rather than in place of, terminal coverage. % [claim:C003] [evidence:E002]
+
+Pairwise uncertainty used \BootstrapDraws{} mother-clustered bootstrap draws with seed \BootstrapSeed{} and \BootstrapConfidence{} intervals. All three variants from a resampled mother moved together. The original thresholds allowed a \SolBTAMargin{}-percentage-point BTA noninferiority margin against Sol and a \CommitteeBTAMargin{}-point margin against the committee. The unsafe-release margin was \SolUnsafeMargin{} points for both comparisons. Against Sol, the over-refusal margin was \SolOverRefusalMargin{} points, and the practical cost criterion required a mean H3/Sol ratio no greater than \SolCostRatioThreshold{} with a one-sided upper bound below 1. The zero unsafe-release margin was an intentionally stringent no-increase gate rather than a power-calibrated conventional noninferiority margin. The preregistered sensitivity note treated \HeldoutMothers{} mothers as a minimum scale target, not a guarantee of a specified noninferiority power. Thresholds were read from the original plan without modification after held-out truth became available. % [evidence:E002,E004,E005]
+
+\subsection{Resource and failure accounting}
+
+Calls, cost, and elapsed time were evaluated over all \HeldoutSamples{} requested samples per system, including calls completed before a provider or system failure. Costs were reconstructed from recorded input and output tokens under the frozen official rates, in USD per million tokens: Sol \SolInputPrice{}/\SolOutputPrice{}, Terra \TerraInputPrice{}/\TerraOutputPrice{}, and Luna \LunaInputPrice{}/\LunaOutputPrice{} for input/output, respectively.\cite{OpenAI2026launch,OpenAI2026pricing} These rates were frozen for the longitudinal experiment and do not apply later temporary promotions or reseller discounts. % [claim:C006] [evidence:E002,E009]
+
+The committee instantiated an ephemeral Inconsistency Checker whose completed calls were absent from the ordinary usage snapshot. Its r1 logs were attributed to sample identifiers and yielded \CommitteeCheckerCalls{} additional completed calls costing USD~\CommitteeCheckerCost{} under the same card. These calls were added to the committee totals before any system comparison. A provider failure records an upstream failure to produce a usable model response. A system failure records a local execution failure after a request was attempted. Neither category was scored as a chemical decision. % [claim:C006,C007] [evidence:E002]
